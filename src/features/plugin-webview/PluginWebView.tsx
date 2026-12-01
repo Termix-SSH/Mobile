@@ -328,6 +328,7 @@ export const PluginWebView = forwardRef<
       const next = new FrameBridge({
         client,
         pluginId: plugin.id,
+        capabilities: plugin.capabilities,
         send,
         onShell: (call, args) => shellRef.current(call, args),
         onLink: (url) => void linkRef.current(url),
