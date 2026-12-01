@@ -1,11 +1,5 @@
 # Changelog
 
-## 2.1.1
-
-### Fixed
-
-- Plugin pages only reach the server reads and writes their plugin declares, like on the web
-
 ## 2.1.0
 
 ### Added
