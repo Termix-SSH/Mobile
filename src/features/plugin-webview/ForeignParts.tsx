@@ -89,6 +89,7 @@ export function partPlugin(plugin: ServerPlugin): FramePlugin | null {
     frame: plugin.frame,
     views: [],
     fit: apiFit(plugin.engine?.api, "webview"),
+    capabilities: plugin.capabilities ?? [],
   };
 }
 
