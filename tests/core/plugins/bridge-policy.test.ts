@@ -8,8 +8,22 @@ import {
 } from "@/core/plugins/bridge-policy";
 
 const root = "https://termix.example";
-const ok = (method: string, path: string, id = "alerts", base = root) =>
-  checkRequest(id, base, method, `${base}${path}`).ok;
+/** Every capability a core rule asks for, for tests about paths alone. */
+const ALL_CAPS = [
+  "hosts:read",
+  "credentials:read",
+  "users:read",
+  "users:write",
+  "auth:policy",
+  "operations:approve",
+];
+const ok = (
+  method: string,
+  path: string,
+  id = "alerts",
+  base = root,
+  caps = ALL_CAPS,
+) => checkRequest(id, base, method, `${base}${path}`, false, caps).ok;
 
 test("a plugin reaches its own routes and assets", () => {
   expect(ok("GET", "/plugin-api/alerts/items")).toBe(true);
@@ -240,7 +254,9 @@ test("host settings only take a numeric host id", () => {
 
 test("key revokes go through only right after a touch", () => {
   const touched = (method: string, path: string) =>
-    checkRequest("login-security", root, method, `${root}${path}`, true).ok;
+    checkRequest("login-security", root, method, `${root}${path}`, true, [
+      "auth:policy",
+    ]).ok;
   expect(ok("POST", "/users/api-keys/mine/revoke-all", "login-security")).toBe(
     false,
   );
@@ -252,4 +268,31 @@ test("key revokes go through only right after a touch", () => {
   expect(ok("GET", "/users/api-keys/mine")).toBe(true);
   expect(ok("GET", "/plugins/alerts/image")).toBe(true);
   expect(ok("GET", "/plugins/vault/image")).toBe(false);
+});
+
+test("core rules that need a capability refuse a plugin without it", () => {
+  const none = (method: string, path: string) =>
+    checkRequest("plain", root, method, `${root}${path}`, true, []).ok;
+  expect(none("GET", "/host/db/host")).toBe(false);
+  expect(none("GET", "/credentials")).toBe(false);
+  expect(none("GET", "/users/api-keys/mine")).toBe(false);
+  expect(none("POST", "/users/api-keys/mine")).toBe(false);
+  expect(none("GET", "/users/me")).toBe(true);
+});
+
+test("an operations page makes action keys only after a touch", () => {
+  const caps = ["operations:approve"];
+  const ask = (touched: boolean, path = "/users/api-keys/mine") =>
+    checkRequest(
+      "operations-center",
+      root,
+      "POST",
+      `${root}${path}`,
+      touched,
+      caps,
+    ).ok;
+  expect(ask(false)).toBe(false);
+  expect(ask(true)).toBe(true);
+  expect(ask(true, "/users/api-keys")).toBe(false);
+  expect(ask(true, "/users/api-keys/mine/revoke-all")).toBe(false);
 });
