@@ -30,6 +30,8 @@ export interface FramePlugin {
   views: FrameView[];
   /** Its engine.api against the app's copy of the SDK. */
   fit: ApiFit;
+  /** Declared capabilities; none when the server did not say. */
+  capabilities?: string[];
 }
 
 interface TabEntry {
@@ -108,6 +110,7 @@ export function framePlugin(
     frame: plugin.frame,
     views,
     fit: apiFit(plugin.engine?.api, "webview"),
+    capabilities: plugin.capabilities ?? [],
   };
 }
 
