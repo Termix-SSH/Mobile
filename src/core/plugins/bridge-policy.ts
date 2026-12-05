@@ -13,6 +13,8 @@ interface Rule {
   methods: Method[] | "any";
   path: (pluginId: string) => RegExp;
   userAction?: boolean;
+  /** Any one of these must be declared by the plugin. */
+  requiredCapabilities?: string[];
 }
 
 const esc = (value: string) => value.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -25,6 +27,8 @@ export interface CoreRuleEntry {
   why?: string;
   /** The web shell allows these only right after a click in the frame. */
   userAction?: boolean;
+  /** One name or a list; the plugin must declare any one of them. */
+  requiredCapability?: string | string[];
 }
 
 /**
@@ -32,7 +36,14 @@ export interface CoreRuleEntry {
  * frame-core-rules.json: refresh it with `npm run sync:frame-policy`; CI
  * fails when it differs from core's newest dev branch.
  */
-export const CORE_RULES: CoreRuleEntry[] = RULE_FILE.rules;
+export const CORE_RULES: CoreRuleEntry[] = RULE_FILE.rules as CoreRuleEntry[];
+
+function capabilityList(value: unknown): string[] {
+  if (typeof value === "string") return [value];
+  return Array.isArray(value)
+    ? value.filter((c): c is string => typeof c === "string")
+    : [];
+}
 
 const RULES: Rule[] = [
   // The web shell gives a frame these by other means.
@@ -43,6 +54,7 @@ const RULES: Rule[] = [
     methods: entry.methods as Method[],
     path: (id) => new RegExp(entry.path.split("{id}").join(esc(id))),
     userAction: entry.userAction === true,
+    requiredCapabilities: capabilityList(entry.requiredCapability),
   })),
 ];
 
@@ -78,7 +90,8 @@ function pathOn(root: string, url: string, schemes: string[]): string | null {
 
 /**
  * `touched`: the person touched the web view in the last few seconds, which
- * the page itself can't fake. Rules marked userAction need it.
+ * the page itself can't fake. Rules marked userAction need it. `capabilities`:
+ * what the plugin declares; a rule that needs one refuses without it.
  */
 export function checkRequest(
   pluginId: string,
@@ -86,6 +99,7 @@ export function checkRequest(
   method: string,
   url: string,
   touched = false,
+  capabilities: string[] = [],
 ): PolicyResult {
   const secure = root.startsWith("https:");
   const path = pathOn(root, url, [secure ? "https:" : "http:"]);
@@ -95,7 +109,9 @@ export function checkRequest(
     (rule) =>
       (rule.methods === "any" || rule.methods.includes(verb)) &&
       rule.path(pluginId).test(path) &&
-      (!rule.userAction || touched),
+      (!rule.userAction || touched) &&
+      (!rule.requiredCapabilities?.length ||
+        rule.requiredCapabilities.some((cap) => capabilities.includes(cap))),
   );
   return allowed
     ? { ok: true, path }

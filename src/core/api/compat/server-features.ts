@@ -45,6 +45,8 @@ export interface ServerPlugin {
   /** The manifest's server wide and per user settings. */
   adminSettings?: HostSettingField[];
   userSettings?: HostSettingField[];
+  /** What its manifest declares. The server only tells admins. */
+  capabilities?: string[];
 }
 
 function parseFrame(p: any): PluginFrameInfo | undefined {
@@ -104,6 +106,11 @@ export function parseServerPlugins(list: unknown): ServerPlugin[] | null {
       if (typeof p.name === "string" && p.name) out.name = p.name;
       if (protocols) out.protocols = protocols;
       if (typeof p.version === "string") out.version = p.version;
+      if (Array.isArray(p.capabilities)) {
+        out.capabilities = p.capabilities.filter(
+          (c: unknown): c is string => typeof c === "string",
+        );
+      }
       const mobile = parseMobileContribution(p.contributes?.mobile ?? p.mobile);
       if (mobile) out.mobile = mobile;
       const frame = parseFrame(p);
