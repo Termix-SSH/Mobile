@@ -14,6 +14,8 @@ import { t } from "@/i18n";
 export interface FrameBridgeOptions {
   client: AccountClient;
   pluginId: string;
+  /** What the plugin declares, for core rules that need a capability. */
+  capabilities?: string[];
   /** Sends a message into the page. */
   send: (message: AppMessage) => void;
   onShell: (call: ShellCall, args: unknown[]) => void;
@@ -147,6 +149,7 @@ export class FrameBridge {
       message.method,
       message.url,
       Date.now() - this.touchedAt < TOUCH_MS,
+      this.options.capabilities ?? [],
     );
     if (!check.ok) {
       log?.("warn", `Blocked ${check.reason}`);
