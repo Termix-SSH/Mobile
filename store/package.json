@@ -15,9 +15,9 @@
     "node": ">=22.12.0"
   },
   "dependencies": {
-    "@remotion/bundler": "^4.0.547",
-    "@remotion/cli": "^4.0.547",
-    "@remotion/google-fonts": "^4.0.547",
+    "@remotion/bundler": "^4.0.548",
+    "@remotion/cli": "^4.0.548",
+    "@remotion/google-fonts": "^4.0.548",
     "@remotion/renderer": "^4.0.544",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
