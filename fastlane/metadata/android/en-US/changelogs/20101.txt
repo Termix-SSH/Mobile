@@ -1,0 +1,1 @@
+Termix 2.1.1 fixes the file manager deleting a file it just uploaded to the server.

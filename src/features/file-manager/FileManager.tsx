@@ -222,6 +222,10 @@ export const FileManager = forwardRef<
   const [busy, setBusy] = useState<string | null>(null);
   const pathRef = useRef(path);
   pathRef.current = path;
+  // Read through a ref so a new callback each render keeps load, refresh
+  // and the transfer queue the same.
+  const onPathChangeRef = useRef(onPathChange);
+  onPathChangeRef.current = onPathChange;
 
   const load = useCallback(
     async (target: string, b: FileBackend | null = backend) => {
@@ -232,7 +236,7 @@ export const FileManager = forwardRef<
         const res = await b.list(target);
         setFiles(res.files);
         setPath(res.path);
-        onPathChange?.(res.path);
+        onPathChangeRef.current?.(res.path);
         setSelected(new Set());
         setSelecting(false);
       } catch (e) {
@@ -244,7 +248,7 @@ export const FileManager = forwardRef<
         setLoading(false);
       }
     },
-    [backend, onPathChange],
+    [backend],
   );
 
   // Open the start folder once connected: the followed one, the host's default, then home.

@@ -143,3 +143,18 @@ test("progress reaches listeners, a few times a second at most", async () => {
   expect(listener.mock.calls.length - before).toBeLessThanOrEqual(1);
   expect(m.getSnapshot()[0].done).toBe(49);
 });
+
+test("cancel all leaves finished transfers alone", async () => {
+  const { backend, calls } = fakeBackend();
+  const m = new TransferManager(backend, { concurrency: () => 1 });
+  m.add([input("u", "upload")]);
+  await flush();
+  calls[0].resolve();
+  await flush();
+  await flush();
+  expect(m.getSnapshot()[0].state).toBe("done");
+  m.cancelAll();
+  await flush();
+  expect(backend.remove).not.toHaveBeenCalled();
+  expect(m.getSnapshot()[0].state).toBe("done");
+});

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2.1.1
+
+### Fixed
+
+- A file uploaded from the file manager no longer gets deleted from the server again a moment later
+
 ## 2.1.0
 
 ### Added

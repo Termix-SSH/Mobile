@@ -6,7 +6,11 @@ import {
   waitFor,
 } from "@testing-library/react-native";
 import { ConfirmProvider } from "@/ui";
-import { FileManager } from "@/features/file-manager/FileManager";
+import React from "react";
+import {
+  FileManager,
+  type FileManagerHandle,
+} from "@/features/file-manager/FileManager";
 import type {
   FileBackend,
   FileEntry,
@@ -152,4 +156,35 @@ test("with no trash, delete asks and then deletes for good", async () => {
     [expect.objectContaining({ path: "/home/u/old.log" })],
     true,
   );
+});
+
+test("a render after an upload finished keeps the uploaded file", async () => {
+  mockBackend = fakeBackend({ "/home/u": [] });
+  (mockBackend as any).upload = jest.fn(async () => {});
+  (mockBackend as any).uploadedBytes = jest.fn(async () => 0);
+  const ref = React.createRef<FileManagerHandle>();
+  const view = (n: number) => (
+    <ConfirmProvider>
+      <FileManager
+        ref={ref}
+        host={host}
+        type="filemanager"
+        isVisible
+        // A new function each render, like the terminal companion passes.
+        onPathChange={() => void n}
+      />
+    </ConfirmProvider>
+  );
+  const { rerender } = await render(view(1));
+  await act(async () => {});
+  await act(async () => {
+    ref.current!.uploadLocal([{ path: "/l/a.txt", name: "a.txt" }]);
+  });
+  await act(async () => {});
+  expect((mockBackend as any).upload).toHaveBeenCalled();
+  await rerender(view(2));
+  await act(async () => {});
+  await rerender(view(3));
+  await act(async () => {});
+  expect(mockBackend.remove).not.toHaveBeenCalled();
 });
