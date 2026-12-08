@@ -114,3 +114,15 @@ test("the 1.x key bar and keyboard rows move over", () => {
   expect(migrateLegacy(null)).toBeNull();
   expect(migrateLegacy({ topBar: { keys: [] } })).toBeNull();
 });
+
+test.each(["b", "a", "s", "q", "x", " "])(
+  "tmux prefix %j is preserved after loading a saved layout",
+  (tmuxPrefix) => {
+    const layout = {
+      ...defaultLayout(),
+      tmuxPrefix,
+    };
+
+    expect(readLayout(JSON.stringify(layout))).toEqual(layout);
+  },
+);
