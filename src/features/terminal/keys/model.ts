@@ -449,7 +449,7 @@ export function readLayout(value: unknown): KeyLayout | null {
     });
   }
   const prefix =
-    typeof parsed.tmuxPrefix === "string" && /^[a-z]$/.test(parsed.tmuxPrefix)
+    typeof parsed.tmuxPrefix === "string" && /^[a-z ]$/.test(parsed.tmuxPrefix)
       ? parsed.tmuxPrefix
       : "b";
   return rows.length
