@@ -15,16 +15,16 @@
     "node": ">=22.12.0"
   },
   "dependencies": {
-    "@remotion/bundler": "^4.0.547",
-    "@remotion/cli": "^4.0.547",
-    "@remotion/google-fonts": "^4.0.547",
+    "@remotion/bundler": "^4.0.549",
+    "@remotion/cli": "^4.0.549",
+    "@remotion/google-fonts": "^4.0.549",
     "@remotion/renderer": "^4.0.544",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "remotion": "^4.0.544"
   },
   "devDependencies": {
-    "@types/node": "^26.6.11",
+    "@types/node": "^26.6.12",
     "@types/react": "^19.3.3",
     "tsx": "^4.23.15",
     "typescript": "~6.0.2"
