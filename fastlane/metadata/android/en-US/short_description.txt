@@ -1,1 +1,1 @@
-Self-hosted, plugin-based server management.
+Connect to and look after your own servers from web, desktop and phone.

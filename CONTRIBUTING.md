@@ -1,6 +1,6 @@
 # Contributing
 
-Termix Mobile is the iOS and Android app for [Termix](https://github.com/Termix-SSH/Termix), self-hosted, plugin-based server management.
+Termix Mobile is the iOS and Android app for [Termix](https://github.com/Termix-SSH/Termix). Connect to and look after your own servers from web, desktop and phone.
 
 ## Prerequisites
 

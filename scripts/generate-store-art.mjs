@@ -39,7 +39,8 @@ const feature =
   `<rect width="1024" height="500" fill="${BG}"/>` +
   `<g transform="translate(80 163) scale(0.32)"><g transform="translate(-227 -244)">${glyph}</g></g>` +
   `<text x="300" y="262" font-size="96" font-weight="700" fill="#ffffff">Termix</text>` +
-  `<text x="302" y="322" font-size="30" fill="#8b8d88">Self-hosted, plugin-based server management.</text>` +
+  `<text x="302" y="322" font-size="30" fill="#8b8d88">Connect to and look after your own servers</text>` +
+  `<text x="302" y="362" font-size="30" fill="#8b8d88">from web, desktop and phone.</text>` +
   `</svg>`;
 fs.writeFileSync(path.join(out, "featureGraphic.png"), png(feature));
 console.log("wrote store art");
