@@ -833,18 +833,6 @@
       "waiting": "Waiting",
       "failed": "Failed"
     },
-    "gateways": {
-      "error": "Error",
-      "gateways": "Gateways",
-      "gatewaysCanOnlyBeChanged": "Gateways can only be changed in Termix on the web.",
-      "noHandshake": "No handshake",
-      "rulesMissing": "Rules missing",
-      "up": "Up",
-      "pending": "Pending",
-      "applying": "Applying",
-      "down": "Down",
-      "unreachable": "Unreachable"
-    },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "No tunnels yet. Add one to forward a port from the endpoint host to this host.",
       "tunnel": "Tunnel {{value}}",

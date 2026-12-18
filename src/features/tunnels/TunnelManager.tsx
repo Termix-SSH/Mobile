@@ -8,7 +8,6 @@ import {
 import { ScrollView, RefreshControl, View } from "react-native";
 import { Network } from "lucide-react-native";
 import { pluginTunnelName } from "@/core/api/compat/api-compat";
-import type { Gateway } from "@/core/api/modules/tunnels";
 import type { TunnelStatus, SSHHost, TunnelSessionProps } from "@/types";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { toast } from "@/utils/toast";
@@ -28,7 +27,6 @@ import {
   type RunOn,
 } from "@/core/tunnels";
 import TunnelCard from "./TunnelCard";
-import { Gateways } from "./Gateways";
 import { deviceWord } from "@/utils/device-word";
 import { t as tr } from "@/i18n";
 
@@ -72,7 +70,6 @@ export const TunnelManager = forwardRef<
   const [refreshing, setRefreshing] = useState(false);
   const [tunnels, setTunnels] = useState(hostConfig.tunnelConnections || []);
   const [runOn, setRunOn] = useState<RunOn>(client ? "server" : "phone");
-  const [gateways, setGateways] = useState<Gateway[]>([]);
 
   const onPhone = runOn === "phone";
   const pluginApi = !!client?.isPluginApi();
@@ -86,12 +83,6 @@ export const TunnelManager = forwardRef<
     ]);
     setTunnels(list);
     setRunOn(where);
-    if (client?.supportsSavedTunnels()) {
-      client.api.tunnels
-        .getGateways()
-        .then(setGateways)
-        .catch(() => setGateways([]));
-    }
   }, [client, repos, savedHost]);
 
   const fetchStatuses = useCallback(async () => {
@@ -348,7 +339,7 @@ export const TunnelManager = forwardRef<
       ? "loading"
       : status === "error"
         ? "error"
-        : tunnels.length === 0 && gateways.length === 0
+        : tunnels.length === 0
           ? "empty"
           : "ready";
 
@@ -425,7 +416,6 @@ export const TunnelManager = forwardRef<
             />
           );
         })}
-        <Gateways gateways={gateways} />
       </ScrollView>
     </SessionFrame>
   );
