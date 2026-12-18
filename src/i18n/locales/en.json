@@ -460,7 +460,7 @@
     },
     "missingTab": {
       "thisIsTurnedOffOn": "This is turned off on the server",
-      "comesBackHereWhenAn": "{{title}} comes back here when an admin turns its plugin on again.",
+      "comesBackHereWhenAn": "{{title}} comes back here when an admin turns it on again.",
       "closeTab": "Close tab"
     },
     "navigation": {
@@ -620,7 +620,7 @@
       "notATermixServer": "Not a Termix server",
       "theAddressDoesNotAnswer": "The address does not answer like a Termix server.",
       "syncIsOff": "Sync is off",
-      "theSyncPluginIsOff": "The Sync plugin is off on this server. Ask an admin to turn it on in Plugins.",
+      "theSyncPluginIsOff": "Sync is off on this server. Ask an admin to turn it on.",
       "differentUser": "Different user",
       "youSignedInAsA": "You signed in as a different user than this server account belongs to.",
       "syncStopped": "Sync stopped",
@@ -645,7 +645,7 @@
       "signedOut": "Signed out",
       "theProxyAskedForIts": "The proxy asked for its password.",
       "theProxyWantsYouTo": "The proxy wants you to sign in.",
-      "theSyncPluginIsOff": "The Sync plugin is off on this server.",
+      "theSyncPluginIsOff": "Sync is off on this server.",
       "serverError": "Server error {{status}}"
     },
     "manager": {
@@ -759,7 +759,7 @@
       },
       "thisBuildHasNoSsh": "This build has no SSH engine. Use the app from the store, or link a Termix server to connect.",
       "theHostsOnThisAre": "The hosts on this {{deviceWord}} are not open yet.",
-      "thisServerSHostsAre": "This server's hosts are not on this {{deviceWord}}. Turn on the Sync plugin on the server to connect from the {{deviceWord}}.",
+      "thisServerSHostsAre": "This server's hosts are not on this {{deviceWord}}. Turn on sync on the server to connect from the {{deviceWord}}.",
       "resolve": {
         "theSavedLoginIsNot": "The saved login for this host is not on this {{deviceWord}}, so only the server can sign in"
       }
@@ -1568,7 +1568,7 @@
       "back": "Back",
       "actions": "Actions",
       "noActionsForThisHost": "No actions for this host",
-      "turnOnAPluginLike": "Turn on a plugin like Docker or Services for this host on the server.",
+      "turnOnAPluginLike": "Turn on something like Docker or Services for this host on the server.",
       "destructive": "Destructive",
       "changes": "Changes",
       "theActionCouldNotRun": "The action could not run",
@@ -3356,7 +3356,7 @@
         "backgroundSessions": "Background sessions",
         "whatHappensToOpenSessions": "What happens to open sessions when you leave the app",
         "serverAlerts": "Server alerts",
-        "alertsFromTheAlertsPlugin": "Alerts from the Alerts plugin on your server",
+        "alertsFromTheAlertsPlugin": "Alerts from your server",
         "whatStaysOnThis": "What stays on this {{deviceWord}}",
         "hostsCredentialsAndSnippetsAre": "Hosts, credentials and snippets are stored encrypted here",
         "recentHosts": "Recent hosts",
@@ -3493,7 +3493,7 @@
       "syncNow": "Sync now",
       "fix": "Fix",
       "thisServerReadsLiveAnd": "This server reads live and keeps no copy on the {{deviceWord}}.",
-      "turnOnTheSyncPlugin": "Turn on the Sync plugin in the server's Plugins page, then sign in again here to keep a copy on this {{deviceWord}}.",
+      "turnOnTheSyncPlugin": "Turn on sync on the server, then sign in again here to keep a copy on this {{deviceWord}}.",
       "whatSyncs": "What syncs",
       "turnedOffThatDataStays": "Turned off, that data stays on this {{deviceWord}} only.",
       "conflicts": "Conflicts",
@@ -3851,7 +3851,7 @@
       "denied": "Notifications are turned off for Termix. Turn them on in the phone's settings.",
       "openSettings": "Open settings",
       "outdated": "This server needs Alerts 1.4.0 or newer for push notifications. Ask an admin to update the plugin.",
-      "unavailable": "Sign in to this server and turn on the Alerts plugin to get notifications.",
+      "unavailable": "Sign in to this server and make sure it has alerts on to get notifications.",
       "error": "Could not reach the server. Termix tries again next time the app opens.",
       "notInThisBuild": "This build can't show notifications.",
       "noServers": "Link a server to get its alerts here.",
