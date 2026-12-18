@@ -1,1 +1,1 @@
-Termix 2.1.1 fixes the file manager deleting a file it just uploaded to the server.
+Termix 2.2.0 works with Termix 27.1 servers and keeps working with older ones. The file manager no longer deletes a file it just uploaded, and a Ctrl+Space tmux prefix stays after a restart.

@@ -1,10 +1,20 @@
 # Changelog
 
-## 2.1.1
+## 2.2.0
+
+### Changed
+
+- Works with Termix 27.1, where the file manager, Docker, tunnels, stats, alerts, snippets and the other main features are part of the server instead of plugins. Older servers keep working as before
+- Sync and alerts messages say to turn the feature on, not a plugin, since newer servers have no plugin for them
+
+### Removed
+
+- WireGuard gateways in Tunnels. Termix 27.1 no longer has them
 
 ### Fixed
 
 - A file uploaded from the file manager no longer gets deleted from the server again a moment later
+- The Ctrl+Space tmux prefix in the key row stays after the app restarts, thanks to sswensen
 
 ## 2.1.0
 

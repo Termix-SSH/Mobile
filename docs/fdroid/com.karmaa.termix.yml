@@ -614,9 +614,9 @@ Builds:
       - cd android
       - ./gradlew assembleRelease
     ndk: 27.1.12297006
-  - versionName: 2.1.1
-    versionCode: 201011
-    commit: v2.1.1
+  - versionName: 2.2.0
+    versionCode: 202001
+    commit: v2.2.0
     timeout: 7200
     sudo:
       - echo "deb https://deb.debian.org/debian bookworm main" > /etc/apt/sources.list.d/bookworm.list
@@ -689,9 +689,9 @@ Builds:
       - ./gradlew assembleRelease
     ndk: 27.1.12297006
 
-  - versionName: 2.1.1
-    versionCode: 201012
-    commit: v2.1.1
+  - versionName: 2.2.0
+    versionCode: 202002
+    commit: v2.2.0
     timeout: 7200
     sudo:
       - echo "deb https://deb.debian.org/debian bookworm main" > /etc/apt/sources.list.d/bookworm.list
@@ -764,9 +764,9 @@ Builds:
       - ./gradlew assembleRelease
     ndk: 27.1.12297006
 
-  - versionName: 2.1.1
-    versionCode: 201013
-    commit: v2.1.1
+  - versionName: 2.2.0
+    versionCode: 202003
+    commit: v2.2.0
     timeout: 7200
     sudo:
       - echo "deb https://deb.debian.org/debian bookworm main" > /etc/apt/sources.list.d/bookworm.list
@@ -839,9 +839,9 @@ Builds:
       - ./gradlew assembleRelease
     ndk: 27.1.12297006
 
-  - versionName: 2.1.1
-    versionCode: 201014
-    commit: v2.1.1
+  - versionName: 2.2.0
+    versionCode: 202004
+    commit: v2.2.0
     timeout: 7200
     sudo:
       - echo "deb https://deb.debian.org/debian bookworm main" > /etc/apt/sources.list.d/bookworm.list
