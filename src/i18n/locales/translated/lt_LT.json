@@ -464,7 +464,7 @@
     },
     "missingTab": {
       "thisIsTurnedOffOn": "Tai išjungta serveryje",
-      "comesBackHereWhenAn": "{{title}} vėl atsiras čia, kai administratorius vėl įjungs šį priedą.",
+      "comesBackHereWhenAn": "{{title}} vėl atsiras čia, kai administratorius jį vėl įjung.",
       "closeTab": "Uždaryti kortelę"
     },
     "navigation": {
@@ -624,7 +624,7 @@
       "notATermixServer": "Tai nėra Termix serveris",
       "theAddressDoesNotAnswer": "Adresas atsako ne taip, kaip Termix serveris.",
       "syncIsOff": "Sinchronizacija išjungta",
-      "theSyncPluginIsOff": "Sinchronizacijos priedas šiame serveryje išjungtas. Paprašykite administratoriaus jį įjungti skiltyje „Priedai“.",
+      "theSyncPluginIsOff": "Sinchronizacija šiame serveryje išjungta. Paprašykite administratoriaus ją įjungti.",
       "differentUser": "Kitas vartotojas",
       "youSignedInAsA": "Prisijungėte kaip kitas vartotojas nei priklauso šiam serverio paskyros.",
       "syncStopped": "Sinchronizacija sustabdyta",
@@ -649,7 +649,7 @@
       "signedOut": "Atsijungta",
       "theProxyAskedForIts": "Tarpinis serveris paprašė slaptažodžio.",
       "theProxyWantsYouTo": "Tarpinis serveris prašo prisijungti.",
-      "theSyncPluginIsOff": "Sinchronizacijos priedas šiame serveryje išjungtas.",
+      "theSyncPluginIsOff": "Sinchronizacija šiame serveryje išjungta.",
       "serverError": "Serverio klaida {{status}}"
     },
     "manager": {
@@ -771,7 +771,7 @@
       },
       "thisBuildHasNoSsh": "Šioje versijoje nėra SSH variklio. Naudokite programėlę iš parduotuvės arba prisijunkite prie Termix serverio, kad galėtumėte jungtis.",
       "theHostsOnThisAre": "Šio {{deviceWord}} serveriai dar nėra atidaryti.",
-      "thisServerSHostsAre": "Šio serverio serveriai nėra šiame {{deviceWord}}. Įjunkite Sync priedą serveryje, kad galėtumėte jungtis iš {{deviceWord}}.",
+      "thisServerSHostsAre": "Šio serverio kompiuteriai nėra šiame {{deviceWord}}. Įjunkite sinchronizaciją serveryje, kad galėtumėte jungtis iš {{deviceWord}}.",
       "resolve": {
         "theSavedLoginIsNot": "Išsaugoti šio serverio prisijungimo duomenys nėra šiame {{deviceWord}}, todėl prisijungti gali tik serveris"
       }
@@ -844,18 +844,6 @@
       "retrying": "Bandoma dar kartą",
       "waiting": "Laukiama",
       "failed": "Nepavyko"
-    },
-    "gateways": {
-      "error": "Klaida",
-      "gateways": "Šliuzai",
-      "gatewaysCanOnlyBeChanged": "Šliuzus galima keisti tik Termix interneto programoje.",
-      "noHandshake": "Nėra susitarimo",
-      "rulesMissing": "Trūksta taisyklių",
-      "up": "Veikia",
-      "pending": "Laukiama",
-      "applying": "Taikoma",
-      "down": "Nedujanti",
-      "unreachable": "Nepasiekiama"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Dar nėra tunelių. Pridėkite vieną, kad nukreiptumėte prievadą iš galinio taško serverio į šį serverį.",
@@ -1598,7 +1586,7 @@
       "back": "Atgal",
       "actions": "Veiksmai",
       "noActionsForThisHost": "Šiam serveriui nėra veiksmų",
-      "turnOnAPluginLike": "Įjunkite šiam serveriui skirtą priedą, pvz., „Docker“ arba „Paslaugos“.",
+      "turnOnAPluginLike": "Įjunkite tokias funkcijas kaip „Docker“ arba „Paslaugos“ šiam kompiuteriui serveryje.",
       "destructive": "Destructive",
       "changes": "Pakeitimai",
       "theActionCouldNotRun": "Veiksmo nepavyko vykdyti",
@@ -3406,7 +3394,7 @@
         "backgroundSessions": "Fono sesijos",
         "whatHappensToOpenSessions": "Kas atsitinka su atidarytomis sesijomis, kai paliekate programėlę",
         "serverAlerts": "Serverio įspėjimai",
-        "alertsFromTheAlertsPlugin": "Įspėjimai iš „Alerts“ priedo jūsų serveryje",
+        "alertsFromTheAlertsPlugin": "Įspėjimai iš jūsų serverio",
         "whatStaysOnThis": "Kas lieka šiame {{deviceWord}}",
         "hostsCredentialsAndSnippetsAre": "Mazgai, prisijungimo duomenys ir komandos saugomi šifruoti čia",
         "recentHosts": "Neseniai naudoti mazgai",
@@ -3543,7 +3531,7 @@
       "syncNow": "Sinchronizuoti dabar",
       "fix": "Taisyti",
       "thisServerReadsLiveAnd": "Šis serveris skaito tiesiogiai ir šiame {{deviceWord}} nekoppuoja duomenų.",
-      "turnOnTheSyncPlugin": "Įjunkite Sinchronizacijos priedą serverio Priedų puslapyje, tada prisijunkite čia iš naujo, kad šiame {{deviceWord}} išliktų kopija.",
+      "turnOnTheSyncPlugin": "Įjunkite sinchronizaciją serveryje, tada prisijunkite čia iš naujo, kad šiame {{deviceWord}} būtų išsaugota kopija.",
       "whatSyncs": "Kas sinchronizuojama",
       "turnedOffThatDataStays": "Išjungta, šie duomenys lieka tik šiame {{deviceWord}}.",
       "conflicts": "Konfliktai",
@@ -3909,7 +3897,7 @@
       "denied": "Termix pranešimai išjungti. Įjunkite juos telefono nustatymuose.",
       "openSettings": "Atidaryti nustatymus",
       "outdated": "Šiam serveriui stumiamiesiems pranešimams reikia „Alerts“ 1.4.0 arba naujesnės versijos. Paprašykite administratoriaus atnaujinti įskiepį.",
-      "unavailable": "Prisijunkite prie šio serverio ir įjunkite „Alerts“ įskiepį, kad gautumėte pranešimus.",
+      "unavailable": "Prisijunkite prie šio serverio ir įsitikinkite, kad įspėjimai įjungti, kad gautumėte pranešimus.",
       "error": "Nepavyko pasiekti serverio. Termix bandys dar kartą kitą kartą atidarius programėlę.",
       "notInThisBuild": "Ši versija negali rodyti pranešimų.",
       "noServers": "Susiekite serverį, kad čia gautumėte jo įspėjimus.",

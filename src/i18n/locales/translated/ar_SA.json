@@ -468,7 +468,7 @@
     },
     "missingTab": {
       "thisIsTurnedOffOn": "تم تعطيل هذا على الخادم",
-      "comesBackHereWhenAn": "سيعود {{title}} إلى هنا عندما يعيد المسؤول تشغيل الإضافة الخاصة به.",
+      "comesBackHereWhenAn": "سيظهر {{title}} هنا مرة أخرى عندما يعيد المسؤول تشغيله.",
       "closeTab": "إغلاق علامة التبويب"
     },
     "navigation": {
@@ -628,7 +628,7 @@
       "notATermixServer": "ليس خادم Termix",
       "theAddressDoesNotAnswer": "العنوان لا يستجيب كما يفعل خادم Termix.",
       "syncIsOff": "المزامنة معطلة",
-      "theSyncPluginIsOff": "إضافة المزامنة معطلة على هذا الخادم. اطلب من المسؤول تفعيلها في الإضافات.",
+      "theSyncPluginIsOff": "التزامن معطّل على هذا الخادم. اطلب من المسؤول تشغيله.",
       "differentUser": "مستخدم مختلف",
       "youSignedInAsA": "لقد قمت بتسجيل الدخول كمستخدم مختلف عن المستخدم الذي ينتمي إليه حساب هذا الخادم.",
       "syncStopped": "توقفت المزامنة",
@@ -653,7 +653,7 @@
       "signedOut": "تم تسجيل الخروج",
       "theProxyAskedForIts": "طلب الوكيل كلمة مروره.",
       "theProxyWantsYouTo": "يريد الوكيل منك تسجيل الدخول.",
-      "theSyncPluginIsOff": "إضافة المزامنة معطلة على هذا الخادم.",
+      "theSyncPluginIsOff": "التزامن معطّل على هذا الخادم.",
       "serverError": "خطأ في الخادم {{status}}"
     },
     "manager": {
@@ -783,7 +783,7 @@
       },
       "thisBuildHasNoSsh": "هذا الإصدار لا يحتوي على محرك SSH. استخدم التطبيق من المتجر، أو اربط خادم Termix للاتصال.",
       "theHostsOnThisAre": "المضيفون على هذا {{deviceWord}} غير متاحين بعد.",
-      "thisServerSHostsAre": "مضيفو هذا الخادم غير موجودين على هذا {{deviceWord}}. فعّل إضافة المزامنة على الخادم للاتصال من {{deviceWord}}.",
+      "thisServerSHostsAre": "أجهزة هذا الخادم غير موجودة على هذا الـ{{deviceWord}}. فعّل التزامن على الخادم للاتصال من الـ{{deviceWord}}.",
       "resolve": {
         "theSavedLoginIsNot": "تسجيل الدخول المحفوظ لهذا المضيف غير موجود على هذا {{deviceWord}}، لذا لا يمكن تسجيل الدخول إلا عبر الخادم"
       }
@@ -856,18 +856,6 @@
       "retrying": "جاري إعادة المحاولة",
       "waiting": "في الانتظار",
       "failed": "فشل"
-    },
-    "gateways": {
-      "error": "خطأ",
-      "gateways": "البوابات",
-      "gatewaysCanOnlyBeChanged": "يمكن تغيير البوابات فقط في Termix على الويب.",
-      "noHandshake": "لا يوجد مصافحة",
-      "rulesMissing": "القواعد مفقودة",
-      "up": "نشط",
-      "pending": "قيد الانتظار",
-      "applying": "جارٍ التطبيق",
-      "down": "متوقف",
-      "unreachable": "غير متاح"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "لا توجد أنفاق بعد. أضف نفقًا لتوجيه منفذ من مضيف النهاية إلى هذا المضيف.",
@@ -1616,7 +1604,7 @@
       "back": "رجوع",
       "actions": "الإجراءات",
       "noActionsForThisHost": "لا توجد إجراءات لهذا المضيف",
-      "turnOnAPluginLike": "فعّل إضافة مثل Docker أو Services لهذا المضيف على الخادم.",
+      "turnOnAPluginLike": "فعّل ميزة مثل Docker أو Services لهذا الجهاز على الخادم.",
       "destructive": "تدميري",
       "changes": "التغييرات",
       "theActionCouldNotRun": "تعذر تنفيذ الإجراء",
@@ -3444,7 +3432,7 @@
         "backgroundSessions": "الجلسات في الخلفية",
         "whatHappensToOpenSessions": "ماذا يحدث للجلسات المفتوحة عند مغادرة التطبيق",
         "serverAlerts": "تنبيهات الخادم",
-        "alertsFromTheAlertsPlugin": "تنبيهات من إضافة التنبيهات على خادمك",
+        "alertsFromTheAlertsPlugin": "تنبيهات من خادمك",
         "whatStaysOnThis": "ما يبقى على هذا {{deviceWord}}",
         "hostsCredentialsAndSnippetsAre": "يتم تخزين المضيفات، بيانات الاعتماد والمقتطفات مشفرة هنا",
         "recentHosts": "المضيفات الأخيرة",
@@ -3581,7 +3569,7 @@
       "syncNow": "مزامنة الآن",
       "fix": "إصلاح",
       "thisServerReadsLiveAnd": "يقرأ هذا الخادم البيانات مباشرة ولا يحتفظ بنسخة على {{deviceWord}}.",
-      "turnOnTheSyncPlugin": "فعّل إضافة المزامنة في صفحة الإضافات الخاصة بالخادم، ثم سجّل الدخول مرة أخرى هنا للحفاظ على نسخة على هذا {{deviceWord}}.",
+      "turnOnTheSyncPlugin": "فعّل التزامن على الخادم، ثم سجّل الدخول مرة أخرى هنا للحفاظ على نسخة على هذا الـ{{deviceWord}}.",
       "whatSyncs": "ما الذي يتم مزامنته",
       "turnedOffThatDataStays": "عند الإيقاف، تبقى تلك البيانات على هذا {{deviceWord}} فقط.",
       "conflicts": "التعارضات",
@@ -3955,7 +3943,7 @@
       "denied": "الإشعارات معطلة لـ Termix. قم بتفعيلها في إعدادات الهاتف.",
       "openSettings": "فتح الإعدادات",
       "outdated": "يحتاج هذا الخادم إلى Alerts 1.4.0 أو أحدث للإشعارات الفورية. اطلب من مسؤول تحديث الإضافة.",
-      "unavailable": "سجّل الدخول إلى هذا الخادم وقم بتفعيل إضافة Alerts للحصول على الإشعارات.",
+      "unavailable": "سجّل الدخول إلى هذا الخادم وتأكد من تفعيل التنبيهات لتلقي الإشعارات.",
       "error": "تعذر الوصول إلى الخادم. سيعيد Termix المحاولة في المرة التالية التي تفتح فيها التطبيق.",
       "notInThisBuild": "لا يمكن لهذا الإصدار عرض الإشعارات.",
       "noServers": "اربط بخادم للحصول على تنبيهاته هنا.",

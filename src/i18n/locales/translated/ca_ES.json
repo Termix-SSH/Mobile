@@ -462,7 +462,7 @@
     },
     "missingTab": {
       "thisIsTurnedOffOn": "Això està desactivat al servidor",
-      "comesBackHereWhenAn": "{{title}} tornarà aquí quan un administrador activi el complement de nou.",
+      "comesBackHereWhenAn": "{{title}} tornarà aquí quan un administrador l'activi de nou.",
       "closeTab": "Tanca la pestanya"
     },
     "navigation": {
@@ -622,7 +622,7 @@
       "notATermixServer": "No és un servidor Termix",
       "theAddressDoesNotAnswer": "L'adreça no respon com un servidor Termix.",
       "syncIsOff": "La sincronització està desactivada",
-      "theSyncPluginIsOff": "El complement de sincronització està desactivat en aquest servidor. Demaneu a un administrador que l'activi a Complements.",
+      "theSyncPluginIsOff": "La sincronització està desactivada en aquest servidor. Demaneu a un administrador que l'activi.",
       "differentUser": "Usuari diferent",
       "youSignedInAsA": "Heu iniciat sessió com a un usuari diferent del que pertany a aquest compte de servidor.",
       "syncStopped": "Sincronització aturada",
@@ -647,7 +647,7 @@
       "signedOut": "Sessió tancada",
       "theProxyAskedForIts": "El proxy ha demanat la seva contrasenya.",
       "theProxyWantsYouTo": "El proxy vol que inicieu sessió.",
-      "theSyncPluginIsOff": "El complement de sincronització està desactivat en aquest servidor.",
+      "theSyncPluginIsOff": "La sincronització està desactivada en aquest servidor.",
       "serverError": "Error del servidor {{status}}"
     },
     "manager": {
@@ -765,7 +765,7 @@
       },
       "thisBuildHasNoSsh": "Aquesta compilació no té motor SSH. Utilitza l'aplicació de la botiga o enllaça un servidor Termix per connectar-te.",
       "theHostsOnThisAre": "Els amfitrions d'aquest {{deviceWord}} encara no estan oberts.",
-      "thisServerSHostsAre": "Els amfitrions d'aquest servidor no es troben en aquest {{deviceWord}}. Activa el complement Sync al servidor per connectar-te des del {{deviceWord}}.",
+      "thisServerSHostsAre": "Els amfitrions d'aquest servidor no es troben en aquest {{deviceWord}}. Activeu la sincronització al servidor per connectar-vos des del {{deviceWord}}.",
       "resolve": {
         "theSavedLoginIsNot": "L'accés desat per a aquest amfitrió no està en aquest {{deviceWord}}, per tant només el servidor pot connectar-se"
       }
@@ -838,18 +838,6 @@
       "retrying": "Reintentant",
       "waiting": "Esperant",
       "failed": "Ha fallat"
-    },
-    "gateways": {
-      "error": "Error",
-      "gateways": "Passarel·les",
-      "gatewaysCanOnlyBeChanged": "Les passarel·les només es poden modificar a Termix al web.",
-      "noHandshake": "Sense intercanvi de salutacions",
-      "rulesMissing": "Regles mancants",
-      "up": "Actiu",
-      "pending": "Pendent",
-      "applying": "Aplicant",
-      "down": "Aturat",
-      "unreachable": "Inaccessible"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Encara no hi ha túnels. Afege'n un per reenviar un port des de l'amfitrió de destí fins a aquest amfitrió.",
@@ -1589,7 +1577,7 @@
       "back": "Enrere",
       "actions": "Accions",
       "noActionsForThisHost": "No hi ha accions per a aquest amfitrió",
-      "turnOnAPluginLike": "Activa un complement com ara Docker o Serveis per a aquest amfitrió al servidor.",
+      "turnOnAPluginLike": "Activeu funcions com Docker o Serveis per a aquest amfitrió al servidor.",
       "destructive": "Destructiu",
       "changes": "Canvis",
       "theActionCouldNotRun": "L'acció no s'ha pogut executar",
@@ -3387,7 +3375,7 @@
         "backgroundSessions": "Sessions en segon pla",
         "whatHappensToOpenSessions": "Què passa amb les sessions obertes quan surts de l'aplicació",
         "serverAlerts": "Alertes del servidor",
-        "alertsFromTheAlertsPlugin": "Alertes del complement d'Alertes al teu servidor",
+        "alertsFromTheAlertsPlugin": "Alertes del vostre servidor",
         "whatStaysOnThis": "Què es queda en aquest {{deviceWord}}",
         "hostsCredentialsAndSnippetsAre": "Els amfitrions, les credencials i els fragments s'emmagatzemen xifrats aquí",
         "recentHosts": "Amfitrions recents",
@@ -3524,7 +3512,7 @@
       "syncNow": "Sincronitza ara",
       "fix": "Corregeix",
       "thisServerReadsLiveAnd": "Aquest servidor llegeix en directe i no conserva cap còpia en el {{deviceWord}}.",
-      "turnOnTheSyncPlugin": "Activa el complement de Sincronització a la pàgina de complements del servidor i inicia sessió de nou aquí per conservar una còpia en aquest {{deviceWord}}.",
+      "turnOnTheSyncPlugin": "Activeu la sincronització al servidor i, a continuació, inicieu la sessió de nou aquí per mantenir una còpia en aquest {{deviceWord}}.",
       "whatSyncs": "Què es sincronitza",
       "turnedOffThatDataStays": "Desactivat, aquestes dades es conserven només en aquest {{deviceWord}}.",
       "conflicts": "Conflictes",
@@ -3886,7 +3874,7 @@
       "denied": "Les notificacions estan desactivades per a Termix. Activa-les a la configuració del telèfon.",
       "openSettings": "Obre configuració",
       "outdated": "Aquest servidor necessita Alerts 1.4.0 o superior per a les notificacions push. Demana a un administrador que actualitzi el complement.",
-      "unavailable": "Connecta't a aquest servidor i activa el complement Alerts per rebre notificacions.",
+      "unavailable": "Inicieu la sessió en aquest servidor i assegureu-vos que té les alertes activades per rebre notificacions.",
       "error": "No s'ha pogut contactar amb el servidor. Termix ho tornarà a provar la propera vegada que s'obri l'aplicació.",
       "notInThisBuild": "Aquesta versió no pot mostrar notificacions.",
       "noServers": "Vincula un servidor per rebre les seves alertes aquí.",

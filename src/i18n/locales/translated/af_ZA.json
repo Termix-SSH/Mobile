@@ -460,7 +460,7 @@
     },
     "missingTab": {
       "thisIsTurnedOffOn": "Hierdie is op die bediener afgeskakel",
-      "comesBackHereWhenAn": "{{title}} verskyn hier weer wanneer 'n bestuurder die invoegprogram weer inskakel.",
+      "comesBackHereWhenAn": "{{title}} verskyn hier weer wanneer 'n bestuurder dit weer inskakel.",
       "closeTab": "Maak tab toe"
     },
     "navigation": {
@@ -620,7 +620,7 @@
       "notATermixServer": "Nie 'n Termix-bediener nie",
       "theAddressDoesNotAnswer": "Die adres antwoord nie soos 'n Termix-bediener nie.",
       "syncIsOff": "Sinkronisering is af",
-      "theSyncPluginIsOff": "Die Sinkronisering-plug-in is af op hierdie bediener. Vra 'n bestuurder om dit in Plug-ins aan te skakel.",
+      "theSyncPluginIsOff": "Sinkronisering is op hierdie bediener afgeskakel. Vra 'n bestuurder om dit in te skakel.",
       "differentUser": "Verskillende gebruiker",
       "youSignedInAsA": "Jy het aangemeld as 'n ander gebruiker as waartoe hierdie bedienerrekening behoort.",
       "syncStopped": "Sinkronisering gestop",
@@ -645,7 +645,7 @@
       "signedOut": "Afgemeld",
       "theProxyAskedForIts": "Die proxy het om sy wagwoord gevra.",
       "theProxyWantsYouTo": "Die proxy wil hê jy moet aanmeld.",
-      "theSyncPluginIsOff": "Die Sinkronisering-plug-in is af op hierdie bediener.",
+      "theSyncPluginIsOff": "Sinkronisering is op hierdie bediener afgeskakel.",
       "serverError": "Bedienerfout {{status}}"
     },
     "manager": {
@@ -759,7 +759,7 @@
       },
       "thisBuildHasNoSsh": "Hierdie bou het geen SSH-enjin nie. Gebruik die program uit die winkel, of koppel 'n Termix-bedriener om te verbind.",
       "theHostsOnThisAre": "Die gasheers op hierdie {{deviceWord}} is nog nie oop nie.",
-      "thisServerSHostsAre": "Hierdie bediener se gasheers is nie op hierdie {{deviceWord}} nie. Skakel die Sinkroniseer-plug-in op die bediener aan om vanaf die {{deviceWord}} te verbind.",
+      "thisServerSHostsAre": "Hierdie bediener se gasheer is nie op hierdie {{deviceWord}} nie. Skakel sinkronisering op die bediener aan om vanaf die {{deviceWord}} te verbind.",
       "resolve": {
         "theSavedLoginIsNot": "Die gestoorde aanmelding vir hierdie gasheer is nie op hierdie {{deviceWord}} nie, dus kan slegs die bediener aanmeld"
       }
@@ -832,18 +832,6 @@
       "retrying": "Opnuut probeer",
       "waiting": "Wag",
       "failed": "Misluk"
-    },
-    "gateways": {
-      "error": "Fout",
-      "gateways": "Hekke",
-      "gatewaysCanOnlyBeChanged": "Hekke kan slegs in Termix op die web verander word.",
-      "noHandshake": "Geen handdruk nie",
-      "rulesMissing": "Reëls ontbreek",
-      "up": "Op",
-      "pending": "Agter die hand",
-      "applying": "Word toegepas",
-      "down": "Af",
-      "unreachable": "Onbereikbaar"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Nog geen tonnels nie. Voeg een by om 'n poort van die eindpunt-host na hierdie host te vorentoe te stuur.",
@@ -1580,7 +1568,7 @@
       "back": "Terug",
       "actions": "Aksies",
       "noActionsForThisHost": "Geen aksies vir hierdie gasheer nie",
-      "turnOnAPluginLike": "Skakel 'n bykomer soos Docker of Dienste vir hierdie gasheer op die bediener aan.",
+      "turnOnAPluginLike": "Skakel iets soos Docker of Dienste vir hierdie gasheer op die bediener aan.",
       "destructive": "Verwoestend",
       "changes": "Veranderinge",
       "theActionCouldNotRun": "Die aksie kon nie uitgevoer word nie",
@@ -3368,7 +3356,7 @@
         "backgroundSessions": "Agtergrond sessies",
         "whatHappensToOpenSessions": "Wat gebeur met oop sessies wanneer jy die app verlaat",
         "serverAlerts": "Bediener waarskuwings",
-        "alertsFromTheAlertsPlugin": "Waarskuwings van die Alerts plugin op jou bediener",
+        "alertsFromTheAlertsPlugin": "Waarskuwings van jou bediener",
         "whatStaysOnThis": "Wat bly op hierdie {{deviceWord}}",
         "hostsCredentialsAndSnippetsAre": "Gashere, geloofsbriewe en fragmente word hier versleutel gestoor",
         "recentHosts": "Onlangse gashere",
@@ -3505,7 +3493,7 @@
       "syncNow": "Sinkroniseer nou",
       "fix": "Herstel",
       "thisServerReadsLiveAnd": "Hierdie bediener lees lewend en hou geen kopie op die {{deviceWord}} nie.",
-      "turnOnTheSyncPlugin": "Skakel die Sinkronisering-plug-in aan op die bediener se Plug-ins-bladsy, en meld dan weer hier aan om 'n kopie op hierdie {{deviceWord}} te hou.",
+      "turnOnTheSyncPlugin": "Skakel sinkronisering op die bediener aan, en meld dan weer hier aan om 'n kopie op hierdie {{deviceWord}} te hou.",
       "whatSyncs": "Wat sinkroniseer",
       "turnedOffThatDataStays": "Afgeskakel, daardie data bly slegs op hierdie {{deviceWord}}.",
       "conflicts": "Konflikte",
@@ -3863,7 +3851,7 @@
       "denied": "Meldings is vir Termix afgeskakel. Skakel dit aan in die foon se instellings.",
       "openSettings": "Maak instellings oop",
       "outdated": "Hierdie bediener benodig Waarskuwings 1.4.0 of nuwer vir stootmeldings. Vra 'n admin om die plugin op te dateer.",
-      "unavailable": "Meld aan by hierdie bediener en skakel die Waarskuwings-plugin aan om meldings te kry.",
+      "unavailable": "Meld aan by hierdie bediener en maak seker dat waarskuwings aangeskakel is om kennisgewings te ontvang.",
       "error": "Kon nie die bediener bereik nie. Termix probeer weer die volgende keer dat die app oopmaak.",
       "notInThisBuild": "Hierdie bou kan nie meldings wys nie.",
       "noServers": "Koppel 'n bediener om sy waarskuwings hier te kry.",

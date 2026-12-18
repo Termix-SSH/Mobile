@@ -462,7 +462,7 @@
     },
     "missingTab": {
       "thisIsTurnedOffOn": "Ovo je isključeno na poslužitelju",
-      "comesBackHereWhenAn": "{{title}} se vraća ovdje kada administrator ponovno uključi njegov plugin.",
+      "comesBackHereWhenAn": "Vratit će se ovdje kada administrator ponovno uključi {{title}}.",
       "closeTab": "Zatvori karticu"
     },
     "navigation": {
@@ -622,7 +622,7 @@
       "notATermixServer": "Nije Termix poslužitelj",
       "theAddressDoesNotAnswer": "Adresa ne odgovara kao Termix poslužitelj.",
       "syncIsOff": "Sinkronizacija je isključena",
-      "theSyncPluginIsOff": "Plugin za sinkronizaciju je isključen na ovom poslužitelju. Zatražite od administratora da ga uključi u Pluginima.",
+      "theSyncPluginIsOff": "Sinkronizacija je isključena na ovom poslužitelju. Zatražite od administratora da je uključi.",
       "differentUser": "Drugi korisnik",
       "youSignedInAsA": "Prijavili ste se kao drugi korisnik od onoga kojem pripada ovaj račun poslužitelja.",
       "syncStopped": "Sinkronizacija je zaustavljena",
@@ -647,7 +647,7 @@
       "signedOut": "Odjavljeni",
       "theProxyAskedForIts": "Proxy traži svoju lozinku.",
       "theProxyWantsYouTo": "Proxy želi da se prijavite.",
-      "theSyncPluginIsOff": "Plugin za sinkronizaciju je isključen na ovom poslužitelju.",
+      "theSyncPluginIsOff": "Sinkronizacija je isključena na ovom poslužitelju.",
       "serverError": "Greška poslužitelja {{status}}"
     },
     "manager": {
@@ -765,7 +765,7 @@
       },
       "thisBuildHasNoSsh": "Ova verzija nema SSH mehanizam. Koristite aplikaciju iz trgovine ili povežite Termix poslužitelj za povezivanje.",
       "theHostsOnThisAre": "Domaćini na ovom {{deviceWord}} još nisu otvoreni.",
-      "thisServerSHostsAre": "Domaćini ovog poslužitelja nisu na ovom {{deviceWord}}. Uključite Sync dodatak na poslužitelju za povezivanje s {{deviceWord}}.",
+      "thisServerSHostsAre": "Poslužitelji s ovog poslužitelja nisu na ovom {{deviceWord}}. Uključite sinkronizaciju na poslužitelju kako biste se povezali s {{deviceWord}}.",
       "resolve": {
         "theSavedLoginIsNot": "Spremljena prijava za ovaj host nije na ovom {{deviceWord}}, pa se samo poslužitelj može prijaviti"
       }
@@ -838,18 +838,6 @@
       "retrying": "Ponovni pokušaj",
       "waiting": "Čekanje",
       "failed": "Neuspjelo"
-    },
-    "gateways": {
-      "error": "Greška",
-      "gateways": "Vrata",
-      "gatewaysCanOnlyBeChanged": "Vrata se mogu mijenjati samo u Termixu na webu.",
-      "noHandshake": "Nema rukovanja",
-      "rulesMissing": "Nedostaju pravila",
-      "up": "Aktivno",
-      "pending": "Čeka se",
-      "applying": "Primjenjuje se",
-      "down": "Isključeno",
-      "unreachable": "Nedostupno"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Još nema tunela. Dodajte jedan za preusmjeravanje porta s krajnjeg hosta na ovaj host.",
@@ -1589,7 +1577,7 @@
       "back": "Natrag",
       "actions": "Radnje",
       "noActionsForThisHost": "Nema radnji za ovaj host",
-      "turnOnAPluginLike": "Uključite dodatak poput Docker ili Services za ovaj host na poslužitelju.",
+      "turnOnAPluginLike": "Uključite nešto poput Docker ili Usluge za ovog poslužitelja na poslužitelju.",
       "destructive": "Destructivno",
       "changes": "Promjene",
       "theActionCouldNotRun": "Radnja se nije mogla pokrenuti",
@@ -3387,7 +3375,7 @@
         "backgroundSessions": "Sesije u pozadini",
         "whatHappensToOpenSessions": "Što se događa s otvorenim sesijama kada napustite aplikaciju",
         "serverAlerts": "Upozorenja poslužitelja",
-        "alertsFromTheAlertsPlugin": "Upozorenja iz dodatka Alerts na vašem poslužitelju",
+        "alertsFromTheAlertsPlugin": "Upozorenja s vašeg poslužitelja",
         "whatStaysOnThis": "Što ostaje na ovom {{deviceWord}}u",
         "hostsCredentialsAndSnippetsAre": "Poslužitelji, vjerodajnice i isječke pohranjeni su ovdje u šifriranom obliku",
         "recentHosts": "Nedavni poslužitelji",
@@ -3524,7 +3512,7 @@
       "syncNow": "Sinkroniziraj sada",
       "fix": "Popravi",
       "thisServerReadsLiveAnd": "Ovaj poslužitelj čita uživo i ne čuva kopiju na {{deviceWord}}.",
-      "turnOnTheSyncPlugin": "Uključite Sync dodatak na stranici Dodataka poslužitelja, a zatim se ponovno prijavite ovdje kako biste zadržali kopiju na ovom {{deviceWord}}.",
+      "turnOnTheSyncPlugin": "Uključite sinkronizaciju na poslužitelju, a zatim se ponovno prijavite ovdje kako biste zadržali kopiju na ovom {{deviceWord}}.",
       "whatSyncs": "Što se sinkronizira",
       "turnedOffThatDataStays": "Isključeno, ti podaci ostaju samo na ovom {{deviceWord}}.",
       "conflicts": "Sukobi",
@@ -3886,7 +3874,7 @@
       "denied": "Obavijesti su isključene za Termix. Uključite ih u postavkama telefona.",
       "openSettings": "Otvori postavke",
       "outdated": "Ovaj poslužitelj zahtijeva Alerts 1.4.0 ili noviji za push obavijesti. Zatražite od administratora da ažurira dodatak.",
-      "unavailable": "Prijavite se na ovaj poslužitelj i uključite dodatak Alerts da biste dobili obavijesti.",
+      "unavailable": "Prijavite se na ovaj poslužitelj i provjerite ima li uključena upozorenja kako biste primali obavijesti.",
       "error": "Poslužitelj nije dostupan. Termix će pokušati ponovno sljedeći put kada se aplikacija otvori.",
       "notInThisBuild": "Ova verzija ne može prikazivati obavijesti.",
       "noServers": "Povežite poslužitelj da biste ovdje dobili njegova upozorenja.",

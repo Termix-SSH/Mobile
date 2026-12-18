@@ -464,7 +464,7 @@
     },
     "missingTab": {
       "thisIsTurnedOffOn": "To jest wyłączone na serwerze",
-      "comesBackHereWhenAn": "{{title}} pojawi się tutaj ponownie, gdy administrator włączy jego wtyczkę.",
+      "comesBackHereWhenAn": "{{title}} pojawi się ponownie tutaj, gdy administrator ponownie go włączy.",
       "closeTab": "Zamknij zakładkę"
     },
     "navigation": {
@@ -624,7 +624,7 @@
       "notATermixServer": "To nie jest serwer Termix",
       "theAddressDoesNotAnswer": "Ten adres nie odpowiada jak serwer Termix.",
       "syncIsOff": "Synchronizacja wyłączona",
-      "theSyncPluginIsOff": "Wtyczka Synchronizacji jest wyłączona na tym serwerze. Poproś administratora o jej włączenie w Wtyczkach.",
+      "theSyncPluginIsOff": "Synchronizacja jest wyłączona na tym serwerze. Poproś administratora o jej włączenie.",
       "differentUser": "Inny użytkownik",
       "youSignedInAsA": "Zalogowałeś się jako inny użytkownik niż ten, do którego należy konto tego serwera.",
       "syncStopped": "Synchronizacja zatrzymana",
@@ -649,7 +649,7 @@
       "signedOut": "Wylogowano",
       "theProxyAskedForIts": "Proxy poprosiło o hasło.",
       "theProxyWantsYouTo": "Proxy wymaga zalogowania.",
-      "theSyncPluginIsOff": "Wtyczka Synchronizacji jest wyłączona na tym serwerze.",
+      "theSyncPluginIsOff": "Synchronizacja jest wyłączona na tym serwerze.",
       "serverError": "Błąd serwera {{status}}"
     },
     "manager": {
@@ -771,7 +771,7 @@
       },
       "thisBuildHasNoSsh": "Ta wersja nie ma silnika SSH. Użyj aplikacji ze sklepu lub połącz serwer Termix, aby nawiązać połączenie.",
       "theHostsOnThisAre": "Hosty na tym {{deviceWord}} nie są jeszcze dostępne.",
-      "thisServerSHostsAre": "Hosty tego serwera nie są na tym {{deviceWord}}. Włącz wtyczkę Sync na serwerze, aby łączyć się z {{deviceWord}}.",
+      "thisServerSHostsAre": "Hosty tego serwera nie znajdują się na tym {{deviceWord}}. Włącz synchronizację na serwerze, aby łączyć się z {{deviceWord}}.",
       "resolve": {
         "theSavedLoginIsNot": "Zapisane dane logowania dla tego hosta nie znajdują się na tym {{deviceWord}}, więc tylko serwer może się zalogować"
       }
@@ -844,18 +844,6 @@
       "retrying": "Ponawianie",
       "waiting": "Oczekiwanie",
       "failed": "Niepowodzenie"
-    },
-    "gateways": {
-      "error": "Błąd",
-      "gateways": "Bramy",
-      "gatewaysCanOnlyBeChanged": "Bramy można zmieniać tylko w Termix w przeglądarce.",
-      "noHandshake": "Brak uzgadniania",
-      "rulesMissing": "Brakujące reguły",
-      "up": "Aktywne",
-      "pending": "Oczekiwanie",
-      "applying": "Stosowanie",
-      "down": "Wyłączony",
-      "unreachable": "Niedostępny"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Brak tuneli. Dodaj jeden, aby przekierować port z hosta końcowego na ten host.",
@@ -1598,7 +1586,7 @@
       "back": "Wstecz",
       "actions": "Działania",
       "noActionsForThisHost": "Brak działań dla tego hosta",
-      "turnOnAPluginLike": "Włącz na serwerze wtyczkę taką jak Docker lub Usługi dla tego hosta.",
+      "turnOnAPluginLike": "Włącz dla tego hosta na serwerze funkcje takie jak Docker lub Usługi.",
       "destructive": "Niszczące",
       "changes": "Zmiany",
       "theActionCouldNotRun": "Nie udało się uruchomić działania",
@@ -3406,7 +3394,7 @@
         "backgroundSessions": "Sesje w tle",
         "whatHappensToOpenSessions": "Co dzieje się z otwartymi sesjami, gdy opuszczasz aplikację",
         "serverAlerts": "Alerty serwera",
-        "alertsFromTheAlertsPlugin": "Alerty z wtyczki Alerts na Twoim serwerze",
+        "alertsFromTheAlertsPlugin": "Alerty z Twojego serwera",
         "whatStaysOnThis": "Co pozostaje na tym {{deviceWord}}",
         "hostsCredentialsAndSnippetsAre": "Hosty, dane logowania i fragmenty są przechowywane tutaj w formie zaszyfrowanej",
         "recentHosts": "Ostatnie hosty",
@@ -3543,7 +3531,7 @@
       "syncNow": "Synchronizuj teraz",
       "fix": "Napraw",
       "thisServerReadsLiveAnd": "Ten serwer odczytuje dane na żywo i nie przechowuje kopii na {{deviceWord}}.",
-      "turnOnTheSyncPlugin": "Włącz wtyczkę Synchronizacja na stronie Wtyczki serwera, a następnie zaloguj się ponownie tutaj, aby przechowywać kopię na tym {{deviceWord}}.",
+      "turnOnTheSyncPlugin": "Włącz synchronizację na serwerze, a następnie zaloguj się ponownie tutaj, aby zachować kopię na tym {{deviceWord}}.",
       "whatSyncs": "Co jest synchronizowane",
       "turnedOffThatDataStays": "Wyłączone, te dane pozostają tylko na tym {{deviceWord}}.",
       "conflicts": "Konflikty",
@@ -3909,7 +3897,7 @@
       "denied": "Powiadomienia są wyłączone dla Termix. Włącz je w ustawieniach telefonu.",
       "openSettings": "Otwórz ustawienia",
       "outdated": "Ten serwer wymaga wersji Alerts 1.4.0 lub nowszej, aby obsługiwać powiadomienia push. Poproś administratora o aktualizację wtyczki.",
-      "unavailable": "Zaloguj się na ten serwer i włącz wtyczkę Alerts, aby otrzymywać powiadomienia.",
+      "unavailable": "Zaloguj się na ten serwer i upewnij się, że alerty są włączone, aby otrzymywać powiadomienia.",
       "error": "Nie udało się połączyć z serwerem. Termix spróbuje ponownie przy następnym otwarciu aplikacji.",
       "notInThisBuild": "Ta wersja nie może wyświetlać powiadomień.",
       "noServers": "Połącz serwer, aby otrzymywać jego alerty tutaj.",

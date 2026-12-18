@@ -464,7 +464,7 @@
     },
     "missingTab": {
       "thisIsTurnedOffOn": "Toto je na serveru vypnuto",
-      "comesBackHereWhenAn": "{{title}} se sem vrátí, když správce znovu zapne jeho plugin.",
+      "comesBackHereWhenAn": "Záznam {{title}} se zde znovu objeví, když jej správce znovu zapne.",
       "closeTab": "Zavřít kartu"
     },
     "navigation": {
@@ -624,7 +624,7 @@
       "notATermixServer": "Není to server Termix",
       "theAddressDoesNotAnswer": "Adresa neodpovídá jako server Termix.",
       "syncIsOff": "Synchronizace je vypnutá",
-      "theSyncPluginIsOff": "Plugin Synchronizace je na tomto serveru vypnutý. Požádejte administrátora, aby ho zapnul v sekci Pluginy.",
+      "theSyncPluginIsOff": "Synchronizace je na tomto serveru vypnutá. Požádejte správce, aby ji zapnul.",
       "differentUser": "Jiný uživatel",
       "youSignedInAsA": "Přihlásili jste se jako jiný uživatel, než tomu odpovídá účet na tomto serveru.",
       "syncStopped": "Synchronizace zastavena",
@@ -649,7 +649,7 @@
       "signedOut": "Odhlášeno",
       "theProxyAskedForIts": "Proxy vyžádala své heslo.",
       "theProxyWantsYouTo": "Proxy vyžaduje přihlášení.",
-      "theSyncPluginIsOff": "Plugin Synchronizace je na tomto serveru vypnutý.",
+      "theSyncPluginIsOff": "Synchronizace je na tomto serveru vypnutá.",
       "serverError": "Chyba serveru {{status}}"
     },
     "manager": {
@@ -771,7 +771,7 @@
       },
       "thisBuildHasNoSsh": "Tato verze nemá SSH engine. Použijte aplikaci ze store nebo propojte server Termix pro připojení.",
       "theHostsOnThisAre": "Hostitelé na tomto {{deviceWord}} ještě nejsou otevřeni.",
-      "thisServerSHostsAre": "Hostitelé tohoto serveru nejsou na tomto {{deviceWord}}. Zapněte plugin Sync na serveru pro připojení z {{deviceWord}}.",
+      "thisServerSHostsAre": "Hostitelé tohoto serveru nejsou na tomto {{deviceWord}}. Zapněte synchronizaci na serveru, abyste se mohli připojit z {{deviceWord}}.",
       "resolve": {
         "theSavedLoginIsNot": "Uložené přihlášení pro tohoto hostitele není na tomto {{deviceWord}}, takže se může přihlásit pouze server."
       }
@@ -844,18 +844,6 @@
       "retrying": "Opakování",
       "waiting": "Čekání",
       "failed": "Selhalo"
-    },
-    "gateways": {
-      "error": "Chyba",
-      "gateways": "Brány",
-      "gatewaysCanOnlyBeChanged": "Brány lze měnit pouze v Termixu na webu.",
-      "noHandshake": "Žádné potřesení rukou",
-      "rulesMissing": "Chybí pravidla",
-      "up": "Aktivní",
-      "pending": "Čeká se",
-      "applying": "Aplikuje se",
-      "down": "Vypnuto",
-      "unreachable": "Nedostupné"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Zatím žádné tunely. Přidejte jeden pro přeposílání portu z koncového hostitele na tento hostitel.",
@@ -1598,7 +1586,7 @@
       "back": "Zpět",
       "actions": "Akce",
       "noActionsForThisHost": "Žádné akce pro tohoto hostitele",
-      "turnOnAPluginLike": "Na serveru pro tohoto hostitele zapněte plugin jako Docker nebo Services.",
+      "turnOnAPluginLike": "Pro tohoto hostitele na serveru zapněte něco jako Docker nebo Služby.",
       "destructive": "Destruktivní",
       "changes": "Změny",
       "theActionCouldNotRun": "Akci se nepodařilo spustit",
@@ -3406,7 +3394,7 @@
         "backgroundSessions": "Relace na pozadí",
         "whatHappensToOpenSessions": "Co se stane s otevřenými relacemi, když opustíte aplikaci",
         "serverAlerts": "Upozornění ze serveru",
-        "alertsFromTheAlertsPlugin": "Upozornění z pluginu Alerts na vašem serveru",
+        "alertsFromTheAlertsPlugin": "Upozornění z vašeho serveru",
         "whatStaysOnThis": "Co zůstává na tomto {{deviceWord}}",
         "hostsCredentialsAndSnippetsAre": "Hostitelé, přihlašovací údaje a úryvky jsou zde uloženy šifrovaně",
         "recentHosts": "Nedávní hostitelé",
@@ -3543,7 +3531,7 @@
       "syncNow": "Synchronizovat nyní",
       "fix": "Opravit",
       "thisServerReadsLiveAnd": "Tento server čte živě a neuchovává žádnou kopii na {{deviceWord}}.",
-      "turnOnTheSyncPlugin": "Zapněte plugin Synchronizace na stránce Pluginy serveru a poté se zde znovu přihlaste, abyste si na tomto {{deviceWord}} udrželi kopii.",
+      "turnOnTheSyncPlugin": "Zapněte synchronizaci na serveru a poté se zde znovu přihlaste, aby se zde na tomto {{deviceWord}} uložila kopie.",
       "whatSyncs": "Co se synchronizuje",
       "turnedOffThatDataStays": "Vypnuto, tato data zůstanou pouze na tomto {{deviceWord}}.",
       "conflicts": "Konflikty",
@@ -3909,7 +3897,7 @@
       "denied": "Notifikace pro Termix jsou vypnuty. Zapněte je v nastavení telefonu.",
       "openSettings": "Otevřít nastavení",
       "outdated": "Tento server pro push notifikace potřebuje Alerts 1.4.0 nebo novější. Požádejte správce o aktualizaci pluginu.",
-      "unavailable": "Přihlaste se na tento server a zapněte plugin Alerts pro získávání notifikací.",
+      "unavailable": "Přihlaste se k tomuto serveru a ujistěte se, že má zapnutá upozornění, abyste dostávali notifikace.",
       "error": "Nepodařilo se připojit k serveru. Termix to zkusí znovu při příštím otevření aplikace.",
       "notInThisBuild": "Tato verze nemůže zobrazovat notifikace.",
       "noServers": "Propojte server pro získávání jeho upozornění zde.",

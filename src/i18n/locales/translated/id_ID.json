@@ -458,7 +458,7 @@
     },
     "missingTab": {
       "thisIsTurnedOffOn": "Ini dinonaktifkan di server",
-      "comesBackHereWhenAn": "{{title}} akan muncul kembali di sini ketika admin mengaktifkan pluginnya lagi.",
+      "comesBackHereWhenAn": "{{title}} akan kembali ke sini ketika admin mengaktifkannya lagi.",
       "closeTab": "Tutup tab"
     },
     "navigation": {
@@ -618,7 +618,7 @@
       "notATermixServer": "Bukan server Termix",
       "theAddressDoesNotAnswer": "Alamat tersebut tidak merespons seperti server Termix.",
       "syncIsOff": "Sinkronisasi dimatikan",
-      "theSyncPluginIsOff": "Plugin Sinkronisasi dimatikan di server ini. Mintalah admin untuk mengaktifkannya di Plugin.",
+      "theSyncPluginIsOff": "Sinkronisasi dimatikan di server ini. Minta admin untuk mengaktifkannya.",
       "differentUser": "Pengguna berbeda",
       "youSignedInAsA": "Anda masuk sebagai pengguna yang berbeda dari milik akun server ini.",
       "syncStopped": "Sinkronisasi berhenti",
@@ -643,7 +643,7 @@
       "signedOut": "Keluar",
       "theProxyAskedForIts": "Proxy meminta kata sandinya.",
       "theProxyWantsYouTo": "Proxy meminta Anda untuk masuk.",
-      "theSyncPluginIsOff": "Plugin Sinkronisasi dimatikan di server ini.",
+      "theSyncPluginIsOff": "Sinkronisasi dimatikan di server ini.",
       "serverError": "Kesalahan server {{status}}"
     },
     "manager": {
@@ -753,7 +753,7 @@
       },
       "thisBuildHasNoSsh": "Build ini tidak memiliki mesin SSH. Gunakan aplikasi dari toko, atau hubungkan server Termix untuk terhubung.",
       "theHostsOnThisAre": "Host di {{deviceWord}} ini belum terbuka.",
-      "thisServerSHostsAre": "Host server ini tidak ada di {{deviceWord}} ini. Aktifkan plugin Sync di server untuk terhubung dari {{deviceWord}}.",
+      "thisServerSHostsAre": "Host dari server ini tidak ada di {{deviceWord}} ini. Aktifkan sinkronisasi di server untuk terhubung dari {{deviceWord}}.",
       "resolve": {
         "theSavedLoginIsNot": "Login yang disimpan untuk host ini tidak ada di {{deviceWord}} ini, jadi hanya server yang bisa masuk"
       }
@@ -826,18 +826,6 @@
       "retrying": "Mencoba lagi",
       "waiting": "Menunggu",
       "failed": "Gagal"
-    },
-    "gateways": {
-      "error": "Kesalahan",
-      "gateways": "Gerbang",
-      "gatewaysCanOnlyBeChanged": "Gerbang hanya dapat diubah di Termix pada web.",
-      "noHandshake": "Tidak ada jabat tangan",
-      "rulesMissing": "Aturan hilang",
-      "up": "Aktif",
-      "pending": "Menunggu",
-      "applying": "Menerapkan",
-      "down": "Mati",
-      "unreachable": "Tidak Terjangkau"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Belum ada terowongan. Tambahkan satu untuk meneruskan port dari host titik akhir ke host ini.",
@@ -1571,7 +1559,7 @@
       "back": "Kembali",
       "actions": "Tindakan",
       "noActionsForThisHost": "Tidak ada tindakan untuk host ini",
-      "turnOnAPluginLike": "Aktifkan plugin seperti Docker atau Layanan untuk host ini di server.",
+      "turnOnAPluginLike": "Aktifkan fitur seperti Docker atau Layanan untuk host ini di server.",
       "destructive": "Destruktif",
       "changes": "Perubahan",
       "theActionCouldNotRun": "Tindakan tidak dapat dijalankan",
@@ -3349,7 +3337,7 @@
         "backgroundSessions": "Sesi latar belakang",
         "whatHappensToOpenSessions": "Apa yang terjadi pada sesi terbuka saat Anda meninggalkan aplikasi",
         "serverAlerts": "Peringatan server",
-        "alertsFromTheAlertsPlugin": "Peringatan dari plugin Peringatan di server Anda",
+        "alertsFromTheAlertsPlugin": "Peringatan dari server Anda",
         "whatStaysOnThis": "Apa yang tetap ada di {{deviceWord}} ini",
         "hostsCredentialsAndSnippetsAre": "Host, kredensial, dan cuplikan disimpan dalam bentuk terenkripsi di sini",
         "recentHosts": "Host terbaru",
@@ -3486,7 +3474,7 @@
       "syncNow": "Sinkronkan sekarang",
       "fix": "Perbaiki",
       "thisServerReadsLiveAnd": "Server ini membaca secara langsung dan tidak menyimpan salinan di {{deviceWord}}.",
-      "turnOnTheSyncPlugin": "Aktifkan plugin Sinkronisasi di halaman Plugin server, lalu masuk lagi di sini untuk menyimpan salinan di {{deviceWord}} ini.",
+      "turnOnTheSyncPlugin": "Aktifkan sinkronisasi di server, lalu masuk kembali di sini untuk menyimpan salinan di {{deviceWord}} ini.",
       "whatSyncs": "Apa yang disinkronkan",
       "turnedOffThatDataStays": "Dimatikan, data tersebut hanya tetap ada di {{deviceWord}} ini.",
       "conflicts": "Konflik",
@@ -3840,7 +3828,7 @@
       "denied": "Notifikasi dimatikan untuk Termix. Aktifkan di pengaturan ponsel.",
       "openSettings": "Buka pengaturan",
       "outdated": "Server ini memerlukan Alerts 1.4.0 atau lebih baru untuk notifikasi push. Minta admin untuk memperbarui plugin.",
-      "unavailable": "Masuk ke server ini dan aktifkan plugin Alerts untuk mendapatkan notifikasi.",
+      "unavailable": "Masuk ke server ini dan pastikan peringatan diaktifkan untuk menerima notifikasi.",
       "error": "Tidak dapat menghubungi server. Termix akan mencoba lagi saat aplikasi dibuka berikutnya.",
       "notInThisBuild": "Build ini tidak dapat menampilkan notifikasi.",
       "noServers": "Hubungkan server untuk mendapatkan peringatannya di sini.",

@@ -462,7 +462,7 @@
     },
     "missingTab": {
       "thisIsTurnedOffOn": "זה כבוי בשרת",
-      "comesBackHereWhenAn": "{{title}} יחזור לכאן כשמתכנת יפעיל את התוסף שלו מחדש.",
+      "comesBackHereWhenAn": "{{title}} יופיע שוב כאן כאשר מנהל יפעיל אותו מחדש.",
       "closeTab": "סגור לשונית"
     },
     "navigation": {
@@ -622,7 +622,7 @@
       "notATermixServer": "לא שרת Termix",
       "theAddressDoesNotAnswer": "הכתובת לא מגיבה כמו שרת Termix.",
       "syncIsOff": "הסנכרון כבוי",
-      "theSyncPluginIsOff": "התוסף Sync כבוי בשרת זה. בקש ממנהל להפעיל אותו בתוספים.",
+      "theSyncPluginIsOff": "הסנכרון כבוי בשרת זה. בקש ממנהל להפעיל אותו.",
       "differentUser": "משתמש אחר",
       "youSignedInAsA": "התחברת כמשתמש אחר מזה שחשבון השרת הזה שייך לו.",
       "syncStopped": "הסנכרון הופסק",
@@ -647,7 +647,7 @@
       "signedOut": "התנתק",
       "theProxyAskedForIts": "הפרוקסי ביקש את הסיסמה שלו.",
       "theProxyWantsYouTo": "הפרוקסי רוצה שתתחבר.",
-      "theSyncPluginIsOff": "התוסף Sync כבוי בשרת זה.",
+      "theSyncPluginIsOff": "הסנכרון כבוי בשרת זה.",
       "serverError": "שגיאת שרת {{status}}"
     },
     "manager": {
@@ -765,7 +765,7 @@
       },
       "thisBuildHasNoSsh": "לבנייה זו אין מנוע SSH. השתמש באפליקציה מהחנות, או חבר שרת Termix כדי להתחבר.",
       "theHostsOnThisAre": "המארחים ב-{{deviceWord}} זה עדיין לא פתוחים.",
-      "thisServerSHostsAre": "המארחים של שרת זה אינם ב-{{deviceWord}} זה. הפעל את תוסף ה-Sync בשרת כדי להתחבר מה-{{deviceWord}}.",
+      "thisServerSHostsAre": "המארחים של שרת זה אינם נמצאים ב-{{deviceWord}} זה. הפעל סנכרון בשרת כדי להתחבר מה-{{deviceWord}}.",
       "resolve": {
         "theSavedLoginIsNot": "ההתחברות השמורה למארח זה אינה נמצאת על ה-{{deviceWord}} הזה, ולכן רק השרת יכול להתחבר"
       }
@@ -838,18 +838,6 @@
       "retrying": "מנסה שוב",
       "waiting": "ממתין",
       "failed": "נכשל"
-    },
-    "gateways": {
-      "error": "שגיאה",
-      "gateways": "שערים",
-      "gatewaysCanOnlyBeChanged": "שערים יכולים להשתנות רק ב-Termix באינטרנט.",
-      "noHandshake": "אין לחיצת יד",
-      "rulesMissing": "חוקים חסרים",
-      "up": "פעיל",
-      "pending": "ממתין",
-      "applying": "מחיל",
-      "down": "כבוי",
-      "unreachable": "לא ניתן להגעה"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "אין מנהרות עדיין. הוסף אחת כדי להעביר פורט מהמארח הקצה למארח זה.",
@@ -1589,7 +1577,7 @@
       "back": "חזרה",
       "actions": "פעולות",
       "noActionsForThisHost": "אין פעולות למארח זה",
-      "turnOnAPluginLike": "הפעל תוסף כמו Docker או Services למארח זה בשרת.",
+      "turnOnAPluginLike": "הפעל פונקציונליות כמו Docker או שירותים עבור מארח זה בשרת.",
       "destructive": "הרסני",
       "changes": "שינויים",
       "theActionCouldNotRun": "לא ניתן היה להפעיל את הפעולה",
@@ -3387,7 +3375,7 @@
         "backgroundSessions": "סשנים ברקע",
         "whatHappensToOpenSessions": "מה קורה לסשנים פתוחים כשיוצאים מהאפליקציה",
         "serverAlerts": "התראות שרת",
-        "alertsFromTheAlertsPlugin": "התראות מתוסף ההתראות בשרת שלך",
+        "alertsFromTheAlertsPlugin": "התראות מהשרת שלך",
         "whatStaysOnThis": "מה נשאר על ה{{deviceWord}} הזה",
         "hostsCredentialsAndSnippetsAre": "מארחים, אישורים וקטעי קוד מאוחסנים כאן בצורה מוצפנת",
         "recentHosts": "מארחים אחרונים",
@@ -3524,7 +3512,7 @@
       "syncNow": "סנכרן עכשיו",
       "fix": "תיקון",
       "thisServerReadsLiveAnd": "השרת הזה קורא בזמן אמת ואינו שומר עותק על ה-{{deviceWord}}.",
-      "turnOnTheSyncPlugin": "הפעל את תוסף הסנכרון בדף התוספים של השרת, ואז התחבר מחדש כאן כדי לשמור עותק על ה-{{deviceWord}} הזה.",
+      "turnOnTheSyncPlugin": "הפעל סנכרון בשרת, ואז היכנס שוב לכאן כדי לשמור עותק ב-{{deviceWord}} זה.",
       "whatSyncs": "מה מסונכרן",
       "turnedOffThatDataStays": "כבוי, הנתונים האלה נשארים רק על ה-{{deviceWord}} הזה.",
       "conflicts": "סכסוכים",
@@ -3886,7 +3874,7 @@
       "denied": "ההתראות כבויות עבור Termix. הפעל אותן בהגדרות הטלפון.",
       "openSettings": "פתח הגדרות",
       "outdated": "שרת זה דורש Alerts 1.4.0 או חדש יותר להתראות דחיפה. בקש ממנהל מערכת לעדכן את התוסף.",
-      "unavailable": "התחבר לשרת זה והפעל את תוסף ה-Alerts כדי לקבל התראות.",
+      "unavailable": "היכנס לשרת זה וודא שההתראות מופעלות כדי לקבל הודעות.",
       "error": "לא ניתן להגיע לשרת. Termix תנסה שוב בפעם הבאה שהאפליקציה תיפתח.",
       "notInThisBuild": "גרסה זו לא יכולה להציג התראות.",
       "noServers": "קשר שרת כדי לקבל את ההתראות שלו כאן.",

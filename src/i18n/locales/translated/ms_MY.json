@@ -458,7 +458,7 @@
     },
     "missingTab": {
       "thisIsTurnedOffOn": "Ini dimatikan pada pelayan",
-      "comesBackHereWhenAn": "{{title}} akan kembali ke sini apabila pentadbir menghidupkan semula pluginnya.",
+      "comesBackHereWhenAn": "{{title}} akan kembali di sini apabila pentadbir mengaktifkannya semula.",
       "closeTab": "Tutup tab"
     },
     "navigation": {
@@ -618,7 +618,7 @@
       "notATermixServer": "Bukan pelayan Termix",
       "theAddressDoesNotAnswer": "Alamat tersebut tidak menjawab seperti pelayan Termix.",
       "syncIsOff": "Penyegerakan dimatikan",
-      "theSyncPluginIsOff": "Plugin Penyegerakan dimatikan pada pelayan ini. Minta pentadbir menghidupkannya dalam Plugin.",
+      "theSyncPluginIsOff": "Segerakan dimatikan pada pelayan ini. Minta pentadbir untuk mengaktifkannya.",
       "differentUser": "Pengguna berbeza",
       "youSignedInAsA": "Anda log masuk sebagai pengguna yang berbeza daripada pemilik akaun pelayan ini.",
       "syncStopped": "Penyegerakan dihentikan",
@@ -643,7 +643,7 @@
       "signedOut": "Telah log keluar",
       "theProxyAskedForIts": "Proksi meminta kata laluan.",
       "theProxyWantsYouTo": "Proksi meminta anda log masuk.",
-      "theSyncPluginIsOff": "Plugin Penyegerakan dimatikan pada pelayan ini.",
+      "theSyncPluginIsOff": "Segerakan dimatikan pada pelayan ini.",
       "serverError": "Ralat pelayan {{status}}"
     },
     "manager": {
@@ -753,7 +753,7 @@
       },
       "thisBuildHasNoSsh": "Binaan ini tiada enjin SSH. Gunakan aplikasi dari kedai, atau pautkan pelayan Termix untuk menyambung.",
       "theHostsOnThisAre": "Hos pada {{deviceWord}} ini belum dibuka.",
-      "thisServerSHostsAre": "Hos pelayan ini tidak berada pada {{deviceWord}} ini. Hidupkan plugin Sync pada pelayan untuk menyambung dari {{deviceWord}}.",
+      "thisServerSHostsAre": "Hos pelayan ini tidak berada pada {{deviceWord}} ini. Aktifkan segerak pada pelayan untuk menyambung dari {{deviceWord}}.",
       "resolve": {
         "theSavedLoginIsNot": "Log masuk yang disimpan untuk hos ini tidak berada pada {{deviceWord}} ini, jadi hanya pelayan boleh log masuk"
       }
@@ -826,18 +826,6 @@
       "retrying": "Mencuba semula",
       "waiting": "Menunggu",
       "failed": "Gagal"
-    },
-    "gateways": {
-      "error": "Ralat",
-      "gateways": "Gerbang",
-      "gatewaysCanOnlyBeChanged": "Gerbang hanya boleh diubah dalam Termix di web.",
-      "noHandshake": "Tiada jabat tangan",
-      "rulesMissing": "Peraturan hilang",
-      "up": "Aktif",
-      "pending": "Menunggu",
-      "applying": "Memohon",
-      "down": "Tutup",
-      "unreachable": "Tidak boleh dicapai"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Tiada terowong lagi. Tambah satu untuk meneruskan port dari hos hujung ke hos ini.",
@@ -1571,7 +1559,7 @@
       "back": "Kembali",
       "actions": "Tindakan",
       "noActionsForThisHost": "Tiada tindakan untuk hos ini",
-      "turnOnAPluginLike": "Hidupkan plugin seperti Docker atau Perkhidmatan untuk hos ini pada pelayan.",
+      "turnOnAPluginLike": "Aktifkan sesuatu seperti Docker atau Perkhidmatan untuk hos ini pada pelayan.",
       "destructive": "Merosakkan",
       "changes": "Perubahan",
       "theActionCouldNotRun": "Tindakan tidak dapat dijalankan",
@@ -3349,7 +3337,7 @@
         "backgroundSessions": "Sesi latar belakang",
         "whatHappensToOpenSessions": "Apa yang berlaku kepada sesi terbuka apabila anda meninggalkan aplikasi",
         "serverAlerts": "Amaran pelayan",
-        "alertsFromTheAlertsPlugin": "Amaran daripada plugin Amaran pada pelayan anda",
+        "alertsFromTheAlertsPlugin": "Amaran dari pelayan anda",
         "whatStaysOnThis": "Apa yang kekal pada {{deviceWord}} ini",
         "hostsCredentialsAndSnippetsAre": "Hos, kelayakan dan petikan disimpan dalam bentuk terenkripsi di sini",
         "recentHosts": "Hos terkini",
@@ -3486,7 +3474,7 @@
       "syncNow": "Segerakkan sekarang",
       "fix": "Baiki",
       "thisServerReadsLiveAnd": "Pelayan ini membaca secara langsung dan tidak mengekalkan salinan pada {{deviceWord}}.",
-      "turnOnTheSyncPlugin": "Hidupkan plugin Segerakkan di halaman Plugin pelayan, kemudian log masuk semula di sini untuk mengekalkan salinan pada {{deviceWord}} ini.",
+      "turnOnTheSyncPlugin": "Aktifkan segerak pada pelayan, kemudian log masuk semula di sini untuk menyimpan salinan pada {{deviceWord}} ini.",
       "whatSyncs": "Apa yang disegerakkan",
       "turnedOffThatDataStays": "Dimatikan, data tersebut kekal pada {{deviceWord}} ini sahaja.",
       "conflicts": "Perbezaan",
@@ -3840,7 +3828,7 @@
       "denied": "Pemberitahuan dimatikan untuk Termix. Hidupkan dalam tetapan telefon.",
       "openSettings": "Buka tetapan",
       "outdated": "Pelayan ini memerlukan Alerts 1.4.0 atau lebih baru untuk pemberitahuan tolak. Minta pentadbir untuk mengemas kini plugin.",
-      "unavailable": "Log masuk ke pelayan ini dan hidupkan plugin Alerts untuk mendapatkan pemberitahuan.",
+      "unavailable": "Log masuk ke pelayan ini dan pastikan ia mempunyai amaran diaktifkan untuk menerima pemberitahuan.",
       "error": "Tidak dapat menghubungi pelayan. Termix akan cuba lagi apabila aplikasi dibuka.",
       "notInThisBuild": "Binaan ini tidak dapat memaparkan pemberitahuan.",
       "noServers": "Sambungkan pelayan untuk mendapatkan amaran di sini.",

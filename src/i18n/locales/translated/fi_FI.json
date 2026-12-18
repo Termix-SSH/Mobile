@@ -460,7 +460,7 @@
     },
     "missingTab": {
       "thisIsTurnedOffOn": "Tämä on poistettu käytöstä palvelimella",
-      "comesBackHereWhenAn": "{{title}} ilmestyy takaisin tähän, kun ylläpitäjä ottaa sen lisäosan uudelleen käyttöön.",
+      "comesBackHereWhenAn": "{{title}} palaa tähän, kun ylläpitäjä ottaa sen uudelleen käyttöön.",
       "closeTab": "Sulje välilehti"
     },
     "navigation": {
@@ -620,7 +620,7 @@
       "notATermixServer": "Ei Termix-palvelin",
       "theAddressDoesNotAnswer": "Osoite ei vastaa kuten Termix-palvelin.",
       "syncIsOff": "Synkronointi pois päältä",
-      "theSyncPluginIsOff": "Synkronointiliitännäinen on pois päältä tässä palvelimessa. Pyydä ylläpitäjää ottamaan se käyttöön Lisäosat-asetuksista.",
+      "theSyncPluginIsOff": "Synkronointi on poissa käytöstä tässä palvelimessa. Pyydä ylläpitäjää ottamaan se käyttöön.",
       "differentUser": "Eri käyttäjä",
       "youSignedInAsA": "Olet kirjautunut eri käyttäjänä kuin tämä palvelintili kuuluu.",
       "syncStopped": "Synkronointi pysäytetty",
@@ -645,7 +645,7 @@
       "signedOut": "Kirjauduttu ulos",
       "theProxyAskedForIts": "Välityspalvelin pyysi sen salasanaa.",
       "theProxyWantsYouTo": "Välityspalvelin haluaa sinun kirjautuvan sisään.",
-      "theSyncPluginIsOff": "Synkronointiliitännäinen on pois päältä tässä palvelimessa.",
+      "theSyncPluginIsOff": "Synkronointi on poissa käytöstä tässä palvelimessa.",
       "serverError": "Palvelinvirhe {{status}}"
     },
     "manager": {
@@ -759,7 +759,7 @@
       },
       "thisBuildHasNoSsh": "Tässä rakennelmassa ei ole SSH-moottoria. Käytä kaupasta ladattua sovellusta tai linkitä Termix-palvelin yhdistääksesi.",
       "theHostsOnThisAre": "Tämän {{deviceWord}} isännät eivät ole vielä avoimia.",
-      "thisServerSHostsAre": "Tämän palvelimen isännät eivät ole tässä {{deviceWord}}. Ota palvelimella käyttöön Sync-lisäosa yhdistääksesi {{deviceWord}}:stä.",
+      "thisServerSHostsAre": "Tämän palvelimen isäntiä ei ole tässä {{deviceWord}}:ssa. Ota synkronointi käyttöön palvelimessa, jotta voit muodostaa yhteyden tästä {{deviceWord}}:sta.",
       "resolve": {
         "theSavedLoginIsNot": "Tämän isännän tallennettu kirjautuminen ei ole tällä {{deviceWord}}:lla, joten vain palvelin voi kirjautua sisään"
       }
@@ -832,18 +832,6 @@
       "retrying": "Yritetään uudelleen",
       "waiting": "Odottaa",
       "failed": "Epäonnistui"
-    },
-    "gateways": {
-      "error": "Virhe",
-      "gateways": "Yhdyskäytävät",
-      "gatewaysCanOnlyBeChanged": "Yhdyskäytävien voi muuttaa vain Termixissä verkossa.",
-      "noHandshake": "Ei kättelyä",
-      "rulesMissing": "Säännöt puuttuvat",
-      "up": "Ylhäällä",
-      "pending": "Odottaa",
-      "applying": "Käynnistyy",
-      "down": "Pois päältä",
-      "unreachable": "Ei tavoitettavissa"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Ei tunnelia vielä. Lisää tunneli välittääksesi portin päätepisteenä toimivalta palvelimelta tälle palvelimelle.",
@@ -1580,7 +1568,7 @@
       "back": "Takaisin",
       "actions": "Toiminnot",
       "noActionsForThisHost": "Ei toimintoja tälle isännälle",
-      "turnOnAPluginLike": "Ota käyttöön lisäosa, kuten Docker tai Palvelut, tälle isännälle palvelimella.",
+      "turnOnAPluginLike": "Ota käyttöön esimerkiksi Docker tai Palvelut tälle isännälle palvelimessa.",
       "destructive": "Tuhoava",
       "changes": "Muutokset",
       "theActionCouldNotRun": "Toimintoa ei voitu suorittaa",
@@ -3368,7 +3356,7 @@
         "backgroundSessions": "Tausta-istunnot",
         "whatHappensToOpenSessions": "Mitä avoimille istunnoille tapahtuu, kun poistut sovelluksesta",
         "serverAlerts": "Palvelimen ilmoitukset",
-        "alertsFromTheAlertsPlugin": "Ilmoitukset palvelimesi Alerts-lisäosasta",
+        "alertsFromTheAlertsPlugin": "Hälytykset palvelimeltasi",
         "whatStaysOnThis": "Mitä säilyy tässä {{deviceWord}}ssa",
         "hostsCredentialsAndSnippetsAre": "Isäntäkonemiehet, tunnuksia ja koodinpätkät tallennetaan salattuina tähän",
         "recentHosts": "Viimeisimmät isäntäkonemiehet",
@@ -3505,7 +3493,7 @@
       "syncNow": "Synkronoi nyt",
       "fix": "Korjaa",
       "thisServerReadsLiveAnd": "Tämä palvelin lukee reaaliajassa eikä pidä kopiota tässä {{deviceWord}}ssa.",
-      "turnOnTheSyncPlugin": "Ota Synkronointi-lisäosa käyttöön palvelimen Lisäosat-sivulla ja kirjaudu sitten uudelleen tähän, jotta kopio säilyy tässä {{deviceWord}}ssa.",
+      "turnOnTheSyncPlugin": "Ota synkronointi käyttöön palvelimessa ja kirjaudu uudelleen sisään tähän, jotta pidät kopio tässä {{deviceWord}}:ssa.",
       "whatSyncs": "Mitä synkronoidaan",
       "turnedOffThatDataStays": "Sammutettu, tämä data säilyy vain tässä {{deviceWord}}ssa.",
       "conflicts": "Ristiriidat",
@@ -3863,7 +3851,7 @@
       "denied": "Ilmoitukset on poistettu käytöstä Termixissä. Ota ne käyttöön puhelimen asetuksista.",
       "openSettings": "Avaa asetukset",
       "outdated": "Tämä palvelin tarvitsee Alerts 1.4.0 tai uudemman push-ilmoituksia varten. Pyydä ylläpitäjää päivittämään lisäosa.",
-      "unavailable": "Kirjaudu sisään tähän palvelimeen ja ota Alerts-lisäosa käyttöön saadaksesi ilmoituksia.",
+      "unavailable": "Kirjaudu sisään tähän palvelimeen ja varmista, että hälytykset ovat käytössä, jotta saat ilmoituksia.",
       "error": "Palvelimeen ei voitu yhdistää. Termix yrittää uudelleen, kun sovellus avataan seuraavan kerran.",
       "notInThisBuild": "Tämä rakennus ei voi näyttää ilmoituksia.",
       "noServers": "Linkitä palvelin saadaksesi sen hälytykset tänne.",

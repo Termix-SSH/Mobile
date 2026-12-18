@@ -462,7 +462,7 @@
     },
     "missingTab": {
       "thisIsTurnedOffOn": "Šī funkcija serverī ir atspējota",
-      "comesBackHereWhenAn": "{{title}} atgriezīsies šeit, kad administrators atkal ieslēgs tā spraudni.",
+      "comesBackHereWhenAn": "{{title}} atkal parādīsies šeit, kad administrators to atkal ieslēgs.",
       "closeTab": "Aizvērt cilni"
     },
     "navigation": {
@@ -622,7 +622,7 @@
       "notATermixServer": "Nav Termix serveris",
       "theAddressDoesNotAnswer": "Šī adrese neatbild kā Termix serveris.",
       "syncIsOff": "Sinhronizācija ir izslēgta",
-      "theSyncPluginIsOff": "Šajā serverī Sinhronizācijas spraudnis ir izslēgts. Lūdziet administratoru to ieslēgt sadaļā Spraudņi.",
+      "theSyncPluginIsOff": "Šajā serverī sinhronizācija ir izslēgta. Lūdziet administratoru to ieslēgt.",
       "differentUser": "Cits lietotājs",
       "youSignedInAsA": "Jūs esat pierakstījies kā cits lietotājs nekā tam, kam pieder šis servera konts.",
       "syncStopped": "Sinhronizācija apstājusies",
@@ -647,7 +647,7 @@
       "signedOut": "Izrakstījies",
       "theProxyAskedForIts": "Proxy serveris pieprasīja tā paroli.",
       "theProxyWantsYouTo": "Proxy serveris vēlas, lai jūs pierakstātos.",
-      "theSyncPluginIsOff": "Šajā serverī Sinhronizācijas spraudnis ir izslēgts.",
+      "theSyncPluginIsOff": "Šajā serverī sinhronizācija ir izslēgta.",
       "serverError": "Servera kļūda {{status}}"
     },
     "manager": {
@@ -765,7 +765,7 @@
       },
       "thisBuildHasNoSsh": "Šajā versijā nav SSH dzinēja. Izmantojiet lietotni no veikala vai savienojiet Termix serveri, lai izveidotu savienojumu.",
       "theHostsOnThisAre": "Serveri šajā {{deviceWord}} vēl nav atvērti.",
-      "thisServerSHostsAre": "Šī servera hosti nav šajā {{deviceWord}}. Ieslēdziet Sync spraudni serverī, lai savienotos no {{deviceWord}}.",
+      "thisServerSHostsAre": "Šī servera mezgli nav šajā {{deviceWord}}. Ieslēdziet sinhronizāciju serverī, lai varētu savienoties no {{deviceWord}}.",
       "resolve": {
         "theSavedLoginIsNot": "Šī hosta saglabātie pieteikšanās dati nav šajā {{deviceWord}}, tāpēc pieteikties var tikai serveris"
       }
@@ -838,18 +838,6 @@
       "retrying": "Mēģina vēlreiz",
       "waiting": "Gaida",
       "failed": "Neizdevās"
-    },
-    "gateways": {
-      "error": "Kļūda",
-      "gateways": "Vārti",
-      "gatewaysCanOnlyBeChanged": "Vārtus var mainīt tikai Termix tīmeklī.",
-      "noHandshake": "Nav rokasspiediena",
-      "rulesMissing": "Noteikumi trūkst",
-      "up": "Aktīvs",
-      "pending": "Gaida",
-      "applying": "Lieto",
-      "down": "Nedarbojas",
-      "unreachable": "Nesasniedzams"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Vēl nav tuneļu. Pievienojiet vienu, lai pārvirzītu portu no galapunkta hosta uz šo hostu.",
@@ -1589,7 +1577,7 @@
       "back": "Atpakaļ",
       "actions": "Darbības",
       "noActionsForThisHost": "Šim hostam nav darbību",
-      "turnOnAPluginLike": "Ieslēdziet šim hostam serverī tādu spraudni kā Docker vai Services.",
+      "turnOnAPluginLike": "Ieslēdziet kaut ko līdzīgu Docker vai Services šim mezglam serverī.",
       "destructive": "Destruktīvs",
       "changes": "Izmaiņas",
       "theActionCouldNotRun": "Darbību neizdevās palaist",
@@ -3387,7 +3375,7 @@
         "backgroundSessions": "Fona sesijas",
         "whatHappensToOpenSessions": "Kas notiek ar atvērtajām sesijām, kad atstājat lietotni",
         "serverAlerts": "Servera brīdinājumi",
-        "alertsFromTheAlertsPlugin": "Brīdinājumi no Alerts spraudņa jūsu serverī",
+        "alertsFromTheAlertsPlugin": "Brīdinājumi no jūsu servera",
         "whatStaysOnThis": "Kas paliek šajā {{deviceWord}}",
         "hostsCredentialsAndSnippetsAre": "Māzini, akreditācijas dati un fragmenti tiek glabāti šifrētā veidā šeit",
         "recentHosts": "Nesenie māzini",
@@ -3524,7 +3512,7 @@
       "syncNow": "Sinhronizēt tagad",
       "fix": "Labot",
       "thisServerReadsLiveAnd": "Šis serveris lasa tiešraidē un šajā {{deviceWord}} nesaglabā kopiju.",
-      "turnOnTheSyncPlugin": "Ieslēdziet Sinhronizācijas spraudni servera Spraudņu lapā, pēc tam atkārtoti pieslēdzieties šeit, lai saglabātu kopiju šajā {{deviceWord}}.",
+      "turnOnTheSyncPlugin": "Ieslēdziet sinhronizāciju serverī, pēc tam atkārtoti pieslēdzieties šeit, lai saglabātu kopiju šajā {{deviceWord}}.",
       "whatSyncs": "Ko sinhronizēt",
       "turnedOffThatDataStays": "Izslēgts, šie dati paliek tikai šajā {{deviceWord}}.",
       "conflicts": "Konflikti",
@@ -3886,7 +3874,7 @@
       "denied": "Paziņojumi Termix ir izslēgti. Ieslēdziet tos telefona iestatījumos.",
       "openSettings": "Atvērt iestatījumus",
       "outdated": "Šim serverim ir nepieciešams Alerts 1.4.0 vai jaunāka versija push paziņojumiem. Lūdziet administratoru atjaunināt spraudni.",
-      "unavailable": "Piesakieties šajā serverī un ieslēdziet Alerts sprudni, lai saņemtu paziņojumus.",
+      "unavailable": "Pieslēdzieties šim serverim un pārliecinieties, ka tajā ir ieslēgti brīdinājumi, lai saņemtu paziņojumus.",
       "error": "Nevarēja sasniegt serveri. Termix mēģinās vēlreiz nākamreiz, kad lietotne tiks atvērta.",
       "notInThisBuild": "Šī versija nevar parādīt paziņojumus.",
       "noServers": "Sasaistiet serveri, lai saņemtu tā brīdinājumus šeit.",

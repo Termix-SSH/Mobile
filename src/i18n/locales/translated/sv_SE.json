@@ -459,7 +459,7 @@
     },
     "missingTab": {
       "thisIsTurnedOffOn": "Detta är inaktiverat på servern",
-      "comesBackHereWhenAn": "{{title}} visas här igen när en administratör aktiverar tillägget igen.",
+      "comesBackHereWhenAn": "{{title}} visas här igen när en administratör aktiverar den.",
       "closeTab": "Stäng flik"
     },
     "navigation": {
@@ -619,7 +619,7 @@
       "notATermixServer": "Inte en Termix-server",
       "theAddressDoesNotAnswer": "Adressen svarar inte som en Termix-server.",
       "syncIsOff": "Synkronisering är avstängd",
-      "theSyncPluginIsOff": "Synkroniseringsinsticksprogrammet är avstängt på denna server. Be en administratör att aktivera det i Insticksprogram.",
+      "theSyncPluginIsOff": "Synkronisering är inaktiverad på denna server. Be en administratör att aktivera den.",
       "differentUser": "Annan användare",
       "youSignedInAsA": "Du har loggat in som en annan användare än den som detta serverkonto tillhör.",
       "syncStopped": "Synkronisering stoppad",
@@ -644,7 +644,7 @@
       "signedOut": "Utloggad",
       "theProxyAskedForIts": "Proxyservern begärde sitt lösenord.",
       "theProxyWantsYouTo": "Proxyservern vill att du ska logga in.",
-      "theSyncPluginIsOff": "Synkroniseringsinsticksprogrammet är avstängt på denna server.",
+      "theSyncPluginIsOff": "Synkronisering är inaktiverad på denna server.",
       "serverError": "Serverfel {{status}}"
     },
     "manager": {
@@ -758,7 +758,7 @@
       },
       "thisBuildHasNoSsh": "Den här versionen har ingen SSH-motor. Använd appen från butiken, eller länka en Termix-server för att ansluta.",
       "theHostsOnThisAre": "Värdarna på denna {{deviceWord}} är inte öppna ännu.",
-      "thisServerSHostsAre": "Denna servers värdar finns inte på denna {{deviceWord}}. Aktivera Sync-tillägget på servern för att ansluta från {{deviceWord}}.",
+      "thisServerSHostsAre": "Denna servers värdar finns inte på denna {{deviceWord}}. Aktivera synkronisering på servern för att ansluta från {{deviceWord}}.",
       "resolve": {
         "theSavedLoginIsNot": "Den sparade inloggningen för denna värd finns inte på denna {{deviceWord}}, så endast servern kan logga in"
       }
@@ -831,18 +831,6 @@
       "retrying": "Försöker igen",
       "waiting": "Väntar",
       "failed": "Misslyckades"
-    },
-    "gateways": {
-      "error": "Fel",
-      "gateways": "Gateways",
-      "gatewaysCanOnlyBeChanged": "Gateways kan endast ändras i Termix på webben.",
-      "noHandshake": "Ingen handskakning",
-      "rulesMissing": "Regler saknas",
-      "up": "Upp",
-      "pending": "Väntar",
-      "applying": "Tillämpar",
-      "down": "Nedstängd",
-      "unreachable": "Oåtkomlig"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Inga tunnlar ännu. Lägg till en för att vidarebefordra en port från ändpunktsvärd till denna värd.",
@@ -1579,7 +1567,7 @@
       "back": "Tillbaka",
       "actions": "Åtgärder",
       "noActionsForThisHost": "Inga åtgärder för denna värd",
-      "turnOnAPluginLike": "Aktivera ett tillägg som Docker eller Tjänster för denna värd på servern.",
+      "turnOnAPluginLike": "Aktivera något som Docker eller Tjänster för denna värd på servern.",
       "destructive": "Förstörande",
       "changes": "Ändringar",
       "theActionCouldNotRun": "Åtgärden kunde inte köras",
@@ -3367,7 +3355,7 @@
         "backgroundSessions": "Bakgrundssessioner",
         "whatHappensToOpenSessions": "Vad som händer med öppna sessioner när du lämnar appen",
         "serverAlerts": "Serveraviseringar",
-        "alertsFromTheAlertsPlugin": "Aviseringar från Alerts-pluginet på din server",
+        "alertsFromTheAlertsPlugin": "Varningar från din server",
         "whatStaysOnThis": "Vad som stannar kvar på den här {{deviceWord}}",
         "hostsCredentialsAndSnippetsAre": "Värdar, inloggningsuppgifter och kommandon lagras krypterat här",
         "recentHosts": "Senaste värdarna",
@@ -3504,7 +3492,7 @@
       "syncNow": "Synkronisera nu",
       "fix": "Åtgärda",
       "thisServerReadsLiveAnd": "Denna server läser live och sparar ingen kopia på {{deviceWord}}.",
-      "turnOnTheSyncPlugin": "Aktivera Synkroniserings-tillägget på serverns Tilläggssida, och logga sedan in igen här för att behålla en kopia på den här {{deviceWord}}.",
+      "turnOnTheSyncPlugin": "Aktivera synkronisering på servern och logga in igen här för att behålla en kopia på denna {{deviceWord}}.",
       "whatSyncs": "Vad som synkroniseras",
       "turnedOffThatDataStays": "Avstängd, den här datan finns endast på den här {{deviceWord}}.",
       "conflicts": "Konflikter",
@@ -3862,7 +3850,7 @@
       "denied": "Aviseringar är avstängda för Termix. Aktivera dem i telefonens inställningar.",
       "openSettings": "Öppna inställningar",
       "outdated": "Denna server kräver Alerts 1.4.0 eller senare för push-meddelanden. Be en administratör att uppdatera tillägget.",
-      "unavailable": "Logga in på denna server och aktivera tillägget Alerts för att få aviseringar.",
+      "unavailable": "Logga in på denna server och se till att varningar är aktiverade för att få notiser.",
       "error": "Kunde inte nå servern. Termix försöker igen nästa gång appen öppnas.",
       "notInThisBuild": "Den här versionen kan inte visa aviseringar.",
       "noServers": "Länka en server för att få dess varningar här.",

@@ -458,7 +458,7 @@
     },
     "missingTab": {
       "thisIsTurnedOffOn": "서버에서 이 기능이 꺼져 있습니다",
-      "comesBackHereWhenAn": "관리자가 플러그인을 다시 켤 때 {{title}}이(가) 여기에 다시 표시됩니다.",
+      "comesBackHereWhenAn": "{{title}}은(는) 관리자가 다시 활성화하면 여기에 표시됩니다.",
       "closeTab": "탭 닫기"
     },
     "navigation": {
@@ -618,7 +618,7 @@
       "notATermixServer": "Termix 서버가 아님",
       "theAddressDoesNotAnswer": "이 주소는 Termix 서버처럼 응답하지 않습니다.",
       "syncIsOff": "동기화 꺼짐",
-      "theSyncPluginIsOff": "이 서버에서 동기화 플러그인이 꺼져 있습니다. 관리자에게 플러그인에서 이를 켜도록 요청하세요.",
+      "theSyncPluginIsOff": "이 서버에서 동기화가 꺼져 있습니다. 관리자에게 활성화해 달라고 요청하세요.",
       "differentUser": "다른 사용자",
       "youSignedInAsA": "이 서버 계정에 속하지 않은 다른 사용자로 로그인했습니다.",
       "syncStopped": "동기화 중지됨",
@@ -643,7 +643,7 @@
       "signedOut": "로그아웃됨",
       "theProxyAskedForIts": "프록시가 비밀번호를 요청했습니다.",
       "theProxyWantsYouTo": "프록시가 로그인을 요청합니다.",
-      "theSyncPluginIsOff": "이 서버에서 동기화 플러그인이 꺼져 있습니다.",
+      "theSyncPluginIsOff": "이 서버에서 동기화가 꺼져 있습니다.",
       "serverError": "서버 오류 {{status}}"
     },
     "manager": {
@@ -753,7 +753,7 @@
       },
       "thisBuildHasNoSsh": "이 빌드에는 SSH 엔진이 없습니다. 스토어 앱을 사용하거나 Termix 서버를 연결하여 연결하세요.",
       "theHostsOnThisAre": "이 {{deviceWord}}의 호스트가 아직 열리지 않았습니다.",
-      "thisServerSHostsAre": "이 서버의 호스트가 이 {{deviceWord}}에 없습니다. {{deviceWord}}에서 연결하려면 서버에서 동기화 플러그인을 켜세요.",
+      "thisServerSHostsAre": "이 서버의 호스트는 이 {{deviceWord}}에 없습니다. {{deviceWord}}에서 연결하려면 서버에서 동기화를 켜세요.",
       "resolve": {
         "theSavedLoginIsNot": "이 호스트의 저장된 로그인이 이 {{deviceWord}}에 없으므로 서버에서만 로그인할 수 있습니다"
       }
@@ -826,18 +826,6 @@
       "retrying": "재시도 중",
       "waiting": "대기 중",
       "failed": "실패"
-    },
-    "gateways": {
-      "error": "오류",
-      "gateways": "게이트웨이",
-      "gatewaysCanOnlyBeChanged": "게이트웨이는 웹 버전 Termix에서만 변경할 수 있습니다.",
-      "noHandshake": "핸드셰이크 없음",
-      "rulesMissing": "규칙 누락",
-      "up": "활성",
-      "pending": "대기 중",
-      "applying": "적용 중",
-      "down": "중단됨",
-      "unreachable": "연결 불가"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "터널이 없습니다. 엔드포인트 호스트의 포트를 이 호스트로 포워딩하려면 터널을 추가하세요.",
@@ -1570,7 +1558,7 @@
       "back": "뒤로",
       "actions": "작업",
       "noActionsForThisHost": "이 호스트에 대한 작업이 없습니다",
-      "turnOnAPluginLike": "서버에서 이 호스트에 대해 Docker 또는 Services와 같은 플러그인을 활성화하세요.",
+      "turnOnAPluginLike": "서버에서 이 호스트에 대해 Docker 또는 Services와 같은 기능을 활성화하세요.",
       "destructive": "파괴적",
       "changes": "변경 사항",
       "theActionCouldNotRun": "작업을 실행할 수 없습니다",
@@ -3348,7 +3336,7 @@
         "backgroundSessions": "백그라운드 세션",
         "whatHappensToOpenSessions": "앱을 떠날 때 열린 세션의 처리 방법",
         "serverAlerts": "서버 알림",
-        "alertsFromTheAlertsPlugin": "서버의 Alerts 플러그인에서 오는 알림",
+        "alertsFromTheAlertsPlugin": "서버에서 온 알림",
         "whatStaysOnThis": "이 {{deviceWord}}에 유지되는 항목",
         "hostsCredentialsAndSnippetsAre": "호스트, 자격 증명 및 스니펫은 여기에서 암호화되어 저장됩니다",
         "recentHosts": "최근 호스트",
@@ -3485,7 +3473,7 @@
       "syncNow": "지금 동보",
       "fix": "수정",
       "thisServerReadsLiveAnd": "이 서버는 실시간으로 읽으며 {{deviceWord}}에 사본을 유지하지 않습니다.",
-      "turnOnTheSyncPlugin": "서버의 플러그인 페이지에서 동보 플러그인을 켜고, 이 {{deviceWord}}에 사본을 유지하려면 여기서 다시 로그인하세요.",
+      "turnOnTheSyncPlugin": "서버에서 동기화를 켜고, 이 {{deviceWord}}에 복사본을 유지하려면 여기서 다시 로그인하세요.",
       "whatSyncs": "동보 대상",
       "turnedOffThatDataStays": "꺼짐, 해당 데이터는 이 {{deviceWord}}에만 유지됩니다.",
       "conflicts": "갈등",
@@ -3839,7 +3827,7 @@
       "denied": "Termix의 알림이 꺼져 있습니다. 휴대폰 설정에서 켜세요.",
       "openSettings": "설정 열기",
       "outdated": "이 서버는 푸시 알림을 위해 Alerts 1.4.0 이상이 필요합니다. 관리자에게 플러그인 업데이트를 요청하세요.",
-      "unavailable": "알림을 받으려면 이 서버에 로그인하고 Alerts 플러그인을 켜세요.",
+      "unavailable": "알림을 받으려면 이 서버에 로그인하고 알림이 켜져 있는지 확인하세요.",
       "error": "서버에 연결할 수 없습니다. Termix는 앱을 다음에 열 때 다시 시도합니다.",
       "notInThisBuild": "이 빌드는 알림을 표시할 수 없습니다.",
       "noServers": "서버를 연결하여 여기서 알림을 받으세요.",

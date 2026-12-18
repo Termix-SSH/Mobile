@@ -458,7 +458,7 @@
     },
     "missingTab": {
       "thisIsTurnedOffOn": "Tính năng này đã bị tắt trên máy chủ",
-      "comesBackHereWhenAn": "{{title}} sẽ xuất hiện trở lại ở đây khi quản trị viên bật lại plugin của nó.",
+      "comesBackHereWhenAn": "{{title}} sẽ xuất hiện lại ở đây khi quản trị viên bật nó trở lại.",
       "closeTab": "Đóng tab"
     },
     "navigation": {
@@ -618,7 +618,7 @@
       "notATermixServer": "Không phải máy chủ Termix",
       "theAddressDoesNotAnswer": "Địa chỉ này không phản hồi như một máy chủ Termix.",
       "syncIsOff": "Đồng bộ hóa đã tắt",
-      "theSyncPluginIsOff": "Plugin Đồng bộ hóa đang tắt trên máy chủ này. Hãy yêu cầu quản trị viên bật nó trong mục Plugin.",
+      "theSyncPluginIsOff": "Đồng bộ hóa đang tắt trên máy chủ này. Hãy yêu cầu quản trị viên bật tính năng này.",
       "differentUser": "Người dùng khác",
       "youSignedInAsA": "Bạn đã đăng nhập với một người dùng khác với tài khoản máy chủ này thuộc về.",
       "syncStopped": "Đồng bộ hóa đã dừng",
@@ -643,7 +643,7 @@
       "signedOut": "Đã đăng xuất",
       "theProxyAskedForIts": "Proxy yêu cầu mật khẩu của nó.",
       "theProxyWantsYouTo": "Proxy yêu cầu bạn đăng nhập.",
-      "theSyncPluginIsOff": "Plugin Đồng bộ hóa đang tắt trên máy chủ này.",
+      "theSyncPluginIsOff": "Đồng bộ hóa đang tắt trên máy chủ này.",
       "serverError": "Lỗi máy chủ {{status}}"
     },
     "manager": {
@@ -753,7 +753,7 @@
       },
       "thisBuildHasNoSsh": "Phiên bản này không có công cụ SSH. Hãy dùng ứng dụng từ cửa hàng, hoặc liên kết máy chủ Termix để kết nối.",
       "theHostsOnThisAre": "Các máy chủ trên {{deviceWord}} này chưa được mở.",
-      "thisServerSHostsAre": "Các máy chủ của máy chủ này không có trên {{deviceWord}} này. Bật plugin Đồng bộ hóa trên máy chủ để kết nối từ {{deviceWord}}.",
+      "thisServerSHostsAre": "Các host của máy chủ này không có trên {{deviceWord}} này. Hãy bật đồng bộ hóa trên máy chủ để kết nối từ {{deviceWord}}.",
       "resolve": {
         "theSavedLoginIsNot": "Thông tin đăng nhập đã lưu cho host này không có trên {{deviceWord}} này, vì vậy chỉ có máy chủ mới có thể đăng nhập"
       }
@@ -826,18 +826,6 @@
       "retrying": "Đang thử lại",
       "waiting": "Đang chờ",
       "failed": "Thất bại"
-    },
-    "gateways": {
-      "error": "Lỗi",
-      "gateways": "Cổng kết nối",
-      "gatewaysCanOnlyBeChanged": "Cổng kết nối chỉ có thể thay đổi trong Termix trên web.",
-      "noHandshake": "Không có bắt tay",
-      "rulesMissing": "Thiếu quy tắc",
-      "up": "Hoạt động",
-      "pending": "Đang chờ",
-      "applying": "Đang áp dụng",
-      "down": "Ngừng hoạt động",
-      "unreachable": "Không thể kết nối"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Chưa có đường hầm nào. Hãy thêm một đường hầm để chuyển tiếp cổng từ máy chủ đích sang máy chủ này.",
@@ -1571,7 +1559,7 @@
       "back": "Quay lại",
       "actions": "Hành động",
       "noActionsForThisHost": "Không có hành động nào cho máy chủ này",
-      "turnOnAPluginLike": "Bật plugin như Docker hoặc Dịch vụ cho máy chủ này trên máy chủ.",
+      "turnOnAPluginLike": "Bật các tính năng như Docker hoặc Dịch vụ cho host này trên máy chủ.",
       "destructive": "Phá hủy",
       "changes": "Thay đổi",
       "theActionCouldNotRun": "Hành động không thể chạy",
@@ -3349,7 +3337,7 @@
         "backgroundSessions": "Phiên nền",
         "whatHappensToOpenSessions": "Điều xảy ra với các phiên đang mở khi bạn rời khỏi ứng dụng",
         "serverAlerts": "Cảnh báo máy chủ",
-        "alertsFromTheAlertsPlugin": "Cảnh báo từ plugin Alerts trên máy chủ của bạn",
+        "alertsFromTheAlertsPlugin": "Cảnh báo từ máy chủ của bạn",
         "whatStaysOnThis": "Nội dung lưu trên {{deviceWord}} này",
         "hostsCredentialsAndSnippetsAre": "Máy chủ, thông tin đăng nhập và đoạn lệnh được lưu trữ ở đây dưới dạng mã hóa",
         "recentHosts": "Máy chủ gần đây",
@@ -3486,7 +3474,7 @@
       "syncNow": "Đồng bộ ngay",
       "fix": "Sửa",
       "thisServerReadsLiveAnd": "Máy chủ này đọc trực tiếp và không lưu bản sao trên {{deviceWord}}.",
-      "turnOnTheSyncPlugin": "Bật plugin Đồng bộ trên trang Plugin của máy chủ, sau đó đăng nhập lại ở đây để lưu bản sao trên {{deviceWord}} này.",
+      "turnOnTheSyncPlugin": "Bật đồng bộ hóa trên máy chủ, sau đó đăng nhập lại ở đây để lưu bản sao trên {{deviceWord}} này.",
       "whatSyncs": "Những gì được đồng bộ",
       "turnedOffThatDataStays": "Đã tắt, dữ liệu đó chỉ ở trên {{deviceWord}} này.",
       "conflicts": "Xung đột",
@@ -3840,7 +3828,7 @@
       "denied": "Thông báo đã bị tắt cho Termix. Hãy bật chúng trong cài đặt của điện thoại.",
       "openSettings": "Mở cài đặt",
       "outdated": "Máy chủ này cần Alerts 1.4.0 hoặc mới hơn để nhận thông báo đẩy. Hãy yêu cầu quản trị viên cập nhật plugin.",
-      "unavailable": "Đăng nhập vào máy chủ này và bật plugin Alerts để nhận thông báo.",
+      "unavailable": "Đăng nhập vào máy chủ này và đảm bảo rằng nó đã bật cảnh báo để nhận thông báo.",
       "error": "Không thể kết nối đến máy chủ. Termix sẽ thử lại lần sau khi ứng dụng mở.",
       "notInThisBuild": "Phiên bản này không thể hiển thị thông báo.",
       "noServers": "Liên kết một máy chủ để nhận cảnh báo của nó ở đây.",

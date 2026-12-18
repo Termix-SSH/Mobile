@@ -460,7 +460,7 @@
     },
     "missingTab": {
       "thisIsTurnedOffOn": "Dies ist auf dem Server deaktiviert",
-      "comesBackHereWhenAn": "{{title}} erscheint hier wieder, wenn ein Administrator das Plugin erneut aktiviert.",
+      "comesBackHereWhenAn": "{{title}} erscheint hier wieder, wenn ein Administrator es erneut aktiviert.",
       "closeTab": "Tab schließen"
     },
     "navigation": {
@@ -620,7 +620,7 @@
       "notATermixServer": "Kein Termix-Server",
       "theAddressDoesNotAnswer": "Die Adresse antwortet nicht wie ein Termix-Server.",
       "syncIsOff": "Synchronisierung ist deaktiviert",
-      "theSyncPluginIsOff": "Das Sync-Plugin ist auf diesem Server deaktiviert. Bitten Sie einen Administrator, es unter Plugins zu aktivieren.",
+      "theSyncPluginIsOff": "Die Synchronisierung ist auf diesem Server deaktiviert. Bitten Sie einen Administrator, sie zu aktivieren.",
       "differentUser": "Andere Benutzer",
       "youSignedInAsA": "Sie haben sich als anderer Benutzer angemeldet als dem, dem dieses Serverkonto gehört.",
       "syncStopped": "Synchronisierung gestoppt",
@@ -645,7 +645,7 @@
       "signedOut": "Abgemeldet",
       "theProxyAskedForIts": "Der Proxy hat nach seinem Passwort gefragt.",
       "theProxyWantsYouTo": "Der Proxy möchte, dass Sie sich anmelden.",
-      "theSyncPluginIsOff": "Das Sync-Plugin ist auf diesem Server deaktiviert.",
+      "theSyncPluginIsOff": "Die Synchronisierung ist auf diesem Server deaktiviert.",
       "serverError": "Serverfehler {{status}}"
     },
     "manager": {
@@ -759,7 +759,7 @@
       },
       "thisBuildHasNoSsh": "Diese Version hat keinen SSH-Engine. Verwenden Sie die App aus dem Store oder verknüpfen Sie einen Termix-Server, um die Verbindung herzustellen.",
       "theHostsOnThisAre": "Die Hosts auf diesem {{deviceWord}} sind noch nicht geöffnet.",
-      "thisServerSHostsAre": "Die Hosts dieses Servers sind nicht auf diesem {{deviceWord}}. Aktivieren Sie das Sync-Plugin auf dem Server, um von diesem {{deviceWord}} aus zu verbinden.",
+      "thisServerSHostsAre": "Die Hosts dieses Servers befinden sich nicht auf diesem {{deviceWord}}. Aktivieren Sie die Synchronisierung auf dem Server, um von diesem {{deviceWord}} aus eine Verbindung herzustellen.",
       "resolve": {
         "theSavedLoginIsNot": "Die gespeicherte Anmeldung für diesen Host ist nicht auf diesem {{deviceWord}}, daher kann sich nur der Server anmelden"
       }
@@ -832,18 +832,6 @@
       "retrying": "Wiederhole",
       "waiting": "Warten",
       "failed": "Fehlgeschlagen"
-    },
-    "gateways": {
-      "error": "Fehler",
-      "gateways": "Gateways",
-      "gatewaysCanOnlyBeChanged": "Gateways können nur in Termix im Web geändert werden.",
-      "noHandshake": "Kein Handshake",
-      "rulesMissing": "Regeln fehlen",
-      "up": "Aktiv",
-      "pending": "Ausstehend",
-      "applying": "Wird angewendet",
-      "down": "Ausgefallen",
-      "unreachable": "Nicht erreichbar"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Noch keine Tunnel vorhanden. Fügen Sie einen hinzu, um einen Port vom Endpunkt-Host zu diesem Host weiterzuleiten.",
@@ -1580,7 +1568,7 @@
       "back": "Zurück",
       "actions": "Aktionen",
       "noActionsForThisHost": "Keine Aktionen für diesen Host",
-      "turnOnAPluginLike": "Aktiviere auf dem Server ein Plugin wie Docker oder Dienste für diesen Host.",
+      "turnOnAPluginLike": "Aktivieren Sie für diesen Host auf dem Server Funktionen wie Docker oder Dienste.",
       "destructive": "Destruktiv",
       "changes": "Änderungen",
       "theActionCouldNotRun": "Die Aktion konnte nicht ausgeführt werden",
@@ -3368,7 +3356,7 @@
         "backgroundSessions": "Hintergrundsitzungen",
         "whatHappensToOpenSessions": "Was mit offenen Sitzungen passiert, wenn Sie die App verlassen",
         "serverAlerts": "Serverbenachrichtigungen",
-        "alertsFromTheAlertsPlugin": "Benachrichtigungen vom Alerts-Plugin auf Ihrem Server",
+        "alertsFromTheAlertsPlugin": "Benachrichtigungen von Ihrem Server",
         "whatStaysOnThis": "Was auf diesem {{deviceWord}} verbleibt",
         "hostsCredentialsAndSnippetsAre": "Hosts, Anmeldeinformationen und Snippets werden hier verschlüsselt gespeichert",
         "recentHosts": "Zuletzt verwendete Hosts",
@@ -3505,7 +3493,7 @@
       "syncNow": "Jetzt synchronisieren",
       "fix": "Reparieren",
       "thisServerReadsLiveAnd": "Dieser Server liest live und speichert keine Kopie auf dem {{deviceWord}}.",
-      "turnOnTheSyncPlugin": "Aktivieren Sie das Sync-Plugin auf der Plugins-Seite des Servers und melden Sie sich hier erneut an, um eine Kopie auf diesem {{deviceWord}} zu speichern.",
+      "turnOnTheSyncPlugin": "Aktivieren Sie die Synchronisierung auf dem Server und melden Sie sich hier erneut an, um eine Kopie auf diesem {{deviceWord}} zu speichern.",
       "whatSyncs": "Was synchronisiert wird",
       "turnedOffThatDataStays": "Deaktiviert, diese Daten bleiben nur auf diesem {{deviceWord}}.",
       "conflicts": "Konflikte",
@@ -3863,7 +3851,7 @@
       "denied": "Benachrichtigungen sind für Termix deaktiviert. Aktiviere sie in den Telefoneinstellungen.",
       "openSettings": "Einstellungen öffnen",
       "outdated": "Dieser Server benötigt Alerts 1.4.0 oder neuer für Push-Benachrichtigungen. Bitte einen Administrator, das Plugin zu aktualisieren.",
-      "unavailable": "Melde dich bei diesem Server an und aktiviere das Alerts-Plugin, um Benachrichtigungen zu erhalten.",
+      "unavailable": "Melden Sie sich bei diesem Server an und stellen Sie sicher, dass Benachrichtigungen aktiviert sind, um Push-Benachrichtigungen zu erhalten.",
       "error": "Der Server konnte nicht erreicht werden. Termix versucht es beim nächsten Öffnen der App erneut.",
       "notInThisBuild": "Diese Version kann keine Benachrichtigungen anzeigen.",
       "noServers": "Verknüpfe einen Server, um dessen Warnungen hier zu erhalten.",

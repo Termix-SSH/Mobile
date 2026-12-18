@@ -464,7 +464,7 @@
     },
     "missingTab": {
       "thisIsTurnedOffOn": "To je na strežniku onemogočeno",
-      "comesBackHereWhenAn": "{{title}} se vrne sem, ko skrbnik ponovno omogoči vtičnik.",
+      "comesBackHereWhenAn": "{{title}} se vrne sem, ko ga skrbnik ponovno vklopi.",
       "closeTab": "Zapri zavihek"
     },
     "navigation": {
@@ -624,7 +624,7 @@
       "notATermixServer": "Ni Termix strežnik",
       "theAddressDoesNotAnswer": "Naslov ne odgovarja kot Termix strežnik.",
       "syncIsOff": "Sinhronizacija je izklopljena",
-      "theSyncPluginIsOff": "Vtičnik Sinhronizacija je na tem strežniku izklopljen. Prosite administratorja, da ga vklopi v razdelku Vtičniki.",
+      "theSyncPluginIsOff": "Sinhronizacija na tem strežniku je izklopljena. Prosite skrbnika, naj jo vklopi.",
       "differentUser": "Drugi uporabnik",
       "youSignedInAsA": "Prijavili ste se kot drug uporabnik, kot je tisti, ki mu pripada ta račun strežnika.",
       "syncStopped": "Sinhronizacija je ustavljena",
@@ -649,7 +649,7 @@
       "signedOut": "Odjava",
       "theProxyAskedForIts": "Proxy zahteva svoje geslo.",
       "theProxyWantsYouTo": "Proxy zahteva vašo prijavo.",
-      "theSyncPluginIsOff": "Vtičnik Sinhronizacija je na tem strežniku izklopljen.",
+      "theSyncPluginIsOff": "Sinhronizacija na tem strežniku je izklopljena.",
       "serverError": "Napaka strežnika {{status}}"
     },
     "manager": {
@@ -771,7 +771,7 @@
       },
       "thisBuildHasNoSsh": "Ta različica nima SSH motorja. Uporabite aplikacijo iz trgovine ali povežite strežnik Termix za vzpostavitev povezave.",
       "theHostsOnThisAre": "Gostitelji na tem {{deviceWord}} še niso odprti.",
-      "thisServerSHostsAre": "Gostitelji tega strežnika niso na tem {{deviceWord}}. Vklopite vtičnik Sinhronizacija na strežniku za povezavo iz {{deviceWord}}.",
+      "thisServerSHostsAre": "Strežniki tega strežnika niso na tem {{deviceWord}}. Vklopite sinhronizacijo na strežniku, da se lahko povežete iz {{deviceWord}}.",
       "resolve": {
         "theSavedLoginIsNot": "Shranjena prijava za ta gostitelj ni na tej napravi {{deviceWord}}, zato se lahko prijavi le strežnik"
       }
@@ -844,18 +844,6 @@
       "retrying": "Ponovni poskus",
       "waiting": "Čakanje",
       "failed": "Napaka"
-    },
-    "gateways": {
-      "error": "Napaka",
-      "gateways": "Prehodniki",
-      "gatewaysCanOnlyBeChanged": "Prehodnike lahko spremenite le v Termixu na spletu.",
-      "noHandshake": "Brez rokojenja",
-      "rulesMissing": "Manjkajoča pravila",
-      "up": "Aktivno",
-      "pending": "Čakajoče",
-      "applying": "Upoštevajoče",
-      "down": "Izklopljeno",
-      "unreachable": "Nedosegljivo"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Še ni tunelov. Dodajte enega za posredovanje vrat od končnega gostitelja k temu gostitelju.",
@@ -1598,7 +1586,7 @@
       "back": "Nazaj",
       "actions": "Dejanja",
       "noActionsForThisHost": "Za tega gostitelja ni dejanj",
-      "turnOnAPluginLike": "Na strežniku za tega gostitelja vklopite vtičnik, kot sta Docker ali Storitve.",
+      "turnOnAPluginLike": "Vklopite funkcijo, kot je Docker ali Storitve, za ta strežnik na strežniku.",
       "destructive": "Uničujoče",
       "changes": "Spremembe",
       "theActionCouldNotRun": "Dejanja ni bilo mogoče izvesti",
@@ -3406,7 +3394,7 @@
         "backgroundSessions": "Seje v ozadju",
         "whatHappensToOpenSessions": "Kaj se zgodi z odprtimi sejami, ko zapustite aplikacijo",
         "serverAlerts": "Opozorila strežnika",
-        "alertsFromTheAlertsPlugin": "Opozorila iz vtičnika Opozorila na vašem strežniku",
+        "alertsFromTheAlertsPlugin": "Opozorila s strežnika",
         "whatStaysOnThis": "Kaj ostane na tej {{deviceWord}}",
         "hostsCredentialsAndSnippetsAre": "Gostitelji, poverilnice in odlomki so shranjeni šifrirano tukaj",
         "recentHosts": "Nedavni gostitelji",
@@ -3543,7 +3531,7 @@
       "syncNow": "Sinhroniziraj zdaj",
       "fix": "Popravi",
       "thisServerReadsLiveAnd": "Ta strežnik bere v živo in na {{deviceWord}} ne hrani kopije.",
-      "turnOnTheSyncPlugin": "Vklopite vtičnik Sinhronizacija na strani Vtičniki strežnika, nato se znova prijavite tukaj, da boste na tej {{deviceWord}} ohranili kopijo.",
+      "turnOnTheSyncPlugin": "Vklopite sinhronizacijo na strežniku, nato se ponovno prijavite tukaj, da boste ohranili kopijo na tem {{deviceWord}}.",
       "whatSyncs": "Kaj se sinhronizira",
       "turnedOffThatDataStays": "Izklopljeno, ti podatki ostanejo samo na tej {{deviceWord}}.",
       "conflicts": "Konflikti",
@@ -3909,7 +3897,7 @@
       "denied": "Obvestila za Termix so izklopljena. Vklopite jih v nastavitvah telefona.",
       "openSettings": "Odpri nastavitve",
       "outdated": "Ta strežnik zahteva vtičnik Alerts 1.4.0 ali novejši za potisna obvestila. Prosite skrbnika, naj posodobi vtičnik.",
-      "unavailable": "Prijavite se na ta strežnik in vklopite vtičnik Alerts za prejemanje obvestil.",
+      "unavailable": "Prijavite se na ta strežnik in se prepričajte, da ima vklopljena opozorila, da boste prejeli obvestila.",
       "error": "Strežnika ni bilo mogoče doseči. Termix bo poskusil znova naslednjič, ko se aplikacija odpre.",
       "notInThisBuild": "Ta zgradba ne more prikazovati obvestil.",
       "noServers": "Povežite strežnik, da tukaj prejmete njegova opozorila.",

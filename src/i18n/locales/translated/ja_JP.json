@@ -458,7 +458,7 @@
     },
     "missingTab": {
       "thisIsTurnedOffOn": "サーバーで無効化されています",
-      "comesBackHereWhenAn": "管理者がプラグインを再度有効にすると、{{title}} がここに戻ってきます。",
+      "comesBackHereWhenAn": "{{title}} は管理者が再度有効にするとここに戻ってきます。",
       "closeTab": "タブを閉じる"
     },
     "navigation": {
@@ -618,7 +618,7 @@
       "notATermixServer": "Termix サーバーではありません",
       "theAddressDoesNotAnswer": "このアドレスは Termix サーバーとして応答していません。",
       "syncIsOff": "同期が無効です",
-      "theSyncPluginIsOff": "このサーバーでは同期プラグインが無効になっています。管理者にプラグインで有効化を依頼してください。",
+      "theSyncPluginIsOff": "このサーバーでは同期が無効です。管理者に有効化を依頼してください。",
       "differentUser": "ユーザーが異なります",
       "youSignedInAsA": "サインインしたユーザーは、このサーバーアカウントに属するユーザーと異なります。",
       "syncStopped": "同期が停止しました",
@@ -643,7 +643,7 @@
       "signedOut": "サインアウトしました",
       "theProxyAskedForIts": "プロキシがパスワードを要求しました。",
       "theProxyWantsYouTo": "プロキシがサインインを要求しています。",
-      "theSyncPluginIsOff": "このサーバーでは同期プラグインが無効になっています。",
+      "theSyncPluginIsOff": "このサーバーでは同期が無効です。",
       "serverError": "サーバーエラー {{status}}"
     },
     "manager": {
@@ -753,7 +753,7 @@
       },
       "thisBuildHasNoSsh": "このビルドには SSH エンジンが含まれていません。ストアのアプリを使用するか、接続するために Termix サーバーをリンクしてください。",
       "theHostsOnThisAre": "この {{deviceWord}} 上のホストはまだ開かれていません。",
-      "thisServerSHostsAre": "このサーバーのホストはこの {{deviceWord}} 上にありません。{{deviceWord}} から接続するには、サーバーで Sync プラグインを有効にしてください。",
+      "thisServerSHostsAre": "このサーバーのホストはこの {{deviceWord}} にはありません。{{deviceWord}} から接続するには、サーバーで同期を有効にしてください。",
       "resolve": {
         "theSavedLoginIsNot": "このホストの保存されたログイン情報は、この {{deviceWord}} には存在しないため、サーバーでのみサインインできます"
       }
@@ -826,18 +826,6 @@
       "retrying": "再試行中",
       "waiting": "待機中",
       "failed": "失敗"
-    },
-    "gateways": {
-      "error": "エラー",
-      "gateways": "ゲートウェイ",
-      "gatewaysCanOnlyBeChanged": "ゲートウェイはWeb版Termixでのみ変更できます。",
-      "noHandshake": "ハンドシェイクなし",
-      "rulesMissing": "ルールがありません",
-      "up": "稼働中",
-      "pending": "保留中",
-      "applying": "適用中",
-      "down": "停止中",
-      "unreachable": "到達不可"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "トンネルがまだありません。エンドポイントホストからこのホストへのポートフォワーディングを追加してください。",
@@ -1570,7 +1558,7 @@
       "back": "戻る",
       "actions": "アクション",
       "noActionsForThisHost": "このホストにはアクションがありません",
-      "turnOnAPluginLike": "サーバーで、このホストに対して Docker や Services などのプラグインを有効にしてください。",
+      "turnOnAPluginLike": "サーバーで、このホストに対して Docker や Services のような機能を有効にしてください。",
       "destructive": "破壊的",
       "changes": "変更",
       "theActionCouldNotRun": "アクションを実行できませんでした",
@@ -3348,7 +3336,7 @@
         "backgroundSessions": "バックグラウンドセッション",
         "whatHappensToOpenSessions": "アプリを離れたときに開いているセッションの扱い",
         "serverAlerts": "サーバーアラート",
-        "alertsFromTheAlertsPlugin": "サーバー上の Alerts プラグインからのアラート",
+        "alertsFromTheAlertsPlugin": "サーバーからのアラート",
         "whatStaysOnThis": "この {{deviceWord}} に保存されるデータ",
         "hostsCredentialsAndSnippetsAre": "ホスト、認証情報、スニペットは暗号化されてここに保存されます",
         "recentHosts": "最近のホスト",
@@ -3485,7 +3473,7 @@
       "syncNow": "今すぐ同期",
       "fix": "修正",
       "thisServerReadsLiveAnd": "このサーバーはライブで読み取り、{{deviceWord}} にはコピーを保存しません。",
-      "turnOnTheSyncPlugin": "サーバーのプラグインページで同期プラグンを有効にし、この {{deviceWord}} にコピーを保存するためにここで再度サインインしてください。",
+      "turnOnTheSyncPlugin": "サーバーで同期を有効にし、この {{deviceWord}} にコピーを保持するには、ここで再度サインインしてください。",
       "whatSyncs": "同期対象",
       "turnedOffThatDataStays": "オフにすると、そのデータはこの {{deviceWord}} のみに残ります。",
       "conflicts": "競合",
@@ -3839,7 +3827,7 @@
       "denied": "Termix の通知がオフになっています。電話機の設定でオンにしてください。",
       "openSettings": "設定を開く",
       "outdated": "このサーバーはプッシュ通知のために Alerts 1.4.0 以降が必要です。管理者にプラグインの更新を依頼してください。",
-      "unavailable": "通知を受け取るには、このサーバーにサインインして Alerts プラグインを有効にしてください。",
+      "unavailable": "通知を受け取るには、このサーバーにサインインし、アラートが有効になっていることを確認してください。",
       "error": "サーバーに接続できませんでした。アプリを次回開いた際に Termix が再試行します。",
       "notInThisBuild": "このビルドは通知を表示できません。",
       "noServers": "アラートを受け取るには、サーバーをリンクしてください。",

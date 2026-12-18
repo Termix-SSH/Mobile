@@ -460,7 +460,7 @@
     },
     "missingTab": {
       "thisIsTurnedOffOn": "See on serveris väljalülitatud",
-      "comesBackHereWhenAn": "{{title}} ilmub siia tagasi, kui administraator lülitab selle plugini uuesti sisse.",
+      "comesBackHereWhenAn": "{{title}} ilmub siia tagasi, kui administraator selle uuesti sisse lülitab.",
       "closeTab": "Sulge vahekaart"
     },
     "navigation": {
@@ -620,7 +620,7 @@
       "notATermixServer": "Pole Termixi server",
       "theAddressDoesNotAnswer": "Aadress ei vasta nagu Termixi server.",
       "syncIsOff": "Sünkroonimine on välja lülitatud",
-      "theSyncPluginIsOff": "Sellel serveril on Sünkroonimise plugin välja lülitatud. Paluge administraatoril see Pluginadest sisse lülitada.",
+      "theSyncPluginIsOff": "Sünkroonimine on sellel serveril väljas. Paluge administraatoril see sisse lülitada.",
       "differentUser": "Teine kasutaja",
       "youSignedInAsA": "Olete sisse loginud teise kasutajana kui selle serveri konto kuulub.",
       "syncStopped": "Sünkroonimine peatati",
@@ -645,7 +645,7 @@
       "signedOut": "Logitud välja",
       "theProxyAskedForIts": "Proksi küsis oma parooli.",
       "theProxyWantsYouTo": "Proksi soovib, et te logiksite sisse.",
-      "theSyncPluginIsOff": "Sellel serveril on Sünkroonimise plugin välja lülitatud.",
+      "theSyncPluginIsOff": "Sünkroonimine on sellel serveril väljas.",
       "serverError": "Serveri viga {{status}}"
     },
     "manager": {
@@ -759,7 +759,7 @@
       },
       "thisBuildHasNoSsh": "Selles versioonis puudub SSH mootor. Kasuta poodist saadavat rakendust või ühenda Termix server, et ühendust luua.",
       "theHostsOnThisAre": "Selle {{deviceWord}} hostid pole veel avatud.",
-      "thisServerSHostsAre": "Selle serveri hostid pole selles {{deviceWord}}. Lülita serveris sisse Sync plugin, et {{deviceWord}}ist ühendust luua.",
+      "thisServerSHostsAre": "Selle serveri hostid ei ole sellel {{deviceWord}}. Ühendamiseks {{deviceWord}}-ilt lülitage serveril sisse sünkroonimine.",
       "resolve": {
         "theSavedLoginIsNot": "Selle peremeasarvuti salvestatud sisselogimisandmed ei ole sellel {{deviceWord}}, seega saab sisse logida ainult serveri kaudu"
       }
@@ -832,18 +832,6 @@
       "retrying": "Uuesti proovimine",
       "waiting": "Ootamine",
       "failed": "Ebaõnnestus"
-    },
-    "gateways": {
-      "error": "Viga",
-      "gateways": "Läbipääsud",
-      "gatewaysCanOnlyBeChanged": "Läbipääseid saab muuta ainult Termixis veebis.",
-      "noHandshake": "Pole käeshõngu",
-      "rulesMissing": "Reeglid puuduvad",
-      "up": "Aktiivne",
-      "pending": "Ootel",
-      "applying": "Rakendamine",
-      "down": "Maha",
-      "unreachable": "Saavutamata"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Ühendustunneli pole veel. Lisa üks, et suunata port lõppmängija hostilt sellele hostile.",
@@ -1580,7 +1568,7 @@
       "back": "Tagasi",
       "actions": "Tegevused",
       "noActionsForThisHost": "Sellel hostil pole tegevusi",
-      "turnOnAPluginLike": "Lülita serveril selle hosti jaoks sisse plugin nagu Docker või Teenused.",
+      "turnOnAPluginLike": "Lülitage selle hosti jaoks serveril sisse midagi nagu Docker või Teenused.",
       "destructive": "Hävituslik",
       "changes": "Muudatused",
       "theActionCouldNotRun": "Tegevuse käivitamine ei õnnestunud",
@@ -3368,7 +3356,7 @@
         "backgroundSessions": "Taustasessioonid",
         "whatHappensToOpenSessions": "Mis juhtub avatud sessioonidega, kui lahkute rakendusest",
         "serverAlerts": "Serveri teavitused",
-        "alertsFromTheAlertsPlugin": "Teavitused serveri Alerts-pliini kaudu",
+        "alertsFromTheAlertsPlugin": "Teie serveri hoiatused",
         "whatStaysOnThis": "Mis jääb sellele {{deviceWord}}",
         "hostsCredentialsAndSnippetsAre": "Peremed, usaldusandmed ja lõigud on siin salvestatud krüpteerituna",
         "recentHosts": "Hiljutised peremed",
@@ -3505,7 +3493,7 @@
       "syncNow": "Sünkrooni nüüd",
       "fix": "Paranda",
       "thisServerReadsLiveAnd": "See server loeb reaalajas ja ei hoia koopiat selles {{deviceWord}}is.",
-      "turnOnTheSyncPlugin": "Lülita sisse sünkroonimise plugin serveri Pluginad lehel ja logi seejärel siin uuesti sisse, et hoida koopia selles {{deviceWord}}is.",
+      "turnOnTheSyncPlugin": "Lülitage serveril sisse sünkroonimine ja logige seejärel siin uuesti sisse, et hoida koopia sellel {{deviceWord}}.",
       "whatSyncs": "Mis sünkroonitakse",
       "turnedOffThatDataStays": "Maha lülitatud, see andme jääb ainult sellele {{deviceWord}}ile.",
       "conflicts": "Konfliktid",
@@ -3863,7 +3851,7 @@
       "denied": "Termixi teavitused on välja lülitatud. Lülita need telefoni seadetes sisse.",
       "openSettings": "Ava seaded",
       "outdated": "Selle serveri push-teavituste jaoks on vaja Alerts 1.4.0 või uuemat. Palu administraatoril pistikprogramm uuendada.",
-      "unavailable": "Logi sellele serverile sisse ja lülita Alerts pistikprogramm sisse, et saada teavitusi.",
+      "unavailable": "Logige sellele serverile sisse ja veenduge, et hoiatused on sisse lülitatud, et saada teatisi.",
       "error": "Serveriga ei õnnestunud ühendust võtta. Termix proovib uuesti järgmisel rakenduse avamisel.",
       "notInThisBuild": "See versioon ei suuda teavitusi kuvada.",
       "noServers": "Ühenda server, et saada selle hoiatused siia.",

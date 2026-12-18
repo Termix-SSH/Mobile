@@ -460,7 +460,7 @@
     },
     "missingTab": {
       "thisIsTurnedOffOn": "Dit is op de server uitgeschakeld",
-      "comesBackHereWhenAn": "{{title}} verschijnt hier weer als een beheerder de plugin opnieuw inschakelt.",
+      "comesBackHereWhenAn": "{{title}} verschijnt hier weer als een beheerder het opnieuw inschakelt.",
       "closeTab": "Tabblad sluiten"
     },
     "navigation": {
@@ -620,7 +620,7 @@
       "notATermixServer": "Geen Termix-server",
       "theAddressDoesNotAnswer": "Het adres reageert niet zoals een Termix-server.",
       "syncIsOff": "Synchronisatie is uitgeschakeld",
-      "theSyncPluginIsOff": "De Sync-plugin is op deze server uitgeschakeld. Vraag een beheerder om deze in te schakelen onder Plugins.",
+      "theSyncPluginIsOff": "Synchronisatie is op deze server uitgeschakeld. Vraag een beheerder om het in te schakelen.",
       "differentUser": "Andere gebruiker",
       "youSignedInAsA": "Je bent ingelogd als een andere gebruiker dan waartoe dit serveraccount behoort.",
       "syncStopped": "Synchronisatie gestopt",
@@ -645,7 +645,7 @@
       "signedOut": "Uitgelogd",
       "theProxyAskedForIts": "De proxy vraagt om het wachtwoord.",
       "theProxyWantsYouTo": "De proxy wil dat je inlogt.",
-      "theSyncPluginIsOff": "De Sync-plugin is op deze server uitgeschakeld.",
+      "theSyncPluginIsOff": "Synchronisatie is op deze server uitgeschakeld.",
       "serverError": "Serverfout {{status}}"
     },
     "manager": {
@@ -759,7 +759,7 @@
       },
       "thisBuildHasNoSsh": "Deze build heeft geen SSH-engine. Gebruik de app uit de store of koppel een Termix-server om te verbinden.",
       "theHostsOnThisAre": "De hosts op deze {{deviceWord}} zijn nog niet geopend.",
-      "thisServerSHostsAre": "De hosts van deze server staan niet op deze {{deviceWord}}. Schakel de Sync-plugin op de server in om vanaf de {{deviceWord}} te verbinden.",
+      "thisServerSHostsAre": "De hosts van deze server staan niet op dit {{deviceWord}}. Schakel synchronisatie in op de server om vanaf dit {{deviceWord}} te verbinden.",
       "resolve": {
         "theSavedLoginIsNot": "De opgeslagen inloggegevens voor deze host staan niet op dit {{deviceWord}}, dus alleen de server kan inloggen"
       }
@@ -832,18 +832,6 @@
       "retrying": "Opnieuw proberen",
       "waiting": "Wachten",
       "failed": "Mislukt"
-    },
-    "gateways": {
-      "error": "Fout",
-      "gateways": "Gateways",
-      "gatewaysCanOnlyBeChanged": "Gateways kunnen alleen worden gewijzigd in Termix op het web.",
-      "noHandshake": "Geen handshake",
-      "rulesMissing": "Regels ontbreken",
-      "up": "Actief",
-      "pending": "In afwachting",
-      "applying": "Toepassen",
-      "down": "Offline",
-      "unreachable": "Onbereikbaar"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Nog geen tunnels. Voeg er een toe om een poort van de eindhost naar deze host te forwarden.",
@@ -1580,7 +1568,7 @@
       "back": "Terug",
       "actions": "Acties",
       "noActionsForThisHost": "Geen acties voor deze host",
-      "turnOnAPluginLike": "Schakel een plug-in in zoals Docker of Services voor deze host op de server.",
+      "turnOnAPluginLike": "Schakel iets in zoals Docker of Diensten voor deze host op de server.",
       "destructive": "Verwoestend",
       "changes": "Wijzigingen",
       "theActionCouldNotRun": "De actie kon niet worden uitgevoerd",
@@ -3368,7 +3356,7 @@
         "backgroundSessions": "Achtergrondsessies",
         "whatHappensToOpenSessions": "Wat er gebeurt met geopende sessies wanneer je de app verlaat",
         "serverAlerts": "Servermeldingen",
-        "alertsFromTheAlertsPlugin": "Meldingen van de Alerts-plugin op je server",
+        "alertsFromTheAlertsPlugin": "Meldingen van je server",
         "whatStaysOnThis": "Wat op dit {{deviceWord}} blijft staan",
         "hostsCredentialsAndSnippetsAre": "Hosts, referenties en snippets zijn hier versleuteld opgeslagen",
         "recentHosts": "Recente hosts",
@@ -3505,7 +3493,7 @@
       "syncNow": "Nu synchroniseren",
       "fix": "Oplossen",
       "thisServerReadsLiveAnd": "Deze server leest live en bewaart geen kopie op de {{deviceWord}}.",
-      "turnOnTheSyncPlugin": "Schakel de Sync-plugin in op de Plugins-pagina van de server en meld je hier opnieuw aan om een kopie op deze {{deviceWord}} te behouden.",
+      "turnOnTheSyncPlugin": "Schakel synchronisatie in op de server en meld je hier opnieuw aan om een kopie op dit {{deviceWord}} te bewaren.",
       "whatSyncs": "Wat wordt gesynchroniseerd",
       "turnedOffThatDataStays": "Uitgeschakeld, deze gegevens blijven alleen op deze {{deviceWord}}.",
       "conflicts": "Conflicten",
@@ -3863,7 +3851,7 @@
       "denied": "Meldingen zijn uitgeschakeld voor Termix. Schakel ze in via de instellingen van de telefoon.",
       "openSettings": "Instellingen openen",
       "outdated": "Deze server vereist Alerts 1.4.0 of nieuwer voor pushmeldingen. Vraag een beheerder om de plugin bij te werken.",
-      "unavailable": "Log in op deze server en schakel de Alerts-plugin in om meldingen te ontvangen.",
+      "unavailable": "Meld je aan bij deze server en zorg dat meldingen zijn ingeschakeld om notificaties te ontvangen.",
       "error": "De server is niet bereikbaar. Termix probeert het opnieuw de volgende keer dat de app wordt geopend.",
       "notInThisBuild": "Deze build kan geen meldingen weergeven.",
       "noServers": "Koppel een server om de meldingen ervan hier te ontvangen.",

@@ -462,7 +462,7 @@
     },
     "missingTab": {
       "thisIsTurnedOffOn": "Aceasta este dezactivată pe server",
-      "comesBackHereWhenAn": "{{title}} revine aici când un administrator activează din nou plugin-ul său.",
+      "comesBackHereWhenAn": "{{title}} revine aici când un administrator îl activează din nou.",
       "closeTab": "Închide fila"
     },
     "navigation": {
@@ -622,7 +622,7 @@
       "notATermixServer": "Nu este un server Termix",
       "theAddressDoesNotAnswer": "Adresa nu răspunde ca un server Termix.",
       "syncIsOff": "Sincronizarea este oprită",
-      "theSyncPluginIsOff": "Plugin-ul Sync este oprit pe acest server. Cere unui administrator să îl activeze în secțiunea Plugins.",
+      "theSyncPluginIsOff": "Sincronizarea este dezactivată pe acest server. Cereți unui administrator să o activeze.",
       "differentUser": "Utilizator diferit",
       "youSignedInAsA": "Te-ai autentificat ca un utilizator diferit de cel căruia îi aparține acest cont de server.",
       "syncStopped": "Sincronizarea s-a oprit",
@@ -647,7 +647,7 @@
       "signedOut": "Deconectat",
       "theProxyAskedForIts": "Proxy-ul a solicitat parola sa.",
       "theProxyWantsYouTo": "Proxy-ul dorește să te autentifici.",
-      "theSyncPluginIsOff": "Plugin-ul Sync este oprit pe acest server.",
+      "theSyncPluginIsOff": "Sincronizarea este dezactivată pe acest server.",
       "serverError": "Eroare de server {{status}}"
     },
     "manager": {
@@ -765,7 +765,7 @@
       },
       "thisBuildHasNoSsh": "Această versiune nu are motor SSH. Folosește aplicația din magazin sau asociază un server Termix pentru a te conecta.",
       "theHostsOnThisAre": "Gazdele de pe acest {{deviceWord}} nu sunt încă deschise.",
-      "thisServerSHostsAre": "Gazdele acestui server nu se află pe acest {{deviceWord}}. Activează pluginul Sync pe server pentru a te conecta de pe {{deviceWord}}.",
+      "thisServerSHostsAre": "Gazdele acestui server nu se află pe acest {{deviceWord}}. Activați sincronizarea pe server pentru a vă conecta de pe {{deviceWord}}.",
       "resolve": {
         "theSavedLoginIsNot": "Datele de autentificare salvate pentru această gazdă nu se află pe acest {{deviceWord}}, așa că doar serverul se poate autentifica"
       }
@@ -838,18 +838,6 @@
       "retrying": "Se reîncearcă",
       "waiting": "Se așteaptă",
       "failed": "Eșuat"
-    },
-    "gateways": {
-      "error": "Eroare",
-      "gateways": "Gateway-uri",
-      "gatewaysCanOnlyBeChanged": "Gateway-urile pot fi modificate doar în Termix pe web.",
-      "noHandshake": "Fără handshake",
-      "rulesMissing": "Reguli lipsă",
-      "up": "Activ",
-      "pending": "În așteptare",
-      "applying": "Se aplică",
-      "down": "Oprit",
-      "unreachable": "Nepotrivit"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Încă nu există tuneluri. Adaugă unul pentru a redirecționa un port de la gazda de capăt către această gazdă.",
@@ -1589,7 +1577,7 @@
       "back": "Înapoi",
       "actions": "Acțiuni",
       "noActionsForThisHost": "Nicio acțiune pentru această gazdă",
-      "turnOnAPluginLike": "Activează un plugin precum Docker sau Servicii pentru această gazdă pe server.",
+      "turnOnAPluginLike": "Activați funcții precum Docker sau Servicii pentru această gazdă pe server.",
       "destructive": "Distructiv",
       "changes": "Modificări",
       "theActionCouldNotRun": "Acțiunea nu a putut fi executată",
@@ -3387,7 +3375,7 @@
         "backgroundSessions": "Sesiuni în fundal",
         "whatHappensToOpenSessions": "Ce se întâmplă cu sesiunile deschise când părăsești aplicația",
         "serverAlerts": "Alerte de server",
-        "alertsFromTheAlertsPlugin": "Alerte de la pluginul Alerts de pe serverul tău",
+        "alertsFromTheAlertsPlugin": "Alerte de pe serverul dvs.",
         "whatStaysOnThis": "Ce rămâne pe acest {{deviceWord}}",
         "hostsCredentialsAndSnippetsAre": "Gazdele, acreditările și fragmentele sunt stocate criptate aici",
         "recentHosts": "Gazde recente",
@@ -3524,7 +3512,7 @@
       "syncNow": "Sincronizează acum",
       "fix": "Repară",
       "thisServerReadsLiveAnd": "Acest server citește în timp real și nu păstrează nicio copie pe {{deviceWord}}.",
-      "turnOnTheSyncPlugin": "Activează pluginul Sync în pagina Plugins a serverului, apoi autentifică-te din nou aici pentru a păstra o copie pe acest {{deviceWord}}.",
+      "turnOnTheSyncPlugin": "Activați sincronizarea pe server, apoi autentificați-vă din nou aici pentru a păstra o copie pe acest {{deviceWord}}.",
       "whatSyncs": "Ce se sincronizează",
       "turnedOffThatDataStays": "Dezactivat, acele date rămân doar pe acest {{deviceWord}}.",
       "conflicts": "Conflicte",
@@ -3886,7 +3874,7 @@
       "denied": "Notificările sunt oprite pentru Termix. Activează-le în setările telefonului.",
       "openSettings": "Deschide setările",
       "outdated": "Acest server necesită Alerts 1.4.0 sau o versiune mai nouă pentru notificările push. Cere unui administrator să actualizeze plugin-ul.",
-      "unavailable": "Autentifică-te pe acest server și activează plugin-ul Alerts pentru a primi notificări.",
+      "unavailable": "Autentificați-vă pe acest server și asigurați-vă că alertele sunt activate pentru a primi notificări.",
       "error": "Nu s-a putut contacta serverul. Termix va încerca din nou data viitoare când se deschide aplicația.",
       "notInThisBuild": "Această versiune nu poate afișa notificări.",
       "noServers": "Leagă un server pentru a-i primi alertele aici.",

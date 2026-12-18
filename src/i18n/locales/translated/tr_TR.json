@@ -460,7 +460,7 @@
     },
     "missingTab": {
       "thisIsTurnedOffOn": "Bu, sunucuda devre dışı bırakıldı",
-      "comesBackHereWhenAn": "{{title}}, bir yönetici eklentiyi tekrar etkinleştirdiğinde buraya geri dönecektir.",
+      "comesBackHereWhenAn": "{{title}}, yönetici tekrar açtığında buraya geri dönecek.",
       "closeTab": "Sekmeyi kapat"
     },
     "navigation": {
@@ -620,7 +620,7 @@
       "notATermixServer": "Termix sunucusu değil",
       "theAddressDoesNotAnswer": "Bu adres bir Termix sunucusu gibi yanıt vermiyor.",
       "syncIsOff": "Eşzamanlama kapalı",
-      "theSyncPluginIsOff": "Bu sunucuda Eşzamanlama eklentisi kapalı. Bir yöneticiden Eklentiler bölümünde açmasını isteyin.",
+      "theSyncPluginIsOff": "Bu sunucuda senkronizasyon kapalı. Bir yöneticiden açmasını isteyin.",
       "differentUser": "Farklı kullanıcı",
       "youSignedInAsA": "Bu sunucu hesabına ait olmayan farklı bir kullanıcı olarak giriş yaptınız.",
       "syncStopped": "Eşzamanlama durdu",
@@ -645,7 +645,7 @@
       "signedOut": "Çıkış yapıldı",
       "theProxyAskedForIts": "Proxy şifresini istedi.",
       "theProxyWantsYouTo": "Proxy giriş yapmanızı istiyor.",
-      "theSyncPluginIsOff": "Bu sunucuda Eşzamanlama eklentisi kapalı.",
+      "theSyncPluginIsOff": "Bu sunucuda senkronizasyon kapalı.",
       "serverError": "Sunucu hatası {{status}}"
     },
     "manager": {
@@ -759,7 +759,7 @@
       },
       "thisBuildHasNoSsh": "Bu derlemede SSH motoru yok. Mağazadaki uygulamayı kullanın veya bağlanmak için bir Termix sunucusu bağlayın.",
       "theHostsOnThisAre": "Bu {{deviceWord}}'daki ana bilgisayarlar henüz açık değil.",
-      "thisServerSHostsAre": "Bu sunucunun ana bilgisayarları bu {{deviceWord}}'da değil. {{deviceWord}}'dan bağlanmak için sunucuda Senkronizasyon eklentisini açın.",
+      "thisServerSHostsAre": "Bu sunucunun ana bilgisayarları bu {{deviceWord}} üzerinde değil. {{deviceWord}} üzerinden bağlanmak için sunucuda senkronizasyonu açın.",
       "resolve": {
         "theSavedLoginIsNot": "Bu ana bilgisayar için kayıtlı giriş bu {{deviceWord}} üzerinde olmadığından, yalnızca sunucu giriş yapabilir"
       }
@@ -832,18 +832,6 @@
       "retrying": "Yeniden deneniyor",
       "waiting": "Bekleniyor",
       "failed": "Başarısız"
-    },
-    "gateways": {
-      "error": "Hata",
-      "gateways": "Ağ Geçitleri",
-      "gatewaysCanOnlyBeChanged": "Ağ geçitleri yalnızca web üzerindeki Termix'te değiştirilebilir.",
-      "noHandshake": "El sıkışması yok",
-      "rulesMissing": "Kurallar eksik",
-      "up": "Aktif",
-      "pending": "Beklemede",
-      "applying": "Uygulanıyor",
-      "down": "Açık",
-      "unreachable": "Ulaşılamıyor"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Henüz tünel yok. Uç nokta sunucusundan bu sunucuya bir bağlantı noktası yönlendirmek için bir tünel ekleyin.",
@@ -1580,7 +1568,7 @@
       "back": "Geri",
       "actions": "İşlemler",
       "noActionsForThisHost": "Bu ana bilgisayar için işlem yok",
-      "turnOnAPluginLike": "Bu ana bilgisayar için sunucuda Docker veya Hizmetler gibi bir eklentiyi açın.",
+      "turnOnAPluginLike": "Bu ana bilgisayar için sunucuda Docker veya Hizmetler gibi bir özelliği açın.",
       "destructive": "Yıkıcı",
       "changes": "Değişiklikler",
       "theActionCouldNotRun": "İşlem çalıştırılamadı",
@@ -3368,7 +3356,7 @@
         "backgroundSessions": "Arka plan oturumları",
         "whatHappensToOpenSessions": "Uygulamadan ayrıldığınızda açık oturumlarla ne olacağı",
         "serverAlerts": "Sunucu uyarıları",
-        "alertsFromTheAlertsPlugin": "Sunucunuzdaki Uyarılar eklentisinden gelen uyarılar",
+        "alertsFromTheAlertsPlugin": "Sunucunuzdan gelen uyarılar",
         "whatStaysOnThis": "Bu {{deviceWord}} üzerinde ne kalacak",
         "hostsCredentialsAndSnippetsAre": "Sunucular, kimlik bilgileri ve komut parçacıkları burada şifreli olarak saklanır",
         "recentHosts": "Son sunucular",
@@ -3505,7 +3493,7 @@
       "syncNow": "Şimdi eşzamanla",
       "fix": "Düzelt",
       "thisServerReadsLiveAnd": "Bu sunucu canlı okur ve {{deviceWord}} üzerinde kopya tutmaz.",
-      "turnOnTheSyncPlugin": "Sunucunun Eklentiler sayfasında Eşzamanlama eklentisini açın, ardından bu {{deviceWord}} üzerinde bir kopya tutmak için burada tekrar giriş yapın.",
+      "turnOnTheSyncPlugin": "Sunucuda senkronizasyonu açın, ardından bu {{deviceWord}} üzerinde bir kopya tutmak için burada tekrar oturum açın.",
       "whatSyncs": "Neler eşzamanlanır",
       "turnedOffThatDataStays": "Kapalı, bu veri yalnızca bu {{deviceWord}} üzerinde kalır.",
       "conflicts": "Çakışmalar",
@@ -3863,7 +3851,7 @@
       "denied": "Termix için bildirimler kapalı. Telefonun ayarlarından açın.",
       "openSettings": "Ayarları aç",
       "outdated": "Bu sunucu, anlık bildirimler için Alerts 1.4.0 veya daha yeni bir sürüm gerektiriyor. Bir yöneticiden eklentiyi güncellemesini isteyin.",
-      "unavailable": "Bildirim almak için bu sunucuya giriş yapın ve Alerts eklentisini açın.",
+      "unavailable": "Bildirimler almak için bu sunucuda oturum açın ve uyarıların açık olduğundan emin olun.",
       "error": "Sunucuya ulaşılamadı. Termix, uygulama bir sonraki açılışta tekrar deneyecek.",
       "notInThisBuild": "Bu derleme bildirimleri gösteremiyor.",
       "noServers": "Uyarılarını burada almak için bir sunucu bağlayın.",

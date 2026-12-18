@@ -460,7 +460,7 @@
     },
     "missingTab": {
       "thisIsTurnedOffOn": "यह सर्वर पर बंद है",
-      "comesBackHereWhenAn": "{{title}} यहाँ वापस आ जाएगा जब एक प्रशासक इसका प्लगइन फिर से चालू कर देगा।",
+      "comesBackHereWhenAn": "{{title}} तब वापस यहाँ आता है जब एक प्रशासक इसे फिर से चालू करता है।",
       "closeTab": "टैब बंद करें"
     },
     "navigation": {
@@ -620,7 +620,7 @@
       "notATermixServer": "Termix सर्वर नहीं है",
       "theAddressDoesNotAnswer": "यह पता Termix सर्वर की तरह जवाब नहीं दे रहा है।",
       "syncIsOff": "सिंक बंद है",
-      "theSyncPluginIsOff": "इस सर्वर पर सिंक प्लगइन बंद है। एक प्रशासक से Plugins में इसे चालू करने के लिए कहें।",
+      "theSyncPluginIsOff": "इस सर्वर पर सिंक बंद है। किसी प्रशासक से इसे चालू करने के लिए कहें।",
       "differentUser": "अलग उपयोगकर्ता",
       "youSignedInAsA": "आपने इस सर्वर खाते से अलग उपयोगकर्ता के रूप में साइन इन किया है।",
       "syncStopped": "सिंक रुक गया",
@@ -645,7 +645,7 @@
       "signedOut": "साइन आउट हो गया",
       "theProxyAskedForIts": "प्रॉक्सी ने इसका पासवर्ड माँगा।",
       "theProxyWantsYouTo": "प्रॉक्सी चाहता है कि आप साइन इन करें।",
-      "theSyncPluginIsOff": "इस सर्वर पर सिंक प्लगइन बंद है।",
+      "theSyncPluginIsOff": "इस सर्वर पर सिंक बंद है।",
       "serverError": "सर्वर त्रुटि {{status}}"
     },
     "manager": {
@@ -759,7 +759,7 @@
       },
       "thisBuildHasNoSsh": "इस बिल्ड में कोई SSH इंजन नहीं है। स्टोर से ऐप का उपयोग करें, या कनेक्ट करने के लिए Termix सर्वर लिंक करें।",
       "theHostsOnThisAre": "इस {{deviceWord}} पर होस्ट अभी खुले नहीं हैं।",
-      "thisServerSHostsAre": "इस सर्वर के होस्ट इस {{deviceWord}} पर नहीं हैं। {{deviceWord}} से कनेक्ट करने के लिए सर्वर पर Sync प्लगइन चालू करें।",
+      "thisServerSHostsAre": "इस सर्वर के होस्ट इस {{deviceWord}} पर नहीं हैं। {{deviceWord}} से कनेक्ट करने के लिए सर्वर पर सिंक चालू करें।",
       "resolve": {
         "theSavedLoginIsNot": "इस होस्ट के लिए सेव लॉगिन इस {{deviceWord}} पर नहीं है, इसलिए केवल सर्वर ही साइन इन कर सकता है"
       }
@@ -832,18 +832,6 @@
       "retrying": "पुनः प्रयास हो रहा है",
       "waiting": "प्रतीक्षा में",
       "failed": "विफल"
-    },
-    "gateways": {
-      "error": "त्रुटि",
-      "gateways": "गेटवे",
-      "gatewaysCanOnlyBeChanged": "गेटवे केवल वेब पर Termix में बदले जा सकते हैं।",
-      "noHandshake": "कोई हैंडशेक नहीं",
-      "rulesMissing": "नियम अनुपलब्ध",
-      "up": "सक्रिय",
-      "pending": "प्रतीक्षारत",
-      "applying": "लागू हो रहा है",
-      "down": "बंद",
-      "unreachable": "अप्राप्य"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "अभी तक कोई टनल नहीं। एंडपॉइंट होस्ट से इस होस्ट पर पोर्ट फॉरवर्ड करने के लिए एक टनल जोड़ें।",
@@ -1580,7 +1568,7 @@
       "back": "वापस",
       "actions": "क्रियाएं",
       "noActionsForThisHost": "इस होस्ट के लिए कोई क्रिया नहीं",
-      "turnOnAPluginLike": "सर्वर पर इस होस्ट के लिए Docker या Services जैसे प्लगइन चालू करें।",
+      "turnOnAPluginLike": "सर्वर पर इस होस्ट के लिए Docker या Services जैसा कुछ चालू करें।",
       "destructive": "विनाशकारी",
       "changes": "परिवर्तन",
       "theActionCouldNotRun": "क्रिया नहीं चल सकी",
@@ -3368,7 +3356,7 @@
         "backgroundSessions": "बैकग्राउंड सत्र",
         "whatHappensToOpenSessions": "जब आप ऐप छोड़ते हैं तो खुले सत्रों के साथ क्या होता है",
         "serverAlerts": "सर्वर अलर्ट",
-        "alertsFromTheAlertsPlugin": "आपके सर्वर पर अलर्ट प्लगइन से अलर्ट",
+        "alertsFromTheAlertsPlugin": "आपके सर्वर से अलर्ट",
         "whatStaysOnThis": "इस {{deviceWord}} पर क्या रहता है",
         "hostsCredentialsAndSnippetsAre": "होस्ट, क्रेडेंशियल्स और स्निपेट यहाँ एन्क्रिप्टेड रूप में संग्रहीत हैं",
         "recentHosts": "हाल के होस्ट",
@@ -3505,7 +3493,7 @@
       "syncNow": "अभी सिंक करें",
       "fix": "ठीक करें",
       "thisServerReadsLiveAnd": "यह सर्वर लाइव पढ़ता है और {{deviceWord}} पर कोई कॉपी नहीं रखता।",
-      "turnOnTheSyncPlugin": "सर्वर के प्लगइन पेज पर सिंक प्लगइन चालू करें, फिर इस {{deviceWord}} पर एक कॉपी रखने के लिए यहाँ फिर से साइन इन करें।",
+      "turnOnTheSyncPlugin": "सर्वर पर सिंक चालू करें, फिर इस {{deviceWord}} पर एक कॉपी रखने के लिए यहाँ फिर से साइन इन करें।",
       "whatSyncs": "क्या सिंक होता है",
       "turnedOffThatDataStays": "बंद कर दिया गया है, वह डेटा केवल इस {{deviceWord}} पर रहता है।",
       "conflicts": "संघर्ष",
@@ -3863,7 +3851,7 @@
       "denied": "Termix के लिए नोटिफिकेशन बंद हैं। फ़ोन की सेटिंग्स में उन्हें चालू करें।",
       "openSettings": "सेटिंग्स खोलें",
       "outdated": "पुश नोटिफिकेशन के लिए इस सर्वर को Alerts 1.4.0 या नया वर्जन चाहिए। एडमिन से प्लगइन अपडेट करने के लिए कहें।",
-      "unavailable": "नोटिफिकेशन प्राप्त करने के लिए इस सर्वर में साइन इन करें और Alerts प्लगइन चालू करें।",
+      "unavailable": "सर्वर पर साइन इन करें और सुनिश्चित करें कि इसमें अलर्ट चालू हैं ताकि आप सूचनाएं प्राप्त कर सकें।",
       "error": "सर्वर तक नहीं पहुँच सका। Termix अगली बार ऐप खुलने पर पुनः प्रयास करेगा।",
       "notInThisBuild": "यह बिल्ड नोटिफिकेशन नहीं दिखा सकता।",
       "noServers": "यहाँ इसके अलर्ट प्राप्त करने के लिए एक सर्वर लिंक करें।",

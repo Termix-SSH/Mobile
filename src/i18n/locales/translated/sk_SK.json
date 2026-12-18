@@ -464,7 +464,7 @@
     },
     "missingTab": {
       "thisIsTurnedOffOn": "Toto je na serveri vypnuté",
-      "comesBackHereWhenAn": "{{title}} sa sem vráti, keď administrátor znova zapne jeho plugin.",
+      "comesBackHereWhenAn": "Sekcia {{title}} sa sem vráti, keď ju administrátor znova zapne.",
       "closeTab": "Zavrieť kartu"
     },
     "navigation": {
@@ -624,7 +624,7 @@
       "notATermixServer": "Nie je to server Termix",
       "theAddressDoesNotAnswer": "Adresa neodpovedá ako server Termix.",
       "syncIsOff": "Synchronizácia je vypnutá",
-      "theSyncPluginIsOff": "Plugin Synchronizácia je na tomto serveri vypnutý. Požiadajte administrátora, aby ho zapol v časti Pluginy.",
+      "theSyncPluginIsOff": "Synchronizácia je na tomto serveri vypnutá. Požiadajte administrátora, aby ju zapol.",
       "differentUser": "Iný používateľ",
       "youSignedInAsA": "Prihlásili ste sa ako iný používateľ, než ku ktorému patrí tento účet servera.",
       "syncStopped": "Synchronizácia bola zastavená",
@@ -649,7 +649,7 @@
       "signedOut": "Odhlásené",
       "theProxyAskedForIts": "Proxy vyžiadala svoje heslo.",
       "theProxyWantsYouTo": "Proxy vyžaduje prihlásenie.",
-      "theSyncPluginIsOff": "Plugin Synchronizácia je na tomto serveri vypnutý.",
+      "theSyncPluginIsOff": "Synchronizácia je na tomto serveri vypnutá.",
       "serverError": "Chyba servera {{status}}"
     },
     "manager": {
@@ -771,7 +771,7 @@
       },
       "thisBuildHasNoSsh": "Táto zostava nemá SSH engine. Použite aplikáciu zo obchodu alebo prepojte server Termix na pripojenie.",
       "theHostsOnThisAre": "Hostitelia na tomto {{deviceWord}} ešte nie sú otvorené.",
-      "thisServerSHostsAre": "Hostitelia tohto servera nie sú na tomto {{deviceWord}}. Zapnite plugin Sync na serveri na pripojenie z {{deviceWord}}.",
+      "thisServerSHostsAre": "Hostitelia tohto servera nie sú na tomto {{deviceWord}}. Zapnite synchronizáciu na serveri, aby ste sa mohli pripojiť z {{deviceWord}}.",
       "resolve": {
         "theSavedLoginIsNot": "Uložené prihlasovacie údaje pre tento host nie sú na tomto {{deviceWord}}, takže sa môže prihlásiť len server"
       }
@@ -844,18 +844,6 @@
       "retrying": "Opakované skúšanie",
       "waiting": "Čaká sa",
       "failed": "Zlyhalo"
-    },
-    "gateways": {
-      "error": "Chyba",
-      "gateways": "Brány",
-      "gatewaysCanOnlyBeChanged": "Brány sa dajú zmeniť iba v Termixe na webe.",
-      "noHandshake": "Žiadne uzatvorenie spojenia",
-      "rulesMissing": "Chýbajúce pravidlá",
-      "up": "Aktívne",
-      "pending": "Čaká sa",
-      "applying": "Aplikuje sa",
-      "down": "Vypnutý",
-      "unreachable": "Nedostupný"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Zatiaľ žiadne tunely. Pridajte jeden na presmerovanie portu z koncového hostiteľa na tento hostiteľ.",
@@ -1598,7 +1586,7 @@
       "back": "Späť",
       "actions": "Akcie",
       "noActionsForThisHost": "Žiadne akcie pre tohoto hostiteľa",
-      "turnOnAPluginLike": "Na serveri pre tohoto hostiteľa zapnite plugin ako Docker alebo Services.",
+      "turnOnAPluginLike": "Pre tohoto hostiteľa na serveri zapnite funkciu ako Docker alebo Služby.",
       "destructive": "Destruktívne",
       "changes": "Zmeny",
       "theActionCouldNotRun": "Akciu sa nepodarilo spustiť",
@@ -3406,7 +3394,7 @@
         "backgroundSessions": "Relácie na pozadí",
         "whatHappensToOpenSessions": "Čo sa stane s otvorenými reláciami, keď opustíte aplikáciu",
         "serverAlerts": "Upozornenia zo servera",
-        "alertsFromTheAlertsPlugin": "Upozornenia z pluginu Alerts na vašom serveri",
+        "alertsFromTheAlertsPlugin": "Upozornenia z vášho servera",
         "whatStaysOnThis": "Čo zostane na tomto {{deviceWord}}",
         "hostsCredentialsAndSnippetsAre": "Hostitelia, poverenia a útržky sú tu uložené šifrované",
         "recentHosts": "Nedávni hostitelia",
@@ -3543,7 +3531,7 @@
       "syncNow": "Synchronizovať teraz",
       "fix": "Opraviť",
       "thisServerReadsLiveAnd": "Tento server číta živé údaje a neuchováva žiadnu kópiu na {{deviceWord}}.",
-      "turnOnTheSyncPlugin": "Zapnite plugin Synchronizácia na stránke Pluginov servera a potom sa tu znova prihláste, aby ste si na tomto {{deviceWord}} uchovali kópiu.",
+      "turnOnTheSyncPlugin": "Zapnite synchronizáciu na serveri a potom sa tu znova prihláste, aby ste si na tomto {{deviceWord}} uchovali kópiu.",
       "whatSyncs": "Čo sa synchronizuje",
       "turnedOffThatDataStays": "Vypnuté, tieto údaje zostanú len na tomto {{deviceWord}}.",
       "conflicts": "Konflikty",
@@ -3909,7 +3897,7 @@
       "denied": "Notifikácie pre Termix sú vypnuté. Zapnite ich v nastaveniach telefónu.",
       "openSettings": "Otvoriť nastavenia",
       "outdated": "Tento server potrebuje zásuvný modul Alerts vo verzii 1.4.0 alebo novšej pre push notifikácie. Požiadajte správcu, aby aktualizoval zásuvný modul.",
-      "unavailable": "Prihláste sa na tento server a zapnite zásuvný modul Alerts, aby ste dostávali notifikácie.",
+      "unavailable": "Prihláste sa na tento server a uistite sa, že má zapnuté upozornenia, aby ste dostávali notifikácie.",
       "error": "Nepodarilo sa spojiť so serverom. Termix to skúsi znova pri ďalšom otvorení aplikácie.",
       "notInThisBuild": "Táto zostava nedokáže zobrazovať notifikácie.",
       "noServers": "Prepojte server, aby ste tu dostávali jeho upozornenia.",

@@ -458,7 +458,7 @@
     },
     "missingTab": {
       "thisIsTurnedOffOn": "此功能已在伺服器上關閉",
-      "comesBackHereWhenAn": "當管理員重新啟用其外掛時，{{title}} 會回到這裡。",
+      "comesBackHereWhenAn": "{{title}} 會在管理員重新啟用時回到這裡。",
       "closeTab": "關閉分頁"
     },
     "navigation": {
@@ -618,7 +618,7 @@
       "notATermixServer": "非 Termix 伺服器",
       "theAddressDoesNotAnswer": "該位址的回應不符合 Termix 伺服器的特徵。",
       "syncIsOff": "同步已關閉",
-      "theSyncPluginIsOff": "此伺服器上的同步外掛已關閉。請管理員在「外掛」中將其開啟。",
+      "theSyncPluginIsOff": "此伺服器已關閉同步功能。請管理員將其開啟。",
       "differentUser": "使用者不同",
       "youSignedInAsA": "您登入的使用者與此伺服器帳戶所屬的使用者不同。",
       "syncStopped": "同步已停止",
@@ -643,7 +643,7 @@
       "signedOut": "已登出",
       "theProxyAskedForIts": "代理伺服器要求輸入密碼。",
       "theProxyWantsYouTo": "代理伺服器要求您登入。",
-      "theSyncPluginIsOff": "此伺服器上的同步外掛已關閉。",
+      "theSyncPluginIsOff": "此伺服器已關閉同步功能。",
       "serverError": "伺服器錯誤 {{status}}"
     },
     "manager": {
@@ -753,7 +753,7 @@
       },
       "thisBuildHasNoSsh": "此版本沒有 SSH 引擎。請使用商店中的應用程式，或連結 Termix 伺服器以進行連線。",
       "theHostsOnThisAre": "此 {{deviceWord}} 上的主機尚未開啟。",
-      "thisServerSHostsAre": "此伺服器的主機不在此 {{deviceWord}} 上。請在伺服器上啟用同步外掛程式，以便從此 {{deviceWord}} 連線。",
+      "thisServerSHostsAre": "此伺服器的主機不在這個 {{deviceWord}} 上。請在伺服器上開啟同步功能，以便從 {{deviceWord}} 連線。",
       "resolve": {
         "theSavedLoginIsNot": "此主機的已儲存登入資訊不在這個 {{deviceWord}} 上，因此只有伺服器可以登入"
       }
@@ -825,18 +825,6 @@
       "retrying": "重試中",
       "waiting": "等待中",
       "failed": "失敗"
-    },
-    "gateways": {
-      "error": "錯誤",
-      "gateways": "閘道",
-      "gatewaysCanOnlyBeChanged": "閘道只能在網頁版 Termix 中變更。",
-      "noHandshake": "無交握",
-      "rulesMissing": "規則遺失",
-      "up": "正常",
-      "pending": "等待中",
-      "applying": "正在套用",
-      "down": "離線",
-      "unreachable": "無法連線"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "尚無隧道。新增一個隧道，將端點主機的埠號轉發至此主機。",
@@ -1570,7 +1558,7 @@
       "back": "返回",
       "actions": "動作",
       "noActionsForThisHost": "此主機沒有可用動作",
-      "turnOnAPluginLike": "在伺服器上為此主機啟用 Docker 或 Services 等外掛程式。",
+      "turnOnAPluginLike": "在伺服器上為此主機啟用 Docker 或 Services 等插件。",
       "destructive": "具破壞性",
       "changes": "變更",
       "theActionCouldNotRun": "動作無法執行",
@@ -3348,7 +3336,7 @@
         "backgroundSessions": "背景工作階段",
         "whatHappensToOpenSessions": "離開應用程式時，開啟的工作階段會如何處理",
         "serverAlerts": "伺服器警示",
-        "alertsFromTheAlertsPlugin": "來自伺服器上 Alerts 外掛程式的警示",
+        "alertsFromTheAlertsPlugin": "來自您伺服器的警示",
         "whatStaysOnThis": "保留在此 {{deviceWord}} 上的資料",
         "hostsCredentialsAndSnippetsAre": "主機、憑證與程式碼片段會加密儲存於此",
         "recentHosts": "最近使用的主機",
@@ -3485,7 +3473,7 @@
       "syncNow": "立即同步",
       "fix": "修復",
       "thisServerReadsLiveAnd": "此伺服器採用即時讀取模式，不會在此 {{deviceWord}} 上保留副本。",
-      "turnOnTheSyncPlugin": "請在伺服器的「外掛程式」頁面啟用同步外掛程式，然後在此重新登入，即可在此 {{deviceWord}} 上保留副本。",
+      "turnOnTheSyncPlugin": "在伺服器上開啟同步功能，然後在此重新登入，以在此 {{deviceWord}} 上保留副本。",
       "whatSyncs": "同步項目",
       "turnedOffThatDataStays": "已關閉，該資料僅保留在此 {{deviceWord}} 上。",
       "conflicts": "衝突",
@@ -3839,7 +3827,7 @@
       "denied": "Termix 的通知已關閉。請在手機設定中開啟。",
       "openSettings": "開啟設定",
       "outdated": "此伺服器需要 Alerts 1.4.0 或更新版本才能使用推送通知。請要求管理員更新外掛程式。",
-      "unavailable": "請登入此伺服器並開啟 Alerts 外掛程式以接收通知。",
+      "unavailable": "請登入此伺服器，並確保已開啟警示功能，以接收通知。",
       "error": "無法連線至伺服器。Termix 會在下次開啟應用程式時重試。",
       "notInThisBuild": "此版本無法顯示通知。",
       "noServers": "連結伺服器以在此處接收其警示。",

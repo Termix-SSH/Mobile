@@ -460,7 +460,7 @@
     },
     "missingTab": {
       "thisIsTurnedOffOn": "Ez kikapcsolva van a szerveren",
-      "comesBackHereWhenAn": "{{title}} akkor jelenik meg újra, ha egy rendszergazda újra bekapcsolja a bővítményt.",
+      "comesBackHereWhenAn": "A(z) {{title}} itt jelenik meg újra, amikor egy rendszergazda újra bekapcsolja.",
       "closeTab": "Lap bezárása"
     },
     "navigation": {
@@ -620,7 +620,7 @@
       "notATermixServer": "Nem Termix szerver",
       "theAddressDoesNotAnswer": "A cím nem úgy válaszol, mint egy Termix szerver.",
       "syncIsOff": "A szinkronizálás ki van kapcsolva",
-      "theSyncPluginIsOff": "A Sync bővítmény ki van kapcsolva ezen a szerveren. Kérjen meg egy rendszergazdát, hogy kapcsolja be a Bővítmények menüpontban.",
+      "theSyncPluginIsOff": "A szinkronizálás ki van kapcsolva ezen a szerveren. Kérjen meg egy rendszergazdát, hogy kapcsolja be.",
       "differentUser": "Másik felhasználó",
       "youSignedInAsA": "Másik felhasználóként jelentkezett be, mint amelyikhez ez a szerverfiatal tartozik.",
       "syncStopped": "A szinkronizálás leállt",
@@ -645,7 +645,7 @@
       "signedOut": "Kijelentkezve",
       "theProxyAskedForIts": "A proxy a jelszavát kérte.",
       "theProxyWantsYouTo": "A proxy bejelentkezést kér.",
-      "theSyncPluginIsOff": "A Sync bővítmény ki van kapcsolva ezen a szerveren.",
+      "theSyncPluginIsOff": "A szinkronizálás ki van kapcsolva ezen a szerveren.",
       "serverError": "Szerverhiba {{status}}"
     },
     "manager": {
@@ -759,7 +759,7 @@
       },
       "thisBuildHasNoSsh": "Ez a verzió nem tartalmaz SSH motort. Használja az áruházban elérhető alkalmazást, vagy hozzon létre egy Termix szervert a csatlakozáshoz.",
       "theHostsOnThisAre": "A(z) {{deviceWord}} eszközön lévő hostok még nem nyitottak.",
-      "thisServerSHostsAre": "Ez a szerver hostjai nem találhatók ezen a(z) {{deviceWord}} eszközön. Kapcsolja be a Sync bővítményt a szerveren, hogy csatlakozhasson a(z) {{deviceWord}} eszközről.",
+      "thisServerSHostsAre": "Ez a szerver hostjai nem találhatók meg ezen a(z) {{deviceWord}} eszközön. Kapcsolja be a szinkronizálást a szerveren, hogy csatlakozhasson a(z) {{deviceWord}} eszközről.",
       "resolve": {
         "theSavedLoginIsNot": "Ennek a hosztnak a mentett bejelentkezési adatai nincsenek ezen a {{deviceWord}} eszközön, így csak a szerver tud bejelentkezni."
       }
@@ -832,18 +832,6 @@
       "retrying": "Újrapróbálás",
       "waiting": "Várakozás",
       "failed": "Sikertelen"
-    },
-    "gateways": {
-      "error": "Hiba",
-      "gateways": "Kapuk",
-      "gatewaysCanOnlyBeChanged": "A kapukat csak a Termix webes felületén lehet módosítani.",
-      "noHandshake": "Nincs kézfogás",
-      "rulesMissing": "Szabályok hiányoznak",
-      "up": "Aktív",
-      "pending": "Folyamatban",
-      "applying": "Alkalmazás",
-      "down": "Leállítva",
-      "unreachable": "Elérhetetlen"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Még nincsenek alagutak. Hozzon létre egyet a végpont gazdagépről erre a gazdagépre irányuló porttovábbításhoz.",
@@ -1580,7 +1568,7 @@
       "back": "Vissza",
       "actions": "Műveletek",
       "noActionsForThisHost": "Nincsenek műveletek ehhez a hoszthoz",
-      "turnOnAPluginLike": "Kapcsold be a Docker vagy a Services bővítményt ehhez a hoszthoz a szerveren.",
+      "turnOnAPluginLike": "Kapcsolja be a Docker vagy a Szolgáltatások hasonló funkciót ehhez a hosthoz a szerveren.",
       "destructive": "Megsemmisítő",
       "changes": "Változtatások",
       "theActionCouldNotRun": "A művelet nem futtatható",
@@ -3368,7 +3356,7 @@
         "backgroundSessions": "Háttérben futó munkamenetek",
         "whatHappensToOpenSessions": "Mi történik a nyitott munkamenetekkel, amikor elhagyja az alkalmazást",
         "serverAlerts": "Szerverértesítések",
-        "alertsFromTheAlertsPlugin": "Értesítések a szerverén futó Alerts bővítményből",
+        "alertsFromTheAlertsPlugin": "Riasztások a szerveréről",
         "whatStaysOnThis": "Mi marad meg ezen a(z) {{deviceWord}}n",
         "hostsCredentialsAndSnippetsAre": "A gazdagépek, hitelesítő adatok és parancsmentsétek titkosítva vannak tárolva itt",
         "recentHosts": "Legutóbbi gazdagépek",
@@ -3505,7 +3493,7 @@
       "syncNow": "Szinkronizálás most",
       "fix": "Javítás",
       "thisServerReadsLiveAnd": "Ez a szerver élőben olvassa az adatokat, és nem tart másolatot a(z) {{deviceWord}} eszközön.",
-      "turnOnTheSyncPlugin": "Kapcsolja be a Szinkron bővítményt a szerver Bővítmények oldalán, majd jelentkezzen be újra ide, hogy egy másolatot tartson ezen a(z) {{deviceWord}} eszközön.",
+      "turnOnTheSyncPlugin": "Kapcsolja be a szinkronizálást a szerveren, majd jelentkezzen be újra itt, hogy egy másolatot tartsen meg ezen a(z) {{deviceWord}} eszközön.",
       "whatSyncs": "Mi szinkronizálódik",
       "turnedOffThatDataStays": "Kikapcsolva, az adat csak ezen a(z) {{deviceWord}} eszközön marad.",
       "conflicts": "Ütközések",
@@ -3863,7 +3851,7 @@
       "denied": "Az értesítések kikapcsolva vannak a Termix számára. Kapcsold be őket a telefon beállításaiban.",
       "openSettings": "Beállítások megnyitása",
       "outdated": "Ennek a szervernek az Alerts 1.4.0 vagy újabb verziója szükséges a push értesítésekhez. Kérj egy rendszergazdát, hogy frissítse a bővítményt.",
-      "unavailable": "Jelentkezz be erre a szerverre, és kapcsold be az Alerts bővítményt az értesítésekhez.",
+      "unavailable": "Jelentkezzen be erre a szerverre, és győződjön meg róla, hogy a riasztások be vannak kapcsolva, hogy értesítéseket kapjon.",
       "error": "Nem sikerült elérni a szervert. A Termix legközelebb újra megpróbálja, amikor az alkalmazás megnyílik.",
       "notInThisBuild": "Ez a verzió nem tudja megjeleníteni az értesítéseket.",
       "noServers": "Kapcsold össze egy szervert, hogy itt kapd meg az értesítéseit.",

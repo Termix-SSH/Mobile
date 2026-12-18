@@ -458,7 +458,7 @@
     },
     "missingTab": {
       "thisIsTurnedOffOn": "此功能在服务器上已关闭",
-      "comesBackHereWhenAn": "当管理员重新启用其插件时，{{title}} 将重新出现在这里。",
+      "comesBackHereWhenAn": "{{title}} 会在管理员重新启用它时回到这里。",
       "closeTab": "关闭标签页"
     },
     "navigation": {
@@ -618,7 +618,7 @@
       "notATermixServer": "非 Termix 服务器",
       "theAddressDoesNotAnswer": "该地址的响应不符合 Termix 服务器的特征。",
       "syncIsOff": "同步已关闭",
-      "theSyncPluginIsOff": "此服务器上的同步插件已关闭。请联系管理员在插件中将其开启。",
+      "theSyncPluginIsOff": "此服务器上的同步功能已关闭。请联系管理员将其开启。",
       "differentUser": "用户不同",
       "youSignedInAsA": "您登录的用户与此服务器账户所属的用户不同。",
       "syncStopped": "同步已停止",
@@ -643,7 +643,7 @@
       "signedOut": "已退出登录",
       "theProxyAskedForIts": "代理要求输入其密码。",
       "theProxyWantsYouTo": "代理要求您登录。",
-      "theSyncPluginIsOff": "此服务器上的同步插件已关闭。",
+      "theSyncPluginIsOff": "此服务器上的同步功能已关闭。",
       "serverError": "服务器错误 {{status}}"
     },
     "manager": {
@@ -753,7 +753,7 @@
       },
       "thisBuildHasNoSsh": "此版本没有 SSH 引擎。请使用应用商店中的应用，或关联 Termix 服务器以进行连接。",
       "theHostsOnThisAre": "此 {{deviceWord}} 上的主机尚未开放。",
-      "thisServerSHostsAre": "此服务器的主机不在本 {{deviceWord}} 上。请在服务器上启用 Sync 插件，以便从此 {{deviceWord}} 连接。",
+      "thisServerSHostsAre": "此服务器的主机不在当前 {{deviceWord}} 上。请在服务器上开启同步功能，以便从 {{deviceWord}} 连接。",
       "resolve": {
         "theSavedLoginIsNot": "此主机的保存登录信息不在此 {{deviceWord}} 上，因此只有服务器可以登录"
       }
@@ -825,18 +825,6 @@
       "retrying": "正在重试",
       "waiting": "等待中",
       "failed": "失败"
-    },
-    "gateways": {
-      "error": "错误",
-      "gateways": "网关",
-      "gatewaysCanOnlyBeChanged": "网关只能在 Web 版 Termix 中更改。",
-      "noHandshake": "无握手",
-      "rulesMissing": "缺少规则",
-      "up": "运行中",
-      "pending": "等待中",
-      "applying": "应用中",
-      "down": "已断开",
-      "unreachable": "无法访问"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "暂无隧道。添加一个隧道，将端点主机的端口转发到当前主机。",
@@ -1570,7 +1558,7 @@
       "back": "返回",
       "actions": "操作",
       "noActionsForThisHost": "此主机没有可用操作",
-      "turnOnAPluginLike": "在服务器上为此主机启用 Docker 或 Services 等插件。",
+      "turnOnAPluginLike": "在服务器上为此主机启用 Docker 或 Services 之类的插件。",
       "destructive": "破坏性",
       "changes": "更改",
       "theActionCouldNotRun": "操作无法运行",
@@ -3348,7 +3336,7 @@
         "backgroundSessions": "后台会话",
         "whatHappensToOpenSessions": "离开应用时已打开会话的处理方式",
         "serverAlerts": "服务器警报",
-        "alertsFromTheAlertsPlugin": "来自服务器上 Alerts 插件的警报",
+        "alertsFromTheAlertsPlugin": "来自您服务器的警报",
         "whatStaysOnThis": "保留在此 {{deviceWord}} 上的内容",
         "hostsCredentialsAndSnippetsAre": "主机、凭据和代码片段均加密存储于此",
         "recentHosts": "最近使用的主机",
@@ -3485,7 +3473,7 @@
       "syncNow": "立即同步",
       "fix": "修复",
       "thisServerReadsLiveAnd": "此服务器读取实时数据，不在 {{deviceWord}} 上保留副本。",
-      "turnOnTheSyncPlugin": "在服务器的插件页面中启用同步插件，然后在此处重新登录，以便在此 {{deviceWord}} 上保留副本。",
+      "turnOnTheSyncPlugin": "请在服务器上开启同步功能，然后在此处重新登录，以便在 {{deviceWord}} 上保留副本。",
       "whatSyncs": "同步内容",
       "turnedOffThatDataStays": "已关闭，该数据仅保留在此 {{deviceWord}} 上。",
       "conflicts": "冲突",
@@ -3839,7 +3827,7 @@
       "denied": "Termix 的通知已关闭。请在手机设置中将其开启。",
       "openSettings": "打开设置",
       "outdated": "此服务器需要 Alerts 1.4.0 或更高版本才能使用推送通知。请要求管理员更新插件。",
-      "unavailable": "登录到此服务器并开启 Alerts 插件以接收通知。",
+      "unavailable": "请登录此服务器，并确保已开启警报功能，以接收通知。",
       "error": "无法连接到服务器。Termix 将在下次打开应用时重试。",
       "notInThisBuild": "此构建版本无法显示通知。",
       "noServers": "链接服务器以在此处接收其警报。",
