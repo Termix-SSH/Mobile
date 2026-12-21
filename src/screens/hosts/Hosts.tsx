@@ -1,7 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   ActivityIndicator,
-  Platform,
   Pressable,
   RefreshControl,
   ScrollView,
@@ -23,7 +22,6 @@ import {
   Pin,
   PinOff,
   Plus,
-  Radar,
   RefreshCw,
   Search,
   Server,
@@ -42,7 +40,6 @@ import {
   useHostFilters,
   useSettingsLinks,
 } from "@/core/features";
-import { TailscaleDevices } from "@/features/tailscale/TailscaleDevices";
 import CredentialListModal from "@/screens/hosts/CredentialListModal";
 import { HostActionSheet } from "@/screens/hosts/HostActionSheet";
 import HostEditor from "@/screens/hosts/editor/HostEditor";
@@ -152,7 +149,6 @@ export default function Hosts() {
   const hostFilters = useHostFilters();
   const settingsLinks = useSettingsLinks();
   const canQuickConnect = useCapability("host.quickConnect");
-  const tailscaleAvailable = useCapability("hosts.discovery");
   const data = useHostsData();
   const { repos, hosts, getHostStatus, metrics } = data;
 
@@ -172,14 +168,12 @@ export default function Hosts() {
   const [formDraft, setFormDraft] = useState<Partial<SSHHost>>();
   const [formOpen, setFormOpen] = useState(false);
   const [quickConnectOpen, setQuickConnectOpen] = useState(false);
-  const [tailscaleDevicesOpen, setTailscaleDevicesOpen] = useState(false);
   const [credentialListOpen, setCredentialListOpen] = useState(false);
   const [selected, setSelected] = useState<Set<number> | null>(null);
   const [moving, setMoving] = useState(false);
   const [nesting, setNesting] = useState(false);
   const [reorder, setReorder] = useState(false);
 
-  const pendingTailscaleFormRef = useRef(false);
   // Set once folders were opened or closed, so a reload keeps that choice.
   const expansionInitializedRef = useRef(false);
 
@@ -533,20 +527,6 @@ export default function Hosts() {
     setFormOpen(true);
   };
 
-  const addTailscaleHost = (draft: Partial<SSHHost>) => {
-    pendingTailscaleFormRef.current = Platform.OS === "ios";
-    setTailscaleDevicesOpen(false);
-    setFormHost(null);
-    setFormDraft(draft);
-    if (!pendingTailscaleFormRef.current) setFormOpen(true);
-  };
-
-  const handleTailscaleDismiss = () => {
-    if (!pendingTailscaleFormRef.current) return;
-    pendingTailscaleFormRef.current = false;
-    setFormOpen(true);
-  };
-
   const startReorder = () => {
     setSheet(null);
     if (sortKey !== "default" || q || isFilterActive) {
@@ -885,17 +865,6 @@ export default function Hosts() {
             setCredentialListOpen(true);
           }}
         />
-        {tailscaleAvailable ? (
-          <SheetRow
-            icon={<Radar size={18} color={color("foreground")} />}
-            label={tr("hosts.tailscaleDevices")}
-            onPress={() => {
-              setSheet(null);
-              pendingTailscaleFormRef.current = false;
-              setTailscaleDevicesOpen(true);
-            }}
-          />
-        ) : null}
         <SheetRow
           icon={<RefreshCw size={18} color={color("foreground")} />}
           label={tr("hosts.refresh")}
@@ -1018,13 +987,6 @@ export default function Hosts() {
       <QuickConnect
         visible={quickConnectOpen}
         onClose={() => setQuickConnectOpen(false)}
-      />
-
-      <TailscaleDevices
-        visible={tailscaleDevicesOpen}
-        onClose={() => setTailscaleDevicesOpen(false)}
-        onDismiss={handleTailscaleDismiss}
-        onAddHost={addTailscaleHost}
       />
     </Screen>
   );

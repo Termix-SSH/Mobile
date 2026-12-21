@@ -370,40 +370,6 @@
       "theAppDoesNotLet": "The app does not let plugins use this route.",
       "thisBuildCanTReach": "This build can't reach this server safely."
     },
-    "support": {
-      "needsANewerVersionOf": "Needs a newer version of the app",
-      "updateThePluginOnThe": "Update the plugin on the server",
-      "theAppHasItsOwn": "The app has its own look",
-      "notInTheAppYet": "Not in the app yet",
-      "linkAServerToUse": "Link a server to use it",
-      "opensInTheAppFrom": "Opens in the app from the server",
-      "runsOnTheServer": "Runs on the server",
-      "throughTheServer": "Through the server",
-      "inTheApp": "In the app",
-      "webView": "Web view",
-      "onTheServer": "On the server",
-      "appLook": "App look",
-      "notInTheApp": "Not in the app",
-      "safeMode": "Safe mode",
-      "notRunning": "Not running",
-      "notInstalled": "Not installed",
-      "notOnThisServer": "Not on this server",
-      "thePluginIsNotInstalled": "The plugin is not installed on this server.",
-      "turnedOffOnTheServer": "Turned off on the server",
-      "itOpensHereAgainWhen": "It opens here again when an admin turns it on.",
-      "notRunningOnTheServer": "Not running on the server",
-      "theServerIsInSafe": "The server is in safe mode, so only look plugins run.",
-      "thePluginDidNotStart": "The plugin did not start. An admin can check it in Plugins.",
-      "thisPluginIsNotAvailable": "This plugin is not available",
-      "itIsNotMadeFor": "It is not made for the app.",
-      "offOnThisServer": "off on this server",
-      "notRunningOnThisServer": "not running on this server",
-      "notOnThisServer2": "not on this server",
-      "notInTheAppYet2": "Not in the app yet | on this server",
-      "worksOnThis": "Works on this {{deviceWord}}",
-      "andServer": "{{DeviceWord}} and server",
-      "deviceOnly": "{{DeviceWord}} only | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "Reload"
     },
@@ -416,6 +382,23 @@
       "notANumber": "That is not a number",
       "atLeast": "It has to be {{min}} or more",
       "atMost": "It has to be {{max}} or less"
+    },
+    "list": {
+      "on": "On",
+      "off": "Off",
+      "safeMode": "Safe mode",
+      "notRunning": "Not running",
+      "notOnThisServer": "Not on this server",
+      "thePluginIsNotInstalled": "The plugin is not installed on this server.",
+      "turnedOffOnTheServer": "Turned off on the server",
+      "itOpensHereAgainWhen": "It opens here again when an admin turns it on.",
+      "notRunningOnTheServer": "Not running on the server",
+      "theServerIsInSafe": "The server is in safe mode, so its plugins do not run.",
+      "thePluginDidNotStart": "The plugin did not start. An admin can check it in Plugins.",
+      "needsAnUpdate": "Needs an update on the server",
+      "needsANewerApp": "Needs a newer version of the app",
+      "nothingToOpen": "Nothing to open here",
+      "itHasNoPageFor": "This plugin has no page for the app."
     }
   },
   "sessions": {
@@ -893,11 +876,6 @@
       "tunnelCount_one": "{{count}} tunnel",
       "tunnelCount_other": "{{count}} tunnels",
       "runningOnServer": "{{connected}} running on server"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "Credential Tools"
     }
   },
   "docker": {
@@ -1791,43 +1769,10 @@
       "unitFile": "Unit file",
       "notSet": "[not set]"
     },
-    "backend": {
-      "relay": {
-        "notSignedIn": "Not signed in",
-        "followFailed": "Follow failed",
-        "connectionFailed": "Connection failed"
-      }
-    },
     "couldNotReadServices": "Could not read services",
     "services2": "Services{{where}}",
     "title": "Services",
     "failedCount": "{{count}} failed"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "Session sharing",
-      "shareLink": "Share link"
-    },
-    "shareSessionView": {
-      "canWatch": "Can watch",
-      "canType": "Can type",
-      "n1Hour": "1 hour",
-      "n8Hours": "8 hours",
-      "n1Day": "1 day",
-      "n7Days": "7 days",
-      "never": "Never",
-      "shareSession": "Share session",
-      "anyoneWithTheLinkCan": "Anyone with the link can open this terminal while it runs. You can revoke links in Termix.",
-      "peopleWithTheLink": "People with the link",
-      "expiresAfter": "Expires after",
-      "link": "Link",
-      "copy": "Copy",
-      "share": "Share",
-      "makeLink": "Make link",
-      "theServerGaveNoLink": "The server gave no link",
-      "couldNotMakeALink": "Could not make a link",
-      "linkCopied": "Link copied"
-    }
   },
   "snippets": {
     "group": {
@@ -1912,32 +1857,6 @@
       "theFileNeedsASnippets": "The file needs a snippets or folders list",
       "snippetNameAndContentAre": "Snippet {{value}}: name and content are required",
       "folder": "Folder {{name}}: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "Loading Tailscale devices…",
-      "searchTailscaleDevices": "Search Tailscale devices…",
-      "searchTailscaleDevices2": "Search Tailscale devices",
-      "clearDeviceSearch": "Clear device search",
-      "refreshTailscaleDevices": "Refresh Tailscale devices",
-      "device": "Device",
-      "noTailnetAddress": "No tailnet address",
-      "tailscaleDevice": "Tailscale device",
-      "tailscaleDevices": "Tailscale devices",
-      "addAHostThatConnects": "Add a host that connects with Tailscale SSH.",
-      "username": "Username",
-      "sshUsernameFor": "SSH username for {{value}}",
-      "addHost": "Add host",
-      "noTailscaleDevicesMatchYour": "No Tailscale devices match your search.",
-      "noTailscaleDevicesFound": "No Tailscale devices found.",
-      "noTailscaleApiKeyIs": "No Tailscale API key is configured on this server. Ask an administrator to add one.",
-      "youDoNotHavePermission": "You do not have permission to list Tailscale devices.",
-      "couldNotLoadTailscaleDevices": "Could not load Tailscale devices. Refresh to try again.",
-      "tailscaleIsUnavailableOnThis": "Tailscale is unavailable on this server."
     }
   },
   "terminal": {
@@ -2241,10 +2160,6 @@
       "wakeOnLanSentTo": "Wake-on-LAN sent to {{name}}",
       "failedToSendWakeOn": "Failed to send Wake-on-LAN packet",
       "noServer": "No server"
-    },
-    "wakeCard": {
-      "wakeOnLan": "Wake on LAN",
-      "wake": "Wake {{value}}"
     }
   },
   "analytics": {
@@ -2698,7 +2613,6 @@
     "chooseWhatEachHostRow": "Choose what each host row shows",
     "credentials2": "Credentials",
     "savedPasswordsAndKeys": "Saved passwords and keys",
-    "tailscaleDevices": "Tailscale devices",
     "refresh": "Refresh",
     "rowDensityFollowsSettingsAppearance": "Row density follows Settings, Appearance.",
     "clearAllFilters": "Clear all filters",
@@ -3277,29 +3191,28 @@
       "nothingHasBeenLogged": "Nothing has been logged."
     },
     "plugins": {
-      "worksOnThis": "Works on this {{deviceWord}}",
-      "needsTheServer": "Needs the server",
-      "notInTheApp": "Not in the app",
-      "needsANewerVersionOf": "Needs a newer version of the app",
-      "updateThePluginOnThe": "Update the plugin on the server",
-      "inTheApp": "In the app",
-      "onThisServer": "On this server",
-      "version": "Version",
-      "needsPluginApi": "Needs plugin API",
-      "thisAppHas": "This app has",
-      "note": "Note",
-      "open": "Open",
-      "openFromAHostS": "Open {{name}} from a host's menu.",
       "plugins": "Plugins",
-      "everything": "Everything",
-      "thisDeviceWorksWithNo": "This device works with no server. Link a server to add what needs one.",
-      "pluginsOnAndHowEach": "Plugins on {{account}} and how each one shows in the app. Pull down to check again.",
-      "whatRunsOnThisAnd": "What runs on this {{deviceWord}} and what goes through {{account}}.",
+      "managedOnTheWeb": "Plugins are installed, updated and turned on or off in the web app.",
+      "community": "Community",
+      "noLongerMaintained": "No longer maintained",
+      "frozenAll": "The Termix team no longer works on these plugins. They still run, but get no new features. Someone from the community may take one over.",
+      "frozenOne": "The Termix team no longer works on this plugin. It still runs, but gets no new features.",
+      "newMaintainer": "New maintainer: {{developer}}",
+      "switchOnTheWeb": "An admin can switch to their copy in the web app.",
+      "state": "State",
+      "version": "Version",
+      "open": "Open",
+      "openPage": "Open {{page}}",
+      "settings": "Settings",
+      "openFromAHostS": "Open it from a host's menu.",
+      "noPageInTheApp": "This plugin has no page for the app.",
+      "noServerLinked": "No server linked",
+      "pluginsComeFromAServer": "Plugins come from a Termix server. Link one to see its plugins here.",
+      "noPlugins": "No plugins",
+      "addSomeOnTheWeb": "Nobody added a plugin to {{account}} yet.",
       "noPluginList": "No plugin list",
       "theServerDidNotSend": "The server did not send its plugins. Pull down to try again.",
-      "serversOlderThan29": "Servers older than 2.9 have every feature built in.",
-      "nothingToShow": "Nothing to show",
-      "notSentByThisServer": "Not sent by this server"
+      "serversOlderThan29": "Servers older than 2.9 have every feature built in."
     },
     "restoreBackup": {
       "replaceLocalData": "Replace local data?",

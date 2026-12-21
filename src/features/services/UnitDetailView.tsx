@@ -46,13 +46,11 @@ export function propValue(key: string, raw: string | undefined): string | null {
 export function UnitDetailView({
   backend,
   name,
-  readOnly,
   onBack,
   onJournal,
 }: {
   backend: ServicesBackend;
   name: string;
-  readOnly: boolean;
   onBack: () => void;
   onJournal: (unit: string) => void;
 }) {
@@ -125,28 +123,24 @@ export function UnitDetailView({
       />
 
       <View className="flex-row flex-wrap gap-1.5 border-b border-border px-3 py-2">
-        {!readOnly ? (
-          <>
-            <Chip
-              icon={<Play size={13} color={color("accent-brand")} />}
-              label={t("services.unitDetailView.start")}
-              busy={busy === "start"}
-              onPress={() => void run("start")}
-            />
-            <Chip
-              icon={<Square size={13} color={color("foreground")} />}
-              label={t("services.unitDetailView.stop")}
-              busy={busy === "stop"}
-              onPress={() => void run("stop")}
-            />
-            <Chip
-              icon={<RotateCcw size={13} color={color("foreground")} />}
-              label={t("services.unitDetailView.restart")}
-              busy={busy === "restart"}
-              onPress={() => void run("restart")}
-            />
-          </>
-        ) : null}
+        <Chip
+          icon={<Play size={13} color={color("accent-brand")} />}
+          label={t("services.unitDetailView.start")}
+          busy={busy === "start"}
+          onPress={() => void run("start")}
+        />
+        <Chip
+          icon={<Square size={13} color={color("foreground")} />}
+          label={t("services.unitDetailView.stop")}
+          busy={busy === "stop"}
+          onPress={() => void run("stop")}
+        />
+        <Chip
+          icon={<RotateCcw size={13} color={color("foreground")} />}
+          label={t("services.unitDetailView.restart")}
+          busy={busy === "restart"}
+          onPress={() => void run("restart")}
+        />
         <Chip
           icon={<ScrollText size={13} color={color("foreground")} />}
           label={t("services.unitDetailView.journal")}

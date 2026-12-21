@@ -45,6 +45,8 @@ const SERVER_AUTH: Record<string, ServerAuth> = {
 
 /** Plugin ids behind server only sign in types, for showing them in a picker. */
 export function serverAuthPlugin(authType: string): string | null {
+  // The phone can do it too, but a server needs its plugin or 27.1.
+  if (authType === "tailscale") return "tailscale";
   return SERVER_AUTH[authType]?.plugin ?? null;
 }
 

@@ -14,10 +14,9 @@ function ServicesTab({ session, isVisible }: SessionTabProps) {
 
 export const servicesFeature: FeatureDef = {
   id: "service-manager",
-  plugins: ["service-manager"],
   title: t("services.register.services"),
   source: "native",
-  // Over the phone's SSH, or the server's Service Manager when that is the way in.
+  // Only over the phone's own SSH.
   availableOn: ["local", "server"],
   sessionTabs: [
     {
@@ -25,10 +24,9 @@ export const servicesFeature: FeatureDef = {
       icon: ServerCog,
       titleSuffix: () => "Services",
       shortLabel: () => "Services",
-      needsOneOf: [["exec"], ["server"]],
-      relayRequires: { plugin: "service-manager" },
-      serverTabTypes: ["service-manager"],
-      toServerTabType: () => "service-manager",
+      needs: ["exec"],
+      serverTabTypes: [],
+      toServerTabType: () => "services",
       component: ServicesTab,
     },
   ],

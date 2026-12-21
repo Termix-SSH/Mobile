@@ -72,8 +72,6 @@ export function createLocalServicesBackend(
     });
 
   return {
-    via: "local",
-
     status: detect,
 
     async units(kind, signal) {

@@ -2,12 +2,10 @@ import { fireEvent, render, screen } from "@testing-library/react-native";
 import { ApprovalsCard } from "@/features/operations/ApprovalsCard";
 import { homeSnippets, SnippetsCard } from "@/features/snippets/SnippetsCard";
 import { hasTunnels, TunnelsCard } from "@/features/tunnels/TunnelsCard";
-import { WakeCard, wakeTargets } from "@/features/wake-on-lan/WakeCard";
 import { HomeDataContext } from "@/screens/home/HomeData";
 
 const mockDecide = jest.fn(async () => ({ runId: "r", status: "done" }));
 const mockList = jest.fn();
-const mockSendWake = jest.fn(async () => true);
 const mockNavigate = jest.fn();
 let mockSnippets: any[] = [];
 const mockClient: any = {
@@ -41,9 +39,6 @@ jest.mock("@/features/operations/api", () => ({
   listApprovals: (...a: any[]) => mockList(...a),
   decide: (...a: any[]) => mockDecide(...(a as [])),
   errorText: (_e: unknown, f: string) => f,
-}));
-jest.mock("@/features/wake-on-lan/wake", () => ({
-  sendWake: (...a: any[]) => mockSendWake(...(a as [])),
 }));
 jest.mock("@/core/features/hooks", () => ({
   useFeatureContext: () => ({ account: { id: "s1" }, client: null }),
@@ -130,19 +125,6 @@ test("snippets skip notes, follow the user's order and run in a sheet", async ()
   expect(screen.getByText("uptime")).toBeTruthy();
   await fireEvent.press(screen.getByLabelText("Run a"));
   expect(screen.getByText("running a")).toBeTruthy();
-});
-
-test("wake targets have a MAC, offline ones first", async () => {
-  expect(wakeTargets(hosts, statuses).map((h) => h.name)).toEqual([
-    "pc",
-    "nas",
-  ]);
-  await render(withData(<WakeCard />));
-  await fireEvent.press(screen.getByLabelText("Wake pc"));
-  expect(mockSendWake).toHaveBeenCalledWith(hosts[1], {
-    account: { id: "s1" },
-    client: null,
-  });
 });
 
 test("tunnel hosts open their tunnels tab", async () => {

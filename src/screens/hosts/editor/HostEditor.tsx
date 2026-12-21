@@ -113,7 +113,6 @@ export default function HostEditor({
   // What a new host was filled with from the defaults.
   const [filled, setFilled] = useState<FormDefaults>({});
   const defaultsIndex = useRef<DefaultsIndex | null>(null);
-  const autoName = useRef("");
   // What the editor opened with, to tell when there are unsaved changes.
   const startForm = useRef("");
   const startValues = useRef("");
@@ -142,7 +141,6 @@ export default function HostEditor({
     savedSudo.current = "";
     setFilled({});
     setFull(null);
-    autoName.current = host ? "" : (draft?.name ?? "");
 
     const fill = (source: Partial<SSHHost> | null) => {
       const next = formFromHost(source, toggles);
@@ -238,17 +236,6 @@ export default function HostEditor({
   const switchPlace = () => {
     if (underHost) changePlace({ parentHostId: null });
     setUnderHost(!underHost);
-  };
-
-  // A Tailscale device fills the address, and the name unless one was typed.
-  const pickDevice = (ip: string, deviceName: string) => {
-    const typed = form.name.trim();
-    if (typed && typed !== autoName.current) {
-      set({ ip });
-      return;
-    }
-    autoName.current = deviceName;
-    set({ ip, name: deviceName });
   };
 
   const otherHosts = useMemo(
@@ -595,7 +582,6 @@ export default function HostEditor({
               set={set}
               credentials={credentials}
               isEdit={isEdit}
-              onDevicePick={pickDevice}
             />
             <JumpHostsField
               value={form.jumpHosts}

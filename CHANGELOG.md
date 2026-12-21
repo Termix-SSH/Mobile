@@ -16,10 +16,20 @@
 - Works with Termix 27.1, where the file manager, Docker, tunnels, stats, alerts, snippets and the other main features are part of the server instead of plugins. Older servers keep working as before
 - Sync and alerts messages say to turn the feature on, not a plugin, since newer servers have no plugin for them
 - New tagline in the store description: connect to and manage your servers from web, desktop and phone
+- The Plugins page lists the plugins on each linked server as Community or No longer maintained, with their version, state and problems. What is built into Termix is not listed. Plugins are installed, updated and turned on or off in the web app
+- Tailscale, Session Sharing, Services and Wake-on-LAN pages now open the plugin's own page from the server
+- Pages of the plugins the Termix team no longer maintains open in the app without the plugin asking for it, like Workspaces, Termix Identity and Tmux Monitor
+- Actions, Approvals and Run history work on Termix 27.1 with no plugin
+- RSA keys can be made on Termix 27.1 with no plugin
+- A plugin's page for a host shows only on hosts that have the plugin turned on
 
 ### Removed
 
 - WireGuard gateways in Tunnels. Termix 27.1 no longer has them
+- The app's own screens for the Tailscale device list and session share links. Tailscale SSH logins stay
+- The Wake-on-LAN card on Home. Waking a host from its menu and the Power widget stay
+- Services through the server's Service Manager plugin in the app's own Services tab. The tab runs over the phone's SSH, and the plugin has its own page
+- The list of what every plugin does in the app
 
 ### Fixed
 

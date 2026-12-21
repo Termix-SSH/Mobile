@@ -18,7 +18,7 @@ import {
   useConfirm,
 } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
-import { useCapability, useFeatureContext } from "@/core/features";
+import { useFeatureContext } from "@/core/features";
 import { useRepositories } from "@/core/data/hooks";
 import {
   generateKeyPair,
@@ -63,7 +63,7 @@ export default function CredentialEditor({
   const confirm = useConfirm();
   const repos = useRepositories();
   const { client } = useFeatureContext();
-  const serverKeyTools = useCapability("credentials.keyTools");
+  const serverKeyTools = !!client?.api.keys.canMakeRsa();
   const isEdit = !!credential;
 
   const [form, setForm] = useState<CredentialForm>(EMPTY_CREDENTIAL);
@@ -170,15 +170,13 @@ export default function CredentialEditor({
           throw new Error(
             t("hosts.credentials.credentialEditor.rsaKeysNeedALinked"),
           );
-        const result = await client.api.keys.generateKeyPair(
-          "ssh-rsa",
+        next = await client.api.keys.makeRsaKeyPair(
           genType === "rsa4096" ? 4096 : 2048,
-          form.keyPassword || undefined,
+          {
+            passphrase: form.keyPassword || undefined,
+            comment: form.name.trim() || "termix",
+          },
         );
-        next = {
-          privateKey: result.privateKey ?? result.private_key ?? "",
-          publicKey: result.publicKey ?? result.public_key ?? "",
-        };
       }
       set({ key: next.privateKey, publicKey: next.publicKey });
       setSource("load");

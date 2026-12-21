@@ -1,5 +1,7 @@
 import { FeatureRegistry } from "@/core/features/registry";
+import { parseServerPlugins } from "@/core/api/compat/server-features";
 import { BUILT_IN_FEATURES, registerBuiltInFeatures } from "@/features";
+import { wakeOnLan } from "../helpers/plugin-lists";
 
 function registry() {
   const r = new FeatureRegistry();
@@ -113,8 +115,29 @@ test("host editor switches keep the old order and features add sections", () => 
   );
 });
 
-test("Tailscale discovery is off on older servers", () => {
-  expect(registry().hasCapability("hosts.discovery", legacyServer)).toBe(false);
+test("a server's plugin sends its own MAC address field, the app has it elsewhere", () => {
+  const ids = (ctx: any) =>
+    registry()
+      .hostEditorSections(ctx)
+      .map((s) => s.id);
+  const local = { account: { id: "local", kind: "local" }, client: null };
+  const server = {
+    account: { id: "s", kind: "server" },
+    client: {
+      supports: () => true,
+      isPluginApi: () => true,
+      serverPlugins: parseServerPlugins([wakeOnLan]),
+    },
+  };
+  expect(ids(local)).toContain("wake-on-lan");
+  expect(ids(server)).not.toContain("wake-on-lan");
+  expect(ids(server)).toContain("plugin:wake-on-lan");
+});
+
+test("services only run over the phone's SSH", () => {
+  const r = registry();
+  expect(r.sessionNeeds("services")).toEqual([["exec"]]);
+  expect(r.sessionTabForServerType("service-manager")).toBeNull();
 });
 
 test("This device gets the features that run on the phone, and no server only ones", () => {
@@ -184,7 +207,7 @@ test("files work over SFTP or the server, and sit beside terminals", () => {
   );
 });
 
-test("terminal tabs get find, tmux, key rows, and a share link through the server", () => {
+test("terminal tabs get find, tmux, and key rows, on the phone or through the server", () => {
   const r = registry();
   const server = {
     account: { id: "s", kind: "server" } as any,
@@ -203,7 +226,6 @@ test("terminal tabs get find, tmux, key rows, and a share link through the serve
     "terminal.tmuxWindows",
     "terminal.connectionLog",
     "terminal.keyRows",
-    "session-sharing.link",
   ]);
   expect(
     r

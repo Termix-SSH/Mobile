@@ -16,14 +16,6 @@ const mockClient: any = {
         { hostId: 99, cpu: 12.4, memory: 95, disk: null, lastChecked: "" },
       ]),
     },
-    services: {
-      getServicesStatus: jest.fn(async () => ({
-        init: "systemd",
-        failed: 2,
-        canEdit: true,
-        readOnly: false,
-      })),
-    },
   },
 };
 
@@ -35,6 +27,11 @@ jest.mock("@/core/exec", () => ({
       if (o.enabled !== false) void task(new AbortController().signal);
     }, [task, o.enabled]);
   },
+}));
+jest.mock("@/features/services/backend/local", () => ({
+  createLocalServicesBackend: () => ({
+    status: async () => ({ init: "systemd", failed: 2, canEdit: true }),
+  }),
 }));
 jest.mock("@/core/accounts", () => ({
   useClient: () => mockClient,
@@ -73,6 +70,7 @@ test("the metrics card shows the last server sample", async () => {
 });
 
 test("the services card shows failed units", async () => {
+  mockTarget = { phase: "local", runner: {} };
   await render(<ServicesCard {...props} />);
   await waitFor(() => expect(screen.getByText("2 failed")).toBeTruthy());
 });

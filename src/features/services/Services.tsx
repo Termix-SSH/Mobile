@@ -1,15 +1,12 @@
 import { useCallback, useMemo, useState } from "react";
 import { Pressable, RefreshControl, ScrollView, View } from "react-native";
 import { Cog, Search } from "lucide-react-native";
-import { useClient } from "@/core/accounts";
-import { useSessionAccountId } from "@/core/accounts/session";
 import { useExecTarget, usePoll, type ExecRunner } from "@/core/exec";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { ExecGate, SessionFrame } from "@/screens/sessions/shared";
 import type { SSHHost } from "@/types";
 import { Badge, Input, Tabs, Text } from "@/ui";
 import { createLocalServicesBackend } from "./backend/local";
-import { createRelayServicesBackend } from "./backend/relay";
 import type {
   HostServices,
   ServicesBackend,
@@ -53,7 +50,6 @@ export function Services({
       onRetry={() => void retry()}
       onSwitch={switchOrigin}
       local={(runner) => <LocalServices host={host} runner={runner} />}
-      relay={(serverHost) => <RelayServices host={serverHost} />}
     />
   );
 }
@@ -66,16 +62,6 @@ function LocalServices({
   runner: ExecRunner;
 }) {
   const backend = useMemo(() => createLocalServicesBackend(runner), [runner]);
-  return <ServicesView host={host} backend={backend} />;
-}
-
-function RelayServices({ host }: { host: SSHHost }) {
-  const client = useClient(useSessionAccountId());
-  const backend = useMemo(
-    () => (client ? createRelayServicesBackend(client, host) : null),
-    [client, host],
-  );
-  if (!backend) return null;
   return <ServicesView host={host} backend={backend} />;
 }
 
@@ -149,7 +135,6 @@ export function ServicesView({
       <UnitDetailView
         backend={backend}
         name={open}
-        readOnly={!!status?.readOnly}
         onBack={() => setOpen(null)}
         onJournal={(unit) => {
           setOpen(null);
@@ -173,10 +158,7 @@ export function ServicesView({
             ? "empty"
             : "ready";
 
-  const where =
-    backend.via === "local"
-      ? ` | ${t("common.thisDeviceLower", { deviceWord })}`
-      : "";
+  const where = ` | ${t("common.thisDeviceLower", { deviceWord })}`;
   const subtitle = status
     ? `${status.init === "none" ? t("services.title") : `${status.init} ${status.version}`.trim()}${failed ? ` | ${t("services.failedCount", { count: failed })}` : ""}${where}`
     : t("services.services2", { where });

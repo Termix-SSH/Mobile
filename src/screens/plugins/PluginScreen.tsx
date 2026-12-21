@@ -6,7 +6,7 @@ import { Blocks, RotateCw } from "lucide-react-native";
 import { useAccounts, useClient } from "@/core/accounts";
 import { features } from "@/core/features";
 import type { FrameViewTarget, ShellCall } from "@/core/plugins/frame-protocol";
-import { unavailableText } from "@/core/plugins/support";
+import { unavailableText } from "@/core/plugins/list";
 import { framePlugin, viewLabel } from "@/core/plugins/webview";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useTerminalSessions } from "@/contexts/TerminalSessionsContext";
@@ -29,6 +29,8 @@ export default function PluginScreen() {
     pluginId: string;
     view?: string;
     account?: string;
+    /** Opens its settings, for a plugin that has pages too. */
+    settings?: string;
   }>();
   const router = useRouter();
   const insets = useSafeAreaInsets();
@@ -113,14 +115,14 @@ export default function PluginScreen() {
             className="min-w-0 flex-1 text-screen-title text-foreground"
             numberOfLines={1}
           >
-            {plugin && shown
+            {plugin && shown && !params.settings
               ? viewLabel(plugin, shown)
               : (plugin?.name ?? entry?.name ?? "")}
           </Text>
         </View>
       }
       headerRight={
-        plugin ? (
+        plugin && !params.settings ? (
           <Pressable
             onPress={() => web.current?.reload()}
             hitSlop={8}
@@ -134,7 +136,10 @@ export default function PluginScreen() {
       }
     >
       <View className="flex-1" style={{ paddingBottom: insets.bottom }}>
-        {client && !plugin && entry && hasPluginSettings(entry) ? (
+        {client &&
+        entry &&
+        (!plugin || params.settings) &&
+        hasPluginSettings(entry) ? (
           <PluginSettingsView client={client} entry={entry} />
         ) : client && plugin && view ? (
           <PluginWebView

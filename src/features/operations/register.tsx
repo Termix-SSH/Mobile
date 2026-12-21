@@ -12,9 +12,16 @@ import { t } from "@/i18n";
 export const operationsFeature: FeatureDef = {
   id: "operations",
   plugins: ["operations-center"],
+  // The plugin's other pages open from the server.
+  replacesViews: ["host"],
   title: t("operations.register.actions"),
   source: "native",
-  requires: { plugin: "operations-center", pluginApiOnly: true },
+  // Core has these routes since 27.1. Before that the plugin brings them.
+  requires: {
+    plugin: "operations-center",
+    pluginApiOnly: true,
+    inCore: true,
+  },
   availableOn: ["server"],
   hostActions: [
     {

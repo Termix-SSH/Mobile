@@ -1,7 +1,6 @@
-import { Power, Zap } from "lucide-react-native";
+import { Zap } from "lucide-react-native";
 import type { FeatureDef } from "@/core/features/types";
 import { wakeHostSection } from "./host-section";
-import { WakeCard } from "./WakeCard";
 import { sendWake } from "./wake";
 import { t } from "@/i18n";
 
@@ -10,7 +9,7 @@ export { sendWake, wakeRoute } from "./wake";
 export const wakeOnLanFeature: FeatureDef = {
   id: "wake-on-lan",
   plugins: ["wake-on-lan"],
-  // The Power tab still opens from the server.
+  // Its pages open from the server.
   replacesViews: [],
   title: t("wakeOnLan.register.wakeOnLan"),
   source: "native",
@@ -30,14 +29,7 @@ export const wakeOnLanFeature: FeatureDef = {
       },
     },
   ],
-  homeCards: [
-    {
-      id: "wake-on-lan",
-      title: t("wakeOnLan.register.wakeOnLan"),
-      icon: Power,
-      order: 85,
-      component: WakeCard,
-    },
-  ],
-  hostEditorSections: [wakeHostSection],
+  // A server with the plugin sends its own host settings, MAC address included.
+  hostEditorSections: ({ client }) =>
+    client?.isPluginApi() ? [] : [wakeHostSection],
 };

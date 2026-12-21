@@ -23,6 +23,8 @@ export interface FeatureRequirement {
   protocol?: string;
   /** Pre 2.9 servers don't have it built in. */
   pluginApiOnly?: boolean;
+  /** Termix 27.1+ serves it from its own routes, with no plugin. */
+  inCore?: boolean;
 }
 
 export interface FeatureContext {
@@ -540,8 +542,4 @@ export interface FeatureDef {
  * Capability names screens may ask about. They describe a spot in the UI,
  * not a plugin, so a different feature can fill one later.
  */
-export type Capability =
-  | "host.quickConnect"
-  | "hosts.discovery"
-  | "credentials.keyTools"
-  | "widgets.snippets";
+export type Capability = "host.quickConnect" | "widgets.snippets";

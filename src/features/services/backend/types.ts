@@ -14,8 +14,6 @@ export interface HostServices {
   root: boolean;
   journal: boolean;
   failed: number;
-  /** The server says this user can't change services on this host. */
-  readOnly?: boolean;
 }
 
 export type ServiceAction = "start" | "stop" | "restart";
@@ -32,9 +30,8 @@ export interface Follow {
   stop(): void;
 }
 
-/** Services on one host, over the phone's SSH or the server's Service Manager. */
+/** Services on one host, over the phone's SSH. */
 export interface ServicesBackend {
-  via: "local" | "relay";
   status(signal?: AbortSignal): Promise<HostServices>;
   units(kind: UnitKind, signal?: AbortSignal): Promise<UnitSummary[]>;
   unit(name: string, signal?: AbortSignal): Promise<UnitDetail>;

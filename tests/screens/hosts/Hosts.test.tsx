@@ -39,9 +39,6 @@ jest.mock("@/screens/hosts/SyncBanner", () => ({ SyncBanner: () => null }));
 jest.mock("@/screens/hosts/editor/HostEditor", () => () => null);
 jest.mock("@/screens/hosts/CredentialListModal", () => () => null);
 jest.mock("@/screens/hosts/QuickConnect", () => ({ QuickConnect: () => null }));
-jest.mock("@/features/tailscale/TailscaleDevices", () => ({
-  TailscaleDevices: () => null,
-}));
 jest.mock("@/screens/hosts/HostActionSheet", () => ({
   HostActionSheet: ({ host, visible, onSelect }: any) => {
     const { Text, Pressable } = jest.requireActual("react-native");

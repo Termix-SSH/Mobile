@@ -25,11 +25,12 @@ export function ExecGate({
   onSwitch: (origin: ConnectionOrigin) => void;
   onClose?: () => void;
   local: (runner: ExecRunner) => ReactNode;
-  relay: (host: SSHHost) => ReactNode;
+  /** Left out by features that only run over the phone's SSH. */
+  relay?: (host: SSHHost) => ReactNode;
 }) {
   const colors = useUiColors();
   if (target.phase === "local") return <>{local(target.runner)}</>;
-  if (target.phase === "relay") return <>{relay(target.host)}</>;
+  if (target.phase === "relay") return <>{relay?.(target.host)}</>;
   if (target.phase === "failed") {
     return (
       <ConnectionError

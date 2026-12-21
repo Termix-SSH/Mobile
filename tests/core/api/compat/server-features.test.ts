@@ -169,3 +169,68 @@ test("state, enabled and engine ranges come through and survive the cache", () =
   const [again] = parseServerPlugins(JSON.parse(JSON.stringify([first])))!;
   expect(again).toEqual(first);
 });
+
+test("a built in feature has a page only when the server serves one", () => {
+  const [docker, alerts] = parseServerPlugins([
+    {
+      id: "docker",
+      frontend: true,
+      builtIn: true,
+      assetVersion: null,
+      contributes: { tabs: [{ id: "docker" }] },
+    },
+    {
+      id: "alerts",
+      frontend: true,
+      builtIn: true,
+      assetVersion: "a1",
+      contributes: { tabs: [{ id: "alerts" }] },
+    },
+  ])!;
+  expect(docker.builtIn).toBe(true);
+  expect(docker.frame).toBeUndefined();
+  expect(alerts.frame?.assetVersion).toBe("a1");
+});
+
+test("where a plugin came from survives the cache", () => {
+  const list = parseServerPlugins([
+    {
+      id: "a",
+      repository: "https://github.com/x/a",
+      tier: "community",
+      registryId: "community",
+      lastError: "boom",
+      needsUpdate: true,
+    },
+    { id: "b", tier: null, lastError: null, needsUpdate: false },
+  ])!;
+  expect(list[0]).toMatchObject({
+    repository: "https://github.com/x/a",
+    tier: "community",
+    registryId: "community",
+    lastError: "boom",
+    needsUpdate: true,
+  });
+  expect(list[1].tier).toBeUndefined();
+  expect(list[1].lastError).toBeUndefined();
+  expect(parseServerPlugins(JSON.parse(JSON.stringify(list)))).toEqual(list);
+});
+
+test("what 27.1 serves itself needs no plugin there, and one before", async () => {
+  const operations = {
+    plugin: "operations-center",
+    pluginApiOnly: true,
+    inCore: true,
+  };
+  const now = await client("plugin", [{ id: "docker", builtIn: true }]);
+  expect(now.hasBuiltInFeatures()).toBe(true);
+  expect(now.supports(operations)).toBe(true);
+  // Anything else still needs its plugin.
+  expect(now.supports({ plugin: "wake-on-lan" })).toBe(false);
+
+  const before = await client("plugin", [{ id: "docker" }]);
+  expect(before.supports(operations)).toBe(false);
+  const withPlugin = await client("plugin", [{ id: "operations-center" }]);
+  expect(withPlugin.supports(operations)).toBe(true);
+  expect((await client("legacy", null)).supports(operations)).toBe(false);
+});

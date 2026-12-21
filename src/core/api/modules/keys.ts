@@ -1,122 +1,41 @@
 import type { AccountClient } from "../AccountClient";
 
 export function createKeysApi(c: AccountClient) {
-  async function detectKeyType(
-    privateKey: string,
-    keyPassword?: string,
-  ): Promise<any> {
-    try {
-      const response = await c.http.auth.post("/credentials/detect-key-type", {
-        privateKey,
-        keyPassword,
-      });
-      return response.data;
-    } catch (error) {
-      c.fail(error, "detect key type");
-      throw error;
-    }
+  /** The server can make RSA keys, which are too slow to make on the phone. */
+  function canMakeRsa(): boolean {
+    return c.supports({ plugin: "credential-tools", inCore: true });
   }
 
-  async function detectPublicKeyType(publicKey: string): Promise<any> {
+  async function makeRsaKeyPair(
+    bits: number,
+    options: { passphrase?: string; comment?: string } = {},
+  ): Promise<{ privateKey: string; publicKey: string }> {
+    const { passphrase, comment } = options;
     try {
-      const response = await c.http.auth.post(
-        "/credentials/detect-public-key-type",
-        {
-          publicKey,
-        },
-      );
-      return response.data;
-    } catch (error) {
-      c.fail(error, "detect public key type");
-      throw error;
-    }
-  }
-
-  async function validateKeyPair(
-    privateKey: string,
-    publicKey: string,
-    keyPassword?: string,
-  ): Promise<any> {
-    try {
-      const response = await c.http.auth.post(
-        "/credentials/validate-key-pair",
-        {
-          privateKey,
-          publicKey,
-          keyPassword,
-        },
-      );
-      return response.data;
-    } catch (error) {
-      c.fail(error, "validate key pair");
-      throw error;
-    }
-  }
-
-  async function generatePublicKeyFromPrivate(
-    privateKey: string,
-    keyPassword?: string,
-  ): Promise<any> {
-    try {
-      const response = await c.http.auth.post(
-        "/credentials/generate-public-key",
-        {
-          privateKey,
-          keyPassword,
-        },
-      );
-      return response.data;
-    } catch (error) {
-      c.fail(error, "generate public key from private key");
-      throw error;
-    }
-  }
-
-  async function generateKeyPair(
-    keyType: "ssh-ed25519" | "ssh-rsa" | "ecdsa-sha2-nistp256",
-    keySize?: number,
-    passphrase?: string,
-  ): Promise<any> {
-    try {
-      const response = await c.http.auth.post(
-        "/credentials/generate-key-pair",
-        {
-          keyType,
-          keySize,
-          passphrase,
-        },
-      );
-      return response.data;
+      // Core makes keys itself since 27.1. Older servers keep the old route.
+      const { data } = c.hasBuiltInFeatures()
+        ? await c.http.auth.post("/credentials/keys/generate", {
+            type: "ssh-rsa",
+            bits,
+            passphrase,
+            comment,
+          })
+        : await c.http.auth.post("/credentials/generate-key-pair", {
+            keyType: "ssh-rsa",
+            keySize: bits,
+            passphrase,
+          });
+      return {
+        privateKey: data.privateKey ?? data.private_key ?? "",
+        publicKey: data.publicKey ?? data.public_key ?? "",
+      };
     } catch (error) {
       c.fail(error, "generate SSH key pair");
       throw error;
     }
   }
 
-  async function deployCredentialToHost(
-    credentialId: number,
-    targetHostId: number,
-  ): Promise<any> {
-    try {
-      const response = await c.http.auth.post(
-        `/credentials/${credentialId}/deploy-to-host`,
-        { targetHostId },
-      );
-      return response.data;
-    } catch (error) {
-      c.fail(error, "deploy credential to host");
-      throw error;
-    }
-  }
-
-  return {
-    detectKeyType,
-    detectPublicKeyType,
-    validateKeyPair,
-    generatePublicKeyFromPrivate,
-    generateKeyPair,
-    deployCredentialToHost,
-  };
+  return { canMakeRsa, makeRsaKeyPair };
 }
 
 export type KeysApi = ReturnType<typeof createKeysApi>;

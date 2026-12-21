@@ -29,6 +29,7 @@ import {
   parseServerPlugins,
   type ServerPlugin,
 } from "@/core/api/compat/server-features";
+import { hasBuiltInFeatures } from "@/core/plugins/groups";
 import { handleApiError } from "@/core/api/errors";
 import {
   createHttp,
@@ -704,6 +705,11 @@ export class AccountClient implements HttpOwner {
     return this.apiGeneration === "plugin";
   }
 
+  /** Termix 27.1+ has its features built in and lists them as such. */
+  hasBuiltInFeatures(): boolean {
+    return hasBuiltInFeatures(this.serverPlugins);
+  }
+
   /**
    * Whether the server can serve something that needs this plugin, and for
    * protocol plugins this protocol. Same rules as isPluginEnabled.
@@ -712,9 +718,11 @@ export class AccountClient implements HttpOwner {
     plugin: string;
     protocol?: string;
     pluginApiOnly?: boolean;
+    inCore?: boolean;
   }): boolean {
     if (this.apiGeneration !== "plugin") return !req.pluginApiOnly;
     if (!this.enabledPlugins) return true;
+    if (req.inCore && this.hasBuiltInFeatures()) return true;
     const plugin = this.enabledPlugins.find((p) => p.id === req.plugin);
     if (!plugin) return false;
     if (req.protocol && plugin.protocols) {
@@ -898,14 +906,6 @@ export class AccountClient implements HttpOwner {
     }
     const params = new URLSearchParams({ token });
     return `${toWebSocketBase(this.rootBase())}/docker/console/?${params.toString()}`;
-  }
-
-  /**
-   * A plugin socket on 2.9+, like `pluginWebSocketUrl("service-manager", "follow")`.
-   * Open it with the `termix.jwt.<token>` subprotocol.
-   */
-  pluginWebSocketUrl(pluginId: string, path: string): string {
-    return `${toWebSocketBase(this.serverUrl)}/plugin-ws/${pluginId}/${path}`;
   }
 
   remoteDesktopWebSocketUrl(

@@ -1,15 +1,14 @@
 import { View } from "react-native";
 import { Field, Input, ListRow, Tabs, Text } from "@/ui";
 import { useActiveAccount } from "@/core/accounts";
-import { useCapability } from "@/core/features";
-import { TailscaleDevicePicker } from "@/features/tailscale/TailscaleDevices";
-import { tailnetAddress } from "@/features/tailscale/tailscale";
+import { useFeatureContext } from "@/core/features";
 import {
   BrowserSignInFields,
   isBrowserSignIn,
   useBrowserSignInTabs,
 } from "@/screens/hosts/BrowserSignIn";
 import { KeyInput } from "@/screens/hosts/keys/KeyInput";
+import { serverAuthPlugin } from "@/core/transport/local/auth-support";
 import type { AuthType, Credential } from "@/types";
 import type { HostEditorForm } from "./model";
 import { deviceWord } from "@/utils/device-word";
@@ -22,17 +21,19 @@ export function AuthFields({
   set,
   credentials,
   isEdit,
-  onDevicePick,
 }: {
   form: HostEditorForm;
   set: (patch: Patch) => void;
   credentials: Credential[];
   isEdit: boolean;
-  /** A Tailscale device was picked: its address and name. */
-  onDevicePick: (ip: string, name: string) => void;
 }) {
   const account = useActiveAccount();
-  const tailscaleAvailable = useCapability("hosts.discovery");
+  const { client } = useFeatureContext();
+  const tailscalePlugin = serverAuthPlugin("tailscale");
+  const tailscaleOn =
+    !!client &&
+    !!tailscalePlugin &&
+    client.supports({ plugin: tailscalePlugin, pluginApiOnly: true });
   const signInTabs = useBrowserSignInTabs(form.authType);
   const credentialUser = credentials.find(
     (c) => c.id === form.credentialId,
@@ -75,7 +76,7 @@ export function AuthFields({
               label: t("hosts.editor.authFields.credential"),
             },
             { id: "none", label: t("hosts.editor.authFields.none") },
-            ...(tailscaleAvailable || form.authType === "tailscale"
+            ...(tailscaleOn || form.authType === "tailscale"
               ? [
                   {
                     id: "tailscale" as const,
@@ -101,15 +102,7 @@ export function AuthFields({
           <Text className="text-meta text-muted-foreground">
             {t("hosts.editor.authFields.connectsWithTailscaleSshNo")}
           </Text>
-          {tailscaleAvailable ? (
-            <TailscaleDevicePicker
-              address={form.ip}
-              onSelect={(device) => {
-                const ip = tailnetAddress(device);
-                onDevicePick(ip, device.hostname || device.name || ip);
-              }}
-            />
-          ) : (
+          {tailscaleOn ? null : (
             <Text className="text-meta text-muted-foreground">
               {t("hosts.editor.authFields.tailscaleIsNotOnFor", {
                 value:

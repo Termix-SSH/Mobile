@@ -1,29 +1,25 @@
 import { useCallback, useMemo, useState } from "react";
 import { Cog } from "lucide-react-native";
-import { useClient } from "@/core/accounts";
 import { useCardTarget, usePoll } from "@/core/exec";
 import type { DashboardCardProps } from "@/core/features/types";
 import { CardFrame } from "@/screens/home/CardFrame";
 import { Text } from "@/ui";
 import { createLocalServicesBackend } from "./backend/local";
-import { createRelayServicesBackend } from "./backend/relay";
 import type { HostServices } from "./backend/types";
 import { t } from "@/i18n";
 
 /** Failed services on a pinned host. */
 export function ServicesCard({ host, accountId, active }: DashboardCardProps) {
   const target = useCardTarget(host, accountId, "services", active);
-  const client = useClient(accountId);
   const [status, setStatus] = useState<HostServices | null>(null);
   const [error, setError] = useState("");
-  const backend = useMemo(() => {
-    if (target.phase === "local")
-      return createLocalServicesBackend(target.runner);
-    if (target.phase === "relay" && client) {
-      return createRelayServicesBackend(client, target.host);
-    }
-    return null;
-  }, [target, client]);
+  const backend = useMemo(
+    () =>
+      target.phase === "local"
+        ? createLocalServicesBackend(target.runner)
+        : null,
+    [target],
+  );
 
   const load = useCallback(
     async (signal: AbortSignal) => {
