@@ -16,21 +16,15 @@
   },
   "constants": {
     "theme": {
-      "orange": "কমলা",
-      "blue": "নীল",
-      "green": "সবুজ",
-      "purple": "বেগুনি",
-      "pink": "গোলাপী",
-      "cyan": "সায়ান",
-      "red": "লাল",
-      "yellow": "হলুদ",
-      "teal": "টিয়াল",
-      "indigo": "নীলগোলাপী",
-      "rose": "গোলাপ",
-      "lime": "লেবু",
       "system": "সিস্টেম",
       "light": "হালকা",
-      "dark": "গাঢ়"
+      "dark": "গাঢ়",
+      "highContrastDark": "উচ্চ কনট্রাস্ট ডার্ক",
+      "highContrastLight": "উচ্চ কনট্রাস্ট লাইট",
+      "colorblindDark": "কালারব্লাইন্ড ডার্ক",
+      "colorblindLight": "কালারব্লাইন্ড লাইট",
+      "originalDark": "অরিজিনাল ডার্ক",
+      "originalLight": "অরিজিনাল লাইট"
     }
   },
   "contexts": {
@@ -3133,6 +3127,8 @@
       "appearanceControls": {
         "theme": "থিম",
         "accentColor": "একসেন্ট রঙ",
+        "sameAsServer": "{{server}} এর মতো",
+        "accentOfTheme": "থিমের নিজস্ব",
         "textSize": "টেক্সটের আকার",
         "sizeOfTextAcrossThe": "অ্যাপ জুড়ে টেক্সটের আকার, টার্মিনাল নয়",
         "density": "ঘনত্ব",
@@ -3334,7 +3330,7 @@
         "deleteServerAccount": "সার্ভার অ্যাকাউন্ট মুছুন",
         "removeYourAccountFromThe": "সার্ভার থেকে আপনার অ্যাকাউন্ট সরান",
         "theme": "থিম",
-        "darkLightDraculaNordAnd": "ডার্ক, লাইট, ড্রাকুলা, নর্ড এবং আরও অনেক কিছু",
+        "systemDarkLightPresets": "সিস্টেম, ডার্ক, লাইট, উচ্চ কনট্রাস্ট, কালারব্লাইন্ড এবং আরও অনেক কিছু",
         "accentColor": "একসেন্ট রঙ",
         "textSize": "টেক্সটের আকার",
         "sizeOfTextAcrossThe": "অ্যাপ জুড়ে টেক্সটের আকার",

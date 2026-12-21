@@ -16,21 +16,15 @@
   },
   "constants": {
     "theme": {
-      "orange": "Oransje",
-      "blue": "Blå",
-      "green": "Grønn",
-      "purple": "Lilla",
-      "pink": "Rosa",
-      "cyan": "Syan",
-      "red": "Rød",
-      "yellow": "Gul",
-      "teal": "Turkis",
-      "indigo": "Indigo",
-      "rose": "Rose",
-      "lime": "Lime",
       "system": "System",
       "light": "Lys",
-      "dark": "Mørk"
+      "dark": "Mørk",
+      "highContrastDark": "Mørk med høy kontrast",
+      "highContrastLight": "Lys med høy kontrast",
+      "colorblindDark": "Mørk for fargeblinde",
+      "colorblindLight": "Lys for fargeblinde",
+      "originalDark": "Original mørk",
+      "originalLight": "Original lys"
     }
   },
   "contexts": {
@@ -3133,6 +3127,8 @@
       "appearanceControls": {
         "theme": "Tema",
         "accentColor": "Accentfarge",
+        "sameAsServer": "Samme som {{server}}",
+        "accentOfTheme": "Temaets egen",
         "textSize": "Tekststørrelse",
         "sizeOfTextAcrossThe": "Størrelse på tekst i hele appen, ikke i terminalen",
         "density": "Tetthet",
@@ -3334,7 +3330,7 @@
         "deleteServerAccount": "Slett serverkonto",
         "removeYourAccountFromThe": "Fjern kontoen din fra serveren",
         "theme": "Tema",
-        "darkLightDraculaNordAnd": "Mørkt, lyst, Dracula, Nord og mer",
+        "systemDarkLightPresets": "System, mørk, lys, høy kontrast, fargeblind og mer",
         "accentColor": "Accentfarge",
         "textSize": "Tekststørrelse",
         "sizeOfTextAcrossThe": "Størrelse på tekst i hele appen",

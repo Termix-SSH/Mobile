@@ -16,21 +16,15 @@
   },
   "constants": {
     "theme": {
-      "orange": "כתום",
-      "blue": "כחול",
-      "green": "ירוק",
-      "purple": "סגול",
-      "pink": "ורוד",
-      "cyan": "טורקיז",
-      "red": "אדום",
-      "yellow": "צהוב",
-      "teal": "ירוק כהה",
-      "indigo": "אינדיגו",
-      "rose": "ורד",
-      "lime": "ליים",
       "system": "מערכת",
       "light": "בהיר",
-      "dark": "כהה"
+      "dark": "כהה",
+      "highContrastDark": "כהה בניגודיות גבוהה",
+      "highContrastLight": "בהיר בניגודיות גבוהה",
+      "colorblindDark": "כהה לעיוורי צבעים",
+      "colorblindLight": "בהיר לעיוורי צבעים",
+      "originalDark": "כהה מקורי",
+      "originalLight": "בהיר מקורי"
     }
   },
   "contexts": {
@@ -3152,6 +3146,8 @@
       "appearanceControls": {
         "theme": "ערכת נושא",
         "accentColor": "צבע הדגשה",
+        "sameAsServer": "כמו ב-{{server}}",
+        "accentOfTheme": "של הערכת המראה",
         "textSize": "גודל טקסט",
         "sizeOfTextAcrossThe": "גודל הטקסט ברחבי האפליקציה, לא בטרמינל",
         "density": "צפיפות",
@@ -3353,7 +3349,7 @@
         "deleteServerAccount": "מחיקת חשבון שרת",
         "removeYourAccountFromThe": "הסרת החשבון שלך מהשרת",
         "theme": "ערכת נושא",
-        "darkLightDraculaNordAnd": "כהה, בהיר, Dracula, Nord ועוד",
+        "systemDarkLightPresets": "מערכת, כהה, בהיר, ניגודיות גבוהה, עיוורי צבעים ועוד",
         "accentColor": "צבע הדגשה",
         "textSize": "גודל טקסט",
         "sizeOfTextAcrossThe": "גודל הטקסט בכל האפליקציה",

@@ -16,21 +16,15 @@
   },
   "constants": {
     "theme": {
-      "orange": "Turuncu",
-      "blue": "Mavi",
-      "green": "Yeşil",
-      "purple": "Mor",
-      "pink": "Pembe",
-      "cyan": "Camgöbeği",
-      "red": "Kırmızı",
-      "yellow": "Sarı",
-      "teal": "Turkuaz",
-      "indigo": "Çivit mavisi",
-      "rose": "Gül",
-      "lime": "Limon yeşili",
       "system": "Sistem",
       "light": "Açık",
-      "dark": "Koyu"
+      "dark": "Koyu",
+      "highContrastDark": "Yüksek kontrastlı koyu",
+      "highContrastLight": "Yüksek kontrastlı açık",
+      "colorblindDark": "Renk körlüğüne uygun koyu",
+      "colorblindLight": "Renk körlüğüne uygun açık",
+      "originalDark": "Orijinal koyu",
+      "originalLight": "Orijinal açık"
     }
   },
   "contexts": {
@@ -3133,6 +3127,8 @@
       "appearanceControls": {
         "theme": "Tema",
         "accentColor": "Vurgu rengi",
+        "sameAsServer": "{{server}} ile aynı",
+        "accentOfTheme": "Temaya ait",
         "textSize": "Metin boyutu",
         "sizeOfTextAcrossThe": "Uygulama genelindeki metin boyutu, terminal değil",
         "density": "Yoğunluk",
@@ -3334,7 +3330,7 @@
         "deleteServerAccount": "Sunucu hesabını sil",
         "removeYourAccountFromThe": "Hesabınızı sunucudan kaldırın",
         "theme": "Tema",
-        "darkLightDraculaNordAnd": "Koyu, açık, Dracula, Nord ve daha fazlası",
+        "systemDarkLightPresets": "Sistem, koyu, açık, yüksek kontrast, renk körlüğüne uygun ve daha fazlası",
         "accentColor": "Vurgu rengi",
         "textSize": "Metin boyutu",
         "sizeOfTextAcrossThe": "Uygulama genelindeki metin boyutu",

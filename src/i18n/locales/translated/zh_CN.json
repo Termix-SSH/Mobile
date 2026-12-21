@@ -16,21 +16,15 @@
   },
   "constants": {
     "theme": {
-      "orange": "橙色",
-      "blue": "蓝色",
-      "green": "绿色",
-      "purple": "紫色",
-      "pink": "粉色",
-      "cyan": "青色",
-      "red": "红色",
-      "yellow": "黄色",
-      "teal": "蓝绿色",
-      "indigo": "靛蓝色",
-      "rose": "玫瑰色",
-      "lime": "青柠色",
       "system": "系统",
       "light": "浅色",
-      "dark": "深色"
+      "dark": "深色",
+      "highContrastDark": "高对比度深色",
+      "highContrastLight": "高对比度浅色",
+      "colorblindDark": "色盲友好深色",
+      "colorblindLight": "色盲友好浅色",
+      "originalDark": "原始深色",
+      "originalLight": "原始浅色"
     }
   },
   "contexts": {
@@ -3113,6 +3107,8 @@
       "appearanceControls": {
         "theme": "主题",
         "accentColor": "强调色",
+        "sameAsServer": "与 {{server}} 相同",
+        "accentOfTheme": "主题自带",
         "textSize": "文字大小",
         "sizeOfTextAcrossThe": "应用内文字大小，不包括终端",
         "density": "密度",
@@ -3314,7 +3310,7 @@
         "deleteServerAccount": "删除服务器账户",
         "removeYourAccountFromThe": "从服务器移除您的账户",
         "theme": "主题",
-        "darkLightDraculaNordAnd": "深色、浅色、Dracula、Nord 等",
+        "systemDarkLightPresets": "系统、深色、浅色、高对比度、色盲友好等",
         "accentColor": "强调色",
         "textSize": "文字大小",
         "sizeOfTextAcrossThe": "应用内文字的大小",

@@ -16,21 +16,15 @@
   },
   "constants": {
     "theme": {
-      "orange": "Oranje",
-      "blue": "Blauw",
-      "green": "Groen",
-      "purple": "Paars",
-      "pink": "Roze",
-      "cyan": "Cyaan",
-      "red": "Rood",
-      "yellow": "Geel",
-      "teal": "Teal",
-      "indigo": "Indigo",
-      "rose": "Roos",
-      "lime": "Limoen",
       "system": "Systeem",
       "light": "Licht",
-      "dark": "Donker"
+      "dark": "Donker",
+      "highContrastDark": "Donker met hoog contrast",
+      "highContrastLight": "Licht met hoog contrast",
+      "colorblindDark": "Donker voor kleurenblindheid",
+      "colorblindLight": "Licht voor kleurenblindheid",
+      "originalDark": "Origineel donker",
+      "originalLight": "Origineel licht"
     }
   },
   "contexts": {
@@ -3133,6 +3127,8 @@
       "appearanceControls": {
         "theme": "Thema",
         "accentColor": "Accentkleur",
+        "sameAsServer": "Hetzelfde als {{server}}",
+        "accentOfTheme": "Van het thema zelf",
         "textSize": "Tekstgrootte",
         "sizeOfTextAcrossThe": "Grootte van tekst in de app, niet in de terminal",
         "density": "Dichtheid",
@@ -3334,7 +3330,7 @@
         "deleteServerAccount": "Serveraccount verwijderen",
         "removeYourAccountFromThe": "Je account van de server verwijderen",
         "theme": "Thema",
-        "darkLightDraculaNordAnd": "Donker, licht, Dracula, Nord en meer",
+        "systemDarkLightPresets": "Systeem, donker, licht, hoog contrast, kleurenblind en meer",
         "accentColor": "Accentkleur",
         "textSize": "Tekstgrootte",
         "sizeOfTextAcrossThe": "Grootte van tekst in de hele app",

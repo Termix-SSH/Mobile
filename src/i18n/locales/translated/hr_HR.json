@@ -16,21 +16,15 @@
   },
   "constants": {
     "theme": {
-      "orange": "Narančasta",
-      "blue": "Plava",
-      "green": "Zelena",
-      "purple": "Ljubičasta",
-      "pink": "Ružičasta",
-      "cyan": "Cijan",
-      "red": "Crvena",
-      "yellow": "Žuta",
-      "teal": "Tirkizna",
-      "indigo": "Indigo",
-      "rose": "Ruža",
-      "lime": "Limun",
       "system": "Sustav",
       "light": "Svijetla",
-      "dark": "Tamna"
+      "dark": "Tamna",
+      "highContrastDark": "Tamna tema s visokim kontrastom",
+      "highContrastLight": "Svijetla tema s visokim kontrastom",
+      "colorblindDark": "Tamna tema za daltoniste",
+      "colorblindLight": "Svijetla tema za daltoniste",
+      "originalDark": "Izvorna tamna tema",
+      "originalLight": "Izvorna svijetla tema"
     }
   },
   "contexts": {
@@ -3152,6 +3146,8 @@
       "appearanceControls": {
         "theme": "Tema",
         "accentColor": "Naglašena boja",
+        "sameAsServer": "Isto kao {{server}}",
+        "accentOfTheme": "Boja naglaska same teme",
         "textSize": "Veličina teksta",
         "sizeOfTextAcrossThe": "Veličina teksta u cijeloj aplikaciji, osim u terminalu",
         "density": "Gustoća",
@@ -3353,7 +3349,7 @@
         "deleteServerAccount": "Izbriši račun na poslužitelju",
         "removeYourAccountFromThe": "Ukloni svoj račun s poslužitelja",
         "theme": "Tema",
-        "darkLightDraculaNordAnd": "Tamna, svijetla, Dracula, Nord i više",
+        "systemDarkLightPresets": "Sustav, tamna, svijetla, visoki kontrast, za daltoniste i ostalo",
         "accentColor": "Naglašena boja",
         "textSize": "Veličina teksta",
         "sizeOfTextAcrossThe": "Veličina teksta u cijeloj aplikaciji",

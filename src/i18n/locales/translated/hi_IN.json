@@ -16,21 +16,15 @@
   },
   "constants": {
     "theme": {
-      "orange": "नारंगी",
-      "blue": "नीला",
-      "green": "हरा",
-      "purple": "बैंगनी",
-      "pink": "गुलाबी",
-      "cyan": "सायन",
-      "red": "लाल",
-      "yellow": "पीला",
-      "teal": "टील",
-      "indigo": "नीलम",
-      "rose": "गुलाब",
-      "lime": "नींबू",
       "system": "सिस्टम",
       "light": "हल्का",
-      "dark": "गहरा"
+      "dark": "गहरा",
+      "highContrastDark": "उच्च कंट्रास्ट डार्क",
+      "highContrastLight": "उच्च कंट्रास्ट लाइट",
+      "colorblindDark": "रंग अंधा डार्क",
+      "colorblindLight": "रंग अंधा लाइट",
+      "originalDark": "मूल डार्क",
+      "originalLight": "मूल लाइट"
     }
   },
   "contexts": {
@@ -3133,6 +3127,8 @@
       "appearanceControls": {
         "theme": "थीम",
         "accentColor": "एक्सेंट रंग",
+        "sameAsServer": "{{server}} जैसा ही",
+        "accentOfTheme": "थीम का अपना",
         "textSize": "टेक्स्ट का आकार",
         "sizeOfTextAcrossThe": "ऐप में टेक्स्ट का आकार, टर्मिनल का नहीं",
         "density": "घनत्व",
@@ -3334,7 +3330,7 @@
         "deleteServerAccount": "सर्वर खाता हटाएं",
         "removeYourAccountFromThe": "सर्वर से अपना खाता हटाएं",
         "theme": "थीम",
-        "darkLightDraculaNordAnd": "डार्क, लाइट, ड्रैकुला, नॉर्ड और और भी",
+        "systemDarkLightPresets": "सिस्टम, डार्क, लाइट, उच्च कंट्रास्ट, रंग अंधा और अधिक",
         "accentColor": "एक्सेंट रंग",
         "textSize": "टेक्स्ट का आकार",
         "sizeOfTextAcrossThe": "ऐप में टेक्स्ट का आकार",

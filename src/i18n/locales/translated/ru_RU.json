@@ -16,21 +16,15 @@
   },
   "constants": {
     "theme": {
-      "orange": "Оранжевый",
-      "blue": "Синий",
-      "green": "Зеленый",
-      "purple": "Фиолетовый",
-      "pink": "Розовый",
-      "cyan": "Голубой",
-      "red": "Красный",
-      "yellow": "Желтый",
-      "teal": "Бирюзовый",
-      "indigo": "Индиго",
-      "rose": "Розовый",
-      "lime": "Лаймовый",
       "system": "Системная",
       "light": "Светлая",
-      "dark": "Темная"
+      "dark": "Темная",
+      "highContrastDark": "Высококонтрастная темная",
+      "highContrastLight": "Высококонтрастная светлая",
+      "colorblindDark": "Для дальтоников (темная)",
+      "colorblindLight": "Для дальтоников (светлая)",
+      "originalDark": "Оригинальная темная",
+      "originalLight": "Оригинальная светлая"
     }
   },
   "contexts": {
@@ -3171,6 +3165,8 @@
       "appearanceControls": {
         "theme": "Тема",
         "accentColor": "Цвет акцента",
+        "sameAsServer": "Как у {{server}}",
+        "accentOfTheme": "Собственная тема",
         "textSize": "Размер текста",
         "sizeOfTextAcrossThe": "Размер текста в приложении, но не в терминале",
         "density": "Плотность",
@@ -3372,7 +3368,7 @@
         "deleteServerAccount": "Удалить учетную запись сервера",
         "removeYourAccountFromThe": "Удалить вашу учетную запись с сервера",
         "theme": "Тема",
-        "darkLightDraculaNordAnd": "Темная, светлая, Dracula, Nord и другие",
+        "systemDarkLightPresets": "Системная, темная, светлая, высокая контрастность, для дальтоников и другие",
         "accentColor": "Цвет акцента",
         "textSize": "Размер текста",
         "sizeOfTextAcrossThe": "Размер текста во всем приложении",

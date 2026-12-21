@@ -16,21 +16,15 @@
   },
   "constants": {
     "theme": {
-      "orange": "오렌지",
-      "blue": "블루",
-      "green": "그린",
-      "purple": "퍼플",
-      "pink": "핑크",
-      "cyan": "시안",
-      "red": "레드",
-      "yellow": "옐로우",
-      "teal": "틸",
-      "indigo": "인디고",
-      "rose": "로즈",
-      "lime": "라임",
       "system": "시스템",
       "light": "라이트",
-      "dark": "다크"
+      "dark": "다크",
+      "highContrastDark": "고대비 다크",
+      "highContrastLight": "고대비 라이트",
+      "colorblindDark": "색맹 다크",
+      "colorblindLight": "색맹 라이트",
+      "originalDark": "기본 다크",
+      "originalLight": "기본 라이트"
     }
   },
   "contexts": {
@@ -3113,6 +3107,8 @@
       "appearanceControls": {
         "theme": "테마",
         "accentColor": "강조 색상",
+        "sameAsServer": "{{server}}와(과) 동일",
+        "accentOfTheme": "테마 기본값",
         "textSize": "글자 크기",
         "sizeOfTextAcrossThe": "터미널이 아닌 앱 전체의 글자 크기",
         "density": "밀도",
@@ -3314,7 +3310,7 @@
         "deleteServerAccount": "서버 계정 삭제",
         "removeYourAccountFromThe": "서버에서 계정 제거",
         "theme": "테마",
-        "darkLightDraculaNordAnd": "다크, 라이트, Dracula, Nord 등",
+        "systemDarkLightPresets": "시스템, 다크, 라이트, 고대비, 색맹 등",
         "accentColor": "강조 색상",
         "textSize": "글자 크기",
         "sizeOfTextAcrossThe": "앱 전체의 글자 크기",

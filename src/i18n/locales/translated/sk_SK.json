@@ -16,21 +16,15 @@
   },
   "constants": {
     "theme": {
-      "orange": "Oranová",
-      "blue": "Modrá",
-      "green": "Zelená",
-      "purple": "Fialová",
-      "pink": "Ružová",
-      "cyan": "Azúrová",
-      "red": "Červená",
-      "yellow": "Žltá",
-      "teal": "Tyrkysová",
-      "indigo": "Indigová",
-      "rose": "Ružová",
-      "lime": "Limetková",
       "system": "Systémová",
       "light": "Svetlá",
-      "dark": "Tmavá"
+      "dark": "Tmavá",
+      "highContrastDark": "Tmavý s vysokým kontrastom",
+      "highContrastLight": "Svetlý s vysokým kontrastom",
+      "colorblindDark": "Tmavý pre farboslepých",
+      "colorblindLight": "Svetlý pre farboslepých",
+      "originalDark": "Pôvodný tmavý",
+      "originalLight": "Pôvodný svetlý"
     }
   },
   "contexts": {
@@ -3171,6 +3165,8 @@
       "appearanceControls": {
         "theme": "Téma",
         "accentColor": "Akcentová farba",
+        "sameAsServer": "Rovnaký ako {{server}}",
+        "accentOfTheme": "Vlastná téma",
         "textSize": "Veľkosť textu",
         "sizeOfTextAcrossThe": "Veľkosť textu v celej aplikácii, nie v termináli",
         "density": "Hustota",
@@ -3372,7 +3368,7 @@
         "deleteServerAccount": "Odstrániť serverový účet",
         "removeYourAccountFromThe": "Odstrániť váš účet zo servera",
         "theme": "Téma",
-        "darkLightDraculaNordAnd": "Tmavá, svetlá, Dracula, Nord a ďalšie",
+        "systemDarkLightPresets": "Systémová, tmavá, svetlá, vysoký kontrast, pre farboslepých a ďalšie",
         "accentColor": "Akcentová farba",
         "textSize": "Veľkosť textu",
         "sizeOfTextAcrossThe": "Veľkosť textu v celej aplikácii",

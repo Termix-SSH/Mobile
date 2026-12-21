@@ -16,21 +16,15 @@
   },
   "constants": {
     "theme": {
-      "orange": "Oranž",
-      "blue": "Sinine",
-      "green": "Roheline",
-      "purple": "Lilla",
-      "pink": "Roosa",
-      "cyan": "Tsüaan",
-      "red": "Punane",
-      "yellow": "Kollane",
-      "teal": "Teal",
-      "indigo": "Indigo",
-      "rose": "Roos",
-      "lime": "Laim",
       "system": "Süsteem",
       "light": "Hele",
-      "dark": "Tume"
+      "dark": "Tume",
+      "highContrastDark": "Kõrge kontrastsusega tumed",
+      "highContrastLight": "Kõrge kontrastsusega heled",
+      "colorblindDark": "Värvipimedatele sobiv tumed",
+      "colorblindLight": "Värvipimedatele sobiv heled",
+      "originalDark": "Algne tumed",
+      "originalLight": "Algne heled"
     }
   },
   "contexts": {
@@ -3133,6 +3127,8 @@
       "appearanceControls": {
         "theme": "Teema",
         "accentColor": "Aktsentvärv",
+        "sameAsServer": "Sama mis {{server}}",
+        "accentOfTheme": "Teema enda",
         "textSize": "Teksti suurus",
         "sizeOfTextAcrossThe": "Teksti suurus rakmuses, mitte terminallis",
         "density": "Tihedus",
@@ -3334,7 +3330,7 @@
         "deleteServerAccount": "Kustuta serveri konto",
         "removeYourAccountFromThe": "Eemalda oma konto serverist",
         "theme": "Teema",
-        "darkLightDraculaNordAnd": "Tume, heleda, Dracula, Nord ja muud",
+        "systemDarkLightPresets": "Süsteem, tumed, heled, kõrge kontrastsus, värvipimedus ja muud",
         "accentColor": "Aktsentvärv",
         "textSize": "Teksti suurus",
         "sizeOfTextAcrossThe": "Teksti suurus kogu rakenduses",

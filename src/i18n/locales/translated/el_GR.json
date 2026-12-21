@@ -16,21 +16,15 @@
   },
   "constants": {
     "theme": {
-      "orange": "Πορτοκαλί",
-      "blue": "Μπλε",
-      "green": "Πράσινο",
-      "purple": "Μωβ",
-      "pink": "Ροζ",
-      "cyan": "Κυανό",
-      "red": "Κόκκινο",
-      "yellow": "Κίτρινο",
-      "teal": "Σμαραγδί",
-      "indigo": "Ινδικό",
-      "rose": "Ροζ",
-      "lime": "Λεμόνι",
       "system": "Σύστημα",
       "light": "Φωτεινό",
-      "dark": "Σκοτεινό"
+      "dark": "Σκοτεινό",
+      "highContrastDark": "Σκοτεινό με υψηλή αντίθεση",
+      "highContrastLight": "Φωτεινό με υψηλή αντίθεση",
+      "colorblindDark": "Σκοτεινό για δυσχρωματοψία",
+      "colorblindLight": "Φωτεινό για δυσχρωματοψία",
+      "originalDark": "Αρχικό σκοτεινό",
+      "originalLight": "Αρχικό φωτεινό"
     }
   },
   "contexts": {
@@ -3133,6 +3127,8 @@
       "appearanceControls": {
         "theme": "Θέμα",
         "accentColor": "Χρώμα έμφασης",
+        "sameAsServer": "Ίδιο με το {{server}}",
+        "accentOfTheme": "Το δικό του θέματος",
         "textSize": "Μέγεθος κειμένου",
         "sizeOfTextAcrossThe": "Μέγεθος κειμένου σε όλη την εφαρμογή, όχι στον τερματικό",
         "density": "Πυκνότητα",
@@ -3334,7 +3330,7 @@
         "deleteServerAccount": "Διαγραφή λογαριασμού διακομιστή",
         "removeYourAccountFromThe": "Αφαίρεση του λογαριασμού σας από τον διακομιστή",
         "theme": "Θέμα",
-        "darkLightDraculaNordAnd": "Σκοτεινό, ανοιχτό, Dracula, Nord και άλλα",
+        "systemDarkLightPresets": "Σύστημα, σκοτεινό, φωτεινό, υψηλή αντίθεση, δυσχρωματοψία και άλλα",
         "accentColor": "Χρώμα έμφασης",
         "textSize": "Μέγεθος κειμένου",
         "sizeOfTextAcrossThe": "Μέγεθος κειμένου σε όλη την εφαρμογή",

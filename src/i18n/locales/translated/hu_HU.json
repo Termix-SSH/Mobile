@@ -16,21 +16,15 @@
   },
   "constants": {
     "theme": {
-      "orange": "Narancs",
-      "blue": "Kék",
-      "green": "Zöld",
-      "purple": "Lila",
-      "pink": "Rózsaszín",
-      "cyan": "Cián",
-      "red": "Piros",
-      "yellow": "Sárga",
-      "teal": "Teal",
-      "indigo": "Indigó",
-      "rose": "Rózsa",
-      "lime": "Lime",
       "system": "Rendszer",
       "light": "Világos",
-      "dark": "Sötét"
+      "dark": "Sötét",
+      "highContrastDark": "Nagy kontrasztú sötét",
+      "highContrastLight": "Nagy kontrasztú világos",
+      "colorblindDark": "Színvak sötét",
+      "colorblindLight": "Színvak világos",
+      "originalDark": "Eredeti sötét",
+      "originalLight": "Eredeti világos"
     }
   },
   "contexts": {
@@ -3133,6 +3127,8 @@
       "appearanceControls": {
         "theme": "Téma",
         "accentColor": "Kiemelő szín",
+        "sameAsServer": "Ugyanaz, mint a(z) {{server}}",
+        "accentOfTheme": "A téma sajátja",
         "textSize": "Szövegméret",
         "sizeOfTextAcrossThe": "A szövegek mérete az alkalmazásban, nem a terminálban",
         "density": "Sűrűség",
@@ -3334,7 +3330,7 @@
         "deleteServerAccount": "Szerverfiók törlése",
         "removeYourAccountFromThe": "Fiókja eltávolítása a szerverről",
         "theme": "Téma",
-        "darkLightDraculaNordAnd": "Sötét, világos, Dracula, Nord és többi",
+        "systemDarkLightPresets": "Rendszer, sötét, világos, nagy kontrasztú, színvak és többi",
         "accentColor": "Kiemelő szín",
         "textSize": "Szövegméret",
         "sizeOfTextAcrossThe": "A szövegek mérete az alkalmazásban",

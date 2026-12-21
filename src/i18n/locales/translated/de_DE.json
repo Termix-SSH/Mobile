@@ -16,21 +16,15 @@
   },
   "constants": {
     "theme": {
-      "orange": "Orange",
-      "blue": "Blau",
-      "green": "Grün",
-      "purple": "Lila",
-      "pink": "Rosa",
-      "cyan": "Cyan",
-      "red": "Rot",
-      "yellow": "Gelb",
-      "teal": "Petrol",
-      "indigo": "Indigo",
-      "rose": "Rose",
-      "lime": "Limette",
       "system": "System",
       "light": "Hell",
-      "dark": "Dunkel"
+      "dark": "Dunkel",
+      "highContrastDark": "Hochkontrast dunkel",
+      "highContrastLight": "Hochkontrast hell",
+      "colorblindDark": "Farbblind dunkel",
+      "colorblindLight": "Farbblind hell",
+      "originalDark": "Original dunkel",
+      "originalLight": "Original hell"
     }
   },
   "contexts": {
@@ -3133,6 +3127,8 @@
       "appearanceControls": {
         "theme": "Design",
         "accentColor": "Akzentfarbe",
+        "sameAsServer": "Wie bei {{server}}",
+        "accentOfTheme": "Eigene des Designs",
         "textSize": "Textgröße",
         "sizeOfTextAcrossThe": "Größe des Texts in der gesamten App, nicht im Terminal",
         "density": "Dichte",
@@ -3334,7 +3330,7 @@
         "deleteServerAccount": "Serverkonto löschen",
         "removeYourAccountFromThe": "Ihr Konto vom Server entfernen",
         "theme": "Design",
-        "darkLightDraculaNordAnd": "Dunkel, Hell, Dracula, Nord und mehr",
+        "systemDarkLightPresets": "System, dunkel, hell, hochkontrast, farbblind und mehr",
         "accentColor": "Akzentfarbe",
         "textSize": "Textgröße",
         "sizeOfTextAcrossThe": "Textgröße in der gesamten App",

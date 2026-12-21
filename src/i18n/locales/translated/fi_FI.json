@@ -16,21 +16,15 @@
   },
   "constants": {
     "theme": {
-      "orange": "Oranssi",
-      "blue": "Sininen",
-      "green": "Vihreä",
-      "purple": "Violetti",
-      "pink": "Vaaleanpunainen",
-      "cyan": "Syaani",
-      "red": "Punainen",
-      "yellow": "Keltainen",
-      "teal": "Teal",
-      "indigo": "Indigo",
-      "rose": "Ruusu",
-      "lime": "Lime",
       "system": "Järjestelmä",
       "light": "Vaalea",
-      "dark": "Tumma"
+      "dark": "Tumma",
+      "highContrastDark": "Korkean kontrastin tumma",
+      "highContrastLight": "Korkean kontrastin vaalea",
+      "colorblindDark": "Värisokeille sopiva tumma",
+      "colorblindLight": "Värisokeille sopiva vaalea",
+      "originalDark": "Alkuperäinen tumma",
+      "originalLight": "Alkuperäinen vaalea"
     }
   },
   "contexts": {
@@ -3133,6 +3127,8 @@
       "appearanceControls": {
         "theme": "Teema",
         "accentColor": "Korostusväri",
+        "sameAsServer": "Sama kuin {{server}}",
+        "accentOfTheme": "Teeman oma",
         "textSize": "Tekstin koko",
         "sizeOfTextAcrossThe": "Tekstin koko sovelluksessa, ei pääteikkunassa",
         "density": "Tiheys",
@@ -3334,7 +3330,7 @@
         "deleteServerAccount": "Poista palvelintili",
         "removeYourAccountFromThe": "Poista tilisi palvelimelta",
         "theme": "Teema",
-        "darkLightDraculaNordAnd": "Tumma, vaalea, Dracula, Nord ja muut",
+        "systemDarkLightPresets": "Järjestelmä, tumma, vaalea, korkea kontrasti, värisokeille sopiva ja muut",
         "accentColor": "Korostusväri",
         "textSize": "Tekstin koko",
         "sizeOfTextAcrossThe": "Tekstin koko sovelluksessa",

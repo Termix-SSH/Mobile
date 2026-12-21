@@ -16,21 +16,15 @@
   },
   "constants": {
     "theme": {
-      "orange": "Taronja",
-      "blue": "Blau",
-      "green": "Verd",
-      "purple": "Porpra",
-      "pink": "Rosa",
-      "cyan": "Cian",
-      "red": "Vermell",
-      "yellow": "Groc",
-      "teal": "Blau verdós",
-      "indigo": "Indigo",
-      "rose": "Rosa",
-      "lime": "Verd llima",
       "system": "Sistema",
       "light": "Clar",
-      "dark": "Fosc"
+      "dark": "Fosc",
+      "highContrastDark": "Fosc de contrast elevat",
+      "highContrastLight": "Clar de contrast elevat",
+      "colorblindDark": "Fosc per daltonisme",
+      "colorblindLight": "Clar per daltonisme",
+      "originalDark": "Fosc original",
+      "originalLight": "Clar original"
     }
   },
   "contexts": {
@@ -3152,6 +3146,8 @@
       "appearanceControls": {
         "theme": "Tema",
         "accentColor": "Color d'accent",
+        "sameAsServer": "Igual que {{server}}",
+        "accentOfTheme": "El propi del tema",
         "textSize": "Mida del text",
         "sizeOfTextAcrossThe": "Mida del text a tota l'aplicació, no al terminal",
         "density": "Densitat",
@@ -3353,7 +3349,7 @@
         "deleteServerAccount": "Suprimeix el compte del servidor",
         "removeYourAccountFromThe": "Elimina el teu compte del servidor",
         "theme": "Tema",
-        "darkLightDraculaNordAnd": "Fosc, clar, Dracula, Nord i més",
+        "systemDarkLightPresets": "Sistema, fosc, clar, contrast elevat, daltonisme i més",
         "accentColor": "Color d'accent",
         "textSize": "Mida del text",
         "sizeOfTextAcrossThe": "Mida del text a tota l'aplicació",

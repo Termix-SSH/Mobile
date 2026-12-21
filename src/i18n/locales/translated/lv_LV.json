@@ -16,21 +16,15 @@
   },
   "constants": {
     "theme": {
-      "orange": "Oranža",
-      "blue": "Zila",
-      "green": "Zaļa",
-      "purple": "Violeta",
-      "pink": "Rozā",
-      "cyan": "Cian",
-      "red": "Sarkana",
-      "yellow": "Dzeltena",
-      "teal": "Tirkīza",
-      "indigo": "Indigo",
-      "rose": "Rožu",
-      "lime": "Laima",
       "system": "Sistēmas",
       "light": "Gaišs",
-      "dark": "Tumšs"
+      "dark": "Tumšs",
+      "highContrastDark": "Augsta kontrasta tumšais",
+      "highContrastLight": "Augsta kontrasta gaišais",
+      "colorblindDark": "Dizaina tumšais (krāsu aklajiem)",
+      "colorblindLight": "Dizaina gaišais (krāsu aklajiem)",
+      "originalDark": "Oriģinālais tumšais",
+      "originalLight": "Oriģinālais gaišais"
     }
   },
   "contexts": {
@@ -3152,6 +3146,8 @@
       "appearanceControls": {
         "theme": "Tēma",
         "accentColor": "Akcenta krāsa",
+        "sameAsServer": "Tāds pats kā {{server}}",
+        "accentOfTheme": "Tēmas noklusējuma",
         "textSize": "Teksta izmērs",
         "sizeOfTextAcrossThe": "Teksta izmērs visā lietotnē, nevis terminālī",
         "density": "Blīvums",
@@ -3353,7 +3349,7 @@
         "deleteServerAccount": "Dzēst servera kontu",
         "removeYourAccountFromThe": "Noņemt savu kontu no servera",
         "theme": "Tēma",
-        "darkLightDraculaNordAnd": "Tumšā, gaišā, Dracula, Nord un citas",
+        "systemDarkLightPresets": "Sistēmas, tumšais, gaišais, augsta kontrasta, dizains krāsu aklajiem un citi",
         "accentColor": "Akcenta krāsa",
         "textSize": "Teksta izmērs",
         "sizeOfTextAcrossThe": "Teksta izmērs visā lietotnē",

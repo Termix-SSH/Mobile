@@ -16,21 +16,15 @@
   },
   "constants": {
     "theme": {
-      "orange": "Orange",
-      "blue": "Bleu",
-      "green": "Vert",
-      "purple": "Violet",
-      "pink": "Rose",
-      "cyan": "Cyan",
-      "red": "Rouge",
-      "yellow": "Jaune",
-      "teal": "Sarcelle",
-      "indigo": "Indigo",
-      "rose": "Rose",
-      "lime": "Citron vert",
       "system": "Système",
       "light": "Clair",
-      "dark": "Sombre"
+      "dark": "Sombre",
+      "highContrastDark": "Sombre à fort contraste",
+      "highContrastLight": "Clair à fort contraste",
+      "colorblindDark": "Sombre pour daltoniens",
+      "colorblindLight": "Clair pour daltoniens",
+      "originalDark": "Sombre original",
+      "originalLight": "Clair original"
     }
   },
   "contexts": {
@@ -3152,6 +3146,8 @@
       "appearanceControls": {
         "theme": "Thème",
         "accentColor": "Couleur d'accentuation",
+        "sameAsServer": "Identique à {{server}}",
+        "accentOfTheme": "Celui du thème",
         "textSize": "Taille du texte",
         "sizeOfTextAcrossThe": "Taille du texte dans l'application, pas dans le terminal",
         "density": "Densité",
@@ -3353,7 +3349,7 @@
         "deleteServerAccount": "Supprimer le compte serveur",
         "removeYourAccountFromThe": "Supprimer votre compte du serveur",
         "theme": "Thème",
-        "darkLightDraculaNordAnd": "Sombre, clair, Dracula, Nord et plus encore",
+        "systemDarkLightPresets": "Système, sombre, clair, fort contraste, daltonien et plus",
         "accentColor": "Couleur d'accentuation",
         "textSize": "Taille du texte",
         "sizeOfTextAcrossThe": "Taille du texte dans toute l'application",

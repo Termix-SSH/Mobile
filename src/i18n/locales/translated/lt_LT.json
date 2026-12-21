@@ -16,21 +16,15 @@
   },
   "constants": {
     "theme": {
-      "orange": "Oranžinė",
-      "blue": "Mėlyna",
-      "green": "Žalia",
-      "purple": "Violetinė",
-      "pink": "Rožinė",
-      "cyan": "Cianinė",
-      "red": "Raudona",
-      "yellow": "Geltona",
-      "teal": "Žalsvai mėlyna",
-      "indigo": "Indigo",
-      "rose": "Rožinė",
-      "lime": "Limo",
       "system": "Sistemos",
       "light": "Šviesus",
-      "dark": "Tamsus"
+      "dark": "Tamsus",
+      "highContrastDark": "Tamsus su dideliu kontrastu",
+      "highContrastLight": "Šviesus su dideliu kontrastu",
+      "colorblindDark": "Tamsus daliniams spalvų akliesiems",
+      "colorblindLight": "Šviesus daliniams spalvų akliesiems",
+      "originalDark": "Originalus tamsus",
+      "originalLight": "Originalus šviesus"
     }
   },
   "contexts": {
@@ -3171,6 +3165,8 @@
       "appearanceControls": {
         "theme": "Tema",
         "accentColor": "Akcento spalva",
+        "sameAsServer": "Tokis pats kaip {{server}}",
+        "accentOfTheme": "Temos numatytasis",
         "textSize": "Teksto dydis",
         "sizeOfTextAcrossThe": "Teksto dydis visoje programėlėje, ne terminale",
         "density": "Tankis",
@@ -3372,7 +3368,7 @@
         "deleteServerAccount": "Ištrinti serverio paskyrą",
         "removeYourAccountFromThe": "Pašalinti savo paskyrą iš serverio",
         "theme": "Tema",
-        "darkLightDraculaNordAnd": "Tamsi, šviesi, Dracula, Nord ir kt.",
+        "systemDarkLightPresets": "Sistemos, tamsus, šviesus, didelio kontrasto, daliniams spalvų akliesiems ir kt.",
         "accentColor": "Akcento spalva",
         "textSize": "Teksto dydis",
         "sizeOfTextAcrossThe": "Teksto dydis visoje programėlėje",

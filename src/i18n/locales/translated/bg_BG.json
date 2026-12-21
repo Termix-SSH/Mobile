@@ -16,21 +16,15 @@
   },
   "constants": {
     "theme": {
-      "orange": "Оранжев",
-      "blue": "Син",
-      "green": "Зелен",
-      "purple": "Лилав",
-      "pink": "Розов",
-      "cyan": "Циан",
-      "red": "Червен",
-      "yellow": "Жълт",
-      "teal": "Тюркоазен",
-      "indigo": "Индиго",
-      "rose": "Розово-червен",
-      "lime": "Лимоненозелен",
       "system": "Система",
       "light": "Светла",
-      "dark": "Тъмна"
+      "dark": "Тъмна",
+      "highContrastDark": "Висок контраст, тъмна",
+      "highContrastLight": "Висок контраст, светла",
+      "colorblindDark": "За цветослепи, тъмна",
+      "colorblindLight": "За цветослепи, светла",
+      "originalDark": "Оригинална, тъмна",
+      "originalLight": "Оригинална, светла"
     }
   },
   "contexts": {
@@ -3133,6 +3127,8 @@
       "appearanceControls": {
         "theme": "Тема",
         "accentColor": "Акцентен цвят",
+        "sameAsServer": "Същата като {{server}}",
+        "accentOfTheme": "Собствения на темата",
         "textSize": "Размер на текста",
         "sizeOfTextAcrossThe": "Размер на текста в цялото приложение, не в терминала",
         "density": "Плътност",
@@ -3334,7 +3330,7 @@
         "deleteServerAccount": "Изтриване на сървърен акаунт",
         "removeYourAccountFromThe": "Премахване на вашия акаунт от сървъра",
         "theme": "Тема",
-        "darkLightDraculaNordAnd": "Тъмна, светла, Dracula, Nord и други",
+        "systemDarkLightPresets": "Системна, тъмна, светла, висок контраст, за цветослепи и други",
         "accentColor": "Акцентен цвят",
         "textSize": "Размер на текста",
         "sizeOfTextAcrossThe": "Размер на текста в цялото приложение",

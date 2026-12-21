@@ -16,21 +16,15 @@
   },
   "constants": {
     "theme": {
-      "orange": "Pomarańczowy",
-      "blue": "Niebieski",
-      "green": "Zielony",
-      "purple": "Fioletowy",
-      "pink": "Różowy",
-      "cyan": "Cyjan",
-      "red": "Czerwony",
-      "yellow": "Żółty",
-      "teal": "Turkusowy",
-      "indigo": "Indygo",
-      "rose": "Różany",
-      "lime": "Limonkowy",
       "system": "Systemowy",
       "light": "Jasny",
-      "dark": "Ciemny"
+      "dark": "Ciemny",
+      "highContrastDark": "Ciemny o wysokim kontraście",
+      "highContrastLight": "Jasny o wysokim kontraście",
+      "colorblindDark": "Ciemny dla daltonistów",
+      "colorblindLight": "Jasny dla daltonistów",
+      "originalDark": "Oryginalny ciemny",
+      "originalLight": "Oryginalny jasny"
     }
   },
   "contexts": {
@@ -3171,6 +3165,8 @@
       "appearanceControls": {
         "theme": "Motyw",
         "accentColor": "Kolor akcentu",
+        "sameAsServer": "Takie samo jak {{server}}",
+        "accentOfTheme": "Własny motywu",
         "textSize": "Rozmiar tekstu",
         "sizeOfTextAcrossThe": "Rozmiar tekstu w aplikacji, nie w terminalu",
         "density": "Gęstość",
@@ -3372,7 +3368,7 @@
         "deleteServerAccount": "Usuń konto serwera",
         "removeYourAccountFromThe": "Usuń swoje konto z serwera",
         "theme": "Motyw",
-        "darkLightDraculaNordAnd": "Ciemny, jasny, Dracula, Nord i inne",
+        "systemDarkLightPresets": "Systemowy, ciemny, jasny, o wysokim kontraście, dla daltonistów i inne",
         "accentColor": "Kolor akcentu",
         "textSize": "Rozmiar tekstu",
         "sizeOfTextAcrossThe": "Rozmiar tekstu w całej aplikacji",

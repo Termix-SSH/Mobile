@@ -16,21 +16,15 @@
   },
   "constants": {
     "theme": {
-      "orange": "ส้ม",
-      "blue": "น้ำเงิน",
-      "green": "เขียว",
-      "purple": "ม่วง",
-      "pink": "ชมพู",
-      "cyan": "ฟ้าอมเขียว",
-      "red": "แดง",
-      "yellow": "เหลือง",
-      "teal": "เขียวอมฟ้า",
-      "indigo": "น้ำเงินเข้ม",
-      "rose": "กุหลาบ",
-      "lime": "มะนาว",
       "system": "ระบบ",
       "light": "สว่าง",
-      "dark": "มืด"
+      "dark": "มืด",
+      "highContrastDark": "มืด คอนทราสต์สูง",
+      "highContrastLight": "สว่าง คอนทราสต์สูง",
+      "colorblindDark": "มืด สำหรับผู้บกพร่องทางสี",
+      "colorblindLight": "สว่าง สำหรับผู้บกพร่องทางสี",
+      "originalDark": "มืด แบบดั้งเดิม",
+      "originalLight": "สว่าง แบบดั้งเดิม"
     }
   },
   "contexts": {
@@ -3114,6 +3108,8 @@
       "appearanceControls": {
         "theme": "ธีม",
         "accentColor": "สีเน้น",
+        "sameAsServer": "เหมือนกับ {{server}}",
+        "accentOfTheme": "ใช้สีเน้นของธีม",
         "textSize": "ขนาดตัวอักษร",
         "sizeOfTextAcrossThe": "ขนาดตัวอักษรทั่วทั้งแอป (ไม่รวมเทอร์มินัล)",
         "density": "ความหนาแน่น",
@@ -3315,7 +3311,7 @@
         "deleteServerAccount": "ลบบัญชีเซิร์ฟเวอร์",
         "removeYourAccountFromThe": "ลบบัญชีของคุณออกจากเซิร์ฟเวอร์",
         "theme": "ธีม",
-        "darkLightDraculaNordAnd": "มืด, สว่าง, Dracula, Nord และอื่นๆ",
+        "systemDarkLightPresets": "ระบบ, มืด, สว่าง, คอนทราสต์สูง, สำหรับผู้บกพร่องทางสี และอื่นๆ",
         "accentColor": "สีเน้น",
         "textSize": "ขนาดข้อความ",
         "sizeOfTextAcrossThe": "ขนาดข้อความทั่วทั้งแอป",

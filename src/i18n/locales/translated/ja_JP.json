@@ -16,21 +16,15 @@
   },
   "constants": {
     "theme": {
-      "orange": "オレンジ",
-      "blue": "ブルー",
-      "green": "グリーン",
-      "purple": "パープル",
-      "pink": "ピンク",
-      "cyan": "シアン",
-      "red": "レッド",
-      "yellow": "イエロー",
-      "teal": "ティール",
-      "indigo": "インディゴ",
-      "rose": "ローズ",
-      "lime": "ライム",
       "system": "システム",
       "light": "ライト",
-      "dark": "ダーク"
+      "dark": "ダーク",
+      "highContrastDark": "高コントラスト ダーク",
+      "highContrastLight": "高コントラスト ライト",
+      "colorblindDark": "色覚考慮 ダーク",
+      "colorblindLight": "色覚考慮 ライト",
+      "originalDark": "オリジナル ダーク",
+      "originalLight": "オリジナル ライト"
     }
   },
   "contexts": {
@@ -3113,6 +3107,8 @@
       "appearanceControls": {
         "theme": "テーマ",
         "accentColor": "アクセントカラー",
+        "sameAsServer": "{{server}} と同じ",
+        "accentOfTheme": "テーマ既定",
         "textSize": "テキストサイズ",
         "sizeOfTextAcrossThe": "ターミナルを除くアプリ全体のテキストサイズ",
         "density": "密度",
@@ -3314,7 +3310,7 @@
         "deleteServerAccount": "サーバーアカウントを削除",
         "removeYourAccountFromThe": "サーバーからアカウントを削除",
         "theme": "テーマ",
-        "darkLightDraculaNordAnd": "ダーク、ライト、Dracula、Nord など",
+        "systemDarkLightPresets": "システム、ダーク、ライト、高コントラスト、色覚考慮など",
         "accentColor": "アクセントカラー",
         "textSize": "テキストサイズ",
         "sizeOfTextAcrossThe": "アプリ全体のテキストサイズ",

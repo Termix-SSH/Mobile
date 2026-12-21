@@ -16,21 +16,15 @@
   },
   "constants": {
     "theme": {
-      "orange": "Portocaliu",
-      "blue": "Albastru",
-      "green": "Verde",
-      "purple": "Violet",
-      "pink": "Roz",
-      "cyan": "Cyan",
-      "red": "Roșu",
-      "yellow": "Galben",
-      "teal": "Turcoaz",
-      "indigo": "Indigo",
-      "rose": "Trandafiriu",
-      "lime": "Lime",
       "system": "Sistem",
       "light": "Deschis",
-      "dark": "Întunecat"
+      "dark": "Întunecat",
+      "highContrastDark": "Întunecat cu contrast ridicat",
+      "highContrastLight": "Deschis cu contrast ridicat",
+      "colorblindDark": "Întunecat pentru daltonism",
+      "colorblindLight": "Deschis pentru daltonism",
+      "originalDark": "Întunecat original",
+      "originalLight": "Deschis original"
     }
   },
   "contexts": {
@@ -3152,6 +3146,8 @@
       "appearanceControls": {
         "theme": "Temă",
         "accentColor": "Culoare de accent",
+        "sameAsServer": "Același ca {{server}}",
+        "accentOfTheme": "Al temei",
         "textSize": "Dimensiune text",
         "sizeOfTextAcrossThe": "Dimensiunea textului în aplicație, nu în terminal",
         "density": "Densitate",
@@ -3353,7 +3349,7 @@
         "deleteServerAccount": "Șterge contul de server",
         "removeYourAccountFromThe": "Elimină contul tău de pe server",
         "theme": "Temă",
-        "darkLightDraculaNordAnd": "Întunecat, deschis, Dracula, Nord și altele",
+        "systemDarkLightPresets": "Sistem, întunecat, deschis, contrast ridicat, daltonism și altele",
         "accentColor": "Culoare de accent",
         "textSize": "Dimensiune text",
         "sizeOfTextAcrossThe": "Dimensiunea textului în întreaga aplicație",

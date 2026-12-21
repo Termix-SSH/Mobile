@@ -16,21 +16,15 @@
   },
   "constants": {
     "theme": {
-      "orange": "برتقالي",
-      "blue": "أزرق",
-      "green": "أخضر",
-      "purple": "بنفسجي",
-      "pink": "وردي",
-      "cyan": "سماوي",
-      "red": "أحمر",
-      "yellow": "أصفر",
-      "teal": "أزرق مخضر",
-      "indigo": "نيلي",
-      "rose": "وردي غامق",
-      "lime": "ليموني",
       "system": "النظام",
       "light": "فاتح",
-      "dark": "داكن"
+      "dark": "داكن",
+      "highContrastDark": "داكن عالي التباين",
+      "highContrastLight": "فاتح عالي التباين",
+      "colorblindDark": "داكن لضعاف البصر",
+      "colorblindLight": "فاتح لضعاف البصر",
+      "originalDark": "داكن أصلي",
+      "originalLight": "فاتح أصلي"
     }
   },
   "contexts": {
@@ -3209,6 +3203,8 @@
       "appearanceControls": {
         "theme": "السمة",
         "accentColor": "لون التمييز",
+        "sameAsServer": "نفس {{server}}",
+        "accentOfTheme": "لون السمة الافتراضي",
         "textSize": "حجم النص",
         "sizeOfTextAcrossThe": "حجم النص في جميع أنحاء التطبيق، وليس في الطرفية",
         "density": "الكثافة",
@@ -3410,7 +3406,7 @@
         "deleteServerAccount": "حذف حساب الخادم",
         "removeYourAccountFromThe": "إزالة حسابك من الخادم",
         "theme": "السمة",
-        "darkLightDraculaNordAnd": "داكن، فاتح، دراكولا، نورد والمزيد",
+        "systemDarkLightPresets": "النظام، داكن، فاتح، عالي التباين، لضعاف البصر والمزيد",
         "accentColor": "لون التمييز",
         "textSize": "حجم النص",
         "sizeOfTextAcrossThe": "حجم النص عبر التطبيق",

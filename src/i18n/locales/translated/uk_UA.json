@@ -16,21 +16,15 @@
   },
   "constants": {
     "theme": {
-      "orange": "Помаранчевий",
-      "blue": "Синій",
-      "green": "Зелений",
-      "purple": "Фіолетовий",
-      "pink": "Рожевий",
-      "cyan": "Бірюзовий",
-      "red": "Червоний",
-      "yellow": "Жовтий",
-      "teal": "Темно-бірюзовий",
-      "indigo": "Індиго",
-      "rose": "Рожево-червоний",
-      "lime": "Лаймовий",
       "system": "Системна",
       "light": "Світла",
-      "dark": "Темна"
+      "dark": "Темна",
+      "highContrastDark": "Темна тема з високим контрастом",
+      "highContrastLight": "Світла тема з високим контрастом",
+      "colorblindDark": "Темна тема для дальтоніків",
+      "colorblindLight": "Світла тема для дальтоніків",
+      "originalDark": "Оригінальна темна",
+      "originalLight": "Оригінальна світла"
     }
   },
   "contexts": {
@@ -3171,6 +3165,8 @@
       "appearanceControls": {
         "theme": "Тема",
         "accentColor": "Акцентний колір",
+        "sameAsServer": "Як у {{server}}",
+        "accentOfTheme": "Акцент теми",
         "textSize": "Розмір тексту",
         "sizeOfTextAcrossThe": "Розмір тексту в додатку, а не в терміналі",
         "density": "Щільність",
@@ -3372,7 +3368,7 @@
         "deleteServerAccount": "Видалити обліковий запис сервера",
         "removeYourAccountFromThe": "Видалити ваш обліковий запис з сервера",
         "theme": "Тема",
-        "darkLightDraculaNordAnd": "Темна, світла, Dracula, Nord та інші",
+        "systemDarkLightPresets": "Системна, темна, світла, високий контраст, для дальтоніків тощо",
         "accentColor": "Акцентний колір",
         "textSize": "Розмір тексту",
         "sizeOfTextAcrossThe": "Розмір тексту в усьому додатку",

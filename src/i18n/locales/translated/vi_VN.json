@@ -16,21 +16,15 @@
   },
   "constants": {
     "theme": {
-      "orange": "Cam",
-      "blue": "Xanh dương",
-      "green": "Xanh lá",
-      "purple": "Tím",
-      "pink": "Hồng",
-      "cyan": "Xanh ngọc",
-      "red": "Đỏ",
-      "yellow": "Vàng",
-      "teal": "Xanh teal",
-      "indigo": "Xanh chàm",
-      "rose": "Hồng nhạt",
-      "lime": "Xanh chanh",
       "system": "Hệ thống",
       "light": "Sáng",
-      "dark": "Tối"
+      "dark": "Tối",
+      "highContrastDark": "Tối tương phản cao",
+      "highContrastLight": "Sáng tương phản cao",
+      "colorblindDark": "Tối cho người mù màu",
+      "colorblindLight": "Sáng cho người mù màu",
+      "originalDark": "Tối gốc",
+      "originalLight": "Sáng gốc"
     }
   },
   "contexts": {
@@ -3114,6 +3108,8 @@
       "appearanceControls": {
         "theme": "Giao diện",
         "accentColor": "Màu nhấn",
+        "sameAsServer": "Giống {{server}}",
+        "accentOfTheme": "Màu chủ đề mặc định",
         "textSize": "Cỡ chữ",
         "sizeOfTextAcrossThe": "Cỡ chữ trong ứng dụng, không phải trong terminal",
         "density": "Mật độ",
@@ -3315,7 +3311,7 @@
         "deleteServerAccount": "Xóa tài khoản máy chủ",
         "removeYourAccountFromThe": "Xóa tài khoản của bạn khỏi máy chủ",
         "theme": "Giao diện",
-        "darkLightDraculaNordAnd": "Tối, sáng, Dracula, Nord và nhiều hơn nữa",
+        "systemDarkLightPresets": "Hệ thống, tối, sáng, tương phản cao, mù màu và hơn thế nữa",
         "accentColor": "Màu nhấn",
         "textSize": "Cỡ chữ",
         "sizeOfTextAcrossThe": "Cỡ chữ trên toàn ứng dụng",

@@ -16,21 +16,15 @@
   },
   "constants": {
     "theme": {
-      "orange": "Oren",
-      "blue": "Biru",
-      "green": "Hijau",
-      "purple": "Ungu",
-      "pink": "Merah Jambu",
-      "cyan": "Sian",
-      "red": "Merah",
-      "yellow": "Kuning",
-      "teal": "Teal",
-      "indigo": "Indigo",
-      "rose": "Ros",
-      "lime": "Lime",
       "system": "Sistem",
       "light": "Cerah",
-      "dark": "Gelap"
+      "dark": "Gelap",
+      "highContrastDark": "Gelap kontras tinggi",
+      "highContrastLight": "Terang kontras tinggi",
+      "colorblindDark": "Gelap buta warna",
+      "colorblindLight": "Terang buta warna",
+      "originalDark": "Gelap asal",
+      "originalLight": "Terang asal"
     }
   },
   "contexts": {
@@ -3114,6 +3108,8 @@
       "appearanceControls": {
         "theme": "Tema",
         "accentColor": "Warna aksen",
+        "sameAsServer": "Sama seperti {{server}}",
+        "accentOfTheme": "Tema asal",
         "textSize": "Saiz teks",
         "sizeOfTextAcrossThe": "Saiz teks merentasi aplikasi, bukan terminal",
         "density": "Ketumpatan",
@@ -3315,7 +3311,7 @@
         "deleteServerAccount": "Padam akaun pelayan",
         "removeYourAccountFromThe": "Buang akaun anda daripada pelayan",
         "theme": "Tema",
-        "darkLightDraculaNordAnd": "Gelap, cerah, Dracula, Nord dan lain-lain",
+        "systemDarkLightPresets": "Sistem, gelap, terang, kontras tinggi, buta warna dan lain-lain",
         "accentColor": "Warna aksen",
         "textSize": "Saiz teks",
         "sizeOfTextAcrossThe": "Saiz teks merentas aplikasi",
