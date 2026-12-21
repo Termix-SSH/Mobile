@@ -1,11 +1,12 @@
 import { View } from "react-native";
-import { useThemeColor } from "@/contexts/ThemeContext";
 import type {
   DataBar,
   DataStat,
   DataTone,
   DataValue,
 } from "@/core/data-values/data-value";
+import { Badge, StatusDot, type BadgeVariant, type StatusTone } from "./Badge";
+import { Meter, type MeterTone } from "./Meter";
 import { Text } from "./Text";
 
 /**
@@ -14,66 +15,59 @@ import { Text } from "./Text";
  */
 export type DataLayout = "row" | "stack";
 
-const TONE_TOKEN: Record<DataTone, string> = {
-  default: "accent-brand",
-  good: "success",
-  warn: "warning",
-  bad: "destructive",
-  muted: "muted-foreground",
+const TEXT: Record<DataTone, string> = {
+  default: "text-fg",
+  good: "text-ok",
+  warn: "text-warn",
+  bad: "text-error",
+  muted: "text-fg-dim",
+};
+const FILL: Record<DataTone, MeterTone | "accent"> = {
+  default: "accent",
+  good: "ok",
+  warn: "warn",
+  bad: "error",
+  muted: "none",
+};
+const DOT: Record<DataTone, StatusTone> = {
+  default: "accent",
+  good: "ok",
+  warn: "warn",
+  bad: "error",
+  muted: "off",
+};
+const BADGE: Record<DataTone, BadgeVariant> = {
+  default: "neutral",
+  good: "ok",
+  warn: "warn",
+  bad: "error",
+  muted: "neutral",
 };
 
-/** Bars with no tone of their own warn from 70% and turn bad from 90%. */
-function barTone(item: DataBar): DataTone {
-  if (item.tone) return item.tone;
-  if (item.value === null) return "muted";
-  if (item.value >= 0.9) return "bad";
-  if (item.value >= 0.7) return "warn";
-  return "default";
-}
-
 function Bar({ item, layout }: { item: DataBar; layout: DataLayout }) {
-  const color = useThemeColor();
-  const fill = color(TONE_TOKEN[barTone(item)]);
-  const percent =
-    item.value === null ? "-" : `${Math.round(item.value * 100)}%`;
-  const track = (
-    <View
-      className={`h-[3px] overflow-hidden rounded-full bg-muted-foreground/15 ${
-        layout === "stack" ? "w-full" : "w-9"
-      }`}
-    >
-      <View
-        style={{
-          width: `${Math.round((item.value ?? 0) * 100)}%`,
-          backgroundColor: fill,
-        }}
-        className="h-full rounded-full"
-      />
-    </View>
-  );
+  const percent = item.value === null ? null : item.value * 100;
+  const text = percent === null ? "-" : `${Math.round(percent)}%`;
+  // With no tone of its own a bar warns by how full it is.
+  const fill = item.tone && item.value !== null ? FILL[item.tone] : undefined;
   if (layout === "stack") {
     return (
-      <View className="gap-0.5" testID="data-bar">
-        <View className="flex-row justify-between">
-          <Text className="text-[10px] text-muted-foreground">
-            {item.label}
-          </Text>
-          <Text className="text-[10px] text-muted-foreground">
-            {percent}
-            {item.detail ? ` ${item.detail}` : ""}
-          </Text>
-        </View>
-        {track}
+      <View testID="data-bar">
+        <Meter
+          percent={percent}
+          fill={fill}
+          label={item.label}
+          value={item.detail ? `${text} ${item.detail}` : text}
+        />
       </View>
     );
   }
   return (
     <View className="flex-row items-center gap-1" testID="data-bar">
-      <Text className="text-[9px] uppercase text-muted-foreground">
-        {item.label}
-      </Text>
-      {track}
-      <Text className="text-[9px] text-muted-foreground">{percent}</Text>
+      <Text className="text-small text-fg-dim">{item.label}</Text>
+      <View className="w-9">
+        <Meter percent={percent} fill={fill} />
+      </View>
+      <Text className="text-small text-fg-dim">{text}</Text>
     </View>
   );
 }
@@ -84,8 +78,6 @@ function statText(item: DataStat): string {
 }
 
 function Stat({ item, layout }: { item: DataStat; layout: DataLayout }) {
-  const color = useThemeColor();
-  const tone = item.tone && item.tone !== "default" ? item.tone : null;
   return (
     <View
       className={
@@ -95,12 +87,11 @@ function Stat({ item, layout }: { item: DataStat; layout: DataLayout }) {
       }
       testID="data-stat"
     >
-      <Text className="text-[10px] text-muted-foreground" numberOfLines={1}>
+      <Text className="text-small text-fg-dim" numberOfLines={1}>
         {item.label}
       </Text>
       <Text
-        className="text-[10px] text-foreground"
-        style={tone ? { color: color(TONE_TOKEN[tone]) } : undefined}
+        className={`text-small ${TEXT[item.tone ?? "default"]}`}
         numberOfLines={1}
       >
         {statText(item)}
@@ -110,7 +101,6 @@ function Stat({ item, layout }: { item: DataStat; layout: DataLayout }) {
 }
 
 function Part({ value, layout }: { value: DataValue; layout: DataLayout }) {
-  const color = useThemeColor();
   switch (value.shape) {
     case "bars":
       return (
@@ -128,50 +118,22 @@ function Part({ value, layout }: { value: DataValue; layout: DataLayout }) {
           ))}
         </>
       );
-    case "badge": {
-      const tone = value.tone ?? "default";
+    case "badge":
       return (
-        <View
-          className="border px-1 py-px"
-          style={{
-            borderColor: color(
-              tone === "default" ? "border" : TONE_TOKEN[tone],
-              0.5,
-            ),
-          }}
-          testID="data-badge"
-        >
-          <Text
-            className="text-[9px] uppercase tracking-wider"
-            style={{
-              color: color(
-                tone === "default" ? "muted-foreground" : TONE_TOKEN[tone],
-              ),
-            }}
-          >
-            {value.label}
-          </Text>
+        <View testID="data-badge">
+          <Badge variant={BADGE[value.tone ?? "default"]}>{value.label}</Badge>
         </View>
       );
-    }
     case "dot":
       return (
-        <View
-          accessibilityLabel={value.label || undefined}
-          className="size-2 rounded-full"
-          style={{ backgroundColor: color(TONE_TOKEN[value.tone]) }}
-          testID="data-dot"
-        />
+        <View testID="data-dot">
+          <StatusDot tone={DOT[value.tone]} label={value.label || undefined} />
+        </View>
       );
     case "text":
       return (
         <Text
-          className="text-[10px] text-muted-foreground"
-          style={
-            value.tone && value.tone !== "muted"
-              ? { color: color(TONE_TOKEN[value.tone]) }
-              : undefined
-          }
+          className={`text-small ${TEXT[value.tone ?? "muted"]}`}
           numberOfLines={1}
         >
           {value.text}
@@ -192,7 +154,7 @@ export function DataValues({
   return (
     <View
       className={
-        layout === "stack" ? "gap-1.5" : "flex-row flex-wrap items-center gap-3"
+        layout === "stack" ? "gap-2" : "flex-row flex-wrap items-center gap-3"
       }
     >
       {values.map((value, index) => (

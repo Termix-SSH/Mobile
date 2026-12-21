@@ -18,6 +18,7 @@ import {
   type ThemeId,
   type UiColors,
 } from "@/constants/theme";
+import { boxShadow } from "@/constants/tokens";
 import {
   loadLook,
   resolveLook,
@@ -127,11 +128,14 @@ export function useUiColors(): UiColors {
 
 /** Resolve a token name (e.g. "accent", "fg-dim") to an rgb() string,
  *  optionally with alpha. Useful for non-className props (icon colors,
- *  WebView injection, chart fills). */
+ *  WebView injection, chart fills). A shadow token comes back as the value of
+ *  a boxShadow style. */
 export function useThemeColor() {
   const { appTheme } = useTheme();
   return useCallback(
     (token: string, alpha = 1): string => {
+      if (token.startsWith("shadow-"))
+        return boxShadow(String(appTheme.tokens[token]));
       const triplet = appTheme.vars[token];
       // Every theme has the full token set; a typo shows as nothing.
       if (!triplet) return "transparent";

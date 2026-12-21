@@ -1,11 +1,36 @@
 import { View } from "react-native";
-import { useUiPrefs } from "@/core/ui-prefs";
+import { Badge } from "./Badge";
+import { useRowBleed, useRowHeight } from "./row";
 import { Text } from "./Text";
 
-/**
- * SettingRow - label + optional description on the left, a control on the
- * right. Mirrors the web app's SettingRow used throughout user preferences.
- */
+/** The name of a row, with one quiet line under it. */
+export function RowText({
+  label,
+  description,
+  badge,
+  className,
+}: {
+  label: string;
+  description?: string;
+  badge?: string;
+  className?: string;
+}) {
+  return (
+    <View className="min-w-0 flex-1">
+      <View className="flex-row items-center gap-2">
+        <Text className={`shrink text-normal ${className ?? "text-fg"}`}>
+          {label}
+        </Text>
+        {badge ? <Badge variant="accent">{badge}</Badge> : null}
+      </View>
+      {description ? (
+        <Text className="text-small text-fg-dim">{description}</Text>
+      ) : null}
+    </View>
+  );
+}
+
+/** One setting: its name on the left, a small control on the right. */
 export function SettingRow({
   label,
   description,
@@ -19,33 +44,13 @@ export function SettingRow({
   children: React.ReactNode;
   last?: boolean;
 }) {
-  const compact = useUiPrefs().density === "compact";
+  const height = useRowHeight();
+  const bleed = useRowBleed();
   return (
     <View
-      className={`${compact ? "min-h-9 py-1.5" : "min-h-11 py-2.5"} flex-row items-center justify-between gap-3 ${last ? "" : "border-b border-border/40"}`}
+      className={`${height} flex-row items-center gap-3 py-2 ${bleed} ${last ? "" : "border-b border-line"}`}
     >
-      <View className="min-w-0 flex-1">
-        <View className="flex-row items-center gap-1.5">
-          <Text weight="medium" className="text-row text-foreground">
-            {label}
-          </Text>
-          {badge ? (
-            <View className="border border-accent-brand/30 bg-accent-brand/15 px-1 py-px">
-              <Text
-                weight="bold"
-                className="text-[8px] uppercase tracking-wider text-accent-text"
-              >
-                {badge}
-              </Text>
-            </View>
-          ) : null}
-        </View>
-        {description ? (
-          <Text className="mt-0.5 text-meta text-muted-foreground">
-            {description}
-          </Text>
-        ) : null}
-      </View>
+      <RowText label={label} description={description} badge={badge} />
       <View className="shrink-0">{children}</View>
     </View>
   );

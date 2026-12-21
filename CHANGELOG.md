@@ -12,6 +12,9 @@
 - Nothing in the app animates any more: views, toasts, switches, tabs and panels appear and go at once. The system's screen and sheet slides stay
 - With Reduce motion on, spinners are plain words and the terminal cursor stops blinking
 - New icons: GitHub's Octicons, the same ones the web app uses
+- Buttons, fields, switches, lists, cards, menus and sheets look like the web app's, with thin lines, small corners and labels beside the fields on tablets
+- The app's text uses the phone's own font. The terminal, code and keys stay in the monospace one
+- Messages show at the bottom, one at a time
 - The app has the colors of Termix 27.1. The themes you already use keep their names, and your accent color stays
 - A new install follows the phone between dark and light
 - An accent color is optional now, each theme has its own

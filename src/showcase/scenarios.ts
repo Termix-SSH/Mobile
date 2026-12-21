@@ -26,6 +26,9 @@ export interface Scenario {
 
 const FILES = "filemanager";
 
+/** As many as src/showcase/Gallery.tsx has pages (a test checks). */
+export const GALLERY_COUNT = 10;
+
 async function terminal(ctl: ShowcaseControl, name = MAIN_HOST) {
   await ctl.open(ctl.host(name), "terminal");
 }
@@ -77,6 +80,12 @@ export const SCENARIOS: Scenario[] = [
     id: "tools",
     setup: async () => openTab("/(tabs)/tools"),
   },
+  ...Array.from({ length: GALLERY_COUNT }, (_, i) => ({
+    id: `gallery-${i + 1}`,
+    setup: async () => {
+      router.push(`/gallery?page=${i + 1}` as never);
+    },
+  })),
 ];
 
 /** The App Preview: about 25 seconds through the main screens. */

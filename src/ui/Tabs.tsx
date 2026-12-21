@@ -2,7 +2,8 @@ import { Pressable, ScrollView, View } from "react-native";
 import { Text } from "./Text";
 
 /**
- * Tab strip like core's: text tabs with an accent underline on the active one.
+ * Tab strip: text tabs with an accent mark under the active one, on the one
+ * line that ends the strip.
  * "fill" spreads the tabs across the row, otherwise the strip scrolls.
  */
 export function Tabs<T extends string>({
@@ -28,16 +29,19 @@ export function Tabs<T extends string>({
         onPress={() => onChange(opt.id)}
         accessibilityRole="tab"
         accessibilityState={{ selected: active }}
-        className={`min-h-11 flex-row items-center justify-center gap-1.5 border-b-2 px-3 ${size === "sm" ? "py-1.5" : "py-2"} ${active ? "border-accent-brand" : "border-transparent hover:bg-muted/30 active:bg-muted/50"} ${fill ? "flex-1" : ""}`}
+        className={`${size === "sm" ? "min-h-tool-row" : "min-h-touch"} flex-row items-center justify-center gap-1 px-3 active:bg-hover ${fill ? "flex-1" : ""}`}
       >
         {opt.icon ?? null}
         <Text
-          weight={active ? "medium" : "regular"}
+          weight={active ? "strong" : "normal"}
           numberOfLines={1}
-          className={`${size === "sm" ? "text-meta" : "text-xs"} ${active ? "text-accent-text" : "text-muted-foreground"}`}
+          className={`text-normal ${active ? "text-fg" : "text-fg-dim"}`}
         >
           {opt.label}
         </Text>
+        {active ? (
+          <View className="absolute inset-x-0 bottom-0 h-0.5 bg-accent" />
+        ) : null}
       </Pressable>
     );
   });
@@ -46,14 +50,14 @@ export function Tabs<T extends string>({
     return (
       <View
         accessibilityRole="tablist"
-        className={`flex-row border-b border-border ${className ?? ""}`}
+        className={`flex-row border-b border-line ${className ?? ""}`}
       >
         {items}
       </View>
     );
   }
   return (
-    <View className={`border-b border-border ${className ?? ""}`}>
+    <View className={`border-b border-line ${className ?? ""}`}>
       <ScrollView
         horizontal
         showsHorizontalScrollIndicator={false}

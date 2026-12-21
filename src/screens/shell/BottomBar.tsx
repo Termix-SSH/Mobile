@@ -12,6 +12,8 @@ import { Text } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useTerminalSessions } from "@/contexts/TerminalSessionsContext";
 import { useSessionStatuses, type SessionState } from "@/core/sessions/status";
+import { bottomBarHeight } from "@/screens/shell/layout";
+import { useWindowInfo } from "@/utils/window-class";
 import { useOrientation } from "@/utils/orientation";
 import { t as tr } from "@/i18n";
 
@@ -70,6 +72,7 @@ export function BottomBar({ state, navigation }: BottomTabBarProps) {
   const statuses = useSessionStatuses();
   const accent = color("accent-brand");
   const muted = color("muted-foreground");
+  const barHeight = bottomBarHeight(useWindowInfo());
   const iconSize = isLandscape ? 18 : 20;
   const mark = sessionsMark(
     sessions.map((s) => s.id),
@@ -111,7 +114,7 @@ export function BottomBar({ state, navigation }: BottomTabBarProps) {
                 : tab.label
             }
             className="flex-1 items-center justify-center gap-0.5"
-            style={{ minHeight: isLandscape ? 48 : 56, paddingVertical: 6 }}
+            style={{ minHeight: barHeight, paddingVertical: 6 }}
           >
             <View>
               {tab.icon({ color: tint, size: iconSize })}

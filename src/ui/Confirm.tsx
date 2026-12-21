@@ -53,18 +53,17 @@ export function ConfirmProvider({ children }: { children: React.ReactNode }) {
         onClose={() => settle(false)}
         title={pending?.title}
         description={pending?.description}
-        tone={destructive ? "destructive" : "default"}
         footer={
           <View className="flex-row gap-2">
             <Button
-              variant="muted"
+              variant="normal"
               className="flex-1"
               onPress={() => settle(false)}
             >
               {pending?.cancelLabel ?? t("ui.confirm.cancel")}
             </Button>
             <Button
-              variant={destructive ? "destructive" : "default"}
+              variant={destructive ? "danger" : "primary"}
               className="flex-1"
               onPress={() => settle(true)}
             >

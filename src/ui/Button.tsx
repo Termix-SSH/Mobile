@@ -1,25 +1,32 @@
-import { cloneElement, isValidElement } from "react";
+import { cloneElement, isValidElement, useState } from "react";
 import { Pressable, type PressableProps, View } from "react-native";
-import { Spinner } from "./Spinner";
+import { PlusIcon, type IconComponent } from "@/ui/icons";
+import { Spinner, useDelayedBusy } from "./Spinner";
 import { Text } from "./Text";
+import { useReduceMotion } from "./motion";
 import { useThemeColor } from "@/contexts/ThemeContext";
-import { HEIGHTS, hitSlopFor } from "@/constants/tokens";
+import { hitSlopFor, SIZES as TOKENS } from "@/constants/tokens";
 
-// Same variants as core's button. "muted" is core's prompt button, used for
-// Cancel and other quiet actions.
+type Look = "primary" | "normal" | "danger" | "ghost" | "link";
+
+/** One look for the main button, normal for the rest. The others are old names. */
 export type ButtonVariant =
-  | "default"
-  | "outline"
-  | "secondary"
-  | "muted"
-  | "ghost"
-  | "destructive"
-  | "link";
+  Look | "default" | "outline" | "secondary" | "muted" | "destructive";
 
-export type ButtonSize = "xs" | "sm" | "default" | "lg" | "icon" | "icon-field";
+const OLD_NAMES: Record<string, Look> = {
+  default: "primary",
+  outline: "normal",
+  secondary: "normal",
+  muted: "normal",
+  destructive: "danger",
+};
+
+type IconSize = "icon" | "icon-field" | "icon-sm";
+export type ButtonSize = "xs" | "sm" | "default" | "lg" | IconSize;
 
 interface BaseButtonProps extends Omit<PressableProps, "children"> {
   variant?: ButtonVariant;
+  /** Off while true. The button keeps its size, a spinner comes after 300 ms. */
   loading?: boolean;
   className?: string;
   textClassName?: string;
@@ -30,63 +37,60 @@ interface BaseButtonProps extends Omit<PressableProps, "children"> {
 // An icon button has no text, so a screen reader needs its label.
 type ButtonProps = BaseButtonProps &
   (
-    | { size: "icon" | "icon-field"; accessibilityLabel: string }
-    | { size?: Exclude<ButtonSize, "icon" | "icon-field"> }
+    | { size: IconSize; accessibilityLabel: string }
+    | { size?: Exclude<ButtonSize, IconSize> }
   );
 
 // A minimum height, so large system text grows the button instead of clipping.
 const SIZES: Record<ButtonSize, { box: string; height: number }> = {
-  xs: { box: "min-h-7 px-2", height: HEIGHTS.controlXs },
-  sm: { box: "min-h-8 px-2.5", height: HEIGHTS.controlSm },
-  default: { box: "min-h-9 px-3", height: HEIGHTS.control },
-  lg: { box: "min-h-11 px-4", height: HEIGHTS.controlLg },
-  icon: { box: "h-9 w-9", height: HEIGHTS.control },
-  // Beside an Input, which is a step taller.
-  "icon-field": { box: "h-10 w-10", height: HEIGHTS.field },
+  xs: { box: "min-h-control px-2", height: TOKENS.control },
+  sm: { box: "min-h-control px-3", height: TOKENS.control },
+  default: { box: "min-h-touch px-3", height: TOKENS.touch },
+  lg: { box: "min-h-touch px-4", height: TOKENS.touch },
+  icon: { box: "h-touch w-touch", height: TOKENS.touch },
+  "icon-sm": { box: "h-control w-control", height: TOKENS.control },
+  "icon-field": { box: "h-touch w-touch", height: TOKENS.touch },
 };
 
-export const BUTTON_CONTAINER: Record<ButtonVariant, string> = {
-  default: "border border-accent-brand/40 bg-accent-brand/15",
-  outline: "border border-accent-brand/40 bg-transparent",
-  secondary: "border border-accent-brand/20 bg-accent-brand/10",
-  muted: "border border-border bg-transparent",
-  ghost: "border border-transparent bg-transparent",
-  destructive: "border border-destructive/40 bg-destructive/15",
-  link: "border border-transparent bg-transparent",
-};
+type State = { box: string; text: string; icon: string };
 
-export const BUTTON_PRESSED: Record<ButtonVariant, string> = {
-  default: "hover:bg-accent-brand/20 active:bg-accent-brand/25",
-  outline: "hover:bg-accent-brand/5 active:bg-accent-brand/10",
-  secondary: "hover:bg-accent-brand/15 active:bg-accent-brand/20",
-  muted: "hover:bg-muted/60 active:bg-muted",
-  ghost: "hover:bg-muted/60 active:bg-muted",
-  destructive: "hover:bg-destructive/20 active:bg-destructive/25",
-  link: "hover:opacity-80 active:opacity-70",
-};
-
-export const BUTTON_TEXT: Record<ButtonVariant, string> = {
-  default: "text-accent-text",
-  outline: "text-accent-text",
-  secondary: "text-accent-text",
-  muted: "text-muted-foreground",
-  ghost: "text-foreground",
-  destructive: "text-destructive-text",
-  link: "text-accent-text underline",
-};
-
-const SPINNER_TOKEN: Record<ButtonVariant, string> = {
-  default: "accent-brand",
-  outline: "accent-brand",
-  secondary: "accent-brand",
-  muted: "muted-foreground",
-  ghost: "foreground",
-  destructive: "destructive",
-  link: "accent-brand",
+const LOOKS: Record<Look, { rest: State; held: State }> = {
+  primary: {
+    rest: {
+      box: "border-line bg-primary",
+      text: "text-primary-fg",
+      icon: "primary-fg",
+    },
+    held: {
+      box: "border-line bg-selected",
+      text: "text-selected-fg",
+      icon: "selected-fg",
+    },
+  },
+  normal: {
+    rest: { box: "border-line bg-hover", text: "text-fg", icon: "fg" },
+    held: { box: "border-line bg-primary", text: "text-fg", icon: "fg" },
+  },
+  danger: {
+    rest: { box: "border-line bg-content", text: "text-error", icon: "error" },
+    held: {
+      box: "border-error bg-error",
+      text: "text-content",
+      icon: "content",
+    },
+  },
+  ghost: {
+    rest: { box: "border-transparent", text: "text-fg-dim", icon: "fg-dim" },
+    held: { box: "border-transparent bg-hover", text: "text-fg", icon: "fg" },
+  },
+  link: {
+    rest: { box: "border-transparent", text: "text-link", icon: "link" },
+    held: { box: "border-transparent", text: "text-link", icon: "link" },
+  },
 };
 
 export function Button({
-  variant = "default",
+  variant = "primary",
   size = "default",
   loading = false,
   disabled,
@@ -95,43 +99,147 @@ export function Button({
   children,
   icon,
   hitSlop,
+  onPressIn,
+  onPressOut,
+  onHoverIn,
+  onHoverOut,
   ...props
 }: ButtonProps) {
   const color = useThemeColor();
-  const isDisabled = disabled || loading;
+  const [held, setHeld] = useState(false);
+  const still = useReduceMotion();
+  const spins = useDelayedBusy(loading) && !still;
+  const isDisabled = !!disabled || loading;
+  const look = OLD_NAMES[variant] ?? (variant as Look);
+  const state = LOOKS[look][held && !isDisabled ? "held" : "rest"];
   const { box, height } = SIZES[size];
+  const iconColor = color(isDisabled ? "fg-dim" : state.icon);
   // Icons with no color of their own follow the button text, never black.
   const iconNode =
-    isValidElement<{ color?: string }>(icon) && icon.props.color == null
-      ? cloneElement(icon, { color: color(SPINNER_TOKEN[variant]) })
+    isValidElement<{ color?: string }>(icon) &&
+    (icon.props.color == null || isDisabled)
+      ? cloneElement(icon, { color: iconColor })
       : icon;
+  // Hidden, not gone, so the button keeps its size under the spinner.
+  const hidden = spins ? { opacity: 0 } : undefined;
 
   return (
     <Pressable
       disabled={isDisabled}
       hitSlop={hitSlop ?? hitSlopFor(height)}
       accessibilityRole="button"
-      accessibilityState={{ disabled: !!isDisabled, busy: loading }}
-      className={`flex-row items-center justify-center gap-1.5 ${box} ${BUTTON_CONTAINER[variant]} ${isDisabled ? "opacity-50" : BUTTON_PRESSED[variant]} ${className ?? ""}`}
+      accessibilityState={{ disabled: isDisabled, busy: loading }}
+      onPressIn={(e) => {
+        setHeld(true);
+        onPressIn?.(e);
+      }}
+      onPressOut={(e) => {
+        setHeld(false);
+        onPressOut?.(e);
+      }}
+      onHoverIn={(e) => {
+        setHeld(true);
+        onHoverIn?.(e);
+      }}
+      onHoverOut={(e) => {
+        setHeld(false);
+        onHoverOut?.(e);
+      }}
+      className={`flex-row items-center justify-center gap-1 rounded-control border ${box} ${state.box} ${className ?? ""}`}
       {...props}
     >
-      {loading ? (
-        <Spinner size="small" color={color(SPINNER_TOKEN[variant])} />
+      {iconNode ? (
+        <View className="shrink-0" style={hidden}>
+          {iconNode}
+        </View>
+      ) : null}
+      {typeof children === "string" ? (
+        <Text
+          weight={look === "primary" ? "strong" : "normal"}
+          className={`shrink text-center text-normal ${isDisabled ? "text-fg-dim" : state.text} ${textClassName ?? ""}`}
+          style={hidden}
+        >
+          {children}
+        </Text>
+      ) : isDisabled && children ? (
+        <View
+          className="flex-row items-center gap-1"
+          style={{ opacity: spins ? 0 : 0.5 }}
+        >
+          {children}
+        </View>
       ) : (
-        <>
-          {iconNode ? <View className="shrink-0">{iconNode}</View> : null}
-          {typeof children === "string" ? (
-            <Text
-              weight="medium"
-              className={`text-xs ${BUTTON_TEXT[variant]} ${textClassName ?? ""}`}
-            >
-              {children}
-            </Text>
-          ) : (
-            children
-          )}
-        </>
+        children
       )}
+      {spins ? (
+        <View
+          pointerEvents="none"
+          className="absolute inset-0 items-center justify-center"
+        >
+          <Spinner color={iconColor} />
+        </View>
+      ) : null}
     </Pressable>
+  );
+}
+
+/** An icon with a name for screen readers. Ghost by default, `small` in rows. */
+export function IconButton({
+  icon: Icon,
+  label,
+  small,
+  iconSize = TOKENS.icon,
+  variant = "ghost",
+  className,
+  ...props
+}: Omit<
+  BaseButtonProps,
+  "icon" | "children" | "accessibilityLabel" | "textClassName"
+> & {
+  icon: IconComponent;
+  label: string;
+  /** Control height, for rows and fields. A finger still gets 44. */
+  small?: boolean;
+  iconSize?: number;
+}) {
+  return (
+    <Button
+      {...props}
+      size={small ? "icon-sm" : "icon"}
+      variant={variant}
+      accessibilityLabel={label}
+      className={className}
+      icon={<Icon size={iconSize} />}
+    />
+  );
+}
+
+/**
+ * The one way to add something: text with a plus in an action row, only the
+ * plus with `iconOnly` in a tight header.
+ */
+export function AddButton({
+  children,
+  iconOnly,
+  variant = "primary",
+  ...props
+}: Omit<BaseButtonProps, "icon" | "children"> & {
+  /** What it adds, like "Add host". */
+  children: string;
+  iconOnly?: boolean;
+}) {
+  if (iconOnly)
+    return (
+      <IconButton
+        {...props}
+        icon={PlusIcon}
+        label={children}
+        variant={variant === "primary" ? "ghost" : variant}
+      />
+    );
+  return (
+    <Button {...props} variant={variant} icon={<PlusIcon />}>
+      {children}
+    </Button>
   );
 }

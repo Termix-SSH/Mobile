@@ -5,11 +5,20 @@ import {
   useRef,
   useState,
 } from "react";
-import { useFieldLabel } from "./Field";
-import { MAX_FONT_SCALE } from "./Text";
-import { Platform, TextInput, type TextInputProps, View } from "react-native";
-import { MONO_FONT } from "@/constants/fonts";
+import {
+  Platform,
+  StyleSheet,
+  TextInput,
+  type TextInputProps,
+  View,
+} from "react-native";
+import { FONT_SIZES } from "@/constants/tokens";
 import { useThemeColor } from "@/contexts/ThemeContext";
+import { EyeClosedIcon, EyeIcon, SearchIcon, XIcon } from "@/ui/icons";
+import { t } from "@/i18n";
+import { IconButton } from "./Button";
+import { useFieldError, useFieldLabel } from "./Field";
+import { fontStyle, MAX_FONT_SCALE, wantsMono } from "./Text";
 
 export type InputSize = "sm" | "default";
 
@@ -20,6 +29,7 @@ interface InputProps extends TextInputProps {
   /** Optional trailing element (e.g. a clear button). */
   trailing?: React.ReactNode;
   containerClassName?: string;
+  /** "sm" is a control high, for bars where every pixel counts. */
   size?: InputSize;
 }
 
@@ -28,7 +38,6 @@ interface InputProps extends TextInputProps {
 // iOS centres single line text itself, and a line height there makes each JS
 // update replace the typed text, so it drops a few pixels and the cursor jumps.
 const BASE_TEXT_STYLE = {
-  fontFamily: MONO_FONT,
   paddingTop: 0,
   paddingBottom: 0,
   paddingLeft: 0,
@@ -36,14 +45,24 @@ const BASE_TEXT_STYLE = {
   ...Platform.select({ android: { includeFontPadding: false } }),
 } as const;
 
-const SIZES: Record<
-  InputSize,
-  { box: string; fontSize: number; line: number }
-> = {
-  sm: { box: "min-h-8", fontSize: 12, line: 16 },
-  default: { box: "min-h-10", fontSize: 13, line: 17 },
+const BOX: Record<InputSize, string> = {
+  sm: "min-h-control px-2",
+  default: "min-h-touch px-3",
 };
+const FONT_SIZE = FONT_SIZES.normal;
+const LINE = 17;
 
+/** The one look of everything you type or pick in: field color and a line. */
+export function fieldBox(state: { focused?: boolean; error?: boolean }) {
+  const line = state.error
+    ? "border-error"
+    : state.focused
+      ? "border-focus"
+      : "border-line";
+  return `rounded-control border bg-field ${line}`;
+}
+
+/** Text fields, in the system font unless className asks for font-mono. */
 export const Input = forwardRef<TextInput, InputProps>(function Input(
   {
     className,
@@ -72,19 +91,20 @@ export const Input = forwardRef<TextInput, InputProps>(function Input(
   }, [autoFocus]);
   const [focused, setFocused] = useState(false);
   const fieldLabel = useFieldLabel();
-  const placeholderColor = useThemeColor()("muted-foreground", 0.7);
-  const { box, fontSize, line } = SIZES[size];
+  const fieldError = useFieldError();
+  const placeholderColor = useThemeColor()("fg-dim");
+  const ownFamily = StyleSheet.flatten(style)?.fontFamily;
 
   // Padding sits on the container so leading/trailing icons are inset from the
   // border like the text is. Multiline grows with content, so it can't use a
   // fixed height.
   const layout = multiline
-    ? "flex-row items-start gap-2 px-2.5 py-2"
-    : `flex-row items-center gap-2 px-2.5 ${box}`;
+    ? "min-h-touch flex-row items-start gap-2 px-3 py-3"
+    : `flex-row items-center gap-2 ${BOX[size]}`;
 
   return (
     <View
-      className={`${layout} border bg-input/30 ${focused ? "border-ring" : "border-input"} ${editable === false ? "opacity-50" : ""} ${containerClassName ?? ""}`}
+      className={`${layout} ${fieldBox({ focused, error: fieldError })} ${containerClassName ?? ""}`}
     >
       {leading ? <View className="shrink-0">{leading}</View> : null}
       <TextInput
@@ -103,14 +123,15 @@ export const Input = forwardRef<TextInput, InputProps>(function Input(
         placeholderTextColor={placeholderColor}
         accessibilityLabel={fieldLabel ?? undefined}
         maxFontSizeMultiplier={MAX_FONT_SCALE}
-        className={`flex-1 text-foreground ${className ?? ""}`}
+        className={`flex-1 ${editable === false ? "text-fg-dim" : "text-fg"} ${className ?? ""}`}
         style={[
           BASE_TEXT_STYLE,
+          ownFamily ? null : fontStyle(wantsMono(className)),
           multiline || Platform.OS === "android"
-            ? { fontSize, lineHeight: line }
-            : { fontSize },
+            ? { fontSize: FONT_SIZE, lineHeight: LINE }
+            : { fontSize: FONT_SIZE },
           multiline
-            ? { textAlignVertical: "top", minHeight: line + 6 }
+            ? { textAlignVertical: "top", minHeight: LINE + 6 }
             : { textAlignVertical: "center" },
           style,
         ]}
@@ -118,5 +139,66 @@ export const Input = forwardRef<TextInput, InputProps>(function Input(
       />
       {trailing ? <View className="shrink-0">{trailing}</View> : null}
     </View>
+  );
+});
+
+/** Hides what is typed, with an eye button to look at it. */
+export const PasswordInput = forwardRef<
+  TextInput,
+  Omit<InputProps, "secureTextEntry" | "trailing">
+>(function PasswordInput(props, ref) {
+  const [shown, setShown] = useState(false);
+  return (
+    <Input
+      ref={ref}
+      autoCapitalize="none"
+      autoCorrect={false}
+      {...props}
+      secureTextEntry={!shown}
+      trailing={
+        <IconButton
+          small
+          icon={shown ? EyeClosedIcon : EyeIcon}
+          label={t(shown ? "ui.input.hidePassword" : "ui.input.showPassword")}
+          onPress={() => setShown((s) => !s)}
+        />
+      }
+    />
+  );
+});
+
+/** Filters a list. The X clears it. */
+export const SearchBox = forwardRef<
+  TextInput,
+  Omit<InputProps, "leading" | "trailing" | "value" | "onChangeText"> & {
+    value: string;
+    onChangeText: (value: string) => void;
+  }
+>(function SearchBox({ value, onChangeText, placeholder, ...props }, ref) {
+  const color = useThemeColor();
+  const hint = placeholder ?? t("ui.input.search");
+  return (
+    <Input
+      ref={ref}
+      accessibilityLabel={hint}
+      autoCapitalize="none"
+      autoCorrect={false}
+      returnKeyType="search"
+      {...props}
+      value={value}
+      onChangeText={onChangeText}
+      placeholder={hint}
+      leading={<SearchIcon color={color("fg-dim")} />}
+      trailing={
+        value ? (
+          <IconButton
+            small
+            icon={XIcon}
+            label={t("ui.input.clear")}
+            onPress={() => onChangeText("")}
+          />
+        ) : null
+      }
+    />
   );
 });

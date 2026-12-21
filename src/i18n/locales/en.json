@@ -3607,9 +3607,6 @@
     "contextMenu": {
       "closeMenu": "Close menu"
     },
-    "inlineView": {
-      "back": "Back"
-    },
     "listRow": {
       "moreActions": "More actions"
     },
@@ -3621,10 +3618,30 @@
       "close": "Close"
     },
     "promptSheet": {
-      "cancel": "Cancel"
+      "cancel": "Cancel",
+      "save": "Save"
     },
     "sheet": {
       "close": "Close"
+    },
+    "advanced": {
+      "title": "Advanced"
+    },
+    "docsLink": {
+      "docs": "Docs"
+    },
+    "input": {
+      "search": "Search",
+      "clear": "Clear",
+      "showPassword": "Show password",
+      "hidePassword": "Hide password"
+    },
+    "select": {
+      "choose": "Choose",
+      "noMatches": "Nothing matches"
+    },
+    "viewHeader": {
+      "back": "Back"
     }
   },
   "utils": {

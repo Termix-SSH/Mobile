@@ -74,6 +74,12 @@ export const FONT_WEIGHTS = {
   strong: String(px("weight-strong")) as "600",
 } as const;
 
+/** A shadow token, "x y blur spread #rrggbbaa", as React Native's boxShadow. */
+export function boxShadow(token: string): string {
+  const [x, y, blur, spread, color] = token.split(" ");
+  return `${x}px ${y}px ${blur}px ${spread}px ${color}`;
+}
+
 /** Extra touch area around controls shorter than the touch token. */
 export function hitSlopFor(height: number): number {
   return Math.max(0, Math.ceil((SIZES.touch - height) / 2));

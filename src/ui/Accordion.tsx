@@ -1,12 +1,14 @@
 import { useState } from "react";
 import { Pressable, View } from "react-native";
-import { ChevronDownIcon } from "@/ui/icons";
-import { Text } from "./Text";
+import { ChevronDownIcon, ChevronRightIcon } from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
+import { t } from "@/i18n";
+import { PaddedBox } from "./row";
+import { Text } from "./Text";
 
 /**
- * AccordionSection - bordered card with a header that expands/collapses,
- * matching the web user-profile accordion (uppercase header + chevron).
+ * Settings few people change, in their own block on the content color: a
+ * heading you tap to open, then its rows.
  */
 export function AccordionSection({
   label,
@@ -26,40 +28,46 @@ export function AccordionSection({
   containerClassName?: string;
 }) {
   const [internalOpen, setInternalOpen] = useState(defaultOpen);
-  const isControlled = controlledOpen !== undefined;
-  const open = isControlled ? controlledOpen : internalOpen;
-  const muted = useThemeColor()("muted-foreground");
+  const open = controlledOpen ?? internalOpen;
+  const color = useThemeColor();
+  const Chevron = open ? ChevronDownIcon : ChevronRightIcon;
 
   return (
     <View
-      className={`overflow-hidden border border-border bg-card ${containerClassName ?? ""}`}
+      className={`overflow-hidden rounded-card border border-line bg-content ${containerClassName ?? ""}`}
     >
       <Pressable
         accessibilityRole="button"
         accessibilityState={{ expanded: open }}
         onPress={() => {
-          if (isControlled) onToggle?.();
-          else setInternalOpen((o) => !o);
+          if (controlledOpen === undefined) setInternalOpen(!open);
+          onToggle?.();
         }}
-        className="min-h-11 flex-row items-center gap-2 px-3 py-2.5 active:bg-muted/50"
+        className="min-h-touch flex-row items-center gap-2 px-3 active:bg-hover"
       >
+        <Chevron color={color("fg-dim")} />
         {icon ? <View className="shrink-0">{icon}</View> : null}
-        <Text
-          weight="bold"
-          className="flex-1 text-[11px] uppercase tracking-[2px] text-foreground"
-        >
+        <Text weight="strong" className="min-w-0 flex-1 text-normal">
           {label}
         </Text>
-        <View
-          style={{ transform: [{ rotate: open ? "180deg" : "0deg" }] }}
-          className="shrink-0"
-        >
-          <ChevronDownIcon size={14} color={muted} />
-        </View>
       </Pressable>
       {open ? (
-        <View className="border-t border-border px-3 pb-3">{children}</View>
+        <View className="gap-3 border-t border-line p-3">
+          <PaddedBox.Provider value>{children}</PaddedBox.Provider>
+        </View>
       ) : null}
     </View>
+  );
+}
+
+/** An AccordionSection named Advanced. */
+export function AdvancedBlock({
+  label,
+  ...props
+}: Omit<React.ComponentProps<typeof AccordionSection>, "label"> & {
+  label?: string;
+}) {
+  return (
+    <AccordionSection label={label ?? t("ui.advanced.title")} {...props} />
   );
 }

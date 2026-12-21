@@ -15,6 +15,10 @@ import {
 } from "@/screens/hosts/editor/model";
 import { testStores } from "../../helpers/db";
 
+jest.mock("@/contexts/ThemeContext", () => ({
+  useThemeColor: () => (token: string) => token,
+}));
+
 const local = {
   account: { id: "local", kind: "local" } as const,
   client: null,

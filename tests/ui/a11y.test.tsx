@@ -30,6 +30,21 @@ jest.mock("react-native-safe-area-context", () => ({
   useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
 }));
 
+// The first part that asks starts the one listener the app keeps.
+let motionListener: ((on: boolean) => void) | null = null;
+beforeAll(() => {
+  jest
+    .spyOn(AccessibilityInfo, "isReduceMotionEnabled")
+    .mockResolvedValue(false);
+  jest.spyOn(AccessibilityInfo, "addEventListener").mockImplementation(((
+    _: string,
+    l: (on: boolean) => void,
+  ) => {
+    motionListener = l;
+    return { remove: () => {} };
+  }) as never);
+});
+
 test("an icon button is found by its label", async () => {
   await render(
     <Button size="icon" accessibilityLabel="Refresh" onPress={() => {}}>
@@ -121,23 +136,12 @@ test("toasts are read out", () => {
 });
 
 test("reduce motion follows the system setting", async () => {
-  let listener: ((on: boolean) => void) | null = null;
-  jest
-    .spyOn(AccessibilityInfo, "isReduceMotionEnabled")
-    .mockResolvedValue(false);
-  jest.spyOn(AccessibilityInfo, "addEventListener").mockImplementation(((
-    _: string,
-    l: (on: boolean) => void,
-  ) => {
-    listener = l;
-    return { remove: () => {} };
-  }) as never);
   function Probe() {
     return <Text>{useReduceMotion() ? "still" : "moving"}</Text>;
   }
   await render(<Probe />);
   expect(screen.getByText("moving")).toBeTruthy();
-  await act(async () => listener?.(true));
+  await act(async () => motionListener?.(true));
   expect(screen.getByText("still")).toBeTruthy();
   expect(reduceMotionOn()).toBe(true);
 });

@@ -6,6 +6,10 @@ import { t } from "@/i18n";
 
 export const PIN_LENGTH = 4;
 
+const KEY =
+  "items-center justify-center rounded-pane border border-line bg-frame active:bg-hover";
+const KEY_SIZE = { width: 64, height: 64 };
+
 /**
  * Dots and a number pad. It has no text input, so the system keyboard never
  * opens over it. The caller owns the value.
@@ -32,16 +36,16 @@ export function PinPad({
   };
   return (
     <View className="items-center">
-      <View className="mb-8 flex-row gap-3">
+      <View className="mb-6 flex-row gap-3">
         {Array.from({ length }, (_, i) => (
           <View
             key={i}
-            className={`h-3.5 w-3.5 rounded-full border ${
+            className={`h-3 w-3 rounded-pill border ${
               error
-                ? "border-destructive bg-destructive"
+                ? "border-error bg-error"
                 : i < value.length
-                  ? "border-accent-brand bg-accent-brand"
-                  : "border-border"
+                  ? "border-accent bg-accent"
+                  : "border-line"
             }`}
           />
         ))}
@@ -68,10 +72,11 @@ export function PinPad({
             importantForAccessibility={
               onBiometric ? "auto" : "no-hide-descendants"
             }
-            className="h-16 w-16 items-center justify-center"
+            className="items-center justify-center"
+            style={KEY_SIZE}
           >
             {onBiometric ? (
-              <PasskeyFillIcon size={24} color={color("muted-foreground")} />
+              <PasskeyFillIcon size={24} color={color("fg-dim")} />
             ) : null}
           </Pressable>
           <Key label="0" onPress={() => press("0")} />
@@ -79,9 +84,10 @@ export function PinPad({
             onPress={() => onChange(value.slice(0, -1))}
             accessibilityRole="button"
             accessibilityLabel={t("ui.pinPad.delete")}
-            className="h-16 w-16 items-center justify-center border border-border active:bg-muted/40"
+            className={KEY}
+            style={KEY_SIZE}
           >
-            <ArrowLeftIcon size={20} color={color("foreground")} />
+            <ArrowLeftIcon size={20} color={color("fg")} />
           </Pressable>
         </View>
       </View>
@@ -95,11 +101,10 @@ function Key({ label, onPress }: { label: string; onPress: () => void }) {
       onPress={onPress}
       accessibilityRole="keyboardkey"
       accessibilityLabel={label}
-      className="h-16 w-16 items-center justify-center border border-border bg-card active:bg-muted/40"
+      className={KEY}
+      style={KEY_SIZE}
     >
-      <Text weight="medium" className="text-xl text-foreground">
-        {label}
-      </Text>
+      <Text className="text-title">{label}</Text>
     </Pressable>
   );
 }

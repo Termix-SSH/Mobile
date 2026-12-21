@@ -1,23 +1,39 @@
-import { useEffect } from "react";
 import { Toaster as SonnerToaster } from "sonner-native";
 import { CheckCircleIcon, XCircleIcon, InfoIcon, AlertIcon } from "@/ui/icons";
 import { useTheme, useThemeColor } from "@/contexts/ThemeContext";
-import { MONO_FONT, MONO_FONT_MEDIUM } from "@/constants/fonts";
-import { setToastPalette } from "@/utils/toast";
-import { tripletToHex } from "@/constants/theme";
+import { useKeyboard } from "@/contexts/KeyboardContext";
+import {
+  CORNERS,
+  FONT_SIZES,
+  LINE_HEIGHT,
+  LINE_WIDTH,
+  SPACE,
+} from "@/constants/tokens";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useWindowInfo } from "@/utils/window-class";
-import { SIDEBAR_WIDTH, shellLayout } from "@/screens/shell/layout";
+import {
+  bottomBarHeight,
+  SIDEBAR_WIDTH,
+  shellLayout,
+} from "@/screens/shell/layout";
+import { useFloatShadow } from "./float";
+import { fontStyle } from "./Text";
 
 /** Toasts stop growing wider than this on tablets and opened foldables. */
 const TOAST_MAX_WIDTH = 480;
 
-/** App toaster styled like core's sonner: square card, accent for success. */
+const text = {
+  ...fontStyle(false),
+  fontSize: FONT_SIZES.normal,
+  lineHeight: Math.round(FONT_SIZES.normal * LINE_HEIGHT),
+};
+
+/** App toaster: one at a time, a float whose icon carries the state. */
 export function Toaster() {
-  const { isDark, appTheme, accent } = useTheme();
+  const { isDark } = useTheme();
   const color = useThemeColor();
-  const destructive = tripletToHex(appTheme.vars.error);
-  const warning = tripletToHex(appTheme.vars.warn);
+  const shadow = useFloatShadow("menu");
+  const { keyboardHeight, isKeyboardVisible } = useKeyboard();
   const insets = useSafeAreaInsets();
   const win = useWindowInfo();
   // Clear of the side rail, and on the right half when a fold splits the screen.
@@ -38,56 +54,56 @@ export function Toaster() {
     marginRight: Math.max(0, -shift),
   };
 
-  useEffect(() => {
-    setToastPalette({
-      success: accent,
-      info: accent,
-      error: destructive,
-      warning,
-    });
-  }, [accent, destructive, warning]);
+  // One step above the bottom bar, or the keyboard while it is up.
+  const bar = shell.nav === "bottom" ? bottomBarHeight(win) : 0;
+  const offset =
+    Math.max(insets.bottom + bar, isKeyboardVisible ? keyboardHeight : 0) +
+    SPACE[2];
 
   return (
     <SonnerToaster
       theme={isDark ? "dark" : "light"}
-      position="top-center"
+      position="bottom-center"
+      offset={offset}
+      visibleToasts={1}
       animation={{ enter: "none", exit: "none" }}
       toastOptions={{
         toastContainerStyle: container,
         style: {
-          backgroundColor: color("card"),
-          borderWidth: 1,
-          borderColor: color("border"),
-          borderRadius: 0,
+          ...shadow,
+          // The library's own shadow.
+          shadowOpacity: 0,
+          elevation: 0,
+          backgroundColor: color("frame"),
+          borderWidth: LINE_WIDTH,
+          borderColor: color("line"),
+          borderRadius: CORNERS.card,
+          marginHorizontal: SPACE[3],
+          paddingHorizontal: SPACE[3],
+          paddingVertical: SPACE[2],
         },
-        titleStyle: {
-          fontFamily: MONO_FONT_MEDIUM,
-          fontSize: 12,
-          color: color("foreground"),
-        },
+        toastContentStyle: { gap: SPACE[2], alignItems: "center" },
+        titleStyle: { ...text, color: color("fg") },
         descriptionStyle: {
-          fontFamily: MONO_FONT,
-          fontSize: 11,
-          color: color("muted-foreground"),
+          ...text,
+          fontSize: FONT_SIZES.small,
+          marginTop: 0,
+          color: color("fg-dim"),
         },
-        // Same look as the default Button.
+        // Same look as the normal Button.
         actionButtonStyle: {
-          backgroundColor: color("accent-brand", 0.15),
-          borderWidth: 1,
-          borderColor: color("accent-brand", 0.4),
-          borderRadius: 0,
+          backgroundColor: color("hover"),
+          borderWidth: LINE_WIDTH,
+          borderColor: color("line"),
+          borderRadius: CORNERS.control,
         },
-        actionButtonTextStyle: {
-          fontFamily: MONO_FONT_MEDIUM,
-          color: color("foreground"),
-        },
-        closeButtonStyle: { borderRadius: 0 },
+        actionButtonTextStyle: { ...text, color: color("fg") },
       }}
       icons={{
-        success: <CheckCircleIcon size={16} color={accent} />,
-        info: <InfoIcon size={16} color={accent} />,
-        error: <XCircleIcon size={16} color={destructive} />,
-        warning: <AlertIcon size={16} color={warning} />,
+        success: <CheckCircleIcon color={color("ok")} />,
+        info: <InfoIcon color={color("link")} />,
+        error: <XCircleIcon color={color("error")} />,
+        warning: <AlertIcon color={color("warn")} />,
       }}
       richColors={false}
       closeButton

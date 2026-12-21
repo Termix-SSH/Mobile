@@ -1,17 +1,25 @@
 import {
   Platform,
+  StyleSheet,
   Text as RNText,
   type TextProps as RNTextProps,
 } from "react-native";
-import { MONO_FONT, MONO_FONT_BOLD, MONO_FONT_MEDIUM } from "@/constants/fonts";
+import {
+  MONO_FONT,
+  MONO_FONT_BOLD,
+  MONO_FONT_MEDIUM,
+  UI_FONT,
+} from "@/constants/fonts";
+import { FONT_WEIGHTS } from "@/constants/tokens";
 import { textScale, useUiPrefs } from "@/core/ui-prefs";
-import { scaledTextStyle } from "./text-scale";
+import { hasTextColor, scaledTextStyle } from "./text-scale";
 
-export type TextWeight = "regular" | "medium" | "bold";
+/** Normal and strong are the two weights. The others are their old names. */
+export type TextWeight = "normal" | "strong" | "regular" | "medium" | "bold";
 
 export interface ThemedTextProps extends RNTextProps {
   weight?: TextWeight;
-  /** Tailwind classes (color, size, etc.). Defaults to foreground. */
+  /** Tailwind classes (color, size, etc.). The color defaults to text-fg. */
   className?: string;
 }
 
@@ -27,31 +35,44 @@ const FONT_PADDING = Platform.select({
  */
 export const MAX_FONT_SCALE = 2;
 
-const FONT_BY_WEIGHT: Record<TextWeight, string> = {
-  regular: MONO_FONT,
-  medium: MONO_FONT_MEDIUM,
-  bold: MONO_FONT_BOLD,
-};
+const strong = (weight: TextWeight) => weight === "strong" || weight === "bold";
+
+/** The system font, or JetBrains Mono for className font-mono. */
+export function fontStyle(mono: boolean, weight: TextWeight = "normal") {
+  if (!mono)
+    return {
+      fontFamily: UI_FONT,
+      fontWeight: strong(weight) ? FONT_WEIGHTS.strong : FONT_WEIGHTS.normal,
+    };
+  // Custom fonts have a family per weight, RN can't make one bold.
+  if (strong(weight)) return { fontFamily: MONO_FONT_BOLD };
+  return { fontFamily: weight === "medium" ? MONO_FONT_MEDIUM : MONO_FONT };
+}
+
+export function wantsMono(className?: string): boolean {
+  return /(^|\s)font-mono(\s|$)/.test(className ?? "");
+}
 
 /**
- * App-wide text. Always monospace (JetBrains Mono), defaults to the theme
- * foreground color. Use `weight` for medium/bold since RN cannot synthesize
- * weights for custom fonts.
+ * App-wide text in the system font. Terminal text, code, paths and ids ask for
+ * className font-mono. Sizes: text-small, normal, medium, large and title.
  */
 export function Text({
-  weight = "regular",
+  weight = "normal",
   className,
   style,
   ...props
 }: ThemedTextProps) {
   const { textSize } = useUiPrefs();
   const scaled = scaledTextStyle(className, textScale(textSize));
+  // A style that names its own family gets no weight on top.
+  const ownFamily = StyleSheet.flatten(style)?.fontFamily;
   return (
     <RNText
       maxFontSizeMultiplier={MAX_FONT_SCALE}
-      className={`text-foreground ${className ?? ""}`}
+      className={`${hasTextColor(className) ? "" : "text-fg"} ${className ?? ""}`}
       style={[
-        { fontFamily: FONT_BY_WEIGHT[weight] },
+        ownFamily ? null : fontStyle(wantsMono(className), weight),
         FONT_PADDING,
         scaled,
         style,

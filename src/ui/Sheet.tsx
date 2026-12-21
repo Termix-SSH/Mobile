@@ -13,10 +13,16 @@ import {
 import { useWindowInfo } from "@/utils/window-class";
 import { keyboardOver, panelArea } from "@/utils/fold";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { XIcon } from "@/ui/icons";
+import { CheckIcon, XIcon } from "@/ui/icons";
+import { IconButton } from "./Button";
+import { Rows } from "./Card";
+import { useFloatShadow } from "./float";
+import { PaddedBox, useRowHeight } from "./row";
+import { RowText } from "./SettingRow";
 import { Text } from "./Text";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { visibleKeyboardHeight } from "@/contexts/KeyboardContext";
+import { LINE_WIDTH } from "@/constants/tokens";
 import { t } from "@/i18n";
 
 /** Sheets stop growing wider than this, so a sideways phone or tablet keeps them readable. */
@@ -56,8 +62,9 @@ function useKeyboardHeight(active: boolean): number {
 }
 
 /**
- * Sheet - square panel that slides up from the bottom. Used for menus,
- * pickers, confirms and short forms, where core uses a pane prompt.
+ * A panel on the frame color that slides up from the bottom, for menus,
+ * pickers, confirms and short forms. On a phone it is as wide as the screen
+ * with square corners, on a wider one it is a card standing on the edge.
  */
 export function Sheet({
   visible,
@@ -67,6 +74,7 @@ export function Sheet({
   description,
   icon,
   tone = "default",
+  toolbar,
   footer,
   children,
   scroll = false,
@@ -80,6 +88,8 @@ export function Sheet({
   description?: React.ReactNode;
   icon?: React.ReactNode;
   tone?: "default" | "destructive";
+  /** Pinned over the body, like a search box. */
+  toolbar?: React.ReactNode;
   /** Pinned under the body, usually Cancel and a main action. */
   footer?: React.ReactNode;
   children?: React.ReactNode;
@@ -95,7 +105,7 @@ export function Sheet({
   const insets = useSafeAreaInsets();
   const win = useWindowInfo();
   const { width, height } = win;
-  const color = useThemeColor();
+  const shadow = useFloatShadow("dialog");
   const close = dismissable ? onClose : () => {};
   const keyboard = useKeyboardHeight(visible);
   // On a bent fold the sheet keeps to one side, so it never lies on the crease.
@@ -122,109 +132,106 @@ export function Sheet({
   // On iOS a Modal can start with the size from before a fold or turn, so the
   // layer takes the measured window size instead of the Modal's.
   const layer = (
-    <View
-      style={
-        inline
-          ? { flex: 1, justifyContent: "flex-end" }
-          : { width, height, justifyContent: "flex-end" }
-      }
-    >
-      {/* Fills the whole window, so a sheet stopped short of the bottom
-            never leaves a gap without the dim. */}
-      <Pressable
-        className="absolute inset-0 bg-overlay"
-        onPress={close}
-        // The X button closes too; the backdrop is skipped by screen readers.
-        accessible={false}
-        importantForAccessibility="no"
-      />
+    <PaddedBox.Provider value={false}>
       <View
-        pointerEvents="box-none"
-        style={{
-          position: "absolute",
-          left: area.x,
-          top: area.y,
-          width: area.width,
-          height: area.height,
-          justifyContent: "flex-end",
-        }}
+        style={
+          inline
+            ? { flex: 1, justifyContent: "flex-end" }
+            : { width, height, justifyContent: "flex-end" }
+        }
       >
+        {/* Fills the whole window, so a sheet stopped short of the bottom
+            never leaves a gap without the dim. */}
+        <Pressable
+          className="absolute inset-0 bg-overlay"
+          onPress={close}
+          // The X button closes too; the backdrop is skipped by screen readers.
+          accessible={false}
+          importantForAccessibility="no"
+        />
         <View
-          accessibilityViewIsModal
-          onAccessibilityEscape={close}
-          className={`border-t bg-popover ${fullWidth ? "" : "border-x"} ${tone === "destructive" ? "border-destructive/40" : "border-border"}`}
+          pointerEvents="box-none"
           style={{
-            paddingBottom: Math.max(padBottom, keyboardIn),
-            paddingLeft: fullWidth ? padLeft : 0,
-            paddingRight: fullWidth ? padRight : 0,
-            // 85% of the space above the keyboard, plus the part behind it.
-            maxHeight: keyboardIn
-              ? (area.height - keyboardIn) * 0.85 + keyboardIn
-              : "85%",
-            width: "100%",
-            maxWidth: SHEET_MAX_WIDTH,
-            alignSelf: "center",
+            position: "absolute",
+            left: area.x,
+            top: area.y,
+            width: area.width,
+            height: area.height,
+            justifyContent: "flex-end",
           }}
         >
-          <View className="items-center pb-1 pt-2">
-            <View className="h-1 w-9 bg-muted-foreground/30" />
-          </View>
-          {title ? (
-            <View className="flex-row items-start gap-2.5 px-4 pb-3 pt-2">
-              {icon ? <View className="mt-0.5 shrink-0">{icon}</View> : null}
-              <View className="min-w-0 flex-1 gap-1">
-                <Text
-                  weight="bold"
-                  accessibilityRole="header"
-                  className="text-sm text-foreground"
-                >
-                  {title}
-                </Text>
-                {typeof description === "string" ? (
-                  <Text className="text-xs leading-snug text-muted-foreground">
-                    {description}
+          <View
+            accessibilityViewIsModal
+            onAccessibilityEscape={close}
+            className={`overflow-hidden border-t border-line bg-frame ${fullWidth ? "" : "rounded-t-card border-l border-r"}`}
+            style={{
+              ...shadow,
+              paddingBottom: Math.max(padBottom, keyboardIn),
+              paddingLeft: fullWidth ? padLeft : 0,
+              paddingRight: fullWidth ? padRight : 0,
+              // 85% of the space above the keyboard, plus the part behind it.
+              maxHeight: keyboardIn
+                ? (area.height - keyboardIn) * 0.85 + keyboardIn
+                : "85%",
+              width: "100%",
+              maxWidth: SHEET_MAX_WIDTH,
+              alignSelf: "center",
+            }}
+          >
+            {title ? (
+              <View className="min-h-touch flex-row items-center gap-2 border-b border-line pl-3 pr-1">
+                {icon ? <View className="shrink-0">{icon}</View> : null}
+                <View className="min-w-0 flex-1 py-3">
+                  <Text
+                    weight="strong"
+                    accessibilityRole="header"
+                    className={`text-medium ${tone === "destructive" ? "text-error" : "text-fg"}`}
+                  >
+                    {title}
                   </Text>
-                ) : (
-                  (description ?? null)
-                )}
+                  {typeof description === "string" ? (
+                    <Text className="text-normal text-fg-dim">
+                      {description}
+                    </Text>
+                  ) : (
+                    (description ?? null)
+                  )}
+                </View>
+                {dismissable ? (
+                  <IconButton
+                    icon={XIcon}
+                    label={t("ui.sheet.close")}
+                    onPress={onClose}
+                  />
+                ) : null}
               </View>
-              {dismissable ? (
-                <Pressable
-                  onPress={onClose}
-                  hitSlop={12}
-                  accessibilityRole="button"
-                  accessibilityLabel={t("ui.sheet.close")}
-                  className="mt-0.5 shrink-0"
+            ) : null}
+            {toolbar ? (
+              <View className="border-b border-line p-2">{toolbar}</View>
+            ) : null}
+            {children ? (
+              scrolls ? (
+                <ScrollView
+                  keyboardShouldPersistTaps="handled"
+                  style={{ marginBottom: -LINE_WIDTH }}
                 >
-                  <XIcon size={16} color={color("muted-foreground")} />
-                </Pressable>
-              ) : null}
-            </View>
-          ) : null}
-          {children ? (
-            scrolls ? (
-              <ScrollView
-                keyboardShouldPersistTaps="handled"
-                className={title ? "border-t border-border" : ""}
+                  {children}
+                </ScrollView>
+              ) : (
+                <Rows>{children}</Rows>
+              )
+            ) : null}
+            {footer ? (
+              <View
+                className={`bg-frame p-3 ${children ? "border-t border-line" : ""} ${isValidElement(footer) && footer.type === Fragment ? "flex-row justify-end gap-2" : ""}`}
               >
-                {children}
-              </ScrollView>
-            ) : (
-              <View className={title ? "border-t border-border" : ""}>
-                {children}
+                {footer}
               </View>
-            )
-          ) : null}
-          {footer ? (
-            <View
-              className={`border-t border-border px-4 py-3 ${isValidElement(footer) && footer.type === Fragment ? "flex-row justify-end gap-2" : ""}`}
-            >
-              {footer}
-            </View>
-          ) : null}
+            ) : null}
+          </View>
         </View>
       </View>
-    </View>
+    </PaddedBox.Provider>
   );
 
   if (inline) {
@@ -258,7 +265,9 @@ export function SheetBody({
   className?: string;
 }) {
   return (
-    <View className={`gap-3 px-4 py-4 ${className ?? ""}`}>{children}</View>
+    <PaddedBox.Provider value>
+      <View className={`gap-3 p-3 ${className ?? ""}`}>{children}</View>
+    </PaddedBox.Provider>
   );
 }
 
@@ -278,33 +287,26 @@ export function SheetRow({
   description?: string;
   onPress: () => void;
   destructive?: boolean;
+  /** The current choice, with a check mark. */
   selected?: boolean;
   disabled?: boolean;
   trailing?: React.ReactNode;
 }) {
+  const color = useThemeColor();
+  const height = useRowHeight();
+  const ink = disabled ? "text-fg-dim" : destructive ? "text-error" : undefined;
   return (
     <Pressable
       onPress={onPress}
       disabled={disabled}
       accessibilityRole="button"
       accessibilityState={{ selected: !!selected, disabled: !!disabled }}
-      className={`min-h-12 flex-row items-center gap-3 border-b border-l-2 border-b-border/40 px-4 py-3 active:bg-muted/50 ${selected ? "border-l-accent-brand bg-accent-brand/10" : "border-l-transparent"} ${disabled ? "opacity-50" : ""}`}
+      className={`${height} flex-row items-center gap-3 border-b border-line px-3 py-2 active:bg-hover`}
     >
-      {icon ? <View className="w-5 items-center">{icon}</View> : null}
-      <View className="min-w-0 flex-1">
-        <Text
-          weight="medium"
-          className={`text-row ${destructive ? "text-destructive-text" : selected ? "text-accent-text" : "text-foreground"}`}
-        >
-          {label}
-        </Text>
-        {description ? (
-          <Text className="mt-0.5 text-meta text-muted-foreground">
-            {description}
-          </Text>
-        ) : null}
-      </View>
+      {icon ? <View className="w-4 items-center">{icon}</View> : null}
+      <RowText label={label} description={description} className={ink} />
       {trailing ?? null}
+      {selected ? <CheckIcon color={color("accent")} /> : null}
     </Pressable>
   );
 }

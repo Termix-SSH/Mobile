@@ -1,6 +1,10 @@
 import type { WindowInfo } from "@/utils/window-class";
 
 export const SIDEBAR_WIDTH = 84;
+/** The bottom bar without the safe area under it, lower on a sideways phone. */
+export function bottomBarHeight(win: { width: number; height: number }) {
+  return win.width > win.height ? 48 : 56;
+}
 /** Narrowest host list that still reads well. */
 export const HOSTS_PANE_MIN_WIDTH = 220;
 /** Narrowest terminal worth putting beside the host list. */

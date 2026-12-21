@@ -143,6 +143,7 @@ export const PlayIcon = octicon("play");
 export const PlugIcon = octicon("plug");
 export const PlusIcon = octicon("plus");
 export const PulseIcon = octicon("pulse");
+export const QuestionIcon = octicon("question");
 export const RocketIcon = octicon("rocket");
 export const RowsIcon = octicon("rows");
 export const RssIcon = octicon("rss");

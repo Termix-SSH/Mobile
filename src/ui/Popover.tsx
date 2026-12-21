@@ -1,9 +1,10 @@
 import { useState } from "react";
 import { Modal, Pressable, View } from "react-native";
-import { useUiColors } from "@/contexts/ThemeContext";
 import { useWindowInfo } from "@/utils/window-class";
 import { areaAt } from "@/utils/fold";
+import { SIZES, SPACE } from "@/constants/tokens";
 import { t } from "@/i18n";
+import { FLOAT, useFloatShadow } from "./float";
 
 export interface PopoverAnchor {
   /** Window coordinates, from measureInWindow. */
@@ -13,14 +14,14 @@ export interface PopoverAnchor {
 }
 
 /**
- * A small square panel just above a control, like key variants on a long
+ * A small panel just above a control, like key variants on a long
  * press. Tapping anywhere else closes it. It sits in its own layer so a
  * scrolling row can't clip it.
  */
 export function Popover({
   anchor,
   onClose,
-  height = 44,
+  height = SIZES.touch,
   children,
 }: {
   anchor: PopoverAnchor | null;
@@ -29,7 +30,7 @@ export function Popover({
   height?: number;
   children: React.ReactNode;
 }) {
-  const ui = useUiColors();
+  const shadow = useFloatShadow("menu");
   const win = useWindowInfo();
   const [panelWidth, setPanelWidth] = useState(0);
   // Keeps a panel near an edge inside the window, and on the anchor's side of a bent fold.
@@ -38,8 +39,11 @@ export function Popover({
     : { x: 0, width: win.width };
   const left = anchor
     ? Math.max(
-        area.x + 4,
-        Math.min(anchor.x - 4, area.x + area.width - panelWidth - 4),
+        area.x + SPACE[1],
+        Math.min(
+          anchor.x - SPACE[1],
+          area.x + area.width - panelWidth - SPACE[1],
+        ),
       )
     : 0;
   return (
@@ -58,14 +62,13 @@ export function Popover({
         {anchor ? (
           <View
             onLayout={(e) => setPanelWidth(e.nativeEvent.layout.width)}
+            className={`overflow-hidden rounded-card ${FLOAT}`}
             style={{
+              ...shadow,
               position: "absolute",
               left,
-              top: Math.max(4, anchor.y - height - 8),
+              top: Math.max(SPACE[1], anchor.y - height - SPACE[2]),
               flexDirection: "row",
-              borderWidth: 1,
-              borderColor: ui.brand,
-              backgroundColor: ui.card,
             }}
           >
             {children}

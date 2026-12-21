@@ -68,9 +68,7 @@ test("an icon with no color follows the button text color", async () => {
       Link a server
     </Button>,
   );
-  expect(screen.getByTestId("icon").props.children).toBe(
-    "token:muted-foreground",
-  );
+  expect(screen.getByTestId("icon").props.children).toBe("token:fg");
 });
 
 test("an icon keeps a color of its own", async () => {

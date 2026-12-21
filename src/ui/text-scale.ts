@@ -62,3 +62,15 @@ export function scaledTextStyle(
     lineHeight: Math.round(size[1] * scale * 10) / 10,
   };
 }
+
+const NOT_A_COLOR = /^text-(left|right|center|justify|auto|\[\d.*)$/;
+
+/**
+ * Whether a className sets the text color. Two color classes on one text are
+ * settled by the alphabet, so a default color may only go in when there is none.
+ */
+export function hasTextColor(className?: string): boolean {
+  return (className ?? "")
+    .split(/\s+/)
+    .some((c) => c.startsWith("text-") && !SIZES[c] && !NOT_A_COLOR.test(c));
+}

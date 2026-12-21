@@ -1,50 +1,109 @@
-import { createContext, useContext } from "react";
+import { createContext, useContext, useMemo } from "react";
 import { View } from "react-native";
-import { Label } from "./Card";
+import { AlertIcon } from "@/ui/icons";
+import { useThemeColor } from "@/contexts/ThemeContext";
+import { useWindowInfo } from "@/utils/window-class";
 import { Text } from "./Text";
 
-const FieldLabel = createContext<string | null>(null);
+const FieldInfo = createContext<{ label: string | null; error: boolean }>({
+  label: null,
+  error: false,
+});
 
-/** The label of the Field around a control, for its screen reader name. */
+/** The label of the FormRow around a control, for its screen reader name. */
 export function useFieldLabel(): string | null {
-  return useContext(FieldLabel);
+  return useContext(FieldInfo).label;
 }
 
-/** A form field: small label, the control, then an optional hint or error. */
-export function Field({
+/** Whether the FormRow around a control shows an error. */
+export function useFieldError(): boolean {
+  return useContext(FieldInfo).error;
+}
+
+/** A short line in the error color, under the thing it is about. */
+export function ErrorLine({
+  children,
+  className,
+}: {
+  children: React.ReactNode;
+  className?: string;
+}) {
+  const color = useThemeColor();
+  return (
+    <View className={`flex-row items-start gap-1 ${className ?? ""}`}>
+      <AlertIcon color={color("error")} style={{ marginTop: 2 }} />
+      <Text
+        className="min-w-0 shrink text-small text-error"
+        accessibilityLiveRegion="polite"
+      >
+        {children}
+      </Text>
+    </View>
+  );
+}
+
+interface FormRowProps {
+  label: string;
+  /** One line under the control. */
+  hint?: React.ReactNode;
+  error?: React.ReactNode;
+  children: React.ReactNode;
+  className?: string;
+}
+
+/**
+ * One setting in a form: the label above its control on phones and beside it
+ * on wide tablets, with a hint or an error under the control.
+ */
+export function FormRow({
   label,
   hint,
   error,
   children,
   className,
-}: {
-  label: string;
-  hint?: React.ReactNode;
-  error?: string | null;
-  children: React.ReactNode;
-  className?: string;
+  stacked,
+}: FormRowProps & {
+  /** Keeps the label above, for narrow forms like the ones in a sheet. */
+  stacked?: boolean;
 }) {
+  const wide = useWindowInfo().windowClass === "expanded" && !stacked;
+  const failed = !!error;
+  const info = useMemo(() => ({ label, error: failed }), [label, failed]);
   return (
-    <View className={`gap-1.5 ${className ?? ""}`}>
-      <Label>{label}</Label>
-      <FieldLabel.Provider value={label}>{children}</FieldLabel.Provider>
-      {error ? (
-        <Text
-          className="text-meta text-destructive-text"
-          accessibilityLiveRegion="polite"
-        >
-          {error}
+    <View className={`${wide ? "flex-row gap-3" : "gap-1"} ${className ?? ""}`}>
+      <View
+        className={
+          wide ? "min-h-touch w-form-label justify-center self-start" : ""
+        }
+      >
+        <Text className={`text-normal ${wide ? "text-fg-dim" : "text-fg"}`}>
+          {label}
         </Text>
-      ) : hint ? (
-        <Text className="text-meta text-muted-foreground">{hint}</Text>
-      ) : null}
+      </View>
+      <View
+        className={wide ? "min-w-0 max-w-form-width flex-1 gap-1" : "gap-1"}
+      >
+        <FieldInfo.Provider value={info}>{children}</FieldInfo.Provider>
+        {error ? (
+          <ErrorLine>{error}</ErrorLine>
+        ) : typeof hint === "string" ? (
+          <Text className="text-small text-fg-dim">{hint}</Text>
+        ) : (
+          (hint ?? null)
+        )}
+      </View>
     </View>
   );
 }
 
+/** A FormRow whose label always sits above, so it fits beside another one. */
+export function Field(props: FormRowProps) {
+  return <FormRow {...props} stacked />;
+}
+
 /** Fields side by side; each child gets an equal share unless it sets flex. */
 export function FieldRow({ children }: { children: React.ReactNode }) {
-  return <View className="flex-row gap-2.5">{children}</View>;
+  return <View className="flex-row gap-2">{children}</View>;
 }
 
 /** Digits only, for port and number inputs. */

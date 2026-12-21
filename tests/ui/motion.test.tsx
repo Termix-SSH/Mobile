@@ -55,12 +55,14 @@ test("nothing in the app animates on its own", () => {
   const root = path.join(__dirname, "../..");
   const banned =
     /LayoutAnimation|Animated\.(timing|spring|loop|decay)|\b(entering|exiting)=\{|with(Timing|Spring|Repeat)\(|animated: true|TouchableOpacity\b(?!\.)|animationType="fade"/;
+  // Meter.tsx holds the progress bar, which is on the list.
+  const allowed = /src\/ui\/(Touchable|Meter)\.tsx$/;
   const found: string[] = [];
   const walk = (dir: string) => {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
       const file = path.join(dir, entry.name);
       if (entry.isDirectory()) walk(file);
-      else if (/\.tsx?$/.test(file) && !file.endsWith("Touchable.tsx")) {
+      else if (/\.tsx?$/.test(file) && !allowed.test(file)) {
         if (banned.test(fs.readFileSync(file, "utf8")))
           found.push(path.relative(root, file));
       }
