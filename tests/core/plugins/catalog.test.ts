@@ -3,10 +3,7 @@ import path from "node:path";
 import { OFFICIAL_PLUGINS, catalogEntry } from "@/core/plugins/catalog";
 import { BUILT_IN_FEATURES } from "@/features";
 
-const sources = path.join(
-  __dirname,
-  "../../../../Registry/official/sources.json",
-);
+const index = path.join(__dirname, "../../../../Registry/official/index.json");
 
 test("ids are unique and every entry has a name", () => {
   const ids = OFFICIAL_PLUGINS.map((entry) => entry.id);
@@ -17,19 +14,13 @@ test("ids are unique and every entry has a name", () => {
 });
 
 // Only runs inside the Termix workspace, where the registry repo sits next to the app.
-const inWorkspace = fs.existsSync(sources) ? test : test.skip;
+const inWorkspace = fs.existsSync(index) ? test : test.skip;
 
 inWorkspace("lists exactly the official registry's plugins", () => {
-  const { repositories } = JSON.parse(fs.readFileSync(sources, "utf8")) as {
-    repositories: string[];
+  const { plugins } = JSON.parse(fs.readFileSync(index, "utf8")) as {
+    plugins: { id: string }[];
   };
-  const plugins = path.join(__dirname, "../../../../Plugins");
-  const ids = repositories.map((repo) => {
-    const folder = path.join(plugins, repo.split("/")[1]);
-    return JSON.parse(
-      fs.readFileSync(path.join(folder, "manifest.json"), "utf8"),
-    ).id as string;
-  });
+  const ids = plugins.map((entry) => entry.id);
   expect(OFFICIAL_PLUGINS.map((entry) => entry.id).sort()).toEqual(ids.sort());
 });
 
