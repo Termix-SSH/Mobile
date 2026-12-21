@@ -3596,6 +3596,9 @@
     "fromYourServer": "Από τον διακομιστή σας"
   },
   "ui": {
+    "spinner": {
+      "loading": "Φόρτωση"
+    },
     "confirm": {
       "cancel": "Ακύρωση",
       "delete": "Διαγραφή",

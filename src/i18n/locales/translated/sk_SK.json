@@ -3638,6 +3638,9 @@
     "fromYourServer": "Z vášho servera"
   },
   "ui": {
+    "spinner": {
+      "loading": "Načítava sa"
+    },
     "confirm": {
       "cancel": "Zrušiť",
       "delete": "Odstrániť",

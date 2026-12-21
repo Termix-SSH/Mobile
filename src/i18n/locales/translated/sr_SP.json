@@ -3617,6 +3617,9 @@
     "fromYourServer": "Са вашег сервера"
   },
   "ui": {
+    "spinner": {
+      "loading": "Учитавање"
+    },
     "confirm": {
       "cancel": "Откажи",
       "delete": "Обриши",

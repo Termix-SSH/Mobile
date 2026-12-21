@@ -3638,6 +3638,9 @@
     "fromYourServer": "S vašega strežnika"
   },
   "ui": {
+    "spinner": {
+      "loading": "Nalaganje"
+    },
     "confirm": {
       "cancel": "Prekliči",
       "delete": "Izbriši",

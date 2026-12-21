@@ -3575,6 +3575,9 @@
     "fromYourServer": "Dari server Anda"
   },
   "ui": {
+    "spinner": {
+      "loading": "Memuat"
+    },
     "confirm": {
       "cancel": "Batal",
       "delete": "Hapus",

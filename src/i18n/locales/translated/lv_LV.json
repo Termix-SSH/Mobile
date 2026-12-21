@@ -3617,6 +3617,9 @@
     "fromYourServer": "No jūsu servera"
   },
   "ui": {
+    "spinner": {
+      "loading": "Ielādē"
+    },
     "confirm": {
       "cancel": "Atcelt",
       "delete": "Dzēst",

@@ -3596,6 +3596,9 @@
     "fromYourServer": "आपके सर्वर से"
   },
   "ui": {
+    "spinner": {
+      "loading": "लोड हो रहा है"
+    },
     "confirm": {
       "cancel": "रद्द करें",
       "delete": "हटाएं",

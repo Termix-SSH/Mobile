@@ -3596,6 +3596,9 @@
     "fromYourServer": "Sunucunuzdan"
   },
   "ui": {
+    "spinner": {
+      "loading": "Yükleniyor"
+    },
     "confirm": {
       "cancel": "İptal",
       "delete": "Sil",

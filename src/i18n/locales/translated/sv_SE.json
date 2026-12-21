@@ -3596,6 +3596,9 @@
     "fromYourServer": "Från din server"
   },
   "ui": {
+    "spinner": {
+      "loading": "Laddar"
+    },
     "confirm": {
       "cancel": "Avbryt",
       "delete": "Ta bort",

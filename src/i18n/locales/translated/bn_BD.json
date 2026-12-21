@@ -3596,6 +3596,9 @@
     "fromYourServer": "আপনার সার্ভার থেকে"
   },
   "ui": {
+    "spinner": {
+      "loading": "লোড হচ্ছে"
+    },
     "confirm": {
       "cancel": "বাতিল",
       "delete": "মুছুন",

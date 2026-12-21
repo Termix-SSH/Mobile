@@ -3680,6 +3680,9 @@
     "fromYourServer": "من خادمك"
   },
   "ui": {
+    "spinner": {
+      "loading": "جارٍ التحميل"
+    },
     "confirm": {
       "cancel": "إلغاء",
       "delete": "حذف",

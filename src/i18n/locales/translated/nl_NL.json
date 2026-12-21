@@ -3596,6 +3596,9 @@
     "fromYourServer": "Vanaf je server"
   },
   "ui": {
+    "spinner": {
+      "loading": "Laden"
+    },
     "confirm": {
       "cancel": "Annuleren",
       "delete": "Verwijderen",

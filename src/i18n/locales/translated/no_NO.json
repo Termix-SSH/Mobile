@@ -3596,6 +3596,9 @@
     "fromYourServer": "Fra din server"
   },
   "ui": {
+    "spinner": {
+      "loading": "Laster"
+    },
     "confirm": {
       "cancel": "Avbryt",
       "delete": "Slett",

@@ -3596,6 +3596,9 @@
     "fromYourServer": "Vanaf jou bediener"
   },
   "ui": {
+    "spinner": {
+      "loading": "Laai"
+    },
     "confirm": {
       "cancel": "Kanselleer",
       "delete": "Vee uit",

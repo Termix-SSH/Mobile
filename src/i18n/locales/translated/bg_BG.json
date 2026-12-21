@@ -3596,6 +3596,9 @@
     "fromYourServer": "От вашия сървър"
   },
   "ui": {
+    "spinner": {
+      "loading": "Зареждане"
+    },
     "confirm": {
       "cancel": "Отказ",
       "delete": "Изтриване",

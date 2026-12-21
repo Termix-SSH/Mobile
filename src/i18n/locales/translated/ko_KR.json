@@ -3574,6 +3574,9 @@
     "fromYourServer": "서버에서"
   },
   "ui": {
+    "spinner": {
+      "loading": "로딩 중"
+    },
     "confirm": {
       "cancel": "취소",
       "delete": "삭제",

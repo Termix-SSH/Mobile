@@ -3617,6 +3617,9 @@
     "fromYourServer": "De pe serverul tău"
   },
   "ui": {
+    "spinner": {
+      "loading": "Se încarcă"
+    },
     "confirm": {
       "cancel": "Anulează",
       "delete": "Șterge",

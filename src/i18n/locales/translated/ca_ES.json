@@ -3617,6 +3617,9 @@
     "fromYourServer": "Des del vostre servidor"
   },
   "ui": {
+    "spinner": {
+      "loading": "S'està carregant"
+    },
     "confirm": {
       "cancel": "Cancel·la",
       "delete": "Suprimeix",

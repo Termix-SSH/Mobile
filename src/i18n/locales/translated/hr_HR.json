@@ -3617,6 +3617,9 @@
     "fromYourServer": "S tvog poslužitelja"
   },
   "ui": {
+    "spinner": {
+      "loading": "Učitavanje"
+    },
     "confirm": {
       "cancel": "Otkaži",
       "delete": "Izbriši",

@@ -3575,6 +3575,9 @@
     "fromYourServer": "Dari pelayan anda"
   },
   "ui": {
+    "spinner": {
+      "loading": "Memuatkan"
+    },
     "confirm": {
       "cancel": "Batal",
       "delete": "Padam",

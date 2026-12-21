@@ -3596,6 +3596,9 @@
     "fromYourServer": "A szerveredről"
   },
   "ui": {
+    "spinner": {
+      "loading": "Betöltés"
+    },
     "confirm": {
       "cancel": "Mégse",
       "delete": "Törlés",

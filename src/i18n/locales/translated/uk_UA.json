@@ -3638,6 +3638,9 @@
     "fromYourServer": "З вашого сервера"
   },
   "ui": {
+    "spinner": {
+      "loading": "Завантаження"
+    },
     "confirm": {
       "cancel": "Скасувати",
       "delete": "Видалити",

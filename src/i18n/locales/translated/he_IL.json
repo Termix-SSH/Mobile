@@ -3617,6 +3617,9 @@
     "fromYourServer": "מהשרת שלך"
   },
   "ui": {
+    "spinner": {
+      "loading": "טוען"
+    },
     "confirm": {
       "cancel": "ביטול",
       "delete": "מחיקה",

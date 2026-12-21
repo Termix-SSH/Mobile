@@ -3574,6 +3574,9 @@
     "fromYourServer": "來自您的伺服器"
   },
   "ui": {
+    "spinner": {
+      "loading": "載入中"
+    },
     "confirm": {
       "cancel": "取消",
       "delete": "刪除",

@@ -3638,6 +3638,9 @@
     "fromYourServer": "Z vašeho serveru"
   },
   "ui": {
+    "spinner": {
+      "loading": "Načítání"
+    },
     "confirm": {
       "cancel": "Zrušit",
       "delete": "Smazat",

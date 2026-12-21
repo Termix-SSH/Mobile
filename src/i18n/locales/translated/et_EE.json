@@ -3596,6 +3596,9 @@
     "fromYourServer": "Sinu serverist"
   },
   "ui": {
+    "spinner": {
+      "loading": "Laadimine"
+    },
     "confirm": {
       "cancel": "Tühista",
       "delete": "Kustuta",

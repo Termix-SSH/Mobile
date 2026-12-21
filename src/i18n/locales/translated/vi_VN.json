@@ -3575,6 +3575,9 @@
     "fromYourServer": "Từ máy chủ của bạn"
   },
   "ui": {
+    "spinner": {
+      "loading": "Đang tải"
+    },
     "confirm": {
       "cancel": "Hủy",
       "delete": "Xóa",

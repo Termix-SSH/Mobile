@@ -3596,6 +3596,9 @@
     "fromYourServer": "Palvelimeltasi"
   },
   "ui": {
+    "spinner": {
+      "loading": "Ladataan"
+    },
     "confirm": {
       "cancel": "Peruuta",
       "delete": "Poista",

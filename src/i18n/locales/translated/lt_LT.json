@@ -3638,6 +3638,9 @@
     "fromYourServer": "Iš jūsų serverio"
   },
   "ui": {
+    "spinner": {
+      "loading": "Kraunama"
+    },
     "confirm": {
       "cancel": "Atšaukti",
       "delete": "Pašalinti",
