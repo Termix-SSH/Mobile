@@ -1,6 +1,5 @@
 import { useMemo, useRef, useState } from "react";
 import { PanResponder, View, type ViewStyle } from "react-native";
-import { useFoldTweenWidth } from "@/utils/fold-tween";
 
 /** Width of the handle off a fold. */
 export const DIVIDER_WIDTH = 6;
@@ -18,7 +17,6 @@ export function SplitDivider({
   width,
   crease = false,
   locked = false,
-  glideKey,
   onStart,
   onMove,
   onEnd,
@@ -30,17 +28,12 @@ export function SplitDivider({
   crease?: boolean;
   /** Can't be dragged, like on a half folded screen. Shows a line down its middle. */
   locked?: boolean;
-  /**
-   * The width glides when this changes, like the screen bending or going flat.
-   * The glide runs in here, so only the handle re-renders each frame.
-   */
-  glideKey?: unknown;
   onStart: () => void;
   onMove: (dx: number) => void;
   onEnd: (dx: number) => void;
 }) {
   const [dragging, setDragging] = useState(false);
-  const shownWidth = useFoldTweenWidth(width ?? DIVIDER_WIDTH, glideKey);
+  const shownWidth = width ?? DIVIDER_WIDTH;
   const handlers = useRef({ onStart, onMove, onEnd });
   handlers.current = { onStart, onMove, onEnd };
   const pan = useMemo(

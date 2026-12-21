@@ -51,6 +51,7 @@ export function Toaster() {
     <SonnerToaster
       theme={isDark ? "dark" : "light"}
       position="top-center"
+      animation={{ enter: "none", exit: "none" }}
       toastOptions={{
         toastContainerStyle: container,
         style: {

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import { View, Pressable, ActivityIndicator } from "react-native";
+import { View, Pressable } from "react-native";
+import { Spinner } from "@/ui/Spinner";
 import { TrashIcon, SyncIcon, FileDirectoryIcon, FileIcon } from "@/ui/icons";
 import { Sheet, SheetBody, Button, Text } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
@@ -123,7 +124,7 @@ export function TrashView({
       <SheetBody>
         {loading ? (
           <View style={{ paddingVertical: 24, alignItems: "center" }}>
-            <ActivityIndicator color={color("muted-foreground")} />
+            <Spinner color={color("muted-foreground")} />
           </View>
         ) : items.length === 0 ? (
           <Text className="py-6 text-center text-sm text-muted-foreground">

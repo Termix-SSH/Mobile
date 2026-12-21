@@ -8,7 +8,6 @@ import React, {
   useState,
 } from "react";
 import {
-  ActivityIndicator,
   Keyboard,
   PixelRatio,
   StyleSheet,
@@ -18,6 +17,7 @@ import {
   type GestureResponderEvent,
   type LayoutChangeEvent,
 } from "react-native";
+import { Spinner } from "@/ui/Spinner";
 import * as Clipboard from "expo-clipboard";
 import { SyncIcon } from "@/ui/icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -614,7 +614,7 @@ export function NativeRemoteDesktop({
 
       {(phase === "connecting" || reconnecting) && (
         <View style={styles.overlay}>
-          <ActivityIndicator size="large" color={c.accent} />
+          <Spinner captioned size="large" color={c.accent} />
           <Text style={styles.title}>
             {reconnecting
               ? tr("remoteDesktop.native.nativeRemoteDesktop.reconnecting", {

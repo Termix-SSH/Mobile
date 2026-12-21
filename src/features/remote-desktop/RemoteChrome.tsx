@@ -1,14 +1,8 @@
 // The parts both remote desktop views share: the key strip, the settings
 // sheet and the RDP sign-in sheet.
 import React, { useMemo, useState } from "react";
-import {
-  Keyboard,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TouchableOpacity,
-  View,
-} from "react-native";
+import { Keyboard, ScrollView, StyleSheet, Text, View } from "react-native";
+import { Touchable } from "@/ui/Touchable";
 import {
   ChevronDownIcon,
   ChevronLeftIcon,
@@ -139,7 +133,7 @@ export function StripKey({
 }) {
   const { styles, c } = useStripStyles();
   return (
-    <TouchableOpacity
+    <Touchable
       style={[
         styles.key,
         active && { borderColor: c.accent, backgroundColor: c.accent },
@@ -147,7 +141,7 @@ export function StripKey({
       onPress={onPress}
     >
       <Text style={[styles.keyText, active && { color: "#fff" }]}>{label}</Text>
-    </TouchableOpacity>
+    </Touchable>
   );
 }
 
@@ -186,14 +180,14 @@ export function RemoteKeyStrip({
   };
   const toggle = (k: keyof Modifiers) => setMods((m) => ({ ...m, [k]: !m[k] }));
   const icon = (Icon: typeof ChevronLeftIcon, k: number, label: string) => (
-    <TouchableOpacity
+    <Touchable
       accessibilityRole="button"
       accessibilityLabel={label}
       style={styles.iconKey}
       onPress={() => press(k)}
     >
       <Icon size={14} color={c.fg} />
-    </TouchableOpacity>
+    </Touchable>
   );
 
   return (
@@ -223,7 +217,7 @@ export function RemoteKeyStrip({
         {children}
         <StripDivider />
         {keyboardOpen ? (
-          <TouchableOpacity
+          <Touchable
             style={[
               styles.key,
               { borderColor: c.accent, backgroundColor: c.accent },
@@ -234,16 +228,16 @@ export function RemoteKeyStrip({
             <Text style={[styles.keyText, { color: "#fff" }]}>
               {t("remoteDesktop.remoteChrome.done")}
             </Text>
-          </TouchableOpacity>
+          </Touchable>
         ) : (
-          <TouchableOpacity
+          <Touchable
             accessibilityRole="button"
             accessibilityLabel={t("remoteDesktop.remoteChrome.keyboard")}
             style={styles.iconKey}
             onPress={onKeyboard}
           >
             <CommandPaletteIcon size={15} color={c.muted} />
-          </TouchableOpacity>
+          </Touchable>
         )}
         <StripDivider />
         <StripKey
@@ -300,14 +294,14 @@ export function RemoteKeyStrip({
             <StripKey key={ks} label={`F${i + 1}`} onPress={() => press(ks)} />
           ))}
         <StripDivider />
-        <TouchableOpacity
+        <Touchable
           accessibilityRole="button"
           accessibilityLabel={t("remoteDesktop.remoteChrome.settings")}
           style={styles.iconKey}
           onPress={onSettings}
         >
           <GearIcon size={15} color={c.muted} />
-        </TouchableOpacity>
+        </Touchable>
       </ScrollView>
     </View>
   );

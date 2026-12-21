@@ -1,10 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import {
-  ActivityIndicator,
-  RefreshControl,
-  ScrollView,
-  View,
-} from "react-native";
+import { RefreshControl, ScrollView, View } from "react-native";
+import { Spinner } from "@/ui/Spinner";
 import { useRouter } from "expo-router";
 import { BellIcon, CheckIcon, ChecklistIcon, TrashIcon } from "@/ui/icons";
 import { Screen } from "@/components/Screen";
@@ -155,7 +151,7 @@ export default function Notifications() {
       ) : null}
       {items === null ? (
         <View className="flex-1 items-center justify-center">
-          <ActivityIndicator size="large" color={color("accent-brand")} />
+          <Spinner size="large" color={color("accent-brand")} />
         </View>
       ) : (
         <ScrollView

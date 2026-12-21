@@ -5,7 +5,8 @@ import {
   useRef,
   useState,
 } from "react";
-import { ActivityIndicator, View } from "react-native";
+import { View } from "react-native";
+import { Spinner } from "@/ui/Spinner";
 import { Asset } from "expo-asset";
 import {
   WebView,
@@ -140,7 +141,7 @@ export const EditorView = forwardRef<
   if (!script) {
     return (
       <View className="flex-1 items-center justify-center bg-background">
-        <ActivityIndicator color={colors.textMuted} />
+        <Spinner color={colors.textMuted} />
       </View>
     );
   }

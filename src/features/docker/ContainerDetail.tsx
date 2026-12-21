@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 import { ScreenHeader } from "@/components/Screen";
-import { View, ScrollView, Pressable, ActivityIndicator } from "react-native";
+import { View, ScrollView, Pressable } from "react-native";
+import { Spinner } from "@/ui/Spinner";
 import * as Clipboard from "expo-clipboard";
 import {
   CopyIcon,
@@ -194,7 +195,7 @@ function LogsTab({
   if (loading) {
     return (
       <View className="flex-1 items-center justify-center">
-        <ActivityIndicator color={color("accent-brand")} />
+        <Spinner color={color("accent-brand")} />
       </View>
     );
   }
@@ -277,7 +278,7 @@ function StatsTab({
   if (!stats) {
     return (
       <View className="flex-1 items-center justify-center">
-        <ActivityIndicator color={color("accent-brand")} />
+        <Spinner color={color("accent-brand")} />
       </View>
     );
   }

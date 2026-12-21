@@ -6,13 +6,9 @@ import React, {
   useRef,
   useState,
 } from "react";
-import {
-  Dimensions,
-  Text,
-  TouchableOpacity,
-  View,
-  type LayoutChangeEvent,
-} from "react-native";
+import { Dimensions, Text, View, type LayoutChangeEvent } from "react-native";
+import { reduceMotionOn, useReduceMotion } from "@/ui/motion";
+import { Touchable } from "@/ui/Touchable";
 import { WebView, type WebViewHandle } from "@/ui/web-view";
 import { LOCAL_PAGE_ORIGINS, stayOnLocalPage } from "@/utils/webview";
 import { ChevronDownIcon } from "@/ui/icons";
@@ -245,7 +241,7 @@ export const XtermTerminalView = forwardRef<XtermTerminalApi, Props>(
     const baseFontSize = ${baseFontSize};
 
     const terminal = new Terminal({
-      cursorBlink: ${terminalConfig.cursorBlink || false},
+      cursorBlink: ${(terminalConfig.cursorBlink && !reduceMotionOn()) || false},
       cursorStyle: '${terminalConfig.cursorStyle || "bar"}',
       scrollback: ${terminalConfig.scrollback || 10000},
       fontSize: baseFontSize,
@@ -1071,6 +1067,15 @@ export const XtermTerminalView = forwardRef<XtermTerminalApi, Props>(
       [terminalConfig, themeColors, family, fontSize, ui.brand],
     );
 
+    // Reduce motion can change under an open terminal.
+    const still = useReduceMotion();
+    useEffect(() => {
+      const blink = !!terminalConfig.cursorBlink && !still;
+      webViewRef.current?.injectJavaScript(
+        `if (typeof terminal !== 'undefined') terminal.options.cursorBlink = ${blink}; true;`,
+      );
+    }, [still, terminalConfig.cursorBlink]);
+
     useEffect(() => {
       loadXtermAssets(family === "CaskaydiaCove NFM").then((assets) => {
         setHtmlContent(generateHTML(assets));
@@ -1270,7 +1275,7 @@ export const XtermTerminalView = forwardRef<XtermTerminalApi, Props>(
                 onPress: clearSelection,
               },
             ].map((action) => (
-              <TouchableOpacity
+              <Touchable
                 key={action.label}
                 accessibilityRole="button"
                 onPress={action.onPress}
@@ -1281,13 +1286,13 @@ export const XtermTerminalView = forwardRef<XtermTerminalApi, Props>(
                 >
                   {action.label}
                 </Text>
-              </TouchableOpacity>
+              </Touchable>
             ))}
           </View>
         )}
 
         {showScrollToBottomButton && hasData && (
-          <TouchableOpacity
+          <Touchable
             accessibilityRole="button"
             accessibilityLabel={tr(
               "terminal.xterm.xtermTerminalView.scrollToBottom",
@@ -1312,7 +1317,7 @@ export const XtermTerminalView = forwardRef<XtermTerminalApi, Props>(
             }}
           >
             <ChevronDownIcon size={20} color={ui.brand} />
-          </TouchableOpacity>
+          </Touchable>
         )}
       </View>
     );

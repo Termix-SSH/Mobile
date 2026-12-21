@@ -8,17 +8,10 @@ import {
   ScrollView,
   StyleSheet,
   View,
-  type KeyboardEvent,
   type KeyboardMetrics,
 } from "react-native";
 import { useWindowInfo } from "@/utils/window-class";
 import { keyboardOver, panelArea } from "@/utils/fold";
-import Animated, {
-  ReduceMotion,
-  useAnimatedStyle,
-  useSharedValue,
-  withTiming,
-} from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { XIcon } from "@/ui/icons";
 import { Text } from "./Text";
@@ -28,7 +21,6 @@ import { t } from "@/i18n";
 
 /** Sheets stop growing wider than this, so a sideways phone or tablet keeps them readable. */
 const SHEET_MAX_WIDTH = 640;
-const SLIDE_MS = 220;
 
 /**
  * Keyboard height while the sheet is open. The sheet pads its own bottom by
@@ -45,28 +37,14 @@ function useKeyboardHeight(active: boolean): number {
       ios ? visibleKeyboardHeight(frame) : frame.height;
     const metrics = Keyboard.isVisible() ? Keyboard.metrics() : undefined;
     if (metrics) setHeight(cover(metrics));
-    // A layout animation during the slide in (an autofocused input opens the
-    // keyboard right away) can leave the panel stuck below the screen.
-    const openedAt = Date.now();
-    const animate = (e: KeyboardEvent) => {
-      if (ios && Date.now() - openedAt > SLIDE_MS + 100) {
-        Keyboard.scheduleLayoutAnimation(e);
-      }
-    };
     // A frame change also covers a split keyboard and a fold or turn while it is up.
     const show = Keyboard.addListener(
       ios ? "keyboardWillChangeFrame" : "keyboardDidShow",
-      (e) => {
-        animate(e);
-        setHeight(cover(e.endCoordinates));
-      },
+      (e) => setHeight(cover(e.endCoordinates)),
     );
     const hide = Keyboard.addListener(
       ios ? "keyboardWillHide" : "keyboardDidHide",
-      (e) => {
-        animate(e);
-        setHeight(0);
-      },
+      () => setHeight(0),
     );
     return () => {
       show.remove();
@@ -141,22 +119,6 @@ export function Sheet({
     });
     return () => sub.remove();
   }, [inline, visible, close]);
-  // Slides with a transform, not an entering animation: those animate the frame
-  // and end at the spot from before the keyboard padding, behind the keyboard.
-  // Android skips it, a dialog window can leave the touch area apart from the panel.
-  const slide = useSharedValue(0);
-  useEffect(() => {
-    if (!visible || Platform.OS === "android") return;
-    slide.value = 1;
-    slide.value = withTiming(0, {
-      duration: SLIDE_MS,
-      reduceMotion: ReduceMotion.System,
-    });
-  }, [visible, slide]);
-  const slideStyle = useAnimatedStyle(() => ({
-    transform: [{ translateY: slide.value * height }],
-  }));
-
   // On iOS a Modal can start with the size from before a fold or turn, so the
   // layer takes the measured window size instead of the Modal's.
   const layer = (
@@ -187,25 +149,22 @@ export function Sheet({
           justifyContent: "flex-end",
         }}
       >
-        <Animated.View
+        <View
           accessibilityViewIsModal
           onAccessibilityEscape={close}
           className={`border-t bg-popover ${fullWidth ? "" : "border-x"} ${tone === "destructive" ? "border-destructive/40" : "border-border"}`}
-          style={[
-            slideStyle,
-            {
-              paddingBottom: Math.max(padBottom, keyboardIn),
-              paddingLeft: fullWidth ? padLeft : 0,
-              paddingRight: fullWidth ? padRight : 0,
-              // 85% of the space above the keyboard, plus the part behind it.
-              maxHeight: keyboardIn
-                ? (area.height - keyboardIn) * 0.85 + keyboardIn
-                : "85%",
-              width: "100%",
-              maxWidth: SHEET_MAX_WIDTH,
-              alignSelf: "center",
-            },
-          ]}
+          style={{
+            paddingBottom: Math.max(padBottom, keyboardIn),
+            paddingLeft: fullWidth ? padLeft : 0,
+            paddingRight: fullWidth ? padRight : 0,
+            // 85% of the space above the keyboard, plus the part behind it.
+            maxHeight: keyboardIn
+              ? (area.height - keyboardIn) * 0.85 + keyboardIn
+              : "85%",
+            width: "100%",
+            maxWidth: SHEET_MAX_WIDTH,
+            alignSelf: "center",
+          }}
         >
           <View className="items-center pb-1 pt-2">
             <View className="h-1 w-9 bg-muted-foreground/30" />
@@ -263,7 +222,7 @@ export function Sheet({
               {footer}
             </View>
           ) : null}
-        </Animated.View>
+        </View>
       </View>
     </View>
   );
@@ -279,7 +238,7 @@ export function Sheet({
     <Modal
       visible={visible}
       transparent
-      animationType="fade"
+      animationType="slide"
       onRequestClose={close}
       onDismiss={onDismiss}
       statusBarTranslucent

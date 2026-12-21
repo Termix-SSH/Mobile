@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { ActivityIndicator, Pressable, View } from "react-native";
+import { Pressable, View } from "react-native";
+import { Spinner } from "@/ui/Spinner";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import type { ExecTarget } from "@/core/exec";
 import type { FeatureIcon } from "@/core/features/types";
@@ -52,7 +53,7 @@ export function CardFrame({
           {reason}
         </Text>
       ) : target.phase === "connecting" || loading ? (
-        <ActivityIndicator size="small" color={color("accent-brand")} />
+        <Spinner size="small" color={color("accent-brand")} />
       ) : (
         children
       )}

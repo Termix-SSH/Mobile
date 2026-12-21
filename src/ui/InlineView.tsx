@@ -8,7 +8,6 @@ import {
   StyleSheet,
   View,
 } from "react-native";
-import Animated, { ReduceMotion, SlideInRight } from "react-native-reanimated";
 import { ArrowLeftIcon } from "@/ui/icons";
 import { Text } from "./Text";
 import { useThemeColor } from "@/contexts/ThemeContext";
@@ -78,8 +77,7 @@ export function InlineView({
   const body = bare ? children : <View className="gap-3 p-3">{children}</View>;
 
   return (
-    <Animated.View
-      entering={SlideInRight.duration(220).reduceMotion(ReduceMotion.System)}
+    <View
       accessibilityViewIsModal
       onAccessibilityEscape={() => void requestClose()}
       style={[
@@ -168,6 +166,6 @@ export function InlineView({
           </View>
         ) : null}
       </KeyboardAvoidingView>
-    </Animated.View>
+    </View>
   );
 }

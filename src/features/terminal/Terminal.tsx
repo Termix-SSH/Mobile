@@ -7,13 +7,8 @@ import React, {
   forwardRef,
   useImperativeHandle,
 } from "react";
-import {
-  View,
-  Text,
-  ActivityIndicator,
-  Platform,
-  useWindowDimensions,
-} from "react-native";
+import { View, Text, Platform, useWindowDimensions } from "react-native";
+import { Spinner } from "@/ui/Spinner";
 import Constants from "expo-constants";
 import { showToast } from "@/utils/toast";
 import { useTerminalCustomization } from "@/contexts/TerminalCustomizationContext";
@@ -954,7 +949,7 @@ const TerminalComponent = forwardRef<TerminalHandle, TerminalProps>(
                 zIndex: 120,
               }}
             >
-              <ActivityIndicator size="large" color={ui.brand} />
+              <Spinner captioned size="large" color={ui.brand} />
               <Text
                 style={{
                   color: ui.text,

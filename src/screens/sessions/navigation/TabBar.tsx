@@ -1,5 +1,6 @@
 import React from "react";
-import { View, TouchableOpacity, Keyboard, StyleSheet } from "react-native";
+import { View, Keyboard, StyleSheet } from "react-native";
+import { Touchable } from "@/ui/Touchable";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import {
   ArrowLeftIcon,
@@ -224,7 +225,7 @@ function BarButton({
 }) {
   const ui = useUiColors();
   return (
-    <TouchableOpacity
+    <Touchable
       accessibilityRole="button"
       accessibilityLabel={label}
       onPress={onPress}
@@ -238,6 +239,6 @@ function BarButton({
       }}
     >
       {children}
-    </TouchableOpacity>
+    </Touchable>
   );
 }

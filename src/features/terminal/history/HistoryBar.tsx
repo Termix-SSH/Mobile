@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { ActivityIndicator, Pressable, ScrollView, View } from "react-native";
+import { Pressable, ScrollView, View } from "react-native";
+import { Spinner } from "@/ui/Spinner";
 import * as Clipboard from "expo-clipboard";
 import {
   CopyIcon,
@@ -77,7 +78,7 @@ export default function HistoryBar({
       </View>
       {list.loading ? (
         <View className="flex-1 items-center justify-center">
-          <ActivityIndicator color={color("accent-brand")} />
+          <Spinner color={color("accent-brand")} />
         </View>
       ) : (
         <ScrollView className="flex-1" keyboardShouldPersistTaps="handled">

@@ -1,11 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  ActivityIndicator,
-  Linking,
-  Platform,
-  Pressable,
-  View,
-} from "react-native";
+import { Linking, Platform, Pressable, View } from "react-native";
+import { Spinner } from "@/ui/Spinner";
 import * as WebBrowser from "expo-web-browser";
 import { ArrowLeftIcon, GlobeIcon, SyncIcon } from "@/ui/icons";
 import {
@@ -454,13 +449,13 @@ export function BrowserStep({
               style={{ backgroundColor: bg }}
               className="absolute inset-0 items-center justify-center"
             >
-              <ActivityIndicator size="large" color={accent} />
+              <Spinner size="large" color={accent} />
             </View>
           )}
         />
       ) : (
         <View className="flex-1 items-center justify-center">
-          <ActivityIndicator size="large" color={accent} />
+          <Spinner size="large" color={accent} />
         </View>
       )}
       <ProxySignIn

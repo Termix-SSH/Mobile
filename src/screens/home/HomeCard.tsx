@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { ActivityIndicator, Pressable, View } from "react-native";
+import { Pressable, View } from "react-native";
+import { Spinner } from "@/ui/Spinner";
 import { ChevronRightIcon } from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import type { FeatureIcon } from "@/core/features/types";
@@ -63,7 +64,7 @@ export function HomeCard({
         </Text>
       ) : loading ? (
         <View className="items-center py-4">
-          <ActivityIndicator size="small" color={color("accent-brand")} />
+          <Spinner size="small" color={color("accent-brand")} />
         </View>
       ) : padded ? (
         <View className="px-3 py-2.5">{children}</View>

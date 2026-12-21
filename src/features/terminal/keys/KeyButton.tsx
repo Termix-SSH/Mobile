@@ -1,5 +1,6 @@
 import React, { useState, useRef, useEffect, useCallback } from "react";
-import { TouchableOpacity, Text, View } from "react-native";
+import { Text, View } from "react-native";
+import { Touchable } from "@/ui/Touchable";
 import * as Haptics from "expo-haptics";
 import type { KeySize } from "./KeyPrefsContext";
 import {
@@ -120,7 +121,7 @@ export default function KeyButton({
     : ui.muted;
 
   return (
-    <TouchableOpacity
+    <Touchable
       className={`items-center justify-center ${getSizeClass()}`}
       style={{
         ...style,
@@ -158,6 +159,6 @@ export default function KeyButton({
           }}
         />
       ) : null}
-    </TouchableOpacity>
+    </Touchable>
   );
 }

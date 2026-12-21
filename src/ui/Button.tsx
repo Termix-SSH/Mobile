@@ -1,10 +1,6 @@
 import { cloneElement, isValidElement } from "react";
-import {
-  Pressable,
-  type PressableProps,
-  View,
-  ActivityIndicator,
-} from "react-native";
+import { Pressable, type PressableProps, View } from "react-native";
+import { Spinner } from "./Spinner";
 import { Text } from "./Text";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { HEIGHTS, hitSlopFor } from "@/constants/tokens";
@@ -120,7 +116,7 @@ export function Button({
       {...props}
     >
       {loading ? (
-        <ActivityIndicator size="small" color={color(SPINNER_TOKEN[variant])} />
+        <Spinner size="small" color={color(SPINNER_TOKEN[variant])} />
       ) : (
         <>
           {iconNode ? <View className="shrink-0">{iconNode}</View> : null}

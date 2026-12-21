@@ -3,7 +3,6 @@ import { View } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import Hosts from "@/screens/hosts/Hosts";
 import { SideInsetsPadded } from "@/ui/bottom-inset";
-import { useFoldTweenWidth } from "@/utils/fold-tween";
 import {
   HOSTS_PANE_MIN_WIDTH,
   SESSION_MIN_WIDTH,
@@ -55,14 +54,11 @@ export function HostsPane({
   edge,
   width,
   onLeft,
-  tweenKey,
 }: {
   edge?: number;
   width?: number | null;
   /** Window position of the pane's left side, for drags that snap to a fold. */
   onLeft?: (left: number) => void;
-  /** The width glides when this changes, like the screen bending or going flat. */
-  tweenKey?: unknown;
 }) {
   const ref = useRef<View>(null);
   const [left, setLeft] = useState<number | null>(null);
@@ -71,10 +67,7 @@ export function HostsPane({
       setLeft((prev) => (prev === x ? prev : x));
       onLeft?.(x);
     });
-  const shown = useFoldTweenWidth(
-    width ?? hostsPaneWidth(left, edge),
-    tweenKey,
-  );
+  const shown = width ?? hostsPaneWidth(left, edge);
   return (
     <View
       ref={ref}

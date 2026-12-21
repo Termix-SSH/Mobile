@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ActivityIndicator, FlatList, Pressable, View } from "react-native";
+import { FlatList, Pressable, View } from "react-native";
+import { Spinner } from "@/ui/Spinner";
 import { useIncomingShare } from "expo-sharing";
 import { FileIcon, ServerIcon } from "@/ui/icons";
 import { Screen } from "@/components/Screen";
@@ -28,7 +29,7 @@ function HostPicker({ onPick }: { onPick: (host: SSHHost) => void }) {
   const hosts = useLiveList(repos.hosts, () => repos.hosts.list(), [repos]);
   const ssh = hosts.data.filter(isSshHost);
   if (hosts.loading && !ssh.length) {
-    return <ActivityIndicator color={colors.textMuted} className="mt-6" />;
+    return <Spinner color={colors.textMuted} className="mt-6" />;
   }
   return (
     <FlatList
@@ -125,7 +126,7 @@ export default function ShareTarget() {
     >
       {!files ? (
         <View className="flex-1 items-center justify-center gap-3">
-          <ActivityIndicator color={colors.brand} />
+          <Spinner color={colors.brand} />
           {share.error ? (
             <Text className="text-sm text-destructive-text">
               {toUserMessage(share.error)}

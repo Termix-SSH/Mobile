@@ -7,7 +7,9 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { Linking, TouchableOpacity, View } from "react-native";
+import { Linking, View } from "react-native";
+import { useReduceMotion } from "@/ui/motion";
+import { Touchable } from "@/ui/Touchable";
 import { ChevronDownIcon } from "@/ui/icons";
 import {
   TerminalView as NativeTerminalView,
@@ -101,6 +103,7 @@ export const TerminalView = forwardRef<TerminalViewApi, Props>(
     ref,
   ) {
     const ui = useUiColors();
+    const still = useReduceMotion();
     const confirm = useConfirm();
     const native = useRef<TerminalViewHandle>(null);
     const [atBottom, setAtBottom] = useState(true);
@@ -199,7 +202,9 @@ export const TerminalView = forwardRef<TerminalViewApi, Props>(
           letterSpacing={settings.letterSpacing}
           ligatures={settings.ligatures}
           theme={settings.theme}
-          cursor={settings.cursor}
+          cursor={
+            still ? { ...settings.cursor, blink: false } : settings.cursor
+          }
           scrollback={settings.scrollback}
           bell={settings.bell}
           optionAsMeta={settings.optionAsMeta}
@@ -222,7 +227,7 @@ export const TerminalView = forwardRef<TerminalViewApi, Props>(
           onShortcut={onShortcut}
         />
         {showScrollButton && !atBottom ? (
-          <TouchableOpacity
+          <Touchable
             accessibilityRole="button"
             accessibilityLabel={t("terminal.terminalView.scrollToBottom")}
             onPress={() => {
@@ -245,7 +250,7 @@ export const TerminalView = forwardRef<TerminalViewApi, Props>(
             }}
           >
             <ChevronDownIcon size={20} color={ui.brand} />
-          </TouchableOpacity>
+          </Touchable>
         ) : null}
       </View>
     );

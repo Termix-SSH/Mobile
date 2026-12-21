@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 import { ScreenHeader } from "@/components/Screen";
-import { ActivityIndicator, Pressable, ScrollView, View } from "react-native";
+import { Pressable, ScrollView, View } from "react-native";
+import { Spinner } from "@/ui/Spinner";
 import { StackIcon } from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { MONO_FONT } from "@/constants/fonts";
@@ -66,7 +67,7 @@ export function StacksView({ backend }: { backend: DockerBackend }) {
   if (!stacks) {
     return (
       <View className="flex-1 items-center justify-center">
-        <ActivityIndicator color={color("accent-brand")} />
+        <Spinner color={color("accent-brand")} />
       </View>
     );
   }
@@ -151,7 +152,7 @@ function StackScreen({
         />
       ) : !detail ? (
         <View className="flex-1 items-center justify-center">
-          <ActivityIndicator color={color("accent-brand")} />
+          <Spinner color={color("accent-brand")} />
         </View>
       ) : (
         <ScrollView

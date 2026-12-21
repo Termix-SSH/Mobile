@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Animated, Text, TouchableOpacity, View } from "react-native";
+import { Animated, Text, View } from "react-native";
+import { Touchable } from "@/ui/Touchable";
 import {
   Gesture,
   GestureDetector,
@@ -77,7 +78,7 @@ export function TabStrip({
   useEffect(() => {
     const box = activeSessionId ? boxes.current[activeSessionId] : null;
     if (!box) return;
-    scroll.current?.scrollTo({ x: Math.max(0, box.x - 24), animated: true });
+    scroll.current?.scrollTo({ x: Math.max(0, box.x - 24), animated: false });
   }, [activeSessionId, idsKey, laidOut]);
 
   return (
@@ -197,7 +198,7 @@ function Tab({
           opacity: lifted ? 0.9 : 1,
         }}
       >
-        <TouchableOpacity
+        <Touchable
           onPress={() => {
             if (!justDropped.current) onPress();
           }}
@@ -249,7 +250,7 @@ function Tab({
             </Text>
             <TabStatusMark state={status} />
           </View>
-          <TouchableOpacity
+          <Touchable
             onPress={(e) => {
               e.stopPropagation();
               onClose();
@@ -272,8 +273,8 @@ function Tab({
               size={compact ? 13 : 14}
               color={active ? ui.textMuted : ui.textFaint}
             />
-          </TouchableOpacity>
-        </TouchableOpacity>
+          </Touchable>
+        </Touchable>
       </Animated.View>
     </GestureDetector>
   );

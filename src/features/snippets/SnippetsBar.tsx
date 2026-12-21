@@ -1,5 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
-import { ActivityIndicator, Pressable, ScrollView, View } from "react-native";
+import { Pressable, ScrollView, View } from "react-native";
+import { Spinner } from "@/ui/Spinner";
 import * as Clipboard from "expo-clipboard";
 import {
   ChevronDownIcon,
@@ -73,7 +74,7 @@ export default function SnippetsBar({
       </View>
       {snippets.loading ? (
         <View className="flex-1 items-center justify-center">
-          <ActivityIndicator color={color("accent-brand")} />
+          <Spinner color={color("accent-brand")} />
         </View>
       ) : (
         <ScrollView

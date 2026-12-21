@@ -3596,6 +3596,9 @@
     "fromYourServer": "From your server"
   },
   "ui": {
+    "spinner": {
+      "loading": "Loading"
+    },
     "confirm": {
       "cancel": "Cancel",
       "delete": "Delete",

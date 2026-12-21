@@ -7,7 +7,8 @@ import {
   useRef,
   useState,
 } from "react";
-import { ActivityIndicator, Linking, View } from "react-native";
+import { Linking, View } from "react-native";
+import { Spinner } from "@/ui/Spinner";
 import { Asset } from "expo-asset";
 import { useNetworkState } from "expo-network";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -546,7 +547,7 @@ export const PluginWebView = forwardRef<
           <View className="absolute inset-0 items-center justify-center gap-3 bg-background">
             <PluginIcon name={plugin.icon} size={28} color={colors.textMuted} />
             <Text className="text-sm text-foreground">{plugin.name}</Text>
-            <ActivityIndicator color={colors.textMuted} />
+            <Spinner color={colors.textMuted} />
           </View>
         ) : null}
       </View>

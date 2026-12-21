@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
-  ActivityIndicator,
   KeyboardAvoidingView,
   Platform,
   Pressable,
   ScrollView,
   View,
 } from "react-native";
+import { Spinner } from "@/ui/Spinner";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { ServerIcon, XIcon } from "@/ui/icons";
 import { InlineView, Text } from "@/ui";
@@ -398,7 +398,7 @@ export default function LinkFlow() {
 
           {step === "checking" ? (
             <View className="flex-1 items-center justify-center gap-3">
-              <ActivityIndicator size="large" color={color("accent-brand")} />
+              <Spinner captioned size="large" color={color("accent-brand")} />
               <Text className="text-sm text-muted-foreground">
                 {t("link.linkFlow.checking", { host })}
               </Text>

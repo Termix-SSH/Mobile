@@ -11,7 +11,6 @@ import React, {
   useState,
 } from "react";
 import {
-  ActivityIndicator,
   Keyboard,
   PixelRatio,
   StyleSheet,
@@ -19,6 +18,7 @@ import {
   TextInput,
   View,
 } from "react-native";
+import { Spinner } from "@/ui/Spinner";
 import { WebView, type WebViewHandle } from "@/ui/web-view";
 import {
   inlineJson,
@@ -937,7 +937,7 @@ ${VIEWPORT_SCRIPT}
       {/* Connecting overlay */}
       {(connectionState === "connecting" || connectionState === "idle") && (
         <View style={styles.overlay}>
-          <ActivityIndicator size="large" color={themeAccent} />
+          <Spinner captioned size="large" color={themeAccent} />
           <Text style={styles.overlayTitle}>
             {tr("remoteDesktop.connecting")} {protocolLabel}
           </Text>

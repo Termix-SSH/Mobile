@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { ActivityIndicator, View } from "react-native";
+import { View } from "react-native";
+import { Spinner } from "@/ui/Spinner";
 import { WebView } from "@/ui/web-view";
 import {
   PIN_REFUSED_TEXT,
@@ -109,7 +110,7 @@ export function ProxySignIn({
       ) : client && pinCheck !== "ok" ? (
         <View className="flex-1 items-center justify-center p-6">
           {pinCheck === "checking" ? (
-            <ActivityIndicator color={color("accent-brand")} />
+            <Spinner color={color("accent-brand")} />
           ) : (
             <Text className="text-center text-sm text-muted-foreground">
               {PIN_REFUSED_TEXT}
@@ -131,7 +132,7 @@ export function ProxySignIn({
           />
           {saving ? (
             <View className="absolute inset-0 items-center justify-center bg-background/80">
-              <ActivityIndicator color={color("accent-brand")} />
+              <Spinner color={color("accent-brand")} />
             </View>
           ) : null}
         </View>

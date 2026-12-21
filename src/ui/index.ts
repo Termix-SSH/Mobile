@@ -47,3 +47,5 @@ export {
 } from "./LookIcon";
 export { PinPad, PIN_LENGTH } from "./PinPad";
 export { SettingsLinkRow } from "./SettingsLinkRow";
+export { Spinner } from "./Spinner";
+export { Touchable } from "./Touchable";

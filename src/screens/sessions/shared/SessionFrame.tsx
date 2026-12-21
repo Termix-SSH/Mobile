@@ -1,4 +1,5 @@
-import { View, ActivityIndicator, ScrollView } from "react-native";
+import { View, ScrollView } from "react-native";
+import { Spinner } from "@/ui/Spinner";
 import { AlertIcon, SyncIcon } from "@/ui/icons";
 import { Text, Button } from "@/ui";
 import { ScreenHeader } from "@/components/Screen";
@@ -96,7 +97,7 @@ export function SessionFrame({
       {status === "loading" &&
       !(logEntries && logEntries.length > 0 && !isConnected) ? (
         <View className="flex-1 items-center justify-center gap-3">
-          <ActivityIndicator size="large" color={color("accent-brand")} />
+          <Spinner captioned size="large" color={color("accent-brand")} />
           <Text className="text-sm text-muted-foreground">{loadingLabel}</Text>
         </View>
       ) : status === "error" && failure ? (

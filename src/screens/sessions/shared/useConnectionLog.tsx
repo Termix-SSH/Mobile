@@ -144,7 +144,7 @@ export function ConnectionLog({
   // Auto-scroll to latest entry when expanded.
   useEffect(() => {
     if (expanded && entries.length > 0) {
-      setTimeout(() => scrollRef.current?.scrollToEnd({ animated: true }), 50);
+      setTimeout(() => scrollRef.current?.scrollToEnd({ animated: false }), 50);
     }
   }, [entries, expanded]);
 

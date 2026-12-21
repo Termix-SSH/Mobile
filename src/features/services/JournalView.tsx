@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ActivityIndicator, AppState, ScrollView, View } from "react-native";
+import { AppState, ScrollView, View } from "react-native";
+import { Spinner } from "@/ui/Spinner";
 import { LogIcon } from "@/ui/icons";
 import { MONO_FONT } from "@/constants/fonts";
 import { useThemeColor } from "@/contexts/ThemeContext";
@@ -153,7 +154,7 @@ export function JournalView({
       ) : null}
       {entries === null ? (
         <View className="flex-1 items-center justify-center">
-          <ActivityIndicator color={color("accent-brand")} />
+          <Spinner color={color("accent-brand")} />
         </View>
       ) : entries.length === 0 && !error ? (
         <EmptyState

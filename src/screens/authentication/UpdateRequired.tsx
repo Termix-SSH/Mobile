@@ -1,4 +1,5 @@
-import { View, ActivityIndicator } from "react-native";
+import { View } from "react-native";
+import { Spinner } from "@/ui/Spinner";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { AlertIcon, DownloadIcon } from "@/ui/icons";
 import { useAppContext } from "@/contexts/AppContext";
@@ -58,7 +59,7 @@ export default function UpdateRequired() {
           paddingRight: insets.right,
         }}
       >
-        <ActivityIndicator size="large" color={color("accent-brand")} />
+        <Spinner size="large" color={color("accent-brand")} />
         <Text className="mt-4 text-sm text-muted-foreground">
           {t("authentication.updateRequired.loadingVersionInformation")}
         </Text>

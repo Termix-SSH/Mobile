@@ -1,11 +1,6 @@
 import { useEffect, useState, useMemo } from "react";
-import {
-  View,
-  ScrollView,
-  Pressable,
-  ActivityIndicator,
-  RefreshControl,
-} from "react-native";
+import { View, ScrollView, Pressable, RefreshControl } from "react-native";
+import { Spinner } from "@/ui/Spinner";
 import {
   XIcon,
   PlusIcon,
@@ -169,7 +164,7 @@ export default function CredentialListModal({
         {/* List */}
         {loading ? (
           <View className="flex-1 items-center justify-center gap-3">
-            <ActivityIndicator color={color("accent-brand")} />
+            <Spinner color={color("accent-brand")} />
             <Text className="text-sm text-muted-foreground">
               {tr("hosts.credentialListModal.loadingCredentials")}
             </Text>

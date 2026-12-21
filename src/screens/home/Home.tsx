@@ -27,7 +27,6 @@ import {
 import { openTab } from "@/screens/shell/navigate";
 import type { SSHHost } from "@/types";
 import { Button, FakeSwitch, Text, useConfirm } from "@/ui";
-import { useFoldTweenWidth } from "@/utils/fold-tween";
 import { useWindowInfo } from "@/utils/window-class";
 import { CORE_HOME_CARDS } from "./cards";
 import { COLUMN_GAP, homeColumns, type Row } from "./columns";
@@ -145,17 +144,9 @@ export default function Home() {
     win.verticalBar,
   ]);
   const columnLayout = homeColumns(win.canSplit, row, win.fold);
-  // The first column glides onto the crease as the screen bends, and back as it goes flat.
-  // Keyed on the bend alone, so the first measure on a bent screen doesn't glide.
-  const bent = !!(win.fold?.axis === "vertical" && win.fold.active);
-  const firstWidth = useFoldTweenWidth(
-    columnLayout.fold?.first ?? (row ? (row.width - COLUMN_GAP) / 2 : 0),
-    bent,
-  );
-  const columnGap = useFoldTweenWidth(
-    columnLayout.fold?.gap ?? COLUMN_GAP,
-    bent,
-  );
+  const firstWidth =
+    columnLayout.fold?.first ?? (row ? (row.width - COLUMN_GAP) / 2 : 0);
+  const columnGap = columnLayout.fold?.gap ?? COLUMN_GAP;
   const [focused, setFocused] = useState(true);
   const [refreshKey, setRefreshKey] = useState(0);
   const [refreshing, setRefreshing] = useState(false);

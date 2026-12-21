@@ -7,13 +7,8 @@ import {
   useRef,
   useState,
 } from "react";
-import {
-  ActivityIndicator,
-  Platform,
-  Pressable,
-  TextInput,
-  View,
-} from "react-native";
+import { Platform, Pressable, TextInput, View } from "react-native";
+import { Spinner } from "@/ui/Spinner";
 import * as Clipboard from "expo-clipboard";
 import * as DocumentPicker from "expo-document-picker";
 import {
@@ -674,7 +669,7 @@ export const FileManager = forwardRef<
     }
     return (
       <View className="flex-1 items-center justify-center gap-3 bg-background">
-        <ActivityIndicator color={colors.brand} />
+        <Spinner color={colors.brand} />
         <Text className="text-sm text-muted-foreground">
           {conn.state.phase === "relay"
             ? tr("fileManager.connectingThroughTheServer")
@@ -941,7 +936,7 @@ export const FileManager = forwardRef<
       <Breadcrumbs path={path} onNavigate={(p) => void load(p)} />
       {busy ? (
         <View className="flex-row items-center gap-2 border-b border-border bg-muted/30 px-3 py-1.5">
-          <ActivityIndicator size="small" color={colors.textMuted} />
+          <Spinner size="small" color={colors.textMuted} />
           <Text className="text-xs text-muted-foreground">{busy}</Text>
         </View>
       ) : null}
@@ -963,7 +958,7 @@ export const FileManager = forwardRef<
         empty={
           loading ? (
             <View className="flex-1 items-center justify-center">
-              <ActivityIndicator color={colors.textMuted} />
+              <Spinner color={colors.textMuted} />
             </View>
           ) : (
             <EmptyState

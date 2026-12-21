@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from "react";
-import { View, Text, TouchableOpacity, StyleSheet } from "react-native";
+import { View, Text, StyleSheet } from "react-native";
+import { Touchable } from "@/ui/Touchable";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { TerminalHandle } from "@/features/terminal/Terminal";
 import KeyPanel from "../keys/KeyPanel";
@@ -79,7 +80,7 @@ export default function BottomToolbar({
         {tabs.map((tab, index) => {
           const isActive = activeMode === tab.id;
           return (
-            <TouchableOpacity
+            <Touchable
               key={tab.id}
               style={{
                 flex: 1,
@@ -117,7 +118,7 @@ export default function BottomToolbar({
                   }}
                 />
               )}
-            </TouchableOpacity>
+            </Touchable>
           );
         })}
       </View>

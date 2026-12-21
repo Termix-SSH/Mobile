@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import { ActivityIndicator, ScrollView, View } from "react-native";
+import { ScrollView, View } from "react-native";
+import { Spinner } from "@/ui/Spinner";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { PlayIcon, ServerIcon } from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
@@ -160,7 +161,7 @@ export function RunSnippetSheet({ snippet, onClose }: RunSnippetSheetProps) {
 
       {loading ? (
         <View className="items-center gap-2 py-8">
-          <ActivityIndicator color={color("accent-brand")} />
+          <Spinner color={color("accent-brand")} />
           <Text className="text-xs text-muted-foreground">
             {t("widgets.runSnippetSheet.loadingHosts")}
           </Text>
@@ -181,10 +182,7 @@ export function RunSnippetSheet({ snippet, onClose }: RunSnippetSheetProps) {
               key={host.id}
               icon={
                 runningHostId === host.id ? (
-                  <ActivityIndicator
-                    size="small"
-                    color={color("accent-brand")}
-                  />
+                  <Spinner size="small" color={color("accent-brand")} />
                 ) : host.id === lastHostId ? (
                   <PlayIcon size={16} color={color("accent-brand")} />
                 ) : (

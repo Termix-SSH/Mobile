@@ -1,4 +1,5 @@
-import { ActivityIndicator, View } from "react-native";
+import { View } from "react-native";
+import { Spinner } from "@/ui/Spinner";
 import { AlertIcon } from "@/ui/icons";
 import { isServerAccount, useActiveAccount } from "@/core/accounts";
 import { describeReason, useAccountSync } from "@/core/sync";
@@ -38,7 +39,7 @@ export function SyncBanner() {
   if (status.state === "syncing" && !status.lastSyncAt && !account.lastSyncAt) {
     return (
       <View className="mt-2 flex-row items-center gap-2 border border-border bg-card p-3">
-        <ActivityIndicator size="small" color={color("accent-brand")} />
+        <Spinner size="small" color={color("accent-brand")} />
         <Text className="flex-1 text-xs text-muted-foreground">
           {t("hosts.syncBanner.gettingYourHostsFromThe")}
         </Text>

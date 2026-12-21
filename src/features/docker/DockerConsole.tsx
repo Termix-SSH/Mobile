@@ -2,12 +2,13 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { loadXtermAssets } from "@/features/terminal/loadXtermAssets";
 import {
   View,
-  ActivityIndicator,
   Keyboard,
   Platform,
   Pressable,
   useWindowDimensions,
 } from "react-native";
+import { reduceMotionOn } from "@/ui/motion";
+import { Spinner } from "@/ui/Spinner";
 import { WebView, type WebViewHandle } from "@/ui/web-view";
 import { LOCAL_PAGE_ORIGINS, stayOnLocalPage } from "@/utils/webview";
 import { SyncIcon } from "@/ui/icons";
@@ -198,7 +199,7 @@ export function DockerConsole({
         <View className="absolute inset-0 items-center justify-center gap-3 bg-black/80">
           {status === "connecting" ? (
             <>
-              <ActivityIndicator size="large" color={color("accent-brand")} />
+              <Spinner captioned size="large" color={color("accent-brand")} />
               <Text className="text-sm text-muted-foreground">
                 {t("docker.dockerConsole.attachingTo", {
                   name: container.name,
@@ -293,7 +294,7 @@ const buildConsoleHtml = (assets: {
 <div id="term"></div>
 <script>
   var term = new Terminal({
-    cursorBlink: true,
+    cursorBlink: ${!reduceMotionOn()},
     fontFamily: 'monospace',
     fontSize: 13,
     theme: { background: '#000000', foreground: '#e4e4e7' },

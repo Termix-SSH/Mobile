@@ -5,7 +5,6 @@ import {
   Platform,
   BackHandler,
   AppState,
-  LayoutAnimation,
   StyleSheet,
   TextInput,
 } from "react-native";
@@ -33,7 +32,6 @@ import {
   SafeAreaPadded,
   useSideInsets,
 } from "@/ui/bottom-inset";
-import { reduceMotionOn } from "@/ui/motion";
 import TabBar from "@/screens/sessions/navigation/TabBar";
 import { SessionMenu } from "@/screens/sessions/SessionMenu";
 import { keyBarHeight } from "@/features/terminal/keys/compact";
@@ -417,9 +415,6 @@ export default function Sessions() {
     prevKeyboardUpRef.current = systemKeyboardUp;
     if (!cameUp || !isCustomKeyboardVisible || !activeIsTerminal) return;
     if (TextInput.State.currentlyFocusedInput()) return;
-    if (!reduceMotionOn()) {
-      LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
-    }
     setCustomKeyboardInitialTab("keyboard");
     toggleCustomKeyboard();
     setKeyboardIntentionallyHidden(false);
@@ -734,10 +729,6 @@ export default function Sessions() {
   };
 
   const handleToggleKeyboard = () => {
-    if (!reduceMotionOn()) {
-      LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
-    }
-
     if (isCustomKeyboardVisible) {
       setCustomKeyboardInitialTab("keyboard");
       setKeyboardComing(true);
@@ -803,9 +794,6 @@ export default function Sessions() {
     (tab: string) => {
       setCustomKeyboardInitialTab(tab);
       if (!isCustomKeyboardVisible) {
-        if (!reduceMotionOn()) {
-          LayoutAnimation.configureNext(LayoutAnimation.Presets.easeInEaseOut);
-        }
         toggleCustomKeyboard();
         setKeyboardIntentionallyHidden(false);
         requestAnimationFrame(() => {
@@ -929,7 +917,6 @@ export default function Sessions() {
         <HostsPane
           edge={paneFoldEdge}
           width={paneWidth}
-          tweenKey={paneOnBentFold}
           onLeft={(x) => {
             paneLeft.current = x;
           }}
@@ -937,14 +924,13 @@ export default function Sessions() {
       ) : null}
       {showHostsPane ? (
         // On a fold it fills the crease, so nothing sits on it until dragged off.
-        // Half folded it stays there. It glides with the list between the crease and a
+        // Half folded it stays there. It moves with the list between the crease and a
         // dragged width.
         <SplitDivider
           label={t("sessions.resizeHostList")}
           crease={paneOnFold}
           locked={paneOnBentFold}
           width={paneOnFold && fold ? fold.end - fold.start : undefined}
-          glideKey={paneOnBentFold}
           onStart={() => {
             paneBase.current =
               paneWidth ?? hostsPaneWidth(paneLeft.current, paneFoldEdge);

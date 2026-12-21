@@ -1,11 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import {
-  View,
-  ScrollView,
-  Pressable,
-  RefreshControl,
-  ActivityIndicator,
-} from "react-native";
+import { View, ScrollView, Pressable, RefreshControl } from "react-native";
+import { Spinner } from "@/ui/Spinner";
 import {
   ContainerIcon,
   SearchIcon,
@@ -379,7 +374,7 @@ export function DockerView({
             className={`p-1.5 ${refreshing ? "opacity-40" : "active:bg-muted/40"}`}
           >
             {refreshing ? (
-              <ActivityIndicator size="small" color={color("accent-brand")} />
+              <Spinner size="small" color={color("accent-brand")} />
             ) : (
               <SyncIcon size={16} color={color("muted-foreground")} />
             )}
@@ -571,7 +566,7 @@ function ContainerRow({
           </Text>
         </View>
         {busy ? (
-          <ActivityIndicator size="small" color={color("accent-brand")} />
+          <Spinner size="small" color={color("accent-brand")} />
         ) : (
           <Badge variant={running ? "success" : "muted"}>
             {running ? "running" : container.state || "stopped"}

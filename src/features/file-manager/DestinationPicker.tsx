@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
-import { ActivityIndicator, View } from "react-native";
+import { View } from "react-native";
+import { Spinner } from "@/ui/Spinner";
 import { Button, EmptyState, InlineView, Text } from "@/ui";
 import { useUiColors } from "@/contexts/ThemeContext";
 import { toUserMessage } from "@/core/errors";
@@ -86,7 +87,7 @@ export function DestinationPicker({
       <Breadcrumbs path={path} onNavigate={(p) => void load(p)} />
       {loading && !folders.length ? (
         <View className="flex-1 items-center justify-center">
-          <ActivityIndicator color={colors.textMuted} />
+          <Spinner color={colors.textMuted} />
         </View>
       ) : error ? (
         <View className="flex-1 items-center justify-center p-6">

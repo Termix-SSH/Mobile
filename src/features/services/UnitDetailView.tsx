@@ -1,6 +1,7 @@
 import { useCallback, useState } from "react";
 import { ScreenHeader } from "@/components/Screen";
-import { ActivityIndicator, Pressable, ScrollView, View } from "react-native";
+import { Pressable, ScrollView, View } from "react-native";
+import { Spinner } from "@/ui/Spinner";
 import { PlayIcon, SyncIcon, LogIcon, SquareIcon } from "@/ui/icons";
 import { MONO_FONT } from "@/constants/fonts";
 import { useThemeColor } from "@/contexts/ThemeContext";
@@ -152,7 +153,7 @@ export function UnitDetailView({
         <Text className="p-4 text-sm text-destructive-text">{error}</Text>
       ) : !detail ? (
         <View className="flex-1 items-center justify-center">
-          <ActivityIndicator color={color("accent-brand")} />
+          <Spinner color={color("accent-brand")} />
         </View>
       ) : (
         <ScrollView
@@ -210,11 +211,7 @@ function Chip({
       disabled={busy}
       className="flex-row items-center gap-1 border border-border px-2.5 py-1.5 active:opacity-80"
     >
-      {busy ? (
-        <ActivityIndicator size="small" color={color("accent-brand")} />
-      ) : (
-        icon
-      )}
+      {busy ? <Spinner size="small" color={color("accent-brand")} /> : icon}
       <Text className="text-[11px] text-muted-foreground">{label}</Text>
     </Pressable>
   );

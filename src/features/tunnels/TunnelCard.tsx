@@ -1,4 +1,5 @@
-import { View, Pressable, ActivityIndicator } from "react-native";
+import { View, Pressable } from "react-native";
+import { Spinner } from "@/ui/Spinner";
 import * as Clipboard from "expo-clipboard";
 import {
   CheckCircleIcon,
@@ -161,7 +162,7 @@ function ActionButton({
       } ${loading ? "opacity-50" : "active:opacity-80"}`}
     >
       {loading ? (
-        <ActivityIndicator size="small" color={color("accent-brand")} />
+        <Spinner size="small" color={color("accent-brand")} />
       ) : (
         <>
           {icon}

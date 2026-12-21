@@ -19,13 +19,10 @@ import { LockScreen } from "@/components/LockScreen";
 import LinkFlow from "@/screens/link/LinkFlow";
 import { AnalyticsHost } from "@/screens/analytics/ConsentPrompt";
 import Welcome from "@/screens/onboarding/Welcome";
-import {
-  View,
-  Text,
-  ActivityIndicator,
-  TouchableOpacity,
-  Platform,
-} from "react-native";
+import { View, Text, Platform, LogBox } from "react-native";
+import { ReducedMotionConfig, ReduceMotion } from "react-native-reanimated";
+import { Touchable } from "@/ui/Touchable";
+import { Spinner } from "@/ui/Spinner";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
 import { Toaster } from "@/ui/Toast";
@@ -101,14 +98,14 @@ function RootLayoutContent() {
   if (isLoading) {
     return (
       <View className="flex-1 items-center justify-center bg-background">
-        <ActivityIndicator size="large" color={accent} />
+        <Spinner size="large" color={accent} />
         <Text
           className="mt-4 text-base text-foreground"
           style={{ fontFamily: MONO_FONT }}
         >
           {t("app.layout.initializing")}
         </Text>
-        <TouchableOpacity
+        <Touchable
           onPress={() => setIsLoading(false)}
           className="mt-6 border border-border bg-card px-6 py-3"
         >
@@ -118,7 +115,7 @@ function RootLayoutContent() {
           >
             {t("app.layout.cancel")}
           </Text>
-        </TouchableOpacity>
+        </Touchable>
       </View>
     );
   }
@@ -205,6 +202,9 @@ function ThemedStatusBar() {
   return <StatusBar style={isDark ? "light" : "dark"} />;
 }
 
+// Reanimated says so in development each time it is set. It is meant.
+LogBox.ignoreLogs(["Reduced motion setting is overwritten"]);
+
 export default function RootLayout() {
   const [loaded, fontError] = useFonts(FONT_MAP);
   // A font that fails to load falls back to the system font.
@@ -229,6 +229,8 @@ export default function RootLayout() {
         <SafeAreaProvider>
           <ThemeProvider>
             <ThemedStatusBar />
+            {/* Libraries animate through this: toasts and lists jump. */}
+            <ReducedMotionConfig mode={ReduceMotion.Always} />
             {!fontsLoaded ? (
               <View className="flex-1 bg-background" />
             ) : (

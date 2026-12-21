@@ -1,11 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import {
-  ActivityIndicator,
-  Pressable,
-  RefreshControl,
-  ScrollView,
-  View,
-} from "react-native";
+import { Pressable, RefreshControl, ScrollView, View } from "react-native";
+import { Spinner } from "@/ui/Spinner";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
@@ -752,7 +747,7 @@ export default function Hosts() {
 
       {data.loading ? (
         <View className="flex-1 items-center justify-center">
-          <ActivityIndicator size="large" color={color("accent-brand")} />
+          <Spinner size="large" color={color("accent-brand")} />
           <Text className="mt-3 text-sm text-muted-foreground">
             {tr("hosts.loadingHosts")}
           </Text>

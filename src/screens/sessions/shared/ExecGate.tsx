@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
-import { ActivityIndicator, View } from "react-native";
+import { View } from "react-native";
+import { Spinner } from "@/ui/Spinner";
 import type { ExecRunner, ExecTarget } from "@/core/exec";
 import type { ConnectionOrigin } from "@/core/transport";
 import type { SSHHost } from "@/types";
@@ -44,7 +45,7 @@ export function ExecGate({
   }
   return (
     <View className="flex-1 items-center justify-center gap-3 bg-background">
-      <ActivityIndicator color={colors.brand} />
+      <Spinner captioned color={colors.brand} />
       <Text className="text-sm text-muted-foreground">
         {t("sessions.shared.execGate.connecting")}
       </Text>

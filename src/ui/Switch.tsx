@@ -1,11 +1,6 @@
-import { Pressable } from "react-native";
-import Animated, {
-  useAnimatedStyle,
-  withTiming,
-} from "react-native-reanimated";
+import { Pressable, View } from "react-native";
 import { CheckIcon } from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
-import { useReduceMotion } from "./motion";
 
 /** Square toggle like core's switch: accent track when on, muted when off. */
 export function FakeSwitch({
@@ -19,17 +14,6 @@ export function FakeSwitch({
   disabled?: boolean;
   accessibilityLabel?: string;
 }) {
-  const still = useReduceMotion();
-  const thumbStyle = useAnimatedStyle(() => ({
-    transform: [
-      {
-        translateX: withTiming(checked ? 16 : 0, {
-          duration: still ? 0 : 110,
-        }),
-      },
-    ],
-  }));
-
   return (
     <Pressable
       disabled={disabled}
@@ -40,7 +24,10 @@ export function FakeSwitch({
       accessibilityState={{ checked, disabled: !!disabled }}
       className={`h-5 w-9 justify-center border-2 ${checked ? "border-accent-brand bg-accent-brand" : "border-border bg-muted"} ${disabled ? "opacity-50" : ""}`}
     >
-      <Animated.View style={thumbStyle} className="h-3 w-3 bg-background" />
+      <View
+        style={{ transform: [{ translateX: checked ? 16 : 0 }] }}
+        className="h-3 w-3 bg-background"
+      />
     </Pressable>
   );
 }
