@@ -29,11 +29,6 @@ const FONT_PADDING = Platform.select({
   android: { includeFontPadding: false },
 });
 
-// Android 15 breaks lines by the ink of the letters, React Native measures by
-// their advance, so a label could lose its last word. A bit of room avoids it.
-const SLACK = Platform.select({ android: { paddingRight: 1 } });
-const PADDED = /(^|\s)-?p[xrse]?-/;
-
 /**
  * System text size is capped here, since the app's own text size setting
  * scales on top of it and rows would stop fitting the screen.
@@ -79,7 +74,6 @@ export function Text({
       style={[
         ownFamily ? null : fontStyle(wantsMono(className), weight),
         FONT_PADDING,
-        PADDED.test(className ?? "") ? null : SLACK,
         scaled,
         style,
       ]}

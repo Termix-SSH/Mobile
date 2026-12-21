@@ -23,10 +23,3 @@ test("strong text has a weight and no family name", async () => {
   expect(styleOf("Save").fontWeight).toBe("600");
   expect(styleOf("Save").fontFamily).toBeUndefined();
 });
-
-test("labels get room for their last word, unless they set padding", async () => {
-  await render(<Text>App lock</Text>);
-  expect(styleOf("App lock").paddingRight).toBe(1);
-  await render(<Text className="px-3">Padded</Text>);
-  expect(styleOf("Padded").paddingRight).toBeUndefined();
-});
