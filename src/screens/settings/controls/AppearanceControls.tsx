@@ -5,10 +5,10 @@ import { ACCENT_SWATCHES, cleanAccent } from "@/constants/accent";
 import {
   DEFAULT_THEME,
   THEMES,
-  THEME_LABELS,
   THEME_SWATCHES,
   type ThemeId,
 } from "@/constants/theme";
+import { THEME_LABELS } from "@/constants/theme-labels";
 import {
   accountLabel,
   isServerAccount,

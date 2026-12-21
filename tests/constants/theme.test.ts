@@ -7,7 +7,6 @@ import {
   DEFAULT_THEME,
   THEMES,
   THEME_IS_DARK,
-  THEME_LABELS,
   THEME_SWATCHES,
   THEME_VARS,
   hexToRgbTriplet,
@@ -19,6 +18,7 @@ import {
   withAccent,
   type ConcreteThemeId,
 } from "@/constants/theme";
+import { THEME_LABELS } from "@/constants/theme-labels";
 import { styleVars, TOKENS } from "@/constants/theme-tokens";
 import { parseThemeFile } from "@/constants/theme-file";
 import { SIZES, SPACE, hitSlopFor } from "@/constants/tokens";
@@ -164,4 +164,12 @@ test("sizes come from core and every control reaches the touch size", () => {
   for (const height of [SIZES.control, SIZES.row, SIZES.statusBar, 44, 60])
     expect(height + 2 * hitSlopFor(height)).toBeGreaterThanOrEqual(44);
   expect(hitSlopFor(60)).toBe(0);
+});
+
+test("the store slides can load the theme without the app", () => {
+  const source = fs.readFileSync(
+    path.join(__dirname, "../../src/constants/theme.ts"),
+    "utf8",
+  );
+  expect(source).not.toMatch(/from "@\//);
 });
