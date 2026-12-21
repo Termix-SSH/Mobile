@@ -1,6 +1,6 @@
 import { View } from "react-native";
 import { Badge } from "./Badge";
-import { useRowBleed, useRowHeight } from "./row";
+import { useRowBox, useRowHeight } from "./row";
 import { Text } from "./Text";
 
 /** The name of a row, with one quiet line under it. */
@@ -45,11 +45,9 @@ export function SettingRow({
   last?: boolean;
 }) {
   const height = useRowHeight();
-  const bleed = useRowBleed();
+  const box = useRowBox(last);
   return (
-    <View
-      className={`${height} flex-row items-center gap-3 py-2 ${bleed} ${last ? "" : "border-b border-line"}`}
-    >
+    <View className={`${height} flex-row items-center gap-3 ${box}`}>
       <RowText label={label} description={description} badge={badge} />
       <View className="shrink-0">{children}</View>
     </View>

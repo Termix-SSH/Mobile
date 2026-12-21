@@ -3,7 +3,7 @@ import { useThemeColor } from "@/contexts/ThemeContext";
 import { type IconComponent } from "@/ui/icons";
 import { CARD_BOX, Rows } from "./Card";
 import { DocsLink } from "./DocsLink";
-import { PaddedBox } from "./row";
+import { PaddedBox, paddingOf } from "./row";
 import { Text } from "./Text";
 
 /** A heading over a group that is not a card of its own. */
@@ -67,7 +67,7 @@ export function SectionCard({
   const color = useThemeColor();
   const Icon = typeof icon === "function" ? (icon as IconComponent) : null;
   // Only the default padding is one rows know how to reach through.
-  const padded = /(^|\s)px?-3(\s|$)/.test(bodyClassName);
+  const padded = paddingOf(bodyClassName);
   return (
     <View className={`${CARD_BOX} ${className ?? ""}`}>
       <Rows>

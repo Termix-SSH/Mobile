@@ -46,13 +46,10 @@ export function Toaster() {
   const fold = win.fold?.axis === "vertical" ? win.fold.end : 0;
   const left = Math.max(insets.left + rail, fold);
   const right = insets.right;
-  // The list centers each toast, so a margin of the difference centers it between the edges.
-  const shift = left - right;
-  const container = {
-    width: Math.min(TOAST_MAX_WIDTH, Math.max(0, win.width - left - right)),
-    marginLeft: Math.max(0, shift),
-    marginRight: Math.max(0, -shift),
-  };
+  // The library puts the box at the left edge, so the margin centers it.
+  const room = Math.max(0, win.width - left - right);
+  const width = Math.min(TOAST_MAX_WIDTH, room);
+  const container = { width, marginLeft: left + (room - width) / 2 };
 
   // One step above the bottom bar, or the keyboard while it is up.
   const bar = shell.nav === "bottom" ? bottomBarHeight(win) : 0;

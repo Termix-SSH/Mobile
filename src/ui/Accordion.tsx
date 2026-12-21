@@ -3,7 +3,8 @@ import { Pressable, View } from "react-native";
 import { ChevronDownIcon, ChevronRightIcon } from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { t } from "@/i18n";
-import { PaddedBox } from "./row";
+import { Rows } from "./Card";
+import { PaddedBox, paddingOf } from "./row";
 import { Text } from "./Text";
 
 /**
@@ -18,6 +19,7 @@ export function AccordionSection({
   onToggle,
   children,
   containerClassName,
+  bodyClassName = "gap-3 p-3",
 }: {
   label: string;
   icon?: React.ReactNode;
@@ -26,6 +28,8 @@ export function AccordionSection({
   onToggle?: () => void;
   children: React.ReactNode;
   containerClassName?: string;
+  /** Padding inside. A block of only rows wants "px-3". */
+  bodyClassName?: string;
 }) {
   const [internalOpen, setInternalOpen] = useState(defaultOpen);
   const open = controlledOpen ?? internalOpen;
@@ -52,8 +56,12 @@ export function AccordionSection({
         </Text>
       </Pressable>
       {open ? (
-        <View className="gap-3 border-t border-line p-3">
-          <PaddedBox.Provider value>{children}</PaddedBox.Provider>
+        <View className="border-t border-line">
+          <Rows className={bodyClassName}>
+            <PaddedBox.Provider value={paddingOf(bodyClassName)}>
+              {children}
+            </PaddedBox.Provider>
+          </Rows>
         </View>
       ) : null}
     </View>

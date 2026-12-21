@@ -46,6 +46,9 @@ test("it stays above the keyboard, and lower without a bottom bar", async () => 
   mockWidth = 1000;
   await render(<Toaster />);
   expect(mockProps.offset).toBe(42);
-  // Beside the rail, not under it.
-  expect(mockProps.toastOptions.toastContainerStyle.marginLeft).toBe(84);
+  // In the middle of the space beside the rail.
+  expect(mockProps.toastOptions.toastContainerStyle).toEqual({
+    width: 480,
+    marginLeft: 84 + (1000 - 84 - 480) / 2,
+  });
 });

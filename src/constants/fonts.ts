@@ -20,11 +20,12 @@ export const FONT_MAP = {
 /**
  * The interface font: the system one, class font-ui. Use fontWeight with it
  * (FONT_WEIGHTS in tokens.ts). JetBrains Mono is for terminals, code, paths
- * and ids.
+ * and ids. Android gets no name: with one, React Native only knows regular and
+ * bold (700), so the 600 of FONT_WEIGHTS drew as regular.
  */
 export const UI_FONT = Platform.select({
   ios: "System",
-  android: "sans-serif",
+  android: undefined,
   default: "System",
 });
 

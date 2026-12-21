@@ -1,7 +1,7 @@
 import { Pressable } from "react-native";
 import { ChevronRightIcon, type IconComponent } from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
-import { useRowBleed, useRowHeight } from "./row";
+import { useRowBox, useRowHeight } from "./row";
 import { RowText } from "./SettingRow";
 import { Text } from "./Text";
 
@@ -28,13 +28,13 @@ export function SettingsLinkRow({
 }) {
   const color = useThemeColor();
   const height = useRowHeight();
-  const bleed = useRowBleed();
+  const box = useRowBox(last);
   return (
     <Pressable
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={accessibilityLabel}
-      className={`${height} flex-row items-center gap-3 py-2 active:bg-hover ${bleed} ${last ? "" : "border-b border-line"}`}
+      className={`${height} flex-row items-center gap-3 active:bg-hover ${box}`}
     >
       {Icon ? <Icon color={color(destructive ? "error" : "fg-dim")} /> : null}
       <RowText

@@ -132,7 +132,7 @@ export function Sheet({
   // On iOS a Modal can start with the size from before a fold or turn, so the
   // layer takes the measured window size instead of the Modal's.
   const layer = (
-    <PaddedBox.Provider value={false}>
+    <PaddedBox.Provider value={null}>
       <View
         style={
           inline
@@ -265,7 +265,7 @@ export function SheetBody({
   className?: string;
 }) {
   return (
-    <PaddedBox.Provider value>
+    <PaddedBox.Provider value="form">
       <View className={`gap-3 p-3 ${className ?? ""}`}>{children}</View>
     </PaddedBox.Provider>
   );

@@ -74,7 +74,7 @@ export function InlineView({
   const body = bare ? children : <View className="gap-3 p-3">{children}</View>;
 
   return (
-    <PaddedBox.Provider value={false}>
+    <PaddedBox.Provider value={null}>
       <View
         accessibilityViewIsModal
         onAccessibilityEscape={() => void requestClose()}
