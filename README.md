@@ -38,7 +38,7 @@
 
 Termix Mobile is an SSH client for your phone or tablet. It works fine on its own with no server: your hosts, logins and snippets are kept in an encrypted database on the phone and it connects straight from there. You can also link one or more [Termix](https://github.com/Termix-SSH/Termix) servers to sync with them, reach hosts through them and use their plugins. The [mobile docs](https://docs.termix.site/mobile) have the details.
 
-Want to see Termix first? Check out the [demo](https://demo.termix.site/). Any username and password works.
+Want to see Termix first? Check out the [demo](https://demo.termix.site/).
 
 <br />
 
