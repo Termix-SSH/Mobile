@@ -1,0 +1,990 @@
+{
+  "app/_layout.tsx": {
+    "raw-color": 10,
+    "scale": 1,
+    "line": 9
+  },
+  "src/core/api/compat/terminal-settings.ts": {
+    "raw-length": 2
+  },
+  "src/features/docker/ContainerDetail.tsx": {
+    "raw-color": 19,
+    "raw-length": 3,
+    "scale": 12,
+    "arbitrary": 6,
+    "uppercase": 1,
+    "line": 13
+  },
+  "src/features/docker/Docker.tsx": {
+    "raw-color": 6,
+    "raw-length": 4,
+    "scale": 7,
+    "arbitrary": 1,
+    "line": 6
+  },
+  "src/features/docker/DockerCard.tsx": {
+    "raw-color": 4,
+    "scale": 1,
+    "arbitrary": 2
+  },
+  "src/features/docker/DockerConsole.tsx": {
+    "raw-color": 11,
+    "scale": 5,
+    "line": 6
+  },
+  "src/features/docker/StacksView.tsx": {
+    "raw-color": 15,
+    "raw-length": 6,
+    "scale": 7,
+    "arbitrary": 7,
+    "uppercase": 2,
+    "line": 10
+  },
+  "src/features/file-manager/CompanionFiles.tsx": {
+    "raw-color": 2,
+    "scale": 2,
+    "line": 2
+  },
+  "src/features/file-manager/DestinationPicker.tsx": {
+    "raw-color": 1,
+    "scale": 1
+  },
+  "src/features/file-manager/FileManager.tsx": {
+    "raw-color": 19,
+    "raw-length": 1,
+    "scale": 16,
+    "arbitrary": 1,
+    "line": 17
+  },
+  "src/features/file-manager/FileViewer.tsx": {
+    "raw-color": 1,
+    "scale": 2,
+    "line": 1
+  },
+  "src/features/file-manager/PermissionsDialog.tsx": {
+    "raw-color": 7,
+    "scale": 5,
+    "uppercase": 1,
+    "line": 5
+  },
+  "src/features/file-manager/PreviewView.tsx": {
+    "raw-color": 3,
+    "scale": 4,
+    "line": 4
+  },
+  "src/features/file-manager/PropertiesView.tsx": {
+    "raw-color": 5,
+    "scale": 6,
+    "line": 2
+  },
+  "src/features/file-manager/TrashView.tsx": {
+    "raw-color": 7,
+    "raw-length": 4,
+    "scale": 4,
+    "line": 6
+  },
+  "src/features/file-manager/editor/EditorView.tsx": {
+    "raw-color": 1,
+    "line": 2
+  },
+  "src/features/file-manager/list/Breadcrumbs.tsx": {
+    "raw-color": 4,
+    "raw-length": 1,
+    "scale": 3,
+    "line": 3
+  },
+  "src/features/file-manager/list/FileRow.tsx": {
+    "raw-color": 9,
+    "scale": 8,
+    "arbitrary": 1,
+    "line": 7
+  },
+  "src/features/file-manager/transfers/TransfersPanel.tsx": {
+    "raw-color": 7,
+    "scale": 6,
+    "line": 8
+  },
+  "src/features/file-manager/utils/fileUtils.ts": {
+    "raw-color": 21
+  },
+  "src/features/homepage/HomepageCard.tsx": {
+    "raw-color": 1,
+    "scale": 1
+  },
+  "src/features/homepage/widgets/feeds.tsx": {
+    "raw-color": 10,
+    "raw-length": 1,
+    "scale": 5,
+    "arbitrary": 6,
+    "uppercase": 1,
+    "line": 2
+  },
+  "src/features/homepage/widgets/links.tsx": {
+    "raw-color": 11,
+    "raw-length": 1,
+    "scale": 9,
+    "arbitrary": 4,
+    "uppercase": 1,
+    "line": 8
+  },
+  "src/features/homepage/widgets/shared.tsx": {
+    "raw-color": 6,
+    "scale": 3,
+    "arbitrary": 1,
+    "line": 4
+  },
+  "src/features/homepage/widgets/status.tsx": {
+    "raw-color": 7,
+    "scale": 5,
+    "arbitrary": 2,
+    "line": 4
+  },
+  "src/features/homepage/widgets/text.tsx": {
+    "raw-color": 2,
+    "scale": 7,
+    "arbitrary": 1
+  },
+  "src/features/homepage/widgets/time.tsx": {
+    "raw-color": 11,
+    "scale": 6,
+    "arbitrary": 5,
+    "uppercase": 1,
+    "line": 1
+  },
+  "src/features/host-access/HostAccess.tsx": {
+    "raw-color": 7,
+    "scale": 5,
+    "line": 3
+  },
+  "src/features/host-defaults/HostDefaults.tsx": {
+    "raw-color": 11,
+    "raw-length": 3,
+    "scale": 5,
+    "line": 9
+  },
+  "src/features/host-metrics/HistoryCard.tsx": {
+    "raw-color": 2,
+    "arbitrary": 2
+  },
+  "src/features/host-metrics/MetricsCard.tsx": {
+    "raw-color": 4,
+    "scale": 1,
+    "arbitrary": 1
+  },
+  "src/features/host-metrics/ServerStats.tsx": {
+    "raw-color": 3,
+    "raw-length": 3,
+    "scale": 3,
+    "arbitrary": 1,
+    "line": 3
+  },
+  "src/features/host-metrics/widgets/CpuWidget.tsx": {
+    "raw-color": 2,
+    "raw-length": 1,
+    "scale": 1,
+    "arbitrary": 1,
+    "line": 2
+  },
+  "src/features/host-metrics/widgets/DiskWidget.tsx": {
+    "raw-color": 4,
+    "scale": 5,
+    "line": 2
+  },
+  "src/features/host-metrics/widgets/FirewallWidget.tsx": {
+    "raw-color": 2,
+    "scale": 3
+  },
+  "src/features/host-metrics/widgets/GpuWidget.tsx": {
+    "raw-color": 3,
+    "scale": 3,
+    "line": 2
+  },
+  "src/features/host-metrics/widgets/LoginStatsWidget.tsx": {
+    "raw-color": 6,
+    "scale": 7,
+    "uppercase": 1
+  },
+  "src/features/host-metrics/widgets/MemoryWidget.tsx": {
+    "raw-color": 1,
+    "scale": 1
+  },
+  "src/features/host-metrics/widgets/NetworkWidget.tsx": {
+    "raw-color": 4,
+    "scale": 5,
+    "line": 1
+  },
+  "src/features/host-metrics/widgets/PortsWidget.tsx": {
+    "raw-color": 4,
+    "scale": 5
+  },
+  "src/features/host-metrics/widgets/ProcessesWidget.tsx": {
+    "raw-color": 8,
+    "scale": 10
+  },
+  "src/features/host-metrics/widgets/SystemWidget.tsx": {
+    "raw-color": 3,
+    "scale": 4
+  },
+  "src/features/host-metrics/widgets/TemperatureWidget.tsx": {
+    "raw-color": 3,
+    "scale": 3
+  },
+  "src/features/host-metrics/widgets/UptimeWidget.tsx": {
+    "raw-color": 1,
+    "scale": 1
+  },
+  "src/features/host-metrics/widgets/WidgetCard.tsx": {
+    "raw-color": 6,
+    "scale": 4,
+    "arbitrary": 1,
+    "uppercase": 1,
+    "line": 6
+  },
+  "src/features/host-transfer/HostShare.tsx": {
+    "raw-color": 1,
+    "raw-length": 2,
+    "scale": 1
+  },
+  "src/features/host-transfer/HostTransfer.tsx": {
+    "raw-color": 4,
+    "raw-length": 2,
+    "scale": 4,
+    "line": 2
+  },
+  "src/features/host-transfer/ImportPanel.tsx": {
+    "raw-color": 8,
+    "scale": 5,
+    "line": 5
+  },
+  "src/features/host-transfer/QrCode.tsx": {
+    "line": 1
+  },
+  "src/features/host-transfer/ScanSheet.tsx": {
+    "raw-color": 2,
+    "scale": 1,
+    "line": 2
+  },
+  "src/features/operations/Approvals.tsx": {
+    "raw-color": 2,
+    "raw-length": 2,
+    "scale": 3,
+    "line": 2
+  },
+  "src/features/operations/ApprovalsCard.tsx": {
+    "raw-color": 2,
+    "scale": 2,
+    "arbitrary": 1
+  },
+  "src/features/operations/HostActions.tsx": {
+    "raw-color": 3,
+    "scale": 5,
+    "line": 2
+  },
+  "src/features/plugin-host-fields/register.tsx": {
+    "raw-color": 1,
+    "raw-length": 1,
+    "scale": 1
+  },
+  "src/features/plugin-webview/ForeignParts.tsx": {
+    "raw-length": 2
+  },
+  "src/features/plugin-webview/PluginWebView.tsx": {
+    "raw-color": 3,
+    "scale": 1,
+    "line": 3
+  },
+  "src/features/remote-desktop/RemoteChrome.tsx": {
+    "raw-color": 8,
+    "raw-length": 25,
+    "uppercase": 1,
+    "line": 16
+  },
+  "src/features/remote-desktop/RemoteDesktop.tsx": {
+    "raw-color": 6,
+    "raw-length": 8,
+    "line": 4
+  },
+  "src/features/remote-desktop/host-sections.tsx": {
+    "raw-color": 1,
+    "scale": 1
+  },
+  "src/features/remote-desktop/native/NativeRemoteDesktop.tsx": {
+    "raw-color": 2,
+    "raw-length": 11,
+    "line": 3
+  },
+  "src/features/services/JournalView.tsx": {
+    "raw-color": 3,
+    "raw-length": 3,
+    "arbitrary": 3,
+    "line": 2
+  },
+  "src/features/services/Services.tsx": {
+    "raw-color": 5,
+    "raw-length": 3,
+    "scale": 5,
+    "arbitrary": 1,
+    "line": 4
+  },
+  "src/features/services/ServicesCard.tsx": {
+    "raw-color": 3,
+    "scale": 2,
+    "arbitrary": 1
+  },
+  "src/features/services/UnitDetailView.tsx": {
+    "raw-color": 11,
+    "raw-length": 3,
+    "scale": 6,
+    "arbitrary": 4,
+    "line": 10
+  },
+  "src/features/snippets/HostPicker.tsx": {
+    "raw-color": 3,
+    "scale": 3,
+    "line": 2
+  },
+  "src/features/snippets/RunOnHostsSheet.tsx": {
+    "raw-color": 6,
+    "raw-length": 1,
+    "scale": 4,
+    "line": 2
+  },
+  "src/features/snippets/SnippetTransferSheet.tsx": {
+    "raw-color": 5,
+    "scale": 4,
+    "line": 2
+  },
+  "src/features/snippets/SnippetsBar.tsx": {
+    "raw-color": 12,
+    "raw-length": 1,
+    "scale": 11,
+    "line": 11
+  },
+  "src/features/snippets/SnippetsCard.tsx": {
+    "raw-color": 4,
+    "scale": 1,
+    "arbitrary": 2,
+    "line": 4
+  },
+  "src/features/snippets/useSnippetRunner.tsx": {
+    "scale": 1
+  },
+  "src/features/terminal/ConnectionBanner.tsx": {
+    "raw-color": 6,
+    "scale": 2,
+    "arbitrary": 1,
+    "line": 5
+  },
+  "src/features/terminal/ConnectionLogSheet.tsx": {
+    "raw-color": 2,
+    "raw-length": 2,
+    "arbitrary": 1,
+    "line": 2
+  },
+  "src/features/terminal/HostTerminalTab.tsx": {
+    "raw-color": 2,
+    "scale": 8,
+    "line": 3
+  },
+  "src/features/terminal/SearchBar.tsx": {
+    "raw-color": 1,
+    "raw-length": 11,
+    "scale": 1,
+    "arbitrary": 1,
+    "line": 6
+  },
+  "src/features/terminal/Terminal.tsx": {
+    "raw-length": 5,
+    "line": 4
+  },
+  "src/features/terminal/TerminalView.tsx": {
+    "raw-length": 5,
+    "line": 5
+  },
+  "src/features/terminal/history/HistoryBar.tsx": {
+    "raw-color": 7,
+    "scale": 5,
+    "line": 6
+  },
+  "src/features/terminal/history/SuggestionStrip.tsx": {
+    "raw-color": 2,
+    "raw-length": 5,
+    "scale": 2,
+    "line": 5
+  },
+  "src/features/terminal/keyboard/BottomToolbar.tsx": {
+    "raw-length": 4,
+    "line": 9
+  },
+  "src/features/terminal/keys/KeyButton.tsx": {
+    "raw-length": 4,
+    "scale": 7,
+    "arbitrary": 7,
+    "line": 2
+  },
+  "src/features/terminal/keys/KeyLayoutEditor.tsx": {
+    "raw-color": 26,
+    "scale": 24,
+    "line": 26
+  },
+  "src/features/terminal/keys/KeyPanel.tsx": {
+    "raw-color": 2,
+    "raw-length": 5,
+    "scale": 1,
+    "arbitrary": 2,
+    "uppercase": 1,
+    "line": 1
+  },
+  "src/features/terminal/keys/KeyRowBar.tsx": {
+    "raw-color": 2,
+    "raw-length": 7,
+    "scale": 1,
+    "uppercase": 1,
+    "line": 7
+  },
+  "src/features/terminal/keys/KeyView.tsx": {
+    "raw-color": 1,
+    "raw-length": 7,
+    "scale": 1,
+    "line": 1
+  },
+  "src/features/terminal/settings.ts": {
+    "raw-color": 1
+  },
+  "src/features/terminal/xterm/XtermTerminalView.tsx": {
+    "raw-color": 4,
+    "raw-length": 10,
+    "line": 11
+  },
+  "src/features/tunnels/HostTunnelsSection.tsx": {
+    "raw-color": 5,
+    "scale": 6,
+    "line": 5
+  },
+  "src/features/tunnels/TunnelCard.tsx": {
+    "raw-color": 17,
+    "scale": 12,
+    "arbitrary": 6,
+    "uppercase": 2,
+    "line": 14
+  },
+  "src/features/tunnels/TunnelManager.tsx": {
+    "raw-color": 2,
+    "raw-length": 3,
+    "scale": 2,
+    "arbitrary": 3,
+    "uppercase": 1
+  },
+  "src/features/tunnels/TunnelsCard.tsx": {
+    "raw-color": 1,
+    "scale": 1
+  },
+  "src/screens/accounts/AccountSwitcher.tsx": {
+    "raw-color": 1,
+    "arbitrary": 1
+  },
+  "src/screens/accounts/CertPinSettings.tsx": {
+    "raw-color": 4,
+    "scale": 1,
+    "arbitrary": 1,
+    "line": 3
+  },
+  "src/screens/accounts/ProxySettings.tsx": {
+    "raw-color": 10,
+    "scale": 5,
+    "arbitrary": 4,
+    "line": 3
+  },
+  "src/screens/accounts/ProxySignIn.tsx": {
+    "raw-color": 3,
+    "scale": 2,
+    "line": 2
+  },
+  "src/screens/accounts/SavedLoginRow.tsx": {
+    "raw-color": 3,
+    "scale": 1,
+    "line": 3
+  },
+  "src/screens/analytics/ConsentPrompt.tsx": {
+    "raw-color": 2,
+    "scale": 3
+  },
+  "src/screens/authentication/UpdateRequired.tsx": {
+    "raw-color": 15,
+    "raw-length": 1,
+    "scale": 16,
+    "line": 8
+  },
+  "src/screens/dialogs/HostKeyVerificationDialog.tsx": {
+    "raw-color": 10,
+    "raw-length": 1,
+    "scale": 6,
+    "line": 8
+  },
+  "src/screens/dialogs/PassphraseDialog.tsx": {
+    "raw-color": 1,
+    "scale": 1
+  },
+  "src/screens/dialogs/SSHAuthDialog.tsx": {
+    "raw-color": 6,
+    "raw-length": 2,
+    "scale": 2,
+    "line": 5
+  },
+  "src/screens/dialogs/TOTPDialog.tsx": {
+    "scale": 2
+  },
+  "src/screens/dialogs/TailscaleCheckDialog.tsx": {
+    "raw-color": 2,
+    "scale": 1
+  },
+  "src/screens/dialogs/WarpgateDialog.tsx": {
+    "raw-color": 7,
+    "raw-length": 2,
+    "scale": 9,
+    "uppercase": 2,
+    "line": 4
+  },
+  "src/screens/home/CardFrame.tsx": {
+    "raw-color": 6,
+    "scale": 2,
+    "arbitrary": 4,
+    "uppercase": 1,
+    "line": 4
+  },
+  "src/screens/home/Home.tsx": {
+    "raw-color": 9,
+    "raw-length": 3,
+    "scale": 5,
+    "arbitrary": 2,
+    "line": 9
+  },
+  "src/screens/home/HomeCard.tsx": {
+    "raw-color": 14,
+    "scale": 8,
+    "arbitrary": 7,
+    "uppercase": 2,
+    "line": 8
+  },
+  "src/screens/home/ServerReachBanner.tsx": {
+    "raw-color": 4,
+    "raw-length": 1,
+    "scale": 3,
+    "line": 3
+  },
+  "src/screens/home/cards/ActivityCard.tsx": {
+    "raw-color": 1,
+    "scale": 1
+  },
+  "src/screens/home/cards/AlertsCard.tsx": {
+    "raw-color": 1,
+    "scale": 1
+  },
+  "src/screens/home/cards/PinnedCard.tsx": {
+    "raw-color": 3,
+    "scale": 1,
+    "arbitrary": 2
+  },
+  "src/screens/home/cards/QuickCard.tsx": {
+    "raw-color": 4,
+    "scale": 2,
+    "arbitrary": 1,
+    "line": 3
+  },
+  "src/screens/home/cards/RecentCard.tsx": {
+    "raw-color": 1,
+    "scale": 1
+  },
+  "src/screens/home/cards/SessionsCard.tsx": {
+    "raw-color": 1,
+    "scale": 1
+  },
+  "src/screens/hosts/BrowserSignIn.tsx": {
+    "raw-color": 1,
+    "scale": 1
+  },
+  "src/screens/hosts/CredentialListModal.tsx": {
+    "raw-color": 9,
+    "scale": 6,
+    "arbitrary": 2,
+    "line": 8
+  },
+  "src/screens/hosts/HostActionSheet.tsx": {
+    "raw-color": 11,
+    "raw-length": 1,
+    "scale": 13,
+    "arbitrary": 1,
+    "uppercase": 1,
+    "line": 8
+  },
+  "src/screens/hosts/Hosts.tsx": {
+    "raw-color": 16,
+    "raw-length": 1,
+    "scale": 8,
+    "arbitrary": 3,
+    "uppercase": 1,
+    "line": 13
+  },
+  "src/screens/hosts/QuickConnect.tsx": {
+    "raw-length": 3,
+    "scale": 6
+  },
+  "src/screens/hosts/SyncBanner.tsx": {
+    "raw-color": 7,
+    "raw-length": 1,
+    "scale": 4,
+    "line": 6
+  },
+  "src/screens/hosts/TestConnection.tsx": {
+    "raw-color": 12,
+    "scale": 9,
+    "arbitrary": 1,
+    "line": 5
+  },
+  "src/screens/hosts/credentials/CredentialEditor.tsx": {
+    "raw-color": 9,
+    "raw-length": 7,
+    "scale": 8,
+    "line": 2
+  },
+  "src/screens/hosts/editor/AuthFields.tsx": {
+    "raw-color": 4,
+    "scale": 3,
+    "line": 2
+  },
+  "src/screens/hosts/editor/ColorIconField.tsx": {
+    "raw-color": 11,
+    "scale": 10,
+    "arbitrary": 1,
+    "line": 15
+  },
+  "src/screens/hosts/editor/HostEditor.tsx": {
+    "raw-color": 3,
+    "raw-length": 4,
+    "scale": 1
+  },
+  "src/screens/hosts/editor/JumpHostsField.tsx": {
+    "raw-color": 8,
+    "scale": 11,
+    "line": 6
+  },
+  "src/screens/hosts/editor/ParentHostField.tsx": {
+    "raw-color": 7,
+    "scale": 6,
+    "line": 5
+  },
+  "src/screens/hosts/editor/TagsField.tsx": {
+    "raw-color": 4,
+    "scale": 5,
+    "line": 4
+  },
+  "src/screens/hosts/keys/KeyInput.tsx": {
+    "raw-color": 1,
+    "raw-length": 2,
+    "scale": 1
+  },
+  "src/screens/hosts/navigation/Host.tsx": {
+    "raw-color": 16,
+    "scale": 11,
+    "arbitrary": 7,
+    "uppercase": 1,
+    "line": 13
+  },
+  "src/screens/hosts/navigation/HostList.tsx": {
+    "raw-color": 6,
+    "raw-length": 4,
+    "arbitrary": 4,
+    "line": 3
+  },
+  "src/screens/link/AccountSteps.tsx": {
+    "raw-color": 9,
+    "scale": 8,
+    "line": 3
+  },
+  "src/screens/link/BrowserStep.tsx": {
+    "raw-color": 8,
+    "scale": 11,
+    "line": 8
+  },
+  "src/screens/link/LinkFlow.tsx": {
+    "raw-color": 8,
+    "raw-length": 3,
+    "scale": 8,
+    "line": 6
+  },
+  "src/screens/link/SignInStep.tsx": {
+    "raw-color": 6,
+    "scale": 5,
+    "arbitrary": 4,
+    "line": 2
+  },
+  "src/screens/link/SmallSteps.tsx": {
+    "raw-color": 8,
+    "raw-length": 1,
+    "scale": 9,
+    "arbitrary": 1,
+    "line": 6
+  },
+  "src/screens/notifications/Notifications.tsx": {
+    "raw-length": 1
+  },
+  "src/screens/onboarding/Welcome.tsx": {
+    "raw-color": 18,
+    "raw-length": 9,
+    "scale": 18,
+    "arbitrary": 1,
+    "line": 14
+  },
+  "src/screens/palette/CommandPalette.tsx": {
+    "raw-color": 3,
+    "scale": 3,
+    "arbitrary": 1,
+    "uppercase": 1,
+    "line": 2
+  },
+  "src/screens/plugins/PluginScreen.tsx": {
+    "raw-color": 1,
+    "scale": 3
+  },
+  "src/screens/plugins/PluginSettingsView.tsx": {
+    "raw-color": 3,
+    "raw-length": 4,
+    "scale": 3
+  },
+  "src/screens/sessions/CompanionPane.tsx": {
+    "raw-color": 4,
+    "scale": 3,
+    "line": 4
+  },
+  "src/screens/sessions/ConnectionsPanel.tsx": {
+    "raw-color": 19,
+    "scale": 14,
+    "arbitrary": 6,
+    "uppercase": 1,
+    "line": 17
+  },
+  "src/screens/sessions/HostsPane.tsx": {
+    "raw-color": 2,
+    "line": 3
+  },
+  "src/screens/sessions/Sessions.tsx": {
+    "raw-length": 4,
+    "line": 5
+  },
+  "src/screens/sessions/SplitDivider.tsx": {
+    "raw-color": 7,
+    "scale": 2,
+    "line": 7
+  },
+  "src/screens/sessions/navigation/TabBar.tsx": {
+    "raw-length": 3,
+    "line": 4
+  },
+  "src/screens/sessions/navigation/TabStatusMark.tsx": {
+    "raw-length": 2,
+    "line": 1
+  },
+  "src/screens/sessions/navigation/TabStrip.tsx": {
+    "raw-length": 8,
+    "scale": 2,
+    "line": 3
+  },
+  "src/screens/sessions/shared/AuthDialogs.tsx": {
+    "raw-color": 5,
+    "raw-length": 1,
+    "scale": 4
+  },
+  "src/screens/sessions/shared/ConnectionError.tsx": {
+    "raw-color": 7,
+    "scale": 6,
+    "line": 4
+  },
+  "src/screens/sessions/shared/ExecGate.tsx": {
+    "raw-color": 2,
+    "scale": 1,
+    "line": 1
+  },
+  "src/screens/sessions/shared/SessionFrame.tsx": {
+    "raw-color": 5,
+    "scale": 6,
+    "line": 3
+  },
+  "src/screens/sessions/shared/useConnectionLog.tsx": {
+    "raw-color": 7,
+    "raw-length": 2,
+    "scale": 4,
+    "arbitrary": 2,
+    "uppercase": 1,
+    "line": 7
+  },
+  "src/screens/settings/ActiveSessions.tsx": {
+    "raw-color": 7,
+    "raw-length": 3,
+    "scale": 9,
+    "arbitrary": 2,
+    "line": 3
+  },
+  "src/screens/settings/ApiKeys.tsx": {
+    "raw-color": 22,
+    "raw-length": 4,
+    "scale": 14,
+    "arbitrary": 6,
+    "line": 13
+  },
+  "src/screens/settings/BackgroundSessionsSection.tsx": {
+    "raw-color": 8,
+    "scale": 3,
+    "arbitrary": 3,
+    "line": 4
+  },
+  "src/screens/settings/FileSettings.tsx": {
+    "raw-length": 2
+  },
+  "src/screens/settings/KeyboardCustomization.tsx": {
+    "raw-color": 4,
+    "raw-length": 1,
+    "scale": 3,
+    "line": 2
+  },
+  "src/screens/settings/LocalData.tsx": {
+    "raw-color": 13,
+    "raw-length": 2,
+    "scale": 8,
+    "arbitrary": 3,
+    "line": 3
+  },
+  "src/screens/settings/Logs.tsx": {
+    "raw-color": 5,
+    "raw-length": 2,
+    "scale": 1,
+    "line": 2
+  },
+  "src/screens/settings/Plugins.tsx": {
+    "raw-color": 11,
+    "raw-length": 2,
+    "scale": 10,
+    "line": 5
+  },
+  "src/screens/settings/Settings.tsx": {
+    "raw-color": 10,
+    "raw-length": 3,
+    "scale": 4,
+    "uppercase": 2,
+    "line": 10
+  },
+  "src/screens/settings/Snippets.tsx": {
+    "raw-color": 28,
+    "scale": 16,
+    "arbitrary": 1,
+    "line": 25
+  },
+  "src/screens/settings/Sync.tsx": {
+    "raw-color": 15,
+    "raw-length": 2,
+    "scale": 2,
+    "arbitrary": 3,
+    "line": 15
+  },
+  "src/screens/settings/TerminalCustomization.tsx": {
+    "raw-color": 20,
+    "raw-length": 8,
+    "scale": 14,
+    "arbitrary": 2,
+    "uppercase": 1,
+    "line": 15
+  },
+  "src/screens/settings/TwoFactorAuth.tsx": {
+    "raw-color": 14,
+    "raw-length": 5,
+    "scale": 9,
+    "line": 9
+  },
+  "src/screens/settings/controls/AccountControls.tsx": {
+    "raw-color": 7,
+    "scale": 6,
+    "line": 2
+  },
+  "src/screens/settings/controls/AnalyticsControls.tsx": {
+    "raw-color": 1,
+    "scale": 1
+  },
+  "src/screens/settings/controls/AppearanceControls.tsx": {
+    "raw-length": 2,
+    "scale": 5,
+    "line": 18
+  },
+  "src/screens/settings/controls/MiscControls.tsx": {
+    "raw-color": 2,
+    "scale": 2
+  },
+  "src/screens/settings/controls/PinSheet.tsx": {
+    "raw-color": 1,
+    "scale": 1
+  },
+  "src/screens/settings/controls/PushControls.tsx": {
+    "raw-color": 4,
+    "scale": 2,
+    "arbitrary": 2
+  },
+  "src/screens/settings/terminal/CustomThemeSheet.tsx": {
+    "raw-color": 4,
+    "raw-length": 3,
+    "scale": 3,
+    "line": 3
+  },
+  "src/screens/settings/terminal/TerminalPreview.tsx": {
+    "raw-length": 4,
+    "line": 4
+  },
+  "src/screens/share/ShareTarget.tsx": {
+    "raw-color": 10,
+    "scale": 5,
+    "line": 10
+  },
+  "src/screens/shell/AppHeader.tsx": {
+    "raw-color": 4,
+    "scale": 5,
+    "line": 1
+  },
+  "src/screens/shell/BottomBar.tsx": {
+    "raw-color": 2,
+    "raw-length": 1,
+    "scale": 3,
+    "arbitrary": 2,
+    "line": 4
+  },
+  "src/screens/shell/SideBar.tsx": {
+    "raw-color": 3,
+    "raw-length": 5,
+    "scale": 1,
+    "arbitrary": 3,
+    "line": 6
+  },
+  "src/screens/shortcuts/ShortcutSheet.tsx": {
+    "raw-color": 4,
+    "scale": 4,
+    "arbitrary": 2,
+    "uppercase": 1,
+    "line": 2
+  },
+  "src/screens/tools/HostPicker.tsx": {
+    "raw-color": 1,
+    "raw-length": 1,
+    "scale": 1
+  },
+  "src/screens/tools/Tools.tsx": {
+    "raw-color": 1,
+    "raw-length": 3,
+    "scale": 1
+  },
+  "src/showcase/seed.ts": {
+    "raw-color": 14
+  },
+  "src/widgets/RunSnippetSheet.tsx": {
+    "raw-color": 7,
+    "raw-length": 1,
+    "scale": 5,
+    "arbitrary": 3,
+    "line": 3
+  }
+}

@@ -48,6 +48,9 @@ jobs:
       - name: Lint
         run: npm run lint
 
+      - name: UI drift
+        run: npm run check:drift
+
       - name: Type-check
         run: npx tsc --noEmit --pretty false
 
