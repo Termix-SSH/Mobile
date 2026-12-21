@@ -5,6 +5,7 @@
 import type { AccountClient } from "@/core/api/AccountClient";
 import { AppError } from "@/core/errors";
 import type { SignInOption } from "./methods";
+import { currentChallenge } from "./flow";
 import { t } from "@/i18n";
 
 /** The app's own address the server sends the browser back to. */
@@ -169,6 +170,10 @@ export async function redirectStartUrl(
   }
   const params = new URLSearchParams({ appCallbackUrl: callbackUrlFor(flow) });
   if (option.instanceId) params.set("instance", option.instanceId);
+  // Since 26.12.1 the server hands the login back only as a one-time code
+  // bound to this challenge, and answers app_update_required without it.
+  const challenge = await currentChallenge();
+  if (challenge) params.set("appChallenge", challenge);
   const res = await client.fetch(
     `${client.rootBase()}/users/auth/${encodeURIComponent(option.methodId)}/start?${params.toString()}`,
     {
