@@ -1,4 +1,6 @@
-// WCAG contrast math on "R G B" triplets, the format theme tokens use.
+// WCAG contrast math on "R G B" triplets, the format theme variables use.
+
+import core from "./core-tokens.json";
 
 type RGB = [number, number, number];
 
@@ -50,4 +52,38 @@ export function readableOn(
     if (contrastRatio(mixed, background) >= min) return mixed;
   }
   return target;
+}
+
+/** "#f59145" -> "245 145 69" (RGB triplet for vars()). Null if invalid. */
+export function hexToRgbTriplet(hex: string): string | null {
+  let h = hex.trim().replace("#", "");
+  if (h.length === 3)
+    h = h
+      .split("")
+      .map((c) => c + c)
+      .join("");
+  if (!/^[0-9a-fA-F]{6}$/.test(h)) return null;
+  const r = parseInt(h.slice(0, 2), 16);
+  const g = parseInt(h.slice(2, 4), 16);
+  const b = parseInt(h.slice(4, 6), 16);
+  return `${r} ${g} ${b}`;
+}
+
+/** Core's text tokens and the backgrounds they sit on. */
+export const TEXT_PAIRS = core.textPairs as unknown as readonly (readonly [
+  string,
+  string,
+])[];
+
+export const MIN_TEXT_CONTRAST = 4.5;
+
+/** Core's text pairs under 4.5 to 1 in a set of theme variables. */
+export function lowContrastPairs(
+  vars: Readonly<Record<string, string>>,
+): { fg: string; bg: string; ratio: number }[] {
+  return TEXT_PAIRS.map(([fg, bg]) => ({
+    fg,
+    bg,
+    ratio: contrastRatio(vars[fg], vars[bg]),
+  })).filter((pair) => pair.ratio < MIN_TEXT_CONTRAST);
 }

@@ -28,7 +28,8 @@
     "store-art": "node scripts/generate-store-art.mjs",
     "check:fdroid": "node scripts/check-fdroid.cjs",
     "bench": "jest -c jest.bench.config.js --runInBand",
-    "sync:frame-policy": "node scripts/sync-frame-policy.cjs"
+    "sync:frame-policy": "node scripts/sync-frame-policy.cjs",
+    "sync:theme-tokens": "node scripts/sync-theme-tokens.cjs"
   },
   "dependencies": {
     "@expo-google-fonts/jetbrains-mono": "^0.4.1",
