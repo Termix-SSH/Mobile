@@ -370,40 +370,6 @@
       "theAppDoesNotLet": "ऐप प्लगइन को इस रूट का उपयोग करने की अनुमति नहीं देता।",
       "thisBuildCanTReach": "यह बिल्ड इस सर्वर तक सुरक्षित रूप से नहीं पहुंच सकता।"
     },
-    "support": {
-      "needsANewerVersionOf": "ऐप का नया संस्करण चाहिए",
-      "updateThePluginOnThe": "सर्वर पर प्लगइन अपडेट करें",
-      "theAppHasItsOwn": "ऐप का अपना लुक है",
-      "notInTheAppYet": "अभी ऐप में नहीं है",
-      "linkAServerToUse": "इसका उपयोग करने के लिए सर्वर लिंक करें",
-      "opensInTheAppFrom": "सर्वर से ऐप में खुलता है",
-      "runsOnTheServer": "सर्वर पर चलता है",
-      "throughTheServer": "सर्वर के माध्यम से",
-      "inTheApp": "ऐप में",
-      "webView": "वेब व्यू",
-      "onTheServer": "सर्वर पर",
-      "appLook": "ऐप लुक",
-      "notInTheApp": "ऐप में नहीं है",
-      "safeMode": "सुरक्षित मोड",
-      "notRunning": "चल नहीं रहा",
-      "notInstalled": "इंस्टॉल नहीं किया गया",
-      "notOnThisServer": "इस सर्वर पर नहीं है",
-      "thePluginIsNotInstalled": "प्लगइन इस सर्वर पर इंस्टॉल नहीं किया गया है।",
-      "turnedOffOnTheServer": "सर्वर पर बंद किया गया",
-      "itOpensHereAgainWhen": "जब कोई प्रशासक इसे चालू करेगा, तो यह फिर से यहाँ खुलेगा।",
-      "notRunningOnTheServer": "सर्वर पर चल नहीं रहा",
-      "theServerIsInSafe": "सर्वर सुरक्षित मोड में है, इसलिए केवल लुक प्लगइन चल रहे हैं।",
-      "thePluginDidNotStart": "प्लगइन शुरू नहीं हुआ। कोई प्रशासक Plugins में इसे जांच सकता है।",
-      "thisPluginIsNotAvailable": "यह प्लगइन उपलब्ध नहीं है",
-      "itIsNotMadeFor": "यह ऐप के लिए बनाया गया नहीं है।",
-      "offOnThisServer": "इस सर्वर पर बंद",
-      "notRunningOnThisServer": "इस सर्वर पर चल नहीं रहा",
-      "notOnThisServer2": "इस सर्वर पर नहीं है",
-      "notInTheAppYet2": "अभी ऐप में नहीं है | इस सर्वर पर",
-      "worksOnThis": "इस {{deviceWord}} पर काम करता है",
-      "andServer": "{{DeviceWord}} और सर्वर",
-      "deviceOnly": "केवल {{DeviceWord}} | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "रिलोड करें"
     },
@@ -416,6 +382,23 @@
       "notANumber": "यह संख्या नहीं है",
       "atLeast": "इसका मान {{min}} या उससे अधिक होना चाहिए",
       "atMost": "इसका मान {{max}} या उससे कम होना चाहिए"
+    },
+    "list": {
+      "on": "चालू",
+      "off": "बंद",
+      "safeMode": "सुरक्षित मोड",
+      "notRunning": "चल नहीं रहा",
+      "notOnThisServer": "इस सर्वर पर नहीं",
+      "thePluginIsNotInstalled": "यह प्लगइन इस सर्वर पर इंस्टॉल नहीं है।",
+      "turnedOffOnTheServer": "सर्वर पर बंद किया गया",
+      "itOpensHereAgainWhen": "जब कोई एडमिन इसे चालू करेगा, तो यह फिर से यहाँ खुलेगा।",
+      "notRunningOnTheServer": "सर्वर पर चल नहीं रहा",
+      "theServerIsInSafe": "सर्वर सुरक्षित मोड में है, इसलिए इसके प्लगइन चल नहीं रहे हैं।",
+      "thePluginDidNotStart": "प्लगइन शुरू नहीं हुआ। एक एडमिन इसे प्लगइन में जाँच सकता है।",
+      "needsAnUpdate": "सर्वर पर अपडेट की आवश्यकता है",
+      "needsANewerApp": "ऐप का नया संस्करण चाहिए",
+      "nothingToOpen": "यहाँ खोलने के लिए कुछ नहीं है",
+      "itHasNoPageFor": "इस प्लगइन के लिए ऐप में कोई पेज नहीं है।"
     }
   },
   "sessions": {
@@ -893,11 +876,6 @@
       "tunnelCount_one": "{{count}} टनल",
       "tunnelCount_other": "{{count}} टनल",
       "runningOnServer": "{{connected}} सर्वर पर चल रहा है"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "क्रेडेंशियल टूल्स"
     }
   },
   "docker": {
@@ -1791,43 +1769,10 @@
       "unitFile": "यूनिट फ़ाइल",
       "notSet": "[सेट नहीं]"
     },
-    "backend": {
-      "relay": {
-        "notSignedIn": "साइन इन नहीं किया गया",
-        "followFailed": "फॉलो विफल रहा",
-        "connectionFailed": "कनेक्शन विफल रहा"
-      }
-    },
     "couldNotReadServices": "सर्विसेज नहीं पढ़ी जा सकीं",
     "services2": "सर्विसेज{{where}}",
     "title": "सर्विसेज",
     "failedCount": "{{count}} विफल"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "सत्र साझाकरण",
-      "shareLink": "लिंक साझा करें"
-    },
-    "shareSessionView": {
-      "canWatch": "देख सकते हैं",
-      "canType": "टाइप कर सकते हैं",
-      "n1Hour": "1 घंटा",
-      "n8Hours": "8 घंटे",
-      "n1Day": "1 दिन",
-      "n7Days": "7 दिन",
-      "never": "कभी नहीं",
-      "shareSession": "सत्र साझा करें",
-      "anyoneWithTheLinkCan": "जब तक यह चल रहा है, लिंक वाला कोई भी इस टर्मिनल को खोल सकता है। आप Termix में लिंक रद्द कर सकते हैं।",
-      "peopleWithTheLink": "लिंक वाले लोग",
-      "expiresAfter": "इसके बाद समाप्त होगा",
-      "link": "लिंक",
-      "copy": "कॉपी करें",
-      "share": "साझा करें",
-      "makeLink": "लिंक बनाएं",
-      "theServerGaveNoLink": "सर्वर ने कोई लिंक नहीं दिया",
-      "couldNotMakeALink": "लिंक नहीं बनाया जा सका",
-      "linkCopied": "लिंक कॉपी किया गया"
-    }
   },
   "snippets": {
     "group": {
@@ -1912,32 +1857,6 @@
       "theFileNeedsASnippets": "फ़ाइल में स्निपेट्स या फ़ोल्डर्स की सूची की आवश्यकता है",
       "snippetNameAndContentAre": "स्निपेट {{value}}: नाम और सामग्री आवश्यक है",
       "folder": "फ़ोल्डर {{name}}: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "Tailscale डिवाइस लोड हो रहे हैं…",
-      "searchTailscaleDevices": "Tailscale डिवाइस खोजें…",
-      "searchTailscaleDevices2": "Tailscale डिवाइस खोजें",
-      "clearDeviceSearch": "डिवाइस खोज साफ़ करें",
-      "refreshTailscaleDevices": "Tailscale डिवाइस रीफ़्रेश करें",
-      "device": "डिवाइस",
-      "noTailnetAddress": "कोई tailnet पता नहीं",
-      "tailscaleDevice": "Tailscale डिवाइस",
-      "tailscaleDevices": "Tailscale डिवाइस",
-      "addAHostThatConnects": "Tailscale SSH के साथ कनेक्ट करने वाला एक होस्ट जोड़ें।",
-      "username": "उपयोगकर्ता नाम",
-      "sshUsernameFor": "{{value}} के लिए SSH उपयोगकर्ता नाम",
-      "addHost": "होस्ट जोड़ें",
-      "noTailscaleDevicesMatchYour": "आपकी खोज से मेल खाने वाला कोई Tailscale डिवाइस नहीं मिला।",
-      "noTailscaleDevicesFound": "कोई Tailscale डिवाइस नहीं मिला।",
-      "noTailscaleApiKeyIs": "इस सर्वर पर कोई Tailscale API कुंजी कॉन्फ़िगर नहीं है। किसी प्रशासक से एक जोड़ने के लिए कहें।",
-      "youDoNotHavePermission": "आपके पास Tailscale डिवाइस सूची देखने की अनुमति नहीं है।",
-      "couldNotLoadTailscaleDevices": "Tailscale डिवाइस लोड नहीं हो सके। पुनः प्रयास करने के लिए रीफ़्रेश करें।",
-      "tailscaleIsUnavailableOnThis": "Tailscale इस सर्वर पर उपलब्ध नहीं है।"
     }
   },
   "terminal": {
@@ -2241,10 +2160,6 @@
       "wakeOnLanSentTo": "{{name}} को Wake-on-LAN भेजा गया",
       "failedToSendWakeOn": "Wake-on-LAN पैकेट भेजने में विफल",
       "noServer": "कोई सर्वर नहीं"
-    },
-    "wakeCard": {
-      "wakeOnLan": "LAN पर जगाएं",
-      "wake": "{{value}} को जगाएं"
     }
   },
   "analytics": {
@@ -2698,7 +2613,6 @@
     "chooseWhatEachHostRow": "चुनें कि प्रत्येक होस्ट पंक्ति क्या दिखाती है",
     "credentials2": "प्रमाणपत्र",
     "savedPasswordsAndKeys": "सहेजे गए पासवर्ड और कुंजियाँ",
-    "tailscaleDevices": "Tailscale डिवाइस",
     "refresh": "रिफ़्रेश",
     "rowDensityFollowsSettingsAppearance": "पंक्ति घनत्व सेटिंग्स, उपस्थिति का पालन करता है।",
     "clearAllFilters": "सभी फ़िल्टर साफ़ करें",
@@ -3277,29 +3191,28 @@
       "nothingHasBeenLogged": "कुछ भी लॉग नहीं किया गया है।"
     },
     "plugins": {
-      "worksOnThis": "इस {{deviceWord}} पर काम करता है",
-      "needsTheServer": "सर्वर की आवश्यकता है",
-      "notInTheApp": "ऐप में नहीं है",
-      "needsANewerVersionOf": "ऐप का नया संस्करण चाहिए",
-      "updateThePluginOnThe": "सर्वर पर प्लगइन अपडेट करें",
-      "inTheApp": "ऐप में",
-      "onThisServer": "इस सर्वर पर",
-      "version": "संस्करण",
-      "needsPluginApi": "प्लगइन API की आवश्यकता है",
-      "thisAppHas": "इस ऐप में है",
-      "note": "नोट",
-      "open": "खोलें",
-      "openFromAHostS": "होस्ट के मेनू से {{name}} खोलें।",
       "plugins": "प्लगइन",
-      "everything": "सब कुछ",
-      "thisDeviceWorksWithNo": "यह डिवाइस बिना सर्वर के काम करता है। जो फीचर सर्वर की आवश्यकता करते हैं उन्हें जोड़ने के लिए एक सर्वर लिंक करें।",
-      "pluginsOnAndHowEach": "{{account}} पर प्लगइन और ऐप में प्रत्येक कैसे दिखता है। फिर से जाँचने के लिए नीचे खींचें।",
-      "whatRunsOnThisAnd": "यह इस {{deviceWord}} पर चलता है और यह {{account}} के माध्यम से जाता है।",
+      "managedOnTheWeb": "प्लगइन वेब ऐप में इंस्टॉल, अपडेट और चालू या बंद किए जाते हैं।",
+      "community": "समुदाय",
+      "noLongerMaintained": "अब और बनाए नहीं जा रहे",
+      "frozenAll": "Termix टीम अब इन प्लगइन पर काम नहीं कर रही है। वे अभी भी चल रहे हैं, लेकिन नई सुविधाएँ नहीं मिलेंगी। समुदाय का कोई सदस्य इनका रखरखाव संभाल सकता है।",
+      "frozenOne": "Termix टीम अब इस प्लगइन पर काम नहीं कर रही है। यह अभी भी चल रहा है, लेकिन नई सुविधाएँ नहीं मिलेंगी।",
+      "newMaintainer": "नया रखरखावकर्ता: {{developer}}",
+      "switchOnTheWeb": "एक एडमिन वेब ऐप में उनकी कॉपी पर स्विच कर सकता है।",
+      "state": "स्थिति",
+      "version": "संस्करण",
+      "open": "खोलें",
+      "openPage": "{{page}} खोलें",
+      "settings": "सेटिंग्स",
+      "openFromAHostS": "इसे किसी होस्ट के मेनू से खोलें।",
+      "noPageInTheApp": "इस प्लगइन के लिए ऐप में कोई पेज नहीं है।",
+      "noServerLinked": "कोई सर्वर लिंक नहीं है",
+      "pluginsComeFromAServer": "प्लगइन Termix सर्वर से आते हैं। यहाँ उनके प्लगइन देखने के लिए एक सर्वर लिंक करें।",
+      "noPlugins": "कोई प्लगइन नहीं",
+      "addSomeOnTheWeb": "अभी तक किसी ने {{account}} में कोई प्लगइन नहीं जोड़ा है।",
       "noPluginList": "कोई प्लगइन सूची नहीं",
       "theServerDidNotSend": "सर्वर ने अपने प्लगइन नहीं भेजे। फिर से कोशिश करने के लिए नीचे खींचें।",
-      "serversOlderThan29": "2.9 से पुराने सर्वरों में हर फीचर बिल्ट-इन होता है।",
-      "nothingToShow": "दिखाने के लिए कुछ नहीं",
-      "notSentByThisServer": "इस सर्वर द्वारा नहीं भेजा गया"
+      "serversOlderThan29": "2.9 से पुराने सर्वरों में हर फीचर बिल्ट-इन होता है।"
     },
     "restoreBackup": {
       "replaceLocalData": "स्थानीय डेटा बदलें?",

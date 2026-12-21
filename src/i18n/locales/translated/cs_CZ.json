@@ -370,40 +370,6 @@
       "theAppDoesNotLet": "Aplikace nedovoluje pluginům používat tuto trasu.",
       "thisBuildCanTReach": "Tato verze se nemůže bezpečně připojit k tomuto serveru."
     },
-    "support": {
-      "needsANewerVersionOf": "Vyžaduje novější verzi aplikace",
-      "updateThePluginOnThe": "Aktualizovat plugin na serveru",
-      "theAppHasItsOwn": "Aplikace má vlastní vzhled",
-      "notInTheAppYet": "Ještě není v aplikaci",
-      "linkAServerToUse": "Propojte server pro použití",
-      "opensInTheAppFrom": "Otevírá se v aplikaci ze serveru",
-      "runsOnTheServer": "Běží na serveru",
-      "throughTheServer": "Přes server",
-      "inTheApp": "V aplikaci",
-      "webView": "Webový pohled",
-      "onTheServer": "Na serveru",
-      "appLook": "Vzhled aplikace",
-      "notInTheApp": "Není v aplikaci",
-      "safeMode": "Bezpečný režim",
-      "notRunning": "Neběží",
-      "notInstalled": "Není nainstalován",
-      "notOnThisServer": "Není na tomto serveru",
-      "thePluginIsNotInstalled": "Plugin není na tomto serveru nainstalován.",
-      "turnedOffOnTheServer": "Vypnuto na serveru",
-      "itOpensHereAgainWhen": "Znovu se otevře zde, když ho administrátor zapne.",
-      "notRunningOnTheServer": "Neběží na serveru",
-      "theServerIsInSafe": "Server je v bezpečném režimu, takže běží pouze pluginy s vzhledem.",
-      "thePluginDidNotStart": "Plugin se nespustil. Administrátor ho může zkontrolovat v sekci Pluginy.",
-      "thisPluginIsNotAvailable": "Tento plugin není k dispozici",
-      "itIsNotMadeFor": "Není určen pro aplikaci.",
-      "offOnThisServer": "vypnuto na tomto serveru",
-      "notRunningOnThisServer": "neběží na tomto serveru",
-      "notOnThisServer2": "není na tomto serveru",
-      "notInTheAppYet2": "Ještě není v aplikaci | na tomto serveru",
-      "worksOnThis": "Funguje na tomto {{deviceWord}}",
-      "andServer": "{{DeviceWord}} a server",
-      "deviceOnly": "Pouze {{DeviceWord}} | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "Obnovit"
     },
@@ -416,6 +382,23 @@
       "notANumber": "Toto není číslo",
       "atLeast": "Musí být {{min}} nebo více",
       "atMost": "Musí být {{max}} nebo méně"
+    },
+    "list": {
+      "on": "Zapnuto",
+      "off": "Vypnuto",
+      "safeMode": "Bezpečný režim",
+      "notRunning": "Neběží",
+      "notOnThisServer": "Není na tomto serveru",
+      "thePluginIsNotInstalled": "Tento plugin není na tomto serveru nainstalován.",
+      "turnedOffOnTheServer": "Vypnuto na serveru",
+      "itOpensHereAgainWhen": "Otevře se zde znovu, když ho správce zapne.",
+      "notRunningOnTheServer": "Neběží na serveru",
+      "theServerIsInSafe": "Server je v bezpečném režimu, takže jeho pluginy neběží.",
+      "thePluginDidNotStart": "Plugin se nespustil. Správce ho může zkontrolovat v sekci Pluginy.",
+      "needsAnUpdate": "Vyžaduje aktualizaci na serveru",
+      "needsANewerApp": "Vyžaduje novější verzi aplikace",
+      "nothingToOpen": "Zde není co otevřít",
+      "itHasNoPageFor": "Tento plugin nemá pro aplikaci žádnou stránku."
     }
   },
   "sessions": {
@@ -907,11 +890,6 @@
       "tunnelCount_many": "{{count}} tunelů",
       "tunnelCount_other": "{{count}} tunelů",
       "runningOnServer": "{{connected}} běží na serveru"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "Nástroje pro přihlašovací údaje"
     }
   },
   "docker": {
@@ -1809,43 +1787,10 @@
       "unitFile": "Soubor jednotky",
       "notSet": "[není nastaveno]"
     },
-    "backend": {
-      "relay": {
-        "notSignedIn": "Nepřihlášen",
-        "followFailed": "Sledování selhalo",
-        "connectionFailed": "Připojení selhalo"
-      }
-    },
     "couldNotReadServices": "Nelze načíst služby",
     "services2": "Služby{{where}}",
     "title": "Služby",
     "failedCount": "{{count}} selhalo"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "Sdílení relace",
-      "shareLink": "Sdílet odkaz"
-    },
-    "shareSessionView": {
-      "canWatch": "Může sledovat",
-      "canType": "Může psát",
-      "n1Hour": "1 hodina",
-      "n8Hours": "8 hodin",
-      "n1Day": "1 den",
-      "n7Days": "7 dní",
-      "never": "Nikdy",
-      "shareSession": "Sdílet relaci",
-      "anyoneWithTheLinkCan": "Kdokoli s odkazem může otevřít tento terminál, zatímco běží. Odkazy můžete zrušit v Termix.",
-      "peopleWithTheLink": "Lidé s odkazem",
-      "expiresAfter": "Vyprší za",
-      "link": "Odkaz",
-      "copy": "Kopírovat",
-      "share": "Sdílet",
-      "makeLink": "Vytvořit odkaz",
-      "theServerGaveNoLink": "Server nevrátil žádný odkaz",
-      "couldNotMakeALink": "Nelze vytvořit odkaz",
-      "linkCopied": "Odkaz zkopírován"
-    }
   },
   "snippets": {
     "group": {
@@ -1934,32 +1879,6 @@
       "theFileNeedsASnippets": "Soubor musí obsahovat seznam úkazů nebo složek",
       "snippetNameAndContentAre": "Úkaz {{value}}: název a obsah jsou povinné",
       "folder": "Složka {{name}}: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "Načítání zařízení Tailscale…",
-      "searchTailscaleDevices": "Hledat zařízení Tailscale…",
-      "searchTailscaleDevices2": "Hledat zařízení Tailscale",
-      "clearDeviceSearch": "Vymazat hledání zařízení",
-      "refreshTailscaleDevices": "Obnovit zařízení Tailscale",
-      "device": "Zařízení",
-      "noTailnetAddress": "Žádná adresa tailnetu",
-      "tailscaleDevice": "Zařízení Tailscale",
-      "tailscaleDevices": "Zařízení Tailscale",
-      "addAHostThatConnects": "Přidejte hostitele, který se připojuje pomocí Tailscale SSH.",
-      "username": "Uživatelské jméno",
-      "sshUsernameFor": "SSH uživatelské jméno pro {{value}}",
-      "addHost": "Přidat hostitele",
-      "noTailscaleDevicesMatchYour": "Žádná zařízení Tailscale neodpovídají vašemu hledání.",
-      "noTailscaleDevicesFound": "Nebyla nalezena žádná zařízení Tailscale.",
-      "noTailscaleApiKeyIs": "Na tomto serveru není nakonfigurován žádný API klíč Tailscale. Požádejte administrátora, aby ho přidal.",
-      "youDoNotHavePermission": "Nemáte oprávnění k zobrazení seznamu zařízení Tailscale.",
-      "couldNotLoadTailscaleDevices": "Nelze načíst zařízení Tailscale. Obnovte stránku a zkuste to znovu.",
-      "tailscaleIsUnavailableOnThis": "Tailscale není na tomto serveru dostupný."
     }
   },
   "terminal": {
@@ -2269,10 +2188,6 @@
       "wakeOnLanSentTo": "Wake-on-LAN odesláno na {{name}}",
       "failedToSendWakeOn": "Nepodařilo se odeslat paket Wake-on-LAN",
       "noServer": "Žádný server"
-    },
-    "wakeCard": {
-      "wakeOnLan": "Wake on LAN",
-      "wake": "Probudit {{value}}"
     }
   },
   "analytics": {
@@ -2728,7 +2643,6 @@
     "chooseWhatEachHostRow": "Vyberte, co bude každý řádek hostitele zobrazovat",
     "credentials2": "Přihlašovací údaje",
     "savedPasswordsAndKeys": "Uložená hesla a klíče",
-    "tailscaleDevices": "Zařízení Tailscale",
     "refresh": "Obnovit",
     "rowDensityFollowsSettingsAppearance": "Hustota řádků odpovídá nastavení vzhledu.",
     "clearAllFilters": "Vymazat všechny filtry",
@@ -3315,29 +3229,28 @@
       "nothingHasBeenLogged": "Nic nebylo zaznamenáno."
     },
     "plugins": {
-      "worksOnThis": "Funguje na tomto zařízení {{deviceWord}}",
-      "needsTheServer": "Vyžaduje server",
-      "notInTheApp": "Není v aplikaci",
-      "needsANewerVersionOf": "Vyžaduje novější verzi aplikace",
-      "updateThePluginOnThe": "Aktualizovat plugin na serveru",
-      "inTheApp": "V aplikaci",
-      "onThisServer": "Na tomto serveru",
-      "version": "Verze",
-      "needsPluginApi": "Vyžaduje plugin API",
-      "thisAppHas": "Tato aplikace má",
-      "note": "Poznámka",
-      "open": "Otevřít",
-      "openFromAHostS": "Otevřít {{name}} z nabídky hostitele.",
       "plugins": "Pluginy",
-      "everything": "Vše",
-      "thisDeviceWorksWithNo": "Toto zařízení funguje bez serveru. Propojte server, abyste přidali funkce, které ho vyžadují.",
-      "pluginsOnAndHowEach": "Pluginy na účtu {{account}} a jak se každý z nich zobrazuje v aplikaci. Tažením dolů zkontrolujete znovu.",
-      "whatRunsOnThisAnd": "Co běží na tomto zařízení {{deviceWord}} a co prochází přes {{account}}.",
+      "managedOnTheWeb": "Pluginy se instalují, aktualizují a zapínají nebo vypínají v webové aplikaci.",
+      "community": "Komunita",
+      "noLongerMaintained": "Už se neudržuje",
+      "frozenAll": "Tým Termix na těchto pluginech již nepracuje. Stále běží, ale nedostávají nové funkce. Někdo z komunity je může převzít.",
+      "frozenOne": "Tým Termix na tomto pluginu již nepracuje. Stále běží, ale nedostává nové funkce.",
+      "newMaintainer": "Nový správce: {{developer}}",
+      "switchOnTheWeb": "Správce může přepnout na jejich kopii v webové aplikaci.",
+      "state": "Stav",
+      "version": "Verze",
+      "open": "Otevřít",
+      "openPage": "Otevřít {{page}}",
+      "settings": "Nastavení",
+      "openFromAHostS": "Otevřete ho z nabídky hostitele.",
+      "noPageInTheApp": "Tento plugin nemá pro aplikaci žádnou stránku.",
+      "noServerLinked": "Žádný server není propojen",
+      "pluginsComeFromAServer": "Pluginy pocházejí z serveru Termix. Propojte jeden, abyste viděli jeho pluginy zde.",
+      "noPlugins": "Žádné pluginy",
+      "addSomeOnTheWeb": "Nikdo ještě nepřidal plugin do {{account}}.",
       "noPluginList": "Žádný seznam pluginů",
       "theServerDidNotSend": "Server neposlal své pluginy. Tažením dolů to zkuste znovu.",
-      "serversOlderThan29": "Servery starší než 2.9 mají všechny funkce vestavěné.",
-      "nothingToShow": "Nic k zobrazení",
-      "notSentByThisServer": "Neposláno tímto serverem"
+      "serversOlderThan29": "Servery starší než 2.9 mají všechny funkce vestavěné."
     },
     "restoreBackup": {
       "replaceLocalData": "Nahradit místní data?",

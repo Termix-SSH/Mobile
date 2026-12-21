@@ -370,40 +370,6 @@
       "theAppDoesNotLet": "Uygulama, eklentilerin bu rotayı kullanmasına izin vermiyor.",
       "thisBuildCanTReach": "Bu derleme, bu sunucuya güvenli bir şekilde ulaşamıyor."
     },
-    "support": {
-      "needsANewerVersionOf": "Uygulamanın daha yeni bir sürümüne ihtiyaç duyuyor",
-      "updateThePluginOnThe": "Sunucudaki eklentiyi güncelle",
-      "theAppHasItsOwn": "Uygulamanın kendi görünümü var",
-      "notInTheAppYet": "Henüz uygulamada değil",
-      "linkAServerToUse": "Kullanmak için bir sunucu bağla",
-      "opensInTheAppFrom": "Sunucudan uygulamada açılır",
-      "runsOnTheServer": "Sunucuda çalışır",
-      "throughTheServer": "Sunucu üzerinden",
-      "inTheApp": "Uygulamada",
-      "webView": "Web görünümü",
-      "onTheServer": "Sunucuda",
-      "appLook": "Uygulama görünümü",
-      "notInTheApp": "Uygulamada değil",
-      "safeMode": "Güvenli mod",
-      "notRunning": "Çalışmıyor",
-      "notInstalled": "Yüklü değil",
-      "notOnThisServer": "Bu sunucuda değil",
-      "thePluginIsNotInstalled": "Eklenti bu sunucuya yüklü değil.",
-      "turnedOffOnTheServer": "Sunucuda kapatıldı",
-      "itOpensHereAgainWhen": "Bir yönetici açtığında burada tekrar açılır.",
-      "notRunningOnTheServer": "Sunucuda çalışmıyor",
-      "theServerIsInSafe": "Sunucu güvenli modda, bu nedenle yalnızca görünüm eklentileri çalışır.",
-      "thePluginDidNotStart": "Eklenti başlatılamadı. Bir yönetici bunu Eklentiler bölümünde kontrol edebilir.",
-      "thisPluginIsNotAvailable": "Bu eklenti mevcut değil",
-      "itIsNotMadeFor": "Uygulama için yapılmamış.",
-      "offOnThisServer": "bu sunucuda kapalı",
-      "notRunningOnThisServer": "bu sunucuda çalışmıyor",
-      "notOnThisServer2": "bu sunucuda değil",
-      "notInTheAppYet2": "Henüz uygulamada değil | bu sunucuda",
-      "worksOnThis": "Bu {{deviceWord}} üzerinde çalışır",
-      "andServer": "{{DeviceWord}} ve sunucu",
-      "deviceOnly": "Yalnızca {{DeviceWord}} | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "Yenile"
     },
@@ -416,6 +382,23 @@
       "notANumber": "Bu bir sayı değil",
       "atLeast": "{{min}} veya daha fazla olmalı",
       "atMost": "{{max}} veya daha az olmalı"
+    },
+    "list": {
+      "on": "Açık",
+      "off": "Kapalı",
+      "safeMode": "Güvenli mod",
+      "notRunning": "Çalışmıyor",
+      "notOnThisServer": "Bu sunucuda değil",
+      "thePluginIsNotInstalled": "Bu eklenti bu sunucuda yüklü değil.",
+      "turnedOffOnTheServer": "Sunucuda kapatıldı",
+      "itOpensHereAgainWhen": "Bir yönetici açtığında burada tekrar açılır.",
+      "notRunningOnTheServer": "Sunucuda çalışmıyor",
+      "theServerIsInSafe": "Sunucu güvenli modda olduğu için eklentileri çalışmıyor.",
+      "thePluginDidNotStart": "Eklenti başlamadı. Bir yönetici Eklentiler bölümünden kontrol edebilir.",
+      "needsAnUpdate": "Sunucuda güncelleme gerekiyor",
+      "needsANewerApp": "Uygulamanın daha yeni bir sürümü gerekiyor",
+      "nothingToOpen": "Burada açılacak bir şey yok",
+      "itHasNoPageFor": "Bu eklentinin uygulama için bir sayfası yok."
     }
   },
   "sessions": {
@@ -893,11 +876,6 @@
       "tunnelCount_one": "{{count}} tünel",
       "tunnelCount_other": "{{count}} tünel",
       "runningOnServer": "{{connected}} sunucuda çalışıyor"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "Kimlik Bilgisi Araçları"
     }
   },
   "docker": {
@@ -1791,43 +1769,10 @@
       "unitFile": "Birim dosyası",
       "notSet": "[ayarlanmamış]"
     },
-    "backend": {
-      "relay": {
-        "notSignedIn": "Oturum açılmadı",
-        "followFailed": "Takip başarısız oldu",
-        "connectionFailed": "Bağlantı başarısız oldu"
-      }
-    },
     "couldNotReadServices": "Hizmetler okunamadı",
     "services2": "Hizmetler{{where}}",
     "title": "Hizmetler",
     "failedCount": "{{count}} başarısız"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "Oturum paylaşımı",
-      "shareLink": "Bağlantıyı paylaş"
-    },
-    "shareSessionView": {
-      "canWatch": "İzleyebilir",
-      "canType": "Yazabilir",
-      "n1Hour": "1 saat",
-      "n8Hours": "8 saat",
-      "n1Day": "1 gün",
-      "n7Days": "7 gün",
-      "never": "Asla",
-      "shareSession": "Oturumu paylaş",
-      "anyoneWithTheLinkCan": "Bağlantıya sahip olan herkes, terminal çalışırken bu terminali açabilir. Bağlantıları Termix'te iptal edebilirsiniz.",
-      "peopleWithTheLink": "Bağlantıya sahip kişiler",
-      "expiresAfter": "Süresi dolana kadar",
-      "link": "Bağlantı",
-      "copy": "Kopyala",
-      "share": "Paylaş",
-      "makeLink": "Bağlantı oluştur",
-      "theServerGaveNoLink": "Sunucu bağlantı vermedi",
-      "couldNotMakeALink": "Bağlantı oluşturulamadı",
-      "linkCopied": "Bağlantı kopyalandı"
-    }
   },
   "snippets": {
     "group": {
@@ -1912,32 +1857,6 @@
       "theFileNeedsASnippets": "Dosyanın kod parçacıkları veya klasörler listesi içermesi gerekiyor",
       "snippetNameAndContentAre": "Kod parçacığı {{value}}: isim ve içerik gerekli",
       "folder": "Klasör {{name}}: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "Tailscale cihazları yükleniyor…",
-      "searchTailscaleDevices": "Tailscale cihazları ara…",
-      "searchTailscaleDevices2": "Tailscale cihazlarını ara",
-      "clearDeviceSearch": "Cihaz aramasını temizle",
-      "refreshTailscaleDevices": "Tailscale cihazlarını yenile",
-      "device": "Cihaz",
-      "noTailnetAddress": "Tailnet adresi yok",
-      "tailscaleDevice": "Tailscale cihazı",
-      "tailscaleDevices": "Tailscale cihazları",
-      "addAHostThatConnects": "Tailscale SSH ile bağlanan bir ana bilgisayar ekleyin.",
-      "username": "Kullanıcı adı",
-      "sshUsernameFor": "{{value}} için SSH kullanıcı adı",
-      "addHost": "Ana bilgisayar ekle",
-      "noTailscaleDevicesMatchYour": "Aramanızla eşleşen Tailscale cihazı bulunamadı.",
-      "noTailscaleDevicesFound": "Tailscale cihazı bulunamadı.",
-      "noTailscaleApiKeyIs": "Bu sunucuda Tailscale API anahtarı yapılandırılmamış. Bir yöneticiden eklemesini isteyin.",
-      "youDoNotHavePermission": "Tailscale cihazlarını listeleme izniniz yok.",
-      "couldNotLoadTailscaleDevices": "Tailscale cihazları yüklenemedi. Tekrar denemek için yenileyin.",
-      "tailscaleIsUnavailableOnThis": "Tailscale bu sunucuda kullanılamıyor."
     }
   },
   "terminal": {
@@ -2241,10 +2160,6 @@
       "wakeOnLanSentTo": "Wake-on-LAN {{name}} adresine gönderildi",
       "failedToSendWakeOn": "Wake-on-LAN paketi gönderilemedi",
       "noServer": "Sunucu yok"
-    },
-    "wakeCard": {
-      "wakeOnLan": "Wake on LAN",
-      "wake": "{{value}}'yı Uyandır"
     }
   },
   "analytics": {
@@ -2698,7 +2613,6 @@
     "chooseWhatEachHostRow": "Her ana bilgisayar satırının ne göstereceğini seçin",
     "credentials2": "Kimlik Bilgileri",
     "savedPasswordsAndKeys": "Kaydedilmiş şifreler ve anahtarlar",
-    "tailscaleDevices": "Tailscale cihazları",
     "refresh": "Yenile",
     "rowDensityFollowsSettingsAppearance": "Satır yoğunluğu Ayarlar, Görünüm’e göre değişir.",
     "clearAllFilters": "Tüm filtreleri temizle",
@@ -3277,29 +3191,28 @@
       "nothingHasBeenLogged": "Hiçbir şey günlüğe kaydedilmedi."
     },
     "plugins": {
-      "worksOnThis": "Bu {{deviceWord}} cihazında çalışır",
-      "needsTheServer": "Sunucu gerektirir",
-      "notInTheApp": "Uygulamada değil",
-      "needsANewerVersionOf": "Uygulamanın daha yeni bir sürümünü gerektirir",
-      "updateThePluginOnThe": "Eklentiyi sunucuda güncelleyin",
-      "inTheApp": "Uygulamada",
-      "onThisServer": "Bu sunucuda",
-      "version": "Sürüm",
-      "needsPluginApi": "Eklenti API'si gerektirir",
-      "thisAppHas": "Bu uygulamanın sahip olduğu",
-      "note": "Not",
-      "open": "Aç",
-      "openFromAHostS": "{{name}} eklentisini bir sunucunun menüsünden açın.",
       "plugins": "Eklentiler",
-      "everything": "Tümü",
-      "thisDeviceWorksWithNo": "Bu cihaz sunucu olmadan çalışır. Sunucu gerektiren özellikleri eklemek için bir sunucu bağlayın.",
-      "pluginsOnAndHowEach": "{{account}} hesabındaki eklentiler ve her birinin uygulamada nasıl göründüğü. Tekrar kontrol etmek için aşağı çekin.",
-      "whatRunsOnThisAnd": "Bu {{deviceWord}} cihazında çalışanlar ve {{account}} üzerinden geçenler.",
+      "managedOnTheWeb": "Eklentiler web uygulamasında yüklenir, güncellenir ve açılıp kapatılır.",
+      "community": "Topluluk",
+      "noLongerMaintained": "Artık bakım yapılmıyor",
+      "frozenAll": "Termix ekibi artık bu eklentiler üzerinde çalışmıyor. Hâlâ çalışıyorlar ancak yeni özellik almıyorlar. Topluluktan biri devralabilir.",
+      "frozenOne": "Termix ekibi artık bu eklenti üzerinde çalışmıyor. Hâlâ çalışıyor ancak yeni özellik almıyor.",
+      "newMaintainer": "Yeni bakım sorumlusu: {{developer}}",
+      "switchOnTheWeb": "Bir yönetici web uygulamasında kendi kopyalarına geçiş yapabilir.",
+      "state": "Durum",
+      "version": "Sürüm",
+      "open": "Aç",
+      "openPage": "{{page}} aç",
+      "settings": "Ayarlar",
+      "openFromAHostS": "Bir ana bilgisayarın menüsünden açın.",
+      "noPageInTheApp": "Bu eklentinin uygulama için bir sayfası yok.",
+      "noServerLinked": "Bağlı sunucu yok",
+      "pluginsComeFromAServer": "Eklentiler bir Termix sunucusundan gelir. Buradaki eklentilerini görmek için bir sunucu bağlayın.",
+      "noPlugins": "Eklenti yok",
+      "addSomeOnTheWeb": "Henüz kimse {{account}} hesabına eklenti eklemedi.",
       "noPluginList": "Eklenti listesi yok",
       "theServerDidNotSend": "Sunucu eklentilerini göndermedi. Tekrar denemek için aşağı çekin.",
-      "serversOlderThan29": "2.9'dan eski sunucuların tüm özellikleri dahildir.",
-      "nothingToShow": "Gösterilecek bir şey yok",
-      "notSentByThisServer": "Bu sunucu tarafından gönderilmedi"
+      "serversOlderThan29": "2.9'dan eski sunucuların tüm özellikleri dahildir."
     },
     "restoreBackup": {
       "replaceLocalData": "Yerel veriler değiştirilsin mi?",

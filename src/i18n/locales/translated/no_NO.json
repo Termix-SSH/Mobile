@@ -370,40 +370,6 @@
       "theAppDoesNotLet": "Appen tillater ikke at programtillegg bruker denne ruten.",
       "thisBuildCanTReach": "Denne utgaven kan ikke nå tjeneren trygt."
     },
-    "support": {
-      "needsANewerVersionOf": "Krever en nyere versjon av appen",
-      "updateThePluginOnThe": "Oppdater programtillegget på tjeneren",
-      "theAppHasItsOwn": "Appen har sitt eget utseende",
-      "notInTheAppYet": "Ikke i appen ennå",
-      "linkAServerToUse": "Koble til en tjener for å bruke den",
-      "opensInTheAppFrom": "Åpnes i appen fra tjeneren",
-      "runsOnTheServer": "Kjører på tjeneren",
-      "throughTheServer": "Via tjeneren",
-      "inTheApp": "I appen",
-      "webView": "Nettvisning",
-      "onTheServer": "På tjeneren",
-      "appLook": "App-utseende",
-      "notInTheApp": "Ikke i appen",
-      "safeMode": "Sikker modus",
-      "notRunning": "Kjører ikke",
-      "notInstalled": "Ikke installert",
-      "notOnThisServer": "Ikke på denne tjeneren",
-      "thePluginIsNotInstalled": "Programtillegget er ikke installert på denne tjeneren.",
-      "turnedOffOnTheServer": "Skrudd av på tjeneren",
-      "itOpensHereAgainWhen": "Den åpnes her igjen når en administrator skru den på.",
-      "notRunningOnTheServer": "Kjører ikke på tjeneren",
-      "theServerIsInSafe": "Tjeneren er i sikker modus, så bare visningsprogramtillegg kjører.",
-      "thePluginDidNotStart": "Programtillegget startet ikke. En administrator kan sjekke det i Programtillegg.",
-      "thisPluginIsNotAvailable": "Dette programtillegget er ikke tilgjengelig",
-      "itIsNotMadeFor": "Det er ikke laget for appen.",
-      "offOnThisServer": "av på denne tjeneren",
-      "notRunningOnThisServer": "kjører ikke på denne tjeneren",
-      "notOnThisServer2": "ikke på denne tjeneren",
-      "notInTheAppYet2": "Ikke i appen ennå | på denne tjeneren",
-      "worksOnThis": "Fungerer på denne {{deviceWord}}",
-      "andServer": "{{DeviceWord}} og tjener",
-      "deviceOnly": "Kun {{DeviceWord}} | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "Last inn på nytt"
     },
@@ -416,6 +382,23 @@
       "notANumber": "Dette er ikke et tall",
       "atLeast": "Det må være {{min}} eller mer",
       "atMost": "Det må være {{max}} eller mindre"
+    },
+    "list": {
+      "on": "På",
+      "off": "Av",
+      "safeMode": "Sikker modus",
+      "notRunning": "Ikke i drift",
+      "notOnThisServer": "Ikke på denne serveren",
+      "thePluginIsNotInstalled": "Tillegget er ikke installert på denne serveren.",
+      "turnedOffOnTheServer": "Skrudd av på serveren",
+      "itOpensHereAgainWhen": "Den åpnes her igjen når en administrator skru den på.",
+      "notRunningOnTheServer": "Ikke i drift på serveren",
+      "theServerIsInSafe": "Serveren er i sikker modus, så tilleggene kjører ikke.",
+      "thePluginDidNotStart": "Tillegget startet ikke. En administrator kan sjekke det under Tillegg.",
+      "needsAnUpdate": "Trenger en oppdatering på serveren",
+      "needsANewerApp": "Trenger en nyere versjon av appen",
+      "nothingToOpen": "Ingenting å åpne her",
+      "itHasNoPageFor": "Dette tillegget har ingen side for appen."
     }
   },
   "sessions": {
@@ -893,11 +876,6 @@
       "tunnelCount_one": "{{count}} tunnel",
       "tunnelCount_other": "{{count}} tunneler",
       "runningOnServer": "{{connected}} kjører på tjener"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "Innloggingsverktøy"
     }
   },
   "docker": {
@@ -1791,43 +1769,10 @@
       "unitFile": "Enhetsfil",
       "notSet": "[ikke angitt]"
     },
-    "backend": {
-      "relay": {
-        "notSignedIn": "Ikke pålogget",
-        "followFailed": "Følg mislyktes",
-        "connectionFailed": "Tilkobling mislyktes"
-      }
-    },
     "couldNotReadServices": "Kunne ikke lese tjenester",
     "services2": "Tjenester{{where}}",
     "title": "Tjenester",
     "failedCount": "{{count}} mislyktes"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "Øktdeling",
-      "shareLink": "Del lenke"
-    },
-    "shareSessionView": {
-      "canWatch": "Kan se",
-      "canType": "Kan skrive",
-      "n1Hour": "1 time",
-      "n8Hours": "8 timer",
-      "n1Day": "1 dag",
-      "n7Days": "7 dager",
-      "never": "Aldri",
-      "shareSession": "Del økt",
-      "anyoneWithTheLinkCan": "Alle med lenken kan åpne denne terminalen mens den kjører. Du kan trekke tilbake lenker i Termix.",
-      "peopleWithTheLink": "Personer med lenken",
-      "expiresAfter": "Utløper etter",
-      "link": "Lenke",
-      "copy": "Kopier",
-      "share": "Del",
-      "makeLink": "Opprett lenke",
-      "theServerGaveNoLink": "Serveren ga ingen lenke",
-      "couldNotMakeALink": "Kunne ikke opprette en lenke",
-      "linkCopied": "Lenke kopiert"
-    }
   },
   "snippets": {
     "group": {
@@ -1912,32 +1857,6 @@
       "theFileNeedsASnippets": "Filen må inneholde en liste over snippets eller mapper",
       "snippetNameAndContentAre": "Snippet {{value}}: navn og innhold er påkrevd",
       "folder": "Mappe {{name}}: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "Laster inn Tailscale-enheter…",
-      "searchTailscaleDevices": "Søk i Tailscale-enheter…",
-      "searchTailscaleDevices2": "Søk etter Tailscale-enheter",
-      "clearDeviceSearch": "Tøm enhetssøk",
-      "refreshTailscaleDevices": "Oppdater Tailscale-enheter",
-      "device": "Enhet",
-      "noTailnetAddress": "Ingen tailnet-adresse",
-      "tailscaleDevice": "Tailscale-enhet",
-      "tailscaleDevices": "Tailscale-enheter",
-      "addAHostThatConnects": "Legg til en vert som kobler til med Tailscale SSH.",
-      "username": "Brukernavn",
-      "sshUsernameFor": "SSH-brukernavn for {{value}}",
-      "addHost": "Legg til vert",
-      "noTailscaleDevicesMatchYour": "Ingen Tailscale-enheter matcher søket ditt.",
-      "noTailscaleDevicesFound": "Ingen Tailscale-enheter funnet.",
-      "noTailscaleApiKeyIs": "Ingen Tailscale API-nøkkel er konfigurert på denne serveren. Be en administrator om å legge til en.",
-      "youDoNotHavePermission": "Du har ikke tillatelse til å liste Tailscale-enheter.",
-      "couldNotLoadTailscaleDevices": "Kunne ikke laste Tailscale-enheter. Oppdater for å prøve igjen.",
-      "tailscaleIsUnavailableOnThis": "Tailscale er utilgjengelig på denne serveren."
     }
   },
   "terminal": {
@@ -2241,10 +2160,6 @@
       "wakeOnLanSentTo": "Wake-on-LAN sendt til {{name}}",
       "failedToSendWakeOn": "Kunne ikke sende Wake-on-LAN-pakke",
       "noServer": "Ingen server"
-    },
-    "wakeCard": {
-      "wakeOnLan": "Wake on LAN",
-      "wake": "Vekk {{value}}"
     }
   },
   "analytics": {
@@ -2698,7 +2613,6 @@
     "chooseWhatEachHostRow": "Velg hva hver vertsrad viser",
     "credentials2": "Legitimasjon",
     "savedPasswordsAndKeys": "Lagrede passord og nøkler",
-    "tailscaleDevices": "Tailscale-enheter",
     "refresh": "Oppdater",
     "rowDensityFollowsSettingsAppearance": "Radtetthet følger Innstillinger, Utseende.",
     "clearAllFilters": "Tøm alle filtre",
@@ -3277,29 +3191,28 @@
       "nothingHasBeenLogged": "Ingenting er logget."
     },
     "plugins": {
-      "worksOnThis": "Fungerer på denne {{deviceWord}}",
-      "needsTheServer": "Krever server",
-      "notInTheApp": "Ikke i appen",
-      "needsANewerVersionOf": "Krever en nyere versjon av appen",
-      "updateThePluginOnThe": "Oppdater tillegget på serveren",
-      "inTheApp": "I appen",
-      "onThisServer": "På denne serveren",
-      "version": "Versjon",
-      "needsPluginApi": "Krever tilleggs-API",
-      "thisAppHas": "Denne appen har",
-      "note": "Merknad",
-      "open": "Åpne",
-      "openFromAHostS": "Åpne {{name}} fra en vertsinns stillingsmeny.",
       "plugins": "Tillegg",
-      "everything": "Alt",
-      "thisDeviceWorksWithNo": "Denne enheten fungerer uten server. Koble til en server for å legge til funksjoner som krever det.",
-      "pluginsOnAndHowEach": "Tillegg på {{account}} og hvordan de vises i appen. Dra ned for å sjekke igjen.",
-      "whatRunsOnThisAnd": "Hva som kjører på denne {{deviceWord}} og hva som går gjennom {{account}}.",
+      "managedOnTheWeb": "Tillegg installeres, oppdateres og skrus på eller av i nettappen.",
+      "community": "Felleskap",
+      "noLongerMaintained": "Ikke lenger vedlikeholdt",
+      "frozenAll": "Termix-teamet jobber ikke lenger med disse tilleggene. De kjører fortsatt, men får ingen nye funksjoner. Noen fra fellesskapet kan ta over.",
+      "frozenOne": "Termix-teamet jobber ikke lenger med dette tillegget. Det kjører fortsatt, men får ingen nye funksjoner.",
+      "newMaintainer": "Ny vedlikeholder: {{developer}}",
+      "switchOnTheWeb": "En administrator kan bytte til deres kopi i nettappen.",
+      "state": "Tilstand",
+      "version": "Versjon",
+      "open": "Åpne",
+      "openPage": "Åpne {{page}}",
+      "settings": "Innstillinger",
+      "openFromAHostS": "Åpne det fra en verts meny.",
+      "noPageInTheApp": "Dette tillegget har ingen side for appen.",
+      "noServerLinked": "Ingen server koblet",
+      "pluginsComeFromAServer": "Tillegg kommer fra en Termix-server. Koble til en for å se tilleggene her.",
+      "noPlugins": "Ingen tillegg",
+      "addSomeOnTheWeb": "Ingen har lagt til et tillegg til {{account}} ennå.",
       "noPluginList": "Ingen tilleggsliste",
       "theServerDidNotSend": "Serveren sendte ikke sine tilleggs. Dra ned for å prøve igjen.",
-      "serversOlderThan29": "Servere eldre enn 2.9 har alle funksjoner innebygget.",
-      "nothingToShow": "Ingenting å vise",
-      "notSentByThisServer": "Ikke sendt av denne serveren"
+      "serversOlderThan29": "Servere eldre enn 2.9 har alle funksjoner innebygget."
     },
     "restoreBackup": {
       "replaceLocalData": "Erstatte lokal data?",

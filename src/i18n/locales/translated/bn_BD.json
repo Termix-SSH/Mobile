@@ -370,40 +370,6 @@
       "theAppDoesNotLet": "অ্যাপটি প্লাগইনকে এই রুট ব্যবহার করতে দেয় না।",
       "thisBuildCanTReach": "এই বিল্ডটি নিরাপদে এই সার্ভারে পৌঁছাতে পারে না।"
     },
-    "support": {
-      "needsANewerVersionOf": "অ্যাপের নতুনতর সংস্করণ প্রয়োজন",
-      "updateThePluginOnThe": "সার্ভারে প্লাগইনটি আপডেট করুন",
-      "theAppHasItsOwn": "অ্যাপটির নিজস্ব লুক রয়েছে",
-      "notInTheAppYet": "এখনও অ্যাপে নেই",
-      "linkAServerToUse": "ব্যবহার করতে একটি সার্ভার লিঙ্ক করুন",
-      "opensInTheAppFrom": "সার্ভার থেকে অ্যাপে খোলে",
-      "runsOnTheServer": "সার্ভারে চলে",
-      "throughTheServer": "সার্ভারের মাধ্যমে",
-      "inTheApp": "অ্যাপের মধ্যে",
-      "webView": "ওয়েব ভিউ",
-      "onTheServer": "সার্ভারে",
-      "appLook": "অ্যাপের লুক",
-      "notInTheApp": "অ্যাপে নেই",
-      "safeMode": "সেফ মোড",
-      "notRunning": "চলছে না",
-      "notInstalled": "ইনস্টল করা হয়নি",
-      "notOnThisServer": "এই সার্ভারে নেই",
-      "thePluginIsNotInstalled": "প্লাগইনটি এই সার্ভারে ইনস্টল করা হয়নি।",
-      "turnedOffOnTheServer": "সার্ভারে বন্ধ করা হয়েছে",
-      "itOpensHereAgainWhen": "একজন প্রশাসক এটি চালু করলে এটি আবার এখানে খুলবে।",
-      "notRunningOnTheServer": "সার্ভারে চলছে না",
-      "theServerIsInSafe": "সার্ভারটি সেফ মোডে আছে, তাই শুধুমাত্র লুক প্লাগইন চলে।",
-      "thePluginDidNotStart": "প্লাগইনটি শুরু হয়নি। একজন প্রশাসক প্লাগইন থেকে এটি চেক করতে পারেন।",
-      "thisPluginIsNotAvailable": "এই প্লাগইনটি উপলব্ধ নয়",
-      "itIsNotMadeFor": "এটি অ্যাপের জন্য তৈরি করা হয়নি।",
-      "offOnThisServer": "এই সার্ভারে বন্ধ",
-      "notRunningOnThisServer": "এই সার্ভারে চলছে না",
-      "notOnThisServer2": "এই সার্ভারে নেই",
-      "notInTheAppYet2": "এখনও অ্যাপে নেই | এই সার্ভারে",
-      "worksOnThis": "এই {{deviceWord}} এ কাজ করে",
-      "andServer": "{{DeviceWord}} এবং সার্ভার",
-      "deviceOnly": "শুধুমাত্র {{DeviceWord}} | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "রিলোড"
     },
@@ -416,6 +382,23 @@
       "notANumber": "এটি একটি সংখ্যা নয়",
       "atLeast": "এটি কমপক্ষে {{min}} বা তার বেশি হতে হবে",
       "atMost": "এটি সর্বোচ্চ {{max}} বা তার কম হতে হবে"
+    },
+    "list": {
+      "on": "চালু",
+      "off": "বন্ধ",
+      "safeMode": "সেফ মোড",
+      "notRunning": "চালু নয়",
+      "notOnThisServer": "এই সার্ভারে নেই",
+      "thePluginIsNotInstalled": "এই সার্ভারে প্লাগিনটি ইনস্টল করা নেই।",
+      "turnedOffOnTheServer": "সার্ভারে বন্ধ করা আছে",
+      "itOpensHereAgainWhen": "একজন অ্যাডমিন এটি চালু করলে এটি আবার এখানে খুলবে।",
+      "notRunningOnTheServer": "সার্ভারে চালু নয়",
+      "theServerIsInSafe": "সার্ভারটি সেফ মোডে আছে, তাই এর প্লাগিনগুলো চলছে না।",
+      "thePluginDidNotStart": "প্লাগিনটি শুরু হয়নি। একজন অ্যাডমিন প্লাগিন বিভাগে এটি চেক করতে পারেন।",
+      "needsAnUpdate": "সার্ভারে আপডেট প্রয়োজন",
+      "needsANewerApp": "অ্যাপের নতুন সংস্করণ প্রয়োজন",
+      "nothingToOpen": "এখানে খোলার মতো কিছু নেই",
+      "itHasNoPageFor": "এই প্লাগিনটির জন্য অ্যাপে কোনো পেজ নেই।"
     }
   },
   "sessions": {
@@ -893,11 +876,6 @@
       "tunnelCount_one": "{{count}} টানেল",
       "tunnelCount_other": "{{count}} টানেল",
       "runningOnServer": "{{connected}} সার্ভারে চলমান"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "ক্রেডেনশিয়াল টুলস"
     }
   },
   "docker": {
@@ -1791,43 +1769,10 @@
       "unitFile": "ইউনিট ফাইল",
       "notSet": "[সেট করা হয়নি]"
     },
-    "backend": {
-      "relay": {
-        "notSignedIn": "সাইন ইন করা হয়নি",
-        "followFailed": "ফলো করা ব্যর্থ হয়েছে",
-        "connectionFailed": "কানেকশন ব্যর্থ হয়েছে"
-      }
-    },
     "couldNotReadServices": "সার্ভিস পড়া যায়নি",
     "services2": "সার্ভিস{{where}}",
     "title": "সার্ভিস",
     "failedCount": "{{count}} ব্যর্থ"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "সেশন শেয়ারিং",
-      "shareLink": "লিংক শেয়ার করুন"
-    },
-    "shareSessionView": {
-      "canWatch": "দেখতে পারবে",
-      "canType": "টাইপ করতে পারবে",
-      "n1Hour": "১ ঘণ্টা",
-      "n8Hours": "৮ ঘণ্টা",
-      "n1Day": "১ দিন",
-      "n7Days": "৭ দিন",
-      "never": "কখনোই নয়",
-      "shareSession": "সেশন শেয়ার করুন",
-      "anyoneWithTheLinkCan": "যেকোনো ব্যক্তি যার কাছে লিংক আছে, সে এটি চলমান থাকাকালীন এই টার্মিনাল খুলতে পারবে। আপনি Termix-এ লিংক বাতিল করতে পারেন।",
-      "peopleWithTheLink": "লিংক থাকা ব্যক্তিরা",
-      "expiresAfter": "এর পরে মেয়াদ শেষ হবে",
-      "link": "লিংক",
-      "copy": "কপি করুন",
-      "share": "শেয়ার করুন",
-      "makeLink": "লিংক তৈরি করুন",
-      "theServerGaveNoLink": "সার্ভার কোনো লিংক দেয়নি",
-      "couldNotMakeALink": "লিংক তৈরি করা যায়নি",
-      "linkCopied": "লিংক কপি হয়েছে"
-    }
   },
   "snippets": {
     "group": {
@@ -1912,32 +1857,6 @@
       "theFileNeedsASnippets": "ফাইলটির একটি স্নিপেট বা ফোল্ডার তালিকা প্রয়োজন",
       "snippetNameAndContentAre": "স্নিপেট {{value}}: নাম এবং কন্টেন্ট প্রয়োজন",
       "folder": "ফোল্ডার {{name}}: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "Tailscale ডিভাইস লোড হচ্ছে…",
-      "searchTailscaleDevices": "Tailscale ডিভাইস খুঁজুন…",
-      "searchTailscaleDevices2": "Tailscale ডিভাইস খুঁজুন",
-      "clearDeviceSearch": "ডিভাইস সার্চ মুছুন",
-      "refreshTailscaleDevices": "Tailscale ডিভাইস রিফ্রেশ করুন",
-      "device": "ডিভাইস",
-      "noTailnetAddress": "কোনো tailnet ঠিকানা নেই",
-      "tailscaleDevice": "Tailscale ডিভাইস",
-      "tailscaleDevices": "Tailscale ডিভাইসসমূহ",
-      "addAHostThatConnects": "Tailscale SSH দিয়ে সংযোগ স্থাপনকারী একটি হোস্ট যোগ করুন।",
-      "username": "ব্যবহারকারীর নাম",
-      "sshUsernameFor": "{{value}} এর জন্য SSH ব্যবহারকারীর নাম",
-      "addHost": "হোস্ট যোগ করুন",
-      "noTailscaleDevicesMatchYour": "আপনার সার্চের সাথে কোনো Tailscale ডিভাইস মিলছে না।",
-      "noTailscaleDevicesFound": "কোনো Tailscale ডিভাইস পাওয়া যায়নি।",
-      "noTailscaleApiKeyIs": "এই সার্ভারে কোনো Tailscale API কী কনফিগার করা নেই। একজন প্রশাসককে একটি যোগ করতে বলুন।",
-      "youDoNotHavePermission": "আপনার Tailscale ডিভাইসের তালিকা দেখার অনুমতি নেই।",
-      "couldNotLoadTailscaleDevices": "Tailscale ডিভাইস লোড করা যায়নি। আবার চেষ্টা করতে রিফ্রেশ করুন।",
-      "tailscaleIsUnavailableOnThis": "এই সার্ভারে Tailscale অপ্রাপ্য।"
     }
   },
   "terminal": {
@@ -2241,10 +2160,6 @@
       "wakeOnLanSentTo": "{{name}}-এ Wake-on-LAN পাঠানো হয়েছে",
       "failedToSendWakeOn": "Wake-on-LAN প্যাকেট পাঠাতে ব্যর্থ হয়েছে",
       "noServer": "কোনো সার্ভার নেই"
-    },
-    "wakeCard": {
-      "wakeOnLan": "Wake on LAN",
-      "wake": "{{value}} জাগান"
     }
   },
   "analytics": {
@@ -2698,7 +2613,6 @@
     "chooseWhatEachHostRow": "প্রতিটি হোস্ট সারিতে কী দেখানো হবে তা নির্বাচন করুন",
     "credentials2": "ক্রেডেনশিয়াল",
     "savedPasswordsAndKeys": "সংরক্ষিত পাসওয়ার্ড এবং কী",
-    "tailscaleDevices": "Tailscale ডিভাইস",
     "refresh": "রিফ্রেশ",
     "rowDensityFollowsSettingsAppearance": "সারির ঘনত্ব সেটিংস, অ্যাপিয়ারেন্স অনুসরণ করে।",
     "clearAllFilters": "সব ফিল্টার মুছুন",
@@ -3277,29 +3191,28 @@
       "nothingHasBeenLogged": "কিছু লগ করা হয়নি।"
     },
     "plugins": {
-      "worksOnThis": "এই {{deviceWord}}-এ কাজ করে",
-      "needsTheServer": "সার্ভারের প্রয়োজন",
-      "notInTheApp": "অ্যাপে নেই",
-      "needsANewerVersionOf": "অ্যাপের নতুন সংস্করণের প্রয়োজন",
-      "updateThePluginOnThe": "সার্ভারে প্লাগইন আপডেট করুন",
-      "inTheApp": "অ্যাপে",
-      "onThisServer": "এই সার্ভারে",
-      "version": "সংস্করণ",
-      "needsPluginApi": "প্লাগইন API-এর প্রয়োজন",
-      "thisAppHas": "এই অ্যাপে আছে",
-      "note": "নোট",
-      "open": "খুলুন",
-      "openFromAHostS": "একটি হোস্টের মেনু থেকে {{name}} খুলুন।",
       "plugins": "প্লাগইন",
-      "everything": "সবকিছু",
-      "thisDeviceWorksWithNo": "এই ডিভাইসটি কোনো সার্ভার ছাড়াই কাজ করে। যা সার্ভারের প্রয়োজন, তা যোগ করতে একটি সার্ভার লিঙ্ক করুন।",
-      "pluginsOnAndHowEach": "{{account}}-এর প্লাগইন এবং অ্যাপে প্রতিটি কীভাবে দেখায়। আবার চেক করতে নিচে টানুন।",
-      "whatRunsOnThisAnd": "এই {{deviceWord}}-এ কী চলে এবং কী {{account}}-এর মাধ্যমে যায়।",
+      "managedOnTheWeb": "প্লাগিনগুলো ওয়েব অ্যাপে ইনস্টল, আপডেট এবং চালু বা বন্ধ করা হয়।",
+      "community": "কমিউনিটি",
+      "noLongerMaintained": "আর রক্ষণাবেক্ষণ করা হচ্ছে না",
+      "frozenAll": "Termix টিম আর এই প্লাগিনগুলোতে কাজ করছে না। এগুলো এখনও চলছে, কিন্তু নতুন কোনো ফিচার পাওয়া যাবে না। কমিউনিটির কেউ একজন এগুলো নেওয়াতে পারে।",
+      "frozenOne": "Termix টিম আর এই প্লাগিনে কাজ করছে না। এটি এখনও চলছে, কিন্তু নতুন কোনো ফিচার পাওয়া যাবে না।",
+      "newMaintainer": "নতুন রক্ষণাবেক্ষণকারী: {{developer}}",
+      "switchOnTheWeb": "একজন অ্যাডমিন ওয়েব অ্যাপে তাদের কপিতে সুইচ করতে পারেন।",
+      "state": "অবস্থা",
+      "version": "সংস্করণ",
+      "open": "খুলুন",
+      "openPage": "{{page}} খুলুন",
+      "settings": "সেটিংস",
+      "openFromAHostS": "এটি হোস্টের মেনু থেকে খুলুন।",
+      "noPageInTheApp": "এই প্লাগিনটির জন্য অ্যাপে কোনো পেজ নেই।",
+      "noServerLinked": "কোনো সার্ভার লিংক করা নেই",
+      "pluginsComeFromAServer": "প্লাগিনগুলো একটি Termix সার্ভার থেকে আসে। এখানে এর প্লাগিনগুলো দেখতে একটি সার্ভার লিংক করুন।",
+      "noPlugins": "কোনো প্লাগিন নেই",
+      "addSomeOnTheWeb": "{{account}}-এ এখনও কেউ প্লাগিন যোগ করেনি।",
       "noPluginList": "কোনো প্লাগইন তালিকা নেই",
       "theServerDidNotSend": "সার্ভার তার প্লাগইন পাঠায়নি। আবার চেষ্টা করতে নিচে টানুন।",
-      "serversOlderThan29": "২.৯-এর চেয়ে পুরনো সার্ভারে প্রতিটি ফিচার বিল্ট-ইন থাকে।",
-      "nothingToShow": "দেখানোর কিছু নেই",
-      "notSentByThisServer": "এই সার্ভার দ্বারা পাঠানো হয়নি"
+      "serversOlderThan29": "২.৯-এর চেয়ে পুরনো সার্ভারে প্রতিটি ফিচার বিল্ট-ইন থাকে।"
     },
     "restoreBackup": {
       "replaceLocalData": "স্থানীয় ডেটা প্রতিস্থাপন করবেন?",

@@ -370,40 +370,6 @@
       "theAppDoesNotLet": "لا يسمح التطبيق للإضافات باستخدام هذا المسار.",
       "thisBuildCanTReach": "لا يمكن لهذا الإصدار الوصول إلى هذا الخادم بأمان."
     },
-    "support": {
-      "needsANewerVersionOf": "يحتاج إلى إصدار أحدث من التطبيق",
-      "updateThePluginOnThe": "تحديث الإضافة على الخادم",
-      "theAppHasItsOwn": "للتطبيق مظهره الخاص",
-      "notInTheAppYet": "غير متوفر في التطبيق بعد",
-      "linkAServerToUse": "اربط بخادم لاستخدامه",
-      "opensInTheAppFrom": "يفتح في التطبيق من الخادم",
-      "runsOnTheServer": "يعمل على الخادم",
-      "throughTheServer": "عبر الخادم",
-      "inTheApp": "في التطبيق",
-      "webView": "عرض ويب",
-      "onTheServer": "على الخادم",
-      "appLook": "مظهر التطبيق",
-      "notInTheApp": "غير متوفر في التطبيق",
-      "safeMode": "الوضع الآمن",
-      "notRunning": "غير نشط",
-      "notInstalled": "غير مثبت",
-      "notOnThisServer": "غير موجود على هذا الخادم",
-      "thePluginIsNotInstalled": "الإضافة غير مثبتة على هذا الخادم.",
-      "turnedOffOnTheServer": "معطّل على الخادم",
-      "itOpensHereAgainWhen": "سيُفتح هنا مرة أخرى عندما يقوم المسؤول بتفعيله.",
-      "notRunningOnTheServer": "غير نشط على الخادم",
-      "theServerIsInSafe": "الخادم في الوضع الآمن، لذا تعمل فقط الإضافات ذات المظهر.",
-      "thePluginDidNotStart": "لم تبدأ الإضافة. يمكن للمسؤول التحقق منها في الإضافات.",
-      "thisPluginIsNotAvailable": "هذه الإضافة غير متوفرة",
-      "itIsNotMadeFor": "لم يتم إنشاؤها للتطبيق.",
-      "offOnThisServer": "معطّل على هذا الخادم",
-      "notRunningOnThisServer": "غير نشط على هذا الخادم",
-      "notOnThisServer2": "غير موجود على هذا الخادم",
-      "notInTheAppYet2": "غير متوفر في التطبيق بعد | على هذا الخادم",
-      "worksOnThis": "يعمل على هذا {{deviceWord}}",
-      "andServer": "{{DeviceWord}} والخادم",
-      "deviceOnly": "{{DeviceWord}} فقط | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "إعادة تحميل"
     },
@@ -416,6 +382,23 @@
       "notANumber": "هذا ليس رقماً",
       "atLeast": "يجب أن يكون {{min}} أو أكثر",
       "atMost": "يجب أن يكون {{max}} أو أقل"
+    },
+    "list": {
+      "on": "مفعّل",
+      "off": "معطّل",
+      "safeMode": "الوضع الآمن",
+      "notRunning": "غير نشط",
+      "notOnThisServer": "غير موجود على هذا الخادم",
+      "thePluginIsNotInstalled": "الإضافة غير مثبتة على هذا الخادم.",
+      "turnedOffOnTheServer": "معطّل على الخادم",
+      "itOpensHereAgainWhen": "سيظهر هنا مرة أخرى عندما يقوم المسؤول بتفعيله.",
+      "notRunningOnTheServer": "غير نشط على الخادم",
+      "theServerIsInSafe": "الخادم في الوضع الآمن، لذا لا تعمل إضافاته.",
+      "thePluginDidNotStart": "لم تبدأ الإضافة. يمكن للمسؤول التحقق منها في قسم الإضافات.",
+      "needsAnUpdate": "تحتاج إلى تحديث على الخادم",
+      "needsANewerApp": "تحتاج إلى إصدار أحدث من التطبيق",
+      "nothingToOpen": "لا يوجد شيء لفتحه هنا",
+      "itHasNoPageFor": "هذه الإضافة ليس لها صفحة في التطبيق."
     }
   },
   "sessions": {
@@ -921,11 +904,6 @@
       "tunnelCount_many": "{{count}} نفقًا",
       "tunnelCount_other": "{{count}} نفق",
       "runningOnServer": "{{connected}} قيد التشغيل على الخادم"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "أدوات بيانات الاعتماد"
     }
   },
   "docker": {
@@ -1827,43 +1805,10 @@
       "unitFile": "ملف الوحدة",
       "notSet": "[غير مضبوط]"
     },
-    "backend": {
-      "relay": {
-        "notSignedIn": "غير مسجل الدخول",
-        "followFailed": "فشل المتابعة",
-        "connectionFailed": "فشل الاتصال"
-      }
-    },
     "couldNotReadServices": "تعذر قراءة الخدمات",
     "services2": "الخدمات{{where}}",
     "title": "الخدمات",
     "failedCount": "{{count}} فشلت"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "مشاركة الجلسة",
-      "shareLink": "رابط المشاركة"
-    },
-    "shareSessionView": {
-      "canWatch": "يمكن المشاهدة",
-      "canType": "يمكن الكتابة",
-      "n1Hour": "ساعة واحدة",
-      "n8Hours": "8 ساعات",
-      "n1Day": "يوم واحد",
-      "n7Days": "7 أيام",
-      "never": "أبداً",
-      "shareSession": "مشاركة الجلسة",
-      "anyoneWithTheLinkCan": "يمكن لأي شخص لديه الرابط فتح هذا الطرفي أثناء تشغيله. يمكنك إلغاء الروابط في Termix.",
-      "peopleWithTheLink": "الأشخاص الذين لديهم الرابط",
-      "expiresAfter": "تنتهي صلاحيتها بعد",
-      "link": "الرابط",
-      "copy": "نسخ",
-      "share": "مشاركة",
-      "makeLink": "إنشاء رابط",
-      "theServerGaveNoLink": "لم يقدم الخادم أي رابط",
-      "couldNotMakeALink": "تعذر إنشاء رابط",
-      "linkCopied": "تم نسخ الرابط"
-    }
   },
   "snippets": {
     "group": {
@@ -1956,32 +1901,6 @@
       "theFileNeedsASnippets": "يحتاج الملف إلى قائمة بالمقتطفات أو المجلدات",
       "snippetNameAndContentAre": "المقتطف {{value}}: الاسم والمحتوى مطلوبان",
       "folder": "المجلد {{name}}: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "جاري تحميل أجهزة Tailscale…",
-      "searchTailscaleDevices": "البحث في أجهزة Tailscale…",
-      "searchTailscaleDevices2": "البحث عن أجهزة Tailscale",
-      "clearDeviceSearch": "مسح بحث الأجهزة",
-      "refreshTailscaleDevices": "تحديث أجهزة Tailscale",
-      "device": "الجهاز",
-      "noTailnetAddress": "لا يوجد عنوان tailnet",
-      "tailscaleDevice": "جهاز Tailscale",
-      "tailscaleDevices": "أجهزة Tailscale",
-      "addAHostThatConnects": "أضف مضيفًا يتصل عبر Tailscale SSH.",
-      "username": "اسم المستخدم",
-      "sshUsernameFor": "اسم مستخدم SSH لـ {{value}}",
-      "addHost": "إضافة مضيف",
-      "noTailscaleDevicesMatchYour": "لا توجد أجهزة Tailscale تطابق بحثك.",
-      "noTailscaleDevicesFound": "لم يتم العثور على أجهزة Tailscale.",
-      "noTailscaleApiKeyIs": "لم يتم تكوين مفتاح API لـ Tailscale على هذا الخادم. اطلب من المسؤول إضافته.",
-      "youDoNotHavePermission": "ليس لديك إذن لعرض قائمة أجهزة Tailscale.",
-      "couldNotLoadTailscaleDevices": "تعذر تحميل أجهزة Tailscale. أعد التحميل للمحاولة مرة أخرى.",
-      "tailscaleIsUnavailableOnThis": "Tailscale غير متاح على هذا الخادم."
     }
   },
   "terminal": {
@@ -2297,10 +2216,6 @@
       "wakeOnLanSentTo": "تم إرسال Wake-on-LAN إلى {{name}}",
       "failedToSendWakeOn": "فشل في إرسال حزمة Wake-on-LAN",
       "noServer": "لا يوجد خادم"
-    },
-    "wakeCard": {
-      "wakeOnLan": "Wake on LAN",
-      "wake": "إيقاظ {{value}}"
     }
   },
   "analytics": {
@@ -2758,7 +2673,6 @@
     "chooseWhatEachHostRow": "اختر ما تعرضه كل صف للمضيف",
     "credentials2": "بيانات الاعتماد",
     "savedPasswordsAndKeys": "كلمات المرور والمفاتيح المحفوظة",
-    "tailscaleDevices": "أجهزة Tailscale",
     "refresh": "تحديث",
     "rowDensityFollowsSettingsAppearance": "تتبع كثافة الصفوف إعدادات المظهر.",
     "clearAllFilters": "مسح جميع الفلاتر",
@@ -3353,29 +3267,28 @@
       "nothingHasBeenLogged": "لم يتم تسجيل أي شيء."
     },
     "plugins": {
-      "worksOnThis": "يعمل على هذا {{deviceWord}}",
-      "needsTheServer": "يتطلب الخادم",
-      "notInTheApp": "غير موجود في التطبيق",
-      "needsANewerVersionOf": "يتطلب إصداراً أحدث من التطبيق",
-      "updateThePluginOnThe": "تحديث الإضافة على الخادم",
-      "inTheApp": "في التطبيق",
-      "onThisServer": "على هذا الخادم",
-      "version": "الإصدار",
-      "needsPluginApi": "يتطلب واجهة برمجة التطبيقات للإضافات",
-      "thisAppHas": "يحتوي هذا التطبيق على",
-      "note": "ملاحظة",
-      "open": "فتح",
-      "openFromAHostS": "افتح {{name}} من قائمة المضيف.",
       "plugins": "الإضافات",
-      "everything": "الكل",
-      "thisDeviceWorksWithNo": "يعمل هذا الجهاز بدون خادم. اربط بخادم لإضافة ما يحتاج إلى واحد.",
-      "pluginsOnAndHowEach": "الإضافات على {{account}} وكيف تظهر كل منها في التطبيق. اسحب للأسفل للتحقق مرة أخرى.",
-      "whatRunsOnThisAnd": "ما يعمل على هذا {{deviceWord}} وما يمر عبر {{account}}.",
+      "managedOnTheWeb": "يتم تثبيت الإضافات وتحديثها وتفعيلها أو تعطيلها عبر تطبيق الويب.",
+      "community": "المجتمع",
+      "noLongerMaintained": "لم يعد مدعوماً",
+      "frozenAll": "لم يعد فريق Termix يعمل على هذه الإضافات. لا تزال تعمل، لكنها لا تتلقى ميزات جديدة. قد يتولى أحد أفراد المجتمع صيانة إحداها.",
+      "frozenOne": "لم يعد فريق Termix يعمل على هذه الإضافة. لا تزال تعمل، لكنها لا تتلقى ميزات جديدة.",
+      "newMaintainer": "صاحب الصيانة الجديد: {{developer}}",
+      "switchOnTheWeb": "يمكن للمسؤول التبديل إلى نسخته عبر تطبيق الويب.",
+      "state": "الحالة",
+      "version": "الإصدار",
+      "open": "فتح",
+      "openPage": "فتح {{page}}",
+      "settings": "الإعدادات",
+      "openFromAHostS": "افتحه من قائمة المضيف.",
+      "noPageInTheApp": "هذه الإضافة ليس لها صفحة في التطبيق.",
+      "noServerLinked": "لا يوجد خادم مرتبط",
+      "pluginsComeFromAServer": "تأتي الإضافات من خادم Termix. اربط واحداً لرؤية إضافاته هنا.",
+      "noPlugins": "لا توجد إضافات",
+      "addSomeOnTheWeb": "لم يقم أحد بإضافة أي إضافة إلى {{account}} بعد.",
       "noPluginList": "لا توجد قائمة إضافات",
       "theServerDidNotSend": "لم يرسل الخادم إضافاته. اسحب للأسفل للمحاولة مرة أخرى.",
-      "serversOlderThan29": "تحتوي الخوادم الأقدم من 2.9 على كل ميزة مدمجة.",
-      "nothingToShow": "لا يوجد شيء للعرض",
-      "notSentByThisServer": "لم يتم إرساله من قبل هذا الخادم"
+      "serversOlderThan29": "تحتوي الخوادم الأقدم من 2.9 على كل ميزة مدمجة."
     },
     "restoreBackup": {
       "replaceLocalData": "هل تريد استبدال البيانات المحلية؟",

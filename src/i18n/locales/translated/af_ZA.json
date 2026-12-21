@@ -370,40 +370,6 @@
       "theAppDoesNotLet": "Die program laat nie invoegtoepassings toe om hierdie roete te gebruik nie.",
       "thisBuildCanTReach": "Hierdie bou kan nie veilig na hierdie bediener verbind nie."
     },
-    "support": {
-      "needsANewerVersionOf": "Benodig 'n nuwer weergawe van die program",
-      "updateThePluginOnThe": "Dateer die invoegtoepassing op die bediener op",
-      "theAppHasItsOwn": "Die program het sy eie voorkoms",
-      "notInTheAppYet": "Nog nie in die program nie",
-      "linkAServerToUse": "Koppel 'n bediener om dit te gebruik",
-      "opensInTheAppFrom": "Maak oop in die program vanaf die bediener",
-      "runsOnTheServer": "Draai op die bediener",
-      "throughTheServer": "Deur die bediener",
-      "inTheApp": "In die program",
-      "webView": "Webweergawe",
-      "onTheServer": "Op die bediener",
-      "appLook": "Programvoorkoms",
-      "notInTheApp": "Nie in die program nie",
-      "safeMode": "Veilige modus",
-      "notRunning": "Nie aan die loop nie",
-      "notInstalled": "Nie geïnstalleer nie",
-      "notOnThisServer": "Nie op hierdie bediener nie",
-      "thePluginIsNotInstalled": "Die invoegtoepassing is nie op hierdie bediener geïnstalleer nie.",
-      "turnedOffOnTheServer": "Afgeskakel op die bediener",
-      "itOpensHereAgainWhen": "Dit maak hier weer oop wanneer 'n admin dit aanskakel.",
-      "notRunningOnTheServer": "Nie aan die loop op die bediener nie",
-      "theServerIsInSafe": "Die bediener is in veilige modus, dus draai slegs voorkoms-invoegtoepassings.",
-      "thePluginDidNotStart": "Die invoegtoepassing het nie begin nie. 'n Admin kan dit in Invoegtoepassings kontroleer.",
-      "thisPluginIsNotAvailable": "Hierdie invoegtoepassing is nie beskikbaar nie",
-      "itIsNotMadeFor": "Dit is nie vir die program gemaak nie.",
-      "offOnThisServer": "af op hierdie bediener",
-      "notRunningOnThisServer": "nie aan die loop op hierdie bediener nie",
-      "notOnThisServer2": "nie op hierdie bediener nie",
-      "notInTheAppYet2": "Nog nie in die program nie | op hierdie bediener",
-      "worksOnThis": "Werk op hierdie {{deviceWord}}",
-      "andServer": "{{DeviceWord}} en bediener",
-      "deviceOnly": "Slegs {{DeviceWord}} | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "Herlaai"
     },
@@ -416,6 +382,23 @@
       "notANumber": "Dit is nie 'n getal nie",
       "atLeast": "Dit moet {{min}} of meer wees",
       "atMost": "Dit moet {{max}} of minder wees"
+    },
+    "list": {
+      "on": "Aan",
+      "off": "Af",
+      "safeMode": "Veilige modus",
+      "notRunning": "Nie aan die loop nie",
+      "notOnThisServer": "Nie op hierdie bediener nie",
+      "thePluginIsNotInstalled": "Die plugin is nie op hierdie bediener geïnstalleer nie.",
+      "turnedOffOnTheServer": "Afgeskakel op die bediener",
+      "itOpensHereAgainWhen": "Dit open hier weer wanneer 'n bestuurder dit aanskakel.",
+      "notRunningOnTheServer": "Nie aan die loop op die bediener nie",
+      "theServerIsInSafe": "Die bediener is in veilige modus, dus loop sy plugins nie.",
+      "thePluginDidNotStart": "Die plugin het nie begin nie. 'n Bestuurder kan dit in Plugins kontroleer.",
+      "needsAnUpdate": "Benodig 'n opdatering op die bediener",
+      "needsANewerApp": "Benodig 'n nuwer weergawe van die app",
+      "nothingToOpen": "Niks om hier te open nie",
+      "itHasNoPageFor": "Hierdie plugin het geen bladsy vir die app nie."
     }
   },
   "sessions": {
@@ -893,11 +876,6 @@
       "tunnelCount_one": "{{count}} tunnel",
       "tunnelCount_other": "{{count}} tonnels",
       "runningOnServer": "{{connected}} loop op bediener"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "Aanmeldingsinstrumente"
     }
   },
   "docker": {
@@ -1791,43 +1769,10 @@
       "unitFile": "Eenheidslêer",
       "notSet": "[nie gestel nie]"
     },
-    "backend": {
-      "relay": {
-        "notSignedIn": "Nie aangemeld nie",
-        "followFailed": "Volg het misluk",
-        "connectionFailed": "Verbinding het misluk"
-      }
-    },
     "couldNotReadServices": "Kon nie dienste lees nie",
     "services2": "Dienste{{where}}",
     "title": "Dienste",
     "failedCount": "{{count}} misluk"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "Sessie-deling",
-      "shareLink": "Deel skakel"
-    },
-    "shareSessionView": {
-      "canWatch": "Kan kyk",
-      "canType": "Kan tik",
-      "n1Hour": "1 uur",
-      "n8Hours": "8 uur",
-      "n1Day": "1 dag",
-      "n7Days": "7 dae",
-      "never": "Nooit",
-      "shareSession": "Deel sessie",
-      "anyoneWithTheLinkCan": "Enigeen met die skakel kan hierdie terminaal oopmaak terwyl dit loop. Jy kan skakels in Termix herroep.",
-      "peopleWithTheLink": "Mense met die skakel",
-      "expiresAfter": "Verval na",
-      "link": "Skakel",
-      "copy": "Kopieer",
-      "share": "Deel",
-      "makeLink": "Maak skakel",
-      "theServerGaveNoLink": "Die bediener het geen skakel gegee nie",
-      "couldNotMakeALink": "Kon nie 'n skakel maak nie",
-      "linkCopied": "Skakel gekopieer"
-    }
   },
   "snippets": {
     "group": {
@@ -1912,32 +1857,6 @@
       "theFileNeedsASnippets": "Die lêer benodig 'n sneppies- of gidse lys",
       "snippetNameAndContentAre": "Sneppie {{value}}: naam en inhoud is verpligtend",
       "folder": "Gids {{name}}: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "Laai Tailscale-toestelle…",
-      "searchTailscaleDevices": "Soek Tailscale-toestelle…",
-      "searchTailscaleDevices2": "Soek Tailscale-toestelle",
-      "clearDeviceSearch": "Vee toestelsoekskryf uit",
-      "refreshTailscaleDevices": "Verfris Tailscale-toestelle",
-      "device": "Toestel",
-      "noTailnetAddress": "Geen tailnet-adres nie",
-      "tailscaleDevice": "Tailscale-toestel",
-      "tailscaleDevices": "Tailscale-toestelle",
-      "addAHostThatConnects": "Voeg 'n gasheer by wat met Tailscale SSH verbind.",
-      "username": "Gebruikersnaam",
-      "sshUsernameFor": "SSH-gebruikersnaam vir {{value}}",
-      "addHost": "Voeg gasheer by",
-      "noTailscaleDevicesMatchYour": "Geen Tailscale-toestelle pas by jou soekopdrag nie.",
-      "noTailscaleDevicesFound": "Geen Tailscale-toestelle gevind nie.",
-      "noTailscaleApiKeyIs": "Geen Tailscale API-sleutel is op hierdie bediener gekonfigureer nie. Vra 'n bestuurder om een by te voeg.",
-      "youDoNotHavePermission": "Jy het nie toestemming om Tailscale-toestelle te lys nie.",
-      "couldNotLoadTailscaleDevices": "Kon nie Tailscale-toestelle laai nie. Verfris om weer te probeer.",
-      "tailscaleIsUnavailableOnThis": "Tailscale is nie op hierdie bediener beskikbaar nie."
     }
   },
   "terminal": {
@@ -2241,10 +2160,6 @@
       "wakeOnLanSentTo": "Wake-on-LAN gestuur na {{name}}",
       "failedToSendWakeOn": "Kon nie Wake-on-LAN-pakket stuur nie",
       "noServer": "Geen bediener nie"
-    },
-    "wakeCard": {
-      "wakeOnLan": "Wake on LAN",
-      "wake": "Wek {{value}}"
     }
   },
   "analytics": {
@@ -2698,7 +2613,6 @@
     "chooseWhatEachHostRow": "Kies wat elke gasheer-ry wys",
     "credentials2": "Geloofsbewyse",
     "savedPasswordsAndKeys": "Opgeslate wagwoorde en sleutels",
-    "tailscaleDevices": "Tailscale-toestelle",
     "refresh": "Verfris",
     "rowDensityFollowsSettingsAppearance": "Rydigtheid volg Instellings, Voorkoms.",
     "clearAllFilters": "Vee alle filters uit",
@@ -3277,29 +3191,28 @@
       "nothingHasBeenLogged": "Niks is nog gelog nie."
     },
     "plugins": {
-      "worksOnThis": "Werk op hierdie {{deviceWord}}",
-      "needsTheServer": "Benodig die bediener",
-      "notInTheApp": "Nie in die toepassing nie",
-      "needsANewerVersionOf": "Benodig 'n nuwer weergawe van die toepassing",
-      "updateThePluginOnThe": "Dateer die invoegprogram op die bediener op",
-      "inTheApp": "In die toepassing",
-      "onThisServer": "Op hierdie bediener",
-      "version": "Weergawe",
-      "needsPluginApi": "Benodig invoegprogram-API",
-      "thisAppHas": "Hierdie toepassing het",
-      "note": "Nota",
-      "open": "Maak oop",
-      "openFromAHostS": "Maak {{name}} oop vanaf 'n gasheer se spyskaart.",
       "plugins": "Invoegprogramme",
-      "everything": "Alles",
-      "thisDeviceWorksWithNo": "Hierdie toestel werk sonder 'n bediener. Skakel 'n bediener aan om funksies wat een benodig, by te voeg.",
-      "pluginsOnAndHowEach": "Invoegprogramme op {{account}} en hoe elkeen in die toepassing verskyn. Sleep af om weer te kontroleer.",
-      "whatRunsOnThisAnd": "Wat op hierdie {{deviceWord}} loop en wat deur {{account}} gaan.",
+      "managedOnTheWeb": "Plugins word geïnstalleer, opgedateer en aan- of afgeskakel in die web-app.",
+      "community": "Gemeenskap",
+      "noLongerMaintained": "Nie meer onderhou nie",
+      "frozenAll": "Die Termix-span werk nie meer aan hierdie plugins nie. Hulle loop steeds, maar kry geen nuwe funksies nie. Iemand uit die gemeenskap kan een oorneem.",
+      "frozenOne": "Die Termix-span werk nie meer aan hierdie plugin nie. Dit loop steeds, maar kry geen nuwe funksies nie.",
+      "newMaintainer": "Nuwe onderhouder: {{developer}}",
+      "switchOnTheWeb": "'n Bestuurder kan skakel na hul kopie in die web-app.",
+      "state": "Toestand",
+      "version": "Weergawe",
+      "open": "Maak oop",
+      "openPage": "Open {{page}}",
+      "settings": "Instellings",
+      "openFromAHostS": "Open dit vanaf 'n gasheer se spyskaart.",
+      "noPageInTheApp": "Hierdie plugin het geen bladsy vir die app nie.",
+      "noServerLinked": "Geen bediener gekoppel nie",
+      "pluginsComeFromAServer": "Plugins kom van 'n Termix-bediener. Koppel een om sy plugins hier te sien.",
+      "noPlugins": "Geen plugins nie",
+      "addSomeOnTheWeb": "Nog niemand 'n plugin by {{account}} gevoeg het nie.",
       "noPluginList": "Geen invoegprogramlys nie",
       "theServerDidNotSend": "Die bediener het sy invoegprogramme nie gestuur nie. Sleep af om weer te probeer.",
-      "serversOlderThan29": "Bedieners ouer as 2.9 het elke funksie ingebou.",
-      "nothingToShow": "Niks om te wys nie",
-      "notSentByThisServer": "Nie deur hierdie bediener gestuur nie"
+      "serversOlderThan29": "Bedieners ouer as 2.9 het elke funksie ingebou."
     },
     "restoreBackup": {
       "replaceLocalData": "Vervang plaaslike data?",

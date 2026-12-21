@@ -370,40 +370,6 @@
       "theAppDoesNotLet": "Sovellus ei salli lisäosien käyttää tätä reittiä.",
       "thisBuildCanTReach": "Tämä rakennus ei voi tavoittaa tätä palvelinta turvallisesti."
     },
-    "support": {
-      "needsANewerVersionOf": "Vaatii uudemman version sovelluksesta",
-      "updateThePluginOnThe": "Päivitä lisäosa palvelimella",
-      "theAppHasItsOwn": "Sovelluksella on oma ulkoasunsa",
-      "notInTheAppYet": "Ei vielä sovelluksessa",
-      "linkAServerToUse": "Linkitä palvelin käyttääksesi sitä",
-      "opensInTheAppFrom": "Avautuu sovellukseen palvelimelta",
-      "runsOnTheServer": "Käynnistyy palvelimella",
-      "throughTheServer": "Palvelimen kautta",
-      "inTheApp": "Sovelluksessa",
-      "webView": "Web-katselu",
-      "onTheServer": "Palvelimella",
-      "appLook": "Sovelluksen ulkoasu",
-      "notInTheApp": "Ei sovelluksessa",
-      "safeMode": "Turvatoiminto",
-      "notRunning": "Ei käynnissä",
-      "notInstalled": "Ei asennettu",
-      "notOnThisServer": "Ei tällä palvelimella",
-      "thePluginIsNotInstalled": "Lisäosaa ei ole asennettu tähän palvelimeen.",
-      "turnedOffOnTheServer": "Sammutettu palvelimella",
-      "itOpensHereAgainWhen": "Se avautuu tänne uudelleen, kun ylläpitäjä kytkee sen päälle.",
-      "notRunningOnTheServer": "Ei käynnissä palvelimella",
-      "theServerIsInSafe": "Palvelin on turvatoiminnossa, joten vain ulkoasulisiäosat toimivat.",
-      "thePluginDidNotStart": "Lisäosa ei käynnistynyt. Ylläpitäjä voi tarkistaa sen Lisäosista.",
-      "thisPluginIsNotAvailable": "Tämä lisäosa ei ole saatavilla",
-      "itIsNotMadeFor": "Sitä ei ole tehty sovellusta varten.",
-      "offOnThisServer": "sammutettu tällä palvelimella",
-      "notRunningOnThisServer": "ei käynnissä tällä palvelimella",
-      "notOnThisServer2": "ei tällä palvelimella",
-      "notInTheAppYet2": "Ei vielä sovelluksessa | tällä palvelimella",
-      "worksOnThis": "Toimii tässä {{deviceWord}}-laitteessa",
-      "andServer": "{{DeviceWord}} ja palvelin",
-      "deviceOnly": "Vain {{DeviceWord}} | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "Päivitä"
     },
@@ -416,6 +382,23 @@
       "notANumber": "Tuo ei ole numero",
       "atLeast": "Sen on oltava vähintään {{min}}",
       "atMost": "Sen on oltava enintään {{max}}"
+    },
+    "list": {
+      "on": "Päällä",
+      "off": "Pois päältä",
+      "safeMode": "Turvatoiminto",
+      "notRunning": "Ei käynnissä",
+      "notOnThisServer": "Ei tällä palvelimella",
+      "thePluginIsNotInstalled": "Liitännäistä ei ole asennettu tälle palvelimelle.",
+      "turnedOffOnTheServer": "Sammutettu palvelimella",
+      "itOpensHereAgainWhen": "Se avautuu tähän uudelleen, kun ylläpitäjä käynnistää sen.",
+      "notRunningOnTheServer": "Ei käynnissä palvelimella",
+      "theServerIsInSafe": "Palvelin on turvatoiminnossa, joten liitännäiset eivät toimi.",
+      "thePluginDidNotStart": "Liitännäinen ei käynnistynyt. Ylläpitäjä voi tarkistaa sen Liitännäiset-osiosta.",
+      "needsAnUpdate": "Vaatii päivityksen palvelimella",
+      "needsANewerApp": "Vaatii uudemman sovellusversion",
+      "nothingToOpen": "Ei avattavaa täällä",
+      "itHasNoPageFor": "Tällä liitännäisellä ei ole sivua sovellukselle."
     }
   },
   "sessions": {
@@ -893,11 +876,6 @@
       "tunnelCount_one": "{{count}} tunneli",
       "tunnelCount_other": "{{count}} tunnelia",
       "runningOnServer": "{{connected}} käynnissä palvelimella"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "Tunnusvälineet"
     }
   },
   "docker": {
@@ -1791,43 +1769,10 @@
       "unitFile": "Yksikkötiedosto",
       "notSet": "[ei asetettu]"
     },
-    "backend": {
-      "relay": {
-        "notSignedIn": "Kirjautumaton",
-        "followFailed": "Seuranta epäonnistui",
-        "connectionFailed": "Yhteys epäonnistui"
-      }
-    },
     "couldNotReadServices": "Palveluita ei voitu lukea",
     "services2": "Palvelut{{where}}",
     "title": "Palvelut",
     "failedCount": "{{count}} epäonnistunut"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "Istunnon jakaminen",
-      "shareLink": "Jaa linkki"
-    },
-    "shareSessionView": {
-      "canWatch": "Voi katsoa",
-      "canType": "Voi kirjoittaa",
-      "n1Hour": "1 tunti",
-      "n8Hours": "8 tuntia",
-      "n1Day": "1 päivä",
-      "n7Days": "7 päivää",
-      "never": "Ei koskaan",
-      "shareSession": "Jaa istunto",
-      "anyoneWithTheLinkCan": "Kuka tahansa, jolla on linkki, voi avata tämän terminaalin sen ollessa käynnissä. Voit peruuttaa linkit Termixissä.",
-      "peopleWithTheLink": "Henkilöt, joilla on linkki",
-      "expiresAfter": "Vanhenee",
-      "link": "Linkki",
-      "copy": "Kopioi",
-      "share": "Jaa",
-      "makeLink": "Luo linkki",
-      "theServerGaveNoLink": "Palvelin ei antanut linkkiä",
-      "couldNotMakeALink": "Linkkiä ei voitu luoda",
-      "linkCopied": "Linkki kopioitu"
-    }
   },
   "snippets": {
     "group": {
@@ -1912,32 +1857,6 @@
       "theFileNeedsASnippets": "Tiedostossa on oltava koodinpätkien tai kansioiden lista",
       "snippetNameAndContentAre": "Koodinpätkä {{value}}: nimi ja sisältö ovat pakollisia",
       "folder": "Kansio {{name}}: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "Ladataan Tailscale-laitteita…",
-      "searchTailscaleDevices": "Hae Tailscale-laitteita…",
-      "searchTailscaleDevices2": "Hae Tailscale-laitteita",
-      "clearDeviceSearch": "Tyhjennä laitehaku",
-      "refreshTailscaleDevices": "Päivitä Tailscale-laitteet",
-      "device": "Laite",
-      "noTailnetAddress": "Ei tailnet-osoitetta",
-      "tailscaleDevice": "Tailscale-laite",
-      "tailscaleDevices": "Tailscale-laitteet",
-      "addAHostThatConnects": "Lisää isäntä, joka yhdistää Tailscale SSH:n kautta.",
-      "username": "Käyttäjänimi",
-      "sshUsernameFor": "SSH-käyttäjänimi kohteelle {{value}}",
-      "addHost": "Lisää isäntä",
-      "noTailscaleDevicesMatchYour": "Yhtään Tailscale-laitetta ei vastaa hakusi.",
-      "noTailscaleDevicesFound": "Tailscale-laitteita ei löytynyt.",
-      "noTailscaleApiKeyIs": "Tälle palvelimelle ei ole määritetty Tailscale API-avainta. Pyydä järjestelmänvalvojaa lisäämään yksi.",
-      "youDoNotHavePermission": "Sinulla ei ole oikeuksia listata Tailscale-laitteita.",
-      "couldNotLoadTailscaleDevices": "Tailscale-laitteita ei voitu ladata. Yritä uudelleen päivittämällä.",
-      "tailscaleIsUnavailableOnThis": "Tailscale ei ole käytettävissä tällä palvelimella."
     }
   },
   "terminal": {
@@ -2241,10 +2160,6 @@
       "wakeOnLanSentTo": "Wake-on-LAN lähetetty kohteeseen {{name}}",
       "failedToSendWakeOn": "Wake-on-LAN-paketin lähetys epäonnistui",
       "noServer": "Ei palvelinta"
-    },
-    "wakeCard": {
-      "wakeOnLan": "Wake on LAN",
-      "wake": "Herätä {{value}}"
     }
   },
   "analytics": {
@@ -2698,7 +2613,6 @@
     "chooseWhatEachHostRow": "Valitse, mitä jokainen isäntärivi näyttää",
     "credentials2": "Kirjautumistiedot",
     "savedPasswordsAndKeys": "Tallennetut salasanat ja avaimet",
-    "tailscaleDevices": "Tailscale-laitteet",
     "refresh": "Päivitä",
     "rowDensityFollowsSettingsAppearance": "Rivitiheys noudattaa Asetukset, Ulkoasu -asetuksia.",
     "clearAllFilters": "Tyhjennä kaikki suodattimet",
@@ -3277,29 +3191,28 @@
       "nothingHasBeenLogged": "Mitään ei ole kirjattu lokiin."
     },
     "plugins": {
-      "worksOnThis": "Toimii tässä {{deviceWord}}-laitteessa",
-      "needsTheServer": "Vaatii palvelimen",
-      "notInTheApp": "Ei sovelluksessa",
-      "needsANewerVersionOf": "Vaatii uudemman sovellusversion",
-      "updateThePluginOnThe": "Päivitä lisäosa palvelimella",
-      "inTheApp": "Sovelluksessa",
-      "onThisServer": "Tällä palvelimella",
-      "version": "Versio",
-      "needsPluginApi": "Vaatii lisäosan API:n",
-      "thisAppHas": "Tässä sovelluksessa on",
-      "note": "Huom",
-      "open": "Avaa",
-      "openFromAHostS": "Avaa {{name}} isäntäpalvelimen valikosta.",
       "plugins": "Lisäosat",
-      "everything": "Kaikki",
-      "thisDeviceWorksWithNo": "Tämä laite toimii ilman palvelinta. Linkitä palvelin lisätäksesi ominaisuudet, jotka sitä vaativat.",
-      "pluginsOnAndHowEach": "Lisäosat tilillä {{account}} ja niiden näkyminen sovelluksessa. Vedä alas tarkistaaksesi uudelleen.",
-      "whatRunsOnThisAnd": "Mitä suoritetaan tässä {{deviceWord}}-laitteessa ja mitä käsitellään tilin {{account}} kautta.",
+      "managedOnTheWeb": "Liitännäiset asennetaan, päivitetään ja kytketään päälle tai pois päältä verkkosovelluksessa.",
+      "community": "Yhteisö",
+      "noLongerMaintained": "Ei enää ylläpidossa",
+      "frozenAll": "Termix-tiimi ei enää kehitä näitä liitännäisiä. Ne toimivat edelleen, mutta niihin ei tule uusia ominaisuuksia. Joku yhteisöstä voi ottaa ne hoitaakseen.",
+      "frozenOne": "Termix-tiimi ei enää kehitä tätä liitännäistä. Se toimii edelleen, mutta siihen ei tule uusia ominaisuuksia.",
+      "newMaintainer": "Uusi ylläpitäjä: {{developer}}",
+      "switchOnTheWeb": "Ylläpitäjä voi vaihtaa heidän kopioonsa verkkosovelluksessa.",
+      "state": "Tila",
+      "version": "Versio",
+      "open": "Avaa",
+      "openPage": "Avaa {{page}}",
+      "settings": "Asetukset",
+      "openFromAHostS": "Avaa se isäntälaitteen valikosta.",
+      "noPageInTheApp": "Tällä liitännäisellä ei ole sivua sovellukselle.",
+      "noServerLinked": "Palvelinta ei ole yhdistetty",
+      "pluginsComeFromAServer": "Liitännäiset tulevat Termix-palvelimelta. Yhdistä palvelin nähdäksesi sen liitännäiset täällä.",
+      "noPlugins": "Ei liitännäisiä",
+      "addSomeOnTheWeb": "Kukaan ei ole vielä lisännyt liitännäistä tilille {{account}}.",
       "noPluginList": "Ei lisäosalistaa",
       "theServerDidNotSend": "Palvelin ei lähettänyt lisäosiaan. Vedä alas kokeillaksesi uudelleen.",
-      "serversOlderThan29": "Palvelimissa, jotka ovat vanhempia kuin versio 2.9, kaikki ominaisuudet on sisällytetty.",
-      "nothingToShow": "Ei näytettävää",
-      "notSentByThisServer": "Tämä palvelin ei lähettänyt"
+      "serversOlderThan29": "Palvelimissa, jotka ovat vanhempia kuin versio 2.9, kaikki ominaisuudet on sisällytetty."
     },
     "restoreBackup": {
       "replaceLocalData": "Korvataanko paikalliset tiedot?",

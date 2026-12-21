@@ -370,40 +370,6 @@
       "theAppDoesNotLet": "แอปไม่อนุญาตให้ปลั๊กอินใช้เส้นทางนี้",
       "thisBuildCanTReach": "เวอร์ชันนี้ไม่สามารถเข้าถึงเซิร์ฟเวอร์นี้ได้อย่างปลอดภัย"
     },
-    "support": {
-      "needsANewerVersionOf": "ต้องการเวอร์ชันใหม่ของแอป",
-      "updateThePluginOnThe": "อัปเดตปลั๊กอินบนเซิร์ฟเวอร์",
-      "theAppHasItsOwn": "แอปมีรูปแบบของตัวเอง",
-      "notInTheAppYet": "ยังไม่มีในแอป",
-      "linkAServerToUse": "เชื่อมโยงเซิร์ฟเวอร์เพื่อใช้งาน",
-      "opensInTheAppFrom": "เปิดในแอปจากเซิร์ฟเวอร์",
-      "runsOnTheServer": "ทำงานบนเซิร์ฟเวอร์",
-      "throughTheServer": "ผ่านเซิร์ฟเวอร์",
-      "inTheApp": "ในแอป",
-      "webView": "มุมมองเว็บ",
-      "onTheServer": "บนเซิร์ฟเวอร์",
-      "appLook": "รูปแบบแอป",
-      "notInTheApp": "ไม่มีในแอป",
-      "safeMode": "โหมดปลอดภัย",
-      "notRunning": "ไม่ได้ทำงาน",
-      "notInstalled": "ไม่ได้ติดตั้ง",
-      "notOnThisServer": "ไม่มีบนเซิร์ฟเวอร์นี้",
-      "thePluginIsNotInstalled": "ไม่ได้ติดตั้งปลั๊กอินบนเซิร์ฟเวอร์นี้",
-      "turnedOffOnTheServer": "ปิดใช้งานบนเซิร์ฟเวอร์",
-      "itOpensHereAgainWhen": "จะเปิดที่นี่อีกครั้งเมื่อผู้ดูแลระบบเปิดใช้งาน",
-      "notRunningOnTheServer": "ไม่ได้ทำงานบนเซิร์ฟเวอร์",
-      "theServerIsInSafe": "เซิร์ฟเวอร์อยู่ในโหมดปลอดภัย ดังนั้นเฉพาะปลั๊กอินรูปแบบเท่านั้นที่ทำงาน",
-      "thePluginDidNotStart": "ปลั๊กอินไม่เริ่มต้น ผู้ดูแลระบบสามารถตรวจสอบได้ในปลั๊กอิน",
-      "thisPluginIsNotAvailable": "ปลั๊กอินนี้ไม่พร้อมใช้งาน",
-      "itIsNotMadeFor": "ไม่ได้สร้างสำหรับแอป",
-      "offOnThisServer": "ปิดใช้งานบนเซิร์ฟเวอร์นี้",
-      "notRunningOnThisServer": "ไม่ได้ทำงานบนเซิร์ฟเวอร์นี้",
-      "notOnThisServer2": "ไม่มีบนเซิร์ฟเวอร์นี้",
-      "notInTheAppYet2": "ยังไม่มีในแอป | บนเซิร์ฟเวอร์นี้",
-      "worksOnThis": "ใช้งานได้บน {{deviceWord}} นี้",
-      "andServer": "{{DeviceWord}} และเซิร์ฟเวอร์",
-      "deviceOnly": "เฉพาะ {{DeviceWord}} | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "โหลดใหม่"
     },
@@ -416,6 +382,23 @@
       "notANumber": "นี่ไม่ใช่ตัวเลข",
       "atLeast": "ต้องเป็น {{min}} ขึ้นไป",
       "atMost": "ต้องไม่เกิน {{max}}"
+    },
+    "list": {
+      "on": "เปิดใช้งาน",
+      "off": "ปิดใช้งาน",
+      "safeMode": "โหมดปลอดภัย",
+      "notRunning": "ไม่ทำงาน",
+      "notOnThisServer": "ไม่มีในเซิร์ฟเวอร์นี้",
+      "thePluginIsNotInstalled": "ปลั๊กอินนี้ไม่ได้ติดตั้งบนเซิร์ฟเวอร์นี้",
+      "turnedOffOnTheServer": "ปิดใช้งานบนเซิร์ฟเวอร์",
+      "itOpensHereAgainWhen": "จะเปิดใช้งานที่นี่อีกครั้งเมื่อผู้ดูแลระบบเปิดใช้งาน",
+      "notRunningOnTheServer": "ไม่ทำงานบนเซิร์ฟเวอร์",
+      "theServerIsInSafe": "เซิร์ฟเวอร์อยู่ในโหมดปลอดภัย ดังนั้นปลั๊กอินจึงไม่ทำงาน",
+      "thePluginDidNotStart": "ปลั๊กอินเริ่มทำงานไม่สำเร็จ ผู้ดูแลระบบสามารถตรวจสอบได้ที่ส่วนปลั๊กอิน",
+      "needsAnUpdate": "ต้องการอัปเดตบนเซิร์ฟเวอร์",
+      "needsANewerApp": "ต้องการเวอร์ชันใหม่ของแอป",
+      "nothingToOpen": "ไม่มีอะไรให้เปิดที่นี่",
+      "itHasNoPageFor": "ปลั๊กอินนี้ไม่มีหน้าสำหรับแอป"
     }
   },
   "sessions": {
@@ -886,11 +869,6 @@
       "tunnels": "Tunnels",
       "tunnelCount_other": "{{count}} tunnels",
       "runningOnServer": "{{connected}} รันบนเซิร์ฟเวอร์"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "เครื่องมือจัดการข้อมูลรับรอง"
     }
   },
   "docker": {
@@ -1782,43 +1760,10 @@
       "unitFile": "ไฟล์ Unit",
       "notSet": "[ไม่ได้ตั้งค่า]"
     },
-    "backend": {
-      "relay": {
-        "notSignedIn": "ไม่ได้เข้าสู่ระบบ",
-        "followFailed": "ติดตามล้มเหลว",
-        "connectionFailed": "การเชื่อมต่อล้มเหลว"
-      }
-    },
     "couldNotReadServices": "ไม่สามารถอ่านบริการได้",
     "services2": "บริการ{{where}}",
     "title": "บริการ",
     "failedCount": "{{count}} ล้มเหลว"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "การแชร์เซสชัน",
-      "shareLink": "แชร์ลิงก์"
-    },
-    "shareSessionView": {
-      "canWatch": "สามารถดูได้",
-      "canType": "สามารถพิมพ์ได้",
-      "n1Hour": "1 ชั่วโมง",
-      "n8Hours": "8 ชั่วโมง",
-      "n1Day": "1 วัน",
-      "n7Days": "7 วัน",
-      "never": "ไม่มีกำหนด",
-      "shareSession": "แชร์เซสชัน",
-      "anyoneWithTheLinkCan": "ทุกคนที่มีลิงก์สามารถเปิดเทอร์มินัลนี้ได้ในขณะที่กำลังทำงาน คุณสามารถเพิกถอนลิงก์ได้ใน Termix",
-      "peopleWithTheLink": "ผู้ที่มีลิงก์",
-      "expiresAfter": "หมดอายุหลังจาก",
-      "link": "ลิงก์",
-      "copy": "คัดลอก",
-      "share": "แชร์",
-      "makeLink": "สร้างลิงก์",
-      "theServerGaveNoLink": "เซิร์ฟเวอร์ไม่ได้ให้ลิงก์",
-      "couldNotMakeALink": "ไม่สามารถสร้างลิงก์ได้",
-      "linkCopied": "คัดลอกลิงก์แล้ว"
-    }
   },
   "snippets": {
     "group": {
@@ -1901,32 +1846,6 @@
       "theFileNeedsASnippets": "ไฟล์ต้องมีรายการ snippets หรือโฟลเดอร์",
       "snippetNameAndContentAre": "Snippet {{value}}: ต้องมีชื่อและเนื้อหา",
       "folder": "โฟลเดอร์ {{name}}: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "กำลังโหลดอุปกรณ์ Tailscale…",
-      "searchTailscaleDevices": "ค้นหาอุปกรณ์ Tailscale…",
-      "searchTailscaleDevices2": "ค้นหาอุปกรณ์ Tailscale",
-      "clearDeviceSearch": "ล้างการค้นหาอุปกรณ์",
-      "refreshTailscaleDevices": "รีเฟรชอุปกรณ์ Tailscale",
-      "device": "อุปกรณ์",
-      "noTailnetAddress": "ไม่มีที่อยู่ tailnet",
-      "tailscaleDevice": "อุปกรณ์ Tailscale",
-      "tailscaleDevices": "อุปกรณ์ Tailscale",
-      "addAHostThatConnects": "เพิ่มโฮสต์ที่เชื่อมต่อผ่าน Tailscale SSH",
-      "username": "ชื่อผู้ใช้",
-      "sshUsernameFor": "ชื่อผู้ใช้ SSH สำหรับ {{value}}",
-      "addHost": "เพิ่มโฮสต์",
-      "noTailscaleDevicesMatchYour": "ไม่พบอุปกรณ์ Tailscale ที่ตรงกับคำค้นหาของคุณ",
-      "noTailscaleDevicesFound": "ไม่พบอุปกรณ์ Tailscale",
-      "noTailscaleApiKeyIs": "ยังไม่ได้กำหนดค่าคีย์ API ของ Tailscale บนเซิร์ฟเวอร์นี้ โปรดติดต่อผู้ดูแลระบบเพื่อเพิ่มคีย์",
-      "youDoNotHavePermission": "คุณไม่มีสิทธิ์ในการแสดงรายการอุปกรณ์ Tailscale",
-      "couldNotLoadTailscaleDevices": "ไม่สามารถโหลดอุปกรณ์ Tailscale ได้ กรุณารีเฟรชเพื่อลองอีกครั้ง",
-      "tailscaleIsUnavailableOnThis": "Tailscale ไม่พร้อมใช้งานบนเซิร์ฟเวอร์นี้"
     }
   },
   "terminal": {
@@ -2227,10 +2146,6 @@
       "wakeOnLanSentTo": "ส่ง Wake-on-LAN ไปยัง {{name}} แล้ว",
       "failedToSendWakeOn": "ส่งแพ็กเก็ต Wake-on-LAN ไม่สำเร็จ",
       "noServer": "ไม่มีเซิร์ฟเวอร์"
-    },
-    "wakeCard": {
-      "wakeOnLan": "Wake on LAN",
-      "wake": "ปลุก {{value}}"
     }
   },
   "analytics": {
@@ -2683,7 +2598,6 @@
     "chooseWhatEachHostRow": "เลือกสิ่งที่แต่ละแถวของโฮสต์แสดง",
     "credentials2": "ข้อมูลรับรอง",
     "savedPasswordsAndKeys": "รหัสผ่านและคีย์ที่บันทึกไว้",
-    "tailscaleDevices": "อุปกรณ์ Tailscale",
     "refresh": "รีเฟรช",
     "rowDensityFollowsSettingsAppearance": "ความหนาแน่นของแถวจะตามการตั้งค่า, ธีม",
     "clearAllFilters": "ล้างตัวกรองทั้งหมด",
@@ -3258,29 +3172,28 @@
       "nothingHasBeenLogged": "ยังไม่มีอะไรถูกบันทึกไว้"
     },
     "plugins": {
-      "worksOnThis": "ใช้งานได้บน {{deviceWord}} นี้",
-      "needsTheServer": "จำเป็นต้องใช้เซิร์ฟเวอร์",
-      "notInTheApp": "ไม่มีในแอป",
-      "needsANewerVersionOf": "จำเป็นต้องใช้เวอร์ชันใหม่ของแอป",
-      "updateThePluginOnThe": "อัปเดตปลั๊กอินบนเซิร์ฟเวอร์",
-      "inTheApp": "ในแอป",
-      "onThisServer": "บนเซิร์ฟเวอร์นี้",
-      "version": "เวอร์ชัน",
-      "needsPluginApi": "จำเป็นต้องใช้ API ปลั๊กอิน",
-      "thisAppHas": "แอปนี้มี",
-      "note": "หมายเหตุ",
-      "open": "เปิด",
-      "openFromAHostS": "เปิด {{name}} จากเมนูของโฮสต์",
       "plugins": "ปลั๊กอิน",
-      "everything": "ทั้งหมด",
-      "thisDeviceWorksWithNo": "อุปกรณ์นี้ทำงานได้โดยไม่ต้องใช้เซิร์ฟเวอร์ เชื่อมโยงเซิร์ฟเวอร์เพื่อเพิ่มฟีเจอร์ที่ต้องการ",
-      "pluginsOnAndHowEach": "ปลั๊กอินบน {{account}} และวิธีที่แต่ละตัวแสดงในแอป ดึงลงเพื่อตรวจสอบอีกครั้ง",
-      "whatRunsOnThisAnd": "สิ่งที่ทำงานบน {{deviceWord}} นี้ และสิ่งที่ผ่าน {{account}}",
+      "managedOnTheWeb": "ปลั๊กอินจะถูกติดตั้ง อัปเดต และเปิดหรือปิดใช้งานผ่านเว็บแอป",
+      "community": "ชุมชน",
+      "noLongerMaintained": "ไม่ได้รับการบำรุงรักษาอีกต่อไป",
+      "frozenAll": "ทีม Termix ไม่ได้ออกแบบปลั๊กอินเหล่านี้แล้ว ยังคงใช้งานได้แต่ไม่มีฟีเจอร์ใหม่ ชุมชนอาจรับไปดูแลต่อ",
+      "frozenOne": "ทีม Termix ไม่ได้ออกแบบปลั๊กอินนี้แล้ว ยังคงใช้งานได้แต่ไม่มีฟีเจอร์ใหม่",
+      "newMaintainer": "ผู้ดูแลใหม่: {{developer}}",
+      "switchOnTheWeb": "ผู้ดูแลระบบสามารถสลับไปใช้สำเนาของพวกเขาได้ในเว็บแอป",
+      "state": "สถานะ",
+      "version": "เวอร์ชัน",
+      "open": "เปิด",
+      "openPage": "เปิด {{page}}",
+      "settings": "การตั้งค่า",
+      "openFromAHostS": "เปิดจากเมนูของโฮสต์",
+      "noPageInTheApp": "ปลั๊กอินนี้ไม่มีหน้าสำหรับแอป",
+      "noServerLinked": "ไม่ได้เชื่อมต่อกับเซิร์ฟเวอร์",
+      "pluginsComeFromAServer": "ปลั๊กอินมาจากเซิร์ฟเวอร์ Termix เชื่อมต่อกับเซิร์ฟเวอร์เพื่อดูปลั๊กอินที่นี่",
+      "noPlugins": "ไม่มีปลั๊กอิน",
+      "addSomeOnTheWeb": "ยังไม่มีใครเพิ่มปลั๊กอินให้กับ {{account}}",
       "noPluginList": "ไม่มีรายการปลั๊กอิน",
       "theServerDidNotSend": "เซิร์ฟเวอร์ไม่ได้ส่งปลั๊กอินของมัน ดึงลงเพื่อลองอีกครั้ง",
-      "serversOlderThan29": "เซิร์ฟเวอร์ที่เก่ากว่า 2.9 มีฟีเจอร์ทั้งหมดในตัว",
-      "nothingToShow": "ไม่มีอะไรให้แสดง",
-      "notSentByThisServer": "ไม่ได้ส่งโดยเซิร์ฟเวอร์นี้"
+      "serversOlderThan29": "เซิร์ฟเวอร์ที่เก่ากว่า 2.9 มีฟีเจอร์ทั้งหมดในตัว"
     },
     "restoreBackup": {
       "replaceLocalData": "แทนที่ข้อมูลท้องถิ่นหรือไม่?",

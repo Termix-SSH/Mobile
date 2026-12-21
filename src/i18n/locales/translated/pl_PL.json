@@ -370,40 +370,6 @@
       "theAppDoesNotLet": "Aplikacja nie pozwala wtyczkom na używanie tej ścieżki.",
       "thisBuildCanTReach": "Ta wersja nie może bezpiecznie połączyć się z tym serwerem."
     },
-    "support": {
-      "needsANewerVersionOf": "Wymaga nowszej wersji aplikacji",
-      "updateThePluginOnThe": "Aktualizuj wtyczkę na serwerze",
-      "theAppHasItsOwn": "Aplikacja ma własny wygląd",
-      "notInTheAppYet": "Jeszcze nie dostępne w aplikacji",
-      "linkAServerToUse": "Połącz serwer, aby go używać",
-      "opensInTheAppFrom": "Otwiera się w aplikacji z serwera",
-      "runsOnTheServer": "Uruchomione na serwerze",
-      "throughTheServer": "Przez serwer",
-      "inTheApp": "W aplikacji",
-      "webView": "Widok internetowy",
-      "onTheServer": "Na serwerze",
-      "appLook": "Wygląd aplikacji",
-      "notInTheApp": "Nie w aplikacji",
-      "safeMode": "Tryb bezpieczny",
-      "notRunning": "Nieaktywne",
-      "notInstalled": "Nie zainstalowane",
-      "notOnThisServer": "Nie na tym serwerze",
-      "thePluginIsNotInstalled": "Wtyczka nie jest zainstalowana na tym serwerze.",
-      "turnedOffOnTheServer": "Wyłączone na serwerze",
-      "itOpensHereAgainWhen": "Otworzy się tutaj ponownie, gdy administrator je włączy.",
-      "notRunningOnTheServer": "Nieaktywne na serwerze",
-      "theServerIsInSafe": "Serwer jest w trybie bezpiecznym, więc działają tylko wtyczki widoku.",
-      "thePluginDidNotStart": "Wtyczka nie została uruchomiona. Administrator może ją sprawdzić w sekcji Wtyczki.",
-      "thisPluginIsNotAvailable": "Ta wtyczka nie jest dostępna",
-      "itIsNotMadeFor": "Nie została stworzona dla aplikacji.",
-      "offOnThisServer": "wyłączone na tym serwerze",
-      "notRunningOnThisServer": "nieaktywne na tym serwerze",
-      "notOnThisServer2": "nie na tym serwerze",
-      "notInTheAppYet2": "Jeszcze nie w aplikacji | na tym serwerze",
-      "worksOnThis": "Działa na tym {{deviceWord}}",
-      "andServer": "{{DeviceWord}} i serwer",
-      "deviceOnly": "Tylko {{DeviceWord}} | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "Odśwież"
     },
@@ -416,6 +382,23 @@
       "notANumber": "To nie jest liczba",
       "atLeast": "Musi wynosić co najmniej {{min}}",
       "atMost": "Musi wynosić co najwyżej {{max}}"
+    },
+    "list": {
+      "on": "Włączony",
+      "off": "Wyłączony",
+      "safeMode": "Tryb awaryjny",
+      "notRunning": "Nieaktywny",
+      "notOnThisServer": "Brak na tym serwerze",
+      "thePluginIsNotInstalled": "Ten wtyczka nie jest zainstalowana na tym serwerze.",
+      "turnedOffOnTheServer": "Wyłączona na serwerze",
+      "itOpensHereAgainWhen": "Otworzy się ponownie, gdy administrator ją włączy.",
+      "notRunningOnTheServer": "Nie działa na serwerze",
+      "theServerIsInSafe": "Serwer jest w trybie awaryjnym, więc jego wtyczki nie działają.",
+      "thePluginDidNotStart": "Wtyczka nie została uruchomiona. Administrator może ją sprawdzić w sekcji Wtyczki.",
+      "needsAnUpdate": "Wymaga aktualizacji na serwerze",
+      "needsANewerApp": "Wymaga nowszej wersji aplikacji",
+      "nothingToOpen": "Brak treści do otwarcia",
+      "itHasNoPageFor": "Ta wtyczka nie ma strony w aplikacji."
     }
   },
   "sessions": {
@@ -907,11 +890,6 @@
       "tunnelCount_many": "{{count}} tuneli",
       "tunnelCount_other": "{{count}} tuneli",
       "runningOnServer": "{{connected}} uruchomionych na serwerze"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "Narzędzia uwierzytelniające"
     }
   },
   "docker": {
@@ -1809,43 +1787,10 @@
       "unitFile": "Plik jednostki",
       "notSet": "[nie ustawiono]"
     },
-    "backend": {
-      "relay": {
-        "notSignedIn": "Nie zalogowano",
-        "followFailed": "Śledzenie nieudane",
-        "connectionFailed": "Połączenie nieudane"
-      }
-    },
     "couldNotReadServices": "Nie udało się odczytać usług",
     "services2": "Usługi{{where}}",
     "title": "Usługi",
     "failedCount": "{{count}} nieudanych"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "Udostępnianie sesji",
-      "shareLink": "Udostępnij link"
-    },
-    "shareSessionView": {
-      "canWatch": "Może oglądać",
-      "canType": "Może pisać",
-      "n1Hour": "1 godzina",
-      "n8Hours": "8 godzin",
-      "n1Day": "1 dzień",
-      "n7Days": "7 dni",
-      "never": "Nigdy",
-      "shareSession": "Udostępnij sesję",
-      "anyoneWithTheLinkCan": "Każdy z linkiem może otworzyć ten terminal, gdy jest aktywny. Możesz cofnąć linki w Termix.",
-      "peopleWithTheLink": "Osoby z linkiem",
-      "expiresAfter": "Wygasa po",
-      "link": "Link",
-      "copy": "Kopiuj",
-      "share": "Udostępnij",
-      "makeLink": "Utwórz link",
-      "theServerGaveNoLink": "Serwer nie zwrócił linku",
-      "couldNotMakeALink": "Nie udało się utworzyć linku",
-      "linkCopied": "Link skopiowany"
-    }
   },
   "snippets": {
     "group": {
@@ -1934,32 +1879,6 @@
       "theFileNeedsASnippets": "Plik musi zawierać listę fragmentów lub folderów",
       "snippetNameAndContentAre": "Fragment {{value}}: wymagane są nazwa i zawartość",
       "folder": "Folder {{name}}: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "Ładowanie urządzeń Tailscale…",
-      "searchTailscaleDevices": "Szukaj urządzeń Tailscale…",
-      "searchTailscaleDevices2": "Szukaj urządzeń Tailscale",
-      "clearDeviceSearch": "Wyczyść wyszukiwanie urządzeń",
-      "refreshTailscaleDevices": "Odśwież urządzenia Tailscale",
-      "device": "Urządzenie",
-      "noTailnetAddress": "Brak adresu tailnet",
-      "tailscaleDevice": "Urządzenie Tailscale",
-      "tailscaleDevices": "Urządzenia Tailscale",
-      "addAHostThatConnects": "Dodaj hosta, który łączy się przez SSH Tailscale.",
-      "username": "Nazwa użytkownika",
-      "sshUsernameFor": "Nazwa użytkownika SSH dla {{value}}",
-      "addHost": "Dodaj hosta",
-      "noTailscaleDevicesMatchYour": "Żadne urządzenia Tailscale nie pasują do wyszukiwania.",
-      "noTailscaleDevicesFound": "Nie znaleziono urządzeń Tailscale.",
-      "noTailscaleApiKeyIs": "Na tym serwerze nie skonfigurowano klucza API Tailscale. Poproś administratora o dodanie klucza.",
-      "youDoNotHavePermission": "Nie masz uprawnień do wyświetlania listy urządzeń Tailscale.",
-      "couldNotLoadTailscaleDevices": "Nie udało się załadować urządzeń Tailscale. Odśwież, aby spróbować ponownie.",
-      "tailscaleIsUnavailableOnThis": "Tailscale jest niedostępny na tym serwerze."
     }
   },
   "terminal": {
@@ -2269,10 +2188,6 @@
       "wakeOnLanSentTo": "Wake-on-LAN wysłany do {{name}}",
       "failedToSendWakeOn": "Nie udało się wysłać pakietu Wake-on-LAN",
       "noServer": "Brak serwera"
-    },
-    "wakeCard": {
-      "wakeOnLan": "Wake on LAN",
-      "wake": "Uruchom {{value}}"
     }
   },
   "analytics": {
@@ -2728,7 +2643,6 @@
     "chooseWhatEachHostRow": "Wybierz, co ma wyświetlać każdy wiersz hosta",
     "credentials2": "Dane logowania",
     "savedPasswordsAndKeys": "Zapisane hasła i klucze",
-    "tailscaleDevices": "Urządzenia Tailscale",
     "refresh": "Odśwież",
     "rowDensityFollowsSettingsAppearance": "Gęstość wierszy jest zgodna z ustawieniami Wyglądu.",
     "clearAllFilters": "Wyczyść wszystkie filtry",
@@ -3315,29 +3229,28 @@
       "nothingHasBeenLogged": "Nie zarejestrowano żadnych wpisów."
     },
     "plugins": {
-      "worksOnThis": "Działa na tym {{deviceWord}}",
-      "needsTheServer": "Wymaga serwera",
-      "notInTheApp": "Brak w aplikacji",
-      "needsANewerVersionOf": "Wymaga nowszej wersji aplikacji",
-      "updateThePluginOnThe": "Aktualizuj wtyczkę na serwerze",
-      "inTheApp": "W aplikacji",
-      "onThisServer": "Na tym serwerze",
-      "version": "Wersja",
-      "needsPluginApi": "Wymaga API wtyczek",
-      "thisAppHas": "Ta aplikacja ma",
-      "note": "Uwaga",
-      "open": "Otwórz",
-      "openFromAHostS": "Otwórz {{name}} z menu hosta.",
       "plugins": "Wtyczki",
-      "everything": "Wszystko",
-      "thisDeviceWorksWithNo": "To urządzenie działa bez serwera. Połącz serwer, aby dodać funkcje, które go wymagają.",
-      "pluginsOnAndHowEach": "Wtyczki na {{account}} i sposób ich wyświetlania w aplikacji. Przeciągnij w dół, aby sprawdzić ponownie.",
-      "whatRunsOnThisAnd": "Co działa na tym {{deviceWord}}, a co przechodzi przez {{account}}.",
+      "managedOnTheWeb": "Wtyczki są instalowane, aktualizowane i włączane lub wyłączane w aplikacji internetowej.",
+      "community": "Społecznościowe",
+      "noLongerMaintained": "Nieaktualizowane",
+      "frozenAll": "Zespół Termixu nie rozwija już tych wtyczek. Działają nadal, ale nie otrzymują nowych funkcji. Ktoś ze społeczności może przejąć ich opiekę.",
+      "frozenOne": "Zespół Termixu nie rozwija już tej wtyczki. Działa nadal, ale nie otrzymuje nowych funkcji.",
+      "newMaintainer": "Nowy opiekun: {{developer}}",
+      "switchOnTheWeb": "Administrator może przełączyć się na ich kopię w aplikacji internetowej.",
+      "state": "Stan",
+      "version": "Wersja",
+      "open": "Otwórz",
+      "openPage": "Otwórz {{page}}",
+      "settings": "Ustawienia",
+      "openFromAHostS": "Otwórz ją z menu hosta.",
+      "noPageInTheApp": "Ta wtyczka nie ma strony w aplikacji.",
+      "noServerLinked": "Brak połączonego serwera",
+      "pluginsComeFromAServer": "Wtyczki pochodzą z serwera Termix. Połącz go, aby zobaczyć jego wtyczki tutaj.",
+      "noPlugins": "Brak wtyczek",
+      "addSomeOnTheWeb": "Nikt jeszcze nie dodał wtyczki do {{account}}.",
       "noPluginList": "Brak listy wtyczek",
       "theServerDidNotSend": "Serwer nie przesłał swoich wtyczek. Przeciągnij w dół, aby spróbować ponownie.",
-      "serversOlderThan29": "Serwery starsze niż 2.9 mają wszystkie funkcje wbudowane.",
-      "nothingToShow": "Brak danych do wyświetlenia",
-      "notSentByThisServer": "Nie przesłane przez ten serwer"
+      "serversOlderThan29": "Serwery starsze niż 2.9 mają wszystkie funkcje wbudowane."
     },
     "restoreBackup": {
       "replaceLocalData": "Zastąpić dane lokalne?",

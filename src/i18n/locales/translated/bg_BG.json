@@ -370,40 +370,6 @@
       "theAppDoesNotLet": "Приложението не позволява на плъгините да използват този маршрут.",
       "thisBuildCanTReach": "Тази версия не може да достигне до този сървър безопасно."
     },
-    "support": {
-      "needsANewerVersionOf": "Изисква по-нова версия на приложението",
-      "updateThePluginOnThe": "Актуализирайте плъгина на сървъра",
-      "theAppHasItsOwn": "Приложението има собствен външен вид",
-      "notInTheAppYet": "Още не е в приложението",
-      "linkAServerToUse": "Свържете сървър, за да го използвате",
-      "opensInTheAppFrom": "Отваря се в приложението от сървъра",
-      "runsOnTheServer": "Работи на сървъра",
-      "throughTheServer": "Чрез сървъра",
-      "inTheApp": "В приложението",
-      "webView": "Уеб изглед",
-      "onTheServer": "На сървъра",
-      "appLook": "Изглед на приложението",
-      "notInTheApp": "Не е в приложението",
-      "safeMode": "Безопасен режим",
-      "notRunning": "Не работи",
-      "notInstalled": "Не е инсталиран",
-      "notOnThisServer": "Не е на този сървър",
-      "thePluginIsNotInstalled": "Плъгинът не е инсталиран на този сървър.",
-      "turnedOffOnTheServer": "Изключен на сървъра",
-      "itOpensHereAgainWhen": "Ще се отвори отново тук, когато администратор го включи.",
-      "notRunningOnTheServer": "Не работи на сървъра",
-      "theServerIsInSafe": "Сървърът е в безопасен режим, затова работят само плъгини за изглед.",
-      "thePluginDidNotStart": "Плъгинът не стартира. Администратор може да го провери в Плъгини.",
-      "thisPluginIsNotAvailable": "Този плъгин не е наличен",
-      "itIsNotMadeFor": "Не е създаден за приложението.",
-      "offOnThisServer": "изключен на този сървър",
-      "notRunningOnThisServer": "не работи на този сървър",
-      "notOnThisServer2": "не е на този сървър",
-      "notInTheAppYet2": "Още не е в приложението | на този сървър",
-      "worksOnThis": "Работи на това {{deviceWord}}",
-      "andServer": "{{DeviceWord}} и сървър",
-      "deviceOnly": "Само {{DeviceWord}} | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "Презареждане"
     },
@@ -416,6 +382,23 @@
       "notANumber": "Това не е число",
       "atLeast": "Трябва да бъде {{min}} или повече",
       "atMost": "Трябва да бъде {{max}} или по-малко"
+    },
+    "list": {
+      "on": "Включен",
+      "off": "Изключен",
+      "safeMode": "Safe mode",
+      "notRunning": "Не работи",
+      "notOnThisServer": "Не е на този сървър",
+      "thePluginIsNotInstalled": "Добавката не е инсталирана на този сървър.",
+      "turnedOffOnTheServer": "Изключена на сървъра",
+      "itOpensHereAgainWhen": "Ще се появи отново тук, когато администратор я включи.",
+      "notRunningOnTheServer": "Не работи на сървъра",
+      "theServerIsInSafe": "Сървърът е в safe mode, затова добавките му не работят.",
+      "thePluginDidNotStart": "Добавката не стартира. Администратор може да я провери в Plugins.",
+      "needsAnUpdate": "Изисква актуализация на сървъра",
+      "needsANewerApp": "Изисква по-нова версия на приложението",
+      "nothingToOpen": "Няма нищо за отваряне тук",
+      "itHasNoPageFor": "Тази добавка няма страница за приложението."
     }
   },
   "sessions": {
@@ -893,11 +876,6 @@
       "tunnelCount_one": "{{count}} тунел",
       "tunnelCount_other": "{{count}} тунела",
       "runningOnServer": "{{connected}} работят на сървъра"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "Инструменти за идентификация"
     }
   },
   "docker": {
@@ -1791,43 +1769,10 @@
       "unitFile": "Файл на единицата",
       "notSet": "[не е зададено]"
     },
-    "backend": {
-      "relay": {
-        "notSignedIn": "Не сте влезли",
-        "followFailed": "Следенето се провали",
-        "connectionFailed": "Свързването се провали"
-      }
-    },
     "couldNotReadServices": "Не може да се заредят услугите",
     "services2": "Услуги{{where}}",
     "title": "Услуги",
     "failedCount": "{{count}} провалени"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "Споделяне на сесия",
-      "shareLink": "Сподели връзка"
-    },
-    "shareSessionView": {
-      "canWatch": "Може да гледа",
-      "canType": "Може да въвежда",
-      "n1Hour": "1 час",
-      "n8Hours": "8 часа",
-      "n1Day": "1 ден",
-      "n7Days": "7 дни",
-      "never": "Никога",
-      "shareSession": "Сподели сесия",
-      "anyoneWithTheLinkCan": "Всеки, който има връзката, може да отвори този терминал, докато сесията е активна. Можете да отмените връзките в Termix.",
-      "peopleWithTheLink": "Хора с връзката",
-      "expiresAfter": "Изтича след",
-      "link": "Връзка",
-      "copy": "Копирай",
-      "share": "Сподели",
-      "makeLink": "Създай връзка",
-      "theServerGaveNoLink": "Сървърът не предостави връзка",
-      "couldNotMakeALink": "Не може да се създаде връзка",
-      "linkCopied": "Връзката е копирана"
-    }
   },
   "snippets": {
     "group": {
@@ -1912,32 +1857,6 @@
       "theFileNeedsASnippets": "Файлът трябва да съдържа списък със снипети или папки",
       "snippetNameAndContentAre": "Снипет {{value}}: името и съдържанието са задължителни",
       "folder": "Папка {{name}}: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "Зареждане на Tailscale устройства…",
-      "searchTailscaleDevices": "Търсене на Tailscale устройства…",
-      "searchTailscaleDevices2": "Търсене на устройства в Tailscale",
-      "clearDeviceSearch": "Изчистване на търсенето на устройства",
-      "refreshTailscaleDevices": "Опресняване на устройствата в Tailscale",
-      "device": "Устройство",
-      "noTailnetAddress": "Няма tailnet адрес",
-      "tailscaleDevice": "Устройство в Tailscale",
-      "tailscaleDevices": "Устройства в Tailscale",
-      "addAHostThatConnects": "Добавете хост, който се свързва чрез Tailscale SSH.",
-      "username": "Потребителско име",
-      "sshUsernameFor": "SSH потребителско име за {{value}}",
-      "addHost": "Добавяне на хост",
-      "noTailscaleDevicesMatchYour": "Няма устройства в Tailscale, които да съвпадат с търсенето ви.",
-      "noTailscaleDevicesFound": "Не са намерени устройства в Tailscale.",
-      "noTailscaleApiKeyIs": "На този сървър не е конфигуриран API ключ за Tailscale. Попитайте администратор да добави такъв.",
-      "youDoNotHavePermission": "Нямате разрешение за извличане на списък с устройства в Tailscale.",
-      "couldNotLoadTailscaleDevices": "Не може да се заредят устройствата в Tailscale. Опреснете, за да опитате отново.",
-      "tailscaleIsUnavailableOnThis": "Tailscale не е наличен на този сървър."
     }
   },
   "terminal": {
@@ -2241,10 +2160,6 @@
       "wakeOnLanSentTo": "Wake-on-LAN изпратен до {{name}}",
       "failedToSendWakeOn": "Грешка при изпращане на Wake-on-LAN пакет",
       "noServer": "Няма сървър"
-    },
-    "wakeCard": {
-      "wakeOnLan": "Wake on LAN",
-      "wake": "Събуди {{value}}"
     }
   },
   "analytics": {
@@ -2698,7 +2613,6 @@
     "chooseWhatEachHostRow": "Изберете какво да показва всеки ред с хост",
     "credentials2": "Удостоверения",
     "savedPasswordsAndKeys": "Запазени пароли и ключове",
-    "tailscaleDevices": "Tailscale устройства",
     "refresh": "Опресняване",
     "rowDensityFollowsSettingsAppearance": "Плътността на редовете следва настройките за външен вид.",
     "clearAllFilters": "Изчистване на всички филтри",
@@ -3277,29 +3191,28 @@
       "nothingHasBeenLogged": "Нищо не е записано в логовете."
     },
     "plugins": {
-      "worksOnThis": "Работи на това {{deviceWord}}",
-      "needsTheServer": "Изисква сървър",
-      "notInTheApp": "Не е в приложението",
-      "needsANewerVersionOf": "Изисква по-нова версия на приложението",
-      "updateThePluginOnThe": "Актуализирайте плъгина на сървъра",
-      "inTheApp": "В приложението",
-      "onThisServer": "На този сървър",
-      "version": "Версия",
-      "needsPluginApi": "Изисква API за плъгини",
-      "thisAppHas": "Това приложение има",
-      "note": "Забележка",
-      "open": "Отваряне",
-      "openFromAHostS": "Отворете {{name}} от менюто на хоста.",
       "plugins": "Плъгини",
-      "everything": "Всичко",
-      "thisDeviceWorksWithNo": "Това устройство работи без сървър. Свържете сървър, за да добавите функциите, които изискват такъв.",
-      "pluginsOnAndHowEach": "Плъгини за {{account}} и как всеки от тях се показва в приложението. Повлечете надолу, за да проверите отново.",
-      "whatRunsOnThisAnd": "Какво работи на това {{deviceWord}} и какво минава през {{account}}.",
+      "managedOnTheWeb": "Добавките се инсталират, актуализират и включват или изключват в уеб приложението.",
+      "community": "Общност",
+      "noLongerMaintained": "Вече не се поддържа",
+      "frozenAll": "Екипът на Termix вече не работи по тези добавки. Те продължават да работят, но нямат нови функции. Някой от общността може да поеме поддръжката им.",
+      "frozenOne": "Екипът на Termix вече не работи по тази добавка. Тя продължава да работи, но няма нови функции.",
+      "newMaintainer": "Нов поддържащ разработчик: {{developer}}",
+      "switchOnTheWeb": "Администратор може да превключи към тяхното копие в уеб приложението.",
+      "state": "Състояние",
+      "version": "Версия",
+      "open": "Отваряне",
+      "openPage": "Отвори {{page}}",
+      "settings": "Настройки",
+      "openFromAHostS": "Отворете я от менюто на хост.",
+      "noPageInTheApp": "Тази добавка няма страница за приложението.",
+      "noServerLinked": "Няма свързан сървър",
+      "pluginsComeFromAServer": "Добавките идват от Termix сървър. Свържете такъв, за да видите неговите добавки тук.",
+      "noPlugins": "Няма добавки",
+      "addSomeOnTheWeb": "Все още никой не е добавил добавка към {{account}}.",
       "noPluginList": "Няма списък с плъгини",
       "theServerDidNotSend": "Сървърът не изпрати плъгините си. Повлечете надолу, за да опитате отново.",
-      "serversOlderThan29": "Сървърите, по-стари от 2.9, имат всички функции вградени.",
-      "nothingToShow": "Няма какво да се покаже",
-      "notSentByThisServer": "Не е изпратен от този сървър"
+      "serversOlderThan29": "Сървърите, по-стари от 2.9, имат всички функции вградени."
     },
     "restoreBackup": {
       "replaceLocalData": "Да се заменят местните данни?",

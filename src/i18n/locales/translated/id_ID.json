@@ -370,40 +370,6 @@
       "theAppDoesNotLet": "Aplikasi tidak mengizinkan plugin menggunakan rute ini.",
       "thisBuildCanTReach": "Build ini tidak dapat menjangkau server ini dengan aman."
     },
-    "support": {
-      "needsANewerVersionOf": "Memerlukan versi aplikasi yang lebih baru",
-      "updateThePluginOnThe": "Perbarui plugin di server",
-      "theAppHasItsOwn": "Aplikasi memiliki tampilan sendiri",
-      "notInTheAppYet": "Belum ada di aplikasi",
-      "linkAServerToUse": "Hubungkan server untuk menggunakannya",
-      "opensInTheAppFrom": "Terbuka di aplikasi dari server",
-      "runsOnTheServer": "Berjalan di server",
-      "throughTheServer": "Melalui server",
-      "inTheApp": "Di dalam aplikasi",
-      "webView": "Tampilan web",
-      "onTheServer": "Di server",
-      "appLook": "Tampilan aplikasi",
-      "notInTheApp": "Tidak ada di aplikasi",
-      "safeMode": "Mode aman",
-      "notRunning": "Tidak berjalan",
-      "notInstalled": "Tidak terpasang",
-      "notOnThisServer": "Tidak ada di server ini",
-      "thePluginIsNotInstalled": "Plugin tidak terpasang di server ini.",
-      "turnedOffOnTheServer": "Dimatikan di server",
-      "itOpensHereAgainWhen": "Ini akan terbuka di sini lagi ketika admin mengaktifkannya.",
-      "notRunningOnTheServer": "Tidak berjalan di server",
-      "theServerIsInSafe": "Server berada dalam mode aman, sehingga hanya plugin tampilan yang berjalan.",
-      "thePluginDidNotStart": "Plugin tidak berhasil dimulai. Admin dapat memeriksanya di Plugin.",
-      "thisPluginIsNotAvailable": "Plugin ini tidak tersedia",
-      "itIsNotMadeFor": "Plugin ini tidak dibuat untuk aplikasi.",
-      "offOnThisServer": "dimatikan di server ini",
-      "notRunningOnThisServer": "tidak berjalan di server ini",
-      "notOnThisServer2": "tidak ada di server ini",
-      "notInTheAppYet2": "Belum ada di aplikasi | di server ini",
-      "worksOnThis": "Berfungsi di {{deviceWord}} ini",
-      "andServer": "{{DeviceWord}} dan server",
-      "deviceOnly": "Hanya {{DeviceWord}} | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "Muat ulang"
     },
@@ -416,6 +382,23 @@
       "notANumber": "Bukan angka",
       "atLeast": "Harus {{min}} atau lebih",
       "atMost": "Harus {{max}} atau kurang"
+    },
+    "list": {
+      "on": "Aktif",
+      "off": "Nonaktif",
+      "safeMode": "Mode aman",
+      "notRunning": "Tidak berjalan",
+      "notOnThisServer": "Tidak ada di server ini",
+      "thePluginIsNotInstalled": "Plugin tidak terinstal di server ini.",
+      "turnedOffOnTheServer": "Dimatikan di server",
+      "itOpensHereAgainWhen": "Ini akan terbuka di sini lagi ketika admin mengaktifkannya.",
+      "notRunningOnTheServer": "Tidak berjalan di server",
+      "theServerIsInSafe": "Server berada dalam mode aman, sehingga pluginnya tidak berjalan.",
+      "thePluginDidNotStart": "Plugin tidak berhasil dimulai. Admin dapat memeriksanya di Plugin.",
+      "needsAnUpdate": "Perlu pembaruan di server",
+      "needsANewerApp": "Memerlukan versi aplikasi yang lebih baru",
+      "nothingToOpen": "Tidak ada yang bisa dibuka di sini",
+      "itHasNoPageFor": "Plugin ini tidak memiliki halaman untuk aplikasi."
     }
   },
   "sessions": {
@@ -886,11 +869,6 @@
       "tunnels": "Terowongan",
       "tunnelCount_other": "{{count}} terowongan",
       "runningOnServer": "{{connected}} berjalan di server"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "Alat Kredensial"
     }
   },
   "docker": {
@@ -1782,43 +1760,10 @@
       "unitFile": "File unit",
       "notSet": "[tidak diatur]"
     },
-    "backend": {
-      "relay": {
-        "notSignedIn": "Belum masuk",
-        "followFailed": "Ikuti gagal",
-        "connectionFailed": "Koneksi gagal"
-      }
-    },
     "couldNotReadServices": "Tidak dapat membaca layanan",
     "services2": "Layanan{{where}}",
     "title": "Layanan",
     "failedCount": "{{count}} gagal"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "Berbagi sesi",
-      "shareLink": "Bagikan tautan"
-    },
-    "shareSessionView": {
-      "canWatch": "Dapat menonton",
-      "canType": "Dapat mengetik",
-      "n1Hour": "1 jam",
-      "n8Hours": "8 jam",
-      "n1Day": "1 hari",
-      "n7Days": "7 hari",
-      "never": "Tidak pernah",
-      "shareSession": "Bagikan sesi",
-      "anyoneWithTheLinkCan": "Siapa pun yang memiliki tautan dapat membuka terminal ini selama berjalan. Anda dapat mencabut tautan di Termix.",
-      "peopleWithTheLink": "Orang dengan tautan",
-      "expiresAfter": "Kadaluarsa setelah",
-      "link": "Tautan",
-      "copy": "Salin",
-      "share": "Bagikan",
-      "makeLink": "Buat tautan",
-      "theServerGaveNoLink": "Server tidak memberikan tautan",
-      "couldNotMakeALink": "Tidak dapat membuat tautan",
-      "linkCopied": "Tautan disalin"
-    }
   },
   "snippets": {
     "group": {
@@ -1901,32 +1846,6 @@
       "theFileNeedsASnippets": "File tersebut memerlukan daftar snippets atau folder",
       "snippetNameAndContentAre": "Snippet {{value}}: nama dan konten wajib diisi",
       "folder": "Folder {{name}}: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "Memuat perangkat Tailscale…",
-      "searchTailscaleDevices": "Cari perangkat Tailscale…",
-      "searchTailscaleDevices2": "Cari perangkat Tailscale",
-      "clearDeviceSearch": "Hapus pencarian perangkat",
-      "refreshTailscaleDevices": "Muat ulang perangkat Tailscale",
-      "device": "Perangkat",
-      "noTailnetAddress": "Tidak ada alamat tailnet",
-      "tailscaleDevice": "Perangkat Tailscale",
-      "tailscaleDevices": "Perangkat Tailscale",
-      "addAHostThatConnects": "Tambahkan host yang terhubung dengan Tailscale SSH.",
-      "username": "Nama pengguna",
-      "sshUsernameFor": "Nama pengguna SSH untuk {{value}}",
-      "addHost": "Tambah host",
-      "noTailscaleDevicesMatchYour": "Tidak ada perangkat Tailscale yang cocok dengan pencarian Anda.",
-      "noTailscaleDevicesFound": "Tidak ada perangkat Tailscale ditemukan.",
-      "noTailscaleApiKeyIs": "Tidak ada kunci API Tailscale yang dikonfigurasi di server ini. Minta administrator untuk menambahkannya.",
-      "youDoNotHavePermission": "Anda tidak memiliki izin untuk melihat daftar perangkat Tailscale.",
-      "couldNotLoadTailscaleDevices": "Gagal memuat perangkat Tailscale. Muat ulang untuk mencoba lagi.",
-      "tailscaleIsUnavailableOnThis": "Tailscale tidak tersedia di server ini."
     }
   },
   "terminal": {
@@ -2227,10 +2146,6 @@
       "wakeOnLanSentTo": "Wake-on-LAN dikirim ke {{name}}",
       "failedToSendWakeOn": "Gagal mengirim paket Wake-on-LAN",
       "noServer": "Tidak ada server"
-    },
-    "wakeCard": {
-      "wakeOnLan": "Wake on LAN",
-      "wake": "Bangunkan {{value}}"
     }
   },
   "analytics": {
@@ -2683,7 +2598,6 @@
     "chooseWhatEachHostRow": "Pilih apa yang ditampilkan setiap baris host",
     "credentials2": "Kredensial",
     "savedPasswordsAndKeys": "Kata sandi dan kunci yang disimpan",
-    "tailscaleDevices": "Perangkat Tailscale",
     "refresh": "Muat ulang",
     "rowDensityFollowsSettingsAppearance": "Kepadatan baris mengikuti Pengaturan, Tampilan.",
     "clearAllFilters": "Hapus semua filter",
@@ -3258,29 +3172,28 @@
       "nothingHasBeenLogged": "Tidak ada yang dicatat."
     },
     "plugins": {
-      "worksOnThis": "Berfungsi di {{deviceWord}} ini",
-      "needsTheServer": "Memerlukan server",
-      "notInTheApp": "Tidak ada di aplikasi",
-      "needsANewerVersionOf": "Memerlukan versi aplikasi yang lebih baru",
-      "updateThePluginOnThe": "Perbarui plugin di server",
-      "inTheApp": "Di aplikasi",
-      "onThisServer": "Di server ini",
-      "version": "Versi",
-      "needsPluginApi": "Memerlukan API plugin",
-      "thisAppHas": "Aplikasi ini memiliki",
-      "note": "Catatan",
-      "open": "Buka",
-      "openFromAHostS": "Buka {{name}} dari menu host.",
       "plugins": "Plugin",
-      "everything": "Semua",
-      "thisDeviceWorksWithNo": "Perangkat ini berfungsi tanpa server. Hubungkan server untuk menambahkan fitur yang memerlukannya.",
-      "pluginsOnAndHowEach": "Plugin di {{account}} dan bagaimana masing-masing ditampilkan di aplikasi. Tarik ke bawah untuk memeriksa lagi.",
-      "whatRunsOnThisAnd": "Apa yang berjalan di {{deviceWord}} ini dan apa yang melalui {{account}}.",
+      "managedOnTheWeb": "Plugin diinstal, diperbarui, dan diaktifkan atau dinonaktifkan di aplikasi web.",
+      "community": "Komunitas",
+      "noLongerMaintained": "Tidak lagi dipelihara",
+      "frozenAll": "Tim Termix tidak lagi mengerjakan plugin-plugin ini. Mereka masih berjalan, tetapi tidak mendapatkan fitur baru. Seseorang dari komunitas mungkin akan mengambil alihnya.",
+      "frozenOne": "Tim Termix tidak lagi mengerjakan plugin ini. Plugin ini masih berjalan, tetapi tidak mendapatkan fitur baru.",
+      "newMaintainer": "Pemelihara baru: {{developer}}",
+      "switchOnTheWeb": "Admin dapat beralih ke salinannya di aplikasi web.",
+      "state": "Status",
+      "version": "Versi",
+      "open": "Buka",
+      "openPage": "Buka {{page}}",
+      "settings": "Pengaturan",
+      "openFromAHostS": "Buka dari menu host.",
+      "noPageInTheApp": "Plugin ini tidak memiliki halaman untuk aplikasi.",
+      "noServerLinked": "Tidak ada server yang terhubung",
+      "pluginsComeFromAServer": "Plugin berasal dari server Termix. Hubungkan satu untuk melihat pluginnya di sini.",
+      "noPlugins": "Tidak ada plugin",
+      "addSomeOnTheWeb": "Belum ada yang menambahkan plugin ke {{account}}.",
       "noPluginList": "Tidak ada daftar plugin",
       "theServerDidNotSend": "Server tidak mengirim pluginnya. Tarik ke bawah untuk mencoba lagi.",
-      "serversOlderThan29": "Server versi sebelum 2.9 memiliki semua fitur bawaan.",
-      "nothingToShow": "Tidak ada yang ditampilkan",
-      "notSentByThisServer": "Tidak dikirim oleh server ini"
+      "serversOlderThan29": "Server versi sebelum 2.9 memiliki semua fitur bawaan."
     },
     "restoreBackup": {
       "replaceLocalData": "Ganti data lokal?",

@@ -370,40 +370,6 @@
       "theAppDoesNotLet": "应用不允许插件使用此路由。",
       "thisBuildCanTReach": "此构建版本无法安全地连接到此服务器。"
     },
-    "support": {
-      "needsANewerVersionOf": "需要更新版本的应用",
-      "updateThePluginOnThe": "更新服务器上的插件",
-      "theAppHasItsOwn": "应用自带外观",
-      "notInTheAppYet": "尚未集成到应用中",
-      "linkAServerToUse": "关联服务器以使用",
-      "opensInTheAppFrom": "从服务器在应用中打开",
-      "runsOnTheServer": "在服务器上运行",
-      "throughTheServer": "通过服务器",
-      "inTheApp": "在应用中",
-      "webView": "网页视图",
-      "onTheServer": "在服务器上",
-      "appLook": "应用外观",
-      "notInTheApp": "不在应用中",
-      "safeMode": "安全模式",
-      "notRunning": "未运行",
-      "notInstalled": "未安装",
-      "notOnThisServer": "不在此服务器上",
-      "thePluginIsNotInstalled": "此服务器上未安装该插件。",
-      "turnedOffOnTheServer": "在服务器上已关闭",
-      "itOpensHereAgainWhen": "管理员开启后，它将再次在此处打开。",
-      "notRunningOnTheServer": "未在服务器上运行",
-      "theServerIsInSafe": "服务器处于安全模式，因此仅运行外观类插件。",
-      "thePluginDidNotStart": "插件未启动。管理员可以在“插件”中检查它。",
-      "thisPluginIsNotAvailable": "此插件不可用",
-      "itIsNotMadeFor": "它不是为应用制作的。",
-      "offOnThisServer": "在此服务器上已关闭",
-      "notRunningOnThisServer": "未在此服务器上运行",
-      "notOnThisServer2": "不在此服务器上",
-      "notInTheAppYet2": "尚未集成到应用中 | 在此服务器上",
-      "worksOnThis": "在此 {{deviceWord}} 上可用",
-      "andServer": "{{DeviceWord}} 和服务器",
-      "deviceOnly": "仅限 {{DeviceWord}} | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "重新加载"
     },
@@ -416,6 +382,23 @@
       "notANumber": "这不是一个数字",
       "atLeast": "必须为 {{min}} 或更大",
       "atMost": "必须为 {{max}} 或更小"
+    },
+    "list": {
+      "on": "已开启",
+      "off": "已关闭",
+      "safeMode": "安全模式",
+      "notRunning": "未运行",
+      "notOnThisServer": "此服务器上未安装",
+      "thePluginIsNotInstalled": "此插件未在此服务器上安装。",
+      "turnedOffOnTheServer": "已在服务器上关闭",
+      "itOpensHereAgainWhen": "管理员开启后，它将再次在此处打开。",
+      "notRunningOnTheServer": "未在服务器上运行",
+      "theServerIsInSafe": "服务器处于安全模式，因此其插件不会运行。",
+      "thePluginDidNotStart": "插件未能启动。管理员可以在“插件”中进行检查。",
+      "needsAnUpdate": "需要在服务器上更新",
+      "needsANewerApp": "需要更新应用程序版本",
+      "nothingToOpen": "此处无内容可打开",
+      "itHasNoPageFor": "此插件没有对应应用程序的页面。"
     }
   },
   "sessions": {
@@ -885,11 +868,6 @@
       "tunnels": "隧道",
       "tunnelCount_other": "{{count}} 个隧道",
       "runningOnServer": "{{connected}} 在服务器上运行"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "凭据工具"
     }
   },
   "docker": {
@@ -1781,43 +1759,10 @@
       "unitFile": "单元文件",
       "notSet": "[未设置]"
     },
-    "backend": {
-      "relay": {
-        "notSignedIn": "未登录",
-        "followFailed": "跟随失败",
-        "connectionFailed": "连接失败"
-      }
-    },
     "couldNotReadServices": "无法读取服务",
     "services2": "服务{{where}}",
     "title": "服务",
     "failedCount": "{{count}} 个失败"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "会话共享",
-      "shareLink": "分享链接"
-    },
-    "shareSessionView": {
-      "canWatch": "可观看",
-      "canType": "可输入",
-      "n1Hour": "1 小时",
-      "n8Hours": "8 小时",
-      "n1Day": "1 天",
-      "n7Days": "7 天",
-      "never": "永不过期",
-      "shareSession": "共享会话",
-      "anyoneWithTheLinkCan": "任何拥有链接的人都可以在此终端运行时打开它。您可以在 Termix 中撤销链接。",
-      "peopleWithTheLink": "拥有链接的人",
-      "expiresAfter": "过期时间",
-      "link": "链接",
-      "copy": "复制",
-      "share": "分享",
-      "makeLink": "生成链接",
-      "theServerGaveNoLink": "服务器未返回链接",
-      "couldNotMakeALink": "无法生成链接",
-      "linkCopied": "链接已复制"
-    }
   },
   "snippets": {
     "group": {
@@ -1900,32 +1845,6 @@
       "theFileNeedsASnippets": "文件需要包含代码片段或文件夹列表",
       "snippetNameAndContentAre": "代码片段 {{value}}：名称和内容是必需的",
       "folder": "文件夹 {{name}}：{{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "正在加载 Tailscale 设备…",
-      "searchTailscaleDevices": "搜索 Tailscale 设备…",
-      "searchTailscaleDevices2": "搜索 Tailscale 设备",
-      "clearDeviceSearch": "清除设备搜索",
-      "refreshTailscaleDevices": "刷新 Tailscale 设备",
-      "device": "设备",
-      "noTailnetAddress": "无 tailnet 地址",
-      "tailscaleDevice": "Tailscale 设备",
-      "tailscaleDevices": "Tailscale 设备",
-      "addAHostThatConnects": "添加通过 Tailscale SSH 连接的主机。",
-      "username": "用户名",
-      "sshUsernameFor": "{{value}} 的 SSH 用户名",
-      "addHost": "添加主机",
-      "noTailscaleDevicesMatchYour": "没有 Tailscale 设备匹配您的搜索。",
-      "noTailscaleDevicesFound": "未找到 Tailscale 设备。",
-      "noTailscaleApiKeyIs": "此服务器上未配置 Tailscale API 密钥。请联系管理员添加。",
-      "youDoNotHavePermission": "您无权列出 Tailscale 设备。",
-      "couldNotLoadTailscaleDevices": "无法加载 Tailscale 设备。请刷新重试。",
-      "tailscaleIsUnavailableOnThis": "此服务器上的 Tailscale 不可用。"
     }
   },
   "terminal": {
@@ -2226,10 +2145,6 @@
       "wakeOnLanSentTo": "已向 {{name}} 发送 Wake-on-LAN",
       "failedToSendWakeOn": "发送 Wake-on-LAN 数据包失败",
       "noServer": "无服务器"
-    },
-    "wakeCard": {
-      "wakeOnLan": "Wake on LAN",
-      "wake": "唤醒 {{value}}"
     }
   },
   "analytics": {
@@ -2682,7 +2597,6 @@
     "chooseWhatEachHostRow": "选择每行主机显示的内容",
     "credentials2": "凭据",
     "savedPasswordsAndKeys": "已保存的密码和密钥",
-    "tailscaleDevices": "Tailscale 设备",
     "refresh": "刷新",
     "rowDensityFollowsSettingsAppearance": "行密度遵循“设置”中的“外观”选项。",
     "clearAllFilters": "清除所有筛选条件",
@@ -3257,29 +3171,28 @@
       "nothingHasBeenLogged": "尚未记录任何内容。"
     },
     "plugins": {
-      "worksOnThis": "在此 {{deviceWord}} 上运行",
-      "needsTheServer": "需要服务器",
-      "notInTheApp": "不在应用中",
-      "needsANewerVersionOf": "需要更新的应用版本",
-      "updateThePluginOnThe": "在服务器上更新插件",
-      "inTheApp": "在应用中",
-      "onThisServer": "在此服务器上",
-      "version": "版本",
-      "needsPluginApi": "需要插件 API",
-      "thisAppHas": "此应用具有",
-      "note": "注意",
-      "open": "打开",
-      "openFromAHostS": "从主机菜单中打开 {{name}}。",
       "plugins": "插件",
-      "everything": "全部",
-      "thisDeviceWorksWithNo": "此设备无需服务器即可工作。关联服务器以添加需要服务器的功能。",
-      "pluginsOnAndHowEach": "{{account}} 上的插件及其在应用中的显示方式。下拉以重新检查。",
-      "whatRunsOnThisAnd": "在此 {{deviceWord}} 上运行的内容以及通过 {{account}} 传输的内容。",
+      "managedOnTheWeb": "插件的安装、更新以及开启或关闭均在 Web 应用中管理。",
+      "community": "社区",
+      "noLongerMaintained": "不再维护",
+      "frozenAll": "Termix 团队已不再维护这些插件。它们仍可运行，但不会获得新功能。社区成员可能会接手维护。",
+      "frozenOne": "Termix 团队已不再维护此插件。它仍可运行，但不会获得新功能。",
+      "newMaintainer": "新维护者：{{developer}}",
+      "switchOnTheWeb": "管理员可以在 Web 应用中切换到他们的副本。",
+      "state": "状态",
+      "version": "版本",
+      "open": "打开",
+      "openPage": "打开 {{page}}",
+      "settings": "设置",
+      "openFromAHostS": "从主机的菜单中打开它。",
+      "noPageInTheApp": "此插件没有对应应用程序的页面。",
+      "noServerLinked": "未链接服务器",
+      "pluginsComeFromAServer": "插件来自 Termix 服务器。链接一个服务器以在此处查看其插件。",
+      "noPlugins": "无插件",
+      "addSomeOnTheWeb": "尚未有人为 {{account}} 添加插件。",
       "noPluginList": "无插件列表",
       "theServerDidNotSend": "服务器未发送其插件。下拉以重试。",
-      "serversOlderThan29": "2.9 之前的服务器版本内置了所有功能。",
-      "nothingToShow": "无内容显示",
-      "notSentByThisServer": "未由此服务器发送"
+      "serversOlderThan29": "2.9 之前的服务器版本内置了所有功能。"
     },
     "restoreBackup": {
       "replaceLocalData": "替换本地数据？",

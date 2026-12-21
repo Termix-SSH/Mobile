@@ -370,40 +370,6 @@
       "theAppDoesNotLet": "Ứng dụng không cho phép plugin sử dụng tuyến đường này.",
       "thisBuildCanTReach": "Phiên bản này không thể kết nối an toàn đến máy chủ này."
     },
-    "support": {
-      "needsANewerVersionOf": "Cần phiên bản ứng dụng mới hơn",
-      "updateThePluginOnThe": "Cập nhật plugin trên máy chủ",
-      "theAppHasItsOwn": "Ứng dụng có giao diện riêng",
-      "notInTheAppYet": "Chưa có trong ứng dụng",
-      "linkAServerToUse": "Liên kết máy chủ để sử dụng",
-      "opensInTheAppFrom": "Mở trong ứng dụng từ máy chủ",
-      "runsOnTheServer": "Chạy trên máy chủ",
-      "throughTheServer": "Qua máy chủ",
-      "inTheApp": "Trong ứng dụng",
-      "webView": "Chế độ xem web",
-      "onTheServer": "Trên máy chủ",
-      "appLook": "Giao diện ứng dụng",
-      "notInTheApp": "Không có trong ứng dụng",
-      "safeMode": "Chế độ an toàn",
-      "notRunning": "Không đang chạy",
-      "notInstalled": "Chưa cài đặt",
-      "notOnThisServer": "Không có trên máy chủ này",
-      "thePluginIsNotInstalled": "Plugin chưa được cài đặt trên máy chủ này.",
-      "turnedOffOnTheServer": "Đã tắt trên máy chủ",
-      "itOpensHereAgainWhen": "Nó sẽ mở lại ở đây khi quản trị viên bật nó lên.",
-      "notRunningOnTheServer": "Không đang chạy trên máy chủ",
-      "theServerIsInSafe": "Máy chủ đang ở chế độ an toàn, vì vậy chỉ các plugin giao diện mới chạy.",
-      "thePluginDidNotStart": "Plugin không khởi động được. Quản trị viên có thể kiểm tra nó trong mục Plugins.",
-      "thisPluginIsNotAvailable": "Plugin này không khả dụng",
-      "itIsNotMadeFor": "Nó không được thiết kế cho ứng dụng này.",
-      "offOnThisServer": "tắt trên máy chủ này",
-      "notRunningOnThisServer": "không đang chạy trên máy chủ này",
-      "notOnThisServer2": "không có trên máy chủ này",
-      "notInTheAppYet2": "Chưa có trong ứng dụng | trên máy chủ này",
-      "worksOnThis": "Hoạt động trên {{deviceWord}} này",
-      "andServer": "{{DeviceWord}} và máy chủ",
-      "deviceOnly": "Chỉ {{DeviceWord}} | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "Tải lại"
     },
@@ -416,6 +382,23 @@
       "notANumber": "Đó không phải là một số",
       "atLeast": "Phải bằng {{min}} hoặc lớn hơn",
       "atMost": "Phải bằng {{max}} hoặc nhỏ hơn"
+    },
+    "list": {
+      "on": "Bật",
+      "off": "Tắt",
+      "safeMode": "Chế độ an toàn",
+      "notRunning": "Không chạy",
+      "notOnThisServer": "Không có trên máy chủ này",
+      "thePluginIsNotInstalled": "Plugin chưa được cài đặt trên máy chủ này.",
+      "turnedOffOnTheServer": "Đã tắt trên máy chủ",
+      "itOpensHereAgainWhen": "Nó sẽ mở lại ở đây khi quản trị viên bật nó lên.",
+      "notRunningOnTheServer": "Không chạy trên máy chủ",
+      "theServerIsInSafe": "Máy chủ đang ở chế độ an toàn, nên các plugin của nó không chạy.",
+      "thePluginDidNotStart": "Plugin không khởi động được. Quản trị viên có thể kiểm tra nó trong mục Plugin.",
+      "needsAnUpdate": "Cần cập nhật trên máy chủ",
+      "needsANewerApp": "Cần phiên bản ứng dụng mới hơn",
+      "nothingToOpen": "Không có gì để mở ở đây",
+      "itHasNoPageFor": "Plugin này không có trang dành cho ứng dụng."
     }
   },
   "sessions": {
@@ -886,11 +869,6 @@
       "tunnels": "Đường hầm",
       "tunnelCount_other": "{{count}} đường hầm",
       "runningOnServer": "{{connected}} đang chạy trên máy chủ"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "Công cụ thông tin đăng nhập"
     }
   },
   "docker": {
@@ -1782,43 +1760,10 @@
       "unitFile": "Tệp đơn vị",
       "notSet": "[chưa đặt]"
     },
-    "backend": {
-      "relay": {
-        "notSignedIn": "Chưa đăng nhập",
-        "followFailed": "Theo dõi thất bại",
-        "connectionFailed": "Kết nối thất bại"
-      }
-    },
     "couldNotReadServices": "Không thể đọc dịch vụ",
     "services2": "Dịch vụ{{where}}",
     "title": "Dịch vụ",
     "failedCount": "{{count}} thất bại"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "Chia sẻ phiên làm việc",
-      "shareLink": "Chia sẻ liên kết"
-    },
-    "shareSessionView": {
-      "canWatch": "Có thể xem",
-      "canType": "Có thể gõ",
-      "n1Hour": "1 giờ",
-      "n8Hours": "8 giờ",
-      "n1Day": "1 ngày",
-      "n7Days": "7 ngày",
-      "never": "Không bao giờ",
-      "shareSession": "Chia sẻ phiên làm việc",
-      "anyoneWithTheLinkCan": "Bất kỳ ai có liên kết đều có thể mở terminal này trong khi nó đang chạy. Bạn có thể thu hồi liên kết trong Termix.",
-      "peopleWithTheLink": "Người có liên kết",
-      "expiresAfter": "Hết hạn sau",
-      "link": "Liên kết",
-      "copy": "Sao chép",
-      "share": "Chia sẻ",
-      "makeLink": "Tạo liên kết",
-      "theServerGaveNoLink": "Máy chủ không cung cấp liên kết",
-      "couldNotMakeALink": "Không thể tạo liên kết",
-      "linkCopied": "Đã sao chép liên kết"
-    }
   },
   "snippets": {
     "group": {
@@ -1901,32 +1846,6 @@
       "theFileNeedsASnippets": "Tệp cần có danh sách snippets hoặc folders",
       "snippetNameAndContentAre": "Mảnh lệnh {{value}}: tên và nội dung là bắt buộc",
       "folder": "Thư mục {{name}}: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "Đang tải thiết bị Tailscale…",
-      "searchTailscaleDevices": "Tìm kiếm thiết bị Tailscale…",
-      "searchTailscaleDevices2": "Tìm kiếm thiết bị Tailscale",
-      "clearDeviceSearch": "Xóa tìm kiếm thiết bị",
-      "refreshTailscaleDevices": "Làm mới thiết bị Tailscale",
-      "device": "Thiết bị",
-      "noTailnetAddress": "Không có địa chỉ tailnet",
-      "tailscaleDevice": "Thiết bị Tailscale",
-      "tailscaleDevices": "Thiết bị Tailscale",
-      "addAHostThatConnects": "Thêm một host kết nối qua Tailscale SSH.",
-      "username": "Tên người dùng",
-      "sshUsernameFor": "Tên người dùng SSH cho {{value}}",
-      "addHost": "Thêm host",
-      "noTailscaleDevicesMatchYour": "Không có thiết bị Tailscale nào khớp với tìm kiếm của bạn.",
-      "noTailscaleDevicesFound": "Không tìm thấy thiết bị Tailscale nào.",
-      "noTailscaleApiKeyIs": "Chưa cấu hình khóa API Tailscale trên máy chủ này. Hãy yêu cầu quản trị viên thêm một khóa.",
-      "youDoNotHavePermission": "Bạn không có quyền liệt kê thiết bị Tailscale.",
-      "couldNotLoadTailscaleDevices": "Không thể tải thiết bị Tailscale. Hãy làm mới để thử lại.",
-      "tailscaleIsUnavailableOnThis": "Tailscale không khả dụng trên máy chủ này."
     }
   },
   "terminal": {
@@ -2227,10 +2146,6 @@
       "wakeOnLanSentTo": "Đã gửi Wake-on-LAN đến {{name}}",
       "failedToSendWakeOn": "Không thể gửi gói Wake-on-LAN",
       "noServer": "Không có máy chủ"
-    },
-    "wakeCard": {
-      "wakeOnLan": "Wake on LAN",
-      "wake": "Đánh thức {{value}}"
     }
   },
   "analytics": {
@@ -2683,7 +2598,6 @@
     "chooseWhatEachHostRow": "Chọn thông tin hiển thị cho mỗi hàng host",
     "credentials2": "Thông tin đăng nhập",
     "savedPasswordsAndKeys": "Mật khẩu và khóa đã lưu",
-    "tailscaleDevices": "Thiết bị Tailscale",
     "refresh": "Làm mới",
     "rowDensityFollowsSettingsAppearance": "Mật độ hàng theo Cài đặt, Giao diện.",
     "clearAllFilters": "Xóa tất cả bộ lọc",
@@ -3258,29 +3172,28 @@
       "nothingHasBeenLogged": "Chưa có gì được ghi lại."
     },
     "plugins": {
-      "worksOnThis": "Hoạt động trên {{deviceWord}} này",
-      "needsTheServer": "Cần máy chủ",
-      "notInTheApp": "Không có trong ứng dụng",
-      "needsANewerVersionOf": "Cần phiên bản ứng dụng mới hơn",
-      "updateThePluginOnThe": "Cập nhật plugin trên máy chủ",
-      "inTheApp": "Trong ứng dụng",
-      "onThisServer": "Trên máy chủ này",
-      "version": "Phiên bản",
-      "needsPluginApi": "Cần API plugin",
-      "thisAppHas": "Ứng dụng này có",
-      "note": "Lưu ý",
-      "open": "Mở",
-      "openFromAHostS": "Mở {{name}} từ menu của máy chủ.",
       "plugins": "Plugin",
-      "everything": "Tất cả",
-      "thisDeviceWorksWithNo": "Thiết bị này hoạt động mà không cần máy chủ. Liên kết một máy chủ để thêm các tính năng cần máy chủ.",
-      "pluginsOnAndHowEach": "Plugin trên {{account}} và cách mỗi plugin hiển thị trong ứng dụng. Kéo xuống để kiểm tra lại.",
-      "whatRunsOnThisAnd": "Những gì chạy trên {{deviceWord}} này và những gì đi qua {{account}}.",
+      "managedOnTheWeb": "Plugin được cài đặt, cập nhật và bật/tắt trong ứng dụng web.",
+      "community": "Cộng đồng",
+      "noLongerMaintained": "Không còn được bảo trì",
+      "frozenAll": "Đội ngũ Termix không còn phát triển các plugin này nữa. Chúng vẫn chạy nhưng không có tính năng mới. Ai đó từ cộng đồng có thể tiếp quản.",
+      "frozenOne": "Đội ngũ Termix không còn phát triển plugin này nữa. Nó vẫn chạy nhưng không có tính năng mới.",
+      "newMaintainer": "Người bảo trì mới: {{developer}}",
+      "switchOnTheWeb": "Quản trị viên có thể chuyển sang bản sao của họ trong ứng dụng web.",
+      "state": "Trạng thái",
+      "version": "Phiên bản",
+      "open": "Mở",
+      "openPage": "Mở {{page}}",
+      "settings": "Cài đặt",
+      "openFromAHostS": "Mở nó từ menu của một host.",
+      "noPageInTheApp": "Plugin này không có trang dành cho ứng dụng.",
+      "noServerLinked": "Chưa liên kết máy chủ nào",
+      "pluginsComeFromAServer": "Plugin đến từ một máy chủ Termix. Hãy liên kết một máy chủ để xem các plugin của nó ở đây.",
+      "noPlugins": "Không có plugin",
+      "addSomeOnTheWeb": "Chưa ai thêm plugin nào vào {{account}}.",
       "noPluginList": "Không có danh sách plugin",
       "theServerDidNotSend": "Máy chủ không gửi danh sách plugin của nó. Kéo xuống để thử lại.",
-      "serversOlderThan29": "Máy chủ cũ hơn 2.9 có mọi tính năng tích hợp sẵn.",
-      "nothingToShow": "Không có gì để hiển thị",
-      "notSentByThisServer": "Không được gửi bởi máy chủ này"
+      "serversOlderThan29": "Máy chủ cũ hơn 2.9 có mọi tính năng tích hợp sẵn."
     },
     "restoreBackup": {
       "replaceLocalData": "Thay thế dữ liệu cục bộ?",

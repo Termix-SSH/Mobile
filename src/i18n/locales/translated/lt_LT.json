@@ -370,40 +370,6 @@
       "theAppDoesNotLet": "Programa neleidžia įskiepiams naudoti šio maršruto.",
       "thisBuildCanTReach": "Ši versija negali saugiai pasiekti šio serverio."
     },
-    "support": {
-      "needsANewerVersionOf": "Reikia naujesnės programos versijos",
-      "updateThePluginOnThe": "Atnaujinti įskiepį serveryje",
-      "theAppHasItsOwn": "Programa turi savo išvaizdą",
-      "notInTheAppYet": "Dar nėra programoje",
-      "linkAServerToUse": "Susiekite serverį, kad galėtumėte jį naudoti",
-      "opensInTheAppFrom": "Atsidaro programoje iš serverio",
-      "runsOnTheServer": "Veikia serveryje",
-      "throughTheServer": "Per serverį",
-      "inTheApp": "Programoje",
-      "webView": "Žiniatinklio rodinys",
-      "onTheServer": "Serveryje",
-      "appLook": "Programos išvaizda",
-      "notInTheApp": "Nėra programoje",
-      "safeMode": "Saugus režimas",
-      "notRunning": "Nevykdomas",
-      "notInstalled": "Neįdiegta",
-      "notOnThisServer": "Nėra šiame serveryje",
-      "thePluginIsNotInstalled": "Įskiepis nėra įdiegtas šiame serveryje.",
-      "turnedOffOnTheServer": "Išjungtas serveryje",
-      "itOpensHereAgainWhen": "Jis vėl atsidarys čia, kai administratorius jį įjungs.",
-      "notRunningOnTheServer": "Nevykdomas serveryje",
-      "theServerIsInSafe": "Serveris yra saugiu režimu, todėl veikia tik išvaizdos įskiepiai.",
-      "thePluginDidNotStart": "Įskiepis nepaleistas. Administratorius gali jį patikrinti skiltyje „Įskiepiai“.",
-      "thisPluginIsNotAvailable": "Šis įskiepis nėra prieinamas",
-      "itIsNotMadeFor": "Jis nėra skirtas programai.",
-      "offOnThisServer": "išjungta šiame serveryje",
-      "notRunningOnThisServer": "nevykdoma šiame serveryje",
-      "notOnThisServer2": "nėra šiame serveryje",
-      "notInTheAppYet2": "Dar nėra programoje | šiame serveryje",
-      "worksOnThis": "Veikia šiame {{deviceWord}}",
-      "andServer": "{{DeviceWord}} ir serveris",
-      "deviceOnly": "Tik {{DeviceWord}} | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "Perkrauti"
     },
@@ -416,6 +382,23 @@
       "notANumber": "Tai nėra skaičius",
       "atLeast": "Jis turi būti {{min}} arba daugiau",
       "atMost": "Jis turi būti {{max}} arba mažiau"
+    },
+    "list": {
+      "on": "Įjungta",
+      "off": "Išjungta",
+      "safeMode": "Saugus režimas",
+      "notRunning": "Nevykdoma",
+      "notOnThisServer": "Nėra šiame serveryje",
+      "thePluginIsNotInstalled": "Šiame serveryje priedas nėra įdiegtas.",
+      "turnedOffOnTheServer": "Išjungta serveryje",
+      "itOpensHereAgainWhen": "Jis vėl atsivers čia, kai administratorius jį įjungs.",
+      "notRunningOnTheServer": "Nevykdoma serveryje",
+      "theServerIsInSafe": "Serveris veikia saugiu režimu, todėl jo priedai nevykdomi.",
+      "thePluginDidNotStart": "Priedas nepasileido. Administratorius gali jį patikrinti skiltyje „Priedai“.",
+      "needsAnUpdate": "Reikia atnaujinti serveryje",
+      "needsANewerApp": "Reikia naujesnės programos versijos",
+      "nothingToOpen": "Čia nėra ko atidaryti",
+      "itHasNoPageFor": "Šis priedas neturi puslapio programai."
     }
   },
   "sessions": {
@@ -907,11 +890,6 @@
       "tunnelCount_many": "{{count}} tunelių",
       "tunnelCount_other": "{{count}} tunelių",
       "runningOnServer": "{{connected}} veikia serveryje"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "Įgaliojimų įrankiai"
     }
   },
   "docker": {
@@ -1809,43 +1787,10 @@
       "unitFile": "Vieneto failas",
       "notSet": "[nenurodyta]"
     },
-    "backend": {
-      "relay": {
-        "notSignedIn": "Neprisijungęs",
-        "followFailed": "Sekimas nepavyko",
-        "connectionFailed": "Nesėkmingas prisijungimas"
-      }
-    },
     "couldNotReadServices": "Nepavyko nuskaityti paslaugų",
     "services2": "Paslaugos{{where}}",
     "title": "Paslaugos",
     "failedCount": "{{count}} nesėkmingos"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "Sesijos dalijimasis",
-      "shareLink": "Dalintis nuoroda"
-    },
-    "shareSessionView": {
-      "canWatch": "Gali stebėti",
-      "canType": "Gali rašyti",
-      "n1Hour": "1 valanda",
-      "n8Hours": "8 valandos",
-      "n1Day": "1 diena",
-      "n7Days": "7 dienos",
-      "never": "Niekada",
-      "shareSession": "Dalintis sesija",
-      "anyoneWithTheLinkCan": "Bet kas, turintis nuorodą, gali atidaryti šį terminalą, kol jis veikia. Nuorodas galite panaikinti Termix.",
-      "peopleWithTheLink": "Žmonės, turintys nuorodą",
-      "expiresAfter": "Galioja iki",
-      "link": "Nuoroda",
-      "copy": "Kopijuoti",
-      "share": "Dalintis",
-      "makeLink": "Sukurti nuorodą",
-      "theServerGaveNoLink": "Serveris nepateikė nuorodos",
-      "couldNotMakeALink": "Nepavyko sukurti nuorodos",
-      "linkCopied": "Nuoroda nukopijuota"
-    }
   },
   "snippets": {
     "group": {
@@ -1934,32 +1879,6 @@
       "theFileNeedsASnippets": "Faile turi būti kodų fragmentų arba aplankų sąrašas",
       "snippetNameAndContentAre": "Kodų fragmentas „{{value}}“: būtinas pavadinimas ir turinys",
       "folder": "Aplankas „{{name}}“: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "Įkeliami Tailscale įrenginiai…",
-      "searchTailscaleDevices": "Ieškoti Tailscale įrenginių…",
-      "searchTailscaleDevices2": "Ieškoti Tailscale įrenginių",
-      "clearDeviceSearch": "Išvalyti įrenginių paiešką",
-      "refreshTailscaleDevices": "Atnaujinti Tailscale įrenginius",
-      "device": "Įrenginys",
-      "noTailnetAddress": "Nėra tailnet adreso",
-      "tailscaleDevice": "Tailscale įrenginys",
-      "tailscaleDevices": "Tailscale įrenginiai",
-      "addAHostThatConnects": "Pridėkite hostą, kuris jungiasi per Tailscale SSH.",
-      "username": "Vartotojo vardas",
-      "sshUsernameFor": "SSH vartotojo vardas hostui {{value}}",
-      "addHost": "Pridėti hostą",
-      "noTailscaleDevicesMatchYour": "Nerasta Tailscale įrenginių, atitinkančių jūsų paiešką.",
-      "noTailscaleDevicesFound": "Nerasta Tailscale įrenginių.",
-      "noTailscaleApiKeyIs": "Šiame serveryje nesukonfigūruotas Tailscale API raktas. Paprašykite administratoriaus jį pridėti.",
-      "youDoNotHavePermission": "Neturite leidimo peržiūrėti Tailscale įrenginių sąrašo.",
-      "couldNotLoadTailscaleDevices": "Nepavyko įkelti Tailscale įrenginių. Pabandykite dar kartą atnaujinę.",
-      "tailscaleIsUnavailableOnThis": "Tailscale šiuo metu nepasiekiamas šiame serveryje."
     }
   },
   "terminal": {
@@ -2269,10 +2188,6 @@
       "wakeOnLanSentTo": "Wake-on-LAN siunčiama į {{name}}",
       "failedToSendWakeOn": "Nepavyko išsiųsti Wake-on-LAN paketo",
       "noServer": "Nėra serverio"
-    },
-    "wakeCard": {
-      "wakeOnLan": "Pažadinti per LAN",
-      "wake": "Pažadinti {{value}}"
     }
   },
   "analytics": {
@@ -2728,7 +2643,6 @@
     "chooseWhatEachHostRow": "Pasirinkite, ką rodyti kiekvienoje hosto eilutėje",
     "credentials2": "Prijungimo duomenys",
     "savedPasswordsAndKeys": "Išsaugoti slaptažodžiai ir raktai",
-    "tailscaleDevices": "Tailscale įrenginiai",
     "refresh": "Atnaujinti",
     "rowDensityFollowsSettingsAppearance": "Eilučių tankumas priklauso nuo nustatymų „Išvaizda“.",
     "clearAllFilters": "Išvalyti visus filtrus",
@@ -3315,29 +3229,28 @@
       "nothingHasBeenLogged": "Nieko nebuvo užregistruota."
     },
     "plugins": {
-      "worksOnThis": "Veikia šiame {{deviceWord}}",
-      "needsTheServer": "Reikalingas serveris",
-      "notInTheApp": "Nėra programoje",
-      "needsANewerVersionOf": "Reikalinga naujesnė programos versija",
-      "updateThePluginOnThe": "Atnaujinkite įskiepį serveryje",
-      "inTheApp": "Programoje",
-      "onThisServer": "Šiame serveryje",
-      "version": "Versija",
-      "needsPluginApi": "Reikalinga įskiepių API",
-      "thisAppHas": "Šioje programoje yra",
-      "note": "Pastaba",
-      "open": "Atidaryti",
-      "openFromAHostS": "Atidarykite {{name}} iš serverio meniu.",
       "plugins": "Įskiepiai",
-      "everything": "Viskas",
-      "thisDeviceWorksWithNo": "Šis įrenginys veikia be serverio. Susiekite serverį, kad pridėtumėte funkcijas, kurioms jo reikia.",
-      "pluginsOnAndHowEach": "Įskiepiai paskyroje {{account}} ir kaip kiekvienas iš jų rodomas programoje. Tempkite žemyn, kad patikrintumėte dar kartą.",
-      "whatRunsOnThisAnd": "Kas veikia šiame {{deviceWord}} ir kas vyksta per {{account}}.",
+      "managedOnTheWeb": "Priedai įdiegiami, atnaujinami ir įjungiami arba išjungiami „web“ programoje.",
+      "community": "Bendruomenė",
+      "noLongerMaintained": "Nebepalaikomas",
+      "frozenAll": "Termix komanda šiais priedais daugiau nebesiūlo. Jie vis dar veikia, bet gauna naujų funkcijų. Kas nors iš bendruomenės gali juos perimti.",
+      "frozenOne": "Termix komanda šiuo priedu daugiau nebesiūlo. Jis vis dar veikia, bet gauna naujų funkcijų.",
+      "newMaintainer": "Naujas palaikytojas: {{developer}}",
+      "switchOnTheWeb": "Administratorius gali perjungti į jų kopiją „web“ programoje.",
+      "state": "Būsena",
+      "version": "Versija",
+      "open": "Atidaryti",
+      "openPage": "Atidaryti {{page}}",
+      "settings": "Nustatymai",
+      "openFromAHostS": "Atidarykite jį iš priimtuvo meniu.",
+      "noPageInTheApp": "Šis priedas neturi puslapio programai.",
+      "noServerLinked": "Nėra susietų serverių",
+      "pluginsComeFromAServer": "Priedai ateina iš Termix serverio. Susiekite vieną, kad čia matytumėte jo priedus.",
+      "noPlugins": "Nėra priedų",
+      "addSomeOnTheWeb": "Niekas dar nepridėjo priedo prie {{account}}.",
       "noPluginList": "Įskiepių sąrašo nėra",
       "theServerDidNotSend": "Serveris neperssiuntė savo įskiepių. Tempkite žemyn, kad bandytumėte dar kartą.",
-      "serversOlderThan29": "Serveriuose, senesniuose nei 2.9, visos funkcijos integruotos.",
-      "nothingToShow": "Nėra ką rodyti",
-      "notSentByThisServer": "Nepersiųsta šio serverio"
+      "serversOlderThan29": "Serveriuose, senesniuose nei 2.9, visos funkcijos integruotos."
     },
     "restoreBackup": {
       "replaceLocalData": "Pakeisti vietinius duomenis?",

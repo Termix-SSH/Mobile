@@ -370,40 +370,6 @@
       "theAppDoesNotLet": "アプリはプラグインがこのルートを使用することを許可していません。",
       "thisBuildCanTReach": "このビルドは、このサーバーに安全に到達できません。"
     },
-    "support": {
-      "needsANewerVersionOf": "アプリのより新しいバージョンが必要です",
-      "updateThePluginOnThe": "サーバー上のプラグインを更新",
-      "theAppHasItsOwn": "アプリは独自の外観を持っています",
-      "notInTheAppYet": "まだアプリにはありません",
-      "linkAServerToUse": "サーバーをリンクして使用",
-      "opensInTheAppFrom": "サーバーからアプリで開きます",
-      "runsOnTheServer": "サーバー上で実行されます",
-      "throughTheServer": "サーバー経由",
-      "inTheApp": "アプリ内",
-      "webView": "Web ビュー",
-      "onTheServer": "サーバー上",
-      "appLook": "アプリの外観",
-      "notInTheApp": "アプリにはありません",
-      "safeMode": "セーフモード",
-      "notRunning": "実行されていません",
-      "notInstalled": "インストールされていません",
-      "notOnThisServer": "このサーバーにはありません",
-      "thePluginIsNotInstalled": "このサーバーにはプラグインがインストールされていません。",
-      "turnedOffOnTheServer": "サーバー上でオフになっています",
-      "itOpensHereAgainWhen": "管理者がオンにすると、ここで再度開きます。",
-      "notRunningOnTheServer": "サーバー上で実行されていません",
-      "theServerIsInSafe": "サーバーはセーフモードのため、外観プラグインのみが実行されます。",
-      "thePluginDidNotStart": "プラグインが起動しませんでした。管理者はプラグインで確認できます。",
-      "thisPluginIsNotAvailable": "このプラグインは利用できません",
-      "itIsNotMadeFor": "アプリ向けに作成されていません。",
-      "offOnThisServer": "このサーバーでオフ",
-      "notRunningOnThisServer": "このサーバーで実行されていません",
-      "notOnThisServer2": "このサーバーにはありません",
-      "notInTheAppYet2": "まだアプリにはありません | このサーバー上",
-      "worksOnThis": "この {{deviceWord}} で動作します",
-      "andServer": "{{DeviceWord}} とサーバー",
-      "deviceOnly": "{{DeviceWord}} のみ | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "再読み込み"
     },
@@ -416,6 +382,23 @@
       "notANumber": "数値ではありません",
       "atLeast": "{{min}} 以上である必要があります",
       "atMost": "{{max}} 以下である必要があります"
+    },
+    "list": {
+      "on": "有効",
+      "off": "無効",
+      "safeMode": "セーフモード",
+      "notRunning": "実行されていません",
+      "notOnThisServer": "このサーバーにはありません",
+      "thePluginIsNotInstalled": "このプラグインはこのサーバーにインストールされていません。",
+      "turnedOffOnTheServer": "サーバーで無効化されています",
+      "itOpensHereAgainWhen": "管理者が有効にすると、ここから再度開くことができます。",
+      "notRunningOnTheServer": "サーバーで実行されていません",
+      "theServerIsInSafe": "サーバーがセーフモードのため、プラグインは実行されません。",
+      "thePluginDidNotStart": "プラグインの起動に失敗しました。管理者は「プラグイン」で確認できます。",
+      "needsAnUpdate": "サーバーでの更新が必要です",
+      "needsANewerApp": "アプリの新しいバージョンが必要です",
+      "nothingToOpen": "開くものはありません",
+      "itHasNoPageFor": "このプラグインにはアプリ用のページがありません。"
     }
   },
   "sessions": {
@@ -886,11 +869,6 @@
       "tunnels": "トンネル",
       "tunnelCount_other": "{{count}}個のトンネル",
       "runningOnServer": "サーバー上で{{connected}}実行中"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "Credential Tools"
     }
   },
   "docker": {
@@ -1781,43 +1759,10 @@
       "unitFile": "ユニットファイル",
       "notSet": "[未設定]"
     },
-    "backend": {
-      "relay": {
-        "notSignedIn": "サインインしていません",
-        "followFailed": "フォローに失敗しました",
-        "connectionFailed": "接続に失敗しました"
-      }
-    },
     "couldNotReadServices": "サービスを読み込めませんでした",
     "services2": "サービス{{where}}",
     "title": "サービス",
     "failedCount": "{{count}} 件失敗"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "セッション共有",
-      "shareLink": "リンクを共有"
-    },
-    "shareSessionView": {
-      "canWatch": "閲覧可能",
-      "canType": "入力可能",
-      "n1Hour": "1 時間",
-      "n8Hours": "8 時間",
-      "n1Day": "1 日",
-      "n7Days": "7 日",
-      "never": "期限なし",
-      "shareSession": "セッションを共有",
-      "anyoneWithTheLinkCan": "リンクを知っている人は、このターミナルが実行されている間、いつでも開くことができます。リンクは Termix で無効化できます。",
-      "peopleWithTheLink": "リンクを知っている人",
-      "expiresAfter": "有効期限",
-      "link": "リンク",
-      "copy": "コピー",
-      "share": "共有",
-      "makeLink": "リンクを作成",
-      "theServerGaveNoLink": "サーバーからリンクが返されませんでした",
-      "couldNotMakeALink": "リンクを作成できませんでした",
-      "linkCopied": "リンクをコピーしました"
-    }
   },
   "snippets": {
     "group": {
@@ -1900,32 +1845,6 @@
       "theFileNeedsASnippets": "ファイルにはスニペットまたはフォルダのリストが必要です",
       "snippetNameAndContentAre": "スニペット {{value}}: 名前と内容は必須です",
       "folder": "フォルダ {{name}}: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "Tailscale デバイスをロード中…",
-      "searchTailscaleDevices": "Tailscale デバイスを検索…",
-      "searchTailscaleDevices2": "Tailscale デバイスの検索",
-      "clearDeviceSearch": "デバイス検索をクリア",
-      "refreshTailscaleDevices": "Tailscale デバイスを更新",
-      "device": "デバイス",
-      "noTailnetAddress": "tailnet アドレスなし",
-      "tailscaleDevice": "Tailscale デバイス",
-      "tailscaleDevices": "Tailscale デバイス",
-      "addAHostThatConnects": "Tailscale SSH で接続するホストを追加します。",
-      "username": "ユーザー名",
-      "sshUsernameFor": "{{value}} の SSH ユーザー名",
-      "addHost": "ホストを追加",
-      "noTailscaleDevicesMatchYour": "検索条件に一致する Tailscale デバイスが見つかりません。",
-      "noTailscaleDevicesFound": "Tailscale デバイスが見つかりません。",
-      "noTailscaleApiKeyIs": "このサーバーには Tailscale API キーが設定されていません。管理者に追加を依頼してください。",
-      "youDoNotHavePermission": "Tailscale デバイスの一覧表示権限がありません。",
-      "couldNotLoadTailscaleDevices": "Tailscale デバイスの読み込みに失敗しました。再試行するには更新してください。",
-      "tailscaleIsUnavailableOnThis": "このサーバーでは Tailscale が利用できません。"
     }
   },
   "terminal": {
@@ -2226,10 +2145,6 @@
       "wakeOnLanSentTo": "{{name}} に Wake-on-LAN を送信しました",
       "failedToSendWakeOn": "Wake-on-LAN パケットの送信に失敗しました",
       "noServer": "サーバーなし"
-    },
-    "wakeCard": {
-      "wakeOnLan": "Wake on LAN",
-      "wake": "{{value}} を起動"
     }
   },
   "analytics": {
@@ -2682,7 +2597,6 @@
     "chooseWhatEachHostRow": "各ホスト行に表示する内容を選択",
     "credentials2": "認証情報",
     "savedPasswordsAndKeys": "保存されたパスワードと鍵",
-    "tailscaleDevices": "Tailscale デバイス",
     "refresh": "更新",
     "rowDensityFollowsSettingsAppearance": "行密度は「設定」>「外観」に従います。",
     "clearAllFilters": "すべてのフィルターをクリア",
@@ -3257,29 +3171,28 @@
       "nothingHasBeenLogged": "ログは記録されていません。"
     },
     "plugins": {
-      "worksOnThis": "この {{deviceWord}} で動作します",
-      "needsTheServer": "サーバーが必要です",
-      "notInTheApp": "アプリにはありません",
-      "needsANewerVersionOf": "アプリの新しいバージョンが必要です",
-      "updateThePluginOnThe": "サーバー上のプラグインを更新",
-      "inTheApp": "アプリ内",
-      "onThisServer": "このサーバー上",
-      "version": "バージョン",
-      "needsPluginApi": "プラグインAPIが必要です",
-      "thisAppHas": "このアプリには",
-      "note": "注意",
-      "open": "開く",
-      "openFromAHostS": "ホストのメニューから {{name}} を開きます。",
       "plugins": "プラグイン",
-      "everything": "すべて",
-      "thisDeviceWorksWithNo": "このデバイスはサーバーなしでも動作します。サーバーをリンクして、必要な機能を追加してください。",
-      "pluginsOnAndHowEach": "{{account}} のプラグインと、アプリでの表示方法。下に引っ張って再確認してください。",
-      "whatRunsOnThisAnd": "この {{deviceWord}} で動作するもの、および {{account}} を通じて処理されるもの。",
+      "managedOnTheWeb": "プラグインのインストール、更新、および有効/無効は、Web アプリで行います。",
+      "community": "コミュニティ",
+      "noLongerMaintained": "メンテナンス終了",
+      "frozenAll": "Termix チームはこれらのプラグインの開発を終了しました。引き続き動作しますが、新機能は追加されません。コミュニティのメンバーが引き継ぐ可能性があります。",
+      "frozenOne": "Termix チームはこのプラグインの開発を終了しました。引き続き動作しますが、新機能は追加されません。",
+      "newMaintainer": "新しいメンテナー: {{developer}}",
+      "switchOnTheWeb": "管理者は Web アプリでそのコピーに切り替えることができます。",
+      "state": "状態",
+      "version": "バージョン",
+      "open": "開く",
+      "openPage": "{{page}} を開く",
+      "settings": "設定",
+      "openFromAHostS": "ホストのメニューから開きます。",
+      "noPageInTheApp": "このプラグインにはアプリ用のページがありません。",
+      "noServerLinked": "サーバーがリンクされていません",
+      "pluginsComeFromAServer": "プラグインは Termix サーバーから提供されます。ここでプラグインを表示するには、サーバーをリンクしてください。",
+      "noPlugins": "プラグインがありません",
+      "addSomeOnTheWeb": "{{account}} にまだプラグインが追加されていません。",
       "noPluginList": "プラグインリストがありません",
       "theServerDidNotSend": "サーバーからプラグインが送信されていません。下に引っ張って再試行してください。",
-      "serversOlderThan29": "2.9 より前のサーバーは、すべての機能が組み込まれています。",
-      "nothingToShow": "表示する内容がありません",
-      "notSentByThisServer": "このサーバーから送信されていません"
+      "serversOlderThan29": "2.9 より前のサーバーは、すべての機能が組み込まれています。"
     },
     "restoreBackup": {
       "replaceLocalData": "ローカルデータを置き換えますか？",

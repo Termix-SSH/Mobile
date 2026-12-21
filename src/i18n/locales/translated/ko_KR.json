@@ -370,40 +370,6 @@
       "theAppDoesNotLet": "앱에서 플러그인이 이 경로를 사용하지 못하도록 합니다.",
       "thisBuildCanTReach": "이 빌드는 이 서버에 안전하게 연결할 수 없습니다."
     },
-    "support": {
-      "needsANewerVersionOf": "앱의 더 새로운 버전 필요",
-      "updateThePluginOnThe": "서버에서 플러그인 업데이트",
-      "theAppHasItsOwn": "앱 자체 스타일 사용",
-      "notInTheAppYet": "앱에 아직 없음",
-      "linkAServerToUse": "서버를 연결하여 사용",
-      "opensInTheAppFrom": "서버에서 앱으로 열림",
-      "runsOnTheServer": "서버에서 실행",
-      "throughTheServer": "서버를 통해",
-      "inTheApp": "앱 내부",
-      "webView": "웹 뷰",
-      "onTheServer": "서버에서",
-      "appLook": "앱 스타일",
-      "notInTheApp": "앱에 없음",
-      "safeMode": "안전 모드",
-      "notRunning": "실행 중 아님",
-      "notInstalled": "설치되지 않음",
-      "notOnThisServer": "이 서버에 없음",
-      "thePluginIsNotInstalled": "이 서버에 플러그인이 설치되어 있지 않습니다.",
-      "turnedOffOnTheServer": "서버에서 꺼짐",
-      "itOpensHereAgainWhen": "관리자가 켤 때 여기서 다시 열립니다.",
-      "notRunningOnTheServer": "서버에서 실행 중 아님",
-      "theServerIsInSafe": "서버가 안전 모드이므로 스타일 플러그인만 실행됩니다.",
-      "thePluginDidNotStart": "플러그인이 시작되지 않았습니다. 관리자가 플러그인에서 확인할 수 있습니다.",
-      "thisPluginIsNotAvailable": "이 플러그인은 사용할 수 없습니다",
-      "itIsNotMadeFor": "앱용으로 제작되지 않았습니다.",
-      "offOnThisServer": "이 서버에서 꺼짐",
-      "notRunningOnThisServer": "이 서버에서 실행 중 아님",
-      "notOnThisServer2": "이 서버에 없음",
-      "notInTheAppYet2": "앱에 아직 없음 | 이 서버에서",
-      "worksOnThis": "이 {{deviceWord}}에서 작동",
-      "andServer": "{{DeviceWord}} 및 서버",
-      "deviceOnly": "{{DeviceWord}} 전용 | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "다시 로드"
     },
@@ -416,6 +382,23 @@
       "notANumber": "숫자가 아닙니다",
       "atLeast": "{{min}} 이상이어야 합니다",
       "atMost": "{{max}} 이하여야 합니다"
+    },
+    "list": {
+      "on": "켜짐",
+      "off": "꺼짐",
+      "safeMode": "안전 모드",
+      "notRunning": "실행 중 아님",
+      "notOnThisServer": "이 서버에 없음",
+      "thePluginIsNotInstalled": "이 서버에 플러그인이 설치되지 않았습니다.",
+      "turnedOffOnTheServer": "서버에서 꺼짐",
+      "itOpensHereAgainWhen": "관리자가 켤 때 여기에서 다시 열립니다.",
+      "notRunningOnTheServer": "서버에서 실행 중 아님",
+      "theServerIsInSafe": "서버가 안전 모드이므로 플러그인이 실행되지 않습니다.",
+      "thePluginDidNotStart": "플러그기가 시작되지 않았습니다. 관리자는 플러그인에서 확인할 수 있습니다.",
+      "needsAnUpdate": "서버에서 업데이트 필요",
+      "needsANewerApp": "앱의 최신 버전 필요",
+      "nothingToOpen": "여기에서 열 수 있는 항목 없음",
+      "itHasNoPageFor": "이 플러그인에는 앱용 페이지가 없습니다."
     }
   },
   "sessions": {
@@ -886,11 +869,6 @@
       "tunnels": "터널",
       "tunnelCount_other": "{{count}}개 터널",
       "runningOnServer": "서버에서 {{connected}} 실행 중"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "자격 증명 도구"
     }
   },
   "docker": {
@@ -1781,43 +1759,10 @@
       "unitFile": "유닛 파일",
       "notSet": "[설정 안 함]"
     },
-    "backend": {
-      "relay": {
-        "notSignedIn": "로그인하지 않음",
-        "followFailed": "팔로우 실패",
-        "connectionFailed": "연결 실패"
-      }
-    },
     "couldNotReadServices": "서비스를 읽을 수 없습니다",
     "services2": "서비스{{where}}",
     "title": "서비스",
     "failedCount": "{{count}}개 실패"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "세션 공유",
-      "shareLink": "링크 공유"
-    },
-    "shareSessionView": {
-      "canWatch": "보기 가능",
-      "canType": "입력 가능",
-      "n1Hour": "1시간",
-      "n8Hours": "8시간",
-      "n1Day": "1일",
-      "n7Days": "7일",
-      "never": "무기한",
-      "shareSession": "세션 공유",
-      "anyoneWithTheLinkCan": "링크를 가진 누구나 실행 중인 동안 이 터미널을 열 수 있습니다. Termix에서 링크를 취소할 수 있습니다.",
-      "peopleWithTheLink": "링크를 가진 사용자",
-      "expiresAfter": "만료 시간",
-      "link": "링크",
-      "copy": "복사",
-      "share": "공유",
-      "makeLink": "링크 만들기",
-      "theServerGaveNoLink": "서버에서 링크를 제공하지 않았습니다",
-      "couldNotMakeALink": "링크를 만들 수 없습니다",
-      "linkCopied": "링크가 복사되었습니다"
-    }
   },
   "snippets": {
     "group": {
@@ -1900,32 +1845,6 @@
       "theFileNeedsASnippets": "파일에는 스니펫 또는 폴더 목록이 필요합니다",
       "snippetNameAndContentAre": "스니펫 {{value}}: 이름과 내용이 필요합니다",
       "folder": "폴더 {{name}}: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "Tailscale 장치 로딩 중…",
-      "searchTailscaleDevices": "Tailscale 장치 검색…",
-      "searchTailscaleDevices2": "Tailscale 장치 검색",
-      "clearDeviceSearch": "장치 검색 지우기",
-      "refreshTailscaleDevices": "Tailscale 장치 새로고침",
-      "device": "장치",
-      "noTailnetAddress": "tailnet 주소 없음",
-      "tailscaleDevice": "Tailscale 장치",
-      "tailscaleDevices": "Tailscale 장치",
-      "addAHostThatConnects": "Tailscale SSH로 연결되는 호스트를 추가하세요.",
-      "username": "사용자 이름",
-      "sshUsernameFor": "{{value}}의 SSH 사용자 이름",
-      "addHost": "호스트 추가",
-      "noTailscaleDevicesMatchYour": "검색어와 일치하는 Tailscale 장치가 없습니다.",
-      "noTailscaleDevicesFound": "Tailscale 장치를 찾을 수 없습니다.",
-      "noTailscaleApiKeyIs": "이 서버에 Tailscale API 키가 구성되어 있지 않습니다. 관리자에게 추가를 요청하세요.",
-      "youDoNotHavePermission": "Tailscale 장치 목록을 볼 권한이 없습니다.",
-      "couldNotLoadTailscaleDevices": "Tailscale 장치를 로드할 수 없습니다. 새로고침하여 다시 시도하세요.",
-      "tailscaleIsUnavailableOnThis": "이 서버에서 Tailscale을 사용할 수 없습니다."
     }
   },
   "terminal": {
@@ -2226,10 +2145,6 @@
       "wakeOnLanSentTo": "{{name}}(으)로 Wake-on-LAN 전송 완료",
       "failedToSendWakeOn": "Wake-on-LAN 패킷 전송 실패",
       "noServer": "서버 없음"
-    },
-    "wakeCard": {
-      "wakeOnLan": "Wake on LAN",
-      "wake": "{{value}} 깨우기"
     }
   },
   "analytics": {
@@ -2682,7 +2597,6 @@
     "chooseWhatEachHostRow": "각 호스트 행에 표시할 항목 선택",
     "credentials2": "자격 증명",
     "savedPasswordsAndKeys": "저장된 비밀번호 및 키",
-    "tailscaleDevices": "Tailscale 장치",
     "refresh": "새로고침",
     "rowDensityFollowsSettingsAppearance": "행 밀도는 설정, 외관 설정을 따릅니다.",
     "clearAllFilters": "모든 필터 초기화",
@@ -3257,29 +3171,28 @@
       "nothingHasBeenLogged": "기록된 로그가 없습니다."
     },
     "plugins": {
-      "worksOnThis": "이 {{deviceWord}}에서 작동",
-      "needsTheServer": "서버 필요",
-      "notInTheApp": "앱에 없음",
-      "needsANewerVersionOf": "앱의 최신 버전 필요",
-      "updateThePluginOnThe": "서버에서 플러그인 업데이트",
-      "inTheApp": "앱에서",
-      "onThisServer": "이 서버에서",
-      "version": "버전",
-      "needsPluginApi": "플러그인 API 필요",
-      "thisAppHas": "이 앱에는",
-      "note": "참고",
-      "open": "열기",
-      "openFromAHostS": "호스트 메뉴에서 {{name}}을(를) 엽니다.",
       "plugins": "플러그인",
-      "everything": "전체",
-      "thisDeviceWorksWithNo": "이 장치는 서버 없이도 작동합니다. 서버를 연결하여 서버가 필요한 기능을 추가하세요.",
-      "pluginsOnAndHowEach": "{{account}}의 플러그인과 앱에서 각 플러그인이 표시되는 방식입니다. 아래로 당겨서 다시 확인하세요.",
-      "whatRunsOnThisAnd": "이 {{deviceWord}}에서 실행되는 내용과 {{account}}를 통해 처리되는 내용입니다.",
+      "managedOnTheWeb": "플러그인은 웹 앱에서 설치, 업데이트 및 켜거나 끕니다.",
+      "community": "커뮤니티",
+      "noLongerMaintained": "더 이상 유지 관리되지 않음",
+      "frozenAll": "Termix 팀은 더 이상 이 플러그인들을 작업하지 않습니다. 여전히 실행되지만 새로운 기능은 추가되지 않습니다. 커뮤니티의 누군가가 이를 인수할 수 있습니다.",
+      "frozenOne": "Termix 팀은 더 이상 이 플러그인을 작업하지 않습니다. 여전히 실행되지만 새로운 기능은 추가되지 않습니다.",
+      "newMaintainer": "새 유지 관리자: {{developer}}",
+      "switchOnTheWeb": "관리자는 웹 앱에서 해당 사본으로 전환할 수 있습니다.",
+      "state": "상태",
+      "version": "버전",
+      "open": "열기",
+      "openPage": "{{page}} 열기",
+      "settings": "설정",
+      "openFromAHostS": "호스트 메뉴에서 엽니다.",
+      "noPageInTheApp": "이 플러그인에는 앱용 페이지가 없습니다.",
+      "noServerLinked": "연결된 서버 없음",
+      "pluginsComeFromAServer": "플러그인은 Termix 서버에서 제공됩니다. 여기에서 플러그인을 보려면 하나를 연결하세요.",
+      "noPlugins": "플러그인 없음",
+      "addSomeOnTheWeb": "아직 {{account}}에 플러그인을 추가한 사람이 없습니다.",
       "noPluginList": "플러그인 목록 없음",
       "theServerDidNotSend": "서버에서 플러그인을 보내지 않았습니다. 아래로 당겨서 다시 시도하세요.",
-      "serversOlderThan29": "2.9보다 이전 버전의 서버에는 모든 기능이 내장되어 있습니다.",
-      "nothingToShow": "표시할 내용 없음",
-      "notSentByThisServer": "이 서버에서 전송되지 않음"
+      "serversOlderThan29": "2.9보다 이전 버전의 서버에는 모든 기능이 내장되어 있습니다."
     },
     "restoreBackup": {
       "replaceLocalData": "로컬 데이터를 교체하시겠습니까?",

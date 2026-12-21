@@ -370,40 +370,6 @@
       "theAppDoesNotLet": "Aplikacija vtičnikom ne dovoljuje uporabe te poti.",
       "thisBuildCanTReach": "Ta zgradba ne more varno doseči tega strežnika."
     },
-    "support": {
-      "needsANewerVersionOf": "Potrebuje novejšo različico aplikacije",
-      "updateThePluginOnThe": "Posodobi vtičnik na strežniku",
-      "theAppHasItsOwn": "Aplikacija ima svoj videz",
-      "notInTheAppYet": "Še ni v aplikaciji",
-      "linkAServerToUse": "Povežite strežnik za uporabo",
-      "opensInTheAppFrom": "Odpre se v aplikaciji s strežnika",
-      "runsOnTheServer": "Zažene se na strežniku",
-      "throughTheServer": "Preko strežnika",
-      "inTheApp": "V aplikaciji",
-      "webView": "Spletni pogled",
-      "onTheServer": "Na strežniku",
-      "appLook": "Videz aplikacije",
-      "notInTheApp": "Ni v aplikaciji",
-      "safeMode": "Varen način",
-      "notRunning": "Ne deluje",
-      "notInstalled": "Ni nameščen",
-      "notOnThisServer": "Ni na tem strežniku",
-      "thePluginIsNotInstalled": "Vtičnik ni nameščen na tem strežniku.",
-      "turnedOffOnTheServer": "Izklopljen na strežniku",
-      "itOpensHereAgainWhen": "Spet se bo odprl tukaj, ko ga skrbnik vklopi.",
-      "notRunningOnTheServer": "Ne deluje na strežniku",
-      "theServerIsInSafe": "Strežnik je v varnem načinu, zato delujejo le vtičniki za videz.",
-      "thePluginDidNotStart": "Vtičnik se ni zagnal. Skrbnik ga lahko preveri v vtičnikih.",
-      "thisPluginIsNotAvailable": "Ta vtičnik ni na voljo",
-      "itIsNotMadeFor": "Ni narejen za aplikacijo.",
-      "offOnThisServer": "izklopljen na tem strežniku",
-      "notRunningOnThisServer": "ne deluje na tem strežniku",
-      "notOnThisServer2": "ni na tem strežniku",
-      "notInTheAppYet2": "Še ni v aplikaciji | na tem strežniku",
-      "worksOnThis": "Deluje na tem {{deviceWord}}",
-      "andServer": "{{DeviceWord}} in strežnik",
-      "deviceOnly": "Samo {{DeviceWord}} | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "Osveži"
     },
@@ -416,6 +382,23 @@
       "notANumber": "To ni številka",
       "atLeast": "Vrednost mora biti vsaj {{min}}",
       "atMost": "Vrednost ne sme preseči {{max}}"
+    },
+    "list": {
+      "on": "Vklopljeno",
+      "off": "Izklopljeno",
+      "safeMode": "Varen način",
+      "notRunning": "Ne deluje",
+      "notOnThisServer": "Ni na tem strežniku",
+      "thePluginIsNotInstalled": "Vtičnik ni nameščen na tem strežniku.",
+      "turnedOffOnTheServer": "Izklopljeno na strežniku",
+      "itOpensHereAgainWhen": "Ponovno se odpre tukaj, ko ga skrbnik vklopi.",
+      "notRunningOnTheServer": "Ne deluje na strežniku",
+      "theServerIsInSafe": "Strežnik je v varnem načinu, zato vtičniki ne delujejo.",
+      "thePluginDidNotStart": "Vtičnik se ni zagnal. Skrbnik ga lahko preveri v razdelku Vtičniki.",
+      "needsAnUpdate": "Zahteva posodobitev na strežniku",
+      "needsANewerApp": "Zahteva novejšo različico aplikacije",
+      "nothingToOpen": "Tukaj ni ničesar za odpreti",
+      "itHasNoPageFor": "Ta vtičnik nima strani za aplikacijo."
     }
   },
   "sessions": {
@@ -907,11 +890,6 @@
       "tunnelCount_few": "{{count}} tuneli",
       "tunnelCount_other": "{{count}} tunelov",
       "runningOnServer": "{{connected}} teče na strežniku"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "Orodja za poverilnice"
     }
   },
   "docker": {
@@ -1809,43 +1787,10 @@
       "unitFile": "Datoteka enote",
       "notSet": "[ni nastavljeno]"
     },
-    "backend": {
-      "relay": {
-        "notSignedIn": "Niste prijavljeni",
-        "followFailed": "Sledenje ni uspelo",
-        "connectionFailed": "Povezava ni uspela"
-      }
-    },
     "couldNotReadServices": "Storitev ni bilo mogoče prebrati",
     "services2": "Storitve{{where}}",
     "title": "Storitve",
     "failedCount": "{{count}} neuspešno"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "Souporaba seje",
-      "shareLink": "Povezava za souporabo"
-    },
-    "shareSessionView": {
-      "canWatch": "Lahko gleda",
-      "canType": "Lahko tipka",
-      "n1Hour": "1 ura",
-      "n8Hours": "8 ur",
-      "n1Day": "1 dan",
-      "n7Days": "7 dni",
-      "never": "Nikoli",
-      "shareSession": "Souporaba seje",
-      "anyoneWithTheLinkCan": "Kdor koli s povezavo lahko odpre ta terminal, medtem ko je ta v uporabi. Povezave lahko prekličete v Termixu.",
-      "peopleWithTheLink": "Osebe s povezavo",
-      "expiresAfter": "Poteče po",
-      "link": "Povezava",
-      "copy": "Kopiraj",
-      "share": "Souporaba",
-      "makeLink": "Ustvari povezavo",
-      "theServerGaveNoLink": "Strežnik ni vrnil povezave",
-      "couldNotMakeALink": "Povezave ni bilo mogoče ustvariti",
-      "linkCopied": "Povezava je kopirana"
-    }
   },
   "snippets": {
     "group": {
@@ -1934,32 +1879,6 @@
       "theFileNeedsASnippets": "Datoteka mora vsebovati seznam utripkov ali map",
       "snippetNameAndContentAre": "Utripek {{value}}: ime in vsebina sta obvezna",
       "folder": "Mapa {{name}}: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "Nalaganje naprav Tailscale…",
-      "searchTailscaleDevices": "Iskanje naprav Tailscale…",
-      "searchTailscaleDevices2": "Išči naprave Tailscale",
-      "clearDeviceSearch": "Počisti iskanje naprav",
-      "refreshTailscaleDevices": "Osveži naprave Tailscale",
-      "device": "Naprava",
-      "noTailnetAddress": "Ni naslova tailnet",
-      "tailscaleDevice": "Naprava Tailscale",
-      "tailscaleDevices": "Naprave Tailscale",
-      "addAHostThatConnects": "Dodajte gostitelja, ki se povezuje prek Tailscale SSH.",
-      "username": "Uporabniško ime",
-      "sshUsernameFor": "SSH uporabniško ime za {{value}}",
-      "addHost": "Dodaj gostitelja",
-      "noTailscaleDevicesMatchYour": "Nobena naprava Tailscale ne ustreza vašemu iskanju.",
-      "noTailscaleDevicesFound": "Nobenih naprav Tailscale ni bilo najdenih.",
-      "noTailscaleApiKeyIs": "Na tem strežniku ni konfiguriran API ključ za Tailscale. Prosite administratorja, da ga doda.",
-      "youDoNotHavePermission": "Nimate dovoljenja za ogled seznama naprav Tailscale.",
-      "couldNotLoadTailscaleDevices": "Naprav Tailscale ni bilo mogoče naložiti. Poskusite znova z osvežitvijo.",
-      "tailscaleIsUnavailableOnThis": "Tailscale ni na voljo na tem strežniku."
     }
   },
   "terminal": {
@@ -2269,10 +2188,6 @@
       "wakeOnLanSentTo": "Wake-on-LAN poslan na {{name}}",
       "failedToSendWakeOn": "Pošiljanje paketa Wake-on-LAN ni uspelo",
       "noServer": "Brez strežnika"
-    },
-    "wakeCard": {
-      "wakeOnLan": "Zagon prek LAN-a",
-      "wake": "Zaženi {{value}}"
     }
   },
   "analytics": {
@@ -2728,7 +2643,6 @@
     "chooseWhatEachHostRow": "Izberite, kaj prikazuje vsaka vrstica gostitelja",
     "credentials2": "Poverilnice",
     "savedPasswordsAndKeys": "Shranjene gesla in ključi",
-    "tailscaleDevices": "Naprave Tailscale",
     "refresh": "Osveži",
     "rowDensityFollowsSettingsAppearance": "Gostota vrstic sledi nastavitvam videza.",
     "clearAllFilters": "Počisti vse filtre",
@@ -3315,29 +3229,28 @@
       "nothingHasBeenLogged": "Nič ni bilo zabeleženega."
     },
     "plugins": {
-      "worksOnThis": "Deluje na tem {{deviceWord}}",
-      "needsTheServer": "Potrebuje strežnik",
-      "notInTheApp": "Ni v aplikaciji",
-      "needsANewerVersionOf": "Potrebuje novejšo različico aplikacije",
-      "updateThePluginOnThe": "Posodobi vtičnik na strežniku",
-      "inTheApp": "V aplikaciji",
-      "onThisServer": "Na tem strežniku",
-      "version": "Različica",
-      "needsPluginApi": "Potrebuje API vtičnika",
-      "thisAppHas": "Ta aplikacija ima",
-      "note": "Opomba",
-      "open": "Odpri",
-      "openFromAHostS": "Odpri {{name}} iz menija gostitelja.",
       "plugins": "Vtičniki",
-      "everything": "Vse",
-      "thisDeviceWorksWithNo": "Ta naprava deluje brez strežnika. Povežite strežnik, da dodate funkcije, ki ga potrebujejo.",
-      "pluginsOnAndHowEach": "Vtičniki na {{account}} in kako se vsak od njih prikaže v aplikaciji. Povlecite navzdol za ponovno preverjanje.",
-      "whatRunsOnThisAnd": "Kaj teče na tem {{deviceWord}} in kaj poteka prek {{account}}.",
+      "managedOnTheWeb": "Vtičnike namestite, posodobite in vklopite ali izklopite v spletni aplikaciji.",
+      "community": "Skupnost",
+      "noLongerMaintained": "Ni več vzdrževan",
+      "frozenAll": "Ekipa Termix teh vtičnikov več ne razvija. Še vedno delujejo, vendar ne dobivajo novih funkcij. Nekdo iz skupnosti jih lahko prevzame.",
+      "frozenOne": "Ekipa Termix tega vtičnika več ne razvija. Še vedno deluje, vendar ne dobi novih funkcij.",
+      "newMaintainer": "Nov vzdrževalec: {{developer}}",
+      "switchOnTheWeb": "Skrbnik lahko preklopi na njihovo kopijo v spletni aplikaciji.",
+      "state": "Stanje",
+      "version": "Različica",
+      "open": "Odpri",
+      "openPage": "Odpri {{page}}",
+      "settings": "Nastavitve",
+      "openFromAHostS": "Odprite ga iz menija gostitelja.",
+      "noPageInTheApp": "Ta vtičnik nima strani za aplikacijo.",
+      "noServerLinked": "Ni povezanih strežnikov",
+      "pluginsComeFromAServer": "Vtičniki prihajajo s strežnika Termix. Povežite ga, da boste tukaj videli njegove vtičnike.",
+      "noPlugins": "Ni vtičnikov",
+      "addSomeOnTheWeb": "Nihče še ni dodal vtičnika v račun {{account}}.",
       "noPluginList": "Ni seznama vtičnikov",
       "theServerDidNotSend": "Strežnik ni poslal svojih vtičnikov. Povlecite navzdol za ponoven poskus.",
-      "serversOlderThan29": "Strežniki starejši od 2.9 imajo vse funkcije vgrajene.",
-      "nothingToShow": "Nič za prikaz",
-      "notSentByThisServer": "Ni poslano s tega strežnika"
+      "serversOlderThan29": "Strežniki starejši od 2.9 imajo vse funkcije vgrajene."
     },
     "restoreBackup": {
       "replaceLocalData": "Zamenjati lokalne podatke?",

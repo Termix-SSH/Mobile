@@ -370,40 +370,6 @@
       "theAppDoesNotLet": "Az alkalmazás nem engedi, hogy a bővítmények ezt az útvonalat használják.",
       "thisBuildCanTReach": "Ez a verzió nem tud biztonságosan kapcsolódni ehhez a szerverhez."
     },
-    "support": {
-      "needsANewerVersionOf": "Újabb alkalmazásverzió szükséges",
-      "updateThePluginOnThe": "Bővítmény frissítése a szerveren",
-      "theAppHasItsOwn": "Az alkalmazásnak saját megjelenése van",
-      "notInTheAppYet": "Még nem elérhető az alkalmazásban",
-      "linkAServerToUse": "Kapcsoljon egy szervert a használatához",
-      "opensInTheAppFrom": "Megnyílik az alkalmazásban a szerverről",
-      "runsOnTheServer": "A szerveren fut",
-      "throughTheServer": "A szerveren keresztül",
-      "inTheApp": "Az alkalmazásban",
-      "webView": "Webes nézet",
-      "onTheServer": "A szerveren",
-      "appLook": "Alkalmazás megjelenése",
-      "notInTheApp": "Nem elérhető az alkalmazásban",
-      "safeMode": "Biztonságos mód",
-      "notRunning": "Nem fut",
-      "notInstalled": "Nincs telepítve",
-      "notOnThisServer": "Nincs ezen a szerveren",
-      "thePluginIsNotInstalled": "A bővítmény nincs telepítve erre a szerverre.",
-      "turnedOffOnTheServer": "Kikapcsolva a szerveren",
-      "itOpensHereAgainWhen": "Újra itt nyílik meg, amikor egy rendszergazda bekapcsolja.",
-      "notRunningOnTheServer": "Nem fut a szerveren",
-      "theServerIsInSafe": "A szerver biztonságos módban van, így csak a megjelenés bővítmények futnak.",
-      "thePluginDidNotStart": "A bővítmény nem indult el. Egy rendszergazda ellenőrizheti a Bővítmények menüpontban.",
-      "thisPluginIsNotAvailable": "Ez a bővítmény nem elérhető",
-      "itIsNotMadeFor": "Nem az alkalmazáshoz készült.",
-      "offOnThisServer": "kikapcsolva ezen a szerveren",
-      "notRunningOnThisServer": "nem fut ezen a szerveren",
-      "notOnThisServer2": "nincs ezen a szerveren",
-      "notInTheAppYet2": "Még nem elérhető az alkalmazásban | ezen a szerveren",
-      "worksOnThis": "Működik ezen a(z) {{deviceWord}} eszközön",
-      "andServer": "{{DeviceWord}} és szerver",
-      "deviceOnly": "Csak {{DeviceWord}} | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "Újratöltés"
     },
@@ -416,6 +382,23 @@
       "notANumber": "Ez nem szám",
       "atLeast": "Legalább {{min}}-nek kell lennie",
       "atMost": "Legfeljebb {{max}} lehet"
+    },
+    "list": {
+      "on": "Be",
+      "off": "Ki",
+      "safeMode": "Biztonságos mód",
+      "notRunning": "Nem fut",
+      "notOnThisServer": "Nincs ezen a szerveren",
+      "thePluginIsNotInstalled": "A bővítmény nincs telepítve ezen a szerveren.",
+      "turnedOffOnTheServer": "Kikapcsolva a szerveren",
+      "itOpensHereAgainWhen": "Egy adminisztrátor bekapcsolása után újra itt nyílik meg.",
+      "notRunningOnTheServer": "Nem fut a szerveren",
+      "theServerIsInSafe": "A szerver biztonságos módban van, ezért a bővítményei nem futnak.",
+      "thePluginDidNotStart": "A bővítmény nem indult el. Egy adminisztrátor ellenőrizheti a Bővítmények menüpontban.",
+      "needsAnUpdate": "Frissítésre van szükség a szerveren",
+      "needsANewerApp": "Újabb alkalmazásverzióra van szükség",
+      "nothingToOpen": "Nincs itt semmi megnyitni való",
+      "itHasNoPageFor": "Ennek a bővítménynek nincs oldala az alkalmazáshoz."
     }
   },
   "sessions": {
@@ -893,11 +876,6 @@
       "tunnelCount_one": "{{count}} alagút",
       "tunnelCount_other": "{{count}} alagút",
       "runningOnServer": "{{connected}} fut a szerveren"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "Hitelesítési eszközök"
     }
   },
   "docker": {
@@ -1791,43 +1769,10 @@
       "unitFile": "Unit fájl",
       "notSet": "[nincs beállítva]"
     },
-    "backend": {
-      "relay": {
-        "notSignedIn": "Nincs bejelentkezve",
-        "followFailed": "A követés sikertelen",
-        "connectionFailed": "A kapcsolat sikertelen"
-      }
-    },
     "couldNotReadServices": "Nem sikerült beolvasni a szolgáltatásokat",
     "services2": "Szolgáltatások{{where}}",
     "title": "Szolgáltatások",
     "failedCount": "{{count}} sikertelen"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "Munkamenet megosztása",
-      "shareLink": "Hivatkozás megosztása"
-    },
-    "shareSessionView": {
-      "canWatch": "Megtekintheti",
-      "canType": "Írhat",
-      "n1Hour": "1 óra",
-      "n8Hours": "8 óra",
-      "n1Day": "1 nap",
-      "n7Days": "7 nap",
-      "never": "Soha",
-      "shareSession": "Munkamenet megosztása",
-      "anyoneWithTheLinkCan": "A hivatkozással bárki megnyithatja ezt a terminált, amíg fut. A hivatkozásokat a Termixben érvénytelenítheti.",
-      "peopleWithTheLink": "A hivatkozással rendelkezők",
-      "expiresAfter": "Lejárati idő",
-      "link": "Hivatkozás",
-      "copy": "Másolás",
-      "share": "Megosztás",
-      "makeLink": "Hivatkozás létrehozása",
-      "theServerGaveNoLink": "A szerver nem adott hivatkozást",
-      "couldNotMakeALink": "Nem sikerült hivatkozást létrehozni",
-      "linkCopied": "Hivatkozás másolva"
-    }
   },
   "snippets": {
     "group": {
@@ -1912,32 +1857,6 @@
       "theFileNeedsASnippets": "A fájlnak tartalmaznia kell egy kódvázlatok vagy mappák listát",
       "snippetNameAndContentAre": "{{value}} kódvázlat: a név és a tartalom kötelező",
       "folder": "{{name}} mappa: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "Tailscale eszközök betöltése…",
-      "searchTailscaleDevices": "Tailscale eszközök keresése…",
-      "searchTailscaleDevices2": "Tailscale-eszközök keresése",
-      "clearDeviceSearch": "Eszközkeresés törlése",
-      "refreshTailscaleDevices": "Tailscale-eszközök frissítése",
-      "device": "Eszköz",
-      "noTailnetAddress": "Nincs tailnet-cím",
-      "tailscaleDevice": "Tailscale-eszköz",
-      "tailscaleDevices": "Tailscale-eszközök",
-      "addAHostThatConnects": "Adjon hozzá egy olyan hostot, amely Tailscale SSH-val csatlakozik.",
-      "username": "Felhasználónév",
-      "sshUsernameFor": "SSH-felhasználónév ehhez: {{value}}",
-      "addHost": "Host hozzáadása",
-      "noTailscaleDevicesMatchYour": "Nincs olyan Tailscale-eszköz, amely illeszkedne a kereséshez.",
-      "noTailscaleDevicesFound": "Nem található Tailscale-eszköz.",
-      "noTailscaleApiKeyIs": "Nincs konfigurálva Tailscale API-kulcs ezen a szerveren. Kérjen meg egy rendszergazdát, hogy adjon hozzá egyet.",
-      "youDoNotHavePermission": "Nincs jogosultsága a Tailscale-eszközök listázására.",
-      "couldNotLoadTailscaleDevices": "A Tailscale-eszközök betöltése sikertelen. Frissítsen az újrapróbáláshoz.",
-      "tailscaleIsUnavailableOnThis": "A Tailscale nem elérhető ezen a szerveren."
     }
   },
   "terminal": {
@@ -2241,10 +2160,6 @@
       "wakeOnLanSentTo": "Wake-on-LAN küldve a(z) {{name}} címére",
       "failedToSendWakeOn": "Nem sikerült elküldeni a Wake-on-LAN csomagot",
       "noServer": "Nincs kiszolgáló"
-    },
-    "wakeCard": {
-      "wakeOnLan": "Wake on LAN",
-      "wake": "Feltámasztás: {{value}}"
     }
   },
   "analytics": {
@@ -2698,7 +2613,6 @@
     "chooseWhatEachHostRow": "Válassza ki, mit mutasson minden host sor",
     "credentials2": "Hitelesítő adatok",
     "savedPasswordsAndKeys": "Mentett jelszavak és kulcsok",
-    "tailscaleDevices": "Tailscale eszközök",
     "refresh": "Frissítés",
     "rowDensityFollowsSettingsAppearance": "A sűrűség a Beállítások, Megjelenés szerint változik.",
     "clearAllFilters": "Összes szűrő törlése",
@@ -3277,29 +3191,28 @@
       "nothingHasBeenLogged": "Még semmi nem került naplózásra."
     },
     "plugins": {
-      "worksOnThis": "Működik ezen a(z) {{deviceWord}} eszközön",
-      "needsTheServer": "Szerver szükséges",
-      "notInTheApp": "Nincs az alkalmazásban",
-      "needsANewerVersionOf": "Újabb alkalmazásverzió szükséges",
-      "updateThePluginOnThe": "Frissítsd a bővítményt a szerveren",
-      "inTheApp": "Az alkalmazásban",
-      "onThisServer": "Ezen a szerveren",
-      "version": "Verzió",
-      "needsPluginApi": "Bővítmény-API szükséges",
-      "thisAppHas": "Ez az alkalmazás rendelkezik",
-      "note": "Megjegyzés",
-      "open": "Megnyitás",
-      "openFromAHostS": "Nyisd meg a(z) {{name}} elemet egy host menüjéből.",
       "plugins": "Bővítmények",
-      "everything": "Minden",
-      "thisDeviceWorksWithNo": "Ez az eszköz szerver nélkül is működik. Csatlakoztass egy szervert a hozzáadandó funkciókhoz.",
-      "pluginsOnAndHowEach": "Bővítmények a(z) {{account}} fiókhoz és megjelenésük az alkalmazásban. Húzd lefelé az újrapróbáláshoz.",
-      "whatRunsOnThisAnd": "Mi fut ezen a(z) {{deviceWord}} eszközön, és mi halad át a(z) {{account}} fiókon keresztül.",
+      "managedOnTheWeb": "A bővítményeket a webes alkalmazásban lehet telepíteni, frissíteni, be- és kikapcsolni.",
+      "community": "Közösségi",
+      "noLongerMaintained": "Nem támogatott tovább",
+      "frozenAll": "A Termix csapat már nem dolgozik ezeken a bővítményeken. Továbbra is futnak, de nem kapnak új funkciókat. Valaki a közösségből átvállalhatja a karbantartásukat.",
+      "frozenOne": "A Termix csapat már nem dolgozik ezen a bővítményen. Továbbra is fut, de nem kap új funkciókat.",
+      "newMaintainer": "Új karbantartó: {{developer}}",
+      "switchOnTheWeb": "Egy adminisztrátor átválthat a saját másolatára a webes alkalmazásban.",
+      "state": "Állapot",
+      "version": "Verzió",
+      "open": "Megnyitás",
+      "openPage": "{{page}} megnyitása",
+      "settings": "Beállítások",
+      "openFromAHostS": "Nyisd meg egy gazdagép menüjéből.",
+      "noPageInTheApp": "Ennek a bővítménynek nincs oldala az alkalmazáshoz.",
+      "noServerLinked": "Nincs csatolt szerver",
+      "pluginsComeFromAServer": "A bővítmények egy Termix szerverről származnak. Csatolj egyet, hogy lásd a bővítményeit itt.",
+      "noPlugins": "Nincsenek bővítmények",
+      "addSomeOnTheWeb": "Még senki nem adott hozzá bővítményt a(z) {{account}} fiókhoz.",
       "noPluginList": "Nincs bővítménylista",
       "theServerDidNotSend": "A szerver nem küldte el a bővítményeit. Húzd lefelé az újrapróbáláshoz.",
-      "serversOlderThan29": "A 2.9-nél régebbi szerverekbe minden funkció beépítve van.",
-      "nothingToShow": "Nincs mit megjeleníteni",
-      "notSentByThisServer": "Nem küldte ezt a szerver"
+      "serversOlderThan29": "A 2.9-nél régebbi szerverekbe minden funkció beépítve van."
     },
     "restoreBackup": {
       "replaceLocalData": "Helyi adatok felülírása?",

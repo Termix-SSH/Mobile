@@ -370,40 +370,6 @@
       "theAppDoesNotLet": "Aplikácia nepovoľuje pluginom používať túto trasu.",
       "thisBuildCanTReach": "Táto zostava sa nedokáže bezpečne pripojiť k tomuto serveru."
     },
-    "support": {
-      "needsANewerVersionOf": "Vyžaduje novšiu verziu aplikácie",
-      "updateThePluginOnThe": "Aktualizovať plugin na serveri",
-      "theAppHasItsOwn": "Aplikácia má vlastný vzhľad",
-      "notInTheAppYet": "Zatiaľ nie je v aplikácii",
-      "linkAServerToUse": "Prepojte server na jeho použitie",
-      "opensInTheAppFrom": "Otvára sa v aplikácii zo servera",
-      "runsOnTheServer": "Beží na serveri",
-      "throughTheServer": "Prelína sa cez server",
-      "inTheApp": "V aplikácii",
-      "webView": "Webový pohľad",
-      "onTheServer": "Na serveri",
-      "appLook": "Vzhľad aplikácie",
-      "notInTheApp": "Nie je v aplikácii",
-      "safeMode": "Bezpečný režim",
-      "notRunning": "Nespúšťa sa",
-      "notInstalled": "Nie je nainštalovaný",
-      "notOnThisServer": "Nie je na tomto serveri",
-      "thePluginIsNotInstalled": "Plugin nie je na tomto serveri nainštalovaný.",
-      "turnedOffOnTheServer": "Vypnutý na serveri",
-      "itOpensHereAgainWhen": "Otvorí sa tu znova, keď ho administrátor zapne.",
-      "notRunningOnTheServer": "Nespúšťa sa na serveri",
-      "theServerIsInSafe": "Server je v bezpečnom režime, takže bežia iba pluginy vzhľadu.",
-      "thePluginDidNotStart": "Plugin sa nespustil. Administrátor ho môže skontrolovať v časti Pluginy.",
-      "thisPluginIsNotAvailable": "Tento plugin nie je dostupný",
-      "itIsNotMadeFor": "Nie je určený pre aplikáciu.",
-      "offOnThisServer": "vypnutý na tomto serveri",
-      "notRunningOnThisServer": "nespúšťa sa na tomto serveri",
-      "notOnThisServer2": "nie je na tomto serveri",
-      "notInTheAppYet2": "Zatiaľ nie je v aplikácii | na tomto serveri",
-      "worksOnThis": "Funguje na tomto {{deviceWord}}",
-      "andServer": "{{DeviceWord}} a server",
-      "deviceOnly": "Len {{DeviceWord}} | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "Obnoviť"
     },
@@ -416,6 +382,23 @@
       "notANumber": "Toto nie je číslo",
       "atLeast": "Musí byť {{min}} alebo viac",
       "atMost": "Musí byť {{max}} alebo menej"
+    },
+    "list": {
+      "on": "Zapnuté",
+      "off": "Vypnuté",
+      "safeMode": "Bezpečný režim",
+      "notRunning": "Nespúšťa sa",
+      "notOnThisServer": "Nie je na tomto serveri",
+      "thePluginIsNotInstalled": "Tento plugin nie je na tomto serveri nainštalovaný.",
+      "turnedOffOnTheServer": "Vypnuté na serveri",
+      "itOpensHereAgainWhen": "Zobrazí sa tu znova, keď ho správca zapne.",
+      "notRunningOnTheServer": "Nespúšťa sa na serveri",
+      "theServerIsInSafe": "Server je v bezpečnom režime, preto sa jeho pluginy nespúšťajú.",
+      "thePluginDidNotStart": "Plugin sa nespustil. Správca ho môže skontrolovať v časti Pluginy.",
+      "needsAnUpdate": "Vyžaduje aktualizáciu na serveri",
+      "needsANewerApp": "Vyžaduje novšiu verziu aplikácie",
+      "nothingToOpen": "Tu nie je nič na otvorenie",
+      "itHasNoPageFor": "Tento plugin nemá stránku pre aplikáciu."
     }
   },
   "sessions": {
@@ -907,11 +890,6 @@
       "tunnelCount_many": "{{count}} tunelov",
       "tunnelCount_other": "{{count}} tunelov",
       "runningOnServer": "{{connected}} beží na serveri"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "Nástroje pre poverenia"
     }
   },
   "docker": {
@@ -1809,43 +1787,10 @@
       "unitFile": "Súbor jednotky",
       "notSet": "[nenastavené]"
     },
-    "backend": {
-      "relay": {
-        "notSignedIn": "Nie ste prihlásený",
-        "followFailed": "Sledovanie zlyhalo",
-        "connectionFailed": "Pripojenie zlyhalo"
-      }
-    },
     "couldNotReadServices": "Nepodarilo sa prečítať služby",
     "services2": "Služby{{where}}",
     "title": "Služby",
     "failedCount": "{{count}} zlyhaných"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "Zdieľanie relácie",
-      "shareLink": "Zdieľať odkaz"
-    },
-    "shareSessionView": {
-      "canWatch": "Môže sledovať",
-      "canType": "Môže písať",
-      "n1Hour": "1 hodina",
-      "n8Hours": "8 hodín",
-      "n1Day": "1 deň",
-      "n7Days": "7 dní",
-      "never": "Nikdy",
-      "shareSession": "Zdieľať reláciu",
-      "anyoneWithTheLinkCan": "Každý, kto má odkaz, môže otvoriť tento terminál, kým beží. Odkazy môžete zrušiť v Termix.",
-      "peopleWithTheLink": "Ľudia s odkazom",
-      "expiresAfter": "Vyprší po",
-      "link": "Odkaz",
-      "copy": "Kopírovať",
-      "share": "Zdieľať",
-      "makeLink": "Vytvoriť odkaz",
-      "theServerGaveNoLink": "Server nevrátil žiadny odkaz",
-      "couldNotMakeALink": "Nepodarilo sa vytvoriť odkaz",
-      "linkCopied": "Odkaz skopírovaný"
-    }
   },
   "snippets": {
     "group": {
@@ -1934,32 +1879,6 @@
       "theFileNeedsASnippets": "Súbor musí obsahovať zoznam útržkov alebo priečinkov",
       "snippetNameAndContentAre": "Útržok {{value}}: názov a obsah sú povinné",
       "folder": "Priečinok {{name}}: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "Načítavanie zariadení Tailscale…",
-      "searchTailscaleDevices": "Hľadať zariadenia Tailscale…",
-      "searchTailscaleDevices2": "Vyhľadať zariadenia Tailscale",
-      "clearDeviceSearch": "Vymazať vyhľadávanie zariadení",
-      "refreshTailscaleDevices": "Obnoviť zoznam zariadení Tailscale",
-      "device": "Zariadenie",
-      "noTailnetAddress": "Žiadna adresa tailnetu",
-      "tailscaleDevice": "Zariadenie Tailscale",
-      "tailscaleDevices": "Zariadenia Tailscale",
-      "addAHostThatConnects": "Pridajte hostiteľa, ktorý sa pripája pomocou Tailscale SSH.",
-      "username": "Meno používateľa",
-      "sshUsernameFor": "SSH meno používateľa pre {{value}}",
-      "addHost": "Pridať hostiteľa",
-      "noTailscaleDevicesMatchYour": "Žiadne zariadenia Tailscale nevyhovujú vášmu vyhľadávaniu.",
-      "noTailscaleDevicesFound": "Nenašli sa žiadne zariadenia Tailscale.",
-      "noTailscaleApiKeyIs": "Na tomto serveri nie je nakonfigurovaný žiadny API kľúč Tailscale. Požiadajte administrátora, aby ho pridal.",
-      "youDoNotHavePermission": "Nemáte oprávnenie na zobrazenie zoznamu zariadení Tailscale.",
-      "couldNotLoadTailscaleDevices": "Nepodarilo sa načítať zariadenia Tailscale. Skúste to znova obnovením.",
-      "tailscaleIsUnavailableOnThis": "Tailscale nie je na tomto serveri dostupný."
     }
   },
   "terminal": {
@@ -2269,10 +2188,6 @@
       "wakeOnLanSentTo": "Wake-on-LAN odoslané pre {{name}}",
       "failedToSendWakeOn": "Nepodarilo sa odoslať Wake-on-LAN paket",
       "noServer": "Žiadny server"
-    },
-    "wakeCard": {
-      "wakeOnLan": "Wake on LAN",
-      "wake": "Prebudiť {{value}}"
     }
   },
   "analytics": {
@@ -2728,7 +2643,6 @@
     "chooseWhatEachHostRow": "Vyberte, čo bude zobrazovať každý riadok hostiteľa",
     "credentials2": "Poverenia",
     "savedPasswordsAndKeys": "Uložené heslá a kľúče",
-    "tailscaleDevices": "Zariadenia Tailscale",
     "refresh": "Obnoviť",
     "rowDensityFollowsSettingsAppearance": "Hustota riadkov sa riadi Nastaveniami, Vzhľad.",
     "clearAllFilters": "Vymazať všetky filtre",
@@ -3315,29 +3229,28 @@
       "nothingHasBeenLogged": "Nič nebolo zaznamenané."
     },
     "plugins": {
-      "worksOnThis": "Funguje na tomto zariadení {{deviceWord}}",
-      "needsTheServer": "Vyžaduje server",
-      "notInTheApp": "Nie je v aplikácii",
-      "needsANewerVersionOf": "Vyžaduje novšiu verziu aplikácie",
-      "updateThePluginOnThe": "Aktualizovať plugin na serveri",
-      "inTheApp": "V aplikácii",
-      "onThisServer": "Na tomto serveri",
-      "version": "Verzia",
-      "needsPluginApi": "Vyžaduje plugin API",
-      "thisAppHas": "Táto aplikácia má",
-      "note": "Poznámka",
-      "open": "Otvoriť",
-      "openFromAHostS": "Otvoriť {{name}} z ponuky hostiteľa.",
       "plugins": "Pluginy",
-      "everything": "Všetko",
-      "thisDeviceWorksWithNo": "Toto zariadenie funguje bez servera. Prepojte server, aby ste pridali funkcie, ktoré ho vyžadujú.",
-      "pluginsOnAndHowEach": "Pluginy na {{account}} a ako sa každý z nich zobrazuje v aplikácii. Ťahom nadol skontrolujte znova.",
-      "whatRunsOnThisAnd": "Čo beží na tomto zariadení {{deviceWord}} a čo prechádza cez {{account}}.",
+      "managedOnTheWeb": "Pluginy sa inštalujú, aktualizujú a prepínajú v webovej aplikácii.",
+      "community": "Komunita",
+      "noLongerMaintained": "Už sa neudržiava",
+      "frozenAll": "Tím Termixu už na týchto pluginoch nepracuje. Stále fungujú, ale nedostávajú nové funkcie. Niektorý z nich môže prevziať člen komunity.",
+      "frozenOne": "Tím Termixu už na tomto pluginy nepracuje. Stále funguje, ale nedostáva nové funkcie.",
+      "newMaintainer": "Nový správca: {{developer}}",
+      "switchOnTheWeb": "Správca môže prepnúť na ich kópiu v webovej aplikácii.",
+      "state": "Stav",
+      "version": "Verzia",
+      "open": "Otvoriť",
+      "openPage": "Otvoriť {{page}}",
+      "settings": "Nastavenia",
+      "openFromAHostS": "Otvorte ho z ponuky hostiteľa.",
+      "noPageInTheApp": "Tento plugin nemá stránku pre aplikáciu.",
+      "noServerLinked": "Nie je prepojený žiadny server",
+      "pluginsComeFromAServer": "Pluginy pochádzajú z Termix servera. Prepojte jeden, aby ste videli jeho pluginy tu.",
+      "noPlugins": "Žiadne pluginy",
+      "addSomeOnTheWeb": "Nikto ešte nepridal plugin do {{account}}.",
       "noPluginList": "Žiadny zoznam pluginov",
       "theServerDidNotSend": "Server neposlal svoje pluginy. Ťahom nadol to skúste znova.",
-      "serversOlderThan29": "Servery staršie ako 2.9 majú všetky funkcie zabudované.",
-      "nothingToShow": "Nie je čo zobraziť",
-      "notSentByThisServer": "Neposlané týmto serverom"
+      "serversOlderThan29": "Servery staršie ako 2.9 majú všetky funkcie zabudované."
     },
     "restoreBackup": {
       "replaceLocalData": "Nahradiť lokálne dáta?",

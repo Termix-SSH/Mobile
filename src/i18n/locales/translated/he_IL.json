@@ -370,40 +370,6 @@
       "theAppDoesNotLet": "האפליקציה אינה מאפשרת לתוספים להשתמש במסלול זה.",
       "thisBuildCanTReach": "גרסה זו אינה יכולה להגיע לשרת זה באופן מאובטח."
     },
-    "support": {
-      "needsANewerVersionOf": "דורש גרסה חדשה יותר של האפליקציה",
-      "updateThePluginOnThe": "עדכן את התוסף בשרת",
-      "theAppHasItsOwn": "לאפליקציה יש מראה משלה",
-      "notInTheAppYet": "עדיין לא זמין באפליקציה",
-      "linkAServerToUse": "חבר שרת כדי להשתמש בו",
-      "opensInTheAppFrom": "נפתח באפליקציה מהשרת",
-      "runsOnTheServer": "רץ על השרת",
-      "throughTheServer": "דרך השרת",
-      "inTheApp": "בתוך האפליקציה",
-      "webView": "תצוגת רשת",
-      "onTheServer": "על השרת",
-      "appLook": "מראה האפליקציה",
-      "notInTheApp": "לא זמין באפליקציה",
-      "safeMode": "מצב בטוח",
-      "notRunning": "לא פועל",
-      "notInstalled": "לא מותקן",
-      "notOnThisServer": "לא זמין בשרת זה",
-      "thePluginIsNotInstalled": "התוסף אינו מותקן בשרת זה.",
-      "turnedOffOnTheServer": "כבוי בשרת",
-      "itOpensHereAgainWhen": "הוא ייפתח כאן שוב כאשר מנהל מערכת יפעיל אותו.",
-      "notRunningOnTheServer": "לא פועל בשרת",
-      "theServerIsInSafe": "השרת נמצא במצב בטוח, ולכן רק תוספי מראה פועלים.",
-      "thePluginDidNotStart": "התוסף לא התחיל. מנהל מערכת יכול לבדוק אותו בתוספים.",
-      "thisPluginIsNotAvailable": "תוסף זה אינו זמין",
-      "itIsNotMadeFor": "הוא לא נועד לאפליקציה.",
-      "offOnThisServer": "כבוי בשרת זה",
-      "notRunningOnThisServer": "לא פועל בשרת זה",
-      "notOnThisServer2": "לא זמין בשרת זה",
-      "notInTheAppYet2": "עדיין לא זמין באפליקציה | בשרת זה",
-      "worksOnThis": "עובד ב-{{deviceWord}} הזה",
-      "andServer": "{{DeviceWord}} ושרת",
-      "deviceOnly": "רק {{DeviceWord}} | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "טען מחדש"
     },
@@ -416,6 +382,23 @@
       "notANumber": "זה לא מספר",
       "atLeast": "הערך חייב להיות {{min}} או יותר",
       "atMost": "הערך חייב להיות {{max}} או פחות"
+    },
+    "list": {
+      "on": "מופעל",
+      "off": "כבוי",
+      "safeMode": "מצב בטוח",
+      "notRunning": "לא פועל",
+      "notOnThisServer": "לא נמצא בשרת הזה",
+      "thePluginIsNotInstalled": "התוסף לא מותקן בשרת הזה.",
+      "turnedOffOnTheServer": "כבוי בשרת",
+      "itOpensHereAgainWhen": "הוא ייפתח כאן שוב כשמנהל יפעיל אותו.",
+      "notRunningOnTheServer": "לא פועל בשרת",
+      "theServerIsInSafe": "השרת נמצא במצב בטוח, ולכן התוספים שלו לא פועלים.",
+      "thePluginDidNotStart": "התוסף לא התחיל. מנהל יכול לבדוק אותו בתוספים.",
+      "needsAnUpdate": "דורש עדכון בשרת",
+      "needsANewerApp": "דורש גרסה חדשה יותר של האפליקציה",
+      "nothingToOpen": "אין מה לפתוח כאן",
+      "itHasNoPageFor": "לתוסף הזה אין עמוד לאפליקציה."
     }
   },
   "sessions": {
@@ -900,11 +883,6 @@
       "tunnelCount_two": "{{count}} מנהרות",
       "tunnelCount_other": "{{count}} מנהרות",
       "runningOnServer": "{{connected}} רץ על השרת"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "כלי אימות"
     }
   },
   "docker": {
@@ -1800,43 +1778,10 @@
       "unitFile": "קובץ יחידה",
       "notSet": "[לא הוגדר]"
     },
-    "backend": {
-      "relay": {
-        "notSignedIn": "לא מחובר",
-        "followFailed": "מעקב נכשל",
-        "connectionFailed": "החיבור נכשל"
-      }
-    },
     "couldNotReadServices": "לא ניתן לקרוא שירותים",
     "services2": "שירותים{{where}}",
     "title": "שירותים",
     "failedCount": "{{count}} נכשלו"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "שיתוף סשן",
-      "shareLink": "שתף קישור"
-    },
-    "shareSessionView": {
-      "canWatch": "יכול לצפות",
-      "canType": "יכול להקליד",
-      "n1Hour": "שעה אחת",
-      "n8Hours": "8 שעות",
-      "n1Day": "יום אחד",
-      "n7Days": "7 ימים",
-      "never": "לעולם לא",
-      "shareSession": "שתף סשן",
-      "anyoneWithTheLinkCan": "כל מי שיש לו את הקישור יכול לפתוח את הטרמינל הזה בזמן שהוא פועל. ניתן לבטל קישורים ב-Termix.",
-      "peopleWithTheLink": "אנשים עם הקישור",
-      "expiresAfter": "פג תוקף אחרי",
-      "link": "קישור",
-      "copy": "העתק",
-      "share": "שתף",
-      "makeLink": "צור קישור",
-      "theServerGaveNoLink": "השרת לא נתן קישור",
-      "couldNotMakeALink": "לא ניתן ליצור קישור",
-      "linkCopied": "הקישור הועתק"
-    }
   },
   "snippets": {
     "group": {
@@ -1923,32 +1868,6 @@
       "theFileNeedsASnippets": "הקובץ צריך רשימת קטעי קוד או תיקיות",
       "snippetNameAndContentAre": "קטע קוד {{value}}: שם ותוכן הם חובה",
       "folder": "תיקיה {{name}}: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "טוען מכשירי Tailscale…",
-      "searchTailscaleDevices": "חפש מכשירי Tailscale…",
-      "searchTailscaleDevices2": "חיפוש מכשירי Tailscale",
-      "clearDeviceSearch": "ניקוי חיפוש מכשירים",
-      "refreshTailscaleDevices": "רענון מכשירי Tailscale",
-      "device": "מכשיר",
-      "noTailnetAddress": "אין כתובת tailnet",
-      "tailscaleDevice": "מכשיר Tailscale",
-      "tailscaleDevices": "מכשירי Tailscale",
-      "addAHostThatConnects": "הוסף מארח שמחבר באמצעות Tailscale SSH.",
-      "username": "שם משתמש",
-      "sshUsernameFor": "שם משתמש SSH עבור {{value}}",
-      "addHost": "הוסף מארח",
-      "noTailscaleDevicesMatchYour": "אין מכשירי Tailscale התואמים את החיפוש שלך.",
-      "noTailscaleDevicesFound": "לא נמצאו מכשירי Tailscale.",
-      "noTailscaleApiKeyIs": "לא הוגדר מפתח API של Tailscale על שרת זה. בקש ממנהל להוסיף אחד.",
-      "youDoNotHavePermission": "אין לך הרשאה להציג רשימת מכשירי Tailscale.",
-      "couldNotLoadTailscaleDevices": "לא ניתן לטעון את מכשירי Tailscale. רענן לניסיון חוזר.",
-      "tailscaleIsUnavailableOnThis": "Tailscale אינו זמין על שרת זה."
     }
   },
   "terminal": {
@@ -2255,10 +2174,6 @@
       "wakeOnLanSentTo": "פקודת Wake-on-LAN נשלחה ל-{{name}}",
       "failedToSendWakeOn": "שליחת חבילת Wake-on-LAN נכשלה",
       "noServer": "אין שרת"
-    },
-    "wakeCard": {
-      "wakeOnLan": "הפעלה דרך הרשת (Wake on LAN)",
-      "wake": "הפעל את {{value}}"
     }
   },
   "analytics": {
@@ -2713,7 +2628,6 @@
     "chooseWhatEachHostRow": "בחר מה תציג כל שורת מארח",
     "credentials2": "אישורים",
     "savedPasswordsAndKeys": "סיסמאות ומפתחות שמורים",
-    "tailscaleDevices": "מכשירי Tailscale",
     "refresh": "רענן",
     "rowDensityFollowsSettingsAppearance": "צפיפות שורות עוקבת אחר הגדרות, מראה.",
     "clearAllFilters": "נקה את כל הסינונים",
@@ -3296,29 +3210,28 @@
       "nothingHasBeenLogged": "לא נרשם כלום."
     },
     "plugins": {
-      "worksOnThis": "עובד ב-{{deviceWord}} הזה",
-      "needsTheServer": "דורש את השרת",
-      "notInTheApp": "לא באפליקציה",
-      "needsANewerVersionOf": "דורש גרסה חדשה יותר של האפליקציה",
-      "updateThePluginOnThe": "עדכן את התוסף בשרת",
-      "inTheApp": "באפליקציה",
-      "onThisServer": "בשרת הזה",
-      "version": "גרסה",
-      "needsPluginApi": "דורש ממשק API לתוספים",
-      "thisAppHas": "לאפליקציה הזו יש",
-      "note": "הערה",
-      "open": "פתח",
-      "openFromAHostS": "פתח את {{name}} מתפריט המארח.",
       "plugins": "תוספים",
-      "everything": "הכל",
-      "thisDeviceWorksWithNo": "המכשיר הזה עובד ללא שרת. חבר שרת כדי להוסיף מה שדורש אחד.",
-      "pluginsOnAndHowEach": "תוספים ב-{{account}} וכיצד כל אחד מהם מופיע באפליקציה. גרור למטה כדי לבדוק שוב.",
-      "whatRunsOnThisAnd": "מה רץ ב-{{deviceWord}} הזה ומה עובר דרך {{account}}.",
+      "managedOnTheWeb": "תוספים מותקנים, מעודכנים ומופעלים או מכובים באפליקציה למחשב.",
+      "community": "קהילה",
+      "noLongerMaintained": "לא מתוחזק עוד",
+      "frozenAll": "צוות Termix לא עובד יותר על התוספים האלה. הם עדיין פועלים, אבל לא מקבלים תכונות חדשות. מישהו מהקהילה אולי ייקח אחד מהם.",
+      "frozenOne": "צוות Termix לא עובד יותר על התוסף הזה. הוא עדיין פועל, אבל לא מקבל תכונות חדשות.",
+      "newMaintainer": "מחזיק חדש: {{developer}}",
+      "switchOnTheWeb": "מנהל יכול לעבור לעותק שלהם באפליקציה למחשב.",
+      "state": "מצב",
+      "version": "גרסה",
+      "open": "פתח",
+      "openPage": "פתח את {{page}}",
+      "settings": "הגדרות",
+      "openFromAHostS": "פתח אותו מתפריט של מארח.",
+      "noPageInTheApp": "לתוסף הזה אין עמוד לאפליקציה.",
+      "noServerLinked": "אין שרת מקושר",
+      "pluginsComeFromAServer": "תוספים מגיעים משרת Termix. חבר אחד כדי לראות את התוספים שלו כאן.",
+      "noPlugins": "אין תוספים",
+      "addSomeOnTheWeb": "אף אחד לא הוסיף תוסף ל-{{account}} עדיין.",
       "noPluginList": "אין רשימת תוספים",
       "theServerDidNotSend": "השרת לא שלח את התוספים שלו. גרור למטה כדי לנסות שוב.",
-      "serversOlderThan29": "שרתים ישנים מ-2.9 מכילים כל תכונה מובנית.",
-      "nothingToShow": "אין מה להציג",
-      "notSentByThisServer": "לא נשלח על ידי השרת הזה"
+      "serversOlderThan29": "שרתים ישנים מ-2.9 מכילים כל תכונה מובנית."
     },
     "restoreBackup": {
       "replaceLocalData": "להחליף נתונים מקומיים?",

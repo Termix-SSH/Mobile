@@ -370,40 +370,6 @@
       "theAppDoesNotLet": "Aplikasi ini tidak membenarkan plugin menggunakan laluan ini.",
       "thisBuildCanTReach": "Binaan ini tidak dapat mencapai pelayan ini dengan selamat."
     },
-    "support": {
-      "needsANewerVersionOf": "Memerlukan versi aplikasi yang lebih baru",
-      "updateThePluginOnThe": "Kemas kini plugin pada pelayan",
-      "theAppHasItsOwn": "Aplikasi mempunyai rupa tersendiri",
-      "notInTheAppYet": "Belum tersedia dalam aplikasi",
-      "linkAServerToUse": "Pautkan pelayan untuk menggunakannya",
-      "opensInTheAppFrom": "Buka dalam aplikasi dari pelayan",
-      "runsOnTheServer": "Berjalan pada pelayan",
-      "throughTheServer": "Melalui pelayan",
-      "inTheApp": "Dalam aplikasi",
-      "webView": "Paparan web",
-      "onTheServer": "Pada pelayan",
-      "appLook": "Rupa aplikasi",
-      "notInTheApp": "Tidak dalam aplikasi",
-      "safeMode": "Mod selamat",
-      "notRunning": "Tidak berjalan",
-      "notInstalled": "Tidak dipasang",
-      "notOnThisServer": "Tidak pada pelayan ini",
-      "thePluginIsNotInstalled": "Plugin ini tidak dipasang pada pelayan ini.",
-      "turnedOffOnTheServer": "Dimatikan pada pelayan",
-      "itOpensHereAgainWhen": "Ia akan dibuka semula di sini apabila pentadbir mengaktifkannya.",
-      "notRunningOnTheServer": "Tidak berjalan pada pelayan",
-      "theServerIsInSafe": "Pelayan berada dalam mod selamat, jadi hanya plugin rupa yang berjalan.",
-      "thePluginDidNotStart": "Plugin tidak berjaya dimulakan. Pentadbir boleh menyemaknya dalam Plugin.",
-      "thisPluginIsNotAvailable": "Plugin ini tidak tersedia",
-      "itIsNotMadeFor": "Ia tidak direka untuk aplikasi ini.",
-      "offOnThisServer": "dimatikan pada pelayan ini",
-      "notRunningOnThisServer": "tidak berjalan pada pelayan ini",
-      "notOnThisServer2": "tidak pada pelayan ini",
-      "notInTheAppYet2": "Belum tersedia dalam aplikasi | pada pelayan ini",
-      "worksOnThis": "Berfungsi pada {{deviceWord}} ini",
-      "andServer": "{{DeviceWord}} dan pelayan",
-      "deviceOnly": "{{DeviceWord}} sahaja | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "Muat semula"
     },
@@ -416,6 +382,23 @@
       "notANumber": "Bukan nombor",
       "atLeast": "Ia mestilah {{min}} atau lebih",
       "atMost": "Ia mestilah {{max}} atau kurang"
+    },
+    "list": {
+      "on": "Hidup",
+      "off": "Mati",
+      "safeMode": "Mod selamat",
+      "notRunning": "Tidak berjalan",
+      "notOnThisServer": "Tidak pada pelayan ini",
+      "thePluginIsNotInstalled": "Plugin tidak dipasang pada pelayan ini.",
+      "turnedOffOnTheServer": "Dimatikan pada pelayan",
+      "itOpensHereAgainWhen": "Ia akan dibuka semula di sini apabila pentadbir menghidupkannya.",
+      "notRunningOnTheServer": "Tidak berjalan pada pelayan",
+      "theServerIsInSafe": "Pelayan berada dalam mod selamat, jadi pluginnya tidak berjalan.",
+      "thePluginDidNotStart": "Plugin tidak berjaya dimulakan. Pentadbir boleh menyemaknya dalam Plugin.",
+      "needsAnUpdate": "Perlu dikemas kini pada pelayan",
+      "needsANewerApp": "Perlu versi aplikasi yang lebih baru",
+      "nothingToOpen": "Tiada apa-apa untuk dibuka di sini",
+      "itHasNoPageFor": "Plugin ini tiada halaman untuk aplikasi."
     }
   },
   "sessions": {
@@ -886,11 +869,6 @@
       "tunnels": "Terowong",
       "tunnelCount_other": "{{count}} terowong",
       "runningOnServer": "{{connected}} berjalan pada pelayan"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "Alat Kredensial"
     }
   },
   "docker": {
@@ -1782,43 +1760,10 @@
       "unitFile": "Fail unit",
       "notSet": "[tidak ditetapkan]"
     },
-    "backend": {
-      "relay": {
-        "notSignedIn": "Tidak log masuk",
-        "followFailed": "Ikut gagal",
-        "connectionFailed": "Sambungan gagal"
-      }
-    },
     "couldNotReadServices": "Tidak dapat membaca perkhidmatan",
     "services2": "Perkhidmatan{{where}}",
     "title": "Perkhidmatan",
     "failedCount": "{{count}} gagal"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "Kongsi sesi",
-      "shareLink": "Kongsi pautan"
-    },
-    "shareSessionView": {
-      "canWatch": "Boleh menonton",
-      "canType": "Boleh menaip",
-      "n1Hour": "1 jam",
-      "n8Hours": "8 jam",
-      "n1Day": "1 hari",
-      "n7Days": "7 hari",
-      "never": "Tidak pernah",
-      "shareSession": "Kongsi sesi",
-      "anyoneWithTheLinkCan": "Siapa sahaja yang mempunyai pautan boleh membuka terminal ini semasa ia berjalan. Anda boleh mencabut pautan dalam Termix.",
-      "peopleWithTheLink": "Orang dengan pautan",
-      "expiresAfter": "Tamat tempoh selepas",
-      "link": "Pautan",
-      "copy": "Salin",
-      "share": "Kongsi",
-      "makeLink": "Buat pautan",
-      "theServerGaveNoLink": "Pelayan tidak memberikan pautan",
-      "couldNotMakeALink": "Tidak dapat membuat pautan",
-      "linkCopied": "Pautan disalin"
-    }
   },
   "snippets": {
     "group": {
@@ -1901,32 +1846,6 @@
       "theFileNeedsASnippets": "Fail memerlukan senarai potongan atau folder",
       "snippetNameAndContentAre": "Potongan {{value}}: nama dan kandungan diperlukan",
       "folder": "Folder {{name}}: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "Memuatkan peranti Tailscale…",
-      "searchTailscaleDevices": "Cari peranti Tailscale…",
-      "searchTailscaleDevices2": "Cari peranti Tailscale",
-      "clearDeviceSearch": "Kosongkan carian peranti",
-      "refreshTailscaleDevices": "Muat semula peranti Tailscale",
-      "device": "Peranti",
-      "noTailnetAddress": "Tiada alamat tailnet",
-      "tailscaleDevice": "Peranti Tailscale",
-      "tailscaleDevices": "Peranti Tailscale",
-      "addAHostThatConnects": "Tambah hos yang menyambung dengan SSH Tailscale.",
-      "username": "Nama pengguna",
-      "sshUsernameFor": "Nama pengguna SSH untuk {{value}}",
-      "addHost": "Tambah hos",
-      "noTailscaleDevicesMatchYour": "Tiada peranti Tailscale sepadan dengan carian anda.",
-      "noTailscaleDevicesFound": "Tiada peranti Tailscale ditemui.",
-      "noTailscaleApiKeyIs": "Tiada kunci API Tailscale dikonfigurasi pada pelayan ini. Minta pentadbir menambah satu.",
-      "youDoNotHavePermission": "Anda tidak mempunyai kebenaran untuk menyenaraikan peranti Tailscale.",
-      "couldNotLoadTailscaleDevices": "Gagal memuat peranti Tailscale. Muat semula untuk cuba lagi.",
-      "tailscaleIsUnavailableOnThis": "Tailscale tidak tersedia pada pelayan ini."
     }
   },
   "terminal": {
@@ -2227,10 +2146,6 @@
       "wakeOnLanSentTo": "Wake-on-LAN dihantar ke {{name}}",
       "failedToSendWakeOn": "Gagal menghantar paket Wake-on-LAN",
       "noServer": "Tiada pelayan"
-    },
-    "wakeCard": {
-      "wakeOnLan": "Wake on LAN",
-      "wake": "Hidupkan {{value}}"
     }
   },
   "analytics": {
@@ -2683,7 +2598,6 @@
     "chooseWhatEachHostRow": "Pilih apa yang dipaparkan oleh setiap baris hos",
     "credentials2": "Kelayakan",
     "savedPasswordsAndKeys": "Kata laluan dan kunci yang disimpan",
-    "tailscaleDevices": "Peranti Tailscale",
     "refresh": "Muat semula",
     "rowDensityFollowsSettingsAppearance": "Ketumpatan baris mengikuti Tetapan, Rupa.",
     "clearAllFilters": "Kosongkan semua penapis",
@@ -3258,29 +3172,28 @@
       "nothingHasBeenLogged": "Tiada apa-apa yang telah dilogkan."
     },
     "plugins": {
-      "worksOnThis": "Berfungsi pada {{deviceWord}} ini",
-      "needsTheServer": "Memerlukan pelayan",
-      "notInTheApp": "Tidak dalam aplikasi",
-      "needsANewerVersionOf": "Memerlukan versi aplikasi yang lebih baru",
-      "updateThePluginOnThe": "Kemas kini plugin pada pelayan",
-      "inTheApp": "Dalam aplikasi",
-      "onThisServer": "Pada pelayan ini",
-      "version": "Versi",
-      "needsPluginApi": "Memerlukan API plugin",
-      "thisAppHas": "Aplikasi ini mempunyai",
-      "note": "Nota",
-      "open": "Buka",
-      "openFromAHostS": "Buka {{name}} dari menu hos.",
       "plugins": "Plugin",
-      "everything": "Semua",
-      "thisDeviceWorksWithNo": "Peranti ini berfungsi tanpa pelayan. Sambungkan pelayan untuk menambah ciri yang memerlukannya.",
-      "pluginsOnAndHowEach": "Plugin pada {{account}} dan bagaimana setiap satu dipaparkan dalam aplikasi. Seret ke bawah untuk menyemak semula.",
-      "whatRunsOnThisAnd": "Apa yang berjalan pada {{deviceWord}} ini dan apa yang melalui {{account}}.",
+      "managedOnTheWeb": "Plugin dipasang, dikemas kini dan dihidupkan atau dimatikan dalam aplikasi web.",
+      "community": "Komuniti",
+      "noLongerMaintained": "Tidak lagi diselenggara",
+      "frozenAll": "Pasukan Termix tidak lagi bekerja pada plugin ini. Ia masih berjalan, tetapi tidak mendapat ciri baharu. Seseorang daripada komuniti mungkin mengambil alih salah satunya.",
+      "frozenOne": "Pasukan Termix tidak lagi bekerja pada plugin ini. Ia masih berjalan, tetapi tidak mendapat ciri baharu.",
+      "newMaintainer": "Penyelenggara baharu: {{developer}}",
+      "switchOnTheWeb": "Pentadbir boleh beralih kepada salinan mereka dalam aplikasi web.",
+      "state": "Status",
+      "version": "Versi",
+      "open": "Buka",
+      "openPage": "Buka {{page}}",
+      "settings": "Tetapan",
+      "openFromAHostS": "Bukanya dari menu hos.",
+      "noPageInTheApp": "Plugin ini tiada halaman untuk aplikasi.",
+      "noServerLinked": "Tiada pelayan disambungkan",
+      "pluginsComeFromAServer": "Plugin berasal dari pelayan Termix. Sambungkan satu untuk melihat pluginnya di sini.",
+      "noPlugins": "Tiada plugin",
+      "addSomeOnTheWeb": "Belum ada yang menambah plugin ke {{account}}.",
       "noPluginList": "Tiada senarai plugin",
       "theServerDidNotSend": "Pelayan tidak menghantar pluginnya. Seret ke bawah untuk mencuba lagi.",
-      "serversOlderThan29": "Pelayan yang lebih lama daripada 2.9 mempunyai setiap ciri terbina dalam.",
-      "nothingToShow": "Tiada apa-apa untuk dipaparkan",
-      "notSentByThisServer": "Tidak dihantar oleh pelayan ini"
+      "serversOlderThan29": "Pelayan yang lebih lama daripada 2.9 mempunyai setiap ciri terbina dalam."
     },
     "restoreBackup": {
       "replaceLocalData": "Gantikan data tempatan?",

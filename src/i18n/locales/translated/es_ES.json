@@ -370,40 +370,6 @@
       "theAppDoesNotLet": "La aplicación no permite que los complementos usen esta ruta.",
       "thisBuildCanTReach": "Esta compilación no puede llegar a este servidor de forma segura."
     },
-    "support": {
-      "needsANewerVersionOf": "Requiere una versión más reciente de la aplicación",
-      "updateThePluginOnThe": "Actualizar el complemento en el servidor",
-      "theAppHasItsOwn": "La aplicación tiene su propio aspecto",
-      "notInTheAppYet": "Aún no está en la aplicación",
-      "linkAServerToUse": "Vincula un servidor para usarlo",
-      "opensInTheAppFrom": "Se abre en la aplicación desde el servidor",
-      "runsOnTheServer": "Se ejecuta en el servidor",
-      "throughTheServer": "A través del servidor",
-      "inTheApp": "En la aplicación",
-      "webView": "Vista web",
-      "onTheServer": "En el servidor",
-      "appLook": "Aspecto de la aplicación",
-      "notInTheApp": "No está en la aplicación",
-      "safeMode": "Modo seguro",
-      "notRunning": "No se está ejecutando",
-      "notInstalled": "No instalado",
-      "notOnThisServer": "No está en este servidor",
-      "thePluginIsNotInstalled": "El complemento no está instalado en este servidor.",
-      "turnedOffOnTheServer": "Desactivado en el servidor",
-      "itOpensHereAgainWhen": "Se abrirá aquí de nuevo cuando un administrador lo active.",
-      "notRunningOnTheServer": "No se está ejecutando en el servidor",
-      "theServerIsInSafe": "El servidor está en modo seguro, por lo que solo se ejecutan los complementos de aspecto.",
-      "thePluginDidNotStart": "El complemento no se ha iniciado. Un administrador puede revisarlo en Complementos.",
-      "thisPluginIsNotAvailable": "Este complemento no está disponible",
-      "itIsNotMadeFor": "No está diseñado para la aplicación.",
-      "offOnThisServer": "desactivado en este servidor",
-      "notRunningOnThisServer": "no se está ejecutando en este servidor",
-      "notOnThisServer2": "no está en este servidor",
-      "notInTheAppYet2": "Aún no está en la aplicación | en este servidor",
-      "worksOnThis": "Funciona en este {{deviceWord}}",
-      "andServer": "{{DeviceWord}} y servidor",
-      "deviceOnly": "Solo {{DeviceWord}} | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "Recargar"
     },
@@ -416,6 +382,23 @@
       "notANumber": "Eso no es un número",
       "atLeast": "Debe ser {{min}} o más",
       "atMost": "Debe ser {{max}} o menos"
+    },
+    "list": {
+      "on": "Activado",
+      "off": "Desactivado",
+      "safeMode": "Modo seguro",
+      "notRunning": "No se está ejecutando",
+      "notOnThisServer": "No está en este servidor",
+      "thePluginIsNotInstalled": "El complemento no está instalado en este servidor.",
+      "turnedOffOnTheServer": "Desactivado en el servidor",
+      "itOpensHereAgainWhen": "Se abrirá aquí de nuevo cuando un administrador lo active.",
+      "notRunningOnTheServer": "No se está ejecutando en el servidor",
+      "theServerIsInSafe": "El servidor está en modo seguro, por lo que sus complementos no se ejecutan.",
+      "thePluginDidNotStart": "El complemento no se inició. Un administrador puede revisarlo en Complementos.",
+      "needsAnUpdate": "Necesita una actualización en el servidor",
+      "needsANewerApp": "Necesita una versión más reciente de la aplicación",
+      "nothingToOpen": "Nada que abrir aquí",
+      "itHasNoPageFor": "Este complemento no tiene página para la aplicación."
     }
   },
   "sessions": {
@@ -900,11 +883,6 @@
       "tunnelCount_many": "{{count}} túneles",
       "tunnelCount_other": "{{count}} túneles",
       "runningOnServer": "{{connected}} ejecutándose en el servidor"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "Herramientas de credenciales"
     }
   },
   "docker": {
@@ -1800,43 +1778,10 @@
       "unitFile": "Archivo de unidad",
       "notSet": "[no establecido]"
     },
-    "backend": {
-      "relay": {
-        "notSignedIn": "No has iniciado sesión",
-        "followFailed": "Error al seguir",
-        "connectionFailed": "Error de conexión"
-      }
-    },
     "couldNotReadServices": "No se pudieron leer los servicios",
     "services2": "Servicios{{where}}",
     "title": "Servicios",
     "failedCount": "{{count}} fallidos"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "Compartir sesión",
-      "shareLink": "Compartir enlace"
-    },
-    "shareSessionView": {
-      "canWatch": "Puede ver",
-      "canType": "Puede escribir",
-      "n1Hour": "1 hora",
-      "n8Hours": "8 horas",
-      "n1Day": "1 día",
-      "n7Days": "7 días",
-      "never": "Nunca",
-      "shareSession": "Compartir sesión",
-      "anyoneWithTheLinkCan": "Cualquier persona con el enlace puede abrir esta terminal mientras esté activa. Puedes revocar los enlaces en Termix.",
-      "peopleWithTheLink": "Personas con el enlace",
-      "expiresAfter": "Caduca después de",
-      "link": "Enlace",
-      "copy": "Copiar",
-      "share": "Compartir",
-      "makeLink": "Crear enlace",
-      "theServerGaveNoLink": "El servidor no proporcionó un enlace",
-      "couldNotMakeALink": "No se pudo crear un enlace",
-      "linkCopied": "Enlace copiado"
-    }
   },
   "snippets": {
     "group": {
@@ -1923,32 +1868,6 @@
       "theFileNeedsASnippets": "El archivo necesita una lista de fragmentos o carpetas",
       "snippetNameAndContentAre": "Fragmento {{value}}: se requiere nombre y contenido",
       "folder": "Carpeta {{name}}: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "Cargando dispositivos de Tailscale…",
-      "searchTailscaleDevices": "Buscar dispositivos de Tailscale…",
-      "searchTailscaleDevices2": "Buscar dispositivos de Tailscale",
-      "clearDeviceSearch": "Borrar búsqueda de dispositivos",
-      "refreshTailscaleDevices": "Actualizar dispositivos de Tailscale",
-      "device": "Dispositivo",
-      "noTailnetAddress": "Sin dirección de tailnet",
-      "tailscaleDevice": "Dispositivo de Tailscale",
-      "tailscaleDevices": "Dispositivos de Tailscale",
-      "addAHostThatConnects": "Añade un host que se conecte mediante SSH de Tailscale.",
-      "username": "Nombre de usuario",
-      "sshUsernameFor": "Nombre de usuario SSH para {{value}}",
-      "addHost": "Añadir host",
-      "noTailscaleDevicesMatchYour": "No hay dispositivos de Tailscale que coincidan con tu búsqueda.",
-      "noTailscaleDevicesFound": "No se han encontrado dispositivos de Tailscale.",
-      "noTailscaleApiKeyIs": "No hay ninguna clave API de Tailscale configurada en este servidor. Pide a un administrador que añada una.",
-      "youDoNotHavePermission": "No tienes permiso para listar los dispositivos de Tailscale.",
-      "couldNotLoadTailscaleDevices": "No se han podido cargar los dispositivos de Tailscale. Actualiza para intentarlo de nuevo.",
-      "tailscaleIsUnavailableOnThis": "Tailscale no está disponible en este servidor."
     }
   },
   "terminal": {
@@ -2255,10 +2174,6 @@
       "wakeOnLanSentTo": "Wake-on-LAN enviado a {{name}}",
       "failedToSendWakeOn": "Error al enviar el paquete Wake-on-LAN",
       "noServer": "Sin servidor"
-    },
-    "wakeCard": {
-      "wakeOnLan": "Wake on LAN",
-      "wake": "Encender {{value}}"
     }
   },
   "analytics": {
@@ -2713,7 +2628,6 @@
     "chooseWhatEachHostRow": "Elige qué muestra cada fila de host",
     "credentials2": "Credenciales",
     "savedPasswordsAndKeys": "Contraseñas y claves guardadas",
-    "tailscaleDevices": "Dispositivos Tailscale",
     "refresh": "Actualizar",
     "rowDensityFollowsSettingsAppearance": "La densidad de filas sigue a Configuración, Apariencia.",
     "clearAllFilters": "Borrar todos los filtros",
@@ -3296,29 +3210,28 @@
       "nothingHasBeenLogged": "No se ha registrado nada."
     },
     "plugins": {
-      "worksOnThis": "Funciona en este {{deviceWord}}",
-      "needsTheServer": "Requiere el servidor",
-      "notInTheApp": "No está en la app",
-      "needsANewerVersionOf": "Requiere una versión más reciente de la app",
-      "updateThePluginOnThe": "Actualizar el complemento en el servidor",
-      "inTheApp": "En la app",
-      "onThisServer": "En este servidor",
-      "version": "Versión",
-      "needsPluginApi": "Requiere API de complementos",
-      "thisAppHas": "Esta app tiene",
-      "note": "Nota",
-      "open": "Abrir",
-      "openFromAHostS": "Abre {{name}} desde el menú de un host.",
       "plugins": "Complementos",
-      "everything": "Todo",
-      "thisDeviceWorksWithNo": "Este dispositivo funciona sin servidor. Vincula un servidor para añadir lo que lo requiera.",
-      "pluginsOnAndHowEach": "Complementos en {{account}} y cómo se muestra cada uno en la app. Desliza hacia abajo para comprobarlo de nuevo.",
-      "whatRunsOnThisAnd": "Qué se ejecuta en este {{deviceWord}} y qué pasa por {{account}}.",
+      "managedOnTheWeb": "Los complementos se instalan, actualizan y activan o desactivan en la aplicación web.",
+      "community": "Comunidad",
+      "noLongerMaintained": "Ya no se mantiene",
+      "frozenAll": "El equipo de Termix ya no trabaja en estos complementos. Siguen funcionando, pero no reciben nuevas funciones. Alguien de la comunidad podría hacerse cargo de uno.",
+      "frozenOne": "El equipo de Termix ya no trabaja en este complemento. Sigue funcionando, pero no recibe nuevas funciones.",
+      "newMaintainer": "Nuevo mantenedor: {{developer}}",
+      "switchOnTheWeb": "Un administrador puede cambiar a su copia en la aplicación web.",
+      "state": "Estado",
+      "version": "Versión",
+      "open": "Abrir",
+      "openPage": "Abrir {{page}}",
+      "settings": "Configuración",
+      "openFromAHostS": "Ábrelo desde el menú de un host.",
+      "noPageInTheApp": "Este complemento no tiene página para la aplicación.",
+      "noServerLinked": "Ningún servidor vinculado",
+      "pluginsComeFromAServer": "Los complementos provienen de un servidor Termix. Vincula uno para ver sus complementos aquí.",
+      "noPlugins": "Sin complementos",
+      "addSomeOnTheWeb": "Nadie ha añadido un complemento a {{account}} todavía.",
       "noPluginList": "Sin lista de complementos",
       "theServerDidNotSend": "El servidor no envió sus complementos. Desliza hacia abajo para intentarlo de nuevo.",
-      "serversOlderThan29": "Los servidores anteriores a la 2.9 tienen todas las funciones integradas.",
-      "nothingToShow": "Nada que mostrar",
-      "notSentByThisServer": "No enviado por este servidor"
+      "serversOlderThan29": "Los servidores anteriores a la 2.9 tienen todas las funciones integradas."
     },
     "restoreBackup": {
       "replaceLocalData": "¿Reemplazar los datos locales?",

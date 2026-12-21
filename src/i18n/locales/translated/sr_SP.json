@@ -370,40 +370,6 @@
       "theAppDoesNotLet": "Апликација не дозвољава додацима да користе ову руту.",
       "thisBuildCanTReach": "Ова верзија не може безбедно да приступи овом серверу."
     },
-    "support": {
-      "needsANewerVersionOf": "Захтева новију верзију апликације",
-      "updateThePluginOnThe": "Ажурирај додатак на серверу",
-      "theAppHasItsOwn": "Апликација има сопствени изглед",
-      "notInTheAppYet": "Још увек није у апликацији",
-      "linkAServerToUse": "Повезите сервер да бисте га користили",
-      "opensInTheAppFrom": "Отвара се у апликацији са сервера",
-      "runsOnTheServer": "Ради на серверу",
-      "throughTheServer": "Преко сервера",
-      "inTheApp": "У апликацији",
-      "webView": "Веб приказ",
-      "onTheServer": "На серверу",
-      "appLook": "Изглед апликације",
-      "notInTheApp": "Није у апликацији",
-      "safeMode": "Безбедан режим",
-      "notRunning": "Не ради",
-      "notInstalled": "Није инсталиран",
-      "notOnThisServer": "Није на овом серверу",
-      "thePluginIsNotInstalled": "Додатак није инсталиран на овом серверу.",
-      "turnedOffOnTheServer": "Искључен на серверу",
-      "itOpensHereAgainWhen": "Опет ће се отворити овде када администратор укључи додатак.",
-      "notRunningOnTheServer": "Не ради на серверу",
-      "theServerIsInSafe": "Сервер је у безбедном режиму, па раде само додаци за приказ.",
-      "thePluginDidNotStart": "Додатак није покренут. Администратор може да га провери у Додацима.",
-      "thisPluginIsNotAvailable": "Овај додатак није доступан",
-      "itIsNotMadeFor": "Није направљен за апликацију.",
-      "offOnThisServer": "искључен на овом серверу",
-      "notRunningOnThisServer": "не ради на овом серверу",
-      "notOnThisServer2": "није на овом серверу",
-      "notInTheAppYet2": "Још увек није у апликацији | на овом серверу",
-      "worksOnThis": "Ради на овом {{deviceWord}}",
-      "andServer": "{{DeviceWord}} и сервер",
-      "deviceOnly": "Само {{DeviceWord}} | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "Освежи"
     },
@@ -416,6 +382,23 @@
       "notANumber": "То није број",
       "atLeast": "Мора бити {{min}} или више",
       "atMost": "Мора бити {{max}} или мање"
+    },
+    "list": {
+      "on": "Укључено",
+      "off": "Искључено",
+      "safeMode": "Безбедан режим",
+      "notRunning": "Не ради",
+      "notOnThisServer": "Није на овом серверу",
+      "thePluginIsNotInstalled": "Прикључак није инсталиран на овом серверу.",
+      "turnedOffOnTheServer": "Искључено на серверу",
+      "itOpensHereAgainWhen": "Овде ће се поново отворити када га администратор укључи.",
+      "notRunningOnTheServer": "Не ради на серверу",
+      "theServerIsInSafe": "Сервер је у безбедном режиму, па прикључци не раде.",
+      "thePluginDidNotStart": "Прикључак није покренут. Администратор може да га провери у Прикључцима.",
+      "needsAnUpdate": "Потребно је ажурирање на серверу",
+      "needsANewerApp": "Потребна је новија верзија апликације",
+      "nothingToOpen": "Нема шта да се отвори овде",
+      "itHasNoPageFor": "Овај прикључак нема страницу за апликацију."
     }
   },
   "sessions": {
@@ -900,11 +883,6 @@
       "tunnelCount_few": "{{count}} тунела",
       "tunnelCount_other": "{{count}} тунела",
       "runningOnServer": "{{connected}} ради на серверу"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "Алати за акредитиве"
     }
   },
   "docker": {
@@ -1800,43 +1778,10 @@
       "unitFile": "Јединична датотека",
       "notSet": "[није постављено]"
     },
-    "backend": {
-      "relay": {
-        "notSignedIn": "Нисте пријављени",
-        "followFailed": "Праћење није успело",
-        "connectionFailed": "Повезавање није успело"
-      }
-    },
     "couldNotReadServices": "Није могуће прочитати услуге",
     "services2": "Услуге{{where}}",
     "title": "Услуге",
     "failedCount": "{{count}} неуспешно"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "Дељење сесије",
-      "shareLink": "Повезница за дељење"
-    },
-    "shareSessionView": {
-      "canWatch": "Може гледати",
-      "canType": "Може куцати",
-      "n1Hour": "1 сат",
-      "n8Hours": "8 сати",
-      "n1Day": "1 дан",
-      "n7Days": "7 дана",
-      "never": "Никад",
-      "shareSession": "Поделите сесију",
-      "anyoneWithTheLinkCan": "Свако ко има повезницу може отворити овај терминал док је активан. Повезнице можете опозвати у Termix-у.",
-      "peopleWithTheLink": "Људи са повезницом",
-      "expiresAfter": "Истиче за",
-      "link": "Повезница",
-      "copy": "Копирај",
-      "share": "Поделити",
-      "makeLink": "Направи повезницу",
-      "theServerGaveNoLink": "Сервер није дао повезницу",
-      "couldNotMakeALink": "Није могуће направити повезницу",
-      "linkCopied": "Повезница је копирана"
-    }
   },
   "snippets": {
     "group": {
@@ -1923,32 +1868,6 @@
       "theFileNeedsASnippets": "Датотека мора да садржи листу исечака или фасцикли",
       "snippetNameAndContentAre": "Исечац {{value}}: назив и садржај су обавезни",
       "folder": "Фасцикла {{name}}: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "Учитавање Tailscale уређаја…",
-      "searchTailscaleDevices": "Претрага Tailscale уређаја…",
-      "searchTailscaleDevices2": "Претрага Tailscale уређаја",
-      "clearDeviceSearch": "Обриши претрагу уређаја",
-      "refreshTailscaleDevices": "Освежи Tailscale уређаје",
-      "device": "Уређај",
-      "noTailnetAddress": "Нема tailnet адресе",
-      "tailscaleDevice": "Tailscale уређај",
-      "tailscaleDevices": "Tailscale уређаји",
-      "addAHostThatConnects": "Додај хост који се повезује преко Tailscale SSH-а.",
-      "username": "Корисничко име",
-      "sshUsernameFor": "SSH корисничко име за {{value}}",
-      "addHost": "Додај хост",
-      "noTailscaleDevicesMatchYour": "Нема Tailscale уређаја који одговарају вашој претрази.",
-      "noTailscaleDevicesFound": "Нема пронађених Tailscale уређаја.",
-      "noTailscaleApiKeyIs": "На овом серверу није конфигурисан Tailscale API кључ. Замолите администратора да га дода.",
-      "youDoNotHavePermission": "Немате дозволу за приказивање Tailscale уређаја.",
-      "couldNotLoadTailscaleDevices": "Није могуће учитати Tailscale уређаје. Освежите да бисте покушали поново.",
-      "tailscaleIsUnavailableOnThis": "Tailscale није доступан на овом серверу."
     }
   },
   "terminal": {
@@ -2255,10 +2174,6 @@
       "wakeOnLanSentTo": "Wake-on-LAN послато за {{name}}",
       "failedToSendWakeOn": "Неуспешно слање Wake-on-LAN пакета",
       "noServer": "Нема сервера"
-    },
-    "wakeCard": {
-      "wakeOnLan": "Wake on LAN",
-      "wake": "Одбуди {{value}}"
     }
   },
   "analytics": {
@@ -2713,7 +2628,6 @@
     "chooseWhatEachHostRow": "Изаберите шта сваки ред хоста приказује",
     "credentials2": "Повлашћења",
     "savedPasswordsAndKeys": "Сачуване лозинке и кључеви",
-    "tailscaleDevices": "Tailscale уређаји",
     "refresh": "Освежи",
     "rowDensityFollowsSettingsAppearance": "Густина редова прати Подешавања, Изглед.",
     "clearAllFilters": "Обриши све филтере",
@@ -3296,29 +3210,28 @@
       "nothingHasBeenLogged": "Ништа није забележено."
     },
     "plugins": {
-      "worksOnThis": "Ради на овом {{deviceWord}}",
-      "needsTheServer": "Захтева сервер",
-      "notInTheApp": "Није у апликацији",
-      "needsANewerVersionOf": "Захтева новiju верзију апликације",
-      "updateThePluginOnThe": "Ажурирајте додатак на серверу",
-      "inTheApp": "У апликацији",
-      "onThisServer": "На овом серверу",
-      "version": "Верзија",
-      "needsPluginApi": "Захтева API за додатке",
-      "thisAppHas": "Ова апликација има",
-      "note": "Напомена",
-      "open": "Отвори",
-      "openFromAHostS": "Отворите {{name}} из менија домаћина.",
       "plugins": "Додаци",
-      "everything": "Све",
-      "thisDeviceWorksWithNo": "Овај уређај ради без сервера. Повезите сервер да бисте додали функције које га захтевају.",
-      "pluginsOnAndHowEach": "Додаци на {{account}} и како се сваки приказује у апликацији. Povucite надоле да проверите поново.",
-      "whatRunsOnThisAnd": "Шта ради на овом {{deviceWord}} и шта пролази кроз {{account}}.",
+      "managedOnTheWeb": "Прикључци се инсталирају, ажурирају и укључују или искључују у веб апликацији.",
+      "community": "Заједница",
+      "noLongerMaintained": "Више се не одржава",
+      "frozenAll": "Тим Termix више не ради на овим прикључцима. И даље раде, али немају нове функције. Неко из заједнице може да преузме одржавање.",
+      "frozenOne": "Тим Termix више не ради на овом прикључку. И даље ради, али нема нових функција.",
+      "newMaintainer": "Нови одржавалац: {{developer}}",
+      "switchOnTheWeb": "Администратор може да пређе на њихову копију у веб апликацији.",
+      "state": "Стање",
+      "version": "Верзија",
+      "open": "Отвори",
+      "openPage": "Отвори {{page}}",
+      "settings": "Подешавања",
+      "openFromAHostS": "Отворите га из менија домаћина.",
+      "noPageInTheApp": "Овај прикључак нема страницу за апликацију.",
+      "noServerLinked": "Ниједан сервер није повезан",
+      "pluginsComeFromAServer": "Прикључци долазе са Termix сервера. Повежите један да бисте видели његове прикључке овде.",
+      "noPlugins": "Нема прикључака",
+      "addSomeOnTheWeb": "Нико још није додао прикључак на {{account}}.",
       "noPluginList": "Нема листе додатака",
       "theServerDidNotSend": "Сервер није послао своје додатке. Povucite надоле да покушате поново.",
-      "serversOlderThan29": "Сервери старији од 2.9 имају све функције уграђене.",
-      "nothingToShow": "Нема шта да се прикаже",
-      "notSentByThisServer": "Није послато од овог сервера"
+      "serversOlderThan29": "Сервери старији од 2.9 имају све функције уграђене."
     },
     "restoreBackup": {
       "replaceLocalData": "Замени локалне податке?",

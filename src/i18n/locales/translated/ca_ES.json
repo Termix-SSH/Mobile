@@ -370,40 +370,6 @@
       "theAppDoesNotLet": "L'aplicació no permet que els complements utilitzin aquesta ruta.",
       "thisBuildCanTReach": "Aquesta compilació no pot arribar a aquest servidor de manera segura."
     },
-    "support": {
-      "needsANewerVersionOf": "Necessita una versió més recent de l'aplicació",
-      "updateThePluginOnThe": "Actualitza el complement al servidor",
-      "theAppHasItsOwn": "L'aplicació té el seu propi aspecte",
-      "notInTheAppYet": "Encara no està a l'aplicació",
-      "linkAServerToUse": "Vincula un servidor per utilitzar-lo",
-      "opensInTheAppFrom": "S'obre a l'aplicació des del servidor",
-      "runsOnTheServer": "S'executa al servidor",
-      "throughTheServer": "A través del servidor",
-      "inTheApp": "A l'aplicació",
-      "webView": "Vista web",
-      "onTheServer": "Al servidor",
-      "appLook": "Aspecte de l'aplicació",
-      "notInTheApp": "No està a l'aplicació",
-      "safeMode": "Mode segur",
-      "notRunning": "No s'està executant",
-      "notInstalled": "No instal·lat",
-      "notOnThisServer": "No està en aquest servidor",
-      "thePluginIsNotInstalled": "El complement no està instal·lat en aquest servidor.",
-      "turnedOffOnTheServer": "Desactivat al servidor",
-      "itOpensHereAgainWhen": "S'obrirà aquí de nou quan un administrador l'activi.",
-      "notRunningOnTheServer": "No s'està executant al servidor",
-      "theServerIsInSafe": "El servidor està en mode segur, per la qual cosa només s'executen els complements d'aspecte.",
-      "thePluginDidNotStart": "El complement no s'ha iniciat. Un administrador pot revisar-lo a Complements.",
-      "thisPluginIsNotAvailable": "Aquest complement no està disponible",
-      "itIsNotMadeFor": "No està fet per a l'aplicació.",
-      "offOnThisServer": "desactivat en aquest servidor",
-      "notRunningOnThisServer": "no s'està executant en aquest servidor",
-      "notOnThisServer2": "no està en aquest servidor",
-      "notInTheAppYet2": "Encara no està a l'aplicació | en aquest servidor",
-      "worksOnThis": "Funciona en aquest {{deviceWord}}",
-      "andServer": "{{DeviceWord}} i servidor",
-      "deviceOnly": "Només {{DeviceWord}} | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "Torna a carregar"
     },
@@ -416,6 +382,23 @@
       "notANumber": "Això no és un número",
       "atLeast": "Ha de ser {{min}} o més",
       "atMost": "Ha de ser {{max}} o menys"
+    },
+    "list": {
+      "on": "Activat",
+      "off": "Desactivat",
+      "safeMode": "Mode segur",
+      "notRunning": "No s'està executant",
+      "notOnThisServer": "No disponible en aquest servidor",
+      "thePluginIsNotInstalled": "El complement no està instal·lat en aquest servidor.",
+      "turnedOffOnTheServer": "Desactivat al servidor",
+      "itOpensHereAgainWhen": "Tornarà a obrir-se aquí quan un administrador l'activi.",
+      "notRunningOnTheServer": "No s'està executant al servidor",
+      "theServerIsInSafe": "El servidor està en mode segur, per la qual cosa els seus complements no s'executen.",
+      "thePluginDidNotStart": "El complement no ha arrencat. Un administrador pot revisar-lo a Complements.",
+      "needsAnUpdate": "Cal actualitzar-lo al servidor",
+      "needsANewerApp": "Cal una versió més recent de l'aplicació",
+      "nothingToOpen": "No hi ha res per obrir aquí",
+      "itHasNoPageFor": "Aquest complement no té cap pàgina per a l'aplicació."
     }
   },
   "sessions": {
@@ -900,11 +883,6 @@
       "tunnelCount_many": "{{count}} túnels",
       "tunnelCount_other": "{{count}} túnels",
       "runningOnServer": "{{connected}} en execució al servidor"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "Eines de credencials"
     }
   },
   "docker": {
@@ -1800,43 +1778,10 @@
       "unitFile": "Fitxer d'unitat",
       "notSet": "[no configurat]"
     },
-    "backend": {
-      "relay": {
-        "notSignedIn": "No autenticat",
-        "followFailed": "Ha fallat el seguiment",
-        "connectionFailed": "Ha fallat la connexió"
-      }
-    },
     "couldNotReadServices": "No s'han pogut llegir els serveis",
     "services2": "Serveis{{where}}",
     "title": "Serveis",
     "failedCount": "{{count}} fallits"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "Compartició de sessions",
-      "shareLink": "Compartir enllaç"
-    },
-    "shareSessionView": {
-      "canWatch": "Pot veure",
-      "canType": "Pot escriure",
-      "n1Hour": "1 hora",
-      "n8Hours": "8 hores",
-      "n1Day": "1 dia",
-      "n7Days": "7 dies",
-      "never": "Mai",
-      "shareSession": "Compartir sessió",
-      "anyoneWithTheLinkCan": "Qualsevol persona amb l'enllaç pot obrir aquest terminal mentre s'estigui executant. Pots revocar els enllaços a Termix.",
-      "peopleWithTheLink": "Persones amb l'enllaç",
-      "expiresAfter": "Caduca després de",
-      "link": "Enllaç",
-      "copy": "Copia",
-      "share": "Comparteix",
-      "makeLink": "Crea enllaç",
-      "theServerGaveNoLink": "El servidor no ha proporcionat cap enllaç",
-      "couldNotMakeALink": "No s'ha pogut crear un enllaç",
-      "linkCopied": "Enllaç copiat"
-    }
   },
   "snippets": {
     "group": {
@@ -1923,32 +1868,6 @@
       "theFileNeedsASnippets": "El fitxer necessita una llista de fragments o carpetes",
       "snippetNameAndContentAre": "Fragment {{value}}: el nom i el contingut són obligatoris",
       "folder": "Carpeta {{name}}: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "S'estan carregant els dispositius de Tailscale…",
-      "searchTailscaleDevices": "Cerca dispositius de Tailscale…",
-      "searchTailscaleDevices2": "Cerca dispositius Tailscale",
-      "clearDeviceSearch": "Esborra la cerca de dispositius",
-      "refreshTailscaleDevices": "Actualitza els dispositius Tailscale",
-      "device": "Dispositiu",
-      "noTailnetAddress": "Sense adreça tailnet",
-      "tailscaleDevice": "Dispositiu Tailscale",
-      "tailscaleDevices": "Dispositius Tailscale",
-      "addAHostThatConnects": "Afegeix un host que es connecti amb Tailscale SSH.",
-      "username": "Nom d'usuari",
-      "sshUsernameFor": "Nom d'usuari SSH per a {{value}}",
-      "addHost": "Afegeix host",
-      "noTailscaleDevicesMatchYour": "Cap dispositiu Tailscale coincideix amb la cerca.",
-      "noTailscaleDevicesFound": "No s'han trobat dispositius Tailscale.",
-      "noTailscaleApiKeyIs": "No hi ha cap clau API de Tailscale configurada en aquest servidor. Demana a un administrador que n'afegeixi una.",
-      "youDoNotHavePermission": "No tens permís per llistar dispositius Tailscale.",
-      "couldNotLoadTailscaleDevices": "No s'han pogut carregar els dispositius Tailscale. Actualitza per tornar-ho a provar.",
-      "tailscaleIsUnavailableOnThis": "Tailscale no està disponible en aquest servidor."
     }
   },
   "terminal": {
@@ -2255,10 +2174,6 @@
       "wakeOnLanSentTo": "Wake-on-LAN enviat a {{name}}",
       "failedToSendWakeOn": "No s'ha pogut enviar el paquet Wake-on-LAN",
       "noServer": "Sense servidor"
-    },
-    "wakeCard": {
-      "wakeOnLan": "Wake on LAN",
-      "wake": "Desperta {{value}}"
     }
   },
   "analytics": {
@@ -2713,7 +2628,6 @@
     "chooseWhatEachHostRow": "Tria què mostra cada fila d'host",
     "credentials2": "Credencials",
     "savedPasswordsAndKeys": "Contrasenyes i claus desades",
-    "tailscaleDevices": "Dispositius Tailscale",
     "refresh": "Actualitza",
     "rowDensityFollowsSettingsAppearance": "La densitat de les files segueix la configuració d'Aparença.",
     "clearAllFilters": "Esborra tots els filtres",
@@ -3296,29 +3210,28 @@
       "nothingHasBeenLogged": "No s'ha registrat res."
     },
     "plugins": {
-      "worksOnThis": "Funciona en aquest {{deviceWord}}",
-      "needsTheServer": "Requereix el servidor",
-      "notInTheApp": "No a l'aplicació",
-      "needsANewerVersionOf": "Requereix una versió més recent de l'aplicació",
-      "updateThePluginOnThe": "Actualitza el complement al servidor",
-      "inTheApp": "A l'aplicació",
-      "onThisServer": "En aquest servidor",
-      "version": "Versió",
-      "needsPluginApi": "Requereix l'API de complements",
-      "thisAppHas": "Aquesta aplicació té",
-      "note": "Nota",
-      "open": "Obrir",
-      "openFromAHostS": "Obre {{name}} des del menú d'un amfitrió.",
       "plugins": "Complements",
-      "everything": "Tot",
-      "thisDeviceWorksWithNo": "Aquest dispositiu funciona sense servidor. Vincula un servidor per afegir el que en necessita un.",
-      "pluginsOnAndHowEach": "Complements a {{account}} i com es mostra cadascun a l'aplicació. Desplaça cap avall per comprovar-ho de nou.",
-      "whatRunsOnThisAnd": "Què s'executa en aquest {{deviceWord}} i què passa per {{account}}.",
+      "managedOnTheWeb": "Els complements s'instal·len, s'actualitzen i s'activen o desactiven a l'aplicació web.",
+      "community": "Comunitat",
+      "noLongerMaintained": "Ja no es manté",
+      "frozenAll": "L'equip de Termix ja no treballa en aquests complements. Continuen funcionant, però no rebran noves funcions. Algú de la comunitat pot assumir-ne la manteniment.",
+      "frozenOne": "L'equip de Termix ja no treballa en aquest complement. Continua funcionant, però no rebra noves funcions.",
+      "newMaintainer": "Nou mantenidor: {{developer}}",
+      "switchOnTheWeb": "Un administrador pot canviar a la seva còpia a l'aplicació web.",
+      "state": "Estat",
+      "version": "Versió",
+      "open": "Obrir",
+      "openPage": "Obre {{page}}",
+      "settings": "Configuració",
+      "openFromAHostS": "Obre'l des del menú d'un host.",
+      "noPageInTheApp": "Aquest complement no té cap pàgina per a l'aplicació.",
+      "noServerLinked": "Cap servidor enllaçat",
+      "pluginsComeFromAServer": "Els complements provenen d'un servidor Termix. Enllaça'n un per veure'n els complements aquí.",
+      "noPlugins": "Cap complement",
+      "addSomeOnTheWeb": "Encara ningú ha afegit cap complement a {{account}}.",
       "noPluginList": "No hi ha llista de complements",
       "theServerDidNotSend": "El servidor no ha enviat els seus complements. Desplaça cap avall per tornar-ho a provar.",
-      "serversOlderThan29": "Els servidors anteriors a la 2.9 tenen totes les funcions integrades.",
-      "nothingToShow": "No hi ha res per mostrar",
-      "notSentByThisServer": "No enviat per aquest servidor"
+      "serversOlderThan29": "Els servidors anteriors a la 2.9 tenen totes les funcions integrades."
     },
     "restoreBackup": {
       "replaceLocalData": "Vols substituir les dades locals?",

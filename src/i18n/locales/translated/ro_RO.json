@@ -370,40 +370,6 @@
       "theAppDoesNotLet": "Aplicația nu permite pluginurilor să folosească această rută.",
       "thisBuildCanTReach": "Această versiune nu poate ajunge în siguranță la acest server."
     },
-    "support": {
-      "needsANewerVersionOf": "Necesită o versiune mai nouă a aplicației",
-      "updateThePluginOnThe": "Actualizează pluginul pe server",
-      "theAppHasItsOwn": "Aplicația are propriul aspect",
-      "notInTheAppYet": "Încă nu este în aplicație",
-      "linkAServerToUse": "Conectează un server pentru a-l folosi",
-      "opensInTheAppFrom": "Se deschide în aplicație de pe server",
-      "runsOnTheServer": "Rulează pe server",
-      "throughTheServer": "Prin server",
-      "inTheApp": "În aplicație",
-      "webView": "Vizualizare web",
-      "onTheServer": "Pe server",
-      "appLook": "Aspect aplicație",
-      "notInTheApp": "Nu este în aplicație",
-      "safeMode": "Mod sigur",
-      "notRunning": "Nu rulează",
-      "notInstalled": "Nu este instalat",
-      "notOnThisServer": "Nu este pe acest server",
-      "thePluginIsNotInstalled": "Pluginul nu este instalat pe acest server.",
-      "turnedOffOnTheServer": "Dezactivat pe server",
-      "itOpensHereAgainWhen": "Se va deschide din nou aici când un administrator îl activează.",
-      "notRunningOnTheServer": "Nu rulează pe server",
-      "theServerIsInSafe": "Serverul este în mod sigur, așa că rulează doar pluginurile de tip look.",
-      "thePluginDidNotStart": "Pluginul nu a pornit. Un administrator îl poate verifica în Plugins.",
-      "thisPluginIsNotAvailable": "Acest plugin nu este disponibil",
-      "itIsNotMadeFor": "Nu este creat pentru aplicație.",
-      "offOnThisServer": "dezactivat pe acest server",
-      "notRunningOnThisServer": "nu rulează pe acest server",
-      "notOnThisServer2": "nu este pe acest server",
-      "notInTheAppYet2": "Încă nu este în aplicație | pe acest server",
-      "worksOnThis": "Funcționează pe acest {{deviceWord}}",
-      "andServer": "{{DeviceWord}} și server",
-      "deviceOnly": "Doar {{DeviceWord}} | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "Reîncarcă"
     },
@@ -416,6 +382,23 @@
       "notANumber": "Acesta nu este un număr",
       "atLeast": "Trebuie să fie {{min}} sau mai mult",
       "atMost": "Trebuie să fie {{max}} sau mai puțin"
+    },
+    "list": {
+      "on": "Activat",
+      "off": "Dezactivat",
+      "safeMode": "Mod sigur",
+      "notRunning": "Nu rulează",
+      "notOnThisServer": "Nu este pe acest server",
+      "thePluginIsNotInstalled": "Pluginul nu este instalat pe acest server.",
+      "turnedOffOnTheServer": "Dezactivat pe server",
+      "itOpensHereAgainWhen": "Se va deschide din nou aici când un administrator îl activează.",
+      "notRunningOnTheServer": "Nu rulează pe server",
+      "theServerIsInSafe": "Serverul este în mod sigur, așa că pluginurile sale nu rulează.",
+      "thePluginDidNotStart": "Pluginul nu a pornit. Un administrator îl poate verifica în secțiunea Pluginuri.",
+      "needsAnUpdate": "Necesită o actualizare pe server",
+      "needsANewerApp": "Necesită o versiune mai nouă a aplicației",
+      "nothingToOpen": "Nu există nimic de deschis aici",
+      "itHasNoPageFor": "Acest plugin nu are o pagină pentru aplicație."
     }
   },
   "sessions": {
@@ -900,11 +883,6 @@
       "tunnelCount_few": "{{count}} tuneluri",
       "tunnelCount_other": "{{count}} tuneluri",
       "runningOnServer": "{{connected}} rulează pe server"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "Instrumente de autentificare"
     }
   },
   "docker": {
@@ -1800,43 +1778,10 @@
       "unitFile": "Fișier unitate",
       "notSet": "[nesetat]"
     },
-    "backend": {
-      "relay": {
-        "notSignedIn": "Nu sunteți autentificat",
-        "followFailed": "Urmărirea a eșuat",
-        "connectionFailed": "Conexiunea a eșuat"
-      }
-    },
     "couldNotReadServices": "Nu s-au putut citi serviciile",
     "services2": "Servicii{{where}}",
     "title": "Servicii",
     "failedCount": "{{count}} eșuate"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "Partajare sesiune",
-      "shareLink": "Partajează link"
-    },
-    "shareSessionView": {
-      "canWatch": "Poate vizualiza",
-      "canType": "Poate tasta",
-      "n1Hour": "1 oră",
-      "n8Hours": "8 ore",
-      "n1Day": "1 zi",
-      "n7Days": "7 zile",
-      "never": "Niciodată",
-      "shareSession": "Partajează sesiunea",
-      "anyoneWithTheLinkCan": "Oricine are link-ul poate deschide acest terminal cât timp rulează. Puteți revoca link-urile în Termix.",
-      "peopleWithTheLink": "Persoanele cu link-ul",
-      "expiresAfter": "Expiră după",
-      "link": "Link",
-      "copy": "Copiază",
-      "share": "Partajează",
-      "makeLink": "Generează link",
-      "theServerGaveNoLink": "Serverul nu a returnat niciun link",
-      "couldNotMakeALink": "Nu s-a putut genera un link",
-      "linkCopied": "Link copiat"
-    }
   },
   "snippets": {
     "group": {
@@ -1923,32 +1868,6 @@
       "theFileNeedsASnippets": "Fișierul necesită o listă de fragmente sau dosare",
       "snippetNameAndContentAre": "Fragment {{value}}: numele și conținutul sunt obligatorii",
       "folder": "Dosar {{name}}: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "Se încarcă dispozitivele Tailscale…",
-      "searchTailscaleDevices": "Caută dispozitive Tailscale…",
-      "searchTailscaleDevices2": "Caută dispozitive Tailscale",
-      "clearDeviceSearch": "Șterge căutarea dispozitivelor",
-      "refreshTailscaleDevices": "Reîmprospătează dispozitivele Tailscale",
-      "device": "Dispozitiv",
-      "noTailnetAddress": "Nicio adresă tailnet",
-      "tailscaleDevice": "Dispozitiv Tailscale",
-      "tailscaleDevices": "Dispozitive Tailscale",
-      "addAHostThatConnects": "Adaugă un gazdă care se conectează prin Tailscale SSH.",
-      "username": "Nume utilizator",
-      "sshUsernameFor": "Nume utilizator SSH pentru {{value}}",
-      "addHost": "Adaugă gazdă",
-      "noTailscaleDevicesMatchYour": "Niciun dispozitiv Tailscale nu se potrivește cu căutarea.",
-      "noTailscaleDevicesFound": "Nu s-au găsit dispozitive Tailscale.",
-      "noTailscaleApiKeyIs": "Nu este configurată nicio cheie API Tailscale pe acest server. Cere unui administrator să adauge una.",
-      "youDoNotHavePermission": "Nu ai permisiunea de a lista dispozitivele Tailscale.",
-      "couldNotLoadTailscaleDevices": "Nu s-au putut încărca dispozitivele Tailscale. Reîmprospătează pentru a încerca din nou.",
-      "tailscaleIsUnavailableOnThis": "Tailscale nu este disponibil pe acest server."
     }
   },
   "terminal": {
@@ -2255,10 +2174,6 @@
       "wakeOnLanSentTo": "Wake-on-LAN trimis către {{name}}",
       "failedToSendWakeOn": "Nu s-a putut trimite pachetul Wake-on-LAN",
       "noServer": "Fără server"
-    },
-    "wakeCard": {
-      "wakeOnLan": "Wake on LAN",
-      "wake": "Trezește {{value}}"
     }
   },
   "analytics": {
@@ -2713,7 +2628,6 @@
     "chooseWhatEachHostRow": "Alege ce afișează fiecare rând de host",
     "credentials2": "Credențiale",
     "savedPasswordsAndKeys": "Parole și chei salvate",
-    "tailscaleDevices": "Dispozitive Tailscale",
     "refresh": "Reîmprospătează",
     "rowDensityFollowsSettingsAppearance": "Densitatea rândurilor urmează Setări, Aspect.",
     "clearAllFilters": "Șterge toate filtrele",
@@ -3296,29 +3210,28 @@
       "nothingHasBeenLogged": "Nu s-au înregistrat evenimente."
     },
     "plugins": {
-      "worksOnThis": "Funcționează pe acest {{deviceWord}}",
-      "needsTheServer": "Necesită serverul",
-      "notInTheApp": "Nu este în aplicație",
-      "needsANewerVersionOf": "Necesită o versiune mai nouă a aplicației",
-      "updateThePluginOnThe": "Actualizează pluginul pe server",
-      "inTheApp": "În aplicație",
-      "onThisServer": "Pe acest server",
-      "version": "Versiune",
-      "needsPluginApi": "Necesită API-ul pluginului",
-      "thisAppHas": "Această aplicație are",
-      "note": "Notă",
-      "open": "Deschide",
-      "openFromAHostS": "Deschide {{name}} din meniul unei gazde.",
       "plugins": "Pluginuri",
-      "everything": "Totul",
-      "thisDeviceWorksWithNo": "Acest dispozitiv funcționează fără server. Leagă un server pentru a adăuga funcțiile care necesită unul.",
-      "pluginsOnAndHowEach": "Pluginurile de pe {{account}} și modul în care fiecare apare în aplicație. Trage în jos pentru a verifica din nou.",
-      "whatRunsOnThisAnd": "Ce rulează pe acest {{deviceWord}} și ce trece prin {{account}}.",
+      "managedOnTheWeb": "Pluginurile sunt instalate, actualizate și activate sau dezactivate în aplicația web.",
+      "community": "Comunitate",
+      "noLongerMaintained": "Nu mai este întreținut",
+      "frozenAll": "Echipa Termix nu mai lucrează la aceste pluginuri. Acestea continuă să ruleze, dar nu primesc funcții noi. Cineva din comunitate le poate prelua.",
+      "frozenOne": "Echipa Termix nu mai lucrează la acest plugin. Acesta continuă să ruleze, dar nu primește funcții noi.",
+      "newMaintainer": "Nou administrator: {{developer}}",
+      "switchOnTheWeb": "Un administrator poate comuta la copia lor în aplicația web.",
+      "state": "Stare",
+      "version": "Versiune",
+      "open": "Deschide",
+      "openPage": "Deschide {{page}}",
+      "settings": "Setări",
+      "openFromAHostS": "Deschide-l din meniul unui gazdă.",
+      "noPageInTheApp": "Acest plugin nu are o pagină pentru aplicație.",
+      "noServerLinked": "Niciun server conectat",
+      "pluginsComeFromAServer": "Pluginurile provin de la un server Termix. Conectează unul pentru a-ți vedea pluginurile aici.",
+      "noPlugins": "Niciun plugin",
+      "addSomeOnTheWeb": "Nimeni nu a adăugat încă un plugin la {{account}}.",
       "noPluginList": "Nicio listă de pluginuri",
       "theServerDidNotSend": "Serverul nu a trimis pluginurile sale. Trage în jos pentru a încerca din nou.",
-      "serversOlderThan29": "Serverele mai vechi decât 2.9 au fiecare funcție integrată.",
-      "nothingToShow": "Nimic de afișat",
-      "notSentByThisServer": "Nu a fost trimis de acest server"
+      "serversOlderThan29": "Serverele mai vechi decât 2.9 au fiecare funcție integrată."
     },
     "restoreBackup": {
       "replaceLocalData": "Înlocuiești datele locale?",

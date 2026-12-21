@@ -370,40 +370,6 @@
       "theAppDoesNotLet": "Η εφαρμογή δεν επιτρέπει στα plugins να χρησιμοποιούν αυτή τη διαδρομή.",
       "thisBuildCanTReach": "Αυτή η έκδοση δεν μπορεί να επικοινωνήσει με αυτόν τον διακομιστή με ασφάλεια."
     },
-    "support": {
-      "needsANewerVersionOf": "Απαιτείται νεότερη έκδοση της εφαρμογής",
-      "updateThePluginOnThe": "Ενημέρωση του plugin στον διακομιστή",
-      "theAppHasItsOwn": "Η εφαρμογή έχει τη δική της εμφάνιση",
-      "notInTheAppYet": "Δεν είναι ακόμη διαθέσιμο στην εφαρμογή",
-      "linkAServerToUse": "Συνδέστε έναν διακομιστή για να το χρησιμοποιήσετε",
-      "opensInTheAppFrom": "Ανοίγει στην εφαρμογή από τον διακομιστή",
-      "runsOnTheServer": "Εκτελείται στον διακομιστή",
-      "throughTheServer": "Μέσω του διακομιστή",
-      "inTheApp": "Στην εφαρμογή",
-      "webView": "Web view",
-      "onTheServer": "Στον διακομιστή",
-      "appLook": "Εμφάνιση εφαρμογής",
-      "notInTheApp": "Δεν είναι στην εφαρμογή",
-      "safeMode": "Ασφαλής λειτουργία",
-      "notRunning": "Δεν εκτελείται",
-      "notInstalled": "Δεν είναι εγκατεστημένο",
-      "notOnThisServer": "Δεν υπάρχει σε αυτόν τον διακομιστή",
-      "thePluginIsNotInstalled": "Το plugin δεν είναι εγκατεστημένο σε αυτόν τον διακομιστή.",
-      "turnedOffOnTheServer": "Απενεργοποιημένο στον διακομιστή",
-      "itOpensHereAgainWhen": "Θα ανοίξει ξανά εδώ όταν ένας διαχειριστής το ενεργοποιήσει.",
-      "notRunningOnTheServer": "Δεν εκτελείται στον διακομιστή",
-      "theServerIsInSafe": "Ο διακομιστής βρίσκεται σε ασφαλή λειτουργία, οπότε εκτελούνται μόνο plugins εμφάνισης.",
-      "thePluginDidNotStart": "Το plugin δεν ξεκίνησε. Ένας διαχειριστής μπορεί να το ελέγξει στα Plugins.",
-      "thisPluginIsNotAvailable": "Αυτό το plugin δεν είναι διαθέσιμο",
-      "itIsNotMadeFor": "Δεν έχει δημιουργηθεί για την εφαρμογή.",
-      "offOnThisServer": "απενεργοποιημένο σε αυτόν τον διακομιστή",
-      "notRunningOnThisServer": "δεν εκτελείται σε αυτόν τον διακομιστή",
-      "notOnThisServer2": "δεν υπάρχει σε αυτόν τον διακομιστή",
-      "notInTheAppYet2": "Δεν είναι ακόμη διαθέσιμο στην εφαρμογή | σε αυτόν τον διακομιστή",
-      "worksOnThis": "Λειτουργεί σε αυτή την {{deviceWord}}",
-      "andServer": "{{DeviceWord}} και διακομιστής",
-      "deviceOnly": "Μόνο {{DeviceWord}} | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "Ανανέωση"
     },
@@ -416,6 +382,23 @@
       "notANumber": "Αυτό δεν είναι αριθμός",
       "atLeast": "Πρέπει να είναι {{min}} ή περισσότερο",
       "atMost": "Πρέπει να είναι {{max}} ή λιγότερο"
+    },
+    "list": {
+      "on": "Ενεργό",
+      "off": "Ανενεργό",
+      "safeMode": "Ασφαλής λειτουργία",
+      "notRunning": "Δεν εκτελείται",
+      "notOnThisServer": "Δεν υπάρχει σε αυτόν τον διακομιστή",
+      "thePluginIsNotInstalled": "Το πρόσθετο δεν είναι εγκατεστημένο σε αυτόν τον διακομιστή.",
+      "turnedOffOnTheServer": "Απενεργοποιημένο στον διακομιστή",
+      "itOpensHereAgainWhen": "Θα ανοίξει ξανά εδώ όταν ένας διαχειριστής το ενεργοποιήσει.",
+      "notRunningOnTheServer": "Δεν εκτελείται στον διακομιστή",
+      "theServerIsInSafe": "Ο διακομιστής βρίσκεται σε ασφαλή λειτουργία, οπότε τα πρόσθετά του δεν εκτελούνται.",
+      "thePluginDidNotStart": "Το πρόσθετο δεν ξεκίνησε. Ένας διαχειριστής μπορεί να το ελέγξει στην ενότητα Προσθέτων.",
+      "needsAnUpdate": "Απαιτείται ενημέρωση στον διακομιστή",
+      "needsANewerApp": "Απαιτείται νεότερη έκδοση της εφαρμογής",
+      "nothingToOpen": "Δεν υπάρχει κάτι να ανοίξει εδώ",
+      "itHasNoPageFor": "Αυτό το πρόσθετο δεν έχει σελίδα για την εφαρμογή."
     }
   },
   "sessions": {
@@ -893,11 +876,6 @@
       "tunnelCount_one": "{{count}} σήραγγα",
       "tunnelCount_other": "{{count}} σήραγγες",
       "runningOnServer": "{{connected}} εκτελούνται στον διακομιστή"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "Εργαλεία Στοιχείων Επαλήθευσης"
     }
   },
   "docker": {
@@ -1791,43 +1769,10 @@
       "unitFile": "Αρχείο μονάδας",
       "notSet": "[δεν έχει οριστεί]"
     },
-    "backend": {
-      "relay": {
-        "notSignedIn": "Μη συνδεδεμένος",
-        "followFailed": "Αποτυχία παρακολούθησης",
-        "connectionFailed": "Αποτυχία σύνδεσης"
-      }
-    },
     "couldNotReadServices": "Αδυναμία ανάγνωσης υπηρεσιών",
     "services2": "Υπηρεσίες{{where}}",
     "title": "Υπηρεσίες",
     "failedCount": "{{count}} αποτυχίες"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "Κοινοποίηση συνεδρίας",
-      "shareLink": "Κοινοποίηση συνδέσμου"
-    },
-    "shareSessionView": {
-      "canWatch": "Μπορεί να παρακολουθεί",
-      "canType": "Μπορεί να πληκτρολογεί",
-      "n1Hour": "1 ώρα",
-      "n8Hours": "8 ώρες",
-      "n1Day": "1 ημέρα",
-      "n7Days": "7 ημέρες",
-      "never": "Ποτέ",
-      "shareSession": "Κοινοποίηση συνεδρίας",
-      "anyoneWithTheLinkCan": "Οποιοσδήποτε διαθέτει τον σύνδεσμο μπορεί να ανοίξει αυτόν τον τερματικό όσο είναι ενεργός. Μπορείτε να ανακαλέσετε τους συνδέσμους στο Termix.",
-      "peopleWithTheLink": "Άτομα με τον σύνδεσμο",
-      "expiresAfter": "Λήγει μετά από",
-      "link": "Σύνδεσμος",
-      "copy": "Αντιγραφή",
-      "share": "Κοινοποίηση",
-      "makeLink": "Δημιουργία συνδέσμου",
-      "theServerGaveNoLink": "Ο διακομιστής δεν επέστρεψε κανέναν σύνδεσμο",
-      "couldNotMakeALink": "Αδυναμία δημιουργίας συνδέσμου",
-      "linkCopied": "Ο σύνδεσμος αντιγράφηκε"
-    }
   },
   "snippets": {
     "group": {
@@ -1912,32 +1857,6 @@
       "theFileNeedsASnippets": "Το αρχείο χρειάζεται μια λίστα αποσπασμάτων ή φακέλων",
       "snippetNameAndContentAre": "Απόσπασμα {{value}}: απαιτούνται όνομα και περιεχόμενο",
       "folder": "Φάκελος {{name}}: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "Φόρτωση συσκευών Tailscale…",
-      "searchTailscaleDevices": "Αναζήτηση συσκευών Tailscale…",
-      "searchTailscaleDevices2": "Αναζήτηση συσκευών Tailscale",
-      "clearDeviceSearch": "Εκκαθάριση αναζήτησης συσκευών",
-      "refreshTailscaleDevices": "Ανανέωση συσκευών Tailscale",
-      "device": "Συσκευή",
-      "noTailnetAddress": "Δεν υπάρχει διεύθυνση tailnet",
-      "tailscaleDevice": "Συσκευή Tailscale",
-      "tailscaleDevices": "Συσκευές Tailscale",
-      "addAHostThatConnects": "Προσθέστε έναν host που συνδέεται μέσω Tailscale SSH.",
-      "username": "Όνομα χρήστη",
-      "sshUsernameFor": "Όνομα χρήστη SSH για {{value}}",
-      "addHost": "Προσθήκη host",
-      "noTailscaleDevicesMatchYour": "Καμία συσκευή Tailscale δεν ταιριάζει με την αναζήτησή σας.",
-      "noTailscaleDevicesFound": "Δεν βρέθηκαν συσκευές Tailscale.",
-      "noTailscaleApiKeyIs": "Δεν έχει οριστεί κλειδί API Tailscale σε αυτόν τον server. Ζητήστε από έναν διαχειριστή να προσθέσει ένα.",
-      "youDoNotHavePermission": "Δεν έχετε άδεια για να δείτε τη λίστα των συσκευών Tailscale.",
-      "couldNotLoadTailscaleDevices": "Αδυναμία φόρτωσης των συσκευών Tailscale. Ανανεώστε για να δοκιμάσετε ξανά.",
-      "tailscaleIsUnavailableOnThis": "Το Tailscale δεν είναι διαθέσιμο σε αυτόν τον server."
     }
   },
   "terminal": {
@@ -2241,10 +2160,6 @@
       "wakeOnLanSentTo": "Το Wake-on-LAN στάλθηκε στο {{name}}",
       "failedToSendWakeOn": "Αποτυχία αποστολής πακέτου Wake-on-LAN",
       "noServer": "Χωρίς server"
-    },
-    "wakeCard": {
-      "wakeOnLan": "Ενεργοποίηση μέσω LAN",
-      "wake": "Ενεργοποίηση του {{value}}"
     }
   },
   "analytics": {
@@ -2698,7 +2613,6 @@
     "chooseWhatEachHostRow": "Επιλέξτε τι εμφανίζει κάθε γραμμή host",
     "credentials2": "Στοιχεία σύνδεσης",
     "savedPasswordsAndKeys": "Αποθηκευμένοι κωδικοί και κλειδιά",
-    "tailscaleDevices": "Συσκευές Tailscale",
     "refresh": "Ανανέωση",
     "rowDensityFollowsSettingsAppearance": "Η πυκνότητα γραμμών ακολουθεί τις Ρυθμίσεις, Εμφάνιση.",
     "clearAllFilters": "Εκκαθάριση όλων των φίλτρων",
@@ -3277,29 +3191,28 @@
       "nothingHasBeenLogged": "Δεν έχει καταγραφεί τίποτα."
     },
     "plugins": {
-      "worksOnThis": "Λειτουργεί σε αυτήν την {{deviceWord}}",
-      "needsTheServer": "Απαιτείται ο διακομιστής",
-      "notInTheApp": "Δεν υπάρχει στην εφαρμογή",
-      "needsANewerVersionOf": "Απαιτείται νεότερη έκδοση της εφαρμογής",
-      "updateThePluginOnThe": "Ενημέρωση του plugin στον διακομιστή",
-      "inTheApp": "Στην εφαρμογή",
-      "onThisServer": "Σε αυτόν τον διακομιστή",
-      "version": "Έκδοση",
-      "needsPluginApi": "Απαιτείται API plugin",
-      "thisAppHas": "Αυτή η εφαρμογή έχει",
-      "note": "Σημείωση",
-      "open": "Άνοιγμα",
-      "openFromAHostS": "Ανοίξτε το {{name}} από το μενού ενός host.",
       "plugins": "Plugins",
-      "everything": "Όλα",
-      "thisDeviceWorksWithNo": "Αυτή η συσκευή λειτουργεί χωρίς διακομιστή. Συνδέστε έναν διακομιστή για να προσθέσετε ό,τι τον απαιτεί.",
-      "pluginsOnAndHowEach": "Plugins στο {{account}} και πώς εμφανίζεται το καθένα στην εφαρμογή. Τραβήξτε προς τα κάτω για να ελέγξετε ξανά.",
-      "whatRunsOnThisAnd": "Τι τρέχει σε αυτήν την {{deviceWord}} και τι περνάει μέσω του {{account}}.",
+      "managedOnTheWeb": "Τα πρόσθετα εγκαθίστανται, ενημερώνονται και ενεργοποιούνται ή απενεργοποιούνται στην εφαρμογή ιστού.",
+      "community": "Κοινότητα",
+      "noLongerMaintained": "Δεν συντηρείται πλέον",
+      "frozenAll": "Η ομάδα του Termix δεν εργάζεται πλέον σε αυτά τα πρόσθετα. Συνεχίζουν να λειτουργούν, αλλά δεν λαμβάνουν νέες λειτουργίες. Κάποιος από την κοινότητα μπορεί να αναλάβει τη συντήρησή τους.",
+      "frozenOne": "Η ομάδα του Termix δεν εργάζεται πλέον σε αυτό το πρόσθετο. Συνεχίζει να λειτουργεί, αλλά δεν λαμβάνει νέες λειτουργίες.",
+      "newMaintainer": "Νέος συντηρητής: {{developer}}",
+      "switchOnTheWeb": "Ένας διαχειριστής μπορεί να μεταβεί στην αντίγραφή τους στην εφαρμογή ιστού.",
+      "state": "Κατάσταση",
+      "version": "Έκδοση",
+      "open": "Άνοιγμα",
+      "openPage": "Άνοιγμα {{page}}",
+      "settings": "Ρυθμίσεις",
+      "openFromAHostS": "Ανοίξτε το από το μενού ενός υπολογιστή.",
+      "noPageInTheApp": "Αυτό το πρόσθετο δεν έχει σελίδα για την εφαρμογή.",
+      "noServerLinked": "Δεν συνδέθηκε κανένας διακομιστής",
+      "pluginsComeFromAServer": "Τα πρόσθετα προέρχονται από έναν διακομιστή Termix. Συνδέστε έναν για να δείτε τα πρόσθετά του εδώ.",
+      "noPlugins": "Δεν υπάρχουν πρόσθετα",
+      "addSomeOnTheWeb": "Κανείς δεν έχει προσθέσει ακόμη πρόσθετο στο {{account}}.",
       "noPluginList": "Δεν υπάρχει λίστα plugins",
       "theServerDidNotSend": "Ο διακομιστής δεν έστειλε τα plugins του. Τραβήξτε προς τα κάτω για να δοκιμάσετε ξανά.",
-      "serversOlderThan29": "Οι διακομιστές παλαιότεροι από την 2.9 έχουν όλες τις λειτουργίες ενσωματωμένες.",
-      "nothingToShow": "Δεν υπάρχει κάτι προς εμφάνιση",
-      "notSentByThisServer": "Δεν στάλθηκε από αυτόν τον διακομιστή"
+      "serversOlderThan29": "Οι διακομιστές παλαιότεροι από την 2.9 έχουν όλες τις λειτουργίες ενσωματωμένες."
     },
     "restoreBackup": {
       "replaceLocalData": "Αντικατάσταση τοπικών δεδομένων;",

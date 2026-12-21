@@ -370,40 +370,6 @@
       "theAppDoesNotLet": "Rakendus ei lase pistikprogrammidel seda marsruuti kasutada.",
       "thisBuildCanTReach": "See versioon ei suuda sellele serverile turvaliselt ligi pääseda."
     },
-    "support": {
-      "needsANewerVersionOf": "Vajab uuemat rakenduse versiooni",
-      "updateThePluginOnThe": "Uuenda pistikprogrammi serveril",
-      "theAppHasItsOwn": "Rakendusel on oma välimus",
-      "notInTheAppYet": "Pole veel rakenduses",
-      "linkAServerToUse": "Kasutamiseks seostage server",
-      "opensInTheAppFrom": "Avaldub rakenduses serverist",
-      "runsOnTheServer": "Töötab serveril",
-      "throughTheServer": "Serveri kaudu",
-      "inTheApp": "Rakenduses",
-      "webView": "Veevaade",
-      "onTheServer": "Serveril",
-      "appLook": "Rakenduse välimus",
-      "notInTheApp": "Pole rakenduses",
-      "safeMode": "Turvarežiim",
-      "notRunning": "Ei tööta",
-      "notInstalled": "Pole paigaldatud",
-      "notOnThisServer": "Pole sellel serveril",
-      "thePluginIsNotInstalled": "Pistikprogrammi ei ole sellele serverile paigaldatud.",
-      "turnedOffOnTheServer": "Serveril välja lülitatud",
-      "itOpensHereAgainWhen": "See avaneb siin uuesti, kui administraator selle sisse lülitab.",
-      "notRunningOnTheServer": "Ei tööta serveril",
-      "theServerIsInSafe": "Server on turvarežiimis, seega töötavad ainult vaadete pistikprogrammid.",
-      "thePluginDidNotStart": "Pistikprogramm ei käivitanud. Administraator saab seda pistikprogrammide halduses kontrollida.",
-      "thisPluginIsNotAvailable": "See pistikprogramm pole saadaval",
-      "itIsNotMadeFor": "Seda ei ole rakenduse jaoks loodud.",
-      "offOnThisServer": "sellel serveril välja lülitatud",
-      "notRunningOnThisServer": "ei tööta sellel serveril",
-      "notOnThisServer2": "pole sellel serveril",
-      "notInTheAppYet2": "Pole veel rakenduses | sellel serveril",
-      "worksOnThis": "Töötab sellel {{deviceWord}}il",
-      "andServer": "{{DeviceWord}} ja server",
-      "deviceOnly": "Ainult {{DeviceWord}} | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "Laadi uuesti"
     },
@@ -416,6 +382,23 @@
       "notANumber": "See ei ole number",
       "atLeast": "See peab olema vähemalt {{min}}",
       "atMost": "See peab olema maksimaalselt {{max}}"
+    },
+    "list": {
+      "on": "Sees",
+      "off": "Väljas",
+      "safeMode": "Turvarežiim",
+      "notRunning": "Ei tööta",
+      "notOnThisServer": "Pole sellel serveril",
+      "thePluginIsNotInstalled": "See plugin ei ole sellel serveril paigaldatud.",
+      "turnedOffOnTheServer": "Serveril väljas lülitatud",
+      "itOpensHereAgainWhen": "See avaneb siin uuesti, kui administraator lülitab selle sisse.",
+      "notRunningOnTheServer": "Ei tööta serveril",
+      "theServerIsInSafe": "Server on turvarežiimis, seetõttu ei tööta selle pluginad.",
+      "thePluginDidNotStart": "Plugin ei käivitanud. Administraator saab seda kontrollida Pluginad-menüüs.",
+      "needsAnUpdate": "Vajab serveril uuendamist",
+      "needsANewerApp": "Vajab rakenduse uuemat versiooni",
+      "nothingToOpen": "Siin pole midagi avada",
+      "itHasNoPageFor": "Sellel pluginatel pole rakenduse jaoks lehte."
     }
   },
   "sessions": {
@@ -893,11 +876,6 @@
       "tunnelCount_one": "{{count}} tunnel",
       "tunnelCount_other": "{{count}} tunnelit",
       "runningOnServer": "{{connected}} töötab serveris"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "Usaldusandmete tööriistad"
     }
   },
   "docker": {
@@ -1791,43 +1769,10 @@
       "unitFile": "Ühiku fail",
       "notSet": "[määramata]"
     },
-    "backend": {
-      "relay": {
-        "notSignedIn": "Sisselogimata",
-        "followFailed": "Jälgimine ebaõnnestus",
-        "connectionFailed": "Ühendus ebaõnnestus"
-      }
-    },
     "couldNotReadServices": "Teenusi ei õnnestunud lugeda",
     "services2": "Teenused{{where}}",
     "title": "Teenused",
     "failedCount": "{{count}} ebaõnnestunud"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "Sessiooni jagamine",
-      "shareLink": "Jaga link"
-    },
-    "shareSessionView": {
-      "canWatch": "Võib vaadata",
-      "canType": "Võib trükkida",
-      "n1Hour": "1 tund",
-      "n8Hours": "8 tundi",
-      "n1Day": "1 päev",
-      "n7Days": "7 päeva",
-      "never": "Mitte kunagi",
-      "shareSession": "Jaga sessiooni",
-      "anyoneWithTheLinkCan": "Igaüks, kellel on link, saab seda terminali avada, kui see töötab. Lingid saad Termixis kehtetuks tunnistada.",
-      "peopleWithTheLink": "Inimesed, kellel on link",
-      "expiresAfter": "Aegub pärast",
-      "link": "Link",
-      "copy": "Kopeeri",
-      "share": "Jaga",
-      "makeLink": "Loo link",
-      "theServerGaveNoLink": "Server ei andnud linki",
-      "couldNotMakeALink": "Linki ei õnnestunud luua",
-      "linkCopied": "Link kopeeritud"
-    }
   },
   "snippets": {
     "group": {
@@ -1912,32 +1857,6 @@
       "theFileNeedsASnippets": "Failis peab olema koodilõikude või kaustade nimekiri",
       "snippetNameAndContentAre": "Koodilõik {{value}}: nimi ja sisu on kohustuslikud",
       "folder": "Kaust {{name}}: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "Tailscale seadmete laadimine…",
-      "searchTailscaleDevices": "Otsi Tailscale seadmeid…",
-      "searchTailscaleDevices2": "Otsi Tailscale'i seadmeid",
-      "clearDeviceSearch": "Tühista seadmete otsing",
-      "refreshTailscaleDevices": "Värskenda Tailscale'i seadmeid",
-      "device": "Seade",
-      "noTailnetAddress": "Puudub tailneti aadress",
-      "tailscaleDevice": "Tailscale'i seade",
-      "tailscaleDevices": "Tailscale'i seadmed",
-      "addAHostThatConnects": "Lisa host, mis ühendub Tailscale SSH-ga.",
-      "username": "Kasutajanimi",
-      "sshUsernameFor": "SSH kasutajanimi hostile {{value}}",
-      "addHost": "Lisa host",
-      "noTailscaleDevicesMatchYour": "Ükski Tailscale'i seade ei vasta otsingule.",
-      "noTailscaleDevicesFound": "Tailscale'i seadmeid ei leitud.",
-      "noTailscaleApiKeyIs": "Sellel serveril ei ole Tailscale'i API-võtit. Paluge administraatoril see lisada.",
-      "youDoNotHavePermission": "Sul puudub õigus Tailscale'i seadmete nimekirja kuvamiseks.",
-      "couldNotLoadTailscaleDevices": "Tailscale'i seadmeid ei õnnestunud laadida. Proovi uuesti värskendades.",
-      "tailscaleIsUnavailableOnThis": "Tailscale ei ole sellel serveril saadaval."
     }
   },
   "terminal": {
@@ -2241,10 +2160,6 @@
       "wakeOnLanSentTo": "Wake-on-LAN saadetud hostile {{name}}",
       "failedToSendWakeOn": "Wake-on-LAN paketi saatmine ebaõnnestus",
       "noServer": "Serverit pole"
-    },
-    "wakeCard": {
-      "wakeOnLan": "Wake on LAN",
-      "wake": "Ärka {{value}}"
     }
   },
   "analytics": {
@@ -2698,7 +2613,6 @@
     "chooseWhatEachHostRow": "Vali, mida iga hosti rida kuvab",
     "credentials2": "Sisselogimisandmed",
     "savedPasswordsAndKeys": "Salvestatud paroolid ja võtmed",
-    "tailscaleDevices": "Tailscale seadmed",
     "refresh": "Värskenda",
     "rowDensityFollowsSettingsAppearance": "Ridade tihedus järgib seadeid, välimust.",
     "clearAllFilters": "Tühjenda kõik filtrid",
@@ -3277,29 +3191,28 @@
       "nothingHasBeenLogged": "Midagi ei ole logitud."
     },
     "plugins": {
-      "worksOnThis": "Töötab sellel {{deviceWord}}",
-      "needsTheServer": "Nõuab serverit",
-      "notInTheApp": "Pole rakenduses",
-      "needsANewerVersionOf": "Nõuab uuemat rakenduse versiooni",
-      "updateThePluginOnThe": "Uuenda pluginat serveris",
-      "inTheApp": "Rakenduses",
-      "onThisServer": "Selles serveris",
-      "version": "Versioon",
-      "needsPluginApi": "Nõuab plugin API-d",
-      "thisAppHas": "Selles rakenduses on",
-      "note": "Märkus",
-      "open": "Ava",
-      "openFromAHostS": "Ava {{name}} hosti menüüst.",
       "plugins": "Pluginad",
-      "everything": "Kõik",
-      "thisDeviceWorksWithNo": "See seade töötab ilma serverita. Ühenda server, et lisada funktsioonid, mis seda vajavad.",
-      "pluginsOnAndHowEach": "Pluginad kontol {{account}} ja kuidas igaüks neist rakenduses näeb välja. Tõmba alla, et uuesti kontrollida.",
-      "whatRunsOnThisAnd": "Mis töötab sellel {{deviceWord}} ja mis läbib {{account}}.",
+      "managedOnTheWeb": "Pluginad paigaldatakse, uuendatakse ja lülitatakse sisse või välja veebirakenduses.",
+      "community": "Kogukond",
+      "noLongerMaintained": "Ei ole enam hoolduses",
+      "frozenAll": "Termix meeskond ei tööta nendega enam. Need töötavad endiselt, kuid ei saa uusi funktsioone. Keegi kogukonnast võib need üle võtta.",
+      "frozenOne": "Termix meeskond ei tööta selle pluginaga enam. See töötab endiselt, kuid ei saa uusi funktsioone.",
+      "newMaintainer": "Uus haldaja: {{developer}}",
+      "switchOnTheWeb": "Administraator võib veebirakenduses lülituda nende koopia peale.",
+      "state": "Olek",
+      "version": "Versioon",
+      "open": "Ava",
+      "openPage": "Ava {{page}}",
+      "settings": "Seaded",
+      "openFromAHostS": "Ava see hosti menüüst.",
+      "noPageInTheApp": "Sellel pluginatel pole rakenduse jaoks lehte.",
+      "noServerLinked": "Ühtegi serverit pole seotud",
+      "pluginsComeFromAServer": "Pluginad tulevad Termix serverist. Seota üks, et näha selle pluginad siin.",
+      "noPlugins": "Ühtegi pluginat pole",
+      "addSomeOnTheWeb": "Keegi pole veel {{account}}i juurde ühtegi pluginat lisanud.",
       "noPluginList": "Pluginate nimekirja pole",
       "theServerDidNotSend": "Server ei saatnud oma pluginaid. Tõmba alla, et uuesti proovida.",
-      "serversOlderThan29": "Serveritel, mis on vanemad kui 2.9, on kõik funktsioonid sisse ehitatud.",
-      "nothingToShow": "Midagi näidata pole",
-      "notSentByThisServer": "Selle serveri poolt mitte saadetud"
+      "serversOlderThan29": "Serveritel, mis on vanemad kui 2.9, on kõik funktsioonid sisse ehitatud."
     },
     "restoreBackup": {
       "replaceLocalData": "Kas asendada kohalikud andmed?",

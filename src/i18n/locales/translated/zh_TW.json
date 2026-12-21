@@ -370,40 +370,6 @@
       "theAppDoesNotLet": "應用程式不允許外掛程式使用此路由。",
       "thisBuildCanTReach": "此版本無法安全地連線至此伺服器。"
     },
-    "support": {
-      "needsANewerVersionOf": "需要更新版本的應用程式",
-      "updateThePluginOnThe": "更新伺服器上的外掛程式",
-      "theAppHasItsOwn": "應用程式自有外觀",
-      "notInTheAppYet": "尚未納入應用程式",
-      "linkAServerToUse": "連結伺服器以使用",
-      "opensInTheAppFrom": "從伺服器在應用程式中開啟",
-      "runsOnTheServer": "在伺服器上執行",
-      "throughTheServer": "透過伺服器",
-      "inTheApp": "在應用程式中",
-      "webView": "網頁檢視",
-      "onTheServer": "在伺服器上",
-      "appLook": "應用程式外觀",
-      "notInTheApp": "不在應用程式中",
-      "safeMode": "安全模式",
-      "notRunning": "未執行",
-      "notInstalled": "未安裝",
-      "notOnThisServer": "不在此伺服器上",
-      "thePluginIsNotInstalled": "此伺服器未安裝此外掛程式。",
-      "turnedOffOnTheServer": "已在伺服器上關閉",
-      "itOpensHereAgainWhen": "系統管理員開啟後，將再次在此處開啟。",
-      "notRunningOnTheServer": "未在伺服器上執行",
-      "theServerIsInSafe": "伺服器處於安全模式，因此僅執行外觀外掛程式。",
-      "thePluginDidNotStart": "外掛程式未啟動。系統管理員可在「外掛程式」中檢查。",
-      "thisPluginIsNotAvailable": "此外掛程式不可用",
-      "itIsNotMadeFor": "它並非為應用程式設計。",
-      "offOnThisServer": "在此伺服器上已關閉",
-      "notRunningOnThisServer": "未在此伺服器上執行",
-      "notOnThisServer2": "不在此伺服器上",
-      "notInTheAppYet2": "尚未納入應用程式 | 在此伺服器上",
-      "worksOnThis": "適用於此 {{deviceWord}}",
-      "andServer": "{{DeviceWord}} 與伺服器",
-      "deviceOnly": "僅限 {{DeviceWord}} | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "重新載入"
     },
@@ -416,6 +382,23 @@
       "notANumber": "這不是數字",
       "atLeast": "必須為 {{min}} 或更大",
       "atMost": "必須為 {{max}} 或更小"
+    },
+    "list": {
+      "on": "已開啟",
+      "off": "已關閉",
+      "safeMode": "安全模式",
+      "notRunning": "未執行",
+      "notOnThisServer": "此伺服器上未安裝",
+      "thePluginIsNotInstalled": "此伺服器上未安裝此外掛。",
+      "turnedOffOnTheServer": "已在伺服器上關閉",
+      "itOpensHereAgainWhen": "管理員開啟後，將再次在此處顯示。",
+      "notRunningOnTheServer": "未在伺服器上執行",
+      "theServerIsInSafe": "伺服器處於安全模式，因此外掛不會執行。",
+      "thePluginDidNotStart": "外掛未能啟動。管理員可前往「外掛」進行檢查。",
+      "needsAnUpdate": "需在伺服器上更新",
+      "needsANewerApp": "需要更新版本的應用程式",
+      "nothingToOpen": "此處無內容可開啟",
+      "itHasNoPageFor": "此外掛沒有對應的應用程式頁面。"
     }
   },
   "sessions": {
@@ -885,11 +868,6 @@
       "tunnels": "隧道",
       "tunnelCount_other": "{{count}} 個隧道",
       "runningOnServer": "{{connected}} 個正在伺服器上執行"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "憑證工具"
     }
   },
   "docker": {
@@ -1781,43 +1759,10 @@
       "unitFile": "單元檔案",
       "notSet": "[未設定]"
     },
-    "backend": {
-      "relay": {
-        "notSignedIn": "未登入",
-        "followFailed": "追蹤失敗",
-        "connectionFailed": "連線失敗"
-      }
-    },
     "couldNotReadServices": "無法讀取服務",
     "services2": "服務{{where}}",
     "title": "服務",
     "failedCount": "{{count}} 個失敗"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "工作階段共用",
-      "shareLink": "共用連結"
-    },
-    "shareSessionView": {
-      "canWatch": "可觀看",
-      "canType": "可輸入",
-      "n1Hour": "1 小時",
-      "n8Hours": "8 小時",
-      "n1Day": "1 天",
-      "n7Days": "7 天",
-      "never": "永不過期",
-      "shareSession": "共用工作階段",
-      "anyoneWithTheLinkCan": "任何擁有此連結的人都可以在此終端機執行期間開啟它。您可以在 Termix 中撤銷連結。",
-      "peopleWithTheLink": "擁有連結的人",
-      "expiresAfter": "過期時間",
-      "link": "連結",
-      "copy": "複製",
-      "share": "共用",
-      "makeLink": "建立連結",
-      "theServerGaveNoLink": "伺服器未提供連結",
-      "couldNotMakeALink": "無法建立連結",
-      "linkCopied": "連結已複製"
-    }
   },
   "snippets": {
     "group": {
@@ -1900,32 +1845,6 @@
       "theFileNeedsASnippets": "檔案需要包含程式碼片段或資料夾清單",
       "snippetNameAndContentAre": "程式碼片段 {{value}}：名稱與內容為必填",
       "folder": "資料夾 {{name}}：{{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "正在載入 Tailscale 裝置…",
-      "searchTailscaleDevices": "搜尋 Tailscale 裝置…",
-      "searchTailscaleDevices2": "搜尋 Tailscale 裝置",
-      "clearDeviceSearch": "清除裝置搜尋",
-      "refreshTailscaleDevices": "重新整理 Tailscale 裝置",
-      "device": "裝置",
-      "noTailnetAddress": "無 tailnet 位址",
-      "tailscaleDevice": "Tailscale 裝置",
-      "tailscaleDevices": "Tailscale 裝置",
-      "addAHostThatConnects": "新增使用 Tailscale SSH 連線的主機。",
-      "username": "使用者名稱",
-      "sshUsernameFor": "{{value}} 的 SSH 使用者名稱",
-      "addHost": "新增主機",
-      "noTailscaleDevicesMatchYour": "沒有符合搜尋條件的 Tailscale 裝置。",
-      "noTailscaleDevicesFound": "找不到 Tailscale 裝置。",
-      "noTailscaleApiKeyIs": "此伺服器未設定 Tailscale API 金鑰。請洽系統管理員新增。",
-      "youDoNotHavePermission": "您沒有權限列出 Tailscale 裝置。",
-      "couldNotLoadTailscaleDevices": "無法載入 Tailscale 裝置。請重新整理再試。",
-      "tailscaleIsUnavailableOnThis": "此伺服器無法使用 Tailscale。"
     }
   },
   "terminal": {
@@ -2226,10 +2145,6 @@
       "wakeOnLanSentTo": "已將 Wake-on-LAN 傳送至 {{name}}",
       "failedToSendWakeOn": "傳送 Wake-on-LAN 封包失敗",
       "noServer": "無伺服器"
-    },
-    "wakeCard": {
-      "wakeOnLan": "Wake on LAN",
-      "wake": "喚醒 {{value}}"
     }
   },
   "analytics": {
@@ -2682,7 +2597,6 @@
     "chooseWhatEachHostRow": "選擇每個主機列顯示的內容",
     "credentials2": "憑證",
     "savedPasswordsAndKeys": "已儲存的密碼與金鑰",
-    "tailscaleDevices": "Tailscale 裝置",
     "refresh": "重新整理",
     "rowDensityFollowsSettingsAppearance": "列密度會遵循「設定」中的「外觀」設定。",
     "clearAllFilters": "清除所有篩選條件",
@@ -3257,29 +3171,28 @@
       "nothingHasBeenLogged": "尚未記錄任何內容。"
     },
     "plugins": {
-      "worksOnThis": "適用於此 {{deviceWord}}",
-      "needsTheServer": "需要伺服器",
-      "notInTheApp": "應用程式中無此項目",
-      "needsANewerVersionOf": "需要更新版本的應用程式",
-      "updateThePluginOnThe": "在伺服器上更新外掛程式",
-      "inTheApp": "應用程式中",
-      "onThisServer": "在此伺服器上",
-      "version": "版本",
-      "needsPluginApi": "需要外掛程式 API",
-      "thisAppHas": "此應用程式具有",
-      "note": "注意",
-      "open": "開啟",
-      "openFromAHostS": "從主機的選單中開啟 {{name}}。",
       "plugins": "外掛程式",
-      "everything": "全部",
-      "thisDeviceWorksWithNo": "此裝置無需伺服器即可運作。連結伺服器以新增需要伺服器的功能。",
-      "pluginsOnAndHowEach": "{{account}} 上的外掛程式及其在應用程式中的顯示方式。下拉以重新檢查。",
-      "whatRunsOnThisAnd": "在此 {{deviceWord}} 上運行的內容，以及透過 {{account}} 運行的內容。",
+      "managedOnTheWeb": "外掛的安裝、更新與啟用或停用，皆在網頁版應用程式中進行。",
+      "community": "社群",
+      "noLongerMaintained": "已停止維護",
+      "frozenAll": "Termix 團隊已不再維護這些外掛。它們仍可正常運作，但不會新增功能。社群成員可能會接手維護。",
+      "frozenOne": "Termix 團隊已不再維護此外掛。它仍可正常運作，但不會新增功能。",
+      "newMaintainer": "新任維護者：{{developer}}",
+      "switchOnTheWeb": "管理員可在網頁版應用程式中切換至其副本。",
+      "state": "狀態",
+      "version": "版本",
+      "open": "開啟",
+      "openPage": "開啟 {{page}}",
+      "settings": "設定",
+      "openFromAHostS": "從主機選單中開啟。",
+      "noPageInTheApp": "此外掛沒有對應的應用程式頁面。",
+      "noServerLinked": "未連結伺服器",
+      "pluginsComeFromAServer": "外掛來自 Termix 伺服器。請連結一個伺服器以在此處查看其外掛。",
+      "noPlugins": "無外掛",
+      "addSomeOnTheWeb": "尚無人為 {{account}} 新增外掛。",
       "noPluginList": "無外掛程式清單",
       "theServerDidNotSend": "伺服器未傳送其外掛程式。下拉以重試。",
-      "serversOlderThan29": "2.9 版本以前的伺服器已內建所有功能。",
-      "nothingToShow": "無內容可顯示",
-      "notSentByThisServer": "此伺服器未傳送"
+      "serversOlderThan29": "2.9 版本以前的伺服器已內建所有功能。"
     },
     "restoreBackup": {
       "replaceLocalData": "要取代本機資料嗎？",

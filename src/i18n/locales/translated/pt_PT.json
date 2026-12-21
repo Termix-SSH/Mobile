@@ -370,40 +370,6 @@
       "theAppDoesNotLet": "A aplicação não permite que os plugins utilizem esta rota.",
       "thisBuildCanTReach": "Esta compilação não consegue aceder a este servidor em segurança."
     },
-    "support": {
-      "needsANewerVersionOf": "Necessita de uma versão mais recente da aplicação",
-      "updateThePluginOnThe": "Atualizar o plugin no servidor",
-      "theAppHasItsOwn": "A aplicação tem a sua própria aparência",
-      "notInTheAppYet": "Ainda não está na aplicação",
-      "linkAServerToUse": "Ligar um servidor para o utilizar",
-      "opensInTheAppFrom": "Abre na aplicação a partir do servidor",
-      "runsOnTheServer": "Executa no servidor",
-      "throughTheServer": "Através do servidor",
-      "inTheApp": "Na aplicação",
-      "webView": "Vista web",
-      "onTheServer": "No servidor",
-      "appLook": "Aparência da aplicação",
-      "notInTheApp": "Não está na aplicação",
-      "safeMode": "Modo seguro",
-      "notRunning": "Não está a executar",
-      "notInstalled": "Não está instalado",
-      "notOnThisServer": "Não está neste servidor",
-      "thePluginIsNotInstalled": "O plugin não está instalado neste servidor.",
-      "turnedOffOnTheServer": "Desativado no servidor",
-      "itOpensHereAgainWhen": "Abrirá aqui novamente quando um administrador o ativar.",
-      "notRunningOnTheServer": "Não está a executar no servidor",
-      "theServerIsInSafe": "O servidor está em modo seguro, pelo que apenas os plugins de aparência estão a executar.",
-      "thePluginDidNotStart": "O plugin não arrancou. Um administrador pode verificá-lo em Plugins.",
-      "thisPluginIsNotAvailable": "Este plugin não está disponível",
-      "itIsNotMadeFor": "Não foi feito para a aplicação.",
-      "offOnThisServer": "desativado neste servidor",
-      "notRunningOnThisServer": "não está a executar neste servidor",
-      "notOnThisServer2": "não está neste servidor",
-      "notInTheAppYet2": "Ainda não está na aplicação | neste servidor",
-      "worksOnThis": "Funciona neste {{deviceWord}}",
-      "andServer": "{{DeviceWord}} e servidor",
-      "deviceOnly": "Apenas {{DeviceWord}} | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "Recarregar"
     },
@@ -416,6 +382,23 @@
       "notANumber": "Isto não é um número",
       "atLeast": "Tem de ser {{min}} ou mais",
       "atMost": "Tem de ser {{max}} ou menos"
+    },
+    "list": {
+      "on": "Ligado",
+      "off": "Desligado",
+      "safeMode": "Modo seguro",
+      "notRunning": "Não está em execução",
+      "notOnThisServer": "Não está neste servidor",
+      "thePluginIsNotInstalled": "O plugin não está instalado neste servidor.",
+      "turnedOffOnTheServer": "Desligado no servidor",
+      "itOpensHereAgainWhen": "Aparece aqui novamente quando um administrador o ligar.",
+      "notRunningOnTheServer": "Não está em execução no servidor",
+      "theServerIsInSafe": "O servidor está em modo seguro, pelo que os seus plugins não estão em execução.",
+      "thePluginDidNotStart": "O plugin não arrancou. Um administrador pode verificá-lo em Plugins.",
+      "needsAnUpdate": "Precisa de uma atualização no servidor",
+      "needsANewerApp": "Precisa de uma versão mais recente da aplicação",
+      "nothingToOpen": "Nada para abrir aqui",
+      "itHasNoPageFor": "Este plugin não tem página para a aplicação."
     }
   },
   "sessions": {
@@ -900,11 +883,6 @@
       "tunnelCount_many": "{{count}} túneis",
       "tunnelCount_other": "{{count}} túneis",
       "runningOnServer": "{{connected}} em execução no servidor"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "Ferramentas de Credenciais"
     }
   },
   "docker": {
@@ -1800,43 +1778,10 @@
       "unitFile": "Ficheiro de unidade",
       "notSet": "[não definido]"
     },
-    "backend": {
-      "relay": {
-        "notSignedIn": "Não autenticado",
-        "followFailed": "Seguimento falhou",
-        "connectionFailed": "Ligação falhou"
-      }
-    },
     "couldNotReadServices": "Não foi possível ler os serviços",
     "services2": "Serviços{{where}}",
     "title": "Serviços",
     "failedCount": "{{count}} falharam"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "Partilha de sessão",
-      "shareLink": "Partilhar ligação"
-    },
-    "shareSessionView": {
-      "canWatch": "Pode visualizar",
-      "canType": "Pode escrever",
-      "n1Hour": "1 hora",
-      "n8Hours": "8 horas",
-      "n1Day": "1 dia",
-      "n7Days": "7 dias",
-      "never": "Nunca",
-      "shareSession": "Partilhar sessão",
-      "anyoneWithTheLinkCan": "Qualquer pessoa com a ligação pode abrir este terminal enquanto estiver ativo. Pode revogar ligações no Termix.",
-      "peopleWithTheLink": "Pessoas com a ligação",
-      "expiresAfter": "Expira após",
-      "link": "Ligação",
-      "copy": "Copiar",
-      "share": "Partilhar",
-      "makeLink": "Criar ligação",
-      "theServerGaveNoLink": "O servidor não forneceu nenhuma ligação",
-      "couldNotMakeALink": "Não foi possível criar uma ligação",
-      "linkCopied": "Ligação copiada"
-    }
   },
   "snippets": {
     "group": {
@@ -1923,32 +1868,6 @@
       "theFileNeedsASnippets": "O ficheiro precisa de uma lista de snippets ou pastas",
       "snippetNameAndContentAre": "Snippet {{value}}: nome e conteúdo são obrigatórios",
       "folder": "Pasta {{name}}: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "A carregar dispositivos Tailscale…",
-      "searchTailscaleDevices": "Pesquisar dispositivos Tailscale…",
-      "searchTailscaleDevices2": "Pesquisar dispositivos Tailscale",
-      "clearDeviceSearch": "Limpar pesquisa de dispositivos",
-      "refreshTailscaleDevices": "Atualizar dispositivos Tailscale",
-      "device": "Dispositivo",
-      "noTailnetAddress": "Sem endereço tailnet",
-      "tailscaleDevice": "Dispositivo Tailscale",
-      "tailscaleDevices": "Dispositivos Tailscale",
-      "addAHostThatConnects": "Adicione um host que se conecte com Tailscale SSH.",
-      "username": "Nome de utilizador",
-      "sshUsernameFor": "Nome de utilizador SSH para {{value}}",
-      "addHost": "Adicionar host",
-      "noTailscaleDevicesMatchYour": "Nenhum dispositivo Tailscale corresponde à sua pesquisa.",
-      "noTailscaleDevicesFound": "Nenhum dispositivo Tailscale encontrado.",
-      "noTailscaleApiKeyIs": "Nenhuma chave API Tailscale está configurada neste servidor. Peça a um administrador para adicionar uma.",
-      "youDoNotHavePermission": "Não tem permissão para listar dispositivos Tailscale.",
-      "couldNotLoadTailscaleDevices": "Não foi possível carregar os dispositivos Tailscale. Atualize para tentar novamente.",
-      "tailscaleIsUnavailableOnThis": "O Tailscale está indisponível neste servidor."
     }
   },
   "terminal": {
@@ -2255,10 +2174,6 @@
       "wakeOnLanSentTo": "Wake-on-LAN enviado para {{name}}",
       "failedToSendWakeOn": "Falha ao enviar pacote Wake-on-LAN",
       "noServer": "Sem servidor"
-    },
-    "wakeCard": {
-      "wakeOnLan": "Wake on LAN",
-      "wake": "Acordar {{value}}"
     }
   },
   "analytics": {
@@ -2713,7 +2628,6 @@
     "chooseWhatEachHostRow": "Escolha o que cada linha de host mostra",
     "credentials2": "Credenciais",
     "savedPasswordsAndKeys": "Palavras-passe e chaves guardadas",
-    "tailscaleDevices": "Dispositivos Tailscale",
     "refresh": "Atualizar",
     "rowDensityFollowsSettingsAppearance": "A densidade das linhas segue Definições, Aparência.",
     "clearAllFilters": "Limpar todos os filtros",
@@ -3296,29 +3210,28 @@
       "nothingHasBeenLogged": "Nada foi registado."
     },
     "plugins": {
-      "worksOnThis": "Funciona neste {{deviceWord}}",
-      "needsTheServer": "Requer o servidor",
-      "notInTheApp": "Não está na app",
-      "needsANewerVersionOf": "Requer uma versão mais recente da app",
-      "updateThePluginOnThe": "Atualizar o plugin no servidor",
-      "inTheApp": "Na app",
-      "onThisServer": "Neste servidor",
-      "version": "Versão",
-      "needsPluginApi": "Requer API de plugins",
-      "thisAppHas": "Esta app tem",
-      "note": "Nota",
-      "open": "Abrir",
-      "openFromAHostS": "Abrir {{name}} a partir do menu de um host.",
       "plugins": "Plugins",
-      "everything": "Tudo",
-      "thisDeviceWorksWithNo": "Este dispositivo funciona sem servidor. Ligue um servidor para adicionar o que necessita de um.",
-      "pluginsOnAndHowEach": "Plugins em {{account}} e como cada um aparece na app. Arraste para baixo para verificar novamente.",
-      "whatRunsOnThisAnd": "O que corre neste {{deviceWord}} e o que passa por {{account}}.",
+      "managedOnTheWeb": "Os plugins são instalados, atualizados e ligados ou desligados na aplicação web.",
+      "community": "Comunidade",
+      "noLongerMaintained": "Já não é mantido",
+      "frozenAll": "A equipa da Termix já não trabalha nestes plugins. Continuam a funcionar, mas não recebem novas funcionalidades. Alguém da comunidade pode assumir a sua manutenção.",
+      "frozenOne": "A equipa da Termix já não trabalha neste plugin. Continua a funcionar, mas não recebe novas funcionalidades.",
+      "newMaintainer": "Novo mantenedor: {{developer}}",
+      "switchOnTheWeb": "Um administrador pode mudar para a respetiva cópia na aplicação web.",
+      "state": "Estado",
+      "version": "Versão",
+      "open": "Abrir",
+      "openPage": "Abrir {{page}}",
+      "settings": "Definições",
+      "openFromAHostS": "Abra-o a partir do menu de um host.",
+      "noPageInTheApp": "Este plugin não tem página para a aplicação.",
+      "noServerLinked": "Nenhum servidor ligado",
+      "pluginsComeFromAServer": "Os plugins vêm de um servidor Termix. Ligue um para ver os seus plugins aqui.",
+      "noPlugins": "Sem plugins",
+      "addSomeOnTheWeb": "Ninguém adicionou ainda um plugin a {{account}}.",
       "noPluginList": "Sem lista de plugins",
       "theServerDidNotSend": "O servidor não enviou os seus plugins. Arraste para baixo para tentar novamente.",
-      "serversOlderThan29": "Servidores anteriores à versão 2.9 têm todas as funcionalidades integradas.",
-      "nothingToShow": "Nada para mostrar",
-      "notSentByThisServer": "Não enviado por este servidor"
+      "serversOlderThan29": "Servidores anteriores à versão 2.9 têm todas as funcionalidades integradas."
     },
     "restoreBackup": {
       "replaceLocalData": "Substituir dados locais?",

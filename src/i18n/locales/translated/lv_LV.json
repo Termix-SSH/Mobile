@@ -370,40 +370,6 @@
       "theAppDoesNotLet": "Lietotne neļauj spraudņiem izmantot šo maršrutu.",
       "thisBuildCanTReach": "Šī versija nevar droši sasniegt šo serveri."
     },
-    "support": {
-      "needsANewerVersionOf": "Nepieciešama jaunāka lietotnes versija",
-      "updateThePluginOnThe": "Atjaunināt spraudni serverī",
-      "theAppHasItsOwn": "Lietotnei ir sava izskata tēma",
-      "notInTheAppYet": "Vēl nav lietotnē",
-      "linkAServerToUse": "Sasaistiet serveri, lai to izmantotu",
-      "opensInTheAppFrom": "Atveras lietotnē no servera",
-      "runsOnTheServer": "Darbojas serverī",
-      "throughTheServer": "Caur serveri",
-      "inTheApp": "Lietotnē",
-      "webView": "Tīmekļa skats",
-      "onTheServer": "Serverī",
-      "appLook": "Lietotnes izskats",
-      "notInTheApp": "Nav lietotnē",
-      "safeMode": "Drošais režīms",
-      "notRunning": "Nedarbojas",
-      "notInstalled": "Nav instalēts",
-      "notOnThisServer": "Nav šajā serverī",
-      "thePluginIsNotInstalled": "Spraudnis nav instalēts šajā serverī.",
-      "turnedOffOnTheServer": "Izslēgts serverī",
-      "itOpensHereAgainWhen": "Tas atkal atveras šeit, kad administrators to ieslēdz.",
-      "notRunningOnTheServer": "Nedarbojas serverī",
-      "theServerIsInSafe": "Serveris ir drošajā režīmā, tāpēc darbojas tikai izskata spraudņi.",
-      "thePluginDidNotStart": "Spraudnis netika palaists. Administrators to var pārbaudīt sadaļā Spraudņi.",
-      "thisPluginIsNotAvailable": "Šis spraudnis nav pieejams",
-      "itIsNotMadeFor": "Tas nav izstrādāts šai lietotnei.",
-      "offOnThisServer": "izslēgts šajā serverī",
-      "notRunningOnThisServer": "nedarbojas šajā serverī",
-      "notOnThisServer2": "nav šajā serverī",
-      "notInTheAppYet2": "Vēl nav lietotnē | šajā serverī",
-      "worksOnThis": "Strādā šajā {{deviceWord}}",
-      "andServer": "{{DeviceWord}} un serveris",
-      "deviceOnly": "Tikai {{DeviceWord}} | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "Pārlādēt"
     },
@@ -416,6 +382,23 @@
       "notANumber": "Tas nav skaitlis",
       "atLeast": "Tam ir jābūt vismaz {{min}}",
       "atMost": "Tam ir jābūt ne vairāk kā {{max}}"
+    },
+    "list": {
+      "on": "Ieslēgts",
+      "off": "Izslēgts",
+      "safeMode": "Drošais režīms",
+      "notRunning": "Nedarbojas",
+      "notOnThisServer": "Nav šajā serverī",
+      "thePluginIsNotInstalled": "Šis spraudnis nav instalēts šajā serverī.",
+      "turnedOffOnTheServer": "Izslēgts serverī",
+      "itOpensHereAgainWhen": "Tas atkal atvērsies šeit, kad administrators to ieslēgs.",
+      "notRunningOnTheServer": "Nedarbojas serverī",
+      "theServerIsInSafe": "Serveris ir drošajā režīmā, tāpēc tā spraudņi nedarbojas.",
+      "thePluginDidNotStart": "Spraudnis netika palaists. Administrators to var pārbaudīt sadaļā Spraudņi.",
+      "needsAnUpdate": "Serverī nepieciešams atjauninājums",
+      "needsANewerApp": "Nepieciešama jaunāka lietotnes versija",
+      "nothingToOpen": "Šeit nav nekas atverams",
+      "itHasNoPageFor": "Šim spraudnim nav lapas lietotnei."
     }
   },
   "sessions": {
@@ -900,11 +883,6 @@
       "tunnelCount_one": "{{count}} tunelis",
       "tunnelCount_other": "{{count}} tuneļi",
       "runningOnServer": "{{connected}} darbojas serverī"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "Akreditācijas datu rīki"
     }
   },
   "docker": {
@@ -1800,43 +1778,10 @@
       "unitFile": "Vienības fails",
       "notSet": "[nav iestatīts]"
     },
-    "backend": {
-      "relay": {
-        "notSignedIn": "Nav pierakstījies",
-        "followFailed": "Sekojšana neizdevās",
-        "connectionFailed": "Savienojums neizdevās"
-      }
-    },
     "couldNotReadServices": "Neizdevās izlasīt pakalpojumus",
     "services2": "Pakalpojumi{{where}}",
     "title": "Pakalpojumi",
     "failedCount": "{{count}} neizdevās"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "Sesiju koplietošana",
-      "shareLink": "Koplietot saiti"
-    },
-    "shareSessionView": {
-      "canWatch": "Var skatīties",
-      "canType": "Var rakstīt",
-      "n1Hour": "1 stunda",
-      "n8Hours": "8 stundas",
-      "n1Day": "1 diena",
-      "n7Days": "7 dienas",
-      "never": "Nekad",
-      "shareSession": "Koplietot sesiju",
-      "anyoneWithTheLinkCan": "Jebkurš, kam ir saite, var atvērt šo terminālu, kamēr tas darbojas. Termix var atcelt saišu derīgumu.",
-      "peopleWithTheLink": "Cilvēki ar saiti",
-      "expiresAfter": "Beidz derēt pēc",
-      "link": "Saite",
-      "copy": "Kopēt",
-      "share": "Koplietot",
-      "makeLink": "Izveidot saiti",
-      "theServerGaveNoLink": "Serveris nesniedza saiti",
-      "couldNotMakeALink": "Neizdevās izveidot saiti",
-      "linkCopied": "Saite nokopēta"
-    }
   },
   "snippets": {
     "group": {
@@ -1923,32 +1868,6 @@
       "theFileNeedsASnippets": "Failam ir nepieciešams koda fragmentu vai mapju saraksts",
       "snippetNameAndContentAre": "Koda fragments {{value}}: nosaukums un saturs ir obligāti",
       "folder": "Mape {{name}}: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "Notiek Tailscale ierīču ielāde…",
-      "searchTailscaleDevices": "Meklēt Tailscale ierīces…",
-      "searchTailscaleDevices2": "Meklēt Tailscale ierīces",
-      "clearDeviceSearch": "Notīrīt ierīču meklēšanu",
-      "refreshTailscaleDevices": "Atsvaidzināt Tailscale ierīces",
-      "device": "Ierīce",
-      "noTailnetAddress": "Nav tailnet adreses",
-      "tailscaleDevice": "Tailscale ierīce",
-      "tailscaleDevices": "Tailscale ierīces",
-      "addAHostThatConnects": "Pievienot resursdatoru, kas savienojas ar Tailscale SSH.",
-      "username": "Lietotājvārds",
-      "sshUsernameFor": "SSH lietotājvārds priekš {{value}}",
-      "addHost": "Pievienot resursdatoru",
-      "noTailscaleDevicesMatchYour": "Nav Tailscale ierīču, kas atbilstu jūsu meklējumam.",
-      "noTailscaleDevicesFound": "Nav atrasta neviena Tailscale ierīce.",
-      "noTailscaleApiKeyIs": "Šajā serverī nav konfigurēts Tailscale API atslēga. Lūdziet administratoru to pievienot.",
-      "youDoNotHavePermission": "Jums nav atļaujas skatīt Tailscale ierīču sarakstu.",
-      "couldNotLoadTailscaleDevices": "Neizdevās ielādēt Tailscale ierīces. Mēģiniet vēlreiz, atsvaidzinot.",
-      "tailscaleIsUnavailableOnThis": "Tailscale šajā serverī nav pieejams."
     }
   },
   "terminal": {
@@ -2255,10 +2174,6 @@
       "wakeOnLanSentTo": "Wake-on-LAN nosūtīts uz {{name}}",
       "failedToSendWakeOn": "Neizdevās nosūtīt Wake-on-LAN paketi",
       "noServer": "Nav servera"
-    },
-    "wakeCard": {
-      "wakeOnLan": "Wake on LAN",
-      "wake": "Pamodināt {{value}}"
     }
   },
   "analytics": {
@@ -2713,7 +2628,6 @@
     "chooseWhatEachHostRow": "Izvēlieties, ko rāda katrs hosta rindkopa",
     "credentials2": "Piekļuves dati",
     "savedPasswordsAndKeys": "Saglabātie paroles un atslēgas",
-    "tailscaleDevices": "Tailscale ierīces",
     "refresh": "Atsvaidzināt",
     "rowDensityFollowsSettingsAppearance": "Rindu blīvums atbilst Iestatījumiem, Izskats.",
     "clearAllFilters": "Notīrīt visus filtrus",
@@ -3296,29 +3210,28 @@
       "nothingHasBeenLogged": "Nekas nav reģistrēts."
     },
     "plugins": {
-      "worksOnThis": "Strādā šajā {{deviceWord}}",
-      "needsTheServer": "Nepieciešams serveris",
-      "notInTheApp": "Nav lietotnē",
-      "needsANewerVersionOf": "Nepieciešama jaunāka lietotnes versija",
-      "updateThePluginOnThe": "Atjauniniet spraudni serverī",
-      "inTheApp": "Lietotnē",
-      "onThisServer": "Šajā serverī",
-      "version": "Versija",
-      "needsPluginApi": "Nepieciešama spraudņu API",
-      "thisAppHas": "Šai lietotnei ir",
-      "note": "Piezīme",
-      "open": "Atvērt",
-      "openFromAHostS": "Atveriet {{name}} no resursdatora izvēlnes.",
       "plugins": "Spraudņi",
-      "everything": "Viss",
-      "thisDeviceWorksWithNo": "Šī ierīce strādā bez servera. Savienojiet serveri, lai pievienotu funkcijas, kurām tas nepieciešams.",
-      "pluginsOnAndHowEach": "Spraudņi kontam {{account}} un kā katrs no tiem tiek parādīts lietotnē. Velciet uz leju, lai pārbaudītu vēlreiz.",
-      "whatRunsOnThisAnd": "Kas darbojas šajā {{deviceWord}} un kas tiek pārraidīts caur {{account}}.",
+      "managedOnTheWeb": "Spraudņi tiek instalēti, atjaunināti un ieslēgti vai izslēgti tīmekļa lietotnē.",
+      "community": "Kopiena",
+      "noLongerMaintained": "Vairs netiek uzturēts",
+      "frozenAll": "Termix komanda vairs nestrādā pie šiem spraudņiem. Tie joprojām darbojas, bet nesaņem jaunās funkcijas. Kāds no kopienas varētu pārņemt vienu no tiem.",
+      "frozenOne": "Termix komanda vairs nestrādā pie šī spraudņa. Tas joprojām darbojas, bet nesaņem jaunās funkcijas.",
+      "newMaintainer": "Jauns uzturētājs: {{developer}}",
+      "switchOnTheWeb": "Administrators var pārslēgties uz viņu kopiju tīmekļa lietotnē.",
+      "state": "Stāvoklis",
+      "version": "Versija",
+      "open": "Atvērt",
+      "openPage": "Atvērt {{page}}",
+      "settings": "Iestatījumi",
+      "openFromAHostS": "Atveriet to no hosta izvēlnes.",
+      "noPageInTheApp": "Šim spraudnim nav lapas lietotnei.",
+      "noServerLinked": "Nav saistīta servera",
+      "pluginsComeFromAServer": "Spraudņi nāk no Termix servera. Saistiet vienu, lai redzētu tā spraudņus šeit.",
+      "noPlugins": "Nav spraudņu",
+      "addSomeOnTheWeb": "Neviens vēl nav pievienojis spraudni kontam {{account}}.",
       "noPluginList": "Nav spraudņu saraksta",
       "theServerDidNotSend": "Serveris nesūtīja savus spraudņus. Velciet uz leju, lai mēģinātu vēlreiz.",
-      "serversOlderThan29": "Serveriem, kas vecāki par 2.9, visas funkcijas ir iebūvētas.",
-      "nothingToShow": "Nav ko parādīt",
-      "notSentByThisServer": "Nesūtīts no šī servera"
+      "serversOlderThan29": "Serveriem, kas vecāki par 2.9, visas funkcijas ir iebūvētas."
     },
     "restoreBackup": {
       "replaceLocalData": "Aizstāt vietējos datus?",

@@ -370,40 +370,6 @@
       "theAppDoesNotLet": "Приложение не позволяет плагинам использовать этот маршрут.",
       "thisBuildCanTReach": "Эта сборка не может безопасно подключиться к этому серверу."
     },
-    "support": {
-      "needsANewerVersionOf": "Требуется более новая версия приложения",
-      "updateThePluginOnThe": "Обновить плагин на сервере",
-      "theAppHasItsOwn": "Приложение имеет собственный внешний вид",
-      "notInTheAppYet": "Ещё нет в приложении",
-      "linkAServerToUse": "Привяжите сервер, чтобы использовать его",
-      "opensInTheAppFrom": "Открывается в приложении с сервера",
-      "runsOnTheServer": "Работает на сервере",
-      "throughTheServer": "Через сервер",
-      "inTheApp": "В приложении",
-      "webView": "Веб-представление",
-      "onTheServer": "На сервере",
-      "appLook": "Внешний вид приложения",
-      "notInTheApp": "Нет в приложении",
-      "safeMode": "Безопасный режим",
-      "notRunning": "Не запущен",
-      "notInstalled": "Не установлен",
-      "notOnThisServer": "Нет на этом сервере",
-      "thePluginIsNotInstalled": "Плагин не установлен на этом сервере.",
-      "turnedOffOnTheServer": "Отключён на сервере",
-      "itOpensHereAgainWhen": "Он снова откроется здесь, когда администратор включит его.",
-      "notRunningOnTheServer": "Не запущен на сервере",
-      "theServerIsInSafe": "Сервер находится в безопасном режиме, поэтому работают только плагины внешнего вида.",
-      "thePluginDidNotStart": "Плагин не запустился. Администратор может проверить его в разделе «Плагины».",
-      "thisPluginIsNotAvailable": "Этот плагин недоступен",
-      "itIsNotMadeFor": "Он не предназначен для работы в приложении.",
-      "offOnThisServer": "отключён на этом сервере",
-      "notRunningOnThisServer": "не запущен на этом сервере",
-      "notOnThisServer2": "нет на этом сервере",
-      "notInTheAppYet2": "Ещё нет в приложении | на этом сервере",
-      "worksOnThis": "Работает на этом {{deviceWord}}",
-      "andServer": "{{DeviceWord}} и сервер",
-      "deviceOnly": "Только {{DeviceWord}} | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "Перезагрузить"
     },
@@ -416,6 +382,23 @@
       "notANumber": "Это не число",
       "atLeast": "Значение должно быть {{min}} или больше",
       "atMost": "Значение должно быть {{max}} или меньше"
+    },
+    "list": {
+      "on": "Вкл.",
+      "off": "Выкл.",
+      "safeMode": "Безопасный режим",
+      "notRunning": "Не запущен",
+      "notOnThisServer": "Нет на этом сервере",
+      "thePluginIsNotInstalled": "Плагин не установлен на этом сервере.",
+      "turnedOffOnTheServer": "Отключён на сервере",
+      "itOpensHereAgainWhen": "Он снова появится здесь, когда администратор включит его.",
+      "notRunningOnTheServer": "Не запущен на сервере",
+      "theServerIsInSafe": "Сервер работает в безопасном режиме, поэтому плагины не запускаются.",
+      "thePluginDidNotStart": "Плагин не запустился. Администратор может проверить его в разделе «Плагины».",
+      "needsAnUpdate": "Требуется обновление на сервере",
+      "needsANewerApp": "Требуется новая версия приложения",
+      "nothingToOpen": "Здесь нечего открывать",
+      "itHasNoPageFor": "У этого плагина нет страницы в приложении."
     }
   },
   "sessions": {
@@ -907,11 +890,6 @@
       "tunnelCount_many": "{{count}} туннелей",
       "tunnelCount_other": "{{count}} туннелей",
       "runningOnServer": "{{connected}} запущено на сервере"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "Инструменты учётных данных"
     }
   },
   "docker": {
@@ -1809,43 +1787,10 @@
       "unitFile": "Файл юнита",
       "notSet": "[не задано]"
     },
-    "backend": {
-      "relay": {
-        "notSignedIn": "Не авторизован",
-        "followFailed": "Ошибка отслеживания",
-        "connectionFailed": "Ошибка подключения"
-      }
-    },
     "couldNotReadServices": "Не удалось прочитать службы",
     "services2": "Службы{{where}}",
     "title": "Службы",
     "failedCount": "{{count}} неудачно"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "Совместное использование сессии",
-      "shareLink": "Ссылка для обмена"
-    },
-    "shareSessionView": {
-      "canWatch": "Может смотреть",
-      "canType": "Может вводить",
-      "n1Hour": "1 час",
-      "n8Hours": "8 часов",
-      "n1Day": "1 день",
-      "n7Days": "7 дней",
-      "never": "Никогда",
-      "shareSession": "Поделиться сессией",
-      "anyoneWithTheLinkCan": "Любой, у кого есть ссылка, может открыть этот терминал, пока он работает. Вы можете отозвать ссылки в Termix.",
-      "peopleWithTheLink": "У кого есть ссылка",
-      "expiresAfter": "Истекает через",
-      "link": "Ссылка",
-      "copy": "Копировать",
-      "share": "Поделиться",
-      "makeLink": "Создать ссылку",
-      "theServerGaveNoLink": "Сервер не вернул ссылку",
-      "couldNotMakeALink": "Не удалось создать ссылку",
-      "linkCopied": "Ссылка скопирована"
-    }
   },
   "snippets": {
     "group": {
@@ -1934,32 +1879,6 @@
       "theFileNeedsASnippets": "Файл должен содержать список сниппетов или папок",
       "snippetNameAndContentAre": "Сниппет {{value}}: имя и содержимое обязательны",
       "folder": "Папка {{name}}: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "Загрузка устройств Tailscale…",
-      "searchTailscaleDevices": "Поиск устройств Tailscale…",
-      "searchTailscaleDevices2": "Поиск устройств Tailscale",
-      "clearDeviceSearch": "Очистить поиск устройств",
-      "refreshTailscaleDevices": "Обновить список устройств Tailscale",
-      "device": "Устройство",
-      "noTailnetAddress": "Нет адреса tailnet",
-      "tailscaleDevice": "Устройство Tailscale",
-      "tailscaleDevices": "Устройства Tailscale",
-      "addAHostThatConnects": "Добавьте хост, подключенный через Tailscale SSH.",
-      "username": "Имя пользователя",
-      "sshUsernameFor": "Имя пользователя SSH для {{value}}",
-      "addHost": "Добавить хост",
-      "noTailscaleDevicesMatchYour": "Не найдено устройств Tailscale, соответствующих вашему запросу.",
-      "noTailscaleDevicesFound": "Устройства Tailscale не найдены.",
-      "noTailscaleApiKeyIs": "На этом сервере не настроен ключ API Tailscale. Обратитесь к администратору, чтобы добавить его.",
-      "youDoNotHavePermission": "У вас нет прав для просмотра списка устройств Tailscale.",
-      "couldNotLoadTailscaleDevices": "Не удалось загрузить устройства Tailscale. Обновите страницу, чтобы повторить попытку.",
-      "tailscaleIsUnavailableOnThis": "Tailscale недоступен на этом сервере."
     }
   },
   "terminal": {
@@ -2269,10 +2188,6 @@
       "wakeOnLanSentTo": "Сигнал Wake-on-LAN отправлен на {{name}}",
       "failedToSendWakeOn": "Не удалось отправить пакет Wake-on-LAN",
       "noServer": "Сервер не указан"
-    },
-    "wakeCard": {
-      "wakeOnLan": "Wake on LAN",
-      "wake": "Включить {{value}}"
     }
   },
   "analytics": {
@@ -2728,7 +2643,6 @@
     "chooseWhatEachHostRow": "Выберите, что отображать в строке каждого хоста",
     "credentials2": "Учётные данные",
     "savedPasswordsAndKeys": "Сохранённые пароли и ключи",
-    "tailscaleDevices": "Устройства Tailscale",
     "refresh": "Обновить",
     "rowDensityFollowsSettingsAppearance": "Плотность строк соответствует настройкам внешнего вида.",
     "clearAllFilters": "Очистить все фильтры",
@@ -3315,29 +3229,28 @@
       "nothingHasBeenLogged": "Ничего не было записано."
     },
     "plugins": {
-      "worksOnThis": "Работает на этом {{deviceWord}}",
-      "needsTheServer": "Требуется сервер",
-      "notInTheApp": "Нет в приложении",
-      "needsANewerVersionOf": "Требуется более новая версия приложения",
-      "updateThePluginOnThe": "Обновите плагин на сервере",
-      "inTheApp": "В приложении",
-      "onThisServer": "На этом сервере",
-      "version": "Версия",
-      "needsPluginApi": "Требуется API плагинов",
-      "thisAppHas": "В этом приложении есть",
-      "note": "Примечание",
-      "open": "Открыть",
-      "openFromAHostS": "Откройте {{name}} из меню хоста.",
       "plugins": "Плагины",
-      "everything": "Всё",
-      "thisDeviceWorksWithNo": "Это устройство работает без сервера. Свяжите сервер, чтобы добавить функции, которые его требуют.",
-      "pluginsOnAndHowEach": "Плагины для {{account}} и то, как каждый из них отображается в приложении. Потяните вниз, чтобы проверить снова.",
-      "whatRunsOnThisAnd": "Что работает на этом {{deviceWord}}, а что проходит через {{account}}.",
+      "managedOnTheWeb": "Плагины устанавливаются, обновляются и включаются или отключаются в веб-приложении.",
+      "community": "Сообщество",
+      "noLongerMaintained": "Больше не поддерживается",
+      "frozenAll": "Команда Termix больше не работает над этими плагинами. Они продолжают работать, но не получают новых функций. Кто-то из сообщества может взять их поддержку на себя.",
+      "frozenOne": "Команда Termix больше не работает над этим плагином. Он продолжает работать, но не получает новых функций.",
+      "newMaintainer": "Новый сопровождающий: {{developer}}",
+      "switchOnTheWeb": "Администратор может переключиться на их копию в веб-приложении.",
+      "state": "Состояние",
+      "version": "Версия",
+      "open": "Открыть",
+      "openPage": "Открыть {{page}}",
+      "settings": "Настройки",
+      "openFromAHostS": "Откройте его из меню хоста.",
+      "noPageInTheApp": "У этого плагина нет страницы в приложении.",
+      "noServerLinked": "Сервер не подключён",
+      "pluginsComeFromAServer": "Плагины поступают с сервера Termix. Подключите сервер, чтобы увидеть его плагины здесь.",
+      "noPlugins": "Нет плагинов",
+      "addSomeOnTheWeb": "Никто ещё не добавил плагин в {{account}}.",
       "noPluginList": "Список плагинов отсутствует",
       "theServerDidNotSend": "Сервер не отправил список плагинов. Потяните вниз, чтобы повторить попытку.",
-      "serversOlderThan29": "В серверах старше версии 2.9 все функции встроены.",
-      "nothingToShow": "Нечего показывать",
-      "notSentByThisServer": "Не отправлено этим сервером"
+      "serversOlderThan29": "В серверах старше версии 2.9 все функции встроены."
     },
     "restoreBackup": {
       "replaceLocalData": "Заменить локальные данные?",

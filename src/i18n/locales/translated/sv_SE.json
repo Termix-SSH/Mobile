@@ -35,7 +35,8 @@
     },
     "terminalSessionsContext": {
       "thisFeatureIsTurnedOff": "Denna funktion är inaktiverad på servern.",
-      "aTabWasNotReopened": "En flik öppnades inte igen eftersom dess värd har försvunnit"
+      "aTabWasNotReopened": "En flik öppnades inte igen eftersom dess värd har försvunnit",
+      "tabsWereNotReopenedBecause": "Fliken för {{count}} flikar öppnades inte igen eftersom deras värdar har försvunnit"
     }
   },
   "accounts": {
@@ -369,40 +370,6 @@
       "theAppDoesNotLet": "Appen tillåter inte att tillägg använder denna ruta.",
       "thisBuildCanTReach": "Den här versionen kan inte nå denna server på ett säkert sätt."
     },
-    "support": {
-      "needsANewerVersionOf": "Kräver en nyare version av appen",
-      "updateThePluginOnThe": "Uppdatera tillägget på servern",
-      "theAppHasItsOwn": "Appen har sitt eget utseende",
-      "notInTheAppYet": "Finns inte i appen än",
-      "linkAServerToUse": "Koppla en server för att använda den",
-      "opensInTheAppFrom": "Öppnas i appen från servern",
-      "runsOnTheServer": "Körs på servern",
-      "throughTheServer": "Genom servern",
-      "inTheApp": "I appen",
-      "webView": "Webbvy",
-      "onTheServer": "På servern",
-      "appLook": "Apputseende",
-      "notInTheApp": "Finns inte i appen",
-      "safeMode": "Säkert läge",
-      "notRunning": "Kör inte",
-      "notInstalled": "Inte installerad",
-      "notOnThisServer": "Inte på denna server",
-      "thePluginIsNotInstalled": "Tillägget är inte installerat på denna server.",
-      "turnedOffOnTheServer": "Avstängd på servern",
-      "itOpensHereAgainWhen": "Den öppnas här igen när en administratör stänger av den.",
-      "notRunningOnTheServer": "Kör inte på servern",
-      "theServerIsInSafe": "Servern är i säkert läge, så endast tillägg med apputseende körs.",
-      "thePluginDidNotStart": "Tillägget startade inte. En administratör kan kontrollera det i Tillägg.",
-      "thisPluginIsNotAvailable": "Detta tillägg är inte tillgängligt",
-      "itIsNotMadeFor": "Det är inte gjort för appen.",
-      "offOnThisServer": "avstängd på denna server",
-      "notRunningOnThisServer": "kör inte på denna server",
-      "notOnThisServer2": "inte på denna server",
-      "notInTheAppYet2": "Finns inte i appen än | på denna server",
-      "worksOnThis": "Fungerar på denna {{deviceWord}}",
-      "andServer": "{{DeviceWord}} och server",
-      "deviceOnly": "Endast {{DeviceWord}} | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "Ladda om"
     },
@@ -415,6 +382,23 @@
       "notANumber": "Det är inte ett nummer",
       "atLeast": "Det måste vara {{min}} eller mer",
       "atMost": "Det måste vara {{max}} eller mindre"
+    },
+    "list": {
+      "on": "På",
+      "off": "Av",
+      "safeMode": "Säkerhetsläge",
+      "notRunning": "Kör inte",
+      "notOnThisServer": "Finns inte på denna server",
+      "thePluginIsNotInstalled": "Tillägget är inte installerat på denna server.",
+      "turnedOffOnTheServer": "Stängt av på servern",
+      "itOpensHereAgainWhen": "Det öppnas här igen när en administratör stänger på det.",
+      "notRunningOnTheServer": "Kör inte på servern",
+      "theServerIsInSafe": "Servern är i säkert läge, så dess tillägg körs inte.",
+      "thePluginDidNotStart": "Tillägget startade inte. En administratör kan kontrollera det under Tillägg.",
+      "needsAnUpdate": "Kräver en uppdatering på servern",
+      "needsANewerApp": "Kräver en nyare version av appen",
+      "nothingToOpen": "Inget att öppna här",
+      "itHasNoPageFor": "Detta tillägg har ingen sida för appen."
     }
   },
   "sessions": {
@@ -892,11 +876,6 @@
       "tunnelCount_one": "{{count}} tunnel",
       "tunnelCount_other": "{{count}} tunnlar",
       "runningOnServer": "{{connected}} körs på servern"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "Inloggningsverktyg"
     }
   },
   "docker": {
@@ -1790,43 +1769,10 @@
       "unitFile": "Enhetsfil",
       "notSet": "[inte inställt]"
     },
-    "backend": {
-      "relay": {
-        "notSignedIn": "Inte inloggad",
-        "followFailed": "Följning misslyckades",
-        "connectionFailed": "Anslutningen misslyckades"
-      }
-    },
     "couldNotReadServices": "Kunde inte läsa tjänster",
     "services2": "Tjänster{{where}}",
     "title": "Tjänster",
     "failedCount": "{{count}} misslyckade"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "Sessionsdelning",
-      "shareLink": "Dela länk"
-    },
-    "shareSessionView": {
-      "canWatch": "Kan titta",
-      "canType": "Kan skriva",
-      "n1Hour": "1 timme",
-      "n8Hours": "8 timmar",
-      "n1Day": "1 dag",
-      "n7Days": "7 dagar",
-      "never": "Aldrig",
-      "shareSession": "Dela session",
-      "anyoneWithTheLinkCan": "Vem som helst med länken kan öppna denna terminal medan den är aktiv. Du kan återkalla länkar i Termix.",
-      "peopleWithTheLink": "Personer med länken",
-      "expiresAfter": "Utlöper efter",
-      "link": "Länk",
-      "copy": "Kopiera",
-      "share": "Dela",
-      "makeLink": "Skapa länk",
-      "theServerGaveNoLink": "Servern gav ingen länk",
-      "couldNotMakeALink": "Kunde inte skapa en länk",
-      "linkCopied": "Länk kopierad"
-    }
   },
   "snippets": {
     "group": {
@@ -1911,32 +1857,6 @@
       "theFileNeedsASnippets": "Filen behöver en lista på snippets eller mappar",
       "snippetNameAndContentAre": "Snippet {{value}}: namn och innehåll krävs",
       "folder": "Mapp {{name}}: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "Laddar Tailscale-enheter…",
-      "searchTailscaleDevices": "Sök i Tailscale-enheter…",
-      "searchTailscaleDevices2": "Sök Tailscale-enheter",
-      "clearDeviceSearch": "Rensa enhetssökning",
-      "refreshTailscaleDevices": "Uppdatera Tailscale-enheter",
-      "device": "Enhet",
-      "noTailnetAddress": "Ingen tailnet-adress",
-      "tailscaleDevice": "Tailscale-enhet",
-      "tailscaleDevices": "Tailscale-enheter",
-      "addAHostThatConnects": "Lägg till en värd som ansluter via Tailscale SSH.",
-      "username": "Användarnamn",
-      "sshUsernameFor": "SSH-användarnamn för {{value}}",
-      "addHost": "Lägg till värd",
-      "noTailscaleDevicesMatchYour": "Inga Tailscale-enheter matchar din sökning.",
-      "noTailscaleDevicesFound": "Inga Tailscale-enheter hittades.",
-      "noTailscaleApiKeyIs": "Ingen Tailscale API-nyckel är konfigurerad på denna server. Be en administratör att lägga till en.",
-      "youDoNotHavePermission": "Du har inte behörighet att lista Tailscale-enheter.",
-      "couldNotLoadTailscaleDevices": "Kunde inte ladda Tailscale-enheter. Uppdatera för att försöka igen.",
-      "tailscaleIsUnavailableOnThis": "Tailscale är inte tillgängligt på denna server."
     }
   },
   "terminal": {
@@ -2240,10 +2160,6 @@
       "wakeOnLanSentTo": "Wake-on-LAN skickat till {{name}}",
       "failedToSendWakeOn": "Misslyckades med att skicka Wake-on-LAN-paket",
       "noServer": "Ingen server"
-    },
-    "wakeCard": {
-      "wakeOnLan": "Wake on LAN",
-      "wake": "Starta {{value}}"
     }
   },
   "analytics": {
@@ -2697,7 +2613,6 @@
     "chooseWhatEachHostRow": "Välj vad varje värdrad visar",
     "credentials2": "Inloggningsuppgifter",
     "savedPasswordsAndKeys": "Sparade lösenord och nycklar",
-    "tailscaleDevices": "Tailscale-enheter",
     "refresh": "Uppdatera",
     "rowDensityFollowsSettingsAppearance": "Radtätheten följer Inställningar, Utseende.",
     "clearAllFilters": "Rensa alla filter",
@@ -3276,29 +3191,28 @@
       "nothingHasBeenLogged": "Inget har loggats."
     },
     "plugins": {
-      "worksOnThis": "Fungerar på denna {{deviceWord}}",
-      "needsTheServer": "Kräver servern",
-      "notInTheApp": "Finns inte i appen",
-      "needsANewerVersionOf": "Kräver en nyare version av appen",
-      "updateThePluginOnThe": "Uppdatera pluginet på servern",
-      "inTheApp": "I appen",
-      "onThisServer": "På denna server",
-      "version": "Version",
-      "needsPluginApi": "Kräver plugin-API",
-      "thisAppHas": "Denna app har",
-      "note": "Obs",
-      "open": "Öppna",
-      "openFromAHostS": "Öppna {{name}} från en värdens meny.",
       "plugins": "Plugin",
-      "everything": "Allt",
-      "thisDeviceWorksWithNo": "Denna enhet fungerar utan server. Länka en server för att lägga till funktioner som kräver det.",
-      "pluginsOnAndHowEach": "Plugin på {{account}} och hur de visas i appen. Dra neråt för att kontrollera igen.",
-      "whatRunsOnThisAnd": "Vad som körs på denna {{deviceWord}} och vad som går via {{account}}.",
+      "managedOnTheWeb": "Tillägg installeras, uppdateras och stängs på eller av i webbappen.",
+      "community": "Community",
+      "noLongerMaintained": "Underhålls inte längre",
+      "frozenAll": "Termix-teamet arbetar inte längre med dessa tillägg. De kör fortfarande men får inga nya funktioner. Någon från communityt kan ta över ett av dem.",
+      "frozenOne": "Termix-teamet arbetar inte längre med detta tillägg. Det kör fortfarande men får inga nya funktioner.",
+      "newMaintainer": "Ny underhållare: {{developer}}",
+      "switchOnTheWeb": "En administratör kan byta till deras kopia i webbappen.",
+      "state": "Status",
+      "version": "Version",
+      "open": "Öppna",
+      "openPage": "Öppna {{page}}",
+      "settings": "Inställningar",
+      "openFromAHostS": "Öppna det från en värdens meny.",
+      "noPageInTheApp": "Detta tillägg har ingen sida för appen.",
+      "noServerLinked": "Ingen server länkad",
+      "pluginsComeFromAServer": "Tillägg kommer från en Termix-server. Länka en för att se dess tillägg här.",
+      "noPlugins": "Inga tillägg",
+      "addSomeOnTheWeb": "Ingen har lagt till ett tillägg till {{account}} ännu.",
       "noPluginList": "Ingen pluginlista",
       "theServerDidNotSend": "Servern skickade inte sina plugin. Dra neråt för att försöka igen.",
-      "serversOlderThan29": "Servrar äldre än 2.9 har alla funktioner inbyggda.",
-      "nothingToShow": "Inget att visa",
-      "notSentByThisServer": "Inte skickat av denna server"
+      "serversOlderThan29": "Servrar äldre än 2.9 har alla funktioner inbyggda."
     },
     "restoreBackup": {
       "replaceLocalData": "Vill du ersätta de lokala datan?",

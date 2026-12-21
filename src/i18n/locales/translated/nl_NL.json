@@ -370,40 +370,6 @@
       "theAppDoesNotLet": "De app laat plugins niet toe om deze route te gebruiken.",
       "thisBuildCanTReach": "Deze build kan deze server niet veilig bereiken."
     },
-    "support": {
-      "needsANewerVersionOf": "Heeft een nieuwere versie van de app nodig",
-      "updateThePluginOnThe": "Plugin op de server bijwerken",
-      "theAppHasItsOwn": "De app heeft zijn eigen uitstraling",
-      "notInTheAppYet": "Nog niet in de app",
-      "linkAServerToUse": "Koppel een server om het te gebruiken",
-      "opensInTheAppFrom": "Opent in de app vanaf de server",
-      "runsOnTheServer": "Draait op de server",
-      "throughTheServer": "Via de server",
-      "inTheApp": "In de app",
-      "webView": "Webweergave",
-      "onTheServer": "Op de server",
-      "appLook": "App-uitstraling",
-      "notInTheApp": "Niet in de app",
-      "safeMode": "Veilige modus",
-      "notRunning": "Niet actief",
-      "notInstalled": "Niet geïnstalleerd",
-      "notOnThisServer": "Niet op deze server",
-      "thePluginIsNotInstalled": "De plugin is niet geïnstalleerd op deze server.",
-      "turnedOffOnTheServer": "Uitgeschakeld op de server",
-      "itOpensHereAgainWhen": "Het opent hier opnieuw wanneer een beheerder het inschakelt.",
-      "notRunningOnTheServer": "Niet actief op de server",
-      "theServerIsInSafe": "De server staat in veilige modus, dus alleen look-plugins draaien.",
-      "thePluginDidNotStart": "De plugin is niet gestart. Een beheerder kan dit controleren in Plugins.",
-      "thisPluginIsNotAvailable": "Deze plugin is niet beschikbaar",
-      "itIsNotMadeFor": "Het is niet gemaakt voor de app.",
-      "offOnThisServer": "uitgeschakeld op deze server",
-      "notRunningOnThisServer": "niet actief op deze server",
-      "notOnThisServer2": "niet op deze server",
-      "notInTheAppYet2": "Nog niet in de app | op deze server",
-      "worksOnThis": "Werkt op dit {{deviceWord}}",
-      "andServer": "{{DeviceWord}} en server",
-      "deviceOnly": "Alleen {{DeviceWord}} | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "Herladen"
     },
@@ -416,6 +382,23 @@
       "notANumber": "Dit is geen getal",
       "atLeast": "Het moet {{min}} of meer zijn",
       "atMost": "Het moet {{max}} of minder zijn"
+    },
+    "list": {
+      "on": "Aan",
+      "off": "Uit",
+      "safeMode": "Veilige modus",
+      "notRunning": "Niet actief",
+      "notOnThisServer": "Niet op deze server",
+      "thePluginIsNotInstalled": "De plugin is niet geïnstalleerd op deze server.",
+      "turnedOffOnTheServer": "Uitgeschakeld op de server",
+      "itOpensHereAgainWhen": "Het verschijnt hier weer wanneer een beheerder het inschakelt.",
+      "notRunningOnTheServer": "Niet actief op de server",
+      "theServerIsInSafe": "De server staat in veilige modus, dus de plugins worden niet uitgevoerd.",
+      "thePluginDidNotStart": "De plugin is niet gestart. Een beheerder kan dit controleren bij Plugins.",
+      "needsAnUpdate": "Vereist een update op de server",
+      "needsANewerApp": "Vereist een nieuwere versie van de app",
+      "nothingToOpen": "Niets om hier te openen",
+      "itHasNoPageFor": "Deze plugin heeft geen pagina voor de app."
     }
   },
   "sessions": {
@@ -893,11 +876,6 @@
       "tunnelCount_one": "{{count}} tunnel",
       "tunnelCount_other": "{{count}} tunnels",
       "runningOnServer": "{{connected}} actief op server"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "Aanmeldingshulpmiddelen"
     }
   },
   "docker": {
@@ -1791,43 +1769,10 @@
       "unitFile": "Unit-bestand",
       "notSet": "[niet ingesteld]"
     },
-    "backend": {
-      "relay": {
-        "notSignedIn": "Niet aangemeld",
-        "followFailed": "Volgen mislukt",
-        "connectionFailed": "Verbinding mislukt"
-      }
-    },
     "couldNotReadServices": "Kon diensten niet lezen",
     "services2": "Diensten{{where}}",
     "title": "Diensten",
     "failedCount": "{{count}} mislukt"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "Sessiedeling",
-      "shareLink": "Link delen"
-    },
-    "shareSessionView": {
-      "canWatch": "Kan bekijken",
-      "canType": "Kan typen",
-      "n1Hour": "1 uur",
-      "n8Hours": "8 uur",
-      "n1Day": "1 dag",
-      "n7Days": "7 dagen",
-      "never": "Nooit",
-      "shareSession": "Sessie delen",
-      "anyoneWithTheLinkCan": "Iedereen met de link kan deze terminal openen terwijl deze actief is. Je kunt links in Termix intrekken.",
-      "peopleWithTheLink": "Mensen met de link",
-      "expiresAfter": "Verloopt na",
-      "link": "Link",
-      "copy": "Kopiëren",
-      "share": "Delen",
-      "makeLink": "Link maken",
-      "theServerGaveNoLink": "De server gaf geen link",
-      "couldNotMakeALink": "Kon geen link maken",
-      "linkCopied": "Link gekopieerd"
-    }
   },
   "snippets": {
     "group": {
@@ -1912,32 +1857,6 @@
       "theFileNeedsASnippets": "Het bestand moet een lijst met codefragmenten of mappen bevatten",
       "snippetNameAndContentAre": "Codefragment {{value}}: naam en inhoud zijn verplicht",
       "folder": "Map {{name}}: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "Tailscale-apparaten laden…",
-      "searchTailscaleDevices": "Zoeken in Tailscale-apparaten…",
-      "searchTailscaleDevices2": "Tailscale-apparaten zoeken",
-      "clearDeviceSearch": "Zoekopdracht voor apparaten wissen",
-      "refreshTailscaleDevices": "Tailscale-apparaten vernieuwen",
-      "device": "Apparaat",
-      "noTailnetAddress": "Geen tailnet-adres",
-      "tailscaleDevice": "Tailscale-apparaat",
-      "tailscaleDevices": "Tailscale-apparaten",
-      "addAHostThatConnects": "Voeg een host toe die verbinding maakt via Tailscale SSH.",
-      "username": "Gebruikersnaam",
-      "sshUsernameFor": "SSH-gebruikersnaam voor {{value}}",
-      "addHost": "Host toevoegen",
-      "noTailscaleDevicesMatchYour": "Geen Tailscale-apparaten gevonden die overeenkomen met uw zoekopdracht.",
-      "noTailscaleDevicesFound": "Geen Tailscale-apparaten gevonden.",
-      "noTailscaleApiKeyIs": "Er is geen Tailscale API-sleutel geconfigureerd op deze server. Vraag een beheerder om er een toe te voegen.",
-      "youDoNotHavePermission": "U heeft geen toestemming om Tailscale-apparaten op te vragen.",
-      "couldNotLoadTailscaleDevices": "Kon Tailscale-apparaten niet laden. Vernieuw om het opnieuw te proberen.",
-      "tailscaleIsUnavailableOnThis": "Tailscale is niet beschikbaar op deze server."
     }
   },
   "terminal": {
@@ -2241,10 +2160,6 @@
       "wakeOnLanSentTo": "Wake-on-LAN verzonden naar {{name}}",
       "failedToSendWakeOn": "Kan Wake-on-LAN-pakket niet verzenden",
       "noServer": "Geen server"
-    },
-    "wakeCard": {
-      "wakeOnLan": "Wake on LAN",
-      "wake": "Start {{value}}"
     }
   },
   "analytics": {
@@ -2698,7 +2613,6 @@
     "chooseWhatEachHostRow": "Kies wat elke hostregel weergeeft",
     "credentials2": "Aanmeldgegevens",
     "savedPasswordsAndKeys": "Opgeslagen wachtwoorden en sleutels",
-    "tailscaleDevices": "Tailscale-apparaten",
     "refresh": "Vernieuwen",
     "rowDensityFollowsSettingsAppearance": "Rijdichtheid volgt Instellingen, Uiterlijk.",
     "clearAllFilters": "Alle filters wissen",
@@ -3277,29 +3191,28 @@
       "nothingHasBeenLogged": "Er is nog niets gelogd."
     },
     "plugins": {
-      "worksOnThis": "Werkt op deze {{deviceWord}}",
-      "needsTheServer": "Vereist de server",
-      "notInTheApp": "Niet in de app",
-      "needsANewerVersionOf": "Vereist een nieuwere versie van de app",
-      "updateThePluginOnThe": "Plugin op de server bijwerken",
-      "inTheApp": "In de app",
-      "onThisServer": "Op deze server",
-      "version": "Versie",
-      "needsPluginApi": "Vereist plugin-API",
-      "thisAppHas": "Deze app heeft",
-      "note": "Opmerking",
-      "open": "Openen",
-      "openFromAHostS": "Open {{name}} vanuit het menu van een host.",
       "plugins": "Plugins",
-      "everything": "Alles",
-      "thisDeviceWorksWithNo": "Dit apparaat werkt zonder server. Koppel een server om functies toe te voegen die een server vereisen.",
-      "pluginsOnAndHowEach": "Plugins op {{account}} en hoe ze in de app worden weergegeven. Sleep omlaag om opnieuw te controleren.",
-      "whatRunsOnThisAnd": "Wat op deze {{deviceWord}} draait en wat via {{account}} gaat.",
+      "managedOnTheWeb": "Plugins worden geïnstalleerd, bijgewerkt en in- of uitgeschakeld in de webapp.",
+      "community": "Community",
+      "noLongerMaintained": "Niet langer onderhouden",
+      "frozenAll": "Het Termix-team werkt niet meer aan deze plugins. Ze blijven werken, maar krijgen geen nieuwe functies. Iemand uit de community kan ze overnemen.",
+      "frozenOne": "Het Termix-team werkt niet meer aan deze plugin. Hij blijft werken, maar krijgt geen nieuwe functies.",
+      "newMaintainer": "Nieuwe onderhouder: {{developer}}",
+      "switchOnTheWeb": "Een beheerder kan overschakelen naar hun kopie in de webapp.",
+      "state": "Status",
+      "version": "Versie",
+      "open": "Openen",
+      "openPage": "Open {{page}}",
+      "settings": "Instellingen",
+      "openFromAHostS": "Open het vanuit het menu van een host.",
+      "noPageInTheApp": "Deze plugin heeft geen pagina voor de app.",
+      "noServerLinked": "Geen server gekoppeld",
+      "pluginsComeFromAServer": "Plugins komen van een Termix-server. Koppel er een om de plugins hier te zien.",
+      "noPlugins": "Geen plugins",
+      "addSomeOnTheWeb": "Er is nog geen plugin toegevoegd aan {{account}}.",
       "noPluginList": "Geen pluginlijst",
       "theServerDidNotSend": "De server heeft zijn plugins niet verzonden. Sleep omlaag om het opnieuw te proberen.",
-      "serversOlderThan29": "Servers ouder dan 2.9 hebben alle functies ingebouwd.",
-      "nothingToShow": "Niets om te tonen",
-      "notSentByThisServer": "Niet verzonden door deze server"
+      "serversOlderThan29": "Servers ouder dan 2.9 hebben alle functies ingebouwd."
     },
     "restoreBackup": {
       "replaceLocalData": "Lokale gegevens vervangen?",

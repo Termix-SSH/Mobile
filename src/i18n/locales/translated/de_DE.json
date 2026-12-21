@@ -370,40 +370,6 @@
       "theAppDoesNotLet": "Die App erlaubt Plugins nicht, diese Route zu verwenden.",
       "thisBuildCanTReach": "Dieser Build kann diesen Server nicht sicher erreichen."
     },
-    "support": {
-      "needsANewerVersionOf": "Benötigt eine neuere Version der App",
-      "updateThePluginOnThe": "Plugin auf dem Server aktualisieren",
-      "theAppHasItsOwn": "Die App hat ihr eigenes Design",
-      "notInTheAppYet": "Noch nicht in der App",
-      "linkAServerToUse": "Verknüpfen Sie einen Server, um es zu verwenden",
-      "opensInTheAppFrom": "Wird in der App vom Server aus geöffnet",
-      "runsOnTheServer": "Läuft auf dem Server",
-      "throughTheServer": "Über den Server",
-      "inTheApp": "In der App",
-      "webView": "Webansicht",
-      "onTheServer": "Auf dem Server",
-      "appLook": "App-Design",
-      "notInTheApp": "Nicht in der App",
-      "safeMode": "Sicherer Modus",
-      "notRunning": "Nicht aktiv",
-      "notInstalled": "Nicht installiert",
-      "notOnThisServer": "Nicht auf diesem Server",
-      "thePluginIsNotInstalled": "Das Plugin ist auf diesem Server nicht installiert.",
-      "turnedOffOnTheServer": "Auf dem Server deaktiviert",
-      "itOpensHereAgainWhen": "Es wird hier wieder geöffnet, wenn ein Administrator es aktiviert.",
-      "notRunningOnTheServer": "Läuft nicht auf dem Server",
-      "theServerIsInSafe": "Der Server befindet sich im sicheren Modus, daher laufen nur Look-Plugins.",
-      "thePluginDidNotStart": "Das Plugin wurde nicht gestartet. Ein Administrator kann es unter Plugins überprüfen.",
-      "thisPluginIsNotAvailable": "Dieses Plugin ist nicht verfügbar",
-      "itIsNotMadeFor": "Es wurde nicht für die App entwickelt.",
-      "offOnThisServer": "auf diesem Server deaktiviert",
-      "notRunningOnThisServer": "läuft nicht auf diesem Server",
-      "notOnThisServer2": "nicht auf diesem Server",
-      "notInTheAppYet2": "Noch nicht in der App | auf diesem Server",
-      "worksOnThis": "Funktioniert auf diesem {{deviceWord}}",
-      "andServer": "{{DeviceWord}} und Server",
-      "deviceOnly": "Nur {{DeviceWord}} | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "Neu laden"
     },
@@ -416,6 +382,23 @@
       "notANumber": "Das ist keine Zahl",
       "atLeast": "Es muss {{min}} oder mehr sein",
       "atMost": "Es muss {{max}} oder weniger sein"
+    },
+    "list": {
+      "on": "An",
+      "off": "Aus",
+      "safeMode": "Sicherer Modus",
+      "notRunning": "Nicht ausgeführt",
+      "notOnThisServer": "Nicht auf diesem Server",
+      "thePluginIsNotInstalled": "Das Plugin ist auf diesem Server nicht installiert.",
+      "turnedOffOnTheServer": "Auf dem Server deaktiviert",
+      "itOpensHereAgainWhen": "Es wird hier wieder geöffnet, wenn ein Administrator es aktiviert.",
+      "notRunningOnTheServer": "Wird auf dem Server nicht ausgeführt",
+      "theServerIsInSafe": "Der Server befindet sich im sicheren Modus, daher werden seine Plugins nicht ausgeführt.",
+      "thePluginDidNotStart": "Das Plugin wurde nicht gestartet. Ein Administrator kann es unter Plugins überprüfen.",
+      "needsAnUpdate": "Benötigt ein Update auf dem Server",
+      "needsANewerApp": "Benötigt eine neuere Version der App",
+      "nothingToOpen": "Hier ist nichts zu öffnen",
+      "itHasNoPageFor": "Dieses Plugin hat keine Seite für die App."
     }
   },
   "sessions": {
@@ -893,11 +876,6 @@
       "tunnelCount_one": "{{count}} Tunnel",
       "tunnelCount_other": "{{count}} Tunnel",
       "runningOnServer": "{{connected}} läuft auf dem Server"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "Anmeldedaten-Tools"
     }
   },
   "docker": {
@@ -1791,43 +1769,10 @@
       "unitFile": "Unit-Datei",
       "notSet": "[nicht festgelegt]"
     },
-    "backend": {
-      "relay": {
-        "notSignedIn": "Nicht angemeldet",
-        "followFailed": "Folgen fehlgeschlagen",
-        "connectionFailed": "Verbindung fehlgeschlagen"
-      }
-    },
     "couldNotReadServices": "Dienste konnten nicht gelesen werden",
     "services2": "Dienste{{where}}",
     "title": "Dienste",
     "failedCount": "{{count}} fehlerhaft"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "Sitzungsfreigabe",
-      "shareLink": "Link teilen"
-    },
-    "shareSessionView": {
-      "canWatch": "Kann zuschauen",
-      "canType": "Kann tippen",
-      "n1Hour": "1 Stunde",
-      "n8Hours": "8 Stunden",
-      "n1Day": "1 Tag",
-      "n7Days": "7 Tage",
-      "never": "Nie",
-      "shareSession": "Sitzung teilen",
-      "anyoneWithTheLinkCan": "Jeder mit dem Link kann dieses Terminal öffnen, solange es läuft. Du kannst Links in Termix widerrufen.",
-      "peopleWithTheLink": "Personen mit dem Link",
-      "expiresAfter": "Läuft ab nach",
-      "link": "Link",
-      "copy": "Kopieren",
-      "share": "Teilen",
-      "makeLink": "Link erstellen",
-      "theServerGaveNoLink": "Der Server hat keinen Link zurückgegeben",
-      "couldNotMakeALink": "Link konnte nicht erstellt werden",
-      "linkCopied": "Link kopiert"
-    }
   },
   "snippets": {
     "group": {
@@ -1912,32 +1857,6 @@
       "theFileNeedsASnippets": "Die Datei muss eine Liste mit Code-Schnipseln oder Ordnern enthalten",
       "snippetNameAndContentAre": "Code-Schnipsel {{value}}: Name und Inhalt sind erforderlich",
       "folder": "Ordner {{name}}: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "Tailscale-Geräte werden geladen…",
-      "searchTailscaleDevices": "Tailscale-Geräte durchsuchen…",
-      "searchTailscaleDevices2": "Tailscale-Geräte suchen",
-      "clearDeviceSearch": "Gerätesuche löschen",
-      "refreshTailscaleDevices": "Tailscale-Geräte aktualisieren",
-      "device": "Gerät",
-      "noTailnetAddress": "Keine Tailnet-Adresse",
-      "tailscaleDevice": "Tailscale-Gerät",
-      "tailscaleDevices": "Tailscale-Geräte",
-      "addAHostThatConnects": "Fügen Sie einen Host hinzu, der über Tailscale SSH verbunden ist.",
-      "username": "Benutzername",
-      "sshUsernameFor": "SSH-Benutzername für {{value}}",
-      "addHost": "Host hinzufügen",
-      "noTailscaleDevicesMatchYour": "Keine Tailscale-Geräte entsprechen Ihrer Suche.",
-      "noTailscaleDevicesFound": "Keine Tailscale-Geräte gefunden.",
-      "noTailscaleApiKeyIs": "Auf diesem Server ist kein Tailscale-API-Schlüssel konfiguriert. Bitten Sie einen Administrator, einen hinzuzufügen.",
-      "youDoNotHavePermission": "Sie haben keine Berechtigung, Tailscale-Geräte aufzulisten.",
-      "couldNotLoadTailscaleDevices": "Tailscale-Geräte konnten nicht geladen werden. Aktualisieren Sie die Seite, um es erneut zu versuchen.",
-      "tailscaleIsUnavailableOnThis": "Tailscale ist auf diesem Server nicht verfügbar."
     }
   },
   "terminal": {
@@ -2241,10 +2160,6 @@
       "wakeOnLanSentTo": "Wake-on-LAN an {{name}} gesendet",
       "failedToSendWakeOn": "Senden des Wake-on-LAN-Pakets fehlgeschlagen",
       "noServer": "Kein Server"
-    },
-    "wakeCard": {
-      "wakeOnLan": "Wake on LAN",
-      "wake": "{{value}} starten"
     }
   },
   "analytics": {
@@ -2698,7 +2613,6 @@
     "chooseWhatEachHostRow": "Wählen Sie aus, was jede Hostzeile anzeigt",
     "credentials2": "Anmeldeinformationen",
     "savedPasswordsAndKeys": "Gespeicherte Passwörter und Schlüssel",
-    "tailscaleDevices": "Tailscale-Geräte",
     "refresh": "Aktualisieren",
     "rowDensityFollowsSettingsAppearance": "Die Zeilendichte richtet sich nach Einstellungen, Erscheinungsbild.",
     "clearAllFilters": "Alle Filter löschen",
@@ -3277,29 +3191,28 @@
       "nothingHasBeenLogged": "Es wurde noch nichts protokolliert."
     },
     "plugins": {
-      "worksOnThis": "Funktioniert auf diesem {{deviceWord}}",
-      "needsTheServer": "Benötigt den Server",
-      "notInTheApp": "Nicht in der App",
-      "needsANewerVersionOf": "Benötigt eine neuere Version der App",
-      "updateThePluginOnThe": "Plugin auf dem Server aktualisieren",
-      "inTheApp": "In der App",
-      "onThisServer": "Auf diesem Server",
-      "version": "Version",
-      "needsPluginApi": "Benötigt Plugin-API",
-      "thisAppHas": "Diese App hat",
-      "note": "Hinweis",
-      "open": "Öffnen",
-      "openFromAHostS": "{{name}} aus dem Menü eines Hosts öffnen.",
       "plugins": "Plugins",
-      "everything": "Alles",
-      "thisDeviceWorksWithNo": "Dieses Gerät funktioniert ohne Server. Verknüpfen Sie einen Server, um Funktionen hinzuzufügen, die einen benötigen.",
-      "pluginsOnAndHowEach": "Plugins auf {{account}} und wie sie in der App angezeigt werden. Nach unten ziehen, um erneut zu prüfen.",
-      "whatRunsOnThisAnd": "Was auf diesem {{deviceWord}} läuft und was über {{account}} geht.",
+      "managedOnTheWeb": "Plugins werden in der Web-App installiert, aktualisiert und aktiviert oder deaktiviert.",
+      "community": "Community",
+      "noLongerMaintained": "Nicht mehr gepflegt",
+      "frozenAll": "Das Termix-Team arbeitet nicht mehr an diesen Plugins. Sie funktionieren weiterhin, erhalten aber keine neuen Funktionen. Jemand aus der Community könnte die Pflege übernehmen.",
+      "frozenOne": "Das Termix-Team arbeitet nicht mehr an diesem Plugin. Es funktioniert weiterhin, erhält aber keine neuen Funktionen.",
+      "newMaintainer": "Neuer Betreuer: {{developer}}",
+      "switchOnTheWeb": "Ein Administrator kann in der Web-App auf deren Kopie wechseln.",
+      "state": "Status",
+      "version": "Version",
+      "open": "Öffnen",
+      "openPage": "{{page}} öffnen",
+      "settings": "Einstellungen",
+      "openFromAHostS": "Öffne es aus dem Menü eines Hosts.",
+      "noPageInTheApp": "Dieses Plugin hat keine Seite für die App.",
+      "noServerLinked": "Kein Server verknüpft",
+      "pluginsComeFromAServer": "Plugins stammen von einem Termix-Server. Verknüpfe einen, um seine Plugins hier zu sehen.",
+      "noPlugins": "Keine Plugins",
+      "addSomeOnTheWeb": "Niemand hat noch ein Plugin zu {{account}} hinzugefügt.",
       "noPluginList": "Keine Plugin-Liste",
       "theServerDidNotSend": "Der Server hat seine Plugins nicht gesendet. Nach unten ziehen, um es erneut zu versuchen.",
-      "serversOlderThan29": "Server älter als 2.9 haben alle Funktionen integriert.",
-      "nothingToShow": "Nichts anzuzeigen",
-      "notSentByThisServer": "Nicht von diesem Server gesendet"
+      "serversOlderThan29": "Server älter als 2.9 haben alle Funktionen integriert."
     },
     "restoreBackup": {
       "replaceLocalData": "Lokale Daten ersetzen?",

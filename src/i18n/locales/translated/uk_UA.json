@@ -370,40 +370,6 @@
       "theAppDoesNotLet": "Застосунок не дозволяє плагінам використовувати цей маршрут.",
       "thisBuildCanTReach": "Ця збірка не може безпечно підключитися до цього сервера."
     },
-    "support": {
-      "needsANewerVersionOf": "Потребує новішої версії застосунку",
-      "updateThePluginOnThe": "Оновити плагін на сервері",
-      "theAppHasItsOwn": "Застосунок має власний вигляд",
-      "notInTheAppYet": "Ще немає в застосунку",
-      "linkAServerToUse": "Підключіть сервер, щоб використовувати його",
-      "opensInTheAppFrom": "Відкривається в застосунку з сервера",
-      "runsOnTheServer": "Працює на сервері",
-      "throughTheServer": "Через сервер",
-      "inTheApp": "В застосунку",
-      "webView": "Веб-перегляд",
-      "onTheServer": "На сервері",
-      "appLook": "Вигляд застосунку",
-      "notInTheApp": "Немає в застосунку",
-      "safeMode": "Безпечний режим",
-      "notRunning": "Не працює",
-      "notInstalled": "Не встановлено",
-      "notOnThisServer": "Немає на цьому сервері",
-      "thePluginIsNotInstalled": "Плагін не встановлено на цьому сервері.",
-      "turnedOffOnTheServer": "Вимкнено на сервері",
-      "itOpensHereAgainWhen": "Він знову відкриється тут, коли адміністратор увімкне його.",
-      "notRunningOnTheServer": "Не працює на сервері",
-      "theServerIsInSafe": "Сервер у безпечному режимі, тому працюють лише плагіни вигляду.",
-      "thePluginDidNotStart": "Плагін не запустився. Адміністратор може перевірити його в розділі Плагіни.",
-      "thisPluginIsNotAvailable": "Цей плагін недоступний",
-      "itIsNotMadeFor": "Він не призначений для застосунку.",
-      "offOnThisServer": "вимкнено на цьому сервері",
-      "notRunningOnThisServer": "не працює на цьому сервері",
-      "notOnThisServer2": "немає на цьому сервері",
-      "notInTheAppYet2": "Ще немає в застосунку | на цьому сервері",
-      "worksOnThis": "Працює на цьому {{deviceWord}}",
-      "andServer": "{{DeviceWord}} і сервер",
-      "deviceOnly": "Лише {{DeviceWord}} | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "Оновити"
     },
@@ -416,6 +382,23 @@
       "notANumber": "Це не число",
       "atLeast": "Має бути {{min}} або більше",
       "atMost": "Має бути {{max}} або менше"
+    },
+    "list": {
+      "on": "Увімкнено",
+      "off": "Вимкнено",
+      "safeMode": "Безпечний режим",
+      "notRunning": "Не запущено",
+      "notOnThisServer": "Немає на цьому сервері",
+      "thePluginIsNotInstalled": "Плагін не встановлено на цьому сервері.",
+      "turnedOffOnTheServer": "Вимкнено на сервері",
+      "itOpensHereAgainWhen": "Він знову відкриється тут, коли адміністратор увімкне його.",
+      "notRunningOnTheServer": "Не запущено на сервері",
+      "theServerIsInSafe": "Сервер у безпечному режимі, тому його плагіни не працюють.",
+      "thePluginDidNotStart": "Плагін не запустився. Адміністратор може перевірити його в розділі Плагіни.",
+      "needsAnUpdate": "Потрібне оновлення на сервері",
+      "needsANewerApp": "Потрібна новіша версія додатка",
+      "nothingToOpen": "Тут немає нічого для відкриття",
+      "itHasNoPageFor": "Цей плагін не має сторінки для додатка."
     }
   },
   "sessions": {
@@ -907,11 +890,6 @@
       "tunnelCount_many": "{{count}} тунелів",
       "tunnelCount_other": "{{count}} тунелів",
       "runningOnServer": "{{connected}} працює на сервері"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "Інструменти облікових даних"
     }
   },
   "docker": {
@@ -1809,43 +1787,10 @@
       "unitFile": "Файл одиниці",
       "notSet": "[не встановлено]"
     },
-    "backend": {
-      "relay": {
-        "notSignedIn": "Не авторизовано",
-        "followFailed": "Не вдалося відстежувати",
-        "connectionFailed": "Помилка підключення"
-      }
-    },
     "couldNotReadServices": "Не вдалося зчитати служби",
     "services2": "Служби{{where}}",
     "title": "Служби",
     "failedCount": "{{count}} невдалих"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "Спільний доступ до сесії",
-      "shareLink": "Поділитися посиланням"
-    },
-    "shareSessionView": {
-      "canWatch": "Може переглядати",
-      "canType": "Може вводити",
-      "n1Hour": "1 година",
-      "n8Hours": "8 годин",
-      "n1Day": "1 день",
-      "n7Days": "7 днів",
-      "never": "Ніколи",
-      "shareSession": "Поділитися сесією",
-      "anyoneWithTheLinkCan": "Будь-хто з посиланням може відкрити цей термінал, поки він працює. Ви можете скасувати посилання в Termix.",
-      "peopleWithTheLink": "Люди з посиланням",
-      "expiresAfter": "Термін дії закінчується через",
-      "link": "Посилання",
-      "copy": "Копіювати",
-      "share": "Поділитися",
-      "makeLink": "Створити посилання",
-      "theServerGaveNoLink": "Сервер не надав посилання",
-      "couldNotMakeALink": "Не вдалося створити посилання",
-      "linkCopied": "Посилання скопійовано"
-    }
   },
   "snippets": {
     "group": {
@@ -1934,32 +1879,6 @@
       "theFileNeedsASnippets": "Файл має містити список сніпетів або папок",
       "snippetNameAndContentAre": "Сніпет {{value}}: назва та вміст обов'язкові",
       "folder": "Папка {{name}}: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "Завантаження пристроїв Tailscale…",
-      "searchTailscaleDevices": "Пошук пристроїв Tailscale…",
-      "searchTailscaleDevices2": "Пошук пристроїв Tailscale",
-      "clearDeviceSearch": "Очистити пошук пристроїв",
-      "refreshTailscaleDevices": "Оновити пристрої Tailscale",
-      "device": "Пристрій",
-      "noTailnetAddress": "Немає адреси tailnet",
-      "tailscaleDevice": "Пристрій Tailscale",
-      "tailscaleDevices": "Пристрої Tailscale",
-      "addAHostThatConnects": "Додайте хост, який підключається через Tailscale SSH.",
-      "username": "Ім'я користувача",
-      "sshUsernameFor": "Ім'я користувача SSH для {{value}}",
-      "addHost": "Додати хост",
-      "noTailscaleDevicesMatchYour": "Не знайдено пристроїв Tailscale, що відповідають пошуку.",
-      "noTailscaleDevicesFound": "Не знайдено пристроїв Tailscale.",
-      "noTailscaleApiKeyIs": "На цьому сервері не налаштовано ключ API Tailscale. Зверніться до адміністратора, щоб додати його.",
-      "youDoNotHavePermission": "У вас немає дозволу на перегляд списку пристроїв Tailscale.",
-      "couldNotLoadTailscaleDevices": "Не вдалося завантажити пристрої Tailscale. Оновіть сторінку, щоб спробувати ще раз.",
-      "tailscaleIsUnavailableOnThis": "Tailscale недоступний на цьому сервері."
     }
   },
   "terminal": {
@@ -2269,10 +2188,6 @@
       "wakeOnLanSentTo": "Сигнал Wake-on-LAN надіслано до {{name}}",
       "failedToSendWakeOn": "Не вдалося надіслати пакет Wake-on-LAN",
       "noServer": "Сервер відсутній"
-    },
-    "wakeCard": {
-      "wakeOnLan": "Пробудження по мережі",
-      "wake": "Пробудити {{value}}"
     }
   },
   "analytics": {
@@ -2728,7 +2643,6 @@
     "chooseWhatEachHostRow": "Оберіть, що відображатиметься в рядку кожного хоста",
     "credentials2": "Облікові дані",
     "savedPasswordsAndKeys": "Збережені паролі та ключі",
-    "tailscaleDevices": "Пристрої Tailscale",
     "refresh": "Оновити",
     "rowDensityFollowsSettingsAppearance": "Густота рядків відповідає налаштуванням «Зовнішній вигляд».",
     "clearAllFilters": "Очистити всі фільтри",
@@ -3315,29 +3229,28 @@
       "nothingHasBeenLogged": "Нічого не записано в журнал."
     },
     "plugins": {
-      "worksOnThis": "Працює на цьому пристрої {{deviceWord}}",
-      "needsTheServer": "Потребує сервер",
-      "notInTheApp": "Немає в додатку",
-      "needsANewerVersionOf": "Потребує новішої версії додатка",
-      "updateThePluginOnThe": "Оновіть плагін на сервері",
-      "inTheApp": "В додатку",
-      "onThisServer": "На цьому сервері",
-      "version": "Версія",
-      "needsPluginApi": "Потребує API плагіна",
-      "thisAppHas": "Цей додаток має",
-      "note": "Примітка",
-      "open": "Відкрити",
-      "openFromAHostS": "Відкрийте {{name}} з меню хоста.",
       "plugins": "Плагіни",
-      "everything": "Все",
-      "thisDeviceWorksWithNo": "Цей пристрій працює без сервера. Підключіть сервер, щоб додати функції, які його потребують.",
-      "pluginsOnAndHowEach": "Плагіни для {{account}} і як кожен з них відображається в додатку. Прокрутіть вниз, щоб перевірити ще раз.",
-      "whatRunsOnThisAnd": "Що працює на цьому пристрої {{deviceWord}} і що йде через {{account}}.",
+      "managedOnTheWeb": "Плагіни встановлюються, оновлюються та вмикаються або вимикаються у веб-додатку.",
+      "community": "Спільнота",
+      "noLongerMaintained": "Більше не підтримується",
+      "frozenAll": "Команда Termix більше не працює над цими плагінами. Вони досі працюють, але не отримують нових функцій. Хтось із спільноти може взяти їх підтримку.",
+      "frozenOne": "Команда Termix більше не працює над цим плагіном. Він досі працює, але не отримує нових функцій.",
+      "newMaintainer": "Новий підтримувач: {{developer}}",
+      "switchOnTheWeb": "Адміністратор може перемкнутися на їхню копію у веб-додатку.",
+      "state": "Стан",
+      "version": "Версія",
+      "open": "Відкрити",
+      "openPage": "Відкрити {{page}}",
+      "settings": "Налаштування",
+      "openFromAHostS": "Відкрийте його з меню хоста.",
+      "noPageInTheApp": "Цей плагін не має сторінки для додатка.",
+      "noServerLinked": "Сервер не підключено",
+      "pluginsComeFromAServer": "Плагіни надходять із сервера Termix. Підключіть один, щоб побачити його плагіни тут.",
+      "noPlugins": "Плагінів немає",
+      "addSomeOnTheWeb": "Ніхто ще не додав плагін до {{account}}.",
       "noPluginList": "Списку плагінів немає",
       "theServerDidNotSend": "Сервер не надіслав свої плагіни. Прокрутіть вниз, щоб спробувати ще раз.",
-      "serversOlderThan29": "Сервери старші за версію 2.9 мають усі функції вбудованими.",
-      "nothingToShow": "Немає що показати",
-      "notSentByThisServer": "Не надіслано цим сервером"
+      "serversOlderThan29": "Сервери старші за версію 2.9 мають усі функції вбудованими."
     },
     "restoreBackup": {
       "replaceLocalData": "Замінити локальні дані?",
