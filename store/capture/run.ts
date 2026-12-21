@@ -5,7 +5,11 @@
  *   npm run capture -- --platform ios --app path/to/Termix.app
  *   npm run capture -- --platform android --app app.apk --device android-phone
  *
- * Flags: --device a,b  --media screenshots|video|both  --only hosts,terminal
+ * Flags: --device a,b  --media screenshots|video|both|preview
+ *        --only hosts,terminal (capture ids or scenarios)
+ *
+ * Preview takes the PREVIEW list in devices.ts instead of the store shots, with
+ * each theme's own accent color.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -14,6 +18,7 @@ import {
   ACCENT,
   THEME,
   capturesFor,
+  previewCaptures,
   sourcesFor,
   type Platform,
 } from "../devices";
@@ -40,13 +45,16 @@ if (!values.app) {
 const app = resolve(values.app);
 const platform = values.platform as Platform | "both";
 const only = values.only?.split(",").filter(Boolean);
+const preview = values.media === "preview";
 const wantStills = values.media !== "video";
-const wantVideo = values.media !== "screenshots";
+const wantVideo = values.media === "video" || values.media === "both";
 // Skip devices with nothing to make, so their simulators never boot.
 const sources = sourcesFor(
   platform,
   values.device?.split(",").filter(Boolean),
-).filter((s) => (wantStills && s.stills) || (wantVideo && s.video));
+).filter((s) =>
+  preview ? s.preview : (wantStills && s.stills) || (wantVideo && s.video),
+);
 const attempts = Math.max(1, Number(values.attempts) || 1);
 
 async function retry(label: string, fn: () => Promise<void>) {
@@ -86,16 +94,21 @@ for (const device of sources) {
     continue;
   }
   try {
-    if (wantStills && device.stills) {
-      for (const capture of capturesFor(device)) {
-        if (only && !only.includes(capture.id)) continue;
+    if (preview || (wantStills && device.stills)) {
+      for (const capture of preview ? previewCaptures() : capturesFor(device)) {
+        if (
+          only &&
+          !only.includes(capture.id) &&
+          !only.includes(capture.scenario)
+        )
+          continue;
         const file = join(dir, `${capture.id}.png`);
         try {
           await retry(capture.id, async () => {
             const crop = await target.still(
               capture,
               capture.theme ?? THEME,
-              ACCENT.slice(1),
+              preview ? "" : ACCENT.slice(1),
               file,
             );
             writeFileSync(

@@ -30,6 +30,8 @@ export interface Source {
   wide: boolean;
   stills: boolean;
   video: boolean;
+  /** Takes the preview shots (PREVIEW). */
+  preview?: boolean;
   /** Unfold it flat before capturing (the simulator boots folded). */
   foldable?: boolean;
 }
@@ -43,6 +45,7 @@ export const SOURCES: Source[] = [
     wide: false,
     stills: true,
     video: false,
+    preview: true,
   },
   {
     id: "android-tablet",
@@ -52,6 +55,7 @@ export const SOURCES: Source[] = [
     wide: true,
     stills: true,
     video: false,
+    preview: true,
   },
   {
     id: "iphone-duo",
@@ -71,6 +75,7 @@ export const SOURCES: Source[] = [
     wide: false,
     stills: false,
     video: true,
+    preview: true,
   },
   {
     id: "ipad",
@@ -80,6 +85,7 @@ export const SOURCES: Source[] = [
     wide: true,
     stills: false,
     video: true,
+    preview: true,
   },
 ];
 
@@ -204,6 +210,36 @@ export const CAPTURES: Capture[] = [
 
 export function capturesFor(source: Source): Capture[] {
   return CAPTURES.filter((c) => source.wide || !c.wideOnly);
+}
+
+/**
+ * Scenarios for `--media preview`: shots to look at while working on the UI,
+ * never sent to a store. Add a scenario here to see it on a phone and a tablet
+ * of each platform, in dark and light.
+ */
+export const PREVIEW = [
+  "gallery-1",
+  "gallery-2",
+  "gallery-3",
+  "gallery-4",
+  "gallery-5",
+  "gallery-6",
+  "gallery-7",
+  "gallery-8",
+  "gallery-9",
+  "gallery-10",
+];
+
+export const PREVIEW_THEMES = ["dark", "light"];
+
+export function previewCaptures(): Capture[] {
+  return PREVIEW.flatMap((scenario) =>
+    PREVIEW_THEMES.map((theme) => ({
+      id: `${scenario}-${theme}`,
+      scenario,
+      theme,
+    })),
+  );
 }
 
 /** Google Play takes at most 8 per type, the App Store 10. */
