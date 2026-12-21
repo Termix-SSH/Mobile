@@ -3607,9 +3607,6 @@
     "contextMenu": {
       "closeMenu": "Κλείσιμο μενού"
     },
-    "inlineView": {
-      "back": "Πίσω"
-    },
     "listRow": {
       "moreActions": "Περισσότερες ενέργειες"
     },
@@ -3621,10 +3618,30 @@
       "close": "Κλείσιμο"
     },
     "promptSheet": {
-      "cancel": "Ακύρωση"
+      "cancel": "Ακύρωση",
+      "save": "Αποθήκευση"
     },
     "sheet": {
       "close": "Κλείσιμο"
+    },
+    "advanced": {
+      "title": "Προχωρημένα"
+    },
+    "docsLink": {
+      "docs": "Τεκμηρίωση"
+    },
+    "input": {
+      "search": "Αναζήτηση",
+      "clear": "Εκκαθάριση",
+      "showPassword": "Εμφάνιση κωδικού",
+      "hidePassword": "Απόκρυψη κωδικού"
+    },
+    "select": {
+      "choose": "Επιλογή",
+      "noMatches": "Δεν βρέθηκαν αποτελέσματα"
+    },
+    "viewHeader": {
+      "back": "Πίσω"
     }
   },
   "utils": {

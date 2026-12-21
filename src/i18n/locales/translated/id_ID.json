@@ -3586,9 +3586,6 @@
     "contextMenu": {
       "closeMenu": "Tutup menu"
     },
-    "inlineView": {
-      "back": "Kembali"
-    },
     "listRow": {
       "moreActions": "Lainnya"
     },
@@ -3600,10 +3597,30 @@
       "close": "Tutup"
     },
     "promptSheet": {
-      "cancel": "Batal"
+      "cancel": "Batal",
+      "save": "Simpan"
     },
     "sheet": {
       "close": "Tutup"
+    },
+    "advanced": {
+      "title": "Lanjutan"
+    },
+    "docsLink": {
+      "docs": "Dokumentasi"
+    },
+    "input": {
+      "search": "Cari",
+      "clear": "Hapus",
+      "showPassword": "Tampilkan kata sandi",
+      "hidePassword": "Sembunyikan kata sandi"
+    },
+    "select": {
+      "choose": "Pilih",
+      "noMatches": "Tidak ada hasil yang cocok"
+    },
+    "viewHeader": {
+      "back": "Kembali"
     }
   },
   "utils": {

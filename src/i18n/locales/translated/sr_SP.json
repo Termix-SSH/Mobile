@@ -3628,9 +3628,6 @@
     "contextMenu": {
       "closeMenu": "Затвори мени"
     },
-    "inlineView": {
-      "back": "Назад"
-    },
     "listRow": {
       "moreActions": "Више акција"
     },
@@ -3642,10 +3639,30 @@
       "close": "Затвори"
     },
     "promptSheet": {
-      "cancel": "Откажи"
+      "cancel": "Откажи",
+      "save": "Сачувај"
     },
     "sheet": {
       "close": "Затвори"
+    },
+    "advanced": {
+      "title": "Напредно"
+    },
+    "docsLink": {
+      "docs": "Документација"
+    },
+    "input": {
+      "search": "Претрага",
+      "clear": "Обриши",
+      "showPassword": "Прикажи лозинку",
+      "hidePassword": "Сакриј лозинку"
+    },
+    "select": {
+      "choose": "Изабери",
+      "noMatches": "Нема резултата"
+    },
+    "viewHeader": {
+      "back": "Назад"
     }
   },
   "utils": {

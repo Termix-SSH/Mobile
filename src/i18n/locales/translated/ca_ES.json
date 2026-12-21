@@ -3628,9 +3628,6 @@
     "contextMenu": {
       "closeMenu": "Tanca el menú"
     },
-    "inlineView": {
-      "back": "Enrere"
-    },
     "listRow": {
       "moreActions": "Més accions"
     },
@@ -3642,10 +3639,30 @@
       "close": "Tanca"
     },
     "promptSheet": {
-      "cancel": "Cancel·la"
+      "cancel": "Cancel·la",
+      "save": "Desa"
     },
     "sheet": {
       "close": "Tanca"
+    },
+    "advanced": {
+      "title": "Avançat"
+    },
+    "docsLink": {
+      "docs": "Documentació"
+    },
+    "input": {
+      "search": "Cerca",
+      "clear": "Neteja",
+      "showPassword": "Mostra la contrasenya",
+      "hidePassword": "Amaga la contrasenya"
+    },
+    "select": {
+      "choose": "Tria",
+      "noMatches": "Cap resultat"
+    },
+    "viewHeader": {
+      "back": "Enrere"
     }
   },
   "utils": {

@@ -3607,9 +3607,6 @@
     "contextMenu": {
       "closeMenu": "Menü bezárása"
     },
-    "inlineView": {
-      "back": "Vissza"
-    },
     "listRow": {
       "moreActions": "További műveletek"
     },
@@ -3621,10 +3618,30 @@
       "close": "Bezárás"
     },
     "promptSheet": {
-      "cancel": "Mégse"
+      "cancel": "Mégse",
+      "save": "Mentés"
     },
     "sheet": {
       "close": "Bezárás"
+    },
+    "advanced": {
+      "title": "Haladó"
+    },
+    "docsLink": {
+      "docs": "Dokumentáció"
+    },
+    "input": {
+      "search": "Keresés",
+      "clear": "Törlés",
+      "showPassword": "Jelszó megjelenítése",
+      "hidePassword": "Jelszó elrejtése"
+    },
+    "select": {
+      "choose": "Válasszon",
+      "noMatches": "Nincs találat"
+    },
+    "viewHeader": {
+      "back": "Vissza"
     }
   },
   "utils": {

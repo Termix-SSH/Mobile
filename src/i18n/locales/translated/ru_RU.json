@@ -3649,9 +3649,6 @@
     "contextMenu": {
       "closeMenu": "Закрыть меню"
     },
-    "inlineView": {
-      "back": "Назад"
-    },
     "listRow": {
       "moreActions": "Другие действия"
     },
@@ -3663,10 +3660,30 @@
       "close": "Закрыть"
     },
     "promptSheet": {
-      "cancel": "Отмена"
+      "cancel": "Отмена",
+      "save": "Сохранить"
     },
     "sheet": {
       "close": "Закрыть"
+    },
+    "advanced": {
+      "title": "Дополнительно"
+    },
+    "docsLink": {
+      "docs": "Документация"
+    },
+    "input": {
+      "search": "Поиск",
+      "clear": "Очистить",
+      "showPassword": "Показать пароль",
+      "hidePassword": "Скрыть пароль"
+    },
+    "select": {
+      "choose": "Выбрать",
+      "noMatches": "Ничего не найдено"
+    },
+    "viewHeader": {
+      "back": "Назад"
     }
   },
   "utils": {

@@ -3628,9 +3628,6 @@
     "contextMenu": {
       "closeMenu": "Închide meniul"
     },
-    "inlineView": {
-      "back": "Înapoi"
-    },
     "listRow": {
       "moreActions": "Mai multe acțiuni"
     },
@@ -3642,10 +3639,30 @@
       "close": "Închide"
     },
     "promptSheet": {
-      "cancel": "Anulează"
+      "cancel": "Anulează",
+      "save": "Salvează"
     },
     "sheet": {
       "close": "Închide"
+    },
+    "advanced": {
+      "title": "Avansat"
+    },
+    "docsLink": {
+      "docs": "Documentație"
+    },
+    "input": {
+      "search": "Caută",
+      "clear": "Șterge",
+      "showPassword": "Afișează parola",
+      "hidePassword": "Ascunde parola"
+    },
+    "select": {
+      "choose": "Alege",
+      "noMatches": "Niciun rezultat"
+    },
+    "viewHeader": {
+      "back": "Înapoi"
     }
   },
   "utils": {

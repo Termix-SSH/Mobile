@@ -3607,9 +3607,6 @@
     "contextMenu": {
       "closeMenu": "মেনু বন্ধ করুন"
     },
-    "inlineView": {
-      "back": "পিছনে"
-    },
     "listRow": {
       "moreActions": "আরও অ্যাকশন"
     },
@@ -3621,10 +3618,30 @@
       "close": "বন্ধ করুন"
     },
     "promptSheet": {
-      "cancel": "বাতিল"
+      "cancel": "বাতিল",
+      "save": "সংরক্ষণ করুন"
     },
     "sheet": {
       "close": "বন্ধ করুন"
+    },
+    "advanced": {
+      "title": "উন্নত"
+    },
+    "docsLink": {
+      "docs": "ডক্স"
+    },
+    "input": {
+      "search": "অনুসন্ধান",
+      "clear": "মুছে ফেলুন",
+      "showPassword": "পাসওয়ার্ড দেখান",
+      "hidePassword": "পাসওয়ার্ড লুকান"
+    },
+    "select": {
+      "choose": "নির্বাচন করুন",
+      "noMatches": "কিছুই মিলছে না"
+    },
+    "viewHeader": {
+      "back": "পিছনে"
     }
   },
   "utils": {

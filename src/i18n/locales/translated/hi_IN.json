@@ -3607,9 +3607,6 @@
     "contextMenu": {
       "closeMenu": "मेनू बंद करें"
     },
-    "inlineView": {
-      "back": "वापस"
-    },
     "listRow": {
       "moreActions": "अधिक क्रियाएं"
     },
@@ -3621,10 +3618,30 @@
       "close": "बंद करें"
     },
     "promptSheet": {
-      "cancel": "रद्द करें"
+      "cancel": "रद्द करें",
+      "save": "सहेजें"
     },
     "sheet": {
       "close": "बंद करें"
+    },
+    "advanced": {
+      "title": "उन्नत"
+    },
+    "docsLink": {
+      "docs": "दस्तावेज़"
+    },
+    "input": {
+      "search": "खोजें",
+      "clear": "साफ़ करें",
+      "showPassword": "पासवर्ड दिखाएं",
+      "hidePassword": "पासवर्ड छुपाएं"
+    },
+    "select": {
+      "choose": "चुनें",
+      "noMatches": "कोई मेल नहीं मिला"
+    },
+    "viewHeader": {
+      "back": "वापस"
     }
   },
   "utils": {

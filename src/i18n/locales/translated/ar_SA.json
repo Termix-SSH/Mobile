@@ -3691,9 +3691,6 @@
     "contextMenu": {
       "closeMenu": "إغلاق القائمة"
     },
-    "inlineView": {
-      "back": "رجوع"
-    },
     "listRow": {
       "moreActions": "المزيد من الإجراءات"
     },
@@ -3705,10 +3702,30 @@
       "close": "إغلاق"
     },
     "promptSheet": {
-      "cancel": "إلغاء"
+      "cancel": "إلغاء",
+      "save": "حفظ"
     },
     "sheet": {
       "close": "إغلاق"
+    },
+    "advanced": {
+      "title": "متقدم"
+    },
+    "docsLink": {
+      "docs": "التوثيق"
+    },
+    "input": {
+      "search": "بحث",
+      "clear": "مسح",
+      "showPassword": "إظهار كلمة المرور",
+      "hidePassword": "إخفاء كلمة المرور"
+    },
+    "select": {
+      "choose": "اختيار",
+      "noMatches": "لا توجد نتائج مطابقة"
+    },
+    "viewHeader": {
+      "back": "رجوع"
     }
   },
   "utils": {

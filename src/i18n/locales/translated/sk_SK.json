@@ -3649,9 +3649,6 @@
     "contextMenu": {
       "closeMenu": "Zavrieť ponuku"
     },
-    "inlineView": {
-      "back": "Späť"
-    },
     "listRow": {
       "moreActions": "Ďalšie akcie"
     },
@@ -3663,10 +3660,30 @@
       "close": "Zavrieť"
     },
     "promptSheet": {
-      "cancel": "Zrušiť"
+      "cancel": "Zrušiť",
+      "save": "Uložiť"
     },
     "sheet": {
       "close": "Zavrieť"
+    },
+    "advanced": {
+      "title": "Rozšírené"
+    },
+    "docsLink": {
+      "docs": "Dokumentácia"
+    },
+    "input": {
+      "search": "Hľadať",
+      "clear": "Vymazať",
+      "showPassword": "Zobraziť heslo",
+      "hidePassword": "Skryť heslo"
+    },
+    "select": {
+      "choose": "Vybrať",
+      "noMatches": "Žiadne zhody"
+    },
+    "viewHeader": {
+      "back": "Späť"
     }
   },
   "utils": {

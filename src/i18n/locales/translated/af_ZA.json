@@ -3607,9 +3607,6 @@
     "contextMenu": {
       "closeMenu": "Maak menu toe"
     },
-    "inlineView": {
-      "back": "Terug"
-    },
     "listRow": {
       "moreActions": "Meer aksies"
     },
@@ -3621,10 +3618,30 @@
       "close": "Maak toe"
     },
     "promptSheet": {
-      "cancel": "Kanselleer"
+      "cancel": "Kanselleer",
+      "save": "Stoor"
     },
     "sheet": {
       "close": "Maak toe"
+    },
+    "advanced": {
+      "title": "Gevorderd"
+    },
+    "docsLink": {
+      "docs": "Dokumentasie"
+    },
+    "input": {
+      "search": "Soek",
+      "clear": "Vee uit",
+      "showPassword": "Wys wagwoord",
+      "hidePassword": "Versteek wagwoord"
+    },
+    "select": {
+      "choose": "Kies",
+      "noMatches": "Niks pas by nie"
+    },
+    "viewHeader": {
+      "back": "Terug"
     }
   },
   "utils": {

@@ -3649,9 +3649,6 @@
     "contextMenu": {
       "closeMenu": "Zapri meni"
     },
-    "inlineView": {
-      "back": "Nazaj"
-    },
     "listRow": {
       "moreActions": "Več dejanj"
     },
@@ -3663,10 +3660,30 @@
       "close": "Zapri"
     },
     "promptSheet": {
-      "cancel": "Prekliči"
+      "cancel": "Prekliči",
+      "save": "Shrani"
     },
     "sheet": {
       "close": "Zapri"
+    },
+    "advanced": {
+      "title": "Napredno"
+    },
+    "docsLink": {
+      "docs": "Dokumentacija"
+    },
+    "input": {
+      "search": "Iskanje",
+      "clear": "Počisti",
+      "showPassword": "Prikaži geslo",
+      "hidePassword": "Skrij geslo"
+    },
+    "select": {
+      "choose": "Izberi",
+      "noMatches": "Ni zadetkov"
+    },
+    "viewHeader": {
+      "back": "Nazaj"
     }
   },
   "utils": {

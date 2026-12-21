@@ -3585,9 +3585,6 @@
     "contextMenu": {
       "closeMenu": "關閉選單"
     },
-    "inlineView": {
-      "back": "返回"
-    },
     "listRow": {
       "moreActions": "更多操作"
     },
@@ -3599,10 +3596,30 @@
       "close": "關閉"
     },
     "promptSheet": {
-      "cancel": "取消"
+      "cancel": "取消",
+      "save": "儲存"
     },
     "sheet": {
       "close": "關閉"
+    },
+    "advanced": {
+      "title": "進階"
+    },
+    "docsLink": {
+      "docs": "說明文件"
+    },
+    "input": {
+      "search": "搜尋",
+      "clear": "清除",
+      "showPassword": "顯示密碼",
+      "hidePassword": "隱藏密碼"
+    },
+    "select": {
+      "choose": "選擇",
+      "noMatches": "沒有相符項目"
+    },
+    "viewHeader": {
+      "back": "返回"
     }
   },
   "utils": {

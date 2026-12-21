@@ -3585,9 +3585,6 @@
     "contextMenu": {
       "closeMenu": "메뉴 닫기"
     },
-    "inlineView": {
-      "back": "뒤로"
-    },
     "listRow": {
       "moreActions": "더 많은 작업"
     },
@@ -3599,10 +3596,30 @@
       "close": "닫기"
     },
     "promptSheet": {
-      "cancel": "취소"
+      "cancel": "취소",
+      "save": "저장"
     },
     "sheet": {
       "close": "닫기"
+    },
+    "advanced": {
+      "title": "고급"
+    },
+    "docsLink": {
+      "docs": "문서"
+    },
+    "input": {
+      "search": "검색",
+      "clear": "지우기",
+      "showPassword": "비밀번호 표시",
+      "hidePassword": "비밀번호 숨기기"
+    },
+    "select": {
+      "choose": "선택",
+      "noMatches": "일치하는 항목이 없습니다"
+    },
+    "viewHeader": {
+      "back": "뒤로"
     }
   },
   "utils": {

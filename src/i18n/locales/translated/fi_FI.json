@@ -3607,9 +3607,6 @@
     "contextMenu": {
       "closeMenu": "Sulje valikko"
     },
-    "inlineView": {
-      "back": "Takaisin"
-    },
     "listRow": {
       "moreActions": "Lisää toimintoja"
     },
@@ -3621,10 +3618,30 @@
       "close": "Sulje"
     },
     "promptSheet": {
-      "cancel": "Peruuta"
+      "cancel": "Peruuta",
+      "save": "Tallenna"
     },
     "sheet": {
       "close": "Sulje"
+    },
+    "advanced": {
+      "title": "Lisäasetukset"
+    },
+    "docsLink": {
+      "docs": "Dokumentaatio"
+    },
+    "input": {
+      "search": "Hae",
+      "clear": "Tyhjennä",
+      "showPassword": "Näytä salasana",
+      "hidePassword": "Piilota salasana"
+    },
+    "select": {
+      "choose": "Valitse",
+      "noMatches": "Ei osumia"
+    },
+    "viewHeader": {
+      "back": "Takaisin"
     }
   },
   "utils": {

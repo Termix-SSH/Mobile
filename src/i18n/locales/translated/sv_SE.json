@@ -3607,9 +3607,6 @@
     "contextMenu": {
       "closeMenu": "Stäng meny"
     },
-    "inlineView": {
-      "back": "Tillbaka"
-    },
     "listRow": {
       "moreActions": "Fler åtgärder"
     },
@@ -3621,10 +3618,30 @@
       "close": "Stäng"
     },
     "promptSheet": {
-      "cancel": "Avbryt"
+      "cancel": "Avbryt",
+      "save": "Spara"
     },
     "sheet": {
       "close": "Stäng"
+    },
+    "advanced": {
+      "title": "Avancerat"
+    },
+    "docsLink": {
+      "docs": "Dokumentation"
+    },
+    "input": {
+      "search": "Sök",
+      "clear": "Rensa",
+      "showPassword": "Visa lösenord",
+      "hidePassword": "Dölj lösenord"
+    },
+    "select": {
+      "choose": "Välj",
+      "noMatches": "Inga träffar"
+    },
+    "viewHeader": {
+      "back": "Tillbaka"
     }
   },
   "utils": {

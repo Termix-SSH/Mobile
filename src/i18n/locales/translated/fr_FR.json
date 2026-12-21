@@ -3628,9 +3628,6 @@
     "contextMenu": {
       "closeMenu": "Fermer le menu"
     },
-    "inlineView": {
-      "back": "Retour"
-    },
     "listRow": {
       "moreActions": "Plus d'actions"
     },
@@ -3642,10 +3639,30 @@
       "close": "Fermer"
     },
     "promptSheet": {
-      "cancel": "Annuler"
+      "cancel": "Annuler",
+      "save": "Enregistrer"
     },
     "sheet": {
       "close": "Fermer"
+    },
+    "advanced": {
+      "title": "Avancé"
+    },
+    "docsLink": {
+      "docs": "Documentation"
+    },
+    "input": {
+      "search": "Rechercher",
+      "clear": "Effacer",
+      "showPassword": "Afficher le mot de passe",
+      "hidePassword": "Masquer le mot de passe"
+    },
+    "select": {
+      "choose": "Choisir",
+      "noMatches": "Aucun résultat"
+    },
+    "viewHeader": {
+      "back": "Retour"
     }
   },
   "utils": {

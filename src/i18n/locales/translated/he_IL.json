@@ -3628,9 +3628,6 @@
     "contextMenu": {
       "closeMenu": "סגור תפריט"
     },
-    "inlineView": {
-      "back": "חזור"
-    },
     "listRow": {
       "moreActions": "פעולות נוספות"
     },
@@ -3642,10 +3639,30 @@
       "close": "סגור"
     },
     "promptSheet": {
-      "cancel": "ביטול"
+      "cancel": "ביטול",
+      "save": "שמירה"
     },
     "sheet": {
       "close": "סגור"
+    },
+    "advanced": {
+      "title": "מתקדם"
+    },
+    "docsLink": {
+      "docs": "תיעוד"
+    },
+    "input": {
+      "search": "חיפוש",
+      "clear": "ניקוי",
+      "showPassword": "הצגת סיסמה",
+      "hidePassword": "הסתרת סיסמה"
+    },
+    "select": {
+      "choose": "בחירה",
+      "noMatches": "לא נמצאו תוצאות"
+    },
+    "viewHeader": {
+      "back": "חזרה"
     }
   },
   "utils": {

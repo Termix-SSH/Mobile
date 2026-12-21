@@ -3628,9 +3628,6 @@
     "contextMenu": {
       "closeMenu": "Aizvērt izvēlni"
     },
-    "inlineView": {
-      "back": "Atpakaļ"
-    },
     "listRow": {
       "moreActions": "Vairāk darbību"
     },
@@ -3642,10 +3639,30 @@
       "close": "Aizvērt"
     },
     "promptSheet": {
-      "cancel": "Atcelt"
+      "cancel": "Atcelt",
+      "save": "Saglabāt"
     },
     "sheet": {
       "close": "Aizvērt"
+    },
+    "advanced": {
+      "title": "Papildu"
+    },
+    "docsLink": {
+      "docs": "Dokumentācija"
+    },
+    "input": {
+      "search": "Meklēt",
+      "clear": "Notīrīt",
+      "showPassword": "Rādīt paroli",
+      "hidePassword": "Paslēpt paroli"
+    },
+    "select": {
+      "choose": "Izvēlieties",
+      "noMatches": "Nav atbilstošu rezultātu"
+    },
+    "viewHeader": {
+      "back": "Atpakaļ"
     }
   },
   "utils": {

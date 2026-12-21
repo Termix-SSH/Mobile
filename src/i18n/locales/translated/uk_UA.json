@@ -3649,9 +3649,6 @@
     "contextMenu": {
       "closeMenu": "Закрити меню"
     },
-    "inlineView": {
-      "back": "Назад"
-    },
     "listRow": {
       "moreActions": "Більше дій"
     },
@@ -3663,10 +3660,30 @@
       "close": "Закрити"
     },
     "promptSheet": {
-      "cancel": "Скасувати"
+      "cancel": "Скасувати",
+      "save": "Зберегти"
     },
     "sheet": {
       "close": "Закрити"
+    },
+    "advanced": {
+      "title": "Розширені"
+    },
+    "docsLink": {
+      "docs": "Документація"
+    },
+    "input": {
+      "search": "Пошук",
+      "clear": "Очистити",
+      "showPassword": "Показати пароль",
+      "hidePassword": "Сховати пароль"
+    },
+    "select": {
+      "choose": "Обрати",
+      "noMatches": "Нічого не знайдено"
+    },
+    "viewHeader": {
+      "back": "Назад"
     }
   },
   "utils": {

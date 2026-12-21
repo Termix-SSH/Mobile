@@ -3649,9 +3649,6 @@
     "contextMenu": {
       "closeMenu": "Uždaryti meniu"
     },
-    "inlineView": {
-      "back": "Atgal"
-    },
     "listRow": {
       "moreActions": "Daugiau veiksmų"
     },
@@ -3663,10 +3660,30 @@
       "close": "Uždaryti"
     },
     "promptSheet": {
-      "cancel": "Atšaukti"
+      "cancel": "Atšaukti",
+      "save": "Išsaugoti"
     },
     "sheet": {
       "close": "Uždaryti"
+    },
+    "advanced": {
+      "title": "Išplėstiniai"
+    },
+    "docsLink": {
+      "docs": "Dokumentacija"
+    },
+    "input": {
+      "search": "Ieškoti",
+      "clear": "Išvalyti",
+      "showPassword": "Rodyti slaptažodį",
+      "hidePassword": "Slėpti slaptažodį"
+    },
+    "select": {
+      "choose": "Pasirinkti",
+      "noMatches": "Atitikmenų nerasta"
+    },
+    "viewHeader": {
+      "back": "Atgal"
     }
   },
   "utils": {

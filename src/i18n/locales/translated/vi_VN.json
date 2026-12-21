@@ -3586,9 +3586,6 @@
     "contextMenu": {
       "closeMenu": "Đóng menu"
     },
-    "inlineView": {
-      "back": "Quay lại"
-    },
     "listRow": {
       "moreActions": "Thêm hành động"
     },
@@ -3600,10 +3597,30 @@
       "close": "Đóng"
     },
     "promptSheet": {
-      "cancel": "Hủy"
+      "cancel": "Hủy",
+      "save": "Lưu"
     },
     "sheet": {
       "close": "Đóng"
+    },
+    "advanced": {
+      "title": "Nâng cao"
+    },
+    "docsLink": {
+      "docs": "Tài liệu"
+    },
+    "input": {
+      "search": "Tìm kiếm",
+      "clear": "Xóa",
+      "showPassword": "Hiển thị mật khẩu",
+      "hidePassword": "Ẩn mật khẩu"
+    },
+    "select": {
+      "choose": "Chọn",
+      "noMatches": "Không có kết quả phù hợp"
+    },
+    "viewHeader": {
+      "back": "Quay lại"
     }
   },
   "utils": {

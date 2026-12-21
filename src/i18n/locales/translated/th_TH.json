@@ -3586,9 +3586,6 @@
     "contextMenu": {
       "closeMenu": "ปิดเมนู"
     },
-    "inlineView": {
-      "back": "ย้อนกลับ"
-    },
     "listRow": {
       "moreActions": "การกระทำเพิ่มเติม"
     },
@@ -3600,10 +3597,30 @@
       "close": "ปิด"
     },
     "promptSheet": {
-      "cancel": "ยกเลิก"
+      "cancel": "ยกเลิก",
+      "save": "บันทึก"
     },
     "sheet": {
       "close": "ปิด"
+    },
+    "advanced": {
+      "title": "ขั้นสูง"
+    },
+    "docsLink": {
+      "docs": "เอกสาร"
+    },
+    "input": {
+      "search": "ค้นหา",
+      "clear": "ล้าง",
+      "showPassword": "แสดงรหัสผ่าน",
+      "hidePassword": "ซ่อนรหัสผ่าน"
+    },
+    "select": {
+      "choose": "เลือก",
+      "noMatches": "ไม่พบผลลัพธ์ที่ตรงกัน"
+    },
+    "viewHeader": {
+      "back": "ย้อนกลับ"
     }
   },
   "utils": {

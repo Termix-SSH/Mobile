@@ -3585,9 +3585,6 @@
     "contextMenu": {
       "closeMenu": "关闭菜单"
     },
-    "inlineView": {
-      "back": "返回"
-    },
     "listRow": {
       "moreActions": "更多操作"
     },
@@ -3599,10 +3596,30 @@
       "close": "关闭"
     },
     "promptSheet": {
-      "cancel": "取消"
+      "cancel": "取消",
+      "save": "保存"
     },
     "sheet": {
       "close": "关闭"
+    },
+    "advanced": {
+      "title": "高级"
+    },
+    "docsLink": {
+      "docs": "文档"
+    },
+    "input": {
+      "search": "搜索",
+      "clear": "清除",
+      "showPassword": "显示密码",
+      "hidePassword": "隐藏密码"
+    },
+    "select": {
+      "choose": "选择",
+      "noMatches": "无匹配项"
+    },
+    "viewHeader": {
+      "back": "返回"
     }
   },
   "utils": {

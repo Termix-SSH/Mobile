@@ -3607,9 +3607,6 @@
     "contextMenu": {
       "closeMenu": "Lukk meny"
     },
-    "inlineView": {
-      "back": "Tilbake"
-    },
     "listRow": {
       "moreActions": "Flere handlinger"
     },
@@ -3621,10 +3618,30 @@
       "close": "Lukk"
     },
     "promptSheet": {
-      "cancel": "Avbryt"
+      "cancel": "Avbryt",
+      "save": "Lagre"
     },
     "sheet": {
       "close": "Lukk"
+    },
+    "advanced": {
+      "title": "Avansert"
+    },
+    "docsLink": {
+      "docs": "Dokumentasjon"
+    },
+    "input": {
+      "search": "Søk",
+      "clear": "Tøm",
+      "showPassword": "Vis passord",
+      "hidePassword": "Skjul passord"
+    },
+    "select": {
+      "choose": "Velg",
+      "noMatches": "Ingen treff"
+    },
+    "viewHeader": {
+      "back": "Tilbake"
     }
   },
   "utils": {

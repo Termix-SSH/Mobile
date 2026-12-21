@@ -3585,9 +3585,6 @@
     "contextMenu": {
       "closeMenu": "メニューを閉じる"
     },
-    "inlineView": {
-      "back": "戻る"
-    },
     "listRow": {
       "moreActions": "その他の操作"
     },
@@ -3599,10 +3596,30 @@
       "close": "閉じる"
     },
     "promptSheet": {
-      "cancel": "キャンセル"
+      "cancel": "キャンセル",
+      "save": "保存"
     },
     "sheet": {
       "close": "閉じる"
+    },
+    "advanced": {
+      "title": "詳細設定"
+    },
+    "docsLink": {
+      "docs": "ドキュメント"
+    },
+    "input": {
+      "search": "検索",
+      "clear": "クリア",
+      "showPassword": "パスワードを表示",
+      "hidePassword": "パスワードを非表示"
+    },
+    "select": {
+      "choose": "選択",
+      "noMatches": "一致するものはありません"
+    },
+    "viewHeader": {
+      "back": "戻る"
     }
   },
   "utils": {

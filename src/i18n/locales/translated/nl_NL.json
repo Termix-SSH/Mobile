@@ -3607,9 +3607,6 @@
     "contextMenu": {
       "closeMenu": "Menu sluiten"
     },
-    "inlineView": {
-      "back": "Terug"
-    },
     "listRow": {
       "moreActions": "Meer acties"
     },
@@ -3621,10 +3618,30 @@
       "close": "Sluiten"
     },
     "promptSheet": {
-      "cancel": "Annuleren"
+      "cancel": "Annuleren",
+      "save": "Opslaan"
     },
     "sheet": {
       "close": "Sluiten"
+    },
+    "advanced": {
+      "title": "Geavanceerd"
+    },
+    "docsLink": {
+      "docs": "Documentatie"
+    },
+    "input": {
+      "search": "Zoeken",
+      "clear": "Wissen",
+      "showPassword": "Wachtwoord tonen",
+      "hidePassword": "Wachtwoord verbergen"
+    },
+    "select": {
+      "choose": "Kiezen",
+      "noMatches": "Geen resultaten gevonden"
+    },
+    "viewHeader": {
+      "back": "Terug"
     }
   },
   "utils": {
