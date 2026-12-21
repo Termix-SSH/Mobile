@@ -56,6 +56,8 @@ export function frameThemeCss(theme: FrameTheme, tokens: TokenMap): string {
   const id = theme.id.replace(/[^a-z0-9-]/gi, "");
   return [
     `html.${id}{${lines.join("")}}`,
+    // The kit works its field color out from the background, too dark on light.
+    `html.${id},html.${id} .bg-background,html.${id} .bg-sidebar{--field:var(--tmx-field)}`,
     "html,body,#root{margin:0;height:100%;background:var(--background);color:var(--foreground)}",
     "body{overscroll-behavior:none;-webkit-tap-highlight-color:transparent}",
     ".termix-pull{position:fixed;top:0;left:0;right:0;height:0;background:var(--accent-brand);z-index:9999;pointer-events:none}",

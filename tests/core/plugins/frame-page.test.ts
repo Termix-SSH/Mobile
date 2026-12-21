@@ -69,6 +69,8 @@ test("theme tokens become the CSS variables core sets in a frame", () => {
   expect(css).toContain(`--background:${tokens.content};`);
   expect(css).toContain(`--tmx-radius-control:${tokens["radius-control"]}px;`);
   expect(css).toContain("color-scheme:dark;");
+  expect(css).toContain("html.dark .bg-background");
+  expect(css).toContain("{--field:var(--tmx-field)}");
   expect(css).not.toMatch(/undefined|NaN/);
   // A theme id can't break out of its selector.
   expect(frameThemeCss({ id: "x}body{", mode: "light" }, tokens)).toContain(

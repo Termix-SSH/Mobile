@@ -22,6 +22,7 @@
 - Actions, Approvals and Run history work on Termix 27.1 with no plugin
 - RSA keys can be made on Termix 27.1 with no plugin
 - A plugin's page for a host shows only on hosts that have the plugin turned on
+- Plugin pages use the 27.1 colors, lines and corners of the app's theme
 
 ### Removed
 

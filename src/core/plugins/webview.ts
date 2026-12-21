@@ -74,6 +74,9 @@ function opensUndeclared(plugin: ServerPlugin): boolean {
   return pluginGroup(plugin) === "frozen" && !DESKTOP_ONLY.has(plugin.id);
 }
 
+/** Tabs a plugin opens itself, with nothing to show when opened by hand. */
+const INTERNAL_VIEWS = new Set(["connect-verify"]);
+
 /** Views whose host switch is a field of its own, not the plugin's enableKey. */
 const FIELD_GATES: Record<string, HostGate> = {
   "ai-agents": { setting: "enableAiAssistant", ssh: true },
@@ -112,20 +115,21 @@ function viewsOf(
       host,
     });
   };
+  // The team's plugins never name their panels for the app, and a panel is the
+  // main page of the ones that have it, like Fleets and Tailscale.
+  if (!declared) {
+    for (const panel of asList(frame.contributes.panels)) add(panel, false);
+  }
   for (const tab of asList(frame.contributes.tabs)) {
     const from = Array.isArray(tab.openFrom) ? tab.openFrom : [];
     add(tab, from.includes("host-context-menu"));
   }
-  // Panels are offered only when the manifest names them for the app.
+  // Community panels are offered only when the manifest names them for the app.
   if (wanted) {
     for (const panel of asList(frame.contributes.panels)) add(panel, false);
     return out.filter((v) => wanted.includes(v.view));
   }
-  // A frozen plugin with only a panel, like Tailscale, has no other page.
-  if (!declared && !out.length) {
-    for (const panel of asList(frame.contributes.panels)) add(panel, false);
-  }
-  return out;
+  return declared ? out : out.filter((v) => !INTERNAL_VIEWS.has(v.view));
 }
 
 /**

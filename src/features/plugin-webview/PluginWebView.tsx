@@ -281,12 +281,12 @@ export const PluginWebView = forwardRef<
       send({ t: "fold", fold: pageFold });
     }, [pageFold, state.kind, send]);
 
-    // A part's props live in the view's data, so they go along too.
-    const partData = mode === "part" ? JSON.stringify(view.data ?? null) : "";
+    // A part's props and which room or item a tab shows live in the data.
+    const viewData = JSON.stringify(view.data ?? null);
     useEffect(() => {
       if (state.kind === "ready") send({ t: "view", view });
       // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [view.view, view.hostId, partData]);
+    }, [view.view, view.hostId, viewData]);
 
     useEffect(() => {
       if (state.kind === "ready") readyRef.current?.();

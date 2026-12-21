@@ -61,10 +61,16 @@ export default function PluginScreen() {
   const view = target ?? (first ? { view: first.view } : null);
   const shown = plugin?.views.find((v) => v.view === view?.view);
 
+  // A page the plugin opened from its own goes back to where it started.
+  const opened = target !== null;
   const close = useCallback(() => {
+    if (opened) {
+      setTarget(null);
+      return;
+    }
     if (router.canGoBack()) router.back();
     else openTab("/(tabs)/home");
-  }, [router]);
+  }, [router, opened]);
 
   useEffect(() => {
     let handling = false;

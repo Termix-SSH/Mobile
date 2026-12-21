@@ -195,6 +195,34 @@ test("a frozen plugin with only a panel opens it", () => {
   ).toMatchObject([{ view: "tailscale", host: false }]);
 });
 
+test("a frozen plugin's panel comes before its tabs, and inner tabs stay out", () => {
+  const views = (contributes: Record<string, unknown>, id = "fleets") =>
+    framePlugin(
+      plugin(id, {
+        frame: { css: true, assetVersion: "v1", locales: ["en"], contributes },
+      }),
+      new FeatureRegistry(),
+      "phone",
+    )?.views.map((v) => v.view);
+  expect(
+    views({
+      tabs: [{ id: "fleet-inventory", openFrom: ["rail"] }],
+      panels: [{ id: "fleets" }],
+    }),
+  ).toEqual(["fleets", "fleet-inventory"]);
+  expect(
+    views(
+      {
+        tabs: [
+          { id: "connect-verify", openFrom: ["palette"] },
+          { id: "sessions", openFrom: ["palette"] },
+        ],
+      },
+      "login-security",
+    ),
+  ).toEqual(["sessions"]);
+});
+
 test("host views follow the plugin's own host switch", () => {
   const gate = (id: string, hostSettings: ServerPlugin["hostSettings"]) =>
     framePlugin(
