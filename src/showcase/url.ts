@@ -1,24 +1,14 @@
-import type { ThemeId } from "@/constants/theme";
+import { cleanAccent } from "@/constants/accent";
+import { isThemeId, type ThemeId } from "@/constants/theme";
 
 export interface ShowcaseLaunch {
   scenario: string;
   theme: ThemeId;
-  accent: string;
+  /** Null keeps the theme's own. */
+  accent: string | null;
   /** Run the timed tour for a recording instead of holding still. */
   video: boolean;
 }
-
-const THEMES: ThemeId[] = [
-  "light",
-  "dark",
-  "dracula",
-  "catppuccin",
-  "nord",
-  "solarized",
-  "tokyo-night",
-  "one-dark",
-  "gruvbox",
-];
 
 /**
  * Reads `termix-mobile://showcase/<scenario>?theme=dark&accent=f59145&video=1`.
@@ -37,12 +27,12 @@ export function parseShowcaseUrl(
     const [k, v = ""] = pair.split("=");
     params.set(decodeURIComponent(k), decodeURIComponent(v));
   }
-  const theme = params.get("theme") as ThemeId | undefined;
+  const theme = params.get("theme");
   const accent = (params.get("accent") ?? "").replace(/^#/, "");
   return {
     scenario: m[1].toLowerCase(),
-    theme: theme && THEMES.includes(theme) ? theme : "dark",
-    accent: /^[0-9a-f]{6}$/i.test(accent) ? `#${accent}` : "#f59145",
+    theme: isThemeId(theme) ? theme : "dark",
+    accent: cleanAccent(`#${accent}`),
     video: params.get("video") === "1",
   };
 }

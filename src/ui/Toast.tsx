@@ -4,7 +4,7 @@ import { CircleCheck, CircleX, Info, TriangleAlert } from "lucide-react-native";
 import { useTheme, useThemeColor } from "@/contexts/ThemeContext";
 import { MONO_FONT, MONO_FONT_MEDIUM } from "@/constants/fonts";
 import { setToastPalette } from "@/utils/toast";
-import { THEME_VARS, tripletToHex } from "@/constants/theme";
+import { tripletToHex } from "@/constants/theme";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useWindowInfo } from "@/utils/window-class";
 import { SIDEBAR_WIDTH, shellLayout } from "@/screens/shell/layout";
@@ -14,11 +14,10 @@ const TOAST_MAX_WIDTH = 480;
 
 /** App toaster styled like core's sonner: square card, accent for success. */
 export function Toaster() {
-  const { isDark, resolvedTheme, accentTriplet } = useTheme();
+  const { isDark, appTheme, accent } = useTheme();
   const color = useThemeColor();
-  const accent = tripletToHex(accentTriplet);
-  const destructive = tripletToHex(THEME_VARS[resolvedTheme].destructive);
-  const warning = tripletToHex(THEME_VARS[resolvedTheme].warning);
+  const destructive = tripletToHex(appTheme.vars.error);
+  const warning = tripletToHex(appTheme.vars.warn);
   const insets = useSafeAreaInsets();
   const win = useWindowInfo();
   // Clear of the side rail, and on the right half when a fold splits the screen.

@@ -1,5 +1,6 @@
 import { inlineJson } from "@/utils/webview";
-import type { ThemeVars } from "@/constants/theme";
+import core from "@/constants/core-tokens.json";
+import { TOKENS, type TokenMap } from "@/constants/theme-tokens";
 import type { FrameBoot, FrameTheme } from "./frame-protocol";
 
 /**
@@ -28,16 +29,30 @@ function escapeAttr(value: string): string {
   return value.replace(/&/g, "&amp;").replace(/"/g, "&quot;");
 }
 
-/** The app's theme as the CSS variables core's components read. */
-export function frameThemeCss(
-  theme: FrameTheme,
-  vars: ThemeVars,
-  accent: string,
-): string {
-  const lines = Object.entries(vars).map(
-    ([name, triplet]) => `--${name}:rgb(${triplet});`,
+/** One token as CSS. The values were cleaned when the theme was read. */
+function tokenCss(kind: string, value: string | number): string {
+  if (kind === "length") return `${Number(value)}px`;
+  if (kind !== "shadow" || value === "none") return String(value);
+  const [x, y, blur, spread, color] = String(value).split(" ");
+  return `${x}px ${y}px ${blur}px ${spread}px ${color}`;
+}
+
+/**
+ * The app's theme as the CSS variables plugin pages read: the plugin kit's
+ * names, mapped by core, and every --tmx- token. Themes past Dark and Light
+ * are only in the variables, like in core.
+ */
+export function frameThemeCss(theme: FrameTheme, tokens: TokenMap): string {
+  const css = new Map(
+    TOKENS.map(({ name, kind }) => [name, tokenCss(kind, tokens[name])]),
   );
-  lines.push(`--accent-brand:${accent};`, `color-scheme:${theme.mode};`);
+  const lines = [
+    ...Object.entries(core.frameTokens).map(
+      ([name, token]) => `--${name}:${css.get(token)};`,
+    ),
+    ...[...css].map(([name, value]) => `--tmx-${name}:${value};`),
+    `color-scheme:${theme.mode};`,
+  ];
   const id = theme.id.replace(/[^a-z0-9-]/gi, "");
   return [
     `html.${id}{${lines.join("")}}`,

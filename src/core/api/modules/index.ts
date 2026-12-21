@@ -24,6 +24,7 @@ import { createApiKeysApi } from "./apiKeys";
 import { createSessionSharingApi } from "./sessionSharing";
 import { createServicesApi } from "./services";
 import { createPluginSettingsApi } from "./pluginSettings";
+import { createLookApi } from "./look";
 
 export function createModules(c: AccountClient) {
   return {
@@ -52,6 +53,7 @@ export function createModules(c: AccountClient) {
     sessionSharing: createSessionSharingApi(c),
     services: createServicesApi(c),
     pluginSettings: createPluginSettingsApi(c),
+    look: createLookApi(c),
   };
 }
 

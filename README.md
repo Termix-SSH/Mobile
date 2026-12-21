@@ -70,6 +70,7 @@ Get it for [Android](https://docs.termix.site/install/apps/android) or [iOS](htt
 - Sidebar and split view on tablets, foldable support, keyboard shortcuts and mouse or trackpad support
 - Home screen widgets on iOS and Android to open a host, run a snippet, check metrics or wake a machine
 - App lock with Face ID, Touch ID or fingerprint, with a PIN as backup
+- Dark, light and 13 more themes with your own accent color, or the same look as your server
 - 41 languages. Anyone can fix a translation or add a new one, see [translations](src/i18n/locales/README.md)
 - Anonymous usage stats, off until you say yes on first start. See [what gets sent](https://docs.termix.site/privacy#mobile-app)
 

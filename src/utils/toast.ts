@@ -1,14 +1,17 @@
 import { AccessibilityInfo } from "react-native";
 import { toast as sonnerToast } from "sonner-native";
+import { uiColorsFor } from "@/constants/theme";
 
 export type ToastIntent = "success" | "error" | "warning" | "info";
 
+const start = uiColorsFor("dark");
+
 /** Border and text color per intent. The Toaster keeps it in step with the theme. */
 const palette: Record<ToastIntent, string> = {
-  success: "#f59145",
-  info: "#f59145",
-  error: "#ff6467",
-  warning: "#fdc700",
+  success: start.brand,
+  info: start.brand,
+  error: start.destructive,
+  warning: start.warning,
 };
 
 export function setToastPalette(next: Record<ToastIntent, string>) {

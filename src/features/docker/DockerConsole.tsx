@@ -52,7 +52,7 @@ export function DockerConsole({
   const webViewRef = useRef<WebViewHandle>(null);
   const terminalRef = useRef<TerminalViewApi>(null);
   const sizeRef = useRef({ cols: 80, rows: 24 });
-  const { resolvedTheme } = useTheme();
+  const { appTheme } = useTheme();
   const { fontScale } = useWindowDimensions();
   const { config } = useTerminalCustomization();
   const settings = useMemo(
@@ -60,10 +60,10 @@ export function DockerConsole({
       resolveTerminalSettings(
         { ...MOBILE_DEFAULT_TERMINAL_CONFIG, ...config },
         undefined,
-        resolvedTheme,
+        appTheme,
         fontScale,
       ),
-    [config, resolvedTheme, fontScale],
+    [config, appTheme, fontScale],
   );
   const client = useClient(useSessionAccountId());
   const linkRef = useRef<ConsoleLink | null>(null);

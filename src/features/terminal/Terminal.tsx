@@ -171,7 +171,7 @@ const TerminalComponent = forwardRef<TerminalHandle, TerminalProps>(
     const client = useClient(useSessionAccountId());
     const repos = useSessionRepositories();
     const ui = useUiColors();
-    const { resolvedTheme } = useTheme();
+    const { appTheme } = useTheme();
     const { fontScale } = useWindowDimensions();
     const { config, updateFontSize } = useTerminalCustomization();
     const nativeRef = useRef<TerminalViewApi>(null);
@@ -186,10 +186,10 @@ const TerminalComponent = forwardRef<TerminalHandle, TerminalProps>(
         resolveTerminalSettings(
           { ...MOBILE_DEFAULT_TERMINAL_CONFIG, ...config },
           hostConfig.terminalConfig,
-          resolvedTheme,
+          appTheme,
           fontScale,
         ),
-      [config, hostConfig.terminalConfig, resolvedTheme, fontScale],
+      [config, hostConfig.terminalConfig, appTheme, fontScale],
     );
 
     // The terminal keeps its own keyboard, so the app lock has to ask it to let go.

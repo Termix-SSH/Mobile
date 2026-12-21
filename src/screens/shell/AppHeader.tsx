@@ -63,7 +63,7 @@ export function AccountButton() {
         <View className="flex-row items-center gap-1">
           <Text
             weight="bold"
-            className="shrink text-title text-foreground"
+            className="shrink text-screen-title text-foreground"
             numberOfLines={1}
           >
             {accountLabel(account)}

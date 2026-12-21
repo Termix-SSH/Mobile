@@ -7,9 +7,9 @@ import { resetStorage } from "../../helpers/http";
 jest.mock("@/contexts/ThemeContext", () => ({
   useThemeColor: () => () => "#000000",
   useTheme: () => ({
-    theme: "dark",
+    look: { theme: "dark", accent: null, server: null },
     setTheme: jest.fn(),
-    accent: "#f59145",
+    accent: "#3574f0",
     setAccent: jest.fn(),
   }),
 }));

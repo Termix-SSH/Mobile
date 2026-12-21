@@ -736,9 +736,7 @@ export default function Snippets() {
                     <Text className="flex-1 text-sm text-foreground">
                       {t("settings.snippets.noFolder")}
                     </Text>
-                    {!form.folder && (
-                      <Check size={14} color={color("primary")} />
-                    )}
+                    {!form.folder && <Check size={14} color={color("fg")} />}
                   </Pressable>
                   {folders.map((folder) => (
                     <Pressable
@@ -757,7 +755,7 @@ export default function Snippets() {
                         {folder.name}
                       </Text>
                       {form.folder === folder.name && (
-                        <Check size={14} color={color("primary")} />
+                        <Check size={14} color={color("fg")} />
                       )}
                     </Pressable>
                   ))}

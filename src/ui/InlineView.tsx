@@ -124,7 +124,7 @@ export function InlineView({
                 weight="bold"
                 numberOfLines={1}
                 accessibilityRole="header"
-                className="text-title text-foreground"
+                className="text-screen-title text-foreground"
               >
                 {title}
               </Text>

@@ -1,6 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
+import core from "@/constants/core-tokens.json";
+import { TERMINAL_THEMES } from "@/constants/terminal-themes";
 import {
+  BUILTIN_THEMES,
   DEFAULT_THEME,
   THEMES,
   THEME_IS_DARK,
@@ -8,81 +11,125 @@ import {
   THEME_SWATCHES,
   THEME_VARS,
   hexToRgbTriplet,
+  isThemeId,
   resolveTheme,
+  themeFromFile,
   tripletToHex,
   uiColorsFor,
-  textTokens,
+  withAccent,
+  type ConcreteThemeId,
 } from "@/constants/theme";
+import { styleVars, TOKENS } from "@/constants/theme-tokens";
+import { parseThemeFile } from "@/constants/theme-file";
+import { SIZES, SPACE, hitSlopFor } from "@/constants/tokens";
 
-const vars = THEME_VARS as Record<string, Record<string, string>>;
-const IDS = [
-  "light",
-  "dark",
-  "dracula",
-  "catppuccin",
-  "nord",
-  "solarized",
-  "tokyo-night",
-  "one-dark",
-  "gruvbox",
-];
-const TOKENS = Object.keys(vars.dark).sort();
+const { renderCss } = require("../../scripts/sync-theme-tokens.cjs");
 
-test("every theme has the same full token set", () => {
-  expect(Object.keys(vars).sort()).toEqual([...IDS].sort());
-  for (const id of IDS) expect(Object.keys(vars[id]).sort()).toEqual(TOKENS);
-  for (const t of ["warning", "terminal-bg", "surface", "surface-dim"]) {
-    expect(TOKENS).toContain(t);
+const IDS = Object.keys(BUILTIN_THEMES) as ConcreteThemeId[];
+const NAMES = Object.keys(THEME_VARS.dark).sort();
+
+test("system, dark, light and every core preset can be picked", () => {
+  expect(core.presets).toHaveLength(13);
+  expect(THEMES).toEqual([
+    "system",
+    "dark",
+    "light",
+    ...core.presets.map((p) => p.id),
+  ]);
+  for (const id of THEMES) expect(THEME_LABELS[id]).toBeTruthy();
+  for (const { id, name } of core.presets)
+    expect(THEME_LABELS[id as ConcreteThemeId]).toBe(name);
+  for (const id of IDS) {
+    for (const color of Object.values(THEME_SWATCHES[id]))
+      expect(color).toMatch(/^#[0-9a-f]{6}$/);
   }
 });
 
-test("every token is a valid RGB triplet", () => {
+test("a theme saved before 2.2 opens its preset", () => {
+  const old = [
+    "dracula",
+    "catppuccin",
+    "nord",
+    "solarized",
+    "tokyo-night",
+    "one-dark",
+    "gruvbox",
+  ];
+  for (const id of old) {
+    expect(isThemeId(id)).toBe(true);
+    const preset = core.presets.find((p) => p.id === id)!;
+    const theme = BUILTIN_THEMES[resolveTheme(id as ConcreteThemeId, "light")];
+    expect(theme.id).toBe(id);
+    expect(theme.tokens).toEqual(preset.tokens);
+  }
+  for (const id of ["system", "dark", "light"])
+    expect(isThemeId(id)).toBe(true);
+  expect(isThemeId("gone")).toBe(false);
+  expect(isThemeId(null)).toBe(false);
+});
+
+test("every theme has every core token and the same variables", () => {
   for (const id of IDS) {
-    for (const v of Object.values(vars[id])) {
-      const parts = v.split(" ").map(Number);
+    const { tokens, vars, terminal } = BUILTIN_THEMES[id];
+    expect(Object.keys(tokens)).toEqual(TOKENS.map((token) => token.name));
+    expect(Object.keys(vars).sort()).toEqual(NAMES);
+    expect(TERMINAL_THEMES[terminal]).toBeDefined();
+    for (const value of Object.values(vars)) {
+      const parts = value.split(" ").map(Number);
       expect(parts).toHaveLength(3);
-      for (const n of parts) {
+      for (const n of parts)
         expect(Number.isInteger(n) && n >= 0 && n <= 255).toBe(true);
-      }
     }
   }
 });
 
-test("values match core classic themes", () => {
-  expect(vars.dark.background).toBe("12 13 11");
-  expect(vars.dark["terminal-bg"]).toBe("12 13 11");
-  expect(vars.light.background).toBe("255 255 255");
-  expect(vars.dracula.primary).toBe("139 233 253");
-  expect(vars.gruvbox.warning).toBe("250 189 47");
-  // dracula border is rgba(168,179,217,0.18) over #282a36
-  expect(vars.dracula.border).toBe("63 67 83");
+test("the old names still point at core's tokens", () => {
+  const { dark } = THEME_VARS;
+  expect(dark.background).toBe(dark.content);
+  expect(dark["muted-foreground"]).toBe(dark["fg-dim"]);
+  expect(dark.border).toBe(dark.line);
+  expect(dark["accent-brand"]).toBe(dark.accent);
 });
 
-test("only light is a light theme", () => {
-  for (const id of IDS) {
-    expect((THEME_IS_DARK as Record<string, boolean>)[id]).toBe(id !== "light");
-  }
+test("a theme is dark or light by its base", () => {
+  for (const { id, base } of core.presets)
+    expect(THEME_IS_DARK[id as ConcreteThemeId]).toBe(base === "dark");
+  expect(THEME_IS_DARK.dark).toBe(true);
+  expect(THEME_IS_DARK.light).toBe(false);
 });
 
-test("default theme is dark and system follows the OS", () => {
-  expect(DEFAULT_THEME).toBe("dark");
+test("system is the default and follows the OS", () => {
+  expect(DEFAULT_THEME).toBe("system");
   expect(resolveTheme("system", "light")).toBe("light");
   expect(resolveTheme("system", "dark")).toBe("dark");
   expect(resolveTheme("system", null)).toBe("dark");
-  expect(resolveTheme("nord" as any, "light")).toBe("nord");
-  expect(resolveTheme("gone" as any, "light")).toBe("dark");
+  expect(resolveTheme("nord", "light")).toBe("nord");
 });
 
-test("picker lists every theme with a swatch", () => {
-  expect(THEMES[0]).toBe("system");
-  expect([...THEMES.slice(1)].sort()).toEqual([...IDS].sort());
-  for (const id of IDS) {
-    const sw = (THEME_SWATCHES as Record<string, any>)[id];
-    for (const c of [sw.background, sw.panel, sw.text]) {
-      expect(c).toMatch(/^#[0-9a-f]{6}$/);
-    }
-    expect((THEME_LABELS as Record<string, string>)[id]).toBeTruthy();
-  }
+test("an accent changes only the accent, its marks and the focus ring", () => {
+  const theme = BUILTIN_THEMES.nord;
+  const picked = withAccent(theme, "#f59145");
+  const changed = TOKENS.map((token) => token.name).filter(
+    (name) => picked.tokens[name] !== theme.tokens[name],
+  );
+  expect(changed.sort()).toEqual(["accent", "accent-fg", "focus"]);
+  expect(withAccent(theme, null)).toBe(theme);
+  expect(withAccent(theme, "nope")).toBe(theme);
+});
+
+test("a theme file draws over its base", () => {
+  const parsed = parseThemeFile({
+    format: core.themeFormat,
+    name: "Mine",
+    base: "light",
+    tokens: { content: "#fffff0", "radius-control": 0 },
+  });
+  if (!parsed.ok) throw new Error(parsed.error);
+  const theme = themeFromFile(parsed.theme);
+  expect(theme.id).toBe("file");
+  expect(theme.vars.content).toBe("255 255 240");
+  expect(theme.vars.fg).toBe(THEME_VARS.light.fg);
+  expect(styleVars(theme.tokens)["--radius-control"]).toBe(0);
 });
 
 test("hex and triplet helpers round trip", () => {
@@ -94,32 +141,27 @@ test("hex and triplet helpers round trip", () => {
 });
 
 test("uiColorsFor maps tokens to hex colors", () => {
-  const ui = uiColorsFor("dark", "#fff");
-  expect(ui.background).toBe("#0c0d0b");
-  expect(ui.terminal).toBe("#0c0d0b");
+  const { tokens } = BUILTIN_THEMES.dark;
+  const ui = uiColorsFor("dark", "#ffffff");
+  expect(ui.background).toBe(tokens.content);
+  expect(ui.terminal).toBe(tokens.content);
+  expect(ui.border).toBe(tokens.line);
   expect(ui.brand).toBe("#ffffff");
-  // Faded text is a solid color that still reads at 4.5:1.
   expect(ui.textFaint).toMatch(/^#[0-9a-f]{6}$/);
-  expect(uiColorsFor("light", "nope").brand).toBe("#f59145");
+  expect(uiColorsFor("light", "nope").brand).toBe(
+    BUILTIN_THEMES.light.tokens.accent,
+  );
 });
 
-test("global.css baselines match the light and dark themes", () => {
+test("global.css starts from the tokens (run npm run sync:theme-tokens)", () => {
   const css = fs.readFileSync(path.join(__dirname, "../../global.css"), "utf8");
-  const block = (sel: string) => {
-    const body = css.split(sel + " {")[1].split("}")[0];
-    const out: Record<string, string> = {};
-    for (const m of body.matchAll(/--([\w-]+):\s*([^;]+);/g)) out[m[1]] = m[2];
-    return out;
-  };
-  const root = block(":root");
-  expect(root["accent-brand"]).toBe("245 145 69");
-  delete root["accent-brand"];
-  expect(root).toEqual({
-    ...vars.light,
-    ...textTokens(vars.light, "245 145 69"),
-  });
-  expect(block(".dark")).toEqual({
-    ...vars.dark,
-    ...textTokens(vars.dark, "245 145 69"),
-  });
+  expect(renderCss(css)).toBe(css);
+});
+
+test("sizes come from core and every control reaches the touch size", () => {
+  expect(Object.values(SPACE)).toEqual([4, 8, 12, 16, 24]);
+  expect(SIZES.touch).toBe(44);
+  for (const height of [SIZES.control, SIZES.row, SIZES.statusBar, 44, 60])
+    expect(height + 2 * hitSlopFor(height)).toBeGreaterThanOrEqual(44);
+  expect(hitSlopFor(60)).toBe(0);
 });

@@ -110,7 +110,7 @@ export default function PluginScreen() {
           />
           <Text
             weight="bold"
-            className="min-w-0 flex-1 text-title text-foreground"
+            className="min-w-0 flex-1 text-screen-title text-foreground"
             numberOfLines={1}
           >
             {plugin && shown

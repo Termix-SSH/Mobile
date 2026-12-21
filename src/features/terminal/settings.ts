@@ -1,3 +1,4 @@
+import { tripletToHex, type AppTheme } from "@/constants/theme";
 import {
   TERMINAL_THEMES,
   type TerminalThemeColors,
@@ -51,26 +52,13 @@ export const BELL_STYLES = [
   { value: "both", label: t("terminal.settings.both") },
 ] as const;
 
-/** The app theme families, as Termix's "Termix Default" terminal theme follows them. */
-const TERMIX_DEFAULT_COLORS: Record<
-  string,
-  { background: string; foreground: string }
-> = {
-  dark: { background: "#0c0d0b", foreground: "#fafafa" },
-  light: { background: "#ffffff", foreground: "#111210" },
-  dracula: { background: "#282a36", foreground: "#f8f8f2" },
-  catppuccin: { background: "#1e1e2e", foreground: "#cdd6f4" },
-  nord: { background: "#2e3440", foreground: "#eceff4" },
-  solarized: { background: "#002b36", foreground: "#839496" },
-  "tokyo-night": { background: "#1a1b26", foreground: "#a9b1d6" },
-  "one-dark": { background: "#282c34", foreground: "#abb2bf" },
-  gruvbox: { background: "#282828", foreground: "#ebdbb2" },
-};
-
-/** Same rules as Plugin-SSH-Terminal's resolveTermixThemeColors. */
+/**
+ * Same rules as core's resolveTermixThemeColors: the default follows the app
+ * theme's background and text, with the terminal scheme the theme brings.
+ */
 export function resolveTerminalColors(
   theme: string | undefined,
-  appTheme: string,
+  appTheme: AppTheme,
   custom?: TerminalThemeColors | null,
 ): TerminalThemeColors {
   const fallback = TERMINAL_THEMES.termixDark.colors;
@@ -78,17 +66,14 @@ export function resolveTerminalColors(
   if (theme && theme !== "termix") {
     return TERMINAL_THEMES[theme]?.colors ?? fallback;
   }
-  const ui = TERMIX_DEFAULT_COLORS[appTheme] ?? TERMIX_DEFAULT_COLORS.dark;
-  const base =
-    appTheme === "light"
-      ? TERMINAL_THEMES.termixLight.colors
-      : TERMINAL_THEMES.termixDark.colors;
+  const background = tripletToHex(appTheme.vars.content);
+  const foreground = tripletToHex(appTheme.vars.fg);
   return {
-    ...base,
-    background: ui.background,
-    foreground: ui.foreground,
-    cursor: ui.foreground,
-    cursorAccent: ui.background,
+    ...(TERMINAL_THEMES[appTheme.terminal]?.colors ?? fallback),
+    background,
+    foreground,
+    cursor: foreground,
+    cursorAccent: background,
   };
 }
 
@@ -153,7 +138,7 @@ export interface TerminalSettings {
 export function resolveTerminalSettings(
   user: Partial<TerminalConfig>,
   host: Partial<TerminalConfig> | undefined,
-  appTheme: string,
+  appTheme: AppTheme,
   fontScale = 1,
 ): TerminalSettings {
   const merged: Partial<TerminalConfig> = { ...user, ...(host ?? {}) };

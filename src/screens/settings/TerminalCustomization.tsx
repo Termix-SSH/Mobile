@@ -116,7 +116,7 @@ function Choices<T extends string | number>({
 
 export default function TerminalCustomization() {
   const router = useRouter();
-  const { resolvedTheme } = useTheme();
+  const { appTheme } = useTheme();
   const { config, updateConfig, updateFontSize, resetToDefault } =
     useTerminalCustomization();
   const [showResetConfirm, setShowResetConfirm] = useState(false);
@@ -129,7 +129,7 @@ export default function TerminalCustomization() {
   const fontFamily = terminalFont(current.fontFamily);
   const colors = resolveTerminalColors(
     theme,
-    resolvedTheme,
+    appTheme,
     current.customThemeColors,
   );
 
@@ -191,7 +191,7 @@ export default function TerminalCustomization() {
             {[...THEME_IDS, "custom"].map((id) => {
               const c = resolveTerminalColors(
                 id,
-                resolvedTheme,
+                appTheme,
                 current.customThemeColors,
               );
               const active = id === theme;

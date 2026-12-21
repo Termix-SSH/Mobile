@@ -107,6 +107,8 @@ const DATA_KEYS = [
   "savedLoginOn",
   "savedLoginAsked",
   "certPins",
+  // The server's last theme, see core/look/look-store.
+  "look",
 ];
 
 /**

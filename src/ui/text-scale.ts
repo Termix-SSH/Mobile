@@ -1,5 +1,18 @@
+import { FONT_SIZES, LINE_HEIGHT } from "@/constants/tokens";
+
+const token = (size: number): [number, number] => [
+  size,
+  Math.round(size * LINE_HEIGHT),
+];
+
 // Font sizes and line heights of the text classes the app uses (see tailwind.config.js).
 const SIZES: Record<string, [number, number]> = {
+  "text-small": token(FONT_SIZES.small),
+  "text-normal": token(FONT_SIZES.normal),
+  "text-medium": token(FONT_SIZES.medium),
+  "text-large": token(FONT_SIZES.large),
+  "text-title": token(FONT_SIZES.title),
+  // Legacy, like the classes themselves.
   "text-2xs": [10, 14],
   "text-meta": [11, 15],
   "text-xs": [12, 16],
@@ -10,7 +23,7 @@ const SIZES: Record<string, [number, number]> = {
   "text-xl": [20, 28],
   "text-2xl": [24, 32],
   "text-3xl": [30, 36],
-  "text-title": [17, 22],
+  "text-screen-title": [17, 22],
 };
 
 const ARBITRARY = /^text-\[(\d+(?:\.\d+)?)px\]$/;

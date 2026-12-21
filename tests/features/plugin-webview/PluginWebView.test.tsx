@@ -26,7 +26,10 @@ const COLORS = {
 jest.mock("@/contexts/ThemeContext", () => ({
   useThemeColor: () => () => "#000000",
   useUiColors: () => COLORS,
-  useTheme: () => ({ isDark: true, resolvedTheme: "dark", accent: "#f59145" }),
+  useTheme: () => ({
+    isDark: true,
+    appTheme: jest.requireActual("@/constants/theme").BUILTIN_THEMES.dark,
+  }),
 }));
 jest.mock("react-native-safe-area-context", () => ({
   ...jest.requireActual("react-native-safe-area-context"),

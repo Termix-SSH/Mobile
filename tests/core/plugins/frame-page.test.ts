@@ -1,3 +1,5 @@
+import core from "@/constants/core-tokens.json";
+import { BUILTIN_THEMES } from "@/constants/theme";
 import {
   buildFramePage,
   framePolicy,
@@ -56,17 +58,20 @@ test("boot data survives plugin code that tries to close the script tag", () => 
   expect(html).toContain('<html class="dark">');
 });
 
-test("theme tokens become the CSS variables core reads", () => {
-  const css = frameThemeCss(
-    { id: "dracula", mode: "dark" },
-    { background: "40 42 54", border: "68 71 90" },
-    "#f59145",
-  );
-  expect(css).toContain(
-    "html.dracula{--background:rgb(40 42 54);--border:rgb(68 71 90);--accent-brand:#f59145;color-scheme:dark;}",
-  );
+test("theme tokens become the CSS variables core sets in a frame", () => {
+  const { tokens } = BUILTIN_THEMES.dracula;
+  const css = frameThemeCss({ id: "dark", mode: "dark" }, tokens);
+  expect(css).toContain("html.dark{");
+  for (const [name, token] of Object.entries(core.frameTokens)) {
+    expect(css).toContain(`--${name}:`);
+    expect(css).toContain(`--tmx-${token}:`);
+  }
+  expect(css).toContain(`--background:${tokens.content};`);
+  expect(css).toContain(`--tmx-radius-control:${tokens["radius-control"]}px;`);
+  expect(css).toContain("color-scheme:dark;");
+  expect(css).not.toMatch(/undefined|NaN/);
   // A theme id can't break out of its selector.
-  expect(frameThemeCss({ id: "x}body{", mode: "light" }, {}, "#000")).toContain(
+  expect(frameThemeCss({ id: "x}body{", mode: "light" }, tokens)).toContain(
     "html.xbody{",
   );
 });

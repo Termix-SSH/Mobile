@@ -54,6 +54,7 @@ import {
   Zap,
   type LucideIcon,
 } from "lucide-react-native";
+import { SUGGESTED_FOLDER_COLORS } from "@/constants/picker-colors";
 
 /** Same ids and order as core's folder and host icon picker. */
 export const LOOK_ICONS: Record<string, LucideIcon> = {
@@ -111,18 +112,7 @@ export const LOOK_ICONS: Record<string, LucideIcon> = {
   smartphone: Smartphone,
 };
 
-export const LOOK_COLORS = [
-  "#f59145",
-  "#ef4444",
-  "#eab308",
-  "#22c55e",
-  "#14b8a6",
-  "#3b82f6",
-  "#6366f1",
-  "#a855f7",
-  "#ec4899",
-  "#6b7280",
-];
+export const LOOK_COLORS = SUGGESTED_FOLDER_COLORS;
 
 const HEX = /^#[0-9a-fA-F]{6}$/;
 

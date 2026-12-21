@@ -2,8 +2,17 @@
 
 ## 2.2.0
 
+### Added
+
+- New app themes: high contrast, colorblind and the original Termix look, each in dark and light
+- The app uses the theme and accent color you picked on the active account's server, your own theme file included. Picking one on the phone still wins, and "Same as" your server goes back
+
 ### Changed
 
+- The app has the colors of Termix 27.1. The themes you already use keep their names, and your accent color stays
+- A new install follows the phone between dark and light
+- An accent color is optional now, each theme has its own
+- The terminal and plugin pages follow every app theme, with the terminal colors that belong to it
 - Works with Termix 27.1, where the file manager, Docker, tunnels, stats, alerts, snippets and the other main features are part of the server instead of plugins. Older servers keep working as before
 - Sync and alerts messages say to turn the feature on, not a plugin, since newer servers have no plugin for them
 - New tagline in the store description: connect to and manage your servers from web, desktop and phone

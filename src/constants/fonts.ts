@@ -1,3 +1,4 @@
+import { Platform } from "react-native";
 import {
   JetBrainsMono_400Regular,
   JetBrainsMono_500Medium,
@@ -15,6 +16,17 @@ export const FONT_MAP = {
   "JetBrainsMono-Medium": JetBrainsMono_500Medium,
   "JetBrainsMono-Bold": JetBrainsMono_700Bold,
 };
+
+/**
+ * The interface font: the system one, class font-ui. Use fontWeight with it
+ * (FONT_WEIGHTS in tokens.ts). JetBrains Mono is for terminals, code, paths
+ * and ids.
+ */
+export const UI_FONT = Platform.select({
+  ios: "System",
+  android: "sans-serif",
+  default: "System",
+});
 
 export const MONO_FONT = "JetBrainsMono";
 export const MONO_FONT_MEDIUM = "JetBrainsMono-Medium";

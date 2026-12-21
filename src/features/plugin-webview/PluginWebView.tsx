@@ -18,7 +18,6 @@ import {
 } from "@/ui/web-view";
 import type { ShouldStartLoadRequest } from "react-native-webview/lib/WebViewTypes";
 import { CloudOff, Download, TriangleAlert } from "lucide-react-native";
-import { THEME_VARS } from "@/constants/theme";
 import { useTheme, useUiColors } from "@/contexts/ThemeContext";
 import type { AccountClient } from "@/core/api/AccountClient";
 import { fitMessage } from "@/core/plugins/compat";
@@ -110,7 +109,7 @@ export const PluginWebView = forwardRef<
     ref,
   ) => {
     const colors = useUiColors();
-    const { resolvedTheme, isDark, accent } = useTheme();
+    const { appTheme, isDark } = useTheme();
     const confirm = useConfirm();
     const network = useNetworkState();
     const web = useRef<WebViewHandle>(null);
@@ -138,12 +137,12 @@ export const PluginWebView = forwardRef<
     const [rect, setRect] = useState<FrameRect | null>(null);
 
     const theme: FrameTheme = useMemo(
-      () => ({ id: resolvedTheme, mode: isDark ? "dark" : "light" }),
-      [resolvedTheme, isDark],
+      () => ({ id: appTheme.base, mode: appTheme.base }),
+      [appTheme.base],
     );
     const themeCss = useMemo(
-      () => frameThemeCss(theme, THEME_VARS[resolvedTheme], accent),
-      [theme, resolvedTheme, accent],
+      () => frameThemeCss(theme, appTheme.tokens),
+      [theme, appTheme.tokens],
     );
 
     const send = useCallback((message: AppMessage) => {

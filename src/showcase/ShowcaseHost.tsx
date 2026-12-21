@@ -5,6 +5,7 @@ import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useAppContext } from "@/contexts/AppContext";
 import { useTerminalSessions } from "@/contexts/TerminalSessionsContext";
 import { useTheme } from "@/contexts/ThemeContext";
+import { THEME_ACCENT } from "@/core/look/look-store";
 import { LOCAL_ACCOUNT_ID } from "@/core/accounts/types";
 import { setConsent } from "@/core/analytics/consent";
 import { repositoriesFor } from "@/core/data/repositories";
@@ -70,7 +71,7 @@ export function ShowcaseHost() {
       await setConsent("off");
       await markOnboardingDone();
       latest.current.theme.setTheme(launch.theme);
-      latest.current.theme.setAccent(launch.accent);
+      latest.current.theme.setAccent(launch.accent ?? THEME_ACCENT);
       if (latest.current.app.welcomeVisible) {
         latest.current.app.finishWelcome("standalone");
       }

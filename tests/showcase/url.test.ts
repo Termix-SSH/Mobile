@@ -11,11 +11,11 @@ test("reads the scenario, theme and accent", () => {
   });
 });
 
-test("falls back to dark and orange", () => {
+test("falls back to dark and its own accent", () => {
   expect(parseShowcaseUrl("termix-mobile://showcase/Terminal")).toEqual({
     scenario: "terminal",
     theme: "dark",
-    accent: "#f59145",
+    accent: null,
     video: false,
   });
   expect(

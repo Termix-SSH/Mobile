@@ -1,6 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
-import { THEME_VARS } from "@/constants/theme";
+import { BUILTIN_THEMES, THEME_VARS } from "@/constants/theme";
 
 const {
   render,
@@ -21,6 +21,13 @@ test("the checked in drawables match the themes (run npm run widget-themes)", ()
   for (const [file, content] of Object.entries(render())) {
     expect(fs.readFileSync(path.join(drawables, file), "utf8")).toBe(content);
   }
+});
+
+test("the drawables use the app's own colors", () => {
+  const files = render();
+  const { tokens } = BUILTIN_THEMES.nord;
+  expect(files["termix_widget_background_nord.xml"]).toContain(tokens.content);
+  expect(files["termix_widget_card_nord.xml"]).toContain(tokens.frame);
 });
 
 test("theme ids become valid resource names", () => {

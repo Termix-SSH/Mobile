@@ -25,6 +25,7 @@ import {
 } from "@/core/db/legacy-move";
 import type { AccountClient } from "@/core/api/AccountClient";
 import { refreshPluginLists } from "@/core/plugins/refresh";
+import { refreshServerLook } from "@/core/look/look-store";
 import { getLatestGitHubRelease, isNewerVersion } from "@/core/updates";
 import {
   linkAccount,
@@ -342,7 +343,9 @@ export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {
   // 2.9+ servers: the plugin list needs a signed in user, so load it once
   // auth is known.
   useEffect(() => {
-    if (isAuthenticated) void accounts.activeClient()?.refreshServerApi();
+    if (!isAuthenticated) return;
+    void accounts.activeClient()?.refreshServerApi();
+    void refreshServerLook().catch(() => {});
   }, [isAuthenticated, active.id]);
 
   // Losing authentication (sign-out elsewhere, expired token, server change)
@@ -383,6 +386,7 @@ export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {
         } else {
           // Plugins may have been turned on or off while we were away.
           void client?.refreshEnabledPlugins();
+          void refreshServerLook().catch(() => {});
         }
       } catch {
         // Network blips shouldn't log the user out; the 401 handler covers

@@ -1,11 +1,12 @@
 import { buildSignedOutSnapshot, buildWidgetSnapshot } from "@/widgets";
 import { widgetPalette } from "@/widgets/palette";
+import { BUILTIN_THEMES, themeFromFile } from "@/constants/theme";
 import type { SSHHost } from "@/types";
 
 const host = (id: number, name: string): SSHHost =>
   ({ id, name, ip: `10.0.0.${id}`, username: "root", folder: "" }) as SSHHost;
 
-const palette = widgetPalette("dracula");
+const palette = widgetPalette(BUILTIN_THEMES.dracula);
 
 test("a device with hosts and no server is ready", () => {
   const snap = buildWidgetSnapshot({
@@ -57,12 +58,17 @@ describe("widgetPalette", () => {
   });
 
   it("knows light from dark", () => {
-    expect(widgetPalette("light").isDark).toBe(false);
-    expect(widgetPalette("nord").isDark).toBe(true);
+    expect(widgetPalette(BUILTIN_THEMES.light).isDark).toBe(false);
+    expect(widgetPalette(BUILTIN_THEMES.nord).isDark).toBe(true);
   });
 
-  it("follows the system for the system theme", () => {
-    expect(widgetPalette("system", "light").id).toBe("light");
-    expect(widgetPalette("system", "dark").id).toBe("dark");
+  it("shows a server's theme file as its base", () => {
+    const file = themeFromFile({
+      format: 1,
+      name: "Mine",
+      base: "light",
+      tokens: { content: "#fffff0" },
+    });
+    expect(widgetPalette(file)).toEqual(widgetPalette(BUILTIN_THEMES.light));
   });
 });
