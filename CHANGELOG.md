@@ -6,6 +6,7 @@
 
 - Works with Termix 27.1, where the file manager, Docker, tunnels, stats, alerts, snippets and the other main features are part of the server instead of plugins. Older servers keep working as before
 - Sync and alerts messages say to turn the feature on, not a plugin, since newer servers have no plugin for them
+- New tagline in the store description: connect to and manage your servers from web, desktop and phone
 
 ### Removed
 
