@@ -1,5 +1,5 @@
 import { View } from "react-native";
-import { Network } from "lucide-react-native";
+import { ArrowSwitchIcon } from "@/ui/icons";
 import { ServerMetrics } from "@/types";
 import { Text } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
@@ -24,7 +24,7 @@ export function NetworkWidget({ metrics }: { metrics: ServerMetrics }) {
 
   return (
     <WidgetCard
-      icon={<Network size={15} color={color("accent-brand")} />}
+      icon={<ArrowSwitchIcon size={15} color={color("accent-brand")} />}
       title={t("hostMetrics.widgets.networkWidget.network")}
     >
       {interfaces.length === 0 ? (

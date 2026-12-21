@@ -17,7 +17,7 @@ import {
   type WebViewMessageEvent,
 } from "@/ui/web-view";
 import type { ShouldStartLoadRequest } from "react-native-webview/lib/WebViewTypes";
-import { CloudOff, Download, TriangleAlert } from "lucide-react-native";
+import { CloudOfflineIcon, DownloadIcon, AlertIcon } from "@/ui/icons";
 import { useTheme, useUiColors } from "@/contexts/ThemeContext";
 import type { AccountClient } from "@/core/api/AccountClient";
 import { fitMessage } from "@/core/plugins/compat";
@@ -453,7 +453,7 @@ export const PluginWebView = forwardRef<
       return (
         <EmptyState
           className="flex-1"
-          icon={Download}
+          icon={DownloadIcon}
           title={misfit.title}
           hint={misfit.hint}
         />
@@ -464,7 +464,7 @@ export const PluginWebView = forwardRef<
       return (
         <EmptyState
           className="flex-1"
-          icon={CloudOff}
+          icon={CloudOfflineIcon}
           title={t("pluginWebview.pluginWebView.youReOffline")}
           hint={t("pluginWebview.pluginWebView.runsOnYourServerSo", {
             name: plugin.name,
@@ -482,7 +482,7 @@ export const PluginWebView = forwardRef<
       return (
         <EmptyState
           className="flex-1"
-          icon={TriangleAlert}
+          icon={AlertIcon}
           title={state.title}
           hint={state.message}
           action={

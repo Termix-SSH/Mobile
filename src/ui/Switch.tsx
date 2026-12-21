@@ -3,7 +3,7 @@ import Animated, {
   useAnimatedStyle,
   withTiming,
 } from "react-native-reanimated";
-import { Check } from "lucide-react-native";
+import { CheckIcon } from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useReduceMotion } from "./motion";
 
@@ -67,9 +67,7 @@ export function Checkbox({
       accessibilityState={{ checked, disabled: !!disabled }}
       className={`h-4 w-4 items-center justify-center border ${checked ? "border-accent-brand bg-accent-brand" : "border-input bg-transparent"} ${disabled ? "opacity-50" : ""}`}
     >
-      {checked ? (
-        <Check size={12} strokeWidth={3} color={color("background")} />
-      ) : null}
+      {checked ? <CheckIcon size={12} color={color("background")} /> : null}
     </Pressable>
   );
 }

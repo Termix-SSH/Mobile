@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { AppState, Keyboard, View, Pressable } from "react-native";
-import { Lock, ChevronLeft } from "lucide-react-native";
+import { LockIcon, ChevronLeftIcon } from "@/ui/icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useAppLock } from "@/contexts/AppLockContext";
 import { PinPad, PIN_LENGTH, Text } from "@/ui";
@@ -113,7 +113,7 @@ export function LockScreen({
           style={{ left: insets.left + 20 }}
           hitSlop={12}
         >
-          <ChevronLeft size={20} color={color("muted-foreground")} />
+          <ChevronLeftIcon size={20} color={color("muted-foreground")} />
           <Text className="text-sm text-muted-foreground">
             {tr("components.lockScreen.cancel")}
           </Text>
@@ -121,7 +121,7 @@ export function LockScreen({
       ) : null}
 
       <View className="mb-5 h-14 w-14 items-center justify-center border border-accent-brand/40 bg-accent-brand/10">
-        <Lock size={26} color={color("accent-brand")} />
+        <LockIcon size={26} color={color("accent-brand")} />
       </View>
       <Text
         weight="bold"

@@ -1,4 +1,4 @@
-import { LayoutGrid } from "lucide-react-native";
+import { AppsIcon } from "@/ui/icons";
 import type { FeatureContext, FeatureDef } from "@/core/features/types";
 import { cachedItems } from "./api";
 import { HomepageCard, LINKS_INSTANCE, PLUGIN_ID } from "./HomepageCard";
@@ -38,7 +38,7 @@ export const homepageFeature: FeatureDef = {
     {
       id: "homepage",
       title: t("homepage.register.homepage"),
-      icon: LayoutGrid,
+      icon: AppsIcon,
       order: 60,
       instances: homepageInstances,
       component: HomepageCard,

@@ -7,7 +7,7 @@ import {
   useCallback,
 } from "react";
 import { View, ScrollView, RefreshControl, Pressable } from "react-native";
-import { Zap } from "lucide-react-native";
+import { ZapIcon } from "@/ui/icons";
 import { ServerMetrics, SSHHost } from "@/types";
 import { Text } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
@@ -470,7 +470,7 @@ function MetricsView({
                 onPress={() => runQuickAction(qa.snippetId, qa.name)}
                 className="flex-row items-center gap-1.5 border border-accent-brand/40 bg-accent-brand/10 px-2.5 py-1.5 active:opacity-80"
               >
-                <Zap size={12} color={color("accent-brand")} />
+                <ZapIcon size={12} color={color("accent-brand")} />
                 <Text className="text-[11px] text-accent-text">{qa.name}</Text>
               </Pressable>
             ))}

@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { View, ScrollView, Pressable, RefreshControl } from "react-native";
 import { useRouter } from "expo-router";
-import { Plus, Copy, Trash2, Key, KeyRound } from "lucide-react-native";
+import { PlusIcon, CopyIcon, TrashIcon, KeyIcon } from "@/ui/icons";
 import * as Clipboard from "expo-clipboard";
 import { UserInfo } from "@/types";
 import {
@@ -176,7 +176,7 @@ export default function ApiKeys() {
           hitSlop={8}
           className="h-9 w-9 items-center justify-center"
         >
-          <Plus size={20} color={color("accent-brand")} />
+          <PlusIcon size={20} color={color("accent-brand")} />
         </Pressable>
       }
     >
@@ -208,7 +208,7 @@ export default function ApiKeys() {
 
           {keys.length === 0 ? (
             <EmptyState
-              icon={KeyRound}
+              icon={KeyIcon}
               title={t("settings.apiKeys.noApiKeysYet")}
             />
           ) : (
@@ -217,7 +217,7 @@ export default function ApiKeys() {
                 key={k.id}
                 className="flex-row items-start gap-3 border border-border bg-card p-3"
               >
-                <Key
+                <KeyIcon
                   size={16}
                   color={color("muted-foreground")}
                   style={{ marginTop: 2 }}
@@ -258,7 +258,7 @@ export default function ApiKeys() {
                   hitSlop={8}
                   className="mt-0.5"
                 >
-                  <Trash2 size={16} color={color("destructive")} />
+                  <TrashIcon size={16} color={color("destructive")} />
                 </Pressable>
               </View>
             ))
@@ -271,7 +271,7 @@ export default function ApiKeys() {
         scroll
         visible={createDialog || !!newKeySecret}
         onClose={closeCreate}
-        icon={<Key size={20} color={color("accent-brand")} />}
+        icon={<KeyIcon size={20} color={color("accent-brand")} />}
         title={
           newKeySecret
             ? t("settings.apiKeys.keyCreatedCopyItNow")
@@ -290,7 +290,7 @@ export default function ApiKeys() {
                   await Clipboard.setStringAsync(newKeySecret);
                   toast.success(t("settings.apiKeys.apiKeyCopied"));
                 }}
-                icon={<Copy size={14} color={color("foreground")} />}
+                icon={<CopyIcon size={14} color={color("foreground")} />}
               >
                 {t("settings.apiKeys.copy")}
               </Button>

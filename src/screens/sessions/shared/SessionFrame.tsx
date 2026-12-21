@@ -1,5 +1,5 @@
 import { View, ActivityIndicator, ScrollView } from "react-native";
-import { AlertCircle, RotateCcw } from "lucide-react-native";
+import { AlertIcon, SyncIcon } from "@/ui/icons";
 import { Text, Button } from "@/ui";
 import { ScreenHeader } from "@/components/Screen";
 import { useThemeColor } from "@/contexts/ThemeContext";
@@ -103,7 +103,7 @@ export function SessionFrame({
         <ConnectionError failure={failure} onRetry={onRetry} />
       ) : status === "error" ? (
         <View className="flex-1 items-center justify-center gap-3 px-8">
-          <AlertCircle size={36} color={color("destructive")} />
+          <AlertIcon size={36} color={color("destructive")} />
           <Text className="text-center text-sm leading-5 text-muted-foreground">
             {errorMessage ||
               t("sessions.shared.sessionFrame.somethingWentWrong")}
@@ -112,7 +112,7 @@ export function SessionFrame({
             <Button
               variant="muted"
               size="sm"
-              icon={<RotateCcw size={14} color={color("foreground")} />}
+              icon={<SyncIcon size={14} color={color("foreground")} />}
               onPress={onRetry}
             >
               {t("sessions.shared.sessionFrame.retry")}
@@ -122,7 +122,7 @@ export function SessionFrame({
       ) : status === "empty" ? (
         <View className="flex-1 items-center justify-center gap-3 px-8">
           {emptyIcon ?? (
-            <AlertCircle size={32} color={color("muted-foreground")} />
+            <AlertIcon size={32} color={color("muted-foreground")} />
           )}
           <Text className="text-center text-sm text-muted-foreground">
             {emptyMessage}
@@ -131,7 +131,7 @@ export function SessionFrame({
             <Button
               variant="ghost"
               size="sm"
-              icon={<RotateCcw size={14} color={color("foreground")} />}
+              icon={<SyncIcon size={14} color={color("foreground")} />}
               onPress={onRetry}
             >
               {t("sessions.shared.sessionFrame.refresh")}

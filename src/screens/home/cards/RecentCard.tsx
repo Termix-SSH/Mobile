@@ -1,5 +1,5 @@
 import { View } from "react-native";
-import { Clock } from "lucide-react-native";
+import { ClockIcon } from "@/ui/icons";
 import { useRecentHosts } from "@/core/hosts/recent";
 import type { HomeCardProps } from "@/core/features/types";
 import { ListRow, Text } from "@/ui";
@@ -18,7 +18,7 @@ export function RecentCard({ accountId }: HomeCardProps) {
   if (recent.length === 0) return null;
 
   return (
-    <HomeCard title={t("home.cards.recentCard.recent")} icon={Clock}>
+    <HomeCard title={t("home.cards.recentCard.recent")} icon={ClockIcon}>
       <View>
         {recent.map((host, index) => (
           <ListRow

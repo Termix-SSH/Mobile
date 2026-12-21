@@ -1,5 +1,5 @@
 import { View } from "react-native";
-import { Cpu } from "lucide-react-native";
+import { CpuIcon } from "@/ui/icons";
 import { ServerMetrics } from "@/types";
 import { Text } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
@@ -23,7 +23,7 @@ export function CpuWidget({
 
   return (
     <WidgetCard
-      icon={<Cpu size={15} color={color("accent-brand")} />}
+      icon={<CpuIcon size={15} color={color("accent-brand")} />}
       title={t("hostMetrics.widgets.cpuWidget.cpu")}
       trailing={
         <Text className="text-xs text-muted-foreground">{pct(percent)}</Text>

@@ -1,7 +1,7 @@
 import { useCallback } from "react";
 import { View, Linking } from "react-native";
 import * as Clipboard from "expo-clipboard";
-import { Shield, Copy, ExternalLink } from "lucide-react-native";
+import { ShieldIcon, CopyIcon, LinkExternalIcon } from "@/ui/icons";
 import { Sheet, SheetBody, Button, Text } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { showToast } from "@/utils/toast";
@@ -46,7 +46,7 @@ export function TailscaleCheckDialog({
       scroll
       visible={visible}
       onClose={onCancel}
-      icon={<Shield size={18} color={color("accent-brand")} />}
+      icon={<ShieldIcon size={18} color={color("accent-brand")} />}
       title={title || t("dialogs.tailscaleCheckDialog.tailscaleSshCheck")}
       description={
         message ||
@@ -61,7 +61,7 @@ export function TailscaleCheckDialog({
             variant="muted"
             onPress={handleCopy}
             disabled={!url}
-            icon={<Copy size={13} color={color("accent-brand")} />}
+            icon={<CopyIcon size={13} color={color("accent-brand")} />}
             className="flex-1"
           >
             {t("dialogs.tailscaleCheckDialog.copyUrl")}
@@ -70,7 +70,9 @@ export function TailscaleCheckDialog({
             variant="default"
             onPress={handleOpenBrowser}
             disabled={!url}
-            icon={<ExternalLink size={13} color={color("accent-foreground")} />}
+            icon={
+              <LinkExternalIcon size={13} color={color("accent-foreground")} />
+            }
             className="flex-1"
           >
             {t("dialogs.tailscaleCheckDialog.openBrowser")}

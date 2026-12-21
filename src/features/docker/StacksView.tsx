@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 import { ScreenHeader } from "@/components/Screen";
 import { ActivityIndicator, Pressable, ScrollView, View } from "react-native";
-import { Layers } from "lucide-react-native";
+import { StackIcon } from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { MONO_FONT } from "@/constants/fonts";
 import { usePoll } from "@/core/exec";
@@ -57,7 +57,7 @@ export function StacksView({ backend }: { backend: DockerBackend }) {
   if (error) {
     return (
       <EmptyState
-        icon={Layers}
+        icon={StackIcon}
         title={t("docker.stacksView.noStacks")}
         hint={error}
       />
@@ -73,7 +73,7 @@ export function StacksView({ backend }: { backend: DockerBackend }) {
   if (stacks.length === 0) {
     return (
       <EmptyState
-        icon={Layers}
+        icon={StackIcon}
         title={t("docker.stacksView.noStacks")}
         hint={t("docker.stacksView.composeProjectsOnThisHost")}
       />
@@ -89,7 +89,7 @@ export function StacksView({ backend }: { backend: DockerBackend }) {
           onPress={() => setOpen(s)}
           className="flex-row items-center gap-2.5 border border-border bg-card px-3 py-3 active:bg-muted/30"
         >
-          <Layers size={15} color={color("muted-foreground")} />
+          <StackIcon size={15} color={color("muted-foreground")} />
           <View className="min-w-0 flex-1">
             <Text
               weight="medium"
@@ -145,7 +145,7 @@ function StackScreen({
       <ScreenHeader title={stack.name} onBack={onBack} />
       {error ? (
         <EmptyState
-          icon={Layers}
+          icon={StackIcon}
           title={t("docker.stacksView.couldNotLoadTheStack")}
           hint={error}
         />

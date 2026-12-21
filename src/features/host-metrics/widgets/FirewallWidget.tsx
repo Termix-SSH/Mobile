@@ -1,5 +1,5 @@
 import { View } from "react-native";
-import { Shield } from "lucide-react-native";
+import { ShieldIcon } from "@/ui/icons";
 import { ServerMetrics } from "@/types";
 import { Text, Badge } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
@@ -15,7 +15,7 @@ export function FirewallWidget({ metrics }: { metrics: ServerMetrics }) {
 
   return (
     <WidgetCard
-      icon={<Shield size={15} color={color("accent-brand")} />}
+      icon={<ShieldIcon size={15} color={color("accent-brand")} />}
       title={t("hostMetrics.widgets.firewallWidget.firewall")}
       trailing={
         <Badge variant={status === "active" ? "success" : "muted"}>

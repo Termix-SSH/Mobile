@@ -1,4 +1,4 @@
-import { Box, Container } from "lucide-react-native";
+import { PackageIcon, ContainerIcon } from "@/ui/icons";
 import type { FeatureDef, SessionTabProps } from "@/core/features/types";
 import { isSshHost } from "@/utils/hosts";
 import { Docker } from "./Docker";
@@ -22,7 +22,7 @@ export const dockerFeature: FeatureDef = {
   sessionTabs: [
     {
       type: "docker",
-      icon: Container,
+      icon: ContainerIcon,
       titleSuffix: () => "Docker",
       shortLabel: () => "Docker",
       needsOneOf: [["exec"], ["server"]],
@@ -37,7 +37,7 @@ export const dockerFeature: FeatureDef = {
     {
       id: "docker.open",
       label: t("docker.register.docker"),
-      icon: Box,
+      icon: PackageIcon,
       group: "connect",
       order: 30,
       isAvailable: dockerOn,
@@ -49,7 +49,7 @@ export const dockerFeature: FeatureDef = {
       id: "docker",
       label: t("docker.register.docker"),
       description: t("docker.register.containersLogsAndStats"),
-      icon: Box,
+      icon: PackageIcon,
       order: 30,
       tabType: "docker",
       isAvailable: dockerOn,

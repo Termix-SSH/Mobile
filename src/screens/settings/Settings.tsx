@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { ScrollView, View } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import Constants from "expo-constants";
-import { Search } from "lucide-react-native";
+import { SearchIcon } from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { Screen } from "@/components/Screen";
 import { Input, SettingsLinkRow, Text } from "@/ui";
@@ -52,7 +52,7 @@ export default function Settings() {
           autoCapitalize="none"
           autoCorrect={false}
           returnKeyType="search"
-          leading={<Search size={15} color={color("muted-foreground")} />}
+          leading={<SearchIcon size={15} color={color("muted-foreground")} />}
           accessibilityLabel={t("settings.searchSettings")}
         />
 

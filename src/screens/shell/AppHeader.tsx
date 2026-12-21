@@ -1,12 +1,12 @@
 import { Pressable, View } from "react-native";
 import { router } from "expo-router";
 import {
-  Bell,
-  ChevronDown,
-  Search,
-  Server,
-  Smartphone,
-} from "lucide-react-native";
+  BellIcon,
+  ChevronDownIcon,
+  SearchIcon,
+  ServerIcon,
+  DeviceMobileIcon,
+} from "@/ui/icons";
 import { useAppContext } from "@/contexts/AppContext";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import {
@@ -47,7 +47,7 @@ export function AccountButton() {
   const color = useThemeColor();
   const account = useActiveAccount();
   const { openAccountSwitcher } = useAppContext();
-  const Icon = account.kind === "local" ? Smartphone : Server;
+  const Icon = account.kind === "local" ? DeviceMobileIcon : ServerIcon;
   return (
     <Pressable
       onPress={openAccountSwitcher}
@@ -68,7 +68,7 @@ export function AccountButton() {
           >
             {accountLabel(account)}
           </Text>
-          <ChevronDown size={16} color={color("muted-foreground")} />
+          <ChevronDownIcon size={16} color={color("muted-foreground")} />
         </View>
         <Text className="text-meta text-muted-foreground" numberOfLines={1}>
           {accountLine(account)}
@@ -87,7 +87,7 @@ export function SearchButton() {
       size="icon"
       accessibilityLabel={t("shell.appHeader.search")}
       onPress={palette.open}
-      icon={<Search size={18} color={color("muted-foreground")} />}
+      icon={<SearchIcon size={18} color={color("muted-foreground")} />}
     />
   );
 }
@@ -109,7 +109,7 @@ export function NotificationsButton() {
             : t("shell.appHeader.notifications")
         }
         onPress={() => router.push("/tabs/settings/Notifications" as never)}
-        icon={<Bell size={18} color={color("muted-foreground")} />}
+        icon={<BellIcon size={18} color={color("muted-foreground")} />}
       />
       {unread > 0 ? (
         <View

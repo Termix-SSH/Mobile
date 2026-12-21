@@ -1,6 +1,6 @@
 import { Fragment, useEffect, useState } from "react";
 import { Pressable, ScrollView, StyleSheet, View } from "react-native";
-import { ChevronsUpDown } from "lucide-react-native";
+import { UnfoldIcon } from "@/ui/icons";
 import { Sheet, SheetRow, Text } from "@/ui";
 import { useUiColors } from "@/contexts/ThemeContext";
 import { useWindowInfo } from "@/utils/window-class";
@@ -84,7 +84,7 @@ export default function KeyRowBar({
             borderRightColor: ui.border,
           }}
         >
-          <ChevronsUpDown size={12} color={ui.textMuted} />
+          <UnfoldIcon size={12} color={ui.textMuted} />
           <Text
             className="text-2xs uppercase text-muted-foreground"
             numberOfLines={1}

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { View } from "react-native";
-import { Lock } from "lucide-react-native";
+import { LockIcon } from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { PinPad, PIN_LENGTH, Sheet, SheetBody, Text } from "@/ui";
 import { t } from "@/i18n";
@@ -72,7 +72,7 @@ export function PinSheet({
             })
           : description
       }
-      icon={<Lock size={15} color={color("accent-brand")} />}
+      icon={<LockIcon size={15} color={color("accent-brand")} />}
     >
       <SheetBody>
         <View className="items-center py-4">

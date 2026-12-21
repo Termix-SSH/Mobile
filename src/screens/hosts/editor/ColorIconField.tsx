@@ -1,5 +1,5 @@
 import { Pressable, View } from "react-native";
-import { Check, Slash } from "lucide-react-native";
+import { CheckIcon, CircleSlashIcon } from "@/ui/icons";
 import { Field, LOOK_COLORS, LOOK_ICONS, Text } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { t } from "@/i18n";
@@ -31,6 +31,12 @@ const HOST_ICONS = [
   "smartphone",
 ];
 
+// Several ids share a drawing, as in core. Show each drawing once.
+const SHOWN_ICONS = HOST_ICONS.filter(
+  (id, i) =>
+    HOST_ICONS.findIndex((other) => LOOK_ICONS[other] === LOOK_ICONS[id]) === i,
+);
+
 export function ColorIconField({
   color: value,
   icon,
@@ -54,7 +60,7 @@ export function ColorIconField({
             accessibilityState={{ selected: value === null }}
             className={`h-11 w-11 items-center justify-center border ${value === null ? "border-foreground" : "border-border"}`}
           >
-            <Slash size={16} color={muted} />
+            <CircleSlashIcon size={16} color={muted} />
           </Pressable>
           {LOOK_COLORS.map((c) => (
             <Pressable
@@ -71,7 +77,7 @@ export function ColorIconField({
                 style={{ backgroundColor: c }}
                 className="h-8 w-8 items-center justify-center"
               >
-                {value === c ? <Check size={16} color="#ffffff" /> : null}
+                {value === c ? <CheckIcon size={16} color="#ffffff" /> : null}
               </View>
             </Pressable>
           ))}
@@ -90,9 +96,9 @@ export function ColorIconField({
               {t("hosts.editor.colorIconField.none")}
             </Text>
           </Pressable>
-          {HOST_ICONS.map((name) => {
+          {SHOWN_ICONS.map((name) => {
             const Icon = LOOK_ICONS[name];
-            const selected = icon === name;
+            const selected = !!icon && LOOK_ICONS[icon] === Icon;
             return (
               <Pressable
                 key={name}

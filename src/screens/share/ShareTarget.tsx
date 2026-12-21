@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ActivityIndicator, FlatList, Pressable, View } from "react-native";
 import { useIncomingShare } from "expo-sharing";
-import { File as FileIcon, Server } from "lucide-react-native";
+import { FileIcon, ServerIcon } from "@/ui/icons";
 import { Screen } from "@/components/Screen";
 import { useUiColors } from "@/contexts/ThemeContext";
 import { useAccounts, accountLabel } from "@/core/accounts";
@@ -36,7 +36,7 @@ function HostPicker({ onPick }: { onPick: (host: SSHHost) => void }) {
       keyExtractor={(h) => String(h.id)}
       ListEmptyComponent={
         <EmptyState
-          icon={Server}
+          icon={ServerIcon}
           title={t("share.shareTarget.noSshHostsHere")}
         />
       }
@@ -45,7 +45,7 @@ function HostPicker({ onPick }: { onPick: (host: SSHHost) => void }) {
           index={index}
           title={item.name || item.ip}
           meta={`${item.username}@${item.ip}:${item.port}`}
-          icon={<Server size={15} color={colors.textMuted} />}
+          icon={<ServerIcon size={15} color={colors.textMuted} />}
           onPress={() => onPick(item)}
         />
       )}

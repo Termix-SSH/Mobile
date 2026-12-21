@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { View } from "react-native";
-import { History } from "lucide-react-native";
+import { HistoryIcon } from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import type { MetricPoint } from "@/core/data/types";
 import { usePoll } from "@/core/exec";
@@ -72,7 +72,7 @@ export function HistoryCard({
   const stroke = color("accent-brand");
   return (
     <WidgetCard
-      icon={<History size={14} color={color("muted-foreground")} />}
+      icon={<HistoryIcon size={14} color={color("muted-foreground")} />}
       title={t("hostMetrics.historyCard.history")}
     >
       {/* Keyed by range so a new range loads at once and polls from there. */}

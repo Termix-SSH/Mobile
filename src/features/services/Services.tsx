@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 import { Pressable, RefreshControl, ScrollView, View } from "react-native";
-import { Cog, Search } from "lucide-react-native";
+import { GearIcon, SearchIcon } from "@/ui/icons";
 import { useExecTarget, usePoll, type ExecRunner } from "@/core/exec";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { ExecGate, SessionFrame } from "@/screens/sessions/shared";
@@ -178,7 +178,7 @@ export function ServicesView({
             ? t("services.noServicesMatch")
             : t("services.noServicesFound")
       }
-      emptyIcon={<Cog size={32} color={color("muted-foreground")} />}
+      emptyIcon={<GearIcon size={32} color={color("muted-foreground")} />}
       toolbar={
         noInit ? undefined : (
           <View className="gap-2.5 px-3 py-2.5">
@@ -202,7 +202,7 @@ export function ServicesView({
                   autoCapitalize="none"
                   autoCorrect={false}
                   leading={
-                    <Search size={15} color={color("muted-foreground")} />
+                    <SearchIcon size={15} color={color("muted-foreground")} />
                   }
                 />
                 <Tabs<Filter>

@@ -1,12 +1,11 @@
 import { forwardRef } from "react";
 import {
-  Keyboard,
-  Layers,
-  ScrollText,
-  Search,
-  SquareTerminal,
-  Terminal as TerminalIcon,
-} from "lucide-react-native";
+  CommandPaletteIcon,
+  StackIcon,
+  LogIcon,
+  SearchIcon,
+  TerminalIcon,
+} from "@/ui/icons";
 import type { FeatureDef, SessionTabProps } from "@/core/features/types";
 import { isSshHost, toTerminalHostConfig } from "@/utils/hosts";
 import { Terminal, type TerminalHandle } from "./Terminal";
@@ -71,7 +70,7 @@ export const terminalFeature: FeatureDef = {
   sessionTabs: [
     {
       type: "terminal",
-      icon: SquareTerminal,
+      icon: TerminalIcon,
       titleSuffix: () => "",
       shortLabel: () => "SSH",
       needs: ["shell"],
@@ -140,7 +139,7 @@ export const terminalFeature: FeatureDef = {
     {
       id: "terminal.find",
       label: t("terminal.register.find"),
-      icon: Search,
+      icon: SearchIcon,
       order: 10,
       // Find needs the native terminal.
       isAvailable: ({ session, handle }) =>
@@ -150,7 +149,7 @@ export const terminalFeature: FeatureDef = {
     {
       id: "terminal.tmuxWindows",
       label: t("terminal.register.tmuxWindows"),
-      icon: Layers,
+      icon: StackIcon,
       order: 20,
       isAvailable: ({ session }) => session.type === "terminal",
       run: ({ handle }) => handle?.command?.("tmux.windows"),
@@ -158,7 +157,7 @@ export const terminalFeature: FeatureDef = {
     {
       id: "terminal.connectionLog",
       label: t("terminal.register.connectionLog"),
-      icon: ScrollText,
+      icon: LogIcon,
       order: 25,
       isAvailable: ({ session }) => session.type === "terminal",
       run: ({ handle }) => handle?.command?.("connection.log"),
@@ -166,7 +165,7 @@ export const terminalFeature: FeatureDef = {
     {
       id: "terminal.keyRows",
       label: t("terminal.register.keyRowsForThisHost"),
-      icon: Keyboard,
+      icon: CommandPaletteIcon,
       order: 30,
       isAvailable: ({ session }) => session.type === "terminal",
       view: HostKeyRowsView,

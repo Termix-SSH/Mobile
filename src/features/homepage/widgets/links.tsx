@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 import { Pressable, TextInput, View } from "react-native";
-import { ExternalLink, Search } from "lucide-react-native";
+import { LinkExternalIcon, SearchIcon } from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { usePoll } from "@/core/exec";
 import { ListRow, Text } from "@/ui";
@@ -155,7 +155,7 @@ function LinkRows({
             </Text>
           }
           trailing={
-            <ExternalLink size={14} color={color("muted-foreground")} />
+            <LinkExternalIcon size={14} color={color("muted-foreground")} />
           }
           onPress={() => openUrl(link.url)}
         />
@@ -247,7 +247,7 @@ function SearchBox({
   };
   return (
     <View className="flex-row items-center gap-2 border border-border bg-background px-2.5">
-      <Search size={14} color={color("muted-foreground")} />
+      <SearchIcon size={14} color={color("muted-foreground")} />
       <TextInput
         value={query}
         onChangeText={setQuery}

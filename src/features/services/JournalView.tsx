@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ActivityIndicator, AppState, ScrollView, View } from "react-native";
-import { ScrollText } from "lucide-react-native";
+import { LogIcon } from "@/ui/icons";
 import { MONO_FONT } from "@/constants/fonts";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { Button, EmptyState, Tabs, Text } from "@/ui";
@@ -103,7 +103,7 @@ export function JournalView({
   if (!journal) {
     return (
       <EmptyState
-        icon={ScrollText}
+        icon={LogIcon}
         title={t("services.journalView.noJournal")}
         hint={t("services.journalView.thisHostDoesNotKeep")}
       />
@@ -157,7 +157,7 @@ export function JournalView({
         </View>
       ) : entries.length === 0 && !error ? (
         <EmptyState
-          icon={ScrollText}
+          icon={LogIcon}
           title={t("services.journalView.nothingLogged")}
           hint={t("services.journalView.tryAnotherLevel")}
         />

@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ScrollView, View } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { RefreshCw } from "lucide-react-native";
+import { SyncIcon } from "@/ui/icons";
 import {
   accountLabel,
   accounts,
@@ -152,7 +152,7 @@ export default function SyncSettings() {
                 <Button
                   variant="muted"
                   size="sm"
-                  icon={<RefreshCw size={14} color={color("foreground")} />}
+                  icon={<SyncIcon size={14} color={color("foreground")} />}
                   loading={busy || status.state === "syncing"}
                   onPress={() => void syncNow()}
                   disabled={status.state === "signed_out"}

@@ -1,5 +1,5 @@
 import { View } from "react-native";
-import { Gpu } from "lucide-react-native";
+import { ZapIcon } from "@/ui/icons";
 import { ServerMetrics } from "@/types";
 import { Text } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
@@ -16,7 +16,7 @@ export function GpuWidget({ metrics }: { metrics: ServerMetrics }) {
 
   return (
     <WidgetCard
-      icon={<Gpu size={15} color={color("accent-brand")} />}
+      icon={<ZapIcon size={15} color={color("accent-brand")} />}
       title={
         gpu.gpus.length > 1
           ? t("hostMetrics.widgets.gpuWidget.gpus", { count: gpu.gpus.length })

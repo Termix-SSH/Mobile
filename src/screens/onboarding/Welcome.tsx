@@ -2,12 +2,12 @@ import { useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import {
-  ChevronRight,
-  Download,
-  Languages,
-  Server,
-  Smartphone,
-} from "lucide-react-native";
+  ChevronRightIcon,
+  DownloadIcon,
+  GlobeIcon,
+  ServerIcon,
+  DeviceMobileIcon,
+} from "@/ui/icons";
 import { Button, Label, Sheet, SheetRow, Text } from "@/ui";
 import { ScreenHeader } from "@/components/Screen";
 import { useThemeColor } from "@/contexts/ThemeContext";
@@ -65,7 +65,7 @@ function Choice({
           {body}
         </Text>
       </View>
-      <ChevronRight size={18} color={color("muted-foreground")} />
+      <ChevronRightIcon size={18} color={color("muted-foreground")} />
     </Pressable>
   );
 }
@@ -160,7 +160,7 @@ export default function Welcome({
     >
       <View className="gap-2">
         <View className="h-14 w-14 items-center justify-center border border-accent-brand/40 bg-accent-brand/10">
-          <Server size={28} color={accent} />
+          <ServerIcon size={28} color={accent} />
         </View>
         <Text
           weight="bold"
@@ -176,7 +176,7 @@ export default function Welcome({
       <View className="gap-3">
         <Choice
           primary
-          icon={<Smartphone size={20} color={accent} />}
+          icon={<DeviceMobileIcon size={20} color={accent} />}
           title={t("onboarding.welcome.useWithoutAServer")}
           body={t("onboarding.welcome.hostsCredentialsAndSnippetsAre", {
             deviceWord,
@@ -184,13 +184,13 @@ export default function Welcome({
           onPress={() => onDone("standalone")}
         />
         <Choice
-          icon={<Server size={20} color={fg} />}
+          icon={<ServerIcon size={20} color={fg} />}
           title={t("onboarding.welcome.linkATermixServer")}
           body={t("onboarding.welcome.syncYourHostsCredentialsSnippets")}
           onPress={() => onDone("link")}
         />
         <Choice
-          icon={<Download size={20} color={fg} />}
+          icon={<DownloadIcon size={20} color={fg} />}
           title={t("onboarding.welcome.import")}
           body={t("onboarding.welcome.bringHostsFromATermix")}
           onPress={() => setView("import")}
@@ -203,11 +203,11 @@ export default function Welcome({
         accessibilityLabel={`${t("settings.language.label")}: ${currentLanguageLabel()}`}
         className="min-h-11 flex-row items-center justify-center gap-2 self-center px-3 active:opacity-70"
       >
-        <Languages size={16} color={color("muted-foreground")} />
+        <GlobeIcon size={16} color={color("muted-foreground")} />
         <Text className="text-sm text-muted-foreground">
           {currentLanguageLabel()}
         </Text>
-        <ChevronRight size={14} color={color("muted-foreground")} />
+        <ChevronRightIcon size={14} color={color("muted-foreground")} />
       </Pressable>
 
       <Sheet

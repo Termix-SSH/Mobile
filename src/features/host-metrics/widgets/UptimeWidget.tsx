@@ -1,4 +1,4 @@
-import { Clock } from "lucide-react-native";
+import { ClockIcon } from "@/ui/icons";
 import { ServerMetrics } from "@/types";
 import { Text } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
@@ -25,7 +25,7 @@ export function UptimeWidget({ metrics }: { metrics: ServerMetrics }) {
 
   return (
     <WidgetCard
-      icon={<Clock size={15} color={color("accent-brand")} />}
+      icon={<ClockIcon size={15} color={color("accent-brand")} />}
       title={t("hostMetrics.widgets.uptimeWidget.uptime")}
     >
       <Text weight="bold" className="text-lg text-foreground">

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Pressable, View } from "react-native";
-import { Activity } from "lucide-react-native";
+import { PulseIcon } from "@/ui/icons";
 import { ServerMetrics } from "@/types";
 import { Text } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
@@ -40,7 +40,7 @@ export function ProcessesWidget({ metrics }: { metrics: ServerMetrics }) {
 
   return (
     <WidgetCard
-      icon={<Activity size={15} color={color("accent-brand")} />}
+      icon={<PulseIcon size={15} color={color("accent-brand")} />}
       title={t("hostMetrics.widgets.processesWidget.processes")}
       trailing={
         proc?.total != null ? (

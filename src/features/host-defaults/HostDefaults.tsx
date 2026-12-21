@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 import { useRouter } from "expo-router";
-import { ArrowLeft, ChevronRight } from "lucide-react-native";
+import { ArrowLeftIcon, ChevronRightIcon } from "@/ui/icons";
 import { Screen } from "@/components/Screen";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useRepositories } from "@/core/data/hooks";
@@ -101,7 +101,7 @@ export default function HostDefaults() {
       accessibilityLabel={t("hostDefaults.back")}
       hitSlop={8}
     >
-      <ArrowLeft size={20} color={color("foreground")} />
+      <ArrowLeftIcon size={20} color={color("foreground")} />
     </Pressable>
   );
 
@@ -307,7 +307,7 @@ function Row({
             >
               {describeRow(row, loginName)}
             </Text>
-            <ChevronRight size={14} color={color("muted-foreground")} />
+            <ChevronRightIcon size={14} color={color("muted-foreground")} />
           </Pressable>
         )}
         {row.own && row.kind !== "readonly" ? (

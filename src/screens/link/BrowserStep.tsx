@@ -7,7 +7,7 @@ import {
   View,
 } from "react-native";
 import * as WebBrowser from "expo-web-browser";
-import { ArrowLeft, Globe, RefreshCw } from "lucide-react-native";
+import { ArrowLeftIcon, GlobeIcon, SyncIcon } from "@/ui/icons";
 import {
   WebView,
   type WebViewHandle,
@@ -360,7 +360,7 @@ export function BrowserStep({
           accessibilityLabel={t("link.browserStep.back")}
           className="h-11 flex-row items-center gap-1.5 px-2 active:bg-muted"
         >
-          <ArrowLeft size={20} color={color("foreground")} />
+          <ArrowLeftIcon size={20} color={color("foreground")} />
           <Text weight="medium" className="text-sm text-foreground">
             {t("link.browserStep.signIn")}
           </Text>
@@ -382,7 +382,7 @@ export function BrowserStep({
             accessibilityLabel={t("link.browserStep.reload")}
             className="h-11 w-11 items-center justify-center active:bg-muted"
           >
-            <RefreshCw size={17} color={color("foreground")} />
+            <SyncIcon size={17} color={color("foreground")} />
           </Pressable>
         ) : (
           <View className="w-11" />
@@ -391,7 +391,7 @@ export function BrowserStep({
 
       {authUrl ? (
         <View className="flex-1 items-center justify-center px-6">
-          <Globe size={38} color={accent} />
+          <GlobeIcon size={38} color={accent} />
           <Text weight="medium" className="mt-4 text-lg text-foreground">
             {t("link.browserStep.finishSigningInInYour")}
           </Text>

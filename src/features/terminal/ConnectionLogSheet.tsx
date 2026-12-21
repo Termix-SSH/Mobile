@@ -1,6 +1,6 @@
 import { ScrollView } from "react-native";
 import * as Clipboard from "expo-clipboard";
-import { Copy, ScrollText } from "lucide-react-native";
+import { CopyIcon, LogIcon } from "@/ui/icons";
 import { Button, Sheet, SheetBody, Text } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { toast } from "@/utils/toast";
@@ -27,11 +27,11 @@ export function ConnectionLogSheet({
       onClose={onClose}
       title={t("terminal.connectionLogSheet.connectionLog")}
       description={t("terminal.connectionLogSheet.copyItIntoABug")}
-      icon={<ScrollText size={16} color={color("accent-brand")} />}
+      icon={<LogIcon size={16} color={color("accent-brand")} />}
       footer={
         <Button
           variant="default"
-          icon={<Copy size={14} color={color("accent-brand")} />}
+          icon={<CopyIcon size={14} color={color("accent-brand")} />}
           onPress={copy}
         >
           {t("terminal.connectionLogSheet.copy")}

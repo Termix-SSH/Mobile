@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 import { View } from "react-native";
 import { router } from "expo-router";
-import { Bell } from "lucide-react-native";
+import { BellIcon } from "@/ui/icons";
 import { useClient } from "@/core/accounts";
 import type { AlertItem } from "@/core/api/modules/alerts";
 import { usePoll } from "@/core/exec";
@@ -53,7 +53,7 @@ export function AlertsCard({ accountId, active, refreshKey }: HomeCardProps) {
   return (
     <HomeCard
       title={t("home.cards.alertsCard.notifications")}
-      icon={Bell}
+      icon={BellIcon}
       meta={`${page?.unread ?? unread.length} unread`}
       action={t("home.cards.alertsCard.seeAll")}
       onAction={openInbox}

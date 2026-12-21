@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Pressable, View } from "react-native";
 import { router } from "expo-router";
-import { FileText, Play } from "lucide-react-native";
+import { CodeSquareIcon, PlayIcon } from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useLiveList, useRepositories } from "@/core/data/hooks";
 import { HomeCard } from "@/screens/home/HomeCard";
@@ -34,7 +34,7 @@ export function SnippetsCard() {
   return (
     <HomeCard
       title={t("snippets.snippetsCard.snippets")}
-      icon={FileText}
+      icon={CodeSquareIcon}
       action="All"
       onAction={() => router.push("/tabs/settings/Snippets" as never)}
     >
@@ -49,7 +49,7 @@ export function SnippetsCard() {
             })}
             className={`w-1/2 flex-row items-center gap-2 border-border px-3 py-2.5 active:bg-muted/40 ${index % 2 === 0 ? "border-r" : ""} ${index >= 2 ? "border-t" : ""}`}
           >
-            <Play size={13} color={color("accent-brand")} />
+            <PlayIcon size={13} color={color("accent-brand")} />
             <View className="min-w-0 flex-1">
               <Text className="text-[13px] text-foreground" numberOfLines={1}>
                 {snippet.name}

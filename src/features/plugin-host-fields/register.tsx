@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { View } from "react-native";
-import { Puzzle } from "lucide-react-native";
+import { PackageIcon } from "@/ui/icons";
 import { ChoiceRow, FakeSwitch, Field, Input, SettingRow, Text } from "@/ui";
 import { useClient } from "@/core/accounts";
 import { features, type FeatureRegistry } from "@/core/features/registry";
@@ -168,7 +168,7 @@ function sectionFor(
   return {
     id: `plugin:${plan.plugin.id}`,
     label: plan.plugin.name ?? humanize(plan.plugin.id),
-    icon: Puzzle,
+    icon: PackageIcon,
     group: ssh ? "ssh" : "feature",
     order: 100 + (plan.settings.editorOrder ?? 50),
     toggle: plan.toggle,

@@ -29,7 +29,8 @@
     "check:fdroid": "node scripts/check-fdroid.cjs",
     "bench": "jest -c jest.bench.config.js --runInBand",
     "sync:frame-policy": "node scripts/sync-frame-policy.cjs",
-    "sync:theme-tokens": "node scripts/sync-theme-tokens.cjs"
+    "sync:theme-tokens": "node scripts/sync-theme-tokens.cjs",
+    "sync:icons": "node scripts/sync-icons.cjs"
   },
   "dependencies": {
     "@expo-google-fonts/jetbrains-mono": "^0.4.1",
@@ -118,6 +119,7 @@
     "@commitlint/cli": "^21.3.0",
     "@commitlint/config-conventional": "^21.2.3",
     "@lezer/highlight": "^1.2.5",
+    "@primer/octicons": "^19.44.0",
     "@react-native/jest-preset": "^0.86.3",
     "@resvg/resvg-js": "^2.6.2",
     "@termix-ssh/plugin-sdk": "^2.13.1",

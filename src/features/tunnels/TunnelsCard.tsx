@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 import { View } from "react-native";
-import { ChevronRight, Network } from "lucide-react-native";
+import { ChevronRightIcon, ArrowSwitchIcon } from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useTerminalSessions } from "@/contexts/TerminalSessionsContext";
 import { useClient } from "@/core/accounts";
@@ -56,7 +56,7 @@ export function TunnelsCard({ accountId, active, refreshKey }: HomeCardProps) {
   return (
     <HomeCard
       title={t("tunnels.tunnelsCard.tunnels")}
-      icon={Network}
+      icon={ArrowSwitchIcon}
       meta={
         connected != null
           ? t("tunnels.tunnelsCard.runningOnServer", { connected })
@@ -77,7 +77,7 @@ export function TunnelsCard({ accountId, active, refreshKey }: HomeCardProps) {
                   {t("tunnels.tunnelsCard.tunnelCount", { count })}
                 </Text>
               }
-              trailing={<ChevronRight size={16} color={muted} />}
+              trailing={<ChevronRightIcon size={16} color={muted} />}
               onPress={() => void navigateToSessions(host, "tunnel")}
             />
           );

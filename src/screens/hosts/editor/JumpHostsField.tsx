@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Pressable, View } from "react-native";
-import { ArrowDown, ArrowUp, Plus, X } from "lucide-react-native";
+import { ArrowDownIcon, ArrowUpIcon, PlusIcon, XIcon } from "@/ui/icons";
 import { Button, Field, Input, Sheet, SheetBody, SheetRow, Text } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import type { SSHHost } from "@/types";
@@ -76,7 +76,7 @@ export function JumpHostsField({
             accessibilityLabel={t("hosts.editor.jumpHostsField.moveUp")}
             className={`h-11 w-11 items-center justify-center ${index === 0 ? "opacity-30" : "active:bg-muted"}`}
           >
-            <ArrowUp size={15} color={icon} />
+            <ArrowUpIcon size={15} color={icon} />
           </Pressable>
           <Pressable
             onPress={() => onChange(moveItem(value, index, index + 1))}
@@ -85,7 +85,7 @@ export function JumpHostsField({
             accessibilityLabel={t("hosts.editor.jumpHostsField.moveDown")}
             className={`h-11 w-11 items-center justify-center ${index === value.length - 1 ? "opacity-30" : "active:bg-muted"}`}
           >
-            <ArrowDown size={15} color={icon} />
+            <ArrowDownIcon size={15} color={icon} />
           </Pressable>
           <Pressable
             onPress={() => onChange(value.filter((v) => v !== id))}
@@ -93,14 +93,14 @@ export function JumpHostsField({
             accessibilityLabel={t("hosts.editor.jumpHostsField.removeJumpHost")}
             className="h-11 w-11 items-center justify-center active:bg-muted"
           >
-            <X size={15} color={color("destructive")} />
+            <XIcon size={15} color={color("destructive")} />
           </Pressable>
         </View>
       ))}
       <Button
         variant="muted"
         onPress={() => setPicking(true)}
-        icon={<Plus size={14} color={icon} />}
+        icon={<PlusIcon size={14} color={icon} />}
       >
         {t("hosts.editor.jumpHostsField.addJumpHost")}
       </Button>

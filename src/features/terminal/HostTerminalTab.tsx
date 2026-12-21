@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { Pressable, View } from "react-native";
-import { Plus, Trash2 } from "lucide-react-native";
+import { PlusIcon, TrashIcon } from "@/ui/icons";
 import { ChoiceRow, FakeSwitch, Input, Label, SettingRow, Text } from "@/ui";
 import { TERMINAL_THEMES } from "@/constants/terminal-themes";
 import { useThemeColor } from "@/contexts/ThemeContext";
@@ -319,7 +319,7 @@ function TerminalTab({ host, value, onChange }: HostFormTabProps) {
               onPress={() => setEnv(env.filter((_, j) => j !== i))}
               className="h-8 w-8 items-center justify-center"
             >
-              <Trash2 size={14} color={color("muted-foreground")} />
+              <TrashIcon size={14} color={color("muted-foreground")} />
             </Pressable>
           </View>
         ))}
@@ -328,7 +328,7 @@ function TerminalTab({ host, value, onChange }: HostFormTabProps) {
           onPress={() => setEnv([...env, { key: "", value: "" }])}
           className="min-h-11 flex-row items-center gap-2 border border-dashed border-border px-3"
         >
-          <Plus size={14} color={color("muted-foreground")} />
+          <PlusIcon size={14} color={color("muted-foreground")} />
           <Text className="text-row text-muted-foreground">
             {tr("terminal.hostTerminalTab.addVariable")}
           </Text>

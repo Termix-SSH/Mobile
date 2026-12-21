@@ -1,14 +1,14 @@
 import { useSyncExternalStore } from "react";
 import { FlatList, Pressable, View } from "react-native";
 import {
-  ArrowDownToLine,
-  ArrowUpFromLine,
-  FolderOpen,
-  Pause,
-  Play,
-  RotateCcw,
-  X,
-} from "lucide-react-native";
+  DownloadIcon,
+  UploadIcon,
+  FileDirectoryOpenFillIcon,
+  PauseIcon,
+  PlayIcon,
+  SyncIcon,
+  XIcon,
+} from "@/ui/icons";
 import { Button, EmptyState, InlineView, Text } from "@/ui";
 import { useUiColors } from "@/contexts/ThemeContext";
 import { formatFileSize } from "../utils/fileUtils";
@@ -84,9 +84,9 @@ function Row({
     <View className="gap-1.5 border-b border-border/40 px-3 py-2.5">
       <View className="flex-row items-center gap-2">
         {t.kind === "download" ? (
-          <ArrowDownToLine size={15} color={colors.textMuted} />
+          <DownloadIcon size={15} color={colors.textMuted} />
         ) : (
-          <ArrowUpFromLine size={15} color={colors.textMuted} />
+          <UploadIcon size={15} color={colors.textMuted} />
         )}
         <Text weight="bold" numberOfLines={1} className="flex-1 text-row">
           {t.name}
@@ -96,7 +96,7 @@ function Row({
             label={tr("fileManager.transfers.transfersPanel.pause")}
             onPress={() => manager.pause(t.id)}
           >
-            <Pause size={14} color={colors.text} />
+            <PauseIcon size={14} color={colors.text} />
           </IconButton>
         ) : null}
         {t.state === "paused" ? (
@@ -104,7 +104,7 @@ function Row({
             label={tr("fileManager.transfers.transfersPanel.resume")}
             onPress={() => manager.resume(t.id)}
           >
-            <Play size={14} color={colors.text} />
+            <PlayIcon size={14} color={colors.text} />
           </IconButton>
         ) : null}
         {t.state === "failed" || t.state === "cancelled" ? (
@@ -112,7 +112,7 @@ function Row({
             label={tr("fileManager.transfers.transfersPanel.tryAgain")}
             onPress={() => manager.retry(t.id)}
           >
-            <RotateCcw size={14} color={colors.text} />
+            <SyncIcon size={14} color={colors.text} />
           </IconButton>
         ) : null}
         {t.state === "done" && t.kind === "download" && onOpen ? (
@@ -120,7 +120,7 @@ function Row({
             label={tr("fileManager.transfers.transfersPanel.open")}
             onPress={() => onOpen(t)}
           >
-            <FolderOpen size={14} color={colors.text} />
+            <FileDirectoryOpenFillIcon size={14} color={colors.text} />
           </IconButton>
         ) : null}
         {isActive(t) ? (
@@ -128,7 +128,7 @@ function Row({
             label={tr("fileManager.transfers.transfersPanel.cancel")}
             onPress={() => manager.cancel(t.id)}
           >
-            <X size={14} color={colors.text} />
+            <XIcon size={14} color={colors.text} />
           </IconButton>
         ) : null}
       </View>

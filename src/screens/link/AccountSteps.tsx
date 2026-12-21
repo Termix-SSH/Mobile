@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Pressable, View } from "react-native";
-import { Eye, EyeOff } from "lucide-react-native";
+import { EyeIcon, EyeClosedIcon } from "@/ui/icons";
 import { Button, Field, Input, Text } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import type { AccountClient } from "@/core/api/AccountClient";
@@ -86,9 +86,9 @@ export function PasswordInput({
           }
         >
           {show ? (
-            <EyeOff size={16} color={color("muted-foreground")} />
+            <EyeClosedIcon size={16} color={color("muted-foreground")} />
           ) : (
-            <Eye size={16} color={color("muted-foreground")} />
+            <EyeIcon size={16} color={color("muted-foreground")} />
           )}
         </Pressable>
       }

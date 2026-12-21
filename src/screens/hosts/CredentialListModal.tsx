@@ -7,15 +7,15 @@ import {
   RefreshControl,
 } from "react-native";
 import {
-  X,
-  Plus,
-  Search,
-  KeyRound,
-  Lock,
-  Pencil,
-  Trash2,
-  ChevronRight,
-} from "lucide-react-native";
+  XIcon,
+  PlusIcon,
+  SearchIcon,
+  KeyIcon,
+  LockIcon,
+  PencilIcon,
+  TrashIcon,
+  ChevronRightIcon,
+} from "@/ui/icons";
 import { Credential } from "@/types";
 import {
   Text,
@@ -134,7 +134,7 @@ export default function CredentialListModal({
             variant="default"
             size="sm"
             onPress={openCreate}
-            icon={<Plus size={14} color={color("accent-brand")} />}
+            icon={<PlusIcon size={14} color={color("accent-brand")} />}
           >
             {tr("hosts.credentialListModal.add")}
           </Button>
@@ -148,7 +148,7 @@ export default function CredentialListModal({
             onChangeText={setSearchQuery}
             autoCapitalize="none"
             autoCorrect={false}
-            leading={<Search size={15} color={color("muted-foreground")} />}
+            leading={<SearchIcon size={15} color={color("muted-foreground")} />}
             trailing={
               searchQuery ? (
                 <Pressable
@@ -159,7 +159,7 @@ export default function CredentialListModal({
                   onPress={() => setSearchQuery("")}
                   hitSlop={8}
                 >
-                  <X size={15} color={color("muted-foreground")} />
+                  <XIcon size={15} color={color("muted-foreground")} />
                 </Pressable>
               ) : undefined
             }
@@ -188,7 +188,7 @@ export default function CredentialListModal({
           >
             {filtered.length === 0 ? (
               <EmptyState
-                icon={KeyRound}
+                icon={KeyIcon}
                 title={
                   searchQuery.trim()
                     ? tr(
@@ -231,7 +231,7 @@ export default function CredentialListModal({
         }
       >
         <SheetRow
-          icon={<Pencil size={18} color={color("foreground")} />}
+          icon={<PencilIcon size={18} color={color("foreground")} />}
           label={tr("hosts.credentialListModal.edit")}
           onPress={() => {
             const c = sheetCredential!;
@@ -240,7 +240,7 @@ export default function CredentialListModal({
           }}
         />
         <SheetRow
-          icon={<Trash2 size={18} color={color("destructive")} />}
+          icon={<TrashIcon size={18} color={color("destructive")} />}
           label={tr("hosts.credentialListModal.delete")}
           destructive
           onPress={() => {
@@ -260,7 +260,7 @@ export default function CredentialListModal({
           "hosts.credentialListModal.willBePermanentlyDeletedHosts",
           { name: deleteTarget?.name },
         )}
-        icon={<Trash2 size={16} color={color("destructive")} />}
+        icon={<TrashIcon size={16} color={color("destructive")} />}
         footer={
           <>
             <Button
@@ -314,9 +314,9 @@ function CredentialRow({
     >
       <View className="h-8 w-8 shrink-0 items-center justify-center border border-border bg-card">
         {c.authType === "key" ? (
-          <KeyRound size={16} color={color("accent-brand")} />
+          <KeyIcon size={16} color={color("accent-brand")} />
         ) : (
-          <Lock size={16} color={color("muted-foreground")} />
+          <LockIcon size={16} color={color("muted-foreground")} />
         )}
       </View>
       <View className="min-w-0 flex-1">
@@ -338,7 +338,7 @@ function CredentialRow({
           {tr("hosts.credentialListModal.hostCount", { count: c.usageCount })}
         </Text>
       ) : null}
-      <ChevronRight size={14} color={color("muted-foreground")} />
+      <ChevronRightIcon size={14} color={color("muted-foreground")} />
     </Pressable>
   );
 }

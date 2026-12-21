@@ -1,5 +1,5 @@
 import { Pressable, View } from "react-native";
-import { ChevronRight, Pin, Plus, Server } from "lucide-react-native";
+import { ChevronRightIcon, PinIcon, PlusIcon, ServerIcon } from "@/ui/icons";
 import { useAppContext } from "@/contexts/AppContext";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useTerminalSessions } from "@/contexts/TerminalSessionsContext";
@@ -39,7 +39,7 @@ export function PinnedCard({ accountId, active }: HomeCardProps) {
   if (hosts.length === 0) {
     return (
       <EmptyState
-        icon={Server}
+        icon={ServerIcon}
         title={t("home.cards.pinnedCard.addYourFirstHost")}
         hint={t("home.cards.pinnedCard.hostsYouOpenShowUp")}
         action={
@@ -47,7 +47,7 @@ export function PinnedCard({ accountId, active }: HomeCardProps) {
             <Button
               size="sm"
               onPress={() => openTab("/(tabs)/hosts?action=new")}
-              icon={<Plus size={15} color={color("accent-brand")} />}
+              icon={<PlusIcon size={15} color={color("accent-brand")} />}
             >
               {t("home.cards.pinnedCard.addHost")}
             </Button>
@@ -69,7 +69,7 @@ export function PinnedCard({ accountId, active }: HomeCardProps) {
   if (pinned.length === 0) {
     return (
       <EmptyState
-        icon={Pin}
+        icon={PinIcon}
         title={t("home.cards.pinnedCard.pinAHostToSee")}
         hint={t("home.cards.pinnedCard.pinnedHostsShowTheirMetrics")}
         action={
@@ -84,7 +84,7 @@ export function PinnedCard({ accountId, active }: HomeCardProps) {
   return (
     <HomeCard
       title={t("home.cards.pinnedCard.pinned")}
-      icon={Pin}
+      icon={PinIcon}
       meta={String(pinned.length)}
       padded
     >
@@ -148,7 +148,7 @@ function HostSection({
             {host.ip}
           </Text>
         </View>
-        <ChevronRight size={16} color={chevron} />
+        <ChevronRightIcon size={16} color={chevron} />
       </Pressable>
       {cards.length === 0 ? (
         <Text className="text-[11px] text-muted-foreground">

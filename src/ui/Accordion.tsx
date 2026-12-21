@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Pressable, View } from "react-native";
-import { ChevronDown } from "lucide-react-native";
+import { ChevronDownIcon } from "@/ui/icons";
 import { Text } from "./Text";
 import { useThemeColor } from "@/contexts/ThemeContext";
 
@@ -54,7 +54,7 @@ export function AccordionSection({
           style={{ transform: [{ rotate: open ? "180deg" : "0deg" }] }}
           className="shrink-0"
         >
-          <ChevronDown size={14} color={muted} />
+          <ChevronDownIcon size={14} color={muted} />
         </View>
       </Pressable>
       {open ? (

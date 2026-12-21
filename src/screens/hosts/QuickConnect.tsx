@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { View, ScrollView } from "react-native";
-import { Zap } from "lucide-react-native";
+import { ZapIcon } from "@/ui/icons";
 import { SSHHost } from "@/types";
 import { useTerminalSessions } from "@/contexts/TerminalSessionsContext";
 import {
@@ -142,7 +142,7 @@ export function QuickConnect({
       onClose={onClose}
       title={t("hosts.quickConnect.quickConnect")}
       description={t("hosts.quickConnect.connectToAHostWithout")}
-      icon={<Zap size={15} color={color("accent-brand")} />}
+      icon={<ZapIcon size={15} color={color("accent-brand")} />}
     >
       <ScrollView
         contentContainerStyle={{ padding: 16, gap: 12 }}

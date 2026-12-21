@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 import { View } from "react-native";
-import { Activity, SquareTerminal } from "lucide-react-native";
+import { PulseIcon, TerminalIcon } from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useClient } from "@/core/accounts";
 import { features } from "@/core/features";
@@ -28,7 +28,7 @@ const tabTypeOf = (activityType: string) =>
 function describe(activityType: string) {
   if (activityType === "terminal") {
     return {
-      icon: SquareTerminal,
+      icon: TerminalIcon,
       label: t("home.cards.activityCard.terminal"),
     };
   }
@@ -43,7 +43,7 @@ function describe(activityType: string) {
     };
   }
   return {
-    icon: SquareTerminal,
+    icon: TerminalIcon,
     label: activityType.replace(/_/g, " "),
   };
 }
@@ -79,7 +79,7 @@ export function ActivityCard({ accountId, active, refreshKey }: HomeCardProps) {
   return (
     <HomeCard
       title={t("home.cards.activityCard.recentActivity")}
-      icon={Activity}
+      icon={PulseIcon}
     >
       <View>
         {items.map((item, index) => {

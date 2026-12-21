@@ -8,7 +8,7 @@ import {
   View,
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Server, X } from "lucide-react-native";
+import { ServerIcon, XIcon } from "@/ui/icons";
 import { InlineView, Text } from "@/ui";
 import { ScreenHeader } from "@/components/Screen";
 import { useConfirm } from "@/ui/Confirm";
@@ -346,7 +346,7 @@ export default function LinkFlow() {
                   accessibilityLabel={t("link.linkFlow.close")}
                   className="h-9 w-9 items-center justify-center active:bg-muted"
                 >
-                  <X size={20} color={color("muted-foreground")} />
+                  <XIcon size={20} color={color("muted-foreground")} />
                 </Pressable>
               ) : null
             }
@@ -371,7 +371,7 @@ export default function LinkFlow() {
             <>
               <View className="w-full max-w-md gap-1 pt-2">
                 <View className="mb-2 h-12 w-12 items-center justify-center border border-accent-brand/40 bg-accent-brand/10">
-                  <Server size={24} color={color("accent-brand")} />
+                  <ServerIcon size={24} color={color("accent-brand")} />
                 </View>
                 <Text weight="bold" className="text-lg text-foreground">
                   {t("link.linkFlow.linkYourTermixServer")}

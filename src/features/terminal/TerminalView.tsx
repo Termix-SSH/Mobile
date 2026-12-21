@@ -8,7 +8,7 @@ import React, {
   useState,
 } from "react";
 import { Linking, TouchableOpacity, View } from "react-native";
-import { ChevronDown } from "lucide-react-native";
+import { ChevronDownIcon } from "@/ui/icons";
 import {
   TerminalView as NativeTerminalView,
   type ClipboardRequest,
@@ -244,7 +244,7 @@ export const TerminalView = forwardRef<TerminalViewApi, Props>(
               elevation: 6,
             }}
           >
-            <ChevronDown size={20} color={ui.brand} />
+            <ChevronDownIcon size={20} color={ui.brand} />
           </TouchableOpacity>
         ) : null}
       </View>

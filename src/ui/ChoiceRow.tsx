@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Pressable } from "react-native";
-import { ChevronRight } from "lucide-react-native";
+import { ChevronRightIcon } from "@/ui/icons";
 import { SettingRow } from "./SettingRow";
 import { Sheet, SheetRow } from "./Sheet";
 import { Text } from "./Text";
@@ -37,7 +37,7 @@ export function ChoiceRow<T extends string>({
           <Text className="text-row text-muted-foreground" numberOfLines={1}>
             {current?.label ?? value}
           </Text>
-          <ChevronRight size={14} color={color("muted-foreground")} />
+          <ChevronRightIcon size={14} color={color("muted-foreground")} />
         </Pressable>
       </SettingRow>
       <Sheet visible={open} onClose={() => setOpen(false)} title={label} scroll>

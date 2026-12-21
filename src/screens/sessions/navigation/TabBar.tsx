@@ -2,15 +2,15 @@ import React from "react";
 import { View, TouchableOpacity, Keyboard, StyleSheet } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import {
-  ArrowLeft,
-  Plus,
-  Minus,
-  ChevronDown,
-  ChevronUp,
-  Layers,
-  PanelLeftClose,
-  PanelLeftOpen,
-} from "lucide-react-native";
+  ArrowLeftIcon,
+  PlusIcon,
+  DashIcon,
+  ChevronDownIcon,
+  ChevronUpIcon,
+  StackIcon,
+  SidebarCollapseIcon,
+  SidebarExpandIcon,
+} from "@/ui/icons";
 import {
   SessionType,
   TerminalSession,
@@ -126,7 +126,7 @@ export default function TabBar({
           size={buttonSize}
           onPress={() => onShowConnections?.()}
         >
-          <Layers size={iconSize} color={ui.text} />
+          <StackIcon size={iconSize} color={ui.text} />
         </BarButton>
         {hostsPane ? (
           <BarButton
@@ -139,9 +139,9 @@ export default function TabBar({
             onPress={hostsPane.toggle}
           >
             {hostsPane.shown ? (
-              <PanelLeftClose size={iconSize} color={ui.text} />
+              <SidebarCollapseIcon size={iconSize} color={ui.text} />
             ) : (
-              <PanelLeftOpen size={iconSize} color={ui.text} />
+              <SidebarExpandIcon size={iconSize} color={ui.text} />
             )}
           </BarButton>
         ) : (
@@ -150,7 +150,7 @@ export default function TabBar({
             size={buttonSize}
             onPress={() => router.navigate("/hosts" as any)}
           >
-            <ArrowLeft size={iconSize} color={ui.text} />
+            <ArrowLeftIcon size={iconSize} color={ui.text} />
           </BarButton>
         )}
 
@@ -178,9 +178,9 @@ export default function TabBar({
             onPress={handleToggleSystemKeyboard}
           >
             {!keyboardUp ? (
-              <ChevronUp size={iconSize} color={ui.text} />
+              <ChevronUpIcon size={iconSize} color={ui.text} />
             ) : (
-              <ChevronDown size={iconSize} color={ui.text} />
+              <ChevronDownIcon size={iconSize} color={ui.text} />
             )}
           </BarButton>
         ) : null}
@@ -197,9 +197,9 @@ export default function TabBar({
             onPress={() => onToggleKeyboard?.()}
           >
             {isCustomKeyboardVisible ? (
-              <Minus size={iconSize} color={ui.brand} />
+              <DashIcon size={iconSize} color={ui.brand} />
             ) : (
-              <Plus size={iconSize} color={ui.text} />
+              <PlusIcon size={iconSize} color={ui.text} />
             )}
           </BarButton>
         ) : null}

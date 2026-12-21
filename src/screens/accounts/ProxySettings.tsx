@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Pressable, View } from "react-native";
 import * as DocumentPicker from "expo-document-picker";
-import { Plus, X } from "lucide-react-native";
+import { PlusIcon, XIcon } from "@/ui/icons";
 import type {
   AccountClient,
   BasicAuth,
@@ -152,7 +152,7 @@ export function ProxySettings({
               setHeaders((list) => list.filter((_, i) => i !== index))
             }
           >
-            <X size={16} color={color("muted-foreground")} />
+            <XIcon size={16} color={color("muted-foreground")} />
           </Pressable>
         </View>
       ))}
@@ -160,7 +160,7 @@ export function ProxySettings({
         <Button
           variant="muted"
           size="sm"
-          icon={<Plus size={14} color={color("foreground")} />}
+          icon={<PlusIcon size={14} color={color("foreground")} />}
           onPress={() =>
             setHeaders((list) => [...list, { name: "", value: "" }])
           }

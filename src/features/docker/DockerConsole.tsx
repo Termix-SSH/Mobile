@@ -10,7 +10,7 @@ import {
 } from "react-native";
 import { WebView, type WebViewHandle } from "@/ui/web-view";
 import { LOCAL_PAGE_ORIGINS, stayOnLocalPage } from "@/utils/webview";
-import { RotateCcw } from "lucide-react-native";
+import { SyncIcon } from "@/ui/icons";
 import { Text } from "@/ui";
 import { useTheme, useThemeColor } from "@/contexts/ThemeContext";
 import { useTerminalCustomization } from "@/contexts/TerminalCustomizationContext";
@@ -214,7 +214,7 @@ export function DockerConsole({
                 onPress={reconnect}
                 className="flex-row items-center gap-1.5 border border-border px-3 py-2 active:bg-muted/40"
               >
-                <RotateCcw size={14} color={color("foreground")} />
+                <SyncIcon size={14} color={color("foreground")} />
                 <Text className="text-xs text-foreground">
                   {t("docker.dockerConsole.reconnect")}
                 </Text>

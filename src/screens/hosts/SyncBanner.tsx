@@ -1,5 +1,5 @@
 import { ActivityIndicator, View } from "react-native";
-import { AlertTriangle } from "lucide-react-native";
+import { AlertIcon } from "@/ui/icons";
 import { isServerAccount, useActiveAccount } from "@/core/accounts";
 import { describeReason, useAccountSync } from "@/core/sync";
 import { useAppContext } from "@/contexts/AppContext";
@@ -51,7 +51,7 @@ export function SyncBanner() {
   return (
     <View className="mt-2 border border-border bg-card p-3">
       <View className="flex-row items-start gap-2">
-        <AlertTriangle
+        <AlertIcon
           size={15}
           color={color("destructive")}
           style={{ marginTop: 1 }}

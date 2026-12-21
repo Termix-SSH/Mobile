@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 import { Toaster as SonnerToaster } from "sonner-native";
-import { CircleCheck, CircleX, Info, TriangleAlert } from "lucide-react-native";
+import { CheckCircleIcon, XCircleIcon, InfoIcon, AlertIcon } from "@/ui/icons";
 import { useTheme, useThemeColor } from "@/contexts/ThemeContext";
 import { MONO_FONT, MONO_FONT_MEDIUM } from "@/constants/fonts";
 import { setToastPalette } from "@/utils/toast";
@@ -83,10 +83,10 @@ export function Toaster() {
         closeButtonStyle: { borderRadius: 0 },
       }}
       icons={{
-        success: <CircleCheck size={16} color={accent} />,
-        info: <Info size={16} color={accent} />,
-        error: <CircleX size={16} color={destructive} />,
-        warning: <TriangleAlert size={16} color={warning} />,
+        success: <CheckCircleIcon size={16} color={accent} />,
+        info: <InfoIcon size={16} color={accent} />,
+        error: <XCircleIcon size={16} color={destructive} />,
+        warning: <AlertIcon size={16} color={warning} />,
       }}
       richColors={false}
       closeButton

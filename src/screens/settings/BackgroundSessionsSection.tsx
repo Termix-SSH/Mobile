@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Platform, View } from "react-native";
-import { BatteryCharging } from "lucide-react-native";
+import { ZapIcon } from "@/ui/icons";
 import { AccordionSection, Button, FakeSwitch, SettingRow, Text } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { backgroundSessions } from "@/core/sessions/background";
@@ -136,7 +136,7 @@ export function BackgroundSessionsSection({
   return (
     <AccordionSection
       label={t("settings.backgroundSessionsSection.backgroundSessions")}
-      icon={<BatteryCharging size={14} color={color("muted-foreground")} />}
+      icon={<ZapIcon size={14} color={color("muted-foreground")} />}
       open={!!open}
       onToggle={onToggle}
     >

@@ -2,7 +2,13 @@ import { useCallback, useState } from "react";
 import { ScreenHeader } from "@/components/Screen";
 import { View, ScrollView, Pressable, ActivityIndicator } from "react-native";
 import * as Clipboard from "expo-clipboard";
-import { Copy, Play, Square, RotateCcw, Trash2 } from "lucide-react-native";
+import {
+  CopyIcon,
+  PlayIcon,
+  SquareIcon,
+  SyncIcon,
+  TrashIcon,
+} from "@/ui/icons";
 import { DockerContainer, DockerContainerAction } from "@/types";
 import { Text, Badge, Tabs } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
@@ -63,25 +69,25 @@ export function ContainerDetail({
       <View className="flex-row gap-1.5 border-b border-border px-3 py-2">
         {running ? (
           <ActionChip
-            icon={<Square size={13} color={color("foreground")} />}
+            icon={<SquareIcon size={13} color={color("foreground")} />}
             label={t("docker.containerDetail.stop")}
             onPress={() => onAction(container, "stop")}
           />
         ) : (
           <ActionChip
-            icon={<Play size={13} color={color("accent-brand")} />}
+            icon={<PlayIcon size={13} color={color("accent-brand")} />}
             label={t("docker.containerDetail.start")}
             accent
             onPress={() => onAction(container, "start")}
           />
         )}
         <ActionChip
-          icon={<RotateCcw size={13} color={color("foreground")} />}
+          icon={<SyncIcon size={13} color={color("foreground")} />}
           label={t("docker.containerDetail.restart")}
           onPress={() => onAction(container, "restart")}
         />
         <ActionChip
-          icon={<Trash2 size={13} color={color("destructive")} />}
+          icon={<TrashIcon size={13} color={color("destructive")} />}
           label={t("docker.containerDetail.remove")}
           destructive
           onPress={() => {
@@ -201,7 +207,7 @@ function LogsTab({
           hitSlop={6}
           className="flex-row items-center gap-1"
         >
-          <Copy size={13} color={color("muted-foreground")} />
+          <CopyIcon size={13} color={color("muted-foreground")} />
           <Text className="text-[11px] text-muted-foreground">
             {t("docker.containerDetail.copy")}
           </Text>

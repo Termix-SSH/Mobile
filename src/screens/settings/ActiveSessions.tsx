@@ -2,12 +2,12 @@ import { useState, useEffect, useCallback } from "react";
 import { View, ScrollView, Pressable, RefreshControl } from "react-native";
 import { useRouter } from "expo-router";
 import {
-  Monitor,
-  Smartphone,
-  Globe,
-  Trash2,
-  LogOut,
-} from "lucide-react-native";
+  DeviceDesktopIcon,
+  DeviceMobileIcon,
+  GlobeIcon,
+  TrashIcon,
+  SignOutIcon,
+} from "@/ui/icons";
 import { Text, Button, Sheet, useConfirm } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { toast } from "@/utils/toast";
@@ -31,10 +31,10 @@ interface Session {
 function deviceIcon(deviceType: string, color: string) {
   const type = (deviceType ?? "").toLowerCase();
   if (type.includes("mobile") || type.includes("app"))
-    return <Smartphone size={16} color={color} />;
+    return <DeviceMobileIcon size={16} color={color} />;
   if (type.includes("desktop") || type.includes("electron"))
-    return <Monitor size={16} color={color} />;
-  return <Globe size={16} color={color} />;
+    return <DeviceDesktopIcon size={16} color={color} />;
+  return <GlobeIcon size={16} color={color} />;
 }
 
 function formatDate(iso: string): string {
@@ -122,7 +122,7 @@ export default function ActiveSessions() {
             hitSlop={8}
             className="h-9 w-9 items-center justify-center"
           >
-            <LogOut size={18} color={color("destructive")} />
+            <SignOutIcon size={18} color={color("destructive")} />
           </Pressable>
         ) : null
       }
@@ -201,7 +201,7 @@ export default function ActiveSessions() {
                   hitSlop={8}
                   className="mt-0.5"
                 >
-                  <Trash2 size={16} color={color("destructive")} />
+                  <TrashIcon size={16} color={color("destructive")} />
                 </Pressable>
               </View>
             ))
@@ -213,7 +213,7 @@ export default function ActiveSessions() {
         scroll
         visible={revokeAllDialog}
         onClose={() => setRevokeAllDialog(false)}
-        icon={<LogOut size={20} color={color("destructive")} />}
+        icon={<SignOutIcon size={20} color={color("destructive")} />}
         title={t("settings.activeSessions.revokeAllSessions")}
         description={t("settings.activeSessions.thisWillSignOutEvery")}
         footer={

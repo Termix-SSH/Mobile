@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { View } from "react-native";
-import { Plus, Server, Smartphone, Unlink } from "lucide-react-native";
+import { PlusIcon, ServerIcon, DeviceMobileIcon, UnlinkIcon } from "@/ui/icons";
 import { Button, Sheet, SheetRow, Text } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useAppContext } from "@/contexts/AppContext";
@@ -84,7 +84,7 @@ export function AccountSwitcher() {
         description={t("accounts.accountSwitcher.openTabsKeepRunningWhen")}
       >
         {list.map((account) => {
-          const Icon = account.kind === "local" ? Smartphone : Server;
+          const Icon = account.kind === "local" ? DeviceMobileIcon : ServerIcon;
           const isActive = account.id === active.id;
           return (
             <SheetRow
@@ -104,7 +104,7 @@ export function AccountSwitcher() {
                     })}
                     onPress={() => unlink(account)}
                     icon={
-                      <Unlink size={16} color={color("muted-foreground")} />
+                      <UnlinkIcon size={16} color={color("muted-foreground")} />
                     }
                   />
                 ) : null
@@ -113,7 +113,7 @@ export function AccountSwitcher() {
           );
         })}
         <SheetRow
-          icon={<Plus size={18} color={iconColor} />}
+          icon={<PlusIcon size={18} color={iconColor} />}
           label={t("accounts.accountSwitcher.linkAServer")}
           onPress={linkServer}
         />

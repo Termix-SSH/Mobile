@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { View, Linking } from "react-native";
 import * as Clipboard from "expo-clipboard";
-import { Shield, Copy, Check, ExternalLink } from "lucide-react-native";
+import { ShieldIcon, CopyIcon, CheckIcon, LinkExternalIcon } from "@/ui/icons";
 import { Sheet, SheetBody, Button, Text, Input } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { showToast } from "@/utils/toast";
@@ -52,7 +52,7 @@ export function WarpgateDialog({
       scroll
       visible={visible}
       onClose={onCancel}
-      icon={<Shield size={18} color={color("accent-brand")} />}
+      icon={<ShieldIcon size={18} color={color("accent-brand")} />}
       title={t("dialogs.warpgateDialog.warpgateAuthentication")}
       description={t("dialogs.warpgateDialog.authenticateViaTheWarpgatePortal")}
       footer={
@@ -63,7 +63,7 @@ export function WarpgateDialog({
           <Button
             variant="muted"
             onPress={handleOpenBrowser}
-            icon={<ExternalLink size={13} color={color("accent-brand")} />}
+            icon={<LinkExternalIcon size={13} color={color("accent-brand")} />}
             className="flex-1 border-accent-brand/40"
             textClassName="text-accent-text"
           >
@@ -114,9 +114,9 @@ export function WarpgateDialog({
                 className="h-8 w-8"
               >
                 {copied ? (
-                  <Check size={14} color={color("accent-brand")} />
+                  <CheckIcon size={14} color={color("accent-brand")} />
                 ) : (
-                  <Copy size={14} color={color("muted-foreground")} />
+                  <CopyIcon size={14} color={color("muted-foreground")} />
                 )}
               </Button>
             }

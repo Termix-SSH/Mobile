@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ScrollView, View } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { Zap } from "lucide-react-native";
+import { ZapIcon } from "@/ui/icons";
 import { Screen } from "@/components/Screen";
 import { useActiveClient } from "@/core/accounts";
 import { useRepositories } from "@/core/data/hooks";
@@ -300,7 +300,7 @@ export default function HostActions() {
               key={action.id}
               index={index}
               title={action.title}
-              icon={<Zap size={16} />}
+              icon={<ZapIcon size={16} />}
               meta={action.pluginName}
               badges={
                 action.risk === "read" ? undefined : (

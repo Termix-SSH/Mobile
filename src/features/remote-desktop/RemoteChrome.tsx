@@ -10,14 +10,14 @@ import {
   View,
 } from "react-native";
 import {
-  ChevronDown,
-  ChevronLeft,
-  ChevronRight,
-  ChevronUp,
-  Keyboard as KeyboardIcon,
-  Settings2,
-  X,
-} from "lucide-react-native";
+  ChevronDownIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
+  ChevronUpIcon,
+  CommandPaletteIcon,
+  GearIcon,
+  XIcon,
+} from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { Button, Input, Sheet, SheetBody, Tabs } from "@/ui";
 import type { RdpCredentials } from "./rdp-login";
@@ -185,7 +185,7 @@ export function RemoteKeyStrip({
     setMods(NO_MODIFIERS);
   };
   const toggle = (k: keyof Modifiers) => setMods((m) => ({ ...m, [k]: !m[k] }));
-  const icon = (Icon: typeof ChevronLeft, k: number, label: string) => (
+  const icon = (Icon: typeof ChevronLeftIcon, k: number, label: string) => (
     <TouchableOpacity
       accessibilityRole="button"
       accessibilityLabel={label}
@@ -230,7 +230,7 @@ export function RemoteKeyStrip({
             ]}
             onPress={() => Keyboard.dismiss()}
           >
-            <X size={13} color="#fff" />
+            <XIcon size={13} color="#fff" />
             <Text style={[styles.keyText, { color: "#fff" }]}>
               {t("remoteDesktop.remoteChrome.done")}
             </Text>
@@ -242,7 +242,7 @@ export function RemoteKeyStrip({
             style={styles.iconKey}
             onPress={onKeyboard}
           >
-            <KeyboardIcon size={15} color={c.muted} />
+            <CommandPaletteIcon size={15} color={c.muted} />
           </TouchableOpacity>
         )}
         <StripDivider />
@@ -255,10 +255,22 @@ export function RemoteKeyStrip({
           onPress={() => press(0xff09)}
         />
         <StripDivider />
-        {icon(ChevronLeft, 0xff51, t("remoteDesktop.remoteChrome.leftArrow"))}
-        {icon(ChevronUp, 0xff52, t("remoteDesktop.remoteChrome.upArrow"))}
-        {icon(ChevronDown, 0xff54, t("remoteDesktop.remoteChrome.downArrow"))}
-        {icon(ChevronRight, 0xff53, t("remoteDesktop.remoteChrome.rightArrow"))}
+        {icon(
+          ChevronLeftIcon,
+          0xff51,
+          t("remoteDesktop.remoteChrome.leftArrow"),
+        )}
+        {icon(ChevronUpIcon, 0xff52, t("remoteDesktop.remoteChrome.upArrow"))}
+        {icon(
+          ChevronDownIcon,
+          0xff54,
+          t("remoteDesktop.remoteChrome.downArrow"),
+        )}
+        {icon(
+          ChevronRightIcon,
+          0xff53,
+          t("remoteDesktop.remoteChrome.rightArrow"),
+        )}
         <StripDivider />
         {[
           { label: t("remoteDesktop.remoteChrome.home"), k: 0xff50 },
@@ -294,7 +306,7 @@ export function RemoteKeyStrip({
           style={styles.iconKey}
           onPress={onSettings}
         >
-          <Settings2 size={15} color={c.muted} />
+          <GearIcon size={15} color={c.muted} />
         </TouchableOpacity>
       </ScrollView>
     </View>

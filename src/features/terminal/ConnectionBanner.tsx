@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { View } from "react-native";
-import { RefreshCw, WifiOff } from "lucide-react-native";
+import { SyncIcon, CloudOfflineIcon } from "@/ui/icons";
 import { Button, Text } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import type { ConnectionStatus } from "@/core/transport";
@@ -88,9 +88,9 @@ export function ConnectionBanner({
       {text ? (
         <View className="flex-row items-center gap-2 px-3 py-2">
           {offline ? (
-            <WifiOff size={14} color={color("muted-foreground")} />
+            <CloudOfflineIcon size={14} color={color("muted-foreground")} />
           ) : (
-            <RefreshCw size={14} color={color("accent-brand")} />
+            <SyncIcon size={14} color={color("accent-brand")} />
           )}
           <View className="flex-1">
             <Text weight="medium" className="text-xs text-foreground">

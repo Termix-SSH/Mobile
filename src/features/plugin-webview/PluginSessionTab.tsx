@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BackHandler, View } from "react-native";
-import { CloudOff } from "lucide-react-native";
+import { CloudOfflineIcon } from "@/ui/icons";
 import { useActiveClient } from "@/core/accounts";
 import type { SessionTabProps } from "@/core/features/types";
 import type { FrameViewTarget, ShellCall } from "@/core/plugins/frame-protocol";
@@ -78,7 +78,7 @@ export function PluginSessionTab({
     return (
       <EmptyState
         className="flex-1"
-        icon={CloudOff}
+        icon={CloudOfflineIcon}
         title={t("pluginWebview.pluginSessionTab.linkAServerToUse")}
         hint={t("pluginWebview.pluginSessionTab.runsOnYourTermixServer", {
           name: plugin.name,

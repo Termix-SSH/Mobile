@@ -1,6 +1,6 @@
 import { useEffect, useState, useCallback, useRef } from "react";
 import { View, ScrollView, Pressable, RefreshControl } from "react-native";
-import { Plug, SquareTerminal, ExternalLink, X } from "lucide-react-native";
+import { PlugIcon, TerminalIcon, LinkExternalIcon, XIcon } from "@/ui/icons";
 import { features, useFeatureContext } from "@/core/features";
 import { useTerminalSessions } from "@/contexts/TerminalSessionsContext";
 import { displayTitle } from "@/contexts/session-tabs";
@@ -22,7 +22,7 @@ function describeTab(tabType: string) {
   if (remote) {
     return { icon: remote.tab.icon, label: remote.tab.shortLabel(remote.opts) };
   }
-  return { icon: SquareTerminal, label: tabType };
+  return { icon: TerminalIcon, label: tabType };
 }
 
 /** Whether a server record can be reopened here, and how. */
@@ -128,7 +128,7 @@ function ConnectionRow({
       </View>
       <View className="shrink-0 flex-row items-center gap-1">
         {reconnectHint ? (
-          <ExternalLink size={13} color={color("muted-foreground")} />
+          <LinkExternalIcon size={13} color={color("muted-foreground")} />
         ) : null}
         <Pressable
           accessibilityRole="button"
@@ -140,7 +140,7 @@ function ConnectionRow({
           hitSlop={8}
           className="h-6 w-6 items-center justify-center"
         >
-          <X size={13} color={color("muted-foreground")} />
+          <XIcon size={13} color={color("muted-foreground")} />
         </Pressable>
       </View>
     </Pressable>
@@ -263,7 +263,7 @@ export function ConnectionsPanel({
     return (
       <EmptyState
         className="flex-1"
-        icon={Plug}
+        icon={PlugIcon}
         title={t("sessions.connectionsPanel.noActiveConnections")}
         hint={
           besideHosts

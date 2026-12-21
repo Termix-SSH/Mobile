@@ -1,7 +1,7 @@
 import { useState, useEffect, useCallback } from "react";
 import { View } from "react-native";
 import * as Clipboard from "expo-clipboard";
-import { ShieldCheck, Clipboard as ClipboardIcon } from "lucide-react-native";
+import { ShieldCheckIcon, PasteIcon } from "@/ui/icons";
 import { Sheet, SheetBody, Input, Button } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { t as tr } from "@/i18n";
@@ -65,7 +65,7 @@ export function TOTPDialog({
       scroll
       visible={visible}
       onClose={onCancel}
-      icon={<ShieldCheck size={18} color={color("accent-brand")} />}
+      icon={<ShieldCheckIcon size={18} color={color("accent-brand")} />}
       title={title}
       description={description}
       footer={
@@ -114,7 +114,7 @@ export function TOTPDialog({
               onPress={handlePaste}
               className="h-8 w-8"
             >
-              <ClipboardIcon size={16} color={color("accent-brand")} />
+              <PasteIcon size={16} color={color("accent-brand")} />
             </Button>
           }
         />

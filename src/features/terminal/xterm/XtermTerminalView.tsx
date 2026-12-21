@@ -15,7 +15,7 @@ import {
 } from "react-native";
 import { WebView, type WebViewHandle } from "@/ui/web-view";
 import { LOCAL_PAGE_ORIGINS, stayOnLocalPage } from "@/utils/webview";
-import { ChevronDown } from "lucide-react-native";
+import { ChevronDownIcon } from "@/ui/icons";
 import * as Clipboard from "expo-clipboard";
 import * as Haptics from "expo-haptics";
 import { showToast } from "@/utils/toast";
@@ -1311,7 +1311,7 @@ export const XtermTerminalView = forwardRef<XtermTerminalApi, Props>(
               elevation: 6,
             }}
           >
-            <ChevronDown size={20} color={ui.brand} />
+            <ChevronDownIcon size={20} color={ui.brand} />
           </TouchableOpacity>
         )}
       </View>

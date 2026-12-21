@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { ScrollView, View } from "react-native";
 import { useRouter } from "expo-router";
-import { ChevronRight, Wrench } from "lucide-react-native";
+import { ChevronRightIcon, ToolsIcon } from "@/ui/icons";
 import { Screen } from "@/components/Screen";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useTerminalSessions } from "@/contexts/TerminalSessionsContext";
@@ -53,7 +53,9 @@ function Row({
           <Text className="text-meta text-muted-foreground">{description}</Text>
         ) : undefined
       }
-      trailing={<ChevronRight size={16} color={color("muted-foreground")} />}
+      trailing={
+        <ChevronRightIcon size={16} color={color("muted-foreground")} />
+      }
       onPress={onPress}
     />
   );
@@ -96,7 +98,7 @@ export default function Tools() {
       }
     >
       {empty ? (
-        <EmptyState icon={Wrench} title={tr("tools.noToolsHereYet")} />
+        <EmptyState icon={ToolsIcon} title={tr("tools.noToolsHereYet")} />
       ) : (
         <ScrollView
           contentContainerStyle={{ padding: 12, gap: 16, paddingBottom: 48 }}

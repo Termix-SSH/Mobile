@@ -1,5 +1,5 @@
 import { View } from "react-native";
-import { AlertCircle, RotateCcw } from "lucide-react-native";
+import { AlertIcon, SyncIcon } from "@/ui/icons";
 import { Button, Text } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import {
@@ -46,7 +46,7 @@ export function ConnectionError({
     <View className="flex-1 items-center justify-center bg-background px-6">
       <View className="w-full max-w-md gap-3 border border-border bg-card p-4">
         <View className="flex-row items-center gap-2">
-          <AlertCircle size={18} color={color("destructive")} />
+          <AlertIcon size={18} color={color("destructive")} />
           <Text weight="bold" className="flex-1 text-sm text-foreground">
             {failureTitle(failure.stage)}
           </Text>
@@ -64,7 +64,7 @@ export function ConnectionError({
           {onRetry ? (
             <Button
               size="sm"
-              icon={<RotateCcw size={14} color={color("primary-foreground")} />}
+              icon={<SyncIcon size={14} color={color("primary-foreground")} />}
               onPress={onRetry}
             >
               {t("sessions.shared.connectionError.tryAgain")}

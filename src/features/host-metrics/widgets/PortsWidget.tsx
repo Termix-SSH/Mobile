@@ -1,5 +1,5 @@
 import { View } from "react-native";
-import { Plug } from "lucide-react-native";
+import { PlugIcon } from "@/ui/icons";
 import { ServerMetrics } from "@/types";
 import { Text } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
@@ -13,7 +13,7 @@ export function PortsWidget({ metrics }: { metrics: ServerMetrics }) {
 
   return (
     <WidgetCard
-      icon={<Plug size={15} color={color("accent-brand")} />}
+      icon={<PlugIcon size={15} color={color("accent-brand")} />}
       title={t("hostMetrics.widgets.portsWidget.listeningPorts")}
       trailing={
         ports.length ? (

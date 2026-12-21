@@ -1,5 +1,5 @@
 import { Pressable, View } from "react-native";
-import { ChevronRight } from "lucide-react-native";
+import { ChevronRightIcon } from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useUiPrefs } from "@/core/ui-prefs";
 import { Text } from "./Text";
@@ -58,7 +58,7 @@ export function SettingsLinkRow({
           {value}
         </Text>
       ) : null}
-      <ChevronRight size={15} color={color("muted-foreground")} />
+      <ChevronRightIcon size={15} color={color("muted-foreground")} />
     </Pressable>
   );
 }

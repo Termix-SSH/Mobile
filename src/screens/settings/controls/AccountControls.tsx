@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { View } from "react-native";
 import { useRouter } from "expo-router";
-import { Plus, Server, Smartphone } from "lucide-react-native";
+import { PlusIcon, ServerIcon, DeviceMobileIcon } from "@/ui/icons";
 import { useAppContext } from "@/contexts/AppContext";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import {
@@ -72,7 +72,7 @@ function AccountRow({
         .filter(Boolean)
         .join(" | ")
     : t("settings.controls.accountControls.worksWithoutAServer");
-  const Icon = server ? Server : Smartphone;
+  const Icon = server ? ServerIcon : DeviceMobileIcon;
 
   return (
     <ListRow
@@ -129,7 +129,7 @@ export function AccountsControl() {
           variant="muted"
           size="sm"
           onPress={() => openAuthFlow("server")}
-          icon={<Plus size={14} />}
+          icon={<PlusIcon size={14} />}
         >
           {t("settings.controls.accountControls.linkAServer")}
         </Button>

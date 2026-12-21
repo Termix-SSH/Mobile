@@ -1,4 +1,4 @@
-import { Zap } from "lucide-react-native";
+import { ZapIcon } from "@/ui/icons";
 import type { FeatureDef } from "@/core/features/types";
 import { wakeHostSection } from "./host-section";
 import { sendWake } from "./wake";
@@ -19,7 +19,7 @@ export const wakeOnLanFeature: FeatureDef = {
     {
       id: "wake-on-lan.wake",
       label: t("wakeOnLan.register.wakeOnLan"),
-      icon: Zap,
+      icon: ZapIcon,
       group: "manage",
       order: 10,
       isAvailable: (host) => !!host.macAddress,

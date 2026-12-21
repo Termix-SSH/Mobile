@@ -5,7 +5,7 @@ import DraggableFlatList, {
   ScaleDecorator,
   type RenderItemParams,
 } from "react-native-draggable-flatlist";
-import { Check, GripVertical, Pencil } from "lucide-react-native";
+import { CheckIcon, GrabberIcon, PencilIcon } from "@/ui/icons";
 import { Screen } from "@/components/Screen";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useAccounts } from "@/core/accounts";
@@ -275,9 +275,9 @@ export default function Home() {
             className="h-9 w-9 items-center justify-center active:opacity-60"
           >
             {editing ? (
-              <Check size={18} color={color("accent-brand")} />
+              <CheckIcon size={18} color={color("accent-brand")} />
             ) : (
-              <Pencil size={17} color={color("foreground")} />
+              <PencilIcon size={17} color={color("foreground")} />
             )}
           </Pressable>
         </View>
@@ -377,7 +377,7 @@ function EditHome({
             accessibilityLabel={t("home.dragToReorder", { title: entry.title })}
             className="h-12 w-10 items-center justify-center"
           >
-            <GripVertical size={16} color={muted} />
+            <GrabberIcon size={16} color={muted} />
           </Pressable>
           <Icon size={16} color={muted} />
           <View className="min-w-0 flex-1">

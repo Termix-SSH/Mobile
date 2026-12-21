@@ -1,6 +1,6 @@
 import { useMemo, useSyncExternalStore } from "react";
 import { Pressable, ScrollView, View } from "react-native";
-import { History } from "lucide-react-native";
+import { HistoryIcon } from "@/ui/icons";
 import { Text } from "@/ui";
 import { useUiColors } from "@/contexts/ThemeContext";
 import { suggestCommands, type CommandLineTracker } from "./capture";
@@ -44,7 +44,7 @@ export function SuggestionStrip({
         contentContainerStyle={{ alignItems: "center" }}
       >
         <View style={{ paddingHorizontal: 8 }}>
-          <History size={13} color={ui.textMuted} />
+          <HistoryIcon size={13} color={ui.textMuted} />
         </View>
         {items.map((command) => (
           <Pressable

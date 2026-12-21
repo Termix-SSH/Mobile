@@ -2,15 +2,15 @@ import { useEffect, useState } from "react";
 import { View, ScrollView } from "react-native";
 import * as Clipboard from "expo-clipboard";
 import {
-  Pencil,
-  Copy,
-  CopyPlus,
-  Trash2,
-  Pin,
-  PinOff,
-  ListChecks,
-  ListTree,
-} from "lucide-react-native";
+  PencilIcon,
+  CopyIcon,
+  DuplicateIcon,
+  TrashIcon,
+  PinIcon,
+  PinSlashIcon,
+  ChecklistIcon,
+  ListUnorderedIcon,
+} from "@/ui/icons";
 import { SSHHost } from "@/types";
 import type { HostMetrics } from "@/screens/hosts/navigation/Host";
 import { useTerminalSessions } from "@/contexts/TerminalSessionsContext";
@@ -256,9 +256,9 @@ export function HostActionSheet({
           <SheetRow
             icon={
               host.pin ? (
-                <PinOff size={18} color={iconColor} />
+                <PinSlashIcon size={18} color={iconColor} />
               ) : (
-                <Pin size={18} color={iconColor} />
+                <PinIcon size={18} color={iconColor} />
               )
             }
             label={
@@ -274,7 +274,7 @@ export function HostActionSheet({
         ) : null}
         {onSelect ? (
           <SheetRow
-            icon={<ListChecks size={18} color={iconColor} />}
+            icon={<ChecklistIcon size={18} color={iconColor} />}
             label={t("hosts.hostActionSheet.select")}
             onPress={() => {
               onSelect(host);
@@ -283,7 +283,7 @@ export function HostActionSheet({
           />
         ) : null}
         <SheetRow
-          icon={<Pencil size={18} color={iconColor} />}
+          icon={<PencilIcon size={18} color={iconColor} />}
           label={t("hosts.hostActionSheet.editHost")}
           onPress={() => {
             onEdit(host);
@@ -291,13 +291,13 @@ export function HostActionSheet({
           }}
         />
         <SheetRow
-          icon={<Copy size={18} color={iconColor} />}
+          icon={<CopyIcon size={18} color={iconColor} />}
           label={t("hosts.hostActionSheet.copyAddress")}
           onPress={copyAddress}
         />
         {onAddSubHost && !host.shared ? (
           <SheetRow
-            icon={<ListTree size={18} color={iconColor} />}
+            icon={<ListUnorderedIcon size={18} color={iconColor} />}
             label={t("hosts.hostActionSheet.addSubHost")}
             onPress={() => {
               onAddSubHost(host);
@@ -306,7 +306,7 @@ export function HostActionSheet({
           />
         ) : null}
         <SheetRow
-          icon={<CopyPlus size={18} color={iconColor} />}
+          icon={<DuplicateIcon size={18} color={iconColor} />}
           label={t("hosts.hostActionSheet.cloneHost")}
           onPress={() => {
             onClone(host);
@@ -314,7 +314,7 @@ export function HostActionSheet({
           }}
         />
         <SheetRow
-          icon={<Trash2 size={18} color={color("destructive")} />}
+          icon={<TrashIcon size={18} color={color("destructive")} />}
           label={t("hosts.hostActionSheet.deleteHost")}
           destructive
           onPress={() => {

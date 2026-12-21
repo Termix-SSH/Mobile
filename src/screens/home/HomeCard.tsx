@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { ActivityIndicator, Pressable, View } from "react-native";
-import { ChevronRight } from "lucide-react-native";
+import { ChevronRightIcon } from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import type { FeatureIcon } from "@/core/features/types";
 import { Text } from "@/ui";
@@ -53,7 +53,7 @@ export function HomeCard({
             className="flex-row items-center gap-0.5 active:opacity-60"
           >
             <Text className="text-[11px] text-accent-brand">{action}</Text>
-            <ChevronRight size={12} color={color("accent-brand")} />
+            <ChevronRightIcon size={12} color={color("accent-brand")} />
           </Pressable>
         ) : null}
       </View>

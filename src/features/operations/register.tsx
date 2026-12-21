@@ -1,5 +1,5 @@
 import { router } from "expo-router";
-import { History, ShieldCheck, Zap } from "lucide-react-native";
+import { HistoryIcon, ShieldCheckIcon, ZapIcon } from "@/ui/icons";
 import type { FeatureDef } from "@/core/features/types";
 import { ApprovalsCard } from "./ApprovalsCard";
 import { t } from "@/i18n";
@@ -27,7 +27,7 @@ export const operationsFeature: FeatureDef = {
     {
       id: "operations.host-actions",
       label: t("operations.register.actions"),
-      icon: Zap,
+      icon: ZapIcon,
       group: "manage",
       order: 5,
       isAvailable: () => true,
@@ -44,7 +44,7 @@ export const operationsFeature: FeatureDef = {
     {
       id: "operations.approvals",
       title: t("operations.register.waitingForApproval"),
-      icon: ShieldCheck,
+      icon: ShieldCheckIcon,
       order: 35,
       component: ApprovalsCard,
     },
@@ -54,7 +54,7 @@ export const operationsFeature: FeatureDef = {
       id: "operations.approvals",
       label: t("operations.register.approvals"),
       description: t("operations.register.actionsWaitingForAPerson"),
-      icon: ShieldCheck,
+      icon: ShieldCheckIcon,
       order: 70,
       href: "/tabs/settings/Approvals",
     },
@@ -62,7 +62,7 @@ export const operationsFeature: FeatureDef = {
       id: "operations.history",
       label: t("operations.register.runHistory"),
       description: t("operations.register.everyActionAnyoneRanFrom"),
-      icon: History,
+      icon: HistoryIcon,
       order: 71,
       href: "/tabs/settings/RunHistory",
     },

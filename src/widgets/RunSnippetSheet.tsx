@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { ActivityIndicator, ScrollView, View } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { Play, Server as ServerIcon } from "lucide-react-native";
+import { PlayIcon, ServerIcon } from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { Sheet, SheetRow, Text } from "@/ui";
 import { toast } from "@/utils/toast";
@@ -186,7 +186,7 @@ export function RunSnippetSheet({ snippet, onClose }: RunSnippetSheetProps) {
                     color={color("accent-brand")}
                   />
                 ) : host.id === lastHostId ? (
-                  <Play size={16} color={color("accent-brand")} />
+                  <PlayIcon size={16} color={color("accent-brand")} />
                 ) : (
                   <ServerIcon size={16} color={color("muted-foreground")} />
                 )

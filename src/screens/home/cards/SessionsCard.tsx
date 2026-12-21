@@ -1,5 +1,5 @@
 import { View } from "react-native";
-import { SquareTerminal } from "lucide-react-native";
+import { TerminalIcon } from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useTerminalSessions } from "@/contexts/TerminalSessionsContext";
 import { displayTitle } from "@/contexts/session-tabs";
@@ -25,15 +25,14 @@ export function SessionsCard() {
   return (
     <HomeCard
       title={t("home.cards.sessionsCard.openSessions")}
-      icon={SquareTerminal}
+      icon={TerminalIcon}
       meta={String(sessions.length)}
       action="All"
       onAction={() => openTab("/(tabs)/sessions")}
     >
       <View>
         {sessions.map((session, index) => {
-          const Icon =
-            features.sessionTab(session.type)?.icon ?? SquareTerminal;
+          const Icon = features.sessionTab(session.type)?.icon ?? TerminalIcon;
           const state = statuses[session.id]?.state;
           return (
             <ListRow

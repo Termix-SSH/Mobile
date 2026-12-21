@@ -9,28 +9,28 @@ import {
 import { useLocalSearchParams, useRouter } from "expo-router";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
-  ArrowUpDown,
-  Check,
-  Download,
-  Filter,
-  FolderInput,
-  GripVertical,
-  KeyRound,
-  ListChecks,
-  ListTree,
-  MoreVertical,
-  Pin,
-  PinOff,
-  Plus,
-  RefreshCw,
-  Search,
-  Server,
-  SlidersHorizontal,
-  SquareTerminal,
-  Trash2,
-  X,
-  Zap,
-} from "lucide-react-native";
+  SortDescIcon,
+  CheckIcon,
+  DownloadIcon,
+  FilterIcon,
+  FileMovedIcon,
+  GrabberIcon,
+  KeyIcon,
+  ChecklistIcon,
+  ListUnorderedIcon,
+  KebabHorizontalIcon,
+  PinIcon,
+  PinSlashIcon,
+  PlusIcon,
+  SyncIcon,
+  SearchIcon,
+  ServerIcon,
+  SlidersIcon,
+  TerminalIcon,
+  TrashIcon,
+  XIcon,
+  ZapIcon,
+} from "@/ui/icons";
 import { Screen } from "@/components/Screen";
 import { useAppContext } from "@/contexts/AppContext";
 import { useThemeColor } from "@/contexts/ThemeContext";
@@ -551,7 +551,7 @@ export default function Hosts() {
   const noHosts = hosts.length === 0;
   const emptyList = noHosts ? (
     <EmptyState
-      icon={Server}
+      icon={ServerIcon}
       title={tr("hosts.noHostsYet")}
       hint={tr("hosts.addAHostToConnect")}
       action={
@@ -559,7 +559,7 @@ export default function Hosts() {
           <Button
             size="sm"
             onPress={openCreate}
-            icon={<Plus size={15} color={color("accent-brand")} />}
+            icon={<PlusIcon size={15} color={color("accent-brand")} />}
           >
             {tr("hosts.addHost")}
           </Button>
@@ -577,7 +577,7 @@ export default function Hosts() {
               size="sm"
               variant="ghost"
               onPress={() => router.push(importLink.href as never)}
-              icon={<Download size={15} color={muted} />}
+              icon={<DownloadIcon size={15} color={muted} />}
             >
               {importLink.label}
             </Button>
@@ -594,7 +594,7 @@ export default function Hosts() {
     />
   ) : (
     <EmptyState
-      icon={Search}
+      icon={SearchIcon}
       title={tr("hosts.noHostsMatch")}
       action={
         <Button
@@ -646,7 +646,7 @@ export default function Hosts() {
               size="icon"
               accessibilityLabel={tr("hosts.quickConnect2")}
               onPress={() => setQuickConnectOpen(true)}
-              icon={<Zap size={18} color={muted} />}
+              icon={<ZapIcon size={18} color={muted} />}
             />
           ) : null}
           <Button
@@ -654,21 +654,21 @@ export default function Hosts() {
             size="icon"
             accessibilityLabel={tr("hosts.addHost")}
             onPress={openCreate}
-            icon={<Plus size={20} color={muted} />}
+            icon={<PlusIcon size={20} color={muted} />}
           />
           <Button
             variant="ghost"
             size="icon"
             accessibilityLabel={tr("hosts.more")}
             onPress={() => setSheet("more")}
-            icon={<MoreVertical size={18} color={muted} />}
+            icon={<KebabHorizontalIcon size={18} color={muted} />}
           />
         </View>
       }
     >
       {reorder ? (
         <View className="flex-row items-center gap-2 border-b border-border bg-card px-3 py-2">
-          <GripVertical size={15} color={muted} />
+          <GrabberIcon size={15} color={muted} />
           <Text className="flex-1 text-xs text-muted-foreground">
             {tr("hosts.dragAHostByIts")}
           </Text>
@@ -686,7 +686,7 @@ export default function Hosts() {
               onChangeText={setSearchQuery}
               autoCapitalize="none"
               autoCorrect={false}
-              leading={<Search size={15} color={muted} />}
+              leading={<SearchIcon size={15} color={muted} />}
               trailing={
                 searchQuery ? (
                   <Pressable
@@ -694,7 +694,7 @@ export default function Hosts() {
                     hitSlop={8}
                     accessibilityLabel={tr("hosts.clearFilterText")}
                   >
-                    <X size={15} color={muted} />
+                    <XIcon size={15} color={muted} />
                   </Pressable>
                 ) : undefined
               }
@@ -705,7 +705,7 @@ export default function Hosts() {
               accessibilityLabel={tr("hosts.filterHosts")}
               onPress={() => setSheet("filter")}
               icon={
-                <Filter
+                <FilterIcon
                   size={18}
                   color={isFilterActive ? color("accent-brand") : muted}
                 />
@@ -717,7 +717,7 @@ export default function Hosts() {
               accessibilityLabel={tr("hosts.sortHosts")}
               onPress={() => setSheet("sort")}
               icon={
-                <ArrowUpDown
+                <SortDescIcon
                   size={18}
                   color={sortKey !== "default" ? color("accent-brand") : muted}
                 />
@@ -742,7 +742,7 @@ export default function Hosts() {
                   <Text className="text-[11px] text-foreground">
                     {filterLabel(group, value)}
                   </Text>
-                  <X size={12} color={muted} />
+                  <XIcon size={12} color={muted} />
                 </Pressable>
               ))}
             </ScrollView>
@@ -837,7 +837,7 @@ export default function Hosts() {
         title={tr("hosts.hosts")}
       >
         <SheetRow
-          icon={<ListChecks size={18} color={color("foreground")} />}
+          icon={<ChecklistIcon size={18} color={color("foreground")} />}
           label={tr("hosts.selectHosts")}
           onPress={() => {
             setSheet(null);
@@ -846,18 +846,18 @@ export default function Hosts() {
           }}
         />
         <SheetRow
-          icon={<GripVertical size={18} color={color("foreground")} />}
+          icon={<GrabberIcon size={18} color={color("foreground")} />}
           label={tr("hosts.reorderHosts")}
           onPress={startReorder}
         />
         <SheetRow
-          icon={<SlidersHorizontal size={18} color={color("foreground")} />}
+          icon={<SlidersIcon size={18} color={color("foreground")} />}
           label={tr("hosts.customizeList")}
           description={tr("hosts.chooseWhatEachHostRow")}
           onPress={() => setSheet("customize")}
         />
         <SheetRow
-          icon={<KeyRound size={18} color={color("foreground")} />}
+          icon={<KeyIcon size={18} color={color("foreground")} />}
           label={tr("hosts.credentials2")}
           description={tr("hosts.savedPasswordsAndKeys")}
           onPress={() => {
@@ -866,7 +866,7 @@ export default function Hosts() {
           }}
         />
         <SheetRow
-          icon={<RefreshCw size={18} color={color("foreground")} />}
+          icon={<SyncIcon size={18} color={color("foreground")} />}
           label={tr("hosts.refresh")}
           onPress={() => {
             setSheet(null);
@@ -916,7 +916,7 @@ export default function Hosts() {
             onPress={() => changeSort(opt.id)}
             trailing={
               sortKey === opt.id ? (
-                <Check size={16} color={color("accent-brand")} />
+                <CheckIcon size={16} color={color("accent-brand")} />
               ) : undefined
             }
           />
@@ -931,7 +931,7 @@ export default function Hosts() {
       >
         {isFilterActive ? (
           <SheetRow
-            icon={<X size={18} color={color("accent-brand")} />}
+            icon={<XIcon size={18} color={color("accent-brand")} />}
             label={tr("hosts.clearAllFilters")}
             onPress={() => saveFilters(DEFAULT_FILTERS)}
           />
@@ -1036,31 +1036,31 @@ function SelectionBar({
         size="icon"
         accessibilityLabel={tr("hosts.stopSelecting")}
         onPress={onCancel}
-        icon={<X size={18} color={fg} />}
+        icon={<XIcon size={18} color={fg} />}
       />
       <Text weight="medium" className="flex-1 text-sm text-foreground">
         {tr("hosts.selected", { count })}
       </Text>
       {action(
         tr("hosts.openTerminals"),
-        <SquareTerminal size={18} color={fg} />,
+        <TerminalIcon size={18} color={fg} />,
         onOpen,
       )}
-      {action("Pin", <Pin size={18} color={fg} />, onPin)}
-      {action("Unpin", <PinOff size={18} color={fg} />, onUnpin)}
+      {action("Pin", <PinIcon size={18} color={fg} />, onPin)}
+      {action("Unpin", <PinSlashIcon size={18} color={fg} />, onUnpin)}
       {action(
         tr("hosts.moveToFolder"),
-        <FolderInput size={18} color={fg} />,
+        <FileMovedIcon size={18} color={fg} />,
         onMove,
       )}
       {action(
         tr("hosts.moveUnderAHost"),
-        <ListTree size={18} color={fg} />,
+        <ListUnorderedIcon size={18} color={fg} />,
         onNest,
       )}
       {action(
         "Delete",
-        <Trash2 size={18} color={color("destructive")} />,
+        <TrashIcon size={18} color={color("destructive")} />,
         onDelete,
       )}
     </View>

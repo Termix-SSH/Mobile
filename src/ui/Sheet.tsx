@@ -20,7 +20,7 @@ import Animated, {
   withTiming,
 } from "react-native-reanimated";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { X } from "lucide-react-native";
+import { XIcon } from "@/ui/icons";
 import { Text } from "./Text";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { visibleKeyboardHeight } from "@/contexts/KeyboardContext";
@@ -237,7 +237,7 @@ export function Sheet({
                   accessibilityLabel={t("ui.sheet.close")}
                   className="mt-0.5 shrink-0"
                 >
-                  <X size={16} color={color("muted-foreground")} />
+                  <XIcon size={16} color={color("muted-foreground")} />
                 </Pressable>
               ) : null}
             </View>

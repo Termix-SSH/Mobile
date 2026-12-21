@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 import { ScreenHeader } from "@/components/Screen";
 import { ActivityIndicator, Pressable, ScrollView, View } from "react-native";
-import { Play, RotateCcw, ScrollText, Square } from "lucide-react-native";
+import { PlayIcon, SyncIcon, LogIcon, SquareIcon } from "@/ui/icons";
 import { MONO_FONT } from "@/constants/fonts";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { usePoll } from "@/core/exec";
@@ -124,25 +124,25 @@ export function UnitDetailView({
 
       <View className="flex-row flex-wrap gap-1.5 border-b border-border px-3 py-2">
         <Chip
-          icon={<Play size={13} color={color("accent-brand")} />}
+          icon={<PlayIcon size={13} color={color("accent-brand")} />}
           label={t("services.unitDetailView.start")}
           busy={busy === "start"}
           onPress={() => void run("start")}
         />
         <Chip
-          icon={<Square size={13} color={color("foreground")} />}
+          icon={<SquareIcon size={13} color={color("foreground")} />}
           label={t("services.unitDetailView.stop")}
           busy={busy === "stop"}
           onPress={() => void run("stop")}
         />
         <Chip
-          icon={<RotateCcw size={13} color={color("foreground")} />}
+          icon={<SyncIcon size={13} color={color("foreground")} />}
           label={t("services.unitDetailView.restart")}
           busy={busy === "restart"}
           onPress={() => void run("restart")}
         />
         <Chip
-          icon={<ScrollText size={13} color={color("foreground")} />}
+          icon={<LogIcon size={13} color={color("foreground")} />}
           label={t("services.unitDetailView.journal")}
           onPress={() => onJournal(name)}
         />

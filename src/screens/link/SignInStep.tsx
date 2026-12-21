@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { View } from "react-native";
-import { Fingerprint, Globe } from "lucide-react-native";
+import { PasskeyFillIcon, GlobeIcon } from "@/ui/icons";
 import { Button, Field, Input, Tabs, Text } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import type { AccountClient } from "@/core/api/AccountClient";
@@ -168,7 +168,9 @@ export function SignInStep({
           size="lg"
           loading={busy}
           onPress={() => void signInSaved()}
-          icon={<Fingerprint size={16} color={color("primary-foreground")} />}
+          icon={
+            <PasskeyFillIcon size={16} color={color("primary-foreground")} />
+          }
         >
           {t("link.signInStep.signInWith", { saved })}
         </Button>
@@ -252,7 +254,7 @@ export function SignInStep({
               variant="muted"
               size="lg"
               onPress={() => onRedirect(r)}
-              icon={<Globe size={16} color={color("foreground")} />}
+              icon={<GlobeIcon size={16} color={color("foreground")} />}
             >
               {t("link.signInStep.continueWith", { label: r.label })}
             </Button>
@@ -266,7 +268,7 @@ export function SignInStep({
             variant="muted"
             size="lg"
             onPress={onBrowser}
-            icon={<Fingerprint size={16} color={color("foreground")} />}
+            icon={<PasskeyFillIcon size={16} color={color("foreground")} />}
           >
             {t("link.signInStep.signInWithAPasskey")}
           </Button>
@@ -280,7 +282,7 @@ export function SignInStep({
             variant="ghost"
             size="lg"
             onPress={onBrowser}
-            icon={<Globe size={16} color={color("foreground")} />}
+            icon={<GlobeIcon size={16} color={color("foreground")} />}
           >
             {t("link.signInStep.signInInTheBrowser")}
           </Button>

@@ -1,4 +1,4 @@
-import { Cog, ServerCog } from "lucide-react-native";
+import { GearIcon, ServerIcon } from "@/ui/icons";
 import type { FeatureDef, SessionTabProps } from "@/core/features/types";
 import { isSshHost } from "@/utils/hosts";
 import { Services } from "./Services";
@@ -21,7 +21,7 @@ export const servicesFeature: FeatureDef = {
   sessionTabs: [
     {
       type: "services",
-      icon: ServerCog,
+      icon: ServerIcon,
       titleSuffix: () => "Services",
       shortLabel: () => "Services",
       needs: ["exec"],
@@ -34,7 +34,7 @@ export const servicesFeature: FeatureDef = {
     {
       id: "services.open",
       label: t("services.register.services"),
-      icon: Cog,
+      icon: GearIcon,
       group: "connect",
       order: 35,
       isAvailable: servicesOn,
@@ -46,7 +46,7 @@ export const servicesFeature: FeatureDef = {
       id: "services",
       label: t("services.register.services"),
       description: t("services.register.startStopAndReadLogs"),
-      icon: Cog,
+      icon: GearIcon,
       order: 40,
       tabType: "services",
       isAvailable: servicesOn,

@@ -6,7 +6,7 @@ import {
   View,
 } from "react-native";
 import { useRouter } from "expo-router";
-import { Bell, Check, CheckCheck, Trash2 } from "lucide-react-native";
+import { BellIcon, CheckIcon, ChecklistIcon, TrashIcon } from "@/ui/icons";
 import { Screen } from "@/components/Screen";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useActiveClient } from "@/core/accounts";
@@ -117,7 +117,7 @@ export default function Notifications() {
                 t("notifications.couldNotMarkRead"),
               )
             }
-            icon={<CheckCheck size={18} color={muted} />}
+            icon={<ChecklistIcon size={18} color={muted} />}
           />
           {canDelete ? (
             <Button
@@ -131,7 +131,7 @@ export default function Notifications() {
                   t("notifications.couldNotClear"),
                 )
               }
-              icon={<Trash2 size={18} color={muted} />}
+              icon={<TrashIcon size={18} color={muted} />}
             />
           ) : null}
         </View>
@@ -175,7 +175,7 @@ export default function Notifications() {
             <EmptyState title={error} />
           ) : items.length === 0 ? (
             <EmptyState
-              icon={Bell}
+              icon={BellIcon}
               title={
                 view === "unread"
                   ? t("notifications.noUnreadNotifications")
@@ -205,7 +205,7 @@ export default function Notifications() {
                         label={t("notifications.markRead")}
                         onPress={() => markRead(item)}
                       >
-                        <Check size={15} color={muted} />
+                        <CheckIcon size={15} color={muted} />
                       </ListRowAction>
                     ) : null}
                     {canDelete ? (
@@ -214,7 +214,7 @@ export default function Notifications() {
                         tone="destructive"
                         onPress={() => remove(item)}
                       >
-                        <Trash2 size={15} color={muted} />
+                        <TrashIcon size={15} color={muted} />
                       </ListRowAction>
                     ) : null}
                   </View>

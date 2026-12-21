@@ -1,16 +1,16 @@
 import { View, Pressable, ActivityIndicator } from "react-native";
 import * as Clipboard from "expo-clipboard";
 import {
-  CheckCircle,
-  AlertCircle,
-  Clock,
-  Circle,
-  Play,
-  Square,
-  X,
-  RotateCcw,
-  Copy,
-} from "lucide-react-native";
+  CheckCircleIcon,
+  AlertIcon,
+  ClockIcon,
+  CircleIcon,
+  PlayIcon,
+  SquareIcon,
+  XIcon,
+  SyncIcon,
+  CopyIcon,
+} from "@/ui/icons";
 import type { TunnelCardProps } from "@/types";
 import { Text, Badge } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
@@ -93,7 +93,7 @@ export default function TunnelCard({
               : `localhost:${tunnel.sourcePort} → ${tunnel.endpointHost}:${tunnel.endpointPort}`}
           </Text>
         </View>
-        <Copy size={14} color={color("muted-foreground")} />
+        <CopyIcon size={14} color={color("muted-foreground")} />
       </Pressable>
 
       {/* Error reason */}
@@ -110,7 +110,7 @@ export default function TunnelCard({
       <View className="flex-row gap-2">
         {canConnect ? (
           <ActionButton
-            icon={<Play size={14} color={color("accent-brand")} />}
+            icon={<PlayIcon size={14} color={color("accent-brand")} />}
             label={t("tunnels.tunnelCard.connect")}
             accent
             loading={isLoading}
@@ -119,7 +119,7 @@ export default function TunnelCard({
         ) : null}
         {canDisconnect ? (
           <ActionButton
-            icon={<Square size={14} color={color("foreground")} />}
+            icon={<SquareIcon size={14} color={color("foreground")} />}
             label={t("tunnels.tunnelCard.disconnect")}
             loading={isLoading}
             onPress={() => onAction("disconnect")}
@@ -127,7 +127,7 @@ export default function TunnelCard({
         ) : null}
         {canCancel ? (
           <ActionButton
-            icon={<X size={14} color={color("foreground")} />}
+            icon={<XIcon size={14} color={color("foreground")} />}
             label={t("tunnels.tunnelCard.cancel")}
             loading={isLoading}
             onPress={() => onAction("cancel")}
@@ -183,7 +183,7 @@ function statusInfo(
 ): {
   label: string;
   color: string;
-  icon: typeof Circle;
+  icon: typeof CircleIcon;
   badge: "success" | "muted" | "destructive" | "accent";
 } {
   switch (statusValue) {
@@ -191,21 +191,21 @@ function statusInfo(
       return {
         label: t("tunnels.tunnelCard.connected"),
         color: color("success"),
-        icon: CheckCircle,
+        icon: CheckCircleIcon,
         badge: "success",
       };
     case "CONNECTING":
       return {
         label: t("tunnels.tunnelCard.connecting"),
         color: color("accent-brand"),
-        icon: RotateCcw,
+        icon: SyncIcon,
         badge: "accent",
       };
     case "DISCONNECTING":
       return {
         label: t("tunnels.tunnelCard.disconnecting"),
         color: color("warning"),
-        icon: RotateCcw,
+        icon: SyncIcon,
         badge: "muted",
       };
     case "ERROR":
@@ -213,7 +213,7 @@ function statusInfo(
       return {
         label: t("tunnels.tunnelCard.error"),
         color: color("destructive"),
-        icon: AlertCircle,
+        icon: AlertIcon,
         badge: "destructive",
       };
     case "RETRYING":
@@ -223,7 +223,7 @@ function statusInfo(
           value2: status?.maxRetries || 0,
         }),
         color: color("warning"),
-        icon: RotateCcw,
+        icon: SyncIcon,
         badge: "muted",
       };
     case "WAITING":
@@ -234,14 +234,14 @@ function statusInfo(
             })
           : t("tunnels.tunnelCard.waiting"),
         color: color("muted-foreground"),
-        icon: Clock,
+        icon: ClockIcon,
         badge: "muted",
       };
     default:
       return {
         label: t("tunnels.tunnelCard.disconnected"),
         color: color("muted-foreground"),
-        icon: Circle,
+        icon: CircleIcon,
         badge: "muted",
       };
   }

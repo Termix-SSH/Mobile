@@ -1,5 +1,5 @@
 import { View } from "react-native";
-import { Thermometer } from "lucide-react-native";
+import { FlameIcon } from "@/ui/icons";
 import { ServerMetrics } from "@/types";
 import { Text } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
@@ -20,7 +20,7 @@ export function TemperatureWidget({ metrics }: { metrics: ServerMetrics }) {
 
   return (
     <WidgetCard
-      icon={<Thermometer size={15} color={color("accent-brand")} />}
+      icon={<FlameIcon size={15} color={color("accent-brand")} />}
       title={t("hostMetrics.widgets.temperatureWidget.temperature")}
       trailing={
         <Text className="text-xs text-muted-foreground">

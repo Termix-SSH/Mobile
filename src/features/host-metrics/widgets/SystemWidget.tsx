@@ -1,5 +1,5 @@
 import { View } from "react-native";
-import { Server } from "lucide-react-native";
+import { ServerIcon } from "@/ui/icons";
 import { ServerMetrics } from "@/types";
 import { Text } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
@@ -27,7 +27,7 @@ export function SystemWidget({ metrics }: { metrics: ServerMetrics }) {
 
   return (
     <WidgetCard
-      icon={<Server size={15} color={color("accent-brand")} />}
+      icon={<ServerIcon size={15} color={color("accent-brand")} />}
       title={t("hostMetrics.widgets.systemWidget.system")}
     >
       <Row

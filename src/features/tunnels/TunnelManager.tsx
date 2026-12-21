@@ -6,7 +6,7 @@ import {
   useEffect,
 } from "react";
 import { ScrollView, RefreshControl, View } from "react-native";
-import { Network } from "lucide-react-native";
+import { ArrowSwitchIcon } from "@/ui/icons";
 import { pluginTunnelName } from "@/core/api/compat/api-compat";
 import type { TunnelStatus, SSHHost, TunnelSessionProps } from "@/types";
 import { useThemeColor } from "@/contexts/ThemeContext";
@@ -356,7 +356,9 @@ export const TunnelManager = forwardRef<
       loadingLabel={tr("tunnels.tunnelManager.loadingTunnels")}
       errorMessage={error}
       emptyMessage={tr("tunnels.tunnelManager.noSshTunnelsConfiguredFor")}
-      emptyIcon={<Network size={32} color={color("muted-foreground")} />}
+      emptyIcon={
+        <ArrowSwitchIcon size={32} color={color("muted-foreground")} />
+      }
       onRetry={status === "error" ? fetchStatuses : undefined}
     >
       <ScrollView

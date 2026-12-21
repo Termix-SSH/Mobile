@@ -1,12 +1,12 @@
 import { useRef, useState } from "react";
 import { Pressable } from "react-native";
 import {
-  AArrowDown,
-  AArrowUp,
-  Save,
-  Search,
-  WrapText,
-} from "lucide-react-native";
+  ZoomOutIcon,
+  ZoomInIcon,
+  CheckIcon,
+  SearchIcon,
+  WrapIcon,
+} from "@/ui/icons";
 import { InlineView, useConfirm } from "@/ui";
 import { useUiColors } from "@/contexts/ThemeContext";
 import { toUserMessage } from "@/core/errors";
@@ -111,19 +111,19 @@ export function FileViewer({
             label={t("fileManager.fileViewer.find")}
             onPress={() => editor.current?.openSearch()}
           >
-            <Search size={17} color={colors.text} />
+            <SearchIcon size={17} color={colors.text} />
           </HeaderButton>
           <HeaderButton
             label={t("fileManager.fileViewer.smallerText")}
             onPress={() => updateFileSettings({ editorFontSize: size - 1 })}
           >
-            <AArrowDown size={17} color={colors.text} />
+            <ZoomOutIcon size={17} color={colors.text} />
           </HeaderButton>
           <HeaderButton
             label={t("fileManager.fileViewer.biggerText")}
             onPress={() => updateFileSettings({ editorFontSize: size + 1 })}
           >
-            <AArrowUp size={17} color={colors.text} />
+            <ZoomInIcon size={17} color={colors.text} />
           </HeaderButton>
           <HeaderButton
             label={
@@ -135,7 +135,7 @@ export function FileViewer({
               updateFileSettings({ editorWrap: !settings.editorWrap })
             }
           >
-            <WrapText
+            <WrapIcon
               size={17}
               color={settings.editorWrap ? colors.brand : colors.text}
             />
@@ -146,7 +146,10 @@ export function FileViewer({
               onPress={() => void save()}
               disabled={!dirty || saving}
             >
-              <Save size={17} color={dirty ? colors.brand : colors.textMuted} />
+              <CheckIcon
+                size={17}
+                color={dirty ? colors.brand : colors.textMuted}
+              />
             </HeaderButton>
           ) : null}
         </>

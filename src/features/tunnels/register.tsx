@@ -1,5 +1,5 @@
 import { forwardRef } from "react";
-import { Network } from "lucide-react-native";
+import { ArrowSwitchIcon } from "@/ui/icons";
 import type { FeatureDef, SessionTabProps } from "@/core/features/types";
 import { isSshHost } from "@/utils/hosts";
 import { TunnelManager, type TunnelManagerHandle } from "./TunnelManager";
@@ -42,7 +42,7 @@ export const tunnelsFeature: FeatureDef = {
   sessionTabs: [
     {
       type: "tunnel",
-      icon: Network,
+      icon: ArrowSwitchIcon,
       titleSuffix: () => "Tunnels",
       shortLabel: () => "Tunnel",
       needsOneOf: [["forward"], ["server"]],
@@ -57,7 +57,7 @@ export const tunnelsFeature: FeatureDef = {
     {
       id: "tunnels.open",
       label: t("tunnels.register.tunnels"),
-      icon: Network,
+      icon: ArrowSwitchIcon,
       group: "connect",
       order: 40,
       isAvailable: tunnelsOn,
@@ -68,7 +68,7 @@ export const tunnelsFeature: FeatureDef = {
     {
       id: "tunnels",
       title: t("tunnels.register.tunnels"),
-      icon: Network,
+      icon: ArrowSwitchIcon,
       order: 88,
       component: TunnelsCard,
     },
@@ -78,7 +78,7 @@ export const tunnelsFeature: FeatureDef = {
       id: "tunnels",
       label: t("tunnels.register.tunnels"),
       description: t("tunnels.register.startAndStopSavedTunnels"),
-      icon: Network,
+      icon: ArrowSwitchIcon,
       order: 60,
       tabType: "tunnel",
       isAvailable: tunnelsOn,

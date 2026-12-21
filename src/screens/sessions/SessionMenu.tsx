@@ -1,13 +1,13 @@
 import { useMemo, useState } from "react";
 import {
-  ArrowLeft,
-  ArrowRight,
-  Columns2,
-  CopyPlus,
-  Pencil,
-  X,
-  XSquare,
-} from "lucide-react-native";
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  ColumnsIcon,
+  DuplicateIcon,
+  PencilIcon,
+  XIcon,
+  XCircleIcon,
+} from "@/ui/icons";
 import { PromptSheet, Sheet, SheetRow, useConfirm } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { accounts, useClient } from "@/core/accounts";
@@ -91,7 +91,7 @@ export function SessionMenu({
     [ctx],
   );
 
-  const icon = (Icon: typeof Pencil) => (
+  const icon = (Icon: typeof PencilIcon) => (
     <Icon size={16} color={color("foreground")} />
   );
   const pick = (fn: () => void) => () => {
@@ -108,19 +108,19 @@ export function SessionMenu({
         scroll
       >
         <SheetRow
-          icon={icon(Pencil)}
+          icon={icon(PencilIcon)}
           label={t("sessions.sessionMenu.rename")}
           onPress={() => setRenaming(true)}
         />
         <SheetRow
-          icon={icon(CopyPlus)}
+          icon={icon(DuplicateIcon)}
           label={t("sessions.sessionMenu.newTabOnThisHost")}
           onPress={pick(onDuplicate)}
         />
         {companions.map((c) => (
           <SheetRow
             key={`companion-${c.id}`}
-            icon={icon(c.icon as typeof Pencil)}
+            icon={icon(c.icon as typeof PencilIcon)}
             label={
               companionAsTab
                 ? t("sessions.sessionMenu.here", { title: c.title })
@@ -133,13 +133,13 @@ export function SessionMenu({
         ))}
         {splitOn ? (
           <SheetRow
-            icon={icon(Columns2)}
+            icon={icon(ColumnsIcon)}
             label={t("sessions.sessionMenu.endSplitView")}
             onPress={pick(() => onSplit?.(null))}
           />
         ) : splitTargets.length > 0 && onSplit ? (
           <SheetRow
-            icon={icon(Columns2)}
+            icon={icon(ColumnsIcon)}
             label={t("sessions.sessionMenu.splitViewWith")}
             onPress={() => setPicking(true)}
           />
@@ -147,7 +147,7 @@ export function SessionMenu({
         {items.map((item) => (
           <SheetRow
             key={item.id}
-            icon={icon(item.icon as typeof Pencil)}
+            icon={icon(item.icon as typeof PencilIcon)}
             label={item.label}
             onPress={pick(() => {
               if (!ctx) return;
@@ -158,27 +158,27 @@ export function SessionMenu({
         ))}
         {index > 0 ? (
           <SheetRow
-            icon={icon(ArrowLeft)}
+            icon={icon(ArrowLeftIcon)}
             label={t("sessions.sessionMenu.moveLeft")}
             onPress={pick(() => onMove(index - 1))}
           />
         ) : null}
         {index < count - 1 ? (
           <SheetRow
-            icon={icon(ArrowRight)}
+            icon={icon(ArrowRightIcon)}
             label={t("sessions.sessionMenu.moveRight")}
             onPress={pick(() => onMove(index + 1))}
           />
         ) : null}
         <SheetRow
-          icon={<X size={16} color={color("destructive")} />}
+          icon={<XIcon size={16} color={color("destructive")} />}
           label={t("sessions.sessionMenu.closeTab")}
           destructive
           onPress={pick(onCloseTab)}
         />
         {onCloseAll && count > 1 ? (
           <SheetRow
-            icon={<XSquare size={16} color={color("destructive")} />}
+            icon={<XCircleIcon size={16} color={color("destructive")} />}
             label={t("sessions.sessionMenu.closeAllTabs")}
             destructive
             onPress={pick(async () => {

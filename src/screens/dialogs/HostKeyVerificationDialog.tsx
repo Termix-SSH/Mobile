@@ -1,7 +1,7 @@
 import { useState, useCallback } from "react";
 import { View } from "react-native";
 import * as Clipboard from "expo-clipboard";
-import { Shield, AlertTriangle, Copy, Check } from "lucide-react-native";
+import { ShieldIcon, AlertIcon, CopyIcon, CheckIcon } from "@/ui/icons";
 import { Button, Label, Sheet, SheetBody, Text } from "@/ui";
 import { MONO_FONT } from "@/constants/fonts";
 import { useThemeColor } from "@/contexts/ThemeContext";
@@ -63,9 +63,9 @@ function FingerprintRow({
             onPress={handleCopy}
             icon={
               copied ? (
-                <Check size={12} color={color("accent-brand")} />
+                <CheckIcon size={12} color={color("accent-brand")} />
               ) : (
-                <Copy size={12} color={color("muted-foreground")} />
+                <CopyIcon size={12} color={color("muted-foreground")} />
               )
             }
           >
@@ -104,9 +104,9 @@ export function HostKeyVerificationDialog({
       description={hostLabel}
       icon={
         isChanged ? (
-          <AlertTriangle size={16} color={color("destructive")} />
+          <AlertIcon size={16} color={color("destructive")} />
         ) : (
-          <Shield size={16} color={color("accent-brand")} />
+          <ShieldIcon size={16} color={color("accent-brand")} />
         )
       }
       footer={

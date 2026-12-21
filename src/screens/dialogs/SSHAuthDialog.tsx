@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { View, Platform } from "react-native";
-import { Lock } from "lucide-react-native";
+import { LockIcon } from "@/ui/icons";
 import { Sheet, SheetBody, Input, Button, Text, Tabs } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { t } from "@/i18n";
@@ -80,7 +80,7 @@ export function SSHAuthDialog({
       scroll
       visible={visible}
       onClose={onCancel}
-      icon={<Lock size={18} color={color("accent-brand")} />}
+      icon={<LockIcon size={18} color={color("accent-brand")} />}
       title={t("dialogs.sSHAuthDialog.sshAuthenticationRequired")}
       description={hostLabel}
       footer={

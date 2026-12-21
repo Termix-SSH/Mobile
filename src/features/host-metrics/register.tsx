@@ -1,5 +1,5 @@
 import { forwardRef } from "react";
-import { Activity, Server } from "lucide-react-native";
+import { PulseIcon, ServerIcon } from "@/ui/icons";
 import type {
   FeatureDef,
   HostEditorSectionDef,
@@ -74,7 +74,7 @@ function MetricsSettings({ value, onChange }: HostFormTabProps) {
 const metricsHostSection: HostEditorSectionDef = {
   id: "host-metrics",
   label: t("hostMetrics.register.hostMetrics"),
-  icon: Activity,
+  icon: PulseIcon,
   group: "ssh",
   order: 40,
   editor: {
@@ -116,7 +116,7 @@ export const hostMetricsFeature: FeatureDef = {
   sessionTabs: [
     {
       type: "stats",
-      icon: Activity,
+      icon: PulseIcon,
       titleSuffix: () => "Metrics",
       shortLabel: () => "Metrics",
       needsOneOf: [["exec"], ["server"]],
@@ -145,7 +145,7 @@ export const hostMetricsFeature: FeatureDef = {
     {
       id: "host-metrics.open",
       label: t("hostMetrics.register.hostMetrics"),
-      icon: Server,
+      icon: ServerIcon,
       group: "connect",
       order: 50,
       isAvailable: metricsOn,
@@ -157,7 +157,7 @@ export const hostMetricsFeature: FeatureDef = {
       id: "host-metrics",
       label: t("hostMetrics.register.hostMetrics"),
       description: t("hostMetrics.register.cpuMemoryDiskAndNetwork2"),
-      icon: Server,
+      icon: ServerIcon,
       order: 50,
       tabType: "stats",
       isAvailable: metricsOn,

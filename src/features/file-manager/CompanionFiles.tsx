@@ -1,11 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Pressable, View } from "react-native";
-import {
-  History,
-  Locate,
-  LocateFixed,
-  SquareTerminal,
-} from "lucide-react-native";
+import { HistoryIcon, CrosshairsIcon, TerminalIcon } from "@/ui/icons";
 import { ContextSheet } from "@/screens/sessions/shared";
 import { useUiColors } from "@/contexts/ThemeContext";
 import type { CompanionProps } from "@/core/features/types";
@@ -108,19 +103,19 @@ export function CompanionFiles({
   const historyActions = [
     ...history.frequent.map((p) => ({
       key: `f:${p}`,
-      icon: <LocateFixed size={16} color={colors.brand} />,
+      icon: <CrosshairsIcon size={16} color={colors.brand} />,
       label: p,
       onPress: () => files.current?.navigate(p),
     })),
     ...history.recent.map((p) => ({
       key: `r:${p}`,
-      icon: <History size={16} color={colors.text} />,
+      icon: <HistoryIcon size={16} color={colors.text} />,
       label: p,
       onPress: () => files.current?.navigate(p),
     })),
     (history.frequent.length > 0 || history.recent.length > 0) && {
       key: "clear",
-      icon: <History size={16} color={colors.destructive} />,
+      icon: <HistoryIcon size={16} color={colors.destructive} />,
       label: t("fileManager.companionFiles.clearHistory"),
       destructive: true,
       onPress: () => void clearPaths(hostKey),
@@ -154,9 +149,9 @@ export function CompanionFiles({
               }
             >
               {follow ? (
-                <LocateFixed size={17} color={colors.brand} />
+                <CrosshairsIcon size={17} color={colors.brand} />
               ) : (
-                <Locate size={17} color={colors.text} />
+                <CrosshairsIcon size={17} color={colors.text} />
               )}
             </Tool>
             <Tool
@@ -165,19 +160,19 @@ export function CompanionFiles({
                 void sync().then((p) => p && files.current?.navigate(p))
               }
             >
-              <Locate size={17} color={colors.text} />
+              <CrosshairsIcon size={17} color={colors.text} />
             </Tool>
             <Tool
               label={t("fileManager.companionFiles.cdTheTerminalHere")}
               onPress={cdTerminal}
             >
-              <SquareTerminal size={17} color={colors.text} />
+              <TerminalIcon size={17} color={colors.text} />
             </Tool>
             <Tool
               label={t("fileManager.companionFiles.folderHistory")}
               onPress={() => void openHistory()}
             >
-              <History size={17} color={colors.text} />
+              <HistoryIcon size={17} color={colors.text} />
             </Tool>
           </>
         }

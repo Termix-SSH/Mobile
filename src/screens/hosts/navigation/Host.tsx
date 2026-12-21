@@ -1,6 +1,6 @@
 import { memo } from "react";
 import { View, Pressable } from "react-native";
-import { ChevronRight, GripVertical, Pin } from "lucide-react-native";
+import { ChevronRightIcon, GrabberIcon, PinFillIcon } from "@/ui/icons";
 import { SSHHost } from "@/types";
 import {
   Checkbox,
@@ -202,7 +202,7 @@ function Host({
             {host.name}
           </Text>
           {prefs.showPinIcon && host.pin ? (
-            <Pin size={11} color={accent} fill={accent} />
+            <PinFillIcon size={11} color={accent} />
           ) : null}
           {prefs.showSharedBadge && host.shared ? (
             <FeatureChip label={t("hosts.navigation.host.shared")} />
@@ -268,7 +268,7 @@ function Host({
         >
           <Text className="text-[10px] text-muted-foreground">{subHosts}</Text>
           <View style={{ transform: [{ rotate: open ? "90deg" : "0deg" }] }}>
-            <ChevronRight size={14} color={color("muted-foreground")} />
+            <ChevronRightIcon size={14} color={color("muted-foreground")} />
           </View>
         </Pressable>
       ) : null}
@@ -281,7 +281,7 @@ function Host({
           hitSlop={6}
           className="justify-center px-3"
         >
-          <GripVertical size={16} color={color("muted-foreground")} />
+          <GrabberIcon size={16} color={color("muted-foreground")} />
         </Pressable>
       ) : null}
       {rightClick.menu}

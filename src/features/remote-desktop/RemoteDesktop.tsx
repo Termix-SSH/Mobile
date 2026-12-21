@@ -34,7 +34,7 @@ import { loadGuacamoleAssets } from "./loadGuacamoleAssets";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { getTabBarHeight } from "@/utils/responsive";
 import { useWindowInfo } from "@/utils/window-class";
-import { RotateCcw } from "lucide-react-native";
+import { SyncIcon } from "@/ui/icons";
 import type { SSHHost } from "@/types";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { Button } from "@/ui";
@@ -960,7 +960,7 @@ ${VIEWPORT_SCRIPT}
             variant="muted"
             onPress={reconnect}
             className="mt-4"
-            icon={<RotateCcw size={14} color={themeFg} />}
+            icon={<SyncIcon size={14} color={themeFg} />}
           >
             {tr("remoteDesktop.reconnect")}
           </Button>

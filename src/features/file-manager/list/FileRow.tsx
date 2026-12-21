@@ -1,14 +1,14 @@
 import { memo } from "react";
 import { Pressable, View } from "react-native";
 import {
-  CheckSquare,
-  File as FileIcon,
-  Folder,
-  FolderSymlink,
-  Link as LinkIcon,
-  MoreVertical,
-  Square,
-} from "lucide-react-native";
+  CheckboxIcon,
+  FileIcon,
+  FileDirectoryIcon,
+  FileDirectorySymlinkIcon,
+  LinkIcon,
+  KebabHorizontalIcon,
+  SquareIcon,
+} from "@/ui/icons";
 import { Text } from "@/ui";
 import { MAX_FONT_SCALE } from "@/ui/Text";
 import type { FileEntry } from "../backend/types";
@@ -78,10 +78,10 @@ export const FileRow = memo(function FileRow({
   );
   const Icon =
     file.type === "directory"
-      ? Folder
+      ? FileDirectoryIcon
       : file.type === "link"
         ? file.targetType === "directory"
-          ? FolderSymlink
+          ? FileDirectorySymlinkIcon
           : LinkIcon
         : FileIcon;
   const zebra = selected
@@ -107,9 +107,9 @@ export const FileRow = memo(function FileRow({
       {selecting ? (
         <View className="pl-2.5">
           {selected ? (
-            <CheckSquare size={18} color={colors.brand} />
+            <CheckboxIcon size={18} color={colors.brand} />
           ) : (
-            <Square size={18} color={colors.muted} />
+            <SquareIcon size={18} color={colors.muted} />
           )}
         </View>
       ) : null}
@@ -144,7 +144,7 @@ export const FileRow = memo(function FileRow({
           })}
           className="h-full w-11 items-center justify-center active:bg-muted"
         >
-          <MoreVertical size={16} color={colors.muted} />
+          <KebabHorizontalIcon size={16} color={colors.muted} />
         </Pressable>
       ) : null}
     </Pressable>

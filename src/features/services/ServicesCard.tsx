@@ -1,5 +1,5 @@
 import { useCallback, useMemo, useState } from "react";
-import { Cog } from "lucide-react-native";
+import { GearIcon } from "@/ui/icons";
 import { useCardTarget, usePoll } from "@/core/exec";
 import type { DashboardCardProps } from "@/core/features/types";
 import { CardFrame } from "@/screens/home/CardFrame";
@@ -44,7 +44,7 @@ export function ServicesCard({ host, accountId, active }: DashboardCardProps) {
   return (
     <CardFrame
       title={t("services.servicesCard.services")}
-      icon={Cog}
+      icon={GearIcon}
       target={target}
       error={error}
       loading={!status && !error}

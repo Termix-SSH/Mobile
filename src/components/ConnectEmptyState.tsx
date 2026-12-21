@@ -1,5 +1,5 @@
 import { View } from "react-native";
-import { ServerOff } from "lucide-react-native";
+import { CloudOfflineIcon } from "@/ui/icons";
 import { Button, EmptyState } from "@/ui";
 import { useAppContext } from "@/contexts/AppContext";
 import { useAccounts } from "@/core/accounts";
@@ -24,7 +24,7 @@ export function ConnectEmptyState({
   return (
     <View className="flex-1 justify-center">
       <EmptyState
-        icon={ServerOff}
+        icon={CloudOfflineIcon}
         title={title}
         hint={message}
         action={

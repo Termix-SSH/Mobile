@@ -19,7 +19,7 @@ import {
   type LayoutChangeEvent,
 } from "react-native";
 import * as Clipboard from "expo-clipboard";
-import { RotateCcw } from "lucide-react-native";
+import { SyncIcon } from "@/ui/icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useSessionRepositories } from "@/core/data/hooks";
 import type { SessionTabStatus } from "@/core/features/types";
@@ -640,7 +640,7 @@ export function NativeRemoteDesktop({
             variant="muted"
             onPress={() => void connect()}
             className="mt-4"
-            icon={<RotateCcw size={14} color={c.fg} />}
+            icon={<SyncIcon size={14} color={c.fg} />}
           >
             {tr("remoteDesktop.native.nativeRemoteDesktop.reconnect")}
           </Button>

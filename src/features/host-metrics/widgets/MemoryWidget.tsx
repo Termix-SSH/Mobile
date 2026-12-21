@@ -1,4 +1,4 @@
-import { MemoryStick } from "lucide-react-native";
+import { MeterIcon } from "@/ui/icons";
 import { ServerMetrics } from "@/types";
 import { Text } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
@@ -21,7 +21,7 @@ export function MemoryWidget({
 
   return (
     <WidgetCard
-      icon={<MemoryStick size={15} color={color("accent-brand")} />}
+      icon={<MeterIcon size={15} color={color("accent-brand")} />}
       title={t("hostMetrics.widgets.memoryWidget.memory")}
       trailing={
         <Text className="text-xs text-muted-foreground">

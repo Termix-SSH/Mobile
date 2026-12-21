@@ -3,7 +3,7 @@ import { View } from "react-native";
 import { useAppLock } from "@/contexts/AppLockContext";
 import { LOCK_DELAYS } from "@/core/lock";
 import { ChoiceRow, FakeSwitch, SettingRow, SettingsLinkRow } from "@/ui";
-import { KeyRound } from "lucide-react-native";
+import { KeyIcon } from "@/ui/icons";
 import { toast } from "@/utils/toast";
 import { PinSheet } from "./PinSheet";
 import { t } from "@/i18n";
@@ -185,7 +185,7 @@ export function ChangePinControl() {
     <>
       <SettingsLinkRow
         label={t("settings.controls.securityControls.changePin")}
-        icon={KeyRound}
+        icon={KeyIcon}
         onPress={() =>
           setFlow({ kind: "change", step: "old", old: "", first: "" })
         }

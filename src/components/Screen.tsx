@@ -1,5 +1,5 @@
 import { KeyboardAvoidingView, Platform, Pressable, View } from "react-native";
-import { ArrowLeft } from "lucide-react-native";
+import { ArrowLeftIcon } from "@/ui/icons";
 import { Text } from "@/ui";
 import { useSideInsets, useTopInset } from "@/ui/bottom-inset";
 import { useCornerPad } from "@/ui/corner-pad";
@@ -23,7 +23,7 @@ export function BackButton({
       hitSlop={8}
       className="h-9 w-9 items-center justify-center active:bg-muted"
     >
-      <ArrowLeft size={ICON_SIZES.lg} color={color("foreground")} />
+      <ArrowLeftIcon size={ICON_SIZES.lg} color={color("foreground")} />
     </Pressable>
   );
 }

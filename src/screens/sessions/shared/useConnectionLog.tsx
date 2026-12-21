@@ -2,14 +2,14 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { View, Pressable, ScrollView } from "react-native";
 import * as Clipboard from "expo-clipboard";
 import {
-  ChevronDown,
-  ChevronUp,
-  Copy,
-  Info,
-  CheckCircle2,
-  AlertTriangle,
-  XCircle,
-} from "lucide-react-native";
+  ChevronDownIcon,
+  ChevronUpIcon,
+  CopyIcon,
+  InfoIcon,
+  CheckCircleIcon,
+  AlertIcon,
+  XCircleIcon,
+} from "@/ui/icons";
 import { Text } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { toast } from "@/utils/toast";
@@ -95,10 +95,10 @@ const LEVEL_ICON: Record<
   ConnectionLogLevel,
   (color: string) => React.ReactNode
 > = {
-  info: (c) => <Info size={12} color={c} />,
-  success: (c) => <CheckCircle2 size={12} color={c} />,
-  warning: (c) => <AlertTriangle size={12} color={c} />,
-  error: (c) => <XCircle size={12} color={c} />,
+  info: (c) => <InfoIcon size={12} color={c} />,
+  success: (c) => <CheckCircleIcon size={12} color={c} />,
+  warning: (c) => <AlertIcon size={12} color={c} />,
+  error: (c) => <XCircleIcon size={12} color={c} />,
 };
 
 /**
@@ -212,9 +212,9 @@ export function ConnectionLog({
           className="flex-row items-center gap-2 px-3 py-2 active:bg-muted/30"
         >
           {expanded ? (
-            <ChevronDown size={14} color={color("muted-foreground")} />
+            <ChevronDownIcon size={14} color={color("muted-foreground")} />
           ) : (
-            <ChevronUp size={14} color={color("muted-foreground")} />
+            <ChevronUpIcon size={14} color={color("muted-foreground")} />
           )}
           <Text
             weight="medium"
@@ -231,7 +231,7 @@ export function ConnectionLog({
               onPress={copyAll}
               hitSlop={8}
             >
-              <Copy size={13} color={color("muted-foreground")} />
+              <CopyIcon size={13} color={color("muted-foreground")} />
             </Pressable>
           )}
         </Pressable>

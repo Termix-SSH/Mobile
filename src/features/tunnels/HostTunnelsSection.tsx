@@ -1,6 +1,6 @@
 import { useMemo } from "react";
 import { Pressable, View } from "react-native";
-import { Trash2 } from "lucide-react-native";
+import { TrashIcon } from "@/ui/icons";
 import {
   Button,
   FakeSwitch,
@@ -87,7 +87,7 @@ function HostTunnels({ value, onChange, context }: HostFormTabProps) {
               )}
               className="h-11 w-11 items-center justify-center border border-destructive/40 active:bg-destructive/10"
             >
-              <Trash2 size={15} color={color("destructive")} />
+              <TrashIcon size={15} color={color("destructive")} />
             </Pressable>
           </View>
 

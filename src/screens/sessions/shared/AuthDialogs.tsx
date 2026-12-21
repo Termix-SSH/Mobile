@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { View } from "react-native";
-import { ShieldCheck, KeyRound, Lock, Clock } from "lucide-react-native";
+import { ShieldCheckIcon, KeyIcon, LockIcon, ClockIcon } from "@/ui/icons";
 import { Sheet, SheetBody, Input, Button, Text, Tabs } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { SessionAuthOverrides } from "@/types";
@@ -126,7 +126,7 @@ export function AuthDialogs({
         scroll
         visible={state === "totp"}
         onClose={onCancel}
-        icon={<ShieldCheck size={22} color={color("accent-brand")} />}
+        icon={<ShieldCheckIcon size={22} color={color("accent-brand")} />}
         title={tr("sessions.shared.authDialogs.twoFactorAuthentication")}
         description={tr("sessions.shared.authDialogs.enterThe6DigitCode")}
         footer={
@@ -156,7 +156,7 @@ export function AuthDialogs({
             maxLength={6}
           />
           <View className="mt-2 flex-row items-center gap-1">
-            <Clock
+            <ClockIcon
               size={12}
               color={
                 totpExpiringSoon
@@ -187,7 +187,7 @@ export function AuthDialogs({
         scroll
         visible={state === "warpgate"}
         onClose={onCancel}
-        icon={<KeyRound size={22} color={color("accent-brand")} />}
+        icon={<KeyIcon size={22} color={color("accent-brand")} />}
         title={tr("sessions.shared.authDialogs.warpgateAuthentication")}
         description={tr(
           "sessions.shared.authDialogs.confirmTheWarpgateAuthenticationUrl",
@@ -240,7 +240,7 @@ export function AuthDialogs({
         scroll
         visible={state === "auth"}
         onClose={onCancel}
-        icon={<Lock size={22} color={color("accent-brand")} />}
+        icon={<LockIcon size={22} color={color("accent-brand")} />}
         title={tr("sessions.shared.authDialogs.authenticationRequired")}
         description={tr(
           "sessions.shared.authDialogs.thisHostNeedsCredentialsTo",

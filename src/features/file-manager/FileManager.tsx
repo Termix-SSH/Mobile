@@ -17,31 +17,30 @@ import {
 import * as Clipboard from "expo-clipboard";
 import * as DocumentPicker from "expo-document-picker";
 import {
-  ArrowDownToLine,
-  ArrowUpDown,
-  CheckSquare,
-  ClipboardCopy,
-  ClipboardPaste,
-  Copy,
-  Eye,
-  EyeOff,
-  ExternalLink,
-  FilePlus,
-  FolderInput,
-  FolderPlus,
-  Info,
-  Link as LinkIcon,
-  Lock,
-  MoreVertical,
-  Pencil,
-  RefreshCw,
-  Scissors,
-  Search,
-  Share2,
-  Trash2,
-  Upload,
-  X,
-} from "lucide-react-native";
+  DownloadIcon,
+  SortDescIcon,
+  CheckboxIcon,
+  CopyIcon,
+  PasteIcon,
+  EyeIcon,
+  EyeClosedIcon,
+  LinkExternalIcon,
+  FileAddedIcon,
+  FileMovedIcon,
+  FileDirectoryIcon,
+  InfoIcon,
+  LinkIcon,
+  LockIcon,
+  KebabHorizontalIcon,
+  PencilIcon,
+  SyncIcon,
+  DiffIcon,
+  SearchIcon,
+  ShareAndroidIcon,
+  TrashIcon,
+  UploadIcon,
+  XIcon,
+} from "@/ui/icons";
 import { EmptyState, PromptSheet, Text, useConfirm } from "@/ui";
 import { useUiColors } from "@/contexts/ThemeContext";
 import { toUserMessage } from "@/core/errors";
@@ -714,7 +713,7 @@ export const FileManager = forwardRef<
     return [
       {
         key: "open",
-        icon: <Eye size={16} color={colors.text} />,
+        icon: <EyeIcon size={16} color={colors.text} />,
         label: folder
           ? tr("fileManager.open")
           : text
@@ -724,13 +723,13 @@ export const FileManager = forwardRef<
       },
       !folder && {
         key: "openWith",
-        icon: <ExternalLink size={16} color={colors.text} />,
+        icon: <LinkExternalIcon size={16} color={colors.text} />,
         label: tr("fileManager.openWith"),
         onPress: () => void openWithEntry(entry),
       },
       {
         key: "download",
-        icon: <ArrowDownToLine size={16} color={colors.text} />,
+        icon: <DownloadIcon size={16} color={colors.text} />,
         label: folder
           ? tr("fileManager.downloadFolder")
           : tr("fileManager.download"),
@@ -738,49 +737,49 @@ export const FileManager = forwardRef<
       },
       !folder && {
         key: "share",
-        icon: <Share2 size={16} color={colors.text} />,
+        icon: <ShareAndroidIcon size={16} color={colors.text} />,
         label: tr("fileManager.share"),
         onPress: () => void shareEntry(entry),
       },
       {
         key: "rename",
-        icon: <Pencil size={16} color={colors.text} />,
+        icon: <PencilIcon size={16} color={colors.text} />,
         label: tr("fileManager.rename"),
         onPress: () => setDialog({ kind: "rename", entry }),
       },
       {
         key: "copy",
-        icon: <Copy size={16} color={colors.text} />,
+        icon: <CopyIcon size={16} color={colors.text} />,
         label: tr("fileManager.copyTo"),
         onPress: () => setPick({ mode: "copy", entries: [entry] }),
       },
       {
         key: "move",
-        icon: <FolderInput size={16} color={colors.text} />,
+        icon: <FileMovedIcon size={16} color={colors.text} />,
         label: tr("fileManager.moveTo"),
         onPress: () => setPick({ mode: "move", entries: [entry] }),
       },
       {
         key: "cut",
-        icon: <Scissors size={16} color={colors.text} />,
+        icon: <DiffIcon size={16} color={colors.text} />,
         label: tr("fileManager.cut"),
         onPress: () => setClipboard({ mode: "move", entries: [entry] }),
       },
       {
         key: "clip",
-        icon: <ClipboardCopy size={16} color={colors.text} />,
+        icon: <CopyIcon size={16} color={colors.text} />,
         label: tr("fileManager.copy"),
         onPress: () => setClipboard({ mode: "copy", entries: [entry] }),
       },
       {
         key: "perms",
-        icon: <Lock size={16} color={colors.text} />,
+        icon: <LockIcon size={16} color={colors.text} />,
         label: tr("fileManager.permissions"),
         onPress: () => setPerms(entry),
       },
       {
         key: "props",
-        icon: <Info size={16} color={colors.text} />,
+        icon: <InfoIcon size={16} color={colors.text} />,
         label: tr("fileManager.properties"),
         onPress: () => setProps(entry),
       },
@@ -792,7 +791,7 @@ export const FileManager = forwardRef<
       },
       {
         key: "path",
-        icon: <ClipboardCopy size={16} color={colors.text} />,
+        icon: <CopyIcon size={16} color={colors.text} />,
         label: tr("fileManager.copyPath"),
         onPress: () => {
           void Clipboard.setStringAsync(entry.path);
@@ -801,7 +800,7 @@ export const FileManager = forwardRef<
       },
       {
         key: "delete",
-        icon: <Trash2 size={16} color={colors.destructive} />,
+        icon: <TrashIcon size={16} color={colors.destructive} />,
         label: b.trash
           ? tr("fileManager.moveToTrash")
           : tr("fileManager.delete2"),
@@ -814,7 +813,7 @@ export const FileManager = forwardRef<
   const toolbar = selecting ? (
     <View className="h-11 flex-row items-center border-b border-border px-1">
       <ToolButton label={tr("fileManager.done")} onPress={endSelect}>
-        <X size={17} color={colors.text} />
+        <XIcon size={17} color={colors.text} />
       </ToolButton>
       <Text weight="bold" className="flex-1 text-sm text-foreground">
         {`${selected.size} selected`}
@@ -823,7 +822,7 @@ export const FileManager = forwardRef<
         label={tr("fileManager.selectAll")}
         onPress={() => setSelected(new Set(shown.map((f) => f.path)))}
       >
-        <CheckSquare size={17} color={colors.text} />
+        <CheckboxIcon size={17} color={colors.text} />
       </ToolButton>
       <ToolButton
         label={tr("fileManager.download")}
@@ -832,19 +831,19 @@ export const FileManager = forwardRef<
           endSelect();
         }}
       >
-        <ArrowDownToLine size={17} color={colors.text} />
+        <DownloadIcon size={17} color={colors.text} />
       </ToolButton>
       <ToolButton
         label={tr("fileManager.copyTo")}
         onPress={() => setPick({ mode: "copy", entries: selectedEntries() })}
       >
-        <Copy size={17} color={colors.text} />
+        <CopyIcon size={17} color={colors.text} />
       </ToolButton>
       <ToolButton
         label={tr("fileManager.moveTo")}
         onPress={() => setPick({ mode: "move", entries: selectedEntries() })}
       >
-        <FolderInput size={17} color={colors.text} />
+        <FileMovedIcon size={17} color={colors.text} />
       </ToolButton>
       <ToolButton
         label={tr("fileManager.delete2")}
@@ -854,12 +853,12 @@ export const FileManager = forwardRef<
           void removeEntries(entries);
         }}
       >
-        <Trash2 size={17} color={colors.destructive} />
+        <TrashIcon size={17} color={colors.destructive} />
       </ToolButton>
     </View>
   ) : searching ? (
     <View className="h-11 flex-row items-center gap-1 border-b border-border px-2">
-      <Search size={15} color={colors.textMuted} />
+      <SearchIcon size={15} color={colors.textMuted} />
       <TextInput
         autoFocus
         value={query}
@@ -878,7 +877,7 @@ export const FileManager = forwardRef<
           setSearching(false);
         }}
       >
-        <X size={17} color={colors.text} />
+        <XIcon size={17} color={colors.text} />
       </ToolButton>
     </View>
   ) : (
@@ -888,7 +887,7 @@ export const FileManager = forwardRef<
         label={tr("fileManager.search")}
         onPress={() => setSearching(true)}
       >
-        <Search size={17} color={colors.text} />
+        <SearchIcon size={17} color={colors.text} />
       </ToolButton>
       <Pressable
         onPress={sortNext}
@@ -896,7 +895,7 @@ export const FileManager = forwardRef<
         accessibilityLabel={tr("fileManager.changeSort")}
         className="h-10 flex-row items-center gap-1 px-2 active:bg-muted"
       >
-        <ArrowUpDown size={15} color={colors.text} />
+        <SortDescIcon size={15} color={colors.text} />
         <Text className="text-xs text-foreground">
           {`${SORT_LABEL[settings.sortBy]} ${settings.sortOrder === "asc" ? "up" : "down"}`}
         </Text>
@@ -911,27 +910,27 @@ export const FileManager = forwardRef<
             void relocate(c.mode, c.entries, path);
           }}
         >
-          <ClipboardPaste size={17} color={colors.brand} />
+          <PasteIcon size={17} color={colors.brand} />
         </ToolButton>
       ) : null}
       <ToolButton
         label={tr("fileManager.upload")}
         onPress={() => void pickUploads()}
       >
-        <Upload size={17} color={colors.text} />
+        <UploadIcon size={17} color={colors.text} />
       </ToolButton>
       <ToolButton
         label={tr("fileManager.transfers2")}
         onPress={() => setTransfersOpen(true)}
         badge={transferSum.active || undefined}
       >
-        <ArrowDownToLine size={17} color={colors.text} />
+        <DownloadIcon size={17} color={colors.text} />
       </ToolButton>
       <ToolButton
         label={tr("fileManager.more")}
         onPress={() => setMoreOpen(true)}
       >
-        <MoreVertical size={17} color={colors.text} />
+        <KebabHorizontalIcon size={17} color={colors.text} />
       </ToolButton>
     </View>
   );
@@ -997,28 +996,28 @@ export const FileManager = forwardRef<
         actions={[
           {
             key: "newFolder",
-            icon: <FolderPlus size={16} color={colors.text} />,
+            icon: <FileDirectoryIcon size={16} color={colors.text} />,
             label: tr("fileManager.newFolder"),
             onPress: () => setDialog({ kind: "newFolder" }),
           },
           {
             key: "newFile",
-            icon: <FilePlus size={16} color={colors.text} />,
+            icon: <FileAddedIcon size={16} color={colors.text} />,
             label: tr("fileManager.newFile"),
             onPress: () => setDialog({ kind: "newFile" }),
           },
           {
             key: "select",
-            icon: <CheckSquare size={16} color={colors.text} />,
+            icon: <CheckboxIcon size={16} color={colors.text} />,
             label: tr("fileManager.select"),
             onPress: () => setSelecting(true),
           },
           {
             key: "hidden",
             icon: settings.showHidden ? (
-              <EyeOff size={16} color={colors.text} />
+              <EyeClosedIcon size={16} color={colors.text} />
             ) : (
-              <Eye size={16} color={colors.text} />
+              <EyeIcon size={16} color={colors.text} />
             ),
             label: settings.showHidden
               ? tr("fileManager.hideHiddenFiles")
@@ -1028,13 +1027,13 @@ export const FileManager = forwardRef<
           },
           !!b.trash && {
             key: "trash",
-            icon: <Trash2 size={16} color={colors.text} />,
+            icon: <TrashIcon size={16} color={colors.text} />,
             label: tr("fileManager.trash"),
             onPress: () => setTrashOpen(true),
           },
           {
             key: "folderProps",
-            icon: <Info size={16} color={colors.text} />,
+            icon: <InfoIcon size={16} color={colors.text} />,
             label: tr("fileManager.folderProperties"),
             onPress: () =>
               setProps({
@@ -1048,7 +1047,7 @@ export const FileManager = forwardRef<
           },
           {
             key: "refresh",
-            icon: <RefreshCw size={16} color={colors.text} />,
+            icon: <SyncIcon size={16} color={colors.text} />,
             label: tr("fileManager.refresh"),
             onPress: () => void load(path),
           },

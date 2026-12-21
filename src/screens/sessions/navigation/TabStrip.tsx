@@ -5,7 +5,7 @@ import {
   GestureDetector,
   ScrollView,
 } from "react-native-gesture-handler";
-import { SquareTerminal, X } from "lucide-react-native";
+import { TerminalIcon, XIcon } from "@/ui/icons";
 import type {
   SessionType,
   TerminalSession,
@@ -24,7 +24,7 @@ const HOLD_MS = 250;
 type Box = { x: number; width: number };
 
 function getSessionIcon(type: SessionType) {
-  return features.sessionTab(type)?.icon ?? SquareTerminal;
+  return features.sessionTab(type)?.icon ?? TerminalIcon;
 }
 
 /** Where a dropped tab goes: the slot its center landed in. */
@@ -239,7 +239,6 @@ function Tab({
             <Icon
               size={compact ? 12 : 13}
               color={active ? ui.brand : ui.textMuted}
-              strokeWidth={2}
             />
             <Text
               className="text-xs font-medium"
@@ -269,10 +268,9 @@ function Tab({
               marginLeft: "auto",
             }}
           >
-            <X
+            <XIcon
               size={compact ? 13 : 14}
               color={active ? ui.textMuted : ui.textFaint}
-              strokeWidth={2.5}
             />
           </TouchableOpacity>
         </TouchableOpacity>

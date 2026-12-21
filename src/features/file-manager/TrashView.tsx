@@ -1,11 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { View, Pressable, ActivityIndicator } from "react-native";
-import {
-  Trash2,
-  RotateCcw,
-  Folder as FolderIcon,
-  File as FileIcon,
-} from "lucide-react-native";
+import { TrashIcon, SyncIcon, FileDirectoryIcon, FileIcon } from "@/ui/icons";
 import { Sheet, SheetBody, Button, Text } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { toast } from "@/utils/toast";
@@ -108,7 +103,7 @@ export function TrashView({
             })
           : undefined
       }
-      icon={<Trash2 size={18} color={color("foreground")} />}
+      icon={<TrashIcon size={18} color={color("foreground")} />}
       footer={
         <View style={{ flexDirection: "row", gap: 8 }}>
           <Button variant="ghost" size="sm" onPress={onClose}>
@@ -147,7 +142,7 @@ export function TrashView({
                 }}
               >
                 {item.isDirectory ? (
-                  <FolderIcon
+                  <FileDirectoryIcon
                     size={18}
                     color={getFileIconColor(item.name, "directory")}
                   />
@@ -182,7 +177,7 @@ export function TrashView({
                   hitSlop={6}
                   className="border border-border p-2 active:bg-muted/40"
                 >
-                  <RotateCcw size={15} color={color("foreground")} />
+                  <SyncIcon size={15} color={color("foreground")} />
                 </Pressable>
                 <Pressable
                   accessibilityRole="button"
@@ -194,7 +189,7 @@ export function TrashView({
                   hitSlop={6}
                   className="border border-destructive/40 p-2 active:bg-destructive/10"
                 >
-                  <Trash2 size={15} color={color("destructive")} />
+                  <TrashIcon size={15} color={color("destructive")} />
                 </Pressable>
               </View>
             ))}

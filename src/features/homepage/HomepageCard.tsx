@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { router } from "expo-router";
-import { ExternalLink } from "lucide-react-native";
+import { LinkExternalIcon } from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useClient } from "@/core/accounts";
 import type { HomeCardProps } from "@/core/features/types";
@@ -83,7 +83,9 @@ export function HomepageCard({
               {t("homepage.homepageCard.thisWidgetOnlyShowsOn")}
             </Text>
           }
-          icon={<ExternalLink size={16} color={color("muted-foreground")} />}
+          icon={
+            <LinkExternalIcon size={16} color={color("muted-foreground")} />
+          }
           onPress={() => openHomepage(accountId)}
         />
       )}

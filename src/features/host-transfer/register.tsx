@@ -1,5 +1,5 @@
 import { router } from "expo-router";
-import { ArrowDownUp, QrCode } from "lucide-react-native";
+import { ArrowSwitchIcon, DeviceCameraIcon } from "@/ui/icons";
 import type { FeatureDef } from "@/core/features/types";
 import { isSshActive } from "@/utils/hosts";
 import { t } from "@/i18n";
@@ -16,7 +16,7 @@ export const hostTransferFeature: FeatureDef = {
     {
       id: "host-transfer",
       label: t("hostTransfer.register.importAndExport"),
-      icon: ArrowDownUp,
+      icon: ArrowSwitchIcon,
       order: 43,
       href: "/tabs/settings/HostTransfer",
       section: "backup",
@@ -28,7 +28,7 @@ export const hostTransferFeature: FeatureDef = {
     {
       id: "share-host",
       label: t("hostTransfer.register.shareHost"),
-      icon: QrCode,
+      icon: DeviceCameraIcon,
       group: "manage",
       order: 60,
       isAvailable: (host) => isSshActive(host) && !host.shared,

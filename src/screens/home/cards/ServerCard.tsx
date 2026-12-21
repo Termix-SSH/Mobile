@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 import { View } from "react-native";
-import { Server } from "lucide-react-native";
+import { ServerIcon } from "@/ui/icons";
 import { accounts, accountLabel, useClient } from "@/core/accounts";
 import { useRepositories } from "@/core/data/hooks";
 import { usePoll } from "@/core/exec";
@@ -72,7 +72,7 @@ export function ServerCard({ accountId, active, refreshKey }: HomeCardProps) {
       title={
         account ? accountLabel(account) : t("home.cards.serverCard.server")
       }
-      icon={Server}
+      icon={ServerIcon}
       meta={data?.update ? "Update available" : undefined}
       loading={!data}
       padded

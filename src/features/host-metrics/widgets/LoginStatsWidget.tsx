@@ -1,5 +1,5 @@
 import { View } from "react-native";
-import { Users } from "lucide-react-native";
+import { PeopleIcon } from "@/ui/icons";
 import { LoginEvent, ServerMetrics } from "@/types";
 import { Text } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
@@ -57,7 +57,7 @@ export function LoginStatsWidget({ metrics }: { metrics: ServerMetrics }) {
 
   return (
     <WidgetCard
-      icon={<Users size={15} color={color("accent-brand")} />}
+      icon={<PeopleIcon size={15} color={color("accent-brand")} />}
       title={t("hostMetrics.widgets.loginStatsWidget.loginActivity")}
     >
       {recent.length === 0 && failed.length === 0 ? (

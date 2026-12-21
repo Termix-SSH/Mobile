@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 import { View } from "react-native";
-import { Activity } from "lucide-react-native";
+import { PulseIcon } from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { accounts, useClient } from "@/core/accounts";
 import { repositoriesFor } from "@/core/data/repositories";
@@ -79,7 +79,7 @@ export function MetricsCard({ host, accountId, active }: DashboardCardProps) {
   return (
     <CardFrame
       title={t("hostMetrics.metricsCard.metrics")}
-      icon={Activity}
+      icon={PulseIcon}
       target={target}
       error={error}
       loading={!reading && !error}

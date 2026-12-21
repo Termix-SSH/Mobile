@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Pressable, View } from "react-native";
-import { ChevronDown, X } from "lucide-react-native";
+import { ChevronDownIcon, XIcon } from "@/ui/icons";
 import { Field, Input, Sheet, SheetBody, SheetRow, Text } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import type { SSHHost } from "@/types";
@@ -121,7 +121,7 @@ export function ParentHostField({
                 ? t("hosts.editor.parentHostField.missingHost", { value })
                 : t("hosts.editor.parentHostField.pickAHost")}
           </Text>
-          <ChevronDown size={15} color={color("muted-foreground")} />
+          <ChevronDownIcon size={15} color={color("muted-foreground")} />
         </Pressable>
         {value != null ? (
           <Pressable
@@ -132,7 +132,7 @@ export function ParentHostField({
             )}
             className="h-11 w-11 items-center justify-center active:bg-muted"
           >
-            <X size={15} color={color("muted-foreground")} />
+            <XIcon size={15} color={color("muted-foreground")} />
           </Pressable>
         ) : null}
       </View>

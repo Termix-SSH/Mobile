@@ -1,5 +1,5 @@
 import { View } from "react-native";
-import type { LucideIcon } from "lucide-react-native";
+import { type IconComponent } from "@/ui/icons";
 import { Text } from "./Text";
 import { useThemeColor } from "@/contexts/ThemeContext";
 
@@ -11,7 +11,7 @@ export function EmptyState({
   action,
   className,
 }: {
-  icon?: LucideIcon;
+  icon?: IconComponent;
   title: string;
   hint?: string;
   action?: React.ReactNode;

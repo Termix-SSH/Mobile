@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { View } from "react-native";
-import { CheckCircle2, PlugZap, XCircle } from "lucide-react-native";
+import { CheckCircleIcon, PlugIcon, XCircleIcon } from "@/ui/icons";
 import { Button, Text, useConfirm } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useRepositories } from "@/core/data/hooks";
@@ -76,7 +76,7 @@ export function TestConnection({
       <Button
         variant="outline"
         onPress={run}
-        icon={<PlugZap size={14} color={color("foreground")} />}
+        icon={<PlugIcon size={14} color={color("foreground")} />}
       >
         {running
           ? t("hosts.testConnection.stopTest")
@@ -93,9 +93,9 @@ export function TestConnection({
           accessibilityLiveRegion="polite"
         >
           {ok ? (
-            <CheckCircle2 size={16} color={color("success")} />
+            <CheckCircleIcon size={16} color={color("success")} />
           ) : (
-            <XCircle size={16} color={color("destructive")} />
+            <XCircleIcon size={16} color={color("destructive")} />
           )}
           <View className="min-w-0 flex-1 gap-0.5">
             {"text" in result ? (

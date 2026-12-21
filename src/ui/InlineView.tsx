@@ -9,7 +9,7 @@ import {
   View,
 } from "react-native";
 import Animated, { ReduceMotion, SlideInRight } from "react-native-reanimated";
-import { ArrowLeft } from "lucide-react-native";
+import { ArrowLeftIcon } from "@/ui/icons";
 import { Text } from "./Text";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { HEIGHTS } from "@/constants/tokens";
@@ -115,7 +115,7 @@ export function InlineView({
             accessibilityLabel={t("ui.inlineView.back")}
             className="h-11 w-11 items-center justify-center active:bg-muted"
           >
-            <ArrowLeft size={20} color={color("foreground")} />
+            <ArrowLeftIcon size={20} color={color("foreground")} />
           </Pressable>
           {icon ? <View className="shrink-0">{icon}</View> : null}
           <View className="min-w-0 flex-1 py-2">

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ScrollView, View } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { Shield, User } from "lucide-react-native";
+import { ShieldIcon, PersonIcon } from "@/ui/icons";
 import { Screen } from "@/components/Screen";
 import { apiOf, useActiveClient } from "@/core/accounts";
 import { useRepositories } from "@/core/data/hooks";
@@ -220,9 +220,9 @@ export default function HostAccess() {
                 index={index}
                 icon={
                   record.targetType === "user" ? (
-                    <User size={16} color={muted} />
+                    <PersonIcon size={16} color={muted} />
                   ) : (
-                    <Shield size={16} color={muted} />
+                    <ShieldIcon size={16} color={muted} />
                   )
                 }
                 title={targetName(record)}

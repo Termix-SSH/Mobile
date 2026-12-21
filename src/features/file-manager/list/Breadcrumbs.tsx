@@ -1,6 +1,6 @@
 import { useEffect, useRef } from "react";
 import { Pressable, ScrollView } from "react-native";
-import { ChevronRight } from "lucide-react-native";
+import { ChevronRightIcon } from "@/ui/icons";
 import { Text } from "@/ui";
 import { useUiColors } from "@/contexts/ThemeContext";
 import { crumbs } from "../backend/paths";
@@ -46,7 +46,9 @@ export function Breadcrumbs({
             })}
             className="h-9 flex-row items-center active:bg-muted"
           >
-            {i > 1 ? <ChevronRight size={12} color={colors.textFaint} /> : null}
+            {i > 1 ? (
+              <ChevronRightIcon size={12} color={colors.textFaint} />
+            ) : null}
             <Text
               weight={last ? "bold" : undefined}
               className={`px-1 text-xs ${last ? "text-foreground" : "text-muted-foreground"}`}

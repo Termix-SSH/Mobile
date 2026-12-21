@@ -2,12 +2,12 @@ import { useMemo, useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, View } from "react-native";
 import * as Clipboard from "expo-clipboard";
 import {
-  Copy,
-  Play,
-  Search,
-  Trash2,
-  TextCursorInput,
-} from "lucide-react-native";
+  CopyIcon,
+  PlayIcon,
+  SearchIcon,
+  TrashIcon,
+  PasteIcon,
+} from "@/ui/icons";
 import { Button, Input, Sheet, SheetRow, Text, useConfirm } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useLiveList, useSessionRepositories } from "@/core/data/hooks";
@@ -67,7 +67,7 @@ export default function HistoryBar({
           placeholder={t("terminal.history.historyBar.searchHistory")}
           autoCapitalize="none"
           autoCorrect={false}
-          leading={<Search size={14} color={color("muted-foreground")} />}
+          leading={<SearchIcon size={14} color={color("muted-foreground")} />}
         />
         {list.data.length > 0 ? (
           <Button variant="ghost" size="sm" onPress={clearAll}>
@@ -122,7 +122,7 @@ export default function HistoryBar({
         {menu ? (
           <>
             <SheetRow
-              icon={<Play size={16} color={color("foreground")} />}
+              icon={<PlayIcon size={16} color={color("foreground")} />}
               label={t("terminal.history.historyBar.run")}
               onPress={() => {
                 setMenu(null);
@@ -130,7 +130,7 @@ export default function HistoryBar({
               }}
             />
             <SheetRow
-              icon={<TextCursorInput size={16} color={color("foreground")} />}
+              icon={<PasteIcon size={16} color={color("foreground")} />}
               label={t("terminal.history.historyBar.typeWithoutRunning")}
               onPress={() => {
                 setMenu(null);
@@ -138,7 +138,7 @@ export default function HistoryBar({
               }}
             />
             <SheetRow
-              icon={<Copy size={16} color={color("foreground")} />}
+              icon={<CopyIcon size={16} color={color("foreground")} />}
               label={t("terminal.history.historyBar.copy")}
               onPress={() => {
                 setMenu(null);
@@ -148,7 +148,7 @@ export default function HistoryBar({
               }}
             />
             <SheetRow
-              icon={<Trash2 size={16} color={color("destructive")} />}
+              icon={<TrashIcon size={16} color={color("destructive")} />}
               label={t("terminal.history.historyBar.delete")}
               destructive
               onPress={() => {

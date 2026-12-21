@@ -1,4 +1,4 @@
-import { SlidersHorizontal } from "lucide-react-native";
+import { SlidersIcon } from "@/ui/icons";
 import type { FeatureDef } from "@/core/features/types";
 import { t } from "@/i18n";
 
@@ -12,7 +12,7 @@ export const hostDefaultsFeature: FeatureDef = {
     {
       id: "host-defaults",
       label: t("hostDefaults.register.hostDefaults"),
-      icon: SlidersHorizontal,
+      icon: SlidersIcon,
       order: 42,
       href: "/tabs/settings/HostDefaults",
       section: "accounts",

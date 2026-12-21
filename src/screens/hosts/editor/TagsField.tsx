@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Pressable, View } from "react-native";
-import { X } from "lucide-react-native";
+import { XIcon } from "@/ui/icons";
 import { Field, Input, Text } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { t as tr } from "@/i18n";
@@ -47,7 +47,7 @@ export function TagsField({
               className="min-h-9 flex-row items-center gap-1.5 border border-border bg-muted/30 px-2.5 active:bg-muted"
             >
               <Text className="text-xs text-foreground">{tag}</Text>
-              <X size={12} color={color("muted-foreground")} />
+              <XIcon size={12} color={color("muted-foreground")} />
             </Pressable>
           ))}
         </View>

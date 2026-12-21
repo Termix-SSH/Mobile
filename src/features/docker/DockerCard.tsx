@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 import { View } from "react-native";
-import { Container } from "lucide-react-native";
+import { ContainerIcon } from "@/ui/icons";
 import type { ContainerCounts } from "@termix-ssh/plugin-sdk/host-scripts";
 import { useClient } from "@/core/accounts";
 import { useCardTarget, usePoll } from "@/core/exec";
@@ -61,7 +61,7 @@ export function DockerCard({ host, accountId, active }: DashboardCardProps) {
   return (
     <CardFrame
       title={t("docker.dockerCard.docker")}
-      icon={Container}
+      icon={ContainerIcon}
       target={target}
       error={error}
       loading={!counts && !error}

@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BackHandler, Pressable, View } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Blocks, RotateCw } from "lucide-react-native";
+import { PackageIcon, SyncIcon } from "@/ui/icons";
 import { useAccounts, useClient } from "@/core/accounts";
 import { features } from "@/core/features";
 import type { FrameViewTarget, ShellCall } from "@/core/plugins/frame-protocol";
@@ -136,7 +136,7 @@ export default function PluginScreen() {
             accessibilityLabel={t("plugins.pluginScreen.reload")}
             className="h-9 w-9 items-center justify-center"
           >
-            <RotateCw size={18} color={muted} />
+            <SyncIcon size={18} color={muted} />
           </Pressable>
         ) : undefined
       }
@@ -158,7 +158,7 @@ export default function PluginScreen() {
         ) : (
           <EmptyState
             className="flex-1"
-            icon={Blocks}
+            icon={PackageIcon}
             title={missing.title}
             hint={missing.hint}
           />

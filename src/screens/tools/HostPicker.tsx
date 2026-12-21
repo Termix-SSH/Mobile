@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { Pressable, ScrollView, View } from "react-native";
-import { Search, Server, X } from "lucide-react-native";
+import { SearchIcon, ServerIcon, XIcon } from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import type { SSHHost } from "@/types";
 import { EmptyState, Input, ListRow, Sheet, Text } from "@/ui";
@@ -55,7 +55,7 @@ export function HostPicker({
           onChangeText={setQuery}
           autoCapitalize="none"
           autoCorrect={false}
-          leading={<Search size={15} color={color("muted-foreground")} />}
+          leading={<SearchIcon size={15} color={color("muted-foreground")} />}
           trailing={
             query ? (
               <Pressable
@@ -64,7 +64,7 @@ export function HostPicker({
                 onPress={() => setQuery("")}
                 hitSlop={8}
               >
-                <X size={15} color={color("muted-foreground")} />
+                <XIcon size={15} color={color("muted-foreground")} />
               </Pressable>
             ) : undefined
           }
@@ -76,7 +76,7 @@ export function HostPicker({
       >
         {shown.length === 0 ? (
           <EmptyState
-            icon={Server}
+            icon={ServerIcon}
             title={
               hosts.length
                 ? t("tools.hostPicker.noHostsMatch")

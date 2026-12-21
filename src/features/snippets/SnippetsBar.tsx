@@ -2,14 +2,14 @@ import { useCallback, useMemo, useState } from "react";
 import { ActivityIndicator, Pressable, ScrollView, View } from "react-native";
 import * as Clipboard from "expo-clipboard";
 import {
-  ChevronDown,
-  ChevronRight,
-  ClipboardPaste,
-  Copy,
-  Play,
-  Search,
-  StickyNote,
-} from "lucide-react-native";
+  ChevronDownIcon,
+  ChevronRightIcon,
+  PasteIcon,
+  CopyIcon,
+  PlayIcon,
+  SearchIcon,
+  NoteIcon,
+} from "@/ui/icons";
 import { Input, Sheet, SheetRow, Text } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useLiveList, useSessionRepositories } from "@/core/data/hooks";
@@ -68,7 +68,7 @@ export default function SnippetsBar({
           placeholder={t("snippets.snippetsBar.searchSnippets")}
           autoCapitalize="none"
           autoCorrect={false}
-          leading={<Search size={14} color={color("muted-foreground")} />}
+          leading={<SearchIcon size={14} color={color("muted-foreground")} />}
         />
       </View>
       {snippets.loading ? (
@@ -83,7 +83,7 @@ export default function SnippetsBar({
         >
           {groups.map((group) => {
             const isCollapsed = collapsed.has(group.key) && !query;
-            const Chevron = isCollapsed ? ChevronRight : ChevronDown;
+            const Chevron = isCollapsed ? ChevronRightIcon : ChevronDownIcon;
             return (
               <View key={group.key || "none"}>
                 <Pressable
@@ -123,12 +123,12 @@ export default function SnippetsBar({
                         className="min-h-11 flex-row items-center gap-2.5 border-b border-border/40 py-2 pl-8 pr-3 active:bg-muted/50"
                       >
                         {s.isNote ? (
-                          <StickyNote
+                          <NoteIcon
                             size={13}
                             color={color("muted-foreground")}
                           />
                         ) : (
-                          <Play size={13} color={color("accent-brand")} />
+                          <PlayIcon size={13} color={color("accent-brand")} />
                         )}
                         <View className="min-w-0 flex-1">
                           <Text
@@ -175,7 +175,7 @@ export default function SnippetsBar({
           <>
             {snippetMode(menu) === "run" ? (
               <SheetRow
-                icon={<Play size={16} color={color("foreground")} />}
+                icon={<PlayIcon size={16} color={color("foreground")} />}
                 label={t("snippets.snippetsBar.run")}
                 onPress={() => {
                   setMenu(null);
@@ -184,7 +184,7 @@ export default function SnippetsBar({
               />
             ) : null}
             <SheetRow
-              icon={<ClipboardPaste size={16} color={color("foreground")} />}
+              icon={<PasteIcon size={16} color={color("foreground")} />}
               label={t("snippets.snippetsBar.insertWithoutRunning")}
               onPress={() => {
                 setMenu(null);
@@ -192,7 +192,7 @@ export default function SnippetsBar({
               }}
             />
             <SheetRow
-              icon={<Copy size={16} color={color("foreground")} />}
+              icon={<CopyIcon size={16} color={color("foreground")} />}
               label={t("snippets.snippetsBar.copy")}
               onPress={() => {
                 setMenu(null);

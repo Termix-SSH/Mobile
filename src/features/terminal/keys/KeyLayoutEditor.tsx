@@ -5,15 +5,15 @@ import DraggableFlatList, {
   type RenderItemParams,
 } from "react-native-draggable-flatlist";
 import {
-  ArrowLeft,
-  Check,
-  ChevronRight,
-  GripVertical,
-  Pencil,
-  Plus,
-  Trash2,
-  X,
-} from "lucide-react-native";
+  ArrowLeftIcon,
+  CheckIcon,
+  ChevronRightIcon,
+  GrabberIcon,
+  PencilIcon,
+  PlusIcon,
+  TrashIcon,
+  XIcon,
+} from "@/ui/icons";
 import {
   Button,
   ChoiceRow,
@@ -108,14 +108,14 @@ function NameField({
         accessibilityLabel={confirmLabel}
         disabled={!value.trim()}
         onPress={submit}
-        icon={<Check size={16} />}
+        icon={<CheckIcon size={16} />}
       />
       <Button
         size="icon-field"
         variant="muted"
         accessibilityLabel={t("terminal.keys.keyLayoutEditor.cancel")}
         onPress={onCancel}
-        icon={<X size={16} color={color("muted-foreground")} />}
+        icon={<XIcon size={16} color={color("muted-foreground")} />}
       />
     </View>
   );
@@ -173,7 +173,7 @@ export function KeyLayoutEditor({
       accessibilityLabel={t("terminal.keys.keyLayoutEditor.dragToReorder")}
       className="h-11 w-10 items-center justify-center"
     >
-      <GripVertical size={16} color={color("muted-foreground")} />
+      <GrabberIcon size={16} color={color("muted-foreground")} />
     </Pressable>
   );
 
@@ -210,7 +210,7 @@ export function KeyLayoutEditor({
         accessibilityRole="button"
         className="min-h-11 flex-row items-center gap-2 border-b border-border px-3"
       >
-        <ArrowLeft size={16} color={color("foreground")} />
+        <ArrowLeftIcon size={16} color={color("foreground")} />
         <Text weight="medium" className="text-row text-foreground">
           {level.kind === "keys"
             ? `${row?.label} | ${group?.label}`
@@ -245,7 +245,7 @@ export function KeyLayoutEditor({
         {level.kind === "keys" ? (
           <Button
             variant="muted"
-            icon={<Plus size={14} />}
+            icon={<PlusIcon size={14} />}
             onPress={() => setPicking(true)}
           >
             {t("terminal.keys.keyLayoutEditor.addKey")}
@@ -253,7 +253,7 @@ export function KeyLayoutEditor({
         ) : !adding ? (
           <Button
             variant="muted"
-            icon={<Plus size={14} />}
+            icon={<PlusIcon size={14} />}
             onPress={() => setAdding(addKind)}
           >
             {level.kind === "rows"
@@ -331,21 +331,21 @@ export function KeyLayoutEditor({
           </Pressable>
           <IconButton
             label={t("terminal.keys.keyLayoutEditor.rename")}
-            icon={<Pencil size={14} color={color("muted-foreground")} />}
+            icon={<PencilIcon size={14} color={color("muted-foreground")} />}
             onPress={() =>
               setRenaming({ kind: "row", id: item.id, value: item.label })
             }
           />
           <IconButton
             label={t("terminal.keys.keyLayoutEditor.remove2")}
-            icon={<Trash2 size={14} color={color("destructive")} />}
+            icon={<TrashIcon size={14} color={color("destructive")} />}
             onPress={() =>
               remove(`the ${item.label} row`, () =>
                 onChange(updateRow(layout, item.id, () => null)),
               )
             }
           />
-          <ChevronRight size={14} color={color("muted-foreground")} />
+          <ChevronRightIcon size={14} color={color("muted-foreground")} />
           <View className="w-2" />
         </View>
       </ScaleDecorator>
@@ -376,14 +376,14 @@ export function KeyLayoutEditor({
           </Pressable>
           <IconButton
             label={t("terminal.keys.keyLayoutEditor.rename")}
-            icon={<Pencil size={14} color={color("muted-foreground")} />}
+            icon={<PencilIcon size={14} color={color("muted-foreground")} />}
             onPress={() =>
               setRenaming({ kind: "group", id: item.id, value: item.label })
             }
           />
           <IconButton
             label={t("terminal.keys.keyLayoutEditor.remove2")}
-            icon={<Trash2 size={14} color={color("destructive")} />}
+            icon={<TrashIcon size={14} color={color("destructive")} />}
             onPress={() =>
               row &&
               remove(`the ${item.label} group`, () =>
@@ -391,7 +391,7 @@ export function KeyLayoutEditor({
               )
             }
           />
-          <ChevronRight size={14} color={color("muted-foreground")} />
+          <ChevronRightIcon size={14} color={color("muted-foreground")} />
           <View className="w-2" />
         </View>
       </ScaleDecorator>
@@ -425,7 +425,7 @@ export function KeyLayoutEditor({
           label={t("terminal.keys.keyLayoutEditor.remove3", {
             label: item.label,
           })}
-          icon={<Trash2 size={14} color={color("destructive")} />}
+          icon={<TrashIcon size={14} color={color("destructive")} />}
           onPress={() =>
             row &&
             group &&
@@ -617,7 +617,7 @@ function KeyPicker({
               setValue("");
               onClose();
             }}
-            icon={<Plus size={14} />}
+            icon={<PlusIcon size={14} />}
           >
             {t("terminal.keys.keyLayoutEditor.addKey")}
           </Button>

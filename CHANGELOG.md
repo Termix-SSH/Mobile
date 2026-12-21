@@ -9,6 +9,7 @@
 
 ### Changed
 
+- New icons: GitHub's Octicons, the same ones the web app uses
 - The app has the colors of Termix 27.1. The themes you already use keep their names, and your accent color stays
 - A new install follows the phone between dark and light
 - An accent color is optional now, each theme has its own

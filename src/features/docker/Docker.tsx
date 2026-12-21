@@ -7,17 +7,16 @@ import {
   ActivityIndicator,
 } from "react-native";
 import {
-  Container as ContainerIcon,
-  Search,
-  RefreshCw,
-  Play,
-  Square,
-  RotateCcw,
-  Pause,
-  Trash2,
-  MoreVertical,
-  ShieldCheck,
-} from "lucide-react-native";
+  ContainerIcon,
+  SearchIcon,
+  SyncIcon,
+  PlayIcon,
+  SquareIcon,
+  PauseIcon,
+  TrashIcon,
+  KebabHorizontalIcon,
+  ShieldCheckIcon,
+} from "@/ui/icons";
 import {
   SSHHost,
   DockerContainer,
@@ -361,7 +360,7 @@ export function DockerView({
         emptyIcon={
           unavailable && check?.code === "PERMISSION_DENIED" && onUseSudo ? (
             <View className="items-center gap-3">
-              <ShieldCheck size={32} color={color("muted-foreground")} />
+              <ShieldCheckIcon size={32} color={color("muted-foreground")} />
               <Button size="sm" onPress={onUseSudo}>
                 {t("docker.useSudo")}
               </Button>
@@ -382,7 +381,7 @@ export function DockerView({
             {refreshing ? (
               <ActivityIndicator size="small" color={color("accent-brand")} />
             ) : (
-              <RefreshCw size={16} color={color("muted-foreground")} />
+              <SyncIcon size={16} color={color("muted-foreground")} />
             )}
           </Pressable>
         }
@@ -410,7 +409,10 @@ export function DockerView({
                       autoCapitalize="none"
                       autoCorrect={false}
                       leading={
-                        <Search size={15} color={color("muted-foreground")} />
+                        <SearchIcon
+                          size={15}
+                          color={color("muted-foreground")}
+                        />
                       }
                     />
                   </View>
@@ -486,40 +488,40 @@ function buildActions(
       ? null
       : {
           key: "start",
-          icon: <Play size={18} color={color("accent-brand")} />,
+          icon: <PlayIcon size={18} color={color("accent-brand")} />,
           label: t("docker.start"),
           onPress: () => run(c, "start"),
         },
     running
       ? {
           key: "stop",
-          icon: <Square size={18} color={fg} />,
+          icon: <SquareIcon size={18} color={fg} />,
           label: t("docker.stop2"),
           onPress: () => run(c, "stop"),
         }
       : null,
     {
       key: "restart",
-      icon: <RotateCcw size={18} color={fg} />,
+      icon: <SyncIcon size={18} color={fg} />,
       label: t("docker.restart"),
       onPress: () => run(c, "restart"),
     },
     running
       ? {
           key: "pause",
-          icon: <Pause size={18} color={fg} />,
+          icon: <PauseIcon size={18} color={fg} />,
           label: t("docker.pause"),
           onPress: () => run(c, "pause"),
         }
       : {
           key: "unpause",
-          icon: <Play size={18} color={fg} />,
+          icon: <PlayIcon size={18} color={fg} />,
           label: t("docker.unpause"),
           onPress: () => run(c, "unpause"),
         },
     {
       key: "remove",
-      icon: <Trash2 size={18} color={color("destructive")} />,
+      icon: <TrashIcon size={18} color={color("destructive")} />,
       label: t("docker.remove2"),
       destructive: true,
       onPress: () => run(c, "remove"),
@@ -583,7 +585,7 @@ function ContainerRow({
           disabled={busy}
           className="pl-1"
         >
-          <MoreVertical size={16} color={color("muted-foreground")} />
+          <KebabHorizontalIcon size={16} color={color("muted-foreground")} />
         </Pressable>
       </View>
     </Pressable>

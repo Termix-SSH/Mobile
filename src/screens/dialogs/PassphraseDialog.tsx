@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { View, Platform } from "react-native";
-import { KeyRound } from "lucide-react-native";
+import { KeyIcon } from "@/ui/icons";
 import { Sheet, SheetBody, Input, Button, Text } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { t } from "@/i18n";
@@ -53,7 +53,7 @@ export function PassphraseDialog({
       scroll
       visible={visible}
       onClose={onCancel}
-      icon={<KeyRound size={18} color={color("accent-brand")} />}
+      icon={<KeyIcon size={18} color={color("accent-brand")} />}
       title={t("dialogs.passphraseDialog.passphraseRequired")}
       description={t("dialogs.passphraseDialog.enterThePassphraseForYour")}
       footer={

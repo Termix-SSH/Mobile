@@ -1,6 +1,6 @@
 import { View, ActivityIndicator } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { AlertTriangle, Download } from "lucide-react-native";
+import { AlertIcon, DownloadIcon } from "@/ui/icons";
 import { useAppContext } from "@/contexts/AppContext";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { useState, useEffect } from "react";
@@ -77,13 +77,13 @@ export default function UpdateRequired() {
     >
       <ScreenHeader
         title={t("authentication.updateRequired.updateAvailable")}
-        headerLeft={<AlertTriangle size={20} color={color("warning")} />}
+        headerLeft={<AlertIcon size={20} color={color("warning")} />}
       />
 
       <View className="flex-1 px-5 py-6">
         <View className="border border-border bg-card p-5">
           <View className="mb-3 flex-row items-center gap-2.5">
-            <Download size={18} color={color("accent-brand")} />
+            <DownloadIcon size={18} color={color("accent-brand")} />
             <Text weight="bold" className="text-base text-foreground">
               {t("authentication.updateRequired.newVersionAvailable")}
             </Text>

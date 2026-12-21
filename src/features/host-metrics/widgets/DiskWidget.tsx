@@ -1,5 +1,5 @@
 import { View } from "react-native";
-import { HardDrive } from "lucide-react-native";
+import { DatabaseIcon } from "@/ui/icons";
 import { ServerMetrics } from "@/types";
 import { Text } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
@@ -23,7 +23,7 @@ export function DiskWidget({
 
   return (
     <WidgetCard
-      icon={<HardDrive size={15} color={color("accent-brand")} />}
+      icon={<DatabaseIcon size={15} color={color("accent-brand")} />}
       title={
         disk?.mount
           ? t("hostMetrics.widgets.diskWidget.disk", { mount: disk.mount })

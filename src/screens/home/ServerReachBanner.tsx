@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { View } from "react-native";
-import { WifiOff } from "lucide-react-native";
+import { CloudOfflineIcon } from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import {
   accountLabel,
@@ -53,7 +53,7 @@ export function ServerReachBanner() {
 
   return (
     <View className="flex-row items-start gap-2 border border-border bg-card p-3">
-      <WifiOff
+      <CloudOfflineIcon
         size={15}
         color={color("muted-foreground")}
         style={{ marginTop: 1 }}

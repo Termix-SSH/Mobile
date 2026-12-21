@@ -2,14 +2,14 @@ import { useMemo } from "react";
 import { useRouter } from "expo-router";
 import * as Clipboard from "expo-clipboard";
 import {
-  FileText,
-  Link,
-  Plus,
-  Server,
-  Settings,
-  Users,
-  Zap,
-} from "lucide-react-native";
+  CodeSquareIcon,
+  LinkIcon,
+  PlusIcon,
+  ServerIcon,
+  GearIcon,
+  PeopleIcon,
+  ZapIcon,
+} from "@/ui/icons";
 import { useAppContext } from "@/contexts/AppContext";
 import { useTerminalSessions } from "@/contexts/TerminalSessionsContext";
 import { useActiveAccount } from "@/core/accounts";
@@ -87,7 +87,7 @@ export function usePaletteItems({
       label: host.name || host.ip,
       detail: `${host.username ? `${host.username}@` : ""}${host.ip}`,
       keywords: [host.folder ?? "", ...(host.tags ?? [])],
-      icon: Server,
+      icon: ServerIcon,
       suggested: recentIds.has(host.id),
       run: () => {
         close();
@@ -108,7 +108,7 @@ export function usePaletteItems({
             ? t("palette.usePaletteItems.runIn", { title: terminal.title })
             : snippet.content,
         keywords: [snippet.content, snippet.folder ?? ""],
-        icon: FileText,
+        icon: CodeSquareIcon,
         run: () => {
           close();
           const handle = terminal ? sessionHandles.get(terminal.id) : null;
@@ -132,7 +132,7 @@ export function usePaletteItems({
       id: "action:add-host",
       section: "actions",
       label: t("palette.usePaletteItems.addHost"),
-      icon: Plus,
+      icon: PlusIcon,
       suggested: true,
       run: () => {
         close();
@@ -145,7 +145,7 @@ export function usePaletteItems({
         section: "actions",
         label: t("palette.usePaletteItems.quickConnect"),
         detail: "user@host:port",
-        icon: Zap,
+        icon: ZapIcon,
         suggested: true,
         run: () => {
           close();
@@ -158,7 +158,7 @@ export function usePaletteItems({
         id: "action:switch-account",
         section: "actions",
         label: t("palette.usePaletteItems.switchAccount"),
-        icon: Users,
+        icon: PeopleIcon,
         run: () => {
           close();
           openAccountSwitcher();
@@ -168,7 +168,7 @@ export function usePaletteItems({
         id: "action:link-server",
         section: "actions",
         label: t("palette.usePaletteItems.linkAServer"),
-        icon: Link,
+        icon: LinkIcon,
         run: () => {
           close();
           openAuthFlow("server");
@@ -206,7 +206,7 @@ export function usePaletteItems({
       section: "settings",
       label: t("palette.usePaletteItems.settings"),
       detail: t("palette.usePaletteItems.accountsAppearanceSecurity"),
-      icon: Settings,
+      icon: GearIcon,
       run: go("/(tabs)/settings"),
     });
     for (const { section, items: entries } of settingsGroups) {

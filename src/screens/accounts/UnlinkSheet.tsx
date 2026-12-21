@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Copy, Trash2, Unlink } from "lucide-react-native";
+import { CopyIcon, TrashIcon, UnlinkIcon } from "@/ui/icons";
 import { accountLabel, type ServerAccount } from "@/core/accounts";
 import { toUserMessage } from "@/core/errors";
 import { sync, unlinkAccount } from "@/core/sync";
@@ -63,11 +63,11 @@ export function UnlinkSheet({
         value: account ? accountLabel(account) : "server",
       })}
       description={t("accounts.unlinkSheet.thisSignsOutOfThe", { deviceWord })}
-      icon={<Unlink size={18} color={color("foreground")} />}
+      icon={<UnlinkIcon size={18} color={color("foreground")} />}
     >
       {synced ? (
         <SheetRow
-          icon={<Copy size={18} color={color("foreground")} />}
+          icon={<CopyIcon size={18} color={color("foreground")} />}
           label={t("accounts.unlinkSheet.keepACopyOnThis")}
           description={t("accounts.unlinkSheet.yourOwnHostsCredentialsAnd")}
           onPress={() => void run(true)}
@@ -75,7 +75,7 @@ export function UnlinkSheet({
         />
       ) : null}
       <SheetRow
-        icon={<Trash2 size={18} color={color("destructive")} />}
+        icon={<TrashIcon size={18} color={color("destructive")} />}
         label={t("accounts.unlinkSheet.deleteFromThis", { deviceWord })}
         description={t("accounts.unlinkSheet.everythingThisHasForThe", {
           deviceWord,

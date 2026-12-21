@@ -1,13 +1,13 @@
 import { useState } from "react";
 import { View } from "react-native";
 import {
-  Fingerprint,
-  Merge,
-  Server,
-  ShieldAlert,
-  SlidersHorizontal,
-  Smartphone,
-} from "lucide-react-native";
+  PasskeyFillIcon,
+  GitMergeIcon,
+  ServerIcon,
+  ShieldXIcon,
+  SlidersIcon,
+  DeviceMobileIcon,
+} from "@/ui/icons";
 import { Button, Field, Input, SheetRow, Text } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import type { AccountClient } from "@/core/api/AccountClient";
@@ -60,7 +60,7 @@ export function AddressStep({
             textContentType="URL"
             importantForAutofill="yes"
             editable={!busy}
-            leading={<Server size={16} color={muted} />}
+            leading={<ServerIcon size={16} color={muted} />}
             onSubmitEditing={onContinue}
             returnKeyType="go"
           />
@@ -72,13 +72,13 @@ export function AddressStep({
           variant="ghost"
           onPress={onProxy}
           disabled={busy}
-          icon={<SlidersHorizontal size={14} color={muted} />}
+          icon={<SlidersIcon size={14} color={muted} />}
         >
           {t("link.smallSteps.proxyAndClientCertificate")}
         </Button>
       </StepCard>
       <View className="flex-row gap-2.5 border border-border bg-card/60 px-3 py-2.5">
-        <ShieldAlert size={15} color={muted} style={{ marginTop: 1 }} />
+        <ShieldXIcon size={15} color={muted} style={{ marginTop: 1 }} />
         <Text className="flex-1 text-[11px] leading-4 text-muted-foreground">
           {t("link.smallSteps.aServerWithASelf", { deviceWord })}
         </Text>
@@ -158,7 +158,7 @@ export function SecondFactorStep({
           size="lg"
           onPress={onBrowser}
           icon={
-            <Fingerprint
+            <PasskeyFillIcon
               size={16}
               color={color(factor ? "foreground" : "primary-foreground")}
             />
@@ -196,13 +196,13 @@ export function MergeStep({
         </Text>
       </View>
       <SheetRow
-        icon={<Merge size={18} color={color("foreground")} />}
+        icon={<GitMergeIcon size={18} color={color("foreground")} />}
         label={t("link.smallSteps.merge")}
         description={t("link.smallSteps.copyThemToTooSo", { serverName })}
         onPress={() => onChoose(true)}
       />
       <SheetRow
-        icon={<Smartphone size={18} color={color("foreground")} />}
+        icon={<DeviceMobileIcon size={18} color={color("foreground")} />}
         label={t("link.smallSteps.replace")}
         description={t("link.smallSteps.useOnlyWhatIsOn", { serverName })}
         onPress={() => onChoose(false)}

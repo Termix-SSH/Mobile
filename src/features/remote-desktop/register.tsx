@@ -1,8 +1,8 @@
 import {
-  MessagesSquare,
-  Monitor,
-  MousePointerClick,
-} from "lucide-react-native";
+  CommentDiscussionIcon,
+  DeviceDesktopIcon,
+  CursorIcon,
+} from "@/ui/icons";
 import { forwardRef, useMemo, useState } from "react";
 import { checkOpen } from "@/core/features/open-check";
 import type {
@@ -168,7 +168,7 @@ export const remoteDesktopFeature: FeatureDef = {
   sessionTabs: [
     {
       type: REMOTE_DESKTOP_TAB,
-      icon: Monitor,
+      icon: DeviceDesktopIcon,
       titleSuffix: (s) =>
         s.remoteProtocol ? s.remoteProtocol.toUpperCase() : "Remote",
       shortLabel: (s) => SHORT[asProtocol(s.remoteProtocol)],
@@ -265,7 +265,7 @@ export const rdpFeature = protocolFeature("rdp", {
   label: "RDP",
   badge: "RDP",
   description: t("remoteDesktop.register.remoteDesktop"),
-  icon: Monitor,
+  icon: DeviceDesktopIcon,
   order: 0,
   enabled: (host) => !!host.enableRdp,
   toggleKey: "enableRdp",
@@ -275,7 +275,7 @@ export const rdpFeature = protocolFeature("rdp", {
 export const vncFeature = protocolFeature("vnc", {
   label: "VNC",
   badge: "VNC",
-  icon: MousePointerClick,
+  icon: CursorIcon,
   order: 1,
   enabled: (host) => !!host.enableVnc,
   toggleKey: "enableVnc",
@@ -287,7 +287,7 @@ export const vncFeature = protocolFeature("vnc", {
 export const telnetFeature = protocolFeature("telnet", {
   label: t("remoteDesktop.register.telnet"),
   badge: "TEL",
-  icon: MessagesSquare,
+  icon: CommentDiscussionIcon,
   order: 2,
   enabled: (host) => !!host.enableTelnet,
   toggleKey: "enableTelnet",
@@ -309,7 +309,7 @@ export const telnetFeature = protocolFeature("telnet", {
     sessionTabs: [
       {
         type: TELNET_TAB,
-        icon: MessagesSquare,
+        icon: CommentDiscussionIcon,
         titleSuffix: () => "Telnet",
         shortLabel: () => "Telnet",
         needsOneOf: [["tcp"]],

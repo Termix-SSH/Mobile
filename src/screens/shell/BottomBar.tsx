@@ -2,12 +2,12 @@ import { Pressable, View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import type { BottomTabBarProps } from "expo-router/tabs";
 import {
-  House,
-  Server,
-  Settings,
-  SquareTerminal,
-  Wrench,
-} from "lucide-react-native";
+  HomeIcon,
+  ServerIcon,
+  GearIcon,
+  TerminalIcon,
+  ToolsIcon,
+} from "@/ui/icons";
 import { Text } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useTerminalSessions } from "@/contexts/TerminalSessionsContext";
@@ -21,27 +21,27 @@ export const TABS: { name: string; label: string; icon: Icon }[] = [
   {
     name: "home",
     label: tr("shell.bottomBar.home"),
-    icon: (p) => <House {...p} />,
+    icon: (p) => <HomeIcon {...p} />,
   },
   {
     name: "hosts",
     label: tr("shell.bottomBar.hosts"),
-    icon: (p) => <Server {...p} />,
+    icon: (p) => <ServerIcon {...p} />,
   },
   {
     name: "sessions",
     label: tr("shell.bottomBar.sessions"),
-    icon: (p) => <SquareTerminal {...p} />,
+    icon: (p) => <TerminalIcon {...p} />,
   },
   {
     name: "tools",
     label: tr("shell.bottomBar.tools"),
-    icon: (p) => <Wrench {...p} />,
+    icon: (p) => <ToolsIcon {...p} />,
   },
   {
     name: "settings",
     label: tr("shell.bottomBar.settings"),
-    icon: (p) => <Settings {...p} />,
+    icon: (p) => <GearIcon {...p} />,
   },
 ];
 

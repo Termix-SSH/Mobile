@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { Platform, Pressable, View } from "react-native";
-import { ChevronDown, ChevronUp, Search, X } from "lucide-react-native";
+import { ChevronDownIcon, ChevronUpIcon, SearchIcon, XIcon } from "@/ui/icons";
 import { Input, Text } from "@/ui";
 import { useUiColors } from "@/contexts/ThemeContext";
 import type {
@@ -130,22 +130,24 @@ export function SearchBar({
           autoCorrect={false}
           returnKeyType="search"
           onSubmitEditing={() => onStep(true)}
-          leading={<Search size={13} color={ui.textMuted} />}
+          leading={<SearchIcon size={13} color={ui.textMuted} />}
           trailing={
             <Text className="text-meta text-muted-foreground">
               {searchLabel(result, query)}
             </Text>
           }
         />
-        {iconButton("Previous", <ChevronUp size={18} color={ui.text} />, () =>
-          onStep(false),
+        {iconButton(
+          "Previous",
+          <ChevronUpIcon size={18} color={ui.text} />,
+          () => onStep(false),
         )}
-        {iconButton("Next", <ChevronDown size={18} color={ui.text} />, () =>
+        {iconButton("Next", <ChevronDownIcon size={18} color={ui.text} />, () =>
           onStep(true),
         )}
         {iconButton(
           t("terminal.searchBar.closeFind"),
-          <X size={18} color={ui.text} />,
+          <XIcon size={18} color={ui.text} />,
           onClose,
         )}
       </View>

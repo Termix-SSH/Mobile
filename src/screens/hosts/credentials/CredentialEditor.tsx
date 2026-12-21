@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ScrollView, View } from "react-native";
-import { Copy, KeyRound, Server, Upload } from "lucide-react-native";
+import { CopyIcon, KeyIcon, ServerIcon, UploadIcon } from "@/ui/icons";
 import * as Clipboard from "expo-clipboard";
 import * as DocumentPicker from "expo-document-picker";
 import {
@@ -437,7 +437,7 @@ export default function CredentialEditor({
                   loading={generating}
                   onPress={generate}
                   icon={
-                    <KeyRound size={14} color={color("primary-foreground")} />
+                    <KeyIcon size={14} color={color("primary-foreground")} />
                   }
                 >
                   {t("hosts.credentials.credentialEditor.makeKey")}
@@ -467,7 +467,7 @@ export default function CredentialEditor({
                     t("hosts.credentials.credentialEditor.publicKeyCopied"),
                   );
                 }}
-                icon={<Copy size={14} color={icon} />}
+                icon={<CopyIcon size={14} color={icon} />}
               >
                 {t("hosts.credentials.credentialEditor.copyPublicKey")}
               </Button>
@@ -486,7 +486,7 @@ export default function CredentialEditor({
                 <Button
                   variant="muted"
                   onPress={pickCert}
-                  icon={<Upload size={14} color={icon} />}
+                  icon={<UploadIcon size={14} color={icon} />}
                 >
                   {t(
                     "hosts.credentials.credentialEditor.chooseCertificateFile",
@@ -554,7 +554,7 @@ export default function CredentialEditor({
             <Button
               variant="muted"
               onPress={() => setPickHost(true)}
-              icon={<Server size={14} color={icon} />}
+              icon={<ServerIcon size={14} color={icon} />}
             >
               {t("hosts.credentials.credentialEditor.pickASavedHost")}
             </Button>

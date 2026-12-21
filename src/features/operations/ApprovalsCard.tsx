@@ -1,7 +1,7 @@
 import { useCallback, useState } from "react";
 import { View } from "react-native";
 import { router } from "expo-router";
-import { ShieldCheck } from "lucide-react-native";
+import { ShieldCheckIcon } from "@/ui/icons";
 import { useClient } from "@/core/accounts";
 import { usePoll } from "@/core/exec";
 import type { HomeCardProps } from "@/core/features/types";
@@ -64,7 +64,7 @@ export function ApprovalsCard({
   return (
     <HomeCard
       title={t("operations.approvalsCard.waitingForApproval")}
-      icon={ShieldCheck}
+      icon={ShieldCheckIcon}
       meta={String(items.length)}
       action={t("operations.approvalsCard.seeAll")}
       onAction={() => router.push("/tabs/settings/Approvals" as never)}

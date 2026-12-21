@@ -2,7 +2,7 @@ import { Platform, Pressable, View } from "react-native";
 import { Image } from "expo-image";
 import { useVideoPlayer, VideoView } from "expo-video";
 import { WebView } from "@/ui/web-view";
-import { ExternalLink, Share2 } from "lucide-react-native";
+import { LinkExternalIcon, ShareAndroidIcon } from "@/ui/icons";
 import { InlineView } from "@/ui";
 import { useUiColors } from "@/contexts/ThemeContext";
 import { toUserMessage } from "@/core/errors";
@@ -77,7 +77,7 @@ export function PreviewView({
             accessibilityLabel={t("fileManager.previewView.openWith")}
             className="h-10 w-10 items-center justify-center active:bg-muted"
           >
-            <ExternalLink size={17} color={colors.text} />
+            <LinkExternalIcon size={17} color={colors.text} />
           </Pressable>
           <Pressable
             onPress={run(() => shareFile(localPath, name))}
@@ -85,7 +85,7 @@ export function PreviewView({
             accessibilityLabel={t("fileManager.previewView.share")}
             className="h-10 w-10 items-center justify-center active:bg-muted"
           >
-            <Share2 size={17} color={colors.text} />
+            <ShareAndroidIcon size={17} color={colors.text} />
           </Pressable>
         </>
       }

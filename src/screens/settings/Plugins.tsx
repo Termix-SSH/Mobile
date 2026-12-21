@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { RefreshControl, ScrollView, View } from "react-native";
 import { useRouter } from "expo-router";
-import { Blocks, TriangleAlert } from "lucide-react-native";
+import { PackageIcon, AlertIcon } from "@/ui/icons";
 import {
   accountLabel,
   accounts as accountStore,
@@ -125,7 +125,7 @@ function Detail({
     <>
       {row.problem ? (
         <View className="flex-row gap-2 border border-warning/40 bg-warning/10 p-3">
-          <TriangleAlert size={16} color={color("warning")} />
+          <AlertIcon size={16} color={color("warning")} />
           <View className="flex-1 gap-1">
             <Text weight="bold" className="text-sm text-foreground">
               {misfit?.title ?? row.problem}
@@ -249,7 +249,7 @@ export default function Plugins() {
       >
         <EmptyState
           className="flex-1"
-          icon={Blocks}
+          icon={PackageIcon}
           title={t("settings.plugins.noServerLinked")}
           hint={t("settings.plugins.pluginsComeFromAServer")}
         />
@@ -288,7 +288,7 @@ export default function Plugins() {
         </Text>
         {none ? (
           <EmptyState
-            icon={Blocks}
+            icon={PackageIcon}
             title={
               plugins
                 ? t("settings.plugins.noPlugins")

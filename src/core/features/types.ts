@@ -33,7 +33,7 @@ export interface FeatureContext {
   client: AccountClient | null;
 }
 
-/** Light icon type so features can use any lucide icon. */
+/** Light icon type for the icons of src/ui/icons. */
 export type FeatureIcon = ComponentType<{ size?: number; color?: string }>;
 
 // Session tabs

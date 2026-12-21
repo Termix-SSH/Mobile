@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Pressable, View } from "react-native";
-import { ChevronRight, LayoutGrid, Zap } from "lucide-react-native";
+import { ChevronRightIcon, AppsIcon, ZapIcon } from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useCapability, useQuickActions } from "@/core/features/hooks";
 import { QuickConnect } from "@/screens/hosts/QuickConnect";
@@ -18,17 +18,17 @@ export function QuickCard() {
   if (!canQuickConnect && actions.length === 0) return null;
 
   return (
-    <HomeCard title={t("home.cards.quickCard.quickAccess")} icon={LayoutGrid}>
+    <HomeCard title={t("home.cards.quickCard.quickAccess")} icon={AppsIcon}>
       {canQuickConnect ? (
         <ListRow
           title={t("home.cards.quickCard.quickConnect")}
-          icon={<Zap size={16} color={muted} />}
+          icon={<ZapIcon size={16} color={muted} />}
           meta={
             <Text className="text-meta text-muted-foreground">
               {t("home.cards.quickCard.userHostPortWithoutSaving")}
             </Text>
           }
-          trailing={<ChevronRight size={16} color={muted} />}
+          trailing={<ChevronRightIcon size={16} color={muted} />}
           onPress={() => setQuickOpen(true)}
         />
       ) : null}

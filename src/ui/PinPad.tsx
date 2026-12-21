@@ -1,5 +1,5 @@
 import { Pressable, View } from "react-native";
-import { Delete, Fingerprint } from "lucide-react-native";
+import { ArrowLeftIcon, PasskeyFillIcon } from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { Text } from "./Text";
 import { t } from "@/i18n";
@@ -71,7 +71,7 @@ export function PinPad({
             className="h-16 w-16 items-center justify-center"
           >
             {onBiometric ? (
-              <Fingerprint size={24} color={color("muted-foreground")} />
+              <PasskeyFillIcon size={24} color={color("muted-foreground")} />
             ) : null}
           </Pressable>
           <Key label="0" onPress={() => press("0")} />
@@ -81,7 +81,7 @@ export function PinPad({
             accessibilityLabel={t("ui.pinPad.delete")}
             className="h-16 w-16 items-center justify-center border border-border active:bg-muted/40"
           >
-            <Delete size={20} color={color("foreground")} />
+            <ArrowLeftIcon size={20} color={color("foreground")} />
           </Pressable>
         </View>
       </View>

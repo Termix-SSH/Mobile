@@ -1,6 +1,6 @@
 import { useMemo, useState } from "react";
 import { View } from "react-native";
-import { ClipboardPaste, Upload } from "lucide-react-native";
+import { PasteIcon, UploadIcon } from "@/ui/icons";
 import * as Clipboard from "expo-clipboard";
 import * as DocumentPicker from "expo-document-picker";
 import { Button, Field, Input, Text } from "@/ui";
@@ -98,7 +98,7 @@ export function KeyInput({
             className="flex-1"
             loading={busy}
             onPress={pickFile}
-            icon={<Upload size={14} color={icon} />}
+            icon={<UploadIcon size={14} color={icon} />}
           >
             {t("hosts.keys.keyInput.chooseFile")}
           </Button>
@@ -106,7 +106,7 @@ export function KeyInput({
             variant="muted"
             className="flex-1"
             onPress={paste}
-            icon={<ClipboardPaste size={14} color={icon} />}
+            icon={<PasteIcon size={14} color={icon} />}
           >
             {t("hosts.keys.keyInput.paste")}
           </Button>

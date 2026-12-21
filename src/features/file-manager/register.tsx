@@ -1,5 +1,5 @@
 import { forwardRef, useCallback } from "react";
-import { Folder, FolderSearch } from "lucide-react-native";
+import { FileDirectoryIcon, SearchIcon } from "@/ui/icons";
 import type { FeatureDef, SessionTabProps } from "@/core/features/types";
 import { useSessionAccountId } from "@/core/accounts/session";
 import { sessionHandles } from "@/core/sessions/handles";
@@ -52,7 +52,7 @@ export const fileManagerFeature: FeatureDef = {
   sessionTabs: [
     {
       type: FILES_TAB_TYPE,
-      icon: Folder,
+      icon: FileDirectoryIcon,
       titleSuffix: () => "Files",
       shortLabel: () => "Files",
       // The phone's own SFTP, or the server's File Manager plugin.
@@ -69,7 +69,7 @@ export const fileManagerFeature: FeatureDef = {
     {
       id: "files",
       title: t("fileManager.register.files"),
-      icon: FolderSearch,
+      icon: SearchIcon,
       order: 10,
       forTabTypes: ["terminal"],
       isAvailable: (host) => filesOn(host) && host.showFilesPanel !== false,
@@ -90,7 +90,7 @@ export const fileManagerFeature: FeatureDef = {
     {
       id: "file-manager.open",
       label: t("fileManager.register.fileManager"),
-      icon: FolderSearch,
+      icon: SearchIcon,
       group: "connect",
       order: 20,
       isAvailable: (host) => filesOn(host),
@@ -102,7 +102,7 @@ export const fileManagerFeature: FeatureDef = {
       id: "files",
       label: t("fileManager.register.files"),
       description: t("fileManager.register.browseEditAndMoveFiles"),
-      icon: FolderSearch,
+      icon: SearchIcon,
       order: 10,
       tabType: FILES_TAB_TYPE,
       isAvailable: (host) => filesOn(host),
@@ -138,7 +138,7 @@ export const fileManagerFeature: FeatureDef = {
     {
       id: "files",
       label: t("fileManager.register.files"),
-      icon: Folder,
+      icon: FileDirectoryIcon,
       order: 45,
       href: "/tabs/settings/FileSettings",
       section: "terminal",

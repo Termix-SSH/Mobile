@@ -1,7 +1,12 @@
 import { useState, useEffect } from "react";
 import { View, ScrollView, Image, Pressable } from "react-native";
 import { useRouter } from "expo-router";
-import { ShieldCheck, ShieldOff, Copy, KeyRound } from "lucide-react-native";
+import {
+  ShieldCheckIcon,
+  ShieldSlashIcon,
+  CopyIcon,
+  KeyIcon,
+} from "@/ui/icons";
 import * as Clipboard from "expo-clipboard";
 import { Text, Button, Input, Sheet, SheetBody } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
@@ -160,7 +165,7 @@ export default function TwoFactorAuth() {
                 >
                   {secret}
                 </Text>
-                <Copy size={14} color={color("muted-foreground")} />
+                <CopyIcon size={14} color={color("muted-foreground")} />
               </Pressable>
             ) : null}
             <Input
@@ -188,7 +193,7 @@ export default function TwoFactorAuth() {
         ) : phase === "backup" ? (
           <View className="gap-4">
             <View className="flex-row items-center gap-2">
-              <KeyRound size={18} color={color("accent-brand")} />
+              <KeyIcon size={18} color={color("accent-brand")} />
               <Text weight="bold" className="text-sm text-foreground">
                 {tr("settings.twoFactorAuth.saveYourBackupCodes")}
               </Text>
@@ -206,7 +211,7 @@ export default function TwoFactorAuth() {
             <Button
               variant="muted"
               onPress={copyBackupCodes}
-              icon={<Copy size={15} color={color("foreground")} />}
+              icon={<CopyIcon size={15} color={color("foreground")} />}
             >
               {tr("settings.twoFactorAuth.copyAllCodes")}
             </Button>
@@ -218,9 +223,9 @@ export default function TwoFactorAuth() {
           <View className="gap-4">
             <View className="flex-row items-center gap-3 border border-border bg-card p-4">
               {totpEnabled ? (
-                <ShieldCheck size={22} color={color("accent-brand")} />
+                <ShieldCheckIcon size={22} color={color("accent-brand")} />
               ) : (
-                <ShieldOff size={22} color={color("muted-foreground")} />
+                <ShieldSlashIcon size={22} color={color("muted-foreground")} />
               )}
               <View className="flex-1">
                 <Text weight="medium" className="text-sm text-foreground">
@@ -244,7 +249,7 @@ export default function TwoFactorAuth() {
                     variant="muted"
                     onPress={fetchBackupCodes}
                     loading={busy}
-                    icon={<KeyRound size={15} color={color("foreground")} />}
+                    icon={<KeyIcon size={15} color={color("foreground")} />}
                   >
                     {tr("settings.twoFactorAuth.viewBackupCodes")}
                   </Button>
@@ -252,7 +257,9 @@ export default function TwoFactorAuth() {
                 <Button
                   variant="destructive"
                   onPress={() => setDisableDialog(true)}
-                  icon={<ShieldOff size={15} color={color("destructive")} />}
+                  icon={
+                    <ShieldSlashIcon size={15} color={color("destructive")} />
+                  }
                 >
                   {tr("settings.twoFactorAuth.disable2fa")}
                 </Button>
@@ -262,7 +269,7 @@ export default function TwoFactorAuth() {
                 variant="default"
                 onPress={startSetup}
                 loading={busy}
-                icon={<ShieldCheck size={15} color={color("background")} />}
+                icon={<ShieldCheckIcon size={15} color={color("background")} />}
               >
                 {tr("settings.twoFactorAuth.enable2fa")}
               </Button>
@@ -278,7 +285,7 @@ export default function TwoFactorAuth() {
           setDisableDialog(false);
           setDisablePassword("");
         }}
-        icon={<ShieldOff size={20} color={color("destructive")} />}
+        icon={<ShieldSlashIcon size={20} color={color("destructive")} />}
         title={tr("settings.twoFactorAuth.disableTwoFactorAuthentication")}
         description={
           (client?.isPluginApi() ?? false)

@@ -2,18 +2,18 @@ import { useState, useEffect, useCallback } from "react";
 import { View, ScrollView, Pressable, RefreshControl } from "react-native";
 import * as Clipboard from "expo-clipboard";
 import {
-  ChevronRight,
-  Copy,
-  FolderOpen,
-  FileText,
-  ChevronDown,
-  ChevronUp,
-  Pencil,
-  Trash2,
-  Check,
-  Play,
-  ArrowDownUp,
-} from "lucide-react-native";
+  ChevronRightIcon,
+  CopyIcon,
+  FileDirectoryOpenFillIcon,
+  CodeSquareIcon,
+  ChevronDownIcon,
+  ChevronUpIcon,
+  PencilIcon,
+  TrashIcon,
+  CheckIcon,
+  PlayIcon,
+  ArrowSwitchIcon,
+} from "@/ui/icons";
 import { useRouter } from "expo-router";
 import { Snippet, SnippetFolder } from "@/types";
 import { publishSnippetSnapshot } from "@/widgets";
@@ -388,7 +388,7 @@ export default function Snippets() {
         }
       }}
     >
-      <FileText size={14} color={color("muted-foreground")} />
+      <CodeSquareIcon size={14} color={color("muted-foreground")} />
       <Pressable
         onPress={() => handleCopy(snippet)}
         onLongPress={snippet.isShared ? undefined : () => openEdit(snippet)}
@@ -419,7 +419,7 @@ export default function Snippets() {
             className="p-1 active:opacity-60"
             style={{ opacity: index === 0 ? 0.3 : 1 }}
           >
-            <ChevronUp size={14} color={color("muted-foreground")} />
+            <ChevronUpIcon size={14} color={color("muted-foreground")} />
           </Pressable>
           <Pressable
             accessibilityRole="button"
@@ -430,7 +430,7 @@ export default function Snippets() {
             className="p-1 active:opacity-60"
             style={{ opacity: index === list.length - 1 ? 0.3 : 1 }}
           >
-            <ChevronDown size={14} color={color("muted-foreground")} />
+            <ChevronDownIcon size={14} color={color("muted-foreground")} />
           </Pressable>
         </>
       )}
@@ -444,7 +444,7 @@ export default function Snippets() {
           hitSlop={8}
           className="p-1 active:opacity-60"
         >
-          <Play size={14} color={color("muted-foreground")} />
+          <PlayIcon size={14} color={color("muted-foreground")} />
         </Pressable>
       ) : null}
       <Pressable
@@ -454,7 +454,7 @@ export default function Snippets() {
         hitSlop={8}
         className="p-1 active:opacity-60"
       >
-        <Copy size={14} color={color("muted-foreground")} />
+        <CopyIcon size={14} color={color("muted-foreground")} />
       </Pressable>
       {snippet.isShared ? null : (
         <Pressable
@@ -466,7 +466,7 @@ export default function Snippets() {
           hitSlop={8}
           className="p-1 active:opacity-60"
         >
-          <Trash2 size={14} color={color("destructive")} />
+          <TrashIcon size={14} color={color("destructive")} />
         </Pressable>
       )}
     </View>
@@ -485,7 +485,7 @@ export default function Snippets() {
           onPress={() => toggleFolder(folderKey)}
           className="flex-row items-center gap-2 border-b border-border bg-muted/20 px-3 py-2.5 active:bg-muted/40"
         >
-          <FolderOpen
+          <FileDirectoryOpenFillIcon
             size={13}
             color={accentColor ?? color("muted-foreground")}
           />
@@ -509,7 +509,7 @@ export default function Snippets() {
                 hitSlop={8}
                 className="p-1"
               >
-                <Pencil size={12} color={color("muted-foreground")} />
+                <PencilIcon size={12} color={color("muted-foreground")} />
               </Pressable>
               <Pressable
                 accessibilityRole="button"
@@ -521,11 +521,11 @@ export default function Snippets() {
                 hitSlop={8}
                 className="p-1"
               >
-                <Trash2 size={12} color={color("muted-foreground")} />
+                <TrashIcon size={12} color={color("muted-foreground")} />
               </Pressable>
             </>
           )}
-          <ChevronDown
+          <ChevronDownIcon
             size={13}
             color={color("muted-foreground")}
             style={{ transform: [{ rotate: collapsed ? "-90deg" : "0deg" }] }}
@@ -556,7 +556,9 @@ export default function Snippets() {
             size="icon"
             accessibilityLabel={t("settings.snippets.importAndExport")}
             onPress={() => setTransferOpen(true)}
-            icon={<ArrowDownUp size={18} color={color("muted-foreground")} />}
+            icon={
+              <ArrowSwitchIcon size={18} color={color("muted-foreground")} />
+            }
           />
           <Button
             variant="ghost"
@@ -580,7 +582,7 @@ export default function Snippets() {
       ) : loadFailed && snippets.length === 0 ? (
         <View className="flex-1 justify-center">
           <EmptyState
-            icon={FileText}
+            icon={CodeSquareIcon}
             title={t("settings.snippets.couldNotLoadSnippets")}
             hint={t("settings.snippets.checkTheConnectionToYour")}
             action={
@@ -593,7 +595,7 @@ export default function Snippets() {
       ) : snippets.length === 0 && folders.length === 0 ? (
         <View className="flex-1 justify-center">
           <EmptyState
-            icon={FileText}
+            icon={CodeSquareIcon}
             title={t("settings.snippets.noSnippetsYet")}
             hint={t("settings.snippets.createYourFirstSnippetOr")}
             action={
@@ -715,13 +717,16 @@ export default function Snippets() {
                 onPress={() => setFolderPickerOpen((open) => !open)}
                 className="h-10 flex-row items-center gap-2 border border-input bg-card px-2.5 active:opacity-70"
               >
-                <FolderOpen size={14} color={color("muted-foreground")} />
+                <FileDirectoryOpenFillIcon
+                  size={14}
+                  color={color("muted-foreground")}
+                />
                 <Text
                   className={`flex-1 text-sm ${form.folder ? "text-foreground" : "text-muted-foreground"}`}
                 >
                   {form.folder || t("settings.snippets.noFolder")}
                 </Text>
-                <ChevronRight size={14} color={color("muted-foreground")} />
+                <ChevronRightIcon size={14} color={color("muted-foreground")} />
               </Pressable>
               {folderPickerOpen ? (
                 <View className="border border-border">
@@ -732,11 +737,16 @@ export default function Snippets() {
                     }}
                     className="flex-row items-center gap-3 border-b border-border px-4 py-3 active:bg-muted/30"
                   >
-                    <FolderOpen size={14} color={color("muted-foreground")} />
+                    <FileDirectoryOpenFillIcon
+                      size={14}
+                      color={color("muted-foreground")}
+                    />
                     <Text className="flex-1 text-sm text-foreground">
                       {t("settings.snippets.noFolder")}
                     </Text>
-                    {!form.folder && <Check size={14} color={color("fg")} />}
+                    {!form.folder && (
+                      <CheckIcon size={14} color={color("fg")} />
+                    )}
                   </Pressable>
                   {folders.map((folder) => (
                     <Pressable
@@ -747,7 +757,7 @@ export default function Snippets() {
                       }}
                       className="flex-row items-center gap-3 border-b border-border px-4 py-3 active:bg-muted/30"
                     >
-                      <FolderOpen
+                      <FileDirectoryOpenFillIcon
                         size={14}
                         color={folder.color ?? color("muted-foreground")}
                       />
@@ -755,7 +765,7 @@ export default function Snippets() {
                         {folder.name}
                       </Text>
                       {form.folder === folder.name && (
-                        <Check size={14} color={color("fg")} />
+                        <CheckIcon size={14} color={color("fg")} />
                       )}
                     </Pressable>
                   ))}
@@ -776,7 +786,10 @@ export default function Snippets() {
                       ? t("common.hostCount", { count: targetIds.size })
                       : t("settings.snippets.none")}
                   </Text>
-                  <ChevronRight size={14} color={color("muted-foreground")} />
+                  <ChevronRightIcon
+                    size={14}
+                    color={color("muted-foreground")}
+                  />
                 </Pressable>
               </View>
             ) : null}

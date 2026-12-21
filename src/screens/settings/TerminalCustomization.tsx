@@ -2,15 +2,15 @@ import React, { useState } from "react";
 import { Platform, Pressable, ScrollView, View } from "react-native";
 import { useRouter } from "expo-router";
 import {
-  AlignLeft,
-  Bell,
-  History,
-  Link,
-  Palette,
-  Rows3,
-  TextCursor,
-  Type,
-} from "lucide-react-native";
+  UnfoldIcon,
+  BellIcon,
+  HistoryIcon,
+  LinkIcon,
+  PaintbrushIcon,
+  RowsIcon,
+  CursorIcon,
+  TypographyIcon,
+} from "@/ui/icons";
 import { useTerminalCustomization } from "@/contexts/TerminalCustomizationContext";
 import { MOBILE_DEFAULT_TERMINAL_CONFIG } from "@/constants/terminal-config";
 import { TERMINAL_THEMES } from "@/constants/terminal-themes";
@@ -184,7 +184,7 @@ export default function TerminalCustomization() {
         </Text>
 
         <Section
-          icon={Palette}
+          icon={PaintbrushIcon}
           title={t("settings.terminalCustomization.theme")}
         >
           <View className="flex-row flex-wrap gap-2">
@@ -247,7 +247,10 @@ export default function TerminalCustomization() {
           </View>
         </Section>
 
-        <Section icon={Type} title={t("settings.terminalCustomization.font")}>
+        <Section
+          icon={TypographyIcon}
+          title={t("settings.terminalCustomization.font")}
+        >
           {TERMINAL_FONTS.map((option, i) => {
             const active = fontFamily === option.value;
             return (
@@ -289,7 +292,7 @@ export default function TerminalCustomization() {
         </Section>
 
         <Section
-          icon={AlignLeft}
+          icon={UnfoldIcon}
           title={t("settings.terminalCustomization.sizeAndSpacing")}
         >
           <Text className="mb-2 text-meta text-muted-foreground">
@@ -351,7 +354,7 @@ export default function TerminalCustomization() {
         </Section>
 
         <Section
-          icon={TextCursor}
+          icon={CursorIcon}
           title={t("settings.terminalCustomization.cursor")}
         >
           <Choices
@@ -370,7 +373,10 @@ export default function TerminalCustomization() {
           </View>
         </Section>
 
-        <Section icon={Bell} title={t("settings.terminalCustomization.bell")}>
+        <Section
+          icon={BellIcon}
+          title={t("settings.terminalCustomization.bell")}
+        >
           <Choices
             options={BELL_STYLES}
             value={current.bellStyle}
@@ -392,7 +398,7 @@ export default function TerminalCustomization() {
         </Section>
 
         <Section
-          icon={Rows3}
+          icon={RowsIcon}
           title={t("settings.terminalCustomization.scrollback")}
         >
           <Text className="mb-2 text-meta text-muted-foreground">
@@ -409,7 +415,7 @@ export default function TerminalCustomization() {
         </Section>
 
         <Section
-          icon={Link}
+          icon={LinkIcon}
           title={t("settings.terminalCustomization.linksAndKeys")}
         >
           <SettingRow
@@ -460,7 +466,7 @@ export default function TerminalCustomization() {
         </Section>
 
         <Section
-          icon={History}
+          icon={HistoryIcon}
           title={t("settings.terminalCustomization.history")}
         >
           <SettingRow

@@ -9,7 +9,11 @@ import {
 import DraggableFlatList, {
   type RenderItemParams,
 } from "react-native-draggable-flatlist";
-import { ChevronRight, Folder as FolderIcon } from "lucide-react-native";
+import {
+  ChevronRightIcon,
+  FileDirectoryFillIcon,
+  FileDirectoryIcon,
+} from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useHostBadges, useHostRowData } from "@/core/features";
 import { useHostListPrefs } from "@/core/host-list-prefs";
@@ -42,6 +46,7 @@ const FolderRow = memo(function FolderRow({
   const muted = color("muted-foreground");
   const accent = color("accent-brand");
   const { node, open } = row;
+  const FolderShape = node.color ? FileDirectoryFillIcon : FileDirectoryIcon;
   return (
     <Pressable
       onPress={() => onToggle(node.path)}
@@ -60,13 +65,9 @@ const FolderRow = memo(function FolderRow({
         style={{ transform: [{ rotate: open ? "90deg" : "0deg" }] }}
         className="shrink-0"
       >
-        <ChevronRight size={13} color={color("muted-foreground", 0.6)} />
+        <ChevronRightIcon size={13} color={color("muted-foreground", 0.6)} />
       </View>
-      <FolderIcon
-        size={14}
-        color={node.color ?? (open ? accent : muted)}
-        fill={node.color ? node.color : "transparent"}
-      />
+      <FolderShape size={14} color={node.color ?? (open ? accent : muted)} />
       <Text
         weight="bold"
         className="flex-1 text-[13px] text-foreground/80"

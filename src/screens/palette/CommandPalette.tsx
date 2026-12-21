@@ -1,6 +1,6 @@
 import { useCallback, useMemo, useState } from "react";
 import { Pressable, View } from "react-native";
-import { Search, X } from "lucide-react-native";
+import { SearchIcon, XIcon } from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useTerminalSessions } from "@/contexts/TerminalSessionsContext";
 import { useLiveList, useRepositories } from "@/core/data/hooks";
@@ -43,7 +43,7 @@ function PaletteView() {
             autoCorrect={false}
             returnKeyType="go"
             onSubmitEditing={() => groups[0]?.items[0]?.run()}
-            leading={<Search size={15} color={color("muted-foreground")} />}
+            leading={<SearchIcon size={15} color={color("muted-foreground")} />}
             trailing={
               query ? (
                 <Pressable
@@ -51,7 +51,7 @@ function PaletteView() {
                   hitSlop={8}
                   accessibilityLabel={t("palette.commandPalette.clearSearch")}
                 >
-                  <X size={15} color={color("muted-foreground")} />
+                  <XIcon size={15} color={color("muted-foreground")} />
                 </Pressable>
               ) : undefined
             }
@@ -60,7 +60,7 @@ function PaletteView() {
       >
         {groups.length === 0 ? (
           <EmptyState
-            icon={Search}
+            icon={SearchIcon}
             title={
               query
                 ? t("palette.commandPalette.nothingMatches")
