@@ -3273,6 +3273,7 @@
       "credentials": "Credenciales",
       "snippets": "Fragmentos",
       "size": "Tamaño",
+      "unknown": "Desconocido",
       "dataVersion": "Versión de los datos",
       "backup": "Copia de seguridad",
       "aBackupFileHoldsYour": "Un archivo de copia de seguridad contiene tus contraseñas y claves, protegido con una frase de contraseña que tú eliges. Nadie puede abrirlo sin esa frase.",

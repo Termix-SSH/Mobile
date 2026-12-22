@@ -3232,6 +3232,7 @@
       "credentials": "憑證",
       "snippets": "程式碼片段",
       "size": "大小",
+      "unknown": "未知",
       "dataVersion": "資料版本",
       "backup": "備份",
       "aBackupFileHoldsYour": "備份檔案包含您的密碼與金鑰，並由您選擇的密碼片語鎖定。沒有該密碼片語，任何人都無法開啟。",

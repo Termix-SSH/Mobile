@@ -3293,6 +3293,7 @@
       "credentials": "Prihlasovacie údaje",
       "snippets": "Útržky",
       "size": "Veľkosť",
+      "unknown": "Neznáme",
       "dataVersion": "Verzia dát",
       "backup": "Záloha",
       "aBackupFileHoldsYour": "Záložný súbor obsahuje vaše heslá a kľúče, uzamknuté heslom, ktoré si zvolíte. Nikto ho nevie otvoriť bez tohto hesla.",

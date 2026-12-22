@@ -3253,6 +3253,7 @@
       "credentials": "Logimisandmed",
       "snippets": "Käsud",
       "size": "Suurus",
+      "unknown": "Tundmatu",
       "dataVersion": "Andmete versioon",
       "backup": "Varundamine",
       "aBackupFileHoldsYour": "Varundamisfail sisaldab teie parooli ja võtmeid, mis on lukustatud teie valitud parooliga. Keegi ei saa seda ilma selle paroolita avada.",

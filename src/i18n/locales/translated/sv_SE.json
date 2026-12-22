@@ -3253,6 +3253,7 @@
       "credentials": "Inloggningsuppgifter",
       "snippets": "Kommandon",
       "size": "Storlek",
+      "unknown": "Okänd",
       "dataVersion": "Dataversion",
       "backup": "Säkerhetskopia",
       "aBackupFileHoldsYour": "En säkerhetskopieringsfil innehåller dina lösenord och nycklar, låsta med en lösenfras du väljer. Ingen kan öppna den utan den lösenfrasen.",

@@ -3273,6 +3273,7 @@
       "credentials": "Identifiants",
       "snippets": "Extraits",
       "size": "Taille",
+      "unknown": "Inconnu",
       "dataVersion": "Version des données",
       "backup": "Sauvegarde",
       "aBackupFileHoldsYour": "Un fichier de sauvegarde contient vos mots de passe et clés, verrouillés par une phrase de passe de votre choix. Personne ne peut l'ouvrir sans cette phrase de passe.",

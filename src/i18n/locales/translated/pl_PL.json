@@ -3293,6 +3293,7 @@
       "credentials": "Dane logowania",
       "snippets": "Fragmenty",
       "size": "Rozmiar",
+      "unknown": "Nieznany",
       "dataVersion": "Wersja danych",
       "backup": "Kopia zapasowa",
       "aBackupFileHoldsYour": "Plik kopii zapasowej zawiera Twoje hasła i klucze, zabezpieczone hasłem, które wybierzesz. Nikt nie może go otworzyć bez tego hasła.",

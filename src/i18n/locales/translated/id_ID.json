@@ -3233,6 +3233,7 @@
       "credentials": "Kredensial",
       "snippets": "Snippets",
       "size": "Ukuran",
+      "unknown": "Tidak diketahui",
       "dataVersion": "Versi data",
       "backup": "Cadangan",
       "aBackupFileHoldsYour": "File cadangan menyimpan kata sandi dan kunci Anda, dikunci dengan frasa sandi yang Anda pilih. Tidak ada yang bisa membukanya tanpa frasa sandi tersebut.",

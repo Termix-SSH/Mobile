@@ -3273,6 +3273,7 @@
       "credentials": "Prijavni podaci",
       "snippets": "Iscijeci",
       "size": "Veličina",
+      "unknown": "Nepoznato",
       "dataVersion": "Verzija podataka",
       "backup": "Sigurnosna kopija",
       "aBackupFileHoldsYour": "Datoteka sigurnosne kopije sadrži vaše lozinke i ključeve, zaključane frazom koju odaberete. Nitko je ne može otvoriti bez te fraze.",

@@ -3293,6 +3293,7 @@
       "credentials": "Poverilnice",
       "snippets": "Utripki",
       "size": "Velikost",
+      "unknown": "Neznano",
       "dataVersion": "Različica podatkov",
       "backup": "Varnostna kopija",
       "aBackupFileHoldsYour": "Datoteka varnostne kopije vsebuje vaša gesla in ključe, zaklenjena z geslom po vaši izbiri. Brez tega gesla je ne more odpreti nihče.",

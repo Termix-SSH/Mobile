@@ -3253,6 +3253,7 @@
       "credentials": "Inloggegevens",
       "snippets": "Codefragmenten",
       "size": "Grootte",
+      "unknown": "Onbekend",
       "dataVersion": "Gegevensversie",
       "backup": "Back-up",
       "aBackupFileHoldsYour": "Een back-upbestand bevat je wachtwoorden en sleutels, beveiligd met een wachtzin die jij kiest. Niemand kan het openen zonder die wachtzin.",

@@ -3253,6 +3253,7 @@
       "credentials": "Hitelesítő adatok",
       "snippets": "Kódvázlatok",
       "size": "Méret",
+      "unknown": "Ismeretlen",
       "dataVersion": "Adatverzió",
       "backup": "Biztonsági mentés",
       "aBackupFileHoldsYour": "A biztonsági mentési fájl tartalmazza a jelszavakat és kulcsokat, amelyeket egy általad választott jelszófrázissal zárolunk. Senki sem nyithatja meg anélkül.",

@@ -3273,6 +3273,7 @@
       "credentials": "Credencials",
       "snippets": "Fragments",
       "size": "Mida",
+      "unknown": "Desconegut",
       "dataVersion": "Versió de les dades",
       "backup": "Còpia de seguretat",
       "aBackupFileHoldsYour": "Un fitxer de còpia de seguretat conté les teves contrasenyes i claus, bloquejat amb una frase de pas que triïs. Ningú no pot obrir-lo sense aquesta frase de pas.",

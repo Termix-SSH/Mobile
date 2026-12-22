@@ -3253,6 +3253,7 @@
       "credentials": "Kimlik Bilgileri",
       "snippets": "Komut Parçaları",
       "size": "Boyut",
+      "unknown": "Bilinmiyor",
       "dataVersion": "Veri sürümü",
       "backup": "Yedekleme",
       "aBackupFileHoldsYour": "Bir yedekleme dosyası, seçtiğiniz bir parola ile kilitli şifrelerinizi ve anahtarlarınızı içerir. Bu parola olmadan kimse dosyayı açamaz.",

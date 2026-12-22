@@ -3253,6 +3253,7 @@
       "credentials": "Logindetaljer",
       "snippets": "Snippets",
       "size": "Størrelse",
+      "unknown": "Ukendt",
       "dataVersion": "Dataversion",
       "backup": "Backup",
       "aBackupFileHoldsYour": "En backupfil indeholder dine adgangskoder og nøgler, låst med en adgangsfrase, du vælger. Ingen kan åbne den uden denne adgangsfrase.",

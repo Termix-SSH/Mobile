@@ -3293,6 +3293,7 @@
       "credentials": "Přihlašovací údaje",
       "snippets": "Úkazy",
       "size": "Velikost",
+      "unknown": "Neznámý",
       "dataVersion": "Verze dat",
       "backup": "Záloha",
       "aBackupFileHoldsYour": "Záložní soubor obsahuje vaše hesla a klíče, uzamčené heslem, které si zvolíte. Nikdo ho bez tohoto hesla neotevře.",

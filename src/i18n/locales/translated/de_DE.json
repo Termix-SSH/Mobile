@@ -3253,6 +3253,7 @@
       "credentials": "Anmeldeinformationen",
       "snippets": "Code-Schnipsel",
       "size": "Größe",
+      "unknown": "Unbekannt",
       "dataVersion": "Datenversion",
       "backup": "Sicherung",
       "aBackupFileHoldsYour": "Eine Sicherungsdatei enthält Ihre Passwörter und Schlüssel, die mit einer von Ihnen gewählten Passphrase gesichert sind. Niemand kann sie ohne diese Passphrase öffnen.",

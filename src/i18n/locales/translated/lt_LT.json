@@ -3293,6 +3293,7 @@
       "credentials": "Prijungimo duomenys",
       "snippets": "Kodo fragmentai",
       "size": "Dydis",
+      "unknown": "Nežinoma",
       "dataVersion": "Duomenų versija",
       "backup": "Atsarginė kopija",
       "aBackupFileHoldsYour": "Atsarginės kopijos faile saugomi jūsų slaptažodžiai ir raktai, užrakinti pasirinkta slaptafraze. Be šios slaptafrazės niekas negali jo atidaryti.",

@@ -3253,6 +3253,7 @@
       "credentials": "Kirjautumistiedot",
       "snippets": "Koodinpätkät",
       "size": "Koko",
+      "unknown": "Tuntematon",
       "dataVersion": "Tietojen versio",
       "backup": "Varmuuskopiointi",
       "aBackupFileHoldsYour": "Varmuuskopiointitiedosto sisältää salasanasi ja avaimesi, jotka on lukittu valitsemallasi salasanalla. Kukaan ei voi avata sitä ilman tätä salasanaa.",

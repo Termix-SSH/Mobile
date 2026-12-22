@@ -3273,6 +3273,7 @@
       "credentials": "Credențiale",
       "snippets": "Fragmente",
       "size": "Dimensiune",
+      "unknown": "Necunoscut",
       "dataVersion": "Versiunea datelor",
       "backup": "Copie de siguranță",
       "aBackupFileHoldsYour": "Un fișier de copie de siguranță conține parolele și cheile tale, blocate cu o frază de acces aleasă de tine. Nimeni nu îl poate deschide fără acea frază de acces.",

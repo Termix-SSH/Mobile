@@ -3253,6 +3253,7 @@
       "credentials": "Innloggingsdetaljer",
       "snippets": "Kommandofragmenter",
       "size": "Størrelse",
+      "unknown": "Ukjent",
       "dataVersion": "Dataversjon",
       "backup": "Sikkerhetskopi",
       "aBackupFileHoldsYour": "En sikkerhetskopi inneholder passord og nøkler, låst med en passfrase du velger. Ingen kan åpne den uten passfrasen.",

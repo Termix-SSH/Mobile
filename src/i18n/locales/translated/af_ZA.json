@@ -3253,6 +3253,7 @@
       "credentials": "Aanmeldingsgegewens",
       "snippets": "Sneppette",
       "size": "Grootte",
+      "unknown": "Onbekend",
       "dataVersion": "Data-weergawe",
       "backup": "Terugvoer",
       "aBackupFileHoldsYour": "'n Terugvoerlêer bevat jou wagwoorde en sleutels, gesluit met 'n wagfrase wat jy kies. Niemand kan dit sonder daardie wagfrase oopmaak nie.",

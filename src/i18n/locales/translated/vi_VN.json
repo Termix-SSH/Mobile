@@ -3233,6 +3233,7 @@
       "credentials": "Thông tin đăng nhập",
       "snippets": "Mảnh lệnh",
       "size": "Kích thước",
+      "unknown": "Không xác định",
       "dataVersion": "Phiên bản dữ liệu",
       "backup": "Sao lưu",
       "aBackupFileHoldsYour": "Tệp sao lưu chứa mật khẩu và khóa của bạn, được khóa bằng cụm mật khẩu bạn chọn. Không ai có thể mở nó nếu không có cụm mật khẩu đó.",

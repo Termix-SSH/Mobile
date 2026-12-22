@@ -3273,6 +3273,7 @@
       "credentials": "Piekļuves dati",
       "snippets": "Koda fragmenti",
       "size": "Izmērs",
+      "unknown": "Nezināms",
       "dataVersion": "Datu versija",
       "backup": "Rezerves kopija",
       "aBackupFileHoldsYour": "Rezerves kopijas datne satur jūsu paroles un atslēgas, kas aizslēgtas ar jūsu izvēlētu paroli. Neviens nevar to atvērt bez šīs paroles.",

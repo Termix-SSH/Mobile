@@ -3232,6 +3232,7 @@
       "credentials": "凭据",
       "snippets": "代码片段",
       "size": "大小",
+      "unknown": "未知",
       "dataVersion": "数据版本",
       "backup": "备份",
       "aBackupFileHoldsYour": "备份文件包含您的密码和密钥，并使用您选择的密码短语锁定。没有该密码短语，任何人都无法打开它。",

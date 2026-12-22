@@ -3233,6 +3233,7 @@
       "credentials": "Kelayakan",
       "snippets": "Potongan",
       "size": "Saiz",
+      "unknown": "Tidak diketahui",
       "dataVersion": "Versi data",
       "backup": "Sandaran",
       "aBackupFileHoldsYour": "Fail sandaran menyimpan kata laluan dan kunci anda, dikunci dengan frasa laluan yang anda pilih. Tiada siapa boleh membukanya tanpa frasa laluan tersebut.",
