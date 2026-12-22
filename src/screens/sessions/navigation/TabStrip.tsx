@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Animated } from "react-native";
 import {
   Gesture,
@@ -71,19 +71,23 @@ export function TabStrip({
 
   // Keep the open tab in view when it changes or tabs come and go.
   const idsKey = ids.join("|");
-  useEffect(() => {
+  const showActive = useCallback(() => {
     const box = activeSessionId ? boxes.current[activeSessionId] : null;
     if (!box) return;
     scroll.current?.scrollTo({
       x: Math.max(0, box.x - SPACE[6]),
       animated: false,
     });
-  }, [activeSessionId, idsKey, laidOut]);
+  }, [activeSessionId]);
+  useEffect(showActive, [showActive, idsKey, laidOut]);
 
   return (
     <ScrollView
       ref={scroll}
       horizontal
+      // Android can't scroll further than the size it knows, so go again once it has it.
+      onContentSizeChange={showActive}
+      onLayout={showActive}
       scrollEnabled={!dragging}
       showsHorizontalScrollIndicator={false}
       keyboardShouldPersistTaps="always"

@@ -1,14 +1,12 @@
 import { memo } from "react";
 import { View } from "react-native";
 import {
-  CheckboxIcon,
   FileIcon,
   FileDirectoryIcon,
   FileDirectorySymlinkIcon,
   LinkIcon,
-  SquareIcon,
 } from "@/ui/icons";
-import { ListRow, Text } from "@/ui";
+import { Checkbox, ListRow, Text } from "@/ui";
 import { MAX_FONT_SCALE } from "@/ui/Text";
 import { SIZES, SPACE } from "@/constants/tokens";
 import type { FileEntry } from "../backend/types";
@@ -114,7 +112,6 @@ export const FileRow = memo(function FileRow({
   /** The row's menu, behind its button, a long press and a right click. */
   onMenu?: (file: FileEntry, at: { x: number; y: number }) => void;
 }) {
-  const Box = selected ? CheckboxIcon : SquareIcon;
   const ink = selected ? "text-selected-fg" : "text-fg";
   const quiet = selected ? "text-selected-fg" : "text-fg-dim";
   const cell = (width: `${number}%`, value: string) => (
@@ -146,7 +143,7 @@ export const FileRow = memo(function FileRow({
       leading={
         <View className="flex-row items-center gap-3">
           {selecting ? (
-            <Box color={selected ? colors.selected : colors.dim} />
+            <Checkbox checked={selected} onChange={() => onPress(file)} />
           ) : null}
           <FileTypeIcon
             type={file.type}
