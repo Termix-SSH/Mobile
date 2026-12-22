@@ -1,6 +1,6 @@
 import { shareTempFile } from "@/utils/share-file";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Pressable, ScrollView, View } from "react-native";
+import { ScrollView, View } from "react-native";
 import * as Clipboard from "expo-clipboard";
 import { useRouter } from "expo-router";
 import { Screen } from "@/components/Screen";
@@ -11,35 +11,25 @@ import { toast } from "@/utils/toast";
 import {
   Button,
   Checkbox,
-  FakeSwitch,
+  ListRow,
+  SectionCard,
   SettingRow,
   Sheet,
+  Switch,
   Text,
+  useBottomInset,
   useConfirm,
-  Section as UiSection,
 } from "@/ui";
+import { SPACE } from "@/constants/tokens";
 import { ImportPanel } from "./ImportPanel";
 import { deviceWord } from "@/utils/device-word";
 import { t } from "@/i18n";
-
-function Section({
-  title,
-  children,
-}: {
-  title: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <UiSection title={title} bodyClassName="gap-2 px-3 py-3">
-      {children}
-    </UiSection>
-  );
-}
 
 export default function HostTransfer() {
   const router = useRouter();
   const repos = useRepositories();
   const confirm = useConfirm();
+  const bottom = useBottomInset();
   const [hosts, setHosts] = useState<SSHHost[]>([]);
   const [busy, setBusy] = useState(false);
   const [picking, setPicking] = useState(false);
@@ -57,6 +47,14 @@ export default function HostTransfer() {
     void load();
     return repos.hosts.subscribe(() => void load());
   }, [load, repos]);
+
+  const toggle = (id: number) =>
+    setPicked((prev) => {
+      const next = new Set(prev);
+      if (next.has(id)) next.delete(id);
+      else next.add(id);
+      return next;
+    });
 
   const chosen = useMemo(() => {
     const all = everything ? hosts : hosts.filter((h) => picked.has(h.id));
@@ -114,15 +112,21 @@ export default function HostTransfer() {
       subtitle={t("hostTransfer.moveHostsInAndOut")}
       onBack={() => router.back()}
     >
-      <ScrollView contentContainerStyle={{ padding: 12, gap: 12 }}>
-        <Section title={t("hostTransfer.import")}>
-          <Text className="text-meta text-muted-foreground">
+      <ScrollView
+        contentContainerStyle={{
+          padding: SPACE[3],
+          gap: SPACE[3],
+          paddingBottom: bottom + SPACE[3],
+        }}
+      >
+        <SectionCard title={t("hostTransfer.import")} bodyClassName="gap-3 p-3">
+          <Text className="text-small text-fg-dim">
             {t("hostTransfer.aTermixHostFileAn", { deviceWord })}
           </Text>
           <ImportPanel />
-        </Section>
+        </SectionCard>
 
-        <Section title={t("hostTransfer.export")}>
+        <SectionCard title={t("hostTransfer.export")}>
           <SettingRow
             label={t("hostTransfer.allHosts")}
             description={
@@ -131,42 +135,41 @@ export default function HostTransfer() {
                 : t("hostTransfer.picked", { size: picked.size })
             }
           >
-            <FakeSwitch
+            <Switch
               checked={everything}
               onChange={setEverything}
               accessibilityLabel={t("hostTransfer.allHosts")}
             />
           </SettingRow>
-          {!everything ? (
-            <Button variant="muted" size="sm" onPress={() => setPicking(true)}>
-              {t("hostTransfer.pickHosts")}
-            </Button>
-          ) : null}
           <SettingRow
             label={t("hostTransfer.includePasswordsAndKeys2")}
             description={t("hostTransfer.offMakesAFileSafe")}
             last
           >
-            <FakeSwitch
+            <Switch
               checked={secrets}
               onChange={setSecrets}
               accessibilityLabel={t("hostTransfer.includePasswordsAndKeys2")}
             />
           </SettingRow>
-          <View className="flex-row flex-wrap gap-2">
-            <Button size="sm" disabled={busy} onPress={() => void shareFile()}>
+          <View className="flex-row flex-wrap gap-2 py-3">
+            <Button loading={busy} onPress={() => void shareFile()}>
               {t("hostTransfer.shareAFile")}
             </Button>
             <Button
-              variant="muted"
-              size="sm"
+              variant="normal"
               disabled={busy}
               onPress={() => void copy()}
             >
               {t("hostTransfer.copy")}
             </Button>
+            {!everything ? (
+              <Button variant="normal" onPress={() => setPicking(true)}>
+                {t("hostTransfer.pickHosts")}
+              </Button>
+            ) : null}
           </View>
-        </Section>
+        </SectionCard>
       </ScrollView>
 
       <Sheet
@@ -176,40 +179,20 @@ export default function HostTransfer() {
         scroll
       >
         {hosts.map((h) => (
-          <Pressable
+          <ListRow
             key={h.id}
-            onPress={() =>
-              setPicked((prev) => {
-                const next = new Set(prev);
-                if (next.has(h.id)) next.delete(h.id);
-                else next.add(h.id);
-                return next;
-              })
+            title={h.name || h.ip}
+            meta={`${h.username ? `${h.username}@` : ""}${h.ip}:${h.port}`}
+            selected={picked.has(h.id)}
+            onPress={() => toggle(h.id)}
+            end={
+              <Checkbox
+                checked={picked.has(h.id)}
+                onChange={() => toggle(h.id)}
+                accessibilityLabel={h.name || h.ip}
+              />
             }
-            className="min-h-12 flex-row items-center gap-3 border-b border-border/40 px-4 py-3"
-          >
-            <Checkbox
-              checked={picked.has(h.id)}
-              onChange={() =>
-                setPicked((prev) => {
-                  const next = new Set(prev);
-                  if (next.has(h.id)) next.delete(h.id);
-                  else next.add(h.id);
-                  return next;
-                })
-              }
-              accessibilityLabel={h.name || h.ip}
-            />
-            <View className="min-w-0 flex-1">
-              <Text weight="medium" className="text-row text-foreground">
-                {h.name || h.ip}
-              </Text>
-              <Text className="text-meta text-muted-foreground">
-                {h.username ? `${h.username}@` : ""}
-                {h.ip}:{h.port}
-              </Text>
-            </View>
-          </Pressable>
+          />
         ))}
       </Sheet>
     </Screen>

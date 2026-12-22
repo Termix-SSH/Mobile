@@ -30,7 +30,7 @@ export function ScanSheet({
       <SheetBody>
         {!permission ? null : !permission.granted ? (
           <View className="gap-3">
-            <Text className="text-meta text-muted-foreground">
+            <Text className="text-small text-fg-dim">
               {t("hostTransfer.scanSheet.termixNeedsTheCameraTo")}
             </Text>
             <Button onPress={() => void request()}>
@@ -38,7 +38,7 @@ export function ScanSheet({
             </Button>
           </View>
         ) : (
-          <View className="aspect-square w-full overflow-hidden border border-border">
+          <View className="aspect-square w-full overflow-hidden rounded-control">
             <CameraView
               style={{ flex: 1 }}
               facing="back"

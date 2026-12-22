@@ -3620,7 +3620,9 @@
       "disable": "Disable",
       "yourPassword": "Your password",
       "n2faIsEnabled": "2FA is enabled",
-      "n2faIsNotEnabled": "2FA is not enabled"
+      "n2faIsNotEnabled": "2FA is not enabled",
+      "code": "Code",
+      "copySecret": "Copy secret"
     },
     "language": {
       "label": "Language",
