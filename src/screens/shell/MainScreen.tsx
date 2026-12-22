@@ -41,7 +41,7 @@ export function TopStrip() {
 export function MainScreen(
   props: Pick<
     React.ComponentProps<typeof Screen>,
-    "children" | "overlay" | "keyboardAvoiding"
+    "children" | "overlay" | "keyboardAvoiding" | "frameTop"
   >,
 ) {
   const { hidden } = useSidebar();

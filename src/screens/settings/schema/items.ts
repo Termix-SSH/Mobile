@@ -2,6 +2,7 @@ import {
   ZapIcon,
   BellIcon,
   PackageIcon,
+  PaintbrushIcon,
   DatabaseIcon,
   CodeSquareIcon,
   KeyIcon,
@@ -148,7 +149,7 @@ export const SETTINGS_ITEMS: SettingsItemDef[] = [
     description: t("settings.language.description"),
     keywords: ["language", "translation", "locale"],
     order: 5,
-    icon: PackageIcon,
+    icon: PaintbrushIcon,
     Control: LanguageControl,
   },
   {
@@ -159,7 +160,7 @@ export const SETTINGS_ITEMS: SettingsItemDef[] = [
     description: t("settings.schema.items.systemDarkLightPresets"),
     keywords: ["dark", "light", "colors", "mode", "contrast", "colorblind"],
     order: 10,
-    icon: PackageIcon,
+    icon: PaintbrushIcon,
     Control: ThemeControl,
   },
   {
@@ -169,7 +170,7 @@ export const SETTINGS_ITEMS: SettingsItemDef[] = [
     label: t("settings.schema.items.accentColor"),
     keywords: ["color", "hex", "highlight"],
     order: 20,
-    icon: PackageIcon,
+    icon: PaintbrushIcon,
     Control: AccentControl,
   },
   {
@@ -180,7 +181,7 @@ export const SETTINGS_ITEMS: SettingsItemDef[] = [
     description: t("settings.schema.items.sizeOfTextAcrossThe"),
     keywords: ["font", "bigger", "smaller", "scale"],
     order: 30,
-    icon: PackageIcon,
+    icon: PaintbrushIcon,
     Control: TextSizeControl,
   },
   {
@@ -191,7 +192,7 @@ export const SETTINGS_ITEMS: SettingsItemDef[] = [
     description: t("settings.schema.items.howTallListRowsAnd"),
     keywords: ["compact", "comfortable", "spacing", "rows"],
     order: 40,
-    icon: PackageIcon,
+    icon: PaintbrushIcon,
     Control: DensityControl,
   },
   {
@@ -202,7 +203,7 @@ export const SETTINGS_ITEMS: SettingsItemDef[] = [
     description: t("settings.schema.items.hostsAndSnippetsOnThe"),
     keywords: ["widget", "addresses", "pinned", "offline"],
     order: 50,
-    icon: PackageIcon,
+    icon: PaintbrushIcon,
     Control: WidgetsControl,
     when: (e) => e.widgets,
   },

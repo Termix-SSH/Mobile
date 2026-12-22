@@ -6,7 +6,6 @@ import * as Clipboard from "expo-clipboard";
 import { UserInfo } from "@/types";
 import {
   AddButton,
-  Badge,
   Button,
   EmptyState,
   Field,
@@ -15,6 +14,7 @@ import {
   List,
   ListRow,
   LoadingState,
+  Select,
   Sheet,
   SheetBody,
   Text,
@@ -29,7 +29,7 @@ import { SettingsScreen } from "./SettingsScreen";
 import { t } from "@/i18n";
 
 function formatDate(iso: string | null): string {
-  if (!iso) return "Never";
+  if (!iso) return t("settings.apiKeys.never");
   try {
     return new Date(iso).toLocaleDateString(undefined, {
       year: "numeric",
@@ -240,7 +240,6 @@ export default function ApiKeys() {
                   end={
                     <IconButton
                       icon={TrashIcon}
-                      variant="danger"
                       label={t("settings.apiKeys.delete", { name: k.name })}
                       onPress={() => void handleDelete(k.id, k.name)}
                     />
@@ -317,24 +316,17 @@ export default function ApiKeys() {
                     {t("settings.apiKeys.noUsersAvailable")}
                   </Text>
                 ) : (
-                  <List>
-                    {users.map((u) => {
-                      const uid = getUserId(u);
-                      return (
-                        <ListRow
-                          key={uid || u.username}
-                          title={u.username}
-                          selected={keyUserId === uid}
-                          trailing={
-                            u.is_admin ? (
-                              <Badge variant="neutral">admin</Badge>
-                            ) : null
-                          }
-                          onPress={() => setKeyUserId(uid)}
-                        />
-                      );
-                    })}
-                  </List>
+                  <Select
+                    value={keyUserId}
+                    onChange={setKeyUserId}
+                    options={users.map((u) => ({
+                      value: getUserId(u),
+                      label: u.username,
+                      description: u.is_admin
+                        ? t("settings.apiKeys.admin")
+                        : undefined,
+                    }))}
+                  />
                 )}
               </Field>
 

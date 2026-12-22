@@ -56,7 +56,7 @@ export function AnalyticsHost({ hold }: { hold: boolean }) {
         </Text>
         <Button
           variant="link"
-          className="self-start"
+          className="-ml-3 self-start"
           onPress={() => void Linking.openURL(USAGE_DOCS_URL)}
         >
           {t("analytics.consentPrompt.seeExactlyWhatIsSent")}

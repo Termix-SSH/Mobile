@@ -3,7 +3,7 @@ import { useRouter } from "expo-router";
 import * as Clipboard from "expo-clipboard";
 import { SettingsScreen } from "./SettingsScreen";
 import { clearLogs, formatLogs, useLogs } from "@/core/log/buffer";
-import { ActionRow, Button, EmptyState, Text } from "@/ui";
+import { ActionRow, Button, EmptyState, Notice, Text } from "@/ui";
 import { useBottomInset } from "@/ui/bottom-inset";
 import { toast } from "@/utils/toast";
 import { t } from "@/i18n";
@@ -23,7 +23,6 @@ export default function Logs() {
   return (
     <SettingsScreen
       title={t("settings.logs.logs")}
-      subtitle={t("settings.logs.latestLinesFromThisRun")}
       onBack={() => router.back()}
     >
       <ActionRow
@@ -51,6 +50,7 @@ export default function Logs() {
           {t("settings.logs.share")}
         </Button>
       </ActionRow>
+      <Notice lines={3}>{t("settings.logs.latestLinesFromThisRun")}</Notice>
       {lines.length ? (
         <ScrollView
           contentContainerStyle={{ paddingBottom: bottom }}

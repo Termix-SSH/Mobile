@@ -536,7 +536,7 @@ export default function HostEditor({
           />
         </Field>
       )}
-      <Button variant="link" className="self-start" onPress={switchPlace}>
+      <Button variant="link" className="-ml-3 self-start" onPress={switchPlace}>
         {underHost
           ? tr("hosts.editor.hostEditor.useAFolderInstead")
           : tr("hosts.editor.hostEditor.putItUnderAHost")}

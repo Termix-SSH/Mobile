@@ -1,8 +1,8 @@
 import { useCallback } from "react";
-import { View, Linking } from "react-native";
+import { Linking } from "react-native";
 import * as Clipboard from "expo-clipboard";
 import { CopyIcon, LinkExternalIcon } from "@/ui/icons";
-import { Sheet, SheetBody, Button, Text } from "@/ui";
+import { Button, IconButton, Input, Sheet, SheetBody } from "@/ui";
 import { showToast } from "@/utils/toast";
 import { t } from "@/i18n";
 
@@ -49,34 +49,36 @@ export function TailscaleCheckDialog({
         t("dialogs.tailscaleCheckDialog.completeTheTailscaleSshCheck")
       }
       footer={
-        <View className="flex-row flex-wrap gap-2">
-          <Button variant="normal" onPress={onCancel} className="flex-1">
+        <>
+          <Button variant="normal" onPress={onCancel}>
             {t("dialogs.tailscaleCheckDialog.cancel")}
-          </Button>
-          <Button
-            variant="normal"
-            onPress={handleCopy}
-            disabled={!url}
-            icon={<CopyIcon />}
-            className="flex-1"
-          >
-            {t("dialogs.tailscaleCheckDialog.copyUrl")}
           </Button>
           <Button
             onPress={handleOpenBrowser}
             disabled={!url}
             icon={<LinkExternalIcon />}
-            className="flex-1"
           >
             {t("dialogs.tailscaleCheckDialog.openBrowser")}
           </Button>
-        </View>
+        </>
       }
     >
       <SheetBody>
-        <Text selectable className="font-mono text-small text-fg-dim">
-          {url}
-        </Text>
+        <Input
+          value={url}
+          editable={false}
+          className="font-mono"
+          accessibilityLabel={t("dialogs.warpgateDialog.authUrl")}
+          trailing={
+            <IconButton
+              small
+              icon={CopyIcon}
+              label={t("dialogs.tailscaleCheckDialog.copyUrl")}
+              disabled={!url}
+              onPress={handleCopy}
+            />
+          }
+        />
       </SheetBody>
     </Sheet>
   );

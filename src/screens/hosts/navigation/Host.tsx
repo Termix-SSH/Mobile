@@ -69,14 +69,11 @@ interface HostProps {
   onToggleSubHosts?: (hostId: number) => void;
 }
 
-/** The icon the user picked, else the logo of the OS the host last reported. */
-function LeadingIcon({
-  host,
-  accountId,
-}: {
-  host: SSHHost;
-  accountId: string;
-}) {
+/**
+ * The icon the user picked, else the logo of the OS the host last reported.
+ * Null when there is neither, so the name takes its place.
+ */
+function useHostIcon(host: SSHHost, accountId: string): React.ReactNode {
   const color = useThemeColor();
   const os = useHostOs(accountId, host.id);
   const tint = isLookColor(host.color) ? host.color : color("fg-dim");
@@ -106,7 +103,7 @@ function Host({
   onToggleSubHosts,
 }: HostProps) {
   const color = useThemeColor();
-  const accountId = useActiveAccount().id;
+  const icon = useHostIcon(host, useActiveAccount().id);
   // On a phone the badges would cut the name short, so they sit under it.
   const wide = useWindowInfo().isWide;
   const online = status === "online";
@@ -159,11 +156,7 @@ function Host({
         ) : null
       }
       tone={tone}
-      icon={
-        prefs.showIcon ? (
-          <LeadingIcon host={host} accountId={accountId} />
-        ) : undefined
-      }
+      icon={prefs.showIcon ? icon : undefined}
       title={host.name}
       badges={
         <>

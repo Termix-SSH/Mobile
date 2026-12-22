@@ -56,7 +56,7 @@ export function ThemeControl() {
   // Without a server to follow, no pick is the default theme.
   const picked = look.theme ?? (sameAsServer ? null : DEFAULT_THEME);
   return (
-    <SettingBlock label={t("settings.controls.appearanceControls.theme")}>
+    <SettingBlock>
       <View className="flex-row flex-wrap gap-2">
         {sameAsServer ? (
           <ChoiceChip

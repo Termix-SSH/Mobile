@@ -26,6 +26,7 @@ import {
 import { toast } from "@/utils/toast";
 import {
   Button,
+  CardGrid,
   ChoiceChip,
   Input,
   ListRow,
@@ -44,6 +45,7 @@ import { useTheme } from "@/contexts/ThemeContext";
 import type { TerminalConfig } from "@/types";
 import { CustomThemeSheet } from "./terminal/CustomThemeSheet";
 import { SettingsScreen } from "./SettingsScreen";
+import { SPACE } from "@/constants/tokens";
 import { deviceWord } from "@/utils/device-word";
 import { t } from "@/i18n";
 
@@ -169,7 +171,7 @@ export default function TerminalCustomization() {
           icon={PaintbrushIcon}
           bodyClassName="p-3"
         >
-          <View className="flex-row flex-wrap gap-2">
+          <CardGrid minWidth={SPACE[6] * 4}>
             {[...THEME_IDS, "custom"].map((id) => {
               const name =
                 id === "termix"
@@ -198,7 +200,7 @@ export default function TerminalCustomization() {
                 />
               );
             })}
-          </View>
+          </CardGrid>
         </SectionCard>
 
         <SectionCard

@@ -8,6 +8,7 @@ import {
   StyleSheet,
   TextInput,
 } from "react-native";
+import { useThemeColor } from "@/contexts/ThemeContext";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useFocusEffect, useRouter } from "expo-router";
 import {
@@ -101,6 +102,7 @@ const NO_TERMINAL: React.RefObject<TerminalHandle | null> = { current: null };
 
 export default function Sessions() {
   const insets = useSafeAreaInsets();
+  const color = useThemeColor();
   const side = useSideInsets();
   const bottomInset = useBottomInset();
   // Tabs swap to a note when their plugin is turned off, and back.
@@ -870,11 +872,15 @@ export default function Sessions() {
   };
 
   return (
-    // Around a terminal it takes the color of its scheme.
+    // Around a terminal it takes the color of its scheme, a tool has its
+    // header right under the status bar.
     <Surface
       ref={rootRef}
       onLayout={measureRoot}
-      color={activeTerminalBgColor}
+      color={
+        activeTerminalBgColor ??
+        (activeSession && !activeIsTerminal ? color("frame") : undefined)
+      }
       className="flex-1 flex-row"
       style={{ paddingLeft: side.left, paddingRight: side.right }}
     >

@@ -43,7 +43,7 @@ export function SettingsSplit({
     onSelect ? onSelect(id) : router.replace(sectionHref(id) as never);
 
   return (
-    <MainScreen overlay={overlay} keyboardAvoiding={keyboardAvoiding}>
+    <MainScreen overlay={overlay} keyboardAvoiding={keyboardAvoiding} frameTop>
       <View className="flex-1 flex-row">
         <Pane tone="frame" edge="right" style={{ width: SIZES.list }}>
           <SettingsList

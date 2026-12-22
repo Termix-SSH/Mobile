@@ -63,22 +63,14 @@ export function WarpgateDialog({
       title={t("dialogs.warpgateDialog.warpgateAuthentication")}
       description={t("dialogs.warpgateDialog.authenticateViaTheWarpgatePortal")}
       footer={
-        <View className="flex-row flex-wrap gap-2">
-          <Button variant="normal" onPress={onCancel} className="flex-1">
+        <>
+          <Button variant="normal" onPress={onCancel}>
             {t("dialogs.warpgateDialog.cancel")}
           </Button>
-          <Button
-            variant="normal"
-            onPress={handleOpenBrowser}
-            icon={<LinkExternalIcon />}
-            className="flex-1"
-          >
-            {t("dialogs.warpgateDialog.openBrowser")}
-          </Button>
-          <Button onPress={onContinue} className="flex-1">
+          <Button onPress={onContinue}>
             {t("dialogs.warpgateDialog.continue")}
           </Button>
-        </View>
+        </>
       }
     >
       <SheetBody>
@@ -110,6 +102,13 @@ export function WarpgateDialog({
             }
           />
         </Field>
+        <Button
+          variant="normal"
+          onPress={handleOpenBrowser}
+          icon={<LinkExternalIcon />}
+        >
+          {t("dialogs.warpgateDialog.openBrowser")}
+        </Button>
       </SheetBody>
     </Sheet>
   );

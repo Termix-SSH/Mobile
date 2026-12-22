@@ -134,7 +134,6 @@ export default function ActiveSessions() {
         sessions.length > 0 ? (
           <IconButton
             icon={SignOutIcon}
-            variant="danger"
             label={t("settings.activeSessions.signOutAllOtherSessions")}
             onPress={() => setRevokeAllDialog(true)}
           />
@@ -188,7 +187,6 @@ export default function ActiveSessions() {
                     end={
                       <IconButton
                         icon={TrashIcon}
-                        variant="danger"
                         label={t("settings.activeSessions.revokeSession")}
                         onPress={() => void revoke(session.id)}
                       />
