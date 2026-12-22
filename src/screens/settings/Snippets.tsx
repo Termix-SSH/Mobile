@@ -10,7 +10,6 @@ import {
   FileDirectoryIcon,
   PencilIcon,
   PlayIcon,
-  PlusIcon,
   TrashIcon,
 } from "@/ui/icons";
 import { useRouter } from "expo-router";
@@ -19,6 +18,7 @@ import { publishSnippetSnapshot } from "@/widgets";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { Screen } from "@/components/Screen";
 import {
+  AddButton,
   ActionRow,
   Badge,
   Button,
@@ -479,12 +479,9 @@ export default function Snippets() {
           />
         }
       >
-        <Button
-          icon={<PlusIcon />}
-          onPress={() => setEditing({ snippet: null })}
-        >
+        <AddButton onPress={() => setEditing({ snippet: null })}>
           {t("settings.snippets.new")}
-        </Button>
+        </AddButton>
         <Button
           variant="normal"
           icon={<FileDirectoryIcon />}

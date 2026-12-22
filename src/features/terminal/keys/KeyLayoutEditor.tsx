@@ -7,7 +7,6 @@ import {
   CheckIcon,
   GrabberIcon,
   PencilIcon,
-  PlusIcon,
   TrashIcon,
   XIcon,
 } from "@/ui/icons";
@@ -573,7 +572,7 @@ function KeyPicker({
               }
             />
           </Field>
-          <Button
+          <AddButton
             disabled={!custom}
             onPress={() => {
               if (!custom) return;
@@ -582,10 +581,9 @@ function KeyPicker({
               setValue("");
               onClose();
             }}
-            icon={<PlusIcon />}
           >
             {t("terminal.keys.keyLayoutEditor.addKey")}
-          </Button>
+          </AddButton>
         </SheetBody>
       )}
     </Sheet>

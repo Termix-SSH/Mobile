@@ -1,5 +1,5 @@
 import { Pressable, View } from "react-native";
-import { ChevronRightIcon, PinIcon, PlusIcon, ServerIcon } from "@/ui/icons";
+import { ChevronRightIcon, PinIcon, ServerIcon } from "@/ui/icons";
 import { useAppContext } from "@/contexts/AppContext";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useTerminalSessions } from "@/contexts/TerminalSessionsContext";
@@ -8,7 +8,7 @@ import { useDashboardCards } from "@/core/features/hooks";
 import type { HomeCardProps } from "@/core/features/types";
 import { openTab } from "@/screens/shell/navigate";
 import type { SSHHost } from "@/types";
-import { Button, Card, EmptyState, ListRow, Pane, Text } from "@/ui";
+import { AddButton, Button, Card, EmptyState, ListRow, Pane, Text } from "@/ui";
 import { isSshHost } from "@/utils/hosts";
 import { HomeCard } from "../HomeCard";
 import { useHomeData } from "../HomeData";
@@ -53,14 +53,12 @@ export function PinnedCard({ accountId, active }: HomeCardProps) {
           hint={t("home.cards.pinnedCard.hostsYouOpenShowUp")}
           action={
             <View className="items-center gap-2">
-              <Button
-                size="sm"
+              <AddButton
                 variant="normal"
                 onPress={() => openTab("/(tabs)/hosts?action=new")}
-                icon={<PlusIcon />}
               >
                 {t("home.cards.pinnedCard.addHost")}
-              </Button>
+              </AddButton>
               {local ? (
                 <Button
                   size="sm"

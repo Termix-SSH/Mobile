@@ -1,8 +1,8 @@
 import { useMemo, useState } from "react";
 import { View } from "react-native";
-import { ArrowDownIcon, ArrowUpIcon, PlusIcon, XIcon } from "@/ui/icons";
+import { ArrowDownIcon, ArrowUpIcon, XIcon } from "@/ui/icons";
 import {
-  Button,
+  AddButton,
   Card,
   Field,
   IconButton,
@@ -104,13 +104,9 @@ export function JumpHostsField({
           </Rows>
         </Card>
       ) : null}
-      <Button
-        variant="normal"
-        onPress={() => setPicking(true)}
-        icon={<PlusIcon />}
-      >
+      <AddButton variant="normal" onPress={() => setPicking(true)}>
         {t("hosts.editor.jumpHostsField.addJumpHost")}
-      </Button>
+      </AddButton>
 
       <Sheet
         visible={picking}

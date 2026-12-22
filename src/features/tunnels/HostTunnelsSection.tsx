@@ -1,8 +1,8 @@
 import { useMemo } from "react";
 import { View } from "react-native";
-import { PlusIcon, TrashIcon } from "@/ui/icons";
+import { TrashIcon } from "@/ui/icons";
 import {
-  Button,
+  AddButton,
   Field,
   FieldRow,
   IconButton,
@@ -210,13 +210,12 @@ function HostTunnels({ value, onChange, context }: HostFormTabProps) {
         </SectionCard>
       ))}
 
-      <Button
+      <AddButton
         variant="normal"
-        icon={<PlusIcon />}
         onPress={() => setAll([...tunnels, newTunnel(options[0]?.id ?? "")])}
       >
         {tr("tunnels.hostTunnelsSection.addTunnel")}
-      </Button>
+      </AddButton>
     </View>
   );
 }
