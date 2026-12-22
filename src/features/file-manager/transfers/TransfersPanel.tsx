@@ -1,5 +1,5 @@
 import { useSyncExternalStore } from "react";
-import { FlatList, Pressable, View } from "react-native";
+import { FlatList, Platform, View } from "react-native";
 import {
   DownloadIcon,
   UploadIcon,
@@ -8,9 +8,19 @@ import {
   PlayIcon,
   SyncIcon,
   XIcon,
+  ArrowSwitchIcon,
 } from "@/ui/icons";
-import { Button, EmptyState, InlineView, Text } from "@/ui";
-import { useUiColors } from "@/contexts/ThemeContext";
+import {
+  Button,
+  EmptyState,
+  IconButton,
+  InlineView,
+  ListRow,
+  Meter,
+  Notice,
+} from "@/ui";
+import { useThemeColor } from "@/contexts/ThemeContext";
+import { isTablet } from "@/utils/device-word";
 import { formatFileSize } from "../utils/fileUtils";
 import type { TransferManager } from "./manager";
 import { isActive, summarize, type Transfer } from "./queue";
@@ -42,28 +52,6 @@ function percent(t: Transfer) {
   return Math.min(100, Math.round((t.done / t.total) * 100));
 }
 
-function IconButton({
-  label,
-  onPress,
-  children,
-}: {
-  label: string;
-  onPress: () => void;
-  children: React.ReactNode;
-}) {
-  return (
-    <Pressable
-      onPress={onPress}
-      hitSlop={4}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      className="h-9 w-9 items-center justify-center border border-border active:bg-muted"
-    >
-      {children}
-    </Pressable>
-  );
-}
-
 function Row({
   t,
   manager,
@@ -73,84 +61,80 @@ function Row({
   manager: TransferManager;
   onOpen?: (t: Transfer) => void;
 }) {
-  const colors = useUiColors();
+  const color = useThemeColor();
   const pct = percent(t);
   const sizeText =
     t.total > 0
-      ? `${formatFileSize(t.done)} of ${formatFileSize(t.total)}`
+      ? tr("fileManager.transfers.transfersPanel.doneOf", {
+          done: formatFileSize(t.done),
+          total: formatFileSize(t.total),
+        })
       : formatFileSize(t.done);
-  const status = STATE_LABEL[t.state];
+  const Kind = t.kind === "download" ? DownloadIcon : UploadIcon;
+  const action = (icon: typeof XIcon, label: string, onPress: () => void) => (
+    <IconButton icon={icon} label={label} onPress={onPress} />
+  );
   return (
-    <View className="gap-1.5 border-b border-border/40 px-3 py-2.5">
-      <View className="flex-row items-center gap-2">
-        {t.kind === "download" ? (
-          <DownloadIcon size={15} color={colors.textMuted} />
-        ) : (
-          <UploadIcon size={15} color={colors.textMuted} />
-        )}
-        <Text weight="bold" numberOfLines={1} className="flex-1 text-row">
-          {t.name}
-        </Text>
-        {t.state === "running" || t.state === "queued" ? (
-          <IconButton
-            label={tr("fileManager.transfers.transfersPanel.pause")}
-            onPress={() => manager.pause(t.id)}
-          >
-            <PauseIcon size={14} color={colors.text} />
-          </IconButton>
-        ) : null}
-        {t.state === "paused" ? (
-          <IconButton
-            label={tr("fileManager.transfers.transfersPanel.resume")}
-            onPress={() => manager.resume(t.id)}
-          >
-            <PlayIcon size={14} color={colors.text} />
-          </IconButton>
-        ) : null}
-        {t.state === "failed" || t.state === "cancelled" ? (
-          <IconButton
-            label={tr("fileManager.transfers.transfersPanel.tryAgain")}
-            onPress={() => manager.retry(t.id)}
-          >
-            <SyncIcon size={14} color={colors.text} />
-          </IconButton>
-        ) : null}
-        {t.state === "done" && t.kind === "download" && onOpen ? (
-          <IconButton
-            label={tr("fileManager.transfers.transfersPanel.open")}
-            onPress={() => onOpen(t)}
-          >
-            <FileDirectoryOpenFillIcon size={14} color={colors.text} />
-          </IconButton>
-        ) : null}
-        {isActive(t) ? (
-          <IconButton
-            label={tr("fileManager.transfers.transfersPanel.cancel")}
-            onPress={() => manager.cancel(t.id)}
-          >
-            <XIcon size={14} color={colors.text} />
-          </IconButton>
-        ) : null}
-      </View>
-      <View className="h-1 bg-muted">
-        <View
-          className={
-            t.state === "failed" ? "h-1 bg-destructive" : "h-1 bg-accent-brand"
-          }
-          style={{ width: `${pct}%` }}
+    <ListRow
+      leading={<Kind color={color("fg-dim")} />}
+      title={t.name}
+      meta={[
+        STATE_LABEL[t.state],
+        sizeText,
+        t.state === "running" && t.total > 0 ? `${pct}%` : "",
+        t.error ?? "",
+      ]
+        .filter(Boolean)
+        .join(" | ")}
+      trailing={
+        <View className="-mr-2 flex-row">
+          {t.state === "running" || t.state === "queued"
+            ? action(
+                PauseIcon,
+                tr("fileManager.transfers.transfersPanel.pause"),
+                () => manager.pause(t.id),
+              )
+            : null}
+          {t.state === "paused"
+            ? action(
+                PlayIcon,
+                tr("fileManager.transfers.transfersPanel.resume"),
+                () => manager.resume(t.id),
+              )
+            : null}
+          {t.state === "failed" || t.state === "cancelled"
+            ? action(
+                SyncIcon,
+                tr("fileManager.transfers.transfersPanel.tryAgain"),
+                () => manager.retry(t.id),
+              )
+            : null}
+          {t.state === "done" && t.kind === "download" && onOpen
+            ? action(
+                FileDirectoryOpenFillIcon,
+                tr("fileManager.transfers.transfersPanel.open"),
+                () => onOpen(t),
+              )
+            : null}
+          {isActive(t)
+            ? action(
+                XIcon,
+                tr("fileManager.transfers.transfersPanel.cancel"),
+                () => manager.cancel(t.id),
+              )
+            : null}
+        </View>
+      }
+    >
+      {isActive(t) || t.state === "failed" ? (
+        <Meter
+          percent={pct}
+          fill={t.state === "failed" ? "error" : "accent"}
+          name={t.name}
+          className="mt-1"
         />
-      </View>
-      <Text numberOfLines={2} className="text-meta text-muted-foreground">
-        {[
-          status,
-          sizeText,
-          t.state === "running" && t.total > 0 ? `${pct}%` : "",
-          t.error ?? "",
-        ]
-          .filter(Boolean)
-          .join(" | ")}
-      </Text>
-    </View>
+      ) : null}
+    </ListRow>
   );
 }
 
@@ -189,7 +173,7 @@ export function TransfersPanel({
         list.length ? (
           <View className="flex-row gap-2">
             <Button
-              variant="muted"
+              variant="normal"
               className="flex-1"
               disabled={!hasFinished}
               onPress={() => manager.clear()}
@@ -197,7 +181,7 @@ export function TransfersPanel({
               {tr("fileManager.transfers.transfersPanel.clearFinished")}
             </Button>
             <Button
-              variant="destructive"
+              variant="danger"
               className="flex-1"
               disabled={!sum.active}
               onPress={() => manager.cancelAll()}
@@ -208,6 +192,15 @@ export function TransfersPanel({
         ) : undefined
       }
     >
+      {Platform.OS === "ios" && list.some((t) => t.kind === "download") ? (
+        <Notice>
+          {tr(
+            isTablet()
+              ? "fileManager.downloadingToFilesOnMyIpad"
+              : "fileManager.downloadingToFilesOnMy",
+          )}
+        </Notice>
+      ) : null}
       <FlatList
         data={list}
         keyExtractor={(t) => t.id}
@@ -216,6 +209,7 @@ export function TransfersPanel({
         )}
         ListEmptyComponent={
           <EmptyState
+            icon={ArrowSwitchIcon}
             title={tr("fileManager.transfers.transfersPanel.noTransfersYet")}
           />
         }

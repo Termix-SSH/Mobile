@@ -32,6 +32,7 @@ const FilesTab = forwardRef<FileManagerHandle, SessionTabProps>(
         host={session.host}
         sessionId={session.id}
         type={session.type}
+        historyKey={`${accountId}:${session.host.id}`}
         isVisible={isVisible}
         origin={session.origin}
         onClose={onClose}

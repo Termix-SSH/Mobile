@@ -5,16 +5,16 @@ import {
   useRef,
   useState,
 } from "react";
-import { View } from "react-native";
-import { Spinner } from "@/ui/Spinner";
+import { LoadingState, Surface } from "@/ui";
 import { Asset } from "expo-asset";
 import {
+  webFill,
   WebView,
   type WebViewHandle,
   type WebViewMessageEvent,
 } from "@/ui/web-view";
 import { LOCAL_PAGE_ORIGINS, stayOnLocalPage } from "@/utils/webview";
-import { useTheme, useUiColors } from "@/contexts/ThemeContext";
+import { useTheme, useThemeColor } from "@/contexts/ThemeContext";
 import { readLocalText } from "@/utils/localFile";
 import { languageFor } from "./language";
 
@@ -63,7 +63,7 @@ export const EditorView = forwardRef<
     onSave: () => void;
   }
 >(({ text, name, path, readOnly, fontSize, wrap, onDirty, onSave }, ref) => {
-  const colors = useUiColors();
+  const color = useThemeColor();
   const { isDark } = useTheme();
   const web = useRef<WebViewHandle>(null);
   const [script, setScript] = useState<string | null>(null);
@@ -118,13 +118,13 @@ export const EditorView = forwardRef<
         fontSize,
         wrap,
         theme: {
-          background: colors.background,
-          foreground: colors.text,
-          muted: colors.textMuted,
-          border: colors.border,
-          accent: colors.brand,
-          selection: colors.active,
-          gutter: colors.surface,
+          background: color("content"),
+          foreground: color("fg"),
+          muted: color("fg-dim"),
+          border: color("line"),
+          accent: color("accent"),
+          selection: color("hover"),
+          gutter: color("content"),
           dark: isDark,
         },
       });
@@ -140,9 +140,9 @@ export const EditorView = forwardRef<
 
   if (!script) {
     return (
-      <View className="flex-1 items-center justify-center bg-background">
-        <Spinner color={colors.textMuted} />
-      </View>
+      <Surface className="flex-1 items-center justify-center">
+        <LoadingState />
+      </Surface>
     );
   }
 
@@ -150,7 +150,7 @@ export const EditorView = forwardRef<
     <WebView
       ref={web}
       originWhitelist={LOCAL_PAGE_ORIGINS}
-      source={{ html: page(script, colors.background) }}
+      source={{ html: page(script, color("content")) }}
       onMessage={onMessage}
       javaScriptEnabled
       domStorageEnabled={false}
@@ -168,7 +168,7 @@ export const EditorView = forwardRef<
       contentInsetAdjustmentBehavior="never"
       automaticallyAdjustContentInsets={false}
       onShouldStartLoadWithRequest={stayOnLocalPage}
-      style={{ flex: 1, backgroundColor: colors.background }}
+      style={webFill(color("content"))}
     />
   );
 });

@@ -4,7 +4,12 @@ import { KebabHorizontalIcon } from "@/ui/icons";
 import { t } from "@/i18n";
 import { StatusDot, type StatusTone } from "./Badge";
 import { Button, IconButton } from "./Button";
-import { ContextMenu, useContextMenu, type MenuItem } from "./ContextMenu";
+import {
+  ContextMenu,
+  isSecondaryClick,
+  useContextMenu,
+  type MenuItem,
+} from "./ContextMenu";
 import { PaddedBox, useRowHeight } from "./row";
 import { Text } from "./Text";
 
@@ -51,6 +56,8 @@ export function ListRow({
   trailing,
   actions,
   menu,
+  onMenu,
+  menuLabel = t("ui.listRow.moreActions"),
   onPress,
   onLongPress,
   className,
@@ -76,6 +83,12 @@ export function ListRow({
   actions?: React.ReactNode;
   /** The row's menu, behind a button at the right, a long press and a right click. */
   menu?: MenuItem[];
+  /**
+   * In place of `menu` for long lists: the same three ways in, with one menu
+   * the list holds itself.
+   */
+  onMenu?: (at: { x: number; y: number }) => void;
+  menuLabel?: string;
   onPress?: () => void;
   onLongPress?: () => void;
   className?: string;
@@ -85,10 +98,10 @@ export function ListRow({
   const bleed = useContext(PaddedBox) ? "-mx-3" : "";
   const [menuAt, setMenuAt] = useState<{ x: number; y: number } | null>(null);
   const rightClick = useContextMenu(menu ?? []);
-  const hasMenu = !!menu?.length;
+  const hasMenu = !!menu?.length || !!onMenu;
+  const openMenu = onMenu ?? setMenuAt;
   const press = !!onPress || !!onLongPress || hasMenu;
-  const more =
-    onLongPress ?? (hasMenu ? () => setMenuAt({ x: 0, y: 0 }) : null);
+  const more = onLongPress ?? (hasMenu ? () => openMenu({ x: 0, y: 0 }) : null);
   const ink = destructive
     ? "text-error"
     : selected
@@ -100,13 +113,22 @@ export function ListRow({
     <>
       <Pressable
         {...rest}
-        {...(hasMenu ? rightClick.triggerProps : null)}
+        {...(onMenu
+          ? {
+              onPointerDown: (e) => {
+                const n = e.nativeEvent;
+                if (isSecondaryClick(n)) onMenu({ x: n.pageX, y: n.pageY });
+              },
+            }
+          : hasMenu
+            ? rightClick.triggerProps
+            : null)}
         onPress={onPress}
         onLongPress={
           onLongPress ??
           (hasMenu
             ? (e) =>
-                setMenuAt({ x: e.nativeEvent.pageX, y: e.nativeEvent.pageY })
+                openMenu({ x: e.nativeEvent.pageX, y: e.nativeEvent.pageY })
             : undefined)
         }
         disabled={!press}
@@ -166,9 +188,9 @@ export function ListRow({
         {hasMenu ? (
           <IconButton
             icon={KebabHorizontalIcon}
-            label={t("ui.listRow.moreActions")}
+            label={menuLabel}
             onPress={(e) =>
-              setMenuAt({ x: e.nativeEvent.pageX, y: e.nativeEvent.pageY })
+              openMenu({ x: e.nativeEvent.pageX, y: e.nativeEvent.pageY })
             }
           />
         ) : null}

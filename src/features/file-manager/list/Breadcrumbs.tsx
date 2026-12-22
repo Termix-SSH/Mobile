@@ -2,7 +2,7 @@ import { useEffect, useRef } from "react";
 import { Pressable, ScrollView } from "react-native";
 import { ChevronRightIcon } from "@/ui/icons";
 import { Text } from "@/ui";
-import { useUiColors } from "@/contexts/ThemeContext";
+import { useThemeColor } from "@/contexts/ThemeContext";
 import { crumbs } from "../backend/paths";
 import { t } from "@/i18n";
 
@@ -14,7 +14,7 @@ export function Breadcrumbs({
   path: string;
   onNavigate: (path: string) => void;
 }) {
-  const colors = useUiColors();
+  const color = useThemeColor();
   const scroll = useRef<ScrollView>(null);
   const parts = crumbs(path);
 
@@ -31,8 +31,8 @@ export function Breadcrumbs({
       ref={scroll}
       horizontal
       showsHorizontalScrollIndicator={false}
-      contentContainerStyle={{ alignItems: "center", paddingHorizontal: 8 }}
-      className="h-9 flex-grow-0 border-b border-border"
+      contentContainerStyle={{ alignItems: "center" }}
+      className="min-w-0 flex-1"
     >
       {parts.map((part, i) => {
         const last = i === parts.length - 1;
@@ -44,14 +44,14 @@ export function Breadcrumbs({
             accessibilityLabel={t("fileManager.list.breadcrumbs.goTo", {
               path: part.path,
             })}
-            className="h-9 flex-row items-center active:bg-muted"
+            className="min-h-touch flex-row items-center"
           >
             {i > 1 ? (
-              <ChevronRightIcon size={12} color={colors.textFaint} />
+              <ChevronRightIcon size={12} color={color("fg-dim")} />
             ) : null}
             <Text
-              weight={last ? "bold" : undefined}
-              className={`px-1 text-xs ${last ? "text-foreground" : "text-muted-foreground"}`}
+              weight={last ? "strong" : "normal"}
+              className={`px-1 text-normal ${last ? "text-fg" : "text-fg-dim"}`}
             >
               {part.name}
             </Text>

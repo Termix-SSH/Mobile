@@ -1,8 +1,14 @@
 import { useCallback, useEffect, useState } from "react";
 import { View } from "react-native";
-import { Spinner } from "@/ui/Spinner";
-import { Button, EmptyState, InlineView, Text } from "@/ui";
-import { useUiColors } from "@/contexts/ThemeContext";
+import { FileDirectoryIcon } from "@/ui/icons";
+import {
+  ActionRow,
+  Button,
+  EmptyState,
+  InlineView,
+  LoadingState,
+  Notice,
+} from "@/ui";
 import { toUserMessage } from "@/core/errors";
 import type { FileBackend, FileEntry } from "./backend/types";
 import { Breadcrumbs } from "./list/Breadcrumbs";
@@ -10,6 +16,9 @@ import { FileList } from "./list/FileList";
 import { isFolderLike } from "./list/FileRow";
 import { sortEntries } from "./utils/fileUtils";
 import { t } from "@/i18n";
+
+const NONE: FileEntry[] = [];
+const NOT_SELECTED = new Set<string>();
 
 /** Browse folders only and pick one, for move, copy and files shared in. */
 export function DestinationPicker({
@@ -29,7 +38,6 @@ export function DestinationPicker({
   onClose: () => void;
   onPick: (path: string) => void;
 }) {
-  const colors = useUiColors();
   const [path, setPath] = useState(startPath);
   const [folders, setFolders] = useState<FileEntry[]>([]);
   const [loading, setLoading] = useState(false);
@@ -71,7 +79,7 @@ export function DestinationPicker({
       scroll={false}
       footer={
         <View className="flex-row gap-2">
-          <Button variant="muted" className="flex-1" onPress={onClose}>
+          <Button variant="normal" className="flex-1" onPress={onClose}>
             {t("fileManager.destinationPicker.cancel")}
           </Button>
           <Button
@@ -84,32 +92,28 @@ export function DestinationPicker({
         </View>
       }
     >
-      <Breadcrumbs path={path} onNavigate={(p) => void load(p)} />
+      <ActionRow fit>
+        <Breadcrumbs path={path} onNavigate={(p) => void load(p)} />
+      </ActionRow>
+      {error ? <Notice tone="error">{error}</Notice> : null}
       {loading && !folders.length ? (
-        <View className="flex-1 items-center justify-center">
-          <Spinner color={colors.textMuted} />
-        </View>
-      ) : error ? (
-        <View className="flex-1 items-center justify-center p-6">
-          <Text className="text-center text-sm text-destructive-text">
-            {error}
-          </Text>
-        </View>
+        <LoadingState className="flex-1" />
       ) : (
         <FileList
           path={path}
-          files={folders}
-          selected={new Set()}
+          files={error ? NONE : folders}
+          selected={NOT_SELECTED}
           selecting={false}
           refreshing={false}
           onRefresh={() => void load(path)}
           onPress={(f) => void load(f.path)}
-          onLongPress={(f) => void load(f.path)}
-          onMenu={(f) => void load(f.path)}
           empty={
-            <EmptyState
-              title={t("fileManager.destinationPicker.noFoldersHere")}
-            />
+            error ? null : (
+              <EmptyState
+                icon={FileDirectoryIcon}
+                title={t("fileManager.destinationPicker.noFoldersHere")}
+              />
+            )
           }
         />
       )}

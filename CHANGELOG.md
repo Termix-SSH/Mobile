@@ -36,6 +36,10 @@
 - New host list: add, quick connect, search and filters on one row on top, one line between hosts, the OS logo of hosts that reported one and a menu button on every row
 - New host editor: Save and connect, Save, Test and Delete on top, sections as cards, and errors under their fields after the first try to save. Tablets get a list of sections at the left
 - Credentials, host defaults and host sharing use the same rows, cards and forms
+- Files: the path and its buttons share one row, and a long press on a file opens the same menu as its button. Select is in that menu
+- Files on a tablet: places at the left, and size, date, permissions and owner in columns that sort
+- Files: home and the folders you used before are under Places in the menu
+- File transfers show in one line under the files and no longer as a message
 
 ### Removed
 

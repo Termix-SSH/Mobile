@@ -1000,9 +1000,7 @@
       "followTheTerminal": "Follow the terminal",
       "goToTheTerminalS": "Go to the terminal's folder",
       "cdTheTerminalHere": "cd the terminal here",
-      "folderHistory": "Folder history",
-      "mostUsedFirstThenRecent": "Most used first, then recent",
-      "noFoldersYet": "No folders yet"
+      "folderHistory": "Folder history"
     },
     "connection": {
       "useFileBackend": {
@@ -1019,11 +1017,7 @@
     "couldNotOpenThisFolder": "Could not open this folder",
     "couldNotSaveToThe": "Could not save to the folder",
     "failed": "{{label}} failed",
-    "uploading": "Uploading {{name}}",
-    "uploadingFiles": "Uploading {{count}} files",
-    "downloadingToFilesOnMy": "Downloading to Files, On My iPhone, Termix",
-    "downloading": "Downloading {{name}}",
-    "downloadingFiles": "Downloading {{count}} files",
+    "downloadingToFilesOnMy": "Downloads land in Files, On My iPhone, Termix",
     "openALargeFile": "Open a large file?",
     "isBigForAEditor": "{{name}} is big for a {{deviceWord}} editor. It may be slow.",
     "open": "Open",
@@ -1063,9 +1057,7 @@
     "filterByName": "Filter by name",
     "closeSearch": "Close search",
     "search": "Search",
-    "changeSort": "Change sort",
     "paste": "Paste {{count}}",
-    "upload": "Upload",
     "transfers2": "Transfers",
     "more": "More",
     "nothingMatches": "Nothing matches",
@@ -1117,7 +1109,11 @@
     "permissionsDialog": {
       "permissions": "Permissions",
       "cancel": "Cancel",
-      "apply": "Apply ({{octal}})"
+      "apply": "Apply ({{octal}})",
+      "others": "Others",
+      "read": "Read",
+      "write": "Write",
+      "run": "Run"
     },
     "previewView": {
       "couldNotOpenIt": "Could not open it",
@@ -1141,7 +1137,10 @@
       "notShownForFolders": "Not shown for folders",
       "file": "File",
       "folder": "Folder",
-      "link": "Link"
+      "link": "Link",
+      "counting": "Counting...",
+      "unknown": "Unknown",
+      "sizeInBytes": "{{size}} ({{bytes}} bytes)"
     },
     "register": {
       "fileManager": "File Manager",
@@ -1169,7 +1168,8 @@
         "paused": "Paused",
         "done": "Done",
         "failed": "Failed",
-        "cancelled": "Cancelled"
+        "cancelled": "Cancelled",
+        "doneOf": "{{done}} of {{total}}"
       }
     },
     "trashView": {
@@ -1184,8 +1184,8 @@
       "close": "Close",
       "emptyTrash": "Empty Trash",
       "trashIsEmpty": "Trash is empty",
-      "restore": "Restore {{name}}",
-      "deleteForGood": "Delete {{name}} for good"
+      "restore2": "Restore",
+      "deleteForGood2": "Delete for good"
     },
     "utils": {
       "fileUtils": {
@@ -1200,9 +1200,23 @@
     "actions": {
       "hasMoreThanFilesDownload": "{{name}} has more than {{limit}} files. Download smaller folders."
     },
-    "downloadingToFilesOnMyIpad": "Downloading to Files, On My iPad, Termix",
+    "downloadingToFilesOnMyIpad": "Downloads land in Files, On My iPad, Termix",
     "size": "Size",
-    "date": "Date"
+    "date": "Date",
+    "deleting": "Deleting",
+    "move": "Move",
+    "add": "Add",
+    "uploadFiles": "Upload files",
+    "sortByName": "Sort by name",
+    "sortBySize": "Sort by size",
+    "sortByDate": "Sort by date",
+    "selectedCount": "{{count}} selected",
+    "places": {
+      "places": "Places",
+      "home": "Home",
+      "root": "Root",
+      "usedBefore": "Used before"
+    }
   },
   "homepage": {
     "homepageCard": {

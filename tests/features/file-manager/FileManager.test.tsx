@@ -170,8 +170,8 @@ test("a render after an upload finished keeps the uploaded file", async () => {
         host={host}
         type="filemanager"
         isVisible
-        // A new function each render, like the terminal companion passes.
-        onPathChange={() => void n}
+        // A new one each render, like the terminal companion passes.
+        tools={<React.Fragment key={n} />}
       />
     </ConfirmProvider>
   );
@@ -187,4 +187,59 @@ test("a render after an upload finished keeps the uploaded file", async () => {
   await rerender(view(3));
   await act(async () => {});
   expect(mockBackend.remove).not.toHaveBeenCalled();
+});
+
+test("a long press opens the same menu as the row's button", async () => {
+  mockBackend = fakeBackend({ "/home/u": [entry("/home/u", "old.log")] });
+  await show();
+  const labels = () =>
+    screen.getAllByRole("menuitem").map((m) => m.props.accessibilityLabel);
+  await fireEvent.press(screen.getByLabelText("More for old.log"));
+  const fromButton = labels();
+  await fireEvent.press(screen.getByLabelText("Close menu"));
+  await fireEvent(screen.getByLabelText("old.log"), "longPress", {
+    nativeEvent: { pageX: 1, pageY: 1 },
+  });
+  expect(labels()).toEqual(fromButton);
+  expect(fromButton).toEqual(
+    expect.arrayContaining(["Rename", "Copy to", "Permissions", "Delete"]),
+  );
+});
+
+test("select from the menu picks the row and shows the bulk tools", async () => {
+  mockBackend = fakeBackend({
+    "/home/u": [entry("/home/u", "a.log"), entry("/home/u", "b.log")],
+  });
+  await show();
+  await fireEvent.press(screen.getByLabelText("More for a.log"));
+  await fireEvent.press(screen.getByLabelText("Select"));
+  expect(screen.getByText("1 selected")).toBeTruthy();
+  await fireEvent.press(screen.getByLabelText("b.log"));
+  expect(screen.getByText("2 selected")).toBeTruthy();
+  await fireEvent.press(screen.getByLabelText("Done"));
+  expect(screen.queryByText("2 selected")).toBeNull();
+});
+
+test("a wide view shows the places and columns that sort", async () => {
+  mockBackend = fakeBackend({
+    "/home/u": [
+      entry("/home/u", "a.log", { size: 5 }),
+      entry("/home/u", "b.log", { size: 9 }),
+    ],
+    "/": [entry("/", "etc", { type: "directory" })],
+  });
+  await show();
+  expect(screen.queryByLabelText("Home")).toBeNull();
+  await fireEvent(screen.getByTestId("files"), "layout", {
+    nativeEvent: { layout: { x: 0, y: 0, width: 1000, height: 700 } },
+  });
+  const names = () =>
+    screen.getAllByText(/\.log$/).map((n) => n.props.children as string);
+  expect(names()).toEqual(["a.log", "b.log"]);
+  await fireEvent.press(screen.getByLabelText("Size"));
+  await fireEvent.press(screen.getByLabelText("Size"));
+  expect(names()).toEqual(["b.log", "a.log"]);
+  await fireEvent.press(screen.getByLabelText("Root"));
+  await act(async () => {});
+  expect(screen.getByText("etc")).toBeTruthy();
 });

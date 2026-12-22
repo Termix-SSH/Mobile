@@ -80,12 +80,6 @@ export function isTextFile(filename: string): boolean {
   return !binaryExtensions.includes(ext);
 }
 
-export function isArchiveFile(filename: string): boolean {
-  const ext = getFileExtension(filename);
-  const archiveExtensions = ["zip", "tar", "gz", "bz2", "xz", "7z", "rar"];
-  return archiveExtensions.includes(ext);
-}
-
 export function isImageFile(filename: string): boolean {
   const ext = getFileExtension(filename);
   const imageExtensions = [
@@ -209,40 +203,4 @@ export function modeText(mode: number | null | undefined): {
     symbolic += mode & (1 << (8 - i)) ? bits[i] : "-";
   }
   return { octal: (mode & 0o7777).toString(8).padStart(3, "0"), symbolic };
-}
-
-export function getFileIconColor(filename: string, type: string): string {
-  if (type === "directory") return "#3B82F6";
-  if (type === "link") return "#8B5CF6";
-
-  const ext = getFileExtension(filename);
-
-  if (["js", "jsx", "ts", "tsx"].includes(ext)) return "#F59E0B";
-  if (["py"].includes(ext)) return "#3B82F6";
-  if (["java", "class"].includes(ext)) return "#EF4444";
-  if (["c", "cpp", "h", "hpp"].includes(ext)) return "#06B6D4";
-  if (["go"].includes(ext)) return "#06B6D4";
-  if (["rs"].includes(ext)) return "#F97316";
-
-  if (["html", "htm"].includes(ext)) return "#F97316";
-  if (["css", "scss", "sass", "less"].includes(ext)) return "#3B82F6";
-  if (["json", "xml"].includes(ext)) return "#F59E0B";
-
-  if (["yml", "yaml", "toml", "ini", "conf", "cfg"].includes(ext))
-    return "#8B5CF6";
-  if (["env", "gitignore", "dockerignore"].includes(ext)) return "#6B7280";
-
-  if (["md", "txt"].includes(ext)) return "#10B981";
-  if (["pdf"].includes(ext)) return "#EF4444";
-  if (["doc", "docx"].includes(ext)) return "#3B82F6";
-
-  if (isArchiveFile(filename)) return "#8B5CF6";
-
-  if (isImageFile(filename)) return "#EC4899";
-
-  if (isVideoFile(filename)) return "#F59E0B";
-
-  if (["sh", "bash", "zsh", "fish"].includes(ext)) return "#10B981";
-
-  return "#9CA3AF";
 }

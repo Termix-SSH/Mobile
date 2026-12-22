@@ -59,15 +59,15 @@ async function read(hostKey: string): Promise<PathEntry[]> {
   return Array.isArray(raw) ? raw : [];
 }
 
-export async function recordPath(hostKey: string, path: string, limit: number) {
-  await plainStore.setJson(
-    key(hostKey),
-    recordVisit(await read(hostKey), path, limit),
-  );
-}
-
-export async function listPaths(hostKey: string): Promise<PathHistory> {
-  return splitHistory(await read(hostKey));
+/** Counts the visit and answers with the folders to show. */
+export async function recordPath(
+  hostKey: string,
+  path: string,
+  limit: number,
+): Promise<PathHistory> {
+  const entries = recordVisit(await read(hostKey), path, limit);
+  await plainStore.setJson(key(hostKey), entries);
+  return splitHistory(entries);
 }
 
 export async function clearPaths(hostKey: string) {

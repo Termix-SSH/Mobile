@@ -7,10 +7,10 @@ import {
   type NativeSyntheticEvent,
   useWindowDimensions,
 } from "react-native";
-import { useUiColors } from "@/contexts/ThemeContext";
+import { useThemeColor } from "@/contexts/ThemeContext";
 import type { FileEntry } from "../backend/types";
 import { textScale, useUiPrefs } from "@/core/ui-prefs";
-import { FileRow, fileRowHeight } from "./FileRow";
+import { FileRow, fileRowHeight, type RowColors } from "./FileRow";
 
 const keyOf = (f: FileEntry) => f.path;
 
@@ -24,9 +24,9 @@ export function FileList({
   selected,
   selecting,
   refreshing,
+  columns = false,
   onRefresh,
   onPress,
-  onLongPress,
   onMenu,
   empty,
 }: {
@@ -35,16 +35,17 @@ export function FileList({
   selected: Set<string>;
   selecting: boolean;
   refreshing: boolean;
+  /** One line rows with columns, on a wide view. */
+  columns?: boolean;
   onRefresh: () => void;
   onPress: (file: FileEntry) => void;
-  onLongPress: (file: FileEntry) => void;
-  onMenu: (file: FileEntry) => void;
+  onMenu?: (file: FileEntry, at: { x: number; y: number }) => void;
   empty?: React.ReactElement | null;
 }) {
-  const colors = useUiColors();
+  const color = useThemeColor();
   const { fontScale } = useWindowDimensions();
   const { textSize } = useUiPrefs();
-  const height = fileRowHeight(fontScale, textScale(textSize));
+  const height = fileRowHeight(fontScale, textScale(textSize), columns);
   const itemLayout = useCallback(
     (_: unknown, index: number) => ({
       length: height,
@@ -71,26 +72,28 @@ export function FileList({
     offsets.current.set(pathRef.current, e.nativeEvent.contentOffset.y);
   }, []);
 
-  const rowColors = useMemo(
-    () => ({ muted: colors.textMuted, brand: colors.brand }),
-    [colors.textMuted, colors.brand],
+  const accent = color("accent");
+  const dim = color("fg-dim");
+  const onSelected = color("selected-fg");
+  const rowColors = useMemo<RowColors>(
+    () => ({ accent, dim, selected: onSelected }),
+    [accent, dim, onSelected],
   );
 
   const renderItem = useCallback<ListRenderItem<FileEntry>>(
-    ({ item, index }) => (
+    ({ item }) => (
       <FileRow
         file={item}
-        index={index}
         selecting={selecting}
         selected={selected.has(item.path)}
         colors={rowColors}
         height={height}
+        columns={columns}
         onPress={onPress}
-        onLongPress={onLongPress}
         onMenu={onMenu}
       />
     ),
-    [selecting, selected, rowColors, height, onPress, onLongPress, onMenu],
+    [selecting, selected, rowColors, height, columns, onPress, onMenu],
   );
 
   return (
@@ -98,7 +101,7 @@ export function FileList({
       ref={list}
       data={files}
       keyExtractor={keyOf}
-      extraData={`${selecting}:${selected.size}:${colors.brand}`}
+      extraData={`${selecting}:${selected.size}:${accent}`}
       getItemLayout={itemLayout}
       initialNumToRender={20}
       maxToRenderPerBatch={30}
@@ -113,8 +116,8 @@ export function FileList({
         <RefreshControl
           refreshing={refreshing}
           onRefresh={onRefresh}
-          tintColor={colors.textMuted}
-          colors={[colors.textMuted]}
+          tintColor={dim}
+          colors={[dim]}
         />
       }
       renderItem={renderItem}

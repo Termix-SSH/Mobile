@@ -28,6 +28,8 @@ interface BaseButtonProps extends Omit<PressableProps, "children"> {
   variant?: ButtonVariant;
   /** Off while true. The button keeps its size, a spinner comes after 300 ms. */
   loading?: boolean;
+  /** Looks held while the thing it turns on is on. */
+  active?: boolean;
   className?: string;
   textClassName?: string;
   children?: React.ReactNode;
@@ -93,6 +95,7 @@ export function Button({
   variant = "primary",
   size = "default",
   loading = false,
+  active,
   disabled,
   className,
   textClassName,
@@ -111,7 +114,7 @@ export function Button({
   const spins = useDelayedBusy(loading) && !still;
   const isDisabled = !!disabled || loading;
   const look = OLD_NAMES[variant] ?? (variant as Look);
-  const state = LOOKS[look][held && !isDisabled ? "held" : "rest"];
+  const state = LOOKS[look][(held || active) && !isDisabled ? "held" : "rest"];
   const { box, height } = SIZES[size];
   const iconColor = color(isDisabled ? "fg-dim" : state.icon);
   // Icons with no color of their own follow the button text, never black.
@@ -128,7 +131,11 @@ export function Button({
       disabled={isDisabled}
       hitSlop={hitSlop ?? hitSlopFor(height)}
       accessibilityRole="button"
-      accessibilityState={{ disabled: isDisabled, busy: loading }}
+      accessibilityState={{
+        disabled: isDisabled,
+        busy: loading,
+        selected: active,
+      }}
       onPressIn={(e) => {
         setHeld(true);
         onPressIn?.(e);

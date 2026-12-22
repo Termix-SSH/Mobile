@@ -1,15 +1,11 @@
 import { useCallback, useEffect, useState } from "react";
-import { View, Pressable } from "react-native";
-import { Spinner } from "@/ui/Spinner";
-import { TrashIcon, SyncIcon, FileDirectoryIcon, FileIcon } from "@/ui/icons";
-import { Sheet, SheetBody, Button, Text } from "@/ui";
+import { View } from "react-native";
+import { SyncIcon, TrashIcon } from "@/ui/icons";
+import { Button, EmptyState, ListRow, LoadingState, Sheet } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { toast } from "@/utils/toast";
-import {
-  formatFileSize,
-  formatDate,
-  getFileIconColor,
-} from "./utils/fileUtils";
+import { FileTypeIcon } from "./list/FileRow";
+import { formatDate, formatFileSize } from "./utils/fileUtils";
 import type { TrashItem } from "@/core/api/types";
 import type { TrashApi } from "./backend/types";
 import { t } from "@/i18n";
@@ -104,15 +100,15 @@ export function TrashView({
             })
           : undefined
       }
-      icon={<TrashIcon size={18} color={color("foreground")} />}
+      icon={<TrashIcon color={color("fg-dim")} />}
       footer={
-        <View style={{ flexDirection: "row", gap: 8 }}>
-          <Button variant="ghost" size="sm" onPress={onClose}>
+        <View className="flex-row gap-2">
+          <Button variant="normal" className="flex-1" onPress={onClose}>
             {t("fileManager.trashView.close")}
           </Button>
           <Button
-            variant="destructive"
-            size="sm"
+            variant="danger"
+            className="flex-1"
             disabled={items.length === 0 || loading}
             onPress={empty}
           >
@@ -121,82 +117,56 @@ export function TrashView({
         </View>
       }
     >
-      <SheetBody>
-        {loading ? (
-          <View style={{ paddingVertical: 24, alignItems: "center" }}>
-            <Spinner color={color("muted-foreground")} />
-          </View>
-        ) : items.length === 0 ? (
-          <Text className="py-6 text-center text-sm text-muted-foreground">
-            {t("fileManager.trashView.trashIsEmpty")}
-          </Text>
-        ) : (
-          <View>
-            {items.map((item) => (
-              <View
-                key={item.id}
-                style={{
-                  flexDirection: "row",
-                  alignItems: "center",
-                  gap: 10,
-                  paddingVertical: 10,
-                }}
-              >
-                {item.isDirectory ? (
-                  <FileDirectoryIcon
-                    size={18}
-                    color={getFileIconColor(item.name, "directory")}
-                  />
-                ) : (
-                  <FileIcon
-                    size={18}
-                    color={getFileIconColor(item.name, "file")}
-                  />
-                )}
-                <View style={{ flex: 1 }}>
-                  <Text className="text-sm" numberOfLines={1}>
-                    {item.name}
-                  </Text>
-                  <Text
-                    className="text-xs text-muted-foreground"
-                    numberOfLines={1}
-                  >
-                    {item.originalPath}
-                  </Text>
-                  <Text className="text-xs text-muted-foreground">
-                    {formatDate(item.deletedAt)}
-                    {item.isDirectory ? "" : ` | ${formatFileSize(item.size)}`}
-                  </Text>
-                </View>
-                <Pressable
-                  accessibilityRole="button"
-                  accessibilityLabel={t("fileManager.trashView.restore", {
-                    name: item.name,
-                  })}
-                  onPress={() => restore(item)}
-                  disabled={busyId === item.id}
-                  hitSlop={6}
-                  className="border border-border p-2 active:bg-muted/40"
-                >
-                  <SyncIcon size={15} color={color("foreground")} />
-                </Pressable>
-                <Pressable
-                  accessibilityRole="button"
-                  accessibilityLabel={t("fileManager.trashView.deleteForGood", {
-                    name: item.name,
-                  })}
-                  onPress={() => purge(item)}
-                  disabled={busyId === item.id}
-                  hitSlop={6}
-                  className="border border-destructive/40 p-2 active:bg-destructive/10"
-                >
-                  <TrashIcon size={15} color={color("destructive")} />
-                </Pressable>
-              </View>
-            ))}
-          </View>
-        )}
-      </SheetBody>
+      {loading ? (
+        <LoadingState />
+      ) : items.length === 0 ? (
+        <EmptyState
+          icon={TrashIcon}
+          title={t("fileManager.trashView.trashIsEmpty")}
+        />
+      ) : (
+        items.map((item) => (
+          <ListRow
+            key={item.id}
+            dimmed={busyId === item.id}
+            leading={
+              <FileTypeIcon
+                type={item.isDirectory ? "directory" : "file"}
+                color={color(item.isDirectory ? "accent" : "fg-dim")}
+              />
+            }
+            title={item.name}
+            meta={[
+              item.originalPath,
+              formatDate(item.deletedAt),
+              item.isDirectory ? "" : formatFileSize(item.size),
+            ]
+              .filter(Boolean)
+              .join(" | ")}
+            menuLabel={t("fileManager.list.fileRow.moreFor", {
+              name: item.name,
+            })}
+            menu={[
+              {
+                id: "restore",
+                icon: SyncIcon,
+                label: t("fileManager.trashView.restore2"),
+                disabled: busyId === item.id,
+                onPress: () => void restore(item),
+              },
+              {
+                id: "delete",
+                separated: true,
+                destructive: true,
+                icon: TrashIcon,
+                label: t("fileManager.trashView.deleteForGood2"),
+                disabled: busyId === item.id,
+                onPress: () => void purge(item),
+              },
+            ]}
+          />
+        ))
+      )}
     </Sheet>
   );
 }

@@ -1,4 +1,6 @@
-import { ScrollView, View, type DimensionValue } from "react-native";
+import { Pressable, ScrollView, View, type DimensionValue } from "react-native";
+import { useThemeColor } from "@/contexts/ThemeContext";
+import { ChevronDownIcon, ChevronUpIcon } from "@/ui/icons";
 import { CARD_BOX, Rows } from "./Card";
 import { ListRow } from "./ListRow";
 import { Text } from "./Text";
@@ -50,6 +52,65 @@ export interface TableColumn<Row> {
   width?: DimensionValue;
   align?: "left" | "right";
   render: (row: Row) => React.ReactNode;
+}
+
+/**
+ * The head of a table with rows of its own, for lists too long for Table.
+ * Pressing a column sorts by it.
+ */
+export function TableHead<Id extends string>({
+  columns,
+  sort,
+  onSort,
+  inset,
+}: {
+  columns: { id: Id; label: string; width?: DimensionValue; sorts?: boolean }[];
+  sort?: { by: Id; order: "asc" | "desc" };
+  onSort?: (id: Id) => void;
+  /** Room for the icon and the menu button of the rows. */
+  inset?: { left: number; right: number };
+}) {
+  const color = useThemeColor();
+  return (
+    <View
+      className="h-table-head flex-row items-center gap-3 border-b border-line bg-content px-3"
+      style={
+        inset
+          ? { paddingLeft: inset.left, paddingRight: inset.right }
+          : undefined
+      }
+    >
+      {columns.map((c) => {
+        const on = sort?.by === c.id;
+        const Arrow = sort?.order === "desc" ? ChevronDownIcon : ChevronUpIcon;
+        return (
+          <Pressable
+            key={c.id}
+            disabled={!onSort || c.sorts === false}
+            onPress={() => onSort?.(c.id)}
+            hitSlop={{ top: 4, bottom: 10 }}
+            accessibilityRole={c.sorts === false ? "text" : "button"}
+            accessibilityLabel={c.label}
+            accessibilityState={{ selected: on }}
+            className="flex-row items-center gap-1"
+            style={
+              c.width === undefined
+                ? { flex: 1, minWidth: 0 }
+                : { width: c.width }
+            }
+          >
+            <Text
+              numberOfLines={1}
+              className={`text-small ${on ? "text-fg" : "text-fg-dim"}`}
+            >
+              {c.label}
+            </Text>
+            {on ? <Arrow size={12} color={color("fg-dim")} /> : null}
+          </Pressable>
+        );
+      })}
+    </View>
+  );
 }
 
 /** Rows with columns under one head. Scrolls sideways when it must. */

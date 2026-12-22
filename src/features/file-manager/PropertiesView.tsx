@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { View } from "react-native";
-import { Button, InlineView, Text } from "@/ui";
+import { Button, InlineView, List, ListRow, Notice, Text } from "@/ui";
 import { toUserMessage } from "@/core/errors";
 import type { FileBackend, FileEntry } from "./backend/types";
 import { isFolderLike } from "./list/FileRow";
@@ -9,18 +9,22 @@ import { t } from "@/i18n";
 
 function Row({ label, value }: { label: string; value: React.ReactNode }) {
   return (
-    <View className="flex-row gap-3 border-b border-border/40 py-2.5">
-      <Text className="w-28 text-xs text-muted-foreground">{label}</Text>
-      <View className="min-w-0 flex-1">
-        {typeof value === "string" ? (
-          <Text selectable className="text-xs text-foreground">
-            {value}
-          </Text>
-        ) : (
-          value
-        )}
-      </View>
-    </View>
+    <ListRow
+      title={
+        <View className="min-w-0 flex-1 flex-row items-center gap-3 pr-2">
+          <Text className="w-1/4 text-normal text-fg-dim">{label}</Text>
+          <View className="min-w-0 flex-1">
+            {typeof value === "string" ? (
+              <Text selectable className="text-normal">
+                {value}
+              </Text>
+            ) : (
+              value
+            )}
+          </View>
+        </View>
+      }
+    />
   );
 }
 
@@ -79,14 +83,15 @@ export function PropertiesView({
       title={info.name}
       subtitle={t("fileManager.propertiesView.properties")}
     >
-      <View>
+      {error ? <Notice tone="error">{error}</Notice> : null}
+      <List>
         <Row label={t("fileManager.propertiesView.path")} value={info.path} />
         <Row
           label={t("fileManager.propertiesView.type")}
           value={
             info.type === "link" && info.targetType
               ? t("fileManager.propertiesView.linkToA", {
-                  value: info.targetType === "directory" ? "folder" : "file",
+                  value: TYPE_LABEL[info.targetType].toLowerCase(),
                 })
               : TYPE_LABEL[info.type]
           }
@@ -94,7 +99,7 @@ export function PropertiesView({
         {info.type === "link" ? (
           <Row
             label={t("fileManager.propertiesView.pointsTo")}
-            value={info.linkTarget ?? "Unknown"}
+            value={info.linkTarget ?? t("fileManager.propertiesView.unknown")}
           />
         ) : null}
         <Row
@@ -102,13 +107,13 @@ export function PropertiesView({
           value={
             folder ? (
               folderSize === "loading" ? (
-                "Counting..."
+                t("fileManager.propertiesView.counting")
               ) : typeof folderSize === "number" ? (
                 formatFileSize(folderSize)
               ) : backend.kind === "sftp" ? (
                 <Button
                   size="sm"
-                  variant="muted"
+                  variant="normal"
                   onPress={() => void countSize()}
                 >
                   {t("fileManager.propertiesView.countFolderSize")}
@@ -117,7 +122,10 @@ export function PropertiesView({
                 t("fileManager.propertiesView.notShownForFolders")
               )
             ) : (
-              `${formatFileSize(info.size)} (${info.size.toLocaleString("en-US")} bytes)`
+              t("fileManager.propertiesView.sizeInBytes", {
+                size: formatFileSize(info.size),
+                bytes: info.size.toLocaleString("en-US"),
+              })
             )
           }
         />
@@ -125,33 +133,39 @@ export function PropertiesView({
           label={t("fileManager.propertiesView.permissions")}
           value={
             mode.octal ? (
-              <View className="flex-row items-center gap-3">
-                <Text selectable className="text-xs text-foreground">
+              <View className="flex-row flex-wrap items-center gap-3">
+                <Text selectable className="text-normal">
                   {`${mode.octal} | ${mode.symbolic}`}
                 </Text>
                 <Button
                   size="sm"
-                  variant="muted"
+                  variant="normal"
                   onPress={() => onPermissions(info)}
                 >
                   {t("fileManager.propertiesView.change")}
                 </Button>
               </View>
             ) : (
-              "Unknown"
+              t("fileManager.propertiesView.unknown")
             )
           }
         />
         <Row
           label={t("fileManager.propertiesView.owner")}
           value={
-            info.owner ?? (info.uid != null ? String(info.uid) : "Unknown")
+            info.owner ??
+            (info.uid != null
+              ? String(info.uid)
+              : t("fileManager.propertiesView.unknown"))
           }
         />
         <Row
           label={t("fileManager.propertiesView.group")}
           value={
-            info.group ?? (info.gid != null ? String(info.gid) : "Unknown")
+            info.group ??
+            (info.gid != null
+              ? String(info.gid)
+              : t("fileManager.propertiesView.unknown"))
           }
         />
         <Row
@@ -164,10 +178,7 @@ export function PropertiesView({
             value={formatDateTime(info.atime)}
           />
         ) : null}
-        {error ? (
-          <Text className="pt-3 text-xs text-destructive-text">{error}</Text>
-        ) : null}
-      </View>
+      </List>
     </InlineView>
   );
 }

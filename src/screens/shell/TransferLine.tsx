@@ -1,19 +1,54 @@
+import { useContext } from "react";
 import { View } from "react-native";
 import { SIZES } from "@/constants/tokens";
 import {
   sumTransfers,
   transferPercent,
   useTransferActivity,
+  type TransferEntry,
 } from "@/core/transfers";
-import { IconButton, NavRow, Pane, ProgressBar } from "@/ui";
+import {
+  BottomBarShown,
+  IconButton,
+  NavRow,
+  Pane,
+  ProgressBar,
+  SideBarShown,
+} from "@/ui";
 import { AlertIcon, ArrowSwitchIcon, XIcon } from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { t } from "@/i18n";
 import { transferNote, useShowSession } from "./running";
 
-/** File transfers in one line over the tabs, only while some run or failed. */
-export function TransferLine() {
-  const entries = useTransferActivity();
+/**
+ * File transfers in one line over the tabs, only while some run or failed. A
+ * files tab that covers the shell passes its own `sessionId` and shows its
+ * line itself; beside a shell that shows one it stays away.
+ */
+export function TransferLine({
+  sessionId,
+  onPress,
+}: {
+  sessionId?: string;
+  onPress?: () => void;
+} = {}) {
+  const all = useTransferActivity();
+  const bottomBar = useContext(BottomBarShown);
+  const sideBar = useContext(SideBarShown);
+  if (sessionId && (bottomBar || sideBar)) return null;
+  const entries = sessionId
+    ? all.filter((e) => e.sessionId === sessionId)
+    : all;
+  return <Line entries={entries} onPress={onPress} />;
+}
+
+function Line({
+  entries,
+  onPress,
+}: {
+  entries: TransferEntry[];
+  onPress?: () => void;
+}) {
   const show = useShowSession();
   const color = useThemeColor();
   const sum = sumTransfers(entries);
@@ -35,7 +70,7 @@ export function TransferLine() {
           )
         }
         note={entries.length === 1 ? target.hostName : undefined}
-        onPress={() => show(target.sessionId)}
+        onPress={onPress ?? (() => show(target.sessionId))}
         trailing={
           running ? null : (
             <IconButton

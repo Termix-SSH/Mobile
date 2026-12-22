@@ -37,7 +37,12 @@ export {
   useTopInset,
 } from "./bottom-inset";
 export { ActionRow, Pane } from "./Pane";
-export { List, ListGroup, Table, type TableColumn } from "./List";
+export { ToolDivider, ToolRow, ToolTab } from "./ToolRow";
+export { Cover, FloatBox, Surface } from "./Surface";
+export { DragHandle } from "./DragHandle";
+export { Notice } from "./Notice";
+export { KeyCap, KEY_CAP, type KeyCapSize } from "./KeyCap";
+export { List, ListGroup, Table, TableHead, type TableColumn } from "./List";
 export { ListRow, ListRowAction } from "./ListRow";
 export type { ListRowTone } from "./ListRow";
 export {

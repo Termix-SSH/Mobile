@@ -7,41 +7,62 @@ import {
   useRef,
   useState,
 } from "react";
-import { Platform, Pressable, TextInput, View } from "react-native";
-import { Spinner } from "@/ui/Spinner";
+import { ScrollView, View, type LayoutChangeEvent } from "react-native";
 import * as Clipboard from "expo-clipboard";
 import * as DocumentPicker from "expo-document-picker";
 import {
-  DownloadIcon,
-  SortDescIcon,
+  ArrowSwitchIcon,
+  BookmarkIcon,
   CheckboxIcon,
+  ChevronDownIcon,
+  ChevronUpIcon,
   CopyIcon,
-  PasteIcon,
-  EyeIcon,
+  DiffIcon,
+  DownloadIcon,
   EyeClosedIcon,
-  LinkExternalIcon,
+  EyeIcon,
   FileAddedIcon,
-  FileMovedIcon,
   FileDirectoryIcon,
+  FileMovedIcon,
   InfoIcon,
+  LinkExternalIcon,
   LinkIcon,
   LockIcon,
-  KebabHorizontalIcon,
+  PasteIcon,
   PencilIcon,
-  SyncIcon,
-  DiffIcon,
+  PlusIcon,
   SearchIcon,
   ShareAndroidIcon,
+  SyncIcon,
   TrashIcon,
   UploadIcon,
   XIcon,
 } from "@/ui/icons";
-import { EmptyState, PromptSheet, Text, useConfirm } from "@/ui";
-import { useUiColors } from "@/contexts/ThemeContext";
+import {
+  ActionRow,
+  ContextMenu,
+  EmptyState,
+  IconButton,
+  LoadingState,
+  MenuButton,
+  Notice,
+  Pane,
+  PromptSheet,
+  SearchBox,
+  Sheet,
+  Surface,
+  TableHead,
+  Text,
+  ToolRow,
+  useConfirm,
+  type MenuItem,
+} from "@/ui";
+import { SIZES, SPACE } from "@/constants/tokens";
 import { toUserMessage } from "@/core/errors";
 import { transferActivity } from "@/core/transfers";
 import type { ConnectionOrigin } from "@/core/transport";
-import { ConnectionError, ContextSheet } from "@/screens/sessions/shared";
+import { ConnectionError } from "@/screens/sessions/shared";
+import { TransferLine } from "@/screens/shell/TransferLine";
 import type { SSHHost } from "@/types";
 import { toast } from "@/utils/toast";
 import {
@@ -60,9 +81,11 @@ import { DestinationPicker } from "./DestinationPicker";
 import { FileViewer } from "./FileViewer";
 import { Breadcrumbs } from "./list/Breadcrumbs";
 import { FileList } from "./list/FileList";
-import { isFolderLike } from "./list/FileRow";
+import { FILE_COLUMNS, isFolderLike } from "./list/FileRow";
+import { clearPaths, recordPath, type PathHistory } from "./path-history";
 import { PermissionsDialog } from "./PermissionsDialog";
 import { PreviewView, previewKind, type PreviewKind } from "./PreviewView";
+import { PlacesList } from "./PlacesList";
 import { PropertiesView } from "./PropertiesView";
 import {
   getFileSettings,
@@ -82,9 +105,14 @@ import {
 import { TransferManager, type TransferInput } from "./transfers/manager";
 import { summarize, type Transfer } from "./transfers/queue";
 import { TransfersPanel, useTransfers } from "./transfers/TransfersPanel";
-import { isTextFile, modeText, sortEntries } from "./utils/fileUtils";
+import {
+  isTextFile,
+  modeText,
+  sortEntries,
+  type SortBy,
+} from "./utils/fileUtils";
 import { useDebouncedValue, useStableCallback } from "@/utils/hooks";
-import { deviceWord, isTablet } from "@/utils/device-word";
+import { deviceWord } from "@/utils/device-word";
 import { t as tr } from "@/i18n";
 
 export interface FileManagerHandle {
@@ -96,6 +124,8 @@ export interface FileManagerHandle {
   uploadLocal: (files: { path: string; name: string }[]) => void;
   /** Transfers still running or waiting. They stop when this unmounts. */
   activeTransfers: () => number;
+  /** Home and the folders used before. */
+  openPlaces: () => void;
 }
 
 type Dialog =
@@ -107,44 +137,9 @@ type Dialog =
 
 type Pick = { mode: "move" | "copy"; entries: FileEntry[] } | null;
 
-function ToolButton({
-  label,
-  onPress,
-  active,
-  badge,
-  children,
-}: {
-  label: string;
-  onPress: () => void;
-  active?: boolean;
-  badge?: number;
-  children: React.ReactNode;
-}) {
-  return (
-    <Pressable
-      onPress={onPress}
-      hitSlop={4}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      className={`h-10 w-10 items-center justify-center active:bg-muted ${active ? "bg-accent-brand/10" : ""}`}
-    >
-      {children}
-      {badge ? (
-        <View className="absolute right-0.5 top-0.5 min-w-4 items-center bg-accent-brand px-0.5">
-          <Text weight="bold" className="text-[9px] text-white">
-            {badge}
-          </Text>
-        </View>
-      ) : null}
-    </Pressable>
-  );
-}
-
-const SORT_LABEL = {
-  name: tr("fileManager.name"),
-  size: tr("fileManager.size"),
-  modified: tr("fileManager.date"),
-} as const;
+/** Wide enough for the places at the left and the columns. */
+const WIDE = 700;
+const NO_HISTORY: PathHistory = { frequent: [], recent: [] };
 
 /**
  * The files of one host, over the phone's SFTP or the server's File Manager.
@@ -157,10 +152,11 @@ export const FileManager = forwardRef<
     type: string;
     isVisible: boolean;
     origin?: ConnectionOrigin;
-    compact?: boolean;
     followPath?: string | null;
-    onPathChange?: (path: string) => void;
-    toolbarExtra?: React.ReactNode;
+    /** Remembers the folders opened under this name. */
+    historyKey?: string;
+    /** A row of tools of its own above the path. */
+    tools?: React.ReactNode;
     onClose?: () => void;
     /** The tab it is in, so the shell can point at its transfers. */
     sessionId?: string;
@@ -171,16 +167,14 @@ export const FileManager = forwardRef<
     type,
     isVisible,
     origin,
-    compact,
     followPath,
-    onPathChange,
-    toolbarExtra,
+    historyKey,
+    tools,
     onClose,
     sessionId,
   },
   ref,
 ) {
-  const colors = useUiColors();
   const confirm = useConfirm();
   const settings = useFileSettings();
   const conn = useFileBackend(host, type, isVisible, origin);
@@ -200,8 +194,14 @@ export const FileManager = forwardRef<
     mode: "copy" | "move";
     entries: FileEntry[];
   } | null>(null);
-  const [menu, setMenu] = useState<FileEntry | null>(null);
-  const [moreOpen, setMoreOpen] = useState(false);
+  const [menu, setMenu] = useState<{
+    entry: FileEntry;
+    at: { x: number; y: number };
+  } | null>(null);
+  const [wide, setWide] = useState(false);
+  const [home, setHome] = useState<string | null>(null);
+  const [history, setHistory] = useState<PathHistory>(NO_HISTORY);
+  const [placesOpen, setPlacesOpen] = useState(false);
   const [dialog, setDialog] = useState<Dialog>(null);
   const [perms, setPerms] = useState<FileEntry | null>(null);
   const [props, setProps] = useState<FileEntry | null>(null);
@@ -220,10 +220,6 @@ export const FileManager = forwardRef<
   const [busy, setBusy] = useState<string | null>(null);
   const pathRef = useRef(path);
   pathRef.current = path;
-  // Read through a ref so a new callback each render keeps load, refresh
-  // and the transfer queue the same.
-  const onPathChangeRef = useRef(onPathChange);
-  onPathChangeRef.current = onPathChange;
 
   const load = useCallback(
     async (target: string, b: FileBackend | null = backend) => {
@@ -234,7 +230,13 @@ export const FileManager = forwardRef<
         const res = await b.list(target);
         setFiles(res.files);
         setPath(res.path);
-        onPathChangeRef.current?.(res.path);
+        if (historyKey) {
+          void recordPath(
+            historyKey,
+            res.path,
+            getFileSettings().companionHistorySize,
+          ).then(setHistory);
+        }
         setSelected(new Set());
         setSelecting(false);
       } catch (e) {
@@ -246,7 +248,7 @@ export const FileManager = forwardRef<
         setLoading(false);
       }
     },
-    [backend],
+    [backend, historyKey],
   );
 
   // Open the start folder once connected: the followed one, the host's default, then home.
@@ -254,12 +256,14 @@ export const FileManager = forwardRef<
     if (!backend) return;
     let alive = true;
     void (async () => {
+      const homePath = backend.home().catch(() => "/");
+      void homePath.then((p) => alive && setHome(p));
       const start =
         followPath ||
         (host.defaultPath && host.defaultPath !== "/"
           ? host.defaultPath
           : "") ||
-        (await backend.home().catch(() => "/"));
+        (await homePath);
       if (alive) await load(start, backend);
     })();
     return () => {
@@ -364,11 +368,6 @@ export const FileManager = forwardRef<
           total: -1,
         })),
       );
-      toast.success(
-        items.length === 1
-          ? tr("fileManager.uploading", { name: items[0].name })
-          : tr("fileManager.uploadingFiles", { count: items.length }),
-      );
     },
     [manager],
   );
@@ -386,7 +385,7 @@ export const FileManager = forwardRef<
     if (!manager) return;
     const reserved = new Set<string>();
     const inputs: TransferInput[] = [];
-    await run("Download", async () => {
+    await run(tr("fileManager.download"), async () => {
       for (const entry of entries) {
         if (isFolderLike(entry)) {
           const walked = await walkFolder(backend!, entry);
@@ -419,17 +418,6 @@ export const FileManager = forwardRef<
     });
     if (!inputs.length) return;
     manager.add(inputs);
-    toast.success(
-      Platform.OS === "ios"
-        ? tr(
-            isTablet()
-              ? "fileManager.downloadingToFilesOnMyIpad"
-              : "fileManager.downloadingToFilesOnMy",
-          )
-        : inputs.length === 1
-          ? tr("fileManager.downloading", { name: inputs[0].name })
-          : tr("fileManager.downloadingFiles", { count: inputs.length }),
-    );
   };
 
   /** Fetches one file to the cache, for share, open with and previews. */
@@ -445,10 +433,14 @@ export const FileManager = forwardRef<
   };
 
   const shareEntry = (entry: FileEntry) =>
-    run("Share", async () => shareFile(await fetchToCache(entry), entry.name));
+    run(tr("fileManager.share"), async () =>
+      shareFile(await fetchToCache(entry), entry.name),
+    );
 
   const openWithEntry = (entry: FileEntry) =>
-    run("Open", async () => openWith(await fetchToCache(entry), entry.name));
+    run(tr("fileManager.open"), async () =>
+      openWith(await fetchToCache(entry), entry.name),
+    );
 
   // Opening
 
@@ -467,7 +459,7 @@ export const FileManager = forwardRef<
     ) {
       return;
     }
-    await run("Open", async () => {
+    await run(tr("fileManager.open"), async () => {
       const res = await backend!.readText(entry.path, EDITOR_HARD_LIMIT);
       if (res.text == null) {
         if (
@@ -506,7 +498,7 @@ export const FileManager = forwardRef<
       case "text":
         return openText(target, plan.ask);
       case "preview":
-        return run("Open", async () => {
+        return run(tr("fileManager.open"), async () => {
           const local = await fetchToCache(target);
           setPreview({ name: target.name, localPath: local, kind: kind! });
         });
@@ -554,7 +546,7 @@ export const FileManager = forwardRef<
     ) {
       return;
     }
-    setBusy("Deleting");
+    setBusy(tr("fileManager.deleting"));
     try {
       await backend.remove(entries, permanent);
     } catch (e) {
@@ -588,12 +580,15 @@ export const FileManager = forwardRef<
     dir: string,
   ) => {
     if (!backend) return;
-    const ok = await run(mode === "copy" ? "Copy" : "Move", async () => {
-      for (const entry of entries) {
-        if (mode === "copy") await backend.copy(entry.path, dir);
-        else await backend.move(entry.path, dir);
-      }
-    });
+    const ok = await run(
+      tr(mode === "copy" ? "fileManager.copy" : "fileManager.move"),
+      async () => {
+        for (const entry of entries) {
+          if (mode === "copy") await backend.copy(entry.path, dir);
+          else await backend.move(entry.path, dir);
+        }
+      },
+    );
     if (ok) {
       toast.success(
         tr(
@@ -622,7 +617,9 @@ export const FileManager = forwardRef<
         backend.createFile(path, name),
       );
     else if (d.kind === "rename")
-      await run("Rename", () => backend.rename(d.entry.path, name));
+      await run(tr("fileManager.rename"), () =>
+        backend.rename(d.entry.path, name),
+      );
     else if (d.kind === "link" && backend.symlink) {
       const link = backend.symlink;
       await run(tr("fileManager.newLink"), () =>
@@ -652,20 +649,19 @@ export const FileManager = forwardRef<
   // Stable, so the memoized rows only re-render when their own file changes.
   const onRefreshList = useStableCallback(() => void load(pathRef.current));
   const onPressRow = useStableCallback((f: FileEntry) => void open(f));
-  const onLongPressRow = useStableCallback((f: FileEntry) => {
-    if (compact) {
-      setMenu(f);
-      return;
-    }
-    setSelecting(true);
-    toggle(f);
-  });
+  const onMenuRow = useStableCallback(
+    (entry: FileEntry, at: { x: number; y: number }) => setMenu({ entry, at }),
+  );
+
+  const onLayout = (e: LayoutChangeEvent) =>
+    setWide(e.nativeEvent.layout.width >= WIDE);
 
   useImperativeHandle(ref, () => ({
     currentPath: () => pathRef.current,
     navigate: (p) => void load(p),
     uploadLocal: (items) => queueUploads(items),
     activeTransfers: () => transferSum.active,
+    openPlaces: () => setPlacesOpen(true),
   }));
 
   // Connection states
@@ -683,15 +679,16 @@ export const FileManager = forwardRef<
       );
     }
     return (
-      <View className="flex-1 items-center justify-center gap-3 bg-background">
-        <Spinner color={colors.brand} />
-        <Text className="text-sm text-muted-foreground">
-          {conn.state.phase === "relay"
-            ? tr("fileManager.connectingThroughTheServer")
-            : conn.state.phase === "connecting" && conn.state.via === "local"
-              ? tr("fileManager.connectingFromThis", { deviceWord })
-              : tr("fileManager.connecting")}
-        </Text>
+      <Surface className="flex-1 items-center justify-center">
+        <LoadingState
+          label={
+            conn.state.phase === "relay"
+              ? tr("fileManager.connectingThroughTheServer")
+              : conn.state.phase === "connecting" && conn.state.via === "local"
+                ? tr("fileManager.connectingFromThis", { deviceWord })
+                : tr("fileManager.connecting")
+          }
+        />
         {conn.state.phase === "relay" ? (
           <RelayConnector
             host={conn.state.host}
@@ -699,118 +696,123 @@ export const FileManager = forwardRef<
             onStatus={(s) => s.failure && conn.relayFailed(s.failure)}
           />
         ) : null}
-      </View>
+      </Surface>
     );
   }
 
   const b = conn.state.backend;
-  const sortNext = () => {
-    const order = ["name", "modified", "size"] as const;
-    if (settings.sortOrder === "asc") {
-      void updateFileSettings({ sortOrder: "desc" });
-    } else {
-      const i = order.indexOf(settings.sortBy);
-      void updateFileSettings({
-        sortBy: order[(i + 1) % order.length],
-        sortOrder: "asc",
-      });
-    }
-  };
+  // The same column again turns the order around.
+  const sortBy = (by: SortBy) =>
+    void updateFileSettings({
+      sortBy: by,
+      sortOrder:
+        settings.sortBy === by && settings.sortOrder === "asc" ? "desc" : "asc",
+    });
 
-  const itemActions = (entry: FileEntry) => {
+  const itemMenu = (entry: FileEntry): MenuItem[] => {
     const folder = isFolderLike(entry);
-    const text = !folder && isTextFile(entry.name);
-    return [
+    const items: (MenuItem | false)[] = [
       {
-        key: "open",
-        icon: <EyeIcon size={16} color={colors.text} />,
-        label: folder
-          ? tr("fileManager.open")
-          : text
+        id: "open",
+        icon: EyeIcon,
+        label:
+          !folder && isTextFile(entry.name)
             ? tr("fileManager.edit")
             : tr("fileManager.open"),
         onPress: () => void open(entry),
       },
       !folder && {
-        key: "openWith",
-        icon: <LinkExternalIcon size={16} color={colors.text} />,
+        id: "openWith",
+        icon: LinkExternalIcon,
         label: tr("fileManager.openWith"),
         onPress: () => void openWithEntry(entry),
       },
       {
-        key: "download",
-        icon: <DownloadIcon size={16} color={colors.text} />,
+        id: "download",
+        icon: DownloadIcon,
         label: folder
           ? tr("fileManager.downloadFolder")
           : tr("fileManager.download"),
         onPress: () => void download([entry]),
       },
       !folder && {
-        key: "share",
-        icon: <ShareAndroidIcon size={16} color={colors.text} />,
+        id: "share",
+        icon: ShareAndroidIcon,
         label: tr("fileManager.share"),
         onPress: () => void shareEntry(entry),
       },
       {
-        key: "rename",
-        icon: <PencilIcon size={16} color={colors.text} />,
+        id: "select",
+        icon: CheckboxIcon,
+        label: tr("fileManager.select"),
+        onPress: () => {
+          setSelecting(true);
+          setSelected(new Set([entry.path]));
+        },
+      },
+      {
+        id: "rename",
+        separated: true,
+        icon: PencilIcon,
         label: tr("fileManager.rename"),
         onPress: () => setDialog({ kind: "rename", entry }),
       },
       {
-        key: "copy",
-        icon: <CopyIcon size={16} color={colors.text} />,
+        id: "copy",
+        icon: CopyIcon,
         label: tr("fileManager.copyTo"),
         onPress: () => setPick({ mode: "copy", entries: [entry] }),
       },
       {
-        key: "move",
-        icon: <FileMovedIcon size={16} color={colors.text} />,
+        id: "move",
+        icon: FileMovedIcon,
         label: tr("fileManager.moveTo"),
         onPress: () => setPick({ mode: "move", entries: [entry] }),
       },
       {
-        key: "cut",
-        icon: <DiffIcon size={16} color={colors.text} />,
+        id: "cut",
+        icon: DiffIcon,
         label: tr("fileManager.cut"),
         onPress: () => setClipboard({ mode: "move", entries: [entry] }),
       },
       {
-        key: "clip",
-        icon: <CopyIcon size={16} color={colors.text} />,
+        id: "clip",
+        icon: CopyIcon,
         label: tr("fileManager.copy"),
         onPress: () => setClipboard({ mode: "copy", entries: [entry] }),
       },
       {
-        key: "perms",
-        icon: <LockIcon size={16} color={colors.text} />,
-        label: tr("fileManager.permissions"),
-        onPress: () => setPerms(entry),
-      },
-      {
-        key: "props",
-        icon: <InfoIcon size={16} color={colors.text} />,
-        label: tr("fileManager.properties"),
-        onPress: () => setProps(entry),
-      },
-      b.symlink && {
-        key: "link",
-        icon: <LinkIcon size={16} color={colors.text} />,
-        label: tr("fileManager.makeALinkHere"),
-        onPress: () => setDialog({ kind: "link", entry }),
-      },
-      {
-        key: "path",
-        icon: <CopyIcon size={16} color={colors.text} />,
+        id: "path",
+        separated: true,
+        icon: CopyIcon,
         label: tr("fileManager.copyPath"),
         onPress: () => {
           void Clipboard.setStringAsync(entry.path);
           toast.success(tr("fileManager.pathCopied"));
         },
       },
+      !!b.symlink && {
+        id: "link",
+        icon: LinkIcon,
+        label: tr("fileManager.makeALinkHere"),
+        onPress: () => setDialog({ kind: "link", entry }),
+      },
       {
-        key: "delete",
-        icon: <TrashIcon size={16} color={colors.destructive} />,
+        id: "perms",
+        icon: LockIcon,
+        label: tr("fileManager.permissions"),
+        onPress: () => setPerms(entry),
+      },
+      {
+        id: "props",
+        icon: InfoIcon,
+        label: tr("fileManager.properties"),
+        onPress: () => setProps(entry),
+      },
+      {
+        id: "delete",
+        separated: true,
+        icon: TrashIcon,
         label: b.trash
           ? tr("fileManager.moveToTrash")
           : tr("fileManager.delete2"),
@@ -818,251 +820,358 @@ export const FileManager = forwardRef<
         onPress: () => void removeEntries([entry]),
       },
     ];
+    return items.filter((item) => item !== false);
   };
 
-  const toolbar = selecting ? (
-    <View className="h-11 flex-row items-center border-b border-border px-1">
-      <ToolButton label={tr("fileManager.done")} onPress={endSelect}>
-        <XIcon size={17} color={colors.text} />
-      </ToolButton>
-      <Text weight="bold" className="flex-1 text-sm text-foreground">
-        {`${selected.size} selected`}
-      </Text>
-      <ToolButton
-        label={tr("fileManager.selectAll")}
-        onPress={() => setSelected(new Set(shown.map((f) => f.path)))}
-      >
-        <CheckboxIcon size={17} color={colors.text} />
-      </ToolButton>
-      <ToolButton
-        label={tr("fileManager.download")}
-        onPress={() => {
-          void download(selectedEntries());
-          endSelect();
-        }}
-      >
-        <DownloadIcon size={17} color={colors.text} />
-      </ToolButton>
-      <ToolButton
-        label={tr("fileManager.copyTo")}
-        onPress={() => setPick({ mode: "copy", entries: selectedEntries() })}
-      >
-        <CopyIcon size={17} color={colors.text} />
-      </ToolButton>
-      <ToolButton
-        label={tr("fileManager.moveTo")}
-        onPress={() => setPick({ mode: "move", entries: selectedEntries() })}
-      >
-        <FileMovedIcon size={17} color={colors.text} />
-      </ToolButton>
-      <ToolButton
-        label={tr("fileManager.delete2")}
-        onPress={() => {
-          const entries = selectedEntries();
-          endSelect();
-          void removeEntries(entries);
-        }}
-      >
-        <TrashIcon size={17} color={colors.destructive} />
-      </ToolButton>
-    </View>
-  ) : searching ? (
-    <View className="h-11 flex-row items-center gap-1 border-b border-border px-2">
-      <SearchIcon size={15} color={colors.textMuted} />
-      <TextInput
-        autoFocus
-        value={query}
-        onChangeText={setQuery}
-        placeholder={tr("fileManager.filterByName")}
-        placeholderTextColor={colors.textFaint}
-        autoCapitalize="none"
-        autoCorrect={false}
-        className="h-10 flex-1 px-1 text-foreground"
-        style={{ fontSize: 14 }}
-      />
-      <ToolButton
-        label={tr("fileManager.closeSearch")}
-        onPress={() => {
-          setQuery("");
-          setSearching(false);
-        }}
-      >
-        <XIcon size={17} color={colors.text} />
-      </ToolButton>
-    </View>
-  ) : (
-    <View className="h-11 flex-row items-center border-b border-border px-1">
-      {toolbarExtra}
-      <ToolButton
-        label={tr("fileManager.search")}
-        onPress={() => setSearching(true)}
-      >
-        <SearchIcon size={17} color={colors.text} />
-      </ToolButton>
-      <Pressable
-        onPress={sortNext}
-        accessibilityRole="button"
-        accessibilityLabel={tr("fileManager.changeSort")}
-        className="h-10 flex-row items-center gap-1 px-2 active:bg-muted"
-      >
-        <SortDescIcon size={15} color={colors.text} />
-        <Text className="text-xs text-foreground">
-          {`${SORT_LABEL[settings.sortBy]} ${settings.sortOrder === "asc" ? "up" : "down"}`}
-        </Text>
-      </Pressable>
-      <View className="flex-1" />
-      {clipboard ? (
-        <ToolButton
-          label={tr("fileManager.paste", { count: clipboard.entries.length })}
-          onPress={() => {
-            const c = clipboard;
-            setClipboard(null);
-            void relocate(c.mode, c.entries, path);
-          }}
-        >
-          <PasteIcon size={17} color={colors.brand} />
-        </ToolButton>
-      ) : null}
-      <ToolButton
-        label={tr("fileManager.upload")}
-        onPress={() => void pickUploads()}
-      >
-        <UploadIcon size={17} color={colors.text} />
-      </ToolButton>
-      <ToolButton
-        label={tr("fileManager.transfers2")}
-        onPress={() => setTransfersOpen(true)}
-        badge={transferSum.active || undefined}
-      >
-        <DownloadIcon size={17} color={colors.text} />
-      </ToolButton>
-      <ToolButton
-        label={tr("fileManager.more")}
-        onPress={() => setMoreOpen(true)}
-      >
-        <KebabHorizontalIcon size={17} color={colors.text} />
-      </ToolButton>
-    </View>
-  );
+  const sortItem = (by: SortBy, label: string): MenuItem => ({
+    id: `sort-${by}`,
+    label,
+    checked: settings.sortBy === by,
+    icon:
+      settings.sortBy !== by
+        ? undefined
+        : settings.sortOrder === "asc"
+          ? ChevronUpIcon
+          : ChevronDownIcon,
+    onPress: () => sortBy(by),
+  });
 
-  return (
-    <View className="flex-1 bg-background">
-      {toolbar}
-      <Breadcrumbs path={path} onNavigate={(p) => void load(p)} />
-      {busy ? (
-        <View className="flex-row items-center gap-2 border-b border-border bg-muted/30 px-3 py-1.5">
-          <Spinner size="small" color={colors.textMuted} />
-          <Text className="text-xs text-muted-foreground">{busy}</Text>
-        </View>
-      ) : null}
-      {listError ? (
-        <View className="border-b border-border px-3 py-2">
-          <Text className="text-xs text-destructive-text">{listError}</Text>
-        </View>
-      ) : null}
-      <FileList
-        path={path}
-        files={shown}
-        selected={selected}
-        selecting={selecting}
-        refreshing={loading && !!files.length}
-        onRefresh={onRefreshList}
-        onPress={onPressRow}
-        onLongPress={onLongPressRow}
-        onMenu={setMenu}
-        empty={
-          loading ? (
-            <View className="flex-1 items-center justify-center">
-              <Spinner color={colors.textMuted} />
-            </View>
-          ) : (
-            <EmptyState
-              title={
-                query
-                  ? tr("fileManager.nothingMatches")
-                  : tr("fileManager.emptyFolder")
-              }
-              hint={query ? undefined : tr("fileManager.uploadFilesOrMakeA")}
-            />
-          )
-        }
-      />
+  const addMenu: MenuItem[] = [
+    {
+      id: "newFile",
+      icon: FileAddedIcon,
+      label: tr("fileManager.newFile"),
+      onPress: () => setDialog({ kind: "newFile" }),
+    },
+    {
+      id: "newFolder",
+      icon: FileDirectoryIcon,
+      label: tr("fileManager.newFolder"),
+      onPress: () => setDialog({ kind: "newFolder" }),
+    },
+    {
+      id: "upload",
+      icon: UploadIcon,
+      label: tr("fileManager.uploadFiles"),
+      onPress: () => void pickUploads(),
+    },
+  ];
 
-      <ContextSheet
-        visible={!!menu}
-        onClose={() => setMenu(null)}
-        title={menu?.name}
-        subtitle={
-          menu ? `${menu.path} | ${modeText(menu.mode).symbolic}` : undefined
-        }
-        actions={menu ? itemActions(menu) : []}
-      />
-
-      <ContextSheet
-        visible={moreOpen}
-        onClose={() => setMoreOpen(false)}
-        title={remoteName(path)}
-        subtitle={path}
-        actions={[
+  const moreMenu: MenuItem[] = [
+    ...(wide
+      ? []
+      : [
           {
-            key: "newFolder",
-            icon: <FileDirectoryIcon size={16} color={colors.text} />,
-            label: tr("fileManager.newFolder"),
-            onPress: () => setDialog({ kind: "newFolder" }),
+            id: "places",
+            icon: BookmarkIcon,
+            label: tr("fileManager.places.places"),
+            onPress: () => setPlacesOpen(true),
           },
+        ]),
+    {
+      id: "refresh",
+      icon: SyncIcon,
+      label: tr("fileManager.refresh"),
+      onPress: () => void load(path),
+    },
+    {
+      id: "select",
+      icon: CheckboxIcon,
+      label: tr("fileManager.select"),
+      onPress: () => setSelecting(true),
+    },
+    {
+      id: "transfers",
+      icon: ArrowSwitchIcon,
+      label: tr("fileManager.transfers2"),
+      onPress: () => setTransfersOpen(true),
+    },
+    ...(b.trash
+      ? [
           {
-            key: "newFile",
-            icon: <FileAddedIcon size={16} color={colors.text} />,
-            label: tr("fileManager.newFile"),
-            onPress: () => setDialog({ kind: "newFile" }),
-          },
-          {
-            key: "select",
-            icon: <CheckboxIcon size={16} color={colors.text} />,
-            label: tr("fileManager.select"),
-            onPress: () => setSelecting(true),
-          },
-          {
-            key: "hidden",
-            icon: settings.showHidden ? (
-              <EyeClosedIcon size={16} color={colors.text} />
-            ) : (
-              <EyeIcon size={16} color={colors.text} />
-            ),
-            label: settings.showHidden
-              ? tr("fileManager.hideHiddenFiles")
-              : tr("fileManager.showHiddenFiles"),
-            onPress: () =>
-              void updateFileSettings({ showHidden: !settings.showHidden }),
-          },
-          !!b.trash && {
-            key: "trash",
-            icon: <TrashIcon size={16} color={colors.text} />,
+            id: "trash",
+            icon: TrashIcon,
             label: tr("fileManager.trash"),
             onPress: () => setTrashOpen(true),
           },
-          {
-            key: "folderProps",
-            icon: <InfoIcon size={16} color={colors.text} />,
-            label: tr("fileManager.folderProperties"),
-            onPress: () =>
-              setProps({
-                name: remoteName(path),
-                path,
-                type: "directory",
-                size: 0,
-                mtime: null,
-                mode: null,
-              }),
-          },
-          {
-            key: "refresh",
-            icon: <SyncIcon size={16} color={colors.text} />,
-            label: tr("fileManager.refresh"),
-            onPress: () => void load(path),
-          },
-        ]}
+        ]
+      : []),
+    {
+      id: "folderProps",
+      icon: InfoIcon,
+      label: tr("fileManager.folderProperties"),
+      onPress: () =>
+        setProps({
+          name: remoteName(path),
+          path,
+          type: "directory",
+          size: 0,
+          mtime: null,
+          mode: null,
+        }),
+    },
+    {
+      ...sortItem("name", tr("fileManager.sortByName")),
+      separated: true,
+    },
+    sortItem("size", tr("fileManager.sortBySize")),
+    sortItem("modified", tr("fileManager.sortByDate")),
+    {
+      id: "hidden",
+      separated: true,
+      icon: settings.showHidden ? EyeClosedIcon : EyeIcon,
+      label: settings.showHidden
+        ? tr("fileManager.hideHiddenFiles")
+        : tr("fileManager.showHiddenFiles"),
+      onPress: () =>
+        void updateFileSettings({ showHidden: !settings.showHidden }),
+    },
+  ];
+
+  const actionRow = selecting ? (
+    <ToolRow
+      start={
+        <IconButton
+          icon={XIcon}
+          label={tr("fileManager.done")}
+          onPress={endSelect}
+        />
+      }
+      end={
+        <>
+          <IconButton
+            icon={CheckboxIcon}
+            label={tr("fileManager.selectAll")}
+            onPress={() => setSelected(new Set(shown.map((f) => f.path)))}
+          />
+          <IconButton
+            icon={DownloadIcon}
+            label={tr("fileManager.download")}
+            disabled={!selected.size}
+            onPress={() => {
+              void download(selectedEntries());
+              endSelect();
+            }}
+          />
+          <IconButton
+            icon={CopyIcon}
+            label={tr("fileManager.copyTo")}
+            disabled={!selected.size}
+            onPress={() =>
+              setPick({ mode: "copy", entries: selectedEntries() })
+            }
+          />
+          <IconButton
+            icon={FileMovedIcon}
+            label={tr("fileManager.moveTo")}
+            disabled={!selected.size}
+            onPress={() =>
+              setPick({ mode: "move", entries: selectedEntries() })
+            }
+          />
+          <IconButton
+            icon={TrashIcon}
+            label={tr("fileManager.delete2")}
+            disabled={!selected.size}
+            onPress={() => {
+              const entries = selectedEntries();
+              endSelect();
+              void removeEntries(entries);
+            }}
+          />
+        </>
+      }
+    >
+      <Text weight="strong" className="text-normal">
+        {tr("fileManager.selectedCount", { count: selected.size })}
+      </Text>
+    </ToolRow>
+  ) : (
+    <ActionRow
+      fit
+      end={
+        searching ? (
+          <IconButton
+            icon={XIcon}
+            label={tr("fileManager.closeSearch")}
+            onPress={() => {
+              setQuery("");
+              setSearching(false);
+            }}
+          />
+        ) : (
+          <View className="-mr-2 flex-row items-center">
+            {clipboard ? (
+              <IconButton
+                icon={PasteIcon}
+                label={tr("fileManager.paste", {
+                  count: clipboard.entries.length,
+                })}
+                active
+                onPress={() => {
+                  const c = clipboard;
+                  setClipboard(null);
+                  void relocate(c.mode, c.entries, path);
+                }}
+              />
+            ) : null}
+            <IconButton
+              icon={SearchIcon}
+              label={tr("fileManager.search")}
+              onPress={() => setSearching(true)}
+            />
+            <MenuButton
+              icon={PlusIcon}
+              label={tr("fileManager.add")}
+              items={addMenu}
+            />
+            <MenuButton label={tr("fileManager.more")} items={moreMenu} />
+          </View>
+        )
+      }
+    >
+      {searching ? (
+        <SearchBox
+          autoFocus
+          value={query}
+          onChangeText={setQuery}
+          placeholder={tr("fileManager.filterByName")}
+          className="flex-1"
+        />
+      ) : (
+        <Breadcrumbs path={path} onNavigate={(p) => void load(p)} />
+      )}
+    </ActionRow>
+  );
+
+  const places = (close?: () => void) => (
+    <PlacesList
+      path={path}
+      home={home}
+      start={host.defaultPath}
+      history={history}
+      onOpen={(p) => {
+        close?.();
+        void load(p);
+      }}
+      onTrash={
+        b.trash
+          ? () => {
+              close?.();
+              setTrashOpen(true);
+            }
+          : undefined
+      }
+      onClear={
+        historyKey
+          ? () => {
+              setHistory(NO_HISTORY);
+              void clearPaths(historyKey);
+            }
+          : undefined
+      }
+    />
+  );
+
+  return (
+    <Surface testID="files" className="flex-1" onLayout={onLayout}>
+      {tools ? <ToolRow>{tools}</ToolRow> : null}
+      {actionRow}
+      {busy ? <Notice busy>{busy}</Notice> : null}
+      {listError ? <Notice tone="error">{listError}</Notice> : null}
+      <View className="flex-1 flex-row">
+        {wide ? (
+          <Pane tone="frame" edge="right" style={{ width: SIZES.sidebar }}>
+            <ScrollView className="flex-1">{places()}</ScrollView>
+          </Pane>
+        ) : null}
+        <View className="min-w-0 flex-1">
+          {wide ? (
+            <TableHead
+              columns={[
+                { id: "name", label: tr("fileManager.name") },
+                {
+                  id: "size",
+                  label: tr("fileManager.size"),
+                  width: FILE_COLUMNS.size,
+                },
+                {
+                  id: "modified",
+                  label: tr("fileManager.date"),
+                  width: FILE_COLUMNS.modified,
+                },
+                {
+                  id: "mode",
+                  label: tr("fileManager.permissions"),
+                  width: FILE_COLUMNS.mode,
+                  sorts: false,
+                },
+                {
+                  id: "owner",
+                  label: tr("fileManager.propertiesView.owner"),
+                  width: FILE_COLUMNS.owner,
+                  sorts: false,
+                },
+              ]}
+              inset={{
+                left: SPACE[3] + SIZES.icon + SPACE[2],
+                right: SPACE[1] + SIZES.touch + SPACE[2],
+              }}
+              sort={{ by: settings.sortBy, order: settings.sortOrder }}
+              onSort={(id) => sortBy(id as SortBy)}
+            />
+          ) : null}
+          <FileList
+            path={path}
+            files={shown}
+            selected={selected}
+            selecting={selecting}
+            columns={wide}
+            refreshing={loading && !!files.length}
+            onRefresh={onRefreshList}
+            onPress={onPressRow}
+            onMenu={onMenuRow}
+            empty={
+              loading ? (
+                <LoadingState className="flex-1" />
+              ) : (
+                <EmptyState
+                  icon={query ? SearchIcon : FileDirectoryIcon}
+                  title={
+                    query
+                      ? tr("fileManager.nothingMatches")
+                      : tr("fileManager.emptyFolder")
+                  }
+                  hint={
+                    query ? undefined : tr("fileManager.uploadFilesOrMakeA")
+                  }
+                />
+              )
+            }
+          />
+        </View>
+      </View>
+      {sessionId ? (
+        <TransferLine
+          sessionId={sessionId}
+          onPress={() => setTransfersOpen(true)}
+        />
+      ) : null}
+
+      <ContextMenu
+        at={menu?.at ?? null}
+        items={menu ? itemMenu(menu.entry) : []}
+        onClose={() => setMenu(null)}
       />
+
+      <Sheet
+        visible={placesOpen}
+        onClose={() => setPlacesOpen(false)}
+        title={tr("fileManager.places.places")}
+        scroll
+      >
+        {places(() => setPlacesOpen(false))}
+      </Sheet>
 
       <PromptSheet
         visible={!!dialog}
@@ -1110,7 +1219,7 @@ export const FileManager = forwardRef<
           const entry = perms;
           setPerms(null);
           if (!entry) return;
-          void run("Permissions", () =>
+          void run(tr("fileManager.permissions"), () =>
             b.chmod(entry.path, parseInt(octal, 8)),
           ).then(refresh);
         }}
@@ -1185,6 +1294,6 @@ export const FileManager = forwardRef<
           onClose={() => setPreview(null)}
         />
       ) : null}
-    </View>
+    </Surface>
   );
 });

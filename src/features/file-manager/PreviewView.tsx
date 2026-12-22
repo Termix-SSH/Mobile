@@ -1,10 +1,10 @@
-import { Platform, Pressable, View } from "react-native";
+import { Platform } from "react-native";
 import { Image } from "expo-image";
 import { useVideoPlayer, VideoView } from "expo-video";
-import { WebView } from "@/ui/web-view";
+import { webFill, WebView } from "@/ui/web-view";
 import { LinkExternalIcon, ShareAndroidIcon } from "@/ui/icons";
-import { InlineView } from "@/ui";
-import { useUiColors } from "@/contexts/ThemeContext";
+import { IconButton, InlineView, Surface } from "@/ui";
+import { useThemeColor } from "@/contexts/ThemeContext";
 import { toUserMessage } from "@/core/errors";
 import { toast } from "@/utils/toast";
 import { openWith, shareFile } from "./transfers/device";
@@ -53,7 +53,7 @@ export function PreviewView({
   kind: PreviewKind;
   onClose: () => void;
 }) {
-  const colors = useUiColors();
+  const background = useThemeColor()("content");
   const uri = fileUri(localPath);
   const run = (fn: () => Promise<void>) => () =>
     void fn().catch((e) =>
@@ -71,26 +71,20 @@ export function PreviewView({
       scroll={false}
       actions={
         <>
-          <Pressable
+          <IconButton
+            icon={LinkExternalIcon}
+            label={t("fileManager.previewView.openWith")}
             onPress={run(() => openWith(localPath, name))}
-            accessibilityRole="button"
-            accessibilityLabel={t("fileManager.previewView.openWith")}
-            className="h-10 w-10 items-center justify-center active:bg-muted"
-          >
-            <LinkExternalIcon size={17} color={colors.text} />
-          </Pressable>
-          <Pressable
+          />
+          <IconButton
+            icon={ShareAndroidIcon}
+            label={t("fileManager.previewView.share")}
             onPress={run(() => shareFile(localPath, name))}
-            accessibilityRole="button"
-            accessibilityLabel={t("fileManager.previewView.share")}
-            className="h-10 w-10 items-center justify-center active:bg-muted"
-          >
-            <ShareAndroidIcon size={17} color={colors.text} />
-          </Pressable>
+          />
         </>
       }
     >
-      <View className="flex-1 bg-black">
+      <Surface className="flex-1">
         {kind === "image" ? (
           <Image
             source={{ uri }}
@@ -106,10 +100,10 @@ export function PreviewView({
             originWhitelist={["file://*"]}
             allowFileAccess
             allowingReadAccessToURL={uri.slice(0, uri.lastIndexOf("/") + 1)}
-            style={{ flex: 1, backgroundColor: colors.background }}
+            style={webFill(background)}
           />
         )}
-      </View>
+      </Surface>
     </InlineView>
   );
 }
