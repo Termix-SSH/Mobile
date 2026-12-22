@@ -57,7 +57,7 @@ import {
   useConfirm,
   type MenuItem,
 } from "@/ui";
-import { SIZES, SPACE } from "@/constants/tokens";
+import { SIZES } from "@/constants/tokens";
 import { toUserMessage } from "@/core/errors";
 import { transferActivity } from "@/core/transfers";
 import type { ConnectionOrigin } from "@/core/transport";
@@ -81,7 +81,7 @@ import { DestinationPicker } from "./DestinationPicker";
 import { FileViewer } from "./FileViewer";
 import { Breadcrumbs } from "./list/Breadcrumbs";
 import { FileList } from "./list/FileList";
-import { FILE_COLUMNS, isFolderLike } from "./list/FileRow";
+import { FILE_COLUMNS, isFolderLike, rowInset } from "./list/FileRow";
 import { clearPaths, recordPath, type PathHistory } from "./path-history";
 import { PermissionsDialog } from "./PermissionsDialog";
 import { PreviewView, previewKind, type PreviewKind } from "./PreviewView";
@@ -1123,10 +1123,7 @@ export const FileManager = forwardRef<
                   sorts: false,
                 },
               ]}
-              inset={{
-                left: SPACE[3] + SIZES.icon + SPACE[2],
-                right: SPACE[1] + SIZES.touch + SPACE[2],
-              }}
+              inset={rowInset(selecting)}
               sort={{ by: settings.sortBy, order: settings.sortOrder }}
               onSort={(id) => sortBy(id as SortBy)}
             />

@@ -65,7 +65,7 @@ export default function TabBar({
   sidebar,
 }: TabBarProps) {
   const router = useRouter();
-  const { isLandscape } = useWindowInfo();
+  const { isShort } = useWindowInfo();
   const bottomInset = useBottomInset();
 
   const handleToggleSystemKeyboard = () => {
@@ -127,7 +127,7 @@ export default function TabBar({
         <TabStrip
           sessions={sessions}
           activeSessionId={activeSessionId}
-          compact={isLandscape}
+          compact={isShort}
           onTabPress={onTabPress}
           onTabClose={onTabClose}
           onTabMenu={onTabMenu}

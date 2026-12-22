@@ -231,10 +231,7 @@ export default function TwoFactorAuth() {
             </View>
           </SectionCard>
         ) : (
-          <SectionCard
-            title={tr("settings.twoFactorAuth.twoFactorAuthentication")}
-            bodyClassName="gap-3 p-3"
-          >
+          <SectionCard bodyClassName="gap-3 p-3">
             <View className="flex-row items-center gap-2">
               <StatusDot tone={totpEnabled ? "ok" : "off"} />
               <Text weight="strong" className="text-normal text-fg">

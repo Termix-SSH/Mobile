@@ -1454,9 +1454,9 @@
         "processes": "Processes",
         "running": "{{value}} running | {{total}}",
         "noProcessData": "No process data",
-        "cpu": "CPU%",
-        "mem": "MEM%",
-        "command": "COMMAND"
+        "cpu": "CPU %",
+        "mem": "Mem %",
+        "command": "Command"
       },
       "systemWidget": {
         "system": "System",
@@ -2900,7 +2900,7 @@
       "signIn": "Sign in",
       "forgotPassword": "Forgot password?",
       "makeAnAccount": "Make an account",
-      "or": "OR",
+      "or": "or",
       "continueWith": "Continue with {{label}}",
       "signInWithAPasskey": "Sign in with a passkey or security key",
       "opensYourServerAposS": "Opens your server's sign in page in the browser. Face ID, fingerprint, NFC and USB keys all work there. Needs Termix 26.11.3 or newer.",

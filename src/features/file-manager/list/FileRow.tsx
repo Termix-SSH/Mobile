@@ -10,7 +10,7 @@ import {
 } from "@/ui/icons";
 import { ListRow, Text } from "@/ui";
 import { MAX_FONT_SCALE } from "@/ui/Text";
-import { SIZES } from "@/constants/tokens";
+import { SIZES, SPACE } from "@/constants/tokens";
 import type { FileEntry } from "../backend/types";
 import { formatDate, formatFileSize, modeText } from "../utils/fileUtils";
 import { t } from "@/i18n";
@@ -43,6 +43,13 @@ export const FILE_COLUMNS = {
   mode: "18%",
   owner: "13%",
 } as const;
+
+/** Where the columns of a row start and end. Selecting swaps the menu button for a checkbox. */
+export const rowInset = (selecting: boolean) => ({
+  left:
+    SPACE[3] + (selecting ? SIZES.icon + SPACE[3] : 0) + SIZES.icon + SPACE[2],
+  right: SPACE[1] + (selecting ? 0 : SIZES.touch + SPACE[2]),
+});
 
 export const isFolderLike = (f: FileEntry) =>
   f.type === "directory" || (f.type === "link" && f.targetType === "directory");
