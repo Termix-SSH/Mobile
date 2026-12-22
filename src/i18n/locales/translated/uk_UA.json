@@ -954,9 +954,9 @@
       "dockerDidNotAnswer": "Docker не відповідає",
       "docker": "Docker",
       "noContainers": "Немає контейнерів",
-      "running": "працює",
-      "stopped": "зупинено",
-      "unhealthy": "непрацездатний"
+      "running": "Працює",
+      "stopped": "Зупинено",
+      "unhealthy": "Нестабільний"
     },
     "dockerConsole": {
       "attachingTo": "Підключення до {{name}}...",
@@ -2731,7 +2731,7 @@
     "credentials2": "Облікові дані",
     "savedPasswordsAndKeys": "Збережені паролі та ключі",
     "refresh": "Оновити",
-    "rowDensityFollowsSettingsAppearance": "Густота рядків відповідає налаштуванням «Зовнішній вигляд».",
+    "rowDensityFollowsSettingsAppearance": "Густота рядків відповідає налаштуванням «Вигляд».",
     "clearAllFilters": "Очистити всі фільтри",
     "tags": "Теги",
     "stopSelecting": "Зупинити вибір",
@@ -3095,7 +3095,9 @@
       "noUsersAvailable": "Немає доступних користувачів.",
       "expiresAtOptional": "Термін дії (необов’язково)",
       "yyyyMmDd": "РРРР/ММ/ДД",
-      "yearMonthDay": "Рік / Місяць / День"
+      "yearMonthDay": "Рік / Місяць / День",
+      "admin": "Адміністратор",
+      "never": "ніколи"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Залишати сесії активними",
@@ -3166,7 +3168,6 @@
         "installIdReset": "ID встановлення скинуто"
       },
       "appearanceControls": {
-        "theme": "Тема",
         "accentColor": "Акцентний колір",
         "sameAsServer": "Як у {{server}}",
         "accentOfTheme": "Акцент теми",
@@ -3634,7 +3635,7 @@
       "resetTerminalSettings": "Скинути налаштування терміналу?",
       "themeFontSizeCursorBell": "Тему, шрифт, розмір, курсор, сигнал дзвінка та інші параметри буде скинуто до типових.",
       "reset": "Скинути",
-      "followsAppTheme": "Слідувати за темою додатка"
+      "followsAppTheme": "Тема додатка"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "Не вдалося запустити налаштування 2FA",

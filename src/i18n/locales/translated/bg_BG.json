@@ -940,9 +940,9 @@
       "dockerDidNotAnswer": "Docker не отговаря",
       "docker": "Docker",
       "noContainers": "Няма контейнери",
-      "running": "активен",
-      "stopped": "спрян",
-      "unhealthy": "нездравословен"
+      "running": "Работи",
+      "stopped": "Спрет",
+      "unhealthy": "Нездравословно"
     },
     "dockerConsole": {
       "attachingTo": "Свързване с {{name}}...",
@@ -3055,7 +3055,9 @@
       "noUsersAvailable": "Няма налични потребители.",
       "expiresAtOptional": "Изтича на (по избор)",
       "yyyyMmDd": "ГГГГ/ММ/ДД",
-      "yearMonthDay": "Година / Месец / Ден"
+      "yearMonthDay": "Година / Месец / Ден",
+      "admin": "Администратор",
+      "never": "никога"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Поддържане на сесиите активни",
@@ -3126,7 +3128,6 @@
         "installIdReset": "Идентификаторът на инсталацията е нулиран"
       },
       "appearanceControls": {
-        "theme": "Тема",
         "accentColor": "Акцентен цвят",
         "sameAsServer": "Същата като {{server}}",
         "accentOfTheme": "Собствения на темата",
@@ -3594,7 +3595,7 @@
       "resetTerminalSettings": "Възстановяване на настройките на терминала?",
       "themeFontSizeCursorBell": "Темата, шрифтът, размерът, курсорът, звукът и останалото се връщат към стойностите по подразбиране.",
       "reset": "Възстановяване",
-      "followsAppTheme": "Следва темата на приложението"
+      "followsAppTheme": "Тема на приложението"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "Неуспешно стартиране на настройката на 2FA",

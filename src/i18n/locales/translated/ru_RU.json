@@ -954,9 +954,9 @@
       "dockerDidNotAnswer": "Docker не отвечает",
       "docker": "Docker",
       "noContainers": "Нет контейнеров",
-      "running": "работает",
-      "stopped": "остановлен",
-      "unhealthy": "не работает"
+      "running": "Работает",
+      "stopped": "Остановлен",
+      "unhealthy": "Не работает"
     },
     "dockerConsole": {
       "attachingTo": "Подключение к {{name}}...",
@@ -2731,7 +2731,7 @@
     "credentials2": "Учётные данные",
     "savedPasswordsAndKeys": "Сохранённые пароли и ключи",
     "refresh": "Обновить",
-    "rowDensityFollowsSettingsAppearance": "Плотность строк соответствует настройкам внешнего вида.",
+    "rowDensityFollowsSettingsAppearance": "Плотность строк соответствует настройкам «Внешний вид».",
     "clearAllFilters": "Очистить все фильтры",
     "tags": "Метки",
     "stopSelecting": "Отменить выделение",
@@ -3095,7 +3095,9 @@
       "noUsersAvailable": "Нет доступных пользователей.",
       "expiresAtOptional": "Истекает (необязательно)",
       "yyyyMmDd": "ГГГГ/ММ/ДД",
-      "yearMonthDay": "Год / Месяц / День"
+      "yearMonthDay": "Год / Месяц / День",
+      "admin": "Администратор",
+      "never": "никогда"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Сохранять сессии активными",
@@ -3166,7 +3168,6 @@
         "installIdReset": "Идентификатор установки сброшен"
       },
       "appearanceControls": {
-        "theme": "Тема",
         "accentColor": "Цвет акцента",
         "sameAsServer": "Как у {{server}}",
         "accentOfTheme": "Собственная тема",
@@ -3634,7 +3635,7 @@
       "resetTerminalSettings": "Сбросить настройки терминала?",
       "themeFontSizeCursorBell": "Тема, шрифт, размер, курсор, звуковой сигнал и остальные настройки вернутся к значениям по умолчанию.",
       "reset": "Сбросить",
-      "followsAppTheme": "Следовать за темой приложения"
+      "followsAppTheme": "Тема приложения"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "Не удалось начать настройку 2FA",

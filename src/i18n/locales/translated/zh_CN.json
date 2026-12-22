@@ -2682,7 +2682,7 @@
     "credentials2": "凭据",
     "savedPasswordsAndKeys": "已保存的密码和密钥",
     "refresh": "刷新",
-    "rowDensityFollowsSettingsAppearance": "行密度遵循“设置”中的“外观”选项。",
+    "rowDensityFollowsSettingsAppearance": "行密度遵循“设置”中的“外观”。",
     "clearAllFilters": "清除所有筛选条件",
     "tags": "标签",
     "stopSelecting": "停止选择",
@@ -3034,7 +3034,9 @@
       "noUsersAvailable": "没有可用用户。",
       "expiresAtOptional": "过期时间（可选）",
       "yyyyMmDd": "YYYY/MM/DD",
-      "yearMonthDay": "年 / 月 / 日"
+      "yearMonthDay": "年 / 月 / 日",
+      "admin": "管理员",
+      "never": "从不"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "保持会话运行",
@@ -3105,7 +3107,6 @@
         "installIdReset": "安装 ID 已重置"
       },
       "appearanceControls": {
-        "theme": "主题",
         "accentColor": "强调色",
         "sameAsServer": "与 {{server}} 相同",
         "accentOfTheme": "主题自带",
@@ -3573,7 +3574,7 @@
       "resetTerminalSettings": "重置终端设置？",
       "themeFontSizeCursorBell": "主题、字体、大小、光标、提示音及其他设置将恢复为默认值。",
       "reset": "重置",
-      "followsAppTheme": "跟随应用主题"
+      "followsAppTheme": "应用主题"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "启动双因素认证设置失败",

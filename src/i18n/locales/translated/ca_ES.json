@@ -947,9 +947,9 @@
       "dockerDidNotAnswer": "Docker no ha respost",
       "docker": "Docker",
       "noContainers": "Sense contenidors",
-      "running": "executant",
-      "stopped": "aturat",
-      "unhealthy": "no saludable"
+      "running": "S'executa",
+      "stopped": "Aturat",
+      "unhealthy": "No saludable"
     },
     "dockerConsole": {
       "attachingTo": "Connectant amb {{name}}...",
@@ -2715,7 +2715,7 @@
     "credentials2": "Credencials",
     "savedPasswordsAndKeys": "Contrasenyes i claus desades",
     "refresh": "Actualitza",
-    "rowDensityFollowsSettingsAppearance": "La densitat de les files segueix la configuració d'Aparença.",
+    "rowDensityFollowsSettingsAppearance": "La densitat de les files segueix la configuració d'aspecte.",
     "clearAllFilters": "Esborra tots els filtres",
     "tags": "Etiquetes",
     "stopSelecting": "Deixa de seleccionar",
@@ -3075,7 +3075,9 @@
       "noUsersAvailable": "No hi ha usuaris disponibles.",
       "expiresAtOptional": "Caduca a (opcional)",
       "yyyyMmDd": "AAAA/MM/DD",
-      "yearMonthDay": "Any / Mes / Dia"
+      "yearMonthDay": "Any / Mes / Dia",
+      "admin": "Administrador",
+      "never": "mai"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Mantén les sessions actives",
@@ -3146,7 +3148,6 @@
         "installIdReset": "ID d'instal·lació restablert"
       },
       "appearanceControls": {
-        "theme": "Tema",
         "accentColor": "Color d'accent",
         "sameAsServer": "Igual que {{server}}",
         "accentOfTheme": "El propi del tema",
@@ -3614,7 +3615,7 @@
       "resetTerminalSettings": "Voleu restablir la configuració del terminal?",
       "themeFontSizeCursorBell": "El tema, la font, la mida, el cursor, el so de campana i la resta tornen als valors predeterminats.",
       "reset": "Restableix",
-      "followsAppTheme": "Segueix el tema de l'aplicació"
+      "followsAppTheme": "Tema de l'aplicació"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "No s'ha pogut iniciar la configuració de l'autenticació de dos factors",

@@ -947,9 +947,9 @@
       "dockerDidNotAnswer": "Docker nije odgovorio",
       "docker": "Docker",
       "noContainers": "Nema posuda",
-      "running": "radi",
-      "stopped": "zaustavljen",
-      "unhealthy": "nestabilan"
+      "running": "Pokrenut",
+      "stopped": "Zaustavljen",
+      "unhealthy": "Nestabilan"
     },
     "dockerConsole": {
       "attachingTo": "Povezivanje s {{name}}...",
@@ -3075,7 +3075,9 @@
       "noUsersAvailable": "Nema dostupnih korisnika.",
       "expiresAtOptional": "Ističe se (opcionalno)",
       "yyyyMmDd": "GGGG/MM/DD",
-      "yearMonthDay": "Godina / Mjesec / Dan"
+      "yearMonthDay": "Godina / Mjesec / Dan",
+      "admin": "Administrator",
+      "never": "nikada"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Zadrži sesije aktivnima",
@@ -3146,7 +3148,6 @@
         "installIdReset": "ID instalacije poništen"
       },
       "appearanceControls": {
-        "theme": "Tema",
         "accentColor": "Naglašena boja",
         "sameAsServer": "Isto kao {{server}}",
         "accentOfTheme": "Boja naglaska same teme",
@@ -3614,7 +3615,7 @@
       "resetTerminalSettings": "Vratiti postavke terminala?",
       "themeFontSizeCursorBell": "Tema, font, veličina, kursor, zvono i ostalo vraćaju se na zadane vrijednosti.",
       "reset": "Vrati",
-      "followsAppTheme": "Prati temu aplikacije"
+      "followsAppTheme": "Tema aplikacije"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "Pokretanje postavki 2FA nije uspjelo",

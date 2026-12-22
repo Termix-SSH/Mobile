@@ -2682,7 +2682,7 @@
     "credentials2": "자격 증명",
     "savedPasswordsAndKeys": "저장된 비밀번호 및 키",
     "refresh": "새로고침",
-    "rowDensityFollowsSettingsAppearance": "행 밀도는 설정, 외관 설정을 따릅니다.",
+    "rowDensityFollowsSettingsAppearance": "행 밀도는 설정, 모양을 따릅니다.",
     "clearAllFilters": "모든 필터 초기화",
     "tags": "태그",
     "stopSelecting": "선택 중지",
@@ -3034,7 +3034,9 @@
       "noUsersAvailable": "사용 가능한 사용자가 없습니다.",
       "expiresAtOptional": "만료일 (선택사항)",
       "yyyyMmDd": "YYYY/MM/DD",
-      "yearMonthDay": "년 / 월 / 일"
+      "yearMonthDay": "년 / 월 / 일",
+      "admin": "관리자",
+      "never": "없음"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "세션 유지 실행",
@@ -3105,7 +3107,6 @@
         "installIdReset": "설치 ID 초기화됨"
       },
       "appearanceControls": {
-        "theme": "테마",
         "accentColor": "강조 색상",
         "sameAsServer": "{{server}}와(과) 동일",
         "accentOfTheme": "테마 기본값",
@@ -3573,7 +3574,7 @@
       "resetTerminalSettings": "터미널 설정을 재설정하시겠습니까?",
       "themeFontSizeCursorBell": "테마, 글꼴, 크기, 커서, 벨 소리 등이 기본값으로 돌아갑니다.",
       "reset": "재설정",
-      "followsAppTheme": "앱 테마 따르기"
+      "followsAppTheme": "앱 테마"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "2FA 설정 시작 실패",

@@ -947,9 +947,9 @@
       "dockerDidNotAnswer": "Docker neatbildēja",
       "docker": "Docker",
       "noContainers": "Nav konteineru",
-      "running": "darbojas",
-      "stopped": "apturēts",
-      "unhealthy": "nespēcīgs"
+      "running": "Darbojas",
+      "stopped": "Apturēts",
+      "unhealthy": "Nestabils"
     },
     "dockerConsole": {
       "attachingTo": "Notiek pieslēgšanās pie {{name}}...",
@@ -3075,7 +3075,9 @@
       "noUsersAvailable": "Nav pieejamu lietotāju.",
       "expiresAtOptional": "Beidzas (neobligāti)",
       "yyyyMmDd": "GGGG/MM/DD",
-      "yearMonthDay": "Gads / Mēnesis / Diena"
+      "yearMonthDay": "Gads / Mēnesis / Diena",
+      "admin": "Administrators",
+      "never": "nekad"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Turpināt sesijas darbību",
@@ -3146,7 +3148,6 @@
         "installIdReset": "Instalācijas ID atiestatīts"
       },
       "appearanceControls": {
-        "theme": "Tēma",
         "accentColor": "Akcenta krāsa",
         "sameAsServer": "Tāds pats kā {{server}}",
         "accentOfTheme": "Tēmas noklusējuma",
@@ -3614,7 +3615,7 @@
       "resetTerminalSettings": "Atiestatīt termināļa iestatījumus?",
       "themeFontSizeCursorBell": "Tēma, fonts, izmērs, kursors, zvans un pārējie tiek atgriezti uz noklusējuma vērtībām.",
       "reset": "Atiestatīt",
-      "followsAppTheme": "Sekot lietotnes tēmai"
+      "followsAppTheme": "Programmas tēma"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "Neizdevās sākt 2FA iestatīšanu",

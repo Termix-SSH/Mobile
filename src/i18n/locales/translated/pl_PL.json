@@ -954,9 +954,9 @@
       "dockerDidNotAnswer": "Docker nie odpowiada",
       "docker": "Docker",
       "noContainers": "Brak kontenerów",
-      "running": "aktywny",
-      "stopped": "zatrzymany",
-      "unhealthy": "niezdrowy"
+      "running": "Aktywny",
+      "stopped": "Zatrzymany",
+      "unhealthy": "Niezdatny"
     },
     "dockerConsole": {
       "attachingTo": "Łączenie z {{name}}...",
@@ -3095,7 +3095,9 @@
       "noUsersAvailable": "Brak dostępnych użytkowników.",
       "expiresAtOptional": "Data wygaśnięcia (opcjonalnie)",
       "yyyyMmDd": "RRRR/MM/DD",
-      "yearMonthDay": "Rok / Miesiąc / Dzień"
+      "yearMonthDay": "Rok / Miesiąc / Dzień",
+      "admin": "Administrator",
+      "never": "nigdy"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Utrzymuj sesje w działaniu",
@@ -3166,7 +3168,6 @@
         "installIdReset": "Identyfikator instalacji zresetowany"
       },
       "appearanceControls": {
-        "theme": "Motyw",
         "accentColor": "Kolor akcentu",
         "sameAsServer": "Takie samo jak {{server}}",
         "accentOfTheme": "Własny motywu",
@@ -3634,7 +3635,7 @@
       "resetTerminalSettings": "Przywrócić ustawienia terminala?",
       "themeFontSizeCursorBell": "Motyw, czcionka, rozmiar, kursor, dźwięk i pozostałe ustawienia zostaną przywrócone do domyślnych.",
       "reset": "Przywróć",
-      "followsAppTheme": "Zgodnie z motywem aplikacji"
+      "followsAppTheme": "Motyw aplikacji"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "Nie udało się uruchomić konfiguracji uwierzytelniania dwuskładnikowego",

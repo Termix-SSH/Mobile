@@ -954,9 +954,9 @@
       "dockerDidNotAnswer": "Docker neodpověděl",
       "docker": "Docker",
       "noContainers": "Žádné kontejnery",
-      "running": "běží",
-      "stopped": "zastaveno",
-      "unhealthy": "nestabilní"
+      "running": "Běží",
+      "stopped": "Zastaveno",
+      "unhealthy": "Nefunkční"
     },
     "dockerConsole": {
       "attachingTo": "Připojování k {{name}}...",
@@ -3095,7 +3095,9 @@
       "noUsersAvailable": "Žádní uživatelé nejsou k dispozici.",
       "expiresAtOptional": "Vyprší (volitelné)",
       "yyyyMmDd": "RRRR/MM/DD",
-      "yearMonthDay": "Rok / Měsíc / Den"
+      "yearMonthDay": "Rok / Měsíc / Den",
+      "admin": "Administrátor",
+      "never": "nikdy"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Ponechat relace spuštěné",
@@ -3166,7 +3168,6 @@
         "installIdReset": "ID instalace obnoveno"
       },
       "appearanceControls": {
-        "theme": "Téma",
         "accentColor": "Akcentní barva",
         "sameAsServer": "Stejné jako {{server}}",
         "accentOfTheme": "Z tématu",
@@ -3634,7 +3635,7 @@
       "resetTerminalSettings": "Obnovit nastavení terminálu?",
       "themeFontSizeCursorBell": "Téma, písmo, velikost, kurzor, zvuk a zbytek se vrátí k výchozím hodnotám.",
       "reset": "Obnovit",
-      "followsAppTheme": "Sledovat téma aplikace"
+      "followsAppTheme": "Motiv aplikace"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "Nepodařilo se spustit nastavení 2FA",

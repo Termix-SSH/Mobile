@@ -933,9 +933,9 @@
       "dockerDidNotAnswer": "Docker tidak merespons",
       "docker": "Docker",
       "noContainers": "Tidak ada kontainer",
-      "running": "berjalan",
-      "stopped": "berhenti",
-      "unhealthy": "tidak sehat"
+      "running": "Berjalan",
+      "stopped": "Berhenti",
+      "unhealthy": "Tidak Sehat"
     },
     "dockerConsole": {
       "attachingTo": "Menyambung ke {{name}}...",
@@ -3035,7 +3035,9 @@
       "noUsersAvailable": "Tidak ada pengguna tersedia.",
       "expiresAtOptional": "Kadaluarsa pada (opsional)",
       "yyyyMmDd": "TTTT/BB/HH",
-      "yearMonthDay": "Tahun / Bulan / Hari"
+      "yearMonthDay": "Tahun / Bulan / Hari",
+      "admin": "Admin",
+      "never": "tidak pernah"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Pertahankan sesi berjalan",
@@ -3106,7 +3108,6 @@
         "installIdReset": "ID instalasi direset"
       },
       "appearanceControls": {
-        "theme": "Tema",
         "accentColor": "Warna aksen",
         "sameAsServer": "Sama seperti {{server}}",
         "accentOfTheme": "Warna aksen tema",
@@ -3574,7 +3575,7 @@
       "resetTerminalSettings": "Atur ulang pengaturan terminal?",
       "themeFontSizeCursorBell": "Tema, font, ukuran, kursor, bel, dan lainnya kembali ke pengaturan default.",
       "reset": "Atur Ulang",
-      "followsAppTheme": "Ikuti tema aplikasi"
+      "followsAppTheme": "Tema aplikasi"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "Gagal memulai pengaturan 2FA",

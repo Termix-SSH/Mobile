@@ -940,9 +940,9 @@
       "dockerDidNotAnswer": "Docker ei vastannut",
       "docker": "Docker",
       "noContainers": "Ei kontteja",
-      "running": "käynnissä",
-      "stopped": "pysäytetty",
-      "unhealthy": "epäkuntoinen"
+      "running": "Käynnissä",
+      "stopped": "Pysäytetty",
+      "unhealthy": "Epäkuntoinen"
     },
     "dockerConsole": {
       "attachingTo": "Liitetään kohteeseen {{name}}...",
@@ -2699,7 +2699,7 @@
     "credentials2": "Kirjautumistiedot",
     "savedPasswordsAndKeys": "Tallennetut salasanat ja avaimet",
     "refresh": "Päivitä",
-    "rowDensityFollowsSettingsAppearance": "Rivitiheys noudattaa Asetukset, Ulkoasu -asetuksia.",
+    "rowDensityFollowsSettingsAppearance": "Rivitiheys noudattaa Asetukset, Ulkoasu.",
     "clearAllFilters": "Tyhjennä kaikki suodattimet",
     "tags": "Tunnisteet",
     "stopSelecting": "Lopeta valinta",
@@ -3055,7 +3055,9 @@
       "noUsersAvailable": "Käyttäjiä ei saatavilla.",
       "expiresAtOptional": "Vanhenee (valinnainen)",
       "yyyyMmDd": "VVKKPP",
-      "yearMonthDay": "Vuosi / Kuukausi / Päivä"
+      "yearMonthDay": "Vuosi / Kuukausi / Päivä",
+      "admin": "Ylläpitäjä",
+      "never": "ei koskaan"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Pidä istunnot käynnissä",
@@ -3126,7 +3128,6 @@
         "installIdReset": "Asennustunniste nollattu"
       },
       "appearanceControls": {
-        "theme": "Teema",
         "accentColor": "Korostusväri",
         "sameAsServer": "Sama kuin {{server}}",
         "accentOfTheme": "Teeman oma",
@@ -3594,7 +3595,7 @@
       "resetTerminalSettings": "Palautetaanko terminaalin asetukset?",
       "themeFontSizeCursorBell": "Teema, fontti, koko, kursori, äänimerkki ja muut asetukset palautuvat oletusarvoihinsa.",
       "reset": "Palauta",
-      "followsAppTheme": "Seuraa sovelluksen teemaa"
+      "followsAppTheme": "Sovelluksen teema"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "Kaksivaiheisen todennuksen määritys epäonnistui",

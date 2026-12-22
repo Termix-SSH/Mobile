@@ -947,9 +947,9 @@
       "dockerDidNotAnswer": "Docker nu a răspuns",
       "docker": "Docker",
       "noContainers": "Fără containere",
-      "running": "activ",
-      "stopped": "oprit",
-      "unhealthy": "nesănătos"
+      "running": "Rulează",
+      "stopped": "Oprit",
+      "unhealthy": "Nesănătos"
     },
     "dockerConsole": {
       "attachingTo": "Se atașează la {{name}}...",
@@ -3075,7 +3075,9 @@
       "noUsersAvailable": "Niciun utilizator disponibil.",
       "expiresAtOptional": "Expiră la (opțional)",
       "yyyyMmDd": "AAAA/LL/ZZ",
-      "yearMonthDay": "An / Lună / Zi"
+      "yearMonthDay": "An / Lună / Zi",
+      "admin": "Administrator",
+      "never": "niciodată"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Păstrează sesiunile active",
@@ -3146,7 +3148,6 @@
         "installIdReset": "ID-ul de instalare a fost resetat"
       },
       "appearanceControls": {
-        "theme": "Temă",
         "accentColor": "Culoare de accent",
         "sameAsServer": "Același ca {{server}}",
         "accentOfTheme": "Al temei",
@@ -3614,7 +3615,7 @@
       "resetTerminalSettings": "Resetezi setările terminalului?",
       "themeFontSizeCursorBell": "Tema, fontul, dimensiunea, cursorul, sunetul și restul revin la valorile implicite.",
       "reset": "Resetează",
-      "followsAppTheme": "Urmărește tema aplicației"
+      "followsAppTheme": "Tema aplicației"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "Nu s-a putut porni configurarea 2FA",

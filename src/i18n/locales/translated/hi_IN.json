@@ -2699,7 +2699,7 @@
     "credentials2": "प्रमाणपत्र",
     "savedPasswordsAndKeys": "सहेजे गए पासवर्ड और कुंजियाँ",
     "refresh": "रिफ़्रेश",
-    "rowDensityFollowsSettingsAppearance": "पंक्ति घनत्व सेटिंग्स, उपस्थिति का पालन करता है।",
+    "rowDensityFollowsSettingsAppearance": "पंक्ति घनत्व सेटिंग्स, दिखावट का पालन करता है।",
     "clearAllFilters": "सभी फ़िल्टर साफ़ करें",
     "tags": "टैग",
     "stopSelecting": "चयन बंद करें",
@@ -3055,7 +3055,9 @@
       "noUsersAvailable": "No users available.",
       "expiresAtOptional": "समाप्ति तिथि (वैकल्पिक)",
       "yyyyMmDd": "YYYY/MM/DD",
-      "yearMonthDay": "Year / Month / Day"
+      "yearMonthDay": "Year / Month / Day",
+      "admin": "प्रशासक",
+      "never": "कभी नहीं"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Keep sessions running",
@@ -3126,7 +3128,6 @@
         "installIdReset": "इंस्टॉल आईडी रीसेट हो गई"
       },
       "appearanceControls": {
-        "theme": "थीम",
         "accentColor": "एक्सेंट रंग",
         "sameAsServer": "{{server}} जैसा ही",
         "accentOfTheme": "थीम का अपना",
@@ -3594,7 +3595,7 @@
       "resetTerminalSettings": "टर्मिनल सेटिंग्स रीसेट करें?",
       "themeFontSizeCursorBell": "थीम, फ़ॉन्ट, आकार, कर्सर, बेल और बाकी सब डिफ़ॉल्ट पर वापस चले जाएंगे।",
       "reset": "रीसेट",
-      "followsAppTheme": "ऐप थीम का पालन करता है"
+      "followsAppTheme": "ऐप थीम"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "2FA सेटअप शुरू करने में विफल",

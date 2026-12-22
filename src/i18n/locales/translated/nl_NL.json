@@ -940,9 +940,9 @@
       "dockerDidNotAnswer": "Docker reageert niet",
       "docker": "Docker",
       "noContainers": "Geen containers",
-      "running": "actief",
-      "stopped": "gestopt",
-      "unhealthy": "onstabiel"
+      "running": "Actief",
+      "stopped": "Gestopt",
+      "unhealthy": "Ongezond"
     },
     "dockerConsole": {
       "attachingTo": "Verbinding maken met {{name}}...",
@@ -3055,7 +3055,9 @@
       "noUsersAvailable": "Geen gebruikers beschikbaar.",
       "expiresAtOptional": "Vervalt op (optioneel)",
       "yyyyMmDd": "JJJJ/MM/DD",
-      "yearMonthDay": "Jaar / Maand / Dag"
+      "yearMonthDay": "Jaar / Maand / Dag",
+      "admin": "Beheerder",
+      "never": "nooit"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Sessies actief houden",
@@ -3126,7 +3128,6 @@
         "installIdReset": "Installatie-id gereset"
       },
       "appearanceControls": {
-        "theme": "Thema",
         "accentColor": "Accentkleur",
         "sameAsServer": "Hetzelfde als {{server}}",
         "accentOfTheme": "Van het thema zelf",
@@ -3594,7 +3595,7 @@
       "resetTerminalSettings": "Terminalinstellingen resetten?",
       "themeFontSizeCursorBell": "Thema, lettertype, grootte, cursor, bel en de rest gaan terug naar de standaardwaarden.",
       "reset": "Resetten",
-      "followsAppTheme": "Volgt app-thema"
+      "followsAppTheme": "App-thema"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "Kan 2FA-instelling niet starten",

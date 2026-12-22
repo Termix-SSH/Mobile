@@ -954,9 +954,9 @@
       "dockerDidNotAnswer": "Docker neodpovedá",
       "docker": "Docker",
       "noContainers": "Žiadne kontajnery",
-      "running": "beží",
-      "stopped": "zastavený",
-      "unhealthy": "nefunkčný"
+      "running": "Beží",
+      "stopped": "Zastavený",
+      "unhealthy": "Nefunkčný"
     },
     "dockerConsole": {
       "attachingTo": "Pripájanie k {{name}}...",
@@ -2731,7 +2731,7 @@
     "credentials2": "Poverenia",
     "savedPasswordsAndKeys": "Uložené heslá a kľúče",
     "refresh": "Obnoviť",
-    "rowDensityFollowsSettingsAppearance": "Hustota riadkov sa riadi Nastaveniami, Vzhľad.",
+    "rowDensityFollowsSettingsAppearance": "Hustota riadkov sa riadi nastaveniami vzhľadu.",
     "clearAllFilters": "Vymazať všetky filtre",
     "tags": "Štítky",
     "stopSelecting": "Zastaviť výber",
@@ -3095,7 +3095,9 @@
       "noUsersAvailable": "Žiadny používateľ nie je k dispozícii.",
       "expiresAtOptional": "Platnosť do (voliteľné)",
       "yyyyMmDd": "RR/MM/DD",
-      "yearMonthDay": "Rok / Mesiac / Deň"
+      "yearMonthDay": "Rok / Mesiac / Deň",
+      "admin": "Administrátor",
+      "never": "nikdy"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Ponechať relácie bežať",
@@ -3166,7 +3168,6 @@
         "installIdReset": "ID inštalácie bolo obnovené"
       },
       "appearanceControls": {
-        "theme": "Téma",
         "accentColor": "Akcentová farba",
         "sameAsServer": "Rovnaký ako {{server}}",
         "accentOfTheme": "Vlastná téma",
@@ -3634,7 +3635,7 @@
       "resetTerminalSettings": "Obnoviť nastavenia terminálu?",
       "themeFontSizeCursorBell": "Téma, písmo, veľkosť, kurzor, zvonenie a ostatné sa vrátia k predvoleným hodnotám.",
       "reset": "Obnoviť",
-      "followsAppTheme": "Sleduje tému aplikácie"
+      "followsAppTheme": "Téma aplikácie"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "Nepodarilo sa spustiť nastavenie 2FA",

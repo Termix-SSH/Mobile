@@ -940,9 +940,9 @@
       "dockerDidNotAnswer": "Docker het nie geantwoord nie",
       "docker": "Docker",
       "noContainers": "Geen behouers nie",
-      "running": "aktief",
-      "stopped": "gestop",
-      "unhealthy": "ongesond"
+      "running": "Hardloop",
+      "stopped": "Gestop",
+      "unhealthy": "Onsuiwer"
     },
     "dockerConsole": {
       "attachingTo": "Maak verbinding met {{name}}...",
@@ -2699,7 +2699,7 @@
     "credentials2": "Geloofsbewyse",
     "savedPasswordsAndKeys": "Opgeslate wagwoorde en sleutels",
     "refresh": "Verfris",
-    "rowDensityFollowsSettingsAppearance": "Rydigtheid volg Instellings, Voorkoms.",
+    "rowDensityFollowsSettingsAppearance": "Ry digtheid volg Instellings, Uiterlik.",
     "clearAllFilters": "Vee alle filters uit",
     "tags": "Etikette",
     "stopSelecting": "Stop met kies",
@@ -3055,7 +3055,9 @@
       "noUsersAvailable": "Geen gebruikers beskikbaar nie.",
       "expiresAtOptional": "Verval op (opsioneel)",
       "yyyyMmDd": "JJJJ/MM/DD",
-      "yearMonthDay": "Jaar / Maand / Dag"
+      "yearMonthDay": "Jaar / Maand / Dag",
+      "admin": "Admin",
+      "never": "nooit"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Hou sessies aktief",
@@ -3126,7 +3128,6 @@
         "installIdReset": "Installasie-ID teruggestel"
       },
       "appearanceControls": {
-        "theme": "Tema",
         "accentColor": "Aksentkleur",
         "sameAsServer": "Dieselfde as {{server}}",
         "accentOfTheme": "Die tema se eie",
@@ -3594,7 +3595,7 @@
       "resetTerminalSettings": "Stel terminaalinstellings terug?",
       "themeFontSizeCursorBell": "Tema, lettertipe, grootte, cursor, klok en die res gaan terug na die verstek.",
       "reset": "Stel terug",
-      "followsAppTheme": "Volg app-tema"
+      "followsAppTheme": "App-teema"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "Kon nie 2FA-opstelling begin nie",

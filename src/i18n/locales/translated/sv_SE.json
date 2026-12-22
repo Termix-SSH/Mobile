@@ -940,9 +940,9 @@
       "dockerDidNotAnswer": "Docker svarade inte",
       "docker": "Docker",
       "noContainers": "Inga behållare",
-      "running": "kör",
-      "stopped": "stoppad",
-      "unhealthy": "ohälsosam"
+      "running": "Kör",
+      "stopped": "Stoppad",
+      "unhealthy": "Ohälsosam"
     },
     "dockerConsole": {
       "attachingTo": "Ansluter till {{name}}...",
@@ -2699,7 +2699,7 @@
     "credentials2": "Inloggningsuppgifter",
     "savedPasswordsAndKeys": "Sparade lösenord och nycklar",
     "refresh": "Uppdatera",
-    "rowDensityFollowsSettingsAppearance": "Radtätheten följer Inställningar, Utseende.",
+    "rowDensityFollowsSettingsAppearance": "Radtäthet följer Inställningar, Utseende.",
     "clearAllFilters": "Rensa alla filter",
     "tags": "Taggar",
     "stopSelecting": "Sluta välja",
@@ -3055,7 +3055,9 @@
       "noUsersAvailable": "Inga användare tillgängliga.",
       "expiresAtOptional": "Utgår (valfritt)",
       "yyyyMmDd": "ÅÅÅÅ/MM/DD",
-      "yearMonthDay": "År / Månad / Dag"
+      "yearMonthDay": "År / Månad / Dag",
+      "admin": "Administratör",
+      "never": "aldrig"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Håll sessioner igång",
@@ -3126,7 +3128,6 @@
         "installIdReset": "Installations-ID återställt"
       },
       "appearanceControls": {
-        "theme": "Tema",
         "accentColor": "Accentfärg",
         "sameAsServer": "Samma som {{server}}",
         "accentOfTheme": "forms",
@@ -3594,7 +3595,7 @@
       "resetTerminalSettings": "Återställ terminalinställningar?",
       "themeFontSizeCursorBell": "Tema, typsnitt, storlek, markör, klocka och resten återgår till standardvärdena.",
       "reset": "Återställ",
-      "followsAppTheme": "Följer appens tema"
+      "followsAppTheme": "App-tema"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "Kunde inte starta 2FA-inställning",

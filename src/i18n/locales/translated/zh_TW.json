@@ -2682,7 +2682,7 @@
     "credentials2": "憑證",
     "savedPasswordsAndKeys": "已儲存的密碼與金鑰",
     "refresh": "重新整理",
-    "rowDensityFollowsSettingsAppearance": "列密度會遵循「設定」中的「外觀」設定。",
+    "rowDensityFollowsSettingsAppearance": "列密度遵循「設定」中的「外觀」。",
     "clearAllFilters": "清除所有篩選條件",
     "tags": "標籤",
     "stopSelecting": "停止選取",
@@ -3034,7 +3034,9 @@
       "noUsersAvailable": "沒有可用的使用者。",
       "expiresAtOptional": "過期時間（選填）",
       "yyyyMmDd": "YYYY/MM/DD",
-      "yearMonthDay": "年 / 月 / 日"
+      "yearMonthDay": "年 / 月 / 日",
+      "admin": "管理員",
+      "never": "永不"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "保持工作階段執行",
@@ -3105,7 +3107,6 @@
         "installIdReset": "安裝 ID 已重設"
       },
       "appearanceControls": {
-        "theme": "主題",
         "accentColor": "強調色",
         "sameAsServer": "與 {{server}} 相同",
         "accentOfTheme": "使用主題預設",
@@ -3573,7 +3574,7 @@
       "resetTerminalSettings": "要重設終端機設定嗎？",
       "themeFontSizeCursorBell": "主題、字型、大小、游標、提示音及其他設定將恢復為預設值。",
       "reset": "重設",
-      "followsAppTheme": "跟隨應用程式主題"
+      "followsAppTheme": "應用程式主題"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "無法啟動 2FA 設定",

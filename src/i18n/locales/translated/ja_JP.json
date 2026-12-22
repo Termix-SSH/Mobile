@@ -934,7 +934,7 @@
       "docker": "Docker",
       "noContainers": "コンテナなし",
       "running": "実行中",
-      "stopped": "停止済み",
+      "stopped": "停止中",
       "unhealthy": "異常"
     },
     "dockerConsole": {
@@ -2683,7 +2683,7 @@
     "credentials2": "認証情報",
     "savedPasswordsAndKeys": "保存されたパスワードと鍵",
     "refresh": "更新",
-    "rowDensityFollowsSettingsAppearance": "行密度は「設定」>「外観」に従います。",
+    "rowDensityFollowsSettingsAppearance": "行密度は「設定」の「外観」に従います。",
     "clearAllFilters": "すべてのフィルターをクリア",
     "tags": "タグ",
     "stopSelecting": "選択を中止",
@@ -3035,7 +3035,9 @@
       "noUsersAvailable": "利用可能なユーザーがありません。",
       "expiresAtOptional": "有効期限（任意）",
       "yyyyMmDd": "YYYY/MM/DD",
-      "yearMonthDay": "年 / 月 / 日"
+      "yearMonthDay": "年 / 月 / 日",
+      "admin": "管理者",
+      "never": "無期限"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "セッションを維持する",
@@ -3106,7 +3108,6 @@
         "installIdReset": "インストールIDがリセットされました"
       },
       "appearanceControls": {
-        "theme": "テーマ",
         "accentColor": "アクセントカラー",
         "sameAsServer": "{{server}} と同じ",
         "accentOfTheme": "テーマ既定",
@@ -3574,7 +3575,7 @@
       "resetTerminalSettings": "ターミナルの設定をリセットしますか？",
       "themeFontSizeCursorBell": "テーマ、フォント、サイズ、カーソル、ベル音などがデフォルトに戻ります。",
       "reset": "リセット",
-      "followsAppTheme": "アプリのテーマに従う"
+      "followsAppTheme": "アプリのテーマ"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "2FAのセットアップを開始できませんでした",

@@ -940,9 +940,9 @@
       "dockerDidNotAnswer": "Docker hat nicht geantwortet",
       "docker": "Docker",
       "noContainers": "Keine Container",
-      "running": "läuft",
-      "stopped": "gestoppt",
-      "unhealthy": "fehlerhaft"
+      "running": "Läuft",
+      "stopped": "Gestoppt",
+      "unhealthy": "Nicht gesund"
     },
     "dockerConsole": {
       "attachingTo": "Verbindung zu {{name}} wird hergestellt...",
@@ -2699,7 +2699,7 @@
     "credentials2": "Anmeldeinformationen",
     "savedPasswordsAndKeys": "Gespeicherte Passwörter und Schlüssel",
     "refresh": "Aktualisieren",
-    "rowDensityFollowsSettingsAppearance": "Die Zeilendichte richtet sich nach Einstellungen, Erscheinungsbild.",
+    "rowDensityFollowsSettingsAppearance": "Die Zeilendichte richtet sich nach den Einstellungen unter Aussehen.",
     "clearAllFilters": "Alle Filter löschen",
     "tags": "Tags",
     "stopSelecting": "Auswahl beenden",
@@ -3055,7 +3055,9 @@
       "noUsersAvailable": "Keine Benutzer verfügbar.",
       "expiresAtOptional": "Läuft ab am (optional)",
       "yyyyMmDd": "JJJJ/MM/TT",
-      "yearMonthDay": "Jahr / Monat / Tag"
+      "yearMonthDay": "Jahr / Monat / Tag",
+      "admin": "Administrator",
+      "never": "nie"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Sitzungen im Hintergrund behalten",
@@ -3126,7 +3128,6 @@
         "installIdReset": "Installations-ID zurückgesetzt"
       },
       "appearanceControls": {
-        "theme": "Design",
         "accentColor": "Akzentfarbe",
         "sameAsServer": "Wie bei {{server}}",
         "accentOfTheme": "Eigene des Designs",
@@ -3594,7 +3595,7 @@
       "resetTerminalSettings": "Terminal-Einstellungen zurücksetzen?",
       "themeFontSizeCursorBell": "Thema, Schriftart, Größe, Cursor, Glocke und der Rest werden auf die Standardeinstellungen zurückgesetzt.",
       "reset": "Zurücksetzen",
-      "followsAppTheme": "Folgt dem App-Design"
+      "followsAppTheme": "App-Design"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "2FA-Einrichtung konnte nicht gestartet werden",

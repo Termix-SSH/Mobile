@@ -940,9 +940,9 @@
       "dockerDidNotAnswer": "Το Docker δεν απάντησε",
       "docker": "Docker",
       "noContainers": "Κανένα περιβάλλον εκτέλεσης",
-      "running": "εκτελείται",
-      "stopped": "σταματημένο",
-      "unhealthy": "μη υγιές"
+      "running": "Εν λειτουργία",
+      "stopped": "Σταματημένο",
+      "unhealthy": "Μη υγιές"
     },
     "dockerConsole": {
       "attachingTo": "Σύνδεση με το {{name}}...",
@@ -3055,7 +3055,9 @@
       "noUsersAvailable": "Δεν υπάρχουν διαθέσιμοι χρήστες.",
       "expiresAtOptional": "Λήξη (προαιρετικό)",
       "yyyyMmDd": "ΕΕΕΕ/ΜΜ/ΗΗ",
-      "yearMonthDay": "Έτος / Μήνας / Ημέρα"
+      "yearMonthDay": "Έτος / Μήνας / Ημέρα",
+      "admin": "Διαχειριστής",
+      "never": "ποτέ"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Διατήρηση των συνεδριών ενεργών",
@@ -3126,7 +3128,6 @@
         "installIdReset": "Επαναφορά ID εγκατάστασης"
       },
       "appearanceControls": {
-        "theme": "Θέμα",
         "accentColor": "Χρώμα έμφασης",
         "sameAsServer": "Ίδιο με το {{server}}",
         "accentOfTheme": "Το δικό του θέματος",
@@ -3594,7 +3595,7 @@
       "resetTerminalSettings": "Επαναφορά ρυθμίσεων τερματικού;",
       "themeFontSizeCursorBell": "Το θέμα, η γραμματοσειρά, το μέγεθος, το курсор, το κουδούνι και τα υπόλοιπα επιστρέφουν στις προεπιλογές.",
       "reset": "Επαναφορά",
-      "followsAppTheme": "Ακολουθεί το θέμα της εφαρμογής"
+      "followsAppTheme": "Θέμα εφαρμογής"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "Αποτυχία εκκίνησης ρύθμισης 2FA",

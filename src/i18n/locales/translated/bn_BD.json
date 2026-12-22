@@ -940,8 +940,8 @@
       "dockerDidNotAnswer": "Docker কোনো উত্তর দেয়নি",
       "docker": "Docker",
       "noContainers": "কোনো কন্টেইনার নেই",
-      "running": "চালু আছে",
-      "stopped": "বন্ধ আছে",
+      "running": "চলছে",
+      "stopped": "বন্ধ",
       "unhealthy": "অস্বাস্থ্যকর"
     },
     "dockerConsole": {
@@ -2699,7 +2699,7 @@
     "credentials2": "ক্রেডেনশিয়াল",
     "savedPasswordsAndKeys": "সংরক্ষিত পাসওয়ার্ড এবং কী",
     "refresh": "রিফ্রেশ",
-    "rowDensityFollowsSettingsAppearance": "সারির ঘনত্ব সেটিংস, অ্যাপিয়ারেন্স অনুসরণ করে।",
+    "rowDensityFollowsSettingsAppearance": "সারির ঘনত্ব সেটিংস, লুক অনুসরণ করে।",
     "clearAllFilters": "সব ফিল্টার মুছুন",
     "tags": "ট্যাগ",
     "stopSelecting": "নির্বাচন বন্ধ করুন",
@@ -3055,7 +3055,9 @@
       "noUsersAvailable": "No users available.",
       "expiresAtOptional": "মেয়াদ শেষ হবে (ঐচ্ছিক)",
       "yyyyMmDd": "YYYY/MM/DD",
-      "yearMonthDay": "Year / Month / Day"
+      "yearMonthDay": "Year / Month / Day",
+      "admin": "অ্যাডমিন",
+      "never": "কখনোই নয়"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Keep sessions running",
@@ -3126,7 +3128,6 @@
         "installIdReset": "ইনস্টল আইডি রিসেট হয়েছে"
       },
       "appearanceControls": {
-        "theme": "থিম",
         "accentColor": "একসেন্ট রঙ",
         "sameAsServer": "{{server}} এর মতো",
         "accentOfTheme": "থিমের নিজস্ব",
@@ -3594,7 +3595,7 @@
       "resetTerminalSettings": "টার্মিনাল সেটিংস রিসেট করবেন?",
       "themeFontSizeCursorBell": "থিম, ফন্ট, আকার, কার্সর, বেল এবং বাকি সব ডিফল্টে ফিরে যাবে।",
       "reset": "রিসেট",
-      "followsAppTheme": "অ্যাপ থিম অনুসরণ করে"
+      "followsAppTheme": "অ্যাপ থিম"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "২এফএ সেটআপ শুরু করা যায়নি",

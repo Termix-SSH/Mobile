@@ -954,9 +954,9 @@
       "dockerDidNotAnswer": "Docker neatsako",
       "docker": "Docker",
       "noContainers": "Konteinerių nėra",
-      "running": "veikia",
-      "stopped": "sustabdytas",
-      "unhealthy": "nesveikas"
+      "running": "Veikia",
+      "stopped": "Sustabdyta",
+      "unhealthy": "Nesveika"
     },
     "dockerConsole": {
       "attachingTo": "Jungiamasi prie {{name}}...",
@@ -2731,7 +2731,7 @@
     "credentials2": "Prijungimo duomenys",
     "savedPasswordsAndKeys": "Išsaugoti slaptažodžiai ir raktai",
     "refresh": "Atnaujinti",
-    "rowDensityFollowsSettingsAppearance": "Eilučių tankumas priklauso nuo nustatymų „Išvaizda“.",
+    "rowDensityFollowsSettingsAppearance": "Eilučių tankis priklauso nuo Nustatymų, Išvaizdos.",
     "clearAllFilters": "Išvalyti visus filtrus",
     "tags": "Žymos",
     "stopSelecting": "Baigti pasirinkimą",
@@ -3095,7 +3095,9 @@
       "noUsersAvailable": "Naudotojų nėra.",
       "expiresAtOptional": "Galioja iki (nebūtina)",
       "yyyyMmDd": "MMMM/MM/DD",
-      "yearMonthDay": "Metai / Mėnuo / Diena"
+      "yearMonthDay": "Metai / Mėnuo / Diena",
+      "admin": "Administratorius",
+      "never": "niekada"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Laikyti sesijas veikiančias",
@@ -3166,7 +3168,6 @@
         "installIdReset": "Diegimo ID nustatytas iš naujo"
       },
       "appearanceControls": {
-        "theme": "Tema",
         "accentColor": "Akcento spalva",
         "sameAsServer": "Tokis pats kaip {{server}}",
         "accentOfTheme": "Temos numatytasis",
@@ -3634,7 +3635,7 @@
       "resetTerminalSettings": "Atstatyti terminalo nustatymus?",
       "themeFontSizeCursorBell": "Tema, šriftas, dydis, kursorius, signalas ir kiti nustatymai bus grąžinti į numatytuosius.",
       "reset": "Atstatyti",
-      "followsAppTheme": "Sekti programos temą"
+      "followsAppTheme": "Programos tema"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "Nepavyko pradėti 2FA nustatymo",

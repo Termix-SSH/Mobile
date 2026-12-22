@@ -947,9 +947,9 @@
       "dockerDidNotAnswer": "Docker no respondió",
       "docker": "Docker",
       "noContainers": "Sin contenedores",
-      "running": "ejecutándose",
-      "stopped": "detenido",
-      "unhealthy": "no saludable"
+      "running": "En ejecución",
+      "stopped": "Detenido",
+      "unhealthy": "No saludable"
     },
     "dockerConsole": {
       "attachingTo": "Conectando con {{name}}...",
@@ -3075,7 +3075,9 @@
       "noUsersAvailable": "No hay usuarios disponibles.",
       "expiresAtOptional": "Caduca el (opcional)",
       "yyyyMmDd": "AAAA/MM/DD",
-      "yearMonthDay": "Año / Mes / Día"
+      "yearMonthDay": "Año / Mes / Día",
+      "admin": "Administrador",
+      "never": "nunca"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Mantener sesiones activas",
@@ -3146,7 +3148,6 @@
         "installIdReset": "ID de instalación restablecido"
       },
       "appearanceControls": {
-        "theme": "Tema",
         "accentColor": "Color de acento",
         "sameAsServer": "Igual que {{server}}",
         "accentOfTheme": "El del tema",
@@ -3614,7 +3615,7 @@
       "resetTerminalSettings": "¿Restablecer la configuración del terminal?",
       "themeFontSizeCursorBell": "El tema, la fuente, el tamaño, el cursor, la campana y el resto vuelven a los valores predeterminados.",
       "reset": "Restablecer",
-      "followsAppTheme": "Seguir el tema de la app"
+      "followsAppTheme": "Tema de la aplicación"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "Error al iniciar la configuración de 2FA",

@@ -933,9 +933,9 @@
       "dockerDidNotAnswer": "Docker tidak menjawab",
       "docker": "Docker",
       "noContainers": "Tiada kontena",
-      "running": "berjalan",
-      "stopped": "berhenti",
-      "unhealthy": "tidak sihat"
+      "running": "Berjalan",
+      "stopped": "Berhenti",
+      "unhealthy": "Tidak sihat"
     },
     "dockerConsole": {
       "attachingTo": "Menyambung ke {{name}}...",
@@ -2683,7 +2683,7 @@
     "credentials2": "Kelayakan",
     "savedPasswordsAndKeys": "Kata laluan dan kunci yang disimpan",
     "refresh": "Muat semula",
-    "rowDensityFollowsSettingsAppearance": "Ketumpatan baris mengikuti Tetapan, Rupa.",
+    "rowDensityFollowsSettingsAppearance": "Ketumpatan baris mengikut Tetapan, Rupa.",
     "clearAllFilters": "Kosongkan semua penapis",
     "tags": "Tag",
     "stopSelecting": "Hentikan pemilihan",
@@ -3035,7 +3035,9 @@
       "noUsersAvailable": "Tiada pengguna tersedia.",
       "expiresAtOptional": "Tamat tempoh pada (pilihan)",
       "yyyyMmDd": "TTTT/BB/HH",
-      "yearMonthDay": "Tahun / Bulan / Hari"
+      "yearMonthDay": "Tahun / Bulan / Hari",
+      "admin": "Pentadbir",
+      "never": "tidak pernah"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Kekalkan sesi berjalan",
@@ -3106,7 +3108,6 @@
         "installIdReset": "ID pemasangan ditetapkan semula"
       },
       "appearanceControls": {
-        "theme": "Tema",
         "accentColor": "Warna aksen",
         "sameAsServer": "Sama seperti {{server}}",
         "accentOfTheme": "Tema asal",
@@ -3574,7 +3575,7 @@
       "resetTerminalSettings": "Set semula tetapan terminal?",
       "themeFontSizeCursorBell": "Tema, fon, saiz, kursor, loceng dan selebihnya kembali ke lalai.",
       "reset": "Set semula",
-      "followsAppTheme": "Ikuti tema aplikasi"
+      "followsAppTheme": "Tema aplikasi"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "Gagal memulakan persediaan 2FA",

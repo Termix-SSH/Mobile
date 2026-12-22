@@ -933,9 +933,9 @@
       "dockerDidNotAnswer": "Docker không phản hồi",
       "docker": "Docker",
       "noContainers": "Không có container",
-      "running": "đang chạy",
-      "stopped": "đã dừng",
-      "unhealthy": "không ổn định"
+      "running": "Đang chạy",
+      "stopped": "Đã dừng",
+      "unhealthy": "Không ổn định"
     },
     "dockerConsole": {
       "attachingTo": "Đang kết nối với {{name}}...",
@@ -3035,7 +3035,9 @@
       "noUsersAvailable": "Không có người dùng khả dụng.",
       "expiresAtOptional": "Hết hạn vào (tùy chọn)",
       "yyyyMmDd": "NNNN/TT/Ng",
-      "yearMonthDay": "Năm / Tháng / Ngày"
+      "yearMonthDay": "Năm / Tháng / Ngày",
+      "admin": "Quản trị viên",
+      "never": "không bao giờ"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Giữ phiên chạy",
@@ -3106,7 +3108,6 @@
         "installIdReset": "Đã đặt lại ID cài đặt"
       },
       "appearanceControls": {
-        "theme": "Giao diện",
         "accentColor": "Màu nhấn",
         "sameAsServer": "Giống {{server}}",
         "accentOfTheme": "Màu chủ đề mặc định",
@@ -3574,7 +3575,7 @@
       "resetTerminalSettings": "Đặt lại cài đặt terminal?",
       "themeFontSizeCursorBell": "Giao diện, phông chữ, cỡ chữ, con trỏ, âm thanh cảnh báo và các mục khác sẽ quay về mặc định.",
       "reset": "Đặt lại",
-      "followsAppTheme": "Theo giao diện ứng dụng"
+      "followsAppTheme": "Giao diện ứng dụng"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "Không thể bắt đầu thiết lập 2FA",

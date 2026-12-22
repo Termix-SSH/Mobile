@@ -940,9 +940,9 @@
       "dockerDidNotAnswer": "Docker yanıt vermedi",
       "docker": "Docker",
       "noContainers": "Konteyner yok",
-      "running": "çalışıyor",
-      "stopped": "durduruldu",
-      "unhealthy": "sağlıksız"
+      "running": "Çalışıyor",
+      "stopped": "Durduruldu",
+      "unhealthy": "Sağlıksız"
     },
     "dockerConsole": {
       "attachingTo": "{{name}} bağlanılıyor...",
@@ -2699,7 +2699,7 @@
     "credentials2": "Kimlik Bilgileri",
     "savedPasswordsAndKeys": "Kaydedilmiş şifreler ve anahtarlar",
     "refresh": "Yenile",
-    "rowDensityFollowsSettingsAppearance": "Satır yoğunluğu Ayarlar, Görünüm’e göre değişir.",
+    "rowDensityFollowsSettingsAppearance": "Satır yoğunluğu Ayarlar, Görünüm'e uyar.",
     "clearAllFilters": "Tüm filtreleri temizle",
     "tags": "Etiketler",
     "stopSelecting": "Seçimi durdur",
@@ -3055,7 +3055,9 @@
       "noUsersAvailable": "Kullanılabilir kullanıcı yok.",
       "expiresAtOptional": "Bitiş tarihi (isteğe bağlı)",
       "yyyyMmDd": "YYYY/AA/GG",
-      "yearMonthDay": "Yıl / Ay / Gün"
+      "yearMonthDay": "Yıl / Ay / Gün",
+      "admin": "Yönetici",
+      "never": "asla"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Oturumları çalışır durumda tut",
@@ -3126,7 +3128,6 @@
         "installIdReset": "Kurulum kimliği sıfırlandı"
       },
       "appearanceControls": {
-        "theme": "Tema",
         "accentColor": "Vurgu rengi",
         "sameAsServer": "{{server}} ile aynı",
         "accentOfTheme": "Temaya ait",
@@ -3594,7 +3595,7 @@
       "resetTerminalSettings": "Terminal ayarları sıfırlansın mı?",
       "themeFontSizeCursorBell": "Tema, yazı tipi, boyut, imleç, zil ve geri kalanı varsayılana döner.",
       "reset": "Sıfırla",
-      "followsAppTheme": "Uygulama temasını takip eder"
+      "followsAppTheme": "Uygulama teması"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "2FA kurulumu başlatılamadı",

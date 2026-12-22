@@ -940,9 +940,9 @@
       "dockerDidNotAnswer": "A Docker nem válaszolt",
       "docker": "Docker",
       "noContainers": "Nincs konténer",
-      "running": "fut",
-      "stopped": "leállítva",
-      "unhealthy": "hibás"
+      "running": "Fut",
+      "stopped": "Leállítva",
+      "unhealthy": "Nem megfelelő állapot"
     },
     "dockerConsole": {
       "attachingTo": "Csatlakozás a(z) {{name}} elemhez...",
@@ -2699,7 +2699,7 @@
     "credentials2": "Hitelesítő adatok",
     "savedPasswordsAndKeys": "Mentett jelszavak és kulcsok",
     "refresh": "Frissítés",
-    "rowDensityFollowsSettingsAppearance": "A sűrűség a Beállítások, Megjelenés szerint változik.",
+    "rowDensityFollowsSettingsAppearance": "A sorok sűrűsége a Beállítások, Megjelenés szerint változik.",
     "clearAllFilters": "Összes szűrő törlése",
     "tags": "Címkék",
     "stopSelecting": "Kijelölés leállítása",
@@ -3055,7 +3055,9 @@
       "noUsersAvailable": "Nincsenek elérhető felhasználók.",
       "expiresAtOptional": "Lejárat (opcionális)",
       "yyyyMmDd": "ÉÉÉÉ/HH/NN",
-      "yearMonthDay": "Év / Hónap / Nap"
+      "yearMonthDay": "Év / Hónap / Nap",
+      "admin": "Adminisztrátor",
+      "never": "soha"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Munkamenetek futtatása háttérben",
@@ -3126,7 +3128,6 @@
         "installIdReset": "Telepítési azonosító visszaállítva"
       },
       "appearanceControls": {
-        "theme": "Téma",
         "accentColor": "Kiemelő szín",
         "sameAsServer": "Ugyanaz, mint a(z) {{server}}",
         "accentOfTheme": "A téma sajátja",
@@ -3594,7 +3595,7 @@
       "resetTerminalSettings": "Visszaállítja a terminál beállításait?",
       "themeFontSizeCursorBell": "A téma, betűtípus, méret, kurzor, hangjelzés és a többi visszaáll az alapértelmezettre.",
       "reset": "Visszaállítás",
-      "followsAppTheme": "Követi az alkalmazás témáját"
+      "followsAppTheme": "Alkalmazás témája"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "A 2FA beállítása nem sikerült",

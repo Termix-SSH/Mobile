@@ -947,9 +947,9 @@
       "dockerDidNotAnswer": "Docker non ha risposto",
       "docker": "Docker",
       "noContainers": "Nessun container",
-      "running": "in esecuzione",
-      "stopped": "fermato",
-      "unhealthy": "non sano"
+      "running": "In esecuzione",
+      "stopped": "Fermato",
+      "unhealthy": "Non sano"
     },
     "dockerConsole": {
       "attachingTo": "Connessione a {{name}}...",
@@ -2715,7 +2715,7 @@
     "credentials2": "Credenziali",
     "savedPasswordsAndKeys": "Password e chiavi salvate",
     "refresh": "Aggiorna",
-    "rowDensityFollowsSettingsAppearance": "La densità delle righe segue Impostazioni, Aspetto.",
+    "rowDensityFollowsSettingsAppearance": "La densità delle righe segue le Impostazioni, Aspetto.",
     "clearAllFilters": "Cancella tutti i filtri",
     "tags": "Tag",
     "stopSelecting": "Interrompi selezione",
@@ -3075,7 +3075,9 @@
       "noUsersAvailable": "Nessun utente disponibile.",
       "expiresAtOptional": "Scade il (opzionale)",
       "yyyyMmDd": "AAAA/MM/GG",
-      "yearMonthDay": "Anno / Mese / Giorno"
+      "yearMonthDay": "Anno / Mese / Giorno",
+      "admin": "Amministratore",
+      "never": "mai"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Mantieni le sessioni attive",
@@ -3146,7 +3148,6 @@
         "installIdReset": "ID installazione reimpostato"
       },
       "appearanceControls": {
-        "theme": "Tema",
         "accentColor": "Colore di accento",
         "sameAsServer": "Uguale a {{server}}",
         "accentOfTheme": "Quello del tema",
@@ -3614,7 +3615,7 @@
       "resetTerminalSettings": "Ripristinare le impostazioni del terminale?",
       "themeFontSizeCursorBell": "Tema, carattere, dimensione, cursore, suono e il resto torneranno ai valori predefiniti.",
       "reset": "Ripristina",
-      "followsAppTheme": "Segui il tema dell'app"
+      "followsAppTheme": "Tema dell'app"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "Impossibile avviare la configurazione dell'autenticazione a due fattori",

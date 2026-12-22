@@ -970,7 +970,7 @@
       "noContainers": "لا توجد حاويات",
       "running": "يعمل",
       "stopped": "متوقف",
-      "unhealthy": "غير مستقر"
+      "unhealthy": "غير سليم"
     },
     "dockerConsole": {
       "attachingTo": "جارٍ الاتصال بـ {{name}}...",
@@ -3135,7 +3135,9 @@
       "noUsersAvailable": "لا يوجد مستخدمون متاحون.",
       "expiresAtOptional": "ينتهي في (اختياري)",
       "yyyyMmDd": "YYYY/MM/DD",
-      "yearMonthDay": "السنة / الشهر / اليوم"
+      "yearMonthDay": "السنة / الشهر / اليوم",
+      "admin": "مدير",
+      "never": "أبداً"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "إبقاء الجلسات تعمل",
@@ -3206,7 +3208,6 @@
         "installIdReset": "تم إعادة تعيين معرف التثبيت"
       },
       "appearanceControls": {
-        "theme": "السمة",
         "accentColor": "لون التمييز",
         "sameAsServer": "نفس {{server}}",
         "accentOfTheme": "لون السمة الافتراضي",
@@ -3674,7 +3675,7 @@
       "resetTerminalSettings": "إعادة تعيين إعدادات الطرفية؟",
       "themeFontSizeCursorBell": "سيتم إعادة السمة، والخط، والحجم، والمؤشر، والتنبيه، والباقي إلى الإعدادات الافتراضية.",
       "reset": "إعادة تعيين",
-      "followsAppTheme": "يتبع سمة التطبيق"
+      "followsAppTheme": "سمة التطبيق"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "فشل بدء إعداد المصادقة الثنائية",

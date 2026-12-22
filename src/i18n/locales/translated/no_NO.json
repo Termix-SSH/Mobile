@@ -940,9 +940,9 @@
       "dockerDidNotAnswer": "Docker svarte ikke",
       "docker": "Docker",
       "noContainers": "Ingen containere",
-      "running": "kjører",
-      "stopped": "stoppet",
-      "unhealthy": "usunt"
+      "running": "Kjører",
+      "stopped": "Stoppet",
+      "unhealthy": "Usunt"
     },
     "dockerConsole": {
       "attachingTo": "Kobler til {{name}}...",
@@ -3055,7 +3055,9 @@
       "noUsersAvailable": "Ingen brukere tilgjengelige.",
       "expiresAtOptional": "Utløper (valgfritt)",
       "yyyyMmDd": "ÅÅÅÅ/MM/DD",
-      "yearMonthDay": "År / Måned / Dag"
+      "yearMonthDay": "År / Måned / Dag",
+      "admin": "Administrator",
+      "never": "aldri"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Hold økter i gang",
@@ -3126,7 +3128,6 @@
         "installIdReset": "Installasjons-ID tilbakestilt"
       },
       "appearanceControls": {
-        "theme": "Tema",
         "accentColor": "Accentfarge",
         "sameAsServer": "Samme som {{server}}",
         "accentOfTheme": "Temaets egen",
@@ -3594,7 +3595,7 @@
       "resetTerminalSettings": "Tilbakestill terminalinnstillinger?",
       "themeFontSizeCursorBell": "Tema, skrifttype, størrelse, markør, lydsignal og resten tilbakestilles til standard.",
       "reset": "Tilbakestill",
-      "followsAppTheme": "Følg appens tema"
+      "followsAppTheme": "App-tema"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "Kunne ikke starte 2FA-oppsett",

@@ -947,9 +947,9 @@
       "dockerDidNotAnswer": "Docker n'a pas répondu",
       "docker": "Docker",
       "noContainers": "Aucun conteneur",
-      "running": "en cours",
-      "stopped": "arrêté",
-      "unhealthy": "défectueux"
+      "running": "En cours d'exécution",
+      "stopped": "Arrêté",
+      "unhealthy": "Défectueux"
     },
     "dockerConsole": {
       "attachingTo": "Connexion à {{name}}...",
@@ -2715,7 +2715,7 @@
     "credentials2": "Identifiants",
     "savedPasswordsAndKeys": "Mots de passe et clés sauvegardés",
     "refresh": "Actualiser",
-    "rowDensityFollowsSettingsAppearance": "La densité des lignes suit les Paramètres, Apparence.",
+    "rowDensityFollowsSettingsAppearance": "La densité des lignes suit les paramètres d'apparence.",
     "clearAllFilters": "Effacer tous les filtres",
     "tags": "Étiquettes",
     "stopSelecting": "Arrêter la sélection",
@@ -3075,7 +3075,9 @@
       "noUsersAvailable": "Aucun utilisateur disponible.",
       "expiresAtOptional": "Expire le (facultatif)",
       "yyyyMmDd": "AAAA/MM/JJ",
-      "yearMonthDay": "Année / Mois / Jour"
+      "yearMonthDay": "Année / Mois / Jour",
+      "admin": "Administrateur",
+      "never": "jamais"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Garder les sessions actives",
@@ -3146,7 +3148,6 @@
         "installIdReset": "ID d'installation réinitialisé"
       },
       "appearanceControls": {
-        "theme": "Thème",
         "accentColor": "Couleur d'accentuation",
         "sameAsServer": "Identique à {{server}}",
         "accentOfTheme": "Celui du thème",
@@ -3614,7 +3615,7 @@
       "resetTerminalSettings": "Réinitialiser les paramètres du terminal ?",
       "themeFontSizeCursorBell": "Le thème, la police, la taille, le curseur, la sonnerie et le reste reviennent aux valeurs par défaut.",
       "reset": "Réinitialiser",
-      "followsAppTheme": "Suit le thème de l'application"
+      "followsAppTheme": "Thème de l'application"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "Échec du démarrage de la configuration de l'authentification à deux facteurs",

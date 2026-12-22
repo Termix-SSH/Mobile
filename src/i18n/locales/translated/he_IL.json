@@ -947,7 +947,7 @@
       "dockerDidNotAnswer": "Docker לא ענה",
       "docker": "Docker",
       "noContainers": "אין מיכלים",
-      "running": "פעיל",
+      "running": "פועל",
       "stopped": "עצור",
       "unhealthy": "לא תקין"
     },
@@ -2715,7 +2715,7 @@
     "credentials2": "אישורים",
     "savedPasswordsAndKeys": "סיסמאות ומפתחות שמורים",
     "refresh": "רענן",
-    "rowDensityFollowsSettingsAppearance": "צפיפות שורות עוקבת אחר הגדרות, מראה.",
+    "rowDensityFollowsSettingsAppearance": "צפיפות השורות עוקבת אחר הגדרות, מראה.",
     "clearAllFilters": "נקה את כל הסינונים",
     "tags": "תגיות",
     "stopSelecting": "הפסק בחירה",
@@ -3075,7 +3075,9 @@
       "noUsersAvailable": "אין משתמשים זמינים.",
       "expiresAtOptional": "תוקף פג ב-(אופציונלי)",
       "yyyyMmDd": "YYYY/MM/DD",
-      "yearMonthDay": "שנה / חודש / יום"
+      "yearMonthDay": "שנה / חודש / יום",
+      "admin": "מנהל מערכת",
+      "never": "לעולם לא"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "שמור על הפעלת הפעלות ברקע",
@@ -3146,7 +3148,6 @@
         "installIdReset": "מזהה ההתקנה אופס"
       },
       "appearanceControls": {
-        "theme": "ערכת נושא",
         "accentColor": "צבע הדגשה",
         "sameAsServer": "כמו ב-{{server}}",
         "accentOfTheme": "של הערכת המראה",
@@ -3614,7 +3615,7 @@
       "resetTerminalSettings": "לאפס הגדרות מסוף?",
       "themeFontSizeCursorBell": "ערכת נושא, גופן, גודל, סמן, צלצול ושאר ההגדרות יוחזרו לברירת המחדל.",
       "reset": "אפס",
-      "followsAppTheme": "עוקב אחר ערכת הנושא של האפליקציה"
+      "followsAppTheme": "ערכת נושא של האפליקציה"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "התחלת הגדרת 2FA נכשלה",

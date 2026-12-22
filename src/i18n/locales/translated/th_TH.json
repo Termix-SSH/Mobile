@@ -2683,7 +2683,7 @@
     "credentials2": "ข้อมูลรับรอง",
     "savedPasswordsAndKeys": "รหัสผ่านและคีย์ที่บันทึกไว้",
     "refresh": "รีเฟรช",
-    "rowDensityFollowsSettingsAppearance": "ความหนาแน่นของแถวจะตามการตั้งค่า, ธีม",
+    "rowDensityFollowsSettingsAppearance": "ความหนาแน่นของแถวจะปรับตามการตั้งค่า > ธีม",
     "clearAllFilters": "ล้างตัวกรองทั้งหมด",
     "tags": "แท็ก",
     "stopSelecting": "หยุดการเลือก",
@@ -3035,7 +3035,9 @@
       "noUsersAvailable": "ไม่มีผู้ใช้ที่พร้อมใช้งาน",
       "expiresAtOptional": "หมดอายุเมื่อ (ไม่บังคับ)",
       "yyyyMmDd": "ปป/ดด/วว",
-      "yearMonthDay": "ปี / เดือน / วัน"
+      "yearMonthDay": "ปี / เดือน / วัน",
+      "admin": "ผู้ดูแลระบบ",
+      "never": "ไม่มีกำหนด"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "ให้เซสชันทำงานต่อไป",
@@ -3106,7 +3108,6 @@
         "installIdReset": "รีเซ็ตรหัสการติดตั้งแล้ว"
       },
       "appearanceControls": {
-        "theme": "ธีม",
         "accentColor": "สีเน้น",
         "sameAsServer": "เหมือนกับ {{server}}",
         "accentOfTheme": "ใช้สีเน้นของธีม",
@@ -3574,7 +3575,7 @@
       "resetTerminalSettings": "รีเซ็ตการตั้งค่าเทอร์มินัลหรือไม่",
       "themeFontSizeCursorBell": "ธีม ฟอนต์ ขนาด เคอร์เซอร์ เสียงแจ้งเตือน และอื่นๆ จะกลับเป็นค่าเริ่มต้น",
       "reset": "รีเซ็ต",
-      "followsAppTheme": "ตามธีมของแอป"
+      "followsAppTheme": "ธีมแอป"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "เริ่มการตั้งค่า 2FA ล้มเหลว",

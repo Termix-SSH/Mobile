@@ -940,9 +940,9 @@
       "dockerDidNotAnswer": "Docker ei vastanud",
       "docker": "Docker",
       "noContainers": "Konteinereid pole",
-      "running": "töötab",
-      "stopped": "peatatud",
-      "unhealthy": "ebatervislik"
+      "running": "Töötab",
+      "stopped": "Peatatud",
+      "unhealthy": "Ebatervislik"
     },
     "dockerConsole": {
       "attachingTo": "Ühenduse loomine {{name}}-ga...",
@@ -2699,7 +2699,7 @@
     "credentials2": "Sisselogimisandmed",
     "savedPasswordsAndKeys": "Salvestatud paroolid ja võtmed",
     "refresh": "Värskenda",
-    "rowDensityFollowsSettingsAppearance": "Ridade tihedus järgib seadeid, välimust.",
+    "rowDensityFollowsSettingsAppearance": "Ridade tihedus järgib seadeid, välimus.",
     "clearAllFilters": "Tühjenda kõik filtrid",
     "tags": "Sildid",
     "stopSelecting": "Lõpeta valimine",
@@ -3055,7 +3055,9 @@
       "noUsersAvailable": "Kasutajaid pole saadaval.",
       "expiresAtOptional": "Aegub (valikuline)",
       "yyyyMmDd": "AAAA/KK/PP",
-      "yearMonthDay": "Aasta / Kuu / Päev"
+      "yearMonthDay": "Aasta / Kuu / Päev",
+      "admin": "Administraator",
+      "never": "mitte kunagi"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Hoia sessioonid töötamas",
@@ -3126,7 +3128,6 @@
         "installIdReset": "Paigalduse ID lähtestatud"
       },
       "appearanceControls": {
-        "theme": "Teema",
         "accentColor": "Aktsentvärv",
         "sameAsServer": "Sama mis {{server}}",
         "accentOfTheme": "Teema enda",
@@ -3594,7 +3595,7 @@
       "resetTerminalSettings": "Kas taastada terminali seaded?",
       "themeFontSizeCursorBell": "Teema, font, suurus, kursor, helisignaal ja muu taastatakse vaikeväärtustele.",
       "reset": "Taasta",
-      "followsAppTheme": "Järgneb rakenduse teemale"
+      "followsAppTheme": "Rakenduse teema"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "Kaheastmelise autentimise seadistamine ei õnnestunud",
