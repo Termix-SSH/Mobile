@@ -3379,7 +3379,6 @@
       "sections": {
         "accountsAndSync": "Accounts en synchronisatie",
         "thisDeviceLinkedServersAnd": "Dit apparaat, gekoppelde servers en synchronisatie",
-        "appearance": "Uiterlijk",
         "themeAccentTextSizeAnd": "Taal, thema, accentkleur, tekstgrootte en dichtheid",
         "terminal": "Terminal",
         "fontColorsAndBackgroundSessions": "Lettertype, kleuren en achtergrondsessies",
@@ -3396,7 +3395,14 @@
         "backupAndData": "Back-up en gegevens",
         "backUpRestoreImportAnd": "Back-up maken, herstellen, importeren en exporteren",
         "aboutAndLogs": "Over en logs",
-        "versionAndLogsForBug": "Versie en logs voor bugrapporten"
+        "versionAndLogsForBug": "Versie en logs voor bugrapporten",
+        "look": "Uiterlijk"
+      },
+      "cards": {
+        "server": "Server",
+        "theme": "Thema",
+        "textAndLayout": "Tekst en indeling",
+        "usage": "Gebruiksstatistieken"
       }
     },
     "settings": "Instellingen",

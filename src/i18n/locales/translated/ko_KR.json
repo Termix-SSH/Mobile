@@ -3358,7 +3358,6 @@
       "sections": {
         "accountsAndSync": "계정 및 동기화",
         "thisDeviceLinkedServersAnd": "이 기기, 연결된 서버 및 동기화 항목",
-        "appearance": "모양",
         "themeAccentTextSizeAnd": "언어, 테마, 강조색, 글자 크기 및 밀도",
         "terminal": "터미널",
         "fontColorsAndBackgroundSessions": "글꼴, 색상 및 백그라운드 세션",
@@ -3375,7 +3374,14 @@
         "backupAndData": "백업 및 데이터",
         "backUpRestoreImportAnd": "백업, 복원, 가져오기 및 내보내기",
         "aboutAndLogs": "정보 및 로그",
-        "versionAndLogsForBug": "버전 및 버그 보고용 로그"
+        "versionAndLogsForBug": "버전 및 버그 보고용 로그",
+        "look": "외관"
+      },
+      "cards": {
+        "server": "서버",
+        "theme": "테마",
+        "textAndLayout": "텍스트 및 레이아웃",
+        "usage": "사용량 통계"
       }
     },
     "settings": "설정",

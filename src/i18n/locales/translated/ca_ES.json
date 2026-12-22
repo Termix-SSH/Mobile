@@ -3399,7 +3399,6 @@
       "sections": {
         "accountsAndSync": "Comptes i sincronització",
         "thisDeviceLinkedServersAnd": "Aquest dispositiu, servidors vinculats i què es sincronitza",
-        "appearance": "Aparença",
         "themeAccentTextSizeAnd": "Idioma, tema, accent, mida del text i densitat",
         "terminal": "Terminal",
         "fontColorsAndBackgroundSessions": "Tipus de lletra, colors i sessions en segon pla",
@@ -3416,7 +3415,14 @@
         "backupAndData": "Còpia de seguretat i dades",
         "backUpRestoreImportAnd": "Còpia de seguretat, restauració, importació i exportació",
         "aboutAndLogs": "Quant a i registres",
-        "versionAndLogsForBug": "Versió i registres per a informes d'errors"
+        "versionAndLogsForBug": "Versió i registres per a informes d'errors",
+        "look": "Aparença"
+      },
+      "cards": {
+        "server": "Servidor",
+        "theme": "Tema",
+        "textAndLayout": "Text i disseny",
+        "usage": "Estadístiques d'ús"
       }
     },
     "settings": "Configuració",

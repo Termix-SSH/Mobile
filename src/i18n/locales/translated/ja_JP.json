@@ -3359,7 +3359,6 @@
       "sections": {
         "accountsAndSync": "アカウントと同期",
         "thisDeviceLinkedServersAnd": "このデバイス、リンクされたサーバー、および同期対象",
-        "appearance": "外観",
         "themeAccentTextSizeAnd": "言語、テーマ、アクセントカラー、文字サイズ、密度",
         "terminal": "ターミナル",
         "fontColorsAndBackgroundSessions": "フォント、カラー、バックグラウンドセッション",
@@ -3376,7 +3375,14 @@
         "backupAndData": "バックアップとデータ",
         "backUpRestoreImportAnd": "バックアップ、復元、インポート、エクスポート",
         "aboutAndLogs": "概要とログ",
-        "versionAndLogsForBug": "バージョンとバグ報告用ログ"
+        "versionAndLogsForBug": "バージョンとバグ報告用ログ",
+        "look": "外観"
+      },
+      "cards": {
+        "server": "サーバー",
+        "theme": "テーマ",
+        "textAndLayout": "テキストとレイアウト",
+        "usage": "使用統計"
       }
     },
     "settings": "設定",

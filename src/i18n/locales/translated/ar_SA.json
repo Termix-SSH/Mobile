@@ -3459,7 +3459,6 @@
       "sections": {
         "accountsAndSync": "الحسابات والمزامنة",
         "thisDeviceLinkedServersAnd": "هذا الجهاز، والخوادم المرتبطة، وما يتم مزامنته",
-        "appearance": "المظهر",
         "themeAccentTextSizeAnd": "اللغة، والسمة، واللون المميز، وحجم النص والكثافة",
         "terminal": "الطرفية",
         "fontColorsAndBackgroundSessions": "الخط، والألوان، وجلسات الخلفية",
@@ -3476,7 +3475,14 @@
         "backupAndData": "النسخ الاحتياطي والبيانات",
         "backUpRestoreImportAnd": "النسخ الاحتياطي، والاستعادة، والاستيراد، والتصدير",
         "aboutAndLogs": "حول التطبيق والسجلات",
-        "versionAndLogsForBug": "الإصدار والسجلات لتقارير الأخطاء"
+        "versionAndLogsForBug": "الإصدار والسجلات لتقارير الأخطاء",
+        "look": "المظهر"
+      },
+      "cards": {
+        "server": "الخادم",
+        "theme": "السمة",
+        "textAndLayout": "النص والتخطيط",
+        "usage": "إحصائيات الاستخدام"
       }
     },
     "settings": "الإعدادات",

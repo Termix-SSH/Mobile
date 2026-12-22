@@ -3379,7 +3379,6 @@
       "sections": {
         "accountsAndSync": "অ্যাকাউন্ট এবং সিঙ্ক",
         "thisDeviceLinkedServersAnd": "এই ডিভাইস, লিঙ্ক করা সার্ভার এবং কী সিঙ্ক হয়",
-        "appearance": "অ্যাপিয়ারেন্স",
         "themeAccentTextSizeAnd": "ভাষা, থিম, অ্যাকসেন্ট, টেক্সট সাইজ এবং ডেনসিটি",
         "terminal": "টার্মিনাল",
         "fontColorsAndBackgroundSessions": "ফন্ট, রং এবং ব্যাকগ্রাউন্ড সেশন",
@@ -3396,7 +3395,14 @@
         "backupAndData": "ব্যাকআপ এবং ডেটা",
         "backUpRestoreImportAnd": "ব্যাকআপ, রিস্টোর, ইমপোর্ট এবং এক্সপোর্ট",
         "aboutAndLogs": "সম্পর্কে এবং লগ",
-        "versionAndLogsForBug": "সংস্করণ এবং বাগ রিপোর্টের জন্য লগ"
+        "versionAndLogsForBug": "সংস্করণ এবং বাগ রিপোর্টের জন্য লগ",
+        "look": "দৃশ্য"
+      },
+      "cards": {
+        "server": "সার্ভার",
+        "theme": "থিম",
+        "textAndLayout": "টেক্সট এবং লেআউট",
+        "usage": "ব্যবহার পরিসংখ্যান"
       }
     },
     "settings": "সেটিংস",

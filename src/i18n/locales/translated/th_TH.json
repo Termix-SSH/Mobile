@@ -3359,7 +3359,6 @@
       "sections": {
         "accountsAndSync": "บัญชีและการซิงค์",
         "thisDeviceLinkedServersAnd": "อุปกรณ์นี้ เซิร์ฟเวอร์ที่เชื่อมโยง และสิ่งที่ซิงค์",
-        "appearance": "รูปลักษณ์",
         "themeAccentTextSizeAnd": "ภาษา ธีม สีเน้น ขนาดข้อความ และความหนาแน่น",
         "terminal": "เทอร์มินัล",
         "fontColorsAndBackgroundSessions": "ฟอนต์ สี และเซสชันพื้นหลัง",
@@ -3376,7 +3375,14 @@
         "backupAndData": "การสำรองข้อมูลและข้อมูล",
         "backUpRestoreImportAnd": "สำรอง คืนค่า นำเข้า และส่งออก",
         "aboutAndLogs": "เกี่ยวกับและบันทึกเหตุการณ์",
-        "versionAndLogsForBug": "เวอร์ชันและบันทึกเหตุการณ์สำหรับรายงานข้อผิดพลาด"
+        "versionAndLogsForBug": "เวอร์ชันและบันทึกเหตุการณ์สำหรับรายงานข้อผิดพลาด",
+        "look": "รูปลักษณ์"
+      },
+      "cards": {
+        "server": "เซิร์ฟเวอร์",
+        "theme": "ธีม",
+        "textAndLayout": "ข้อความและการจัดวาง",
+        "usage": "สถิติการใช้งาน"
       }
     },
     "settings": "การตั้งค่า",

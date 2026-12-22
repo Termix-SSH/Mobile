@@ -3399,7 +3399,6 @@
       "sections": {
         "accountsAndSync": "Računi i sinkronizacija",
         "thisDeviceLinkedServersAnd": "Ovaj uređaj, povezani poslužitelji i što se sinkronizira",
-        "appearance": "Izgled",
         "themeAccentTextSizeAnd": "Jezik, tema, naglasak, veličina teksta i gustoća",
         "terminal": "Terminal",
         "fontColorsAndBackgroundSessions": "Font, boje i pozadinske sesije",
@@ -3416,7 +3415,14 @@
         "backupAndData": "Sigurnosna kopija i podaci",
         "backUpRestoreImportAnd": "Sigurnosna kopija, vraćanje, uvoz i izvoz",
         "aboutAndLogs": "O aplikaciji i dnevnici",
-        "versionAndLogsForBug": "Verzija i dnevnici za prijavu grešaka"
+        "versionAndLogsForBug": "Verzija i dnevnici za prijavu grešaka",
+        "look": "Izgled"
+      },
+      "cards": {
+        "server": "Poslužitelj",
+        "theme": "Tema",
+        "textAndLayout": "Tekst i raspored",
+        "usage": "Statistika korištenja"
       }
     },
     "settings": "Postavke",

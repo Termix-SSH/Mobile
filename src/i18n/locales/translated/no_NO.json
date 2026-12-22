@@ -3379,7 +3379,6 @@
       "sections": {
         "accountsAndSync": "Kontoer og synkronisering",
         "thisDeviceLinkedServersAnd": "Denne enheten, koblet servere og hva som synkroniseres",
-        "appearance": "Utseende",
         "themeAccentTextSizeAnd": "Språk, tema, aksentfarge, tekststørrelse og tetthet",
         "terminal": "Terminal",
         "fontColorsAndBackgroundSessions": "Skrifttype, farger og bakgrunnsøkter",
@@ -3396,7 +3395,14 @@
         "backupAndData": "Sikkerhetskopi og data",
         "backUpRestoreImportAnd": "Sikkerhetskopi, gjenoppretting, import og eksport",
         "aboutAndLogs": "Om og logger",
-        "versionAndLogsForBug": "Versjon og logger for feilrapporter"
+        "versionAndLogsForBug": "Versjon og logger for feilrapporter",
+        "look": "Utseende"
+      },
+      "cards": {
+        "server": "Server",
+        "theme": "Tema",
+        "textAndLayout": "Tekst og oppsett",
+        "usage": "Brukstatistikk"
       }
     },
     "settings": "Innstillinger",

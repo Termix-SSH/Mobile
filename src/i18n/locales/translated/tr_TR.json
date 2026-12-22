@@ -3379,7 +3379,6 @@
       "sections": {
         "accountsAndSync": "Hesaplar ve senkronizasyon",
         "thisDeviceLinkedServersAnd": "Bu cihaz, bağlı sunucular ve senkronize edilenler",
-        "appearance": "Görünüm",
         "themeAccentTextSizeAnd": "Dil, tema, vurgu rengi, yazı boyutu ve yoğunluk",
         "terminal": "Terminal",
         "fontColorsAndBackgroundSessions": "Yazı tipi, renkler ve arka plan oturumları",
@@ -3396,7 +3395,14 @@
         "backupAndData": "Yedekleme ve veriler",
         "backUpRestoreImportAnd": "Yedekle, geri yükle, içe ve dışa aktar",
         "aboutAndLogs": "Hakkında ve günlükler",
-        "versionAndLogsForBug": "Sürüm ve hata raporları için günlükler"
+        "versionAndLogsForBug": "Sürüm ve hata raporları için günlükler",
+        "look": "Görünüm"
+      },
+      "cards": {
+        "server": "Sunucu",
+        "theme": "Tema",
+        "textAndLayout": "Metin ve düzen",
+        "usage": "Kullanım istatistikleri"
       }
     },
     "settings": "Ayarlar",

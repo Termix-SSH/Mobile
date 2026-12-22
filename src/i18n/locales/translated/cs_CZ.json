@@ -3419,7 +3419,6 @@
       "sections": {
         "accountsAndSync": "Účty a synchronizace",
         "thisDeviceLinkedServersAnd": "Toto zařízení, propojené servery a synchronizace",
-        "appearance": "Vzhled",
         "themeAccentTextSizeAnd": "Jazyk, motiv, zvýraznění, velikost textu a hustota",
         "terminal": "Terminál",
         "fontColorsAndBackgroundSessions": "Písmo, barvy a relace na pozadí",
@@ -3436,7 +3435,14 @@
         "backupAndData": "Záloha a data",
         "backUpRestoreImportAnd": "Zálohování, obnovení, import a export",
         "aboutAndLogs": "O aplikaci a protokoly",
-        "versionAndLogsForBug": "Verze a protokoly pro hlášení chyb"
+        "versionAndLogsForBug": "Verze a protokoly pro hlášení chyb",
+        "look": "Vzhled"
+      },
+      "cards": {
+        "server": "Server",
+        "theme": "Motiv",
+        "textAndLayout": "Text a rozložení",
+        "usage": "Statistiky využití"
       }
     },
     "settings": "Nastavení",

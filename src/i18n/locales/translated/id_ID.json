@@ -3359,7 +3359,6 @@
       "sections": {
         "accountsAndSync": "Akun dan sinkronisasi",
         "thisDeviceLinkedServersAnd": "Perangkat ini, server yang terhubung, dan apa yang disinkronkan",
-        "appearance": "Tampilan",
         "themeAccentTextSizeAnd": "Bahasa, tema, aksen, ukuran teks, dan kepadatan",
         "terminal": "Terminal",
         "fontColorsAndBackgroundSessions": "Font, warna, dan sesi latar belakang",
@@ -3376,7 +3375,14 @@
         "backupAndData": "Cadangan dan data",
         "backUpRestoreImportAnd": "Cadangkan, pulihkan, impor, dan ekspor",
         "aboutAndLogs": "Tentang dan log",
-        "versionAndLogsForBug": "Versi dan log untuk laporan bug"
+        "versionAndLogsForBug": "Versi dan log untuk laporan bug",
+        "look": "Tampilan"
+      },
+      "cards": {
+        "server": "Server",
+        "theme": "Tema",
+        "textAndLayout": "Teks dan tata letak",
+        "usage": "Statistik penggunaan"
       }
     },
     "settings": "Pengaturan",

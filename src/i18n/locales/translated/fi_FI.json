@@ -3379,7 +3379,6 @@
       "sections": {
         "accountsAndSync": "Tilit ja synkronointi",
         "thisDeviceLinkedServersAnd": "Tämä laite, linkitetyt palvelimet ja synkronointi",
-        "appearance": "Ulkoasu",
         "themeAccentTextSizeAnd": "Kieli, teema, korostusväri, tekstin koko ja tiheys",
         "terminal": "Pääte",
         "fontColorsAndBackgroundSessions": "Fontti, värit ja taustasessiot",
@@ -3396,7 +3395,14 @@
         "backupAndData": "Varmuuskopiointi ja tiedot",
         "backUpRestoreImportAnd": "Varmuuskopiointi, palauttaminen, tuonti ja vienti",
         "aboutAndLogs": "Tietoja ja lokit",
-        "versionAndLogsForBug": "Versio ja virheraporttien lokit"
+        "versionAndLogsForBug": "Versio ja virheraporttien lokit",
+        "look": "Ulkoasu"
+      },
+      "cards": {
+        "server": "Palvelin",
+        "theme": "Teema",
+        "textAndLayout": "Teksti ja asettelu",
+        "usage": "Käyttötilastot"
       }
     },
     "settings": "Asetukset",

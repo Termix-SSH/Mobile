@@ -3379,7 +3379,6 @@
       "sections": {
         "accountsAndSync": "Fiókok és szinkronizálás",
         "thisDeviceLinkedServersAnd": "Ez az eszköz, összekapcsolt szerverek és a szinkronizált adatok",
-        "appearance": "Megjelenés",
         "themeAccentTextSizeAnd": "Nyelv, téma, kiemelő szín, szövegméret és sűrűség",
         "terminal": "Terminál",
         "fontColorsAndBackgroundSessions": "Betűtípus, színek és háttérfolyamatok",
@@ -3396,7 +3395,14 @@
         "backupAndData": "Biztonsági mentés és adatok",
         "backUpRestoreImportAnd": "Biztonsági mentés, visszaállítás, importálás és exportálás",
         "aboutAndLogs": "Névjegy és naplók",
-        "versionAndLogsForBug": "Verzió és naplók hibajelentésekhez"
+        "versionAndLogsForBug": "Verzió és naplók hibajelentésekhez",
+        "look": "Megjelenés"
+      },
+      "cards": {
+        "server": "Szerver",
+        "theme": "Téma",
+        "textAndLayout": "Szöveg és elrendezés",
+        "usage": "Használati statisztikák"
       }
     },
     "settings": "Beállítások",

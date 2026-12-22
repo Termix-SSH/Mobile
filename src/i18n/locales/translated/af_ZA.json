@@ -3379,7 +3379,6 @@
       "sections": {
         "accountsAndSync": "Rekeninge en sinkronisering",
         "thisDeviceLinkedServersAnd": "Hierdie toestel, gekoppelde bedieners en wat sinkroniseer",
-        "appearance": "Voorkoms",
         "themeAccentTextSizeAnd": "Taal, tema, aksent, teks grootte en digtheid",
         "terminal": "Terminaal",
         "fontColorsAndBackgroundSessions": "Lettertipe, kleure en agtergrond sessies",
@@ -3396,7 +3395,14 @@
         "backupAndData": "Terugvoer en data",
         "backUpRestoreImportAnd": "Terugvoer, herstel, invoer en uitvoer",
         "aboutAndLogs": "Oor en logboeke",
-        "versionAndLogsForBug": "Weergawe en logboeke vir foutverslae"
+        "versionAndLogsForBug": "Weergawe en logboeke vir foutverslae",
+        "look": "Uiterlik"
+      },
+      "cards": {
+        "server": "Bediener",
+        "theme": "Tema",
+        "textAndLayout": "Teks en uitleg",
+        "usage": "Gebruiksstatistieke"
       }
     },
     "settings": "Instellings",

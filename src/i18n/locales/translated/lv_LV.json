@@ -3399,7 +3399,6 @@
       "sections": {
         "accountsAndSync": "Konti un sinhronizācija",
         "thisDeviceLinkedServersAnd": "Šī ierīce, saistītie serveri un sinhronizācijas dati",
-        "appearance": "Izskats",
         "themeAccentTextSizeAnd": "Valoda, tēma, akcenta krāsa, teksta izmērs un blīvums",
         "terminal": "Terminālis",
         "fontColorsAndBackgroundSessions": "Fonts, krāsas un fona sesijas",
@@ -3416,7 +3415,14 @@
         "backupAndData": "Rezerves kopijas un dati",
         "backUpRestoreImportAnd": "Rezerves kopiju izveide, atjaunošana, importēšana un eksportēšana",
         "aboutAndLogs": "Par lietotni un žurnāli",
-        "versionAndLogsForBug": "Versija un žurnāli kļūdu ziņojumiem"
+        "versionAndLogsForBug": "Versija un žurnāli kļūdu ziņojumiem",
+        "look": "Izskats"
+      },
+      "cards": {
+        "server": "Serveris",
+        "theme": "Tēma",
+        "textAndLayout": "Teksts un izkārtojums",
+        "usage": "Lietošanas statistika"
       }
     },
     "settings": "Iestatījumi",

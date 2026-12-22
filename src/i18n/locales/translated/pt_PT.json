@@ -3399,7 +3399,6 @@
       "sections": {
         "accountsAndSync": "Contas e sincronização",
         "thisDeviceLinkedServersAnd": "Este dispositivo, servidores vinculados e sincronização",
-        "appearance": "Aparência",
         "themeAccentTextSizeAnd": "Idioma, tema, cor de destaque, tamanho do texto e densidade",
         "terminal": "Terminal",
         "fontColorsAndBackgroundSessions": "Fonte, cores e sessões em segundo plano",
@@ -3416,7 +3415,14 @@
         "backupAndData": "Cópia de segurança e dados",
         "backUpRestoreImportAnd": "Cópia de segurança, restauro, importação e exportação",
         "aboutAndLogs": "Sobre e registos",
-        "versionAndLogsForBug": "Versão e registos para relatórios de erros"
+        "versionAndLogsForBug": "Versão e registos para relatórios de erros",
+        "look": "Aparência"
+      },
+      "cards": {
+        "server": "Servidor",
+        "theme": "Tema",
+        "textAndLayout": "Texto e layout",
+        "usage": "Estatísticas de utilização"
       }
     },
     "settings": "Definições",

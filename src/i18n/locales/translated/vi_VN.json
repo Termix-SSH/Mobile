@@ -3359,7 +3359,6 @@
       "sections": {
         "accountsAndSync": "Tài khoản và đồng bộ",
         "thisDeviceLinkedServersAnd": "Thiết bị này, máy chủ liên kết và dữ liệu đồng bộ",
-        "appearance": "Giao diện",
         "themeAccentTextSizeAnd": "Ngôn ngữ, chủ đề, màu nhấn, kích thước chữ và mật độ",
         "terminal": "Terminal",
         "fontColorsAndBackgroundSessions": "Phông chữ, màu sắc và phiên làm việc nền",
@@ -3376,7 +3375,14 @@
         "backupAndData": "Sao lưu và dữ liệu",
         "backUpRestoreImportAnd": "Sao lưu, khôi phục, nhập và xuất",
         "aboutAndLogs": "Giới thiệu và nhật ký",
-        "versionAndLogsForBug": "Phiên bản và nhật ký cho báo cáo lỗi"
+        "versionAndLogsForBug": "Phiên bản và nhật ký cho báo cáo lỗi",
+        "look": "Giao diện"
+      },
+      "cards": {
+        "server": "Máy chủ",
+        "theme": "Giao diện",
+        "textAndLayout": "Văn bản và bố cục",
+        "usage": "Thống kê sử dụng"
       }
     },
     "settings": "Cài đặt",

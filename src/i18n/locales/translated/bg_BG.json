@@ -3379,7 +3379,6 @@
       "sections": {
         "accountsAndSync": "Акаунти и синхронизация",
         "thisDeviceLinkedServersAnd": "Това устройство, свързани сървъри и какво се синхронизира",
-        "appearance": "Изглед",
         "themeAccentTextSizeAnd": "Език, тема, акцент, размер на текста и плътност",
         "terminal": "Терминал",
         "fontColorsAndBackgroundSessions": "Шрифт, цветове и фонові сесии",
@@ -3396,7 +3395,14 @@
         "backupAndData": "Архив и данни",
         "backUpRestoreImportAnd": "Архивиране, възстановяване, импортиране и експортиране",
         "aboutAndLogs": "Относно и логове",
-        "versionAndLogsForBug": "Версия и логове за съобщения за грешки"
+        "versionAndLogsForBug": "Версия и логове за съобщения за грешки",
+        "look": "Изглед"
+      },
+      "cards": {
+        "server": "Сървър",
+        "theme": "Тема",
+        "textAndLayout": "Текст и оформление",
+        "usage": "Статистика за използване"
       }
     },
     "settings": "Настройки",

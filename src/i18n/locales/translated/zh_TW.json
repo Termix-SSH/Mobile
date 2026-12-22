@@ -3358,7 +3358,6 @@
       "sections": {
         "accountsAndSync": "帳戶與同步",
         "thisDeviceLinkedServersAnd": "本裝置、已連結的伺服器與同步項目",
-        "appearance": "外觀",
         "themeAccentTextSizeAnd": "語言、主題、強調色、文字大小與密度",
         "terminal": "終端機",
         "fontColorsAndBackgroundSessions": "字型、色彩與背景工作階段",
@@ -3375,7 +3374,14 @@
         "backupAndData": "備份與資料",
         "backUpRestoreImportAnd": "備份、還原、匯入與匯出",
         "aboutAndLogs": "關於與記錄",
-        "versionAndLogsForBug": "版本與錯誤回報記錄"
+        "versionAndLogsForBug": "版本與錯誤回報記錄",
+        "look": "外觀"
+      },
+      "cards": {
+        "server": "伺服器",
+        "theme": "主題",
+        "textAndLayout": "文字與版面配置",
+        "usage": "使用統計"
       }
     },
     "settings": "設定",

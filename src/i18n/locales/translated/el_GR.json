@@ -3379,7 +3379,6 @@
       "sections": {
         "accountsAndSync": "Λογαριασμοί και συγχρονισμός",
         "thisDeviceLinkedServersAnd": "Αυτό το device, συνδεδεμένοι servers και τι συγχρονίζεται",
-        "appearance": "Εμφάνιση",
         "themeAccentTextSizeAnd": "Γλώσσα, θέμα, χρώμα έμφασης, μέγεθος κειμένου και πυκνότητα",
         "terminal": "Τερματικό",
         "fontColorsAndBackgroundSessions": "Γραμματοσειρά, χρώματα και συνεδρίες στο παρασκήνιο",
@@ -3396,7 +3395,14 @@
         "backupAndData": "Αντίγραφα ασφαλείας και δεδομένα",
         "backUpRestoreImportAnd": "Αντίγραφα ασφαλείας, αποκατάσταση, εισαγωγή και εξαγωγή",
         "aboutAndLogs": "Σχετικά και αρχεία καταγραφής",
-        "versionAndLogsForBug": "Έκδοση και αρχεία καταγραφής για αναφορές σφαλμάτων"
+        "versionAndLogsForBug": "Έκδοση και αρχεία καταγραφής για αναφορές σφαλμάτων",
+        "look": "Εμφάνιση"
+      },
+      "cards": {
+        "server": "Διακομιστής",
+        "theme": "Θέμα",
+        "textAndLayout": "Κείμενο και διάταξη",
+        "usage": "Στατιστικά χρήσης"
       }
     },
     "settings": "Ρυθμίσεις",

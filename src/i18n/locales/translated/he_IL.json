@@ -3399,7 +3399,6 @@
       "sections": {
         "accountsAndSync": "חשבונות וסנכרון",
         "thisDeviceLinkedServersAnd": "המכשיר הזה, שרתים מקושרים ומה מסונכרן",
-        "appearance": "מראה",
         "themeAccentTextSizeAnd": "שפה, ערכת נושא, צבע הדגשה, גודל טקסט וצפיפות",
         "terminal": "טרמינל",
         "fontColorsAndBackgroundSessions": "גופן, צבעים וסשנים ברקע",
@@ -3416,7 +3415,14 @@
         "backupAndData": "גיבוי ונתונים",
         "backUpRestoreImportAnd": "גיבוי, שחזור, ייבוא וייצוא",
         "aboutAndLogs": "אודות ויומנים",
-        "versionAndLogsForBug": "גרסה ויומנים לדיווח על באגים"
+        "versionAndLogsForBug": "גרסה ויומנים לדיווח על באגים",
+        "look": "מראה"
+      },
+      "cards": {
+        "server": "שרת",
+        "theme": "ערכת נושא",
+        "textAndLayout": "טקסט ופריסה",
+        "usage": "סטטיסטיקות שימוש"
       }
     },
     "settings": "הגדרות",

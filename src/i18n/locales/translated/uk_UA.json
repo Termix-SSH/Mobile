@@ -3419,7 +3419,6 @@
       "sections": {
         "accountsAndSync": "Облікові записи та синхронізація",
         "thisDeviceLinkedServersAnd": "Цей пристрій, пов'язані сервери та синхронізація",
-        "appearance": "Зовнішній вигляд",
         "themeAccentTextSizeAnd": "Мова, тема, акцент, розмір тексту та щільність",
         "terminal": "Термінал",
         "fontColorsAndBackgroundSessions": "Шрифт, кольори та фонові сесії",
@@ -3436,7 +3435,14 @@
         "backupAndData": "Резервне копіювання та дані",
         "backUpRestoreImportAnd": "Резервне копіювання, відновлення, імпорт та експорт",
         "aboutAndLogs": "Про додаток та журнали",
-        "versionAndLogsForBug": "Версія та журнали для звітів про помилки"
+        "versionAndLogsForBug": "Версія та журнали для звітів про помилки",
+        "look": "Зовнішній вигляд"
+      },
+      "cards": {
+        "server": "Сервер",
+        "theme": "Тема",
+        "textAndLayout": "Текст та розмітка",
+        "usage": "Статистика використання"
       }
     },
     "settings": "Налаштування",

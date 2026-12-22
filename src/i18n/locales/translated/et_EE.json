@@ -3379,7 +3379,6 @@
       "sections": {
         "accountsAndSync": "Kontod ja sünkroonimine",
         "thisDeviceLinkedServersAnd": "See seade, seotud serverid ja sünkroonimine",
-        "appearance": "Välimus",
         "themeAccentTextSizeAnd": "Keel, teema, aktsentvärv, teksti suurus ja tihedus",
         "terminal": "Terminal",
         "fontColorsAndBackgroundSessions": "Font, värvid ja taustasessioonid",
@@ -3396,7 +3395,14 @@
         "backupAndData": "Varundamine ja andmed",
         "backUpRestoreImportAnd": "Varundamine, taastamine, import ja eksport",
         "aboutAndLogs": "Teave ja logid",
-        "versionAndLogsForBug": "Versioon ja logid veateadete jaoks"
+        "versionAndLogsForBug": "Versioon ja logid veateadete jaoks",
+        "look": "Välimus"
+      },
+      "cards": {
+        "server": "Server",
+        "theme": "Teema",
+        "textAndLayout": "Tekst ja paigutus",
+        "usage": "Kasutusstatistika"
       }
     },
     "settings": "Seaded",

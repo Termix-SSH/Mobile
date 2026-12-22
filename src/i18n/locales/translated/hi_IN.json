@@ -3379,7 +3379,6 @@
       "sections": {
         "accountsAndSync": "खाते और सिंक",
         "thisDeviceLinkedServersAnd": "यह डिवाइस, लिंक किए गए सर्वर और सिंक क्या होता है",
-        "appearance": "दिखावट",
         "themeAccentTextSizeAnd": "भाषा, थीम, एक्सेंट, टेक्स्ट साइज़ और घनत्व",
         "terminal": "टर्मिनल",
         "fontColorsAndBackgroundSessions": "फ़ॉन्ट, रंग और बैकग्राउंड सेशन्स",
@@ -3396,7 +3395,14 @@
         "backupAndData": "बैकअप और डेटा",
         "backUpRestoreImportAnd": "बैकअप, रीस्टोर, इम्पोर्ट और एक्सपोर्ट",
         "aboutAndLogs": "बारे में और लॉग",
-        "versionAndLogsForBug": "संस्करण और बग रिपोर्ट के लिए लॉग"
+        "versionAndLogsForBug": "संस्करण और बग रिपोर्ट के लिए लॉग",
+        "look": "दिखावट"
+      },
+      "cards": {
+        "server": "सर्वर",
+        "theme": "थीम",
+        "textAndLayout": "पाठ और लेआउट",
+        "usage": "उपयोग सांख्यिकी"
       }
     },
     "settings": "सेटिंग्स",

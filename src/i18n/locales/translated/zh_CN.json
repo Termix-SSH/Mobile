@@ -3358,7 +3358,6 @@
       "sections": {
         "accountsAndSync": "账户与同步",
         "thisDeviceLinkedServersAnd": "本机、已链接的服务器及同步内容",
-        "appearance": "外观",
         "themeAccentTextSizeAnd": "语言、主题、强调色、文字大小与密度",
         "terminal": "终端",
         "fontColorsAndBackgroundSessions": "字体、颜色与后台会话",
@@ -3375,7 +3374,14 @@
         "backupAndData": "备份与数据",
         "backUpRestoreImportAnd": "备份、恢复、导入与导出",
         "aboutAndLogs": "关于与日志",
-        "versionAndLogsForBug": "版本与用于错误报告的日志"
+        "versionAndLogsForBug": "版本与用于错误报告的日志",
+        "look": "外观"
+      },
+      "cards": {
+        "server": "服务器",
+        "theme": "主题",
+        "textAndLayout": "文本与布局",
+        "usage": "使用统计"
       }
     },
     "settings": "设置",

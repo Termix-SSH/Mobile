@@ -3419,7 +3419,6 @@
       "sections": {
         "accountsAndSync": "Paskyros ir sinchronizavimas",
         "thisDeviceLinkedServersAnd": "Šis įrenginys, susieti serveriai ir sinchronizavimo duomenys",
-        "appearance": "Išvaizda",
         "themeAccentTextSizeAnd": "Kalba, tema, akcentas, teksto dydis ir tankis",
         "terminal": "Terminalas",
         "fontColorsAndBackgroundSessions": "Šriftas, spalvos ir foninės sesijos",
@@ -3436,7 +3435,14 @@
         "backupAndData": "Atsarginė kopija ir duomenys",
         "backUpRestoreImportAnd": "Atsarginės kopijos, atkūrimas, importas ir eksportas",
         "aboutAndLogs": "Apie programą ir žurnalai",
-        "versionAndLogsForBug": "Versija ir žurnalai klaidų pranešimams"
+        "versionAndLogsForBug": "Versija ir žurnalai klaidų pranešimams",
+        "look": "Išvaizda"
+      },
+      "cards": {
+        "server": "Serveris",
+        "theme": "Tema",
+        "textAndLayout": "Tekstas ir išdėstymas",
+        "usage": "Naudojimo statistika"
       }
     },
     "settings": "Nustatymai",

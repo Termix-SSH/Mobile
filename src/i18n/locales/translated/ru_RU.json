@@ -3419,7 +3419,6 @@
       "sections": {
         "accountsAndSync": "Учетные записи и синхронизация",
         "thisDeviceLinkedServersAnd": "Это устройство, связанные серверы и синхронизация",
-        "appearance": "Внешний вид",
         "themeAccentTextSizeAnd": "Язык, тема, акцент, размер текста и плотность",
         "terminal": "Терминал",
         "fontColorsAndBackgroundSessions": "Шрифт, цвета и фоновые сессии",
@@ -3436,7 +3435,14 @@
         "backupAndData": "Резервное копирование и данные",
         "backUpRestoreImportAnd": "Резервное копирование, восстановление, импорт и экспорт",
         "aboutAndLogs": "О приложении и журналы",
-        "versionAndLogsForBug": "Версия и журналы для отчетов об ошибках"
+        "versionAndLogsForBug": "Версия и журналы для отчетов об ошибках",
+        "look": "Внешний вид"
+      },
+      "cards": {
+        "server": "Сервер",
+        "theme": "Тема",
+        "textAndLayout": "Текст и разметка",
+        "usage": "Статистика использования"
       }
     },
     "settings": "Настройки",

@@ -3399,7 +3399,6 @@
       "sections": {
         "accountsAndSync": "Conturi și sincronizare",
         "thisDeviceLinkedServersAnd": "Acest dispozitiv, serverele conectate și ce se sincronizează",
-        "appearance": "Aspect",
         "themeAccentTextSizeAnd": "Limba, tema, culoarea accent, dimensiunea textului și densitatea",
         "terminal": "Terminal",
         "fontColorsAndBackgroundSessions": "Font, culori și sesiuni în fundal",
@@ -3416,7 +3415,14 @@
         "backupAndData": "Copie de siguranță și date",
         "backUpRestoreImportAnd": "Copie de siguranță, restaurare, import și export",
         "aboutAndLogs": "Despre și jurnale",
-        "versionAndLogsForBug": "Versiune și jurnale pentru rapoarte de erori"
+        "versionAndLogsForBug": "Versiune și jurnale pentru rapoarte de erori",
+        "look": "Aspect"
+      },
+      "cards": {
+        "server": "Server",
+        "theme": "Temă",
+        "textAndLayout": "Text și aspect",
+        "usage": "Statistici de utilizare"
       }
     },
     "settings": "Setări",
