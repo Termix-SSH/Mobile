@@ -14,6 +14,9 @@ import {
   Switch,
   Text,
 } from "@/ui";
+import { blend, contrastRatio } from "@/constants/contrast";
+import { THEME_VARS } from "@/constants/theme";
+import { FADED } from "@/ui/Button";
 import { UI_FONT, MONO_FONT, MONO_FONT_BOLD } from "@/constants/fonts";
 import { BellIcon } from "@/ui/icons";
 import { hasTextColor } from "@/ui/text-scale";
@@ -108,7 +111,7 @@ describe("Button", () => {
       busy: true,
       disabled: true,
     });
-    expect(styleOf("Save").opacity).toBeUndefined();
+    expect(styleOf("Save").opacity).toBe(FADED);
     await act(async () => jest.advanceTimersByTime(BUSY_DELAY_MS + 1));
     // Still there and taking up its space, only not seen.
     expect(styleOf("Save").opacity).toBe(0);
@@ -121,7 +124,38 @@ describe("Button", () => {
     jest.useFakeTimers();
     await render(<Button loading>Save</Button>);
     await act(async () => jest.advanceTimersByTime(BUSY_DELAY_MS + 1));
-    expect(styleOf("Save").opacity).toBeUndefined();
+    expect(styleOf("Save").opacity).toBe(FADED);
+  });
+
+  it("can be read while off, in every theme", async () => {
+    await render(<Button disabled>Save</Button>);
+    expect(screen.getByText("Save").props.className).toContain(
+      "text-primary-fg",
+    );
+    expect(styleOf("Save").opacity).toBe(FADED);
+    for (const vars of Object.values(THEME_VARS)) {
+      const text = blend(vars["primary-fg"], vars.primary, FADED);
+      expect(contrastRatio(text, vars.primary)).toBeGreaterThanOrEqual(3);
+    }
+  });
+
+  it("can be read while pressed or on, in every theme", async () => {
+    await render(
+      <Button variant="normal" active>
+        Follow
+      </Button>,
+    );
+    expect(screen.getByText("Follow").props.className).toContain(
+      "text-primary-fg",
+    );
+    for (const vars of Object.values(THEME_VARS)) {
+      const pairs = [
+        ["primary-fg", "primary"],
+        ["selected-fg", "selected"],
+      ] as const;
+      for (const [text, back] of pairs)
+        expect(contrastRatio(vars[text], vars[back])).toBeGreaterThanOrEqual(3);
+    }
   });
 
   it("gives short buttons a full finger to aim at", async () => {

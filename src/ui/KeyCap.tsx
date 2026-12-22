@@ -19,6 +19,12 @@ const TEXT: Record<KeyCapSize, string> = {
   large: "text-medium",
 };
 
+const INK = {
+  fg: "text-fg",
+  "primary-fg": "text-primary-fg",
+  "selected-fg": "text-selected-fg",
+};
+
 /** A key of an on screen keyboard, for key rows and pickers. */
 export function KeyCap({
   label,
@@ -59,29 +65,32 @@ export function KeyCap({
       style={{ minWidth: least, minHeight: least }}
       className={`flex-row items-center justify-center gap-1 rounded-control border border-line px-2 ${active ? "bg-selected" : "bg-hover active:bg-primary"} ${className ?? ""}`}
     >
-      {Icon ? (
-        <Icon size={14} color={color(active ? "selected-fg" : "fg")} />
-      ) : null}
-      {label && !(Icon && spoken) ? (
-        <Text
-          className={`text-center ${TEXT[size]} ${active ? "text-selected-fg" : "text-fg"}`}
-        >
-          {label}
-        </Text>
-      ) : null}
-      {locked ? (
-        <View
-          testID="key-locked"
-          className="absolute inset-x-1 bottom-0 bg-selected-fg"
-          style={{ height: MARK_WIDTH }}
-        />
-      ) : null}
-      {more ? (
-        <View
-          pointerEvents="none"
-          className="absolute right-1 top-1 h-1 w-1 rounded-pill bg-fg-dim"
-        />
-      ) : null}
+      {({ pressed }) => {
+        const ink = active ? "selected-fg" : pressed ? "primary-fg" : "fg";
+        return (
+          <>
+            {Icon ? <Icon size={14} color={color(ink)} /> : null}
+            {label && !(Icon && spoken) ? (
+              <Text className={`text-center ${TEXT[size]} ${INK[ink]}`}>
+                {label}
+              </Text>
+            ) : null}
+            {locked ? (
+              <View
+                testID="key-locked"
+                className="absolute inset-x-1 bottom-0 bg-selected-fg"
+                style={{ height: MARK_WIDTH }}
+              />
+            ) : null}
+            {more ? (
+              <View
+                pointerEvents="none"
+                className="absolute right-1 top-1 h-1 w-1 rounded-pill bg-fg-dim"
+              />
+            ) : null}
+          </>
+        );
+      }}
     </Pressable>
   );
 }

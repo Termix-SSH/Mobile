@@ -54,6 +54,9 @@ const SIZES: Record<ButtonSize, { box: string; height: number }> = {
   "icon-field": { box: "h-touch w-touch", height: TOKENS.touch },
 };
 
+/** How much of the text shows on a main button that is off. */
+export const FADED = 0.6;
+
 type State = { box: string; text: string; icon: string };
 
 const LOOKS: Record<Look, { rest: State; held: State }> = {
@@ -71,7 +74,11 @@ const LOOKS: Record<Look, { rest: State; held: State }> = {
   },
   normal: {
     rest: { box: "border-line bg-hover", text: "text-fg", icon: "fg" },
-    held: { box: "border-line bg-primary", text: "text-fg", icon: "fg" },
+    held: {
+      box: "border-line bg-primary",
+      text: "text-primary-fg",
+      icon: "primary-fg",
+    },
   },
   danger: {
     rest: { box: "border-line bg-content", text: "text-error", icon: "error" },
@@ -116,7 +123,9 @@ export function Button({
   const look = OLD_NAMES[variant] ?? (variant as Look);
   const state = LOOKS[look][(held || active) && !isDisabled ? "held" : "rest"];
   const { box, height } = SIZES[size];
-  const iconColor = color(isDisabled ? "fg-dim" : state.icon);
+  // Dim text can vanish on the solid main button, so its own text fades.
+  const fades = isDisabled && look === "primary";
+  const iconColor = color(isDisabled && !fades ? "fg-dim" : state.icon);
   // Icons with no color of their own follow the button text, never black.
   const iconNode =
     isValidElement<{ color?: string }>(icon) &&
@@ -124,7 +133,11 @@ export function Button({
       ? cloneElement(icon, { color: iconColor })
       : icon;
   // Hidden, not gone, so the button keeps its size under the spinner.
-  const hidden = spins ? { opacity: 0 } : undefined;
+  const content = spins
+    ? { opacity: 0 }
+    : fades
+      ? { opacity: FADED }
+      : undefined;
 
   return (
     <Pressable
@@ -156,15 +169,15 @@ export function Button({
       {...props}
     >
       {iconNode ? (
-        <View className="shrink-0" style={hidden}>
+        <View className="shrink-0" style={content}>
           {iconNode}
         </View>
       ) : null}
       {typeof children === "string" ? (
         <Text
           weight={look === "primary" ? "strong" : "normal"}
-          className={`shrink text-center text-normal ${isDisabled ? "text-fg-dim" : state.text} ${textClassName ?? ""}`}
-          style={hidden}
+          className={`shrink text-center text-normal ${isDisabled && !fades ? "text-fg-dim" : state.text} ${textClassName ?? ""}`}
+          style={content}
         >
           {children}
         </Text>
