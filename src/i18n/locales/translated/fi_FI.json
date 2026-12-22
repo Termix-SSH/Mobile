@@ -3652,7 +3652,8 @@
       "uploadsStillGoing_other": "{{count}} latausta on vielä käynnissä. Poistuminen keskeyttää ne.",
       "filesSize_one": "{{count}} tiedosto | {{size}}",
       "filesSize_other": "{{count}} tiedostoa | {{size}}",
-      "readingWhatWasShared": "Luetaan jaettua sisältöä"
+      "readingWhatWasShared": "Luetaan jaettua sisältöä",
+      "andMore": "ja {{count}} muuta"
     }
   },
   "shell": {

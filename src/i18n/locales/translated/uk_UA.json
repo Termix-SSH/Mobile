@@ -3696,7 +3696,8 @@
       "filesSize_few": "{{count}} файли | {{size}}",
       "filesSize_many": "{{count}} файлів | {{size}}",
       "filesSize_other": "{{count}} файлів | {{size}}",
-      "readingWhatWasShared": "Читання спільного доступу"
+      "readingWhatWasShared": "Читання спільного доступу",
+      "andMore": "та ще {{count}}"
     }
   },
   "shell": {

@@ -3629,7 +3629,8 @@
       "uploadHere": "上傳至此處",
       "uploadsStillGoing_other": "還有 {{count}} 個上傳進行中。離開將停止它們。",
       "filesSize_other": "{{count}} 個檔案 | {{size}}",
-      "readingWhatWasShared": "正在讀取已分享的內容"
+      "readingWhatWasShared": "正在讀取已分享的內容",
+      "andMore": "及其他 {{count}} 項"
     }
   },
   "shell": {

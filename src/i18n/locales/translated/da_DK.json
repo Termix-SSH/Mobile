@@ -3652,7 +3652,8 @@
       "uploadsStillGoing_other": "{{count}} uploads kører stadig. Hvis du forlader siden, stoppes de.",
       "filesSize_one": "{{count}} fil | {{size}}",
       "filesSize_other": "{{count}} filer | {{size}}",
-      "readingWhatWasShared": "Læser det, der blev delt"
+      "readingWhatWasShared": "Læser det, der blev delt",
+      "andMore": "og {{count}} mere"
     }
   },
   "shell": {

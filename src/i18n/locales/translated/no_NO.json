@@ -3652,7 +3652,8 @@
       "uploadsStillGoing_other": "{{count}} opplastninger pågår fortsatt. Å forlate siden stopper dem.",
       "filesSize_one": "{{count}} fil | {{size}}",
       "filesSize_other": "{{count}} filer | {{size}}",
-      "readingWhatWasShared": "Lester hva som ble delt"
+      "readingWhatWasShared": "Lester hva som ble delt",
+      "andMore": "og {{count}} til"
     }
   },
   "shell": {

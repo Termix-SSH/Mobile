@@ -3630,7 +3630,8 @@
       "uploadHere": "อัปโหลดที่นี่",
       "uploadsStillGoing_other": "การอัปโหลด {{count}} รายการยังคงดำเนินอยู่ การออกจะหยุดการทำงาน",
       "filesSize_other": "{{count}} ไฟล์ | {{size}}",
-      "readingWhatWasShared": "กำลังอ่านสิ่งที่ถูกแชร์"
+      "readingWhatWasShared": "กำลังอ่านสิ่งที่ถูกแชร์",
+      "andMore": "และอีก {{count}} รายการ"
     }
   },
   "shell": {

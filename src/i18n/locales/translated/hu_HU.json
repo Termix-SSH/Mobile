@@ -3652,7 +3652,8 @@
       "uploadsStillGoing_other": "{{count}} feltöltés még folyamatban van. A kilépés megszakítja őket.",
       "filesSize_one": "{{count}} fájl | {{size}}",
       "filesSize_other": "{{count}} fájl | {{size}}",
-      "readingWhatWasShared": "A megosztott tartalom olvasása"
+      "readingWhatWasShared": "A megosztott tartalom olvasása",
+      "andMore": "és még {{count}}"
     }
   },
   "shell": {

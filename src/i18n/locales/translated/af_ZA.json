@@ -3652,7 +3652,8 @@
       "uploadsStillGoing_other": "{{count}} opslaai is nog besig. As jy vertrek, word hulle gestop.",
       "filesSize_one": "{{count}} lêer | {{size}}",
       "filesSize_other": "{{count}} lêers | {{size}}",
-      "readingWhatWasShared": "Lees wat gedeel is"
+      "readingWhatWasShared": "Lees wat gedeel is",
+      "andMore": "en {{count}} meer"
     }
   },
   "shell": {

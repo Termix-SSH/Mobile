@@ -3696,7 +3696,8 @@
       "filesSize_two": "{{count}} datoteki | {{size}}",
       "filesSize_few": "{{count}} datoteke | {{size}}",
       "filesSize_other": "{{count}} datotek | {{size}}",
-      "readingWhatWasShared": "Branje skupno uporabljenih vsebin"
+      "readingWhatWasShared": "Branje skupno uporabljenih vsebin",
+      "andMore": "in še {{count}}"
     }
   },
   "shell": {

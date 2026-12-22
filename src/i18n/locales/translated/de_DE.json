@@ -3652,7 +3652,8 @@
       "uploadsStillGoing_other": "{{count}} Uploads laufen noch. Beim Verlassen werden sie gestoppt.",
       "filesSize_one": "{{count}} Datei | {{size}}",
       "filesSize_other": "{{count}} Dateien | {{size}}",
-      "readingWhatWasShared": "Gelesene Freigaben werden verarbeitet"
+      "readingWhatWasShared": "Gelesene Freigaben werden verarbeitet",
+      "andMore": "und {{count}} weitere"
     }
   },
   "shell": {

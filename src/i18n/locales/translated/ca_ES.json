@@ -3674,7 +3674,8 @@
       "filesSize_one": "{{count}} fitxer | {{size}}",
       "filesSize_many": "{{count}} fitxers | {{size}}",
       "filesSize_other": "{{count}} fitxers | {{size}}",
-      "readingWhatWasShared": "Llegint el que s'ha compartit"
+      "readingWhatWasShared": "Llegint el que s'ha compartit",
+      "andMore": "i {{count}} més"
     }
   },
   "shell": {

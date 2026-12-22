@@ -3629,7 +3629,8 @@
       "uploadHere": "여기에 업로드",
       "uploadsStillGoing_other": "{{count}}개의 업로드가 진행 중입니다. 나가면 중단됩니다.",
       "filesSize_other": "{{count}}개 파일 | {{size}}",
-      "readingWhatWasShared": "공유된 내용 읽는 중"
+      "readingWhatWasShared": "공유된 내용 읽는 중",
+      "andMore": "그리고 {{count}}개 더"
     }
   },
   "shell": {

@@ -3630,7 +3630,8 @@
       "uploadHere": "Tải lên đây",
       "uploadsStillGoing_other": "{{count}} bản tải lên vẫn đang diễn ra. Việc rời đi sẽ dừng chúng.",
       "filesSize_other": "{{count}} tệp | {{size}}",
-      "readingWhatWasShared": "Đang đọc nội dung đã chia sẻ"
+      "readingWhatWasShared": "Đang đọc nội dung đã chia sẻ",
+      "andMore": "và {{count}} mục khác"
     }
   },
   "shell": {

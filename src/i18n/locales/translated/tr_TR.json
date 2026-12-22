@@ -3652,7 +3652,8 @@
       "uploadsStillGoing_other": "{{count}} yükleme devam ediyor. Çıkış yaparsanız dururlar.",
       "filesSize_one": "{{count}} dosya | {{size}}",
       "filesSize_other": "{{count}} dosya | {{size}}",
-      "readingWhatWasShared": "Paylaşılanlar okunuyor"
+      "readingWhatWasShared": "Paylaşılanlar okunuyor",
+      "andMore": "ve {{count}} diğer"
     }
   },
   "shell": {

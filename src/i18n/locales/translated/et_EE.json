@@ -3652,7 +3652,8 @@
       "uploadsStillGoing_other": "{{count}} üleslaadimist on veel pooleli. Lahkumine katkestab need.",
       "filesSize_one": "{{count}} fail | {{size}}",
       "filesSize_other": "{{count}} faili | {{size}}",
-      "readingWhatWasShared": "Loen jagatud sisu"
+      "readingWhatWasShared": "Loen jagatud sisu",
+      "andMore": "ja {{count}} teist"
     }
   },
   "shell": {

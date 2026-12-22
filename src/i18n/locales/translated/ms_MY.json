@@ -3630,7 +3630,8 @@
       "uploadHere": "Muat naik di sini",
       "uploadsStillGoing_other": "{{count}} muat naik masih berjalan. Meninggalkan akan menghentikannya.",
       "filesSize_other": "{{count}} fail | {{size}}",
-      "readingWhatWasShared": "Membaca apa yang dikongsi"
+      "readingWhatWasShared": "Membaca apa yang dikongsi",
+      "andMore": "dan {{count}} lagi"
     }
   },
   "shell": {

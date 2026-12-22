@@ -3674,7 +3674,8 @@
       "filesSize_one": "{{count}} datoteka | {{size}}",
       "filesSize_few": "{{count}} datoteke | {{size}}",
       "filesSize_other": "{{count}} datoteka | {{size}}",
-      "readingWhatWasShared": "Čitanje dijeljenog sadržaja"
+      "readingWhatWasShared": "Čitanje dijeljenog sadržaja",
+      "andMore": "i još {{count}}"
     }
   },
   "shell": {

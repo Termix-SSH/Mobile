@@ -3674,7 +3674,8 @@
       "filesSize_zero": "0 faili | {{size}}",
       "filesSize_one": "{{count}} fails | {{size}}",
       "filesSize_other": "{{count}} faili | {{size}}",
-      "readingWhatWasShared": "Lasīti kopīgotie dati"
+      "readingWhatWasShared": "Lasīti kopīgotie dati",
+      "andMore": "un vēl {{count}}"
     }
   },
   "shell": {

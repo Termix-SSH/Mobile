@@ -3652,7 +3652,8 @@
       "uploadsStillGoing_other": "{{count}} μεταφορτώσεις συνεχίζονται. Η έξοδος θα τις σταματήσει.",
       "filesSize_one": "{{count}} αρχείο | {{size}}",
       "filesSize_other": "{{count}} αρχεία | {{size}}",
-      "readingWhatWasShared": "Ανάγνωση του κοινού περιεχομένου"
+      "readingWhatWasShared": "Ανάγνωση του κοινού περιεχομένου",
+      "andMore": "και {{count}} ακόμη"
     }
   },
   "shell": {

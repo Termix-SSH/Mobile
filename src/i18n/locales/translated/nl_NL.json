@@ -3652,7 +3652,8 @@
       "uploadsStillGoing_other": "{{count}} uploads lopen nog. Als je vertrekt, worden ze gestopt.",
       "filesSize_one": "{{count}} bestand | {{size}}",
       "filesSize_other": "{{count}} bestanden | {{size}}",
-      "readingWhatWasShared": "Lees gedeelde inhoud"
+      "readingWhatWasShared": "Lees gedeelde inhoud",
+      "andMore": "en {{count}} meer"
     }
   },
   "shell": {

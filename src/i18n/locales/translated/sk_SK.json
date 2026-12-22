@@ -3696,7 +3696,8 @@
       "filesSize_few": "{{count}} súbory | {{size}}",
       "filesSize_many": "{{count}} súborov | {{size}}",
       "filesSize_other": "{{count}} súborov | {{size}}",
-      "readingWhatWasShared": "Čítanie zdieľaných údajov"
+      "readingWhatWasShared": "Čítanie zdieľaných údajov",
+      "andMore": "a {{count}} ďalších"
     }
   },
   "shell": {

@@ -3674,7 +3674,8 @@
       "filesSize_one": "{{count}} archivo | {{size}}",
       "filesSize_many": "{{count}} archivos | {{size}}",
       "filesSize_other": "{{count}} archivos | {{size}}",
-      "readingWhatWasShared": "Leyendo lo compartido"
+      "readingWhatWasShared": "Leyendo lo compartido",
+      "andMore": "y {{count}} más"
     }
   },
   "shell": {

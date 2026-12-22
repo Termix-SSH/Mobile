@@ -3674,7 +3674,8 @@
       "filesSize_one": "{{count}} fișier | {{size}}",
       "filesSize_few": "{{count}} fișiere | {{size}}",
       "filesSize_other": "{{count}} fișiere | {{size}}",
-      "readingWhatWasShared": "Citesc ce a fost partajat"
+      "readingWhatWasShared": "Citesc ce a fost partajat",
+      "andMore": "și încă {{count}}"
     }
   },
   "shell": {

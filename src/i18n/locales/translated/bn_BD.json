@@ -3652,7 +3652,8 @@
       "uploadsStillGoing_other": "{{count}}টি আপলোড এখনও চলছে। বের হলে সেগুলো বন্ধ হয়ে যাবে।",
       "filesSize_one": "{{count}}টি ফাইল | {{size}}",
       "filesSize_other": "{{count}}টি ফাইল | {{size}}",
-      "readingWhatWasShared": "শেয়ার করা বিষয়গুলো পড়া হচ্ছে"
+      "readingWhatWasShared": "শেয়ার করা বিষয়গুলো পড়া হচ্ছে",
+      "andMore": "এবং আরও {{count}}টি"
     }
   },
   "shell": {

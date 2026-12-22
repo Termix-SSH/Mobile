@@ -3630,7 +3630,8 @@
       "uploadHere": "ここにアップロード",
       "uploadsStillGoing_other": "{{count}} 件のアップロードが進行中です。離れると中断されます。",
       "filesSize_other": "{{count}} 件のファイル | {{size}}",
-      "readingWhatWasShared": "共有された内容を読み込んでいます"
+      "readingWhatWasShared": "共有された内容を読み込んでいます",
+      "andMore": "他 {{count}} 件"
     }
   },
   "shell": {

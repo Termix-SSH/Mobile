@@ -3630,7 +3630,8 @@
       "uploadHere": "Unggah di sini",
       "uploadsStillGoing_other": "{{count}} unggahan masih berjalan. Meninggalkan akan menghentikannya.",
       "filesSize_other": "{{count}} file | {{size}}",
-      "readingWhatWasShared": "Membaca apa yang dibagikan"
+      "readingWhatWasShared": "Membaca apa yang dibagikan",
+      "andMore": "dan {{count}} lainnya"
     }
   },
   "shell": {

@@ -3652,7 +3652,8 @@
       "uploadsStillGoing_other": "{{count}} अपलोड अभी भी चल रहे हैं। बाहर जाने पर ये रुक जाएंगे।",
       "filesSize_one": "{{count}} फ़ाइल | {{size}}",
       "filesSize_other": "{{count}} फ़ाइलें | {{size}}",
-      "readingWhatWasShared": "शेयर की गई सामग्री पढ़ रहे हैं"
+      "readingWhatWasShared": "शेयर की गई सामग्री पढ़ रहे हैं",
+      "andMore": "और {{count}} और"
     }
   },
   "shell": {

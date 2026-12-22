@@ -3652,7 +3652,8 @@
       "uploadsStillGoing_other": "{{count}} качвания все още се изпълняват. Излизането ще ги спре.",
       "filesSize_one": "{{count}} файл | {{size}}",
       "filesSize_other": "{{count}} файла | {{size}}",
-      "readingWhatWasShared": "Четене на споделеното"
+      "readingWhatWasShared": "Четене на споделеното",
+      "andMore": "и още {{count}}"
     }
   },
   "shell": {

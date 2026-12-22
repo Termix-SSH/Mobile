@@ -3740,7 +3740,8 @@
       "filesSize_few": "{{count}} ملفات | {{size}}",
       "filesSize_many": "{{count}} ملفًا | {{size}}",
       "filesSize_other": "{{count}} ملفات | {{size}}",
-      "readingWhatWasShared": "قراءة ما تم مشاركته"
+      "readingWhatWasShared": "قراءة ما تم مشاركته",
+      "andMore": "و{{count}} أخرى"
     }
   },
   "shell": {
