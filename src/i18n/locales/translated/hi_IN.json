@@ -936,7 +936,10 @@
     "dockerCard": {
       "dockerDidNotAnswer": "Docker ने जवाब नहीं दिया",
       "docker": "Docker",
-      "noContainers": "कोई कंटेनर नहीं"
+      "noContainers": "कोई कंटेनर नहीं",
+      "running": "चल रहा है",
+      "stopped": "रोका गया",
+      "unhealthy": "अस्वस्थ"
     },
     "dockerConsole": {
       "attachingTo": "{{name}} से जुड़ रहा है...",
@@ -1226,7 +1229,8 @@
     "homepageCard": {
       "serviceLinks": "Service links",
       "openInHomepage": "Open in Homepage",
-      "thisWidgetOnlyShowsOn": "This widget only shows on the full page."
+      "thisWidgetOnlyShowsOn": "This widget only shows on the full page.",
+      "open": "खोलें"
     },
     "register": {
       "serviceLinks": "Service links",
@@ -1242,7 +1246,8 @@
         "noUrlSet": "No URL set.",
         "couldNotLoadTheData": "Could not load the data.",
         "noPictureSet": "No picture set.",
-        "badResponse": "bad response"
+        "badResponse": "bad response",
+        "feelsLike": "{{feels}}° जैसा महसूस होता है"
       },
       "services": "Services",
       "service": "Service",
@@ -1287,7 +1292,11 @@
       },
       "time": {
         "noDateSet": "कोई तारीख नहीं सेट की गई।",
-        "timeIsUp": "समय समाप्त"
+        "timeIsUp": "समय समाप्त",
+        "days": "दिन",
+        "hours": "घंटे",
+        "min": "मिनट",
+        "sec": "सेकंड"
       }
     }
   },
@@ -1850,7 +1859,8 @@
     },
     "snippetsCard": {
       "snippets": "स्निपेट्स",
-      "run": "{{name}} चलाएं"
+      "run": "{{name}} चलाएं",
+      "all": "सभी"
     },
     "snippetTransferSheet": {
       "thereAreNoSnippetsTo": "निर्यात करने के लिए कोई स्निपेट नहीं है",
@@ -2216,9 +2226,7 @@
     "updateRequired": {
       "loadingVersionInformation": "संस्करण जानकारी लोड हो रही है…",
       "updateAvailable": "अपडेट उपलब्ध है",
-      "newVersionAvailable": "नया संस्करण उपलब्ध है",
       "aNewerVersionOfThe": "मोबाइल ऐप का नया संस्करण उपलब्ध है। अपडेट करने तक कुछ सुविधाएं ठीक से काम नहीं कर सकतीं।",
-      "versionInformation": "संस्करण जानकारी",
       "installed": "इंस्टॉल किया गया",
       "latest": "नवीनतम",
       "unknown": "अज्ञात",
@@ -2308,7 +2316,8 @@
       },
       "alertsCard": {
         "notifications": "सूचनाएं",
-        "seeAll": "सभी देखें"
+        "seeAll": "सभी देखें",
+        "unread": "{{count}} अनपढ़"
       },
       "server": "सर्वर",
       "openSessions": "खुले सत्र",
@@ -2346,11 +2355,15 @@
         "hosts": "होस्ट",
         "online": "ऑनलाइन",
         "offline": "ऑफ़लाइन",
-        "logins": "लॉगिन"
+        "logins": "लॉगिन",
+        "updateAvailable": "अपडेट उपलब्ध है",
+        "healthy": "स्वस्थ",
+        "error": "त्रुटि"
       },
       "sessionsCard": {
         "openSessions": "खुले सत्र",
-        "connected": "कनेक्ट किया गया"
+        "connected": "कनेक्ट किया गया",
+        "all": "सभी"
       }
     },
     "resetHome": "होम रीसेट करें?",
@@ -2774,8 +2787,6 @@
   },
   "link": {
     "accountSteps": {
-      "hidePassword": "पासवर्ड छिपाएं",
-      "showPassword": "पासवर्ड दिखाएं",
       "enterAUsernameAndPassword": "यूज़रनेम और पासवर्ड दर्ज करें",
       "useAtLeast6Characters": "पासवर्ड के लिए कम से कम 6 अक्षरों का उपयोग करें",
       "thePasswordsDonTMatch": "पासवर्ड मेल नहीं खाते",
@@ -2944,12 +2955,8 @@
   },
   "palette": {
     "commandPalette": {
-      "searchHostsSnippetsActions": "होस्ट, स्निपेट, एक्शन खोजें",
-      "clearSearch": "खोज साफ़ करें",
       "nothingMatches": "कुछ भी मेल नहीं खाता",
-      "typeToSearch": "खोजने के लिए टाइप करें",
-      "findAHostToConnect": "कनेक्ट करने के लिए होस्ट, स्निपेट, सेटिंग या एक्शन खोजें।",
-      "suggested": "सुझाया गया | {{value}}"
+      "typeToSearch": "खोजने के लिए टाइप करें"
     },
     "usePaletteItems": {
       "runIn": "{{title}} में चलाएं",
@@ -2967,7 +2974,8 @@
       "hosts": "होस्ट",
       "snippets": "स्निपेट",
       "actions": "एक्शन",
-      "settings": "सेटिंग्स"
+      "settings": "सेटिंग्स",
+      "pages": "पेज"
     }
   },
   "settings": {
@@ -3671,7 +3679,6 @@
     "hostPicker": {
       "pickAHost": "एक होस्ट चुनें",
       "searchHosts": "होस्ट खोजें",
-      "clearSearch": "खोज साफ़ करें",
       "noHostsMatch": "कोई होस्ट मेल नहीं खाता",
       "noHostsCanUseThis": "कोई होस्ट इसका उपयोग नहीं कर सकता",
       "turnItOnForA": "होस्ट एडिटर में किसी होस्ट के लिए इसे चालू करें।"
@@ -3679,7 +3686,9 @@
     "noToolsHereYet": "अभी तक यहाँ कोई उपकरण नहीं",
     "onAHost": "एक होस्ट पर",
     "saved": "सहेजा गया",
-    "fromYourServer": "आपके सर्वर से"
+    "fromYourServer": "आपके सर्वर से",
+    "pinToSidebar": "साइडबार पर पिन करें",
+    "unpinFromSidebar": "साइडबार से अनपिन करें"
   },
   "ui": {
     "spinner": {

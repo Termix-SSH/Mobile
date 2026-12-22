@@ -936,7 +936,10 @@
     "dockerCard": {
       "dockerDidNotAnswer": "A Docker nem válaszolt",
       "docker": "Docker",
-      "noContainers": "Nincs konténer"
+      "noContainers": "Nincs konténer",
+      "running": "fut",
+      "stopped": "leállítva",
+      "unhealthy": "hibás"
     },
     "dockerConsole": {
       "attachingTo": "Csatlakozás a(z) {{name}} elemhez...",
@@ -1226,7 +1229,8 @@
     "homepageCard": {
       "serviceLinks": "Szolgáltatás linkek",
       "openInHomepage": "Megnyitás a Homepage-ban",
-      "thisWidgetOnlyShowsOn": "Ez a widget csak a teljes oldalon jelenik meg."
+      "thisWidgetOnlyShowsOn": "Ez a widget csak a teljes oldalon jelenik meg.",
+      "open": "Megnyitás"
     },
     "register": {
       "serviceLinks": "Szolgáltatás linkek",
@@ -1242,7 +1246,8 @@
         "noUrlSet": "Nincs URL beállítva.",
         "couldNotLoadTheData": "Nem sikerült betölteni az adatokat.",
         "noPictureSet": "Nincs kép beállítva.",
-        "badResponse": "hibás válasz"
+        "badResponse": "hibás válasz",
+        "feelsLike": "érzetre {{feels}}°"
       },
       "services": "Szolgáltatások",
       "service": "Szolgáltatás",
@@ -1287,7 +1292,11 @@
       },
       "time": {
         "noDateSet": "Nincs beállítva dátum.",
-        "timeIsUp": "Lejárt az idő"
+        "timeIsUp": "Lejárt az idő",
+        "days": "nap",
+        "hours": "óra",
+        "min": "perc",
+        "sec": "mp"
       }
     }
   },
@@ -1850,7 +1859,8 @@
     },
     "snippetsCard": {
       "snippets": "Kódvázlatok",
-      "run": "A(z) {{name}} futtatása"
+      "run": "A(z) {{name}} futtatása",
+      "all": "Összes"
     },
     "snippetTransferSheet": {
       "thereAreNoSnippetsTo": "Nincsenek exportálható kódvázlatok",
@@ -2216,9 +2226,7 @@
     "updateRequired": {
       "loadingVersionInformation": "Verzióinformációk betöltése…",
       "updateAvailable": "Frissítés elérhető",
-      "newVersionAvailable": "Új verzió elérhető",
       "aNewerVersionOfThe": "A mobilalkalmazás újabb verziója elérhető. Egyes funkciók a frissítésig nem működhetnek megfelelően.",
-      "versionInformation": "Verzióinformációk",
       "installed": "Telepített",
       "latest": "Legújabb",
       "unknown": "Ismeretlen",
@@ -2308,7 +2316,8 @@
       },
       "alertsCard": {
         "notifications": "Értesítések",
-        "seeAll": "Összes megtekintése"
+        "seeAll": "Összes megtekintése",
+        "unread": "{{count}} olvasatlan"
       },
       "server": "Szerver",
       "openSessions": "Nyitott munkamenetek",
@@ -2346,11 +2355,15 @@
         "hosts": "Hostok",
         "online": "Online",
         "offline": "Offline",
-        "logins": "Bejelentkezések"
+        "logins": "Bejelentkezések",
+        "updateAvailable": "Frissítés elérhető",
+        "healthy": "Működik",
+        "error": "Hiba"
       },
       "sessionsCard": {
         "openSessions": "Nyitott munkamenetek",
-        "connected": "Csatlakozva"
+        "connected": "Csatlakozva",
+        "all": "Összes"
       }
     },
     "resetHome": "Kezdőlap visszaállítása?",
@@ -2774,8 +2787,6 @@
   },
   "link": {
     "accountSteps": {
-      "hidePassword": "Jelszó elrejtése",
-      "showPassword": "Jelszó megjelenítése",
       "enterAUsernameAndPassword": "Add meg a felhasználónevet és a jelszót",
       "useAtLeast6Characters": "A jelszó legalább 6 karakter hosszú legyen",
       "thePasswordsDonTMatch": "A jelszavak nem egyeznek",
@@ -2944,12 +2955,8 @@
   },
   "palette": {
     "commandPalette": {
-      "searchHostsSnippetsActions": "Gazdagépek, kódrészletek, műveletek keresése",
-      "clearSearch": "Keresés törlése",
       "nothingMatches": "Nincs találat",
-      "typeToSearch": "Írjon a kereséshez",
-      "findAHostToConnect": "Keresse meg a csatlakoztatni kívánt gazdagépet, kódrészletet, beállítást vagy műveletet.",
-      "suggested": "Javasolt | {{value}}"
+      "typeToSearch": "Írjon a kereséshez"
     },
     "usePaletteItems": {
       "runIn": "Futtatás a(z) {{title}}-ban",
@@ -2967,7 +2974,8 @@
       "hosts": "Gazdagépek",
       "snippets": "Kódrészletek",
       "actions": "Műveletek",
-      "settings": "Beállítások"
+      "settings": "Beállítások",
+      "pages": "Oldalak"
     }
   },
   "settings": {
@@ -3671,7 +3679,6 @@
     "hostPicker": {
       "pickAHost": "Válassz egy hostot",
       "searchHosts": "Hostok keresése",
-      "clearSearch": "Keresés törlése",
       "noHostsMatch": "Nincs találat",
       "noHostsCanUseThis": "Ezt egyik host sem tudja használni",
       "turnItOnForA": "Kapcsold be egy hostnál a host szerkesztőben."
@@ -3679,7 +3686,9 @@
     "noToolsHereYet": "Még nincsenek eszközök itt",
     "onAHost": "Egy hoston",
     "saved": "Mentett",
-    "fromYourServer": "A szerveredről"
+    "fromYourServer": "A szerveredről",
+    "pinToSidebar": "Rögzítés az oldalsávhoz",
+    "unpinFromSidebar": "Rögzítés feloldása az oldalsávról"
   },
   "ui": {
     "spinner": {

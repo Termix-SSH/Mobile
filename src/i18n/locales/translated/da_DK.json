@@ -936,7 +936,10 @@
     "dockerCard": {
       "dockerDidNotAnswer": "Docker svarede ikke",
       "docker": "Docker",
-      "noContainers": "Ingen beholdere"
+      "noContainers": "Ingen beholdere",
+      "running": "kører",
+      "stopped": "stoppet",
+      "unhealthy": "usund"
     },
     "dockerConsole": {
       "attachingTo": "Forbinder til {{name}}...",
@@ -1226,7 +1229,8 @@
     "homepageCard": {
       "serviceLinks": "Servicelinks",
       "openInHomepage": "Åbn i Homepage",
-      "thisWidgetOnlyShowsOn": "Denne widget vises kun på fuld side."
+      "thisWidgetOnlyShowsOn": "Denne widget vises kun på fuld side.",
+      "open": "Åbn"
     },
     "register": {
       "serviceLinks": "Servicelinks",
@@ -1242,7 +1246,8 @@
         "noUrlSet": "Ingen URL indstillet.",
         "couldNotLoadTheData": "Kunne ikke indlæse dataene.",
         "noPictureSet": "Intet billede indstillet.",
-        "badResponse": "dårligt svar"
+        "badResponse": "dårligt svar",
+        "feelsLike": "føles som {{feels}}°"
       },
       "services": "Tjenester",
       "service": "Tjeneste",
@@ -1287,7 +1292,11 @@
       },
       "time": {
         "noDateSet": "Ingen dato indstillet.",
-        "timeIsUp": "Tiden er udløbet"
+        "timeIsUp": "Tiden er udløbet",
+        "days": "dage",
+        "hours": "timer",
+        "min": "min",
+        "sec": "sek"
       }
     }
   },
@@ -1850,7 +1859,8 @@
     },
     "snippetsCard": {
       "snippets": "Snippets",
-      "run": "Kør {{name}}"
+      "run": "Kør {{name}}",
+      "all": "Alle"
     },
     "snippetTransferSheet": {
       "thereAreNoSnippetsTo": "Der er ingen snippets at eksportere",
@@ -2216,9 +2226,7 @@
     "updateRequired": {
       "loadingVersionInformation": "Indlæser versionsinformation…",
       "updateAvailable": "Opdatering tilgængelig",
-      "newVersionAvailable": "Ny version tilgængelig",
       "aNewerVersionOfThe": "En nyere version af mobilappen er tilgængelig. Nogle funktioner fungerer måske ikke korrekt, før du opdaterer.",
-      "versionInformation": "Versionsinformation",
       "installed": "Installeret",
       "latest": "Seneste",
       "unknown": "Ukendt",
@@ -2308,7 +2316,8 @@
       },
       "alertsCard": {
         "notifications": "Notifikationer",
-        "seeAll": "Se alle"
+        "seeAll": "Se alle",
+        "unread": "{{count}} ulæst"
       },
       "server": "Server",
       "openSessions": "Åbne sessioner",
@@ -2346,11 +2355,15 @@
         "hosts": "Værter",
         "online": "Online",
         "offline": "Offline",
-        "logins": "Logins"
+        "logins": "Logins",
+        "updateAvailable": "Opdatering tilgængelig",
+        "healthy": "Sund",
+        "error": "Fejl"
       },
       "sessionsCard": {
         "openSessions": "Åbne sessioner",
-        "connected": "Forbundet"
+        "connected": "Forbundet",
+        "all": "Alle"
       }
     },
     "resetHome": "Nulstil startside?",
@@ -2774,8 +2787,6 @@
   },
   "link": {
     "accountSteps": {
-      "hidePassword": "Skjul adgangskode",
-      "showPassword": "Vis adgangskode",
       "enterAUsernameAndPassword": "Indtast et brugernavn og en adgangskode",
       "useAtLeast6Characters": "Brug mindst 6 tegn til adgangskoden",
       "thePasswordsDonTMatch": "Adgangskoderne matcher ikke",
@@ -2944,12 +2955,8 @@
   },
   "palette": {
     "commandPalette": {
-      "searchHostsSnippetsActions": "Søg efter værter, snippets, handlinger",
-      "clearSearch": "Ryd søgning",
       "nothingMatches": "Intet matcher",
-      "typeToSearch": "Skriv for at søge",
-      "findAHostToConnect": "Find en vært at forbinde til, et snippet, en indstilling eller en handling.",
-      "suggested": "Foreslået | {{value}}"
+      "typeToSearch": "Skriv for at søge"
     },
     "usePaletteItems": {
       "runIn": "Kør i {{title}}",
@@ -2967,7 +2974,8 @@
       "hosts": "Værter",
       "snippets": "Snippets",
       "actions": "Handlinger",
-      "settings": "Indstillinger"
+      "settings": "Indstillinger",
+      "pages": "Sider"
     }
   },
   "settings": {
@@ -3671,7 +3679,6 @@
     "hostPicker": {
       "pickAHost": "Vælg en vært",
       "searchHosts": "Søg i værter",
-      "clearSearch": "Ryd søgning",
       "noHostsMatch": "Ingen værter matcher",
       "noHostsCanUseThis": "Ingen værter kan bruge dette",
       "turnItOnForA": "Slå det til for en vært i værteneditoren."
@@ -3679,7 +3686,9 @@
     "noToolsHereYet": "Ingen værktøjer her endnu",
     "onAHost": "På en vært",
     "saved": "Gemt",
-    "fromYourServer": "Fra din server"
+    "fromYourServer": "Fra din server",
+    "pinToSidebar": "Fastgør til sidebjælke",
+    "unpinFromSidebar": "Frigør fra sidebjælke"
   },
   "ui": {
     "spinner": {

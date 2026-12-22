@@ -943,7 +943,10 @@
     "dockerCard": {
       "dockerDidNotAnswer": "Docker לא ענה",
       "docker": "Docker",
-      "noContainers": "אין מיכלים"
+      "noContainers": "אין מיכלים",
+      "running": "פעיל",
+      "stopped": "עצור",
+      "unhealthy": "לא תקין"
     },
     "dockerConsole": {
       "attachingTo": "מתחבר ל-{{name}}...",
@@ -1234,7 +1237,8 @@
     "homepageCard": {
       "serviceLinks": "קישורי שירותים",
       "openInHomepage": "פתח ב-Homepage",
-      "thisWidgetOnlyShowsOn": "ווידג'ט זה מוצג רק בעמוד המלא."
+      "thisWidgetOnlyShowsOn": "ווידג'ט זה מוצג רק בעמוד המלא.",
+      "open": "פתח"
     },
     "register": {
       "serviceLinks": "קישורי שירותים",
@@ -1250,7 +1254,8 @@
         "noUrlSet": "לא הוגדר כתובת URL.",
         "couldNotLoadTheData": "לא ניתן לטעון את הנתונים.",
         "noPictureSet": "לא הוגדרה תמונה.",
-        "badResponse": "תגובה שגויה"
+        "badResponse": "תגובה שגויה",
+        "feelsLike": "מרגיש {{feels}}°"
       },
       "services": "שירותים",
       "service": "שירות",
@@ -1295,7 +1300,11 @@
       },
       "time": {
         "noDateSet": "לא הוגדר תאריך.",
-        "timeIsUp": "הזמן פג"
+        "timeIsUp": "הזמן פג",
+        "days": "ימים",
+        "hours": "שעות",
+        "min": "דקות",
+        "sec": "שניות"
       }
     }
   },
@@ -1861,7 +1870,8 @@
     },
     "snippetsCard": {
       "snippets": "קטעי קוד",
-      "run": "הרץ את {{name}}"
+      "run": "הרץ את {{name}}",
+      "all": "הכל"
     },
     "snippetTransferSheet": {
       "thereAreNoSnippetsTo": "אין קטעי קוד לייצוא",
@@ -2230,9 +2240,7 @@
     "updateRequired": {
       "loadingVersionInformation": "טוען מידע על הגרסה…",
       "updateAvailable": "עדכון זמין",
-      "newVersionAvailable": "גרסה חדשה זמינה",
       "aNewerVersionOfThe": "גרסה חדשה יותר של אפליקציית המובייל זמינה. ייתכן שחלק מהתכונות לא יעבדו כראוי עד שתעדכן.",
-      "versionInformation": "מידע על הגרסה",
       "installed": "מותקן",
       "latest": "האחרון",
       "unknown": "לא ידוע",
@@ -2322,7 +2330,8 @@
       },
       "alertsCard": {
         "notifications": "התראות",
-        "seeAll": "הצגת הכל"
+        "seeAll": "הצגת הכל",
+        "unread": "{{count}} לא נקראו"
       },
       "server": "שרת",
       "openSessions": "סשנים פתוחים",
@@ -2360,11 +2369,15 @@
         "hosts": "מארחים",
         "online": "מחובר",
         "offline": "מנותק",
-        "logins": "התחברויות"
+        "logins": "התחברויות",
+        "updateAvailable": "עדכון זמין",
+        "healthy": "תקין",
+        "error": "שגיאה"
       },
       "sessionsCard": {
         "openSessions": "סשנים פתוחים",
-        "connected": "מחובר"
+        "connected": "מחובר",
+        "all": "הכל"
       }
     },
     "resetHome": "לאפס את הבית?",
@@ -2794,8 +2807,6 @@
   },
   "link": {
     "accountSteps": {
-      "hidePassword": "הסתר סיסמה",
-      "showPassword": "הצג סיסמה",
       "enterAUsernameAndPassword": "הזן שם משתמש וסיסמה",
       "useAtLeast6Characters": "השתמש ב-6 תווים לפחות לסיסמה",
       "thePasswordsDonTMatch": "הסיסמאות לא תואמות",
@@ -2964,12 +2975,8 @@
   },
   "palette": {
     "commandPalette": {
-      "searchHostsSnippetsActions": "חפש מארחים, קטעי קוד, פעולות",
-      "clearSearch": "נקה חיפוש",
       "nothingMatches": "אין תוצאות תואמות",
-      "typeToSearch": "הקלד לחיפוש",
-      "findAHostToConnect": "מצא מארח לחיבור, קטע קוד, הגדרה או פעולה.",
-      "suggested": "מומלץ | {{value}}"
+      "typeToSearch": "הקלד לחיפוש"
     },
     "usePaletteItems": {
       "runIn": "הפעל ב-{{title}}",
@@ -2987,7 +2994,8 @@
       "hosts": "מארחים",
       "snippets": "קטעי קוד",
       "actions": "פעולות",
-      "settings": "הגדרות"
+      "settings": "הגדרות",
+      "pages": "עמודים"
     }
   },
   "settings": {
@@ -3697,7 +3705,6 @@
     "hostPicker": {
       "pickAHost": "בחר מארח",
       "searchHosts": "חפש מארחים",
-      "clearSearch": "נקה חיפוש",
       "noHostsMatch": "אין מארחים תואמים",
       "noHostsCanUseThis": "אף מארח לא יכול להשתמש בזה",
       "turnItOnForA": "הפעל זאת עבור מארח בעורך המארחים."
@@ -3705,7 +3712,9 @@
     "noToolsHereYet": "אין כאן כלים עדיין",
     "onAHost": "על מארח",
     "saved": "שמור",
-    "fromYourServer": "מהשרת שלך"
+    "fromYourServer": "מהשרת שלך",
+    "pinToSidebar": "הצמד לסרגל הצד",
+    "unpinFromSidebar": "בטל הצמדה לסרגל הצד"
   },
   "ui": {
     "spinner": {

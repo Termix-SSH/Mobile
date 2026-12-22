@@ -943,7 +943,10 @@
     "dockerCard": {
       "dockerDidNotAnswer": "Docker nu a răspuns",
       "docker": "Docker",
-      "noContainers": "Fără containere"
+      "noContainers": "Fără containere",
+      "running": "activ",
+      "stopped": "oprit",
+      "unhealthy": "nesănătos"
     },
     "dockerConsole": {
       "attachingTo": "Se atașează la {{name}}...",
@@ -1234,7 +1237,8 @@
     "homepageCard": {
       "serviceLinks": "Legături către servicii",
       "openInHomepage": "Deschide în Homepage",
-      "thisWidgetOnlyShowsOn": "Acest widget este afișat doar pe pagina completă."
+      "thisWidgetOnlyShowsOn": "Acest widget este afișat doar pe pagina completă.",
+      "open": "Deschide"
     },
     "register": {
       "serviceLinks": "Legături către servicii",
@@ -1250,7 +1254,8 @@
         "noUrlSet": "Nicio adresă URL nu este configurată.",
         "couldNotLoadTheData": "Nu s-au putut încărca datele.",
         "noPictureSet": "Nicio imagine nu este configurată.",
-        "badResponse": "răspuns nevalid"
+        "badResponse": "răspuns nevalid",
+        "feelsLike": "se simte {{feels}}°"
       },
       "services": "Servicii",
       "service": "Serviciu",
@@ -1295,7 +1300,11 @@
       },
       "time": {
         "noDateSet": "Nu a fost setată nicio dată.",
-        "timeIsUp": "Timpul a expirat"
+        "timeIsUp": "Timpul a expirat",
+        "days": "zile",
+        "hours": "ore",
+        "min": "min",
+        "sec": "sec"
       }
     }
   },
@@ -1861,7 +1870,8 @@
     },
     "snippetsCard": {
       "snippets": "Fragmente",
-      "run": "Execută {{name}}"
+      "run": "Execută {{name}}",
+      "all": "Toate"
     },
     "snippetTransferSheet": {
       "thereAreNoSnippetsTo": "Nu există fragmente de exportat",
@@ -2230,9 +2240,7 @@
     "updateRequired": {
       "loadingVersionInformation": "Se încarcă informațiile despre versiune…",
       "updateAvailable": "Actualizare disponibilă",
-      "newVersionAvailable": "Versiune nouă disponibilă",
       "aNewerVersionOfThe": "O versiune mai nouă a aplicației mobile este disponibilă. Unele funcții s-ar putea să nu funcționeze corect până când actualizați.",
-      "versionInformation": "Informații despre versiune",
       "installed": "Instalată",
       "latest": "Cea mai recentă",
       "unknown": "Necunoscută",
@@ -2322,7 +2330,8 @@
       },
       "alertsCard": {
         "notifications": "Notificări",
-        "seeAll": "Vezi toate"
+        "seeAll": "Vezi toate",
+        "unread": "{{count}} necitite"
       },
       "server": "Server",
       "openSessions": "Sesiuni deschise",
@@ -2360,11 +2369,15 @@
         "hosts": "Gazde",
         "online": "Online",
         "offline": "Offline",
-        "logins": "Autentificări"
+        "logins": "Autentificări",
+        "updateAvailable": "Actualizare disponibilă",
+        "healthy": "Sănătos",
+        "error": "Eroare"
       },
       "sessionsCard": {
         "openSessions": "Sesiuni deschise",
-        "connected": "Conectat"
+        "connected": "Conectat",
+        "all": "Toate"
       }
     },
     "resetHome": "Resetezi pagina principală?",
@@ -2794,8 +2807,6 @@
   },
   "link": {
     "accountSteps": {
-      "hidePassword": "Ascunde parola",
-      "showPassword": "Afișează parola",
       "enterAUsernameAndPassword": "Introdu un nume de utilizator și o parolă",
       "useAtLeast6Characters": "Folosește cel puțin 6 caractere pentru parolă",
       "thePasswordsDonTMatch": "Parolele nu coincid",
@@ -2964,12 +2975,8 @@
   },
   "palette": {
     "commandPalette": {
-      "searchHostsSnippetsActions": "Caută gazde, fragmente, acțiuni",
-      "clearSearch": "Șterge căutarea",
       "nothingMatches": "Nimic nu se potrivește",
-      "typeToSearch": "Scrie pentru a căuta",
-      "findAHostToConnect": "Găsește o gazdă la care să te conectezi, un fragment, o setare sau o acțiune.",
-      "suggested": "Sugerat | {{value}}"
+      "typeToSearch": "Scrie pentru a căuta"
     },
     "usePaletteItems": {
       "runIn": "Rulează în {{title}}",
@@ -2987,7 +2994,8 @@
       "hosts": "Gazde",
       "snippets": "Fragmente",
       "actions": "Acțiuni",
-      "settings": "Setări"
+      "settings": "Setări",
+      "pages": "Pagini"
     }
   },
   "settings": {
@@ -3697,7 +3705,6 @@
     "hostPicker": {
       "pickAHost": "Alege o gazdă",
       "searchHosts": "Caută gazde",
-      "clearSearch": "Șterge căutarea",
       "noHostsMatch": "Nicio gazdă nu se potrivește",
       "noHostsCanUseThis": "Nicio gazdă nu poate folosi aceasta",
       "turnItOnForA": "Activează-o pentru o gazdă în editorul de gazde."
@@ -3705,7 +3712,9 @@
     "noToolsHereYet": "Încă nu există unelte aici",
     "onAHost": "Pe o gazdă",
     "saved": "Salvate",
-    "fromYourServer": "De pe serverul tău"
+    "fromYourServer": "De pe serverul tău",
+    "pinToSidebar": "Fixează în bara laterală",
+    "unpinFromSidebar": "Anulează fixarea din bara laterală"
   },
   "ui": {
     "spinner": {

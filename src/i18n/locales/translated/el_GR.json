@@ -936,7 +936,10 @@
     "dockerCard": {
       "dockerDidNotAnswer": "Το Docker δεν απάντησε",
       "docker": "Docker",
-      "noContainers": "Κανένα περιβάλλον εκτέλεσης"
+      "noContainers": "Κανένα περιβάλλον εκτέλεσης",
+      "running": "εκτελείται",
+      "stopped": "σταματημένο",
+      "unhealthy": "μη υγιές"
     },
     "dockerConsole": {
       "attachingTo": "Σύνδεση με το {{name}}...",
@@ -1226,7 +1229,8 @@
     "homepageCard": {
       "serviceLinks": "Σύνδεσμοι υπηρεσιών",
       "openInHomepage": "Άνοιγμα στην Αρχική σελίδα",
-      "thisWidgetOnlyShowsOn": "Αυτό το widget εμφανίζεται μόνο στην πλήρη σελίδα."
+      "thisWidgetOnlyShowsOn": "Αυτό το widget εμφανίζεται μόνο στην πλήρη σελίδα.",
+      "open": "Άνοιγμα"
     },
     "register": {
       "serviceLinks": "Σύνδεσμοι υπηρεσιών",
@@ -1242,7 +1246,8 @@
         "noUrlSet": "Δεν έχει οριστεί URL.",
         "couldNotLoadTheData": "Αδυναμία φόρτωσης των δεδομένων.",
         "noPictureSet": "Δεν έχει οριστεί εικόνα.",
-        "badResponse": "λάθος απάντηση"
+        "badResponse": "λάθος απάντηση",
+        "feelsLike": "αίσθηση {{feels}}°"
       },
       "services": "Υπηρεσίες",
       "service": "Υπηρεσία",
@@ -1287,7 +1292,11 @@
       },
       "time": {
         "noDateSet": "Δεν έχει οριστεί ημερομηνία.",
-        "timeIsUp": "Ο χρόνος έληξε"
+        "timeIsUp": "Ο χρόνος έληξε",
+        "days": "ημέρες",
+        "hours": "ώρες",
+        "min": "λεπτά",
+        "sec": "δευτ."
       }
     }
   },
@@ -1850,7 +1859,8 @@
     },
     "snippetsCard": {
       "snippets": "Αποσπάσματα",
-      "run": "Εκτέλεση {{name}}"
+      "run": "Εκτέλεση {{name}}",
+      "all": "Όλα"
     },
     "snippetTransferSheet": {
       "thereAreNoSnippetsTo": "Δεν υπάρχουν αποσπάσματα για εξαγωγή",
@@ -2216,9 +2226,7 @@
     "updateRequired": {
       "loadingVersionInformation": "Φόρτωση πληροφοριών έκδοσης…",
       "updateAvailable": "Διαθέσιμη Ενημέρωση",
-      "newVersionAvailable": "Διαθέσιμη νέα έκδοση",
       "aNewerVersionOfThe": "Μια νεότερη έκδοση της εφαρμογής κινητού είναι διαθέσιμη. Ορισμένες λειτουργίες ενδέχεται να μην λειτουργούν σωστά μέχρι να κάνετε ενημέρωση.",
-      "versionInformation": "Πληροφορίες Έκδοσης",
       "installed": "Εγκατεστημένη",
       "latest": "Τελευταία",
       "unknown": "Άγνωστη",
@@ -2308,7 +2316,8 @@
       },
       "alertsCard": {
         "notifications": "Ειδοποιήσεις",
-        "seeAll": "Προβολή όλων"
+        "seeAll": "Προβολή όλων",
+        "unread": "{{count}} μη αναγνωσμένα"
       },
       "server": "Διακομιστής",
       "openSessions": "Ανοιχτές συνεδρίες",
@@ -2346,11 +2355,15 @@
         "hosts": "Διακομιστές",
         "online": "Σε σύνδεση",
         "offline": "Εκτός σύνδεσης",
-        "logins": "Συνδέσεις"
+        "logins": "Συνδέσεις",
+        "updateAvailable": "Διαθέσιμη ενημέρωση",
+        "healthy": "Υγιές",
+        "error": "Σφάλμα"
       },
       "sessionsCard": {
         "openSessions": "Ανοιχτές συνεδρίες",
-        "connected": "Συνδεδεμένο"
+        "connected": "Συνδεδεμένο",
+        "all": "Όλα"
       }
     },
     "resetHome": "Επαναφορά Αρχικής Σελίδας;",
@@ -2774,8 +2787,6 @@
   },
   "link": {
     "accountSteps": {
-      "hidePassword": "Απόκρυψη κωδικού πρόσβασης",
-      "showPassword": "Εμφάνιση κωδικού πρόσβασης",
       "enterAUsernameAndPassword": "Εισαγάγετε όνομα χρήστη και κωδικό πρόσβασης",
       "useAtLeast6Characters": "Χρησιμοποιήστε τουλάχιστον 6 χαρακτήρες για τον κωδικό πρόσβασης",
       "thePasswordsDonTMatch": "Οι κωδικοί πρόσβασης δεν ταιριάζουν",
@@ -2944,12 +2955,8 @@
   },
   "palette": {
     "commandPalette": {
-      "searchHostsSnippetsActions": "Αναζήτηση διακομιστών, αποσπασμάτων, ενεργειών",
-      "clearSearch": "Εκκαθάριση αναζήτησης",
       "nothingMatches": "Κανένα αποτέλεσμα",
-      "typeToSearch": "Πληκτρολογήστε για αναζήτηση",
-      "findAHostToConnect": "Βρείτε έναν διακομιστή για σύνδεση, ένα απόσπασμα, μια ρύθμιση ή μια ενέργεια.",
-      "suggested": "Προτεινόμενο | {{value}}"
+      "typeToSearch": "Πληκτρολογήστε για αναζήτηση"
     },
     "usePaletteItems": {
       "runIn": "Εκτέλεση στο {{title}}",
@@ -2967,7 +2974,8 @@
       "hosts": "Διακομιστές",
       "snippets": "Αποσπάσματα",
       "actions": "Ενέργειες",
-      "settings": "Ρυθμίσεις"
+      "settings": "Ρυθμίσεις",
+      "pages": "Σελίδες"
     }
   },
   "settings": {
@@ -3671,7 +3679,6 @@
     "hostPicker": {
       "pickAHost": "Επιλέξτε έναν διακομιστή",
       "searchHosts": "Αναζήτηση διακομιστών",
-      "clearSearch": "Εκκαθάριση αναζήτησης",
       "noHostsMatch": "Δεν βρέθηκαν ταιριάσματα διακομιστών",
       "noHostsCanUseThis": "Κανένας διακομιστής δεν μπορεί να το χρησιμοποιήσει",
       "turnItOnForA": "Ενεργοποιήστε το για έναν διακομιστή στο επεξεργαστή διακομιστών."
@@ -3679,7 +3686,9 @@
     "noToolsHereYet": "Δεν υπάρχουν ακόμη εργαλεία εδώ",
     "onAHost": "Σε διακομιστή",
     "saved": "Αποθηκεύτηκε",
-    "fromYourServer": "Από τον διακομιστή σας"
+    "fromYourServer": "Από τον διακομιστή σας",
+    "pinToSidebar": "Καρφίτσωμα στη πλευρική γραμμή",
+    "unpinFromSidebar": "Αποκαρφίτσωμα από τη πλευρική γραμμή"
   },
   "ui": {
     "spinner": {

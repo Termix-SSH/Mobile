@@ -936,7 +936,10 @@
     "dockerCard": {
       "dockerDidNotAnswer": "Docker কোনো উত্তর দেয়নি",
       "docker": "Docker",
-      "noContainers": "কোনো কন্টেইনার নেই"
+      "noContainers": "কোনো কন্টেইনার নেই",
+      "running": "চালু আছে",
+      "stopped": "বন্ধ আছে",
+      "unhealthy": "অস্বাস্থ্যকর"
     },
     "dockerConsole": {
       "attachingTo": "{{name}}-এ সংযুক্ত হচ্ছে...",
@@ -1226,7 +1229,8 @@
     "homepageCard": {
       "serviceLinks": "সার্ভিস লিংক",
       "openInHomepage": "Homepage-এ খুলুন",
-      "thisWidgetOnlyShowsOn": "এই উইজেটটি শুধুমাত্র পূর্ণ পৃষ্ঠায় দেখায়।"
+      "thisWidgetOnlyShowsOn": "এই উইজেটটি শুধুমাত্র পূর্ণ পৃষ্ঠায় দেখায়।",
+      "open": "খুলুন"
     },
     "register": {
       "serviceLinks": "সার্ভিস লিংক",
@@ -1242,7 +1246,8 @@
         "noUrlSet": "কোনো URL সেট করা নেই।",
         "couldNotLoadTheData": "ডেটা লোড করা যায়নি।",
         "noPictureSet": "কোনো ছবি সেট করা নেই।",
-        "badResponse": "ভুল রেসপন্স"
+        "badResponse": "ভুল রেসপন্স",
+        "feelsLike": "অনুভব হচ্ছে {{feels}}°"
       },
       "services": "সার্ভিস",
       "service": "সার্ভিস",
@@ -1287,7 +1292,11 @@
       },
       "time": {
         "noDateSet": "কোনো তারিখ সেট করা হয়নি।",
-        "timeIsUp": "সময় শেষ"
+        "timeIsUp": "সময় শেষ",
+        "days": "দিন",
+        "hours": "ঘণ্টা",
+        "min": "মিনিট",
+        "sec": "সেকেন্ড"
       }
     }
   },
@@ -1850,7 +1859,8 @@
     },
     "snippetsCard": {
       "snippets": "স্নিপেট",
-      "run": "{{name}} চালাও"
+      "run": "{{name}} চালাও",
+      "all": "সব"
     },
     "snippetTransferSheet": {
       "thereAreNoSnippetsTo": "এক্সপোর্ট করার মতো কোনো স্নিপেট নেই",
@@ -2216,9 +2226,7 @@
     "updateRequired": {
       "loadingVersionInformation": "সংস্করণের তথ্য লোড হচ্ছে…",
       "updateAvailable": "আপডেট উপলব্ধ",
-      "newVersionAvailable": "নতুন সংস্করণ উপলব্ধ",
       "aNewerVersionOfThe": "মোবাইল অ্যাপের একটি নতুন সংস্করণ উপলব্ধ। আপডেট না করা পর্যন্ত কিছু ফিচার সঠিকভাবে কাজ নাও করতে পারে।",
-      "versionInformation": "সংস্করণের তথ্য",
       "installed": "ইনস্টল করা",
       "latest": "সর্বশেষ",
       "unknown": "অজানা",
@@ -2308,7 +2316,8 @@
       },
       "alertsCard": {
         "notifications": "বিজ্ঞপ্তি",
-        "seeAll": "সব দেখুন"
+        "seeAll": "সব দেখুন",
+        "unread": "{{count}} পড়া হয়নি"
       },
       "server": "সার্ভার",
       "openSessions": "খোলা সেশন",
@@ -2346,11 +2355,15 @@
         "hosts": "হোস্ট",
         "online": "অনলাইন",
         "offline": "অফলাইন",
-        "logins": "লগইন"
+        "logins": "লগইন",
+        "updateAvailable": "আপডেট উপলব্ধ",
+        "healthy": "সুস্থ",
+        "error": "ত্রুটি"
       },
       "sessionsCard": {
         "openSessions": "খোলা সেশন",
-        "connected": "সংযুক্ত"
+        "connected": "সংযুক্ত",
+        "all": "সব"
       }
     },
     "resetHome": "হোম রিসেট করবেন?",
@@ -2774,8 +2787,6 @@
   },
   "link": {
     "accountSteps": {
-      "hidePassword": "পাসওয়ার্ড লুকান",
-      "showPassword": "পাসওয়ার্ড দেখান",
       "enterAUsernameAndPassword": "একটি ব্যবহারকারীর নাম এবং পাসওয়ার্ড লিখুন",
       "useAtLeast6Characters": "পাসওয়ার্ডের জন্য অন্তত ৬টি অক্ষর ব্যবহার করুন",
       "thePasswordsDonTMatch": "পাসওয়ার্ড মিলছে না",
@@ -2944,12 +2955,8 @@
   },
   "palette": {
     "commandPalette": {
-      "searchHostsSnippetsActions": "হোস্ট, স্নিপেট, অ্যাকশন খুঁজুন",
-      "clearSearch": "সার্চ মুছুন",
       "nothingMatches": "কিছুই মিলছে না",
-      "typeToSearch": "খুঁজতে টাইপ করুন",
-      "findAHostToConnect": "কানেক্ট করার জন্য একটি হোস্ট, একটি স্নিপেট, একটি সেটিংস বা একটি অ্যাকশন খুঁজুন।",
-      "suggested": "প্রস্তাবিত | {{value}}"
+      "typeToSearch": "খুঁজতে টাইপ করুন"
     },
     "usePaletteItems": {
       "runIn": "{{title}} এ চালান",
@@ -2967,7 +2974,8 @@
       "hosts": "হোস্ট",
       "snippets": "স্নিপেট",
       "actions": "অ্যাকশন",
-      "settings": "সেটিংস"
+      "settings": "সেটিংস",
+      "pages": "পেজ"
     }
   },
   "settings": {
@@ -3671,7 +3679,6 @@
     "hostPicker": {
       "pickAHost": "একটি হোস্ট নির্বাচন করুন",
       "searchHosts": "হোস্ট অনুসন্ধান করুন",
-      "clearSearch": "অনুসন্ধান মুছুন",
       "noHostsMatch": "কোনো হোস্ট মিলছে না",
       "noHostsCanUseThis": "কোনো হোস্ট এটি ব্যবহার করতে পারে না",
       "turnItOnForA": "হোস্ট এডিটরে একটি হোস্টের জন্য এটি চালু করুন।"
@@ -3679,7 +3686,9 @@
     "noToolsHereYet": "এখানে এখনো কোনো টুল নেই",
     "onAHost": "একটি হোস্টে",
     "saved": "সংরক্ষিত",
-    "fromYourServer": "আপনার সার্ভার থেকে"
+    "fromYourServer": "আপনার সার্ভার থেকে",
+    "pinToSidebar": "সাইডবারে পিন করুন",
+    "unpinFromSidebar": "সাইডবার থেকে আনপিন করুন"
   },
   "ui": {
     "spinner": {

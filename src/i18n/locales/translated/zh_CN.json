@@ -928,7 +928,10 @@
     "dockerCard": {
       "dockerDidNotAnswer": "Docker 无响应",
       "docker": "Docker",
-      "noContainers": "无容器"
+      "noContainers": "无容器",
+      "running": "运行中",
+      "stopped": "已停止",
+      "unhealthy": "不健康"
     },
     "dockerConsole": {
       "attachingTo": "正在连接到 {{name}}...",
@@ -1217,7 +1220,8 @@
     "homepageCard": {
       "serviceLinks": "服务链接",
       "openInHomepage": "在 Homepage 中打开",
-      "thisWidgetOnlyShowsOn": "此小组件仅在全页视图中显示。"
+      "thisWidgetOnlyShowsOn": "此小组件仅在全页视图中显示。",
+      "open": "打开"
     },
     "register": {
       "serviceLinks": "服务链接",
@@ -1233,7 +1237,8 @@
         "noUrlSet": "未设置 URL。",
         "couldNotLoadTheData": "无法加载数据。",
         "noPictureSet": "未设置图片。",
-        "badResponse": "响应错误"
+        "badResponse": "响应错误",
+        "feelsLike": "体感 {{feels}}°"
       },
       "services": "服务",
       "service": "服务",
@@ -1278,7 +1283,11 @@
       },
       "time": {
         "noDateSet": "未设置日期。",
-        "timeIsUp": "时间到"
+        "timeIsUp": "时间到",
+        "days": "天",
+        "hours": "小时",
+        "min": "分钟",
+        "sec": "秒"
       }
     }
   },
@@ -1838,7 +1847,8 @@
     },
     "snippetsCard": {
       "snippets": "代码片段",
-      "run": "运行 {{name}}"
+      "run": "运行 {{name}}",
+      "all": "全部"
     },
     "snippetTransferSheet": {
       "thereAreNoSnippetsTo": "没有可导出的代码片段",
@@ -2201,9 +2211,7 @@
     "updateRequired": {
       "loadingVersionInformation": "正在加载版本信息…",
       "updateAvailable": "有可用更新",
-      "newVersionAvailable": "有新版本可用",
       "aNewerVersionOfThe": "移动应用有新版本可用。在更新之前，某些功能可能无法正常工作。",
-      "versionInformation": "版本信息",
       "installed": "已安装",
       "latest": "最新",
       "unknown": "未知",
@@ -2293,7 +2301,8 @@
       },
       "alertsCard": {
         "notifications": "通知",
-        "seeAll": "查看全部"
+        "seeAll": "查看全部",
+        "unread": "{{count}} 条未读"
       },
       "server": "服务器",
       "openSessions": "打开的会话",
@@ -2331,11 +2340,15 @@
         "hosts": "主机",
         "online": "在线",
         "offline": "离线",
-        "logins": "登录"
+        "logins": "登录",
+        "updateAvailable": "有可用更新",
+        "healthy": "正常",
+        "error": "错误"
       },
       "sessionsCard": {
         "openSessions": "打开的会话",
-        "connected": "已连接"
+        "connected": "已连接",
+        "all": "全部"
       }
     },
     "resetHome": "重置主页？",
@@ -2753,8 +2766,6 @@
   },
   "link": {
     "accountSteps": {
-      "hidePassword": "隐藏密码",
-      "showPassword": "显示密码",
       "enterAUsernameAndPassword": "输入用户名和密码",
       "useAtLeast6Characters": "密码至少使用 6 个字符",
       "thePasswordsDonTMatch": "密码不匹配",
@@ -2923,12 +2934,8 @@
   },
   "palette": {
     "commandPalette": {
-      "searchHostsSnippetsActions": "搜索主机、代码片段、操作",
-      "clearSearch": "清除搜索",
       "nothingMatches": "无匹配结果",
-      "typeToSearch": "输入以搜索",
-      "findAHostToConnect": "查找要连接的主机、代码片段、设置或操作。",
-      "suggested": "建议 | {{value}}"
+      "typeToSearch": "输入以搜索"
     },
     "usePaletteItems": {
       "runIn": "在 {{title}} 中运行",
@@ -2946,7 +2953,8 @@
       "hosts": "主机",
       "snippets": "代码片段",
       "actions": "操作",
-      "settings": "设置"
+      "settings": "设置",
+      "pages": "页面"
     }
   },
   "settings": {
@@ -3644,7 +3652,6 @@
     "hostPicker": {
       "pickAHost": "选择主机",
       "searchHosts": "搜索主机",
-      "clearSearch": "清除搜索",
       "noHostsMatch": "没有匹配的主机",
       "noHostsCanUseThis": "没有主机可以使用此功能",
       "turnItOnForA": "请在主机编辑器中为主机启用此功能。"
@@ -3652,7 +3659,9 @@
     "noToolsHereYet": "这里还没有工具",
     "onAHost": "在主机上",
     "saved": "已保存",
-    "fromYourServer": "来自您的服务器"
+    "fromYourServer": "来自您的服务器",
+    "pinToSidebar": "固定到侧边栏",
+    "unpinFromSidebar": "从侧边栏取消固定"
   },
   "ui": {
     "spinner": {

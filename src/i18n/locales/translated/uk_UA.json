@@ -950,7 +950,10 @@
     "dockerCard": {
       "dockerDidNotAnswer": "Docker не відповідає",
       "docker": "Docker",
-      "noContainers": "Немає контейнерів"
+      "noContainers": "Немає контейнерів",
+      "running": "працює",
+      "stopped": "зупинено",
+      "unhealthy": "непрацездатний"
     },
     "dockerConsole": {
       "attachingTo": "Підключення до {{name}}...",
@@ -1242,7 +1245,8 @@
     "homepageCard": {
       "serviceLinks": "Посилання на сервіси",
       "openInHomepage": "Відкрити на головній сторінці",
-      "thisWidgetOnlyShowsOn": "Цей віджет відображається лише на повній сторінці."
+      "thisWidgetOnlyShowsOn": "Цей віджет відображається лише на повній сторінці.",
+      "open": "Відкрити"
     },
     "register": {
       "serviceLinks": "Посилання на сервіси",
@@ -1258,7 +1262,8 @@
         "noUrlSet": "URL не вказано.",
         "couldNotLoadTheData": "Не вдалося завантажити дані.",
         "noPictureSet": "Зображення не вказано.",
-        "badResponse": "помилкова відповідь"
+        "badResponse": "помилкова відповідь",
+        "feelsLike": "відчувається як {{feels}}°"
       },
       "services": "Сервіси",
       "service": "Сервіс",
@@ -1303,7 +1308,11 @@
       },
       "time": {
         "noDateSet": "Дату не вказано.",
-        "timeIsUp": "Час вийшов"
+        "timeIsUp": "Час вийшов",
+        "days": "днів",
+        "hours": "годин",
+        "min": "хв",
+        "sec": "сек"
       }
     }
   },
@@ -1872,7 +1881,8 @@
     },
     "snippetsCard": {
       "snippets": "Сніпети",
-      "run": "Виконати {{name}}"
+      "run": "Виконати {{name}}",
+      "all": "Усі"
     },
     "snippetTransferSheet": {
       "thereAreNoSnippetsTo": "Немає сніпетів для експорту",
@@ -2244,9 +2254,7 @@
     "updateRequired": {
       "loadingVersionInformation": "Завантаження інформації про версію…",
       "updateAvailable": "Доступне оновлення",
-      "newVersionAvailable": "Доступна нова версія",
       "aNewerVersionOfThe": "Доступна новіша версія мобільної програми. Деякі функції можуть працювати некоректно, доки ви не оновите програму.",
-      "versionInformation": "Інформація про версію",
       "installed": "Встановлено",
       "latest": "Остання",
       "unknown": "Невідомо",
@@ -2336,7 +2344,8 @@
       },
       "alertsCard": {
         "notifications": "Сповіщення",
-        "seeAll": "Переглянути всі"
+        "seeAll": "Переглянути всі",
+        "unread": "{{count}} непрочитаних"
       },
       "server": "Сервер",
       "openSessions": "Активні сесії",
@@ -2374,11 +2383,15 @@
         "hosts": "Хости",
         "online": "Онлайн",
         "offline": "Офлайн",
-        "logins": "Входи"
+        "logins": "Входи",
+        "updateAvailable": "Доступне оновлення",
+        "healthy": "Стабільний",
+        "error": "Помилка"
       },
       "sessionsCard": {
         "openSessions": "Активні сесії",
-        "connected": "Підключено"
+        "connected": "Підключено",
+        "all": "Усі"
       }
     },
     "resetHome": "Скинути головну сторінку?",
@@ -2814,8 +2827,6 @@
   },
   "link": {
     "accountSteps": {
-      "hidePassword": "Приховати пароль",
-      "showPassword": "Показати пароль",
       "enterAUsernameAndPassword": "Введіть ім'я користувача та пароль",
       "useAtLeast6Characters": "Використовуйте щонайменше 6 символів для пароля",
       "thePasswordsDonTMatch": "Паролі не збігаються",
@@ -2984,12 +2995,8 @@
   },
   "palette": {
     "commandPalette": {
-      "searchHostsSnippetsActions": "Пошук хостів, фрагментів, дій",
-      "clearSearch": "Очистити пошук",
       "nothingMatches": "Нічого не знайдено",
-      "typeToSearch": "Введіть для пошуку",
-      "findAHostToConnect": "Знайдіть хост для підключення, фрагмент, налаштування або дію.",
-      "suggested": "Рекомендовано | {{value}}"
+      "typeToSearch": "Введіть для пошуку"
     },
     "usePaletteItems": {
       "runIn": "Запустити в {{title}}",
@@ -3007,7 +3014,8 @@
       "hosts": "Хости",
       "snippets": "Фрагменти",
       "actions": "Дії",
-      "settings": "Налаштування"
+      "settings": "Налаштування",
+      "pages": "Сторінки"
     }
   },
   "settings": {
@@ -3723,7 +3731,6 @@
     "hostPicker": {
       "pickAHost": "Оберіть хост",
       "searchHosts": "Пошук хостів",
-      "clearSearch": "Очистити пошук",
       "noHostsMatch": "Не знайдено відповідних хостів",
       "noHostsCanUseThis": "Жоден хост не може цього використовувати",
       "turnItOnForA": "Увімкніть це для хоста в редакторі хоста."
@@ -3731,7 +3738,9 @@
     "noToolsHereYet": "Інструментів поки немає",
     "onAHost": "На хості",
     "saved": "Збережено",
-    "fromYourServer": "З вашого сервера"
+    "fromYourServer": "З вашого сервера",
+    "pinToSidebar": "Закріпити на бічній панелі",
+    "unpinFromSidebar": "Відкріпити від бічної панелі"
   },
   "ui": {
     "spinner": {

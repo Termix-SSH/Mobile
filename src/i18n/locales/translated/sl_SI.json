@@ -950,7 +950,10 @@
     "dockerCard": {
       "dockerDidNotAnswer": "Docker ni odgovoril",
       "docker": "Docker",
-      "noContainers": "Ni posod"
+      "noContainers": "Ni posod",
+      "running": "deluje",
+      "stopped": "ustavljeno",
+      "unhealthy": "nezdravo"
     },
     "dockerConsole": {
       "attachingTo": "Povezovanje z {{name}}...",
@@ -1242,7 +1245,8 @@
     "homepageCard": {
       "serviceLinks": "Povezave do storitev",
       "openInHomepage": "Odpri na domači strani",
-      "thisWidgetOnlyShowsOn": "Ta vtičnik se prikaže le na polni strani."
+      "thisWidgetOnlyShowsOn": "Ta vtičnik se prikaže le na polni strani.",
+      "open": "Odpri"
     },
     "register": {
       "serviceLinks": "Povezave do storitev",
@@ -1258,7 +1262,8 @@
         "noUrlSet": "URL ni nastavljen.",
         "couldNotLoadTheData": "Podatkov ni bilo mogoče naložiti.",
         "noPictureSet": "Slika ni nastavljena.",
-        "badResponse": "napačen odziv"
+        "badResponse": "napačen odziv",
+        "feelsLike": "občutek {{feels}}°"
       },
       "services": "Storitve",
       "service": "Storitev",
@@ -1303,7 +1308,11 @@
       },
       "time": {
         "noDateSet": "Ni nastavljenega datuma.",
-        "timeIsUp": "Čas je potekel"
+        "timeIsUp": "Čas je potekel",
+        "days": "dni",
+        "hours": "ur",
+        "min": "min",
+        "sec": "sek"
       }
     }
   },
@@ -1872,7 +1881,8 @@
     },
     "snippetsCard": {
       "snippets": "Utripki",
-      "run": "Izvedi {{name}}"
+      "run": "Izvedi {{name}}",
+      "all": "Vsi"
     },
     "snippetTransferSheet": {
       "thereAreNoSnippetsTo": "Ni utripkov za izvoz",
@@ -2244,9 +2254,7 @@
     "updateRequired": {
       "loadingVersionInformation": "Nalaganje informacij o različici …",
       "updateAvailable": "Na voljo je posodobitev",
-      "newVersionAvailable": "Na voljo je nova različica",
       "aNewerVersionOfThe": "Na voljo je novejša različica mobilne aplikacije. Nekatere funkcije morda ne bodo delovale pravilno, dokler ne posodobite.",
-      "versionInformation": "Informacije o različici",
       "installed": "Nameščeno",
       "latest": "Najnovejše",
       "unknown": "Neznano",
@@ -2336,7 +2344,8 @@
       },
       "alertsCard": {
         "notifications": "Obvestila",
-        "seeAll": "Prikaži vse"
+        "seeAll": "Prikaži vse",
+        "unread": "{{count}} neprebranih"
       },
       "server": "Strežnik",
       "openSessions": "Odprte seje",
@@ -2374,11 +2383,15 @@
         "hosts": "Gostitelji",
         "online": "Na spletu",
         "offline": "Izven spleta",
-        "logins": "Vloge"
+        "logins": "Vloge",
+        "updateAvailable": "Na voljo posodobitev",
+        "healthy": "Zdravo",
+        "error": "Napaka"
       },
       "sessionsCard": {
         "openSessions": "Odprte seje",
-        "connected": "Povezani"
+        "connected": "Povezani",
+        "all": "Vsi"
       }
     },
     "resetHome": "Ponastavi domačo stran?",
@@ -2814,8 +2827,6 @@
   },
   "link": {
     "accountSteps": {
-      "hidePassword": "Skrij geslo",
-      "showPassword": "Prikaži geslo",
       "enterAUsernameAndPassword": "Vnesite uporabniško ime in geslo",
       "useAtLeast6Characters": "Za geslo uporabite vsaj 6 znakov",
       "thePasswordsDonTMatch": "Gesli se ne ujemata",
@@ -2984,12 +2995,8 @@
   },
   "palette": {
     "commandPalette": {
-      "searchHostsSnippetsActions": "Išči gostitelje, odlomke, ukaze",
-      "clearSearch": "Počisti iskanje",
       "nothingMatches": "Ni ujem",
-      "typeToSearch": "Vnesite za iskanje",
-      "findAHostToConnect": "Poiščite gostitelja za povezavo, odlomek, nastavitev ali ukaz.",
-      "suggested": "Predlagano | {{value}}"
+      "typeToSearch": "Vnesite za iskanje"
     },
     "usePaletteItems": {
       "runIn": "Zaženi v {{title}}",
@@ -3007,7 +3014,8 @@
       "hosts": "Gostitelji",
       "snippets": "Odlomki",
       "actions": "Ukazi",
-      "settings": "Nastavitve"
+      "settings": "Nastavitve",
+      "pages": "Strani"
     }
   },
   "settings": {
@@ -3723,7 +3731,6 @@
     "hostPicker": {
       "pickAHost": "Izberite gostitelja",
       "searchHosts": "Išči gostitelje",
-      "clearSearch": "Počisti iskanje",
       "noHostsMatch": "Ni ujemajočih se gostiteljev",
       "noHostsCanUseThis": "Noben gostitelj tega ne more uporabiti",
       "turnItOnForA": "Omogočite ga za gostitelja v urejevalniku gostiteljev."
@@ -3731,7 +3738,9 @@
     "noToolsHereYet": "Tukaj še ni orodij",
     "onAHost": "Na gostitelju",
     "saved": "Shranjeno",
-    "fromYourServer": "S vašega strežnika"
+    "fromYourServer": "S vašega strežnika",
+    "pinToSidebar": "Pripni na stransko vrstico",
+    "unpinFromSidebar": "Odpni s stranske vrstice"
   },
   "ui": {
     "spinner": {

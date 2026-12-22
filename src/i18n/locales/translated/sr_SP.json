@@ -943,7 +943,10 @@
     "dockerCard": {
       "dockerDidNotAnswer": "Docker није одговорио",
       "docker": "Docker",
-      "noContainers": "Нема контејнера"
+      "noContainers": "Нема контејнера",
+      "running": "активно",
+      "stopped": "заустављено",
+      "unhealthy": "нездрав"
     },
     "dockerConsole": {
       "attachingTo": "Повезивање са {{name}}...",
@@ -1234,7 +1237,8 @@
     "homepageCard": {
       "serviceLinks": "Линкови за услуге",
       "openInHomepage": "Отвори на почетној страни",
-      "thisWidgetOnlyShowsOn": "Овај виџет се приказује само на целoj страници."
+      "thisWidgetOnlyShowsOn": "Овај виџет се приказује само на целoj страници.",
+      "open": "Отвори"
     },
     "register": {
       "serviceLinks": "Линкови за услуге",
@@ -1250,7 +1254,8 @@
         "noUrlSet": "Није постављен URL.",
         "couldNotLoadTheData": "Није могуће учитати податке.",
         "noPictureSet": "Није постављена слика.",
-        "badResponse": "лош одговор"
+        "badResponse": "лош одговор",
+        "feelsLike": "осећа се као {{feels}}°"
       },
       "services": "Услуге",
       "service": "Услуга",
@@ -1295,7 +1300,11 @@
       },
       "time": {
         "noDateSet": "Није подешен датум.",
-        "timeIsUp": "Време је истекло"
+        "timeIsUp": "Време је истекло",
+        "days": "дана",
+        "hours": "сати",
+        "min": "мин",
+        "sec": "сек"
       }
     }
   },
@@ -1861,7 +1870,8 @@
     },
     "snippetsCard": {
       "snippets": "Исечци",
-      "run": "Покрени {{name}}"
+      "run": "Покрени {{name}}",
+      "all": "Све"
     },
     "snippetTransferSheet": {
       "thereAreNoSnippetsTo": "Нема исечака за извоз",
@@ -2230,9 +2240,7 @@
     "updateRequired": {
       "loadingVersionInformation": "Учитавање информација о верзији…",
       "updateAvailable": "Доступно ажурирање",
-      "newVersionAvailable": "Доступна нова верзија",
       "aNewerVersionOfThe": "Доступна је новија верзија мобилне апликације. Неке функције можда неће радити исправно док не ажурирате.",
-      "versionInformation": "Информације о верзији",
       "installed": "Инсталирано",
       "latest": "Најновије",
       "unknown": "Непознато",
@@ -2322,7 +2330,8 @@
       },
       "alertsCard": {
         "notifications": "Обавештења",
-        "seeAll": "Прикажи све"
+        "seeAll": "Прикажи све",
+        "unread": "{{count}} непочетих"
       },
       "server": "Сервер",
       "openSessions": "Отворене сесије",
@@ -2360,11 +2369,15 @@
         "hosts": "Хостови",
         "online": "На мрежи",
         "offline": "Искључен",
-        "logins": "Пријављивања"
+        "logins": "Пријављивања",
+        "updateAvailable": "Доступно ажурирање",
+        "healthy": "Здрав",
+        "error": "Грешка"
       },
       "sessionsCard": {
         "openSessions": "Отворене сесије",
-        "connected": "Повезано"
+        "connected": "Повезано",
+        "all": "Све"
       }
     },
     "resetHome": "Ресетовање почетне стране?",
@@ -2794,8 +2807,6 @@
   },
   "link": {
     "accountSteps": {
-      "hidePassword": "Сакриј лозинку",
-      "showPassword": "Прикажи лозинку",
       "enterAUsernameAndPassword": "Унесите корисничко име и лозинку",
       "useAtLeast6Characters": "Користите најмање 6 знакова за лозинку",
       "thePasswordsDonTMatch": "Лозинке се не подударају",
@@ -2964,12 +2975,8 @@
   },
   "palette": {
     "commandPalette": {
-      "searchHostsSnippetsActions": "Претрага домаћина, фрагмената, радњи",
-      "clearSearch": "Обриши претрагу",
       "nothingMatches": "Ништа се не поклапа",
-      "typeToSearch": "Унесите текст за претрагу",
-      "findAHostToConnect": "Пронађите домаћина за повезивање, фрагмент, подешавање или радњу.",
-      "suggested": "Предложено | {{value}}"
+      "typeToSearch": "Унесите текст за претрагу"
     },
     "usePaletteItems": {
       "runIn": "Покрени у {{title}}",
@@ -2987,7 +2994,8 @@
       "hosts": "Домаћини",
       "snippets": "Фрагменти",
       "actions": "Радње",
-      "settings": "Подешавања"
+      "settings": "Подешавања",
+      "pages": "Странице"
     }
   },
   "settings": {
@@ -3697,7 +3705,6 @@
     "hostPicker": {
       "pickAHost": "Изабери хост",
       "searchHosts": "Претражи хостове",
-      "clearSearch": "Обриши претрагу",
       "noHostsMatch": "Нема поклопних хостова",
       "noHostsCanUseThis": "Ниједан хост не може да користи ово",
       "turnItOnForA": "Укључите га за хост у уређивачу хостова."
@@ -3705,7 +3712,9 @@
     "noToolsHereYet": "Овде још нема алата",
     "onAHost": "На хосту",
     "saved": "Сачувано",
-    "fromYourServer": "Са вашег сервера"
+    "fromYourServer": "Са вашег сервера",
+    "pinToSidebar": "Закачи за бочну траку",
+    "unpinFromSidebar": "Откачи са бочне траке"
   },
   "ui": {
     "spinner": {

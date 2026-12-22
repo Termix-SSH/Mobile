@@ -936,7 +936,10 @@
     "dockerCard": {
       "dockerDidNotAnswer": "Docker ei vastannut",
       "docker": "Docker",
-      "noContainers": "Ei kontteja"
+      "noContainers": "Ei kontteja",
+      "running": "käynnissä",
+      "stopped": "pysäytetty",
+      "unhealthy": "epäkuntoinen"
     },
     "dockerConsole": {
       "attachingTo": "Liitetään kohteeseen {{name}}...",
@@ -1226,7 +1229,8 @@
     "homepageCard": {
       "serviceLinks": "Palvelulinkit",
       "openInHomepage": "Avaa Kotisivuissa",
-      "thisWidgetOnlyShowsOn": "Tämä widget näkyy vain koko sivulla."
+      "thisWidgetOnlyShowsOn": "Tämä widget näkyy vain koko sivulla.",
+      "open": "Avaa"
     },
     "register": {
       "serviceLinks": "Palvelulinkit",
@@ -1242,7 +1246,8 @@
         "noUrlSet": "URL-osoitetta ei ole määritetty.",
         "couldNotLoadTheData": "Tietoja ei voitu ladata.",
         "noPictureSet": "Kuvaa ei ole määritetty.",
-        "badResponse": "virheellinen vastaus"
+        "badResponse": "virheellinen vastaus",
+        "feelsLike": "tuntuu {{feels}}°"
       },
       "services": "Palvelut",
       "service": "Palvelu",
@@ -1287,7 +1292,11 @@
       },
       "time": {
         "noDateSet": "Päivämäärää ei ole asetettu.",
-        "timeIsUp": "Aika on loppu"
+        "timeIsUp": "Aika on loppu",
+        "days": "päivää",
+        "hours": "tuntia",
+        "min": "min",
+        "sec": "s"
       }
     }
   },
@@ -1850,7 +1859,8 @@
     },
     "snippetsCard": {
       "snippets": "Koodinpätkät",
-      "run": "Suorita {{name}}"
+      "run": "Suorita {{name}}",
+      "all": "Kaikki"
     },
     "snippetTransferSheet": {
       "thereAreNoSnippetsTo": "Vientiin ei ole koodinpätkiä",
@@ -2216,9 +2226,7 @@
     "updateRequired": {
       "loadingVersionInformation": "Ladataan versiotietoja…",
       "updateAvailable": "Päivitys saatavilla",
-      "newVersionAvailable": "Uusi versio saatavilla",
       "aNewerVersionOfThe": "Uudempi versio mobiilisovelluksesta on saatavilla. Jotkin ominaisuudet eivät välttämättä toimi oikein, ennen kuin päivität.",
-      "versionInformation": "Versiotiedot",
       "installed": "Asennettu",
       "latest": "Viimeisin",
       "unknown": "Tuntematon",
@@ -2308,7 +2316,8 @@
       },
       "alertsCard": {
         "notifications": "Ilmoitukset",
-        "seeAll": "Näytä kaikki"
+        "seeAll": "Näytä kaikki",
+        "unread": "{{count}} lukematon"
       },
       "server": "Palvelin",
       "openSessions": "Avoinna olevat istunnot",
@@ -2346,11 +2355,15 @@
         "hosts": "Isäntäpalvelimet",
         "online": "Yhdistetty",
         "offline": "Ei yhdistetty",
-        "logins": "Kirjautumiset"
+        "logins": "Kirjautumiset",
+        "updateAvailable": "Päivitys saatavilla",
+        "healthy": "Kunnossa",
+        "error": "Virhe"
       },
       "sessionsCard": {
         "openSessions": "Avoinna olevat istunnot",
-        "connected": "Yhteydessä"
+        "connected": "Yhteydessä",
+        "all": "Kaikki"
       }
     },
     "resetHome": "Palautetaanko kotinäyttö?",
@@ -2774,8 +2787,6 @@
   },
   "link": {
     "accountSteps": {
-      "hidePassword": "Piilota salasana",
-      "showPassword": "Näytä salasana",
       "enterAUsernameAndPassword": "Syötä käyttäjätunnus ja salasana",
       "useAtLeast6Characters": "Salasanan tulee olla vähintään 6 merkkiä",
       "thePasswordsDonTMatch": "Salasanat eivät täsmää",
@@ -2944,12 +2955,8 @@
   },
   "palette": {
     "commandPalette": {
-      "searchHostsSnippetsActions": "Hae isäntäpalvelimia, koodinpätkiä ja toimintoja",
-      "clearSearch": "Tyhjennä haku",
       "nothingMatches": "Ei osumia",
-      "typeToSearch": "Kirjoita hakeaksesi",
-      "findAHostToConnect": "Etsi isäntäpalvelin, johon haluat yhdistää, koodinpätkä, asetus tai toiminto.",
-      "suggested": "Ehdotettu | {{value}}"
+      "typeToSearch": "Kirjoita hakeaksesi"
     },
     "usePaletteItems": {
       "runIn": "Suorita kohteessa {{title}}",
@@ -2967,7 +2974,8 @@
       "hosts": "Isäntäpalvelimet",
       "snippets": "Koodinpätkät",
       "actions": "Toiminnot",
-      "settings": "Asetukset"
+      "settings": "Asetukset",
+      "pages": "Sivut"
     }
   },
   "settings": {
@@ -3671,7 +3679,6 @@
     "hostPicker": {
       "pickAHost": "Valitse palvelin",
       "searchHosts": "Hae palvelimia",
-      "clearSearch": "Tyhjennä haku",
       "noHostsMatch": "Palvelimia ei löytynyt",
       "noHostsCanUseThis": "Mikään palvelin ei voi käyttää tätä",
       "turnItOnForA": "Ota se käyttöön palvelimelle palvelinten muokkausnäkymässä."
@@ -3679,7 +3686,9 @@
     "noToolsHereYet": "Täällä ei vielä ole työkaluja",
     "onAHost": "Palvelimella",
     "saved": "Tallennettu",
-    "fromYourServer": "Palvelimeltasi"
+    "fromYourServer": "Palvelimeltasi",
+    "pinToSidebar": "Kiinnitä sivupalkkiin",
+    "unpinFromSidebar": "Irrota sivupalkista"
   },
   "ui": {
     "spinner": {

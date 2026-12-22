@@ -929,7 +929,10 @@
     "dockerCard": {
       "dockerDidNotAnswer": "Docker ไม่มีการตอบกลับ",
       "docker": "Docker",
-      "noContainers": "ไม่มีคอนเทนเนอร์"
+      "noContainers": "ไม่มีคอนเทนเนอร์",
+      "running": "กำลังทำงาน",
+      "stopped": "หยุดทำงาน",
+      "unhealthy": "ไม่เสถียร"
     },
     "dockerConsole": {
       "attachingTo": "กำลังเชื่อมต่อกับ {{name}}...",
@@ -1218,7 +1221,8 @@
     "homepageCard": {
       "serviceLinks": "ลิงก์บริการ",
       "openInHomepage": "เปิดในหน้าแรก",
-      "thisWidgetOnlyShowsOn": "วิดเจ็ตนี้จะแสดงเฉพาะบนหน้าเต็มเท่านั้น"
+      "thisWidgetOnlyShowsOn": "วิดเจ็ตนี้จะแสดงเฉพาะบนหน้าเต็มเท่านั้น",
+      "open": "เปิด"
     },
     "register": {
       "serviceLinks": "ลิงก์บริการ",
@@ -1234,7 +1238,8 @@
         "noUrlSet": "ไม่ได้ตั้งค่า URL",
         "couldNotLoadTheData": "ไม่สามารถโหลดข้อมูลได้",
         "noPictureSet": "ไม่ได้ตั้งค่ารูปภาพ",
-        "badResponse": "การตอบกลับไม่ถูกต้อง"
+        "badResponse": "การตอบกลับไม่ถูกต้อง",
+        "feelsLike": "สัมผัส {{feels}}°"
       },
       "services": "บริการ",
       "service": "บริการ",
@@ -1279,7 +1284,11 @@
       },
       "time": {
         "noDateSet": "ยังไม่ได้ตั้งวันที่",
-        "timeIsUp": "หมดเวลาแล้ว"
+        "timeIsUp": "หมดเวลาแล้ว",
+        "days": "วัน",
+        "hours": "ชั่วโมง",
+        "min": "นาที",
+        "sec": "วินาที"
       }
     }
   },
@@ -1839,7 +1848,8 @@
     },
     "snippetsCard": {
       "snippets": "Snippets",
-      "run": "รัน {{name}}"
+      "run": "รัน {{name}}",
+      "all": "ทั้งหมด"
     },
     "snippetTransferSheet": {
       "thereAreNoSnippetsTo": "ไม่มี snippets สำหรับส่งออก",
@@ -2202,9 +2212,7 @@
     "updateRequired": {
       "loadingVersionInformation": "กำลังโหลดข้อมูลเวอร์ชัน…",
       "updateAvailable": "มีอัปเดตพร้อมใช้งาน",
-      "newVersionAvailable": "มีเวอร์ชันใหม่พร้อมใช้งาน",
       "aNewerVersionOfThe": "มีเวอร์ชันใหม่ของแอปมือถือพร้อมใช้งาน ฟีเจอร์บางอย่างอาจทำงานไม่ถูกต้องจนกว่าคุณจะอัปเดต",
-      "versionInformation": "ข้อมูลเวอร์ชัน",
       "installed": "ติดตั้งแล้ว",
       "latest": "ล่าสุด",
       "unknown": "ไม่ทราบ",
@@ -2294,7 +2302,8 @@
       },
       "alertsCard": {
         "notifications": "การแจ้งเตือน",
-        "seeAll": "ดูทั้งหมด"
+        "seeAll": "ดูทั้งหมด",
+        "unread": "{{count}} รายการที่ยังไม่อ่าน"
       },
       "server": "เซิร์ฟเวอร์",
       "openSessions": "เซสชันที่เปิดอยู่",
@@ -2332,11 +2341,15 @@
         "hosts": "โฮสต์",
         "online": "ออนไลน์",
         "offline": "ออฟไลน์",
-        "logins": "การเข้าสู่ระบบ"
+        "logins": "การเข้าสู่ระบบ",
+        "updateAvailable": "มีอัปเดตพร้อมใช้งาน",
+        "healthy": "เสถียร",
+        "error": "เกิดข้อผิดพลาด"
       },
       "sessionsCard": {
         "openSessions": "เซสชันที่เปิดอยู่",
-        "connected": "เชื่อมต่อแล้ว"
+        "connected": "เชื่อมต่อแล้ว",
+        "all": "ทั้งหมด"
       }
     },
     "resetHome": "รีเซ็ตหน้าหลักหรือไม่",
@@ -2754,8 +2767,6 @@
   },
   "link": {
     "accountSteps": {
-      "hidePassword": "隐藏密码",
-      "showPassword": "显示密码",
       "enterAUsernameAndPassword": "输入用户名和密码",
       "useAtLeast6Characters": "密码至少使用 6 个字符",
       "thePasswordsDonTMatch": "密码不匹配",
@@ -2924,12 +2935,8 @@
   },
   "palette": {
     "commandPalette": {
-      "searchHostsSnippetsActions": "ค้นหาโฮสต์ สคริปต์ การดำเนินการ",
-      "clearSearch": "ล้างการค้นหา",
       "nothingMatches": "ไม่พบผลลัพธ์ที่ตรงกัน",
-      "typeToSearch": "พิมพ์เพื่อค้นหา",
-      "findAHostToConnect": "ค้นหาโฮสต์เพื่อเชื่อมต่อ สคริปต์ การตั้งค่า หรือการดำเนินการ",
-      "suggested": "แนะนำ | {{value}}"
+      "typeToSearch": "พิมพ์เพื่อค้นหา"
     },
     "usePaletteItems": {
       "runIn": "เรียกใช้ใน {{title}}",
@@ -2947,7 +2954,8 @@
       "hosts": "โฮสต์",
       "snippets": "สคริปต์",
       "actions": "การดำเนินการ",
-      "settings": "การตั้งค่า"
+      "settings": "การตั้งค่า",
+      "pages": "หน้า"
     }
   },
   "settings": {
@@ -3645,7 +3653,6 @@
     "hostPicker": {
       "pickAHost": "เลือกโฮสต์",
       "searchHosts": "ค้นหาโฮสต์",
-      "clearSearch": "ล้างการค้นหา",
       "noHostsMatch": "ไม่พบโฮสต์ที่ตรงกัน",
       "noHostsCanUseThis": "ไม่มีโฮสต์ใดสามารถใช้สิ่งนี้ได้",
       "turnItOnForA": "เปิดใช้งานสำหรับโฮสต์ในตัวแก้ไขโฮสต์"
@@ -3653,7 +3660,9 @@
     "noToolsHereYet": "ยังไม่มีเครื่องมือที่นี่",
     "onAHost": "บนโฮสต์",
     "saved": "บันทึกแล้ว",
-    "fromYourServer": "จากเซิร์ฟเวอร์ของคุณ"
+    "fromYourServer": "จากเซิร์ฟเวอร์ของคุณ",
+    "pinToSidebar": "ปักหมุดที่แถบด้านข้าง",
+    "unpinFromSidebar": "ยกเลิกการปักหมุดจากแถบด้านข้าง"
   },
   "ui": {
     "spinner": {

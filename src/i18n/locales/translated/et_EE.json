@@ -936,7 +936,10 @@
     "dockerCard": {
       "dockerDidNotAnswer": "Docker ei vastanud",
       "docker": "Docker",
-      "noContainers": "Konteinereid pole"
+      "noContainers": "Konteinereid pole",
+      "running": "töötab",
+      "stopped": "peatatud",
+      "unhealthy": "ebatervislik"
     },
     "dockerConsole": {
       "attachingTo": "Ühenduse loomine {{name}}-ga...",
@@ -1226,7 +1229,8 @@
     "homepageCard": {
       "serviceLinks": "Teenuse lingid",
       "openInHomepage": "Ava Avalehel",
-      "thisWidgetOnlyShowsOn": "See vidin kuvatakse ainult täislehel."
+      "thisWidgetOnlyShowsOn": "See vidin kuvatakse ainult täislehel.",
+      "open": "Ava"
     },
     "register": {
       "serviceLinks": "Teenuse lingid",
@@ -1242,7 +1246,8 @@
         "noUrlSet": "URL-i pole määratud.",
         "couldNotLoadTheData": "Andmete laadimine ebaõnnestus.",
         "noPictureSet": "Pilti pole määratud.",
-        "badResponse": "vale vastus"
+        "badResponse": "vale vastus",
+        "feelsLike": "tundub {{feels}}°"
       },
       "services": "Teenused",
       "service": "Teenuse",
@@ -1287,7 +1292,11 @@
       },
       "time": {
         "noDateSet": "Kuupäeva pole määratud.",
-        "timeIsUp": "Aeg on läbi"
+        "timeIsUp": "Aeg on läbi",
+        "days": "päeva",
+        "hours": "tundi",
+        "min": "min",
+        "sec": "sek"
       }
     }
   },
@@ -1850,7 +1859,8 @@
     },
     "snippetsCard": {
       "snippets": "Koodilõigud",
-      "run": "Käivita {{name}}"
+      "run": "Käivita {{name}}",
+      "all": "Kõik"
     },
     "snippetTransferSheet": {
       "thereAreNoSnippetsTo": "Eksporditavad koodilõikeid pole",
@@ -2216,9 +2226,7 @@
     "updateRequired": {
       "loadingVersionInformation": "Laadin versiooni teavet…",
       "updateAvailable": "Uuendus saadaval",
-      "newVersionAvailable": "Uus versioon on saadaval",
       "aNewerVersionOfThe": "Mobiilirakenduse uuem versioon on saadaval. Mõned funktsioonid ei pruugi enne uuendamist korralikult töötada.",
-      "versionInformation": "Versiooni teave",
       "installed": "Paigaldatud",
       "latest": "Uusim",
       "unknown": "Tundmatu",
@@ -2308,7 +2316,8 @@
       },
       "alertsCard": {
         "notifications": "Teavitused",
-        "seeAll": "Kuva kõik"
+        "seeAll": "Kuva kõik",
+        "unread": "{{count}} lugemata"
       },
       "server": "Server",
       "openSessions": "Avatud sessioonid",
@@ -2346,11 +2355,15 @@
         "hosts": "Hostid",
         "online": "Ühendatud",
         "offline": "Ühendusest väljas",
-        "logins": "Sisselogimised"
+        "logins": "Sisselogimised",
+        "updateAvailable": "Uuendus saadaval",
+        "healthy": "Tervislik",
+        "error": "Viga"
       },
       "sessionsCard": {
         "openSessions": "Avatud sessioonid",
-        "connected": "Ühendatud"
+        "connected": "Ühendatud",
+        "all": "Kõik"
       }
     },
     "resetHome": "Taasta avaleht?",
@@ -2774,8 +2787,6 @@
   },
   "link": {
     "accountSteps": {
-      "hidePassword": "Peida salasõna",
-      "showPassword": "Näita salasõna",
       "enterAUsernameAndPassword": "Sisesta kasutajanimi ja salasõna",
       "useAtLeast6Characters": "Kasuta salasõnaks vähemalt 6 tähemärki",
       "thePasswordsDonTMatch": "Salasõnad ei kattu",
@@ -2944,12 +2955,8 @@
   },
   "palette": {
     "commandPalette": {
-      "searchHostsSnippetsActions": "Otsi hoste, koodilõike ja tegevusi",
-      "clearSearch": "Tühjenda otsing",
       "nothingMatches": "Ühtegi tulemust ei leitud",
-      "typeToSearch": "Kirjuta, et otsida",
-      "findAHostToConnect": "Otsi hosti, kuhu ühenduda, koodilõiku, seadet või tegevust.",
-      "suggested": "Soovitatud | {{value}}"
+      "typeToSearch": "Kirjuta, et otsida"
     },
     "usePaletteItems": {
       "runIn": "Käivita {{title}}",
@@ -2967,7 +2974,8 @@
       "hosts": "Hostid",
       "snippets": "Koodilõigud",
       "actions": "Tegevused",
-      "settings": "Seaded"
+      "settings": "Seaded",
+      "pages": "Leheküljed"
     }
   },
   "settings": {
@@ -3671,7 +3679,6 @@
     "hostPicker": {
       "pickAHost": "Vali host",
       "searchHosts": "Otsi hoste",
-      "clearSearch": "Tühjenda otsing",
       "noHostsMatch": "Ükski host ei vasta",
       "noHostsCanUseThis": "Ükski host ei saa seda kasutada",
       "turnItOnForA": "Lülita see sisse hosti redaktoris."
@@ -3679,7 +3686,9 @@
     "noToolsHereYet": "Tööriistu pole veel",
     "onAHost": "Hostil",
     "saved": "Salvestatud",
-    "fromYourServer": "Sinu serverist"
+    "fromYourServer": "Sinu serverist",
+    "pinToSidebar": "Kinnita külgribale",
+    "unpinFromSidebar": "Eemalda kinnitamine külgribalt"
   },
   "ui": {
     "spinner": {

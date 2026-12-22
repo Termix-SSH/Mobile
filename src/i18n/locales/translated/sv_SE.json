@@ -936,7 +936,10 @@
     "dockerCard": {
       "dockerDidNotAnswer": "Docker svarade inte",
       "docker": "Docker",
-      "noContainers": "Inga behållare"
+      "noContainers": "Inga behållare",
+      "running": "kör",
+      "stopped": "stoppad",
+      "unhealthy": "ohälsosam"
     },
     "dockerConsole": {
       "attachingTo": "Ansluter till {{name}}...",
@@ -1226,7 +1229,8 @@
     "homepageCard": {
       "serviceLinks": "Tjänstelänkar",
       "openInHomepage": "Öppna i startsidan",
-      "thisWidgetOnlyShowsOn": "Denna widget visas bara på hela sidan."
+      "thisWidgetOnlyShowsOn": "Denna widget visas bara på hela sidan.",
+      "open": "Öppna"
     },
     "register": {
       "serviceLinks": "Tjänstelänkar",
@@ -1242,7 +1246,8 @@
         "noUrlSet": "Ingen URL inställd.",
         "couldNotLoadTheData": "Kunde inte ladda data.",
         "noPictureSet": "Ingen bild inställd.",
-        "badResponse": "felaktigt svar"
+        "badResponse": "felaktigt svar",
+        "feelsLike": "känns som {{feels}}°"
       },
       "services": "Tjänster",
       "service": "Tjänst",
@@ -1287,7 +1292,11 @@
       },
       "time": {
         "noDateSet": "Inget datum inställt.",
-        "timeIsUp": "Tiden är slut"
+        "timeIsUp": "Tiden är slut",
+        "days": "dagar",
+        "hours": "timmar",
+        "min": "min",
+        "sec": "sek"
       }
     }
   },
@@ -1850,7 +1859,8 @@
     },
     "snippetsCard": {
       "snippets": "Snippets",
-      "run": "Kör {{name}}"
+      "run": "Kör {{name}}",
+      "all": "Alla"
     },
     "snippetTransferSheet": {
       "thereAreNoSnippetsTo": "Det finns inga snippets att exportera",
@@ -2216,9 +2226,7 @@
     "updateRequired": {
       "loadingVersionInformation": "Laddar versionsinformation…",
       "updateAvailable": "Uppdatering tillgänglig",
-      "newVersionAvailable": "Ny version tillgänglig",
       "aNewerVersionOfThe": "En nyare version av mobilappen är tillgänglig. Vissa funktioner kanske inte fungerar korrekt förrän du uppdaterar.",
-      "versionInformation": "Versionsinformation",
       "installed": "Installerad",
       "latest": "Senaste",
       "unknown": "Okänd",
@@ -2308,7 +2316,8 @@
       },
       "alertsCard": {
         "notifications": "Aviseringar",
-        "seeAll": "Visa alla"
+        "seeAll": "Visa alla",
+        "unread": "{{count}} olästa"
       },
       "server": "Server",
       "openSessions": "Öppna sessioner",
@@ -2346,11 +2355,15 @@
         "hosts": "Värdar",
         "online": "Online",
         "offline": "Offline",
-        "logins": "Inloggningar"
+        "logins": "Inloggningar",
+        "updateAvailable": "Uppdatering tillgänglig",
+        "healthy": "Frisk",
+        "error": "Fel"
       },
       "sessionsCard": {
         "openSessions": "Öppna sessioner",
-        "connected": "Ansluten"
+        "connected": "Ansluten",
+        "all": "Alla"
       }
     },
     "resetHome": "Återställ startsidan?",
@@ -2774,8 +2787,6 @@
   },
   "link": {
     "accountSteps": {
-      "hidePassword": "Dölj lösenord",
-      "showPassword": "Visa lösenord",
       "enterAUsernameAndPassword": "Ange ett användarnamn och lösenord",
       "useAtLeast6Characters": "Använd minst 6 tecken för lösenordet",
       "thePasswordsDonTMatch": "Lösenorden matchar inte",
@@ -2944,12 +2955,8 @@
   },
   "palette": {
     "commandPalette": {
-      "searchHostsSnippetsActions": "Sök bland värdar, kommandon och åtgärder",
-      "clearSearch": "Rensa sökning",
       "nothingMatches": "Inga träffar",
-      "typeToSearch": "Skriv för att söka",
-      "findAHostToConnect": "Hitta en värd att ansluta till, ett kommando, en inställning eller en åtgärd.",
-      "suggested": "Föreslagen | {{value}}"
+      "typeToSearch": "Skriv för att söka"
     },
     "usePaletteItems": {
       "runIn": "Kör i {{title}}",
@@ -2967,7 +2974,8 @@
       "hosts": "Värdar",
       "snippets": "Kommandon",
       "actions": "Åtgärder",
-      "settings": "Inställningar"
+      "settings": "Inställningar",
+      "pages": "Sidor"
     }
   },
   "settings": {
@@ -3671,7 +3679,6 @@
     "hostPicker": {
       "pickAHost": "Välj en värd",
       "searchHosts": "Sök bland värdar",
-      "clearSearch": "Rensa sökning",
       "noHostsMatch": "Inga värdar matchar",
       "noHostsCanUseThis": "Inga värdar kan använda detta",
       "turnItOnForA": "Aktivera det för en värd i värdredigeraren."
@@ -3679,7 +3686,9 @@
     "noToolsHereYet": "Inga verktyg här ännu",
     "onAHost": "På en värd",
     "saved": "Sparade",
-    "fromYourServer": "Från din server"
+    "fromYourServer": "Från din server",
+    "pinToSidebar": "Fäst i sidofältet",
+    "unpinFromSidebar": "Lossa från sidofältet"
   },
   "ui": {
     "spinner": {

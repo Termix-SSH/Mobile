@@ -943,7 +943,10 @@
     "dockerCard": {
       "dockerDidNotAnswer": "Docker no ha respost",
       "docker": "Docker",
-      "noContainers": "Sense contenidors"
+      "noContainers": "Sense contenidors",
+      "running": "executant",
+      "stopped": "aturat",
+      "unhealthy": "no saludable"
     },
     "dockerConsole": {
       "attachingTo": "Connectant amb {{name}}...",
@@ -1234,7 +1237,8 @@
     "homepageCard": {
       "serviceLinks": "Enllaços de serveis",
       "openInHomepage": "Obre a Homepage",
-      "thisWidgetOnlyShowsOn": "Aquest giny només es mostra a la pàgina completa."
+      "thisWidgetOnlyShowsOn": "Aquest giny només es mostra a la pàgina completa.",
+      "open": "Obre"
     },
     "register": {
       "serviceLinks": "Enllaços de serveis",
@@ -1250,7 +1254,8 @@
         "noUrlSet": "No s'ha configurat cap URL.",
         "couldNotLoadTheData": "No s'han pogut carregar les dades.",
         "noPictureSet": "No s'ha configurat cap imatge.",
-        "badResponse": "resposta incorrecta"
+        "badResponse": "resposta incorrecta",
+        "feelsLike": "sensació tèrmica de {{feels}}°"
       },
       "services": "Serveis",
       "service": "Servei",
@@ -1295,7 +1300,11 @@
       },
       "time": {
         "noDateSet": "No s'ha establert cap data.",
-        "timeIsUp": "S'ha acabat el temps"
+        "timeIsUp": "S'ha acabat el temps",
+        "days": "dies",
+        "hours": "hores",
+        "min": "min",
+        "sec": "seg"
       }
     }
   },
@@ -1861,7 +1870,8 @@
     },
     "snippetsCard": {
       "snippets": "Fragments",
-      "run": "Executa {{name}}"
+      "run": "Executa {{name}}",
+      "all": "Tots"
     },
     "snippetTransferSheet": {
       "thereAreNoSnippetsTo": "No hi ha fragments per exportar",
@@ -2230,9 +2240,7 @@
     "updateRequired": {
       "loadingVersionInformation": "Carregant informació de la versió…",
       "updateAvailable": "Actualització disponible",
-      "newVersionAvailable": "Hi ha una nova versió disponible",
       "aNewerVersionOfThe": "Hi ha una versió més recent de l'aplicació mòbil disponible. És possible que algunes funcions no funcionin correctament fins que actualitzeu.",
-      "versionInformation": "Informació de la versió",
       "installed": "Instal·lada",
       "latest": "Última",
       "unknown": "Desconeguda",
@@ -2322,7 +2330,8 @@
       },
       "alertsCard": {
         "notifications": "Notificacions",
-        "seeAll": "Mostra-ho tot"
+        "seeAll": "Mostra-ho tot",
+        "unread": "{{count}} no llegits"
       },
       "server": "Servidor",
       "openSessions": "Sessions obertes",
@@ -2360,11 +2369,15 @@
         "hosts": "Amfitrions",
         "online": "En línia",
         "offline": "Fora de línia",
-        "logins": "Inicis de sessió"
+        "logins": "Inicis de sessió",
+        "updateAvailable": "Actualització disponible",
+        "healthy": "Saludable",
+        "error": "Error"
       },
       "sessionsCard": {
         "openSessions": "Sessions obertes",
-        "connected": "Connectat"
+        "connected": "Connectat",
+        "all": "Totes"
       }
     },
     "resetHome": "Vols restablir l'inici?",
@@ -2794,8 +2807,6 @@
   },
   "link": {
     "accountSteps": {
-      "hidePassword": "Amaga la contrasenya",
-      "showPassword": "Mostra la contrasenya",
       "enterAUsernameAndPassword": "Introdueix un nom d'usuari i una contrasenya",
       "useAtLeast6Characters": "Utilitza com a mínim 6 caràcters per a la contrasenya",
       "thePasswordsDonTMatch": "Les contrasenyes no coincideixen",
@@ -2964,12 +2975,8 @@
   },
   "palette": {
     "commandPalette": {
-      "searchHostsSnippetsActions": "Cerca amfitrions, fragments, accions",
-      "clearSearch": "Esborra la cerca",
       "nothingMatches": "Cap resultat coincideix",
-      "typeToSearch": "Escriu per cercar",
-      "findAHostToConnect": "Troba un amfitrió per connectar-te, un fragment, una configuració o una acció.",
-      "suggested": "Suggerit | {{value}}"
+      "typeToSearch": "Escriu per cercar"
     },
     "usePaletteItems": {
       "runIn": "Executa a {{title}}",
@@ -2987,7 +2994,8 @@
       "hosts": "Amfitrions",
       "snippets": "Fragments",
       "actions": "Accions",
-      "settings": "Configuració"
+      "settings": "Configuració",
+      "pages": "Pàgines"
     }
   },
   "settings": {
@@ -3697,7 +3705,6 @@
     "hostPicker": {
       "pickAHost": "Trieu un servidor",
       "searchHosts": "Cerca servidors",
-      "clearSearch": "Esborra la cerca",
       "noHostsMatch": "Cap servidor no coincideix",
       "noHostsCanUseThis": "Cap servidor no pot utilitzar-ho",
       "turnItOnForA": "Activeu-ho per a un servidor a l'editor de servidors."
@@ -3705,7 +3712,9 @@
     "noToolsHereYet": "Encara no hi ha cap eina aquí",
     "onAHost": "En un servidor",
     "saved": "Desat",
-    "fromYourServer": "Des del vostre servidor"
+    "fromYourServer": "Des del vostre servidor",
+    "pinToSidebar": "Fixa a la barra lateral",
+    "unpinFromSidebar": "Desfixa de la barra lateral"
   },
   "ui": {
     "spinner": {

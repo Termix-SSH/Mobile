@@ -936,7 +936,10 @@
     "dockerCard": {
       "dockerDidNotAnswer": "Docker не отговаря",
       "docker": "Docker",
-      "noContainers": "Няма контейнери"
+      "noContainers": "Няма контейнери",
+      "running": "активен",
+      "stopped": "спрян",
+      "unhealthy": "нездравословен"
     },
     "dockerConsole": {
       "attachingTo": "Свързване с {{name}}...",
@@ -1226,7 +1229,8 @@
     "homepageCard": {
       "serviceLinks": "Връзки към услуги",
       "openInHomepage": "Отвори в Homepage",
-      "thisWidgetOnlyShowsOn": "Този уиджет се показва само на пълната страница."
+      "thisWidgetOnlyShowsOn": "Този уиджет се показва само на пълната страница.",
+      "open": "Отвори"
     },
     "register": {
       "serviceLinks": "Връзки към услуги",
@@ -1242,7 +1246,8 @@
         "noUrlSet": "Няма зададен URL адрес.",
         "couldNotLoadTheData": "Данните не могат да бъдат заредени.",
         "noPictureSet": "Няма зададена снимка.",
-        "badResponse": "грешен отговор"
+        "badResponse": "грешен отговор",
+        "feelsLike": "усеща се {{feels}}°"
       },
       "services": "Услуги",
       "service": "Услуга",
@@ -1287,7 +1292,11 @@
       },
       "time": {
         "noDateSet": "Няма зададена дата.",
-        "timeIsUp": "Времето изтече"
+        "timeIsUp": "Времето изтече",
+        "days": "дни",
+        "hours": "часа",
+        "min": "мин",
+        "sec": "сек"
       }
     }
   },
@@ -1850,7 +1859,8 @@
     },
     "snippetsCard": {
       "snippets": "Снипети",
-      "run": "Изпълни {{name}}"
+      "run": "Изпълни {{name}}",
+      "all": "Всички"
     },
     "snippetTransferSheet": {
       "thereAreNoSnippetsTo": "Няма снипети за експортиране",
@@ -2216,9 +2226,7 @@
     "updateRequired": {
       "loadingVersionInformation": "Зареждане на информация за версията…",
       "updateAvailable": "Налична актуализация",
-      "newVersionAvailable": "Налична е нова версия",
       "aNewerVersionOfThe": "Налична е по-нова версия на мобилното приложение. Някои функции може да не работят правилно, докато не актуализирате.",
-      "versionInformation": "Информация за версията",
       "installed": "Инсталирана",
       "latest": "Последна",
       "unknown": "Неизвестна",
@@ -2308,7 +2316,8 @@
       },
       "alertsCard": {
         "notifications": "Известия",
-        "seeAll": "Виж всички"
+        "seeAll": "Виж всички",
+        "unread": "{{count}} непрочетени"
       },
       "server": "Сървър",
       "openSessions": "Отворени сесии",
@@ -2346,11 +2355,15 @@
         "hosts": "Хостове",
         "online": "Онлайн",
         "offline": "Офлайн",
-        "logins": "Влизания"
+        "logins": "Влизания",
+        "updateAvailable": "Налична е актуализация",
+        "healthy": "Здравословен",
+        "error": "Грешка"
       },
       "sessionsCard": {
         "openSessions": "Отворени сесии",
-        "connected": "Свързан"
+        "connected": "Свързан",
+        "all": "Всички"
       }
     },
     "resetHome": "Нулиране на началния екран?",
@@ -2774,8 +2787,6 @@
   },
   "link": {
     "accountSteps": {
-      "hidePassword": "Скрий паролата",
-      "showPassword": "Покажи паролата",
       "enterAUsernameAndPassword": "Въведете потребителско име и парола",
       "useAtLeast6Characters": "Използвайте поне 6 символа за паролата",
       "thePasswordsDonTMatch": "Паролите не съвпадат",
@@ -2944,12 +2955,8 @@
   },
   "palette": {
     "commandPalette": {
-      "searchHostsSnippetsActions": "Търсене на хостове, фрагменти, действия",
-      "clearSearch": "Изчистване на търсенето",
       "nothingMatches": "Няма съвпадения",
-      "typeToSearch": "Въведете за търсене",
-      "findAHostToConnect": "Намерете хост за свързване, фрагмент, настройка или действие.",
-      "suggested": "Препоръчано | {{value}}"
+      "typeToSearch": "Въведете за търсене"
     },
     "usePaletteItems": {
       "runIn": "Изпълни в {{title}}",
@@ -2967,7 +2974,8 @@
       "hosts": "Хостове",
       "snippets": "Фрагменти",
       "actions": "Действия",
-      "settings": "Настройки"
+      "settings": "Настройки",
+      "pages": "Страници"
     }
   },
   "settings": {
@@ -3671,7 +3679,6 @@
     "hostPicker": {
       "pickAHost": "Изберете хост",
       "searchHosts": "Търсене на хостове",
-      "clearSearch": "Изчистване на търсенето",
       "noHostsMatch": "Няма съвпадащи хостове",
       "noHostsCanUseThis": "Някой хост не може да използва това",
       "turnItOnForA": "Включете го за хост в редактора на хостове."
@@ -3679,7 +3686,9 @@
     "noToolsHereYet": "Все още няма инструменти тук",
     "onAHost": "На хост",
     "saved": "Запазени",
-    "fromYourServer": "От вашия сървър"
+    "fromYourServer": "От вашия сървър",
+    "pinToSidebar": "Закачи към страничната лента",
+    "unpinFromSidebar": "Откачи от страничната лента"
   },
   "ui": {
     "spinner": {

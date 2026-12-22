@@ -936,7 +936,10 @@
     "dockerCard": {
       "dockerDidNotAnswer": "Docker svarte ikke",
       "docker": "Docker",
-      "noContainers": "Ingen containere"
+      "noContainers": "Ingen containere",
+      "running": "kjører",
+      "stopped": "stoppet",
+      "unhealthy": "usunt"
     },
     "dockerConsole": {
       "attachingTo": "Kobler til {{name}}...",
@@ -1226,7 +1229,8 @@
     "homepageCard": {
       "serviceLinks": "Tjenestelenker",
       "openInHomepage": "Åpne i Homepage",
-      "thisWidgetOnlyShowsOn": "Denne widgeten vises kun på fullsidevisningen."
+      "thisWidgetOnlyShowsOn": "Denne widgeten vises kun på fullsidevisningen.",
+      "open": "Åpne"
     },
     "register": {
       "serviceLinks": "Tjenestelenker",
@@ -1242,7 +1246,8 @@
         "noUrlSet": "Ingen URL er angitt.",
         "couldNotLoadTheData": "Kunne ikke laste dataene.",
         "noPictureSet": "Ingen bilde er angitt.",
-        "badResponse": "feil svar"
+        "badResponse": "feil svar",
+        "feelsLike": "føles som {{feels}}°"
       },
       "services": "Tjenester",
       "service": "Tjeneste",
@@ -1287,7 +1292,11 @@
       },
       "time": {
         "noDateSet": "Ingen dato angitt.",
-        "timeIsUp": "Tiden er ute"
+        "timeIsUp": "Tiden er ute",
+        "days": "dager",
+        "hours": "timer",
+        "min": "min",
+        "sec": "sek"
       }
     }
   },
@@ -1850,7 +1859,8 @@
     },
     "snippetsCard": {
       "snippets": "Snippets",
-      "run": "Kjør {{name}}"
+      "run": "Kjør {{name}}",
+      "all": "Alle"
     },
     "snippetTransferSheet": {
       "thereAreNoSnippetsTo": "Det finnes ingen snippets å eksportere",
@@ -2216,9 +2226,7 @@
     "updateRequired": {
       "loadingVersionInformation": "Laster versjonsinformasjon…",
       "updateAvailable": "Oppdatering tilgjengelig",
-      "newVersionAvailable": "Ny versjon tilgjengelig",
       "aNewerVersionOfThe": "En nyere versjon av mobilappen er tilgjengelig. Noen funksjoner fungerer kanskje ikke korrekt før du oppdaterer.",
-      "versionInformation": "Versjonsinformasjon",
       "installed": "Installert",
       "latest": "Siste",
       "unknown": "Ukjent",
@@ -2308,7 +2316,8 @@
       },
       "alertsCard": {
         "notifications": "Varsler",
-        "seeAll": "Se alle"
+        "seeAll": "Se alle",
+        "unread": "{{count}} uläste"
       },
       "server": "Tjener",
       "openSessions": "Åpne økter",
@@ -2346,11 +2355,15 @@
         "hosts": "Vertsmaskiner",
         "online": "Online",
         "offline": "Frakoblet",
-        "logins": "Innlogginger"
+        "logins": "Innlogginger",
+        "updateAvailable": "Oppdatering tilgjengelig",
+        "healthy": "Frisk",
+        "error": "Feil"
       },
       "sessionsCard": {
         "openSessions": "Åpne økter",
-        "connected": "Tilkoblet"
+        "connected": "Tilkoblet",
+        "all": "Alle"
       }
     },
     "resetHome": "Tilbakestill startside?",
@@ -2774,8 +2787,6 @@
   },
   "link": {
     "accountSteps": {
-      "hidePassword": "Skjul passord",
-      "showPassword": "Vis passord",
       "enterAUsernameAndPassword": "Skriv inn et brukernavn og passord",
       "useAtLeast6Characters": "Bruk minst 6 tegn i passordet",
       "thePasswordsDonTMatch": "Passordene stemmer ikke overens",
@@ -2944,12 +2955,8 @@
   },
   "palette": {
     "commandPalette": {
-      "searchHostsSnippetsActions": "Søk etter verter, kommandofragmenter, handlinger",
-      "clearSearch": "Tøm søk",
       "nothingMatches": "Ingen treff",
-      "typeToSearch": "Skriv for å søke",
-      "findAHostToConnect": "Finn en vert å koble til, et kommandofragment, en innstilling eller en handling.",
-      "suggested": "Forslag | {{value}}"
+      "typeToSearch": "Skriv for å søke"
     },
     "usePaletteItems": {
       "runIn": "Kjør i {{title}}",
@@ -2967,7 +2974,8 @@
       "hosts": "Verter",
       "snippets": "Kommandofragmenter",
       "actions": "Handlinger",
-      "settings": "Innstillinger"
+      "settings": "Innstillinger",
+      "pages": "Sider"
     }
   },
   "settings": {
@@ -3671,7 +3679,6 @@
     "hostPicker": {
       "pickAHost": "Velg en vert",
       "searchHosts": "Søk etter verter",
-      "clearSearch": "Tøm søk",
       "noHostsMatch": "Ingen verter matcher",
       "noHostsCanUseThis": "Ingen verter kan bruke dette",
       "turnItOnForA": "Skru det på for en vert i vertredigeren."
@@ -3679,7 +3686,9 @@
     "noToolsHereYet": "Ingen verktøy her ennå",
     "onAHost": "På en vert",
     "saved": "Lagret",
-    "fromYourServer": "Fra din server"
+    "fromYourServer": "Fra din server",
+    "pinToSidebar": "Fest til sidefeltet",
+    "unpinFromSidebar": "Løsne fra sidefeltet"
   },
   "ui": {
     "spinner": {

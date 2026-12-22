@@ -929,7 +929,10 @@
     "dockerCard": {
       "dockerDidNotAnswer": "Docker tidak menjawab",
       "docker": "Docker",
-      "noContainers": "Tiada kontena"
+      "noContainers": "Tiada kontena",
+      "running": "berjalan",
+      "stopped": "berhenti",
+      "unhealthy": "tidak sihat"
     },
     "dockerConsole": {
       "attachingTo": "Menyambung ke {{name}}...",
@@ -1218,7 +1221,8 @@
     "homepageCard": {
       "serviceLinks": "Pautan perkhidmatan",
       "openInHomepage": "Buka dalam Homepage",
-      "thisWidgetOnlyShowsOn": "Widget ini hanya dipaparkan pada halaman penuh."
+      "thisWidgetOnlyShowsOn": "Widget ini hanya dipaparkan pada halaman penuh.",
+      "open": "Buka"
     },
     "register": {
       "serviceLinks": "Pautan perkhidmatan",
@@ -1234,7 +1238,8 @@
         "noUrlSet": "Tiada URL ditetapkan.",
         "couldNotLoadTheData": "Tidak dapat memuatkan data.",
         "noPictureSet": "Tiada gambar ditetapkan.",
-        "badResponse": "respons tidak sah"
+        "badResponse": "respons tidak sah",
+        "feelsLike": "rasanya {{feels}}°"
       },
       "services": "Perkhidmatan",
       "service": "Perkhidmatan",
@@ -1279,7 +1284,11 @@
       },
       "time": {
         "noDateSet": "Tiada tarikh ditetapkan.",
-        "timeIsUp": "Masa tamat"
+        "timeIsUp": "Masa tamat",
+        "days": "hari",
+        "hours": "jam",
+        "min": "min",
+        "sec": "saat"
       }
     }
   },
@@ -1839,7 +1848,8 @@
     },
     "snippetsCard": {
       "snippets": "Potongan",
-      "run": "Jalankan {{name}}"
+      "run": "Jalankan {{name}}",
+      "all": "Semua"
     },
     "snippetTransferSheet": {
       "thereAreNoSnippetsTo": "Tiada potongan untuk dieksport",
@@ -2202,9 +2212,7 @@
     "updateRequired": {
       "loadingVersionInformation": "Memuatkan maklumat versi…",
       "updateAvailable": "Kemas Kini Tersedia",
-      "newVersionAvailable": "Versi baharu tersedia",
       "aNewerVersionOfThe": "Versi baharu aplikasi mudah alih tersedia. Sesetengah ciri mungkin tidak berfungsi dengan betul sehingga anda mengemas kini.",
-      "versionInformation": "Maklumat Versi",
       "installed": "Dipasang",
       "latest": "Terkini",
       "unknown": "Tidak diketahui",
@@ -2294,7 +2302,8 @@
       },
       "alertsCard": {
         "notifications": "Pemberitahuan",
-        "seeAll": "Lihat semua"
+        "seeAll": "Lihat semua",
+        "unread": "{{count}} belum dibaca"
       },
       "server": "Pelayan",
       "openSessions": "Sesi terbuka",
@@ -2332,11 +2341,15 @@
         "hosts": "Hos",
         "online": "Dalam talian",
         "offline": "Luar talian",
-        "logins": "Log masuk"
+        "logins": "Log masuk",
+        "updateAvailable": "Kemas kini tersedia",
+        "healthy": "Sihat",
+        "error": "Ralat"
       },
       "sessionsCard": {
         "openSessions": "Sesi terbuka",
-        "connected": "Sambung"
+        "connected": "Sambung",
+        "all": "Semua"
       }
     },
     "resetHome": "Set Semula Laman Utama?",
@@ -2754,8 +2767,6 @@
   },
   "link": {
     "accountSteps": {
-      "hidePassword": "Sembunyikan kata laluan",
-      "showPassword": "Tunjukkan kata laluan",
       "enterAUsernameAndPassword": "Masukkan nama pengguna dan kata laluan",
       "useAtLeast6Characters": "Gunakan sekurang-kurangnya 6 aksara untuk kata laluan",
       "thePasswordsDonTMatch": "Kata laluan tidak sepadan",
@@ -2924,12 +2935,8 @@
   },
   "palette": {
     "commandPalette": {
-      "searchHostsSnippetsActions": "Cari hos, petikan, tindakan",
-      "clearSearch": "Kosongkan carian",
       "nothingMatches": "Tiada padanan",
-      "typeToSearch": "Taip untuk mencari",
-      "findAHostToConnect": "Cari hos untuk disambungkan, petikan, tetapan atau tindakan.",
-      "suggested": "Disyorkan | {{value}}"
+      "typeToSearch": "Taip untuk mencari"
     },
     "usePaletteItems": {
       "runIn": "Jalankan dalam {{title}}",
@@ -2947,7 +2954,8 @@
       "hosts": "Hos",
       "snippets": "Petikan",
       "actions": "Tindakan",
-      "settings": "Tetapan"
+      "settings": "Tetapan",
+      "pages": "Halaman"
     }
   },
   "settings": {
@@ -3645,7 +3653,6 @@
     "hostPicker": {
       "pickAHost": "Pilih hos",
       "searchHosts": "Cari hos",
-      "clearSearch": "Kosongkan carian",
       "noHostsMatch": "Tiada hos sepadan",
       "noHostsCanUseThis": "Tiada hos boleh menggunakan ini",
       "turnItOnForA": "Hidupkannya untuk hos dalam penyunting hos."
@@ -3653,7 +3660,9 @@
     "noToolsHereYet": "Tiada alat di sini lagi",
     "onAHost": "Pada hos",
     "saved": "Disimpan",
-    "fromYourServer": "Dari pelayan anda"
+    "fromYourServer": "Dari pelayan anda",
+    "pinToSidebar": "Pasang ke bar sisi",
+    "unpinFromSidebar": "Tanggalkan dari bar sisi"
   },
   "ui": {
     "spinner": {

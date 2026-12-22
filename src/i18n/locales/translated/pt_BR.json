@@ -943,7 +943,10 @@
     "dockerCard": {
       "dockerDidNotAnswer": "O Docker não respondeu",
       "docker": "Docker",
-      "noContainers": "Sem containers"
+      "noContainers": "Sem containers",
+      "running": "executando",
+      "stopped": "parado",
+      "unhealthy": "instável"
     },
     "dockerConsole": {
       "attachingTo": "Conectando a {{name}}...",
@@ -1234,7 +1237,8 @@
     "homepageCard": {
       "serviceLinks": "Links de serviços",
       "openInHomepage": "Abrir na Página Inicial",
-      "thisWidgetOnlyShowsOn": "Este widget só aparece na página completa."
+      "thisWidgetOnlyShowsOn": "Este widget só aparece na página completa.",
+      "open": "Abrir"
     },
     "register": {
       "serviceLinks": "Links de serviços",
@@ -1250,7 +1254,8 @@
         "noUrlSet": "Nenhuma URL configurada.",
         "couldNotLoadTheData": "Não foi possível carregar os dados.",
         "noPictureSet": "Nenhuma imagem configurada.",
-        "badResponse": "resposta inválida"
+        "badResponse": "resposta inválida",
+        "feelsLike": "sensação térmica de {{feels}}°"
       },
       "services": "Serviços",
       "service": "Serviço",
@@ -1295,7 +1300,11 @@
       },
       "time": {
         "noDateSet": "Nenhuma data definida.",
-        "timeIsUp": "O tempo acabou"
+        "timeIsUp": "O tempo acabou",
+        "days": "dias",
+        "hours": "horas",
+        "min": "min",
+        "sec": "seg"
       }
     }
   },
@@ -1861,7 +1870,8 @@
     },
     "snippetsCard": {
       "snippets": "Snippets",
-      "run": "Executar {{name}}"
+      "run": "Executar {{name}}",
+      "all": "Todos"
     },
     "snippetTransferSheet": {
       "thereAreNoSnippetsTo": "Não há snippets para exportar",
@@ -2230,9 +2240,7 @@
     "updateRequired": {
       "loadingVersionInformation": "Carregando informações da versão…",
       "updateAvailable": "Atualização Disponível",
-      "newVersionAvailable": "Nova versão disponível",
       "aNewerVersionOfThe": "Uma versão mais recente do aplicativo móvel está disponível. Alguns recursos podem não funcionar corretamente até que você atualize.",
-      "versionInformation": "Informações da Versão",
       "installed": "Instalado",
       "latest": "Mais recente",
       "unknown": "Desconhecido",
@@ -2322,7 +2330,8 @@
       },
       "alertsCard": {
         "notifications": "Notificações",
-        "seeAll": "Ver tudo"
+        "seeAll": "Ver tudo",
+        "unread": "{{count}} não lidas"
       },
       "server": "Servidor",
       "openSessions": "Sessões abertas",
@@ -2360,11 +2369,15 @@
         "hosts": "Hosts",
         "online": "Online",
         "offline": "Offline",
-        "logins": "Logins"
+        "logins": "Logins",
+        "updateAvailable": "Atualização disponível",
+        "healthy": "Saudável",
+        "error": "Erro"
       },
       "sessionsCard": {
         "openSessions": "Sessões abertas",
-        "connected": "Conectado"
+        "connected": "Conectado",
+        "all": "Todas"
       }
     },
     "resetHome": "Redefinir a página inicial?",
@@ -2794,8 +2807,6 @@
   },
   "link": {
     "accountSteps": {
-      "hidePassword": "Ocultar senha",
-      "showPassword": "Mostrar senha",
       "enterAUsernameAndPassword": "Digite um nome de usuário e senha",
       "useAtLeast6Characters": "Use pelo menos 6 caracteres para a senha",
       "thePasswordsDonTMatch": "As senhas não coincidem",
@@ -2964,12 +2975,8 @@
   },
   "palette": {
     "commandPalette": {
-      "searchHostsSnippetsActions": "Pesquisar hosts, snippets, ações",
-      "clearSearch": "Limpar pesquisa",
       "nothingMatches": "Nenhum resultado encontrado",
-      "typeToSearch": "Digite para pesquisar",
-      "findAHostToConnect": "Encontre um host para conectar, um snippet, uma configuração ou uma ação.",
-      "suggested": "Sugerido | {{value}}"
+      "typeToSearch": "Digite para pesquisar"
     },
     "usePaletteItems": {
       "runIn": "Executar em {{title}}",
@@ -2987,7 +2994,8 @@
       "hosts": "Hosts",
       "snippets": "Snippets",
       "actions": "Ações",
-      "settings": "Configurações"
+      "settings": "Configurações",
+      "pages": "Páginas"
     }
   },
   "settings": {
@@ -3697,7 +3705,6 @@
     "hostPicker": {
       "pickAHost": "Escolha um host",
       "searchHosts": "Pesquisar hosts",
-      "clearSearch": "Limpar pesquisa",
       "noHostsMatch": "Nenhum host corresponde",
       "noHostsCanUseThis": "Nenhum host pode usar isso",
       "turnItOnForA": "Ative para um host no editor de hosts."
@@ -3705,7 +3712,9 @@
     "noToolsHereYet": "Nenhuma ferramenta aqui ainda",
     "onAHost": "Em um host",
     "saved": "Salvos",
-    "fromYourServer": "Do seu servidor"
+    "fromYourServer": "Do seu servidor",
+    "pinToSidebar": "Fixar na barra lateral",
+    "unpinFromSidebar": "Desafixar da barra lateral"
   },
   "ui": {
     "spinner": {

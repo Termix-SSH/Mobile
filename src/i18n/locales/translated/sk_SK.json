@@ -950,7 +950,10 @@
     "dockerCard": {
       "dockerDidNotAnswer": "Docker neodpovedá",
       "docker": "Docker",
-      "noContainers": "Žiadne kontajnery"
+      "noContainers": "Žiadne kontajnery",
+      "running": "beží",
+      "stopped": "zastavený",
+      "unhealthy": "nefunkčný"
     },
     "dockerConsole": {
       "attachingTo": "Pripájanie k {{name}}...",
@@ -1242,7 +1245,8 @@
     "homepageCard": {
       "serviceLinks": "Odkazy na služby",
       "openInHomepage": "Otvoriť v Homepage",
-      "thisWidgetOnlyShowsOn": "Tento widget sa zobrazuje len na celej stránke."
+      "thisWidgetOnlyShowsOn": "Tento widget sa zobrazuje len na celej stránke.",
+      "open": "Otvoriť"
     },
     "register": {
       "serviceLinks": "Odkazy na služby",
@@ -1258,7 +1262,8 @@
         "noUrlSet": "URL nie je nastavená.",
         "couldNotLoadTheData": "Údaje sa nepodarilo načítať.",
         "noPictureSet": "Obrázok nie je nastavený.",
-        "badResponse": "chybná odpoveď"
+        "badResponse": "chybná odpoveď",
+        "feelsLike": "pocitovo {{feels}}°"
       },
       "services": "Služby",
       "service": "Služba",
@@ -1303,7 +1308,11 @@
       },
       "time": {
         "noDateSet": "Nie je nastavený dátum.",
-        "timeIsUp": "Čas vypršal"
+        "timeIsUp": "Čas vypršal",
+        "days": "dni",
+        "hours": "hodiny",
+        "min": "min",
+        "sec": "sek"
       }
     }
   },
@@ -1872,7 +1881,8 @@
     },
     "snippetsCard": {
       "snippets": "Útržky",
-      "run": "Spustiť {{name}}"
+      "run": "Spustiť {{name}}",
+      "all": "Všetky"
     },
     "snippetTransferSheet": {
       "thereAreNoSnippetsTo": "Nie sú žiadne útržky na export",
@@ -2244,9 +2254,7 @@
     "updateRequired": {
       "loadingVersionInformation": "Načítavajú sa informácie o verzii…",
       "updateAvailable": "Dostupná aktualizácia",
-      "newVersionAvailable": "Dostupná nová verzia",
       "aNewerVersionOfThe": "Je dostupná novšia verzia mobilnej aplikácie. Niektoré funkcie môžu fungovať nesprávne, kým neaktualizujete.",
-      "versionInformation": "Informácie o verzii",
       "installed": "Nainštalovaná",
       "latest": "Najnovšia",
       "unknown": "Neznáma",
@@ -2336,7 +2344,8 @@
       },
       "alertsCard": {
         "notifications": "Oznámenia",
-        "seeAll": "Zobraziť všetko"
+        "seeAll": "Zobraziť všetko",
+        "unread": "{{count}} neprečítaných"
       },
       "server": "Server",
       "openSessions": "Otvorené relácie",
@@ -2374,11 +2383,15 @@
         "hosts": "Hostitelia",
         "online": "Online",
         "offline": "Offline",
-        "logins": "Prihlásenia"
+        "logins": "Prihlásenia",
+        "updateAvailable": "Dostupná aktualizácia",
+        "healthy": "Funkčný",
+        "error": "Chyba"
       },
       "sessionsCard": {
         "openSessions": "Otvorené relácie",
-        "connected": "Pripojené"
+        "connected": "Pripojené",
+        "all": "Všetky"
       }
     },
     "resetHome": "Obnoviť domovskú obrazovku?",
@@ -2814,8 +2827,6 @@
   },
   "link": {
     "accountSteps": {
-      "hidePassword": "Skryť heslo",
-      "showPassword": "Zobraziť heslo",
       "enterAUsernameAndPassword": "Zadajte používateľské meno a heslo",
       "useAtLeast6Characters": "Použite pre heslo aspoň 6 znakov",
       "thePasswordsDonTMatch": "Heslá sa nezhodujú",
@@ -2984,12 +2995,8 @@
   },
   "palette": {
     "commandPalette": {
-      "searchHostsSnippetsActions": "Hľadať hostiteľov, úryvky, akcie",
-      "clearSearch": "Vymazať vyhľadávanie",
       "nothingMatches": "Žiadne výsledky",
-      "typeToSearch": "Zadajte text pre vyhľadávanie",
-      "findAHostToConnect": "Nájdite hostiteľa na pripojenie, úryvok, nastavenie alebo akciu.",
-      "suggested": "Odporúčané | {{value}}"
+      "typeToSearch": "Zadajte text pre vyhľadávanie"
     },
     "usePaletteItems": {
       "runIn": "Spustiť v {{title}}",
@@ -3007,7 +3014,8 @@
       "hosts": "Hostitelia",
       "snippets": "Úryvky",
       "actions": "Akcie",
-      "settings": "Nastavenia"
+      "settings": "Nastavenia",
+      "pages": "Stránky"
     }
   },
   "settings": {
@@ -3723,7 +3731,6 @@
     "hostPicker": {
       "pickAHost": "Vybrať hostiteľa",
       "searchHosts": "Vyhľadávať hostiteľov",
-      "clearSearch": "Vymazať vyhľadávanie",
       "noHostsMatch": "Žiadny hostiteľ nevyhovuje",
       "noHostsCanUseThis": "Žiadny hostiteľ to nemôže použiť",
       "turnItOnForA": "Zapnite to pre hostiteľa v editore hostiteľa."
@@ -3731,7 +3738,9 @@
     "noToolsHereYet": "Zatiaľ tu nie sú žiadne nástroje",
     "onAHost": "Na hostiteľovi",
     "saved": "Uložené",
-    "fromYourServer": "Z vášho servera"
+    "fromYourServer": "Z vášho servera",
+    "pinToSidebar": "Pripnúť na bočný panel",
+    "unpinFromSidebar": "Odopnúť z bočného panela"
   },
   "ui": {
     "spinner": {

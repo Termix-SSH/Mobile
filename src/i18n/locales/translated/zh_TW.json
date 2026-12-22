@@ -928,7 +928,10 @@
     "dockerCard": {
       "dockerDidNotAnswer": "Docker 未回應",
       "docker": "Docker",
-      "noContainers": "沒有容器"
+      "noContainers": "沒有容器",
+      "running": "執行中",
+      "stopped": "已停止",
+      "unhealthy": "不健康"
     },
     "dockerConsole": {
       "attachingTo": "正在連線至 {{name}}...",
@@ -1217,7 +1220,8 @@
     "homepageCard": {
       "serviceLinks": "服務連結",
       "openInHomepage": "在首頁開啟",
-      "thisWidgetOnlyShowsOn": "此小工具僅在完整頁面顯示。"
+      "thisWidgetOnlyShowsOn": "此小工具僅在完整頁面顯示。",
+      "open": "開啟"
     },
     "register": {
       "serviceLinks": "服務連結",
@@ -1233,7 +1237,8 @@
         "noUrlSet": "未設定 URL。",
         "couldNotLoadTheData": "無法載入資料。",
         "noPictureSet": "未設定圖片。",
-        "badResponse": "回應錯誤"
+        "badResponse": "回應錯誤",
+        "feelsLike": "體感 {{feels}}°"
       },
       "services": "服務",
       "service": "服務",
@@ -1278,7 +1283,11 @@
       },
       "time": {
         "noDateSet": "未設定日期。",
-        "timeIsUp": "時間已到"
+        "timeIsUp": "時間已到",
+        "days": "天",
+        "hours": "小時",
+        "min": "分鐘",
+        "sec": "秒"
       }
     }
   },
@@ -1838,7 +1847,8 @@
     },
     "snippetsCard": {
       "snippets": "程式碼片段",
-      "run": "執行 {{name}}"
+      "run": "執行 {{name}}",
+      "all": "全部"
     },
     "snippetTransferSheet": {
       "thereAreNoSnippetsTo": "沒有可匯出的程式碼片段",
@@ -2201,9 +2211,7 @@
     "updateRequired": {
       "loadingVersionInformation": "正在載入版本資訊…",
       "updateAvailable": "有可用更新",
-      "newVersionAvailable": "有新版本可用",
       "aNewerVersionOfThe": "行動應用程式有新版本可用。在更新之前，某些功能可能無法正常運作。",
-      "versionInformation": "版本資訊",
       "installed": "已安裝",
       "latest": "最新版",
       "unknown": "未知",
@@ -2293,7 +2301,8 @@
       },
       "alertsCard": {
         "notifications": "通知",
-        "seeAll": "查看全部"
+        "seeAll": "查看全部",
+        "unread": "{{count}} 則未讀"
       },
       "server": "伺服器",
       "openSessions": "開啟的會話",
@@ -2331,11 +2340,15 @@
         "hosts": "主機",
         "online": "線上",
         "offline": "離線",
-        "logins": "登入次數"
+        "logins": "登入次數",
+        "updateAvailable": "有可用更新",
+        "healthy": "正常",
+        "error": "錯誤"
       },
       "sessionsCard": {
         "openSessions": "開啟的會話",
-        "connected": "已連線"
+        "connected": "已連線",
+        "all": "全部"
       }
     },
     "resetHome": "重設首頁？",
@@ -2753,8 +2766,6 @@
   },
   "link": {
     "accountSteps": {
-      "hidePassword": "隱藏密碼",
-      "showPassword": "顯示密碼",
       "enterAUsernameAndPassword": "輸入使用者名稱與密碼",
       "useAtLeast6Characters": "密碼至少需 6 個字元",
       "thePasswordsDonTMatch": "密碼不符",
@@ -2923,12 +2934,8 @@
   },
   "palette": {
     "commandPalette": {
-      "searchHostsSnippetsActions": "搜尋主機、程式碼片段、動作",
-      "clearSearch": "清除搜尋",
       "nothingMatches": "沒有符合的結果",
-      "typeToSearch": "輸入以搜尋",
-      "findAHostToConnect": "尋找要連線的主機、程式碼片段、設定或動作。",
-      "suggested": "建議 | {{value}}"
+      "typeToSearch": "輸入以搜尋"
     },
     "usePaletteItems": {
       "runIn": "在 {{title}} 中執行",
@@ -2946,7 +2953,8 @@
       "hosts": "主機",
       "snippets": "程式碼片段",
       "actions": "動作",
-      "settings": "設定"
+      "settings": "設定",
+      "pages": "頁面"
     }
   },
   "settings": {
@@ -3644,7 +3652,6 @@
     "hostPicker": {
       "pickAHost": "選擇主機",
       "searchHosts": "搜尋主機",
-      "clearSearch": "清除搜尋",
       "noHostsMatch": "沒有符合的主機",
       "noHostsCanUseThis": "沒有主機可以使用此功能",
       "turnItOnForA": "請在主機編輯器中為某個主機開啟此功能。"
@@ -3652,7 +3659,9 @@
     "noToolsHereYet": "這裡還沒有工具",
     "onAHost": "在主機上",
     "saved": "已儲存",
-    "fromYourServer": "來自您的伺服器"
+    "fromYourServer": "來自您的伺服器",
+    "pinToSidebar": "固定至側邊欄",
+    "unpinFromSidebar": "取消固定側邊欄"
   },
   "ui": {
     "spinner": {

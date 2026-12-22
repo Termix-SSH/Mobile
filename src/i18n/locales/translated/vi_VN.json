@@ -929,7 +929,10 @@
     "dockerCard": {
       "dockerDidNotAnswer": "Docker không phản hồi",
       "docker": "Docker",
-      "noContainers": "Không có container"
+      "noContainers": "Không có container",
+      "running": "đang chạy",
+      "stopped": "đã dừng",
+      "unhealthy": "không ổn định"
     },
     "dockerConsole": {
       "attachingTo": "Đang kết nối với {{name}}...",
@@ -1218,7 +1221,8 @@
     "homepageCard": {
       "serviceLinks": "Liên kết dịch vụ",
       "openInHomepage": "Mở trong Homepage",
-      "thisWidgetOnlyShowsOn": "Tiện ích này chỉ hiển thị trên trang đầy đủ."
+      "thisWidgetOnlyShowsOn": "Tiện ích này chỉ hiển thị trên trang đầy đủ.",
+      "open": "Mở"
     },
     "register": {
       "serviceLinks": "Liên kết dịch vụ",
@@ -1234,7 +1238,8 @@
         "noUrlSet": "Chưa đặt URL.",
         "couldNotLoadTheData": "Không thể tải dữ liệu.",
         "noPictureSet": "Chưa đặt hình ảnh.",
-        "badResponse": "phản hồi không hợp lệ"
+        "badResponse": "phản hồi không hợp lệ",
+        "feelsLike": "cảm giác {{feels}}°"
       },
       "services": "Dịch vụ",
       "service": "Dịch vụ",
@@ -1279,7 +1284,11 @@
       },
       "time": {
         "noDateSet": "Chưa đặt ngày.",
-        "timeIsUp": "Hết giờ"
+        "timeIsUp": "Hết giờ",
+        "days": "ngày",
+        "hours": "giờ",
+        "min": "phút",
+        "sec": "giây"
       }
     }
   },
@@ -1839,7 +1848,8 @@
     },
     "snippetsCard": {
       "snippets": "Mảnh lệnh",
-      "run": "Chạy {{name}}"
+      "run": "Chạy {{name}}",
+      "all": "Tất cả"
     },
     "snippetTransferSheet": {
       "thereAreNoSnippetsTo": "Không có mảnh lệnh nào để xuất",
@@ -2202,9 +2212,7 @@
     "updateRequired": {
       "loadingVersionInformation": "Đang tải thông tin phiên bản…",
       "updateAvailable": "Có bản cập nhật",
-      "newVersionAvailable": "Có phiên bản mới",
       "aNewerVersionOfThe": "Một phiên bản mới hơn của ứng dụng di động đã có sẵn. Một số tính năng có thể không hoạt động đúng cho đến khi bạn cập nhật.",
-      "versionInformation": "Thông tin phiên bản",
       "installed": "Đã cài đặt",
       "latest": "Mới nhất",
       "unknown": "Không xác định",
@@ -2294,7 +2302,8 @@
       },
       "alertsCard": {
         "notifications": "Thông báo",
-        "seeAll": "Xem tất cả"
+        "seeAll": "Xem tất cả",
+        "unread": "{{count}} chưa đọc"
       },
       "server": "Máy chủ",
       "openSessions": "Phiên đang mở",
@@ -2332,11 +2341,15 @@
         "hosts": "Máy chủ",
         "online": "Trực tuyến",
         "offline": "Ngoại tuyến",
-        "logins": "Đăng nhập"
+        "logins": "Đăng nhập",
+        "updateAvailable": "Có bản cập nhật",
+        "healthy": "Hoạt động tốt",
+        "error": "Lỗi"
       },
       "sessionsCard": {
         "openSessions": "Phiên đang mở",
-        "connected": "Đã kết nối"
+        "connected": "Đã kết nối",
+        "all": "Tất cả"
       }
     },
     "resetHome": "Đặt lại Trang chủ?",
@@ -2754,8 +2767,6 @@
   },
   "link": {
     "accountSteps": {
-      "hidePassword": "Ẩn mật khẩu",
-      "showPassword": "Hiện mật khẩu",
       "enterAUsernameAndPassword": "Nhập tên người dùng và mật khẩu",
       "useAtLeast6Characters": "Sử dụng ít nhất 6 ký tự cho mật khẩu",
       "thePasswordsDonTMatch": "Mật khẩu không khớp",
@@ -2924,12 +2935,8 @@
   },
   "palette": {
     "commandPalette": {
-      "searchHostsSnippetsActions": "Tìm kiếm máy chủ, đoạn lệnh, hành động",
-      "clearSearch": "Xóa tìm kiếm",
       "nothingMatches": "Không có kết quả phù hợp",
-      "typeToSearch": "Nhập để tìm kiếm",
-      "findAHostToConnect": "Tìm máy chủ để kết nối, đoạn lệnh, cài đặt hoặc hành động.",
-      "suggested": "Đề xuất | {{value}}"
+      "typeToSearch": "Nhập để tìm kiếm"
     },
     "usePaletteItems": {
       "runIn": "Chạy trong {{title}}",
@@ -2947,7 +2954,8 @@
       "hosts": "Máy chủ",
       "snippets": "Đoạn lệnh",
       "actions": "Hành động",
-      "settings": "Cài đặt"
+      "settings": "Cài đặt",
+      "pages": "Trang"
     }
   },
   "settings": {
@@ -3645,7 +3653,6 @@
     "hostPicker": {
       "pickAHost": "Chọn một máy chủ",
       "searchHosts": "Tìm kiếm máy chủ",
-      "clearSearch": "Xóa tìm kiếm",
       "noHostsMatch": "Không có máy chủ nào khớp",
       "noHostsCanUseThis": "Không có máy chủ nào có thể sử dụng tính năng này",
       "turnItOnForA": "Bật tính năng này cho một máy chủ trong trình chỉnh sửa máy chủ."
@@ -3653,7 +3660,9 @@
     "noToolsHereYet": "Chưa có công cụ nào ở đây",
     "onAHost": "Trên máy chủ",
     "saved": "Đã lưu",
-    "fromYourServer": "Từ máy chủ của bạn"
+    "fromYourServer": "Từ máy chủ của bạn",
+    "pinToSidebar": "Ghim vào thanh bên",
+    "unpinFromSidebar": "Bỏ ghim khỏi thanh bên"
   },
   "ui": {
     "spinner": {

@@ -936,7 +936,10 @@
     "dockerCard": {
       "dockerDidNotAnswer": "Docker het nie geantwoord nie",
       "docker": "Docker",
-      "noContainers": "Geen behouers nie"
+      "noContainers": "Geen behouers nie",
+      "running": "aktief",
+      "stopped": "gestop",
+      "unhealthy": "ongesond"
     },
     "dockerConsole": {
       "attachingTo": "Maak verbinding met {{name}}...",
@@ -1226,7 +1229,8 @@
     "homepageCard": {
       "serviceLinks": "Diensskakels",
       "openInHomepage": "Maak oop in Tuisblad",
-      "thisWidgetOnlyShowsOn": "Hierdie widget verskyn slegs op die volle bladsy."
+      "thisWidgetOnlyShowsOn": "Hierdie widget verskyn slegs op die volle bladsy.",
+      "open": "Open"
     },
     "register": {
       "serviceLinks": "Diensskakels",
@@ -1242,7 +1246,8 @@
         "noUrlSet": "Geen URL ingestel nie.",
         "couldNotLoadTheData": "Kon nie die data laai nie.",
         "noPictureSet": "Geen prentjie ingestel nie.",
-        "badResponse": "slegte reaksie"
+        "badResponse": "slegte reaksie",
+        "feelsLike": "voel soos {{feels}}°"
       },
       "services": "Dienste",
       "service": "Diens",
@@ -1287,7 +1292,11 @@
       },
       "time": {
         "noDateSet": "Geen datum gestel nie.",
-        "timeIsUp": "Tyd is verby"
+        "timeIsUp": "Tyd is verby",
+        "days": "dae",
+        "hours": "ure",
+        "min": "min",
+        "sec": "sek"
       }
     }
   },
@@ -1850,7 +1859,8 @@
     },
     "snippetsCard": {
       "snippets": "Sneppies",
-      "run": "Voer {{name}} uit"
+      "run": "Voer {{name}} uit",
+      "all": "Alles"
     },
     "snippetTransferSheet": {
       "thereAreNoSnippetsTo": "Daar is geen sneppies om uit te voer nie",
@@ -2216,9 +2226,7 @@
     "updateRequired": {
       "loadingVersionInformation": "Laai weergaweinligting…",
       "updateAvailable": "Opdatering Beskikbaar",
-      "newVersionAvailable": "Nuwe weergawe beskikbaar",
       "aNewerVersionOfThe": "Daar is 'n nuwer weergawe van die mobiele toepassing beskikbaar. Sommige kenmerke mag nie korrek werk nie totdat jy opdateer.",
-      "versionInformation": "Weergaweinligting",
       "installed": "Geïnstalleer",
       "latest": "Nuutste",
       "unknown": "Onbekend",
@@ -2308,7 +2316,8 @@
       },
       "alertsCard": {
         "notifications": "Kennisgewings",
-        "seeAll": "Sien alles"
+        "seeAll": "Sien alles",
+        "unread": "{{count}} ongelees"
       },
       "server": "Bediener",
       "openSessions": "Oop sessies",
@@ -2346,11 +2355,15 @@
         "hosts": "Gasheer",
         "online": "Aanlyn",
         "offline": "Aflyn",
-        "logins": "Aanmeldings"
+        "logins": "Aanmeldings",
+        "updateAvailable": "Opdatering beskikbaar",
+        "healthy": "Gesond",
+        "error": "Fout"
       },
       "sessionsCard": {
         "openSessions": "Open sessies",
-        "connected": "Verbind"
+        "connected": "Verbind",
+        "all": "Alles"
       }
     },
     "resetHome": "Herstel Tuis?",
@@ -2774,8 +2787,6 @@
   },
   "link": {
     "accountSteps": {
-      "hidePassword": "Versteek wagwoord",
-      "showPassword": "Wys wagwoord",
       "enterAUsernameAndPassword": "Voer 'n gebruikersnaam en wagwoord in",
       "useAtLeast6Characters": "Gebruik ten minste 6 karakters vir die wagwoord",
       "thePasswordsDonTMatch": "Die wagwoorde stem nie ooreen nie",
@@ -2944,12 +2955,8 @@
   },
   "palette": {
     "commandPalette": {
-      "searchHostsSnippetsActions": "Soek gashere, fragmente, aksies",
-      "clearSearch": "Vee soekopdrag uit",
       "nothingMatches": "Niets pas nie",
-      "typeToSearch": "Tik om te soek",
-      "findAHostToConnect": "Vind 'n gasheer om aan te sluit, 'n fragment, 'n instelling of 'n aksie.",
-      "suggested": "Voorgestel | {{value}}"
+      "typeToSearch": "Tik om te soek"
     },
     "usePaletteItems": {
       "runIn": "Voer uit in {{title}}",
@@ -2967,7 +2974,8 @@
       "hosts": "Gashere",
       "snippets": "Fragmente",
       "actions": "Aksies",
-      "settings": "Instellings"
+      "settings": "Instellings",
+      "pages": "Bladsye"
     }
   },
   "settings": {
@@ -3671,7 +3679,6 @@
     "hostPicker": {
       "pickAHost": "Kies 'n gasheer",
       "searchHosts": "Soek gashere",
-      "clearSearch": "Vee soek uit",
       "noHostsMatch": "Geen gashere pas by nie",
       "noHostsCanUseThis": "Geen gashere kan dit gebruik nie",
       "turnItOnForA": "Skakel dit aan vir 'n gasheer in die gasheer-redigeerder."
@@ -3679,7 +3686,9 @@
     "noToolsHereYet": "Nog geen hulpmiddels hier nie",
     "onAHost": "Op 'n gasheer",
     "saved": "Opgespaar",
-    "fromYourServer": "Vanaf jou bediener"
+    "fromYourServer": "Vanaf jou bediener",
+    "pinToSidebar": "Pins aan sybalk",
+    "unpinFromSidebar": "Haal pin van sybalk"
   },
   "ui": {
     "spinner": {

@@ -929,7 +929,10 @@
     "dockerCard": {
       "dockerDidNotAnswer": "Docker から応答がありません",
       "docker": "Docker",
-      "noContainers": "コンテナなし"
+      "noContainers": "コンテナなし",
+      "running": "実行中",
+      "stopped": "停止済み",
+      "unhealthy": "異常"
     },
     "dockerConsole": {
       "attachingTo": "{{name}} に接続しています...",
@@ -1218,7 +1221,8 @@
     "homepageCard": {
       "serviceLinks": "サービスリンク",
       "openInHomepage": "ホームページで開く",
-      "thisWidgetOnlyShowsOn": "このウィジェットはフルページでのみ表示されます。"
+      "thisWidgetOnlyShowsOn": "このウィジェットはフルページでのみ表示されます。",
+      "open": "開く"
     },
     "register": {
       "serviceLinks": "サービスリンク",
@@ -1234,7 +1238,8 @@
         "noUrlSet": "URL が設定されていません。",
         "couldNotLoadTheData": "データを取得できませんでした。",
         "noPictureSet": "画像が設定されていません。",
-        "badResponse": "応答エラー"
+        "badResponse": "応答エラー",
+        "feelsLike": "体感温度 {{feels}}°"
       },
       "services": "サービス",
       "service": "サービス",
@@ -1279,7 +1284,11 @@
       },
       "time": {
         "noDateSet": "日付が設定されていません。",
-        "timeIsUp": "時間切れ"
+        "timeIsUp": "時間切れ",
+        "days": "日",
+        "hours": "時間",
+        "min": "分",
+        "sec": "秒"
       }
     }
   },
@@ -1839,7 +1848,8 @@
     },
     "snippetsCard": {
       "snippets": "スニペット",
-      "run": "{{name}} を実行"
+      "run": "{{name}} を実行",
+      "all": "すべて"
     },
     "snippetTransferSheet": {
       "thereAreNoSnippetsTo": "エクスポートするスニペットがありません",
@@ -2202,9 +2212,7 @@
     "updateRequired": {
       "loadingVersionInformation": "バージョン情報の読み込み中…",
       "updateAvailable": "アップデート利用可能",
-      "newVersionAvailable": "新しいバージョンが利用可能です",
       "aNewerVersionOfThe": "モバイルアプリの新しいバージョンが利用可能です。アップデートするまで、一部の機能が正しく動作しない場合があります。",
-      "versionInformation": "バージョン情報",
       "installed": "インストール済み",
       "latest": "最新",
       "unknown": "不明",
@@ -2294,7 +2302,8 @@
       },
       "alertsCard": {
         "notifications": "通知",
-        "seeAll": "すべて表示"
+        "seeAll": "すべて表示",
+        "unread": "{{count}} 件の未読"
       },
       "server": "サーバー",
       "openSessions": "開いているセッション",
@@ -2332,11 +2341,15 @@
         "hosts": "ホスト",
         "online": "オンライン",
         "offline": "オフライン",
-        "logins": "ログイン"
+        "logins": "ログイン",
+        "updateAvailable": "アップデート利用可能",
+        "healthy": "正常",
+        "error": "エラー"
       },
       "sessionsCard": {
         "openSessions": "開いているセッション",
-        "connected": "接続済み"
+        "connected": "接続済み",
+        "all": "すべて"
       }
     },
     "resetHome": "ホームをリセットしますか？",
@@ -2754,8 +2767,6 @@
   },
   "link": {
     "accountSteps": {
-      "hidePassword": "パスワードを非表示",
-      "showPassword": "パスワードを表示",
       "enterAUsernameAndPassword": "ユーザー名とパスワードを入力してください",
       "useAtLeast6Characters": "パスワードは6文字以上を使用してください",
       "thePasswordsDonTMatch": "パスワードが一致しません",
@@ -2924,12 +2935,8 @@
   },
   "palette": {
     "commandPalette": {
-      "searchHostsSnippetsActions": "ホスト、スニペット、アクションを検索",
-      "clearSearch": "検索をクリア",
       "nothingMatches": "一致する結果がありません",
-      "typeToSearch": "入力して検索",
-      "findAHostToConnect": "接続するホスト、スニペット、設定、またはアクションを検索します。",
-      "suggested": "推奨 | {{value}}"
+      "typeToSearch": "入力して検索"
     },
     "usePaletteItems": {
       "runIn": "{{title}} で実行",
@@ -2947,7 +2954,8 @@
       "hosts": "ホスト",
       "snippets": "スニペット",
       "actions": "アクション",
-      "settings": "設定"
+      "settings": "設定",
+      "pages": "ページ"
     }
   },
   "settings": {
@@ -3645,7 +3653,6 @@
     "hostPicker": {
       "pickAHost": "ホストを選択",
       "searchHosts": "ホストを検索",
-      "clearSearch": "検索をクリア",
       "noHostsMatch": "一致するホストがありません",
       "noHostsCanUseThis": "これを使用できるホストがありません",
       "turnItOnForA": "ホストエディタでホストに対してこれを有効にしてください。"
@@ -3653,7 +3660,9 @@
     "noToolsHereYet": "まだツールがありません",
     "onAHost": "ホスト上",
     "saved": "保存済み",
-    "fromYourServer": "サーバーから"
+    "fromYourServer": "サーバーから",
+    "pinToSidebar": "サイドバーにピン留め",
+    "unpinFromSidebar": "サイドバーのピン留めを解除"
   },
   "ui": {
     "spinner": {

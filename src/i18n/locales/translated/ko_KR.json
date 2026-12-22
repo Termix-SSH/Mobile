@@ -929,7 +929,10 @@
     "dockerCard": {
       "dockerDidNotAnswer": "Docker에서 응답하지 않았습니다",
       "docker": "Docker",
-      "noContainers": "컨테이너 없음"
+      "noContainers": "컨테이너 없음",
+      "running": "실행 중",
+      "stopped": "정지됨",
+      "unhealthy": "비정상"
     },
     "dockerConsole": {
       "attachingTo": "{{name}}에 연결하는 중...",
@@ -1218,7 +1221,8 @@
     "homepageCard": {
       "serviceLinks": "Service links",
       "openInHomepage": "Open in Homepage",
-      "thisWidgetOnlyShowsOn": "This widget only shows on the full page."
+      "thisWidgetOnlyShowsOn": "This widget only shows on the full page.",
+      "open": "열기"
     },
     "register": {
       "serviceLinks": "Service links",
@@ -1234,7 +1238,8 @@
         "noUrlSet": "No URL set.",
         "couldNotLoadTheData": "Could not load the data.",
         "noPictureSet": "No picture set.",
-        "badResponse": "bad response"
+        "badResponse": "bad response",
+        "feelsLike": "체감 온도 {{feels}}°"
       },
       "services": "Services",
       "service": "Service",
@@ -1279,7 +1284,11 @@
       },
       "time": {
         "noDateSet": "날짜가 설정되지 않았습니다.",
-        "timeIsUp": "시간이 종료되었습니다"
+        "timeIsUp": "시간이 종료되었습니다",
+        "days": "일",
+        "hours": "시간",
+        "min": "분",
+        "sec": "초"
       }
     }
   },
@@ -1838,7 +1847,8 @@
     },
     "snippetsCard": {
       "snippets": "스니펫",
-      "run": "{{name}} 실행"
+      "run": "{{name}} 실행",
+      "all": "전체"
     },
     "snippetTransferSheet": {
       "thereAreNoSnippetsTo": "내보낼 스니펫이 없습니다",
@@ -2201,9 +2211,7 @@
     "updateRequired": {
       "loadingVersionInformation": "버전 정보 로드 중…",
       "updateAvailable": "업데이트 가능",
-      "newVersionAvailable": "새 버전 사용 가능",
       "aNewerVersionOfThe": "모바일 앱의 새 버전이 사용 가능합니다. 업데이트하기 전까지 일부 기능이 제대로 작동하지 않을 수 있습니다.",
-      "versionInformation": "버전 정보",
       "installed": "설치됨",
       "latest": "최신",
       "unknown": "알 수 없음",
@@ -2293,7 +2301,8 @@
       },
       "alertsCard": {
         "notifications": "알림",
-        "seeAll": "전체 보기"
+        "seeAll": "전체 보기",
+        "unread": "{{count}}개 읽지 않음"
       },
       "server": "서버",
       "openSessions": "열린 세션",
@@ -2331,11 +2340,15 @@
         "hosts": "호스트",
         "online": "온라인",
         "offline": "오프라인",
-        "logins": "로그인"
+        "logins": "로그인",
+        "updateAvailable": "업데이트 가능",
+        "healthy": "정상",
+        "error": "오류"
       },
       "sessionsCard": {
         "openSessions": "열린 세션",
-        "connected": "연결됨"
+        "connected": "연결됨",
+        "all": "전체"
       }
     },
     "resetHome": "홈을 초기화하시겠습니까?",
@@ -2753,8 +2766,6 @@
   },
   "link": {
     "accountSteps": {
-      "hidePassword": "비밀번호 숨기기",
-      "showPassword": "비밀번호 표시",
       "enterAUsernameAndPassword": "사용자 이름과 비밀번호를 입력하세요",
       "useAtLeast6Characters": "비밀번호는 최소 6자 이상이어야 합니다",
       "thePasswordsDonTMatch": "비밀번호가 일치하지 않습니다",
@@ -2923,12 +2934,8 @@
   },
   "palette": {
     "commandPalette": {
-      "searchHostsSnippetsActions": "호스트, 스니펫, 작업 검색",
-      "clearSearch": "검색 지우기",
       "nothingMatches": "일치하는 항목 없음",
-      "typeToSearch": "검색하려면 입력하세요",
-      "findAHostToConnect": "연결할 호스트, 스니펫, 설정 또는 작업을 찾아보세요.",
-      "suggested": "추천 | {{value}}"
+      "typeToSearch": "검색하려면 입력하세요"
     },
     "usePaletteItems": {
       "runIn": "{{title}}에서 실행",
@@ -2946,7 +2953,8 @@
       "hosts": "호스트",
       "snippets": "스니펫",
       "actions": "작업",
-      "settings": "설정"
+      "settings": "설정",
+      "pages": "페이지"
     }
   },
   "settings": {
@@ -3644,7 +3652,6 @@
     "hostPicker": {
       "pickAHost": "호스트 선택",
       "searchHosts": "호스트 검색",
-      "clearSearch": "검색 지우기",
       "noHostsMatch": "일치하는 호스트 없음",
       "noHostsCanUseThis": "이 기능을 사용할 수 있는 호스트 없음",
       "turnItOnForA": "호스트 편집기에서 호스트에 대해 이 기능을 켜세요."
@@ -3652,7 +3659,9 @@
     "noToolsHereYet": "아직 도구가 없습니다",
     "onAHost": "호스트에서",
     "saved": "저장됨",
-    "fromYourServer": "서버에서"
+    "fromYourServer": "서버에서",
+    "pinToSidebar": "사이드바에 고정",
+    "unpinFromSidebar": "사이드바 고정 해제"
   },
   "ui": {
     "spinner": {

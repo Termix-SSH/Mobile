@@ -964,7 +964,10 @@
     "dockerCard": {
       "dockerDidNotAnswer": "لم يستجب Docker",
       "docker": "Docker",
-      "noContainers": "لا توجد حاويات"
+      "noContainers": "لا توجد حاويات",
+      "running": "يعمل",
+      "stopped": "متوقف",
+      "unhealthy": "غير مستقر"
     },
     "dockerConsole": {
       "attachingTo": "جارٍ الاتصال بـ {{name}}...",
@@ -1258,7 +1261,8 @@
     "homepageCard": {
       "serviceLinks": "روابط الخدمات",
       "openInHomepage": "فتح في الصفحة الرئيسية",
-      "thisWidgetOnlyShowsOn": "يظهر هذا المربع فقط في الصفحة الكاملة."
+      "thisWidgetOnlyShowsOn": "يظهر هذا المربع فقط في الصفحة الكاملة.",
+      "open": "فتح"
     },
     "register": {
       "serviceLinks": "روابط الخدمات",
@@ -1274,7 +1278,8 @@
         "noUrlSet": "لم يتم تعيين أي عنوان URL.",
         "couldNotLoadTheData": "تعذر تحميل البيانات.",
         "noPictureSet": "لم يتم تعيين أي صورة.",
-        "badResponse": "استجابة غير صحيحة"
+        "badResponse": "استجابة غير صحيحة",
+        "feelsLike": "الإحساس بـ {{feels}}°"
       },
       "services": "الخدمات",
       "service": "خدمة",
@@ -1319,7 +1324,11 @@
       },
       "time": {
         "noDateSet": "لم يتم تعيين تاريخ.",
-        "timeIsUp": "انتهى الوقت"
+        "timeIsUp": "انتهى الوقت",
+        "days": "أيام",
+        "hours": "ساعات",
+        "min": "دقائق",
+        "sec": "ثوانٍ"
       }
     }
   },
@@ -1894,7 +1903,8 @@
     },
     "snippetsCard": {
       "snippets": "المقتطفات",
-      "run": "تشغيل {{name}}"
+      "run": "تشغيل {{name}}",
+      "all": "الكل"
     },
     "snippetTransferSheet": {
       "thereAreNoSnippetsTo": "لا توجد مقتطفات للتصدير",
@@ -2272,9 +2282,7 @@
     "updateRequired": {
       "loadingVersionInformation": "جارٍ تحميل معلومات الإصدار…",
       "updateAvailable": "تحديث متاح",
-      "newVersionAvailable": "إصدار جديد متاح",
       "aNewerVersionOfThe": "إصدار أحدث من تطبيق الهاتف متاح. قد لا تعمل بعض الميزات بشكل صحيح حتى تقوم بالتحديث.",
-      "versionInformation": "معلومات الإصدار",
       "installed": "مثبت",
       "latest": "الأحدث",
       "unknown": "غير معروف",
@@ -2364,7 +2372,8 @@
       },
       "alertsCard": {
         "notifications": "الإشعارات",
-        "seeAll": "عرض الكل"
+        "seeAll": "عرض الكل",
+        "unread": "{{count}} غير مقروءة"
       },
       "server": "الخادم",
       "openSessions": "الجلسات المفتوحة",
@@ -2402,11 +2411,15 @@
         "hosts": "المضيفين",
         "online": "متصل",
         "offline": "غير متصل",
-        "logins": "عمليات تسجيل الدخول"
+        "logins": "عمليات تسجيل الدخول",
+        "updateAvailable": "تحديث متاح",
+        "healthy": "مستقر",
+        "error": "خطأ"
       },
       "sessionsCard": {
         "openSessions": "الجلسات المفتوحة",
-        "connected": "متصل"
+        "connected": "متصل",
+        "all": "الكل"
       }
     },
     "resetHome": "إعادة تعيين الصفحة الرئيسية؟",
@@ -2854,8 +2867,6 @@
   },
   "link": {
     "accountSteps": {
-      "hidePassword": "إخفاء كلمة المرور",
-      "showPassword": "إظهار كلمة المرور",
       "enterAUsernameAndPassword": "أدخل اسم المستخدم وكلمة المرور",
       "useAtLeast6Characters": "استخدم 6 أحرف على الأقل لكلمة المرور",
       "thePasswordsDonTMatch": "كلمات المرور غير متطابقة",
@@ -3024,12 +3035,8 @@
   },
   "palette": {
     "commandPalette": {
-      "searchHostsSnippetsActions": "البحث عن المضيفين، المقتطفات والإجراءات",
-      "clearSearch": "مسح البحث",
       "nothingMatches": "لا توجد نتائج مطابقة",
-      "typeToSearch": "اكتب للبحث",
-      "findAHostToConnect": "ابحث عن مضيف للاتصال، مقتطف، إعداد أو إجراء.",
-      "suggested": "مقترح | {{value}}"
+      "typeToSearch": "اكتب للبحث"
     },
     "usePaletteItems": {
       "runIn": "تشغيل في {{title}}",
@@ -3047,7 +3054,8 @@
       "hosts": "المضيفون",
       "snippets": "المقتطفات",
       "actions": "الإجراءات",
-      "settings": "الإعدادات"
+      "settings": "الإعدادات",
+      "pages": "الصفحات"
     }
   },
   "settings": {
@@ -3775,7 +3783,6 @@
     "hostPicker": {
       "pickAHost": "اختر خادمًا",
       "searchHosts": "البحث في الخوادم",
-      "clearSearch": "مسح البحث",
       "noHostsMatch": "لا توجد خوادم مطابقة",
       "noHostsCanUseThis": "لا يمكن لأي خادم استخدام هذا",
       "turnItOnForA": "قم بتفعيله لخادم في محرر الخوادم."
@@ -3783,7 +3790,9 @@
     "noToolsHereYet": "لا توجد أدوات هنا بعد",
     "onAHost": "على خادم",
     "saved": "تم الحفظ",
-    "fromYourServer": "من خادمك"
+    "fromYourServer": "من خادمك",
+    "pinToSidebar": "تثبيت في الشريط الجانبي",
+    "unpinFromSidebar": "إلغاء التثبيت من الشريط الجانبي"
   },
   "ui": {
     "spinner": {

@@ -936,7 +936,10 @@
     "dockerCard": {
       "dockerDidNotAnswer": "Docker reageert niet",
       "docker": "Docker",
-      "noContainers": "Geen containers"
+      "noContainers": "Geen containers",
+      "running": "actief",
+      "stopped": "gestopt",
+      "unhealthy": "onstabiel"
     },
     "dockerConsole": {
       "attachingTo": "Verbinding maken met {{name}}...",
@@ -1226,7 +1229,8 @@
     "homepageCard": {
       "serviceLinks": "Servicelinks",
       "openInHomepage": "Openen in Homepage",
-      "thisWidgetOnlyShowsOn": "Deze widget wordt alleen op de volledige pagina weergegeven."
+      "thisWidgetOnlyShowsOn": "Deze widget wordt alleen op de volledige pagina weergegeven.",
+      "open": "Openen"
     },
     "register": {
       "serviceLinks": "Servicelinks",
@@ -1242,7 +1246,8 @@
         "noUrlSet": "Geen URL ingesteld.",
         "couldNotLoadTheData": "De gegevens kunnen niet worden geladen.",
         "noPictureSet": "Geen afbeelding ingesteld.",
-        "badResponse": "foutieve respons"
+        "badResponse": "foutieve respons",
+        "feelsLike": "voelt als {{feels}}°"
       },
       "services": "Services",
       "service": "Service",
@@ -1287,7 +1292,11 @@
       },
       "time": {
         "noDateSet": "Geen datum ingesteld.",
-        "timeIsUp": "De tijd is om"
+        "timeIsUp": "De tijd is om",
+        "days": "dagen",
+        "hours": "uren",
+        "min": "min",
+        "sec": "sec"
       }
     }
   },
@@ -1850,7 +1859,8 @@
     },
     "snippetsCard": {
       "snippets": "Codefragmenten",
-      "run": "{{name}} uitvoeren"
+      "run": "{{name}} uitvoeren",
+      "all": "Alles"
     },
     "snippetTransferSheet": {
       "thereAreNoSnippetsTo": "Er zijn geen codefragmenten om te exporteren",
@@ -2216,9 +2226,7 @@
     "updateRequired": {
       "loadingVersionInformation": "Versie-informatie laden…",
       "updateAvailable": "Update beschikbaar",
-      "newVersionAvailable": "Nieuwe versie beschikbaar",
       "aNewerVersionOfThe": "Er is een nieuwere versie van de mobiele app beschikbaar. Sommige functies werken mogelijk niet correct totdat je update.",
-      "versionInformation": "Versie-informatie",
       "installed": "Geïnstalleerd",
       "latest": "Nieuwste",
       "unknown": "Onbekend",
@@ -2308,7 +2316,8 @@
       },
       "alertsCard": {
         "notifications": "Meldingen",
-        "seeAll": "Alles bekijken"
+        "seeAll": "Alles bekijken",
+        "unread": "{{count}} ongelezen"
       },
       "server": "Server",
       "openSessions": "Open sessies",
@@ -2346,11 +2355,15 @@
         "hosts": "Hosts",
         "online": "Online",
         "offline": "Offline",
-        "logins": "Inloggen"
+        "logins": "Inloggen",
+        "updateAvailable": "Update beschikbaar",
+        "healthy": "Stabiel",
+        "error": "Fout"
       },
       "sessionsCard": {
         "openSessions": "Open sessies",
-        "connected": "Verbonden"
+        "connected": "Verbonden",
+        "all": "Alles"
       }
     },
     "resetHome": "Startpagina resetten?",
@@ -2774,8 +2787,6 @@
   },
   "link": {
     "accountSteps": {
-      "hidePassword": "Wachtwoord verbergen",
-      "showPassword": "Wachtwoord tonen",
       "enterAUsernameAndPassword": "Voer een gebruikersnaam en wachtwoord in",
       "useAtLeast6Characters": "Gebruik minimaal 6 tekens voor het wachtwoord",
       "thePasswordsDonTMatch": "De wachtwoorden komen niet overeen",
@@ -2944,12 +2955,8 @@
   },
   "palette": {
     "commandPalette": {
-      "searchHostsSnippetsActions": "Zoek hosts, snippets, acties",
-      "clearSearch": "Zoekopdracht wissen",
       "nothingMatches": "Geen resultaten gevonden",
-      "typeToSearch": "Typ om te zoeken",
-      "findAHostToConnect": "Zoek een host om mee te verbinden, een snippet, een instelling of een actie.",
-      "suggested": "Voorgesteld | {{value}}"
+      "typeToSearch": "Typ om te zoeken"
     },
     "usePaletteItems": {
       "runIn": "Uitvoeren in {{title}}",
@@ -2967,7 +2974,8 @@
       "hosts": "Hosts",
       "snippets": "Snippets",
       "actions": "Acties",
-      "settings": "Instellingen"
+      "settings": "Instellingen",
+      "pages": "Pagina's"
     }
   },
   "settings": {
@@ -3671,7 +3679,6 @@
     "hostPicker": {
       "pickAHost": "Kies een host",
       "searchHosts": "Hosts zoeken",
-      "clearSearch": "Zoekopdracht wissen",
       "noHostsMatch": "Geen hosts gevonden",
       "noHostsCanUseThis": "Geen hosts kunnen dit gebruiken",
       "turnItOnForA": "Schakel dit in voor een host in de host-editor."
@@ -3679,7 +3686,9 @@
     "noToolsHereYet": "Nog geen tools hier",
     "onAHost": "Op een host",
     "saved": "Opgeslagen",
-    "fromYourServer": "Vanaf je server"
+    "fromYourServer": "Vanaf je server",
+    "pinToSidebar": "Vastmaken aan zijbalk",
+    "unpinFromSidebar": "Losmaken van zijbalk"
   },
   "ui": {
     "spinner": {

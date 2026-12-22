@@ -936,7 +936,10 @@
     "dockerCard": {
       "dockerDidNotAnswer": "Docker yanıt vermedi",
       "docker": "Docker",
-      "noContainers": "Konteyner yok"
+      "noContainers": "Konteyner yok",
+      "running": "çalışıyor",
+      "stopped": "durduruldu",
+      "unhealthy": "sağlıksız"
     },
     "dockerConsole": {
       "attachingTo": "{{name}} bağlanılıyor...",
@@ -1226,7 +1229,8 @@
     "homepageCard": {
       "serviceLinks": "Hizmet bağlantıları",
       "openInHomepage": "Ana Sayfa'da aç",
-      "thisWidgetOnlyShowsOn": "Bu widget yalnızca tam sayfada görünür."
+      "thisWidgetOnlyShowsOn": "Bu widget yalnızca tam sayfada görünür.",
+      "open": "Aç"
     },
     "register": {
       "serviceLinks": "Hizmet bağlantıları",
@@ -1242,7 +1246,8 @@
         "noUrlSet": "URL ayarlanmamış.",
         "couldNotLoadTheData": "Veriler yüklenemedi.",
         "noPictureSet": "Resim ayarlanmamış.",
-        "badResponse": "geçersiz yanıt"
+        "badResponse": "geçersiz yanıt",
+        "feelsLike": "hissedilen {{feels}}°"
       },
       "services": "Hizmetler",
       "service": "Hizmet",
@@ -1287,7 +1292,11 @@
       },
       "time": {
         "noDateSet": "Tarih ayarlanmadı.",
-        "timeIsUp": "Süre doldu"
+        "timeIsUp": "Süre doldu",
+        "days": "gün",
+        "hours": "saat",
+        "min": "dk",
+        "sec": "sn"
       }
     }
   },
@@ -1850,7 +1859,8 @@
     },
     "snippetsCard": {
       "snippets": "Kod Parçacıkları",
-      "run": "{{name}} çalıştır"
+      "run": "{{name}} çalıştır",
+      "all": "Tümü"
     },
     "snippetTransferSheet": {
       "thereAreNoSnippetsTo": "Dışa aktarılacak kod parçacığı yok",
@@ -2216,9 +2226,7 @@
     "updateRequired": {
       "loadingVersionInformation": "Sürüm bilgileri yükleniyor…",
       "updateAvailable": "Güncelleme Mevcut",
-      "newVersionAvailable": "Yeni sürüm mevcut",
       "aNewerVersionOfThe": "Mobil uygulamanın daha yeni bir sürümü mevcut. Güncelleme yapana kadar bazı özellikler düzgün çalışmayabilir.",
-      "versionInformation": "Sürüm Bilgileri",
       "installed": "Yüklü",
       "latest": "En Yeni",
       "unknown": "Bilinmiyor",
@@ -2308,7 +2316,8 @@
       },
       "alertsCard": {
         "notifications": "Bildirimler",
-        "seeAll": "Tümünü gör"
+        "seeAll": "Tümünü gör",
+        "unread": "{{count}} okunmamış"
       },
       "server": "Sunucu",
       "openSessions": "Açık oturumlar",
@@ -2346,11 +2355,15 @@
         "hosts": "Ana bilgisayarlar",
         "online": "Çevrimiçi",
         "offline": "Çevrimdışı",
-        "logins": "Oturum açmalar"
+        "logins": "Oturum açmalar",
+        "updateAvailable": "Güncelleme mevcut",
+        "healthy": "Sağlıklı",
+        "error": "Hata"
       },
       "sessionsCard": {
         "openSessions": "Açık oturumlar",
-        "connected": "Bağlı"
+        "connected": "Bağlı",
+        "all": "Tümü"
       }
     },
     "resetHome": "Ana Sayfa Sıfırlansın mı?",
@@ -2774,8 +2787,6 @@
   },
   "link": {
     "accountSteps": {
-      "hidePassword": "Şifreyi gizle",
-      "showPassword": "Şifreyi göster",
       "enterAUsernameAndPassword": "Kullanıcı adı ve şifre girin",
       "useAtLeast6Characters": "Şifre için en az 6 karakter kullanın",
       "thePasswordsDonTMatch": "Şifreler eşleşmiyor",
@@ -2944,12 +2955,8 @@
   },
   "palette": {
     "commandPalette": {
-      "searchHostsSnippetsActions": "Ana bilgisayarları, kod parçacıklarını, eylemleri ara",
-      "clearSearch": "Aramayı temizle",
       "nothingMatches": "Eşleşen sonuç yok",
-      "typeToSearch": "Aramak için yazın",
-      "findAHostToConnect": "Bağlanmak için bir ana bilgisayar, bir kod parçacığı, bir ayar veya bir eylem bulun.",
-      "suggested": "Önerilen | {{value}}"
+      "typeToSearch": "Aramak için yazın"
     },
     "usePaletteItems": {
       "runIn": "{{title}} içinde çalıştır",
@@ -2967,7 +2974,8 @@
       "hosts": "Ana bilgisayarlar",
       "snippets": "Kod parçacıkları",
       "actions": "Eylemler",
-      "settings": "Ayarlar"
+      "settings": "Ayarlar",
+      "pages": "Sayfalar"
     }
   },
   "settings": {
@@ -3671,7 +3679,6 @@
     "hostPicker": {
       "pickAHost": "Bir sunucu seçin",
       "searchHosts": "Sunucuları ara",
-      "clearSearch": "Aramayı temizle",
       "noHostsMatch": "Eşleşen sunucu yok",
       "noHostsCanUseThis": "Bunu kullanabilecek sunucu yok",
       "turnItOnForA": "Sunucu düzenleyicisinde bir sunucu için bunu etkinleştirin."
@@ -3679,7 +3686,9 @@
     "noToolsHereYet": "Burada henüz araç yok",
     "onAHost": "Bir sunucuda",
     "saved": "Kaydedildi",
-    "fromYourServer": "Sunucunuzdan"
+    "fromYourServer": "Sunucunuzdan",
+    "pinToSidebar": "Kenar çubuğuna sabitle",
+    "unpinFromSidebar": "Kenar çubuğundan sabitlemeyi kaldır"
   },
   "ui": {
     "spinner": {

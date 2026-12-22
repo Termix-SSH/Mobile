@@ -943,7 +943,10 @@
     "dockerCard": {
       "dockerDidNotAnswer": "Docker neatbildēja",
       "docker": "Docker",
-      "noContainers": "Nav konteineru"
+      "noContainers": "Nav konteineru",
+      "running": "darbojas",
+      "stopped": "apturēts",
+      "unhealthy": "nespēcīgs"
     },
     "dockerConsole": {
       "attachingTo": "Notiek pieslēgšanās pie {{name}}...",
@@ -1234,7 +1237,8 @@
     "homepageCard": {
       "serviceLinks": "Pakalpojumu saites",
       "openInHomepage": "Atvērt mājas lapā",
-      "thisWidgetOnlyShowsOn": "Šis logrīks tiek rādīts tikai pilnā lapā."
+      "thisWidgetOnlyShowsOn": "Šis logrīks tiek rādīts tikai pilnā lapā.",
+      "open": "Atvērt"
     },
     "register": {
       "serviceLinks": "Pakalpojumu saites",
@@ -1250,7 +1254,8 @@
         "noUrlSet": "URL nav iestatīts.",
         "couldNotLoadTheData": "Neizdevās ielādēt datus.",
         "noPictureSet": "Attēls nav iestatīts.",
-        "badResponse": "kļūdains atbildes kods"
+        "badResponse": "kļūdains atbildes kods",
+        "feelsLike": "jūtas kā {{feels}}°"
       },
       "services": "Pakalpojumi",
       "service": "Pakalpojums",
@@ -1295,7 +1300,11 @@
       },
       "time": {
         "noDateSet": "Datums nav iestatīts.",
-        "timeIsUp": "Laiks ir beidzies"
+        "timeIsUp": "Laiks ir beidzies",
+        "days": "dienas",
+        "hours": "stundas",
+        "min": "min",
+        "sec": "sek"
       }
     }
   },
@@ -1861,7 +1870,8 @@
     },
     "snippetsCard": {
       "snippets": "Koda fragmenti",
-      "run": "Izpildīt {{name}}"
+      "run": "Izpildīt {{name}}",
+      "all": "Visi"
     },
     "snippetTransferSheet": {
       "thereAreNoSnippetsTo": "Nav koda fragmentu, ko eksportēt",
@@ -2230,9 +2240,7 @@
     "updateRequired": {
       "loadingVersionInformation": "Ielādē versijas informāciju…",
       "updateAvailable": "Pieejams atjauninājums",
-      "newVersionAvailable": "Pieejama jauna versija",
       "aNewerVersionOfThe": "Ir pieejama jaunāka mobilās lietotnes versija. Dažas funkcijas var nestrādāt pareizi, līdz veicat atjauninājumu.",
-      "versionInformation": "Versijas informācija",
       "installed": "Instalēta",
       "latest": "Jaunākā",
       "unknown": "Nezināma",
@@ -2322,7 +2330,8 @@
       },
       "alertsCard": {
         "notifications": "Paziņojumi",
-        "seeAll": "Skatīt visus"
+        "seeAll": "Skatīt visus",
+        "unread": "{{count}} nolasīts"
       },
       "server": "Serveris",
       "openSessions": "Atvērtās sesijas",
@@ -2360,11 +2369,15 @@
         "hosts": "Mezgli",
         "online": "Tiešsaistē",
         "offline": "Bezsaistē",
-        "logins": "Pieteikšanās"
+        "logins": "Pieteikšanās",
+        "updateAvailable": "Pieejams atjauninājums",
+        "healthy": "Darbojas pareizi",
+        "error": "Kļūda"
       },
       "sessionsCard": {
         "openSessions": "Atvērtās sesijas",
-        "connected": "Savienots"
+        "connected": "Savienots",
+        "all": "Visi"
       }
     },
     "resetHome": "Atiestatīt sākumlapu?",
@@ -2794,8 +2807,6 @@
   },
   "link": {
     "accountSteps": {
-      "hidePassword": "Paslēpt paroli",
-      "showPassword": "Rādīt paroli",
       "enterAUsernameAndPassword": "Ievadiet lietotājvārdu un paroli",
       "useAtLeast6Characters": "Parolei izmantojiet vismaz 6 rakstzīmes",
       "thePasswordsDonTMatch": "Paroles nesakrīt",
@@ -2964,12 +2975,8 @@
   },
   "palette": {
     "commandPalette": {
-      "searchHostsSnippetsActions": "Meklēt māzīnus, fragmentus, darbības",
-      "clearSearch": "Notīrīt meklēšanu",
       "nothingMatches": "Nekas neatbilst",
-      "typeToSearch": "Rakstīt, lai meklētu",
-      "findAHostToConnect": "Atrast māzinu, kam pieslēgties, fragmentu, iestatījumu vai darbību.",
-      "suggested": "Ieteikts | {{value}}"
+      "typeToSearch": "Rakstīt, lai meklētu"
     },
     "usePaletteItems": {
       "runIn": "Palaist {{title}}",
@@ -2987,7 +2994,8 @@
       "hosts": "Māzini",
       "snippets": "Fragmenti",
       "actions": "Darbības",
-      "settings": "Iestatījumi"
+      "settings": "Iestatījumi",
+      "pages": "Lapas"
     }
   },
   "settings": {
@@ -3697,7 +3705,6 @@
     "hostPicker": {
       "pickAHost": "Izvēlieties resursdatoru",
       "searchHosts": "Meklēt resursdatorus",
-      "clearSearch": "Notīrīt meklēšanu",
       "noHostsMatch": "Nav atbilstošu resursdatoru",
       "noHostsCanUseThis": "Nav resursdatoru, kas varētu to izmantot",
       "turnItOnForA": "Ieslēdziet to resursdatoram resursdatora redaktora izvēlnē."
@@ -3705,7 +3712,9 @@
     "noToolsHereYet": "Šeit vēl nav rīku",
     "onAHost": "Uz resursdatora",
     "saved": "Saglabāts",
-    "fromYourServer": "No jūsu servera"
+    "fromYourServer": "No jūsu servera",
+    "pinToSidebar": "Piestiprināt pie sānjoslas",
+    "unpinFromSidebar": "Atpiestiprināt no sānjoslas"
   },
   "ui": {
     "spinner": {

@@ -929,7 +929,10 @@
     "dockerCard": {
       "dockerDidNotAnswer": "Docker tidak merespons",
       "docker": "Docker",
-      "noContainers": "Tidak ada kontainer"
+      "noContainers": "Tidak ada kontainer",
+      "running": "berjalan",
+      "stopped": "berhenti",
+      "unhealthy": "tidak sehat"
     },
     "dockerConsole": {
       "attachingTo": "Menyambung ke {{name}}...",
@@ -1218,7 +1221,8 @@
     "homepageCard": {
       "serviceLinks": "Tautan layanan",
       "openInHomepage": "Buka di Homepage",
-      "thisWidgetOnlyShowsOn": "Widget ini hanya muncul di halaman penuh."
+      "thisWidgetOnlyShowsOn": "Widget ini hanya muncul di halaman penuh.",
+      "open": "Buka"
     },
     "register": {
       "serviceLinks": "Tautan layanan",
@@ -1234,7 +1238,8 @@
         "noUrlSet": "Tidak ada URL yang diatur.",
         "couldNotLoadTheData": "Tidak dapat memuat data.",
         "noPictureSet": "Tidak ada gambar yang diatur.",
-        "badResponse": "respons buruk"
+        "badResponse": "respons buruk",
+        "feelsLike": "terasa {{feels}}°"
       },
       "services": "Layanan",
       "service": "Layanan",
@@ -1279,7 +1284,11 @@
       },
       "time": {
         "noDateSet": "Tanggal belum diatur.",
-        "timeIsUp": "Waktu habis"
+        "timeIsUp": "Waktu habis",
+        "days": "hari",
+        "hours": "jam",
+        "min": "mnt",
+        "sec": "dtk"
       }
     }
   },
@@ -1839,7 +1848,8 @@
     },
     "snippetsCard": {
       "snippets": "Snippets",
-      "run": "Jalankan {{name}}"
+      "run": "Jalankan {{name}}",
+      "all": "Semua"
     },
     "snippetTransferSheet": {
       "thereAreNoSnippetsTo": "Tidak ada snippets untuk diekspor",
@@ -2202,9 +2212,7 @@
     "updateRequired": {
       "loadingVersionInformation": "Memuat informasi versi…",
       "updateAvailable": "Pembaruan Tersedia",
-      "newVersionAvailable": "Versi baru tersedia",
       "aNewerVersionOfThe": "Versi aplikasi seluler yang lebih baru tersedia. Beberapa fitur mungkin tidak berfungsi dengan benar hingga Anda memperbarui.",
-      "versionInformation": "Informasi Versi",
       "installed": "Terinstal",
       "latest": "Terbaru",
       "unknown": "Tidak diketahui",
@@ -2294,7 +2302,8 @@
       },
       "alertsCard": {
         "notifications": "Notifikasi",
-        "seeAll": "Lihat semua"
+        "seeAll": "Lihat semua",
+        "unread": "{{count}} belum dibaca"
       },
       "server": "Server",
       "openSessions": "Sesi terbuka",
@@ -2332,11 +2341,15 @@
         "hosts": "Host",
         "online": "Online",
         "offline": "Offline",
-        "logins": "Login"
+        "logins": "Login",
+        "updateAvailable": "Pembaruan tersedia",
+        "healthy": "Sehat",
+        "error": "Kesalahan"
       },
       "sessionsCard": {
         "openSessions": "Sesi terbuka",
-        "connected": "Terhubung"
+        "connected": "Terhubung",
+        "all": "Semua"
       }
     },
     "resetHome": "Setel Ulang Beranda?",
@@ -2754,8 +2767,6 @@
   },
   "link": {
     "accountSteps": {
-      "hidePassword": "Sembunyikan kata sandi",
-      "showPassword": "Tampilkan kata sandi",
       "enterAUsernameAndPassword": "Masukkan nama pengguna dan kata sandi",
       "useAtLeast6Characters": "Gunakan minimal 6 karakter untuk kata sandi",
       "thePasswordsDonTMatch": "Kata sandi tidak cocok",
@@ -2924,12 +2935,8 @@
   },
   "palette": {
     "commandPalette": {
-      "searchHostsSnippetsActions": "Cari host, snippet, tindakan",
-      "clearSearch": "Hapus pencarian",
       "nothingMatches": "Tidak ada hasil yang cocok",
-      "typeToSearch": "Ketik untuk mencari",
-      "findAHostToConnect": "Temukan host untuk terhubung, snippet, pengaturan, atau tindakan.",
-      "suggested": "Disarankan | {{value}}"
+      "typeToSearch": "Ketik untuk mencari"
     },
     "usePaletteItems": {
       "runIn": "Jalankan di {{title}}",
@@ -2947,7 +2954,8 @@
       "hosts": "Host",
       "snippets": "Snippet",
       "actions": "Tindakan",
-      "settings": "Pengaturan"
+      "settings": "Pengaturan",
+      "pages": "Halaman"
     }
   },
   "settings": {
@@ -3645,7 +3653,6 @@
     "hostPicker": {
       "pickAHost": "Pilih host",
       "searchHosts": "Cari host",
-      "clearSearch": "Hapus pencarian",
       "noHostsMatch": "Tidak ada host yang cocok",
       "noHostsCanUseThis": "Tidak ada host yang dapat menggunakan ini",
       "turnItOnForA": "Aktifkan untuk host di editor host."
@@ -3653,7 +3660,9 @@
     "noToolsHereYet": "Belum ada alat di sini",
     "onAHost": "Di host",
     "saved": "Tersimpan",
-    "fromYourServer": "Dari server Anda"
+    "fromYourServer": "Dari server Anda",
+    "pinToSidebar": "Sematkan ke bilah sisi",
+    "unpinFromSidebar": "Lepas sematan dari bilah sisi"
   },
   "ui": {
     "spinner": {

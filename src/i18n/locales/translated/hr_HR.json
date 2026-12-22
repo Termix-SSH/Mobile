@@ -943,7 +943,10 @@
     "dockerCard": {
       "dockerDidNotAnswer": "Docker nije odgovorio",
       "docker": "Docker",
-      "noContainers": "Nema posuda"
+      "noContainers": "Nema posuda",
+      "running": "radi",
+      "stopped": "zaustavljen",
+      "unhealthy": "nestabilan"
     },
     "dockerConsole": {
       "attachingTo": "Povezivanje s {{name}}...",
@@ -1234,7 +1237,8 @@
     "homepageCard": {
       "serviceLinks": "Veze do usluga",
       "openInHomepage": "Otvori na početnoj stranici",
-      "thisWidgetOnlyShowsOn": "Ovaj widget se prikazuje samo na cijeloj stranici."
+      "thisWidgetOnlyShowsOn": "Ovaj widget se prikazuje samo na cijeloj stranici.",
+      "open": "Otvori"
     },
     "register": {
       "serviceLinks": "Veze do usluga",
@@ -1250,7 +1254,8 @@
         "noUrlSet": "Nema postavljene URL adrese.",
         "couldNotLoadTheData": "Podaci se ne mogu učitati.",
         "noPictureSet": "Nema postavljene slike.",
-        "badResponse": "loš odgovor"
+        "badResponse": "loš odgovor",
+        "feelsLike": "osjeća se kao {{feels}}°"
       },
       "services": "Usluge",
       "service": "Usluga",
@@ -1295,7 +1300,11 @@
       },
       "time": {
         "noDateSet": "Datum nije postavljen.",
-        "timeIsUp": "Vrijeme je isteklo"
+        "timeIsUp": "Vrijeme je isteklo",
+        "days": "dana",
+        "hours": "sati",
+        "min": "min",
+        "sec": "sek"
       }
     }
   },
@@ -1861,7 +1870,8 @@
     },
     "snippetsCard": {
       "snippets": "Iscijeci",
-      "run": "Pokreni {{name}}"
+      "run": "Pokreni {{name}}",
+      "all": "Sve"
     },
     "snippetTransferSheet": {
       "thereAreNoSnippetsTo": "Nema iscijecaka za izvoz",
@@ -2230,9 +2240,7 @@
     "updateRequired": {
       "loadingVersionInformation": "Učitavanje informacija o verziji…",
       "updateAvailable": "Dostupno ažuriranje",
-      "newVersionAvailable": "Dostupna je nova verzija",
       "aNewerVersionOfThe": "Dostupna je novija verzija mobilne aplikacije. Neke značajke možda neće ispravno raditi dok ne ažurirate.",
-      "versionInformation": "Informacije o verziji",
       "installed": "Instalirano",
       "latest": "Najnovije",
       "unknown": "Nepoznato",
@@ -2322,7 +2330,8 @@
       },
       "alertsCard": {
         "notifications": "Obavijesti",
-        "seeAll": "Prikaži sve"
+        "seeAll": "Prikaži sve",
+        "unread": "{{count}} nepročitano"
       },
       "server": "Poslužitelj",
       "openSessions": "Otvorene sesije",
@@ -2360,11 +2369,15 @@
         "hosts": "Hostovi",
         "online": "Na mreži",
         "offline": "Izvan mreže",
-        "logins": "Prijava"
+        "logins": "Prijava",
+        "updateAvailable": "Dostupno ažuriranje",
+        "healthy": "Stabilno",
+        "error": "Greška"
       },
       "sessionsCard": {
         "openSessions": "Otvorene sesije",
-        "connected": "Povezano"
+        "connected": "Povezano",
+        "all": "Sve"
       }
     },
     "resetHome": "Vratiti početnu na zadano?",
@@ -2794,8 +2807,6 @@
   },
   "link": {
     "accountSteps": {
-      "hidePassword": "Sakrij lozinku",
-      "showPassword": "Prikaži lozinku",
       "enterAUsernameAndPassword": "Unesite korisničko ime i lozinku",
       "useAtLeast6Characters": "Koristite najmanje 6 znakova za lozinku",
       "thePasswordsDonTMatch": "Lozinke se ne podudaraju",
@@ -2964,12 +2975,8 @@
   },
   "palette": {
     "commandPalette": {
-      "searchHostsSnippetsActions": "Pretraži poslužitelje, isječke, radnje",
-      "clearSearch": "Obriši pretragu",
       "nothingMatches": "Ništa se ne podudara",
-      "typeToSearch": "Upiši za pretragu",
-      "findAHostToConnect": "Pronađi poslužitelja za povezivanje, isječak, postavku ili radnju.",
-      "suggested": "Predloženo | {{value}}"
+      "typeToSearch": "Upiši za pretragu"
     },
     "usePaletteItems": {
       "runIn": "Pokreni u {{title}}",
@@ -2987,7 +2994,8 @@
       "hosts": "Poslužitelji",
       "snippets": "Isječci",
       "actions": "Radnje",
-      "settings": "Postavke"
+      "settings": "Postavke",
+      "pages": "Stranice"
     }
   },
   "settings": {
@@ -3697,7 +3705,6 @@
     "hostPicker": {
       "pickAHost": "Odaberi poslužitelj",
       "searchHosts": "Pretraži poslužitelje",
-      "clearSearch": "Izbriši pretragu",
       "noHostsMatch": "Nema podudarnih poslužitelja",
       "noHostsCanUseThis": "Nijedan poslužitelj ne može koristiti ovo",
       "turnItOnForA": "Uključi ga za poslužitelj u uređivaču poslužitelja."
@@ -3705,7 +3712,9 @@
     "noToolsHereYet": "Ovdje još nema alata",
     "onAHost": "Na poslužitelju",
     "saved": "Spremljeno",
-    "fromYourServer": "S tvog poslužitelja"
+    "fromYourServer": "S tvog poslužitelja",
+    "pinToSidebar": "Prikvači na bočnu traku",
+    "unpinFromSidebar": "Odspoji s bočne trake"
   },
   "ui": {
     "spinner": {
