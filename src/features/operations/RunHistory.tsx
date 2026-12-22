@@ -191,7 +191,7 @@ export default function RunHistory() {
                 id: "when",
                 label: t("operations.runHistory.when"),
                 render: (run) => (
-                  <Text numberOfLines={1} className="text-small text-fg-dim">
+                  <Text numberOfLines={2} className="text-small text-fg-dim">
                     {when(run)}
                   </Text>
                 ),
