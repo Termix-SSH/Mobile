@@ -1,3 +1,4 @@
+import { StyleSheet } from "react-native";
 import { LINE_WIDTH } from "@/constants/tokens";
 import { windowInfo } from "@/utils/window-class";
 
@@ -69,4 +70,50 @@ export function splitEdges(
   }
   const left = Math.round(stageWidth * ratio);
   return { start: left, end: left + LINE_WIDTH, onFold: false };
+}
+
+// Far enough right that a hidden tab is never on screen, whatever the window size.
+export const OFFSCREEN = 100000;
+
+/**
+ * Where a tab's wrapper goes: the whole stage, one side of a split, or off
+ * screen. Hidden tabs only move there. A zIndex change re-inserts the native
+ * views, and pointerEvents none on the tab that has the keyboard makes iOS
+ * drop it.
+ */
+export function paneStyle(
+  id: string,
+  {
+    ids,
+    activeId,
+    partnerId,
+    splitAt,
+    stageWidth,
+  }: {
+    ids: string[];
+    activeId: string | null;
+    partnerId: string | null;
+    splitAt: { start: number; end: number };
+    stageWidth: number;
+  },
+) {
+  const shown = id === activeId || id === partnerId;
+  if (!partnerId || !shown) {
+    return [
+      StyleSheet.absoluteFill,
+      { transform: [{ translateX: shown ? 0 : OFFSCREEN }] },
+    ];
+  }
+  const order = ids.indexOf(id);
+  const other = ids.indexOf((id === partnerId ? activeId : partnerId) ?? "");
+  const left = order < other;
+  return [
+    {
+      position: "absolute" as const,
+      top: 0,
+      bottom: 0,
+      left: left ? 0 : splitAt.end,
+      width: left ? splitAt.start : stageWidth - splitAt.end,
+    },
+  ];
 }

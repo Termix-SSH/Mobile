@@ -6,6 +6,8 @@ import {
   splitPartner,
   nearFold,
   FOLD_SNAP,
+  OFFSCREEN,
+  paneStyle,
 } from "@/screens/sessions/split";
 
 test("only large screens split", () => {
@@ -69,4 +71,27 @@ test("a divider let go near the fold snaps back onto it", () => {
   expect(nearFold(392 + FOLD_SNAP, fold)).toBe(true);
   expect(nearFold(392 + FOLD_SNAP + 1, fold)).toBe(false);
   expect(nearFold(392, null)).toBe(false);
+});
+
+const panes = {
+  ids: ["a", "b", "c"],
+  activeId: "c",
+  partnerId: null,
+  splitAt: { start: 390, end: 410 },
+  stageWidth: 800,
+};
+
+test("a hidden tab only moves off screen", () => {
+  const moved = (x: number) => ({ transform: [{ translateX: x }] });
+  expect(paneStyle("a", panes)[1]).toEqual(moved(OFFSCREEN));
+  expect(paneStyle("c", panes)[1]).toEqual(moved(0));
+});
+
+test("split tabs take the sides in tab order", () => {
+  const split = { ...panes, partnerId: "a" };
+  expect(paneStyle("a", split)[0]).toMatchObject({ left: 0, width: 390 });
+  expect(paneStyle("c", split)[0]).toMatchObject({ left: 410, width: 390 });
+  expect(paneStyle("b", split)[1]).toEqual({
+    transform: [{ translateX: OFFSCREEN }],
+  });
 });
