@@ -1,3 +1,4 @@
+import { LINE_WIDTH } from "@/constants/tokens";
 import { windowInfo } from "@/utils/window-class";
 
 const MIN_RATIO = 0.3;
@@ -67,5 +68,5 @@ export function splitEdges(
     return { start: fold.start, end: fold.end, onFold: true };
   }
   const left = Math.round(stageWidth * ratio);
-  return { start: left - 3, end: left + 3, onFold: false };
+  return { start: left, end: left + LINE_WIDTH, onFold: false };
 }

@@ -1,20 +1,19 @@
-import { useCallback, useMemo, useState } from "react";
-import { Pressable, ScrollView, View } from "react-native";
-import { Spinner } from "@/ui/Spinner";
+import { Fragment, useCallback, useMemo, useState } from "react";
+import { ScrollView } from "react-native";
 import * as Clipboard from "expo-clipboard";
+import { CopyIcon, NoteIcon, PasteIcon, PlayIcon } from "@/ui/icons";
 import {
-  ChevronDownIcon,
-  ChevronRightIcon,
-  PasteIcon,
-  CopyIcon,
-  PlayIcon,
-  SearchIcon,
-  NoteIcon,
-} from "@/ui/icons";
-import { Input, Sheet, SheetRow, Text } from "@/ui";
+  ActionRow,
+  EmptyState,
+  ListGroup,
+  ListRow,
+  LoadingState,
+  SearchBox,
+  type MenuItem,
+} from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useLiveList, useSessionRepositories } from "@/core/data/hooks";
-import type { KeyboardTabProps } from "@/core/features/types";
+import type { SideListProps } from "@/core/features/types";
 import type { Snippet } from "@/types";
 import { showToast } from "@/utils/toast";
 import { groupSnippets } from "./group";
@@ -22,17 +21,16 @@ import { snippetMode } from "./run";
 import { useSnippetRunner } from "./useSnippetRunner";
 import { t } from "@/i18n";
 
-/** Snippets inside the terminal's keyboard panel. Tap runs, long press for more. */
+/** Snippets beside the terminal. Tap runs one, its menu has the rest. */
 export default function SnippetsBar({
   terminalRef,
   host,
-  isVisible,
-}: KeyboardTabProps) {
+  onDone,
+}: SideListProps) {
   const repos = useSessionRepositories();
   const color = useThemeColor();
   const [query, setQuery] = useState("");
-  const [collapsed, setCollapsed] = useState<Set<string>>(new Set());
-  const [menu, setMenu] = useState<Snippet | null>(null);
+  const [closed, setClosed] = useState<ReadonlySet<string>>(new Set());
   const snippets = useLiveList(repos.snippets, () => repos.snippets.list(), [
     repos,
   ]);
@@ -42,170 +40,116 @@ export default function SnippetsBar({
     [repos],
   );
   const getTerminal = useCallback(() => terminalRef.current, [terminalRef]);
-  const runner = useSnippetRunner(getTerminal, host);
+  const runner = useSnippetRunner(getTerminal, host, onDone);
 
   const groups = useMemo(
     () => groupSnippets(snippets.data, folders.data, query),
     [snippets.data, folders.data, query],
   );
 
-  if (!isVisible) return null;
-
   const toggle = (key: string) =>
-    setCollapsed((prev) => {
+    setClosed((prev) => {
       const next = new Set(prev);
-      if (next.has(key)) next.delete(key);
-      else next.add(key);
+      if (!next.delete(key)) next.add(key);
       return next;
     });
 
+  const menuFor = (s: Snippet): MenuItem[] => [
+    ...(snippetMode(s) === "run"
+      ? [
+          {
+            id: "run",
+            label: t("snippets.snippetsBar.run"),
+            icon: PlayIcon,
+            onPress: () => runner.start(s, "run"),
+          },
+        ]
+      : []),
+    {
+      id: "insert",
+      label: t("snippets.snippetsBar.insertWithoutRunning"),
+      icon: PasteIcon,
+      onPress: () => runner.start(s, "insert"),
+    },
+    {
+      id: "copy",
+      label: t("snippets.snippetsBar.copy"),
+      icon: CopyIcon,
+      onPress: () => {
+        onDone();
+        void Clipboard.setStringAsync(s.content).then(() =>
+          showToast.success(t("snippets.snippetsBar.copied")),
+        );
+      },
+    },
+  ];
+
   return (
-    <View className="flex-1 bg-background">
-      <View className="border-b border-border px-3 py-2">
-        <Input
-          size="sm"
+    <>
+      <ActionRow fit>
+        <SearchBox
+          containerClassName="flex-1"
           value={query}
           onChangeText={setQuery}
           placeholder={t("snippets.snippetsBar.searchSnippets")}
-          autoCapitalize="none"
-          autoCorrect={false}
-          leading={<SearchIcon size={14} color={color("muted-foreground")} />}
         />
-      </View>
+      </ActionRow>
       {snippets.loading ? (
-        <View className="flex-1 items-center justify-center">
-          <Spinner color={color("accent-brand")} />
-        </View>
+        <LoadingState className="flex-1" />
       ) : (
-        <ScrollView
-          className="flex-1"
-          keyboardShouldPersistTaps="handled"
-          contentContainerStyle={{ paddingBottom: 12 }}
-        >
+        <ScrollView className="flex-1" keyboardShouldPersistTaps="handled">
           {groups.map((group) => {
-            const isCollapsed = collapsed.has(group.key) && !query;
-            const Chevron = isCollapsed ? ChevronRightIcon : ChevronDownIcon;
+            const open = !closed.has(group.key) || !!query;
             return (
-              <View key={group.key || "none"}>
-                <Pressable
-                  onPress={() => toggle(group.key)}
-                  accessibilityRole="button"
-                  accessibilityState={{ expanded: !isCollapsed }}
-                  className="min-h-10 flex-row items-center gap-2 border-b border-l-2 border-b-border/40 bg-card px-3"
-                  style={{
-                    borderLeftColor: group.color || color("border"),
-                  }}
+              <Fragment key={group.key || "none"}>
+                <ListGroup
+                  count={group.items.length}
+                  color={group.color}
+                  open={open}
+                  onToggle={() => toggle(group.key)}
                 >
-                  <Chevron size={13} color={color("muted-foreground")} />
-                  <Text
-                    weight="medium"
-                    className="flex-1 text-xs text-foreground"
-                    numberOfLines={1}
-                  >
-                    {group.label}
-                  </Text>
-                  <Text className="text-meta text-muted-foreground">
-                    {group.items.length}
-                  </Text>
-                </Pressable>
-                {isCollapsed
-                  ? null
-                  : group.items.map((s) => (
-                      <Pressable
-                        key={s.id}
-                        onPress={() => runner.start(s)}
-                        onLongPress={() => setMenu(s)}
-                        accessibilityRole="button"
-                        accessibilityHint={
-                          s.isNote
-                            ? t("snippets.snippetsBar.pastesTheNote")
-                            : t("snippets.snippetsBar.runsTheSnippet")
-                        }
-                        className="min-h-11 flex-row items-center gap-2.5 border-b border-border/40 py-2 pl-8 pr-3 active:bg-muted/50"
-                      >
-                        {s.isNote ? (
-                          <NoteIcon
-                            size={13}
-                            color={color("muted-foreground")}
-                          />
-                        ) : (
-                          <PlayIcon size={13} color={color("accent-brand")} />
-                        )}
-                        <View className="min-w-0 flex-1">
-                          <Text
-                            className="text-row text-foreground"
-                            numberOfLines={1}
-                          >
-                            {s.name}
-                          </Text>
-                          <Text
-                            className="text-meta text-muted-foreground"
-                            numberOfLines={1}
-                          >
-                            {s.content}
-                          </Text>
-                        </View>
-                      </Pressable>
-                    ))}
-              </View>
+                  {group.label}
+                </ListGroup>
+                {(open ? group.items : []).map((s) => {
+                  const Icon = s.isNote ? NoteIcon : PlayIcon;
+                  return (
+                    <ListRow
+                      key={s.id}
+                      icon={
+                        <Icon color={color(s.isNote ? "fg-dim" : "link")} />
+                      }
+                      title={s.name}
+                      meta={s.content}
+                      onPress={() => runner.start(s)}
+                      accessibilityHint={
+                        s.isNote
+                          ? t("snippets.snippetsBar.pastesTheNote")
+                          : t("snippets.snippetsBar.runsTheSnippet")
+                      }
+                      menu={menuFor(s)}
+                    />
+                  );
+                })}
+              </Fragment>
             );
           })}
           {groups.length === 0 ? (
-            <View className="items-center px-6 py-8">
-              <Text weight="medium" className="text-sm text-muted-foreground">
-                {query
+            <EmptyState
+              title={
+                query
                   ? t("snippets.snippetsBar.noSnippetsMatch")
-                  : t("snippets.snippetsBar.noSnippetsYet")}
-              </Text>
-              {!query ? (
-                <Text className="mt-1 text-center text-xs text-muted-foreground">
-                  {t("snippets.snippetsBar.addSnippetsInSettingsSnippets")}
-                </Text>
-              ) : null}
-            </View>
+                  : t("snippets.snippetsBar.noSnippetsYet")
+              }
+              hint={
+                query
+                  ? undefined
+                  : t("snippets.snippetsBar.addSnippetsInSettingsSnippets")
+              }
+            />
           ) : null}
         </ScrollView>
       )}
-
-      <Sheet
-        visible={menu !== null}
-        onClose={() => setMenu(null)}
-        title={menu?.name}
-      >
-        {menu ? (
-          <>
-            {snippetMode(menu) === "run" ? (
-              <SheetRow
-                icon={<PlayIcon size={16} color={color("foreground")} />}
-                label={t("snippets.snippetsBar.run")}
-                onPress={() => {
-                  setMenu(null);
-                  runner.start(menu, "run");
-                }}
-              />
-            ) : null}
-            <SheetRow
-              icon={<PasteIcon size={16} color={color("foreground")} />}
-              label={t("snippets.snippetsBar.insertWithoutRunning")}
-              onPress={() => {
-                setMenu(null);
-                runner.start(menu, "insert");
-              }}
-            />
-            <SheetRow
-              icon={<CopyIcon size={16} color={color("foreground")} />}
-              label={t("snippets.snippetsBar.copy")}
-              onPress={() => {
-                setMenu(null);
-                void Clipboard.setStringAsync(menu.content).then(() =>
-                  showToast.success("Copied"),
-                );
-              }}
-            />
-          </>
-        ) : null}
-      </Sheet>
       {runner.sheet}
-    </View>
+    </>
   );
 }

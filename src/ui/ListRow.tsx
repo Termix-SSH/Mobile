@@ -54,6 +54,7 @@ export function ListRow({
   destructive,
   leading,
   trailing,
+  end,
   actions,
   menu,
   onMenu,
@@ -79,6 +80,8 @@ export function ListRow({
   destructive?: boolean;
   leading?: React.ReactNode;
   trailing?: React.ReactNode;
+  /** One button at the very right, for a row with a single thing to do. */
+  end?: React.ReactNode;
   /** Always shown on touch screens, there is no hover. */
   actions?: React.ReactNode;
   /** The row's menu, behind a button at the right, a long press and a right click. */
@@ -185,6 +188,7 @@ export function ListRow({
         {trailing ? (
           <View className="shrink-0 justify-center pr-2">{trailing}</View>
         ) : null}
+        {end}
         {hasMenu ? (
           <IconButton
             icon={KebabHorizontalIcon}

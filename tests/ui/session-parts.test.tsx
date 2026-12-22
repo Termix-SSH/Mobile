@@ -3,12 +3,13 @@ import {
   DragHandle,
   IconButton,
   KeyCap,
+  ListGroup,
   ListRow,
   Notice,
   TableHead,
   ToolTab,
 } from "@/ui";
-import { SearchIcon } from "@/ui/icons";
+import { SearchIcon, XIcon } from "@/ui/icons";
 
 jest.mock("@/contexts/ThemeContext", () => ({
   useThemeColor: () => () => "#000000",
@@ -97,4 +98,32 @@ test("a notice shows its text and its buttons", async () => {
   );
   expect(screen.getByText("Could not connect")).toBeTruthy();
   expect(screen.getByLabelText("Go")).toBeTruthy();
+});
+
+test("a list group opens and closes, and says which it is", async () => {
+  const onToggle = jest.fn();
+  await render(
+    <ListGroup count={2} open={false} onToggle={onToggle}>
+      Database
+    </ListGroup>,
+  );
+  const head = screen.getByRole("button", { name: /Database/ });
+  expect(head.props.accessibilityState).toMatchObject({ expanded: false });
+  await fireEvent.press(head);
+  expect(onToggle).toHaveBeenCalled();
+});
+
+test("the button at the end of a row does not press the row", async () => {
+  const onRow = jest.fn();
+  const onEnd = jest.fn();
+  await render(
+    <ListRow
+      title="web"
+      onPress={onRow}
+      end={<IconButton icon={XIcon} label="Close" onPress={onEnd} />}
+    />,
+  );
+  await fireEvent.press(screen.getByLabelText("Close"));
+  expect(onEnd).toHaveBeenCalled();
+  expect(onRow).not.toHaveBeenCalled();
 });

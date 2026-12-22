@@ -1,9 +1,7 @@
 import { View, ScrollView } from "react-native";
-import { Spinner } from "@/ui/Spinner";
-import { AlertIcon, SyncIcon } from "@/ui/icons";
-import { Text, Button } from "@/ui";
+import { AlertIcon, SyncIcon, type IconComponent } from "@/ui/icons";
+import { Button, EmptyState, LoadingState, Pane, Surface } from "@/ui";
 import { ScreenHeader } from "@/components/Screen";
-import { useThemeColor } from "@/contexts/ThemeContext";
 import { ConnectionLog } from "./useConnectionLog";
 import { ConnectionError } from "./ConnectionError";
 import type { ConnectFailure } from "@/core/transport";
@@ -27,11 +25,12 @@ export function SessionFrame({
   headerActions,
   toolbar,
   status = "ready",
-  loadingLabel = "Connecting…",
+  loadingLabel = t("sessions.shared.execGate.connecting"),
   errorMessage,
   failure,
   emptyMessage = t("sessions.shared.sessionFrame.nothingToShow"),
   emptyIcon,
+  emptyAction,
   onRetry,
   logEntries,
   isConnecting,
@@ -51,7 +50,9 @@ export function SessionFrame({
   /** A failed connection; shown with what to try instead of a bare message. */
   failure?: ConnectFailure | null;
   emptyMessage?: string;
-  emptyIcon?: React.ReactNode;
+  emptyIcon?: IconComponent;
+  /** In place of Refresh, for an empty state with a way out. */
+  emptyAction?: React.ReactNode;
   onRetry?: () => void;
   logEntries?: ConnectionLogEntry[];
   isConnecting?: boolean;
@@ -61,15 +62,13 @@ export function SessionFrame({
   scroll?: boolean;
   children?: React.ReactNode;
 }) {
-  const color = useThemeColor();
-
   const Body: any = scroll ? ScrollView : View;
   const bodyProps = scroll
     ? { contentContainerStyle: { flexGrow: 1 } }
     : { className: "flex-1" };
 
   return (
-    <View className="flex-1 bg-background">
+    <Surface className="flex-1">
       {title || headerActions ? (
         <ScreenHeader
           title={title}
@@ -78,9 +77,7 @@ export function SessionFrame({
         />
       ) : null}
 
-      {toolbar ? (
-        <View className="border-b border-border">{toolbar}</View>
-      ) : null}
+      {toolbar ? <Pane edge="bottom">{toolbar}</Pane> : null}
 
       {/* Connection log overlay - covers the frame while connecting/errored */}
       {logEntries !== undefined && onLogClear !== undefined ? (
@@ -96,52 +93,42 @@ export function SessionFrame({
       {/* Suppress the loading spinner when the log overlay is covering the screen */}
       {status === "loading" &&
       !(logEntries && logEntries.length > 0 && !isConnected) ? (
-        <View className="flex-1 items-center justify-center gap-3">
-          <Spinner captioned size="large" color={color("accent-brand")} />
-          <Text className="text-sm text-muted-foreground">{loadingLabel}</Text>
-        </View>
+        <LoadingState className="flex-1" label={loadingLabel} />
       ) : status === "error" && failure ? (
         <ConnectionError failure={failure} onRetry={onRetry} />
       ) : status === "error" ? (
-        <View className="flex-1 items-center justify-center gap-3 px-8">
-          <AlertIcon size={36} color={color("destructive")} />
-          <Text className="text-center text-sm leading-5 text-muted-foreground">
-            {errorMessage ||
-              t("sessions.shared.sessionFrame.somethingWentWrong")}
-          </Text>
-          {onRetry ? (
-            <Button
-              variant="muted"
-              size="sm"
-              icon={<SyncIcon size={14} color={color("foreground")} />}
-              onPress={onRetry}
-            >
-              {t("sessions.shared.sessionFrame.retry")}
-            </Button>
-          ) : null}
-        </View>
+        <EmptyState
+          className="flex-1"
+          icon={AlertIcon}
+          title={
+            errorMessage || t("sessions.shared.sessionFrame.somethingWentWrong")
+          }
+          action={
+            onRetry ? (
+              <Button icon={<SyncIcon />} onPress={onRetry}>
+                {t("sessions.shared.sessionFrame.retry")}
+              </Button>
+            ) : undefined
+          }
+        />
       ) : status === "empty" ? (
-        <View className="flex-1 items-center justify-center gap-3 px-8">
-          {emptyIcon ?? (
-            <AlertIcon size={32} color={color("muted-foreground")} />
-          )}
-          <Text className="text-center text-sm text-muted-foreground">
-            {emptyMessage}
-          </Text>
-          {onRetry ? (
-            <Button
-              variant="ghost"
-              size="sm"
-              icon={<SyncIcon size={14} color={color("foreground")} />}
-              onPress={onRetry}
-            >
-              {t("sessions.shared.sessionFrame.refresh")}
-            </Button>
-          ) : null}
-        </View>
+        <EmptyState
+          className="flex-1"
+          icon={emptyIcon}
+          title={emptyMessage}
+          action={
+            emptyAction ? (
+              emptyAction
+            ) : onRetry ? (
+              <Button variant="normal" icon={<SyncIcon />} onPress={onRetry}>
+                {t("sessions.shared.sessionFrame.refresh")}
+              </Button>
+            ) : undefined
+          }
+        />
       ) : (
         <Body {...bodyProps}>{children}</Body>
       )}
-    </View>
+    </Surface>
   );
 }

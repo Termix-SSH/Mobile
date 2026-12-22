@@ -1,5 +1,6 @@
 import { act, fireEvent, render, screen } from "@testing-library/react-native";
-import { DIVIDER_WIDTH, SplitDivider } from "@/screens/sessions/SplitDivider";
+import { LINE_WIDTH } from "@/constants/tokens";
+import { SplitDivider } from "@/screens/sessions/SplitDivider";
 
 const touch = {
   touchHistory: {
@@ -38,18 +39,20 @@ test("bending mid drag doesn't leave the handle showing a drag once flat again",
   );
   expect(props.onStart).toHaveBeenCalled();
   expect(screen.getByLabelText("Resize").props.className).toContain(
-    "bg-accent-brand",
+    "bg-accent",
   );
   // The screen bends before the finger lifts, so no release ever comes.
-  await view.rerender(<SplitDivider label="Resize" locked {...props} />);
+  await view.rerender(
+    <SplitDivider label="Resize" crease width={18} locked {...props} />,
+  );
   // Locked, it's a plain line that screen readers skip.
   expect(screen.queryByLabelText("Resize")).toBeNull();
   expect(
-    screen.getByTestId("split-divider-line", { includeHiddenElements: true }),
+    screen.getByTestId("drag-line", { includeHiddenElements: true }),
   ).toBeTruthy();
   await view.rerender(<SplitDivider label="Resize" {...props} />);
   expect(screen.getByLabelText("Resize").props.className).not.toContain(
-    "bg-accent-brand",
+    "bg-accent",
   );
 });
 
@@ -64,5 +67,5 @@ test("the handle leaves the crease at once when the screen goes flat", async () 
   );
   expect(width()).toBe(18);
   await view.rerender(<SplitDivider label="Resize" {...props} />);
-  expect(width()).toBe(DIVIDER_WIDTH);
+  expect(width()).toBe(LINE_WIDTH);
 });

@@ -22,11 +22,11 @@ test("healthy tabs show nothing, others get a mark and a label", async () => {
 
 test("the mark's color follows the state", async () => {
   await render(<TabStatusMark state="failed" />);
-  expect(screen.getByTestId("tab-status-mark")).toHaveStyle({
-    backgroundColor: "destructive",
-  });
+  expect(screen.getByTestId("tab-status-mark").props.className).toContain(
+    "bg-error",
+  );
   await render(<TabStatusMark state="reconnecting" />);
-  expect(screen.getByTestId("tab-status-mark")).toHaveStyle({
-    backgroundColor: "warning",
-  });
+  expect(screen.getByTestId("tab-status-mark").props.className).toContain(
+    "bg-warn",
+  );
 });

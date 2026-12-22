@@ -162,7 +162,7 @@ test("This device gets the features that run on the phone, and no server only on
     "host-defaults",
     "host-transfer",
   ]);
-  expect(r.keyboardTabs(ctx).map((t) => t.id)).toEqual(["snippets", "history"]);
+  expect(r.sideLists(ctx).map((t) => t.id)).toEqual(["snippets", "history"]);
   expect(r.canOpen("terminal", {}, ctx)).toBe(true);
   expect(r.canOpen("filemanager", {}, ctx)).toBe(true);
   expect(r.canOpen("docker", {}, ctx)).toBe(true);

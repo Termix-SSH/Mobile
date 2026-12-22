@@ -98,9 +98,9 @@ export function useTools() {
   return useMemo(() => features.tools(ctx), [ctx]);
 }
 
-export function useKeyboardTabs() {
+export function useSideLists() {
   const ctx = useSessionFeatureContext();
-  return useMemo(() => features.keyboardTabs(ctx), [ctx]);
+  return useMemo(() => features.sideLists(ctx), [ctx]);
 }
 
 export function useCapability(capability: Capability): boolean {

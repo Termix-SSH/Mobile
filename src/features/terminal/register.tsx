@@ -3,6 +3,7 @@ import {
   CommandPaletteIcon,
   StackIcon,
   LogIcon,
+  HistoryIcon,
   SearchIcon,
   TerminalIcon,
 } from "@/ui/icons";
@@ -127,10 +128,11 @@ export const terminalFeature: FeatureDef = {
       matches: (host) => host.enableTerminal !== false,
     },
   ],
-  keyboardTabs: [
+  sideLists: [
     {
       id: "history",
       label: t("terminal.register.history"),
+      icon: HistoryIcon,
       order: 20,
       component: HistoryBar,
     },

@@ -251,20 +251,11 @@
     "scale": 4,
     "line": 2
   },
-  "src/features/snippets/SnippetsBar.tsx": {
-    "raw-color": 12,
-    "raw-length": 1,
-    "scale": 11,
-    "line": 11
-  },
   "src/features/snippets/SnippetsCard.tsx": {
     "raw-color": 4,
     "scale": 1,
     "arbitrary": 2,
     "line": 4
-  },
-  "src/features/snippets/useSnippetRunner.tsx": {
-    "scale": 1
   },
   "src/features/terminal/ConnectionBanner.tsx": {
     "raw-color": 6,
@@ -298,20 +289,11 @@
     "raw-length": 5,
     "line": 5
   },
-  "src/features/terminal/history/HistoryBar.tsx": {
-    "raw-color": 7,
-    "scale": 5,
-    "line": 6
-  },
   "src/features/terminal/history/SuggestionStrip.tsx": {
     "raw-color": 2,
     "raw-length": 5,
     "scale": 2,
     "line": 5
-  },
-  "src/features/terminal/keyboard/BottomToolbar.tsx": {
-    "raw-length": 4,
-    "line": 9
   },
   "src/features/terminal/keys/KeyButton.tsx": {
     "raw-length": 4,
@@ -550,68 +532,6 @@
     "raw-color": 3,
     "raw-length": 4,
     "scale": 3
-  },
-  "src/screens/sessions/CompanionPane.tsx": {
-    "raw-color": 4,
-    "scale": 3,
-    "line": 4
-  },
-  "src/screens/sessions/ConnectionsPanel.tsx": {
-    "raw-color": 19,
-    "scale": 14,
-    "arbitrary": 6,
-    "uppercase": 1,
-    "line": 17
-  },
-  "src/screens/sessions/Sessions.tsx": {
-    "raw-length": 4,
-    "line": 5
-  },
-  "src/screens/sessions/SplitDivider.tsx": {
-    "raw-color": 7,
-    "scale": 2,
-    "line": 7
-  },
-  "src/screens/sessions/navigation/TabBar.tsx": {
-    "raw-length": 3,
-    "line": 4
-  },
-  "src/screens/sessions/navigation/TabStatusMark.tsx": {
-    "raw-length": 2,
-    "line": 1
-  },
-  "src/screens/sessions/navigation/TabStrip.tsx": {
-    "raw-length": 8,
-    "scale": 2,
-    "line": 3
-  },
-  "src/screens/sessions/shared/AuthDialogs.tsx": {
-    "raw-color": 5,
-    "raw-length": 1,
-    "scale": 4
-  },
-  "src/screens/sessions/shared/ConnectionError.tsx": {
-    "raw-color": 7,
-    "scale": 6,
-    "line": 4
-  },
-  "src/screens/sessions/shared/ExecGate.tsx": {
-    "raw-color": 2,
-    "scale": 1,
-    "line": 1
-  },
-  "src/screens/sessions/shared/SessionFrame.tsx": {
-    "raw-color": 5,
-    "scale": 6,
-    "line": 3
-  },
-  "src/screens/sessions/shared/useConnectionLog.tsx": {
-    "raw-color": 7,
-    "raw-length": 2,
-    "scale": 4,
-    "arbitrary": 2,
-    "uppercase": 1,
-    "line": 7
   },
   "src/screens/settings/ActiveSessions.tsx": {
     "raw-color": 7,

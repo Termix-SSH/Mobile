@@ -36,8 +36,8 @@ test("the divider stays between 30 and 70 percent", () => {
 
 test("the split follows the dragged ratio with no fold", () => {
   expect(splitEdges(800, 0.5, null)).toEqual({
-    start: 397,
-    end: 403,
+    start: 400,
+    end: 401,
     onFold: false,
   });
 });
@@ -57,8 +57,8 @@ test("a fold too close to an edge leaves the divider to the ratio", () => {
 
 test("a divider dragged off the fold leaves it to the ratio", () => {
   expect(splitEdges(867, 0.3, { start: 380, end: 404 }, false)).toEqual({
-    start: 257,
-    end: 263,
+    start: 260,
+    end: 261,
     onFold: false,
   });
 });

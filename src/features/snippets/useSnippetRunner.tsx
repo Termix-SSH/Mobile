@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 import { View } from "react-native";
-import { Button, Input, Label, Sheet, SheetBody, useConfirm } from "@/ui";
+import { Button, FormRow, Input, Sheet, SheetBody, useConfirm } from "@/ui";
 import { useTerminalCustomization } from "@/contexts/TerminalCustomizationContext";
 import type { TerminalInputHandle } from "@/core/features/types";
 import type { Snippet, SSHHost } from "@/types";
@@ -29,6 +29,8 @@ interface Pending {
 export function useSnippetRunner(
   getTerminal: () => TerminalInputHandle | null | undefined,
   host?: SSHHost | null,
+  /** Called once there is nothing left to ask in here, before it sends. */
+  onSend?: () => void,
 ) {
   const confirm = useConfirm();
   const { config } = useTerminalCustomization();
@@ -42,6 +44,7 @@ export function useSnippetRunner(
       mode: SnippetMode,
       inputValues: Record<string, string> = {},
     ) => {
+      onSend?.();
       if (mode === "run" && confirmRun) {
         const ok = await confirm({
           title: tr("snippets.useSnippetRunner.run", { name: snippet.name }),
@@ -55,7 +58,7 @@ export function useSnippetRunner(
         showToast.error(tr("snippets.useSnippetRunner.noTerminalIsOpen"));
       }
     },
-    [confirm, confirmRun, getTerminal, host],
+    [confirm, confirmRun, getTerminal, host, onSend],
   );
 
   const start = useCallback(
@@ -88,7 +91,7 @@ export function useSnippetRunner(
       description={tr("snippets.useSnippetRunner.fillInTheValuesFor")}
       footer={
         <View className="flex-row gap-2">
-          <Button variant="muted" className="flex-1" onPress={close}>
+          <Button variant="normal" className="flex-1" onPress={close}>
             {tr("snippets.useSnippetRunner.cancel")}
           </Button>
           <Button className="flex-1" onPress={submit}>
@@ -101,8 +104,7 @@ export function useSnippetRunner(
     >
       <SheetBody>
         {pending?.inputs.map((input, i) => (
-          <View key={input.key} className="gap-1.5">
-            <Label>{input.label}</Label>
+          <FormRow key={input.key} stacked label={input.label}>
             <Input
               autoFocus={i === 0}
               autoCapitalize="none"
@@ -113,7 +115,7 @@ export function useSnippetRunner(
                 i === pending.inputs.length - 1 ? submit : undefined
               }
             />
-          </View>
+          </FormRow>
         ))}
       </SheetBody>
     </Sheet>

@@ -156,7 +156,7 @@ export interface SessionKeyRowProps {
   isVisible: boolean;
   isKeyboardIntentionallyHidden?: boolean;
   bottomInset?: number;
-  /** Key row commands the screen handles, like opening a panel tab. */
+  /** Key row commands the screen handles, like opening a side list. */
   onCommand?: (id: string) => void;
 }
 
@@ -166,11 +166,10 @@ export interface SessionKeyPanelProps {
   isVisible: boolean;
   keyboardHeight: number;
   isKeyboardIntentionallyHidden?: boolean;
-  initialTab?: string;
   hostId?: number;
   host?: SSHHost;
   onCommand?: (id: string) => void;
-  /** Height of the panel's tab strip, the key row's height so the tab bar never moves. */
+  /** The key row's height, which the panel adds to its own so the tab bar never moves. */
   barHeight?: number;
 }
 
@@ -404,21 +403,21 @@ export interface CompanionDef {
   onResize?: (size: number) => void;
 }
 
-export interface KeyboardTabProps {
+export interface SideListProps {
   terminalRef: RefObject<TerminalInputHandle | null>;
-  hostId?: number;
-  /** The active tab's host, for snippet variables. */
+  /** The tab's host, for snippet variables. */
   host?: SSHHost;
-  isVisible: boolean;
-  height: number;
+  /** Closes the list, once something was picked. */
+  onDone: () => void;
 }
 
-/** A tab in the terminal keyboard toolbar. */
-export interface KeyboardTabDef {
+/** A list that types into a terminal, up from the bottom beside it. */
+export interface SideListDef {
   id: string;
   label: string;
+  icon: FeatureIcon;
   order: number;
-  component: ComponentType<KeyboardTabProps>;
+  component: ComponentType<SideListProps>;
 }
 
 /** What a tab menu item gets: the tab, its handle and how it connects. */
@@ -528,7 +527,7 @@ export interface FeatureDef {
   settingsLinks?: SettingsLinkDef[];
   quickActions?: QuickActionDef[];
   tools?: ToolDef[];
-  keyboardTabs?: KeyboardTabDef[];
+  sideLists?: SideListDef[];
   sessionMenuItems?: SessionMenuItemDef[];
   companions?: CompanionDef[];
   dashboardCards?: DashboardCardDef[];

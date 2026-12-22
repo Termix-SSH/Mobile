@@ -1,6 +1,5 @@
-import { View } from "react-native";
-import { useThemeColor } from "@/contexts/ThemeContext";
 import type { SessionState } from "@/core/sessions/status";
+import { StatusDot, type StatusTone } from "@/ui";
 import { t } from "@/i18n";
 
 const LABELS: Partial<Record<SessionState, string>> = {
@@ -14,23 +13,14 @@ export function statusLabel(state: SessionState | undefined): string | null {
   return (state && LABELS[state]) ?? null;
 }
 
-/**
- * Small square on a tab when its connection needs attention. A healthy tab
- * shows nothing.
- */
+const TONES: Partial<Record<SessionState, StatusTone>> = {
+  reconnecting: "warn",
+  offline: "off",
+  failed: "error",
+};
+
+/** A dot on a tab when its connection needs attention. A healthy tab shows nothing. */
 export function TabStatusMark({ state }: { state: SessionState | undefined }) {
-  const color = useThemeColor();
-  if (!statusLabel(state)) return null;
-  const fill =
-    state === "failed"
-      ? color("destructive")
-      : state === "offline"
-        ? color("muted-foreground")
-        : color("warning");
-  return (
-    <View
-      testID="tab-status-mark"
-      style={{ width: 6, height: 6, backgroundColor: fill }}
-    />
-  );
+  const tone = state && TONES[state];
+  return tone ? <StatusDot testID="tab-status-mark" tone={tone} /> : null;
 }

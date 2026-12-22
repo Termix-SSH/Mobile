@@ -30,8 +30,6 @@ import {
 import { VIEWPORT_SCRIPT } from "./viewport";
 import { loadGuacamoleAssets } from "./loadGuacamoleAssets";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { getTabBarHeight } from "@/utils/responsive";
-import { useWindowInfo } from "@/utils/window-class";
 import { SyncIcon } from "@/ui/icons";
 import type { SSHHost } from "@/types";
 import { useThemeColor } from "@/contexts/ThemeContext";
@@ -84,7 +82,6 @@ export function RemoteDesktop({
   const client = useSessionClient();
   const color = useThemeColor();
   const { bottom: safeBottom } = useSafeAreaInsets();
-  const win = useWindowInfo();
 
   // Only the first color: the page would start over with a new one.
   const [pageColor] = useState(() => color("content"));
@@ -786,14 +783,9 @@ ${VIEWPORT_SCRIPT}
   ).toUpperCase();
 
   // The keyboard height event is from the screen bottom. Our container's bottom
-  // already sits SESSION_TAB_BAR_HEIGHT + safeBottom above the screen bottom
+  // already sits the session tab bar + safeBottom above the screen bottom
   // (applied by Sessions.tsx). The actual overlap on our container is:
-  const SESSION_TAB_BAR_HEIGHT =
-    getTabBarHeight(win.isLandscape, win.isShort) + 2;
-  const kbOverlap = Math.max(
-    0,
-    keyboardHeight - SESSION_TAB_BAR_HEIGHT - safeBottom,
-  );
+  const kbOverlap = Math.max(0, keyboardHeight - TOOL_ROW_HEIGHT - safeBottom);
 
   // Match the remote to the space we have when connected or rotated. The
   // keyboard only shrinks the view, which refits, so the desktop keeps its size.

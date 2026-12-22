@@ -1,10 +1,19 @@
 import { useEffect, useState, useCallback, useRef } from "react";
-import { View, ScrollView, Pressable, RefreshControl } from "react-native";
+import { RefreshControl, ScrollView } from "react-native";
 import { PlugIcon, TerminalIcon, LinkExternalIcon, XIcon } from "@/ui/icons";
 import { features, useFeatureContext } from "@/core/features";
 import { useTerminalSessions } from "@/contexts/TerminalSessionsContext";
 import { displayTitle } from "@/contexts/session-tabs";
-import { Text, useConfirm, EmptyState } from "@/ui";
+import {
+  Badge,
+  Button,
+  EmptyState,
+  IconButton,
+  ListGroup,
+  ListRow,
+  Text,
+  useConfirm,
+} from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { SSHHost } from "@/types";
 import { accounts, api } from "@/core/accounts";
@@ -34,31 +43,6 @@ function restoreTarget(tabType: string) {
   return { type: found.tab.type, opts: found.opts };
 }
 
-function SectionHeader({
-  label,
-  count,
-  action,
-}: {
-  label: string;
-  count: number;
-  action?: React.ReactNode;
-}) {
-  return (
-    <View className="flex-row items-center gap-2 border-b border-border bg-muted/20 px-4 py-2">
-      <Text
-        weight="bold"
-        className="flex-1 text-[10px] uppercase tracking-widest text-muted-foreground"
-      >
-        {label}
-      </Text>
-      <View className="bg-muted px-1.5 py-0.5">
-        <Text className="text-[10px] text-muted-foreground">{count}</Text>
-      </View>
-      {action}
-    </View>
-  );
-}
-
 function ConnectionRow({
   isActive,
   isLive,
@@ -80,70 +64,25 @@ function ConnectionRow({
 }) {
   const color = useThemeColor();
   const { icon: TabIcon, label } = describeTab(tabType);
-  const iconColor = isActive
-    ? color("accent-brand")
-    : color("muted-foreground");
-
+  const ink = color(isActive ? "selected-fg" : "fg-dim");
   return (
-    <Pressable
+    <ListRow
+      selected={isActive}
       onPress={onSwitch}
-      className={`flex-row items-center gap-2.5 border-b border-border/40 px-4 py-3 active:bg-muted/40 ${
-        isActive ? "border-l-2 border-l-accent-brand bg-accent-brand/10" : ""
-      }`}
-    >
-      <View
-        className={`h-7 w-7 items-center justify-center ${
-          isActive ? "bg-accent-brand/15" : "bg-muted/60"
-        }`}
-      >
-        <TabIcon size={16} color={iconColor} />
-      </View>
-      <View className="min-w-0 flex-1">
-        <View className="flex-row items-center gap-1.5">
-          <View
-            style={{
-              backgroundColor: isLive
-                ? color("success")
-                : color("muted-foreground", 0.3),
-            }}
-            className="h-1.5 w-1.5 rounded-full"
-          />
-          <Text
-            weight="medium"
-            className={`flex-1 text-xs ${isActive ? "text-accent-text" : "text-foreground"}`}
-            numberOfLines={1}
-          >
-            {name}
-          </Text>
-          <View className="border border-border/60 px-1 py-px">
-            <Text className="text-[9px] text-muted-foreground">{label}</Text>
-          </View>
-        </View>
-        <Text
-          className="mt-0.5 pl-3 text-[10px] text-muted-foreground"
-          numberOfLines={1}
-        >
-          {subLabel}
-        </Text>
-      </View>
-      <View className="shrink-0 flex-row items-center gap-1">
-        {reconnectHint ? (
-          <LinkExternalIcon size={13} color={color("muted-foreground")} />
-        ) : null}
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t("sessions.connectionsPanel.close")}
-          onPress={(e) => {
-            e.stopPropagation();
-            onClose();
-          }}
-          hitSlop={8}
-          className="h-6 w-6 items-center justify-center"
-        >
-          <XIcon size={13} color={color("muted-foreground")} />
-        </Pressable>
-      </View>
-    </Pressable>
+      tone={isLive ? "ok" : "off"}
+      icon={<TabIcon color={ink} />}
+      title={name}
+      badges={<Badge>{label}</Badge>}
+      meta={subLabel}
+      trailing={reconnectHint ? <LinkExternalIcon color={ink} /> : undefined}
+      end={
+        <IconButton
+          icon={XIcon}
+          label={t("sessions.connectionsPanel.close")}
+          onPress={onClose}
+        />
+      }
+    />
   );
 }
 
@@ -285,31 +224,25 @@ export function ConnectionsPanel({
             await refresh();
             setRefreshing(false);
           }}
-          tintColor={color("muted-foreground")}
-          colors={[color("muted-foreground")]}
+          tintColor={color("fg-dim")}
+          colors={[color("fg-dim")]}
         />
       }
     >
       {sessions.length > 0 ? (
-        <View>
-          <SectionHeader
-            label={t("sessions.connectionsPanel.open")}
+        <>
+          <ListGroup
             count={sessions.length}
             action={
               sessions.length > 1 ? (
-                <Pressable
-                  onPress={closeAll}
-                  hitSlop={8}
-                  accessibilityRole="button"
-                  className="px-1 active:opacity-70"
-                >
-                  <Text className="text-[11px] text-destructive-text">
-                    {t("sessions.connectionsPanel.closeAll")}
-                  </Text>
-                </Pressable>
+                <Button variant="link" size="xs" onPress={closeAll}>
+                  {t("sessions.connectionsPanel.closeAll")}
+                </Button>
               ) : undefined
             }
-          />
+          >
+            {t("sessions.connectionsPanel.open")}
+          </ListGroup>
           {sessions.map((s) => {
             const live = sessionByInstance.get(s.instanceId);
             const isLive = features.sessionHas(s.type, "terminal-input")
@@ -340,20 +273,17 @@ export function ConnectionsPanel({
               />
             );
           })}
-        </View>
+        </>
       ) : null}
 
       {backgroundTabs.length > 0 ? (
-        <View className={sessions.length > 0 ? "mt-2" : ""}>
-          <SectionHeader
-            label={t("sessions.connectionsPanel.background")}
-            count={backgroundTabs.length}
-          />
-          <View className="border-b border-border/40 px-4 py-1.5">
-            <Text className="text-[10px] text-muted-foreground">
-              {t("sessions.connectionsPanel.sessionsFromOtherDevicesOr")}
-            </Text>
-          </View>
+        <>
+          <ListGroup count={backgroundTabs.length}>
+            {t("sessions.connectionsPanel.background")}
+          </ListGroup>
+          <Text className="p-3 text-small text-fg-dim">
+            {t("sessions.connectionsPanel.sessionsFromOtherDevicesOr")}
+          </Text>
           {backgroundTabs.map((r) => {
             const host = hosts.find((h) => h.id === r.hostId);
             const live = sessionByInstance.get(r.id);
@@ -377,7 +307,7 @@ export function ConnectionsPanel({
               />
             );
           })}
-        </View>
+        </>
       ) : null}
     </ScrollView>
   );

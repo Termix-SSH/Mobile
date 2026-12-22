@@ -40,6 +40,9 @@
 - Files on a tablet: places at the left, and size, date, permissions and owner in columns that sort
 - Files: home and the folders you used before are under Places in the menu
 - File transfers show in one line under the files and no longer as a message
+- Session tabs are rounded pills in one row, and the split view has a thin line to drag
+- Snippets and command history open in a list from the bottom, from the session menu or a key, and close once you picked one
+- Remote desktop has its keys, keyboard button and settings in one row on top
 
 ### Removed
 

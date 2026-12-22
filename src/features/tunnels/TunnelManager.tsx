@@ -356,9 +356,7 @@ export const TunnelManager = forwardRef<
       loadingLabel={tr("tunnels.tunnelManager.loadingTunnels")}
       errorMessage={error}
       emptyMessage={tr("tunnels.tunnelManager.noSshTunnelsConfiguredFor")}
-      emptyIcon={
-        <ArrowSwitchIcon size={32} color={color("muted-foreground")} />
-      }
+      emptyIcon={ArrowSwitchIcon}
       onRetry={status === "error" ? fetchStatuses : undefined}
     >
       <ScrollView

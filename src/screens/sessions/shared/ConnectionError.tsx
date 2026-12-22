@@ -1,6 +1,6 @@
 import { View } from "react-native";
 import { AlertIcon, SyncIcon } from "@/ui/icons";
-import { Button, Text } from "@/ui";
+import { Button, Surface, Text } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import {
   failureTitle,
@@ -43,49 +43,43 @@ export function ConnectionError({
   const canSwitch = switchTo && switchTo !== "auto" && onSwitch;
 
   return (
-    <View className="flex-1 items-center justify-center bg-background px-6">
-      <View className="w-full max-w-md gap-3 border border-border bg-card p-4">
+    <Surface className="flex-1 items-center justify-center p-6">
+      <View className="w-full max-w-form-width gap-3">
         <View className="flex-row items-center gap-2">
-          <AlertIcon size={18} color={color("destructive")} />
-          <Text weight="bold" className="flex-1 text-sm text-foreground">
+          <AlertIcon color={color("error")} />
+          <Text
+            weight="strong"
+            accessibilityRole="header"
+            className="flex-1 text-medium"
+          >
             {failureTitle(failure.stage)}
           </Text>
         </View>
-        <Text className="text-xs leading-5 text-muted-foreground">
+        <Text selectable className="text-normal text-fg-dim">
           {failure.message}
         </Text>
-        <Text className="text-xs leading-5 text-foreground">{hint}</Text>
+        <Text className="text-normal">{hint}</Text>
         {failure.origin ? (
-          <Text className="text-meta text-muted-foreground">
-            {VIA[failure.origin]}
-          </Text>
+          <Text className="text-small text-fg-dim">{VIA[failure.origin]}</Text>
         ) : null}
         <View className="mt-1 flex-row flex-wrap gap-2">
           {onRetry ? (
-            <Button
-              size="sm"
-              icon={<SyncIcon size={14} color={color("primary-foreground")} />}
-              onPress={onRetry}
-            >
+            <Button icon={<SyncIcon />} onPress={onRetry}>
               {t("sessions.shared.connectionError.tryAgain")}
             </Button>
           ) : null}
           {canSwitch ? (
-            <Button
-              size="sm"
-              variant="outline"
-              onPress={() => onSwitch(switchTo)}
-            >
+            <Button variant="normal" onPress={() => onSwitch(switchTo)}>
               {SWITCH_LABEL[switchTo]}
             </Button>
           ) : null}
           {onClose ? (
-            <Button size="sm" variant="muted" onPress={onClose}>
+            <Button variant="normal" onPress={onClose}>
               {t("sessions.shared.connectionError.close")}
             </Button>
           ) : null}
         </View>
       </View>
-    </View>
+    </Surface>
   );
 }

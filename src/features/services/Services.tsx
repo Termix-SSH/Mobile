@@ -178,7 +178,7 @@ export function ServicesView({
             ? t("services.noServicesMatch")
             : t("services.noServicesFound")
       }
-      emptyIcon={<GearIcon size={32} color={color("muted-foreground")} />}
+      emptyIcon={GearIcon}
       toolbar={
         noInit ? undefined : (
           <View className="gap-2.5 px-3 py-2.5">

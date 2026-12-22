@@ -1,6 +1,7 @@
 import { Pressable, ScrollView, View, type DimensionValue } from "react-native";
 import { useThemeColor } from "@/contexts/ThemeContext";
-import { ChevronDownIcon, ChevronUpIcon } from "@/ui/icons";
+import { ChevronDownIcon, ChevronRightIcon, ChevronUpIcon } from "@/ui/icons";
+import { StatusDot } from "./Badge";
 import { CARD_BOX, Rows } from "./Card";
 import { ListRow } from "./ListRow";
 import { Text } from "./Text";
@@ -21,19 +22,45 @@ export function List({
   );
 }
 
-/** A heading between the rows of one list, like a folder or a day. */
+/**
+ * A heading between the rows of one list, like a folder or a day. With
+ * `onToggle` it opens and closes what is under it.
+ */
 export function ListGroup({
   children,
   count,
+  color: dot,
+  open,
+  onToggle,
+  action,
 }: {
   children: string;
   count?: number;
+  /** A color of its own, like a folder's. */
+  color?: string;
+  open?: boolean;
+  onToggle?: () => void;
+  /** A small button at the right, for the whole group. */
+  action?: React.ReactNode;
 }) {
+  const color = useThemeColor();
+  const Chevron = open ? ChevronDownIcon : ChevronRightIcon;
   return (
-    <View className="min-h-table-head flex-row items-center gap-2 border-b border-line bg-group px-3">
+    <Pressable
+      disabled={!onToggle}
+      onPress={onToggle}
+      accessibilityRole={onToggle ? "button" : undefined}
+      accessibilityState={onToggle ? { expanded: !!open } : undefined}
+      // One element for a screen reader, unless it holds a button.
+      accessible={!!onToggle}
+      className={`flex-row items-center gap-2 border-b border-line bg-group px-3 ${onToggle ? "min-h-touch active:bg-hover" : "min-h-table-head"}`}
+    >
+      {onToggle ? <Chevron color={color("fg-dim")} /> : null}
+      {dot ? <StatusDot tone="off" color={dot} /> : null}
       <Text
         weight="strong"
-        accessibilityRole="header"
+        numberOfLines={1}
+        accessibilityRole={onToggle ? undefined : "header"}
         className="shrink text-small text-fg-dim"
       >
         {children}
@@ -41,7 +68,8 @@ export function ListGroup({
       {count === undefined ? null : (
         <Text className="text-small text-fg-dim">{count}</Text>
       )}
-    </View>
+      {action ? <View className="ml-auto">{action}</View> : null}
+    </Pressable>
   );
 }
 

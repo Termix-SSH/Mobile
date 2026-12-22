@@ -12,10 +12,11 @@ export const snippetsFeature: FeatureDef = {
   requires: { plugin: "snippets" },
   // Snippets live in the local store too, so This device has them.
   availableOn: ["local", "server"],
-  keyboardTabs: [
+  sideLists: [
     {
       id: "snippets",
-      label: t("snippets.register.snippets2"),
+      label: t("snippets.register.snippets"),
+      icon: CodeSquareIcon,
       order: 10,
       component: SnippetsBar,
     },

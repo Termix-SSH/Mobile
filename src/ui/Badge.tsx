@@ -61,14 +61,17 @@ export function StatusDot({
   tone,
   color,
   label,
+  testID,
 }: {
   tone: StatusTone;
   /** A color of its own, like a folder's. */
   color?: string;
   label?: string;
+  testID?: string;
 }) {
   return (
     <View
+      testID={testID}
       accessible={!!label}
       accessibilityLabel={label}
       className={`h-2 w-2 shrink-0 rounded-pill ${color ? "" : DOT[tone]}`}

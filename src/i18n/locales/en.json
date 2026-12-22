@@ -499,7 +499,8 @@
         "password": "Password",
         "sshKey": "SSH Key",
         "pastePrivateKey": "Paste private key",
-        "keyPassphraseOptional": "Key passphrase (optional)"
+        "keyPassphraseOptional": "Key passphrase (optional)",
+        "secondsLeft": "{{totpCountdown}}s left"
       },
       "connectionError": {
         "tryAgain": "Try again",
@@ -537,6 +538,9 @@
         "warpgateAuthenticationFailed": "Warpgate authentication failed",
         "authenticationCancelled": "Authentication cancelled"
       }
+    },
+    "sideList": {
+      "title": "Snippets and history"
     }
   },
   "shortcuts": {
@@ -1810,7 +1814,6 @@
     },
     "register": {
       "snippets": "Snippets",
-      "snippets2": "SNIPPETS",
       "savedCommandsToRunOn": "Saved commands to run on any host"
     },
     "runHosts": {
@@ -1842,7 +1845,8 @@
       "addSnippetsInSettingsSnippets": "Add snippets in Settings, Snippets",
       "run": "Run",
       "insertWithoutRunning": "Insert without running",
-      "copy": "Copy"
+      "copy": "Copy",
+      "copied": "Copied"
     },
     "snippetsCard": {
       "snippets": "Snippets",
@@ -1916,7 +1920,8 @@
         "typeWithoutRunning": "Type without running",
         "copy": "Copy",
         "delete": "Delete",
-        "historyCleared": "History cleared"
+        "historyCleared": "History cleared",
+        "copied": "Copied"
       },
       "suggestionStrip": {
         "use": "Use {{command}}"
@@ -1963,11 +1968,7 @@
       "removeVariable": "Remove variable",
       "addVariable": "Add variable"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "KEYBOARD"
-      }
-    },
+    "keyboard": {},
     "keys": {
       "edit": {
         "row": "Row",
@@ -2080,7 +2081,7 @@
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal and keepalive",
-      "history": "HISTORY",
+      "history": "History",
       "find": "Find",
       "tmuxWindows": "tmux windows",
       "connectionLog": "Connection log",

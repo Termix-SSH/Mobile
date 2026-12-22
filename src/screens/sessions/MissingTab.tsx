@@ -24,7 +24,7 @@ export function MissingTab({
         title={t("sessions.missingTab.thisIsTurnedOffOn")}
         hint={t("sessions.missingTab.comesBackHereWhenAn", { title })}
         action={
-          <Button size="sm" variant="muted" onPress={onClose}>
+          <Button variant="normal" onPress={onClose}>
             {t("sessions.missingTab.closeTab")}
           </Button>
         }

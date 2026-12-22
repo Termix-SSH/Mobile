@@ -69,8 +69,6 @@ import {
 } from "./target";
 import { t as tr } from "@/i18n";
 
-// Matches the server view: the session area sits above the tab bar.
-const SESSION_TAB_BAR_HEIGHT = 62;
 const RESIZE_DEBOUNCE_MS = 400;
 
 type Phase =
@@ -158,10 +156,8 @@ export function NativeRemoteDesktop({
     };
   }, []);
 
-  const kbOverlap = Math.max(
-    0,
-    keyboardHeight - SESSION_TAB_BAR_HEIGHT - safeBottom,
-  );
+  // The session area sits above the tab bar.
+  const kbOverlap = Math.max(0, keyboardHeight - TOOL_ROW_HEIGHT - safeBottom);
 
   const view = useMemo<Viewport | null>(
     () =>

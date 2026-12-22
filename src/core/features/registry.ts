@@ -210,8 +210,8 @@ export class FeatureRegistry {
     return this.collect(ctx, (d) => d.tools).sort(byOrder);
   }
 
-  keyboardTabs(ctx: FeatureContext) {
-    return this.collect(ctx, (d) => d.keyboardTabs).sort(byOrder);
+  sideLists(ctx: FeatureContext) {
+    return this.collect(ctx, (d) => d.sideLists).sort(byOrder);
   }
 
   sessionMenuItems(ctx: SessionMenuContext) {

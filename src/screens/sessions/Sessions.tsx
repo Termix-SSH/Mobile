@@ -22,11 +22,14 @@ import { useKeyboard } from "@/contexts/KeyboardContext";
 import type { TerminalHandle } from "@/features/terminal/Terminal";
 import { features, useRegistryVersion } from "@/core/features";
 import { MissingTab } from "@/screens/sessions/MissingTab";
+import { SideList } from "@/screens/sessions/SideList";
+import { LINE_WIDTH } from "@/constants/tokens";
 import { sessionHandles } from "@/core/sessions/handles";
 import { sessionStatus } from "@/core/sessions/status";
 import { isAppLocked, onAppUnlocked } from "@/core/lock";
 import { ConnectionsPanel } from "@/screens/sessions/ConnectionsPanel";
 import { Screen } from "@/components/Screen";
+import { Pane, Surface, TOOL_ROW_HEIGHT } from "@/ui";
 import {
   BottomBarShown,
   SafeAreaPadded,
@@ -64,7 +67,7 @@ import type {
   SessionMenuItemDef,
 } from "@/core/features/types";
 import { useWindowInfo } from "@/utils/window-class";
-import { getMaxKeyboardHeight, getTabBarHeight } from "@/utils/responsive";
+import { getMaxKeyboardHeight } from "@/utils/responsive";
 import {
   addKeyCommandListener,
   setHardwareKeyboardEnabled,
@@ -81,7 +84,6 @@ import {
   translateCommittedText,
   translateSpecialKeyEvent,
 } from "@/features/terminal/keyboard/terminalInputMapping";
-import { useThemeColor, useUiColors } from "@/contexts/ThemeContext";
 import { XTERM_FALLBACK } from "@/features/terminal/fallback";
 import { SHOWCASE } from "@/showcase/enabled";
 import { onShowcaseSplit } from "@/showcase/split";
@@ -98,7 +100,6 @@ const OFFSCREEN = 100000;
 const NO_TERMINAL: React.RefObject<TerminalHandle | null> = { current: null };
 
 export default function Sessions() {
-  const ui = useUiColors();
   const insets = useSafeAreaInsets();
   const side = useSideInsets();
   const bottomInset = useBottomInset();
@@ -159,8 +160,6 @@ export default function Sessions() {
   // Tool tabs hand out other handles, so call terminal methods with ?.().
   const tabRefs = useRef<Record<string, React.RefObject<any>>>({});
   const refFor = (id: string) => (tabRefs.current[id] ??= React.createRef());
-  const [customKeyboardInitialTab, setCustomKeyboardInitialTab] =
-    useState<string>("keyboard");
   const compositionActiveRef = useRef(false);
   const lastSpecialKeyRef = useRef<TerminalSpecialKeyRecord | null>(null);
   const [terminalBackgroundColors, setTerminalBackgroundColors] = useState<
@@ -174,8 +173,6 @@ export default function Sessions() {
     : lastKeyboardHeight;
   // The system keyboard covers what it covers, so the bars must sit on its real top.
   const currentKeyboardHeight = keyboardHeight;
-
-  const SESSION_TAB_BAR_HEIGHT = getTabBarHeight(isLandscape, win.isShort) + 2;
 
   const KEYBOARD_BAR_HEIGHT = keyBarHeight(isLandscape, win.isShort);
   // Same as the key row, so the tab bar stays put when the panel swaps with the keyboard.
@@ -191,11 +188,7 @@ export default function Sessions() {
       : null;
 
   const customKeyboardHeight = laptopFold
-    ? laptopKeysHeight(
-        laptopFold,
-        CUSTOM_KEYBOARD_TAB_HEIGHT,
-        SESSION_TAB_BAR_HEIGHT,
-      )
+    ? laptopKeysHeight(laptopFold, CUSTOM_KEYBOARD_TAB_HEIGHT, TOOL_ROW_HEIGHT)
     : Math.max(win.isShort ? 140 : 200, Math.min(effectiveKeyboardHeight, 500));
   // When the system keyboard is dismissed the keyboard bar reserves the
   // home-indicator safe area below its keys. The TabBar floats directly on top
@@ -382,17 +375,15 @@ export default function Sessions() {
     if (!activeIsTerminal) {
       return bottomInset;
     }
-    return sessionBarPlacement(tabBarOnKeys(), SESSION_TAB_BAR_HEIGHT, laptop)
-      .bottom;
+    return sessionBarPlacement(tabBarOnKeys(), TOOL_ROW_HEIGHT, laptop).bottom;
   };
 
   // No active tab lays out like a terminal, as before.
   const getBottomMargin = (sessionType?: SessionType) => {
     if (sessionType && !features.sessionHas(sessionType, "terminal-input")) {
-      return SESSION_TAB_BAR_HEIGHT + bottomInset;
+      return TOOL_ROW_HEIGHT + bottomInset;
     }
-    return sessionBarPlacement(tabBarOnKeys(), SESSION_TAB_BAR_HEIGHT, laptop)
-      .margin;
+    return sessionBarPlacement(tabBarOnKeys(), TOOL_ROW_HEIGHT, laptop).margin;
   };
 
   // A keyboard that came up, from a tap on the terminal too, ends a hide from the tab bar.
@@ -414,7 +405,6 @@ export default function Sessions() {
     prevKeyboardUpRef.current = systemKeyboardUp;
     if (!cameUp || !isCustomKeyboardVisible || !activeIsTerminal) return;
     if (TextInput.State.currentlyFocusedInput()) return;
-    setCustomKeyboardInitialTab("keyboard");
     toggleCustomKeyboard();
     setKeyboardIntentionallyHidden(false);
     setTimeout(() => {
@@ -729,7 +719,6 @@ export default function Sessions() {
 
   const handleToggleKeyboard = () => {
     if (isCustomKeyboardVisible) {
-      setCustomKeyboardInitialTab("keyboard");
       setKeyboardComing(true);
       toggleCustomKeyboard();
       setKeyboardIntentionallyHidden(false);
@@ -789,39 +778,33 @@ export default function Sessions() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [laptopNow]);
 
-  const openPanel = useCallback(
-    (tab: string) => {
-      setCustomKeyboardInitialTab(tab);
-      if (!isCustomKeyboardVisible) {
-        toggleCustomKeyboard();
-        setKeyboardIntentionallyHidden(false);
-        requestAnimationFrame(() => {
-          keyboard("blur");
-        });
-        setTimeout(() => {
-          const activeRef = activeSessionId
-            ? tabRefs.current[activeSessionId]
-            : null;
-          if (activeRef?.current) {
-            activeRef.current?.fit?.();
-            setTimeout(() => activeRef.current?.scrollToBottom?.(), 50);
-          }
-        }, 300);
-      }
+  // Snippets and history come up from the bottom, over a tab.
+  const [sideList, setSideList] = useState<{
+    id: string;
+    sessionId: string;
+  } | null>(null);
+  const sideListTookKeyboard = useRef(false);
+  const openSideList = useCallback(
+    (id: string, sessionId: string | null = activeIdRef.current) => {
+      if (!sessionId) return;
+      sideListTookKeyboard.current = keyboardUpRef.current;
+      keyboard("blur");
+      setSideList({ id, sessionId });
     },
-    [
-      isCustomKeyboardVisible,
-      toggleCustomKeyboard,
-      setKeyboardIntentionallyHidden,
-      activeSessionId,
-    ],
+    [keyboard, setSideList],
   );
+  const closeSideList = useCallback(() => {
+    setSideList(null);
+    if (!sideListTookKeyboard.current) return;
+    sideListTookKeyboard.current = false;
+    setTimeout(() => keyboard("focus"), 100);
+  }, [keyboard, setSideList]);
 
-  // Key row commands: "panel.<tab>" opens a keys panel tab, the rest go to the tab.
+  // Key row commands: "panel.<id>" opens a side list, the rest go to the tab.
   const handleKeyCommand = useCallback(
     (id: string) => {
       if (id.startsWith("panel.")) {
-        openPanel(id.slice("panel.".length));
+        openSideList(id.slice("panel.".length));
         return;
       }
       const handle = activeIdRef.current
@@ -829,13 +812,13 @@ export default function Sessions() {
         : null;
       handle?.command?.(id);
     },
-    [openPanel],
+    [openSideList],
   );
 
   const activeTerminalBgColor =
     activeIsTerminal && activeSessionId
-      ? terminalBackgroundColors[activeSessionId] || ui.terminal
-      : ui.background;
+      ? terminalBackgroundColors[activeSessionId]
+      : undefined;
 
   const renderSession = (session: TerminalSession) => {
     const Tab = features.sessionTab(session.type)?.component;
@@ -874,26 +857,16 @@ export default function Sessions() {
     );
   };
 
-  const stageColor = activeIsTerminal ? activeTerminalBgColor : ui.background;
-
   return (
-    <View
+    // Around a terminal it takes the color of its scheme.
+    <Surface
       ref={rootRef}
       onLayout={measureRoot}
+      color={activeTerminalBgColor}
       className="flex-1 flex-row"
-      style={{
-        paddingLeft: side.left,
-        paddingRight: side.right,
-        backgroundColor: stageColor,
-      }}
+      style={{ paddingLeft: side.left, paddingRight: side.right }}
     >
-      <View
-        className="flex-1"
-        style={{
-          paddingTop: insets.top,
-          backgroundColor: stageColor,
-        }}
-      >
+      <View className="flex-1" style={{ paddingTop: insets.top }}>
         <View
           style={{
             flex: 1,
@@ -1122,16 +1095,9 @@ export default function Sessions() {
         {sessions.length > 0 &&
           features.sessionHas(activeSession?.type, "keyboard-cover") &&
           isCustomKeyboardVisible && (
-            <View
-              style={{
-                position: "absolute",
-                bottom: 0,
-                left: 0,
-                right: 0,
-                height: effectiveKeyboardHeight,
-                backgroundColor: ui.background,
-                zIndex: 1002,
-              }}
+            <Surface
+              className="absolute inset-x-0 bottom-0"
+              style={{ height: effectiveKeyboardHeight, zIndex: 1002 }}
             />
           )}
 
@@ -1141,7 +1107,7 @@ export default function Sessions() {
             bottom: getTabBarBottomPosition(),
             left: 0,
             right: 0,
-            height: SESSION_TAB_BAR_HEIGHT,
+            height: TOOL_ROW_HEIGHT,
             zIndex: 1004,
             display: isRdpKeyboardOpen ? "none" : "flex",
           }}
@@ -1186,16 +1152,10 @@ export default function Sessions() {
           BottomToolbar &&
           isCustomKeyboardVisible &&
           activeIsTerminal && (
-            <View
+            <Surface
               pointerEvents="box-none"
-              style={{
-                position: "absolute",
-                bottom: 0,
-                left: 0,
-                right: 0,
-                zIndex: 1002,
-                backgroundColor: ui.background,
-              }}
+              className="absolute inset-x-0 bottom-0"
+              style={{ zIndex: 1002 }}
             >
               <SessionAccountProvider accountId={activeSession.accountId}>
                 <BottomToolbar
@@ -1209,14 +1169,30 @@ export default function Sessions() {
                   isKeyboardIntentionallyHidden={
                     keyboardIntentionallyHiddenRef.current
                   }
-                  initialTab={customKeyboardInitialTab}
                   hostId={activeSession?.host?.id}
                   host={activeSession?.host}
                   onCommand={handleKeyCommand}
                 />
               </SessionAccountProvider>
-            </View>
+            </Surface>
           )}
+
+        <SessionAccountProvider
+          accountId={
+            sessions.find((s) => s.id === sideList?.sessionId)?.accountId ??
+            LOCAL_ACCOUNT_ID
+          }
+        >
+          <SideList
+            open={sideList?.id ?? null}
+            onOpen={(id) => setSideList((prev) => prev && { ...prev, id })}
+            onClose={closeSideList}
+            terminalRef={
+              (sideList && tabRefs.current[sideList.sessionId]) || NO_TERMINAL
+            }
+            host={sessions.find((s) => s.id === sideList?.sessionId)?.host}
+          />
+        </SessionAccountProvider>
 
         <SessionMenu
           session={sessions.find((s) => s.id === menuFor) ?? null}
@@ -1253,6 +1229,7 @@ export default function Sessions() {
             const session = sessions.find((s) => s.id === menuFor);
             if (session) toggleCompanion(session, id);
           }}
+          onSideList={(id) => openSideList(id, menuFor)}
           onView={(item, ctx) => {
             keyboard("blur");
             setFeatureView({ item, ctx });
@@ -1280,10 +1257,10 @@ export default function Sessions() {
               ref={hiddenInputRef}
               style={{
                 position: "absolute",
-                bottom: -1000,
-                left: -1000,
-                width: 1,
-                height: 1,
+                bottom: -OFFSCREEN,
+                left: -OFFSCREEN,
+                width: LINE_WIDTH,
+                height: LINE_WIDTH,
                 opacity: 0,
                 zIndex: -1,
               }}
@@ -1331,7 +1308,7 @@ export default function Sessions() {
             />
           )}
       </View>
-    </View>
+    </Surface>
   );
 }
 
@@ -1346,16 +1323,13 @@ function StageOverlay({
   top?: "content" | "frame";
   children: React.ReactNode;
 }) {
-  const color = useThemeColor();
   const insets = useSafeAreaInsets();
   return (
-    <View
-      style={[
-        StyleSheet.absoluteFill,
-        { zIndex, paddingTop: insets.top, backgroundColor: color(top) },
-      ]}
+    <Pane
+      tone={top}
+      style={[StyleSheet.absoluteFill, { zIndex, paddingTop: insets.top }]}
     >
       <SafeAreaPadded.Provider value>{children}</SafeAreaPadded.Provider>
-    </View>
+    </Pane>
   );
 }

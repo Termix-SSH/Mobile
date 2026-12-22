@@ -322,6 +322,8 @@ export function DockerView({
   }
 
   const unavailable = check && !check.available;
+  const needsSudo =
+    unavailable && check?.code === "PERMISSION_DENIED" && !!onUseSudo;
   const frameStatus = !loaded
     ? "loading"
     : checkError
@@ -352,17 +354,11 @@ export function DockerView({
               ? t("docker.noContainersFound")
               : t("docker.noContainersMatchYourFilters")
         }
-        emptyIcon={
-          unavailable && check?.code === "PERMISSION_DENIED" && onUseSudo ? (
-            <View className="items-center gap-3">
-              <ShieldCheckIcon size={32} color={color("muted-foreground")} />
-              <Button size="sm" onPress={onUseSudo}>
-                {t("docker.useSudo")}
-              </Button>
-            </View>
-          ) : (
-            <ContainerIcon size={32} color={color("muted-foreground")} />
-          )
+        emptyIcon={needsSudo ? ShieldCheckIcon : ContainerIcon}
+        emptyAction={
+          needsSudo ? (
+            <Button onPress={onUseSudo}>{t("docker.useSudo")}</Button>
+          ) : undefined
         }
         headerActions={
           <Pressable

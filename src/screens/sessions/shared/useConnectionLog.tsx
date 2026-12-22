@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { View, Pressable, ScrollView } from "react-native";
+import { Pressable, ScrollView, StyleSheet, View } from "react-native";
 import * as Clipboard from "expo-clipboard";
 import {
   ChevronDownIcon,
@@ -9,8 +9,10 @@ import {
   CheckCircleIcon,
   AlertIcon,
   XCircleIcon,
+  type IconComponent,
 } from "@/ui/icons";
-import { Text } from "@/ui";
+import { SPACE } from "@/constants/tokens";
+import { IconButton, Pane, Surface, Text } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { toast } from "@/utils/toast";
 import type {
@@ -91,20 +93,18 @@ function rank(level: ConnectionLogLevel): number {
   }
 }
 
-const LEVEL_ICON: Record<
-  ConnectionLogLevel,
-  (color: string) => React.ReactNode
-> = {
-  info: (c) => <InfoIcon size={12} color={c} />,
-  success: (c) => <CheckCircleIcon size={12} color={c} />,
-  warning: (c) => <AlertIcon size={12} color={c} />,
-  error: (c) => <XCircleIcon size={12} color={c} />,
-};
+const LEVELS: Record<ConnectionLogLevel, { icon: IconComponent; ink: string }> =
+  {
+    info: { icon: InfoIcon, ink: "fg-dim" },
+    success: { icon: CheckCircleIcon, ink: "ok" },
+    warning: { icon: AlertIcon, ink: "warn" },
+    error: { icon: XCircleIcon, ink: "error" },
+  };
 
 /**
- * Full-screen connection-log overlay. Mirrors the web ConnectionLog: covers the
- * entire session panel while connecting, auto-expands on error, auto-clears when
- * the connection succeeds. The collapsed state shows only a slim bar at the bottom.
+ * The connection log over a tab: one row at the bottom while it connects, the
+ * whole tab once it is opened or something failed. It clears itself after the
+ * connection worked.
  */
 export function ConnectionLog({
   entries,
@@ -150,19 +150,6 @@ export function ConnectionLog({
 
   if (!shouldShow) return null;
 
-  const levelColor = (level: ConnectionLogLevel): string => {
-    switch (level) {
-      case "error":
-        return color("destructive");
-      case "warning":
-        return color("warning");
-      case "success":
-        return color("success");
-      default:
-        return color("muted-foreground");
-    }
-  };
-
   const copyAll = async () => {
     const text = entries
       .map((e) => `[${e.level.toUpperCase()}] ${e.message}`)
@@ -171,102 +158,78 @@ export function ConnectionLog({
     toast.success(t("sessions.shared.useConnectionLog.logsCopied"));
   };
 
-  const showBackground = expanded || hasConnectionError;
+  const full = expanded || hasConnectionError;
+  const Arrow = expanded ? ChevronDownIcon : ChevronUpIcon;
 
   return (
     <View
-      pointerEvents={showBackground ? "auto" : "box-none"}
-      style={{
-        position: "absolute",
-        top: 0,
-        left: 0,
-        right: 0,
-        bottom: 0,
-        zIndex: 110,
-        justifyContent: expanded ? "flex-start" : "flex-end",
-      }}
+      pointerEvents={full ? "auto" : "box-none"}
+      className="justify-end"
+      style={[StyleSheet.absoluteFill, { zIndex: 110 }]}
     >
-      {/* Solid background when expanded */}
-      {showBackground && (
-        <View
-          style={{
-            position: "absolute",
-            top: 0,
-            left: 0,
-            right: 0,
-            bottom: 0,
-          }}
-          className="bg-background"
-        />
-      )}
-
-      {/* Log panel */}
-      <View
-        className={`relative border-border bg-background ${expanded ? "flex-1" : "border-t"}`}
+      {full ? <Surface style={StyleSheet.absoluteFill} /> : null}
+      <Pane
+        edge={expanded ? undefined : "top"}
+        className={expanded ? "flex-1" : ""}
       >
-        {/* Header bar */}
-        <Pressable
-          onPress={
-            hasConnectionError ? undefined : () => setExpanded((v) => !v)
-          }
-          className="flex-row items-center gap-2 px-3 py-2 active:bg-muted/30"
+        <Pane
+          edge={expanded ? "bottom" : undefined}
+          className="min-h-touch flex-row items-center pr-1"
         >
-          {expanded ? (
-            <ChevronDownIcon size={14} color={color("muted-foreground")} />
-          ) : (
-            <ChevronUpIcon size={14} color={color("muted-foreground")} />
-          )}
-          <Text
-            weight="medium"
-            className="flex-1 text-xs uppercase tracking-[1px] text-muted-foreground"
+          <Pressable
+            accessibilityRole="button"
+            accessibilityState={{ expanded }}
+            disabled={hasConnectionError}
+            onPress={() => setExpanded((v) => !v)}
+            className="min-h-touch flex-1 flex-row items-center gap-2 pl-3"
           >
-            {t("sessions.shared.useConnectionLog.connectionLog", {
-              count: entries.length,
-            })}
-          </Text>
-          {entries.length > 0 && (
-            <Pressable
-              accessibilityRole="button"
-              accessibilityLabel={t("sessions.shared.useConnectionLog.copyLog")}
+            <Arrow color={color("fg-dim")} />
+            <Text className="flex-1 text-normal text-fg-dim">
+              {t("sessions.shared.useConnectionLog.connectionLog", {
+                count: entries.length,
+              })}
+            </Text>
+          </Pressable>
+          {entries.length > 0 ? (
+            <IconButton
+              icon={CopyIcon}
+              label={t("sessions.shared.useConnectionLog.copyLog")}
               onPress={copyAll}
-              hitSlop={8}
-            >
-              <CopyIcon size={13} color={color("muted-foreground")} />
-            </Pressable>
-          )}
-        </Pressable>
-
-        {/* Log entries */}
-        {expanded && (
+            />
+          ) : null}
+        </Pane>
+        {expanded ? (
           <ScrollView
             ref={scrollRef}
-            className="flex-1 border-t border-border"
-            contentContainerStyle={{ padding: 8, gap: 4 }}
+            className="flex-1"
+            contentContainerStyle={{ padding: SPACE[3], gap: SPACE[1] }}
           >
             {entries.length === 0 ? (
-              <Text className="py-4 text-center text-xs text-muted-foreground">
+              <Text className="text-normal text-fg-dim">
                 {isConnecting
                   ? t("sessions.shared.useConnectionLog.waitingForConnection")
                   : t("sessions.shared.useConnectionLog.noLogEntries")}
               </Text>
             ) : (
-              entries.map((e) => (
-                <View key={e.id} className="flex-row items-start gap-2">
-                  <View className="mt-0.5">
-                    {LEVEL_ICON[e.level](levelColor(e.level))}
+              entries.map((e) => {
+                const { icon: Icon, ink } = LEVELS[e.level] ?? LEVELS.info;
+                return (
+                  <View key={e.id} className="flex-row items-start gap-2">
+                    <Icon size={14} color={color(ink)} />
+                    <Text
+                      selectable
+                      className="flex-1 font-mono text-small"
+                      style={{ color: color(ink) }}
+                    >
+                      {e.message}
+                    </Text>
                   </View>
-                  <Text
-                    className="flex-1 font-mono text-[11px]"
-                    style={{ color: levelColor(e.level) }}
-                  >
-                    {e.message}
-                  </Text>
-                </View>
-              ))
+                );
+              })
             )}
           </ScrollView>
-        )}
-      </View>
+        ) : null}
+      </Pane>
     </View>
   );
 }
