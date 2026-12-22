@@ -44,7 +44,7 @@ if (!values.app) {
 }
 const app = resolve(values.app);
 const platform = values.platform as Platform | "both";
-const only = values.only?.split(",").filter(Boolean);
+const only = values.only?.split(",").filter(Boolean) ?? [];
 const preview = values.media === "preview";
 const wantStills = values.media !== "video";
 const wantVideo = values.media === "video" || values.media === "both";
@@ -97,7 +97,7 @@ for (const device of sources) {
     if (preview || (wantStills && device.stills)) {
       for (const capture of preview ? previewCaptures() : capturesFor(device)) {
         if (
-          only &&
+          only.length &&
           !only.includes(capture.id) &&
           !only.includes(capture.scenario)
         )

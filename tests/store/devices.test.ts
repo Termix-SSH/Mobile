@@ -37,8 +37,8 @@ test("preview shoots every scenario in dark and light, on a phone and a tablet e
   );
   expect(previewCaptures()).toHaveLength(PREVIEW.length * 2);
   expect(previewCaptures()[1]).toEqual({
-    id: "gallery-1-light",
-    scenario: "gallery-1",
+    id: "home-light",
+    scenario: "home",
     theme: "light",
   });
   const shot = SOURCES.filter((s) => s.preview);
@@ -46,6 +46,8 @@ test("preview shoots every scenario in dark and light, on a phone and a tablet e
     "android false",
     "android true",
     "ios false",
+    // The iPad and the open Duo.
+    "ios true",
     "ios true",
   ]);
 });

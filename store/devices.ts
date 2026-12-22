@@ -65,6 +65,7 @@ export const SOURCES: Source[] = [
     wide: true,
     stills: true,
     video: false,
+    preview: true,
     foldable: true,
   },
   {
@@ -218,6 +219,11 @@ export function capturesFor(source: Source): Capture[] {
  * of each platform, in dark and light.
  */
 export const PREVIEW = [
+  "home",
+  "hosts",
+  "sessions",
+  "sidebar",
+  "transfers",
   "gallery-1",
   "gallery-2",
   "gallery-3",

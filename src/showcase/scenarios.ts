@@ -1,5 +1,6 @@
 import { router } from "expo-router";
 import type { SessionType } from "@/contexts/TerminalSessionsContext";
+import { transferActivity } from "@/core/transfers";
 import { openTab } from "@/screens/shell/navigate";
 import type { SSHHost } from "@/types";
 import { DOCKER_HOST, MAIN_HOST, SECOND_HOST } from "./seed";
@@ -41,6 +42,38 @@ export const SCENARIOS: Scenario[] = [
   {
     id: "home",
     setup: async () => openTab("/(tabs)/home"),
+  },
+  {
+    id: "sessions",
+    setup: async () => openTab("/(tabs)/sessions"),
+  },
+  // The sidebar with sessions under their hosts, and the status bar.
+  {
+    id: "sidebar",
+    async setup(ctl) {
+      setFirstCommand("docker ps");
+      await terminal(ctl, DOCKER_HOST);
+      await ctl.open(ctl.host(DOCKER_HOST), FILES);
+      setFirstCommand("fastfetch");
+      await terminal(ctl);
+    },
+  },
+  // The transfer line of a phone, over the tabs.
+  {
+    id: "transfers",
+    async setup(ctl) {
+      await ctl.open(ctl.host(DOCKER_HOST), FILES);
+      const [sessionId] = ctl.sessionIds();
+      transferActivity.register({
+        sessionId,
+        hostName: DOCKER_HOST,
+        subscribe: () => () => {},
+        read: () => ({ active: 2, failed: 0, done: 42, total: 100 }),
+        cancel: () => {},
+        clear: () => {},
+      });
+      openTab("/(tabs)/hosts");
+    },
   },
   {
     id: "terminal",

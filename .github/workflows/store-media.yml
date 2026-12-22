@@ -15,6 +15,10 @@ on:
         type: choice
         default: screenshots
         options: [screenshots, both, video, preview]
+      only:
+        description: Only these scenarios, like home,hosts (empty makes all)
+        type: string
+        default: ""
 
 concurrency:
   group: store-media-${{ github.ref }}
@@ -87,7 +91,6 @@ jobs:
 
       # Unfolds the iPhone Duo simulator, which boots folded on its cover screen.
       - name: Install hinge
-        if: inputs.media != 'preview'
         run: brew install artemnovichkov/tap/hinge
 
       - name: Simulators on hand
@@ -97,17 +100,18 @@ jobs:
         working-directory: store
         env:
           MEDIA: ${{ inputs.media }}
+          ONLY: ${{ inputs.only }}
         run: |
           devices="iphone-duo"
           media=screenshots
           if [ "$MEDIA" = "preview" ]; then
-            devices="iphone,ipad"
+            devices="iphone,ipad,iphone-duo"
             media=preview
           elif [ "$MEDIA" != "screenshots" ]; then
             devices="$devices,iphone,ipad"
             media=both
           fi
-          npm run capture -- --platform ios --device "$devices"             --app ../dd/Build/Products/Release-iphonesimulator/Termix.app --media "$media"
+          npm run capture -- --platform ios --device "$devices"             --app ../dd/Build/Products/Release-iphonesimulator/Termix.app --media "$media" --only "$ONLY"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
@@ -170,6 +174,7 @@ jobs:
       - name: Capture on a phone
         env:
           SHOTS: ${{ inputs.media == 'preview' && 'preview' || 'screenshots' }}
+          ONLY: ${{ inputs.only }}
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: 35
@@ -179,11 +184,12 @@ jobs:
           avd-name: termix_phone
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          script: cd store && npm run capture -- --platform android --device android-phone --app ../android/app/build/outputs/apk/release/app-release.apk --media "$SHOTS"
+          script: cd store && npm run capture -- --platform android --device android-phone --app ../android/app/build/outputs/apk/release/app-release.apk --media "$SHOTS" --only "$ONLY"
 
       - name: Capture on a tablet
         env:
           SHOTS: ${{ inputs.media == 'preview' && 'preview' || 'screenshots' }}
+          ONLY: ${{ inputs.only }}
         uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: 35
@@ -193,7 +199,7 @@ jobs:
           avd-name: termix_tablet
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
-          script: cd store && npm run capture -- --platform android --device android-tablet --app ../android/app/build/outputs/apk/release/app-release.apk --media "$SHOTS"
+          script: cd store && npm run capture -- --platform android --device android-tablet --app ../android/app/build/outputs/apk/release/app-release.apk --media "$SHOTS" --only "$ONLY"
 
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: always()
