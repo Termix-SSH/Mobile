@@ -19,6 +19,8 @@ import { statusLabel, TabStatusMark } from "./TabStatusMark";
 import { t } from "@/i18n";
 
 const HOLD_MS = 250;
+/** How long after the last layout change the strip counts as settled. */
+const SETTLE_MS = 250;
 
 type Box = { x: number; width: number };
 
@@ -71,21 +73,29 @@ export function TabStrip({
 
   // Keep the open tab in view when it changes or tabs come and go.
   const idsKey = ids.join("|");
+  // Android runs a scroll before the new tabs are really there and stops at the
+  // old end, so it goes once more when the strip has settled.
+  const settle = useRef<ReturnType<typeof setTimeout>>(undefined);
   const showActive = useCallback(() => {
-    const box = activeSessionId ? boxes.current[activeSessionId] : null;
-    if (!box) return;
-    scroll.current?.scrollTo({
-      x: Math.max(0, box.x - SPACE[6]),
-      animated: false,
-    });
+    const go = () => {
+      const box = activeSessionId ? boxes.current[activeSessionId] : null;
+      if (!box) return;
+      scroll.current?.scrollTo({
+        x: Math.max(0, box.x - SPACE[6]),
+        animated: false,
+      });
+    };
+    go();
+    clearTimeout(settle.current);
+    settle.current = setTimeout(go, SETTLE_MS);
   }, [activeSessionId]);
   useEffect(showActive, [showActive, idsKey, laidOut]);
+  useEffect(() => () => clearTimeout(settle.current), []);
 
   return (
     <ScrollView
       ref={scroll}
       horizontal
-      // Android can't scroll further than the size it knows, so go again once it has it.
       onContentSizeChange={showActive}
       onLayout={showActive}
       scrollEnabled={!dragging}

@@ -33,8 +33,8 @@ const tabs = ["a", "b"].map((id) => ({
   type: "terminal",
 })) as unknown as TerminalSession[];
 
-test("the open tab is scrolled to again once the strip knows its size", async () => {
-  await render(
+async function openStrip() {
+  const strip = await render(
     <TabStrip
       sessions={tabs}
       activeSessionId="b"
@@ -47,7 +47,33 @@ test("the open tab is scrolled to again once the strip knows its size", async ()
     nativeEvent: { layout: { x: 300, y: 0, width: 200, height: 40 } },
   });
   mockScrollTo.mockClear();
+  return strip;
+}
+
+beforeEach(() => jest.useFakeTimers());
+afterEach(() => jest.useRealTimers());
+
+test("the open tab is scrolled to again once the strip knows its size", async () => {
+  await openStrip();
   await fireEvent(screen.getByTestId("strip"), "contentSizeChange", 500, 40);
   expect(mockScrollTo).toHaveBeenCalledTimes(1);
   expect(mockScrollTo.mock.calls[0][0].x).toBeGreaterThan(200);
+});
+
+test("it goes once more after the last layout change, for tabs that mount late", async () => {
+  await openStrip();
+  await fireEvent(screen.getByTestId("strip"), "contentSizeChange", 400, 40);
+  await fireEvent(screen.getByTestId("strip"), "contentSizeChange", 500, 40);
+  mockScrollTo.mockClear();
+  jest.advanceTimersByTime(1000);
+  expect(mockScrollTo).toHaveBeenCalledTimes(1);
+  expect(mockScrollTo.mock.calls[0][0].x).toBeGreaterThan(200);
+});
+
+test("a closed strip doesn't scroll anymore", async () => {
+  const strip = await openStrip();
+  await strip.unmount();
+  mockScrollTo.mockClear();
+  jest.advanceTimersByTime(1000);
+  expect(mockScrollTo).not.toHaveBeenCalled();
 });
