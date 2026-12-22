@@ -852,7 +852,8 @@
       "retrying": "Herproeie ({{value}}/{{value2}})",
       "waitingS": "Wag {{value}}s",
       "waiting": "Wag",
-      "disconnected": "Ontkoppel"
+      "disconnected": "Ontkoppel",
+      "copyLocalEndpoint": "Kopieer plaaslike adres"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "Begin tunnel op poort {{sourcePort}}",
@@ -870,7 +871,8 @@
       "failedToFetchTunnelStatuses": "Kon nie tunnelstatusse haal nie",
       "thisBuildCanTOpen": "Hierdie bou kan nie tonnels op die {{deviceWord}} oopmaak nie.",
       "sourceHostNotFound": "Bronhost nie gevind nie",
-      "endpointHostNotFound": "Eindpunt-host nie gevind nie: {{endpointHost}}"
+      "endpointHostNotFound": "Eindpunt-host nie gevind nie: {{endpointHost}}",
+      "refresh": "Verfris"
     },
     "tunnelsCard": {
       "tunnels": "Tonnels",
@@ -1443,7 +1445,9 @@
       },
       "portsWidget": {
         "listeningPorts": "Luisterende Poorte",
-        "noListeningPorts": "Geen luisterende poorte nie"
+        "noListeningPorts": "Geen luisterende poorte nie",
+        "port": "Poort",
+        "process": "Proses"
       },
       "processesWidget": {
         "sortBy": "Sorteer volgens {{label}}",
@@ -1598,7 +1602,12 @@
       "cancel": "Kanselleer",
       "couldNotLoadHistory": "Kon nie geskiedenis laai nie",
       "couldNotCancel": "Kon nie kanselleer nie",
-      "couldNotUndo": "Kon nie ongedaan maak nie"
+      "couldNotUndo": "Kon nie ongedaan maak nie",
+      "action": "Aksie",
+      "host": "Gasheer",
+      "result": "Resultaat",
+      "when": "Wanneer",
+      "state": "Toestand"
     },
     "api": {
       "needsApproval": "Vereis goedkeuring",
@@ -1856,7 +1865,9 @@
       "runOn_one": "Voer {{name}} uit op {{count}} gasheer?",
       "runOn_other": "Voer {{name}} uit op {{count}} gasheer?",
       "hostsPicked_one": "{{count}} gasheer gekies",
-      "hostsPicked_other": "{{count}} gasheer gekies"
+      "hostsPicked_other": "{{count}} gasheer gekies",
+      "phone": "Foon",
+      "server": "Bediener"
     },
     "snippetsBar": {
       "searchSnippets": "Soek sneppies",
@@ -3462,7 +3473,10 @@
       "eGSystem": "bv. Stelsel",
       "newFolder": "Nuwe gids",
       "deleteFolder2": "Vee gids uit",
-      "deleteSnippetsInThisFolder": "Vee \"{{name}}\" uit? Snite in hierdie gids sal ongekategoriseerd word."
+      "deleteSnippetsInThisFolder": "Vee \"{{name}}\" uit? Snite in hierdie gids sal ongekategoriseerd word.",
+      "details": "Besonderhede",
+      "description": "Beskrywing",
+      "pickASnippet": "Kies 'n fragment"
     },
     "sync": {
       "notYet": "Nog nie",
@@ -3605,7 +3619,9 @@
       "disable": "Deaktiveer",
       "yourPassword": "Jou wagwoord",
       "n2faIsEnabled": "2FA is geaktiveer",
-      "n2faIsNotEnabled": "2FA is nie geaktiveer nie"
+      "n2faIsNotEnabled": "2FA is nie geaktiveer nie",
+      "code": "Kode",
+      "copySecret": "Kopieer geheim"
     },
     "language": {
       "label": "Taal",

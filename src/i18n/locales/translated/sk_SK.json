@@ -864,7 +864,8 @@
       "retrying": "Opakované skúšanie ({{value}}/{{value2}})",
       "waitingS": "Čaká sa {{value}} s",
       "waiting": "Čaká sa",
-      "disconnected": "Odpojené"
+      "disconnected": "Odpojené",
+      "copyLocalEndpoint": "Kopírovať lokálnu adresu"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "Spúšťanie tunela na porte {{sourcePort}}",
@@ -882,7 +883,8 @@
       "failedToFetchTunnelStatuses": "Nepodarilo sa získať stavy tunelov",
       "thisBuildCanTOpen": "Táto verzia nemôže otvárať tunely na {{deviceWord}}.",
       "sourceHostNotFound": "Zdrojový hostiteľ sa nenašiel",
-      "endpointHostNotFound": "Koncový hostiteľ sa nenašiel: {{endpointHost}}"
+      "endpointHostNotFound": "Koncový hostiteľ sa nenašiel: {{endpointHost}}",
+      "refresh": "Obnoviť"
     },
     "tunnelsCard": {
       "tunnels": "Tunely",
@@ -1459,7 +1461,9 @@
       },
       "portsWidget": {
         "listeningPorts": "Počúvajúce porty",
-        "noListeningPorts": "Žiadne počúvajúce porty"
+        "noListeningPorts": "Žiadne počúvajúce porty",
+        "port": "Port",
+        "process": "Proces"
       },
       "processesWidget": {
         "sortBy": "Zoradiť podľa {{label}}",
@@ -1616,7 +1620,12 @@
       "cancel": "Zrušiť",
       "couldNotLoadHistory": "Nepodarilo sa načítať históriu",
       "couldNotCancel": "Nepodarilo sa zrušiť",
-      "couldNotUndo": "Nepodarilo sa vrátiť späť"
+      "couldNotUndo": "Nepodarilo sa vrátiť späť",
+      "action": "Akcia",
+      "host": "Hostiteľ",
+      "result": "Výsledok",
+      "when": "Kedy",
+      "state": "Stav"
     },
     "api": {
       "needsApproval": "Vyžaduje schválenie",
@@ -1878,7 +1887,9 @@
       "hostsPicked_one": "Vybraný {{count}} hostiteľ",
       "hostsPicked_few": "Vybraných {{count}} hostiteľov",
       "hostsPicked_many": "Vybraných {{count}} hostiteľov",
-      "hostsPicked_other": "Vybraných {{count}} hostiteľov"
+      "hostsPicked_other": "Vybraných {{count}} hostiteľov",
+      "phone": "Telefón",
+      "server": "Server"
     },
     "snippetsBar": {
       "searchSnippets": "Hľadať útržky",
@@ -3502,7 +3513,10 @@
       "eGSystem": "napr. Systém",
       "newFolder": "Nový priečinok",
       "deleteFolder2": "Odstrániť priečinok",
-      "deleteSnippetsInThisFolder": "Odstrániť „{{name}}“? Útržky v tomto priečinku sa stanú nezaradenými."
+      "deleteSnippetsInThisFolder": "Odstrániť „{{name}}“? Útržky v tomto priečinku sa stanú nezaradenými.",
+      "details": "Podrobnosti",
+      "description": "Popis",
+      "pickASnippet": "Vyberte úryvok"
     },
     "sync": {
       "notYet": "Zatiaľ nie",
@@ -3645,7 +3659,9 @@
       "disable": "Zakázať",
       "yourPassword": "Vaše heslo",
       "n2faIsEnabled": "2FA je povolené",
-      "n2faIsNotEnabled": "2FA nie je povolené"
+      "n2faIsNotEnabled": "2FA nie je povolené",
+      "code": "Kód",
+      "copySecret": "Kopírovať tajný kľúč"
     },
     "language": {
       "label": "Jazyk",

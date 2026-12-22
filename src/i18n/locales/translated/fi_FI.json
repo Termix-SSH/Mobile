@@ -852,7 +852,8 @@
       "retrying": "Yritetään uudelleen ({{value}}/{{value2}})",
       "waitingS": "Odottaa {{value}} s",
       "waiting": "Odottaa",
-      "disconnected": "Yhteys katkaistu"
+      "disconnected": "Yhteys katkaistu",
+      "copyLocalEndpoint": "Kopioi paikallinen osoite"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "Käynnistetään tunnelia portissa {{sourcePort}}",
@@ -870,7 +871,8 @@
       "failedToFetchTunnelStatuses": "Tunnelien tilojen hakeminen epäonnistui",
       "thisBuildCanTOpen": "Tämä versio ei voi avata tunnelia {{deviceWord}}:ssa.",
       "sourceHostNotFound": "Lähtöpalvelinta ei löydy",
-      "endpointHostNotFound": "Päätepisteenä toimivaa palvelinta ei löydy: {{endpointHost}}"
+      "endpointHostNotFound": "Päätepisteenä toimivaa palvelinta ei löydy: {{endpointHost}}",
+      "refresh": "Päivitä"
     },
     "tunnelsCard": {
       "tunnels": "Tunnelit",
@@ -1443,7 +1445,9 @@
       },
       "portsWidget": {
         "listeningPorts": "Kuuntelevat portit",
-        "noListeningPorts": "Ei kuuntelevia portteja"
+        "noListeningPorts": "Ei kuuntelevia portteja",
+        "port": "Portti",
+        "process": "Prosessi"
       },
       "processesWidget": {
         "sortBy": "Järjestä sarakkeella {{label}}",
@@ -1598,7 +1602,12 @@
       "cancel": "Peruuta",
       "couldNotLoadHistory": "Historiaa ei voitu ladata",
       "couldNotCancel": "Peruutusta ei voitu suorittaa",
-      "couldNotUndo": "Perumista ei voitu suorittaa"
+      "couldNotUndo": "Perumista ei voitu suorittaa",
+      "action": "Toiminto",
+      "host": "Isäntä",
+      "result": "Tulos",
+      "when": "Milloin",
+      "state": "Tila"
     },
     "api": {
       "needsApproval": "Vaatii hyväksynnän",
@@ -1856,7 +1865,9 @@
       "runOn_one": "Suoritetaanko {{name}} yhdellä isäntäpalvelimella?",
       "runOn_other": "Suoritetaanko {{name}} {{count}} isäntäpalvelimella?",
       "hostsPicked_one": "{{count}} isäntäpalvelin valittu",
-      "hostsPicked_other": "{{count}} isäntäpalvelinta valittu"
+      "hostsPicked_other": "{{count}} isäntäpalvelinta valittu",
+      "phone": "Puhelin",
+      "server": "Palvelin"
     },
     "snippetsBar": {
       "searchSnippets": "Hae koodinpätkiä",
@@ -3462,7 +3473,10 @@
       "eGSystem": "esim. Järjestelmä",
       "newFolder": "Uusi kansio",
       "deleteFolder2": "Poista kansio",
-      "deleteSnippetsInThisFolder": "Poistetaanko \"{{name}}\"? Tämän kansion koodinpätkät siirtyvät luokittelemattomiin."
+      "deleteSnippetsInThisFolder": "Poistetaanko \"{{name}}\"? Tämän kansion koodinpätkät siirtyvät luokittelemattomiin.",
+      "details": "Yksityiskohdat",
+      "description": "Kuvaus",
+      "pickASnippet": "Valitse koodinpätkä"
     },
     "sync": {
       "notYet": "Ei vielä",
@@ -3605,7 +3619,9 @@
       "disable": "Poista käytöstä",
       "yourPassword": "Salasanasi",
       "n2faIsEnabled": "2FA on käytössä",
-      "n2faIsNotEnabled": "2FA ei ole käytössä"
+      "n2faIsNotEnabled": "2FA ei ole käytössä",
+      "code": "Koodi",
+      "copySecret": "Kopioi salaisuus"
     },
     "language": {
       "label": "Kieli",

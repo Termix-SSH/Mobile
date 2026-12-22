@@ -852,7 +852,8 @@
       "retrying": "Επανάληψη ({{value}}/{{value2}})",
       "waitingS": "Περιμένει {{value}}δ",
       "waiting": "Περιμένει",
-      "disconnected": "Αποσυνδεδεμένο"
+      "disconnected": "Αποσυνδεδεμένο",
+      "copyLocalEndpoint": "Αντιγραφή τοπικής διεύθυνσης"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "Έναρξη σήραγγας στη θύρα {{sourcePort}}",
@@ -870,7 +871,8 @@
       "failedToFetchTunnelStatuses": "Αποτυχία ανάκτησης καταστάσεων σηράγγων",
       "thisBuildCanTOpen": "Αυτή η έκδοση δεν μπορεί να ανοίξει σήραγγες στην {{deviceWord}}.",
       "sourceHostNotFound": "Δεν βρέθηκε πηγή υπολογιστή",
-      "endpointHostNotFound": "Δεν βρέθηκε τελικός υπολογιστής: {{endpointHost}}"
+      "endpointHostNotFound": "Δεν βρέθηκε τελικός υπολογιστής: {{endpointHost}}",
+      "refresh": "Ανανέωση"
     },
     "tunnelsCard": {
       "tunnels": "Σήραγγες",
@@ -1443,7 +1445,9 @@
       },
       "portsWidget": {
         "listeningPorts": "Θύρες ακρόασης",
-        "noListeningPorts": "Χωρίς θύρες ακρόασης"
+        "noListeningPorts": "Χωρίς θύρες ακρόασης",
+        "port": "Θύρα",
+        "process": "Διαδικασία"
       },
       "processesWidget": {
         "sortBy": "Ταξινόμηση κατά {{label}}",
@@ -1598,7 +1602,12 @@
       "cancel": "Ακύρωση",
       "couldNotLoadHistory": "Αδυναμία φόρτωσης ιστορικού",
       "couldNotCancel": "Αδυναμία ακύρωσης",
-      "couldNotUndo": "Αδυναμία αναιρέσεως"
+      "couldNotUndo": "Αδυναμία αναιρέσεως",
+      "action": "Ενέργεια",
+      "host": "Κεντρικός υπολογιστής",
+      "result": "Αποτέλεσμα",
+      "when": "Πότε",
+      "state": "Κατάσταση"
     },
     "api": {
       "needsApproval": "Απαιτείται έγκριση",
@@ -1856,7 +1865,9 @@
       "runOn_one": "Εκτέλεση του {{name}} σε {{count}} host;",
       "runOn_other": "Εκτέλεση του {{name}} σε {{count}} hosts;",
       "hostsPicked_one": "{{count}} host επιλέχθηκε",
-      "hostsPicked_other": "{{count}} hosts επιλέχθηκαν"
+      "hostsPicked_other": "{{count}} hosts επιλέχθηκαν",
+      "phone": "Τηλέφωνο",
+      "server": "Διακομιστής"
     },
     "snippetsBar": {
       "searchSnippets": "Αναζήτηση αποσπασμάτων",
@@ -3462,7 +3473,10 @@
       "eGSystem": "π.χ. Σύστημα",
       "newFolder": "Νέος Φάκελος",
       "deleteFolder2": "Διαγραφή Φακέλου",
-      "deleteSnippetsInThisFolder": "Διαγραφή του «{{name}}»; Τα snippets σε αυτόν τον φάκελο θα γίνουν μη κατηγοριοποιημένα."
+      "deleteSnippetsInThisFolder": "Διαγραφή του «{{name}}»; Τα snippets σε αυτόν τον φάκελο θα γίνουν μη κατηγοριοποιημένα.",
+      "details": "Λεπτομέρειες",
+      "description": "Περιγραφή",
+      "pickASnippet": "Επιλέξτε ένα απόσπασμα"
     },
     "sync": {
       "notYet": "Όχι ακόμα",
@@ -3605,7 +3619,9 @@
       "disable": "Απενεργοποίηση",
       "yourPassword": "Ο κωδικός πρόσβασης",
       "n2faIsEnabled": "Το 2FA είναι ενεργοποιημένο",
-      "n2faIsNotEnabled": "Το 2FA δεν είναι ενεργοποιημένο"
+      "n2faIsNotEnabled": "Το 2FA δεν είναι ενεργοποιημένο",
+      "code": "Κωδικός",
+      "copySecret": "Αντιγραφή μυστικού"
     },
     "language": {
       "label": "Γλώσσα",

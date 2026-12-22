@@ -858,7 +858,8 @@
       "retrying": "Reintentando ({{value}}/{{value2}})",
       "waitingS": "Esperando {{value}}s",
       "waiting": "Esperando",
-      "disconnected": "Desconectado"
+      "disconnected": "Desconectado",
+      "copyLocalEndpoint": "Copiar dirección local"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "Iniciando túnel en el puerto {{sourcePort}}",
@@ -876,7 +877,8 @@
       "failedToFetchTunnelStatuses": "Error al obtener los estados de los túneles",
       "thisBuildCanTOpen": "Esta versión no puede abrir túneles en el {{deviceWord}}.",
       "sourceHostNotFound": "Host de origen no encontrado",
-      "endpointHostNotFound": "Host de destino no encontrado: {{endpointHost}}"
+      "endpointHostNotFound": "Host de destino no encontrado: {{endpointHost}}",
+      "refresh": "Actualizar"
     },
     "tunnelsCard": {
       "tunnels": "Túneles",
@@ -1451,7 +1453,9 @@
       },
       "portsWidget": {
         "listeningPorts": "Puertos en escucha",
-        "noListeningPorts": "Sin puertos en escucha"
+        "noListeningPorts": "Sin puertos en escucha",
+        "port": "Puerto",
+        "process": "Proceso"
       },
       "processesWidget": {
         "sortBy": "Ordenar por {{label}}",
@@ -1607,7 +1611,12 @@
       "cancel": "Cancelar",
       "couldNotLoadHistory": "No se pudo cargar el historial",
       "couldNotCancel": "No se pudo cancelar",
-      "couldNotUndo": "No se pudo deshacer"
+      "couldNotUndo": "No se pudo deshacer",
+      "action": "Acción",
+      "host": "Host",
+      "result": "Resultado",
+      "when": "Cuándo",
+      "state": "Estado"
     },
     "api": {
       "needsApproval": "Requiere aprobación",
@@ -1867,7 +1876,9 @@
       "runOn_other": "¿Ejecutar {{name}} en {{count}} hosts?",
       "hostsPicked_one": "{{count}} host seleccionado",
       "hostsPicked_many": "{{count}} hosts seleccionados",
-      "hostsPicked_other": "{{count}} hosts seleccionados"
+      "hostsPicked_other": "{{count}} hosts seleccionados",
+      "phone": "Teléfono",
+      "server": "Servidor"
     },
     "snippetsBar": {
       "searchSnippets": "Buscar fragmentos",
@@ -3482,7 +3493,10 @@
       "eGSystem": "p. ej., Sistema",
       "newFolder": "Nueva carpeta",
       "deleteFolder2": "Eliminar carpeta",
-      "deleteSnippetsInThisFolder": "¿Eliminar «{{name}}»? Los fragmentos de esta carpeta pasarán a estar sin categorizar."
+      "deleteSnippetsInThisFolder": "¿Eliminar «{{name}}»? Los fragmentos de esta carpeta pasarán a estar sin categorizar.",
+      "details": "Detalles",
+      "description": "Descripción",
+      "pickASnippet": "Selecciona un fragmento"
     },
     "sync": {
       "notYet": "Aún no",
@@ -3625,7 +3639,9 @@
       "disable": "Deshabilitar",
       "yourPassword": "Tu contraseña",
       "n2faIsEnabled": "2FA está habilitado",
-      "n2faIsNotEnabled": "2FA no está habilitado"
+      "n2faIsNotEnabled": "2FA no está habilitado",
+      "code": "Código",
+      "copySecret": "Copiar secreto"
     },
     "language": {
       "label": "Idioma",

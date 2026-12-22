@@ -858,7 +858,8 @@
       "retrying": "Mēģina vēlreiz ({{value}}/{{value2}})",
       "waitingS": "Gaida {{value}} s",
       "waiting": "Gaida",
-      "disconnected": "Atvienots"
+      "disconnected": "Atvienots",
+      "copyLocalEndpoint": "Kopēt lokālo adresi"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "Sākas tunelis portā {{sourcePort}}",
@@ -876,7 +877,8 @@
       "failedToFetchTunnelStatuses": "Neizdevās iegūt tuneļu statusus",
       "thisBuildCanTOpen": "Šī versija nevar atvērt tuneļus uz {{deviceWord}}.",
       "sourceHostNotFound": "Avota hosts nav atrasts",
-      "endpointHostNotFound": "Galapunkta hosts nav atrasts: {{endpointHost}}"
+      "endpointHostNotFound": "Galapunkta hosts nav atrasts: {{endpointHost}}",
+      "refresh": "Atsvaidzināt"
     },
     "tunnelsCard": {
       "tunnels": "Tuneļi",
@@ -1451,7 +1453,9 @@
       },
       "portsWidget": {
         "listeningPorts": "Klausīšanās porti",
-        "noListeningPorts": "Nav klausīšanās portu"
+        "noListeningPorts": "Nav klausīšanās portu",
+        "port": "Ports",
+        "process": "Process"
       },
       "processesWidget": {
         "sortBy": "Kārtot pēc {{label}}",
@@ -1607,7 +1611,12 @@
       "cancel": "Atcelt",
       "couldNotLoadHistory": "Neizdevās ielādēt vēsturi",
       "couldNotCancel": "Neizdevās atcelt",
-      "couldNotUndo": "Neizdevās atsaukt"
+      "couldNotUndo": "Neizdevās atsaukt",
+      "action": "Darbība",
+      "host": "Resursdators",
+      "result": "Rezultāts",
+      "when": "Kad",
+      "state": "Stāvoklis"
     },
     "api": {
       "needsApproval": "Nepieciešams apstiprinājums",
@@ -1867,7 +1876,9 @@
       "runOn_other": "Izpildīt {{name}} uz {{count}} mezgliem?",
       "hostsPicked_zero": "Izvēlēti {{count}} mezgli",
       "hostsPicked_one": "Izvēlēts {{count}} mezgls",
-      "hostsPicked_other": "Izvēlēti {{count}} mezgli"
+      "hostsPicked_other": "Izvēlēti {{count}} mezgli",
+      "phone": "Telefons",
+      "server": "Serveris"
     },
     "snippetsBar": {
       "searchSnippets": "Meklēt koda fragmentus",
@@ -3482,7 +3493,10 @@
       "eGSystem": "piem., Sistēma",
       "newFolder": "Jauna mape",
       "deleteFolder2": "Dzēst mapi",
-      "deleteSnippetsInThisFolder": "Dzēst „{{name}}”? Šajā mapē esošie fragmenti kļūs par neklasificētiem."
+      "deleteSnippetsInThisFolder": "Dzēst „{{name}}”? Šajā mapē esošie fragmenti kļūs par neklasificētiem.",
+      "details": "Detalizēti",
+      "description": "Apraksts",
+      "pickASnippet": "Izvēlieties fragmentu"
     },
     "sync": {
       "notYet": "Vēl ne",
@@ -3625,7 +3639,9 @@
       "disable": "Atspējot",
       "yourPassword": "Jūsu parole",
       "n2faIsEnabled": "2FA ir iespējots",
-      "n2faIsNotEnabled": "2FA nav iespējots"
+      "n2faIsNotEnabled": "2FA nav iespējots",
+      "code": "Kods",
+      "copySecret": "Kopēt noslēpumu"
     },
     "language": {
       "label": "Valoda",

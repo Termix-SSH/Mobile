@@ -858,7 +858,8 @@
       "retrying": "Riprovo ({{value}}/{{value2}})",
       "waitingS": "In attesa {{value}}s",
       "waiting": "In attesa",
-      "disconnected": "Disconnesso"
+      "disconnected": "Disconnesso",
+      "copyLocalEndpoint": "Copia indirizzo locale"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "Avvio tunnel sulla porta {{sourcePort}}",
@@ -876,7 +877,8 @@
       "failedToFetchTunnelStatuses": "Impossibile recuperare gli stati dei tunnel",
       "thisBuildCanTOpen": "Questa versione non può aprire tunnel sul {{deviceWord}}.",
       "sourceHostNotFound": "Host sorgente non trovato",
-      "endpointHostNotFound": "Host endpoint non trovato: {{endpointHost}}"
+      "endpointHostNotFound": "Host endpoint non trovato: {{endpointHost}}",
+      "refresh": "Aggiorna"
     },
     "tunnelsCard": {
       "tunnels": "Tunnel",
@@ -1451,7 +1453,9 @@
       },
       "portsWidget": {
         "listeningPorts": "Porte in ascolto",
-        "noListeningPorts": "Nessuna porta in ascolto"
+        "noListeningPorts": "Nessuna porta in ascolto",
+        "port": "Porta",
+        "process": "Processo"
       },
       "processesWidget": {
         "sortBy": "Ordina per {{label}}",
@@ -1607,7 +1611,12 @@
       "cancel": "Annulla",
       "couldNotLoadHistory": "Impossibile caricare la cronologia",
       "couldNotCancel": "Impossibile annullare",
-      "couldNotUndo": "Impossibile annullare"
+      "couldNotUndo": "Impossibile annullare",
+      "action": "Azione",
+      "host": "Host",
+      "result": "Risultato",
+      "when": "Quando",
+      "state": "Stato"
     },
     "api": {
       "needsApproval": "Richiede approvazione",
@@ -1867,7 +1876,9 @@
       "runOn_other": "Eseguire {{name}} su {{count}} host?",
       "hostsPicked_one": "{{count}} host selezionato",
       "hostsPicked_many": "{{count}} host selezionati",
-      "hostsPicked_other": "{{count}} host selezionati"
+      "hostsPicked_other": "{{count}} host selezionati",
+      "phone": "Telefono",
+      "server": "Server"
     },
     "snippetsBar": {
       "searchSnippets": "Cerca frammenti",
@@ -3482,7 +3493,10 @@
       "eGSystem": "es. Sistema",
       "newFolder": "Nuova cartella",
       "deleteFolder2": "Elimina cartella",
-      "deleteSnippetsInThisFolder": "Eliminare \"{{name}}\"? Gli snippet in questa cartella diventeranno non categorizzati."
+      "deleteSnippetsInThisFolder": "Eliminare \"{{name}}\"? Gli snippet in questa cartella diventeranno non categorizzati.",
+      "details": "Dettagli",
+      "description": "Descrizione",
+      "pickASnippet": "Scegli uno snippet"
     },
     "sync": {
       "notYet": "Non ancora",
@@ -3625,7 +3639,9 @@
       "disable": "Disabilita",
       "yourPassword": "La tua password",
       "n2faIsEnabled": "L'autenticazione a due fattori è abilitata",
-      "n2faIsNotEnabled": "L'autenticazione a due fattori non è abilitata"
+      "n2faIsNotEnabled": "L'autenticazione a due fattori non è abilitata",
+      "code": "Codice",
+      "copySecret": "Copia segreto"
     },
     "language": {
       "label": "Lingua",

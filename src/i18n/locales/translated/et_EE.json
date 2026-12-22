@@ -852,7 +852,8 @@
       "retrying": "Uuestiproovimine ({{value}}/{{value2}})",
       "waitingS": "Ootel {{value}}s",
       "waiting": "Ootel",
-      "disconnected": "Ühendus katkestatud"
+      "disconnected": "Ühendus katkestatud",
+      "copyLocalEndpoint": "Kopeeri kohalik aadress"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "Tunneli käivitamine pordil {{sourcePort}}",
@@ -870,7 +871,8 @@
       "failedToFetchTunnelStatuses": "Tunnelite staatuste hankimine ebaõnnestus",
       "thisBuildCanTOpen": "See versioon ei saa {{deviceWord}}il tunneli avada.",
       "sourceHostNotFound": "Allikamasinat ei leitud",
-      "endpointHostNotFound": "Lõppmängija masinat ei leitud: {{endpointHost}}"
+      "endpointHostNotFound": "Lõppmängija masinat ei leitud: {{endpointHost}}",
+      "refresh": "Värskenda"
     },
     "tunnelsCard": {
       "tunnels": "Tunnelid",
@@ -1443,7 +1445,9 @@
       },
       "portsWidget": {
         "listeningPorts": "Kuulavad pordid",
-        "noListeningPorts": "Kuulavaid porte pole"
+        "noListeningPorts": "Kuulavaid porte pole",
+        "port": "Port",
+        "process": "Protsess"
       },
       "processesWidget": {
         "sortBy": "Sorteeri {{label}} järgi",
@@ -1598,7 +1602,12 @@
       "cancel": "Tühista",
       "couldNotLoadHistory": "Ajaloo laadimine ei õnnestunud",
       "couldNotCancel": "Tühistamine ei õnnestunud",
-      "couldNotUndo": "Tagasivõtmine ei õnnestunud"
+      "couldNotUndo": "Tagasivõtmine ei õnnestunud",
+      "action": "Tegevus",
+      "host": "Host",
+      "result": "Tulemus",
+      "when": "Millal",
+      "state": "Olek"
     },
     "api": {
       "needsApproval": "Nõuab kinnitust",
@@ -1856,7 +1865,9 @@
       "runOn_one": "Kas käivitada {{name}} {{count}} hostil?",
       "runOn_other": "Kas käivitada {{name}} {{count}} hostil?",
       "hostsPicked_one": "{{count}} host valitud",
-      "hostsPicked_other": "{{count}} hosti valitud"
+      "hostsPicked_other": "{{count}} hosti valitud",
+      "phone": "Telefon",
+      "server": "Server"
     },
     "snippetsBar": {
       "searchSnippets": "Otsi koodilõike",
@@ -3462,7 +3473,10 @@
       "eGSystem": "nt. Süsteem",
       "newFolder": "Uus kaust",
       "deleteFolder2": "Kustuta kaust",
-      "deleteSnippetsInThisFolder": "Kustuta „{{name}}“? Selle kausta lõigud muutuvad kategooriateta."
+      "deleteSnippetsInThisFolder": "Kustuta „{{name}}“? Selle kausta lõigud muutuvad kategooriateta.",
+      "details": "Üksikasjad",
+      "description": "Kirjeldus",
+      "pickASnippet": "Vali koodilõik"
     },
     "sync": {
       "notYet": "Veel mitte",
@@ -3605,7 +3619,9 @@
       "disable": "Keela",
       "yourPassword": "Sinu parool",
       "n2faIsEnabled": "2FA on lubatud",
-      "n2faIsNotEnabled": "2FA ei ole lubatud"
+      "n2faIsNotEnabled": "2FA ei ole lubatud",
+      "code": "Kood",
+      "copySecret": "Kopeeri saladus"
     },
     "language": {
       "label": "Keel",

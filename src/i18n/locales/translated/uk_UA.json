@@ -864,7 +864,8 @@
       "retrying": "Повторна спроба ({{value}}/{{value2}})",
       "waitingS": "Очікування {{value}} с",
       "waiting": "Очікування",
-      "disconnected": "Відключено"
+      "disconnected": "Відключено",
+      "copyLocalEndpoint": "Копіювати локальну адресу"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "Запуск тунелю на порту {{sourcePort}}",
@@ -882,7 +883,8 @@
       "failedToFetchTunnelStatuses": "Не вдалося отримати статуси тунелів",
       "thisBuildCanTOpen": "Ця збірка не може відкривати тунелі на {{deviceWord}}.",
       "sourceHostNotFound": "Хост джерела не знайдено",
-      "endpointHostNotFound": "Кінцевий хост не знайдено: {{endpointHost}}"
+      "endpointHostNotFound": "Кінцевий хост не знайдено: {{endpointHost}}",
+      "refresh": "Оновити"
     },
     "tunnelsCard": {
       "tunnels": "Тунелі",
@@ -1459,7 +1461,9 @@
       },
       "portsWidget": {
         "listeningPorts": "Порти, що слухають",
-        "noListeningPorts": "Немає портів, що слухають"
+        "noListeningPorts": "Немає портів, що слухають",
+        "port": "Порт",
+        "process": "Процес"
       },
       "processesWidget": {
         "sortBy": "Сортувати за {{label}}",
@@ -1616,7 +1620,12 @@
       "cancel": "Скасувати",
       "couldNotLoadHistory": "Не вдалося завантажити історію",
       "couldNotCancel": "Не вдалося скасувати",
-      "couldNotUndo": "Не вдалося скасувати"
+      "couldNotUndo": "Не вдалося скасувати",
+      "action": "Дія",
+      "host": "Хост",
+      "result": "Результат",
+      "when": "Коли",
+      "state": "Стан"
     },
     "api": {
       "needsApproval": "Потребує затвердження",
@@ -1878,7 +1887,9 @@
       "hostsPicked_one": "Обрано {{count}} хост",
       "hostsPicked_few": "Обрано {{count}} хости",
       "hostsPicked_many": "Обрано {{count}} хостів",
-      "hostsPicked_other": "Обрано {{count}} хостів"
+      "hostsPicked_other": "Обрано {{count}} хостів",
+      "phone": "Телефон",
+      "server": "Сервер"
     },
     "snippetsBar": {
       "searchSnippets": "Пошук сніпетів",
@@ -3502,7 +3513,10 @@
       "eGSystem": "напр. Система",
       "newFolder": "Нова тека",
       "deleteFolder2": "Видалити теку",
-      "deleteSnippetsInThisFolder": "Видалити «{{name}}»? Фрагменти в цій теці стануть некатегоризованими."
+      "deleteSnippetsInThisFolder": "Видалити «{{name}}»? Фрагменти в цій теці стануть некатегоризованими.",
+      "details": "Деталі",
+      "description": "Опис",
+      "pickASnippet": "Оберіть фрагмент"
     },
     "sync": {
       "notYet": "Ще ні",
@@ -3645,7 +3659,9 @@
       "disable": "Вимкнути",
       "yourPassword": "Ваш пароль",
       "n2faIsEnabled": "2FA ввімкнено",
-      "n2faIsNotEnabled": "2FA не ввімкнено"
+      "n2faIsNotEnabled": "2FA не ввімкнено",
+      "code": "Код",
+      "copySecret": "Копіювати секрет"
     },
     "language": {
       "label": "Мова",

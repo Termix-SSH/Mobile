@@ -858,7 +858,8 @@
       "retrying": "Se reîncearcă ({{value}}/{{value2}})",
       "waitingS": "Se așteaptă {{value}}s",
       "waiting": "Se așteaptă",
-      "disconnected": "Deconectat"
+      "disconnected": "Deconectat",
+      "copyLocalEndpoint": "Copiază adresa locală"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "Se pornește tunelul pe portul {{sourcePort}}",
@@ -876,7 +877,8 @@
       "failedToFetchTunnelStatuses": "Nu s-au putut obține stările tunelurilor",
       "thisBuildCanTOpen": "Această versiune nu poate deschide tuneluri pe {{deviceWord}}.",
       "sourceHostNotFound": "Gazda sursă nu a fost găsită",
-      "endpointHostNotFound": "Gazda de capăt nu a fost găsită: {{endpointHost}}"
+      "endpointHostNotFound": "Gazda de capăt nu a fost găsită: {{endpointHost}}",
+      "refresh": "Reîmprospătează"
     },
     "tunnelsCard": {
       "tunnels": "Tuneluri",
@@ -1451,7 +1453,9 @@
       },
       "portsWidget": {
         "listeningPorts": "Porturi ascultătoare",
-        "noListeningPorts": "Nicio port ascultător"
+        "noListeningPorts": "Nicio port ascultător",
+        "port": "Port",
+        "process": "Proces"
       },
       "processesWidget": {
         "sortBy": "Sortează după {{label}}",
@@ -1607,7 +1611,12 @@
       "cancel": "Anulează",
       "couldNotLoadHistory": "Nu s-a putut încărca istoricul",
       "couldNotCancel": "Nu s-a putut anula",
-      "couldNotUndo": "Nu s-a putut anula"
+      "couldNotUndo": "Nu s-a putut anula",
+      "action": "Acțiune",
+      "host": "Gazdă",
+      "result": "Rezultat",
+      "when": "Când",
+      "state": "Stare"
     },
     "api": {
       "needsApproval": "Necesită aprobare",
@@ -1867,7 +1876,9 @@
       "runOn_other": "Execuți {{name}} pe {{count}} gazde?",
       "hostsPicked_one": "{{count}} gazdă selectată",
       "hostsPicked_few": "{{count}} gazde selectate",
-      "hostsPicked_other": "{{count}} gazde selectate"
+      "hostsPicked_other": "{{count}} gazde selectate",
+      "phone": "Telefon",
+      "server": "Server"
     },
     "snippetsBar": {
       "searchSnippets": "Caută fragmente",
@@ -3482,7 +3493,10 @@
       "eGSystem": "ex. Sistem",
       "newFolder": "Dosar nou",
       "deleteFolder2": "Șterge dosarul",
-      "deleteSnippetsInThisFolder": "Șterge „{{name}}”? Fragmentele din acest dosar vor deveni necategorizate."
+      "deleteSnippetsInThisFolder": "Șterge „{{name}}”? Fragmentele din acest dosar vor deveni necategorizate.",
+      "details": "Detalii",
+      "description": "Descriere",
+      "pickASnippet": "Alege un fragment"
     },
     "sync": {
       "notYet": "Încă nu",
@@ -3625,7 +3639,9 @@
       "disable": "Dezactivează",
       "yourPassword": "Parola ta",
       "n2faIsEnabled": "2FA este activat",
-      "n2faIsNotEnabled": "2FA nu este activat"
+      "n2faIsNotEnabled": "2FA nu este activat",
+      "code": "Cod",
+      "copySecret": "Copiază secretul"
     },
     "language": {
       "label": "Limba",

@@ -864,7 +864,8 @@
       "retrying": "Opakování ({{value}}/{{value2}})",
       "waitingS": "Čekání {{value}} s",
       "waiting": "Čekání",
-      "disconnected": "Odpojeno"
+      "disconnected": "Odpojeno",
+      "copyLocalEndpoint": "Kopírovat místní adresu"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "Spouštění tunelu na portu {{sourcePort}}",
@@ -882,7 +883,8 @@
       "failedToFetchTunnelStatuses": "Nepodařilo se načíst stavy tunelů",
       "thisBuildCanTOpen": "Tato verze nemůže otevírat tunely na {{deviceWord}}.",
       "sourceHostNotFound": "Zdrojový hostitel nebyl nalezen",
-      "endpointHostNotFound": "Koncový hostitel nebyl nalezen: {{endpointHost}}"
+      "endpointHostNotFound": "Koncový hostitel nebyl nalezen: {{endpointHost}}",
+      "refresh": "Obnovit"
     },
     "tunnelsCard": {
       "tunnels": "Tunely",
@@ -1459,7 +1461,9 @@
       },
       "portsWidget": {
         "listeningPorts": "Poslouchající porty",
-        "noListeningPorts": "Žádné poslouchající porty"
+        "noListeningPorts": "Žádné poslouchající porty",
+        "port": "Port",
+        "process": "Proces"
       },
       "processesWidget": {
         "sortBy": "Seřadit podle {{label}}",
@@ -1616,7 +1620,12 @@
       "cancel": "Zrušit",
       "couldNotLoadHistory": "Nelze načíst historii",
       "couldNotCancel": "Nelze zrušit",
-      "couldNotUndo": "Nelze vrátit zpět"
+      "couldNotUndo": "Nelze vrátit zpět",
+      "action": "Akce",
+      "host": "Hostitel",
+      "result": "Výsledek",
+      "when": "Kdy",
+      "state": "Stav"
     },
     "api": {
       "needsApproval": "Vyžaduje schválení",
@@ -1878,7 +1887,9 @@
       "hostsPicked_one": "Vybrán {{count}} hostitel",
       "hostsPicked_few": "Vybráno {{count}} hostitelů",
       "hostsPicked_many": "Vybráno {{count}} hostitelů",
-      "hostsPicked_other": "Vybráno {{count}} hostitelů"
+      "hostsPicked_other": "Vybráno {{count}} hostitelů",
+      "phone": "Telefon",
+      "server": "Server"
     },
     "snippetsBar": {
       "searchSnippets": "Hledat úkazy",
@@ -3502,7 +3513,10 @@
       "eGSystem": "např. Systém",
       "newFolder": "Nová složka",
       "deleteFolder2": "Smazat složku",
-      "deleteSnippetsInThisFolder": "Smazat „{{name}}“? Úryvky v této složce se stanou nekategorizovanými."
+      "deleteSnippetsInThisFolder": "Smazat „{{name}}“? Úryvky v této složce se stanou nekategorizovanými.",
+      "details": "Podrobnosti",
+      "description": "Popis",
+      "pickASnippet": "Vyberte úryvek"
     },
     "sync": {
       "notYet": "Ještě ne",
@@ -3645,7 +3659,9 @@
       "disable": "Zakázat",
       "yourPassword": "Vaše heslo",
       "n2faIsEnabled": "2FA je povoleno",
-      "n2faIsNotEnabled": "2FA není povoleno"
+      "n2faIsNotEnabled": "2FA není povoleno",
+      "code": "Kód",
+      "copySecret": "Kopírovat tajný klíč"
     },
     "language": {
       "label": "Jazyk",

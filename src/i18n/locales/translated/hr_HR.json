@@ -858,7 +858,8 @@
       "retrying": "Ponovni pokušaj ({{value}}/{{value2}})",
       "waitingS": "Čeka se {{value}}s",
       "waiting": "Čeka se",
-      "disconnected": "Veza prekinuta"
+      "disconnected": "Veza prekinuta",
+      "copyLocalEndpoint": "Kopiraj lokalnu adresu"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "Pokretanje tunela na portu {{sourcePort}}",
@@ -876,7 +877,8 @@
       "failedToFetchTunnelStatuses": "Neuspjelo dohvaćanje statusa tunela",
       "thisBuildCanTOpen": "Ova verzija ne može otvoriti tunele na {{deviceWord}}.",
       "sourceHostNotFound": "Izvorni host nije pronađen",
-      "endpointHostNotFound": "Krajnji host nije pronađen: {{endpointHost}}"
+      "endpointHostNotFound": "Krajnji host nije pronađen: {{endpointHost}}",
+      "refresh": "Osvježi"
     },
     "tunnelsCard": {
       "tunnels": "Tuneli",
@@ -1451,7 +1453,9 @@
       },
       "portsWidget": {
         "listeningPorts": "Portovi za slušanje",
-        "noListeningPorts": "Nema portova za slušanje"
+        "noListeningPorts": "Nema portova za slušanje",
+        "port": "Port",
+        "process": "Proces"
       },
       "processesWidget": {
         "sortBy": "Razvrstaj po {{label}}",
@@ -1607,7 +1611,12 @@
       "cancel": "Otkaži",
       "couldNotLoadHistory": "Nije moguće učitati povijest",
       "couldNotCancel": "Nije moguće otkazati",
-      "couldNotUndo": "Nije moguće poništiti"
+      "couldNotUndo": "Nije moguće poništiti",
+      "action": "Akcija",
+      "host": "Poslužitelj",
+      "result": "Rezultat",
+      "when": "Kada",
+      "state": "Stanje"
     },
     "api": {
       "needsApproval": "Zahtijeva odobrenje",
@@ -1867,7 +1876,9 @@
       "runOn_other": "Pokrenuti {{name}} na {{count}} hostova?",
       "hostsPicked_one": "Odabran {{count}} host",
       "hostsPicked_few": "Odabrano {{count}} hosta",
-      "hostsPicked_other": "Odabrano {{count}} hostova"
+      "hostsPicked_other": "Odabrano {{count}} hostova",
+      "phone": "Telefon",
+      "server": "Poslužitelj"
     },
     "snippetsBar": {
       "searchSnippets": "Pretraži iscijecke",
@@ -3482,7 +3493,10 @@
       "eGSystem": "npr. Sustav",
       "newFolder": "Nova mapa",
       "deleteFolder2": "Obriši mapu",
-      "deleteSnippetsInThisFolder": "Obriši „{{name}}“? Isječci u ovoj mapi postat će nekategorizirani."
+      "deleteSnippetsInThisFolder": "Obriši „{{name}}“? Isječci u ovoj mapi postat će nekategorizirani.",
+      "details": "Detalji",
+      "description": "Opis",
+      "pickASnippet": "Odaberi isječak"
     },
     "sync": {
       "notYet": "Još ne",
@@ -3625,7 +3639,9 @@
       "disable": "Onemogući",
       "yourPassword": "Vaša lozinka",
       "n2faIsEnabled": "2FA je omogućen",
-      "n2faIsNotEnabled": "2FA nije omogućen"
+      "n2faIsNotEnabled": "2FA nije omogućen",
+      "code": "Kod",
+      "copySecret": "Kopiraj tajnu"
     },
     "language": {
       "label": "Jezik",

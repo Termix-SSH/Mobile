@@ -858,7 +858,8 @@
       "retrying": "מנסה שוב ({{value}}/{{value2}})",
       "waitingS": "ממתין {{value}} שניות",
       "waiting": "ממתין",
-      "disconnected": "נתק"
+      "disconnected": "נתק",
+      "copyLocalEndpoint": "העתק כתובת מקומית"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "מפעיל מנהרה על פורט {{sourcePort}}",
@@ -876,7 +877,8 @@
       "failedToFetchTunnelStatuses": "נכשל בשליפת סטטוסים של מנהרות",
       "thisBuildCanTOpen": "גרסה זו לא יכולה לפתוח מנהרות על ה-{{deviceWord}}.",
       "sourceHostNotFound": "מארח המקור לא נמצא",
-      "endpointHostNotFound": "מארח הקצה לא נמצא: {{endpointHost}}"
+      "endpointHostNotFound": "מארח הקצה לא נמצא: {{endpointHost}}",
+      "refresh": "רענן"
     },
     "tunnelsCard": {
       "tunnels": "מנהרות",
@@ -1451,7 +1453,9 @@
       },
       "portsWidget": {
         "listeningPorts": "יציאות מקשיבות",
-        "noListeningPorts": "אין יציאות מקשיבות"
+        "noListeningPorts": "אין יציאות מקשיבות",
+        "port": "פורט",
+        "process": "תהליך"
       },
       "processesWidget": {
         "sortBy": "מיון לפי {{label}}",
@@ -1607,7 +1611,12 @@
       "cancel": "ביטול",
       "couldNotLoadHistory": "לא ניתן לטעון היסטוריה",
       "couldNotCancel": "לא ניתן לבטל",
-      "couldNotUndo": "לא ניתן לבטל פעולה"
+      "couldNotUndo": "לא ניתן לבטל פעולה",
+      "action": "פעולה",
+      "host": "מארח",
+      "result": "תוצאה",
+      "when": "מתי",
+      "state": "מצב"
     },
     "api": {
       "needsApproval": "דורש אישור",
@@ -1867,7 +1876,9 @@
       "runOn_other": "להריץ את {{name}} על {{count}} מארחים?",
       "hostsPicked_one": "מארח אחד נבחר",
       "hostsPicked_two": "{{count}} מארחים נבחרו",
-      "hostsPicked_other": "{{count}} מארחים נבחרו"
+      "hostsPicked_other": "{{count}} מארחים נבחרו",
+      "phone": "טלפון",
+      "server": "שרת"
     },
     "snippetsBar": {
       "searchSnippets": "חפש קטעי קוד",
@@ -3482,7 +3493,10 @@
       "eGSystem": "למשל: מערכת",
       "newFolder": "תיקייה חדשה",
       "deleteFolder2": "מחק תיקייה",
-      "deleteSnippetsInThisFolder": "למחוק את \"{{name}}\"? ה-snippets בתיקייה זו יהפכו ללא מסווגים."
+      "deleteSnippetsInThisFolder": "למחוק את \"{{name}}\"? ה-snippets בתיקייה זו יהפכו ללא מסווגים.",
+      "details": "פרטים",
+      "description": "תיאור",
+      "pickASnippet": "בחר קטע קוד"
     },
     "sync": {
       "notYet": "עדיין לא",
@@ -3625,7 +3639,9 @@
       "disable": "השבת",
       "yourPassword": "הסיסמה שלך",
       "n2faIsEnabled": "2FA מופעל",
-      "n2faIsNotEnabled": "2FA אינו מופעל"
+      "n2faIsNotEnabled": "2FA אינו מופעל",
+      "code": "קוד",
+      "copySecret": "העתק סוד"
     },
     "language": {
       "label": "שפה",

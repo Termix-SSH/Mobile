@@ -864,7 +864,8 @@
       "retrying": "Ponovni poskus ({{value}}/{{value2}})",
       "waitingS": "Čakanje {{value}}s",
       "waiting": "Čakanje",
-      "disconnected": "Prekinjeno"
+      "disconnected": "Prekinjeno",
+      "copyLocalEndpoint": "Kopiraj lokalni naslov"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "Zagon tunela na vratih {{sourcePort}}",
@@ -882,7 +883,8 @@
       "failedToFetchTunnelStatuses": "Ni bilo mogoče pridobiti stanj tunelov",
       "thisBuildCanTOpen": "Ta zgradba ne more odpreti tunelov na {{deviceWord}}.",
       "sourceHostNotFound": "Virovni gostitelj ni najden",
-      "endpointHostNotFound": "Končni gostitelj ni najden: {{endpointHost}}"
+      "endpointHostNotFound": "Končni gostitelj ni najden: {{endpointHost}}",
+      "refresh": "Osveži"
     },
     "tunnelsCard": {
       "tunnels": "Tunieli",
@@ -1459,7 +1461,9 @@
       },
       "portsWidget": {
         "listeningPorts": "Poslušajoči porti",
-        "noListeningPorts": "Ni poslušajočih portov"
+        "noListeningPorts": "Ni poslušajočih portov",
+        "port": "Vrata",
+        "process": "Postopek"
       },
       "processesWidget": {
         "sortBy": "Razvrsti po {{label}}",
@@ -1616,7 +1620,12 @@
       "cancel": "Prekliči",
       "couldNotLoadHistory": "Zgodovine ni bilo mogoče naložiti",
       "couldNotCancel": "Preklica ni bilo mogoče izvesti",
-      "couldNotUndo": "Razveljavitve ni bilo mogoče izvesti"
+      "couldNotUndo": "Razveljavitve ni bilo mogoče izvesti",
+      "action": "Dejanje",
+      "host": "Gostitelj",
+      "result": "Rezultat",
+      "when": "Kdaj",
+      "state": "Stanje"
     },
     "api": {
       "needsApproval": "Zahteva odobritev",
@@ -1878,7 +1887,9 @@
       "hostsPicked_one": "{{count}} gostitelj izbran",
       "hostsPicked_two": "{{count}} gostitelja izbrana",
       "hostsPicked_few": "{{count}} gostitelji izbrani",
-      "hostsPicked_other": "{{count}} gostiteljev izbranih"
+      "hostsPicked_other": "{{count}} gostiteljev izbranih",
+      "phone": "Telefon",
+      "server": "Strežnik"
     },
     "snippetsBar": {
       "searchSnippets": "Poišči utripke",
@@ -3502,7 +3513,10 @@
       "eGSystem": "npr. Sistem",
       "newFolder": "Nova mapa",
       "deleteFolder2": "Izbriši mapo",
-      "deleteSnippetsInThisFolder": "Izbriši \"{{name}}\"? Odločki v tej mapi bodo postali neurejeni."
+      "deleteSnippetsInThisFolder": "Izbriši \"{{name}}\"? Odločki v tej mapi bodo postali neurejeni.",
+      "details": "Podrobnosti",
+      "description": "Opis",
+      "pickASnippet": "Izberite odlomek"
     },
     "sync": {
       "notYet": "Še ne",
@@ -3645,7 +3659,9 @@
       "disable": "Onemogoči",
       "yourPassword": "Vaše geslo",
       "n2faIsEnabled": "2FA je omogočen",
-      "n2faIsNotEnabled": "2FA ni omogočen"
+      "n2faIsNotEnabled": "2FA ni omogočen",
+      "code": "Koda",
+      "copySecret": "Kopiraj skrivnost"
     },
     "language": {
       "label": "Jezik",

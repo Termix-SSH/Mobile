@@ -846,7 +846,8 @@
       "retrying": "Đang thử lại ({{value}}/{{value2}})",
       "waitingS": "Đang chờ {{value}}s",
       "waiting": "Đang chờ",
-      "disconnected": "Đã ngắt kết nối"
+      "disconnected": "Đã ngắt kết nối",
+      "copyLocalEndpoint": "Sao chép địa chỉ cục bộ"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "Đang khởi động đường hầm trên cổng {{sourcePort}}",
@@ -864,7 +865,8 @@
       "failedToFetchTunnelStatuses": "Không thể lấy trạng thái đường hầm",
       "thisBuildCanTOpen": "Phiên bản này không thể mở đường hầm trên {{deviceWord}}.",
       "sourceHostNotFound": "Không tìm thấy máy chủ nguồn",
-      "endpointHostNotFound": "Không tìm thấy máy chủ đầu cuối: {{endpointHost}}"
+      "endpointHostNotFound": "Không tìm thấy máy chủ đầu cuối: {{endpointHost}}",
+      "refresh": "Làm mới"
     },
     "tunnelsCard": {
       "tunnels": "Đường hầm",
@@ -1435,7 +1437,9 @@
       },
       "portsWidget": {
         "listeningPorts": "Cổng đang lắng nghe",
-        "noListeningPorts": "Không có cổng đang lắng nghe"
+        "noListeningPorts": "Không có cổng đang lắng nghe",
+        "port": "Cổng",
+        "process": "Quá trình"
       },
       "processesWidget": {
         "sortBy": "Sắp xếp theo {{label}}",
@@ -1589,7 +1593,12 @@
       "cancel": "Hủy",
       "couldNotLoadHistory": "Không thể tải lịch sử",
       "couldNotCancel": "Không thể hủy",
-      "couldNotUndo": "Không thể hoàn tác"
+      "couldNotUndo": "Không thể hoàn tác",
+      "action": "Hành động",
+      "host": "Máy chủ",
+      "result": "Kết quả",
+      "when": "Thời gian",
+      "state": "Trạng thái"
     },
     "api": {
       "needsApproval": "Cần phê duyệt",
@@ -1845,7 +1854,9 @@
       "workedFailed": "{{value}} thành công, {{failed}} thất bại",
       "runOn2": "Chạy trên",
       "runOn_other": "Chạy {{name}} trên {{count}} máy chủ?",
-      "hostsPicked_other": "Đã chọn {{count}} máy chủ"
+      "hostsPicked_other": "Đã chọn {{count}} máy chủ",
+      "phone": "Điện thoại",
+      "server": "Máy chủ"
     },
     "snippetsBar": {
       "searchSnippets": "Tìm kiếm mảnh lệnh",
@@ -3442,7 +3453,10 @@
       "eGSystem": "vd. Hệ thống",
       "newFolder": "Thư mục mới",
       "deleteFolder2": "Xóa thư mục",
-      "deleteSnippetsInThisFolder": "Xóa \"{{name}}\"? Các đoạn lệnh trong thư mục này sẽ trở thành không phân loại."
+      "deleteSnippetsInThisFolder": "Xóa \"{{name}}\"? Các đoạn lệnh trong thư mục này sẽ trở thành không phân loại.",
+      "details": "Chi tiết",
+      "description": "Mô tả",
+      "pickASnippet": "Chọn một đoạn lệnh"
     },
     "sync": {
       "notYet": "Chưa",
@@ -3585,7 +3599,9 @@
       "disable": "Tắt",
       "yourPassword": "Mật khẩu của bạn",
       "n2faIsEnabled": "2FA đã bật",
-      "n2faIsNotEnabled": "2FA chưa bật"
+      "n2faIsNotEnabled": "2FA chưa bật",
+      "code": "Mã",
+      "copySecret": "Sao chép bí mật"
     },
     "language": {
       "label": "Ngôn ngữ",

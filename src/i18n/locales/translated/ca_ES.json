@@ -858,7 +858,8 @@
       "retrying": "Reintentant ({{value}}/{{value2}})",
       "waitingS": "Esperant {{value}}s",
       "waiting": "Esperant",
-      "disconnected": "Desconnectat"
+      "disconnected": "Desconnectat",
+      "copyLocalEndpoint": "Copia l'adreça local"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "Iniciant túnel al port {{sourcePort}}",
@@ -876,7 +877,8 @@
       "failedToFetchTunnelStatuses": "No s'han pogut obtenir els estats dels túnels",
       "thisBuildCanTOpen": "Aquesta versió no pot obrir túnels al {{deviceWord}}.",
       "sourceHostNotFound": "No s'ha trobat l'amfitrió d'origen",
-      "endpointHostNotFound": "No s'ha trobat l'amfitrió de destí: {{endpointHost}}"
+      "endpointHostNotFound": "No s'ha trobat l'amfitrió de destí: {{endpointHost}}",
+      "refresh": "Actualitza"
     },
     "tunnelsCard": {
       "tunnels": "Túnels",
@@ -1451,7 +1453,9 @@
       },
       "portsWidget": {
         "listeningPorts": "Ports escoltant",
-        "noListeningPorts": "Cap port escoltant"
+        "noListeningPorts": "Cap port escoltant",
+        "port": "Port",
+        "process": "Procés"
       },
       "processesWidget": {
         "sortBy": "Ordena per {{label}}",
@@ -1607,7 +1611,12 @@
       "cancel": "Cancel·la",
       "couldNotLoadHistory": "No s'ha pogut carregar l'historial",
       "couldNotCancel": "No s'ha pogut cancel·lar",
-      "couldNotUndo": "No s'ha pogut desfer"
+      "couldNotUndo": "No s'ha pogut desfer",
+      "action": "Acció",
+      "host": "Amfitrió",
+      "result": "Resultat",
+      "when": "Quan",
+      "state": "Estat"
     },
     "api": {
       "needsApproval": "Requereix aprovació",
@@ -1867,7 +1876,9 @@
       "runOn_other": "Executar {{name}} en {{count}} amfitrions?",
       "hostsPicked_one": "{{count}} amfitrió seleccionat",
       "hostsPicked_many": "{{count}} amfitrions seleccionats",
-      "hostsPicked_other": "{{count}} amfitrions seleccionats"
+      "hostsPicked_other": "{{count}} amfitrions seleccionats",
+      "phone": "Telèfon",
+      "server": "Servidor"
     },
     "snippetsBar": {
       "searchSnippets": "Cerca fragments",
@@ -3482,7 +3493,10 @@
       "eGSystem": "p. ex. Sistema",
       "newFolder": "Nova carpeta",
       "deleteFolder2": "Suprimeix la carpeta",
-      "deleteSnippetsInThisFolder": "Vols suprimir «{{name}}»? Els fragments d'aquesta carpeta quedaran sense categoria."
+      "deleteSnippetsInThisFolder": "Vols suprimir «{{name}}»? Els fragments d'aquesta carpeta quedaran sense categoria.",
+      "details": "Detalls",
+      "description": "Descripció",
+      "pickASnippet": "Tria un fragment"
     },
     "sync": {
       "notYet": "Encara no",
@@ -3625,7 +3639,9 @@
       "disable": "Desactiva",
       "yourPassword": "La teva contrasenya",
       "n2faIsEnabled": "L'autenticació de dos factors està activada",
-      "n2faIsNotEnabled": "L'autenticació de dos factors no està activada"
+      "n2faIsNotEnabled": "L'autenticació de dos factors no està activada",
+      "code": "Codi",
+      "copySecret": "Copia el secret"
     },
     "language": {
       "label": "Idioma",

@@ -846,7 +846,8 @@
       "retrying": "リトライ中（{{value}}/{{value2}}）",
       "waitingS": "{{value}}秒待機中",
       "waiting": "待機中",
-      "disconnected": "切断済み"
+      "disconnected": "切断済み",
+      "copyLocalEndpoint": "ローカルアドレスをコピー"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "ポート {{sourcePort}} でトンネルを開始しています",
@@ -864,7 +865,8 @@
       "failedToFetchTunnelStatuses": "トンネルのステータスの取得に失敗しました",
       "thisBuildCanTOpen": "このビルドでは{{deviceWord}}上でトンネルを開くことができません。",
       "sourceHostNotFound": "ソースホストが見つかりません",
-      "endpointHostNotFound": "エンドポイントホストが見つかりません: {{endpointHost}}"
+      "endpointHostNotFound": "エンドポイントホストが見つかりません: {{endpointHost}}",
+      "refresh": "更新"
     },
     "tunnelsCard": {
       "tunnels": "トンネル",
@@ -1435,7 +1437,9 @@
       },
       "portsWidget": {
         "listeningPorts": "リスニングポート",
-        "noListeningPorts": "リスニングポートがありません"
+        "noListeningPorts": "リスニングポートがありません",
+        "port": "ポート",
+        "process": "プロセス"
       },
       "processesWidget": {
         "sortBy": "{{label}} で並べ替え",
@@ -1589,7 +1593,12 @@
       "cancel": "キャンセル",
       "couldNotLoadHistory": "履歴を読み込めませんでした",
       "couldNotCancel": "キャンセルできませんでした",
-      "couldNotUndo": "元に戻せませんでした"
+      "couldNotUndo": "元に戻せませんでした",
+      "action": "アクション",
+      "host": "ホスト",
+      "result": "結果",
+      "when": "日時",
+      "state": "状態"
     },
     "api": {
       "needsApproval": "承認が必要",
@@ -1845,7 +1854,9 @@
       "workedFailed": "{{value}} 件成功、{{failed}} 件失敗",
       "runOn2": "実行先",
       "runOn_other": "{{count}} 件のホストで {{name}} を実行しますか？",
-      "hostsPicked_other": "{{count}} 件のホストを選択済み"
+      "hostsPicked_other": "{{count}} 件のホストを選択済み",
+      "phone": "電話",
+      "server": "サーバー"
     },
     "snippetsBar": {
       "searchSnippets": "スニペットを検索",
@@ -3442,7 +3453,10 @@
       "eGSystem": "例: システム",
       "newFolder": "新しいフォルダ",
       "deleteFolder2": "フォルダを削除",
-      "deleteSnippetsInThisFolder": "「{{name}}」を削除しますか？このフォルダ内のスニペットは未分類になります。"
+      "deleteSnippetsInThisFolder": "「{{name}}」を削除しますか？このフォルダ内のスニペットは未分類になります。",
+      "details": "詳細",
+      "description": "説明",
+      "pickASnippet": "スニペットを選択"
     },
     "sync": {
       "notYet": "まだ",
@@ -3585,7 +3599,9 @@
       "disable": "無効化",
       "yourPassword": "パスワード",
       "n2faIsEnabled": "2FAが有効です",
-      "n2faIsNotEnabled": "2FAが無効です"
+      "n2faIsNotEnabled": "2FAが無効です",
+      "code": "コード",
+      "copySecret": "シークレットをコピー"
     },
     "language": {
       "label": "言語",

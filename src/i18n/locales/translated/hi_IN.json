@@ -852,7 +852,8 @@
       "retrying": "पुनः प्रयास हो रहा है ({{value}}/{{value2}})",
       "waitingS": "{{value}} सेकंड प्रतीक्षारत",
       "waiting": "प्रतीक्षारत",
-      "disconnected": "डिस्कनेक्ट किया गया"
+      "disconnected": "डिस्कनेक्ट किया गया",
+      "copyLocalEndpoint": "स्थानीय पता कॉपी करें"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "पोर्ट {{sourcePort}} पर टनल शुरू हो रही है",
@@ -870,7 +871,8 @@
       "failedToFetchTunnelStatuses": "टनल स्थितियां प्राप्त करने में विफल",
       "thisBuildCanTOpen": "यह बिल्ड {{deviceWord}} पर टनल नहीं खोल सकता।",
       "sourceHostNotFound": "स्रोत होस्ट नहीं मिला",
-      "endpointHostNotFound": "एंडपॉइंट होस्ट नहीं मिला: {{endpointHost}}"
+      "endpointHostNotFound": "एंडपॉइंट होस्ट नहीं मिला: {{endpointHost}}",
+      "refresh": "रिफ़्रेश करें"
     },
     "tunnelsCard": {
       "tunnels": "टनल",
@@ -1443,7 +1445,9 @@
       },
       "portsWidget": {
         "listeningPorts": "सुन रहे पोर्ट",
-        "noListeningPorts": "कोई सुन रहे पोर्ट नहीं"
+        "noListeningPorts": "कोई सुन रहे पोर्ट नहीं",
+        "port": "पोर्ट",
+        "process": "प्रक्रिया"
       },
       "processesWidget": {
         "sortBy": "{{label}} के अनुसार क्रमबद्ध करें",
@@ -1598,7 +1602,12 @@
       "cancel": "रद्द करें",
       "couldNotLoadHistory": "इतिहास लोड नहीं हो सका",
       "couldNotCancel": "रद्द नहीं किया जा सका",
-      "couldNotUndo": "पूर्ववत नहीं किया जा सका"
+      "couldNotUndo": "पूर्ववत नहीं किया जा सका",
+      "action": "कार्रवाई",
+      "host": "होस्ट",
+      "result": "परिणाम",
+      "when": "कब",
+      "state": "स्थिति"
     },
     "api": {
       "needsApproval": "अनुमोदन की आवश्यकता है",
@@ -1856,7 +1865,9 @@
       "runOn_one": "{{count}} होस्ट पर {{name}} चलाएं?",
       "runOn_other": "{{count}} होस्ट्स पर {{name}} चलाएं?",
       "hostsPicked_one": "{{count}} होस्ट चुना गया",
-      "hostsPicked_other": "{{count}} होस्ट्स चुने गए"
+      "hostsPicked_other": "{{count}} होस्ट्स चुने गए",
+      "phone": "फ़ोन",
+      "server": "सर्वर"
     },
     "snippetsBar": {
       "searchSnippets": "स्निपेट्स खोजें",
@@ -3462,7 +3473,10 @@
       "eGSystem": "उदा. सिस्टम",
       "newFolder": "नया फ़ोल्डर",
       "deleteFolder2": "फ़ोल्डर हटाएं",
-      "deleteSnippetsInThisFolder": "\"{{name}}\" हटाएं? इस फ़ोल्डर में मौजूद स्निपेट अश्रेणीबद्ध हो जाएंगे।"
+      "deleteSnippetsInThisFolder": "\"{{name}}\" हटाएं? इस फ़ोल्डर में मौजूद स्निपेट अश्रेणीबद्ध हो जाएंगे।",
+      "details": "विवरण",
+      "description": "विवरण",
+      "pickASnippet": "एक स्निपेट चुनें"
     },
     "sync": {
       "notYet": "अभी तक नहीं",
@@ -3605,7 +3619,9 @@
       "disable": "अक्षम करें",
       "yourPassword": "आपका पासवर्ड",
       "n2faIsEnabled": "2FA सक्षम है",
-      "n2faIsNotEnabled": "2FA सक्षम नहीं है"
+      "n2faIsNotEnabled": "2FA सक्षम नहीं है",
+      "code": "कोड",
+      "copySecret": "गुप्त कोड कॉपी करें"
     },
     "language": {
       "label": "भाषा",

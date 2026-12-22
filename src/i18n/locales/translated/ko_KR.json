@@ -846,7 +846,8 @@
       "retrying": "재시도 중 ({{value}}/{{value2}})",
       "waitingS": "{{value}}초 대기 중",
       "waiting": "대기 중",
-      "disconnected": "연결 끊김"
+      "disconnected": "연결 끊김",
+      "copyLocalEndpoint": "로컬 주소 복사"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "포트 {{sourcePort}}에서 터널 시작 중",
@@ -864,7 +865,8 @@
       "failedToFetchTunnelStatuses": "터널 상태 가져오기 실패",
       "thisBuildCanTOpen": "이 빌드는 {{deviceWord}}에서 터널을 열 수 없습니다.",
       "sourceHostNotFound": "소스 호스트를 찾을 수 없습니다",
-      "endpointHostNotFound": "엔드포인트 호스트를 찾을 수 없습니다: {{endpointHost}}"
+      "endpointHostNotFound": "엔드포인트 호스트를 찾을 수 없습니다: {{endpointHost}}",
+      "refresh": "새로고침"
     },
     "tunnelsCard": {
       "tunnels": "터널",
@@ -1434,7 +1436,9 @@
       },
       "portsWidget": {
         "listeningPorts": "리스닝 포트",
-        "noListeningPorts": "리스닝 포트 없음"
+        "noListeningPorts": "리스닝 포트 없음",
+        "port": "포트",
+        "process": "프로세스"
       },
       "processesWidget": {
         "sortBy": "{{label}} 기준 정렬",
@@ -1588,7 +1592,12 @@
       "cancel": "취소",
       "couldNotLoadHistory": "기록을 로드할 수 없습니다",
       "couldNotCancel": "취소할 수 없습니다",
-      "couldNotUndo": "되돌릴 수 없습니다"
+      "couldNotUndo": "되돌릴 수 없습니다",
+      "action": "작업",
+      "host": "호스트",
+      "result": "결과",
+      "when": "시간",
+      "state": "상태"
     },
     "api": {
       "needsApproval": "승인 필요",
@@ -1844,7 +1853,9 @@
       "workedFailed": "{{value}}개 성공, {{failed}}개 실패",
       "runOn2": "실행 대상",
       "runOn_other": "{{count}}개 호스트에서 {{name}}을(를) 실행하시겠습니까?",
-      "hostsPicked_other": "{{count}}개 호스트 선택됨"
+      "hostsPicked_other": "{{count}}개 호스트 선택됨",
+      "phone": "전화",
+      "server": "서버"
     },
     "snippetsBar": {
       "searchSnippets": "스니펫 검색",
@@ -3441,7 +3452,10 @@
       "eGSystem": "예: 시스템",
       "newFolder": "새 폴더",
       "deleteFolder2": "폴더 삭제",
-      "deleteSnippetsInThisFolder": "\"{{name}}\"을(를) 삭제하시겠습니까? 이 폴더의 스니펫은 분류되지 않은 항목이 됩니다."
+      "deleteSnippetsInThisFolder": "\"{{name}}\"을(를) 삭제하시겠습니까? 이 폴더의 스니펫은 분류되지 않은 항목이 됩니다.",
+      "details": "자세히",
+      "description": "설명",
+      "pickASnippet": "스니펫 선택"
     },
     "sync": {
       "notYet": "아직 아님",
@@ -3584,7 +3598,9 @@
       "disable": "비활성화",
       "yourPassword": "비밀번호",
       "n2faIsEnabled": "2FA가 활성화됨",
-      "n2faIsNotEnabled": "2FA가 활성화되지 않음"
+      "n2faIsNotEnabled": "2FA가 활성화되지 않음",
+      "code": "코드",
+      "copySecret": "비밀번호 복사"
     },
     "language": {
       "label": "언어",

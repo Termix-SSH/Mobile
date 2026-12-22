@@ -845,7 +845,8 @@
       "retrying": "重試中（{{value}}/{{value2}}）",
       "waitingS": "等待 {{value}} 秒",
       "waiting": "等待中",
-      "disconnected": "已斷開連線"
+      "disconnected": "已斷開連線",
+      "copyLocalEndpoint": "複製本機位址"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "正在埠號 {{sourcePort}} 上啟動隧道",
@@ -863,7 +864,8 @@
       "failedToFetchTunnelStatuses": "無法取得隧道狀態",
       "thisBuildCanTOpen": "此版本無法在 {{deviceWord}} 上開啟隧道。",
       "sourceHostNotFound": "找不到來源主機",
-      "endpointHostNotFound": "找不到端點主機：{{endpointHost}}"
+      "endpointHostNotFound": "找不到端點主機：{{endpointHost}}",
+      "refresh": "重新整理"
     },
     "tunnelsCard": {
       "tunnels": "隧道",
@@ -1434,7 +1436,9 @@
       },
       "portsWidget": {
         "listeningPorts": "監聽埠",
-        "noListeningPorts": "沒有監聽埠"
+        "noListeningPorts": "沒有監聽埠",
+        "port": "連接埠",
+        "process": "程序"
       },
       "processesWidget": {
         "sortBy": "依 {{label}} 排序",
@@ -1588,7 +1592,12 @@
       "cancel": "取消",
       "couldNotLoadHistory": "無法載入記錄",
       "couldNotCancel": "無法取消",
-      "couldNotUndo": "無法復原"
+      "couldNotUndo": "無法復原",
+      "action": "動作",
+      "host": "主機",
+      "result": "結果",
+      "when": "時間",
+      "state": "狀態"
     },
     "api": {
       "needsApproval": "需要核准",
@@ -1844,7 +1853,9 @@
       "workedFailed": "{{value}} 成功，{{failed}} 失敗",
       "runOn2": "執行於",
       "runOn_other": "要在 {{count}} 個主機上執行 {{name}} 嗎？",
-      "hostsPicked_other": "已選擇 {{count}} 個主機"
+      "hostsPicked_other": "已選擇 {{count}} 個主機",
+      "phone": "手機",
+      "server": "伺服器"
     },
     "snippetsBar": {
       "searchSnippets": "搜尋程式碼片段",
@@ -3441,7 +3452,10 @@
       "eGSystem": "例如：系統",
       "newFolder": "新增資料夾",
       "deleteFolder2": "刪除資料夾",
-      "deleteSnippetsInThisFolder": "刪除「{{name}}」？此資料夾中的程式碼片段將變為未分類。"
+      "deleteSnippetsInThisFolder": "刪除「{{name}}」？此資料夾中的程式碼片段將變為未分類。",
+      "details": "詳細資訊",
+      "description": "說明",
+      "pickASnippet": "選擇一個程式碼片段"
     },
     "sync": {
       "notYet": "尚未",
@@ -3584,7 +3598,9 @@
       "disable": "停用",
       "yourPassword": "您的密碼",
       "n2faIsEnabled": "已啟用 2FA",
-      "n2faIsNotEnabled": "未啟用 2FA"
+      "n2faIsNotEnabled": "未啟用 2FA",
+      "code": "驗證碼",
+      "copySecret": "複製金鑰"
     },
     "language": {
       "label": "語言",

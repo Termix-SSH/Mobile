@@ -852,7 +852,8 @@
       "retrying": "Yeniden deneniyor ({{value}}/{{value2}})",
       "waitingS": "Bekleniyor {{value}}s",
       "waiting": "Bekleniyor",
-      "disconnected": "Bağlantı Kesildi"
+      "disconnected": "Bağlantı Kesildi",
+      "copyLocalEndpoint": "Yerel adresi kopyala"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "{{sourcePort}} bağlantı noktasında tünel başlatılıyor",
@@ -870,7 +871,8 @@
       "failedToFetchTunnelStatuses": "Tünel durumları alınamadı",
       "thisBuildCanTOpen": "Bu sürüm {{deviceWord}} üzerinde tünel açamaz.",
       "sourceHostNotFound": "Kaynak sunucu bulunamadı",
-      "endpointHostNotFound": "Uç nokta sunucusu bulunamadı: {{endpointHost}}"
+      "endpointHostNotFound": "Uç nokta sunucusu bulunamadı: {{endpointHost}}",
+      "refresh": "Yenile"
     },
     "tunnelsCard": {
       "tunnels": "Tüneller",
@@ -1443,7 +1445,9 @@
       },
       "portsWidget": {
         "listeningPorts": "Dinleyen Portlar",
-        "noListeningPorts": "Dinleyen port yok"
+        "noListeningPorts": "Dinleyen port yok",
+        "port": "Port",
+        "process": "İşlem"
       },
       "processesWidget": {
         "sortBy": "{{label}}'a göre sırala",
@@ -1598,7 +1602,12 @@
       "cancel": "İptal",
       "couldNotLoadHistory": "Geçmiş yüklenemedi",
       "couldNotCancel": "İptal edilemedi",
-      "couldNotUndo": "Geri alınamadı"
+      "couldNotUndo": "Geri alınamadı",
+      "action": "Eylem",
+      "host": "Ana Bilgisayar",
+      "result": "Sonuç",
+      "when": "Zaman",
+      "state": "Durum"
     },
     "api": {
       "needsApproval": "Onay gerekiyor",
@@ -1856,7 +1865,9 @@
       "runOn_one": "{{name}} {{count}} sunucuda çalıştırılsın mı?",
       "runOn_other": "{{name}} {{count}} sunucuda çalıştırılsın mı?",
       "hostsPicked_one": "{{count}} sunucu seçildi",
-      "hostsPicked_other": "{{count}} sunucu seçildi"
+      "hostsPicked_other": "{{count}} sunucu seçildi",
+      "phone": "Telefon",
+      "server": "Sunucu"
     },
     "snippetsBar": {
       "searchSnippets": "Kod parçacıkları ara",
@@ -3462,7 +3473,10 @@
       "eGSystem": "örn. Sistem",
       "newFolder": "Yeni Klasör",
       "deleteFolder2": "Klasörü Sil",
-      "deleteSnippetsInThisFolder": "\"{{name}}\" silinsin mi? Bu klasördeki snippetler kategorisiz hale gelecektir."
+      "deleteSnippetsInThisFolder": "\"{{name}}\" silinsin mi? Bu klasördeki snippetler kategorisiz hale gelecektir.",
+      "details": "Ayrıntılar",
+      "description": "Açıklama",
+      "pickASnippet": "Bir komut parçası seç"
     },
     "sync": {
       "notYet": "Henüz değil",
@@ -3605,7 +3619,9 @@
       "disable": "Devre Dışı Bırak",
       "yourPassword": "Şifreniz",
       "n2faIsEnabled": "2FA etkin",
-      "n2faIsNotEnabled": "2FA etkin değil"
+      "n2faIsNotEnabled": "2FA etkin değil",
+      "code": "Kod",
+      "copySecret": "Sırrı kopyala"
     },
     "language": {
       "label": "Dil",

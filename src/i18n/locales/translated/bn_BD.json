@@ -852,7 +852,8 @@
       "retrying": "পুনরায় চেষ্টা করা হচ্ছে ({{value}}/{{value2}})",
       "waitingS": "{{value}} সেকেন্ড অপেক্ষা করা হচ্ছে",
       "waiting": "অপেক্ষা করা হচ্ছে",
-      "disconnected": "সংযোগ বিচ্ছিন্ন"
+      "disconnected": "সংযোগ বিচ্ছিন্ন",
+      "copyLocalEndpoint": "স্থানীয় ঠিকানা কপি করুন"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "পোর্ট {{sourcePort}}-এ টানেল শুরু করা হচ্ছে",
@@ -870,7 +871,8 @@
       "failedToFetchTunnelStatuses": "টানেল স্ট্যাটাস ফেচ করতে ব্যর্থ হয়েছে",
       "thisBuildCanTOpen": "এই বিল্ডটি {{deviceWord}}-এ টানেল খুলতে পারে না।",
       "sourceHostNotFound": "সোর্স হোস্ট পাওয়া যায়নি",
-      "endpointHostNotFound": "এন্ডপয়েন্ট হোস্ট পাওয়া যায়নি: {{endpointHost}}"
+      "endpointHostNotFound": "এন্ডপয়েন্ট হোস্ট পাওয়া যায়নি: {{endpointHost}}",
+      "refresh": "রিফ্রেশ করুন"
     },
     "tunnelsCard": {
       "tunnels": "টানেল",
@@ -1443,7 +1445,9 @@
       },
       "portsWidget": {
         "listeningPorts": "লিসেনিং পোর্ট",
-        "noListeningPorts": "কোনো লিসেনিং পোর্ট নেই"
+        "noListeningPorts": "কোনো লিসেনিং পোর্ট নেই",
+        "port": "পোর্ট",
+        "process": "প্রসেস"
       },
       "processesWidget": {
         "sortBy": "{{label}} অনুযায়ী সাজান",
@@ -1598,7 +1602,12 @@
       "cancel": "বাতিল",
       "couldNotLoadHistory": "ইতিহাস লোড করা যায়নি",
       "couldNotCancel": "বাতিল করা যায়নি",
-      "couldNotUndo": "পূর্বাবস্থায় ফেরানো যায়নি"
+      "couldNotUndo": "পূর্বাবস্থায় ফেরানো যায়নি",
+      "action": "অ্যাকশন",
+      "host": "হোস্ট",
+      "result": "ফলাফল",
+      "when": "কখন",
+      "state": "অবস্থা"
     },
     "api": {
       "needsApproval": "অনুমোদন প্রয়োজন",
@@ -1856,7 +1865,9 @@
       "runOn_one": "{{count}} হোস্টে {{name}} চালাবেন?",
       "runOn_other": "{{count}} হোস্টে {{name}} চালাবেন?",
       "hostsPicked_one": "{{count}} হোস্ট নির্বাচিত",
-      "hostsPicked_other": "{{count}} হোস্ট নির্বাচিত"
+      "hostsPicked_other": "{{count}} হোস্ট নির্বাচিত",
+      "phone": "ফোন",
+      "server": "সার্ভার"
     },
     "snippetsBar": {
       "searchSnippets": "স্নিপেট খুঁজুন",
@@ -3462,7 +3473,10 @@
       "eGSystem": "যেমন: সিস্টেম",
       "newFolder": "নতুন ফোল্ডার",
       "deleteFolder2": "ফোল্ডার মুছে ফেলুন",
-      "deleteSnippetsInThisFolder": "\"{{name}}\" মুছে ফেলবেন? এই ফোল্ডারে থাকা স্নিপেটগুলো অন্তর্ভুক্ত না করা হবে।"
+      "deleteSnippetsInThisFolder": "\"{{name}}\" মুছে ফেলবেন? এই ফোল্ডারে থাকা স্নিপেটগুলো অন্তর্ভুক্ত না করা হবে।",
+      "details": "বিস্তারিত",
+      "description": "বিবরণ",
+      "pickASnippet": "একটি স্নিপেট নির্বাচন করুন"
     },
     "sync": {
       "notYet": "এখনও নয়",
@@ -3605,7 +3619,9 @@
       "disable": "নিষ্ক্রিয় করুন",
       "yourPassword": "আপনার পাসওয়ার্ড",
       "n2faIsEnabled": "২এফএ সক্রিয়",
-      "n2faIsNotEnabled": "২এফএ সক্রিয় নয়"
+      "n2faIsNotEnabled": "২এফএ সক্রিয় নয়",
+      "code": "কোড",
+      "copySecret": "সিক্রেট কপি করুন"
     },
     "language": {
       "label": "ভাষা",

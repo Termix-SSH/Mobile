@@ -852,7 +852,8 @@
       "retrying": "Újrapróbálkozás ({{value}}/{{value2}})",
       "waitingS": "Várakozás {{value}} mp",
       "waiting": "Várakozás",
-      "disconnected": "Leválasztva"
+      "disconnected": "Leválasztva",
+      "copyLocalEndpoint": "Helyi cím másolása"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "Alagút indítása a(z) {{sourcePort}} porton",
@@ -870,7 +871,8 @@
       "failedToFetchTunnelStatuses": "Nem sikerült lekérni az alagutak állapotát",
       "thisBuildCanTOpen": "Ez a verzió nem tud alagutakat nyitni a(z) {{deviceWord}}-on.",
       "sourceHostNotFound": "A forrás gazdagép nem található",
-      "endpointHostNotFound": "A végpont gazdagép nem található: {{endpointHost}}"
+      "endpointHostNotFound": "A végpont gazdagép nem található: {{endpointHost}}",
+      "refresh": "Frissítés"
     },
     "tunnelsCard": {
       "tunnels": "Alagutak",
@@ -1443,7 +1445,9 @@
       },
       "portsWidget": {
         "listeningPorts": "Figyelő portok",
-        "noListeningPorts": "Nincs figyelő port"
+        "noListeningPorts": "Nincs figyelő port",
+        "port": "Port",
+        "process": "Folyamat"
       },
       "processesWidget": {
         "sortBy": "Rendezés: {{label}}",
@@ -1598,7 +1602,12 @@
       "cancel": "Mégse",
       "couldNotLoadHistory": "Nem sikerült betölteni az előzményeket",
       "couldNotCancel": "Nem sikerült megszakítani",
-      "couldNotUndo": "Nem sikerült visszavonni"
+      "couldNotUndo": "Nem sikerült visszavonni",
+      "action": "Művelet",
+      "host": "Host",
+      "result": "Eredmény",
+      "when": "Időpont",
+      "state": "Állapot"
     },
     "api": {
       "needsApproval": "Jóváhagyás szükséges",
@@ -1856,7 +1865,9 @@
       "runOn_one": "Futtatja a(z) {{name}}-t {{count}} gazdagépen?",
       "runOn_other": "Futtatja a(z) {{name}}-t {{count}} gazdagépen?",
       "hostsPicked_one": "{{count}} gazdagép kiválasztva",
-      "hostsPicked_other": "{{count}} gazdagép kiválasztva"
+      "hostsPicked_other": "{{count}} gazdagép kiválasztva",
+      "phone": "Telefon",
+      "server": "Szerver"
     },
     "snippetsBar": {
       "searchSnippets": "Kódvázlatok keresése",
@@ -3462,7 +3473,10 @@
       "eGSystem": "pl. Rendszer",
       "newFolder": "Új mappa",
       "deleteFolder2": "Mappa törlése",
-      "deleteSnippetsInThisFolder": "Törli a(z) \"{{name}}\" mappát? A mappában lévő snippetek kategóriátlanok lesznek."
+      "deleteSnippetsInThisFolder": "Törli a(z) \"{{name}}\" mappát? A mappában lévő snippetek kategóriátlanok lesznek.",
+      "details": "Részletek",
+      "description": "Leírás",
+      "pickASnippet": "Válasszon egy kódrészletet"
     },
     "sync": {
       "notYet": "Még nem",
@@ -3605,7 +3619,9 @@
       "disable": "Letiltás",
       "yourPassword": "A jelszavad",
       "n2faIsEnabled": "A 2FA engedélyezve van",
-      "n2faIsNotEnabled": "A 2FA nincs engedélyezve"
+      "n2faIsNotEnabled": "A 2FA nincs engedélyezve",
+      "code": "Kód",
+      "copySecret": "Titok másolása"
     },
     "language": {
       "label": "Nyelv",

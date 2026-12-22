@@ -846,7 +846,8 @@
       "retrying": "กำลังลองใหม่ ({{value}}/{{value2}})",
       "waitingS": "รอ {{value}} วินาที",
       "waiting": "กำลังรอ",
-      "disconnected": "ตัดการเชื่อมต่อแล้ว"
+      "disconnected": "ตัดการเชื่อมต่อแล้ว",
+      "copyLocalEndpoint": "คัดลอกที่อยู่ท้องถิ่น"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "กำลังเริ่ม tunnel บน port {{sourcePort}}",
@@ -864,7 +865,8 @@
       "failedToFetchTunnelStatuses": "ไม่สามารถดึงสถานะ tunnel ได้",
       "thisBuildCanTOpen": "เวอร์ชันนี้ไม่สามารถเปิด tunnel บน {{deviceWord}} ได้",
       "sourceHostNotFound": "ไม่พบ source host",
-      "endpointHostNotFound": "ไม่พบ endpoint host: {{endpointHost}}"
+      "endpointHostNotFound": "ไม่พบ endpoint host: {{endpointHost}}",
+      "refresh": "รีเฟรช"
     },
     "tunnelsCard": {
       "tunnels": "Tunnels",
@@ -1435,7 +1437,9 @@
       },
       "portsWidget": {
         "listeningPorts": "พอร์ตที่รับฟัง",
-        "noListeningPorts": "ไม่มีพอร์ตที่รับฟัง"
+        "noListeningPorts": "ไม่มีพอร์ตที่รับฟัง",
+        "port": "พอร์ต",
+        "process": "กระบวนการ"
       },
       "processesWidget": {
         "sortBy": "เรียงตาม {{label}}",
@@ -1589,7 +1593,12 @@
       "cancel": "ยกเลิก",
       "couldNotLoadHistory": "ไม่สามารถโหลดประวัติได้",
       "couldNotCancel": "ไม่สามารถยกเลิกได้",
-      "couldNotUndo": "ไม่สามารถย้อนกลับได้"
+      "couldNotUndo": "ไม่สามารถย้อนกลับได้",
+      "action": "การดำเนินการ",
+      "host": "โฮสต์",
+      "result": "ผลลัพธ์",
+      "when": "เมื่อไหร่",
+      "state": "สถานะ"
     },
     "api": {
       "needsApproval": "ต้องการการอนุมัติ",
@@ -1845,7 +1854,9 @@
       "workedFailed": "{{value}} สำเร็จ, {{failed}} ล้มเหลว",
       "runOn2": "รันบน",
       "runOn_other": "รัน {{name}} บน {{count}} โฮสต์?",
-      "hostsPicked_other": "เลือก {{count}} โฮสต์แล้ว"
+      "hostsPicked_other": "เลือก {{count}} โฮสต์แล้ว",
+      "phone": "โทรศัพท์",
+      "server": "เซิร์ฟเวอร์"
     },
     "snippetsBar": {
       "searchSnippets": "ค้นหา snippets",
@@ -3442,7 +3453,10 @@
       "eGSystem": "เช่น ระบบ",
       "newFolder": "สร้างโฟลเดอร์ใหม่",
       "deleteFolder2": "ลบโฟลเดอร์",
-      "deleteSnippetsInThisFolder": "ต้องการลบ \"{{name}}\" หรือไม่ Snippet ในโฟลเดอร์นี้จะถูกจัดเป็นไม่มีหมวดหมู่"
+      "deleteSnippetsInThisFolder": "ต้องการลบ \"{{name}}\" หรือไม่ Snippet ในโฟลเดอร์นี้จะถูกจัดเป็นไม่มีหมวดหมู่",
+      "details": "รายละเอียด",
+      "description": "คำอธิบาย",
+      "pickASnippet": "เลือกสแน็ปเป็ต"
     },
     "sync": {
       "notYet": "ยังไม่เคย",
@@ -3585,7 +3599,9 @@
       "disable": "ปิดใช้งาน",
       "yourPassword": "รหัสผ่านของคุณ",
       "n2faIsEnabled": "เปิดใช้งาน 2FA แล้ว",
-      "n2faIsNotEnabled": "ยังไม่เปิดใช้งาน 2FA"
+      "n2faIsNotEnabled": "ยังไม่เปิดใช้งาน 2FA",
+      "code": "รหัส",
+      "copySecret": "คัดลอกคีย์ลับ"
     },
     "language": {
       "label": "ภาษา",

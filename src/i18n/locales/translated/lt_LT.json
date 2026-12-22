@@ -864,7 +864,8 @@
       "retrying": "Bandoma iš naujo ({{value}}/{{value2}})",
       "waitingS": "Laukiama {{value}} s",
       "waiting": "Laukiama",
-      "disconnected": "Atsijungta"
+      "disconnected": "Atsijungta",
+      "copyLocalEndpoint": "Kopijuoti vietinį adresą"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "Paleidžiamas tunelis prievade {{sourcePort}}",
@@ -882,7 +883,8 @@
       "failedToFetchTunnelStatuses": "Nepavyko gauti tunelių būsenų",
       "thisBuildCanTOpen": "Ši versija negali atidaryti tunelių {{deviceWord}}.",
       "sourceHostNotFound": "Šaltinio serveris nerastas",
-      "endpointHostNotFound": "Galutinio taško serveris nerastas: {{endpointHost}}"
+      "endpointHostNotFound": "Galutinio taško serveris nerastas: {{endpointHost}}",
+      "refresh": "Atnaujinti"
     },
     "tunnelsCard": {
       "tunnels": "Tuneliai",
@@ -1459,7 +1461,9 @@
       },
       "portsWidget": {
         "listeningPorts": "Klausomos prievadai",
-        "noListeningPorts": "Nėra klausomų prievadų"
+        "noListeningPorts": "Nėra klausomų prievadų",
+        "port": "Prievadas",
+        "process": "Procesas"
       },
       "processesWidget": {
         "sortBy": "Rikiuoti pagal {{label}}",
@@ -1616,7 +1620,12 @@
       "cancel": "Atšaukti",
       "couldNotLoadHistory": "Nepavyko įkelti istorijos",
       "couldNotCancel": "Nepavyko atšaukti",
-      "couldNotUndo": "Nepavyko atšaukti"
+      "couldNotUndo": "Nepavyko atšaukti",
+      "action": "Veiksmas",
+      "host": "Svečias",
+      "result": "Rezultatas",
+      "when": "Kada",
+      "state": "Būsena"
     },
     "api": {
       "needsApproval": "Reikia patvirtinimo",
@@ -1878,7 +1887,9 @@
       "hostsPicked_one": "Pasirinktas {{count}} serveris",
       "hostsPicked_few": "Pasirinkti {{count}} serveriai",
       "hostsPicked_many": "Pasirinkta {{count}} serverių",
-      "hostsPicked_other": "Pasirinkti {{count}} serveriai"
+      "hostsPicked_other": "Pasirinkti {{count}} serveriai",
+      "phone": "Telefonas",
+      "server": "Serveris"
     },
     "snippetsBar": {
       "searchSnippets": "Ieškoti kodų fragmentų",
@@ -3502,7 +3513,10 @@
       "eGSystem": "pvz., Sistema",
       "newFolder": "Naujas aplankas",
       "deleteFolder2": "Ištrinti aplanką",
-      "deleteSnippetsInThisFolder": "Ištrinti „{{name}}“? Šiame aplanke esantys fragmentai taps neklasifikuotais."
+      "deleteSnippetsInThisFolder": "Ištrinti „{{name}}“? Šiame aplanke esantys fragmentai taps neklasifikuotais.",
+      "details": "Išsami informacija",
+      "description": "Aprašymas",
+      "pickASnippet": "Pasirinkite fragmentą"
     },
     "sync": {
       "notYet": "Dar ne",
@@ -3645,7 +3659,9 @@
       "disable": "Išjungti",
       "yourPassword": "Jūsų slaptažodis",
       "n2faIsEnabled": "2FA įjungta",
-      "n2faIsNotEnabled": "2FA neįjungta"
+      "n2faIsNotEnabled": "2FA neįjungta",
+      "code": "Kodas",
+      "copySecret": "Kopijuoti slaptažodį"
     },
     "language": {
       "label": "Kalba",

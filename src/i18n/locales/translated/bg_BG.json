@@ -852,7 +852,8 @@
       "retrying": "Повторен опит ({{value}}/{{value2}})",
       "waitingS": "Изчакване {{value}}с",
       "waiting": "Изчакване",
-      "disconnected": "Разкачен"
+      "disconnected": "Разкачен",
+      "copyLocalEndpoint": "Копиране на локален адрес"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "Стартиране на тунел на порт {{sourcePort}}",
@@ -870,7 +871,8 @@
       "failedToFetchTunnelStatuses": "Неуспешно извличане на статусите на тунелите",
       "thisBuildCanTOpen": "Тази версия не може да отваря тунели на {{deviceWord}}.",
       "sourceHostNotFound": "Изходният хост не е намерен",
-      "endpointHostNotFound": "Краен хост не е намерен: {{endpointHost}}"
+      "endpointHostNotFound": "Краен хост не е намерен: {{endpointHost}}",
+      "refresh": "Опресняване"
     },
     "tunnelsCard": {
       "tunnels": "Тунели",
@@ -1443,7 +1445,9 @@
       },
       "portsWidget": {
         "listeningPorts": "Порти в изчакване",
-        "noListeningPorts": "Няма портове в изчакване"
+        "noListeningPorts": "Няма портове в изчакване",
+        "port": "Порт",
+        "process": "Процес"
       },
       "processesWidget": {
         "sortBy": "Сортиране по {{label}}",
@@ -1598,7 +1602,12 @@
       "cancel": "Отмени",
       "couldNotLoadHistory": "Не може да се зареди историята",
       "couldNotCancel": "Не може да се отмени",
-      "couldNotUndo": "Не може да се отмени"
+      "couldNotUndo": "Не може да се отмени",
+      "action": "Действие",
+      "host": "Хост",
+      "result": "Резултат",
+      "when": "Кога",
+      "state": "Състояние"
     },
     "api": {
       "needsApproval": "Изисква одобрение",
@@ -1856,7 +1865,9 @@
       "runOn_one": "Да се изпълни {{name}} на {{count}} хост?",
       "runOn_other": "Да се изпълни {{name}} на {{count}} хоста?",
       "hostsPicked_one": "{{count}} хост избран",
-      "hostsPicked_other": "{{count}} хоста избрани"
+      "hostsPicked_other": "{{count}} хоста избрани",
+      "phone": "Телефон",
+      "server": "Сървър"
     },
     "snippetsBar": {
       "searchSnippets": "Търси снипети",
@@ -3462,7 +3473,10 @@
       "eGSystem": "напр. Система",
       "newFolder": "Нова папка",
       "deleteFolder2": "Изтриване на папка",
-      "deleteSnippetsInThisFolder": "Да се изтрие „{{name}}“? Фрагментите в тази папка ще станат некатегоризирани."
+      "deleteSnippetsInThisFolder": "Да се изтрие „{{name}}“? Фрагментите в тази папка ще станат некатегоризирани.",
+      "details": "Подробности",
+      "description": "Описание",
+      "pickASnippet": "Изберете фрагмент"
     },
     "sync": {
       "notYet": "Още не",
@@ -3605,7 +3619,9 @@
       "disable": "Деактивирай",
       "yourPassword": "Вашата парола",
       "n2faIsEnabled": "2FA е активиран",
-      "n2faIsNotEnabled": "2FA не е активиран"
+      "n2faIsNotEnabled": "2FA не е активиран",
+      "code": "Код",
+      "copySecret": "Копиране на тайна"
     },
     "language": {
       "label": "Език",

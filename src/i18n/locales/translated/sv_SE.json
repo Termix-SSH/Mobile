@@ -852,7 +852,8 @@
       "retrying": "Försöker igen ({{value}}/{{value2}})",
       "waitingS": "Väntar {{value}}s",
       "waiting": "Väntar",
-      "disconnected": "Frånkopplad"
+      "disconnected": "Frånkopplad",
+      "copyLocalEndpoint": "Kopiera lokal adress"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "Startar tunnel på port {{sourcePort}}",
@@ -870,7 +871,8 @@
       "failedToFetchTunnelStatuses": "Misslyckades med att hämta tunnelstatusar",
       "thisBuildCanTOpen": "Den här versionen kan inte öppna tunnlar på {{deviceWord}}.",
       "sourceHostNotFound": "Källvärd hittades inte",
-      "endpointHostNotFound": "Ändpunktsvärd hittades inte: {{endpointHost}}"
+      "endpointHostNotFound": "Ändpunktsvärd hittades inte: {{endpointHost}}",
+      "refresh": "Uppdatera"
     },
     "tunnelsCard": {
       "tunnels": "Tunnlar",
@@ -1443,7 +1445,9 @@
       },
       "portsWidget": {
         "listeningPorts": "Lyssnande portar",
-        "noListeningPorts": "Inga lyssnande portar"
+        "noListeningPorts": "Inga lyssnande portar",
+        "port": "Port",
+        "process": "Process"
       },
       "processesWidget": {
         "sortBy": "Sortera efter {{label}}",
@@ -1598,7 +1602,12 @@
       "cancel": "Avbryt",
       "couldNotLoadHistory": "Kunde inte ladda historik",
       "couldNotCancel": "Kunde inte avbryta",
-      "couldNotUndo": "Kunde inte ångra"
+      "couldNotUndo": "Kunde inte ångra",
+      "action": "Åtgärd",
+      "host": "Värd",
+      "result": "Resultat",
+      "when": "När",
+      "state": "Status"
     },
     "api": {
       "needsApproval": "Kräver godkännande",
@@ -1856,7 +1865,9 @@
       "runOn_one": "Kör {{name}} på {{count}} host?",
       "runOn_other": "Kör {{name}} på {{count}} hosts?",
       "hostsPicked_one": "{{count}} host vald",
-      "hostsPicked_other": "{{count}} hosts valda"
+      "hostsPicked_other": "{{count}} hosts valda",
+      "phone": "Telefon",
+      "server": "Server"
     },
     "snippetsBar": {
       "searchSnippets": "Sök i snippets",
@@ -3462,7 +3473,10 @@
       "eGSystem": "t.ex. System",
       "newFolder": "Ny mapp",
       "deleteFolder2": "Ta bort mapp",
-      "deleteSnippetsInThisFolder": "Ta bort \"{{name}}\"? Kodsnuttar i denna mapp blir okategoriserade."
+      "deleteSnippetsInThisFolder": "Ta bort \"{{name}}\"? Kodsnuttar i denna mapp blir okategoriserade.",
+      "details": "Detaljer",
+      "description": "Beskrivning",
+      "pickASnippet": "Välj ett kommando"
     },
     "sync": {
       "notYet": "Inte ännu",
@@ -3605,7 +3619,9 @@
       "disable": "Inaktivera",
       "yourPassword": "Ditt lösenord",
       "n2faIsEnabled": "2FA är aktiverat",
-      "n2faIsNotEnabled": "2FA är inte aktiverat"
+      "n2faIsNotEnabled": "2FA är inte aktiverat",
+      "code": "Kod",
+      "copySecret": "Kopiera hemlighet"
     },
     "language": {
       "label": "Språk",

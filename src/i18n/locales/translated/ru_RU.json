@@ -864,7 +864,8 @@
       "retrying": "Повторная попытка ({{value}}/{{value2}})",
       "waitingS": "Ожидание {{value}} с",
       "waiting": "Ожидание",
-      "disconnected": "Отключено"
+      "disconnected": "Отключено",
+      "copyLocalEndpoint": "Копировать локальный адрес"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "Запуск туннеля на порту {{sourcePort}}",
@@ -882,7 +883,8 @@
       "failedToFetchTunnelStatuses": "Не удалось получить статусы туннелей",
       "thisBuildCanTOpen": "Эта сборка не может открывать туннели на {{deviceWord}}.",
       "sourceHostNotFound": "Исходный хост не найден",
-      "endpointHostNotFound": "Конечный хост не найден: {{endpointHost}}"
+      "endpointHostNotFound": "Конечный хост не найден: {{endpointHost}}",
+      "refresh": "Обновить"
     },
     "tunnelsCard": {
       "tunnels": "Туннели",
@@ -1459,7 +1461,9 @@
       },
       "portsWidget": {
         "listeningPorts": "Порты в режиме прослушивания",
-        "noListeningPorts": "Нет портов в режиме прослушивания"
+        "noListeningPorts": "Нет портов в режиме прослушивания",
+        "port": "Порт",
+        "process": "Процесс"
       },
       "processesWidget": {
         "sortBy": "Сортировать по {{label}}",
@@ -1616,7 +1620,12 @@
       "cancel": "Отмена",
       "couldNotLoadHistory": "Не удалось загрузить историю",
       "couldNotCancel": "Не удалось отменить",
-      "couldNotUndo": "Не удалось отменить"
+      "couldNotUndo": "Не удалось отменить",
+      "action": "Действие",
+      "host": "Хост",
+      "result": "Результат",
+      "when": "Время",
+      "state": "Состояние"
     },
     "api": {
       "needsApproval": "Требуется утверждение",
@@ -1878,7 +1887,9 @@
       "hostsPicked_one": "Выбран {{count}} хост",
       "hostsPicked_few": "Выбрано {{count}} хоста",
       "hostsPicked_many": "Выбрано {{count}} хостов",
-      "hostsPicked_other": "Выбрано {{count}} хостов"
+      "hostsPicked_other": "Выбрано {{count}} хостов",
+      "phone": "Телефон",
+      "server": "Сервер"
     },
     "snippetsBar": {
       "searchSnippets": "Поиск сниппетов",
@@ -3502,7 +3513,10 @@
       "eGSystem": "напр. Система",
       "newFolder": "Новая папка",
       "deleteFolder2": "Удалить папку",
-      "deleteSnippetsInThisFolder": "Удалить «{{name}}»? Сниппеты в этой папке станут некатегоризированными."
+      "deleteSnippetsInThisFolder": "Удалить «{{name}}»? Сниппеты в этой папке станут некатегоризированными.",
+      "details": "Подробности",
+      "description": "Описание",
+      "pickASnippet": "Выберите сниппет"
     },
     "sync": {
       "notYet": "Ещё нет",
@@ -3645,7 +3659,9 @@
       "disable": "Отключить",
       "yourPassword": "Ваш пароль",
       "n2faIsEnabled": "2FA включена",
-      "n2faIsNotEnabled": "2FA не включена"
+      "n2faIsNotEnabled": "2FA не включена",
+      "code": "Код",
+      "copySecret": "Копировать секрет"
     },
     "language": {
       "label": "Язык",

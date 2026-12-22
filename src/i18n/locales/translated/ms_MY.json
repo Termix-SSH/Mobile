@@ -846,7 +846,8 @@
       "retrying": "Mencuba semula ({{value}}/{{value2}})",
       "waitingS": "Menunggu {{value}}s",
       "waiting": "Menunggu",
-      "disconnected": "Terputus sambungan"
+      "disconnected": "Terputus sambungan",
+      "copyLocalEndpoint": "Salin alamat tempatan"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "Memulakan terowong pada port {{sourcePort}}",
@@ -864,7 +865,8 @@
       "failedToFetchTunnelStatuses": "Gagal mendapatkan status terowong",
       "thisBuildCanTOpen": "Binaan ini tidak boleh membuka terowong pada {{deviceWord}}.",
       "sourceHostNotFound": "Hos sumber tidak dijumpai",
-      "endpointHostNotFound": "Hos hujung tidak dijumpai: {{endpointHost}}"
+      "endpointHostNotFound": "Hos hujung tidak dijumpai: {{endpointHost}}",
+      "refresh": "Muat semula"
     },
     "tunnelsCard": {
       "tunnels": "Terowong",
@@ -1435,7 +1437,9 @@
       },
       "portsWidget": {
         "listeningPorts": "Port Pendengar",
-        "noListeningPorts": "Tiada port pendengar"
+        "noListeningPorts": "Tiada port pendengar",
+        "port": "Port",
+        "process": "Proses"
       },
       "processesWidget": {
         "sortBy": "Susun mengikut {{label}}",
@@ -1589,7 +1593,12 @@
       "cancel": "Batal",
       "couldNotLoadHistory": "Gagal memuatkan sejarah",
       "couldNotCancel": "Gagal membatalkan",
-      "couldNotUndo": "Gagal menyahbuat"
+      "couldNotUndo": "Gagal menyahbuat",
+      "action": "Tindakan",
+      "host": "Hos",
+      "result": "Hasil",
+      "when": "Bila",
+      "state": "Status"
     },
     "api": {
       "needsApproval": "Memerlukan kelulusan",
@@ -1845,7 +1854,9 @@
       "workedFailed": "{{value}} berjaya, {{failed}} gagal",
       "runOn2": "Jalankan pada",
       "runOn_other": "Jalankan {{name}} pada {{count}} hos?",
-      "hostsPicked_other": "{{count}} hos dipilih"
+      "hostsPicked_other": "{{count}} hos dipilih",
+      "phone": "Telefon",
+      "server": "Pelayan"
     },
     "snippetsBar": {
       "searchSnippets": "Cari potongan",
@@ -3442,7 +3453,10 @@
       "eGSystem": "cth. Sistem",
       "newFolder": "Folder Baharu",
       "deleteFolder2": "Padam Folder",
-      "deleteSnippetsInThisFolder": "Padam \"{{name}}\"? Snippet dalam folder ini akan menjadi tidak dikategorikan."
+      "deleteSnippetsInThisFolder": "Padam \"{{name}}\"? Snippet dalam folder ini akan menjadi tidak dikategorikan.",
+      "details": "Butiran",
+      "description": "Keterangan",
+      "pickASnippet": "Pilih sepotong kod"
     },
     "sync": {
       "notYet": "Belum lagi",
@@ -3585,7 +3599,9 @@
       "disable": "Lumpuhkan",
       "yourPassword": "Kata laluan anda",
       "n2faIsEnabled": "2FA diaktifkan",
-      "n2faIsNotEnabled": "2FA tidak diaktifkan"
+      "n2faIsNotEnabled": "2FA tidak diaktifkan",
+      "code": "Kod",
+      "copySecret": "Salin rahsia"
     },
     "language": {
       "label": "Bahasa",

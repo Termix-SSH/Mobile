@@ -852,7 +852,8 @@
       "retrying": "Prøver igen ({{value}}/{{value2}})",
       "waitingS": "Venter {{value}}s",
       "waiting": "Venter",
-      "disconnected": "Frakoblet"
+      "disconnected": "Frakoblet",
+      "copyLocalEndpoint": "Kopiér lokal adresse"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "Starter tunnel på port {{sourcePort}}",
@@ -870,7 +871,8 @@
       "failedToFetchTunnelStatuses": "Kunne ikke hente tunnelstatusser",
       "thisBuildCanTOpen": "Denne build kan ikke åbne tunneler på {{deviceWord}}.",
       "sourceHostNotFound": "Kilde-vært ikke fundet",
-      "endpointHostNotFound": "Slutpunkt-vært ikke fundet: {{endpointHost}}"
+      "endpointHostNotFound": "Slutpunkt-vært ikke fundet: {{endpointHost}}",
+      "refresh": "Opdater"
     },
     "tunnelsCard": {
       "tunnels": "Tunneler",
@@ -1443,7 +1445,9 @@
       },
       "portsWidget": {
         "listeningPorts": "Lytteporte",
-        "noListeningPorts": "Ingen lytteporte"
+        "noListeningPorts": "Ingen lytteporte",
+        "port": "Port",
+        "process": "Proces"
       },
       "processesWidget": {
         "sortBy": "Sorter efter {{label}}",
@@ -1598,7 +1602,12 @@
       "cancel": "Annuller",
       "couldNotLoadHistory": "Kunne ikke indlæse historik",
       "couldNotCancel": "Kunne ikke afbryde",
-      "couldNotUndo": "Kunne ikke fortryde"
+      "couldNotUndo": "Kunne ikke fortryde",
+      "action": "Handling",
+      "host": "Vært",
+      "result": "Resultat",
+      "when": "Hvornår",
+      "state": "Status"
     },
     "api": {
       "needsApproval": "Kræver godkendelse",
@@ -1856,7 +1865,9 @@
       "runOn_one": "Kør {{name}} på {{count}} host?",
       "runOn_other": "Kør {{name}} på {{count}} hosts?",
       "hostsPicked_one": "{{count}} host valgt",
-      "hostsPicked_other": "{{count}} hosts valgt"
+      "hostsPicked_other": "{{count}} hosts valgt",
+      "phone": "Telefon",
+      "server": "Server"
     },
     "snippetsBar": {
       "searchSnippets": "Søg i snippets",
@@ -3462,7 +3473,10 @@
       "eGSystem": "f.eks. System",
       "newFolder": "Ny mappe",
       "deleteFolder2": "Slet mappe",
-      "deleteSnippetsInThisFolder": "Slet \"{{name}}\"? Snippets i denne mappe bliver ukategoriseret."
+      "deleteSnippetsInThisFolder": "Slet \"{{name}}\"? Snippets i denne mappe bliver ukategoriseret.",
+      "details": "Detaljer",
+      "description": "Beskrivelse",
+      "pickASnippet": "Vælg et uddrag"
     },
     "sync": {
       "notYet": "Endnu ikke",
@@ -3605,7 +3619,9 @@
       "disable": "Deaktiver",
       "yourPassword": "Din adgangskode",
       "n2faIsEnabled": "2FA er aktiveret",
-      "n2faIsNotEnabled": "2FA er ikke aktiveret"
+      "n2faIsNotEnabled": "2FA er ikke aktiveret",
+      "code": "Kode",
+      "copySecret": "Kopiér hemmelighed"
     },
     "language": {
       "label": "Sprog",

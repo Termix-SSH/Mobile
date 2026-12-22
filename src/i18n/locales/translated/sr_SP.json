@@ -858,7 +858,8 @@
       "retrying": "Покушава поново ({{value}}/{{value2}})",
       "waitingS": "Чекање {{value}}с",
       "waiting": "Чекање",
-      "disconnected": "Прекинута веза"
+      "disconnected": "Прекинута веза",
+      "copyLocalEndpoint": "Копирај локалну адресу"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "Покретање тунела на порту {{sourcePort}}",
@@ -876,7 +877,8 @@
       "failedToFetchTunnelStatuses": "Неуспех при учитавању статуса тунела",
       "thisBuildCanTOpen": "Ова верзија не може да отвори тунеле на {{deviceWord}}.",
       "sourceHostNotFound": "Изворни домаћин није пронађен",
-      "endpointHostNotFound": "Крајњи домаћин није пронађен: {{endpointHost}}"
+      "endpointHostNotFound": "Крајњи домаћин није пронађен: {{endpointHost}}",
+      "refresh": "Освежи"
     },
     "tunnelsCard": {
       "tunnels": "Тунели",
@@ -1451,7 +1453,9 @@
       },
       "portsWidget": {
         "listeningPorts": "Порти које слушају",
-        "noListeningPorts": "Нема портова који слушају"
+        "noListeningPorts": "Нема портова који слушају",
+        "port": "Порт",
+        "process": "Процес"
       },
       "processesWidget": {
         "sortBy": "Сортирај по {{label}}",
@@ -1607,7 +1611,12 @@
       "cancel": "Откажи",
       "couldNotLoadHistory": "Није могуће учитати историју",
       "couldNotCancel": "Није могуће отказати",
-      "couldNotUndo": "Није могуће поништити"
+      "couldNotUndo": "Није могуће поништити",
+      "action": "Акција",
+      "host": "Хост",
+      "result": "Резултат",
+      "when": "Када",
+      "state": "Стање"
     },
     "api": {
       "needsApproval": "Захтева одобрење",
@@ -1867,7 +1876,9 @@
       "runOn_other": "Покренути {{name}} на {{count}} хостова?",
       "hostsPicked_one": "Изабран {{count}} хост",
       "hostsPicked_few": "Изабрана {{count}} хоста",
-      "hostsPicked_other": "Изабрана {{count}} хостова"
+      "hostsPicked_other": "Изабрана {{count}} хостова",
+      "phone": "Телефон",
+      "server": "Сервер"
     },
     "snippetsBar": {
       "searchSnippets": "Претражи исечке",
@@ -3482,7 +3493,10 @@
       "eGSystem": "нпр. Систем",
       "newFolder": "Нова фасцикла",
       "deleteFolder2": "Обриши фасциклу",
-      "deleteSnippetsInThisFolder": "Обрисати „{{name}}“? Фрагменти у овој фасцикли постаће некатегорисани."
+      "deleteSnippetsInThisFolder": "Обрисати „{{name}}“? Фрагменти у овој фасцикли постаће некатегорисани.",
+      "details": "Детаљи",
+      "description": "Опис",
+      "pickASnippet": "Изабери фрагмент"
     },
     "sync": {
       "notYet": "Још увек не",
@@ -3625,7 +3639,9 @@
       "disable": "Искључи",
       "yourPassword": "Твоја лозинка",
       "n2faIsEnabled": "2FA је укључен",
-      "n2faIsNotEnabled": "2FA није укључен"
+      "n2faIsNotEnabled": "2FA није укључен",
+      "code": "Код",
+      "copySecret": "Копирај тајну"
     },
     "language": {
       "label": "Језик",

@@ -846,7 +846,8 @@
       "retrying": "Mencoba ulang ({{value}}/{{value2}})",
       "waitingS": "Menunggu {{value}}dtk",
       "waiting": "Menunggu",
-      "disconnected": "Terputus"
+      "disconnected": "Terputus",
+      "copyLocalEndpoint": "Salin alamat lokal"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "Memulai terowongan di port {{sourcePort}}",
@@ -864,7 +865,8 @@
       "failedToFetchTunnelStatuses": "Gagal mengambil status terowongan",
       "thisBuildCanTOpen": "Build ini tidak dapat membuka terowongan di {{deviceWord}}.",
       "sourceHostNotFound": "Host sumber tidak ditemukan",
-      "endpointHostNotFound": "Host titik akhir tidak ditemukan: {{endpointHost}}"
+      "endpointHostNotFound": "Host titik akhir tidak ditemukan: {{endpointHost}}",
+      "refresh": "Muat ulang"
     },
     "tunnelsCard": {
       "tunnels": "Terowongan",
@@ -1435,7 +1437,9 @@
       },
       "portsWidget": {
         "listeningPorts": "Port Mendengarkan",
-        "noListeningPorts": "Tidak ada port yang mendengarkan"
+        "noListeningPorts": "Tidak ada port yang mendengarkan",
+        "port": "Port",
+        "process": "Proses"
       },
       "processesWidget": {
         "sortBy": "Urutkan berdasarkan {{label}}",
@@ -1589,7 +1593,12 @@
       "cancel": "Batal",
       "couldNotLoadHistory": "Gagal memuat riwayat",
       "couldNotCancel": "Gagal membatalkan",
-      "couldNotUndo": "Gagal membatalkan"
+      "couldNotUndo": "Gagal membatalkan",
+      "action": "Tindakan",
+      "host": "Host",
+      "result": "Hasil",
+      "when": "Waktu",
+      "state": "Status"
     },
     "api": {
       "needsApproval": "Memerlukan persetujuan",
@@ -1845,7 +1854,9 @@
       "workedFailed": "{{value}} berhasil, {{failed}} gagal",
       "runOn2": "Jalankan di",
       "runOn_other": "Jalankan {{name}} di {{count}} host?",
-      "hostsPicked_other": "{{count}} host dipilih"
+      "hostsPicked_other": "{{count}} host dipilih",
+      "phone": "Ponsel",
+      "server": "Server"
     },
     "snippetsBar": {
       "searchSnippets": "Cari snippets",
@@ -3442,7 +3453,10 @@
       "eGSystem": "mis. Sistem",
       "newFolder": "Folder Baru",
       "deleteFolder2": "Hapus Folder",
-      "deleteSnippetsInThisFolder": "Hapus \"{{name}}\"? Snippet di folder ini akan menjadi tidak terkategorisasi."
+      "deleteSnippetsInThisFolder": "Hapus \"{{name}}\"? Snippet di folder ini akan menjadi tidak terkategorisasi.",
+      "details": "Detail",
+      "description": "Deskripsi",
+      "pickASnippet": "Pilih cuplikan"
     },
     "sync": {
       "notYet": "Belum",
@@ -3585,7 +3599,9 @@
       "disable": "Nonaktifkan",
       "yourPassword": "Kata sandi Anda",
       "n2faIsEnabled": "2FA diaktifkan",
-      "n2faIsNotEnabled": "2FA tidak diaktifkan"
+      "n2faIsNotEnabled": "2FA tidak diaktifkan",
+      "code": "Kode",
+      "copySecret": "Salin rahasia"
     },
     "language": {
       "label": "Bahasa",

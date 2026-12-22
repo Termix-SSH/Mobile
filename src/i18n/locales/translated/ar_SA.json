@@ -876,7 +876,8 @@
       "retrying": "جارٍ إعادة المحاولة ({{value}}/{{value2}})",
       "waitingS": "انتظار {{value}} ثانية",
       "waiting": "انتظار",
-      "disconnected": "غير متصل"
+      "disconnected": "غير متصل",
+      "copyLocalEndpoint": "نسخ العنوان المحلي"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "جارٍ بدء النفق على المنفذ {{sourcePort}}",
@@ -894,7 +895,8 @@
       "failedToFetchTunnelStatuses": "فشل في جلب حالات الأنفاق",
       "thisBuildCanTOpen": "لا يمكن لهذا الإصدار فتح أنفاق على {{deviceWord}}.",
       "sourceHostNotFound": "لم يتم العثور على مضيف المصدر",
-      "endpointHostNotFound": "لم يتم العثور على مضيف النهاية: {{endpointHost}}"
+      "endpointHostNotFound": "لم يتم العثور على مضيف النهاية: {{endpointHost}}",
+      "refresh": "تحديث"
     },
     "tunnelsCard": {
       "tunnels": "الأنفاق",
@@ -1475,7 +1477,9 @@
       },
       "portsWidget": {
         "listeningPorts": "المنافذ المستمعة",
-        "noListeningPorts": "لا توجد منافذ مستمعة"
+        "noListeningPorts": "لا توجد منافذ مستمعة",
+        "port": "المنفذ",
+        "process": "العملية"
       },
       "processesWidget": {
         "sortBy": "ترتيب حسب {{label}}",
@@ -1634,7 +1638,12 @@
       "cancel": "إلغاء",
       "couldNotLoadHistory": "تعذر تحميل السجل",
       "couldNotCancel": "تعذر الإلغاء",
-      "couldNotUndo": "تعذر التراجع"
+      "couldNotUndo": "تعذر التراجع",
+      "action": "الإجراء",
+      "host": "المضيف",
+      "result": "النتيجة",
+      "when": "الوقت",
+      "state": "الحالة"
     },
     "api": {
       "needsApproval": "يتطلب موافقة",
@@ -1900,7 +1909,9 @@
       "hostsPicked_two": "تم اختيار {{count}} مضيفين",
       "hostsPicked_few": "تم اختيار {{count}} مضيفات",
       "hostsPicked_many": "تم اختيار {{count}} مضيفاً",
-      "hostsPicked_other": "تم اختيار {{count}} مضيف"
+      "hostsPicked_other": "تم اختيار {{count}} مضيف",
+      "phone": "الهاتف",
+      "server": "الخادم"
     },
     "snippetsBar": {
       "searchSnippets": "البحث في المقتطفات",
@@ -3542,7 +3553,10 @@
       "eGSystem": "مثال: النظام",
       "newFolder": "مجلد جديد",
       "deleteFolder2": "حذف المجلد",
-      "deleteSnippetsInThisFolder": "حذف \"{{name}}\"؟ ستصبح المقاطع في هذا المجلد غير مصنفة."
+      "deleteSnippetsInThisFolder": "حذف \"{{name}}\"؟ ستصبح المقاطع في هذا المجلد غير مصنفة.",
+      "details": "التفاصيل",
+      "description": "الوصف",
+      "pickASnippet": "اختر مقتطفًا"
     },
     "sync": {
       "notYet": "لم يتم بعد",
@@ -3685,7 +3699,9 @@
       "disable": "تعطيل",
       "yourPassword": "كلمة المرور الخاصة بك",
       "n2faIsEnabled": "المصادقة الثنائية مفعّلة",
-      "n2faIsNotEnabled": "المصادقة الثنائية غير مفعّلة"
+      "n2faIsNotEnabled": "المصادقة الثنائية غير مفعّلة",
+      "code": "الرمز",
+      "copySecret": "نسخ السرية"
     },
     "language": {
       "label": "اللغة",

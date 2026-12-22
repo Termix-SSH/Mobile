@@ -852,7 +852,8 @@
       "retrying": "Wird wiederholt ({{value}}/{{value2}})",
       "waitingS": "Wartet {{value}}s",
       "waiting": "Warten",
-      "disconnected": "Getrennt"
+      "disconnected": "Getrennt",
+      "copyLocalEndpoint": "Lokale Adresse kopieren"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "Tunnel auf Port {{sourcePort}} wird gestartet",
@@ -870,7 +871,8 @@
       "failedToFetchTunnelStatuses": "Abrufen der Tunnel-Statusinformationen fehlgeschlagen",
       "thisBuildCanTOpen": "Diese Version kann keine Tunnel auf dem {{deviceWord}} öffnen.",
       "sourceHostNotFound": "Quell-Host nicht gefunden",
-      "endpointHostNotFound": "Endpunkt-Host nicht gefunden: {{endpointHost}}"
+      "endpointHostNotFound": "Endpunkt-Host nicht gefunden: {{endpointHost}}",
+      "refresh": "Aktualisieren"
     },
     "tunnelsCard": {
       "tunnels": "Tunnel",
@@ -1443,7 +1445,9 @@
       },
       "portsWidget": {
         "listeningPorts": "Lauschende Ports",
-        "noListeningPorts": "Keine lauschenden Ports"
+        "noListeningPorts": "Keine lauschenden Ports",
+        "port": "Port",
+        "process": "Prozess"
       },
       "processesWidget": {
         "sortBy": "Sortieren nach {{label}}",
@@ -1598,7 +1602,12 @@
       "cancel": "Abbrechen",
       "couldNotLoadHistory": "Historie konnte nicht geladen werden",
       "couldNotCancel": "Abbrechen fehlgeschlagen",
-      "couldNotUndo": "Rückgängig machen fehlgeschlagen"
+      "couldNotUndo": "Rückgängig machen fehlgeschlagen",
+      "action": "Aktion",
+      "host": "Host",
+      "result": "Ergebnis",
+      "when": "Zeitpunkt",
+      "state": "Status"
     },
     "api": {
       "needsApproval": "Benötigt Genehmigung",
@@ -1856,7 +1865,9 @@
       "runOn_one": "{{name}} auf {{count}} Host ausführen?",
       "runOn_other": "{{name}} auf {{count}} Hosts ausführen?",
       "hostsPicked_one": "{{count}} Host ausgewählt",
-      "hostsPicked_other": "{{count}} Hosts ausgewählt"
+      "hostsPicked_other": "{{count}} Hosts ausgewählt",
+      "phone": "Telefon",
+      "server": "Server"
     },
     "snippetsBar": {
       "searchSnippets": "Code-Schnipsel durchsuchen",
@@ -3462,7 +3473,10 @@
       "eGSystem": "z. B. System",
       "newFolder": "Neuer Ordner",
       "deleteFolder2": "Ordner löschen",
-      "deleteSnippetsInThisFolder": "„{{name}}“ löschen? Die Snippets in diesem Ordner werden als „Ohne Kategorie“ angezeigt."
+      "deleteSnippetsInThisFolder": "„{{name}}“ löschen? Die Snippets in diesem Ordner werden als „Ohne Kategorie“ angezeigt.",
+      "details": "Details",
+      "description": "Beschreibung",
+      "pickASnippet": "Snippet auswählen"
     },
     "sync": {
       "notYet": "Noch nicht",
@@ -3605,7 +3619,9 @@
       "disable": "Deaktivieren",
       "yourPassword": "Dein Passwort",
       "n2faIsEnabled": "2FA ist aktiviert",
-      "n2faIsNotEnabled": "2FA ist nicht aktiviert"
+      "n2faIsNotEnabled": "2FA ist nicht aktiviert",
+      "code": "Code",
+      "copySecret": "Geheimnis kopieren"
     },
     "language": {
       "label": "Sprache",

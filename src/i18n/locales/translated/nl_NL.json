@@ -852,7 +852,8 @@
       "retrying": "Opnieuw proberen ({{value}}/{{value2}})",
       "waitingS": "Wachten {{value}}s",
       "waiting": "Wachten",
-      "disconnected": "Verbinding verbroken"
+      "disconnected": "Verbinding verbroken",
+      "copyLocalEndpoint": "Kopieer lokaal adres"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "Tunnel starten op poort {{sourcePort}}",
@@ -870,7 +871,8 @@
       "failedToFetchTunnelStatuses": "Ophalen van tunnelstatussen mislukt",
       "thisBuildCanTOpen": "Deze build kan geen tunnels openen op de {{deviceWord}}.",
       "sourceHostNotFound": "Bronhost niet gevonden",
-      "endpointHostNotFound": "Eindhost niet gevonden: {{endpointHost}}"
+      "endpointHostNotFound": "Eindhost niet gevonden: {{endpointHost}}",
+      "refresh": "Vernieuwen"
     },
     "tunnelsCard": {
       "tunnels": "Tunnels",
@@ -1443,7 +1445,9 @@
       },
       "portsWidget": {
         "listeningPorts": "Luisterende poorten",
-        "noListeningPorts": "Geen luisterende poorten"
+        "noListeningPorts": "Geen luisterende poorten",
+        "port": "Poort",
+        "process": "Proces"
       },
       "processesWidget": {
         "sortBy": "Sorteren op {{label}}",
@@ -1598,7 +1602,12 @@
       "cancel": "Annuleren",
       "couldNotLoadHistory": "Kon geschiedenis niet laden",
       "couldNotCancel": "Kon niet annuleren",
-      "couldNotUndo": "Kon niet ongedaan maken"
+      "couldNotUndo": "Kon niet ongedaan maken",
+      "action": "Actie",
+      "host": "Host",
+      "result": "Resultaat",
+      "when": "Wanneer",
+      "state": "Status"
     },
     "api": {
       "needsApproval": "Vereist goedkeuring",
@@ -1856,7 +1865,9 @@
       "runOn_one": "{{name}} op {{count}} host uitvoeren?",
       "runOn_other": "{{name}} op {{count}} hosts uitvoeren?",
       "hostsPicked_one": "{{count}} host geselecteerd",
-      "hostsPicked_other": "{{count}} hosts geselecteerd"
+      "hostsPicked_other": "{{count}} hosts geselecteerd",
+      "phone": "Telefoon",
+      "server": "Server"
     },
     "snippetsBar": {
       "searchSnippets": "Zoeken in codefragmenten",
@@ -3462,7 +3473,10 @@
       "eGSystem": "bijv. Systeem",
       "newFolder": "Nieuwe map",
       "deleteFolder2": "Map verwijderen",
-      "deleteSnippetsInThisFolder": "“{{name}}” verwijderen? Snippets in deze map worden ongecategoriseerd."
+      "deleteSnippetsInThisFolder": "“{{name}}” verwijderen? Snippets in deze map worden ongecategoriseerd.",
+      "details": "Details",
+      "description": "Beschrijving",
+      "pickASnippet": "Kies een snippet"
     },
     "sync": {
       "notYet": "Nog niet",
@@ -3605,7 +3619,9 @@
       "disable": "Uitschakelen",
       "yourPassword": "Je wachtwoord",
       "n2faIsEnabled": "2FA is ingeschakeld",
-      "n2faIsNotEnabled": "2FA is niet ingeschakeld"
+      "n2faIsNotEnabled": "2FA is niet ingeschakeld",
+      "code": "Code",
+      "copySecret": "Geheim kopiëren"
     },
     "language": {
       "label": "Taal",

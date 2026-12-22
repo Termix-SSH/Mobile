@@ -845,7 +845,8 @@
       "retrying": "重试中（{{value}}/{{value2}}）",
       "waitingS": "等待 {{value}} 秒",
       "waiting": "等待中",
-      "disconnected": "已断开"
+      "disconnected": "已断开",
+      "copyLocalEndpoint": "复制本地地址"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "正在启动端口 {{sourcePort}} 上的隧道",
@@ -863,7 +864,8 @@
       "failedToFetchTunnelStatuses": "获取隧道状态失败",
       "thisBuildCanTOpen": "此版本无法在 {{deviceWord}} 上打开隧道。",
       "sourceHostNotFound": "未找到源主机",
-      "endpointHostNotFound": "未找到端点主机：{{endpointHost}}"
+      "endpointHostNotFound": "未找到端点主机：{{endpointHost}}",
+      "refresh": "刷新"
     },
     "tunnelsCard": {
       "tunnels": "隧道",
@@ -1434,7 +1436,9 @@
       },
       "portsWidget": {
         "listeningPorts": "监听端口",
-        "noListeningPorts": "无监听端口"
+        "noListeningPorts": "无监听端口",
+        "port": "端口",
+        "process": "进程"
       },
       "processesWidget": {
         "sortBy": "按 {{label}} 排序",
@@ -1588,7 +1592,12 @@
       "cancel": "取消",
       "couldNotLoadHistory": "无法加载历史记录",
       "couldNotCancel": "无法取消",
-      "couldNotUndo": "无法撤销"
+      "couldNotUndo": "无法撤销",
+      "action": "操作",
+      "host": "主机",
+      "result": "结果",
+      "when": "时间",
+      "state": "状态"
     },
     "api": {
       "needsApproval": "需要审批",
@@ -1844,7 +1853,9 @@
       "workedFailed": "{{value}} 成功，{{failed}} 失败",
       "runOn2": "运行于",
       "runOn_other": "在 {{count}} 个主机上运行 {{name}}？",
-      "hostsPicked_other": "已选择 {{count}} 个主机"
+      "hostsPicked_other": "已选择 {{count}} 个主机",
+      "phone": "手机",
+      "server": "服务器"
     },
     "snippetsBar": {
       "searchSnippets": "搜索代码片段",
@@ -3441,7 +3452,10 @@
       "eGSystem": "例如：系统",
       "newFolder": "新建文件夹",
       "deleteFolder2": "删除文件夹",
-      "deleteSnippetsInThisFolder": "删除“{{name}}”？该文件夹中的代码片段将变为未分类。"
+      "deleteSnippetsInThisFolder": "删除“{{name}}”？该文件夹中的代码片段将变为未分类。",
+      "details": "详细信息",
+      "description": "描述",
+      "pickASnippet": "选择一个代码片段"
     },
     "sync": {
       "notYet": "尚未同步",
@@ -3584,7 +3598,9 @@
       "disable": "禁用",
       "yourPassword": "你的密码",
       "n2faIsEnabled": "已启用双因素认证",
-      "n2faIsNotEnabled": "未启用双因素认证"
+      "n2faIsNotEnabled": "未启用双因素认证",
+      "code": "验证码",
+      "copySecret": "复制密钥"
     },
     "language": {
       "label": "语言",

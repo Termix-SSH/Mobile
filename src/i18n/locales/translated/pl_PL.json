@@ -864,7 +864,8 @@
       "retrying": "Ponawianie ({{value}}/{{value2}})",
       "waitingS": "Oczekiwanie {{value}}s",
       "waiting": "Oczekiwanie",
-      "disconnected": "Rozłączony"
+      "disconnected": "Rozłączony",
+      "copyLocalEndpoint": "Kopiuj adres lokalny"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "Uruchamianie tunelu na porcie {{sourcePort}}",
@@ -882,7 +883,8 @@
       "failedToFetchTunnelStatuses": "Nie udało się pobrać statusów tuneli",
       "thisBuildCanTOpen": "Ta wersja nie może otwierać tuneli na {{deviceWord}}.",
       "sourceHostNotFound": "Nie znaleziono hosta źródłowego",
-      "endpointHostNotFound": "Nie znaleziono hosta końcowego: {{endpointHost}}"
+      "endpointHostNotFound": "Nie znaleziono hosta końcowego: {{endpointHost}}",
+      "refresh": "Odśwież"
     },
     "tunnelsCard": {
       "tunnels": "Tunele",
@@ -1459,7 +1461,9 @@
       },
       "portsWidget": {
         "listeningPorts": "Porty nasłuchujące",
-        "noListeningPorts": "Brak portów nasłuchujących"
+        "noListeningPorts": "Brak portów nasłuchujących",
+        "port": "Port",
+        "process": "Proces"
       },
       "processesWidget": {
         "sortBy": "Sortuj według {{label}}",
@@ -1616,7 +1620,12 @@
       "cancel": "Anuluj",
       "couldNotLoadHistory": "Nie udało się załadować historii",
       "couldNotCancel": "Nie udało się anulować",
-      "couldNotUndo": "Nie udało się cofnąć"
+      "couldNotUndo": "Nie udało się cofnąć",
+      "action": "Akcja",
+      "host": "Host",
+      "result": "Wynik",
+      "when": "Kiedy",
+      "state": "Stan"
     },
     "api": {
       "needsApproval": "Wymaga zatwierdzenia",
@@ -1878,7 +1887,9 @@
       "hostsPicked_one": "Wybrano {{count}} host",
       "hostsPicked_few": "Wybrano {{count}} hosty",
       "hostsPicked_many": "Wybrano {{count}} hostów",
-      "hostsPicked_other": "Wybrano {{count}} hostów"
+      "hostsPicked_other": "Wybrano {{count}} hostów",
+      "phone": "Telefon",
+      "server": "Serwer"
     },
     "snippetsBar": {
       "searchSnippets": "Szukaj fragmentów",
@@ -3502,7 +3513,10 @@
       "eGSystem": "np. System",
       "newFolder": "Nowy folder",
       "deleteFolder2": "Usuń folder",
-      "deleteSnippetsInThisFolder": "Usunąć „{{name}}”? Fragmenty w tym folderze staną się niekategoryzowane."
+      "deleteSnippetsInThisFolder": "Usunąć „{{name}}”? Fragmenty w tym folderze staną się niekategoryzowane.",
+      "details": "Szczegóły",
+      "description": "Opis",
+      "pickASnippet": "Wybierz fragment"
     },
     "sync": {
       "notYet": "Jeszcze nie",
@@ -3645,7 +3659,9 @@
       "disable": "Wyłącz",
       "yourPassword": "Twoje hasło",
       "n2faIsEnabled": "Uwierzytelnianie dwuskładnikowe jest włączone",
-      "n2faIsNotEnabled": "Uwierzytelnianie dwuskładnikowe nie jest włączone"
+      "n2faIsNotEnabled": "Uwierzytelnianie dwuskładnikowe nie jest włączone",
+      "code": "Kod",
+      "copySecret": "Kopiuj sekret"
     },
     "language": {
       "label": "Język",
