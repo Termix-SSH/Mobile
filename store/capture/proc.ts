@@ -14,10 +14,17 @@ export function run(cmd: string, args: string[], quiet = false): string {
 
 export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
+/** What the app logs when a scenario can't open. */
+const FAILED = /SHOWCASE_FAILED (.*)/;
+
 /** A long running command whose output lines can be waited on. */
 export class LogWatch {
   private lines: string[] = [];
-  private waiters: { re: RegExp; done: (m: RegExpMatchArray) => void }[] = [];
+  private waiters: {
+    re: RegExp;
+    done: (m: RegExpMatchArray) => void;
+    fail: (reason: string) => void;
+  }[] = [];
   private proc: ChildProcess;
 
   constructor(cmd: string, args: string[]) {
@@ -35,10 +42,12 @@ export class LogWatch {
     if (!line.includes("SHOWCASE_")) return;
     this.lines.push(line);
     if (process.env.STORE_DEBUG) console.log(`  log: ${line.trim()}`);
+    const failed = line.match(FAILED);
     this.waiters = this.waiters.filter((w) => {
       const m = line.match(w.re);
       if (m) w.done(m);
-      return !m;
+      else if (failed) w.fail(failed[1]);
+      return !m && !failed;
     });
   }
 
@@ -57,20 +66,19 @@ export class LogWatch {
     const seen = this.lines.map((l) => l.match(re)).find(Boolean);
     if (seen) return Promise.resolve(seen);
     return new Promise((resolve, reject) => {
-      const failed = /SHOWCASE_FAILED (.*)/;
-      const timer = setTimeout(() => {
-        const fail = this.matches(failed).at(-1);
-        reject(
-          new Error(
-            fail ? `App said: ${fail[1]}` : `Timed out waiting for ${re}`,
-          ),
-        );
-      }, timeoutMs);
+      const timer = setTimeout(
+        () => reject(new Error(`Timed out waiting for ${re}`)),
+        timeoutMs,
+      );
       this.waiters.push({
         re,
         done: (m) => {
           clearTimeout(timer);
           resolve(m);
+        },
+        fail: (reason) => {
+          clearTimeout(timer);
+          reject(new Error(`App said: ${reason}`));
         },
       });
     });

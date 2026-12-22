@@ -187,6 +187,8 @@ export interface Capture {
   id: string;
   scenario: string;
   theme?: string;
+  /** Hex with no #. Empty or left out is the theme's own. */
+  accent?: string;
   wideOnly?: boolean;
 }
 
@@ -216,7 +218,7 @@ export function capturesFor(source: Source): Capture[] {
 /**
  * Scenarios for `--media preview`: shots to look at while working on the UI,
  * never sent to a store. Add a scenario here to see it on a phone and a tablet
- * of each platform, in dark and light.
+ * of each platform, in every one of PREVIEW_LOOKS.
  */
 export const PREVIEW = [
   "home",
@@ -259,6 +261,87 @@ export const PREVIEW = [
   "approvals",
   "run-history",
   "host-transfer",
+  "host-new",
+  "host-new-errors",
+  "host-editor-end",
+  "host-editor-test",
+  "quick-connect",
+  "hosts-menu",
+  "hosts-filter",
+  "hosts-select",
+  "hosts-reorder",
+  "hosts-customize",
+  "login-new",
+  "login-key",
+  "host-share",
+  "host-scan",
+  "host-export",
+  "host-defaults",
+  "host-access",
+  "host-action",
+  "snippet",
+  "snippet-new",
+  "snippet-transfer",
+  "snippet-run",
+  "container",
+  "container-stats",
+  "container-console",
+  "stacks",
+  "stack",
+  "unit",
+  "journal",
+  "metrics-end",
+  "files-menu",
+  "file-menu",
+  "file-properties",
+  "file-permissions",
+  "files-select",
+  "files-copy",
+  "files-transfers",
+  "tab-rename",
+  "terminal-files",
+  "connections",
+  "status-connections",
+  "transfers-failed",
+  "shortcuts",
+  "find-typed",
+  "sidebar-pages",
+  "home-end",
+  "home-server",
+  "tool-host",
+  "settings-accounts",
+  "settings-keyboard",
+  "settings-security",
+  "settings-notifications",
+  "settings-privacy",
+  "settings-plugins",
+  "settings-backup",
+  "settings-about",
+  "settings-accounts-server",
+  "settings-look-large",
+  "settings-terminal-end",
+  "settings-search",
+  "file-settings",
+  "local-data",
+  "local-data-export",
+  "logs",
+  "pin-new",
+  "two-factor",
+  "two-factor-setup",
+  "active-sessions",
+  "api-key-new",
+  "sync-end",
+  "sync-unlink",
+  "plugin-settings",
+  "link-proxy",
+  "link-sign-in",
+  "share-target",
+  "update-required",
+  "home-large",
+  "hosts-large",
+  "host-editor-large",
+  "files-large",
+  "terminal-large",
   "gallery-1",
   "gallery-2",
   "gallery-3",
@@ -272,17 +355,48 @@ export const PREVIEW = [
   "gallery-11",
   "gallery-12",
   "gallery-13",
+  "gallery-14",
+  "gallery-15",
+  "gallery-16",
+  "gallery-17",
 ];
 
-export const PREVIEW_THEMES = ["dark", "light"];
+/** Preview scenarios that need the sidebar or the status bar of a tablet. */
+export const PREVIEW_WIDE = ["sidebar-pages", "status-connections"];
 
-export function previewCaptures(): Capture[] {
-  return PREVIEW.flatMap((scenario) =>
-    PREVIEW_THEMES.map((theme) => ({
-      id: `${scenario}-${theme}`,
+/** Both default themes, and two presets with an accent someone picked. */
+export const PREVIEW_LOOKS = [
+  { theme: "dark" },
+  { theme: "light" },
+  { theme: "dracula", accent: "4caf50" },
+  { theme: "high-contrast-light", accent: "8b3fc9" },
+];
+
+export function previewCaptures(source: Source): Capture[] {
+  // iPhones and iPads are slow to capture and draw the same screens, so they
+  // take the default themes only.
+  const looks =
+    source.platform === "ios" ? PREVIEW_LOOKS.slice(0, 2) : PREVIEW_LOOKS;
+  return PREVIEW.filter(
+    (scenario) => source.wide || !PREVIEW_WIDE.includes(scenario),
+  ).flatMap((scenario) =>
+    looks.map((look) => ({
+      id: `${scenario}-${look.theme}`,
       scenario,
-      theme,
+      ...look,
     })),
+  );
+}
+
+/** Whether a list of capture ids, scenarios and themes asks for this one. */
+export function wanted(capture: Capture, only: string[]): boolean {
+  const looks = only.filter((o) => PREVIEW_LOOKS.some((l) => l.theme === o));
+  const shots = only.filter((o) => !looks.includes(o));
+  return (
+    (!looks.length || looks.includes(capture.theme ?? THEME)) &&
+    (!shots.length ||
+      shots.includes(capture.id) ||
+      shots.includes(capture.scenario))
   );
 }
 

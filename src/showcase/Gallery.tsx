@@ -81,7 +81,11 @@ import {
   RemoteKeyStrip,
 } from "@/features/remote-desktop/RemoteChrome";
 import { HostKeyVerificationDialog } from "@/screens/dialogs/HostKeyVerificationDialog";
+import { PassphraseDialog } from "@/screens/dialogs/PassphraseDialog";
 import { SSHAuthDialog } from "@/screens/dialogs/SSHAuthDialog";
+import { TailscaleCheckDialog } from "@/screens/dialogs/TailscaleCheckDialog";
+import { TOTPDialog } from "@/screens/dialogs/TOTPDialog";
+import { WarpgateDialog } from "@/screens/dialogs/WarpgateDialog";
 
 /*
  * Every shared part in every state, a screen at a time, for the preview shots
@@ -721,18 +725,56 @@ function LoginPrompt() {
       <SSHAuthDialog
         visible
         reason="auth_failed"
-        hostInfo={{
-          name: "web-1",
-          ip: "10.0.0.11",
-          port: 22,
-          username: "admin",
-        }}
+        hostInfo={PROMPT_HOST}
         onSubmit={none}
         onCancel={() => router.back()}
       />
     </Page>
   );
 }
+
+const PROMPT_HOST = {
+  name: "web-1",
+  ip: "10.0.0.11",
+  port: 22,
+  username: "admin",
+};
+
+const PROMPTS: Record<string, React.ReactElement> = {
+  "Two-factor": (
+    <TOTPDialog
+      visible
+      onSubmit={none}
+      onCancel={() => router.back()}
+      prompt="Verification code:"
+    />
+  ),
+  Passphrase: (
+    <PassphraseDialog
+      visible
+      hostInfo={PROMPT_HOST}
+      onSubmit={none}
+      onCancel={() => router.back()}
+    />
+  ),
+  Tailscale: (
+    <TailscaleCheckDialog
+      visible
+      url="https://login.tailscale.com/a/1f2e3d4c5b"
+      message="This host asks for a check in Tailscale before it lets you in."
+      onCancel={() => router.back()}
+    />
+  ),
+  Warpgate: (
+    <WarpgateDialog
+      visible
+      url="https://warpgate.example.com/@warpgate#/login/9f2c"
+      securityKey="4821"
+      onContinue={none}
+      onCancel={() => router.back()}
+    />
+  ),
+};
 
 function Page({
   title,
@@ -784,6 +826,12 @@ const PAGES: (() => React.ReactElement)[] = [
   SessionTools,
   HostKeyPrompt,
   LoginPrompt,
+  ...Object.entries(PROMPTS).map(
+    ([title, prompt]) =>
+      function Prompt() {
+        return <Page title={title}>{prompt}</Page>;
+      },
+  ),
 ];
 
 export const GALLERY_PAGES = PAGES.length;

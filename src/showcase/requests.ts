@@ -11,7 +11,7 @@ export interface ShowcaseRequests {
   /** Puts Home in its edit mode. */
   editHome: null;
   /** Draws a first run or lock screen over the app. */
-  cover: "welcome" | "lock";
+  cover: "welcome" | "lock" | "update";
 }
 
 type Listener = (value: never) => void;

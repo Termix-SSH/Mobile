@@ -8,6 +8,7 @@ import type { SSHHost } from "@/types";
 import { DOCKER_HOST, MAIN_HOST, SECOND_HOST } from "./seed";
 import { setFirstCommand, waitForShell } from "./shell";
 import { requestShowcase } from "./requests";
+import { DEEP_SCENARIOS } from "./deep-scenarios";
 
 /** What a scenario can do with the app. */
 export interface ShowcaseControl {
@@ -21,6 +22,8 @@ export interface ShowcaseControl {
   linkServer(): void;
   /** Links the fake server of showcase/server and makes it active. */
   server(): Promise<string>;
+  /** Puts a host on that server and gives back its id. */
+  serverHost(accountId: string): Promise<number>;
   accountSwitcher(): void;
   /** A point in the video a caption starts at. */
   mark(name: string): void;
@@ -35,7 +38,7 @@ export interface Scenario {
 const FILES = "filemanager";
 
 /** As many as src/showcase/Gallery.tsx has pages (a test checks). */
-export const GALLERY_COUNT = 13;
+export const GALLERY_COUNT = 17;
 
 async function terminal(ctl: ShowcaseControl, name = MAIN_HOST) {
   await ctl.open(ctl.host(name), "terminal");
@@ -316,5 +319,5 @@ export async function tour(ctl: ShowcaseControl): Promise<void> {
 }
 
 export function findScenario(id: string): Scenario | null {
-  return SCENARIOS.find((s) => s.id === id) ?? null;
+  return [...SCENARIOS, ...DEEP_SCENARIOS].find((s) => s.id === id) ?? null;
 }

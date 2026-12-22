@@ -6,10 +6,10 @@
  *   npm run capture -- --platform android --app app.apk --device android-phone
  *
  * Flags: --device a,b  --media screenshots|video|both|preview
- *        --only hosts,terminal (capture ids or scenarios)
+ *        --only hosts,terminal,dark (capture ids, scenarios or themes)
  *
- * Preview takes the PREVIEW list in devices.ts instead of the store shots, with
- * each theme's own accent color.
+ * Preview takes the PREVIEW list in devices.ts instead of the store shots, in
+ * each of PREVIEW_LOOKS.
  */
 import { mkdirSync, writeFileSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -20,6 +20,7 @@ import {
   capturesFor,
   previewCaptures,
   sourcesFor,
+  wanted,
   type Platform,
 } from "../devices";
 import { androidTarget } from "./android";
@@ -95,20 +96,17 @@ for (const device of sources) {
   }
   try {
     if (preview || (wantStills && device.stills)) {
-      for (const capture of preview ? previewCaptures() : capturesFor(device)) {
-        if (
-          only.length &&
-          !only.includes(capture.id) &&
-          !only.includes(capture.scenario)
-        )
-          continue;
+      for (const capture of preview
+        ? previewCaptures(device)
+        : capturesFor(device)) {
+        if (!wanted(capture, only)) continue;
         const file = join(dir, `${capture.id}.png`);
         try {
           await retry(capture.id, async () => {
             const crop = await target.still(
               capture,
               capture.theme ?? THEME,
-              preview ? "" : ACCENT.slice(1),
+              preview ? (capture.accent ?? "") : ACCENT.slice(1),
               file,
             );
             writeFileSync(

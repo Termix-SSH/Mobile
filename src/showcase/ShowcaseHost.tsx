@@ -11,17 +11,25 @@ import { setConsent } from "@/core/analytics/consent";
 import { repositoriesFor } from "@/core/data/repositories";
 import { localStores } from "@/core/db/stores";
 import { markOnboardingDone } from "@/core/onboarding";
+import { setUiPrefs } from "@/core/ui-prefs";
 import { FrameMonitor } from "@/modules/termix-frame-monitor";
 import { LockScreen } from "@/components/LockScreen";
 import Welcome from "@/screens/onboarding/Welcome";
 import type { SSHHost } from "@/types";
+import UpdateRequired from "@/screens/authentication/UpdateRequired";
 import { DEFAULT_SIDEBAR, updateSidebar } from "@/screens/shell/store";
+import { showStacks } from "./backends";
 import { SHOWCASE } from "./enabled";
 import { onShowcaseRequest, type ShowcaseRequests } from "./requests";
 import { findScenario, tour, type ShowcaseControl } from "./scenarios";
 import { seedShowcase } from "./seed";
-import { linkShowcaseServer, removeShowcaseServer } from "./server";
+import {
+  linkShowcaseServer,
+  removeShowcaseServer,
+  showcaseServerHost,
+} from "./server";
 import { setFirstCommand } from "./shell";
+import { TapRoot } from "./tap";
 import { parseShowcaseUrl } from "./url";
 
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
@@ -96,6 +104,8 @@ export function ShowcaseHost() {
       latest.current.tabs.closeAllSessions();
       // Kept from the scenario before this one.
       updateSidebar(DEFAULT_SIDEBAR);
+      await setUiPrefs({ textSize: "default" });
+      showStacks(false);
       setFirstCommand("fastfetch");
       await wait(500);
 
@@ -115,6 +125,7 @@ export function ShowcaseHost() {
         activate: (id) => latest.current.tabs.setActiveSession(id),
         wait,
         server: linkShowcaseServer,
+        serverHost: showcaseServerHost,
         accountSwitcher: () => latest.current.app.openAccountSwitcher(),
         linkServer: () => latest.current.app.openAuthFlow("server"),
         mark: (name) => log(`MARK ${name} ${Date.now() - t0}`),
@@ -138,12 +149,15 @@ export function ShowcaseHost() {
     run().catch((e) => log(`FAILED ${e instanceof Error ? e.message : e}`));
   }, [nav?.key, app.isLoading]);
 
-  if (!cover) return null;
+  if (!cover) return <TapRoot />;
   return (
     // The same layer the app draws these on, but with nothing to sign in to.
     <View style={StyleSheet.absoluteFill} className="z-50">
+      <TapRoot />
       {cover === "welcome" ? (
         <Welcome onDone={() => setCover(null)} />
+      ) : cover === "update" ? (
+        <UpdateRequired />
       ) : (
         <LockScreen onVerifyPin={async () => false} />
       )}

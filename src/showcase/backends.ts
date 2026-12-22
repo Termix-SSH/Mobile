@@ -6,7 +6,10 @@ import type {
   ServicesBackend,
   UnitSummary,
 } from "@/features/services/backend/types";
-import type { DockerBackend } from "@/features/docker/backend/types";
+import type {
+  DockerBackend,
+  StackSummary,
+} from "@/features/docker/backend/types";
 import type {
   FileBackend,
   FileEntry,
@@ -137,6 +140,26 @@ const LOGS = [
   '10.20.0.5 - - [27/Oct/2026:09:41:09] "POST /api/ssh HTTP/2" 101 0',
 ].join("\n");
 
+const STACKS: StackSummary[] = [
+  ["web", "running", 3, 3],
+  ["monitoring", "partial", 1, 2],
+  ["media", "stopped", 0, 1],
+].map(([name, state, running, total]) => ({
+  name: String(name),
+  managed: true,
+  state: state as StackSummary["state"],
+  running: Number(running),
+  total: Number(total),
+  composeFile: `/opt/stacks/${name}/compose.yaml`,
+}));
+
+let stacksOn = false;
+
+/** The store shot of Docker has no stacks tab, so only the preview turns it on. */
+export function showStacks(on: boolean) {
+  stacksOn = on;
+}
+
 export function showcaseDocker(
   runner: ExecRunner,
 ): DockerBackend & { counts(): Promise<ContainerCounts> } {
@@ -161,11 +184,22 @@ export function showcaseDocker(
       pids: "9",
     }),
     logs: async () => LOGS,
-    stacksEnabled: async () => false,
-    stacks: async () => [],
-    stack: async () => {
-      throw new Error("No stacks");
-    },
+    stacksEnabled: async () => stacksOn,
+    stacks: async () => STACKS,
+    stack: async (stack) => ({
+      ...stack,
+      compose: COMPOSE,
+      services: ["nginx", "termix", "postgres"].map((service) => ({
+        service,
+        name: `web-${service}-1`,
+        id: service,
+        image: CONTAINERS.find((c) => c.name === service)?.image ?? "",
+        state: "running",
+        status: "Up 12 days",
+        health: "",
+        ports: "",
+      })),
+    }),
     console: () => ({ kind: "local", runner, runtime: "docker", sudo: false }),
     counts: async () => ({ running: 7, stopped: 1, unhealthy: 0, total: 8 }),
   };
