@@ -16,12 +16,13 @@ on:
         default: screenshots
         options: [screenshots, both, video, preview]
       only:
-        description: Only these scenarios, like home,hosts (empty makes all)
+        description: Only these scenarios or themes, like home,hosts,dark (empty makes all)
         type: string
         default: ""
 
+# Runs for different scenarios or themes can go side by side.
 concurrency:
-  group: store-media-${{ github.ref }}
+  group: store-media-${{ github.ref }}-${{ inputs.only }}
   cancel-in-progress: true
 
 permissions: {}
@@ -29,6 +30,8 @@ permissions: {}
 jobs:
   ios:
     name: Capture iOS
+    # The presets are only shot on Android (PREVIEW_LOOKS in store/devices.ts).
+    if: ${{ inputs.only != 'dracula' && inputs.only != 'high-contrast-light' }}
     runs-on: blacksmith-6vcpu-macos-27
     permissions:
       contents: read
