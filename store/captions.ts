@@ -54,7 +54,7 @@ export const SLIDES: Slide[] = [
     id: "themes",
     shots: ["themes-light", "themes-dracula", "themes-solarized"],
     title: "Make it *yours*",
-    subtitle: "Nine themes and any accent color",
+    subtitle: "15 themes and any accent color",
   },
   {
     id: "snippets",

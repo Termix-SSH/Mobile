@@ -7,9 +7,9 @@
  */
 export type Platform = "ios" | "android";
 
-/** Every shot uses the default dark theme and orange accent. */
+/** Every shot uses the default dark theme and accent. */
 export const THEME = "dark";
-export const ACCENT = "#f59145";
+export const ACCENT = "#3574f0";
 
 export interface Size {
   width: number;
