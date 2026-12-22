@@ -181,6 +181,13 @@ test("community plugins need mode webview, and its options apply", () => {
   ).toBeNull();
 });
 
+test("pages of plugins that 27.1 has built in still open on 26.12", () => {
+  for (const id of ["proxmox", "session-recording"]) {
+    const page = framePlugin(plugin(id), new FeatureRegistry(), "phone");
+    expect(page?.views).toHaveLength(1);
+  }
+});
+
 test("a frozen plugin with only a panel opens it", () => {
   const tailscale = plugin("tailscale", {
     frame: {

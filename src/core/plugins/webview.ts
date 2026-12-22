@@ -64,6 +64,7 @@ const FRAMED_CORE = new Set([
   "homepage",
   "login-security",
   "proxmox",
+  "session-recording",
   "tailscale",
 ]);
 
