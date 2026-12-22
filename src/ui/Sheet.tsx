@@ -107,7 +107,10 @@ export function Sheet({
   const { width, height } = win;
   const shadow = useFloatShadow("dialog");
   const close = dismissable ? onClose : () => {};
-  const keyboard = useKeyboardHeight(visible);
+  const shown = useKeyboardHeight(visible);
+  // Android counts the keyboard from the top of the navigation bar.
+  const keyboard =
+    shown > 0 && Platform.OS === "android" ? shown + insets.bottom : shown;
   // On a bent fold the sheet keeps to one side, so it never lies on the crease.
   const area = panelArea(win.fold, width, height, keyboard);
   // Only the edges the sheet reaches have insets to keep clear of.
