@@ -24,7 +24,7 @@ import {
 import { SIZES } from "@/constants/tokens";
 import { useOpenHost } from "@/screens/hosts/useOpenHost";
 import { useHostWrites } from "@/screens/hosts/useHostWrites";
-import { MEDIUM_MIN_WIDTH, useWindowInfo } from "@/utils/window-class";
+import { useWindowInfo } from "@/utils/window-class";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import {
   useHostEditorSections,
@@ -75,6 +75,9 @@ import {
 import { deviceWord } from "@/utils/device-word";
 import { t as tr } from "@/i18n";
 
+/** Narrower than this, a list beside the form leaves the form too little. */
+const SECTION_LIST_MIN_WIDTH = 700;
+
 export default function HostEditor({
   visible,
   host,
@@ -99,7 +102,7 @@ export default function HostEditor({
   // The section list needs room beside the form, which a sidebar can take.
   const [room, setRoom] = useState(0);
   const wide =
-    useWindowInfo().isWide && (room === 0 || room >= MEDIUM_MIN_WIDTH);
+    useWindowInfo().isWide && (room === 0 || room >= SECTION_LIST_MIN_WIDTH);
   const allSections = useHostEditorSections();
   const isEdit = !!host;
   const picksOrigin = account.kind === "server";
