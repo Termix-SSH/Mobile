@@ -3566,7 +3566,7 @@
       "font": "Font",
       "active": "Active",
       "sizeAndSpacing": "Size and spacing",
-      "pinchTheTerminalToChange": "Pinch the terminal to change the size too. Large text in your {{deviceWord}}settings makes it bigger.",
+      "pinchTheTerminalToChange": "Pinch the terminal to change the size too. Large text in your {{deviceWord}} settings makes it bigger.",
       "custom2": "Custom {{fontSize}}",
       "lineHeight": "Line height",
       "letterSpacing": "Letter spacing",

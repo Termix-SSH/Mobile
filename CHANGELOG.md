@@ -65,6 +65,7 @@
 
 ### Fixed
 
+- A missing space in the hint about large text on the terminal settings page
 - A tunnel with no end host no longer says undefined in the tunnel list
 - A file uploaded from the file manager no longer gets deleted from the server again a moment later
 - The Ctrl+Space tmux prefix in the key row stays after the app restarts, thanks to sswensen
