@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react-native";
+import { fireEvent, render, screen } from "@testing-library/react-native";
 import RunHistory from "@/features/operations/RunHistory";
 import { showcaseOperationsClient } from "@/showcase/operations";
 import { phoneWindow } from "../../helpers/window";
@@ -41,4 +41,17 @@ test("on a phone the host, result and time wrap instead of being cut", async () 
   await render(<RunHistory />);
   const line = await screen.findByText(/nas \| Waiting for a person \| /);
   expect(line.props.numberOfLines).toBe(2);
+});
+
+test("a narrow page beside the sidebar gets the list, a wide one the table", async () => {
+  await render(<RunHistory />);
+  await screen.findByText(/Waiting for a person/);
+  const layout = (width: number) =>
+    fireEvent(screen.getByTestId("run-history"), "layout", {
+      nativeEvent: { layout: { x: 0, y: 0, width, height: 600 } },
+    });
+  await layout(617);
+  expect(screen.getByText(/nas \| Waiting for a person \| /)).toBeTruthy();
+  await layout(781);
+  expect(screen.getByText("Waiting for a person")).toBeTruthy();
 });

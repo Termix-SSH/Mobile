@@ -41,6 +41,9 @@ const VARIANT: Record<string, BadgeVariant> = {
 /** Room for the badge and its button. */
 const STATE_WIDTH = 220;
 
+/** Below this the table would cut the action names, so it becomes a list. */
+const TABLE_MIN_WIDTH = 760;
+
 const when = (run: Run) => dateTime(run.createdAt);
 
 function StatusBadge({ run }: { run: Run }) {
@@ -64,6 +67,8 @@ export default function RunHistory() {
   const confirm = useConfirm();
   const color = useThemeColor();
   const { isWide } = useWindowInfo();
+  const [room, setRoom] = useState<number | null>(null);
+  const asTable = room === null ? isWide : room >= TABLE_MIN_WIDTH;
 
   const load = useCallback(async () => {
     if (!client) return;
@@ -148,6 +153,8 @@ export default function RunHistory() {
       onBack={() => router.back()}
     >
       <ScrollView
+        testID="run-history"
+        onLayout={(e) => setRoom(e.nativeEvent.layout.width)}
         contentContainerClassName="p-3"
         refreshControl={
           <RefreshControl
@@ -168,7 +175,7 @@ export default function RunHistory() {
           <LoadingState />
         ) : runs.length === 0 ? (
           <EmptyState title={t("operations.runHistory.nothingHasRunYet")} />
-        ) : isWide ? (
+        ) : asTable ? (
           <Table<Run>
             label={t("operations.runHistory.runHistory")}
             rows={runs}
