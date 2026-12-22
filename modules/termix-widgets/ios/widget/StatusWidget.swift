@@ -115,8 +115,8 @@ struct StatusView: View {
           HStack(spacing: 5) {
             StatusDot(status: host.status, size: 7)
             Text(host.name)
-              .font(Theme.mono(13, weight: .bold))
-              .foregroundColor(Theme.textPrimary)
+              .font(Theme.text(13, weight: .bold))
+              .foregroundColor(Theme.fg)
               .lineLimit(1)
               .minimumScaleFactor(0.75)
           }
@@ -128,9 +128,8 @@ struct StatusView: View {
             }
           } else {
             Text(host.stateLabel)
-              .font(Theme.label(9))
-              .tracking(0.9)
-              .foregroundColor(Theme.textTertiary)
+              .font(Theme.text(9, weight: .semibold))
+              .foregroundColor(Theme.dim)
           }
         }
       }

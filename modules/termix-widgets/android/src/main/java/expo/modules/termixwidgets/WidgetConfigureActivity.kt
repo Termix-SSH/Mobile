@@ -44,6 +44,7 @@ class WidgetConfigureActivity : Activity() {
     }
 
     setContentView(R.layout.termix_widget_configure)
+    val chrome = WidgetTheme.styleConfigure(this, SnapshotStore.read(this).theme)
 
     val snapshot = SnapshotStore.read(this)
     val hosts = snapshot.hosts
@@ -76,7 +77,8 @@ class WidgetConfigureActivity : Activity() {
     list.adapter = HostOptionAdapter(
       options,
       current,
-      WidgetTheme.parseAccent(snapshot.accent)
+      WidgetTheme.parseAccent(this, snapshot.accent),
+      chrome
     )
     list.setOnItemClickListener { _, _, position, _ ->
       commit(options[position].hostId)
@@ -149,7 +151,8 @@ class WidgetConfigureActivity : Activity() {
   private inner class HostOptionAdapter(
     private val options: List<HostOption>,
     private val selectedHostId: Int,
-    private val accentColor: Int
+    private val accentColor: Int,
+    private val chrome: Chrome
   ) : BaseAdapter() {
     override fun getCount(): Int = options.size
 
@@ -163,15 +166,17 @@ class WidgetConfigureActivity : Activity() {
         parent,
         false
       )
+      view.setBackgroundResource(chrome.card)
       val option = options[position]
 
       val name = view.findViewById<TextView>(R.id.termix_configure_row_name)
       val selected = option.hostId == selectedHostId
       name.text = if (selected) "${option.name}  ✓" else option.name
-      name.setTextColor(if (selected) accentColor else WidgetTheme.TEXT_PRIMARY)
+      name.setTextColor(if (selected) accentColor else chrome.fg)
 
       val subtitle = view.findViewById<TextView>(R.id.termix_configure_row_subtitle)
       subtitle.text = option.subtitle
+      subtitle.setTextColor(chrome.dim)
       subtitle.visibility = if (option.subtitle.isEmpty()) View.GONE else View.VISIBLE
 
       return view

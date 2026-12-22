@@ -15,12 +15,12 @@ import javax.crypto.spec.GCMParameterSpec
 
 /** Mirrors `PowerStatus` in `src/widgets/power.ts`. */
 enum class PowerStatus(val slug: String, val label: String) {
-  UNKNOWN("unknown", "CHECKING"),
-  ONLINE("online", "ONLINE"),
-  OFFLINE("offline", "OFFLINE"),
-  WAKING("waking", "WAKING"),
-  STOPPING("stopping", "SHUTTING DOWN"),
-  FAILED("failed", "FAILED");
+  UNKNOWN("unknown", "Checking"),
+  ONLINE("online", "Online"),
+  OFFLINE("offline", "Offline"),
+  WAKING("waking", "Waking"),
+  STOPPING("stopping", "Shutting down"),
+  FAILED("failed", "Failed");
 
   val isMoving: Boolean get() = this == WAKING || this == STOPPING
 

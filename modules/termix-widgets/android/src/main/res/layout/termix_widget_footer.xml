@@ -16,7 +16,6 @@
     android:id="@+id/termix_widget_age"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
-    android:textColor="@color/termix_widget_text_tertiary"
-    android:textSize="8sp"
-    android:fontFamily="monospace" />
+    android:textColor="@color/termix_widget_dim"
+    android:textSize="8sp" />
 </LinearLayout>

@@ -28,12 +28,12 @@ enum PowerStatus: String, Codable {
 
   var label: String {
     switch self {
-    case .online: return "ONLINE"
-    case .offline: return "OFFLINE"
-    case .waking: return "WAKING"
-    case .stopping: return "SHUTTING DOWN"
-    case .failed: return "FAILED"
-    case .unknown: return "CHECKING"
+    case .online: return "Online"
+    case .offline: return "Offline"
+    case .waking: return "Waking"
+    case .stopping: return "Shutting down"
+    case .failed: return "Failed"
+    case .unknown: return "Checking"
     }
   }
 }

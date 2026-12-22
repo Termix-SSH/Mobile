@@ -51,10 +51,18 @@ test("the theme travels in the snapshot, signed out too", () => {
 
 describe("widgetPalette", () => {
   it("uses hex colors from the theme", () => {
-    for (const key of ["background", "card", "border", "text"] as const) {
+    for (const key of [
+      "content",
+      "frame",
+      "line",
+      "fg",
+      "dim",
+      "ok",
+      "warn",
+      "error",
+    ] as const) {
       expect(palette[key]).toMatch(/^#[0-9a-f]{6}$/i);
     }
-    expect(palette.textTertiary).toMatch(/^#[0-9a-f]{8}$/i);
   });
 
   it("knows light from dark", () => {

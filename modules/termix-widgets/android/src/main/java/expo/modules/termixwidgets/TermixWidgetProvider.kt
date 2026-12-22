@@ -22,8 +22,8 @@ abstract class TermixWidgetProvider : AppWidgetProvider() {
   protected abstract val collectionViewId: Int
   protected abstract val collectionKind: String
 
-  /** Word shown next to the accent block. */
-  protected open val wordmark: String = "TERMIX"
+  /** Word shown in the header. */
+  protected open val wordmark: String = "Termix"
 
   /** What this widget lists - used in the empty-state copy. */
   protected open val emptySubject: String = "hosts"
@@ -63,10 +63,10 @@ abstract class TermixWidgetProvider : AppWidgetProvider() {
     appWidgetId: Int
   ) {
     val snapshot = SnapshotStore.read(context)
-    val accent = WidgetTheme.parseAccent(snapshot.accent)
+    val accent = WidgetTheme.parseAccent(context, snapshot.accent)
     val views = RemoteViews(context.packageName, layoutId)
 
-    renderHeader(views, snapshot, accent)
+    renderHeader(views, snapshot)
     renderFooter(views, snapshot)
     renderEmptyState(views, snapshot, accent)
     applyTheme(views, WidgetTheme.chrome(context, snapshot.theme))
@@ -87,15 +87,15 @@ abstract class TermixWidgetProvider : AppWidgetProvider() {
   /** Swaps the background and text colors for the app theme. */
   private fun applyTheme(views: RemoteViews, chrome: Chrome) {
     views.setInt(R.id.termix_widget_root, "setBackgroundResource", chrome.background)
-    views.setTextColor(R.id.termix_widget_wordmark, chrome.textPrimary)
-    views.setTextColor(R.id.termix_widget_summary, chrome.textSecondary)
-    views.setTextColor(R.id.termix_widget_age, chrome.textTertiary)
-    views.setTextColor(R.id.termix_widget_empty_title, chrome.textPrimary)
-    views.setTextColor(R.id.termix_widget_empty_message, chrome.textTertiary)
+    views.setTextColor(R.id.termix_widget_wordmark, chrome.fg)
+    views.setInt(R.id.termix_widget_summary_dot, "setColorFilter", chrome.ok)
+    views.setTextColor(R.id.termix_widget_summary, chrome.dim)
+    views.setTextColor(R.id.termix_widget_age, chrome.dim)
+    views.setTextColor(R.id.termix_widget_empty_title, chrome.fg)
+    views.setTextColor(R.id.termix_widget_empty_message, chrome.dim)
   }
 
-  private fun renderHeader(views: RemoteViews, snapshot: WidgetSnapshot, accent: Int) {
-    views.setInt(R.id.termix_widget_accent_block, "setBackgroundColor", accent)
+  private fun renderHeader(views: RemoteViews, snapshot: WidgetSnapshot) {
     views.setTextViewText(R.id.termix_widget_wordmark, wordmark)
 
     val summary = summaryText(snapshot)
@@ -110,7 +110,6 @@ abstract class TermixWidgetProvider : AppWidgetProvider() {
     if (summary != null) {
       views.setTextViewText(R.id.termix_widget_summary, summary)
       if (showsSummaryDot) {
-        views.setInt(R.id.termix_widget_summary_dot, "setColorFilter", WidgetTheme.ONLINE)
       }
     }
   }
@@ -196,7 +195,7 @@ class SnippetsWidgetProvider : TermixWidgetProvider() {
   override val layoutId = R.layout.termix_widget_snippets
   override val collectionViewId = R.id.termix_widget_snippet_list
   override val collectionKind = HostCollectionService.KIND_SNIPPETS
-  override val wordmark = "SNIPPETS"
+  override val wordmark = "Snippets"
   override val headerUri: Uri = Uri.parse("termix-mobile://widget/snippets")
   override val emptySubject = "snippets"
   override val showsSummaryDot = false

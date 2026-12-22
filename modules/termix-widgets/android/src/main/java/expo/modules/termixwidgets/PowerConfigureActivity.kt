@@ -30,6 +30,7 @@ class PowerConfigureActivity : Activity() {
     }
 
     setContentView(R.layout.termix_widget_configure)
+    val chrome = WidgetTheme.styleConfigure(this, SnapshotStore.read(this).theme)
     findViewById<View>(R.id.termix_configure_session).visibility = View.GONE
     findViewById<TextView>(R.id.termix_configure_title)
       .setText(R.string.termix_widget_power_configure_title)
@@ -48,8 +49,8 @@ class PowerConfigureActivity : Activity() {
     }
 
     val current = PowerStore.choice(this, appWidgetId) ?: devices.first().key
-    val accent = WidgetTheme.parseAccent(SnapshotStore.read(this).accent)
-    list.adapter = DeviceAdapter(devices, current, accent)
+    val accent = WidgetTheme.parseAccent(this, SnapshotStore.read(this).accent)
+    list.adapter = DeviceAdapter(devices, current, accent, chrome)
     list.setOnItemClickListener { _, _, position, _ -> commit(devices[position].key) }
   }
 
@@ -69,7 +70,8 @@ class PowerConfigureActivity : Activity() {
   private inner class DeviceAdapter(
     private val devices: List<PowerDevice>,
     private val selectedKey: String,
-    private val accentColor: Int
+    private val accentColor: Int,
+    private val chrome: Chrome
   ) : BaseAdapter() {
     override fun getCount(): Int = devices.size
     override fun getItem(position: Int): Any = devices[position]
@@ -77,15 +79,17 @@ class PowerConfigureActivity : Activity() {
 
     override fun getView(position: Int, convertView: View?, parent: ViewGroup?): View {
       val view = convertView ?: layoutInflater.inflate(R.layout.termix_widget_configure_row, parent, false)
+      view.setBackgroundResource(chrome.card)
       val device = devices[position]
       val selected = device.key == selectedKey
       view.findViewById<TextView>(R.id.termix_configure_row_name).apply {
         text = if (selected) "${device.name}  ✓" else device.name
-        setTextColor(if (selected) accentColor else WidgetTheme.TEXT_PRIMARY)
+        setTextColor(if (selected) accentColor else chrome.fg)
       }
       val detail = listOf(device.address, device.server).filter { it.isNotEmpty() }.joinToString(" | ")
       view.findViewById<TextView>(R.id.termix_configure_row_subtitle).apply {
         text = detail
+        setTextColor(chrome.dim)
         visibility = if (detail.isEmpty()) View.GONE else View.VISIBLE
       }
       return view

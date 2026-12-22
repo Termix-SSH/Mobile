@@ -107,18 +107,19 @@ data class HostSummary(
   val unknown: Int = 0
 )
 
-/** App theme colors as `#rrggbb`. */
+/** The app theme's tokens, colors as `#rrggbb`. */
 data class WidgetPalette(
   val id: String,
   val isDark: Boolean,
-  val background: String,
-  val surface: String,
-  val card: String,
-  val raised: String,
-  val border: String,
-  val text: String,
-  val textSecondary: String,
-  val textTertiary: String
+  val content: String,
+  val frame: String,
+  val line: String,
+  val fg: String,
+  val dim: String,
+  val ok: String,
+  val warn: String,
+  val error: String,
+  val radiusCard: Int
 )
 
 data class WidgetSnapshot(
@@ -139,7 +140,7 @@ data class WidgetSnapshot(
     const val FALLBACK_URL = "termix-mobile://widget/open"
     val FALLBACK_URI: Uri = Uri.parse(FALLBACK_URL)
 
-    const val DEFAULT_ACCENT = "#f59145"
+    const val DEFAULT_ACCENT = "#3574f0"
 
     fun signedOut(accent: String = DEFAULT_ACCENT) = WidgetSnapshot(
       version = SUPPORTED_VERSION,
@@ -227,18 +228,23 @@ data class WidgetSnapshot(
       }.getOrElse { signedOut() }
     }
 
-    private fun parsePalette(json: JSONObject): WidgetPalette = WidgetPalette(
-      id = json.optString("id", "dark"),
-      isDark = json.optBoolean("isDark", true),
-      background = json.optString("background", "#0c0d0b"),
-      surface = json.optString("surface", "#141513"),
-      card = json.optString("card", "#181917"),
-      raised = json.optString("raised", "#1f201d"),
-      border = json.optString("border", "#2a2a2a"),
-      text = json.optString("text", "#fafafa"),
-      textSecondary = json.optString("textSecondary", "#a4a4a4"),
-      textTertiary = json.optString("textTertiary", "#737373")
-    )
+    /** Null for a theme an older app build wrote, so the widget stays dark. */
+    private fun parsePalette(json: JSONObject): WidgetPalette? {
+      if (!json.has("fg")) return null
+      return WidgetPalette(
+        id = json.optString("id", "dark"),
+        isDark = json.optBoolean("isDark", true),
+        content = json.optString("content"),
+        frame = json.optString("frame"),
+        line = json.optString("line"),
+        fg = json.optString("fg"),
+        dim = json.optString("dim"),
+        ok = json.optString("ok"),
+        warn = json.optString("warn"),
+        error = json.optString("error"),
+        radiusCard = json.optInt("radiusCard", 6)
+      )
+    }
 
     /** Reads a 0-100 metric, treating null/NaN/out-of-range as "unknown". */
     private fun JSONObject.optPercent(key: String): Int? {

@@ -4,14 +4,13 @@ import WidgetKit
 /**
  Visual language for the widgets.
 
- Mirrors the app's dark session surfaces (`src/constants/theme.ts`):
- square corners, hairline borders, monospaced type, one accent color. The
- accent is not hardcoded - it travels in the snapshot so the widget follows the
- accent the user picked in Settings.
+ Core's tokens and type rules: one line color, the system font, monospace only
+ for addresses and commands. Colors travel in the snapshot so a widget follows
+ the theme and accent the app draws with.
  */
 enum Theme {
   /// The app theme from the last snapshot read. Until one arrives the widgets
-  /// keep the dark terminal look.
+  /// use core's dark tokens.
   private static var palette: WidgetPalette?
 
   static func apply(_ next: WidgetPalette?) {
@@ -22,58 +21,52 @@ enum Theme {
     Color(hex: hex ?? fallback, fallback: Color(hex: fallback))
   }
 
-  static var background: Color { tone(palette?.background, "#0c0d0b") }
-  static var surface: Color { tone(palette?.surface, "#141513") }
-  static var card: Color { tone(palette?.card, "#181917") }
-  static var cardRaised: Color { tone(palette?.raised, "#1f201d") }
-  static var border: Color { tone(palette?.border, "#2a2a2a") }
-  static var borderStrong: Color { tone(palette?.border, "#3a3a3a") }
+  static var content: Color { tone(palette?.content, WidgetTokens.content) }
+  static var frame: Color { tone(palette?.frame, WidgetTokens.frame) }
+  static var line: Color { tone(palette?.line, WidgetTokens.line) }
+  static var fg: Color { tone(palette?.fg, WidgetTokens.fg) }
+  static var dim: Color { tone(palette?.dim, WidgetTokens.dim) }
+  static var ok: Color { tone(palette?.ok, WidgetTokens.ok) }
+  static var warn: Color { tone(palette?.warn, WidgetTokens.warn) }
+  static var error: Color { tone(palette?.error, WidgetTokens.error) }
 
-  static var textPrimary: Color { tone(palette?.text, "#fafafa") }
-  static var textSecondary: Color { tone(palette?.textSecondary, "#a4a4a4") }
-  static var textTertiary: Color { tone(palette?.textTertiary, "#737373") }
-
-  static let online = Color(hex: "#4ade80")
-  static let offline = Color(hex: "#ff6467")
-  static let unknown = Color(hex: "#737373")
-
-  static let fallbackAccent = Color(hex: "#f59145")
+  static var radiusCard: CGFloat { CGFloat(palette?.radiusCard ?? WidgetTokens.radiusCard) }
 
   static func accent(_ hex: String) -> Color {
-    Color(hex: hex, fallback: fallbackAccent)
+    tone(hex, WidgetTokens.accent)
   }
 
   static func statusColor(_ status: HostStatus) -> Color {
     switch status {
-    case .online: return online
-    case .offline: return offline
-    case .unknown: return unknown
+    case .online: return ok
+    case .offline: return error
+    case .unknown: return dim
     }
   }
 
-  /// Load colouring: calm below 60%, warm to 80%, hot above.
+  /// Load colouring: accent below 60%, warn to 85%, error above.
   static func loadColor(_ percent: Int, accent: Color) -> Color {
     switch percent {
     case ..<60: return accent
-    case 60..<85: return Color(hex: "#f5c542")
-    default: return offline
+    case 60..<85: return warn
+    default: return error
     }
   }
 
   // MARK: - Typography
 
-  static func mono(_ size: CGFloat, weight: Font.Weight = .regular) -> Font {
-    .system(size: size, weight: weight, design: .monospaced)
+  static func text(_ size: CGFloat, weight: Font.Weight = .regular) -> Font {
+    .system(size: size, weight: weight)
   }
 
-  static func label(_ size: CGFloat = 9) -> Font {
-    .system(size: size, weight: .semibold, design: .monospaced)
+  static func mono(_ size: CGFloat, weight: Font.Weight = .regular) -> Font {
+    .system(size: size, weight: weight, design: .monospaced)
   }
 }
 
 extension Color {
   /// Parses `#rrggbb` / `#rrggbbaa`, falling back when the string is unusable.
-  init(hex: String, fallback: Color = Color(.sRGB, red: 0.96, green: 0.57, blue: 0.27, opacity: 1)) {
+  init(hex: String, fallback: Color = .gray) {
     var cleaned = hex.trimmingCharacters(in: .whitespacesAndNewlines)
     if cleaned.hasPrefix("#") { cleaned.removeFirst() }
 
@@ -116,15 +109,17 @@ struct WidgetBackground: ViewModifier {
 }
 
 extension View {
-  func widgetBackground(_ color: Color = Theme.background) -> some View {
+  func widgetBackground(_ color: Color = Theme.content) -> some View {
     modifier(WidgetBackground(color: color))
   }
 
-  /// Hairline card treatment used by every tile and row.
-  func termixCard(fill: Color = Theme.card, border: Color = Theme.border) -> some View {
-    self
-      .background(fill)
-      .overlay(Rectangle().strokeBorder(border, lineWidth: 1))
+  /// A card: frame color, one line, core's card corners.
+  func termixCard() -> some View {
+    let shape = RoundedRectangle(cornerRadius: Theme.radiusCard)
+    return self
+      .background(Theme.frame)
+      .clipShape(shape)
+      .overlay(shape.strokeBorder(Theme.line, lineWidth: 1))
   }
 
   /// Strips the tint SwiftUI gives a `Link` label. Without it the shapes inside
@@ -133,8 +128,8 @@ extension View {
   func widgetLinkReset() -> some View {
     self
       .buttonStyle(.plain)
-      .tint(Theme.textPrimary)
-      .foregroundColor(Theme.textPrimary)
+      .tint(Theme.fg)
+      .foregroundColor(Theme.fg)
   }
 }
 
@@ -152,8 +147,8 @@ func relativeAge(from date: Date, now: Date = Date()) -> String {
 
  iOS 17 offers to strip a widget's background on the Home Screen and renders the
  result in its accented/vibrant modes, which flatten the view tree into solid
- tint-coloured shapes - the opaque bars over unreadable text. These widgets are
- a dark terminal surface and are illegible without their background, so they
+ tint-coloured shapes - the opaque bars over unreadable text. These widgets
+ carry their own theme and are illegible without their background, so they
  declare it non-removable and stay in full colour.
 
  There is no modifier that forces a rendering mode: `widgetRenderingMode` is

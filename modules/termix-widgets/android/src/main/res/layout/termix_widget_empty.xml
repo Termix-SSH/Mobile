@@ -12,10 +12,9 @@
     android:id="@+id/termix_widget_empty_title"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
-    android:textColor="@color/termix_widget_text_primary"
+    android:textColor="@color/termix_widget_fg"
     android:textSize="13sp"
-    android:textStyle="bold"
-    android:fontFamily="monospace" />
+    android:textStyle="bold" />
 
   <TextView
     android:id="@+id/termix_widget_empty_message"
@@ -23,9 +22,8 @@
     android:layout_height="wrap_content"
     android:layout_marginTop="3dp"
     android:maxLines="2"
-    android:textColor="@color/termix_widget_text_tertiary"
-    android:textSize="9sp"
-    android:fontFamily="monospace" />
+    android:textColor="@color/termix_widget_dim"
+    android:textSize="9sp" />
 
   <TextView
     android:id="@+id/termix_widget_empty_action"
@@ -33,9 +31,7 @@
     android:layout_height="wrap_content"
     android:layout_marginTop="8dp"
     android:text="@string/termix_widget_open_action"
-    android:textColor="#F59145"
+    android:textColor="@color/termix_widget_accent"
     android:textSize="8sp"
-    android:textStyle="bold"
-    android:letterSpacing="0.1"
-    android:fontFamily="monospace" />
+    android:textStyle="bold" />
 </LinearLayout>

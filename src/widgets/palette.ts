@@ -12,13 +12,14 @@ export function widgetPalette(theme: AppTheme): WidgetPalette {
   return {
     id: shown.id,
     isDark: shown.base === "dark",
-    background: hex("content"),
-    surface: hex("frame"),
-    card: hex("frame"),
-    raised: hex("hover"),
-    border: hex("line"),
-    text: hex("fg"),
-    textSecondary: hex("fg-dim"),
-    textTertiary: hex("fg-dim") + "b3",
+    content: hex("content"),
+    frame: hex("frame"),
+    line: hex("line"),
+    fg: hex("fg"),
+    dim: hex("fg-dim"),
+    ok: hex("ok"),
+    warn: hex("warn"),
+    error: hex("error"),
+    radiusCard: Number(shown.tokens["radius-card"]),
   };
 }

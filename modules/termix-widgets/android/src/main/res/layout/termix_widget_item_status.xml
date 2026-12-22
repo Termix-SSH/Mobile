@@ -35,10 +35,9 @@
       android:layout_height="wrap_content"
       android:maxLines="1"
       android:ellipsize="end"
-      android:textColor="@color/termix_widget_text_primary"
+      android:textColor="@color/termix_widget_fg"
       android:textSize="11sp"
-      android:textStyle="bold"
-      android:fontFamily="monospace" />
+      android:textStyle="bold" />
 
     <TextView
       android:id="@+id/termix_item_subtitle"
@@ -49,7 +48,7 @@
       android:gravity="end"
       android:maxLines="1"
       android:ellipsize="middle"
-      android:textColor="@color/termix_widget_text_tertiary"
+      android:textColor="@color/termix_widget_dim"
       android:textSize="8sp"
       android:fontFamily="monospace" />
   </LinearLayout>
@@ -59,12 +58,10 @@
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
     android:layout_marginTop="5dp"
-    android:textColor="@color/termix_widget_text_tertiary"
+    android:textColor="@color/termix_widget_dim"
     android:textSize="8sp"
     android:textStyle="bold"
-    android:letterSpacing="0.1"
-    android:visibility="gone"
-    android:fontFamily="monospace" />
+    android:visibility="gone" />
 
   <LinearLayout
     android:id="@+id/termix_item_metrics"
@@ -91,19 +88,16 @@
           android:layout_height="wrap_content"
           android:layout_weight="1"
           android:text="CPU"
-          android:textColor="@color/termix_widget_text_tertiary"
+          android:textColor="@color/termix_widget_dim"
           android:textSize="8sp"
-          android:textStyle="bold"
-          android:letterSpacing="0.08"
-          android:fontFamily="monospace" />
+          android:textStyle="bold" />
 
         <TextView
           android:id="@+id/termix_item_cpu_value"
           android:layout_width="wrap_content"
           android:layout_height="wrap_content"
-          android:textColor="@color/termix_widget_text_secondary"
-          android:textSize="8sp"
-          android:fontFamily="monospace" />
+          android:textColor="@color/termix_widget_dim"
+          android:textSize="8sp" />
       </LinearLayout>
 
       <!-- Block meter. Drawn as monospaced text with colour spans: the only
@@ -135,19 +129,16 @@
           android:layout_height="wrap_content"
           android:layout_weight="1"
           android:text="MEM"
-          android:textColor="@color/termix_widget_text_tertiary"
+          android:textColor="@color/termix_widget_dim"
           android:textSize="8sp"
-          android:textStyle="bold"
-          android:letterSpacing="0.08"
-          android:fontFamily="monospace" />
+          android:textStyle="bold" />
 
         <TextView
           android:id="@+id/termix_item_mem_value"
           android:layout_width="wrap_content"
           android:layout_height="wrap_content"
-          android:textColor="@color/termix_widget_text_secondary"
-          android:textSize="8sp"
-          android:fontFamily="monospace" />
+          android:textColor="@color/termix_widget_dim"
+          android:textSize="8sp" />
       </LinearLayout>
 
       <!-- Block meter. Drawn as monospaced text with colour spans: the only

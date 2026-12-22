@@ -23,9 +23,9 @@ enum SessionKind: String, CaseIterable {
   /// Label used in the picker and the small-family footer.
   var label: String {
     switch self {
-    case .terminal: return "TERMINAL"
-    case .stats: return "METRICS"
-    case .filemanager: return "FILES"
+    case .terminal: return "Terminal"
+    case .stats: return "Metrics"
+    case .filemanager: return "Files"
     }
   }
 }
@@ -90,9 +90,9 @@ struct HostEntry: Codable, Identifiable, Hashable {
   /// Shown in place of the bars when no reading has arrived.
   var stateLabel: String {
     switch status {
-    case .offline: return "OFFLINE"
-    case .online: return "NO DATA"
-    case .unknown: return "CHECKING"
+    case .offline: return "Offline"
+    case .online: return "No data"
+    case .unknown: return "Checking"
     }
   }
 
@@ -141,18 +141,19 @@ struct HostSummary: Codable, Hashable {
   static let zero = HostSummary(total: 0, online: 0, offline: 0, unknown: 0)
 }
 
-/// App theme colors as `#rrggbb`, so the widgets match the theme the user picked.
+/// The app theme's tokens, colors as `#rrggbb`.
 struct WidgetPalette: Codable, Hashable {
   let id: String
   let isDark: Bool
-  let background: String
-  let surface: String
-  let card: String
-  let raised: String
-  let border: String
-  let text: String
-  let textSecondary: String
-  let textTertiary: String
+  let content: String
+  let frame: String
+  let line: String
+  let fg: String
+  let dim: String
+  let ok: String
+  let warn: String
+  let error: String
+  let radiusCard: Double
 }
 
 struct WidgetSnapshot: Codable, Hashable {
@@ -205,12 +206,13 @@ struct WidgetSnapshot: Codable, Hashable {
     version = try container.decodeIfPresent(Int.self, forKey: .version) ?? -1
     updatedAt = try container.decodeIfPresent(Double.self, forKey: .updatedAt) ?? 0
     state = try container.decodeIfPresent(SnapshotState.self, forKey: .state) ?? .signedOut
-    accent = try container.decodeIfPresent(String.self, forKey: .accent) ?? "#f59145"
+    accent = try container.decodeIfPresent(String.self, forKey: .accent) ?? WidgetTokens.accent
     server = try container.decodeIfPresent(String.self, forKey: .server) ?? ""
     summary = try container.decodeIfPresent(HostSummary.self, forKey: .summary) ?? .zero
     hosts = try container.decodeIfPresent([HostEntry].self, forKey: .hosts) ?? []
     snippets = try container.decodeIfPresent([SnippetEntry].self, forKey: .snippets) ?? []
-    theme = try container.decodeIfPresent(WidgetPalette.self, forKey: .theme)
+    // A theme written by an older app build falls back to dark, not to nothing.
+    theme = try? container.decodeIfPresent(WidgetPalette.self, forKey: .theme)
   }
 
   var updatedDate: Date {
@@ -246,7 +248,7 @@ struct WidgetSnapshot: Codable, Hashable {
     version: supportedVersion,
     updatedAt: Date().timeIntervalSince1970 * 1000,
     state: .ready,
-    accent: "#f59145",
+    accent: WidgetTokens.accent,
     server: "termix.local",
     summary: HostSummary(total: 4, online: 3, offline: 1, unknown: 0),
     hosts: [
@@ -277,7 +279,7 @@ struct WidgetSnapshot: Codable, Hashable {
   )
 
   /// State shown when the user hasn't signed in (or turned widgets off).
-  static func signedOut(accent: String = "#f59145") -> WidgetSnapshot {
+  static func signedOut(accent: String = WidgetTokens.accent) -> WidgetSnapshot {
     WidgetSnapshot(
       version: supportedVersion,
       updatedAt: Date().timeIntervalSince1970 * 1000,
