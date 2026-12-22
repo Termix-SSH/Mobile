@@ -26,6 +26,7 @@ import {
 import { MONO_FONT } from "@/constants/fonts";
 import { toast } from "@/utils/toast";
 import { usePoll } from "@/core/exec";
+import { cleanName, isRunning, stateLabel } from "./container";
 import { DockerConsole } from "./DockerConsole";
 import type { DockerContainerStats } from "@/types";
 import type { DockerBackend } from "./backend/types";
@@ -33,12 +34,6 @@ import { t } from "@/i18n";
 
 type DetailTab = "logs" | "stats" | "console";
 
-function isRunning(c: DockerContainer): boolean {
-  return /^up|running/i.test(c.state || c.status || "");
-}
-function cleanName(name: string): string {
-  return name.startsWith("/") ? name.slice(1) : name;
-}
 const errorText = (e: unknown, fallback: string) =>
   e instanceof Error && e.message ? e.message : fallback;
 /** "12.5%" as 12.5, or null. */
@@ -84,7 +79,7 @@ export function ContainerDetail({
         onBack={onBack}
         headerRight={
           <Badge variant={running ? "ok" : "neutral"}>
-            {running ? "running" : container.state || "stopped"}
+            {stateLabel(container)}
           </Badge>
         }
       />

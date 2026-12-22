@@ -41,6 +41,7 @@ import {
   ExecGate,
 } from "@/screens/sessions/shared";
 import { useSessionClient } from "@/core/accounts/session";
+import { cleanName, isRunning, stateLabel } from "./container";
 import { ContainerDetail } from "./ContainerDetail";
 import { StacksView } from "./StacksView";
 import { createLocalDockerBackend } from "./backend/local";
@@ -57,14 +58,6 @@ interface DockerProps {
 
 type StatusFilter = "all" | "running" | "stopped";
 type Section = "containers" | "stacks";
-
-export function isRunning(c: DockerContainer): boolean {
-  return /^up|running/i.test(c.state || c.status || "");
-}
-
-export function cleanName(name: string): string {
-  return name.startsWith("/") ? name.slice(1) : name;
-}
 
 const errorText = (e: unknown, fallback: string) =>
   e instanceof Error && e.message ? e.message : fallback;
@@ -528,7 +521,7 @@ function ContainerRow({
           <Spinner size="small" />
         ) : (
           <Badge variant={running ? "ok" : "neutral"}>
-            {running ? "running" : container.state || "stopped"}
+            {stateLabel(container)}
           </Badge>
         )
       }
