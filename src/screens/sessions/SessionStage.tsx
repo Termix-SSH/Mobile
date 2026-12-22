@@ -141,31 +141,32 @@ export function SessionStage({
   const def = companionId
     ? companionsOf(activeSession).find((c) => c.id === companionId)
     : null;
-  if (!activeSession || !def) return tabs;
-  const paneSide = def.layout?.().side ?? "right";
-  const pane = (
-    <SessionAccountProvider
-      key={`companion-${activeSession.id}`}
-      accountId={activeSession.accountId}
-    >
-      <SafeAreaPadded.Provider value>
-        <BottomBarShown.Provider value>
-          <CompanionPane
-            def={def}
-            side={paneSide}
-            screenWidth={win.width}
-            props={{
-              session: activeSession,
-              getHandle: () => sessionHandles.get(activeSession.id),
-              isVisible: true,
-              layout: "side",
-              close: () => toggleCompanion(activeSession, def.id),
-            }}
-          />
-        </BottomBarShown.Provider>
-      </SafeAreaPadded.Provider>
-    </SessionAccountProvider>
-  );
+  const paneSide = def?.layout?.().side ?? "right";
+  const pane =
+    activeSession && def ? (
+      <SessionAccountProvider
+        key={`companion-${activeSession.id}`}
+        accountId={activeSession.accountId}
+      >
+        <SafeAreaPadded.Provider value>
+          <BottomBarShown.Provider value>
+            <CompanionPane
+              def={def}
+              side={paneSide}
+              screenWidth={win.width}
+              props={{
+                session: activeSession,
+                getHandle: () => sessionHandles.get(activeSession.id),
+                isVisible: true,
+                layout: "side",
+                close: () => toggleCompanion(activeSession, def.id),
+              }}
+            />
+          </BottomBarShown.Provider>
+        </SafeAreaPadded.Provider>
+      </SessionAccountProvider>
+    ) : null;
+  // The tabs stay at this place in the tree, so a panel never remounts them.
   return (
     <View style={{ flex: 1, flexDirection: "row" }}>
       {paneSide === "left" ? pane : null}

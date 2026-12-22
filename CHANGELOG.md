@@ -68,6 +68,7 @@
 - On iPhone and iPad the terminal uses the font you picked in Settings. Caskaydia Cove, the default, showed as JetBrains Mono
 - On iPhone and iPad the keyboard is dark in a dark app theme and light in a light one
 - On iPhone and iPad local data sits in a folder that phone backups leave out, and its size shows in Settings
+- Tablets: opening or closing a panel beside a tab no longer restarts the open terminals
 
 ## 2.1.0
 
