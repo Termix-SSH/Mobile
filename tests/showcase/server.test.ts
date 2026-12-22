@@ -11,8 +11,9 @@ test("links a fake server with a community and a frozen plugin", async () => {
   const client = accounts.client(id)!;
   expect(accounts.getSnapshot().active.id).toBe(id);
   expect(client.serverPlugins?.map((p) => p.id)).toEqual(
-    expect.arrayContaining(["hello-world", "tailscale"]),
+    expect.arrayContaining(["hello-world", "workspaces"]),
   );
+  expect(client.hasBuiltInFeatures()).toBe(true);
   const keys = await client.api.apiKeys.getApiKeys();
   expect(keys.apiKeys).toHaveLength(2);
   expect((await client.api.totp.setupTOTP()).secret).toBeTruthy();

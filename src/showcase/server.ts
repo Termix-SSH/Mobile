@@ -20,7 +20,32 @@ const running = {
   locales: ["en"],
 };
 
+/** What Termix 27.1 has built in, as it lists it. */
+const BUILT_IN = [
+  "alerts",
+  "docker",
+  "file-manager",
+  "host-metrics",
+  "host-status",
+  "remote-desktop",
+  "snippets",
+  "ssh-terminal",
+  "sso",
+  "sync",
+  "totp",
+  "tunnels",
+].map((id) => ({
+  ...running,
+  id,
+  name: id,
+  version: "27.1.0",
+  tier: "official",
+  builtIn: true,
+  contributes: {},
+}));
+
 const PLUGINS = [
+  ...BUILT_IN,
   {
     ...running,
     id: "hello-world",
@@ -40,11 +65,11 @@ const PLUGINS = [
   },
   {
     ...running,
-    id: "tailscale",
-    name: "Tailscale",
+    id: "workspaces",
+    name: "Workspaces",
     version: "1.3.1",
     tier: "official",
-    repository: "https://github.com/Termix-SSH/Plugin-Tailscale",
+    repository: "https://github.com/Termix-SSH/Plugin-Workspaces",
     contributes: {},
   },
   {
