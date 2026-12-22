@@ -81,7 +81,7 @@ import {
   translateCommittedText,
   translateSpecialKeyEvent,
 } from "@/features/terminal/keyboard/terminalInputMapping";
-import { useUiColors } from "@/contexts/ThemeContext";
+import { useThemeColor, useUiColors } from "@/contexts/ThemeContext";
 import { XTERM_FALLBACK } from "@/features/terminal/fallback";
 import { SHOWCASE } from "@/showcase/enabled";
 import { onShowcaseSplit } from "@/showcase/split";
@@ -1058,7 +1058,15 @@ export default function Sessions() {
 
         {/* Connections panel: full screen when no sessions, overlay when sessions exist */}
         {(sessions.length === 0 || showConnectionsPanel) && (
-          <StageOverlay zIndex={1010}>
+          <StageOverlay
+            zIndex={1010}
+            // Like the strip or the header right under it.
+            top={
+              sessions.length === 0 && layout.nav === "sidebar"
+                ? "content"
+                : "frame"
+            }
+          >
             {sessions.length === 0 ? (
               <MainScreen>
                 <ConnectionsPanel besideHosts={layout.nav === "sidebar"} />
@@ -1330,18 +1338,21 @@ export default function Sessions() {
 /** A full view over the session stage. The stage already keeps clear of the notch. */
 function StageOverlay({
   zIndex,
+  top = "content",
   children,
 }: {
   zIndex: number;
+  /** The color behind the status bar. */
+  top?: "content" | "frame";
   children: React.ReactNode;
 }) {
-  const ui = useUiColors();
+  const color = useThemeColor();
   const insets = useSafeAreaInsets();
   return (
     <View
       style={[
         StyleSheet.absoluteFill,
-        { zIndex, paddingTop: insets.top, backgroundColor: ui.background },
+        { zIndex, paddingTop: insets.top, backgroundColor: color(top) },
       ]}
     >
       <SafeAreaPadded.Provider value>{children}</SafeAreaPadded.Provider>

@@ -154,7 +154,7 @@ export function StatusBar({ running }: { running: Running }) {
     bar.current?.measureInWindow((_x, y) =>
       setShown({ group, anchor: { x, y, width: 0 } }),
     );
-  const { connections, tunnels, transfers, sum } = running;
+  const { connections, tunnels, sum } = running;
   const percent = sum ? transferPercent(sum) : null;
   const items = shown ? running[shown.group] : [];
 

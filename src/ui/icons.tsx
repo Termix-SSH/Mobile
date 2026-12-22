@@ -19,9 +19,12 @@ export interface IconProps {
   style?: StyleProp<ViewStyle>;
 }
 
+const MIRROR: ViewStyle = { transform: [{ scaleX: -1 }] };
+
 export type IconComponent = (props: IconProps) => React.ReactElement;
 
-function octicon(name: IconName): IconComponent {
+/** `mirrored` is for icons that point at the other side in our layout. */
+function octicon(name: IconName, mirrored = false): IconComponent {
   function Octicon({ size = SIZES.icon, color, style }: IconProps) {
     const themeColor = useThemeColor();
     const fill = color ?? themeColor("fg");
@@ -34,7 +37,7 @@ function octicon(name: IconName): IconComponent {
         width={size}
         height={size}
         viewBox={`0 0 ${box} ${box}`}
-        style={style}
+        style={mirrored ? [style, MIRROR] : style}
       >
         {paths.map(({ d, evenOdd }) => (
           <Path
@@ -154,8 +157,8 @@ export const ShieldIcon = octicon("shield");
 export const ShieldCheckIcon = octicon("shield-check");
 export const ShieldSlashIcon = octicon("shield-slash");
 export const ShieldXIcon = octicon("shield-x");
-export const SidebarCollapseIcon = octicon("sidebar-collapse");
-export const SidebarExpandIcon = octicon("sidebar-expand");
+export const SidebarCollapseIcon = octicon("sidebar-collapse", true);
+export const SidebarExpandIcon = octicon("sidebar-expand", true);
 export const SignOutIcon = octicon("sign-out");
 export const SlidersIcon = octicon("sliders");
 export const SortDescIcon = octicon("sort-desc");

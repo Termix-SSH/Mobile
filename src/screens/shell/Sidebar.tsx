@@ -1,4 +1,4 @@
-import { memo, useCallback, useMemo, useState } from "react";
+import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { AppState, FlatList, View } from "react-native";
 import { router, usePathname } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -61,6 +61,8 @@ import { tabHref } from "./tabs";
 
 const HOSTS = tabHref("hosts");
 const HOST_TONE = { online: "ok", offline: "error", unknown: "off" } as const;
+
+const IN_VIEW = { itemVisiblePercentThreshold: 90 };
 
 type Row = { kind: "page"; key: string; page: ShellPage } | SidebarRow;
 
@@ -268,6 +270,27 @@ export const Sidebar = memo(function Sidebar() {
     ...rows,
   ];
 
+  // Another tab came to the front somewhere else: bring its row into view.
+  const tree = useRef<FlatList<Row>>(null);
+  const inView = useRef(new Set<string>());
+  const keys = useRef<string[]>([]);
+  useEffect(() => {
+    keys.current = list.map((row) => row.key);
+  });
+  useEffect(() => {
+    if (!onSessions || !activeSessionId) return;
+    const key = `s:${activeSessionId}`;
+    const index = keys.current.indexOf(key);
+    if (index < 0 || inView.current.has(key)) return;
+    tree.current?.scrollToIndex({ index, viewPosition: 0.5, animated: false });
+  }, [activeSessionId, onSessions]);
+  const [onViewable] = useState(
+    () =>
+      ({ viewableItems }: { viewableItems: { key: string }[] }) => {
+        inView.current = new Set(viewableItems.map((item) => item.key));
+      },
+  );
+
   const menu: MenuItem[] = [
     ...pages
       .filter((page) => !prefs.pinned.includes(page.id))
@@ -331,7 +354,16 @@ export const Sidebar = memo(function Sidebar() {
         </AddButton>
       </View>
       <FlatList
+        ref={tree}
         data={list}
+        onViewableItemsChanged={onViewable}
+        viewabilityConfig={IN_VIEW}
+        onScrollToIndexFailed={({ index, averageItemLength }) =>
+          tree.current?.scrollToOffset({
+            offset: index * averageItemLength,
+            animated: false,
+          })
+        }
         keyExtractor={(row) => row.key}
         renderItem={renderRow}
         style={{ flex: 1 }}

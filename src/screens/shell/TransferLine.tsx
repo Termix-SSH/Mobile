@@ -1,3 +1,4 @@
+import { View } from "react-native";
 import { SIZES } from "@/constants/tokens";
 import {
   sumTransfers,
@@ -46,7 +47,9 @@ export function TransferLine() {
         }
       />
       {running ? (
-        <ProgressBar percent={percent} label={label} className="mx-3 mb-2" />
+        <View className="px-3 pb-2">
+          <ProgressBar percent={percent} label={label} />
+        </View>
       ) : null}
     </Pane>
   );

@@ -51,11 +51,10 @@ export const SCENARIOS: Scenario[] = [
   {
     id: "sidebar",
     async setup(ctl) {
+      await terminal(ctl);
+      await ctl.open(ctl.host(DOCKER_HOST), FILES);
       setFirstCommand("docker ps");
       await terminal(ctl, DOCKER_HOST);
-      await ctl.open(ctl.host(DOCKER_HOST), FILES);
-      setFirstCommand("fastfetch");
-      await terminal(ctl);
     },
   },
   // The transfer line of a phone, over the tabs.
