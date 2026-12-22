@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Modal, Pressable, ScrollView, View } from "react-native";
+import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { CheckIcon, KebabHorizontalIcon, type IconComponent } from "@/ui/icons";
 import { useWindowInfo } from "@/utils/window-class";
 import { areaAt } from "@/utils/fold";
@@ -67,6 +68,17 @@ export function menuPosition(
       ? Math.max(y0 + MARGIN, at.y - size.height)
       : Math.max(y0, at.y);
   return { left, top };
+}
+
+/** An area without what the status bar and the home indicator cover. */
+export function clearOfBars(
+  area: { x: number; y: number; width: number; height: number },
+  windowHeight: number,
+  insets: { top: number; bottom: number },
+): { x: number; y: number; width: number; height: number } {
+  const top = Math.max(area.y, insets.top);
+  const end = Math.min(area.y + area.height, windowHeight - insets.bottom);
+  return { ...area, y: top, height: Math.max(0, end - top) };
 }
 
 export function menuHeight(count: number, separators = 0): number {
@@ -190,6 +202,7 @@ export function ContextMenu({
   onClose: () => void;
 }) {
   const win = useWindowInfo();
+  const insets = useSafeAreaInsets();
   const open = at !== null;
   const closeRef = useRef(onClose);
   useEffect(() => {
@@ -205,9 +218,11 @@ export function ContextMenu({
     };
   }, [open]);
 
-  const area = at
-    ? areaAt(win.fold, at, win.width, win.height)
-    : { x: 0, y: 0, width: win.width, height: win.height };
+  const area = clearOfBars(
+    areaAt(win.fold, at ?? { x: 0, y: 0 }, win.width, win.height),
+    win.height,
+    insets,
+  );
   const height = Math.min(
     menuHeight(
       items.length,
