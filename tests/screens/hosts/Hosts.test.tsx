@@ -19,18 +19,13 @@ jest.mock("react-native-safe-area-context", () => ({
 jest.mock("@/utils/toast", () => ({
   toast: { success: jest.fn(), error: jest.fn() },
 }));
-jest.mock("@/components/Screen", () => ({
-  Screen: ({ children, headerRight }: any) => (
+jest.mock("@/screens/shell/MainScreen", () => ({
+  MainScreen: ({ children, overlay }: any) => (
     <>
-      {headerRight}
       {children}
+      {overlay}
     </>
   ),
-}));
-jest.mock("@/screens/shell/AppHeader", () => ({
-  AccountButton: () => null,
-  SearchButton: () => null,
-  NotificationsButton: () => null,
 }));
 jest.mock("@/screens/home/ServerReachBanner", () => ({
   ServerReachBanner: () => null,

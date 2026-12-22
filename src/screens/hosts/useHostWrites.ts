@@ -1,0 +1,85 @@
+import type { DataRepositories } from "@/core/data/types";
+import type { SSHHost } from "@/types";
+import { useConfirm } from "@/ui";
+import { toast } from "@/utils/toast";
+import { t as tr } from "@/i18n";
+
+/** What a host's menu can change, with a toast about how it went. */
+export function useHostWrites(repos: DataRepositories) {
+  const confirm = useConfirm();
+  const togglePin = async (host: SSHHost) => {
+    try {
+      await repos.hosts.bulkUpdate([host.id], { pin: !host.pin });
+    } catch (e: any) {
+      toast.error(e?.message || tr("hosts.couldNotPinTheHost"));
+    }
+  };
+
+  const remove = async (host: SSHHost) => {
+    const ok = await confirm({
+      title: tr("hosts.deleteHosts", { count: 1 }),
+      description: host.name || host.ip,
+      confirmLabel: tr("hosts.delete2"),
+    });
+    if (!ok) return;
+    try {
+      await repos.hosts.remove(host.id);
+      toast.success(tr("hosts.deleted", { name: host.name }));
+    } catch (e: any) {
+      toast.error(e?.message || tr("hosts.failedToDeleteHost"));
+    }
+  };
+
+  const clone = async (host: SSHHost) => {
+    try {
+      await repos.hosts.create({
+        name: `${host.name} (copy)`,
+        ip: host.ip,
+        port: host.port,
+        username: host.username,
+        folder: host.folder,
+        parentHostId: host.shared ? null : (host.parentHostId ?? null),
+        tags: host.tags ?? [],
+        pin: false,
+        authType: host.authType,
+        password: host.password,
+        key: host.key,
+        keyPassword: host.keyPassword,
+        keyType: host.keyType,
+        credentialId: host.credentialId ?? null,
+        overrideCredentialUsername: host.overrideCredentialUsername,
+        enableSsh: host.enableSsh,
+        enableRdp: host.enableRdp,
+        enableVnc: host.enableVnc,
+        enableTelnet: host.enableTelnet,
+        enableTerminal: host.enableTerminal,
+        enableTunnel: host.enableTunnel,
+        enableFileManager: host.enableFileManager,
+        enableDocker: host.enableDocker,
+        enableServices: host.enableServices,
+        defaultPath: host.defaultPath ?? "/",
+        jumpHosts: host.jumpHosts ?? [],
+        forceKeyboardInteractive: host.forceKeyboardInteractive,
+        tunnelConnections: host.tunnelConnections ?? [],
+        notes: host.notes,
+        rdpUser: host.rdpUser,
+        rdpPassword: host.rdpPassword,
+        rdpDomain: host.rdpDomain,
+        rdpPort: host.rdpPort,
+        vncUser: host.vncUser,
+        vncPassword: host.vncPassword,
+        vncPort: host.vncPort,
+        telnetUser: host.telnetUser,
+        telnetPassword: host.telnetPassword,
+        telnetPort: host.telnetPort,
+        statsConfig: host.statsConfig,
+        terminalConfig: host.terminalConfig,
+      } as any);
+      toast.success(tr("hosts.cloned", { name: host.name }));
+    } catch (e: any) {
+      toast.error(e?.message || tr("hosts.failedToCloneHost"));
+    }
+  };
+
+  return { togglePin, remove, clone };
+}

@@ -4,7 +4,7 @@ import { useLocalSearchParams, useRouter } from "expo-router";
 import Constants from "expo-constants";
 import { SearchIcon } from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
-import { Screen } from "@/components/Screen";
+import { MainScreen } from "@/screens/shell/MainScreen";
 import { Input, SettingsLinkRow, Text } from "@/ui";
 import {
   searchSettings,
@@ -40,7 +40,7 @@ export default function Settings() {
   const searching = query.trim().length > 0;
 
   return (
-    <Screen title={t("settings.settings")}>
+    <MainScreen>
       <ScrollView
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={{ padding: 12, gap: 16, paddingBottom: 40 }}
@@ -111,6 +111,6 @@ export default function Settings() {
             : t("settings.termixMobile")}
         </Text>
       </ScrollView>
-    </Screen>
+    </MainScreen>
   );
 }

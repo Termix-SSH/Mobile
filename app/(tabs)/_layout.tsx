@@ -1,45 +1,45 @@
+import { useContext } from "react";
 import { Tabs, usePathname } from "expo-router";
 import { useTerminalSessions } from "@/contexts/TerminalSessionsContext";
-import { BottomBar, TABS } from "@/screens/shell/BottomBar";
+import { BottomBar } from "@/screens/shell/BottomBar";
 import { shellLayout } from "@/screens/shell/layout";
-import { SideBar } from "@/screens/shell/SideBar";
+import { Rail } from "@/screens/shell/Rail";
+import { useSidebar } from "@/screens/shell/store";
+import { TABS } from "@/screens/shell/tabs";
 import { BottomBarShown, SideBarShown } from "@/ui/bottom-inset";
 import { useWindowInfo } from "@/utils/window-class";
 
 export default function TabLayout() {
   const { sessions } = useTerminalSessions();
   const pathname = usePathname();
-  const win = useWindowInfo();
-  const layout = shellLayout(win, 0);
-  const isWide = layout.nav === "side";
-  const { railSide, railInBar } = layout;
+  const { hidden } = useSidebar();
+  const layout = shellLayout(useWindowInfo(), hidden);
+  const aroundSide = useContext(SideBarShown);
+  const aroundBottom = useContext(BottomBarShown);
 
-  // Phones hide the bar on a full screen session. Tablets keep the sidebar, and
-  // so does a Duo, whose bar column stays the system's either way.
+  // Phones hide the bar on a full screen session. On a tablet or a Duo the app
+  // shell draws the navigation, beside every page.
   const hideTabBar =
-    layout.fullScreenSessions &&
-    !layout.tabsInSessions &&
-    pathname === "/sessions" &&
-    sessions.length > 0;
+    layout.onEveryPage ||
+    (layout.fullScreenSessions &&
+      !layout.tabsInSessions &&
+      pathname === "/sessions" &&
+      sessions.length > 0);
+  const bottom = !hideTabBar && layout.nav === "bottom";
+  const rail = !hideTabBar && layout.nav === "rail";
 
   return (
-    <BottomBarShown.Provider value={!isWide && !hideTabBar}>
-      <SideBarShown.Provider value={isWide && !hideTabBar ? railSide : null}>
+    <BottomBarShown.Provider value={aroundBottom || bottom}>
+      <SideBarShown.Provider value={rail ? layout.railSide : aroundSide}>
         <Tabs
           // Keep the default detach. With it off, inactive tabs get display none and
           // Fabric deletes their native views, so terminals came back empty.
           tabBar={
-            hideTabBar
-              ? () => null
-              : isWide
-                ? (props) => (
-                    <SideBar {...props} side={railSide} inBar={railInBar} />
-                  )
-                : (props) => <BottomBar {...props} />
+            bottom ? () => <BottomBar /> : rail ? () => <Rail /> : () => null
           }
           screenOptions={{
             headerShown: false,
-            tabBarPosition: isWide ? railSide : "bottom",
+            tabBarPosition: rail ? layout.railSide : "bottom",
           }}
         >
           {TABS.map((tab) => (

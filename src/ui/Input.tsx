@@ -7,18 +7,19 @@ import {
 } from "react";
 import {
   Platform,
+  Pressable,
   StyleSheet,
   TextInput,
   type TextInputProps,
   View,
 } from "react-native";
-import { FONT_SIZES } from "@/constants/tokens";
+import { FONT_SIZES, hitSlopFor, SIZES } from "@/constants/tokens";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { EyeClosedIcon, EyeIcon, SearchIcon, XIcon } from "@/ui/icons";
 import { t } from "@/i18n";
 import { IconButton } from "./Button";
 import { useFieldError, useFieldLabel } from "./Field";
-import { fontStyle, MAX_FONT_SCALE, wantsMono } from "./Text";
+import { fontStyle, MAX_FONT_SCALE, Text, wantsMono } from "./Text";
 
 export type InputSize = "sm" | "default";
 
@@ -202,3 +203,28 @@ export const SearchBox = forwardRef<
     />
   );
 });
+
+/** Looks like a search box and opens the real one somewhere else. */
+export function SearchOpener({
+  label,
+  onPress,
+}: {
+  label: string;
+  onPress: () => void;
+}) {
+  const color = useThemeColor();
+  return (
+    <Pressable
+      onPress={onPress}
+      accessibilityRole="button"
+      accessibilityLabel={label}
+      hitSlop={hitSlopFor(SIZES.control)}
+      className={`min-w-0 flex-1 flex-row items-center gap-2 active:bg-hover ${BOX.sm} ${fieldBox({})}`}
+    >
+      <SearchIcon color={color("fg-dim")} />
+      <Text numberOfLines={1} className="shrink text-normal text-fg-dim">
+        {label}
+      </Text>
+    </Pressable>
+  );
+}

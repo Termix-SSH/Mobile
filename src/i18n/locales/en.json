@@ -443,8 +443,6 @@
     "navigation": {
       "tabBar": {
         "connections": "Connections",
-        "hideHostList": "Hide host list",
-        "showHostList": "Show host list",
         "backToHosts": "Back to hosts",
         "showKeyboard": "Show keyboard",
         "hideKeyboard": "Hide keyboard",
@@ -481,7 +479,6 @@
       "renameTab": "Rename tab",
       "leaveItEmptyToUse": "Leave it empty to use the host's name."
     },
-    "resizeHostList": "Resize host list",
     "resizeSplitView": "Resize split view",
     "connections": "Connections",
     "shared": {
@@ -2316,7 +2313,6 @@
     "resetHome": "Reset Home?",
     "cardsGoBackToThe": "Cards go back to the default order and shown cards.",
     "reset": "Reset",
-    "doneEditingHome": "Done editing Home",
     "editHome": "Edit Home",
     "dragToReorder": "Drag {{title}} to reorder",
     "show": "Show {{title}}",
@@ -3559,15 +3555,9 @@
   },
   "shell": {
     "appHeader": {
-      "error": "Error",
-      "worksWithoutAServer": "Works without a server",
       "accountSwitch": "Account {{account}}, switch",
-      "search": "Search",
       "notificationsUnread": "Notifications, {{unread}} unread",
-      "notifications": "Notifications",
-      "signedIn": "Signed in",
-      "signedOut": "Signed out",
-      "copyOnThis": "Copy on this {{deviceWord}}"
+      "notifications": "Notifications"
     },
     "bottomBar": {
       "home": "Home",
@@ -3577,8 +3567,45 @@
       "settings": "Settings",
       "open": "{{label}}, {{count}} open"
     },
-    "sideBar": {
-      "open": "{{label}}, {{count}} open"
+    "search": "Find anything",
+    "sidebar": {
+      "pages": "Pages",
+      "pinnedPages": "Pinned pages",
+      "allHosts": "All hosts",
+      "addHost": "Add host",
+      "noFolder": "No folder",
+      "hide": "Hide the sidebar",
+      "show": "Show the sidebar",
+      "close": "Close {{title}}",
+      "hideUnder": "Hide the hosts under {{host}}",
+      "showUnder": "Show the hosts under {{host}}",
+      "online": "online",
+      "offline": "offline",
+      "unknown": "not checked"
+    },
+    "status": {
+      "idle": "Not connected yet",
+      "connecting": "Connecting",
+      "connected": "Connected",
+      "connectedDelay": "Connected, {{ms}} ms",
+      "reconnecting": "Reconnecting",
+      "offline": "Offline",
+      "failed": "Failed",
+      "closed": "Closed",
+      "files_one": "{{count}} file",
+      "files_other": "{{count}} files",
+      "transfersFailed_one": "{{count}} transfer failed",
+      "transfersFailed_other": "{{count}} transfers failed",
+      "connections_one": "{{count}} connected",
+      "connections_other": "{{count}} connected",
+      "tunnels_one": "{{count}} tunnel on",
+      "tunnels_other": "{{count}} tunnels on",
+      "disconnect": "Disconnect {{name}}",
+      "stopTunnel": "Stop the tunnel on {{name}}",
+      "stopTransfers": "Stop the transfers on {{name}}",
+      "clearFailed": "Clear failed transfers",
+      "copyAddress": "Copy address",
+      "disconnectHost": "Disconnect"
     }
   },
   "tools": {

@@ -67,7 +67,7 @@ Get it for [Android](https://docs.termix.site/install/apps/android) or [iOS](htt
 - Every login your server has, including SSO, TOTP and passkeys, and servers behind a reverse proxy (extra headers, Cloudflare tokens, basic auth, client certificates and proxy sign in pages)
 - Plugins on your server, like Proxmox or Tailscale, open inside the app with the same screens as the web app
 - One search for hosts, snippets, actions and settings
-- Sidebar and split view on tablets, foldable support, keyboard shortcuts and mouse or trackpad support
+- Sidebar with your hosts and open sessions, split view and a status bar on tablets, foldable support, keyboard shortcuts and mouse or trackpad support
 - Home screen widgets on iOS and Android to open a host, run a snippet, check metrics or wake a machine
 - App lock with Face ID, Touch ID or fingerprint, with a PIN as backup
 - Dark, light and 13 more themes with your own accent color, or the same look as your server

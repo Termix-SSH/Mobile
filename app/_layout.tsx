@@ -51,6 +51,7 @@ import { OpenLinkHost } from "@/screens/links/OpenLinkHost";
 import { ShortcutSheet } from "@/screens/shortcuts/ShortcutSheet";
 import { useAppShortcuts } from "@/core/shortcuts/useAppShortcuts";
 import { CommandPalette } from "@/screens/palette/CommandPalette";
+import { AppShell } from "@/screens/shell/AppShell";
 import { markStartup } from "@/core/perf/marks";
 import { SHOWCASE } from "@/showcase/enabled";
 import { ShowcaseHost } from "@/showcase/ShowcaseHost";
@@ -132,15 +133,17 @@ function RootLayoutContent() {
         accessibilityElementsHidden={covered}
         importantForAccessibility={covered ? "no-hide-descendants" : "auto"}
       >
-        <Stack
-          screenOptions={{
-            headerShown: false,
-            animation: still ? "none" : undefined,
-          }}
-        >
-          <Stack.Screen name="index" options={{ headerShown: false }} />
-          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        </Stack>
+        <AppShell>
+          <Stack
+            screenOptions={{
+              headerShown: false,
+              animation: still ? "none" : undefined,
+            }}
+          >
+            <Stack.Screen name="index" options={{ headerShown: false }} />
+            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          </Stack>
+        </AppShell>
       </View>
       {/* Home-screen widget taps: session navigation and the snippet run
           sheet. Mounted here so it is active for the whole session, including

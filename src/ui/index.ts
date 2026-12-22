@@ -2,7 +2,7 @@ export { Text } from "./Text";
 export type { ThemedTextProps, TextWeight } from "./Text";
 export { AddButton, Button, IconButton } from "./Button";
 export type { ButtonVariant, ButtonSize } from "./Button";
-export { Input, PasswordInput, SearchBox } from "./Input";
+export { Input, PasswordInput, SearchBox, SearchOpener } from "./Input";
 export { Select, type SelectOption } from "./Select";
 export { Segmented } from "./Segmented";
 export { Card, CardGrid, Label } from "./Card";
@@ -40,6 +40,14 @@ export { ActionRow, Pane } from "./Pane";
 export { List, ListGroup, Table, type TableColumn } from "./List";
 export { ListRow, ListRowAction } from "./ListRow";
 export type { ListRowTone } from "./ListRow";
+export {
+  CountBadge,
+  NavRow,
+  StatusItem,
+  TabButton,
+  type CountTone,
+} from "./NavRow";
+export { BrandMark } from "./BrandMark";
 export { Tabs } from "./Tabs";
 export { EmptyState, LoadingState } from "./EmptyState";
 export { Toaster } from "./Toast";

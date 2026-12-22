@@ -11,13 +11,13 @@ const mockHosts = [
 ];
 
 jest.mock("expo-router", () => ({ useRouter: () => ({ push: mockPush }) }));
-jest.mock("@/components/Screen", () => ({
-  Screen: ({ children }: any) => children,
-}));
-jest.mock("@/screens/shell/AppHeader", () => ({
-  AccountButton: () => null,
-  SearchButton: () => null,
-  NotificationsButton: () => null,
+jest.mock("@/screens/shell/MainScreen", () => ({
+  MainScreen: ({ children, overlay }: any) => (
+    <>
+      {children}
+      {overlay}
+    </>
+  ),
 }));
 jest.mock("@/contexts/ThemeContext", () => ({
   useThemeColor: () => () => "#888",

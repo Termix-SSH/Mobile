@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 import { View, Text, StyleSheet } from "react-native";
 import { Touchable } from "@/ui/Touchable";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useBottomInset } from "@/ui/bottom-inset";
 import { TerminalHandle } from "@/features/terminal/Terminal";
 import KeyPanel from "../keys/KeyPanel";
 import { useKeyboardTabs } from "@/core/features";
@@ -39,7 +39,7 @@ export default function BottomToolbar({
 }: BottomToolbarProps) {
   const ui = useUiColors();
   const [mode, setMode] = useState<ToolbarMode>(initialTab);
-  const insets = useSafeAreaInsets();
+  const bottomInset = useBottomInset();
   const extraTabs = useKeyboardTabs();
 
   useEffect(() => {
@@ -126,7 +126,7 @@ export default function BottomToolbar({
       <View
         style={{
           height: safeKeyboardHeight,
-          paddingBottom: insets.bottom,
+          paddingBottom: bottomInset,
           overflow: "hidden",
           backgroundColor: ui.background,
         }}

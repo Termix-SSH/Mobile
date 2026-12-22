@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BackHandler, Pressable, View } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useBottomInset } from "@/ui/bottom-inset";
 import { PackageIcon, SyncIcon } from "@/ui/icons";
 import { useAccounts, useClient } from "@/core/accounts";
 import { features } from "@/core/features";
@@ -33,7 +33,7 @@ export default function PluginScreen() {
     settings?: string;
   }>();
   const router = useRouter();
-  const insets = useSafeAreaInsets();
+  const bottomInset = useBottomInset();
   const color = useThemeColor();
   const { active } = useAccounts();
   const client = useClient(params.account ?? active.id);
@@ -141,7 +141,7 @@ export default function PluginScreen() {
         ) : undefined
       }
     >
-      <View className="flex-1" style={{ paddingBottom: insets.bottom }}>
+      <View className="flex-1" style={{ paddingBottom: bottomInset }}>
         {client &&
         entry &&
         (!plugin || params.settings) &&

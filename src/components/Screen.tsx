@@ -43,6 +43,7 @@ export function Screen({
   scrollableHeader,
   keyboardAvoiding,
   overlay,
+  topBar,
 }: {
   title?: string;
   /** Drawn in place of the title, like the account switcher. */
@@ -59,6 +60,8 @@ export function Screen({
   keyboardAvoiding?: boolean;
   /** Inline views drawn over the whole screen, header included. */
   overlay?: React.ReactNode;
+  /** Drawn instead of the header, like the strip of a main tab. */
+  topBar?: React.ReactNode;
 }) {
   const topInset = useTopInset();
   const side = useSideInsets();
@@ -68,13 +71,14 @@ export function Screen({
   return (
     <View
       // The status bar strip belongs to the header under it.
-      className={`flex-1 ${hasHeader ? "bg-frame" : "bg-content"}`}
+      className={`flex-1 ${hasHeader || topBar ? "bg-frame" : "bg-content"}`}
       style={{
         paddingTop: topInset,
         paddingLeft: side.left,
         paddingRight: side.right,
       }}
     >
+      {topBar}
       {hasHeader ? (
         <ScreenHeader
           title={title}

@@ -1,4 +1,9 @@
-import { sessionsMark, TABS } from "@/screens/shell/BottomBar";
+import { sessionsMark, tabAt, TABS } from "@/screens/shell/tabs";
+
+test("pages over the tabs belong to no tab", () => {
+  expect(tabAt("/hosts")).toBe("hosts");
+  expect(tabAt("/tabs/settings/Snippets")).toBeNull();
+});
 
 test("the bar has five tabs in order", () => {
   expect(TABS.map((t) => t.name)).toEqual([

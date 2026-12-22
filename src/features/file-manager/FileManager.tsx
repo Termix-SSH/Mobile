@@ -39,6 +39,7 @@ import {
 import { EmptyState, PromptSheet, Text, useConfirm } from "@/ui";
 import { useUiColors } from "@/contexts/ThemeContext";
 import { toUserMessage } from "@/core/errors";
+import { transferActivity } from "@/core/transfers";
 import type { ConnectionOrigin } from "@/core/transport";
 import { ConnectionError, ContextSheet } from "@/screens/sessions/shared";
 import type { SSHHost } from "@/types";
@@ -161,6 +162,8 @@ export const FileManager = forwardRef<
     onPathChange?: (path: string) => void;
     toolbarExtra?: React.ReactNode;
     onClose?: () => void;
+    /** The tab it is in, so the shell can point at its transfers. */
+    sessionId?: string;
   }
 >(function FileManager(
   {
@@ -173,6 +176,7 @@ export const FileManager = forwardRef<
     onPathChange,
     toolbarExtra,
     onClose,
+    sessionId,
   },
   ref,
 ) {
@@ -305,6 +309,17 @@ export const FileManager = forwardRef<
   const transferSum = summarize(transfers);
 
   useEffect(() => () => manager?.cancelAll(), [manager]);
+  useEffect(() => {
+    if (!manager || !sessionId) return;
+    return transferActivity.register({
+      sessionId,
+      hostName: host.name || host.ip,
+      subscribe: manager.subscribe,
+      read: () => summarize(manager.getSnapshot()),
+      cancel: () => manager.cancelAll(),
+      clear: () => manager.clear(),
+    });
+  }, [manager, sessionId, host.name, host.ip]);
 
   const shown = useMemo(
     () =>

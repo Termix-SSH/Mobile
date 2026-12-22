@@ -1,5 +1,5 @@
 import { View } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useBottomInset } from "@/ui/bottom-inset";
 import { Screen } from "@/components/Screen";
 import type { SessionMenuContext } from "@/core/features/types";
 import { KeyLayoutEditor } from "./KeyLayoutEditor";
@@ -14,7 +14,7 @@ export function HostKeyRowsView({
   ctx: SessionMenuContext;
   onClose: () => void;
 }) {
-  const insets = useSafeAreaInsets();
+  const bottomInset = useBottomInset();
   const { layout, own, setHostLayout } = useKeyLayout(ctx.session.host);
   return (
     <Screen
@@ -31,7 +31,7 @@ export function HostKeyRowsView({
       onBack={onClose}
       keyboardAvoiding
     >
-      <View className="flex-1" style={{ paddingBottom: insets.bottom }}>
+      <View className="flex-1" style={{ paddingBottom: bottomInset }}>
         <KeyLayoutEditor
           layout={layout}
           onChange={(next) => void setHostLayout(next).catch(() => {})}

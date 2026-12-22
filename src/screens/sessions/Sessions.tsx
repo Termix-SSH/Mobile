@@ -30,22 +30,19 @@ import { Screen } from "@/components/Screen";
 import {
   BottomBarShown,
   SafeAreaPadded,
+  useBottomInset,
   useSideInsets,
 } from "@/ui/bottom-inset";
 import TabBar from "@/screens/sessions/navigation/TabBar";
 import { SessionMenu } from "@/screens/sessions/SessionMenu";
 import { keyBarHeight } from "@/features/terminal/keys/compact";
 import { shellLayout } from "@/screens/shell/layout";
+import { MainScreen } from "@/screens/shell/MainScreen";
+import { updateSidebar, useSidebar } from "@/screens/shell/store";
 import {
-  HOSTS_PANE_WIDTH_KEY,
-  HostsPane,
   SPLIT_RATIO_KEY,
-  chosenHostsPaneWidth,
-  clampHostsPaneWidth,
-  hostsPaneWidth,
-  useHostsPaneHidden,
   useStoredNumber,
-} from "@/screens/sessions/HostsPane";
+} from "@/screens/sessions/stored-number";
 import { CompanionPane } from "@/screens/sessions/CompanionPane";
 import { TabSwipeEdge } from "@/screens/sessions/TabSwipeEdge";
 import {
@@ -104,6 +101,7 @@ export default function Sessions() {
   const ui = useUiColors();
   const insets = useSafeAreaInsets();
   const side = useSideInsets();
+  const bottomInset = useBottomInset();
   // Tabs swap to a note when their plugin is turned off, and back.
   useRegistryVersion();
   const router = useRouter();
@@ -132,7 +130,8 @@ export default function Sessions() {
     keyboardIntentionallyHiddenRef,
     setKeyboardIntentionallyHidden,
   } = useTerminalSessions();
-  const layout = shellLayout(win, sessions.length);
+  const sidebar = useSidebar();
+  const layout = shellLayout(win, sidebar.hidden);
   const fold = win.fold;
 
   // Where this screen sits in the window, to line things up with a fold.
@@ -203,7 +202,7 @@ export default function Sessions() {
   // of the bar, so it must be lifted by the keys' height PLUS that same
   // reservation - otherwise the reserved space falls between the TabBar and the
   // keys and the TabBar looks bottom-heavy. Keep these two in lockstep.
-  const KEYBOARD_BAR_BOTTOM_INSET = Math.max(insets.bottom, 8);
+  const KEYBOARD_BAR_BOTTOM_INSET = Math.max(bottomInset, 8);
   const KEYBOARD_BAR_HEIGHT_EXTENDED =
     KEYBOARD_BAR_HEIGHT + KEYBOARD_BAR_BOTTOM_INSET;
 
@@ -381,7 +380,7 @@ export default function Sessions() {
 
   const getTabBarBottomPosition = () => {
     if (!activeIsTerminal) {
-      return insets.bottom;
+      return bottomInset;
     }
     return sessionBarPlacement(tabBarOnKeys(), SESSION_TAB_BAR_HEIGHT, laptop)
       .bottom;
@@ -390,7 +389,7 @@ export default function Sessions() {
   // No active tab lays out like a terminal, as before.
   const getBottomMargin = (sessionType?: SessionType) => {
     if (sessionType && !features.sessionHas(sessionType, "terminal-input")) {
-      return SESSION_TAB_BAR_HEIGHT + insets.bottom;
+      return SESSION_TAB_BAR_HEIGHT + bottomInset;
     }
     return sessionBarPlacement(tabBarOnKeys(), SESSION_TAB_BAR_HEIGHT, laptop)
       .margin;
@@ -833,31 +832,6 @@ export default function Sessions() {
     [openPanel],
   );
 
-  const hostsPaneFits = layout.hostsPane;
-  const [hostsPaneHidden, setHostsPaneHidden] = useHostsPaneHidden();
-  const showHostsPane = hostsPaneFits && !hostsPaneHidden;
-  // A dragged host list width, per window class. None follows the fold or the default.
-  const [savedPaneWidth, setSavedPaneWidth] = useStoredNumber(
-    `${HOSTS_PANE_WIDTH_KEY}.${win.windowClass}`,
-  );
-  const [dragPaneWidth, setDragPaneWidth] = useState<number | null>(null);
-  const paneLeft = useRef(0);
-  const paneBase = useRef(0);
-  const paneSpace = win.width - side.left - side.right;
-  const paneFoldEdge = layout.foldSplit ? fold?.start : undefined;
-  // Half folded, the list ends at the crease and the divider fills it, whatever width was
-  // dragged while flat, so neither pane runs across the bend. Flat again, that width returns.
-  const paneOnBentFold = !!(layout.foldSplit && fold?.active);
-  // Bending mid drag locks the divider before the finger lifts, so that drag never ends.
-  if (paneOnBentFold && dragPaneWidth !== null) setDragPaneWidth(null);
-  const paneWidth = chosenHostsPaneWidth({
-    bentFold: paneOnBentFold,
-    dragged: dragPaneWidth,
-    saved: savedPaneWidth,
-    available: paneSpace,
-  });
-  const paneOnFold = !!(layout.foldSplit && fold && paneWidth == null);
-
   const activeTerminalBgColor =
     activeIsTerminal && activeSessionId
       ? terminalBackgroundColors[activeSessionId] || ui.terminal
@@ -913,42 +887,6 @@ export default function Sessions() {
         backgroundColor: stageColor,
       }}
     >
-      {showHostsPane ? (
-        <HostsPane
-          edge={paneFoldEdge}
-          width={paneWidth}
-          onLeft={(x) => {
-            paneLeft.current = x;
-          }}
-        />
-      ) : null}
-      {showHostsPane ? (
-        // On a fold it fills the crease, so nothing sits on it until dragged off.
-        // Half folded it stays there. It moves with the list between the crease and a
-        // dragged width.
-        <SplitDivider
-          label={t("sessions.resizeHostList")}
-          crease={paneOnFold}
-          locked={paneOnBentFold}
-          width={paneOnFold && fold ? fold.end - fold.start : undefined}
-          onStart={() => {
-            paneBase.current =
-              paneWidth ?? hostsPaneWidth(paneLeft.current, paneFoldEdge);
-          }}
-          onMove={(dx) =>
-            setDragPaneWidth(
-              clampHostsPaneWidth(paneBase.current + dx, paneSpace),
-            )
-          }
-          onEnd={(dx) => {
-            const next = clampHostsPaneWidth(paneBase.current + dx, paneSpace);
-            setDragPaneWidth(null);
-            const foldNear =
-              layout.foldSplit && nearFold(paneLeft.current + next, fold);
-            setSavedPaneWidth(foldNear ? null : next);
-          }}
-        />
-      ) : null}
       <View
         className="flex-1"
         style={{
@@ -1122,9 +1060,9 @@ export default function Sessions() {
         {(sessions.length === 0 || showConnectionsPanel) && (
           <StageOverlay zIndex={1010}>
             {sessions.length === 0 ? (
-              <Screen title={t("sessions.connections")}>
-                <ConnectionsPanel besideHosts={showHostsPane} />
-              </Screen>
+              <MainScreen>
+                <ConnectionsPanel besideHosts={layout.nav === "sidebar"} />
+              </MainScreen>
             ) : (
               <Screen
                 title={t("sessions.connections")}
@@ -1225,11 +1163,11 @@ export default function Sessions() {
             )}
             onTabMenu={setMenuFor}
             onTabMove={moveSession}
-            hostsPane={
-              hostsPaneFits
+            sidebar={
+              layout.fitsSidebar
                 ? {
-                    shown: showHostsPane,
-                    toggle: () => setHostsPaneHidden(showHostsPane),
+                    shown: !sidebar.hidden,
+                    toggle: () => updateSidebar({ hidden: !sidebar.hidden }),
                   }
                 : undefined
             }

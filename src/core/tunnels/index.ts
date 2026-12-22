@@ -1,5 +1,6 @@
 import { Platform } from "react-native";
-import { useSyncExternalStore } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import { usePoll } from "@/core/exec/usePoll";
 import { sessionLifecycle } from "@/core/sessions/lifecycle";
 import type { AccountClient } from "@/core/api/AccountClient";
 import type { DataRepositories } from "@/core/data/types";
@@ -53,4 +54,57 @@ export async function loadTunnels(
   } catch {
     return own;
   }
+}
+
+/** The session tab that shows a host's tunnels. */
+export const TUNNELS_TAB = "tunnel";
+
+const SERVER_POLL_MS = 30_000;
+
+export interface ServerTunnel {
+  name: string;
+  /** The server's id of the host it starts on. */
+  hostId: number;
+  hostName: string;
+}
+
+/** Reads the host out of a name made by pluginTunnelName. */
+export function serverTunnel(name: string): ServerTunnel | null {
+  const [id, , hostName] = name.split("::");
+  const hostId = Number(id);
+  return id && hostName && Number.isInteger(hostId)
+    ? { name, hostId, hostName }
+    : null;
+}
+
+/** Tunnels the linked server keeps connected. Asks only while `enabled`. */
+export function useServerTunnels(
+  client: AccountClient | null,
+  enabled: boolean,
+): { tunnels: ServerTunnel[]; stop: (name: string) => Promise<void> } {
+  const [tunnels, setTunnels] = useState<ServerTunnel[]>([]);
+  const on = enabled && !!client?.supports({ plugin: "tunnels", inCore: true });
+  const load = useCallback(async () => {
+    if (!client) return;
+    const statuses = await client.api.tunnels.getTunnelStatuses();
+    setTunnels(
+      Object.entries(statuses).flatMap(([name, status]) =>
+        status.connected ? (serverTunnel(name) ?? []) : [],
+      ),
+    );
+  }, [client]);
+  useEffect(() => setTunnels([]), [client, on]);
+  usePoll(load, {
+    intervalMs: SERVER_POLL_MS,
+    enabled: on,
+    restartKey: client?.serverUrl,
+  });
+  const stop = useCallback(
+    async (name: string) => {
+      await client?.api.tunnels.disconnectTunnel(name);
+      setTunnels((list) => list.filter((tunnel) => tunnel.name !== name));
+    },
+    [client],
+  );
+  return { tunnels, stop };
 }

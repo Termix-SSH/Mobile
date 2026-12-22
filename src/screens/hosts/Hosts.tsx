@@ -26,7 +26,6 @@ import {
   XIcon,
   ZapIcon,
 } from "@/ui/icons";
-import { Screen } from "@/components/Screen";
 import { useAppContext } from "@/contexts/AppContext";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useTerminalSessions } from "@/contexts/TerminalSessionsContext";
@@ -62,19 +61,19 @@ import {
   setHostListPrefs,
   useHostListPrefs,
 } from "@/core/host-list-prefs";
+import { useHostWrites } from "@/screens/hosts/useHostWrites";
 import { useHostsData } from "@/screens/hosts/useHostsData";
 import { useOpenHost } from "@/screens/hosts/useOpenHost";
-import {
-  AccountButton,
-  NotificationsButton,
-  SearchButton,
-} from "@/screens/shell/AppHeader";
+import { MainScreen } from "@/screens/shell/MainScreen";
 import type { SSHHost } from "@/types";
 import {
+  ActionRow,
+  AddButton,
   Button,
   Checkbox,
   EmptyState,
   FakeSwitch,
+  IconButton,
   Input,
   PromptSheet,
   Sheet,
@@ -146,6 +145,7 @@ export default function Hosts() {
   const canQuickConnect = useCapability("host.quickConnect");
   const data = useHostsData();
   const { repos, hosts, getHostStatus, metrics } = data;
+  const writes = useHostWrites(repos);
 
   const [searchQuery, setSearchQuery] = useState("");
   const [sortKey, setSortKey] = useState<SortKey>("default");
@@ -178,15 +178,29 @@ export default function Hosts() {
     setFormOpen(true);
   }, []);
 
-  // The palette and Home link here with ?action=new or ?action=quick.
-  const { action } = useLocalSearchParams<{ action?: string }>();
+  const openEdit = useCallback((host: SSHHost) => {
+    setFormHost(host);
+    setFormDraft(undefined);
+    setFormOpen(true);
+  }, []);
+
+  // The palette, Home and the sidebar link here with ?action=new, quick or
+  // edit. The last one has a host id and waits for the hosts to load.
+  const { action, id } = useLocalSearchParams<{
+    action?: string;
+    id?: string;
+  }>();
   useEffect(() => {
     if (!action) return;
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    if (action === "new") openCreate();
+    if (action === "edit") {
+      const host = hosts.find((h) => String(h.id) === id);
+      if (!host && data.loading) return;
+      // eslint-disable-next-line react-hooks/set-state-in-effect
+      if (host) openEdit(host);
+    } else if (action === "new") openCreate();
     else if (action === "quick") setQuickConnectOpen(true);
-    router.setParams({ action: undefined });
-  }, [action, openCreate, router]);
+    router.setParams({ action: undefined, id: undefined });
+  }, [action, id, hosts, data.loading, openCreate, openEdit, router]);
 
   useEffect(() => {
     (async () => {
@@ -442,83 +456,9 @@ export default function Hosts() {
     void openHost(host).then((opened) => !opened && setSheetHost(host));
   });
 
-  const togglePin = async (host: SSHHost) => {
-    try {
-      await repos.hosts.bulkUpdate([host.id], { pin: !host.pin });
-    } catch (e: any) {
-      toast.error(e?.message || tr("hosts.couldNotPinTheHost"));
-    }
-  };
-
-  const handleDelete = async (host: SSHHost) => {
-    try {
-      await repos.hosts.remove(host.id);
-      toast.success(tr("hosts.deleted", { name: host.name }));
-    } catch (e: any) {
-      toast.error(e?.message || tr("hosts.failedToDeleteHost"));
-    }
-  };
-
-  const handleClone = async (host: SSHHost) => {
-    try {
-      await repos.hosts.create({
-        name: `${host.name} (copy)`,
-        ip: host.ip,
-        port: host.port,
-        username: host.username,
-        folder: host.folder,
-        parentHostId: host.shared ? null : (host.parentHostId ?? null),
-        tags: host.tags ?? [],
-        pin: false,
-        authType: host.authType,
-        password: host.password,
-        key: host.key,
-        keyPassword: host.keyPassword,
-        keyType: host.keyType,
-        credentialId: host.credentialId ?? null,
-        overrideCredentialUsername: host.overrideCredentialUsername,
-        enableSsh: host.enableSsh,
-        enableRdp: host.enableRdp,
-        enableVnc: host.enableVnc,
-        enableTelnet: host.enableTelnet,
-        enableTerminal: host.enableTerminal,
-        enableTunnel: host.enableTunnel,
-        enableFileManager: host.enableFileManager,
-        enableDocker: host.enableDocker,
-        enableServices: host.enableServices,
-        defaultPath: host.defaultPath ?? "/",
-        jumpHosts: host.jumpHosts ?? [],
-        forceKeyboardInteractive: host.forceKeyboardInteractive,
-        tunnelConnections: host.tunnelConnections ?? [],
-        notes: host.notes,
-        rdpUser: host.rdpUser,
-        rdpPassword: host.rdpPassword,
-        rdpDomain: host.rdpDomain,
-        rdpPort: host.rdpPort,
-        vncUser: host.vncUser,
-        vncPassword: host.vncPassword,
-        vncPort: host.vncPort,
-        telnetUser: host.telnetUser,
-        telnetPassword: host.telnetPassword,
-        telnetPort: host.telnetPort,
-        statsConfig: host.statsConfig,
-        terminalConfig: host.terminalConfig,
-      } as any);
-      toast.success(tr("hosts.cloned", { name: host.name }));
-    } catch (e: any) {
-      toast.error(e?.message || tr("hosts.failedToCloneHost"));
-    }
-  };
-
   const openAddSubHost = (parent: SSHHost) => {
     setFormHost(null);
     setFormDraft({ parentHostId: parent.id });
-    setFormOpen(true);
-  };
-
-  const openEdit = (host: SSHHost) => {
-    setFormHost(host);
-    setFormDraft(undefined);
     setFormOpen(true);
   };
 
@@ -614,8 +554,7 @@ export default function Hosts() {
   );
 
   return (
-    <Screen
-      titleNode={<AccountButton />}
+    <MainScreen
       overlay={
         <>
           <HostEditor
@@ -631,36 +570,27 @@ export default function Hosts() {
           />
         </>
       }
-      headerRight={
-        <View className="flex-row items-center gap-1">
-          <NotificationsButton />
-          <SearchButton />
-          {canQuickConnect ? (
-            <Button
-              variant="ghost"
-              size="icon"
-              accessibilityLabel={tr("hosts.quickConnect2")}
-              onPress={() => setQuickConnectOpen(true)}
-              icon={<ZapIcon size={18} color={muted} />}
-            />
-          ) : null}
-          <Button
-            variant="ghost"
-            size="icon"
-            accessibilityLabel={tr("hosts.addHost")}
-            onPress={openCreate}
-            icon={<PlusIcon size={20} color={muted} />}
-          />
-          <Button
-            variant="ghost"
-            size="icon"
-            accessibilityLabel={tr("hosts.more")}
-            onPress={() => setSheet("more")}
-            icon={<KebabHorizontalIcon size={18} color={muted} />}
-          />
-        </View>
-      }
     >
+      <ActionRow
+        end={
+          <IconButton
+            icon={KebabHorizontalIcon}
+            label={tr("hosts.more")}
+            onPress={() => setSheet("more")}
+          />
+        }
+      >
+        <AddButton onPress={openCreate}>{tr("hosts.addHost")}</AddButton>
+        {canQuickConnect ? (
+          <Button
+            variant="normal"
+            icon={<ZapIcon />}
+            onPress={() => setQuickConnectOpen(true)}
+          >
+            {tr("hosts.quickConnect2")}
+          </Button>
+        ) : null}
+      </ActionRow>
       {reorder ? (
         <View className="flex-row items-center gap-2 border-b border-border bg-card px-3 py-2">
           <GrabberIcon size={15} color={muted} />
@@ -799,9 +729,9 @@ export default function Hosts() {
         visible={sheetHost !== null}
         onClose={() => setSheetHost(null)}
         onEdit={openEdit}
-        onClone={handleClone}
-        onDelete={handleDelete}
-        onTogglePin={togglePin}
+        onClone={writes.clone}
+        onDelete={writes.remove}
+        onTogglePin={writes.togglePin}
         onSelect={(host) => setSelected(new Set([host.id]))}
         onAddSubHost={openAddSubHost}
       />
@@ -983,7 +913,7 @@ export default function Hosts() {
         visible={quickConnectOpen}
         onClose={() => setQuickConnectOpen(false)}
       />
-    </Screen>
+    </MainScreen>
   );
 }
 

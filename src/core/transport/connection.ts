@@ -737,6 +737,20 @@ export class HostConnection {
     );
   }
 
+  /**
+   * How long the other end takes to answer, in ms: the host itself, or the
+   * server when it runs the connection. Null when nothing can tell.
+   */
+  async delay(): Promise<number | null> {
+    const channel = this.channel;
+    if (!channel?.probe || this.state.status !== "connected") return null;
+    const start = Date.now();
+    const ok = await channel.probe(PROBE_MS).catch(() => false);
+    const ms = Date.now() - start;
+    // Telnet answers from memory, with nothing measured.
+    return ok && ms > 0 ? ms : null;
+  }
+
   /** From the app wide network listener. */
   notifyNetworkChanged(info: NetworkInfo) {
     this.vpn = info.vpn;

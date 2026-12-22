@@ -837,6 +837,7 @@ const TerminalComponent = forwardRef<TerminalHandle, TerminalProps>(
         keyTarget: () => (XTERM_FALLBACK ? null : keyTarget),
         command: runCommand,
         getCwd: () => connRef.current?.getCwd() ?? Promise.resolve(null),
+        delay: () => connRef.current?.delay() ?? Promise.resolve(null),
       }),
       [isDialogOpen, sendInput, keyTarget, runCommand],
     );

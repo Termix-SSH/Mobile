@@ -1,6 +1,6 @@
-import { useCallback, useSyncExternalStore } from "react";
-import { useFocusEffect } from "expo-router";
-import { activeClient } from "@/core/accounts";
+import { useEffect, useSyncExternalStore } from "react";
+import { usePathname } from "expo-router";
+import { activeClient, useActiveAccount } from "@/core/accounts";
 
 // One unread count shared by every header bell and the inbox screen.
 let count = 0;
@@ -27,12 +27,20 @@ function subscribe(l: () => void) {
   return () => listeners.delete(l);
 }
 
-/** The unread alert count, checked again each time the screen is focused. */
+// The screen it was last asked on, so several bells ask once.
+let askedFor = "";
+
+/** The unread alert count, checked again on every change of screen or account. */
 export function useUnreadAlerts(): number {
-  useFocusEffect(
-    useCallback(() => {
-      void refreshUnread();
-    }, []),
+  const where = `${useActiveAccount().id} ${usePathname()}`;
+  useEffect(() => {
+    if (askedFor === where) return;
+    askedFor = where;
+    void refreshUnread();
+  }, [where]);
+  return useSyncExternalStore(
+    subscribe,
+    () => count,
+    () => count,
   );
-  return useSyncExternalStore(subscribe, () => count);
 }

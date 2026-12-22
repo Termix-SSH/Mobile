@@ -127,6 +127,7 @@ export function CompanionFiles({
       <FileManager
         ref={files}
         host={session.host}
+        sessionId={session.id}
         type={FILES_TAB_TYPE}
         isVisible={isVisible}
         origin={session.origin}

@@ -1,7 +1,7 @@
 import React from "react";
 import { View, Keyboard, StyleSheet } from "react-native";
 import { Touchable } from "@/ui/Touchable";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useBottomInset } from "@/ui/bottom-inset";
 import {
   ArrowLeftIcon,
   PlusIcon,
@@ -45,8 +45,8 @@ interface TabBarProps {
   /** Tapping the active tab opens its menu. */
   onTabMenu?: (sessionId: string) => void;
   onTabMove?: (sessionId: string, toIndex: number) => void;
-  /** Set when the window fits the host list beside sessions. */
-  hostsPane?: { shown: boolean; toggle: () => void };
+  /** Set when the window fits the sidebar. */
+  sidebar?: { shown: boolean; toggle: () => void };
 }
 
 export default function TabBar({
@@ -65,12 +65,12 @@ export default function TabBar({
   onShowConnections,
   onTabMenu,
   onTabMove,
-  hostsPane,
+  sidebar,
 }: TabBarProps) {
   const ui = useUiColors();
   const router = useRouter();
   const { isLandscape, isShort } = useWindowInfo();
-  const insets = useSafeAreaInsets();
+  const bottomInset = useBottomInset();
 
   const tabBarHeight = getTabBarHeight(isLandscape, isShort);
   const buttonSize = getButtonSize(isLandscape, 44, isShort);
@@ -108,8 +108,8 @@ export default function TabBar({
         backgroundColor: ui.background,
         borderTopWidth: StyleSheet.hairlineWidth,
         borderTopColor: ui.border,
-        height: tabBarHeight + (needsBottomPadding ? insets.bottom : 0),
-        paddingBottom: needsBottomPadding ? insets.bottom : 0,
+        height: tabBarHeight + (needsBottomPadding ? bottomInset : 0),
+        paddingBottom: needsBottomPadding ? bottomInset : 0,
       }}
       focusable={false}
     >
@@ -129,17 +129,15 @@ export default function TabBar({
         >
           <StackIcon size={iconSize} color={ui.text} />
         </BarButton>
-        {hostsPane ? (
+        {sidebar ? (
           <BarButton
             label={
-              hostsPane.shown
-                ? t("sessions.navigation.tabBar.hideHostList")
-                : t("sessions.navigation.tabBar.showHostList")
+              sidebar.shown ? t("shell.sidebar.hide") : t("shell.sidebar.show")
             }
             size={buttonSize}
-            onPress={hostsPane.toggle}
+            onPress={sidebar.toggle}
           >
-            {hostsPane.shown ? (
+            {sidebar.shown ? (
               <SidebarCollapseIcon size={iconSize} color={ui.text} />
             ) : (
               <SidebarExpandIcon size={iconSize} color={ui.text} />

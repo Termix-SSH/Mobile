@@ -7,15 +7,14 @@ import {
   FONT_SIZES,
   LINE_HEIGHT,
   LINE_WIDTH,
+  SIZES,
   SPACE,
 } from "@/constants/tokens";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { useTransferActivity } from "@/core/transfers";
 import { useWindowInfo } from "@/utils/window-class";
-import {
-  bottomBarHeight,
-  SIDEBAR_WIDTH,
-  shellLayout,
-} from "@/screens/shell/layout";
+import { bottomBarHeight, shellLayout } from "@/screens/shell/layout";
+import { useSidebar } from "@/screens/shell/store";
 import { useFloatShadow } from "./float";
 import { fontStyle } from "./Text";
 
@@ -36,13 +35,10 @@ export function Toaster() {
   const { keyboardHeight, isKeyboardVisible } = useKeyboard();
   const insets = useSafeAreaInsets();
   const win = useWindowInfo();
-  // Clear of the side rail, and on the right half when a fold splits the screen.
-  // A rail in the Duo bar column sits inside the safe area, so it adds nothing.
-  const shell = shellLayout(win, 0);
-  const rail =
-    shell.nav === "side" && shell.railSide === "left" && !shell.railInBar
-      ? SIDEBAR_WIDTH
-      : 0;
+  // Clear of the sidebar or rail, and on the right half when a fold splits the
+  // screen. A rail in the Duo bar column sits inside the safe area.
+  const shell = shellLayout(win, useSidebar().hidden);
+  const rail = shell.railSide === "left" ? shell.navWidth : 0;
   const fold = win.fold?.axis === "vertical" ? win.fold.end : 0;
   const left = Math.max(insets.left + rail, fold);
   const right = insets.right;
@@ -51,8 +47,15 @@ export function Toaster() {
   const width = Math.min(TOAST_MAX_WIDTH, room);
   const container = { width, marginLeft: left + (room - width) / 2 };
 
-  // One step above the bottom bar, or the keyboard while it is up.
-  const bar = shell.nav === "bottom" ? bottomBarHeight(win) : 0;
+  // One step above the bottom bar, with room for the transfer line, or the
+  // status bar. While the keyboard is up, above that.
+  const transfers = useTransferActivity().length ? SIZES.touch + SPACE[2] : 0;
+  const bar =
+    shell.nav === "bottom"
+      ? bottomBarHeight(win) + transfers
+      : shell.fitsSidebar
+        ? SIZES.statusBar
+        : 0;
   const offset =
     Math.max(insets.bottom + bar, isKeyboardVisible ? keyboardHeight : 0) +
     SPACE[2];

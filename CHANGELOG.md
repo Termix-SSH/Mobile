@@ -15,6 +15,10 @@
 - Buttons, fields, switches, lists, cards, menus and sheets look like the web app's, with thin lines, small corners and labels beside the fields on tablets
 - The app's text uses the phone's own font. The terminal, code and keys stay in the monospace one
 - Messages show at the bottom, one at a time
+- Phones: one strip on top of the main tabs with search, notifications and the account. The page titles are gone, and Edit Home is under the cards
+- Tablets and an open iPhone Duo: a sidebar with search, your pinned pages and every host, with its open sessions under it. Hiding it leaves the tabs in a narrow column. It replaces the host list beside sessions
+- Tablets: a status bar with the host in front, its state and delay, and the connections, tunnels and file transfers that keep running. Tap one to go there or stop it
+- Phones: a line above the tabs shows file transfers while they run, and the ones that failed
 - The app has the colors of Termix 27.1. The themes you already use keep their names, and your accent color stays
 - A new install follows the phone between dark and light
 - An accent color is optional now, each theme has its own

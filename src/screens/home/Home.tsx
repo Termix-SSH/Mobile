@@ -5,8 +5,7 @@ import DraggableFlatList, {
   ScaleDecorator,
   type RenderItemParams,
 } from "react-native-draggable-flatlist";
-import { CheckIcon, GrabberIcon, PencilIcon } from "@/ui/icons";
-import { Screen } from "@/components/Screen";
+import { GrabberIcon, PencilIcon } from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useAccounts } from "@/core/accounts";
 import { useLiveList, useRepositories } from "@/core/data/hooks";
@@ -19,11 +18,7 @@ import type {
 import { useHostStatuses } from "@/core/status";
 import { HostActionSheet } from "@/screens/hosts/HostActionSheet";
 import { useOpenHost, useOpenHostAs } from "@/screens/hosts/useOpenHost";
-import {
-  AccountButton,
-  NotificationsButton,
-  SearchButton,
-} from "@/screens/shell/AppHeader";
+import { MainScreen } from "@/screens/shell/MainScreen";
 import { openTab } from "@/screens/shell/navigate";
 import type { SSHHost } from "@/types";
 import { Button, FakeSwitch, Text, useConfirm } from "@/ui";
@@ -113,7 +108,6 @@ export function useCardEntries(
 export default function Home() {
   const repos = useRepositories();
   const { active: account } = useAccounts();
-  const color = useThemeColor();
   const confirm = useConfirm();
   const openHostRaw = useOpenHost();
   const openHostAsRaw = useOpenHostAs();
@@ -246,34 +240,7 @@ export default function Home() {
     : [visible];
 
   return (
-    <Screen
-      titleNode={<AccountButton />}
-      headerRight={
-        <View className="flex-row items-center gap-1">
-          {editing ? null : (
-            <>
-              <NotificationsButton />
-              <SearchButton />
-            </>
-          )}
-          <Pressable
-            onPress={editing ? finishEditing : startEditing}
-            accessibilityRole="button"
-            accessibilityLabel={
-              editing ? t("home.doneEditingHome") : t("home.editHome")
-            }
-            hitSlop={8}
-            className="h-9 w-9 items-center justify-center active:opacity-60"
-          >
-            {editing ? (
-              <CheckIcon size={18} color={color("accent-brand")} />
-            ) : (
-              <PencilIcon size={17} color={color("foreground")} />
-            )}
-          </Pressable>
-        </View>
-      }
-    >
+    <MainScreen>
       <HomeDataContext.Provider value={data}>
         {editing ? (
           <EditHome
@@ -317,6 +284,16 @@ export default function Home() {
                 ))}
               </View>
             ) : null}
+            {loaded ? (
+              <Button
+                variant="ghost"
+                className="self-center"
+                icon={<PencilIcon />}
+                onPress={startEditing}
+              >
+                {t("home.editHome")}
+              </Button>
+            ) : null}
           </ScrollView>
         )}
       </HomeDataContext.Provider>
@@ -329,7 +306,7 @@ export default function Home() {
         onClone={toHosts}
         onDelete={toHosts}
       />
-    </Screen>
+    </MainScreen>
   );
 }
 

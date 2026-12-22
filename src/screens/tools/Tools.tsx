@@ -1,8 +1,7 @@
 import { useMemo, useState } from "react";
-import { ScrollView, View } from "react-native";
+import { ScrollView } from "react-native";
 import { useRouter } from "expo-router";
 import { ChevronRightIcon, ToolsIcon } from "@/ui/icons";
-import { Screen } from "@/components/Screen";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useTerminalSessions } from "@/contexts/TerminalSessionsContext";
 import { useLiveList, useRepositories } from "@/core/data/hooks";
@@ -12,11 +11,7 @@ import {
   type FeatureIcon,
   type ToolDef,
 } from "@/core/features";
-import {
-  AccountButton,
-  NotificationsButton,
-  SearchButton,
-} from "@/screens/shell/AppHeader";
+import { MainScreen } from "@/screens/shell/MainScreen";
 import { EmptyState, ListRow, Text, Section as UiSection } from "@/ui";
 import { HostPicker } from "./HostPicker";
 import { t as tr } from "@/i18n";
@@ -88,15 +83,7 @@ export default function Tools() {
     onHost.length === 0 && screens.length === 0 && quick.actions.length === 0;
 
   return (
-    <Screen
-      titleNode={<AccountButton />}
-      headerRight={
-        <View className="flex-row items-center gap-1">
-          <NotificationsButton />
-          <SearchButton />
-        </View>
-      }
-    >
+    <MainScreen>
       {empty ? (
         <EmptyState icon={ToolsIcon} title={tr("tools.noToolsHereYet")} />
       ) : (
@@ -153,6 +140,6 @@ export default function Tools() {
           if (tool?.tabType) void navigateToSessions(host, tool.tabType);
         }}
       />
-    </Screen>
+    </MainScreen>
   );
 }

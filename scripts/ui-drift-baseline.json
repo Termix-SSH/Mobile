@@ -555,7 +555,7 @@
   "src/screens/home/Home.tsx": {
     "raw-color": 9,
     "raw-length": 3,
-    "scale": 5,
+    "scale": 3,
     "arbitrary": 2,
     "line": 9
   },
@@ -763,10 +763,6 @@
     "uppercase": 1,
     "line": 17
   },
-  "src/screens/sessions/HostsPane.tsx": {
-    "raw-color": 2,
-    "line": 3
-  },
   "src/screens/sessions/Sessions.tsx": {
     "raw-length": 4,
     "line": 5
@@ -940,25 +936,6 @@
     "raw-color": 10,
     "scale": 5,
     "line": 10
-  },
-  "src/screens/shell/AppHeader.tsx": {
-    "raw-color": 4,
-    "scale": 5,
-    "line": 1
-  },
-  "src/screens/shell/BottomBar.tsx": {
-    "raw-color": 2,
-    "raw-length": 1,
-    "scale": 3,
-    "arbitrary": 2,
-    "line": 4
-  },
-  "src/screens/shell/SideBar.tsx": {
-    "raw-color": 3,
-    "raw-length": 5,
-    "scale": 1,
-    "arbitrary": 3,
-    "line": 6
   },
   "src/screens/shortcuts/ShortcutSheet.tsx": {
     "raw-color": 4,

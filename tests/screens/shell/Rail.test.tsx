@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react-native";
-import { SideBar } from "@/screens/shell/SideBar";
+import { Rail } from "@/screens/shell/Rail";
 import { windowInfo } from "@/utils/window-class";
 
 let mockWin = windowInfo(669, 951);
@@ -12,6 +12,7 @@ jest.mock("react-native-safe-area-context", () => ({
   // The iPhone Duo bar column on the right.
   useSafeAreaInsets: () => ({ top: 0, bottom: 20, left: 0, right: 86 }),
 }));
+jest.mock("expo-router", () => ({ usePathname: () => "/home" }));
 jest.mock("@/contexts/ThemeContext", () => ({
   useThemeColor: () => (token: string) => `token:${token}`,
 }));
@@ -22,13 +23,6 @@ jest.mock("@/core/sessions/status", () => ({
   ...jest.requireActual("@/core/sessions/status"),
   useSessionStatuses: () => ({}),
 }));
-
-const props = {
-  state: { index: 0, routes: [{ key: "home", name: "index" }] },
-  navigation: { emit: jest.fn(), navigate: jest.fn() },
-  descriptors: {},
-  insets: { top: 0, bottom: 0, left: 0, right: 0 },
-} as unknown as Parameters<typeof SideBar>[0];
 
 // The rail is the outermost view.
 const bottomPadding = () => {
@@ -53,7 +47,7 @@ const laptop = (active: boolean) =>
 
 test("bent like a laptop, the rail's tabs stay above the crease", async () => {
   mockWin = laptop(true);
-  await render(<SideBar {...props} side="right" inBar />);
+  await render(<Rail />);
   // Up to where the clear area around the crease starts.
   expect(bottomPadding()).toBe(951 - mockWin.fold!.start + 8);
   expect(mockWin.fold!.start).toBeLessThanOrEqual(466.5);
@@ -61,6 +55,6 @@ test("bent like a laptop, the rail's tabs stay above the crease", async () => {
 
 test("flat, the rail's tabs sit at the bottom of the column", async () => {
   mockWin = laptop(false);
-  await render(<SideBar {...props} side="right" inBar />);
+  await render(<Rail />);
   expect(bottomPadding()).toBe(20 + 8);
 });

@@ -30,6 +30,7 @@ const FilesTab = forwardRef<FileManagerHandle, SessionTabProps>(
       <FileManager
         ref={ref}
         host={session.host}
+        sessionId={session.id}
         type={session.type}
         isVisible={isVisible}
         origin={session.origin}

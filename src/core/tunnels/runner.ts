@@ -99,11 +99,17 @@ export class LocalTunnelRunner {
   getSnapshot = (): Readonly<Record<string, TunnelStatus>> => this.statuses;
 
   /** Running or trying tunnels, for the notification. */
-  active(): { key: string; hostName: string; status: TunnelStatus }[] {
+  active(): {
+    key: string;
+    hostId: number;
+    hostName: string;
+    status: TunnelStatus;
+  }[] {
     return [...this.entries.values()]
       .filter((e) => !e.stopped)
       .map((e) => ({
         key: e.job.key,
+        hostId: e.job.hostId,
         hostName: e.job.hostName,
         status: this.statuses[e.job.key],
       }));

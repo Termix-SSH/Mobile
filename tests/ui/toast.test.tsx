@@ -1,4 +1,5 @@
 import { render } from "@testing-library/react-native";
+import { transferActivity } from "@/core/transfers";
 import { Toaster } from "@/ui";
 
 let mockProps: any;
@@ -34,21 +35,36 @@ test("one toast at a time, a step above the bottom bar", async () => {
   await render(<Toaster />);
   expect(mockProps.visibleToasts).toBe(1);
   expect(mockProps.position).toBe("bottom-center");
-  expect(mockProps.offset).toBe(34 + 56 + 8);
+  expect(mockProps.offset).toBe(34 + 52 + 8);
   expect(mockProps.toastOptions.style.boxShadow).toBe("token:shadow-menu");
 });
 
-test("it stays above the keyboard, and lower without a bottom bar", async () => {
+test("it leaves room for the transfer line of a phone", async () => {
+  const stop = transferActivity.register({
+    sessionId: "s1",
+    hostName: "web",
+    subscribe: () => () => {},
+    read: () => ({ active: 1, failed: 0, done: 1, total: 2 }),
+    cancel: () => {},
+    clear: () => {},
+  });
+  await render(<Toaster />);
+  expect(mockProps.offset).toBe(34 + 52 + 44 + 8 + 8);
+  stop();
+});
+
+test("it stays above the keyboard, and lower on a tablet", async () => {
   mockKeyboard = 300;
   await render(<Toaster />);
   expect(mockProps.offset).toBe(308);
   mockKeyboard = 0;
   mockWidth = 1000;
   await render(<Toaster />);
-  expect(mockProps.offset).toBe(42);
-  // In the middle of the space beside the rail.
+  // The status bar of a tablet is 24 high.
+  expect(mockProps.offset).toBe(34 + 24 + 8);
+  // In the middle of the space beside the sidebar.
   expect(mockProps.toastOptions.toastContainerStyle).toEqual({
     width: 480,
-    marginLeft: 84 + (1000 - 84 - 480) / 2,
+    marginLeft: 250 + (1000 - 250 - 480) / 2,
   });
 });
