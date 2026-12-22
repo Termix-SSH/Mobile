@@ -374,7 +374,6 @@
       "reload": "Laadi uuesti"
     },
     "pluginSettings": {
-      "loading": "Seadete laadimine",
       "forEveryone": "Kõigile serveris",
       "justForYou": "Ainult sulle",
       "couldNotSave": "Seadet ei õnnestunud salvestada",
@@ -841,7 +840,6 @@
     "tunnelCard": {
       "localEndpointCopied": "Kohalik lõpp-punkt kopeeritud",
       "tunnel": "Tunnel | {{sourcePort}}",
-      "portMapping": "Pordi kaardistus",
       "connect": "Ühenda",
       "disconnect": "Katkesta ühendus",
       "cancel": "Tühista",
@@ -1113,7 +1111,6 @@
         "goTo": "Mine asukohta {{path}}"
       },
       "fileRow": {
-        "moreActions": "Rohkem tegevusi",
         "moreFor": "Rohkem tegevusi failile {{name}}"
       }
     },
@@ -1307,7 +1304,6 @@
   "hostDefaults": {
     "couldNotSaveTheDefault": "Vaikimisi väärtust ei õnnestunud salvestada",
     "couldNotResetTheDefault": "Vaikimisi väärtust ei õnnestunud lähtestada",
-    "back": "Tagasi",
     "hostDefaults": "Peremehe vaikimisi väärtused",
     "newHostsStartFromThese": "Uued peremehed alustavad nendega",
     "managedOnTheServer": "Haldamine toimub serveris",
@@ -1450,7 +1446,6 @@
         "process": "Protsess"
       },
       "processesWidget": {
-        "sortBy": "Sorteeri {{label}} järgi",
         "processes": "Protsessid",
         "running": "{{value}} töötab | {{total}}",
         "noProcessData": "Protsesside andmed puuduvad",
@@ -2423,9 +2418,7 @@
       "deleted": "\"{{name}}\" kustutatud",
       "couldNotDeleteTheCredential": "Logimisandmeid ei õnnestunud kustutada",
       "credentials": "Logimisandmed",
-      "add": "Lisa",
       "searchCredentials": "Otsi logimisandmeid",
-      "clearSearch": "Tühjenda otsing",
       "loadingCredentials": "Laadin logimisandmeid...",
       "noCredentialsMatchYourSearch": "Ükski logimisandmed ei vasta sinu otsingule",
       "noCredentialsYet": "Logimisandmeid pole veel",
@@ -2434,7 +2427,6 @@
       "delete": "Kustuta",
       "deleteCredential": "Kustuta logimisandmed",
       "willBePermanentlyDeletedHosts": "\"{{name}}\" kustutatakse püsivalt. Hostid, mis seda kasutavad, kaotavad oma salvestatud logimisandmed.",
-      "cancel": "Tühista",
       "hostCount_one": "{{count}} host",
       "hostCount_other": "{{count}} hosti",
       "sshKey": "SSH võti",
@@ -2576,7 +2568,6 @@
         "terminalFilesAndMore": "Terminaali, failid ja muu",
         "connectFrom": "Ühendu läbi",
         "features": "Funktsioonid",
-        "otherProtocols": "Muud protokollid",
         "more": "Rohkem",
         "theTestRunsFromThis": "Test käivitub sellest {{deviceWord}}. See host ühendub serveri kaudu, seega võib see ikka töötada, kui {{deviceWord}} ei suuda sellele ligi pääseda.",
         "saveAndConnect": "Salvesta ja ühendu",
@@ -2682,7 +2673,6 @@
     "dragAHostByIts": "Lohista hosti käepidet, et liigutada seda kausta sees.",
     "done": "Valmis",
     "filterHosts": "Filtreeri hoste",
-    "clearFilterText": "Tühjenda filtri tekst",
     "sortHosts": "Järjesta hoste",
     "removeFilter": "Eemalda filter {{value}}",
     "loadingHosts": "Hostide laadimine…",
@@ -2691,13 +2681,11 @@
     "leaveItEmptyToTake": "Jäta tühjaks, et eemaldada hostid kaustadest.",
     "folderLikeProdWeb": "Kaust, nt Prod / Web",
     "move": "Liiguta",
-    "hosts": "Hostid",
     "selectHosts": "Vali hostid",
     "reorderHosts": "Järjesta hoste",
     "customizeList": "Kohanda nimekirja",
     "chooseWhatEachHostRow": "Vali, mida iga hosti rida kuvab",
     "credentials2": "Sisselogimisandmed",
-    "savedPasswordsAndKeys": "Salvestatud paroolid ja võtmed",
     "refresh": "Värskenda",
     "rowDensityFollowsSettingsAppearance": "Ridade tihedus järgib seadeid, välimus.",
     "clearAllFilters": "Tühjenda kõik filtrid",
@@ -2721,8 +2709,6 @@
     },
     "navigation": {
       "host": {
-        "open": "Ava",
-        "moreActions": "Rohkem tegevusi",
         "opensTheTerminalHoldFor": "Avab terminali. Hoidke all rohkemate valikute jaoks.",
         "shared": "Jagatud",
         "drag": "Lohista {{name}}",
@@ -2761,8 +2747,6 @@
       "thisHostSKeyChanged": "Selle hosti võti on muutunud",
       "trustThisHost": "Usalda seda hosti?",
       "trust": "Usalda",
-      "stopTest": "Katkesta test",
-      "testConnection": "Testi ühendust",
       "connecting": "Ühenduse loomine..."
     },
     "useHostsData": {
@@ -2848,7 +2832,6 @@
       "couldNotOpenTheSign": "Sisselogimise brauserit ei õnnestunud avada",
       "couldNotOpenTheSign2": "Sisselogimislehte ei õnnestunud avada",
       "certificateProblem": "Sertifikaadi probleem",
-      "back": "Tagasi",
       "signIn": "Logi sisse",
       "reload": "Laadi uuesti",
       "finishSigningInInYour": "Lõpeta sisselogimine oma brauseris",
@@ -3011,7 +2994,6 @@
       "failedToRevokeAllSessions": "Kõikide sessioonide tühistamine ebaõnnestus",
       "activeSessions": "Aktiivsed sessioonid",
       "signOutAllOtherSessions": "Logi välja kõigist teistest sessioonidest",
-      "loading": "Laadimine…",
       "noActiveSessionsFound": "Aktiivseid sessioone ei leitud.",
       "unknownDevice": "Tundmatu seade",
       "lastActive": "Viimati aktiivne {{lastActiveAt}}",
@@ -3022,7 +3004,6 @@
       "revoke": "Tühista",
       "revokeAllSessions": "Tühista kõik sessioonid?",
       "thisWillSignOutEvery": "See logib välja kõik seadmed. Sina jääd selles seadmes sisse logitud.",
-      "cancel": "Tühista",
       "revokeAll": "Tühista kõik"
     },
     "apiKeys": {
@@ -3034,7 +3015,6 @@
       "failedToDeleteApiKey": "API-klahvi kustutamine ebaõnnestus",
       "apiKeys": "API-klahvid",
       "newApiKey": "Uus API-klahv",
-      "loading": "Laadimine…",
       "apiKeysAllowProgrammaticAccess": "API-klahvid võimaldavad programmilist ligipääsu Termixile. Salasõna kuvatakse ainult üks kord, seega hoia seda turvaliselt.",
       "noApiKeysYet": "API-klahve pole veel",
       "created": "Loodud {{createdAt}}",
@@ -3047,7 +3027,6 @@
       "apiKeyCopied": "API-võti kopeeritud",
       "copy": "Kopeeri",
       "done": "Valmis",
-      "cancel": "Tühista",
       "create": "Loo",
       "name": "Nimi *",
       "eGCiPipeline": "nt CI-piip",
@@ -3073,7 +3052,6 @@
       "lowPowerMode": "Madala energiatarbega režiim",
       "batterySaver": "Akusäästja",
       "isOnTermixChecksConnections": "{{value}} on sees. Termix kontrollib ühendusi harvemini ja ootab pikemat aega ühenduse taastamise katsete vahel.",
-      "backgroundSessions": "Taustsessioonid",
       "iosStopsAppsSoonAfter": "iOS peatab rakendused peagi pärast nende sulgemist, seega ei saa sessioonid taustal töötada. Need ühenduvad uuesti, kui sa tagasi tuled, ja tmux või screen jätkab sealt, kus sa olid."
     },
     "controls": {
@@ -3093,9 +3071,6 @@
         "passwordChanged": "Parool muudetud",
         "couldNotChangeThePassword": "Parooli ei õnnestunud muuta",
         "changePassword": "Muuda parooli",
-        "enterYourCurrentPasswordThen": "Sisesta oma praegune parool ja vali seejärel uus.",
-        "cancel": "Tühista",
-        "change": "Muuda",
         "currentPassword": "Praegune parool",
         "newPassword": "Uus parool",
         "accountDeleted": "Konto kustutatud",
@@ -3407,7 +3382,6 @@
         "usage": "Kasutusstatistika"
       }
     },
-    "settings": "Seaded",
     "searchSettings": "Otsi seadetest",
     "noSettingsMatch": "Ükski seade ei vasta otsingule.",
     "termixMobileV": "Termix Mobile v{{appVersion}}",
@@ -3422,7 +3396,6 @@
       "failedToSaveSnippet": "Koodilõigu salvestamine ebaõnnestus",
       "snippetDeleted": "Koodilõik kustutatud",
       "failedToDeleteSnippet": "Koodilõigu kustutamine ebaõnnestus",
-      "folderNameIsRequired": "Kausta nimi on kohustuslik",
       "folderCreated": "Kaust loodud",
       "failedToCreateFolder": "Kausta loomine ebaõnnestus",
       "folderDeleted": "Kaust kustutatud",
@@ -3432,9 +3405,7 @@
       "failedToSaveOrder": "Järjekorra salvestamine ebaõnnestus",
       "moveUp": "Liiguta üles",
       "moveDown": "Liiguta alla",
-      "runOnHosts": "Käivita {{name}} hostidel",
       "copy": "Kopeeri {{name}}",
-      "delete": "Kustuta {{name}}",
       "renameFolder": "Nimeta kaust ümber",
       "deleteFolder": "Kustuta kaust",
       "noSnippetsInThisFolder": "Selles kaustas pole koodilõike",
@@ -3442,7 +3413,6 @@
       "importAndExport": "Import ja eksport",
       "folder": "Kaust",
       "new": "Uus",
-      "loading": "Laadimine…",
       "couldNotLoadSnippets": "Koodilõike ei õnnestunud laadida",
       "checkTheConnectionToYour": "Kontrollige ühendust oma serveriga ja proovige uuesti.",
       "tryAgain": "Proovi uuesti",
@@ -3462,7 +3432,6 @@
       "descriptionOptional": "Kirjeldus (valikuline)",
       "shortDescription": "Lühikirjeldus",
       "folderOptional": "Kaust (valikuline)",
-      "selectFolder": "Vali kaust",
       "noFolder": "Ilma kaustata",
       "targetHostsOptional": "Sihtmasinad (valikuline)",
       "none": "Puudub",
@@ -3477,7 +3446,6 @@
       "deleteThisCannotBeUndone": "Kustuta „{{name}}“? Seda ei saa tagasi pöörata.",
       "renameFolder2": "Kausta ümbernimetamine",
       "rename": "Nimeta ümber",
-      "folderName": "Kausta nimi",
       "eGSystem": "nt. Süsteem",
       "newFolder": "Uus kaust",
       "deleteFolder2": "Kausta kustutamine",
@@ -3510,9 +3478,6 @@
       "notSavedOnTheServer": "Pole serverile salvestatud",
       "theServerRefusedTheseChanges": "Server keeldus nendest muudatustest. Need jäävad sellele {{deviceWord}}ile.",
       "tryAgain": "Proovi uuesti",
-      "proxy": "Proksy",
-      "onlyNeededWhenAReverse": "Vajalik ainult siis, kui serveri ees asub pöördproksy.",
-      "unlink": "Ühenda lahti",
       "unlinkThisServer": "Ühenda see server lahti",
       "minAgo": "{{value}} min tagasi",
       "signedOut": "Logitudud välja",
@@ -3546,7 +3511,6 @@
         "brightWhite": "Hele valge",
         "customTheme": "Kohandatud teema",
         "colorsAsHexLike1e1e2e": "Värvid hex-koodidena, näiteks #1e1e2e.",
-        "cancel": "Tühista",
         "save": "Salvesta",
         "isNotAHexColor": "{{label}} ei ole hex-värv"
       }
@@ -3565,7 +3529,6 @@
       "theme": "Teema",
       "custom": "Kohandatud",
       "font": "Font",
-      "active": "Aktiivne",
       "sizeAndSpacing": "Suurus ja vahe",
       "pinchTheTerminalToChange": "Võite terminali suurust muuta ka pihuga. Kui {{deviceWord}} seadetes on suur tekst, muutub ka terminal suuremaks.",
       "custom2": "Kohandatud {{fontSize}}",
@@ -3591,7 +3554,6 @@
       "resetToDefault": "Taasta vaikeväärtused",
       "fontSize": "Fondi suurus",
       "aSizeFromTo": "Suurus vahemikus {{MIN_FONT_SIZE}} kuni {{MAX_FONT_SIZE}}.",
-      "cancel": "Tühista",
       "apply": "Rakenda",
       "resetTerminalSettings": "Kas taastada terminali seaded?",
       "themeFontSizeCursorBell": "Teema, font, suurus, kursor, helisignaal ja muu taastatakse vaikeväärtustele.",
@@ -3608,7 +3570,6 @@
       "secretCopied": "Salajane kood kopeeritud",
       "backupCodesCopied": "Varukoodid kopeeritud",
       "twoFactorAuthentication": "Kaheastmeline autentimine",
-      "loading": "Laadimine…",
       "scanThisQrCodeWith": "Skaneeri see QR-kood oma autentimusrakendusega (Google Authenticator, Authy jne) ja sisesta kinnitamiseks 6-kohaline kood.",
       "verifyAmpEnable": "Kinnita ja lülita sisse",
       "cancel": "Tühista",

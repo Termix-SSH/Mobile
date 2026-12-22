@@ -374,7 +374,6 @@
       "reload": "إعادة تحميل"
     },
     "pluginSettings": {
-      "loading": "جارٍ تحميل الإعدادات",
       "forEveryone": "لجميع المستخدمين على الخادم",
       "justForYou": "لك فقط",
       "couldNotSave": "تعذر حفظ الإعداد",
@@ -865,7 +864,6 @@
     "tunnelCard": {
       "localEndpointCopied": "تم نسخ نقطة النهاية المحلية",
       "tunnel": "نفق | {{sourcePort}}",
-      "portMapping": "تعيين المنفذ",
       "connect": "اتصال",
       "disconnect": "قطع الاتصال",
       "cancel": "إلغاء",
@@ -1141,7 +1139,6 @@
         "goTo": "الانتقال إلى {{path}}"
       },
       "fileRow": {
-        "moreActions": "إجراءات أخرى",
         "moreFor": "المزيد لـ {{name}}"
       }
     },
@@ -1339,7 +1336,6 @@
   "hostDefaults": {
     "couldNotSaveTheDefault": "تعذر حفظ الإعدادات الافتراضية",
     "couldNotResetTheDefault": "تعذر إعادة تعيين الإعدادات الافتراضية",
-    "back": "رجوع",
     "hostDefaults": "الإعدادات الافتراضية للمضيفين",
     "newHostsStartFromThese": "تبدأ المضيفين الجدد من هذه الإعدادات",
     "managedOnTheServer": "يتم إدارتها على الخادم",
@@ -1482,7 +1478,6 @@
         "process": "العملية"
       },
       "processesWidget": {
-        "sortBy": "ترتيب حسب {{label}}",
         "processes": "العمليات",
         "running": "{{value}} قيد التشغيل | {{total}}",
         "noProcessData": "لا توجد بيانات عن العمليات",
@@ -2479,9 +2474,7 @@
       "deleted": "تم حذف \"{{name}}\"",
       "couldNotDeleteTheCredential": "تعذر حذف بيانات الاعتماد",
       "credentials": "بيانات الاعتماد",
-      "add": "إضافة",
       "searchCredentials": "البحث في بيانات الاعتماد",
-      "clearSearch": "مسح البحث",
       "loadingCredentials": "جارٍ تحميل بيانات الاعتماد...",
       "noCredentialsMatchYourSearch": "لا توجد بيانات اعتماد تطابق بحثك",
       "noCredentialsYet": "لا توجد بيانات اعتماد بعد",
@@ -2490,7 +2483,6 @@
       "delete": "حذف",
       "deleteCredential": "حذف بيانات الاعتماد",
       "willBePermanentlyDeletedHosts": "سيتم حذف \"{{name}}\" نهائيًا. ستفقد المضيفين الذين يستخدمونها بيانات الاعتماد المحفوظة.",
-      "cancel": "إلغاء",
       "hostCount_zero": "لا يوجد مضيف",
       "hostCount_one": "مضيف واحد",
       "hostCount_two": "مضيفان",
@@ -2636,7 +2628,6 @@
         "terminalFilesAndMore": "المحطة الطرفية، الملفات والمزيد",
         "connectFrom": "الاتصال من",
         "features": "الميزات",
-        "otherProtocols": "بروتوكولات أخرى",
         "more": "المزيد",
         "theTestRunsFromThis": "يتم تشغيل الاختبار من هذا {{deviceWord}}. يتصل هذا المضيف عبر الخادم، لذا يمكنه الاستمرار في العمل عندما لا يتمكن {{deviceWord}} من الوصول إليه.",
         "saveAndConnect": "حفظ والاتصال",
@@ -2746,7 +2737,6 @@
     "dragAHostByIts": "اسحب المضيف من مقبضه لتحريكه داخل مجلده.",
     "done": "تم",
     "filterHosts": "تصفية المضيفين",
-    "clearFilterText": "مسح نص التصفية",
     "sortHosts": "ترتيب المضيفين",
     "removeFilter": "إزالة فلتر {{value}}",
     "loadingHosts": "جارٍ تحميل المضيفين…",
@@ -2755,13 +2745,11 @@
     "leaveItEmptyToTake": "اتركه فارغًا لإخراج المضيفين من المجلدات.",
     "folderLikeProdWeb": "مجلد، مثل Prod / Web",
     "move": "نقل",
-    "hosts": "المضيفون",
     "selectHosts": "تحديد المضيفين",
     "reorderHosts": "إعادة ترتيب المضيفين",
     "customizeList": "تخصيص القائمة",
     "chooseWhatEachHostRow": "اختر ما تعرضه كل صف للمضيف",
     "credentials2": "بيانات الاعتماد",
-    "savedPasswordsAndKeys": "كلمات المرور والمفاتيح المحفوظة",
     "refresh": "تحديث",
     "rowDensityFollowsSettingsAppearance": "تتبع كثافة الصفوف إعدادات المظهر.",
     "clearAllFilters": "مسح جميع الفلاتر",
@@ -2785,8 +2773,6 @@
     },
     "navigation": {
       "host": {
-        "open": "فتح",
-        "moreActions": "إجراءات أخرى",
         "opensTheTerminalHoldFor": "يفتح الطرفية. اضغط مطولاً للمزيد.",
         "shared": "مشترك",
         "drag": "اسحب {{name}}",
@@ -2833,8 +2819,6 @@
       "thisHostSKeyChanged": "تغير مفتاح هذا المضيف",
       "trustThisHost": "هل تثق بهذا المضيف؟",
       "trust": "ثقة",
-      "stopTest": "إيقاف الاختبار",
-      "testConnection": "اختبار الاتصال",
       "connecting": "جاري الاتصال..."
     },
     "useHostsData": {
@@ -2928,7 +2912,6 @@
       "couldNotOpenTheSign": "تعذر فتح متصفح تسجيل الدخول",
       "couldNotOpenTheSign2": "تعذر فتح صفحة تسجيل الدخول",
       "certificateProblem": "مشكلة في الشهادة",
-      "back": "رجوع",
       "signIn": "تسجيل الدخول",
       "reload": "إعادة تحميل",
       "finishSigningInInYour": "أكمل تسجيل الدخول في متصفحك",
@@ -3091,7 +3074,6 @@
       "failedToRevokeAllSessions": "فشل إلغاء جميع الجلسات",
       "activeSessions": "الجلسات النشطة",
       "signOutAllOtherSessions": "تسجيل الخروج من جميع الجلسات الأخرى",
-      "loading": "جارٍ التحميل…",
       "noActiveSessionsFound": "لم يتم العثور على جلسات نشطة.",
       "unknownDevice": "جهاز غير معروف",
       "lastActive": "آخر نشاط {{lastActiveAt}}",
@@ -3102,7 +3084,6 @@
       "revoke": "إلغاء",
       "revokeAllSessions": "إلغاء جميع الجلسات؟",
       "thisWillSignOutEvery": "سيؤدي هذا إلى تسجيل الخروج من كل الأجهزة. ستبقى مسجلاً الدخول على هذا الجهاز.",
-      "cancel": "إلغاء",
       "revokeAll": "إلغاء الكل"
     },
     "apiKeys": {
@@ -3114,7 +3095,6 @@
       "failedToDeleteApiKey": "فشل حذف مفتاح API",
       "apiKeys": "مفاتيح API",
       "newApiKey": "مفتاح API جديد",
-      "loading": "جارٍ التحميل…",
       "apiKeysAllowProgrammaticAccess": "تسمح مفاتيح API بالوصول البرمجي إلى Termix. يتم عرض السرية مرة واحدة فقط لذا احفظها بأمان.",
       "noApiKeysYet": "لا توجد مفاتيح API بعد",
       "created": "تم الإنشاء {{createdAt}}",
@@ -3127,7 +3107,6 @@
       "apiKeyCopied": "تم نسخ مفتاح API",
       "copy": "نسخ",
       "done": "تم",
-      "cancel": "إلغاء",
       "create": "إنشاء",
       "name": "الاسم *",
       "eGCiPipeline": "مثال: خط أنابيب CI",
@@ -3153,7 +3132,6 @@
       "lowPowerMode": "وضع توفير الطاقة",
       "batterySaver": "موفر البطارية",
       "isOnTermixChecksConnections": "{{value}} مفعّل. يتحقق Termix من الاتصالات بشكل أقل تكرارًا وينتظر لفترة أطول بين محاولات إعادة الاتصال.",
-      "backgroundSessions": "الجلسات في الخلفية",
       "iosStopsAppsSoonAfter": "يوقف iOS التطبيقات بعد مغادرتها بوقت قصير، لذا لا يمكن للجلسات أن تعمل في الخلفية. ستعيد الاتصال عند عودتك، وسيستأنف tmux أو screen من حيث توقفت."
     },
     "controls": {
@@ -3173,9 +3151,6 @@
         "passwordChanged": "تم تغيير كلمة المرور",
         "couldNotChangeThePassword": "تعذر تغيير كلمة المرور",
         "changePassword": "تغيير كلمة المرور",
-        "enterYourCurrentPasswordThen": "أدخل كلمة المرور الحالية، ثم اختر كلمة مرور جديدة.",
-        "cancel": "إلغاء",
-        "change": "تغيير",
         "currentPassword": "كلمة المرور الحالية",
         "newPassword": "كلمة المرور الجديدة",
         "accountDeleted": "تم حذف الحساب",
@@ -3487,7 +3462,6 @@
         "usage": "إحصائيات الاستخدام"
       }
     },
-    "settings": "الإعدادات",
     "searchSettings": "البحث في الإعدادات",
     "noSettingsMatch": "لا توجد إعدادات مطابقة.",
     "termixMobileV": "Termix Mobile v{{appVersion}}",
@@ -3502,7 +3476,6 @@
       "failedToSaveSnippet": "فشل في حفظ المقطع",
       "snippetDeleted": "تم حذف المقطع",
       "failedToDeleteSnippet": "فشل في حذف المقطع",
-      "folderNameIsRequired": "اسم المجلد مطلوب",
       "folderCreated": "تم إنشاء المجلد",
       "failedToCreateFolder": "فشل في إنشاء المجلد",
       "folderDeleted": "تم حذف المجلد",
@@ -3512,9 +3485,7 @@
       "failedToSaveOrder": "فشل في حفظ الترتيب",
       "moveUp": "تحريك لأعلى",
       "moveDown": "تحريك لأسفل",
-      "runOnHosts": "تشغيل {{name}} على الخوادم",
       "copy": "نسخ {{name}}",
-      "delete": "حذف {{name}}",
       "renameFolder": "إعادة تسمية المجلد",
       "deleteFolder": "حذف المجلد",
       "noSnippetsInThisFolder": "لا توجد مقاطع في هذا المجلد",
@@ -3522,7 +3493,6 @@
       "importAndExport": "الاستيراد والتصدير",
       "folder": "مجلد",
       "new": "جديد",
-      "loading": "جارٍ التحميل…",
       "couldNotLoadSnippets": "تعذر تحميل المقاطع",
       "checkTheConnectionToYour": "تحقق من الاتصال بخادمك وحاول مرة أخرى.",
       "tryAgain": "حاول مرة أخرى",
@@ -3542,7 +3512,6 @@
       "descriptionOptional": "الوصف (اختياري)",
       "shortDescription": "وصف مختصر",
       "folderOptional": "المجلد (اختياري)",
-      "selectFolder": "اختر مجلداً",
       "noFolder": "بدون مجلد",
       "targetHostsOptional": "المضيفون المستهدفون (اختياري)",
       "none": "لا شيء",
@@ -3557,7 +3526,6 @@
       "deleteThisCannotBeUndone": "حذف \"{{name}}\"؟ لا يمكن التراجع عن هذا الإجراء.",
       "renameFolder2": "إعادة تسمية المجلد",
       "rename": "إعادة تسمية",
-      "folderName": "اسم المجلد",
       "eGSystem": "مثال: النظام",
       "newFolder": "مجلد جديد",
       "deleteFolder2": "حذف المجلد",
@@ -3590,9 +3558,6 @@
       "notSavedOnTheServer": "لم يتم الحفظ على الخادم",
       "theServerRefusedTheseChanges": "رفض الخادم هذه التغييرات. تبقى على هذا {{deviceWord}}.",
       "tryAgain": "حاول مرة أخرى",
-      "proxy": "الوكيل",
-      "onlyNeededWhenAReverse": "مطلوب فقط عند وجود وكيل عكسي أمام الخادم.",
-      "unlink": "فك الارتباط",
       "unlinkThisServer": "فك ارتباط هذا الخادم",
       "minAgo": "منذ {{value}} دقيقة",
       "signedOut": "تم تسجيل الخروج",
@@ -3626,7 +3591,6 @@
         "brightWhite": "أبيض ساطع",
         "customTheme": "سمة مخصصة",
         "colorsAsHexLike1e1e2e": "الألوان بصيغة سداسية عشرية، مثل #1e1e2e.",
-        "cancel": "إلغاء",
         "save": "حفظ",
         "isNotAHexColor": "{{label}} ليس لوناً سداسياً عشرياً"
       }
@@ -3645,7 +3609,6 @@
       "theme": "السمة",
       "custom": "مخصص",
       "font": "الخط",
-      "active": "نشط",
       "sizeAndSpacing": "الحجم والتباعد",
       "pinchTheTerminalToChange": "قم بتقريب أو إبعاد الشاشة لتغيير حجم المحطة الطرفية أيضًا. إذا كانت الخطوط كبيرة في إعدادات {{deviceWord}} الخاصة بك، فسيكون النص أكبر حجمًا.",
       "custom2": "مخصص {{fontSize}}",
@@ -3671,7 +3634,6 @@
       "resetToDefault": "إعادة تعيين إلى الافتراضي",
       "fontSize": "حجم الخط",
       "aSizeFromTo": "حجم من {{MIN_FONT_SIZE}} إلى {{MAX_FONT_SIZE}}.",
-      "cancel": "إلغاء",
       "apply": "تطبيق",
       "resetTerminalSettings": "إعادة تعيين إعدادات الطرفية؟",
       "themeFontSizeCursorBell": "سيتم إعادة السمة، والخط، والحجم، والمؤشر، والتنبيه، والباقي إلى الإعدادات الافتراضية.",
@@ -3688,7 +3650,6 @@
       "secretCopied": "تم نسخ السر",
       "backupCodesCopied": "تم نسخ رموز النسخ الاحتياطي",
       "twoFactorAuthentication": "المصادقة الثنائية",
-      "loading": "جارٍ التحميل…",
       "scanThisQrCodeWith": "امسح رمز QR هذا باستخدام تطبيق المصادقة الخاص بك (Google Authenticator، Authy، إلخ)، ثم أدخل الرمز المكوّن من 6 أرقام للتأكيد.",
       "verifyAmpEnable": "التحقق والتفعيل",
       "cancel": "إلغاء",

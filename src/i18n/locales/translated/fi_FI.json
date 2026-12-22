@@ -374,7 +374,6 @@
       "reload": "Päivitä"
     },
     "pluginSettings": {
-      "loading": "Asetusten lataaminen",
       "forEveryone": "Kaikille palvelimella",
       "justForYou": "Vain sinulle",
       "couldNotSave": "Asetusta ei voitu tallentaa",
@@ -841,7 +840,6 @@
     "tunnelCard": {
       "localEndpointCopied": "Paikallinen päätepiste kopioitu",
       "tunnel": "Tunneli | {{sourcePort}}",
-      "portMapping": "Porttikartoitus",
       "connect": "Yhdistä",
       "disconnect": "Katkaise yhteys",
       "cancel": "Peruuta",
@@ -1113,7 +1111,6 @@
         "goTo": "Siirry kohteeseen {{path}}"
       },
       "fileRow": {
-        "moreActions": "Lisää toimintoja",
         "moreFor": "Lisää kohteelle {{name}}"
       }
     },
@@ -1307,7 +1304,6 @@
   "hostDefaults": {
     "couldNotSaveTheDefault": "Oletusarvoa ei voitu tallentaa",
     "couldNotResetTheDefault": "Oletusarvoa ei voitu palauttaa",
-    "back": "Takaisin",
     "hostDefaults": "Isäntien oletusarvot",
     "newHostsStartFromThese": "Uudet isännät perustuvat näihin",
     "managedOnTheServer": "Hallitaan palvelimella",
@@ -1450,7 +1446,6 @@
         "process": "Prosessi"
       },
       "processesWidget": {
-        "sortBy": "Järjestä sarakkeella {{label}}",
         "processes": "Prosessit",
         "running": "{{value}} käynnissä | {{total}}",
         "noProcessData": "Ei prosessitietoja",
@@ -2423,9 +2418,7 @@
       "deleted": "Poistettiin \"{{name}}\"",
       "couldNotDeleteTheCredential": "Tunnusta ei voitu poistaa",
       "credentials": "Tunnukset",
-      "add": "Lisää",
       "searchCredentials": "Hae tunnuksia",
-      "clearSearch": "Tyhjennä haku",
       "loadingCredentials": "Ladataan tunnuksia...",
       "noCredentialsMatchYourSearch": "Hakuun ei löydy vastaavia tunnuksia",
       "noCredentialsYet": "Tunnuksia ei vielä ole",
@@ -2434,7 +2427,6 @@
       "delete": "Poista",
       "deleteCredential": "Poista tunnus",
       "willBePermanentlyDeletedHosts": "\"{{name}}\" poistetaan pysyvästi. Isäntäpalvelimet, jotka käyttävät sitä, menettävät tallennetut tunnukset.",
-      "cancel": "Peruuta",
       "hostCount_one": "{{count}} isäntäpalvelin",
       "hostCount_other": "{{count}} isäntäpalvelinta",
       "sshKey": "SSH-avain",
@@ -2576,7 +2568,6 @@
         "terminalFilesAndMore": "Terminaali, tiedostot ja muuta",
         "connectFrom": "Yhdistä",
         "features": "Ominaisuudet",
-        "otherProtocols": "Muut protokollat",
         "more": "Lisää",
         "theTestRunsFromThis": "Testi suoritetaan tästä {{deviceWord}}sta. Tämä isäntäkonetta yhdistää palvelimen kautta, joten se voi edelleen toimia, kun {{deviceWord}} ei pääse siihen.",
         "saveAndConnect": "Tallenna ja yhdistä",
@@ -2682,7 +2673,6 @@
     "dragAHostByIts": "Vedä isäntää kahvasta siirtääksesi sen kansioon.",
     "done": "Valmis",
     "filterHosts": "Suodata isäntiä",
-    "clearFilterText": "Tyhjennä suodatin",
     "sortHosts": "Järjestä isäntiä",
     "removeFilter": "Poista suodatin {{value}}",
     "loadingHosts": "Ladataan isäntiä…",
@@ -2691,13 +2681,11 @@
     "leaveItEmptyToTake": "Jätä tyhjäksi, jos haluat ottaa isännät pois kansiosta.",
     "folderLikeProdWeb": "Kansio, kuten Tuotanto / Web",
     "move": "Siirrä",
-    "hosts": "Isännät",
     "selectHosts": "Valitse isäntiä",
     "reorderHosts": "Uudelleenjärjestä isäntiä",
     "customizeList": "Mukauta listaa",
     "chooseWhatEachHostRow": "Valitse, mitä jokainen isäntärivi näyttää",
     "credentials2": "Kirjautumistiedot",
-    "savedPasswordsAndKeys": "Tallennetut salasanat ja avaimet",
     "refresh": "Päivitä",
     "rowDensityFollowsSettingsAppearance": "Rivitiheys noudattaa Asetukset, Ulkoasu.",
     "clearAllFilters": "Tyhjennä kaikki suodattimet",
@@ -2721,8 +2709,6 @@
     },
     "navigation": {
       "host": {
-        "open": "Avaa",
-        "moreActions": "Lisää toimintoja",
         "opensTheTerminalHoldFor": "Avaa terminaaliohjelma. Pidä painettuna nähdäksesi lisää.",
         "shared": "Jaettu",
         "drag": "Vedä {{name}}",
@@ -2761,8 +2747,6 @@
       "thisHostSKeyChanged": "Tämän isännän avain on muuttunut",
       "trustThisHost": "Luota tähän isäntään?",
       "trust": "Luota",
-      "stopTest": "Pysäytä testi",
-      "testConnection": "Testaa yhteys",
       "connecting": "Yhdistetään..."
     },
     "useHostsData": {
@@ -2848,7 +2832,6 @@
       "couldNotOpenTheSign": "Kirjautumisselainta ei voitu avata",
       "couldNotOpenTheSign2": "Kirjautumissivua ei voitu avata",
       "certificateProblem": "Varmennepulma",
-      "back": "Takaisin",
       "signIn": "Kirjaudu sisään",
       "reload": "Päivitä",
       "finishSigningInInYour": "Viimeistele kirjautuminen selaimessa",
@@ -3011,7 +2994,6 @@
       "failedToRevokeAllSessions": "Kaikkien istuntojen kumoaminen epäonnistui",
       "activeSessions": "Aktiiviset istunnot",
       "signOutAllOtherSessions": "Kirjaudu ulos kaikista muista istunnoista",
-      "loading": "Ladataan…",
       "noActiveSessionsFound": "Aktiivisia istuntoja ei löytynyt.",
       "unknownDevice": "Tuntematon laite",
       "lastActive": "Viimeksi aktiivinen {{lastActiveAt}}",
@@ -3022,7 +3004,6 @@
       "revoke": "Kumoa",
       "revokeAllSessions": "Kumotaanko kaikki istunnot?",
       "thisWillSignOutEvery": "Tämä kirjaa kaikki laitteet ulos. Pysyt kirjautuneena sisään tällä laitteella.",
-      "cancel": "Peruuta",
       "revokeAll": "Kumoa kaikki"
     },
     "apiKeys": {
@@ -3034,7 +3015,6 @@
       "failedToDeleteApiKey": "API-avaimen poistaminen epäonnistui",
       "apiKeys": "API-avaimet",
       "newApiKey": "Uusi API-avain",
-      "loading": "Ladataan…",
       "apiKeysAllowProgrammaticAccess": "API-avaimet mahdollistavat ohjelmallisen pääsyn Termixiin. Salainen avain näytetään vain kerran, joten säilytä se turvallisesti.",
       "noApiKeysYet": "Ei vielä API-avaimia",
       "created": "Luotu {{createdAt}}",
@@ -3047,7 +3027,6 @@
       "apiKeyCopied": "API-avain kopioitu",
       "copy": "Kopioi",
       "done": "Valmis",
-      "cancel": "Peruuta",
       "create": "Luo",
       "name": "Nimi *",
       "eGCiPipeline": "esim. CI-putki",
@@ -3073,7 +3052,6 @@
       "lowPowerMode": "Virransäästötila",
       "batterySaver": "Virransäästö",
       "isOnTermixChecksConnections": "{{value}} on päällä. Termix tarkistaa yhteydet harvemmin ja odottaa pidempään uudelleenyhdistystenttien välillä.",
-      "backgroundSessions": "Taustalla toimivat istunnot",
       "iosStopsAppsSoonAfter": "iOS pysäyttää sovellukset pian poistumisen jälkeen, joten istunnot eivät voi toimia taustalla. Ne yhdistyvät uudelleen, kun palaat takaisin, ja tmux tai screen jatkaa siitä, missä olit."
     },
     "controls": {
@@ -3093,9 +3071,6 @@
         "passwordChanged": "Salasana vaihdettu",
         "couldNotChangeThePassword": "Salasanan vaihtaminen epäonnistui",
         "changePassword": "Vaihda salasana",
-        "enterYourCurrentPasswordThen": "Syötä nykyinen salasanasi ja valitse sitten uusi.",
-        "cancel": "Peruuta",
-        "change": "Vaihda",
         "currentPassword": "Nykyinen salasana",
         "newPassword": "Uusi salasana",
         "accountDeleted": "Tili poistettu",
@@ -3407,7 +3382,6 @@
         "usage": "Käyttötilastot"
       }
     },
-    "settings": "Asetukset",
     "searchSettings": "Hae asetuksia",
     "noSettingsMatch": "Asetuksia ei löytynyt.",
     "termixMobileV": "Termix Mobile v{{appVersion}}",
@@ -3422,7 +3396,6 @@
       "failedToSaveSnippet": "Koodinpätkän tallentaminen epäonnistui",
       "snippetDeleted": "Koodinpätkä poistettu",
       "failedToDeleteSnippet": "Koodinpätkän poistaminen epäonnistui",
-      "folderNameIsRequired": "Kansion nimi on pakollinen",
       "folderCreated": "Kansio luotu",
       "failedToCreateFolder": "Kansion luominen epäonnistui",
       "folderDeleted": "Kansio poistettu",
@@ -3432,9 +3405,7 @@
       "failedToSaveOrder": "Järjestyksen tallentaminen epäonnistui",
       "moveUp": "Siirrä ylös",
       "moveDown": "Siirrä alas",
-      "runOnHosts": "Suorita {{name}} palvelimilla",
       "copy": "Kopioi {{name}}",
-      "delete": "Poista {{name}}",
       "renameFolder": "Nimeä kansio uudelleen",
       "deleteFolder": "Poista kansio",
       "noSnippetsInThisFolder": "Tässä kansiossa ei ole koodinpätkiä",
@@ -3442,7 +3413,6 @@
       "importAndExport": "Tuonti ja vienti",
       "folder": "Kansio",
       "new": "Uusi",
-      "loading": "Ladataan…",
       "couldNotLoadSnippets": "Koodinpätkiä ei voitu ladata",
       "checkTheConnectionToYour": "Tarkista yhteys palvelimeen ja yritä uudelleen.",
       "tryAgain": "Yritä uudelleen",
@@ -3462,7 +3432,6 @@
       "descriptionOptional": "Kuvaus (valinnainen)",
       "shortDescription": "Lyhyt kuvaus",
       "folderOptional": "Kansio (valinnainen)",
-      "selectFolder": "Valitse kansio",
       "noFolder": "Ei kansiota",
       "targetHostsOptional": "Kohde-isäntätietokoneet (valinnainen)",
       "none": "Ei mitään",
@@ -3477,7 +3446,6 @@
       "deleteThisCannotBeUndone": "Poistetaanko \"{{name}}\"? Toimintoa ei voi peruuttaa.",
       "renameFolder2": "Nimeä kansio uudelleen",
       "rename": "Nimeä uudelleen",
-      "folderName": "Kansion nimi",
       "eGSystem": "esim. Järjestelmä",
       "newFolder": "Uusi kansio",
       "deleteFolder2": "Poista kansio",
@@ -3510,9 +3478,6 @@
       "notSavedOnTheServer": "Ei tallennettu palvelimelle",
       "theServerRefusedTheseChanges": "Palvelin hylkäsi nämä muutokset. Ne säilyvät tässä {{deviceWord}}ssa.",
       "tryAgain": "Yritä uudelleen",
-      "proxy": "Välityspalvelin",
-      "onlyNeededWhenAReverse": "Tarvitaan vain, kun palvelimen edessä on käänteinen välityspalvelin.",
-      "unlink": "Irrota linkki",
       "unlinkThisServer": "Irrota tämän palvelimen linkki",
       "minAgo": "{{value}} min sitten",
       "signedOut": "Kirjautunut ulos",
@@ -3546,7 +3511,6 @@
         "brightWhite": "Kirkas valkoinen",
         "customTheme": "Mukautettu teema",
         "colorsAsHexLike1e1e2e": "Värit heksadesimaalimuodossa, kuten #1e1e2e.",
-        "cancel": "Peruuta",
         "save": "Tallenna",
         "isNotAHexColor": "{{label}} ei ole heksadesimaaliväri"
       }
@@ -3565,7 +3529,6 @@
       "theme": "Teema",
       "custom": "Mukautettu",
       "font": "Fontti",
-      "active": "Aktiivinen",
       "sizeAndSpacing": "Koko ja väli",
       "pinchTheTerminalToChange": "Muuta myös terminaalin kokoa nipistämällä. Suuri tekstikoko {{deviceWord}}-asetuksissasi tekee siitä suuremman.",
       "custom2": "Mukautettu {{fontSize}}",
@@ -3591,7 +3554,6 @@
       "resetToDefault": "Palauta oletusasetukset",
       "fontSize": "Fonttikoko",
       "aSizeFromTo": "Koko välillä {{MIN_FONT_SIZE}}–{{MAX_FONT_SIZE}}.",
-      "cancel": "Peruuta",
       "apply": "Käytä",
       "resetTerminalSettings": "Palautetaanko terminaalin asetukset?",
       "themeFontSizeCursorBell": "Teema, fontti, koko, kursori, äänimerkki ja muut asetukset palautuvat oletusarvoihinsa.",
@@ -3608,7 +3570,6 @@
       "secretCopied": "Salasana kopioitu",
       "backupCodesCopied": "Varmuuskoodit kopioitu",
       "twoFactorAuthentication": "Kaksivaiheinen todennus",
-      "loading": "Ladataan…",
       "scanThisQrCodeWith": "Skannaa tämä QR-koodi todennussovelluksellasi (kuten Google Authenticator tai Authy) ja syötä 6-numeroinen koodi vahvistaaksesi.",
       "verifyAmpEnable": "Vahvista ja ota käyttöön",
       "cancel": "Peruuta",

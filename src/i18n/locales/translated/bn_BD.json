@@ -374,7 +374,6 @@
       "reload": "রিলোড"
     },
     "pluginSettings": {
-      "loading": "সেটিংস লোড হচ্ছে",
       "forEveryone": "সার্ভারের সকলের জন্য",
       "justForYou": "শুধুমাত্র আপনার জন্য",
       "couldNotSave": "সেটিংস সেভ করা যায়নি",
@@ -841,7 +840,6 @@
     "tunnelCard": {
       "localEndpointCopied": "স্থানীয় এন্ডপয়েন্ট কপি করা হয়েছে",
       "tunnel": "টানেল | {{sourcePort}}",
-      "portMapping": "পোর্ট ম্যাপিং",
       "connect": "সংযোগ করুন",
       "disconnect": "সংযোগ বিচ্ছিন্ন করুন",
       "cancel": "বাতিল করুন",
@@ -1113,7 +1111,6 @@
         "goTo": "{{path}}-এ যান"
       },
       "fileRow": {
-        "moreActions": "আরও অপশন",
         "moreFor": "{{name}}-এর জন্য আরও"
       }
     },
@@ -1307,7 +1304,6 @@
   "hostDefaults": {
     "couldNotSaveTheDefault": "ডিফল্ট সেভ করা যায়নি",
     "couldNotResetTheDefault": "ডিফল্ট রিসেট করা যায়নি",
-    "back": "পিছনে",
     "hostDefaults": "হোস্ট ডিফল্ট",
     "newHostsStartFromThese": "নতুন হোস্টগুলো এখান থেকে শুরু হয়",
     "managedOnTheServer": "সার্ভারে পরিচালিত",
@@ -1450,7 +1446,6 @@
         "process": "প্রসেস"
       },
       "processesWidget": {
-        "sortBy": "{{label}} অনুযায়ী সাজান",
         "processes": "প্রসেস",
         "running": "{{value}} চলছে | {{total}}",
         "noProcessData": "কোনো প্রসেস ডেটা নেই",
@@ -2423,9 +2418,7 @@
       "deleted": "\"{{name}}\" মুছে ফেলা হয়েছে",
       "couldNotDeleteTheCredential": "ক্রেডেনশিয়াল মুছে ফেলা যায়নি",
       "credentials": "ক্রেডেনশিয়াল",
-      "add": "যোগ করুন",
       "searchCredentials": "ক্রেডেনশিয়াল খুঁজুন",
-      "clearSearch": "খোঁজা মুছুন",
       "loadingCredentials": "ক্রেডেনশিয়াল লোড হচ্ছে...",
       "noCredentialsMatchYourSearch": "আপনার খোঁজার সাথে কোনো ক্রেডেনশিয়াল মিলছে না",
       "noCredentialsYet": "এখনো কোনো ক্রেডেনশিয়াল নেই",
@@ -2434,7 +2427,6 @@
       "delete": "মুছুন",
       "deleteCredential": "ক্রেডেনশিয়াল মুছুন",
       "willBePermanentlyDeletedHosts": "\"{{name}}\" স্থায়ীভাবে মুছে ফেলা হবে। এটি ব্যবহারকারী হোস্টগুলো তাদের সংরক্ষিত ক্রেডেনশিয়াল হারাবে।",
-      "cancel": "বাতিল",
       "hostCount_one": "{{count}} হোস্ট",
       "hostCount_other": "{{count}} হোস্ট",
       "sshKey": "SSH কী",
@@ -2576,7 +2568,6 @@
         "terminalFilesAndMore": "টার্মিনাল, ফাইল এবং আরও অনেক কিছু",
         "connectFrom": "সংযোগ করুন",
         "features": "ফিচার",
-        "otherProtocols": "অন্যান্য প্রোটোকল",
         "more": "আরও",
         "theTestRunsFromThis": "পরীক্ষাটি এই {{deviceWord}} থেকে চালানো হয়। এই হোস্টটি সার্ভারের মাধ্যমে সংযোগ স্থাপন করে, তাই যখন {{deviceWord}} এটির সাথে সরাসরি সংযোগ স্থাপন করতে পারে না তখনও এটি কাজ করতে পারে।",
         "saveAndConnect": "সংরক্ষণ এবং সংযোগ করুন",
@@ -2682,7 +2673,6 @@
     "dragAHostByIts": "এটি ফোল্ডারের ভেতরে সরানোর জন্য হোস্টটির গ্রিপ ধরে টেনে আনুন।",
     "done": "সম্পন্ন",
     "filterHosts": "হোস্ট ফিল্টার করুন",
-    "clearFilterText": "ফিল্টার টেক্সট মুছুন",
     "sortHosts": "হোস্ট সাজান",
     "removeFilter": "ফিল্টার {{value}} সরান",
     "loadingHosts": "হোস্ট লোড হচ্ছে…",
@@ -2691,13 +2681,11 @@
     "leaveItEmptyToTake": "হোস্টগুলো ফোল্ডার থেকে বের করতে এটি খালি রাখুন।",
     "folderLikeProdWeb": "ফোল্ডার, যেমন Prod / Web",
     "move": "সরান",
-    "hosts": "হোস্ট",
     "selectHosts": "হোস্ট নির্বাচন করুন",
     "reorderHosts": "হোস্ট পুনরায় সাজান",
     "customizeList": "তালিকা কাস্টমাইজ করুন",
     "chooseWhatEachHostRow": "প্রতিটি হোস্ট সারিতে কী দেখানো হবে তা নির্বাচন করুন",
     "credentials2": "ক্রেডেনশিয়াল",
-    "savedPasswordsAndKeys": "সংরক্ষিত পাসওয়ার্ড এবং কী",
     "refresh": "রিফ্রেশ",
     "rowDensityFollowsSettingsAppearance": "সারির ঘনত্ব সেটিংস, লুক অনুসরণ করে।",
     "clearAllFilters": "সব ফিল্টার মুছুন",
@@ -2721,8 +2709,6 @@
     },
     "navigation": {
       "host": {
-        "open": "খুলুন",
-        "moreActions": "আরও অ্যাকশন",
         "opensTheTerminalHoldFor": "টার্মিনাল খোলে। আরও পেতে ধরে রাখুন।",
         "shared": "শেয়ার করা",
         "drag": "{{name}} টেনে আনুন",
@@ -2761,8 +2747,6 @@
       "thisHostSKeyChanged": "এই হোস্টের কী পরিবর্তন হয়েছে",
       "trustThisHost": "এই হোস্টের ওপর বিশ্বাস রাখবেন?",
       "trust": "বিশ্বাস করুন",
-      "stopTest": "টেস্ট বন্ধ করুন",
-      "testConnection": "সংযোগ পরীক্ষা করুন",
       "connecting": "সংযোগ করা হচ্ছে..."
     },
     "useHostsData": {
@@ -2848,7 +2832,6 @@
       "couldNotOpenTheSign": "সাইন ইন ব্রাউজার খোলা যায়নি",
       "couldNotOpenTheSign2": "সাইন ইন পৃষ্ঠাটি খোলা যায়নি",
       "certificateProblem": "সার্টিফিকেট সমস্যা",
-      "back": "ফিরে যান",
       "signIn": "সাইন ইন",
       "reload": "রিলোড করুন",
       "finishSigningInInYour": "আপনার ব্রাউজারে সাইন ইন সম্পন্ন করুন",
@@ -3011,7 +2994,6 @@
       "failedToRevokeAllSessions": "সব সেশন বাতিল করতে ব্যর্থ হয়েছে",
       "activeSessions": "সক্রিয় সেশন",
       "signOutAllOtherSessions": "অন্য সব সেশন থেকে সাইন আউট করুন",
-      "loading": "লোড হচ্ছে…",
       "noActiveSessionsFound": "কোনো সক্রিয় সেশন পাওয়া যায়নি।",
       "unknownDevice": "অজানা ডিভাইস",
       "lastActive": "সর্বশেষ সক্রিয় {{lastActiveAt}}",
@@ -3022,7 +3004,6 @@
       "revoke": "বাতিল করুন",
       "revokeAllSessions": "সব সেশন বাতিল করবেন?",
       "thisWillSignOutEvery": "এটি প্রতিটি ডিভাইস থেকে সাইন আউট করবে। এই ডিভাইসে আপনি সাইন ইন থাকবেন।",
-      "cancel": "বাতিল করুন",
       "revokeAll": "সব বাতিল করুন"
     },
     "apiKeys": {
@@ -3034,7 +3015,6 @@
       "failedToDeleteApiKey": "API কী মুছে ফেলতে ব্যর্থ হয়েছে",
       "apiKeys": "API কী",
       "newApiKey": "নতুন API কী",
-      "loading": "লোড হচ্ছে…",
       "apiKeysAllowProgrammaticAccess": "API কী Termix-এ প্রোগ্রাম্যাটিক অ্যাক্সেসের অনুমতি দেয়। গোপন কীটি শুধুমাত্র একবার দেখানো হয়, তাই এটি নিরাপদে সংরক্ষণ করুন।",
       "noApiKeysYet": "এখনো কোনো API কী নেই",
       "created": "তৈরি হয়েছে {{createdAt}}",
@@ -3047,7 +3027,6 @@
       "apiKeyCopied": "API key copied",
       "copy": "Copy",
       "done": "Done",
-      "cancel": "Cancel",
       "create": "Create",
       "name": "Name *",
       "eGCiPipeline": "যেমন: CI পাইপলাইন",
@@ -3073,7 +3052,6 @@
       "lowPowerMode": "Low Power Mode",
       "batterySaver": "Battery saver",
       "isOnTermixChecksConnections": "{{value}} is on. Termix checks connections less often and waits longer between reconnect tries.",
-      "backgroundSessions": "Background sessions",
       "iosStopsAppsSoonAfter": "iOS stops apps soon after you leave them, so sessions can't run in the background. They reconnect when you come back, and tmux or screen picks up where you were."
     },
     "controls": {
@@ -3093,9 +3071,6 @@
         "passwordChanged": "Password changed",
         "couldNotChangeThePassword": "Could not change the password",
         "changePassword": "Change password",
-        "enterYourCurrentPasswordThen": "Enter your current password, then choose a new one.",
-        "cancel": "Cancel",
-        "change": "Change",
         "currentPassword": "Current password",
         "newPassword": "New password",
         "accountDeleted": "Account deleted",
@@ -3407,7 +3382,6 @@
         "usage": "ব্যবহার পরিসংখ্যান"
       }
     },
-    "settings": "সেটিংস",
     "searchSettings": "সেটিংস খুঁজুন",
     "noSettingsMatch": "কোনো সেটিংস মিলছে না।",
     "termixMobileV": "Termix Mobile v{{appVersion}}",
@@ -3422,7 +3396,6 @@
       "failedToSaveSnippet": "স্নিপেট সেভ করা যায়নি",
       "snippetDeleted": "স্নিপেট মুছে ফেলা হয়েছে",
       "failedToDeleteSnippet": "স্নিপেট মুছে ফেলা যায়নি",
-      "folderNameIsRequired": "ফোল্ডারের নাম আবশ্যক",
       "folderCreated": "ফোল্ডার তৈরি করা হয়েছে",
       "failedToCreateFolder": "ফোল্ডার তৈরি করা যায়নি",
       "folderDeleted": "ফোল্ডার মুছে ফেলা হয়েছে",
@@ -3432,9 +3405,7 @@
       "failedToSaveOrder": "ক্রম সেভ করা যায়নি",
       "moveUp": "উপরে সরান",
       "moveDown": "নিচে সরান",
-      "runOnHosts": "হোস্টে {{name}} চালান",
       "copy": "{{name}} কপি করুন",
-      "delete": "{{name}} মুছুন",
       "renameFolder": "ফোল্ডারের নাম পরিবর্তন করুন",
       "deleteFolder": "ফোল্ডার মুছুন",
       "noSnippetsInThisFolder": "এই ফোল্ডারে কোনো স্নিপেট নেই",
@@ -3442,7 +3413,6 @@
       "importAndExport": "ইমপোর্ট এবং এক্সপোর্ট",
       "folder": "ফোল্ডার",
       "new": "নতুন",
-      "loading": "লোড হচ্ছে…",
       "couldNotLoadSnippets": "স্নিপেট লোড করা যায়নি",
       "checkTheConnectionToYour": "আপনার সার্ভারের সাথে সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন।",
       "tryAgain": "আবার চেষ্টা করুন",
@@ -3462,7 +3432,6 @@
       "descriptionOptional": "বিবরণ (ঐচ্ছিক)",
       "shortDescription": "সংক্ষিপ্ত বিবরণ",
       "folderOptional": "ফোল্ডার (ঐচ্ছিক)",
-      "selectFolder": "ফোল্ডার নির্বাচন করুন",
       "noFolder": "কোনো ফোল্ডার নেই",
       "targetHostsOptional": "টার্গেট হোস্ট (ঐচ্ছিক)",
       "none": "কোনোটিই নয়",
@@ -3477,7 +3446,6 @@
       "deleteThisCannotBeUndone": "\"{{name}}\" মুছে ফেলবেন? এটি পূর্বাবস্থায় ফেরানো যাবে না।",
       "renameFolder2": "ফোল্ডারের নাম পরিবর্তন করুন",
       "rename": "নাম পরিবর্তন",
-      "folderName": "ফোল্ডারের নাম",
       "eGSystem": "যেমন: সিস্টেম",
       "newFolder": "নতুন ফোল্ডার",
       "deleteFolder2": "ফোল্ডার মুছুন",
@@ -3510,9 +3478,6 @@
       "notSavedOnTheServer": "সার্ভারে সংরক্ষিত নয়",
       "theServerRefusedTheseChanges": "সার্ভার এই পরিবর্তনগুলো প্রত্যাখ্যান করেছে। এগুলো এই {{deviceWord}}-এই থাকবে।",
       "tryAgain": "আবার চেষ্টা করুন",
-      "proxy": "প্রক্সি",
-      "onlyNeededWhenAReverse": "শুধুমাত্র সার্ভারের সামনে রিভার্স প্রক্সি থাকলে প্রয়োজন।",
-      "unlink": "আনলিঙ্ক",
       "unlinkThisServer": "এই সার্ভার আনলিঙ্ক করুন",
       "minAgo": "{{value}} মিনিট আগে",
       "signedOut": "সাইন আউট করা হয়েছে",
@@ -3546,7 +3511,6 @@
         "brightWhite": "উজ্জ্বল সাদা",
         "customTheme": "কাস্টম থিম",
         "colorsAsHexLike1e1e2e": "রং হিসেবে হেক্স, যেমন #1e1e2e।",
-        "cancel": "বাতিল",
         "save": "সংরক্ষণ",
         "isNotAHexColor": "{{label}} কোনো হেক্স রং নয়"
       }
@@ -3565,7 +3529,6 @@
       "theme": "থিম",
       "custom": "কাস্টম",
       "font": "ফন্ট",
-      "active": "সক্রিয়",
       "sizeAndSpacing": "সাইজ এবং স্পেসিং",
       "pinchTheTerminalToChange": "আকার পরিবর্তন করতে টার্মিনালটি পিঞ্চ করুন। আপনার {{deviceWord}} সেটিংসে বড় টেক্সট থাকলে এটি আরও বড় হয়ে যাবে।",
       "custom2": "কাস্টম {{fontSize}}",
@@ -3591,7 +3554,6 @@
       "resetToDefault": "ডিফল্টে রিসেট করুন",
       "fontSize": "ফন্টের আকার",
       "aSizeFromTo": "{{MIN_FONT_SIZE}} থেকে {{MAX_FONT_SIZE}} পর্যন্ত আকার।",
-      "cancel": "বাতিল করুন",
       "apply": "প্রয়োগ করুন",
       "resetTerminalSettings": "টার্মিনাল সেটিংস রিসেট করবেন?",
       "themeFontSizeCursorBell": "থিম, ফন্ট, আকার, কার্সর, বেল এবং বাকি সব ডিফল্টে ফিরে যাবে।",
@@ -3608,7 +3570,6 @@
       "secretCopied": "সিক্রেট কপি করা হয়েছে",
       "backupCodesCopied": "ব্যাকআপ কোডগুলো কপি করা হয়েছে",
       "twoFactorAuthentication": "দুই-ফ্যাক্টর প্রমাণীকরণ",
-      "loading": "লোড হচ্ছে…",
       "scanThisQrCodeWith": "আপনার অথেন্টিকেটর অ্যাপ দিয়ে এই কোআর কোড স্ক্যান করুন (Google Authenticator, Authy ইত্যাদি), তারপর নিশ্চিত করতে ৬ সংখ্যার কোডটি লিখুন।",
       "verifyAmpEnable": "যাচাই করুন এবং চালু করুন",
       "cancel": "বাতিল করুন",

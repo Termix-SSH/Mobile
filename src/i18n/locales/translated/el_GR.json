@@ -374,7 +374,6 @@
       "reload": "Ανανέωση"
     },
     "pluginSettings": {
-      "loading": "Φόρτωση ρυθμίσεων",
       "forEveryone": "Για όλους στον διακομιστή",
       "justForYou": "Μόνο για εσάς",
       "couldNotSave": "Αδυναμία αποθήκευσης της ρύθμισης",
@@ -841,7 +840,6 @@
     "tunnelCard": {
       "localEndpointCopied": "Τοπικό άκρο αντιγράφηκε",
       "tunnel": "Σήραγγα | {{sourcePort}}",
-      "portMapping": "Αντιστοίχιση θύρας",
       "connect": "Σύνδεση",
       "disconnect": "Αποσύνδεση",
       "cancel": "Ακύρωση",
@@ -1113,7 +1111,6 @@
         "goTo": "Μετάβαση στο {{path}}"
       },
       "fileRow": {
-        "moreActions": "Περισσότερες ενέργειες",
         "moreFor": "Περισσότερα για το {{name}}"
       }
     },
@@ -1307,7 +1304,6 @@
   "hostDefaults": {
     "couldNotSaveTheDefault": "Δεν ήταν δυνατή η αποθήκευση της προεπιλογής",
     "couldNotResetTheDefault": "Δεν ήταν δυνατή η επαναφορά της προεπιλογής",
-    "back": "Πίσω",
     "hostDefaults": "Προεπιλογές host",
     "newHostsStartFromThese": "Τα νέα hosts ξεκινούν από αυτές",
     "managedOnTheServer": "Διαχειρίζεται από τον server",
@@ -1450,7 +1446,6 @@
         "process": "Διαδικασία"
       },
       "processesWidget": {
-        "sortBy": "Ταξινόμηση κατά {{label}}",
         "processes": "Διαδικασίες",
         "running": "{{value}} σε εκτέλεση | {{total}}",
         "noProcessData": "Δεν υπάρχουν δεδομένα διαδικασιών",
@@ -2423,9 +2418,7 @@
       "deleted": "Διαγράφηκε το \"{{name}}\"",
       "couldNotDeleteTheCredential": "Αδυναμία διαγραφής του διαπιστευτηρίου",
       "credentials": "Διαπιστευτήρια",
-      "add": "Προσθήκη",
       "searchCredentials": "Αναζήτηση διαπιστευτηρίων",
-      "clearSearch": "Εκκαθάριση αναζήτησης",
       "loadingCredentials": "Φόρτωση διαπιστευτηρίων...",
       "noCredentialsMatchYourSearch": "Κανένα διαπιστευτήριο δεν ταιριάζει με την αναζήτησή σας",
       "noCredentialsYet": "Δεν υπάρχουν ακόμη διαπιστευτήρια",
@@ -2434,7 +2427,6 @@
       "delete": "Διαγραφή",
       "deleteCredential": "Διαγραφή διαπιστευτηρίου",
       "willBePermanentlyDeletedHosts": "Το \"{{name}}\" θα διαγραφεί οριστικά. Οι hosts που το χρησιμοποιούν θα χάσουν τα αποθηκευμένα διαπιστευτήριά τους.",
-      "cancel": "Ακύρωση",
       "hostCount_one": "{{count}} host",
       "hostCount_other": "{{count}} hosts",
       "sshKey": "Κλειδί SSH",
@@ -2576,7 +2568,6 @@
         "terminalFilesAndMore": "Τερματικό, αρχεία και άλλα",
         "connectFrom": "Σύνδεση από",
         "features": "Χαρακτηριστικά",
-        "otherProtocols": "Άλλα πρωτόκολλα",
         "more": "Περισσότερα",
         "theTestRunsFromThis": "Η δοκιμή εκτελείται από αυτή τη {{deviceWord}}. Αυτός ο host συνδέεται μέσω του server, οπότε μπορεί να λειτουργεί ακόμα και όταν η {{deviceWord}} δεν μπορεί να τον φτάσει.",
         "saveAndConnect": "Αποθήκευση και σύνδεση",
@@ -2682,7 +2673,6 @@
     "dragAHostByIts": "Σύρετε έναν host από τη λαβή του για να τον μετακινήσετε μέσα στο φάκελό του.",
     "done": "Τέλος",
     "filterHosts": "Φιλτράρισμα hosts",
-    "clearFilterText": "Εκκαθάριση κειμένου φίλτρου",
     "sortHosts": "Ταξινόμηση hosts",
     "removeFilter": "Αφαίρεση φίλτρου {{value}}",
     "loadingHosts": "Φόρτωση hosts…",
@@ -2691,13 +2681,11 @@
     "leaveItEmptyToTake": "Αφήστε το κενό για να βγάλετε τους hosts από φακέλους.",
     "folderLikeProdWeb": "Φάκελος, όπως Prod / Web",
     "move": "Μετακίνηση",
-    "hosts": "Hosts",
     "selectHosts": "Επιλογή hosts",
     "reorderHosts": "Επαναταξινόμηση hosts",
     "customizeList": "Προσαρμογή λίστας",
     "chooseWhatEachHostRow": "Επιλέξτε τι εμφανίζει κάθε γραμμή host",
     "credentials2": "Στοιχεία σύνδεσης",
-    "savedPasswordsAndKeys": "Αποθηκευμένοι κωδικοί και κλειδιά",
     "refresh": "Ανανέωση",
     "rowDensityFollowsSettingsAppearance": "Η πυκνότητα γραμμών ακολουθεί τις Ρυθμίσεις, Εμφάνιση.",
     "clearAllFilters": "Εκκαθάριση όλων των φίλτρων",
@@ -2721,8 +2709,6 @@
     },
     "navigation": {
       "host": {
-        "open": "Άνοιγμα",
-        "moreActions": "Περισσότερες ενέργειες",
         "opensTheTerminalHoldFor": "Ανοίγει το terminal. Πατήστε παρατεταμένα για περισσότερα.",
         "shared": "Κοινόχρηστο",
         "drag": "Σύρετε το {{name}}",
@@ -2761,8 +2747,6 @@
       "thisHostSKeyChanged": "Το κλειδί αυτού του host άλλαξε",
       "trustThisHost": "Να εμπιστευτείτε αυτόν τον host;",
       "trust": "Εμπιστοσύνη",
-      "stopTest": "Διακοπή δοκιμής",
-      "testConnection": "Δοκιμή σύνδεσης",
       "connecting": "Σύνδεση..."
     },
     "useHostsData": {
@@ -2848,7 +2832,6 @@
       "couldNotOpenTheSign": "Δεν ήταν δυνατό το άνοιγμα του προγράμματος περιήγησης για είσοδο",
       "couldNotOpenTheSign2": "Δεν ήταν δυνατή η άνοιγμα της σελίδας εισόδου",
       "certificateProblem": "Πρόβλημα με το πιστοποιητικό",
-      "back": "Πίσω",
       "signIn": "Είσοδος",
       "reload": "Ανανέωση",
       "finishSigningInInYour": "Ολοκληρώστε την είσοδο στο πρόγραμμα περιήγησης",
@@ -3011,7 +2994,6 @@
       "failedToRevokeAllSessions": "Αποτυχία ακύρωσης όλων των συνεδριών",
       "activeSessions": "Ενεργές συνεδρίες",
       "signOutAllOtherSessions": "Αποσύνδεση από όλες τις άλλες συνεδρίες",
-      "loading": "Φόρτωση…",
       "noActiveSessionsFound": "Δεν βρέθηκαν ενεργές συνεδρίες.",
       "unknownDevice": "Άγνωστη συσκευή",
       "lastActive": "Τελευταία δραστηριότητα {{lastActiveAt}}",
@@ -3022,7 +3004,6 @@
       "revoke": "Ακύρωση",
       "revokeAllSessions": "Ακύρωση όλων των συνεδριών;",
       "thisWillSignOutEvery": "Αυτό θα αποσυνδέσει κάθε συσκευή. Θα παραμείνετε συνδεδεμένοι σε αυτήν τη συσκευή.",
-      "cancel": "Ακύρωση",
       "revokeAll": "Ακύρωση όλων"
     },
     "apiKeys": {
@@ -3034,7 +3015,6 @@
       "failedToDeleteApiKey": "Αποτυχία διαγραφής κλειδιού API",
       "apiKeys": "Κλειδιά API",
       "newApiKey": "Νέο κλειδί API",
-      "loading": "Φόρτωση…",
       "apiKeysAllowProgrammaticAccess": "Τα κλειδιά API επιτρέπουν προγραμματισμένη πρόσβαση στο Termix. Το μυστικό εμφανίζεται μόνο μία φορά, οπότε αποθηκεύστε το με ασφάλεια.",
       "noApiKeysYet": "Δεν υπάρχουν ακόμη κλειδιά API",
       "created": "Δημιουργήθηκε {{createdAt}}",
@@ -3047,7 +3027,6 @@
       "apiKeyCopied": "Το API key αντιγράφηκε",
       "copy": "Αντιγραφή",
       "done": "Τέλος",
-      "cancel": "Ακύρωση",
       "create": "Δημιουργία",
       "name": "Όνομα *",
       "eGCiPipeline": "π.χ. γραμμή CI",
@@ -3073,7 +3052,6 @@
       "lowPowerMode": "Λειτουργία χαμηλής κατανάλωσης",
       "batterySaver": "Εξοικονόμηση μπαταρίας",
       "isOnTermixChecksConnections": "Το {{value}} είναι ενεργό. Το Termix ελέγχει τις συνδέσεις λιγότερο συχνά και περιμένει περισσότερο μεταξύ των προσπαθειών επανασύνδεσης.",
-      "backgroundSessions": "Συνεδρίες στο παρασκήνιο",
       "iosStopsAppsSoonAfter": "Το iOS σταματά τις εφαρμογές σύντομα μετά την απομάκρυνσή σας, οπότε οι συνεδρίες δεν μπορούν να εκτελούνται στο παρασκήνιο. Θα επανασυνδεθούν όταν επιστρέψετε, και το tmux ή το screen θα συνεχίσουν από εκεί που σταματήσατε."
     },
     "controls": {
@@ -3093,9 +3071,6 @@
         "passwordChanged": "Η κωδικός άλλαξε",
         "couldNotChangeThePassword": "Δεν ήταν δυνατή η αλλαγή του κωδικού",
         "changePassword": "Αλλαγή κωδικού",
-        "enterYourCurrentPasswordThen": "Εισάγετε τον τρέχοντα κωδικό σας και στη συνέχεια επιλέξτε έναν νέο.",
-        "cancel": "Ακύρωση",
-        "change": "Αλλαγή",
         "currentPassword": "Τρέχων κωδικός",
         "newPassword": "Νέος κωδικός",
         "accountDeleted": "Ο λογαριασμός διαγράφηκε",
@@ -3407,7 +3382,6 @@
         "usage": "Στατιστικά χρήσης"
       }
     },
-    "settings": "Ρυθμίσεις",
     "searchSettings": "Αναζήτηση ρυθμίσεων",
     "noSettingsMatch": "Δεν βρέθηκαν αντίστοιχες ρυθμίσεις.",
     "termixMobileV": "Termix Mobile v{{appVersion}}",
@@ -3422,7 +3396,6 @@
       "failedToSaveSnippet": "Αποτυχία αποθήκευσης snippet",
       "snippetDeleted": "Το snippet διαγράφηκε",
       "failedToDeleteSnippet": "Αποτυχία διαγραφής snippet",
-      "folderNameIsRequired": "Το όνομα του φακέλου είναι υποχρεωτικό",
       "folderCreated": "Δημιουργήθηκε φάκελος",
       "failedToCreateFolder": "Αποτυχία δημιουργίας φακέλου",
       "folderDeleted": "Ο φάκελος διαγράφηκε",
@@ -3432,9 +3405,7 @@
       "failedToSaveOrder": "Αποτυχία αποθήκευσης σειράς",
       "moveUp": "Μετακίνηση επάνω",
       "moveDown": "Μετακίνηση κάτω",
-      "runOnHosts": "Εκτέλεση {{name}} σε hosts",
       "copy": "Αντιγραφή {{name}}",
-      "delete": "Διαγραφή {{name}}",
       "renameFolder": "Μετονομασία φακέλου",
       "deleteFolder": "Διαγραφή φακέλου",
       "noSnippetsInThisFolder": "Δεν υπάρχουν snippets σε αυτόν τον φάκελο",
@@ -3442,7 +3413,6 @@
       "importAndExport": "Εισαγωγή και εξαγωγή",
       "folder": "Φάκελος",
       "new": "Νέο",
-      "loading": "Φόρτωση…",
       "couldNotLoadSnippets": "Αδυναμία φόρτωσης snippets",
       "checkTheConnectionToYour": "Ελέγξτε τη σύνδεση με τον server σας και προσπαθήστε ξανά.",
       "tryAgain": "Προσπαθήστε ξανά",
@@ -3462,7 +3432,6 @@
       "descriptionOptional": "Περιγραφή (προαιρετικά)",
       "shortDescription": "Σύντομη περιγραφή",
       "folderOptional": "Φάκελος (προαιρετικά)",
-      "selectFolder": "Επιλογή φακέλου",
       "noFolder": "Χωρίς φάκελο",
       "targetHostsOptional": "Στόχοι hosts (προαιρετικά)",
       "none": "Κανένας",
@@ -3477,7 +3446,6 @@
       "deleteThisCannotBeUndone": "Διαγραφή του «{{name}}»; Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.",
       "renameFolder2": "Μετονομασία φακέλου",
       "rename": "Μετονομασία",
-      "folderName": "Όνομα φακέλου",
       "eGSystem": "π.χ. Σύστημα",
       "newFolder": "Νέος φάκελος",
       "deleteFolder2": "Διαγραφή φακέλου",
@@ -3510,9 +3478,6 @@
       "notSavedOnTheServer": "Δεν αποθηκεύτηκε στον server",
       "theServerRefusedTheseChanges": "Ο server απέρριψε αυτές τις αλλαγές. Παραμένουν σε αυτή την {{deviceWord}}.",
       "tryAgain": "Δοκιμάστε ξανά",
-      "proxy": "Proxy",
-      "onlyNeededWhenAReverse": "Απαιτείται μόνο όταν υπάρχει reverse proxy μπροστά από τον server.",
-      "unlink": "Αποσύνδεση",
       "unlinkThisServer": "Αποσύνδεση αυτού του server",
       "minAgo": "{{value}} λεπτά πριν",
       "signedOut": "Αποσυνδέθηκε",
@@ -3546,7 +3511,6 @@
         "brightWhite": "Φωτεινό λευκό",
         "customTheme": "Προσαρμοσμένο θέμα",
         "colorsAsHexLike1e1e2e": "Χρώματα σε hex, όπως #1e1e2e.",
-        "cancel": "Ακύρωση",
         "save": "Αποθήκευση",
         "isNotAHexColor": "Το {{label}} δεν είναι χρώμα hex"
       }
@@ -3565,7 +3529,6 @@
       "theme": "Θέμα",
       "custom": "Προσαρμοσμένο",
       "font": "Γραμματοσειρά",
-      "active": "Ενεργό",
       "sizeAndSpacing": "Μέγεθος και διάστημα",
       "pinchTheTerminalToChange": "Σύρτε με δύο δάχτυλα τον τερματικό για να αλλάξετε επίσης το μέγεθος. Το μεγάλο κείμενο στις ρυθμίσεις της συσκευής {{deviceWord}} το κάνει μεγαλύτερο.",
       "custom2": "Προσαρμοσμένο {{fontSize}}",
@@ -3591,7 +3554,6 @@
       "resetToDefault": "Επαναφορά στις προεπιλογές",
       "fontSize": "Μέγεθος γραμματοσειράς",
       "aSizeFromTo": "Μέγεθος από {{MIN_FONT_SIZE}} έως {{MAX_FONT_SIZE}}.",
-      "cancel": "Ακύρωση",
       "apply": "Εφαρμογή",
       "resetTerminalSettings": "Επαναφορά ρυθμίσεων τερματικού;",
       "themeFontSizeCursorBell": "Το θέμα, η γραμματοσειρά, το μέγεθος, το курсор, το κουδούνι και τα υπόλοιπα επιστρέφουν στις προεπιλογές.",
@@ -3608,7 +3570,6 @@
       "secretCopied": "Το μυστικό αντιγράφηκε",
       "backupCodesCopied": "Οι κωδικοί επείγοντος αντιγράφηκαν",
       "twoFactorAuthentication": "Διπλή έλεγχος ταυτότητας",
-      "loading": "Φόρτωση…",
       "scanThisQrCodeWith": "Σαρώστε αυτόν τον κωδικό QR με την εφαρμογή ελέγχου ταυτότητας (Google Authenticator, Authy, κ.λπ.), στη συνέχεια εισάγετε τον 6ψήφιο κωδικό για επιβεβαίωση.",
       "verifyAmpEnable": "Επαλήθευση και ενεργοποίηση",
       "cancel": "Ακύρωση",

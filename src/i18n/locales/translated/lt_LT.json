@@ -374,7 +374,6 @@
       "reload": "Perkrauti"
     },
     "pluginSettings": {
-      "loading": "Įkeliami nustatymai",
       "forEveryone": "Visiems serverio vartotojams",
       "justForYou": "Tik jums",
       "couldNotSave": "Nepavyko išsaugoti nustatymo",
@@ -853,7 +852,6 @@
     "tunnelCard": {
       "localEndpointCopied": "Vietinis galutinis taškas nukopijuotas",
       "tunnel": "Tunelis | {{sourcePort}}",
-      "portMapping": "Prievado žemėlapis",
       "connect": "Prisijungti",
       "disconnect": "Atsijungti",
       "cancel": "Atšaukti",
@@ -1127,7 +1125,6 @@
         "goTo": "Eiti į {{path}}"
       },
       "fileRow": {
-        "moreActions": "Daugiau veiksmų",
         "moreFor": "Daugiau veiksmų failui {{name}}"
       }
     },
@@ -1323,7 +1320,6 @@
   "hostDefaults": {
     "couldNotSaveTheDefault": "Nepavyko išsaugoti numatytųjų",
     "couldNotResetTheDefault": "Nepavyko atstatyti numatytųjų",
-    "back": "Atgal",
     "hostDefaults": "Serverių numatytieji nustatymai",
     "newHostsStartFromThese": "Nauji serveriai pradeda nuo šių",
     "managedOnTheServer": "Valdoma serveryje",
@@ -1466,7 +1462,6 @@
         "process": "Procesas"
       },
       "processesWidget": {
-        "sortBy": "Rikiuoti pagal {{label}}",
         "processes": "Procesai",
         "running": "{{value}} veikia | {{total}}",
         "noProcessData": "Nėra procesų duomenų",
@@ -2451,9 +2446,7 @@
       "deleted": "Ištrinta „{{name}}“",
       "couldNotDeleteTheCredential": "Nepavyko ištrinti prisijungimo duomenų",
       "credentials": "Prisijungimo duomenys",
-      "add": "Pridėti",
       "searchCredentials": "Ieškoti prisijungimo duomenų",
-      "clearSearch": "Išvalyti paiešką",
       "loadingCredentials": "Įkeliami prisijungimo duomenys...",
       "noCredentialsMatchYourSearch": "Jokie prisijungimo duomenys neatitinka jūsų paieškos",
       "noCredentialsYet": "Dar nėra prisijungimo duomenų",
@@ -2462,7 +2455,6 @@
       "delete": "Ištrinti",
       "deleteCredential": "Ištrinti prisijungimo duomenis",
       "willBePermanentlyDeletedHosts": "„{{name}}“ bus ištrinta visam laikui. Priimti, kurie juos naudoja, praras išsaugotus prisijungimo duomenis.",
-      "cancel": "Atšaukti",
       "hostCount_one": "{{count}} priimti",
       "hostCount_few": "{{count}} priimti",
       "hostCount_many": "{{count}} priimtių",
@@ -2606,7 +2598,6 @@
         "terminalFilesAndMore": "Terminalas, failai ir daugiau",
         "connectFrom": "Prisijungti iš",
         "features": "Funkcijos",
-        "otherProtocols": "Kiti protokoliai",
         "more": "Daugiau",
         "theTestRunsFromThis": "Testas vykdomas iš šio {{deviceWord}}. Šis hostas jungiasi per serverį, todėl jis vis tiek gali veikti, kai {{deviceWord}} negali jo pasiekti.",
         "saveAndConnect": "Išsaugoti ir prisijungti",
@@ -2714,7 +2705,6 @@
     "dragAHostByIts": "Tempkite hostą už rankenėlės, kad perkeltumėte jį aplanko viduje.",
     "done": "Atlikta",
     "filterHosts": "Filtruoti hostus",
-    "clearFilterText": "Išvalyti filtro tekstą",
     "sortHosts": "Rūšiuoti hostus",
     "removeFilter": "Pašalinti filtrą „{{value}}“",
     "loadingHosts": "Įkeliami hostai…",
@@ -2723,13 +2713,11 @@
     "leaveItEmptyToTake": "Palikite tuščią, kad išimtumėte hostus iš aplankų.",
     "folderLikeProdWeb": "Aplankas, pvz., „Prod / Web“",
     "move": "Perkelti",
-    "hosts": "Hostai",
     "selectHosts": "Pasirinkti hostus",
     "reorderHosts": "Pakeisti hostų tvarką",
     "customizeList": "Tinkinti sąrašą",
     "chooseWhatEachHostRow": "Pasirinkite, ką rodyti kiekvienoje hosto eilutėje",
     "credentials2": "Prijungimo duomenys",
-    "savedPasswordsAndKeys": "Išsaugoti slaptažodžiai ir raktai",
     "refresh": "Atnaujinti",
     "rowDensityFollowsSettingsAppearance": "Eilučių tankis priklauso nuo Nustatymų, Išvaizdos.",
     "clearAllFilters": "Išvalyti visus filtrus",
@@ -2753,8 +2741,6 @@
     },
     "navigation": {
       "host": {
-        "open": "Atidaryti",
-        "moreActions": "Daugiau veiksmų",
         "opensTheTerminalHoldFor": "Atidaro terminalą. Laikykite nuspaudę, kad pamatytumėte daugiau.",
         "shared": "Bendrinamas",
         "drag": "Tempkite „{{name}}“",
@@ -2797,8 +2783,6 @@
       "thisHostSKeyChanged": "Šio serverio raktas pasikeitė",
       "trustThisHost": "Pasitikėti šiuo serveriu?",
       "trust": "Pasitikėti",
-      "stopTest": "Sustabdyti testą",
-      "testConnection": "Testuoti ryšį",
       "connecting": "Jungiamasi..."
     },
     "useHostsData": {
@@ -2888,7 +2872,6 @@
       "couldNotOpenTheSign": "Nepavyko atidaryti prisijungimo naršyklės",
       "couldNotOpenTheSign2": "Nepavyko atidaryti prisijungimo puslapio",
       "certificateProblem": "Sertifikato problema",
-      "back": "Atgal",
       "signIn": "Prisijungti",
       "reload": "Perkrauti",
       "finishSigningInInYour": "Užbaigti prisijungimą naršyklėje",
@@ -3051,7 +3034,6 @@
       "failedToRevokeAllSessions": "Nepavyko atšaukti visų sesijų",
       "activeSessions": "Aktyvios sesijos",
       "signOutAllOtherSessions": "Atsijungti iš visų kitų sesijų",
-      "loading": "Įkeliamas…",
       "noActiveSessionsFound": "Aktyvių sesijų nerasta.",
       "unknownDevice": "Nežinomas įrenginys",
       "lastActive": "Paskutinį kartą aktyvus {{lastActiveAt}}",
@@ -3062,7 +3044,6 @@
       "revoke": "Atšaukti",
       "revokeAllSessions": "Atšaukti visas sesijas?",
       "thisWillSignOutEvery": "Tai atsijungs nuo visų įrenginių. Šiame įrenginyje liksite prisijungę.",
-      "cancel": "Atšaukti",
       "revokeAll": "Atšaukti visas"
     },
     "apiKeys": {
@@ -3074,7 +3055,6 @@
       "failedToDeleteApiKey": "Nepavyko ištrinti API rakto",
       "apiKeys": "API raktai",
       "newApiKey": "Naujas API raktas",
-      "loading": "Įkeliamas…",
       "apiKeysAllowProgrammaticAccess": "API raktai leidžia programiniu būdu prisijungti prie Termix. Slaptas raktas rodomas tik vieną kartą, todėl saugokite jį atsargiai.",
       "noApiKeysYet": "Dar nėra API raktų",
       "created": "Sukurta {{createdAt}}",
@@ -3087,7 +3067,6 @@
       "apiKeyCopied": "API raktas nukopijuotas",
       "copy": "Kopijuoti",
       "done": "Atlikta",
-      "cancel": "Atšaukti",
       "create": "Sukurti",
       "name": "Pavadinimas *",
       "eGCiPipeline": "pvz., CI pipeline",
@@ -3113,7 +3092,6 @@
       "lowPowerMode": "Mažos galios režimas",
       "batterySaver": "Baterijos taupymas",
       "isOnTermixChecksConnections": "{{value}} įjungtas. Termix rečiau tikrina ryšius ir ilgiau laukia tarp prisijungimo iš naujo bandymų.",
-      "backgroundSessions": "Foninės sesijos",
       "iosStopsAppsSoonAfter": "iOS greitai sustabdo programas, kai jas paliekate, todėl sesijos negali veikti fone. Jos prisijungia iš naujo, kai grįžtate, o tmux arba screen tęsia ten, kur buvote."
     },
     "controls": {
@@ -3133,9 +3111,6 @@
         "passwordChanged": "Slaptažodis pakeistas",
         "couldNotChangeThePassword": "Nepavyko pakeisti slaptažodžio",
         "changePassword": "Keisti slaptažodį",
-        "enterYourCurrentPasswordThen": "Įveskite dabartinį slaptažodį, tada pasirinkite naują.",
-        "cancel": "Atšaukti",
-        "change": "Keisti",
         "currentPassword": "Dabartinis slaptažodis",
         "newPassword": "Naujas slaptažodis",
         "accountDeleted": "Paskyra ištrinta",
@@ -3447,7 +3422,6 @@
         "usage": "Naudojimo statistika"
       }
     },
-    "settings": "Nustatymai",
     "searchSettings": "Ieškoti nustatymų",
     "noSettingsMatch": "Nėra jokių atitinkančių nustatymų.",
     "termixMobileV": "Termix Mobile v{{appVersion}}",
@@ -3462,7 +3436,6 @@
       "failedToSaveSnippet": "Nepavyko išsaugoti komandos fragmento",
       "snippetDeleted": "Komandos fragmentas ištrintas",
       "failedToDeleteSnippet": "Nepavyko ištrinti komandos fragmento",
-      "folderNameIsRequired": "Aplanko pavadinimas yra privalomas",
       "folderCreated": "Aplankas sukurtas",
       "failedToCreateFolder": "Nepavyko sukurti aplanko",
       "folderDeleted": "Aplankas ištrintas",
@@ -3472,9 +3445,7 @@
       "failedToSaveOrder": "Nepavyko išsaugoti tvarkos",
       "moveUp": "Perkelti aukštyn",
       "moveDown": "Perkelti žemyn",
-      "runOnHosts": "Vykdyti {{name}} serveriuose",
       "copy": "Kopijuoti {{name}}",
-      "delete": "Ištrinti {{name}}",
       "renameFolder": "Pervadinti aplanką",
       "deleteFolder": "Ištrinti aplanką",
       "noSnippetsInThisFolder": "Šiame aplanke nėra komandų fragmentų",
@@ -3482,7 +3453,6 @@
       "importAndExport": "Importas ir eksportas",
       "folder": "Aplankas",
       "new": "Naujas",
-      "loading": "Įkeliamas…",
       "couldNotLoadSnippets": "Nepavyko įkelti komandų fragmentų",
       "checkTheConnectionToYour": "Patikrinkite ryšį su serveriu ir bandykite dar kartą.",
       "tryAgain": "Bandyti dar kartą",
@@ -3502,7 +3472,6 @@
       "descriptionOptional": "Aprašymas (nebūtina)",
       "shortDescription": "Trumpas aprašymas",
       "folderOptional": "Aplankas (nebūtina)",
-      "selectFolder": "Pasirinkti aplanką",
       "noFolder": "Be aplanko",
       "targetHostsOptional": "Tiksliniai serveriai (nebūtina)",
       "none": "Nėra",
@@ -3517,7 +3486,6 @@
       "deleteThisCannotBeUndone": "Ištrinti „{{name}}“? To negalima atšaukti.",
       "renameFolder2": "Pervadinti aplanką",
       "rename": "Pervadinti",
-      "folderName": "Aplanko pavadinimas",
       "eGSystem": "pvz., Sistema",
       "newFolder": "Naujas aplankas",
       "deleteFolder2": "Pašalinti aplanką",
@@ -3550,9 +3518,6 @@
       "notSavedOnTheServer": "Neišsaugota serveryje",
       "theServerRefusedTheseChanges": "Serveris atmetė šiuos pakeitimus. Jie lieka šiame {{deviceWord}}.",
       "tryAgain": "Bandyti dar kartą",
-      "proxy": "Tarpinis serveris",
-      "onlyNeededWhenAReverse": "Reikalinga tik tada, kai prieš serverį yra atvirkštinis tarpinis serveris.",
-      "unlink": "Atsieti",
       "unlinkThisServer": "Atsieti šį serverį",
       "minAgo": "Prieš {{value}} min.",
       "signedOut": "Atsijungta",
@@ -3586,7 +3551,6 @@
         "brightWhite": "Šviesi balta",
         "customTheme": "Nepriklausoma tema",
         "colorsAsHexLike1e1e2e": "Spalvos kaip hex, pvz., #1e1e2e.",
-        "cancel": "Atšaukti",
         "save": "Išsaugoti",
         "isNotAHexColor": "{{label}} nėra hex spalva"
       }
@@ -3605,7 +3569,6 @@
       "theme": "Tema",
       "custom": "Nepriklausoma",
       "font": "Šriftas",
-      "active": "Aktyvus",
       "sizeAndSpacing": "Dydis ir tarpai",
       "pinchTheTerminalToChange": "Norėdami pakeisti ir terminalo dydį, naudokite suspaudimo gestą. Jei „{{deviceWord}}“ nustatymuose pasirinkote didelį šrifto dydį, terminalas taip pat bus didesnis.",
       "custom2": "Nepriklausomas {{fontSize}}",
@@ -3631,7 +3594,6 @@
       "resetToDefault": "Atstatyti numatytuosius",
       "fontSize": "Šrifto dydis",
       "aSizeFromTo": "Dydis nuo {{MIN_FONT_SIZE}} iki {{MAX_FONT_SIZE}}.",
-      "cancel": "Atšaukti",
       "apply": "Taikyti",
       "resetTerminalSettings": "Atstatyti terminalo nustatymus?",
       "themeFontSizeCursorBell": "Tema, šriftas, dydis, kursorius, signalas ir kiti nustatymai bus grąžinti į numatytuosius.",
@@ -3648,7 +3610,6 @@
       "secretCopied": "Slaptas raktas nukopijuotas",
       "backupCodesCopied": "Atsarginiai kodai nukopijuoti",
       "twoFactorAuthentication": "Dvejetainė autentifikacija",
-      "loading": "Įkeliama…",
       "scanThisQrCodeWith": "Nuskenuokite šį QR kodą su autentifikatoriaus programėle („Google Authenticator“, „Authy“ ir kt.), tada įveskite 6 skaitmenų kodą patvirtinimui.",
       "verifyAmpEnable": "Patvirtinti ir įjungti",
       "cancel": "Atšaukti",

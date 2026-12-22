@@ -374,7 +374,6 @@
       "reload": "Genindlæs"
     },
     "pluginSettings": {
-      "loading": "Indlæser indstillinger",
       "forEveryone": "For alle på serveren",
       "justForYou": "Kun til dig",
       "couldNotSave": "Kunne ikke gemme indstillingen",
@@ -841,7 +840,6 @@
     "tunnelCard": {
       "localEndpointCopied": "Lokalt slutpunkt kopieret",
       "tunnel": "Tunnel | {{sourcePort}}",
-      "portMapping": "Portmapping",
       "connect": "Forbind",
       "disconnect": "Afbryd forbindelse",
       "cancel": "Annuller",
@@ -1113,7 +1111,6 @@
         "goTo": "Gå til {{path}}"
       },
       "fileRow": {
-        "moreActions": "Flere handlinger",
         "moreFor": "Flere for {{name}}"
       }
     },
@@ -1307,7 +1304,6 @@
   "hostDefaults": {
     "couldNotSaveTheDefault": "Kunne ikke gemme standardværdien",
     "couldNotResetTheDefault": "Kunne ikke nulstille standardværdien",
-    "back": "Tilbage",
     "hostDefaults": "Standardværdier for værter",
     "newHostsStartFromThese": "Nye værter starter med disse",
     "managedOnTheServer": "Håndteres på serveren",
@@ -1450,7 +1446,6 @@
         "process": "Proces"
       },
       "processesWidget": {
-        "sortBy": "Sorter efter {{label}}",
         "processes": "Processer",
         "running": "{{value}} kører | {{total}}",
         "noProcessData": "Ingen procesdata",
@@ -2423,9 +2418,7 @@
       "deleted": "Slettede \"{{name}}\"",
       "couldNotDeleteTheCredential": "Kunne ikke slette legitimationsoplysningerne",
       "credentials": "Legitimationsoplysninger",
-      "add": "Tilføj",
       "searchCredentials": "Søg i legitimationsoplysninger",
-      "clearSearch": "Ryd søgning",
       "loadingCredentials": "Indlæser legitimationsoplysninger...",
       "noCredentialsMatchYourSearch": "Ingen legitimationsoplysninger matcher din søgning",
       "noCredentialsYet": "Ingen legitimationsoplysninger endnu",
@@ -2434,7 +2427,6 @@
       "delete": "Slet",
       "deleteCredential": "Slet legitimationsoplysninger",
       "willBePermanentlyDeletedHosts": "\"{{name}}\" bliver slettet permanent. Værter, der bruger den, mister deres gemte legitimationsoplysninger.",
-      "cancel": "Annuller",
       "hostCount_one": "{{count}} vært",
       "hostCount_other": "{{count}} værter",
       "sshKey": "SSH-nøgle",
@@ -2576,7 +2568,6 @@
         "terminalFilesAndMore": "Terminal, filer og mere",
         "connectFrom": "Forbind fra",
         "features": "Funktioner",
-        "otherProtocols": "Andre protokoller",
         "more": "Mere",
         "theTestRunsFromThis": "Testen kører fra denne {{deviceWord}}. Denne vært forbinder gennem serveren, så den kan stadig fungere, når {{deviceWord}} ikke kan nå den.",
         "saveAndConnect": "Gem og opret forbindelse",
@@ -2682,7 +2673,6 @@
     "dragAHostByIts": "Træk i en hosts greb for at flytte den inden for mappen.",
     "done": "Færdig",
     "filterHosts": "Filtrer hosts",
-    "clearFilterText": "Ryd filtertekst",
     "sortHosts": "Sorter hosts",
     "removeFilter": "Fjern filter {{value}}",
     "loadingHosts": "Indlæser hosts…",
@@ -2691,13 +2681,11 @@
     "leaveItEmptyToTake": "Lad det være tomt for at fjerne hosts fra mapper.",
     "folderLikeProdWeb": "Mappe, f.eks. Prod / Web",
     "move": "Flyt",
-    "hosts": "Hosts",
     "selectHosts": "Vælg hosts",
     "reorderHosts": "Omarranger hosts",
     "customizeList": "Tilpas liste",
     "chooseWhatEachHostRow": "Vælg, hvad hver host-række viser",
     "credentials2": "Legitimationsoplysninger",
-    "savedPasswordsAndKeys": "Gemte adgangskoder og nøgler",
     "refresh": "Opdater",
     "rowDensityFollowsSettingsAppearance": "Række-tætheden følger Indstillinger, Udseende.",
     "clearAllFilters": "Ryd alle filtre",
@@ -2721,8 +2709,6 @@
     },
     "navigation": {
       "host": {
-        "open": "Åbn",
-        "moreActions": "Flere handlinger",
         "opensTheTerminalHoldFor": "Åbner terminalen. Hold nede for mere.",
         "shared": "Delt",
         "drag": "Træk {{name}}",
@@ -2761,8 +2747,6 @@
       "thisHostSKeyChanged": "Dette værts nøgle er ændret",
       "trustThisHost": "Stol på denne vært?",
       "trust": "Stol på",
-      "stopTest": "Stop test",
-      "testConnection": "Test forbindelse",
       "connecting": "Forbinder..."
     },
     "useHostsData": {
@@ -2848,7 +2832,6 @@
       "couldNotOpenTheSign": "Kunne ikke åbne login-browseren",
       "couldNotOpenTheSign2": "Kunne ikke åbne login-siden",
       "certificateProblem": "Certifikatproblem",
-      "back": "Tilbage",
       "signIn": "Log ind",
       "reload": "Genindlæs",
       "finishSigningInInYour": "Afslut login i din browser",
@@ -3011,7 +2994,6 @@
       "failedToRevokeAllSessions": "Kunne ikke ophæve alle sessioner",
       "activeSessions": "Aktive sessioner",
       "signOutAllOtherSessions": "Log ud af alle andre sessioner",
-      "loading": "Indlæser…",
       "noActiveSessionsFound": "Ingen aktive sessioner fundet.",
       "unknownDevice": "Ukendt enhed",
       "lastActive": "Sidst aktiv {{lastActiveAt}}",
@@ -3022,7 +3004,6 @@
       "revoke": "Ophæv",
       "revokeAllSessions": "Ophæv alle sessioner?",
       "thisWillSignOutEvery": "Dette vil logge alle enheder ud. Du forbliver logget ind på denne enhed.",
-      "cancel": "Annuller",
       "revokeAll": "Ophæv alle"
     },
     "apiKeys": {
@@ -3034,7 +3015,6 @@
       "failedToDeleteApiKey": "Kunne ikke slette API-nøgle",
       "apiKeys": "API-nøgler",
       "newApiKey": "Ny API-nøgle",
-      "loading": "Indlæser…",
       "apiKeysAllowProgrammaticAccess": "API-nøgler giver programmatisk adgang til Termix. Hemmeligheden vises kun én gang, så gem den sikkert.",
       "noApiKeysYet": "Ingen API-nøgler endnu",
       "created": "Oprettet {{createdAt}}",
@@ -3047,7 +3027,6 @@
       "apiKeyCopied": "API-nøgle kopieret",
       "copy": "Kopier",
       "done": "Udført",
-      "cancel": "Annuller",
       "create": "Opret",
       "name": "Navn *",
       "eGCiPipeline": "f.eks. CI-pipeline",
@@ -3073,7 +3052,6 @@
       "lowPowerMode": "Strømbesparende tilstand",
       "batterySaver": "Batterisparer",
       "isOnTermixChecksConnections": "{{value}} er slået til. Termix tjekker forbindelser mindre ofte og venter længere mellem genoprettelsesforsøg.",
-      "backgroundSessions": "Baggrunds-sessioner",
       "iosStopsAppsSoonAfter": "iOS stopper apps kort efter, at du forlader dem, så sessioner ikke kan køre i baggrunden. De genoprettes, når du kommer tilbage, og tmux eller screen fortsætter, hvor du slap."
     },
     "controls": {
@@ -3093,9 +3071,6 @@
         "passwordChanged": "Adgangskode ændret",
         "couldNotChangeThePassword": "Kunne ikke ændre adgangskoden",
         "changePassword": "Ændre adgangskode",
-        "enterYourCurrentPasswordThen": "Indtast din nuværende adgangskode, og vælg derefter en ny.",
-        "cancel": "Annuller",
-        "change": "Ændre",
         "currentPassword": "Nuværende adgangskode",
         "newPassword": "Ny adgangskode",
         "accountDeleted": "Konto slettet",
@@ -3407,7 +3382,6 @@
         "usage": "Brugsstatistik"
       }
     },
-    "settings": "Indstillinger",
     "searchSettings": "Søg i indstillinger",
     "noSettingsMatch": "Ingen indstillinger matcher.",
     "termixMobileV": "Termix Mobile v{{appVersion}}",
@@ -3422,7 +3396,6 @@
       "failedToSaveSnippet": "Kunne ikke gemme snippet",
       "snippetDeleted": "Snippet slettet",
       "failedToDeleteSnippet": "Kunne ikke slette snippet",
-      "folderNameIsRequired": "Mappenavn er påkrævet",
       "folderCreated": "Mappe oprettet",
       "failedToCreateFolder": "Kunne ikke oprette mappe",
       "folderDeleted": "Mappe slettet",
@@ -3432,9 +3405,7 @@
       "failedToSaveOrder": "Kunne ikke gemme rækkefølge",
       "moveUp": "Flyt op",
       "moveDown": "Flyt ned",
-      "runOnHosts": "Kør {{name}} på hosts",
       "copy": "Kopiér {{name}}",
-      "delete": "Slet {{name}}",
       "renameFolder": "Omdøb mappe",
       "deleteFolder": "Slet mappe",
       "noSnippetsInThisFolder": "Ingen snippets i denne mappe",
@@ -3442,7 +3413,6 @@
       "importAndExport": "Import og eksport",
       "folder": "Mappe",
       "new": "Ny",
-      "loading": "Indlæser…",
       "couldNotLoadSnippets": "Kunne ikke indlæse snippets",
       "checkTheConnectionToYour": "Tjek forbindelsen til din server og prøv igen.",
       "tryAgain": "Prøv igen",
@@ -3462,7 +3432,6 @@
       "descriptionOptional": "Beskrivelse (valgfrit)",
       "shortDescription": "Kort beskrivelse",
       "folderOptional": "Mappe (valgfrit)",
-      "selectFolder": "Vælg mappe",
       "noFolder": "Ingen mappe",
       "targetHostsOptional": "Mål-værter (valgfrit)",
       "none": "Ingen",
@@ -3477,7 +3446,6 @@
       "deleteThisCannotBeUndone": "Slet \"{{name}}\"? Dette kan ikke fortrydes.",
       "renameFolder2": "Omdøb mappe",
       "rename": "Omdøb",
-      "folderName": "Mappenavn",
       "eGSystem": "f.eks. System",
       "newFolder": "Ny mappe",
       "deleteFolder2": "Slet mappe",
@@ -3510,9 +3478,6 @@
       "notSavedOnTheServer": "Ikke gemt på serveren",
       "theServerRefusedTheseChanges": "Serveren afviste disse ændringer. De forbliver på denne {{deviceWord}}.",
       "tryAgain": "Prøv igen",
-      "proxy": "Proxy",
-      "onlyNeededWhenAReverse": "Kun nødvendigt, når en reverse proxy sidder foran serveren.",
-      "unlink": "Fjern link",
       "unlinkThisServer": "Fjern link til denne server",
       "minAgo": "{{value}} min siden",
       "signedOut": "Logget ud",
@@ -3546,7 +3511,6 @@
         "brightWhite": "Lys hvid",
         "customTheme": "Brugerdefineret tema",
         "colorsAsHexLike1e1e2e": "Farver som hex, f.eks. #1e1e2e.",
-        "cancel": "Annuller",
         "save": "Gem",
         "isNotAHexColor": "{{label}} er ikke en hex-farve"
       }
@@ -3565,7 +3529,6 @@
       "theme": "Tema",
       "custom": "Brugerdefineret",
       "font": "Skrifttype",
-      "active": "Aktiv",
       "sizeAndSpacing": "Størrelse og afstand",
       "pinchTheTerminalToChange": "Du kan også ændre størrelsen ved at klemme terminalvinduet. Hvis du har valgt stor tekst i indstillingerne på din {{deviceWord}}, bliver teksten større.",
       "custom2": "Brugerdefineret {{fontSize}}",
@@ -3591,7 +3554,6 @@
       "resetToDefault": "Nulstil til standard",
       "fontSize": "Skriftstørrelse",
       "aSizeFromTo": "En størrelse fra {{MIN_FONT_SIZE}} til {{MAX_FONT_SIZE}}.",
-      "cancel": "Annuller",
       "apply": "Anvend",
       "resetTerminalSettings": "Nulstil terminalindstillinger?",
       "themeFontSizeCursorBell": "Tema, skrifttype, størrelse, markør, lydsignal og resten nulstilles til standardværdierne.",
@@ -3608,7 +3570,6 @@
       "secretCopied": "Hemmelighed kopieret",
       "backupCodesCopied": "Backup-koder kopieret",
       "twoFactorAuthentication": "To-faktor-godkendelse",
-      "loading": "Indlæser…",
       "scanThisQrCodeWith": "Scan denne QR-kode med din autentifikationsapp (Google Authenticator, Authy osv.), og indtast derefter den 6-cifrede kode for at bekræfte.",
       "verifyAmpEnable": "Bekræft og aktiver",
       "cancel": "Annuller",

@@ -374,7 +374,6 @@
       "reload": "다시 로드"
     },
     "pluginSettings": {
-      "loading": "설정 로드 중",
       "forEveryone": "서버의 모든 사용자용",
       "justForYou": "나만 사용",
       "couldNotSave": "설정을 저장할 수 없습니다",
@@ -835,7 +834,6 @@
     "tunnelCard": {
       "localEndpointCopied": "로컬 엔드포인트 복사됨",
       "tunnel": "터널 | {{sourcePort}}",
-      "portMapping": "포트 매핑",
       "connect": "연결",
       "disconnect": "연결 끊기",
       "cancel": "취소",
@@ -1106,7 +1104,6 @@
         "goTo": "{{path}}(으)로 이동"
       },
       "fileRow": {
-        "moreActions": "더보기",
         "moreFor": "{{name}} 더보기"
       }
     },
@@ -1299,7 +1296,6 @@
   "hostDefaults": {
     "couldNotSaveTheDefault": "기본값을 저장할 수 없습니다",
     "couldNotResetTheDefault": "기본값을 초기화할 수 없습니다",
-    "back": "뒤로",
     "hostDefaults": "호스트 기본값",
     "newHostsStartFromThese": "새 호스트는 이 값으로 시작합니다",
     "managedOnTheServer": "서버에서 관리됨",
@@ -1441,7 +1437,6 @@
         "process": "프로세스"
       },
       "processesWidget": {
-        "sortBy": "{{label}} 기준 정렬",
         "processes": "프로세스",
         "running": "{{value}} 실행 중 | {{total}}",
         "noProcessData": "프로세스 데이터 없음",
@@ -2408,9 +2403,7 @@
       "deleted": "\"{{name}}\" 삭제됨",
       "couldNotDeleteTheCredential": "신원 정보를 삭제할 수 없습니다",
       "credentials": "신원 정보",
-      "add": "추가",
       "searchCredentials": "신원 정보 검색",
-      "clearSearch": "검색 지우기",
       "loadingCredentials": "신원 정보 로드 중...",
       "noCredentialsMatchYourSearch": "검색 조건에 맞는 신원 정보가 없습니다",
       "noCredentialsYet": "아직 신원 정보가 없습니다",
@@ -2419,7 +2412,6 @@
       "delete": "삭제",
       "deleteCredential": "신원 정보 삭제",
       "willBePermanentlyDeletedHosts": "\"{{name}}\"이(가) 영구적으로 삭제됩니다. 이를 사용하는 호스트는 저장된 신원 정보를 잃게 됩니다.",
-      "cancel": "취소",
       "hostCount_other": "{{count}}개 호스트",
       "sshKey": "SSH 키",
       "password": "비밀번호"
@@ -2560,7 +2552,6 @@
         "terminalFilesAndMore": "터미널, 파일 등",
         "connectFrom": "연결 원본",
         "features": "기능",
-        "otherProtocols": "기타 프로토콜",
         "more": "더 보기",
         "theTestRunsFromThis": "테스트는 이 {{deviceWord}}에서 실행됩니다. 이 호스트는 서버를 통해 연결되므로 {{deviceWord}}에서 호스트에 직접 도달할 수 없더라도 작동할 수 있습니다.",
         "saveAndConnect": "저장 및 연결",
@@ -2665,7 +2656,6 @@
     "dragAHostByIts": "호스트의 그립을 드래그하여 폴더 내에서 이동하세요.",
     "done": "완료",
     "filterHosts": "호스트 필터링",
-    "clearFilterText": "필터 텍스트 지우기",
     "sortHosts": "호스트 정렬",
     "removeFilter": "필터 {{value}} 제거",
     "loadingHosts": "호스트 로딩 중…",
@@ -2674,13 +2664,11 @@
     "leaveItEmptyToTake": "폴더에서 호스트를 제거하려면 비워두세요.",
     "folderLikeProdWeb": "Prod / Web과 같은 폴더",
     "move": "이동",
-    "hosts": "호스트",
     "selectHosts": "호스트 선택",
     "reorderHosts": "호스트 순서 변경",
     "customizeList": "목록 사용자 정의",
     "chooseWhatEachHostRow": "각 호스트 행에 표시할 항목 선택",
     "credentials2": "자격 증명",
-    "savedPasswordsAndKeys": "저장된 비밀번호 및 키",
     "refresh": "새로고침",
     "rowDensityFollowsSettingsAppearance": "행 밀도는 설정, 모양을 따릅니다.",
     "clearAllFilters": "모든 필터 초기화",
@@ -2704,8 +2692,6 @@
     },
     "navigation": {
       "host": {
-        "open": "열기",
-        "moreActions": "더 많은 작업",
         "opensTheTerminalHoldFor": "터미널을 엽니다. 길게 누르면 더 많은 옵션을 볼 수 있습니다.",
         "shared": "공유됨",
         "drag": "{{name}} 드래그",
@@ -2742,8 +2728,6 @@
       "thisHostSKeyChanged": "이 호스트의 키가 변경되었습니다",
       "trustThisHost": "이 호스트를 신뢰하시겠습니까?",
       "trust": "신뢰",
-      "stopTest": "테스트 중지",
-      "testConnection": "연결 테스트",
       "connecting": "연결 중..."
     },
     "useHostsData": {
@@ -2827,7 +2811,6 @@
       "couldNotOpenTheSign": "로그인 브라우저를 열 수 없습니다",
       "couldNotOpenTheSign2": "로그인 페이지를 열 수 없습니다",
       "certificateProblem": "인증서 문제",
-      "back": "뒤로",
       "signIn": "로그인",
       "reload": "새로고침",
       "finishSigningInInYour": "브라우저에서 로그인 완료하기",
@@ -2990,7 +2973,6 @@
       "failedToRevokeAllSessions": "모든 세션 취소 실패",
       "activeSessions": "활성 세션",
       "signOutAllOtherSessions": "다른 모든 세션에서 로그아웃",
-      "loading": "로딩 중…",
       "noActiveSessionsFound": "활성 세션이 없습니다.",
       "unknownDevice": "알 수 없는 기기",
       "lastActive": "마지막 활동: {{lastActiveAt}}",
@@ -3001,7 +2983,6 @@
       "revoke": "취소",
       "revokeAllSessions": "모든 세션을 취소하시겠습니까?",
       "thisWillSignOutEvery": "모든 기기에서 로그아웃됩니다. 이 기기에서는 로그인된 상태를 유지합니다.",
-      "cancel": "취소",
       "revokeAll": "모두 취소"
     },
     "apiKeys": {
@@ -3013,7 +2994,6 @@
       "failedToDeleteApiKey": "API 키 삭제 실패",
       "apiKeys": "API 키",
       "newApiKey": "새 API 키",
-      "loading": "로딩 중…",
       "apiKeysAllowProgrammaticAccess": "API 키는 Termix에 대한 프로그래밍 방식 접근을 허용합니다. 시크릿은 한 번만 표시되므로 안전하게 보관하세요.",
       "noApiKeysYet": "아직 API 키가 없습니다",
       "created": "생성일: {{createdAt}}",
@@ -3026,7 +3006,6 @@
       "apiKeyCopied": "API 키 복사됨",
       "copy": "복사",
       "done": "완료",
-      "cancel": "취소",
       "create": "생성",
       "name": "이름 *",
       "eGCiPipeline": "예: CI 파이프라인",
@@ -3052,7 +3031,6 @@
       "lowPowerMode": "저전력 모드",
       "batterySaver": "배터리 절약",
       "isOnTermixChecksConnections": "{{value}}이(가) 켜져 있습니다. Termix가 연결을 덜 자주 확인하고 재연결 시도 간 대기 시간을 더 길게 설정합니다.",
-      "backgroundSessions": "백그라운드 세션",
       "iosStopsAppsSoonAfter": "iOS는 앱을 떠난 직후 앱을 중지하므로 세션이 백그라운드에서 실행될 수 없습니다. 다시 돌아오면 재연결되며, tmux 또는 screen이 중단된 곳에서 이어서 실행합니다."
     },
     "controls": {
@@ -3072,9 +3050,6 @@
         "passwordChanged": "비밀번호 변경됨",
         "couldNotChangeThePassword": "비밀번호를 변경할 수 없습니다",
         "changePassword": "비밀번호 변경",
-        "enterYourCurrentPasswordThen": "현재 비밀번호를 입력한 후 새 비밀번호를 선택하세요.",
-        "cancel": "취소",
-        "change": "변경",
         "currentPassword": "현재 비밀번호",
         "newPassword": "새 비밀번호",
         "accountDeleted": "계정 삭제됨",
@@ -3386,7 +3361,6 @@
         "usage": "사용량 통계"
       }
     },
-    "settings": "설정",
     "searchSettings": "설정 검색",
     "noSettingsMatch": "일치하는 설정이 없습니다.",
     "termixMobileV": "Termix Mobile v{{appVersion}}",
@@ -3401,7 +3375,6 @@
       "failedToSaveSnippet": "스니펫 저장 실패",
       "snippetDeleted": "스니펫이 삭제되었습니다",
       "failedToDeleteSnippet": "스니펫 삭제 실패",
-      "folderNameIsRequired": "폴더 이름은 필수입니다",
       "folderCreated": "폴더가 생성되었습니다",
       "failedToCreateFolder": "폴더 생성 실패",
       "folderDeleted": "폴더가 삭제되었습니다",
@@ -3411,9 +3384,7 @@
       "failedToSaveOrder": "순서 저장 실패",
       "moveUp": "위로 이동",
       "moveDown": "아래로 이동",
-      "runOnHosts": "호스트에서 {{name}} 실행",
       "copy": "{{name}} 복사",
-      "delete": "{{name}} 삭제",
       "renameFolder": "폴더 이름 변경",
       "deleteFolder": "폴더 삭제",
       "noSnippetsInThisFolder": "이 폴더에 스니펫이 없습니다",
@@ -3421,7 +3392,6 @@
       "importAndExport": "가져오기 및 내보내기",
       "folder": "폴더",
       "new": "새로 만들기",
-      "loading": "로딩 중…",
       "couldNotLoadSnippets": "스니펫을 로드할 수 없습니다",
       "checkTheConnectionToYour": "서버 연결을 확인하고 다시 시도하세요.",
       "tryAgain": "다시 시도",
@@ -3441,7 +3411,6 @@
       "descriptionOptional": "설명 (선택 사항)",
       "shortDescription": "간단한 설명",
       "folderOptional": "폴더 (선택 사항)",
-      "selectFolder": "폴더 선택",
       "noFolder": "폴더 없음",
       "targetHostsOptional": "대상 호스트 (선택 사항)",
       "none": "없음",
@@ -3456,7 +3425,6 @@
       "deleteThisCannotBeUndone": "\"{{name}}\"을(를) 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.",
       "renameFolder2": "폴더 이름 변경",
       "rename": "이름 변경",
-      "folderName": "폴더 이름",
       "eGSystem": "예: 시스템",
       "newFolder": "새 폴더",
       "deleteFolder2": "폴더 삭제",
@@ -3489,9 +3457,6 @@
       "notSavedOnTheServer": "서버에 저장되지 않음",
       "theServerRefusedTheseChanges": "서버가 이 변경 사항을 거부했습니다. 이 변경 사항은 이 {{deviceWord}}에 유지됩니다.",
       "tryAgain": "다시 시도",
-      "proxy": "프록시",
-      "onlyNeededWhenAReverse": "서버 앞에 리버스 프록시가 있을 때만 필요합니다.",
-      "unlink": "연결 끊기",
       "unlinkThisServer": "이 서버 연결 끊기",
       "minAgo": "{{value}}분 전",
       "signedOut": "로그아웃됨",
@@ -3525,7 +3490,6 @@
         "brightWhite": "밝은 흰색",
         "customTheme": "사용자 정의 테마",
         "colorsAsHexLike1e1e2e": "색상을 16진수로 입력하세요. 예: #1e1e2e",
-        "cancel": "취소",
         "save": "저장",
         "isNotAHexColor": "{{label}}은(는) 16진수 색상이 아닙니다"
       }
@@ -3544,7 +3508,6 @@
       "theme": "테마",
       "custom": "사용자 정의",
       "font": "글꼴",
-      "active": "활성",
       "sizeAndSpacing": "크기 및 간격",
       "pinchTheTerminalToChange": "터미널의 크기를 변경하려면 터미널을 핀치하세요. {{deviceWord}} 설정에서 글자 크기를 크게 하면 더 커집니다.",
       "custom2": "사용자 정의 {{fontSize}}",
@@ -3570,7 +3533,6 @@
       "resetToDefault": "기본값으로 재설정",
       "fontSize": "글꼴 크기",
       "aSizeFromTo": "{{MIN_FONT_SIZE}}에서 {{MAX_FONT_SIZE}} 사이의 크기",
-      "cancel": "취소",
       "apply": "적용",
       "resetTerminalSettings": "터미널 설정을 재설정하시겠습니까?",
       "themeFontSizeCursorBell": "테마, 글꼴, 크기, 커서, 벨 소리 등이 기본값으로 돌아갑니다.",
@@ -3587,7 +3549,6 @@
       "secretCopied": "비밀번호 복사됨",
       "backupCodesCopied": "백업 코드 복사됨",
       "twoFactorAuthentication": "이중 인증",
-      "loading": "로딩 중…",
       "scanThisQrCodeWith": "인증 앱(Google Authenticator, Authy 등)으로 이 QR 코드를 스캔한 후, 확인을 위해 6자리 코드를 입력하세요.",
       "verifyAmpEnable": "확인 및 활성화",
       "cancel": "취소",

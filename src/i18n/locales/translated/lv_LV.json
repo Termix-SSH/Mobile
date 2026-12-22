@@ -374,7 +374,6 @@
       "reload": "Pārlādēt"
     },
     "pluginSettings": {
-      "loading": "Iestatījumu ielāde",
       "forEveryone": "Visiem serverī",
       "justForYou": "Tikai jums",
       "couldNotSave": "Neizdevās saglabāt iestatījumu",
@@ -847,7 +846,6 @@
     "tunnelCard": {
       "localEndpointCopied": "Lokālais galapunkts nokopēts",
       "tunnel": "Tunelis | {{sourcePort}}",
-      "portMapping": "Portu kartēšana",
       "connect": "Savienot",
       "disconnect": "Atvienot",
       "cancel": "Atcelt",
@@ -1120,7 +1118,6 @@
         "goTo": "Doties uz {{path}}"
       },
       "fileRow": {
-        "moreActions": "Vairāk darbību",
         "moreFor": "Vairāk par {{name}}"
       }
     },
@@ -1315,7 +1312,6 @@
   "hostDefaults": {
     "couldNotSaveTheDefault": "Neizdevās saglabāt noklusējumu",
     "couldNotResetTheDefault": "Neizdevās atiestatīt noklusējumu",
-    "back": "Atpakaļ",
     "hostDefaults": "Mezglu noklusējumi",
     "newHostsStartFromThese": "Jauni mezgli sākas ar šiem",
     "managedOnTheServer": "Pārvaldīts uz servera",
@@ -1458,7 +1454,6 @@
         "process": "Process"
       },
       "processesWidget": {
-        "sortBy": "Kārtot pēc {{label}}",
         "processes": "Procesi",
         "running": "{{value}} darbojas | {{total}}",
         "noProcessData": "Nav procesu datu",
@@ -2437,9 +2432,7 @@
       "deleted": "Dzēsts \"{{name}}\"",
       "couldNotDeleteTheCredential": "Neizdevās dzēst akreditācijas datus",
       "credentials": "Akreditācijas dati",
-      "add": "Pievienot",
       "searchCredentials": "Meklēt akreditācijas datus",
-      "clearSearch": "Notīrīt meklēšanu",
       "loadingCredentials": "Ielādē akreditācijas datus...",
       "noCredentialsMatchYourSearch": "Nav akreditācijas datu, kas atbilstu jūsu meklējumam",
       "noCredentialsYet": "Vēl nav akreditācijas datu",
@@ -2448,7 +2441,6 @@
       "delete": "Dzēst",
       "deleteCredential": "Dzēst akreditācijas datus",
       "willBePermanentlyDeletedHosts": "\"{{name}}\" tiks neatgriezeniski dzēsts. Māzinām, kas to izmanto, tiks zaudēti saglabātie akreditācijas dati.",
-      "cancel": "Atcelt",
       "hostCount_zero": "{{count}} māzini",
       "hostCount_one": "{{count}} māzine",
       "hostCount_other": "{{count}} māzini",
@@ -2591,7 +2583,6 @@
         "terminalFilesAndMore": "Terminālis, faili un vairāk",
         "connectFrom": "Savienot no",
         "features": "Funkcijas",
-        "otherProtocols": "Citi protokoli",
         "more": "Vairāk",
         "theTestRunsFromThis": "Tests tiek palaists no šī {{deviceWord}}. Šis hosts savienojas caur serveri, tāpēc tas joprojām var strādāt, kad {{deviceWord}} nevar to sasniegt.",
         "saveAndConnect": "Saglabāt un savienot",
@@ -2698,7 +2689,6 @@
     "dragAHostByIts": "Velciet hostu aiz roktura, lai pārvietotu to mapē.",
     "done": "Gatavs",
     "filterHosts": "Filtrēt hostus",
-    "clearFilterText": "Notīrīt filtra tekstu",
     "sortHosts": "Kārtot hostus",
     "removeFilter": "Noņemt filtru {{value}}",
     "loadingHosts": "Ielādē hostus…",
@@ -2707,13 +2697,11 @@
     "leaveItEmptyToTake": "Atstājiet tukšu, lai izņemtu hostus no mapēm.",
     "folderLikeProdWeb": "Mapes nosaukums, piemēram, Prod / Web",
     "move": "Pārvietot",
-    "hosts": "Hosti",
     "selectHosts": "Atlasīt hostus",
     "reorderHosts": "Pārkārtot hostus",
     "customizeList": "Pielāgot sarakstu",
     "chooseWhatEachHostRow": "Izvēlieties, ko rāda katrs hosta rindkopa",
     "credentials2": "Piekļuves dati",
-    "savedPasswordsAndKeys": "Saglabātie paroles un atslēgas",
     "refresh": "Atsvaidzināt",
     "rowDensityFollowsSettingsAppearance": "Rindu blīvums atbilst Iestatījumiem, Izskats.",
     "clearAllFilters": "Notīrīt visus filtrus",
@@ -2737,8 +2725,6 @@
     },
     "navigation": {
       "host": {
-        "open": "Atvērt",
-        "moreActions": "Vairāk darbību",
         "opensTheTerminalHoldFor": "Atver termināli. Turiet nospiestu, lai redzētu vairāk.",
         "shared": "Koplietots",
         "drag": "Velciet {{name}}",
@@ -2779,8 +2765,6 @@
       "thisHostSKeyChanged": "Šī resursdatora atslēga ir mainījusies",
       "trustThisHost": "Uzticēties šim resursdatoram?",
       "trust": "Uzticēties",
-      "stopTest": "Apturēt testu",
-      "testConnection": "Testēt savienojumu",
       "connecting": "Notiek savienojuma izveide..."
     },
     "useHostsData": {
@@ -2868,7 +2852,6 @@
       "couldNotOpenTheSign": "Neizdevās atvērt pieteikšanās pārlūkprogrammu",
       "couldNotOpenTheSign2": "Neizdevās atvērt pieteikšanās lapu",
       "certificateProblem": "Sertifikāta problēma",
-      "back": "Atpakaļ",
       "signIn": "Pieteikties",
       "reload": "Pārlādēt",
       "finishSigningInInYour": "Pabeidziet pieteikšanos savā pārlūkprogrammā",
@@ -3031,7 +3014,6 @@
       "failedToRevokeAllSessions": "Neizdevās atsaukt visas sesijas",
       "activeSessions": "Aktīvās sesijas",
       "signOutAllOtherSessions": "Izrakstīties no visām pārējām sesijām",
-      "loading": "Ielādē…",
       "noActiveSessionsFound": "Nav atrasta neviena aktīva sesija.",
       "unknownDevice": "Nezināma ierīce",
       "lastActive": "Pēdējoreiz aktīva {{lastActiveAt}}",
@@ -3042,7 +3024,6 @@
       "revoke": "Atsaukt",
       "revokeAllSessions": "Atsaukt visas sesijas?",
       "thisWillSignOutEvery": "Tādējādi tiks izrakstītas visas ierīces. Jūs paliksiet pieteikts šajā ierīcē.",
-      "cancel": "Atcelt",
       "revokeAll": "Atsaukt visas"
     },
     "apiKeys": {
@@ -3054,7 +3035,6 @@
       "failedToDeleteApiKey": "Neizdevās dzēst API atslēgu",
       "apiKeys": "API atslēgas",
       "newApiKey": "Jauna API atslēga",
-      "loading": "Ielādē…",
       "apiKeysAllowProgrammaticAccess": "API atslēgas ļauj programmiski piekļūt Termix. Noslēpums tiek rādīts tikai vienu reizi, tāpēc uzglabājiet to droši.",
       "noApiKeysYet": "Vēl nav API atslēgu",
       "created": "Izveidota {{createdAt}}",
@@ -3067,7 +3047,6 @@
       "apiKeyCopied": "API atslēga nokopēta",
       "copy": "Kopēt",
       "done": "Gatavs",
-      "cancel": "Atcelt",
       "create": "Izveidot",
       "name": "Nosaukums *",
       "eGCiPipeline": "piem., CI cauruļvads",
@@ -3093,7 +3072,6 @@
       "lowPowerMode": "Zemas jaudas režīms",
       "batterySaver": "Akumulatora taupīšana",
       "isOnTermixChecksConnections": "{{value}} ir ieslēgts. Termix retāk pārbauda savienojumus un ilgāk gaida starp atkārtota savienojuma mēģinājumiem.",
-      "backgroundSessions": "Fona sesijas",
       "iosStopsAppsSoonAfter": "iOS drīz pēc tam, kad tās atstājat, aptur lietotnes, tāpēc sesijas nevar darboties fonā. Tās atkārtoti savienojas, kad atgriežaties, un tmux vai screen turpina tur, kur apstājāties."
     },
     "controls": {
@@ -3113,9 +3091,6 @@
         "passwordChanged": "Parole mainīta",
         "couldNotChangeThePassword": "Neizdevās mainīt paroli",
         "changePassword": "Mainīt paroli",
-        "enterYourCurrentPasswordThen": "Ievadiet savu pašreizējo paroli, pēc tam izvēlieties jaunu.",
-        "cancel": "Atcelt",
-        "change": "Mainīt",
         "currentPassword": "Pašreizējā parole",
         "newPassword": "Jaunā parole",
         "accountDeleted": "Konts dzēsts",
@@ -3427,7 +3402,6 @@
         "usage": "Lietošanas statistika"
       }
     },
-    "settings": "Iestatījumi",
     "searchSettings": "Meklēt iestatījumos",
     "noSettingsMatch": "Nav atbilstošu iestatījumu.",
     "termixMobileV": "Termix Mobile v{{appVersion}}",
@@ -3442,7 +3416,6 @@
       "failedToSaveSnippet": "Neizdevās saglabāt fragmentu",
       "snippetDeleted": "Fragmenta dzēsts",
       "failedToDeleteSnippet": "Neizdevās dzēst fragmentu",
-      "folderNameIsRequired": "Mapes nosaukums ir obligāts",
       "folderCreated": "Mapes izveidota",
       "failedToCreateFolder": "Neizdevās izveidot mapi",
       "folderDeleted": "Mapes dzēsta",
@@ -3452,9 +3425,7 @@
       "failedToSaveOrder": "Neizdevās saglabāt secību",
       "moveUp": "Pārvietot uz augšu",
       "moveDown": "Pārvietot uz leju",
-      "runOnHosts": "Izpildīt {{name}} uz serveriem",
       "copy": "Kopēt {{name}}",
-      "delete": "Dzēst {{name}}",
       "renameFolder": "Pārsaukt mapi",
       "deleteFolder": "Dzēst mapi",
       "noSnippetsInThisFolder": "Šajā mapē nav fragmentu",
@@ -3462,7 +3433,6 @@
       "importAndExport": "Importēt un eksportēt",
       "folder": "Mape",
       "new": "Jauns",
-      "loading": "Ielādē…",
       "couldNotLoadSnippets": "Neizdevās ielādēt fragmentus",
       "checkTheConnectionToYour": "Pārbaudiet savienojumu ar serveri un mēģiniet vēlreiz.",
       "tryAgain": "Mēģināt vēlreiz",
@@ -3482,7 +3452,6 @@
       "descriptionOptional": "Apraksts (neobligāts)",
       "shortDescription": "Īss apraksts",
       "folderOptional": "Mapes (neobligāts)",
-      "selectFolder": "Izvēlēties mapi",
       "noFolder": "Nav mapes",
       "targetHostsOptional": "Mērķa mezgli (neobligāts)",
       "none": "Nav",
@@ -3497,7 +3466,6 @@
       "deleteThisCannotBeUndone": "Dzēst „{{name}}”? To nevar atsaukt.",
       "renameFolder2": "Pārsaukt mapi",
       "rename": "Pārsaukt",
-      "folderName": "Mapes nosaukums",
       "eGSystem": "piem., Sistēma",
       "newFolder": "Jauna mape",
       "deleteFolder2": "Dzēst mapi",
@@ -3530,9 +3498,6 @@
       "notSavedOnTheServer": "Nav saglabāts serverī",
       "theServerRefusedTheseChanges": "Serveris noraidīja šīs izmaiņas. Tās paliek šajā {{deviceWord}}.",
       "tryAgain": "Mēģināt vēlreiz",
-      "proxy": "Proxy",
-      "onlyNeededWhenAReverse": "Nepieciešams tikai tad, ja servera priekšā ir apgrieztais proxy.",
-      "unlink": "Atsaistīt",
       "unlinkThisServer": "Atsaistīt šo serveri",
       "minAgo": "pirms {{value}} min.",
       "signedOut": "Izrakstīts",
@@ -3566,7 +3531,6 @@
         "brightWhite": "Spilgts balts",
         "customTheme": "Pielāgots temats",
         "colorsAsHexLike1e1e2e": "Krāsas heksadecimālā formātā, piemēram, #1e1e2e.",
-        "cancel": "Atcelt",
         "save": "Saglabāt",
         "isNotAHexColor": "{{label}} nav heksadecimālā krāsa"
       }
@@ -3585,7 +3549,6 @@
       "theme": "Temats",
       "custom": "Pielāgots",
       "font": "Fonts",
-      "active": "Aktīvs",
       "sizeAndSpacing": "Izmērs un atstarpes",
       "pinchTheTerminalToChange": "Lai mainītu arī termināļa izmēru, izmantojiet tā sašaurināšanu. Ja {{deviceWord}} iestatījumos ir liels teksts, tas kļūs lielāks.",
       "custom2": "Pielāgots {{fontSize}}",
@@ -3611,7 +3574,6 @@
       "resetToDefault": "Atiestatīt uz noklusējumu",
       "fontSize": "Fonta izmērs",
       "aSizeFromTo": "Izmērs no {{MIN_FONT_SIZE}} līdz {{MAX_FONT_SIZE}}.",
-      "cancel": "Atcelt",
       "apply": "Piemērot",
       "resetTerminalSettings": "Atiestatīt termināļa iestatījumus?",
       "themeFontSizeCursorBell": "Tēma, fonts, izmērs, kursors, zvans un pārējie tiek atgriezti uz noklusējuma vērtībām.",
@@ -3628,7 +3590,6 @@
       "secretCopied": "Noslēpums nokopēts",
       "backupCodesCopied": "Rezerves kodi nokopēti",
       "twoFactorAuthentication": "Divu faktoru autentifikācija",
-      "loading": "Ielādē…",
       "scanThisQrCodeWith": "Skenējiet šo QR kodu ar savu autentifikatora lietotni (Google Authenticator, Authy utt.), pēc tam ievadiet 6 ciparu kodu, lai apstiprinātu.",
       "verifyAmpEnable": "Verificēt un iespējot",
       "cancel": "Atcelt",

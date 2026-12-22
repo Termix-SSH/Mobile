@@ -374,7 +374,6 @@
       "reload": "טען מחדש"
     },
     "pluginSettings": {
-      "loading": "טוען הגדרות",
       "forEveryone": "לכולם בשרת",
       "justForYou": "רק עבורך",
       "couldNotSave": "לא ניתן לשמור את ההגדרה",
@@ -847,7 +846,6 @@
     "tunnelCard": {
       "localEndpointCopied": "נקודת קצה מקומית הועתקה",
       "tunnel": "מנהרה | {{sourcePort}}",
-      "portMapping": "מיפוי פורטים",
       "connect": "חבר",
       "disconnect": "נתק",
       "cancel": "ביטול",
@@ -1120,7 +1118,6 @@
         "goTo": "עבור ל-{{path}}"
       },
       "fileRow": {
-        "moreActions": "פעולות נוספות",
         "moreFor": "עוד עבור {{name}}"
       }
     },
@@ -1315,7 +1312,6 @@
   "hostDefaults": {
     "couldNotSaveTheDefault": "לא ניתן לשמור את ברירת המחדל",
     "couldNotResetTheDefault": "לא ניתן לאפס את ברירת המחדל",
-    "back": "חזרה",
     "hostDefaults": "ברירות מחדל למארחים",
     "newHostsStartFromThese": "מארחים חדשים מתחילים מאלה",
     "managedOnTheServer": "מונהל בשרת",
@@ -1458,7 +1454,6 @@
         "process": "תהליך"
       },
       "processesWidget": {
-        "sortBy": "מיון לפי {{label}}",
         "processes": "תהליכים",
         "running": "{{value}} פעילים | {{total}}",
         "noProcessData": "אין נתוני תהליכים",
@@ -2437,9 +2432,7 @@
       "deleted": "נמחק \"{{name}}\"",
       "couldNotDeleteTheCredential": "לא ניתן למחוק את אישור הכניסה",
       "credentials": "אישורי כניסה",
-      "add": "הוסף",
       "searchCredentials": "חיפוש אישורי כניסה",
-      "clearSearch": "נקה חיפוש",
       "loadingCredentials": "טוען אישורי כניסה...",
       "noCredentialsMatchYourSearch": "אין אישורי כניסה התואמים את החיפוש שלך",
       "noCredentialsYet": "אין אישורי כניסה עדיין",
@@ -2448,7 +2441,6 @@
       "delete": "מחק",
       "deleteCredential": "מחק אישור כניסה",
       "willBePermanentlyDeletedHosts": "\"{{name}}\" יימחק לצמיתות. מארחים המשתמשים בו יאבדו את אישורי הכניסה השמורים שלהם.",
-      "cancel": "ביטול",
       "hostCount_one": "{{count}} מארח",
       "hostCount_two": "{{count}} מארחים",
       "hostCount_other": "{{count}} מארחים",
@@ -2591,7 +2583,6 @@
         "terminalFilesAndMore": "טרמינל, קבצים ועוד",
         "connectFrom": "התחבר מ",
         "features": "תכונות",
-        "otherProtocols": "פרוטוקולים אחרים",
         "more": "עוד",
         "theTestRunsFromThis": "הבדיקה מתבצעת מ-{{deviceWord}} זה. מארח זה מתחבר דרך השרת, כך שהוא עדיין יכול לעבוד כאשר {{deviceWord}} זה לא יכול להגיע אליו.",
         "saveAndConnect": "שמור וחבר",
@@ -2698,7 +2689,6 @@
     "dragAHostByIts": "גרור מארח באמצעות ידית הצימוד שלו כדי להזיז אותו בתוך התיקייה שלו.",
     "done": "בוצע",
     "filterHosts": "סנן מארחים",
-    "clearFilterText": "נקה טקסט סינון",
     "sortHosts": "מיון מארחים",
     "removeFilter": "הסר סינון {{value}}",
     "loadingHosts": "טוען מארחים…",
@@ -2707,13 +2697,11 @@
     "leaveItEmptyToTake": "השאר ריק כדי להוציא את המארחים מהתיקיות.",
     "folderLikeProdWeb": "תיקייה, כמו Prod / Web",
     "move": "הזז",
-    "hosts": "מארחים",
     "selectHosts": "בחר מארחים",
     "reorderHosts": "סדר מחדש מארחים",
     "customizeList": "התאם אישית רשימה",
     "chooseWhatEachHostRow": "בחר מה תציג כל שורת מארח",
     "credentials2": "אישורים",
-    "savedPasswordsAndKeys": "סיסמאות ומפתחות שמורים",
     "refresh": "רענן",
     "rowDensityFollowsSettingsAppearance": "צפיפות השורות עוקבת אחר הגדרות, מראה.",
     "clearAllFilters": "נקה את כל הסינונים",
@@ -2737,8 +2725,6 @@
     },
     "navigation": {
       "host": {
-        "open": "פתח",
-        "moreActions": "פעולות נוספות",
         "opensTheTerminalHoldFor": "פותח את הטרמינל. החזק ליותר.",
         "shared": "משותף",
         "drag": "גרור {{name}}",
@@ -2779,8 +2765,6 @@
       "thisHostSKeyChanged": "המפתח של המארח הזה השתנה",
       "trustThisHost": "לאמון במארח הזה?",
       "trust": "אמון",
-      "stopTest": "עצור בדיקה",
-      "testConnection": "בדוק חיבור",
       "connecting": "מתחבר..."
     },
     "useHostsData": {
@@ -2868,7 +2852,6 @@
       "couldNotOpenTheSign": "לא ניתן לפתוח את דפדפן ההתחברות",
       "couldNotOpenTheSign2": "לא ניתן לפתוח את דף ההתחברות",
       "certificateProblem": "בעיה בתעודה",
-      "back": "חזרה",
       "signIn": "התחברות",
       "reload": "טען מחדש",
       "finishSigningInInYour": "השלם את ההתחברות בדפדפן שלך",
@@ -3031,7 +3014,6 @@
       "failedToRevokeAllSessions": "ביטול כל הפעילויות נכשל",
       "activeSessions": "פעילויות פעילות",
       "signOutAllOtherSessions": "התנתק מכל הפעילויות האחרות",
-      "loading": "טוען…",
       "noActiveSessionsFound": "לא נמצאו פעילויות פעילות.",
       "unknownDevice": "מכשיר לא ידוע",
       "lastActive": "פעיל לאחרונה ב-{{lastActiveAt}}",
@@ -3042,7 +3024,6 @@
       "revoke": "בטל",
       "revokeAllSessions": "לבטל את כל הפעילויות?",
       "thisWillSignOutEvery": "פעולה זו תנתק כל מכשיר. תישאר מחובר במכשיר הזה.",
-      "cancel": "ביטול",
       "revokeAll": "בטל הכל"
     },
     "apiKeys": {
@@ -3054,7 +3035,6 @@
       "failedToDeleteApiKey": "מחיקת מפתח ה-API נכשלה",
       "apiKeys": "מפתחות API",
       "newApiKey": "מפתח API חדש",
-      "loading": "טוען…",
       "apiKeysAllowProgrammaticAccess": "מפתחות API מאפשרים גישה תכנותית ל-Termix. הסוד מוצג רק פעם אחת, אז שמור אותו במקום בטוח.",
       "noApiKeysYet": "אין עדיין מפתחות API",
       "created": "נוצר ב-{{createdAt}}",
@@ -3067,7 +3047,6 @@
       "apiKeyCopied": "מפתח API הועתק",
       "copy": "העתק",
       "done": "בוצע",
-      "cancel": "ביטול",
       "create": "צור",
       "name": "שם *",
       "eGCiPipeline": "למשל, צינור CI",
@@ -3093,7 +3072,6 @@
       "lowPowerMode": "מצב חיסכון בסוללה",
       "batterySaver": "חוסך סוללה",
       "isOnTermixChecksConnections": "{{value}} פעיל. Termix בודק חיבורים פחות לעיתים וממתין זמן רב יותר בין ניסיונות חיבור מחדש.",
-      "backgroundSessions": "פעלות ברקע",
       "iosStopsAppsSoonAfter": "iOS עוצר אפליקציות זמן קצר לאחר שעוזבים אותן, כך שהפעלות אינן יכולות לרוץ ברקע. הן יתחברו מחדש כשתחזור, ו-tmux או screen ימשיכו מאיפה שהפסקת."
     },
     "controls": {
@@ -3113,9 +3091,6 @@
         "passwordChanged": "הסיסמה שונתה",
         "couldNotChangeThePassword": "לא ניתן לשנות את הסיסמה",
         "changePassword": "שנה סיסמה",
-        "enterYourCurrentPasswordThen": "הזן את הסיסמה הנוכחית שלך, ואז בחר סיסמה חדשה.",
-        "cancel": "ביטול",
-        "change": "שנה",
         "currentPassword": "סיסמה נוכחית",
         "newPassword": "סיסמה חדשה",
         "accountDeleted": "החשבון נמחק",
@@ -3427,7 +3402,6 @@
         "usage": "סטטיסטיקות שימוש"
       }
     },
-    "settings": "הגדרות",
     "searchSettings": "חיפוש בהגדרות",
     "noSettingsMatch": "לא נמצאו הגדרות תואמות.",
     "termixMobileV": "Termix Mobile v{{appVersion}}",
@@ -3442,7 +3416,6 @@
       "failedToSaveSnippet": "שמירת הקטע נכשלה",
       "snippetDeleted": "הקטע נמחק",
       "failedToDeleteSnippet": "מחיקת הקטע נכשלה",
-      "folderNameIsRequired": "שם תיקייה הוא שדה חובה",
       "folderCreated": "התיקייה נוצרה",
       "failedToCreateFolder": "יצירת התיקייה נכשלה",
       "folderDeleted": "התיקייה נמחקה",
@@ -3452,9 +3425,7 @@
       "failedToSaveOrder": "שמירת הסדר נכשלה",
       "moveUp": "הזז למעלה",
       "moveDown": "הזז למטה",
-      "runOnHosts": "הפעל את {{name}} על השרתים",
       "copy": "העתק את {{name}}",
-      "delete": "מחק את {{name}}",
       "renameFolder": "שנה שם תיקייה",
       "deleteFolder": "מחק תיקייה",
       "noSnippetsInThisFolder": "אין קטעים בתיקייה זו",
@@ -3462,7 +3433,6 @@
       "importAndExport": "ייבוא וייצוא",
       "folder": "תיקייה",
       "new": "חדש",
-      "loading": "טוען…",
       "couldNotLoadSnippets": "לא ניתן לטעון קטעים",
       "checkTheConnectionToYour": "בדוק את החיבור לשרת שלך ונסה שוב.",
       "tryAgain": "נסה שוב",
@@ -3482,7 +3452,6 @@
       "descriptionOptional": "תיאור (אופציונלי)",
       "shortDescription": "תיאור קצר",
       "folderOptional": "תיקייה (אופציונלי)",
-      "selectFolder": "בחירת תיקייה",
       "noFolder": "ללא תיקייה",
       "targetHostsOptional": "מארחים יעד (אופציונלי)",
       "none": "ללא",
@@ -3497,7 +3466,6 @@
       "deleteThisCannotBeUndone": "למחוק את \"{{name}}\"? פעולה זו אינה ניתנת לביטול.",
       "renameFolder2": "שינוי שם תיקייה",
       "rename": "שינוי שם",
-      "folderName": "שם תיקייה",
       "eGSystem": "למשל: מערכת",
       "newFolder": "תיקייה חדשה",
       "deleteFolder2": "מחיקת תיקייה",
@@ -3530,9 +3498,6 @@
       "notSavedOnTheServer": "לא נשמר בשרת",
       "theServerRefusedTheseChanges": "השרת דחה את השינויים האלה. הם נשארים על ה-{{deviceWord}} הזה.",
       "tryAgain": "נסה שוב",
-      "proxy": "פרוקסי",
-      "onlyNeededWhenAReverse": "נדרש רק כאשר פרוקסי הפוך עומד לפני השרת.",
-      "unlink": "ניתוק קישור",
       "unlinkThisServer": "נתק קישור לשרת הזה",
       "minAgo": "{{value}} דקות לפני כן",
       "signedOut": "התנתק",
@@ -3566,7 +3531,6 @@
         "brightWhite": "לבן בהיר",
         "customTheme": "ערכת נושא מותאמת אישית",
         "colorsAsHexLike1e1e2e": "צבעים כקודים הקסדצימליים, כמו #1e1e2e.",
-        "cancel": "ביטול",
         "save": "שמירה",
         "isNotAHexColor": "{{label}} אינו קוד צבע הקסדצימלי"
       }
@@ -3585,7 +3549,6 @@
       "theme": "ערכת נושא",
       "custom": "מותאם אישית",
       "font": "גופן",
-      "active": "פעיל",
       "sizeAndSpacing": "גודל ורווחים",
       "pinchTheTerminalToChange": "גם ניתן לשנות את גודל המסוף באמצעות התקרבות והתרחקות (pinch). טקסט גדול בהגדרות ה-{{deviceWord}} שלך יגדיל אותו.",
       "custom2": "מותאם אישית {{fontSize}}",
@@ -3611,7 +3574,6 @@
       "resetToDefault": "אפס לברירת מחדל",
       "fontSize": "גודל גופן",
       "aSizeFromTo": "גודל מ-{{MIN_FONT_SIZE}} עד {{MAX_FONT_SIZE}}.",
-      "cancel": "ביטול",
       "apply": "החל",
       "resetTerminalSettings": "לאפס הגדרות מסוף?",
       "themeFontSizeCursorBell": "ערכת נושא, גופן, גודל, סמן, צלצול ושאר ההגדרות יוחזרו לברירת המחדל.",
@@ -3628,7 +3590,6 @@
       "secretCopied": "הסוד הועתק",
       "backupCodesCopied": "קודי גיבוי הועתקו",
       "twoFactorAuthentication": "אימות דו-שלבי",
-      "loading": "טוען…",
       "scanThisQrCodeWith": "סרוק את קוד ה-QR הזה עם אפליקציית האימות שלך (Google Authenticator, Authy וכו'), ואז הזן את הקוד ב-6 ספרות לאימות.",
       "verifyAmpEnable": "אימות והפעלה",
       "cancel": "ביטול",

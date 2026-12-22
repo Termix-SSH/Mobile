@@ -374,7 +374,6 @@
       "reload": "重新載入"
     },
     "pluginSettings": {
-      "loading": "正在載入設定",
       "forEveryone": "伺服器上的所有使用者",
       "justForYou": "僅限您",
       "couldNotSave": "無法儲存設定",
@@ -834,7 +833,6 @@
     "tunnelCard": {
       "localEndpointCopied": "已複製本地端點",
       "tunnel": "隧道 | {{sourcePort}}",
-      "portMapping": "埠對應",
       "connect": "連線",
       "disconnect": "斷開連線",
       "cancel": "取消",
@@ -1105,7 +1103,6 @@
         "goTo": "前往 {{path}}"
       },
       "fileRow": {
-        "moreActions": "更多操作",
         "moreFor": "{{name}} 的更多選項"
       }
     },
@@ -1298,7 +1295,6 @@
   "hostDefaults": {
     "couldNotSaveTheDefault": "無法儲存預設值",
     "couldNotResetTheDefault": "無法重設預設值",
-    "back": "返回",
     "hostDefaults": "主機預設值",
     "newHostsStartFromThese": "新主機將以此為起始設定",
     "managedOnTheServer": "由伺服器管理",
@@ -1441,7 +1437,6 @@
         "process": "程序"
       },
       "processesWidget": {
-        "sortBy": "依 {{label}} 排序",
         "processes": "程序",
         "running": "{{value}} 個執行中 | {{total}}",
         "noProcessData": "沒有程序資料",
@@ -2408,9 +2403,7 @@
       "deleted": "已刪除「{{name}}」",
       "couldNotDeleteTheCredential": "無法刪除憑證",
       "credentials": "憑證",
-      "add": "新增",
       "searchCredentials": "搜尋憑證",
-      "clearSearch": "清除搜尋",
       "loadingCredentials": "正在載入憑證...",
       "noCredentialsMatchYourSearch": "沒有符合搜尋條件的憑證",
       "noCredentialsYet": "尚無憑證",
@@ -2419,7 +2412,6 @@
       "delete": "刪除",
       "deleteCredential": "刪除憑證",
       "willBePermanentlyDeletedHosts": "「{{name}}」將被永久刪除。使用此憑證的主機將遺失其儲存的憑證資訊。",
-      "cancel": "取消",
       "hostCount_other": "{{count}} 個主機",
       "sshKey": "SSH 金鑰",
       "password": "密碼"
@@ -2560,7 +2552,6 @@
         "terminalFilesAndMore": "終端機、檔案與其他功能",
         "connectFrom": "連線來源",
         "features": "功能",
-        "otherProtocols": "其他通訊協定",
         "more": "更多",
         "theTestRunsFromThis": "測試將從此 {{deviceWord}} 執行。此主機透過伺服器連線，因此即使 {{deviceWord}} 無法直接連線到它，仍可正常運作。",
         "saveAndConnect": "儲存並連線",
@@ -2665,7 +2656,6 @@
     "dragAHostByIts": "拖曳主機的握把，即可將其移動至資料夾內。",
     "done": "完成",
     "filterHosts": "篩選主機",
-    "clearFilterText": "清除篩選文字",
     "sortHosts": "排序主機",
     "removeFilter": "移除篩選條件 {{value}}",
     "loadingHosts": "正在載入主機…",
@@ -2674,13 +2664,11 @@
     "leaveItEmptyToTake": "留空即可將主機移出資料夾。",
     "folderLikeProdWeb": "資料夾，例如 Prod / Web",
     "move": "移動",
-    "hosts": "主機",
     "selectHosts": "選取主機",
     "reorderHosts": "重新排序主機",
     "customizeList": "自訂清單",
     "chooseWhatEachHostRow": "選擇每個主機列顯示的內容",
     "credentials2": "憑證",
-    "savedPasswordsAndKeys": "已儲存的密碼與金鑰",
     "refresh": "重新整理",
     "rowDensityFollowsSettingsAppearance": "列密度遵循「設定」中的「外觀」。",
     "clearAllFilters": "清除所有篩選條件",
@@ -2704,8 +2692,6 @@
     },
     "navigation": {
       "host": {
-        "open": "開啟",
-        "moreActions": "更多動作",
         "opensTheTerminalHoldFor": "開啟終端機。長按以查看更多選項。",
         "shared": "已共用",
         "drag": "拖曳 {{name}}",
@@ -2742,8 +2728,6 @@
       "thisHostSKeyChanged": "此主機的指紋已變更",
       "trustThisHost": "信任此主機？",
       "trust": "信任",
-      "stopTest": "停止測試",
-      "testConnection": "測試連線",
       "connecting": "連線中..."
     },
     "useHostsData": {
@@ -2827,7 +2811,6 @@
       "couldNotOpenTheSign": "無法開啟登入瀏覽器",
       "couldNotOpenTheSign2": "無法開啟登入頁面",
       "certificateProblem": "憑證問題",
-      "back": "返回",
       "signIn": "登入",
       "reload": "重新載入",
       "finishSigningInInYour": "在瀏覽器中完成登入",
@@ -2990,7 +2973,6 @@
       "failedToRevokeAllSessions": "無法撤銷所有工作階段",
       "activeSessions": "目前的工作階段",
       "signOutAllOtherSessions": "登出所有其他工作階段",
-      "loading": "載入中…",
       "noActiveSessionsFound": "找不到目前的工作階段。",
       "unknownDevice": "未知裝置",
       "lastActive": "上次活動時間 {{lastActiveAt}}",
@@ -3001,7 +2983,6 @@
       "revoke": "撤銷",
       "revokeAllSessions": "撤銷所有工作階段？",
       "thisWillSignOutEvery": "這將登出所有裝置。您在此裝置上將保持登入狀態。",
-      "cancel": "取消",
       "revokeAll": "全部撤銷"
     },
     "apiKeys": {
@@ -3013,7 +2994,6 @@
       "failedToDeleteApiKey": "無法刪除 API 金鑰",
       "apiKeys": "API 金鑰",
       "newApiKey": "新增 API 金鑰",
-      "loading": "載入中…",
       "apiKeysAllowProgrammaticAccess": "API 金鑰允許以程式方式存取 Termix。密鑰僅顯示一次，請妥善儲存。",
       "noApiKeysYet": "尚無 API 金鑰",
       "created": "建立時間 {{createdAt}}",
@@ -3026,7 +3006,6 @@
       "apiKeyCopied": "API 金鑰已複製",
       "copy": "複製",
       "done": "完成",
-      "cancel": "取消",
       "create": "建立",
       "name": "名稱 *",
       "eGCiPipeline": "例如 CI 管線",
@@ -3052,7 +3031,6 @@
       "lowPowerMode": "低電量模式",
       "batterySaver": "省電模式",
       "isOnTermixChecksConnections": "{{value}} 已開啟。Termix 會較少檢查連線，並在重試重新連線時等待更長時間。",
-      "backgroundSessions": "背景工作階段",
       "iosStopsAppsSoonAfter": "iOS 在您離開應用程式後不久就會停止應用程式，因此工作階段無法在背景執行。當您返回時，它們會重新連線，tmux 或 screen 會從您離開的地方繼續。"
     },
     "controls": {
@@ -3072,9 +3050,6 @@
         "passwordChanged": "密碼已變更",
         "couldNotChangeThePassword": "無法變更密碼",
         "changePassword": "變更密碼",
-        "enterYourCurrentPasswordThen": "輸入您的目前密碼，然後選擇新密碼。",
-        "cancel": "取消",
-        "change": "變更",
         "currentPassword": "目前密碼",
         "newPassword": "新密碼",
         "accountDeleted": "帳戶已刪除",
@@ -3386,7 +3361,6 @@
         "usage": "使用統計"
       }
     },
-    "settings": "設定",
     "searchSettings": "搜尋設定",
     "noSettingsMatch": "沒有符合的設定。",
     "termixMobileV": "Termix Mobile v{{appVersion}}",
@@ -3401,7 +3375,6 @@
       "failedToSaveSnippet": "無法儲存程式碼片段",
       "snippetDeleted": "程式碼片段已刪除",
       "failedToDeleteSnippet": "無法刪除程式碼片段",
-      "folderNameIsRequired": "資料夾名稱為必填欄位",
       "folderCreated": "資料夾已建立",
       "failedToCreateFolder": "無法建立資料夾",
       "folderDeleted": "資料夾已刪除",
@@ -3411,9 +3384,7 @@
       "failedToSaveOrder": "無法儲存排序",
       "moveUp": "上移",
       "moveDown": "下移",
-      "runOnHosts": "在伺服器上執行 {{name}}",
       "copy": "複製 {{name}}",
-      "delete": "刪除 {{name}}",
       "renameFolder": "重新命名資料夾",
       "deleteFolder": "刪除資料夾",
       "noSnippetsInThisFolder": "此資料夾中沒有程式碼片段",
@@ -3421,7 +3392,6 @@
       "importAndExport": "匯入與匯出",
       "folder": "資料夾",
       "new": "新增",
-      "loading": "載入中…",
       "couldNotLoadSnippets": "無法載入程式碼片段",
       "checkTheConnectionToYour": "請檢查與伺服器的連線，然後再試一次。",
       "tryAgain": "再試一次",
@@ -3441,7 +3411,6 @@
       "descriptionOptional": "描述（選填）",
       "shortDescription": "簡短描述",
       "folderOptional": "資料夾（選填）",
-      "selectFolder": "選取資料夾",
       "noFolder": "無資料夾",
       "targetHostsOptional": "目標主機（選填）",
       "none": "無",
@@ -3456,7 +3425,6 @@
       "deleteThisCannotBeUndone": "刪除「{{name}}」？此操作無法復原。",
       "renameFolder2": "重新命名資料夾",
       "rename": "重新命名",
-      "folderName": "資料夾名稱",
       "eGSystem": "例如：系統",
       "newFolder": "新增資料夾",
       "deleteFolder2": "刪除資料夾",
@@ -3489,9 +3457,6 @@
       "notSavedOnTheServer": "未儲存至伺服器",
       "theServerRefusedTheseChanges": "伺服器拒絕了這些變更。它們將保留在此 {{deviceWord}} 上。",
       "tryAgain": "重試",
-      "proxy": "Proxy",
-      "onlyNeededWhenAReverse": "僅在伺服器前方設有反向 Proxy 時需要設定。",
-      "unlink": "解除連結",
       "unlinkThisServer": "解除此伺服器的連結",
       "minAgo": "{{value}} 分鐘前",
       "signedOut": "已登出",
@@ -3525,7 +3490,6 @@
         "brightWhite": "亮白色",
         "customTheme": "自訂主題",
         "colorsAsHexLike1e1e2e": "以十六進位格式輸入顏色，例如 #1e1e2e。",
-        "cancel": "取消",
         "save": "儲存",
         "isNotAHexColor": "{{label}} 不是有效的十六進位顏色"
       }
@@ -3544,7 +3508,6 @@
       "theme": "主題",
       "custom": "自訂",
       "font": "字型",
-      "active": "啟用",
       "sizeAndSpacing": "大小與間距",
       "pinchTheTerminalToChange": "捏合終端機也可調整大小。若 {{deviceWord}} 設定中的文字較大，終端機字體也會隨之放大。",
       "custom2": "自訂 {{fontSize}}",
@@ -3570,7 +3533,6 @@
       "resetToDefault": "重設為預設值",
       "fontSize": "字型大小",
       "aSizeFromTo": "大小範圍從 {{MIN_FONT_SIZE}} 到 {{MAX_FONT_SIZE}}。",
-      "cancel": "取消",
       "apply": "套用",
       "resetTerminalSettings": "要重設終端機設定嗎？",
       "themeFontSizeCursorBell": "主題、字型、大小、游標、提示音及其他設定將恢復為預設值。",
@@ -3587,7 +3549,6 @@
       "secretCopied": "已複製密鑰",
       "backupCodesCopied": "已複製備用碼",
       "twoFactorAuthentication": "雙重驗證",
-      "loading": "載入中…",
       "scanThisQrCodeWith": "請使用您的驗證器應用程式（如 Google Authenticator、Authy 等）掃描此 QR 碼，然後輸入 6 位數驗證碼以確認。",
       "verifyAmpEnable": "驗證並啟用",
       "cancel": "取消",

@@ -374,7 +374,6 @@
       "reload": "Освежи"
     },
     "pluginSettings": {
-      "loading": "Учитавање подешавања",
       "forEveryone": "За све на серверу",
       "justForYou": "Само за тебе",
       "couldNotSave": "Није могуће сачувати подешавање",
@@ -847,7 +846,6 @@
     "tunnelCard": {
       "localEndpointCopied": "Локална тачка је копирана",
       "tunnel": "Тунел | {{sourcePort}}",
-      "portMapping": "Мапирање портова",
       "connect": "Повези",
       "disconnect": "Прекини везу",
       "cancel": "Откажи",
@@ -1120,7 +1118,6 @@
         "goTo": "Иди на {{path}}"
       },
       "fileRow": {
-        "moreActions": "Више акција",
         "moreFor": "Више за {{name}}"
       }
     },
@@ -1315,7 +1312,6 @@
   "hostDefaults": {
     "couldNotSaveTheDefault": "Није могуће сачувати подразумевано",
     "couldNotResetTheDefault": "Није могуће ресетовати подразумевано",
-    "back": "Назад",
     "hostDefaults": "Подразумевана подешавања за хостове",
     "newHostsStartFromThese": "Нови хостови почињу са овим",
     "managedOnTheServer": "Управљано на серверу",
@@ -1458,7 +1454,6 @@
         "process": "Процес"
       },
       "processesWidget": {
-        "sortBy": "Сортирај по {{label}}",
         "processes": "Процеси",
         "running": "{{value}} активан | {{total}}",
         "noProcessData": "Нема података о процесима",
@@ -2437,9 +2432,7 @@
       "deleted": "Обрисан „{{name}}“",
       "couldNotDeleteTheCredential": "Не могу да обришем акредитив",
       "credentials": "Акредитиви",
-      "add": "Додај",
       "searchCredentials": "Претражи акредитиве",
-      "clearSearch": "Обриши претрагу",
       "loadingCredentials": "Учитавање акредитива...",
       "noCredentialsMatchYourSearch": "Нема акредитива који одговарају твојој претрази",
       "noCredentialsYet": "Још нема акредитива",
@@ -2448,7 +2441,6 @@
       "delete": "Обриши",
       "deleteCredential": "Обриши акредитив",
       "willBePermanentlyDeletedHosts": "„{{name}}“ ће бити трајно обрисан. Домаћини који га користе изгубиће своје сачуване акредитиве.",
-      "cancel": "Откажи",
       "hostCount_one": "{{count}} домаћин",
       "hostCount_few": "{{count}} домаћина",
       "hostCount_other": "{{count}} домаћина",
@@ -2591,7 +2583,6 @@
         "terminalFilesAndMore": "Терминал, фајлови и више",
         "connectFrom": "Повежи се са",
         "features": "Функције",
-        "otherProtocols": "Остали протоколи",
         "more": "Више",
         "theTestRunsFromThis": "Тест се покреће са овог {{deviceWord}}-а. Овај хост се повезује кроз сервер, па може радити чак и када {{deviceWord}} не може да га достигне.",
         "saveAndConnect": "Сачувај и повези",
@@ -2698,7 +2689,6 @@
     "dragAHostByIts": "Превуците хост за дршку да бисте га померили унутар фасцикле.",
     "done": "Готово",
     "filterHosts": "Филтрирај хостове",
-    "clearFilterText": "Обриши текст филтера",
     "sortHosts": "Сортирај хостове",
     "removeFilter": "Уклони филтер {{value}}",
     "loadingHosts": "Учитавање хостова…",
@@ -2707,13 +2697,11 @@
     "leaveItEmptyToTake": "Оставите празно да бисте извели хостове из фасцикли.",
     "folderLikeProdWeb": "Фасцикла, попут Prod / Web",
     "move": "Помери",
-    "hosts": "Хостови",
     "selectHosts": "Изабери хостове",
     "reorderHosts": "Преуреди хостове",
     "customizeList": "Прилагоди листу",
     "chooseWhatEachHostRow": "Изаберите шта сваки ред хоста приказује",
     "credentials2": "Повлашћења",
-    "savedPasswordsAndKeys": "Сачуване лозинке и кључеви",
     "refresh": "Освежи",
     "rowDensityFollowsSettingsAppearance": "Густина редова прати Подешавања, Изглед.",
     "clearAllFilters": "Обриши све филтере",
@@ -2737,8 +2725,6 @@
     },
     "navigation": {
       "host": {
-        "open": "Отвори",
-        "moreActions": "Више акција",
         "opensTheTerminalHoldFor": "Отвара терминал. Држите за више.",
         "shared": "Заједнички",
         "drag": "Превуци {{name}}",
@@ -2779,8 +2765,6 @@
       "thisHostSKeyChanged": "Кључ овог хоста се променио",
       "trustThisHost": "Да ли да верујете овом хосту?",
       "trust": "Веруј",
-      "stopTest": "Заустави тест",
-      "testConnection": "Тестирај везу",
       "connecting": "Повезивање..."
     },
     "useHostsData": {
@@ -2868,7 +2852,6 @@
       "couldNotOpenTheSign": "Није могуће отворити прегледач за пријаву",
       "couldNotOpenTheSign2": "Није могуће отворити страницу за пријаву",
       "certificateProblem": "Проблем са сертификатом",
-      "back": "Назад",
       "signIn": "Пријава",
       "reload": "Освежи",
       "finishSigningInInYour": "Завршите пријаву у прегледачу",
@@ -3031,7 +3014,6 @@
       "failedToRevokeAllSessions": "Неуспешно опозивање свих сесија",
       "activeSessions": "Активне сесије",
       "signOutAllOtherSessions": "Одјави све остале сесије",
-      "loading": "Учитавање…",
       "noActiveSessionsFound": "Нема активних сесија.",
       "unknownDevice": "Непознат уређај",
       "lastActive": "Последњи пут активно {{lastActiveAt}}",
@@ -3042,7 +3024,6 @@
       "revoke": "Опозови",
       "revokeAllSessions": "Опозвати све сесије?",
       "thisWillSignOutEvery": "Ово ће одјавити сваки уређај. Остаете пријављени на овом уређају.",
-      "cancel": "Откажи",
       "revokeAll": "Опозови све"
     },
     "apiKeys": {
@@ -3054,7 +3035,6 @@
       "failedToDeleteApiKey": "Неуспешно брисање API кључа",
       "apiKeys": "API кључеви",
       "newApiKey": "Нови API кључ",
-      "loading": "Учитавање…",
       "apiKeysAllowProgrammaticAccess": "API кључеви омогућавају програмски приступ Termix-у. Тајни кључ се приказује само једном, па га чувајте на безбедном месту.",
       "noApiKeysYet": "Још нема API кључева",
       "created": "Направљено {{createdAt}}",
@@ -3067,7 +3047,6 @@
       "apiKeyCopied": "API кључ је копиран",
       "copy": "Копирај",
       "done": "Готово",
-      "cancel": "Откажи",
       "create": "Креирај",
       "name": "Назив *",
       "eGCiPipeline": "нпр. CI цевовод",
@@ -3093,7 +3072,6 @@
       "lowPowerMode": "Режим штедње енергије",
       "batterySaver": "Штедња батерије",
       "isOnTermixChecksConnections": "{{value}} је укључен. Termix ређе проверава везе и дуже чека између покушаја поновног повезивања.",
-      "backgroundSessions": "Сесије у позадини",
       "iosStopsAppsSoonAfter": "iOS зауставља апликације ускоро након што их напустите, тако да сесије не могу да раде у позадини. Повезивање се обнавља када се вратите, а tmux или screen настављају тамо где сте стали."
     },
     "controls": {
@@ -3113,9 +3091,6 @@
         "passwordChanged": "Лозинка је промењена",
         "couldNotChangeThePassword": "Није могуће променити лозинку",
         "changePassword": "Промени лозинку",
-        "enterYourCurrentPasswordThen": "Унесите тренутну лозинку, па изаберите нову.",
-        "cancel": "Откажи",
-        "change": "Промени",
         "currentPassword": "Тренутна лозинка",
         "newPassword": "Нова лозинка",
         "accountDeleted": "Налог је обрисан",
@@ -3427,7 +3402,6 @@
         "usage": "Статистика коришћења"
       }
     },
-    "settings": "Подешавања",
     "searchSettings": "Претрага подешавања",
     "noSettingsMatch": "Нема подешавања која одговарају.",
     "termixMobileV": "Termix Mobile v{{appVersion}}",
@@ -3442,7 +3416,6 @@
       "failedToSaveSnippet": "Неуспешно чување фрагмента",
       "snippetDeleted": "Фрагмент је обрисан",
       "failedToDeleteSnippet": "Неуспешно брисање фрагмента",
-      "folderNameIsRequired": "Име фолдера је обавезно",
       "folderCreated": "Фолдер је креиран",
       "failedToCreateFolder": "Неуспешно креирање фолдера",
       "folderDeleted": "Фолдер је обрисан",
@@ -3452,9 +3425,7 @@
       "failedToSaveOrder": "Неуспешно чување реда",
       "moveUp": "Помери нагоре",
       "moveDown": "Помери надоле",
-      "runOnHosts": "Покрени {{name}} на хостовима",
       "copy": "Копирај {{name}}",
-      "delete": "Обриши {{name}}",
       "renameFolder": "Преименуј фолдер",
       "deleteFolder": "Обриши фолдер",
       "noSnippetsInThisFolder": "Нема фрагмената у овом фолдеру",
@@ -3462,7 +3433,6 @@
       "importAndExport": "Увоз и извоз",
       "folder": "Фолдер",
       "new": "Нови",
-      "loading": "Учитавање…",
       "couldNotLoadSnippets": "Не могу да учитам фрагменте",
       "checkTheConnectionToYour": "Проверите везу са вашим сервером и покушајте поново.",
       "tryAgain": "Покушајте поново",
@@ -3482,7 +3452,6 @@
       "descriptionOptional": "Опис (опционо)",
       "shortDescription": "Кратак опис",
       "folderOptional": "Фасцикла (опционо)",
-      "selectFolder": "Изабери фасциклу",
       "noFolder": "Без фасцикле",
       "targetHostsOptional": "Циљани хостови (опционо)",
       "none": "Ништа",
@@ -3497,7 +3466,6 @@
       "deleteThisCannotBeUndone": "Обрисати „{{name}}“? Ово се не може поништити.",
       "renameFolder2": "Преименуј фолдер",
       "rename": "Преименуј",
-      "folderName": "Назив фасцикле",
       "eGSystem": "нпр. Систем",
       "newFolder": "Нови фолдер",
       "deleteFolder2": "Обриши фолдер",
@@ -3530,9 +3498,6 @@
       "notSavedOnTheServer": "Није сачувано на серверу",
       "theServerRefusedTheseChanges": "Сервер је одбио ове промене. Оне остају на овом {{deviceWord}}.",
       "tryAgain": "Покушај поново",
-      "proxy": "Прокси",
-      "onlyNeededWhenAReverse": "Потребно само када је реверзни прокси испред сервера.",
-      "unlink": "Прекини везу",
       "unlinkThisServer": "Прекини везу са овим сервером",
       "minAgo": "пре {{value}} мин",
       "signedOut": "Одјављено",
@@ -3566,7 +3531,6 @@
         "brightWhite": "Светло бела",
         "customTheme": "Прилагођена тема",
         "colorsAsHexLike1e1e2e": "Боје у хексадецималном формату, као #1e1e2e.",
-        "cancel": "Откажи",
         "save": "Сачувај",
         "isNotAHexColor": "{{label}} није хекса боја"
       }
@@ -3585,7 +3549,6 @@
       "theme": "Тема",
       "custom": "Прилагођено",
       "font": "Фонт",
-      "active": "Активно",
       "sizeAndSpacing": "Величина и размак",
       "pinchTheTerminalToChange": "Користите и жест штипања на терминалу да бисте променили величину. Велики текст у подешавањима вашег {{deviceWord}}-а такође га увећава.",
       "custom2": "Прилагођено {{fontSize}}",
@@ -3611,7 +3574,6 @@
       "resetToDefault": "Врати на подразумевано",
       "fontSize": "Величина фонта",
       "aSizeFromTo": "Величина од {{MIN_FONT_SIZE}} до {{MAX_FONT_SIZE}}.",
-      "cancel": "Откажи",
       "apply": "Примени",
       "resetTerminalSettings": "Вратити подешавања терминала?",
       "themeFontSizeCursorBell": "Тема, фонт, величина, курсор, звук и остало се враћају на подразумеване вредности.",
@@ -3628,7 +3590,6 @@
       "secretCopied": "Тајна копирана",
       "backupCodesCopied": "Резервни кодови су копирали",
       "twoFactorAuthentication": "Двофакторска аутентификација",
-      "loading": "Учитавање…",
       "scanThisQrCodeWith": "Скенирај овај QR код са апликацијом за аутентификацију (Google Authenticator, Authy, итд.), затим унеси 6-цифрени код за потврду.",
       "verifyAmpEnable": "Верификуј и омогући",
       "cancel": "Откажи",

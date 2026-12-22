@@ -374,7 +374,6 @@
       "reload": "重新加载"
     },
     "pluginSettings": {
-      "loading": "正在加载设置",
       "forEveryone": "对服务器上的所有人有效",
       "justForYou": "仅对您有效",
       "couldNotSave": "无法保存设置",
@@ -834,7 +833,6 @@
     "tunnelCard": {
       "localEndpointCopied": "本地端点已复制",
       "tunnel": "隧道 | {{sourcePort}}",
-      "portMapping": "端口映射",
       "connect": "连接",
       "disconnect": "断开连接",
       "cancel": "取消",
@@ -1105,7 +1103,6 @@
         "goTo": "前往 {{path}}"
       },
       "fileRow": {
-        "moreActions": "更多操作",
         "moreFor": "{{name}} 的更多操作"
       }
     },
@@ -1298,7 +1295,6 @@
   "hostDefaults": {
     "couldNotSaveTheDefault": "无法保存默认值",
     "couldNotResetTheDefault": "无法重置默认值",
-    "back": "返回",
     "hostDefaults": "主机默认设置",
     "newHostsStartFromThese": "新主机将基于这些设置创建",
     "managedOnTheServer": "在服务器上管理",
@@ -1441,7 +1437,6 @@
         "process": "进程"
       },
       "processesWidget": {
-        "sortBy": "按 {{label}} 排序",
         "processes": "进程",
         "running": "{{value}} 个运行中 | {{total}}",
         "noProcessData": "无进程数据",
@@ -2408,9 +2403,7 @@
       "deleted": "已删除“{{name}}”",
       "couldNotDeleteTheCredential": "无法删除凭据",
       "credentials": "凭据",
-      "add": "添加",
       "searchCredentials": "搜索凭据",
-      "clearSearch": "清除搜索",
       "loadingCredentials": "正在加载凭据...",
       "noCredentialsMatchYourSearch": "没有凭据符合您的搜索条件",
       "noCredentialsYet": "暂无凭据",
@@ -2419,7 +2412,6 @@
       "delete": "删除",
       "deleteCredential": "删除凭据",
       "willBePermanentlyDeletedHosts": "“{{name}}”将被永久删除。使用它的主机将丢失其保存的凭据。",
-      "cancel": "取消",
       "hostCount_other": "{{count}} 个主机",
       "sshKey": "SSH 密钥",
       "password": "密码"
@@ -2560,7 +2552,6 @@
         "terminalFilesAndMore": "终端、文件等",
         "connectFrom": "连接来源",
         "features": "功能",
-        "otherProtocols": "其他协议",
         "more": "更多",
         "theTestRunsFromThis": "测试从此 {{deviceWord}} 运行。此主机通过服务器连接，因此即使 {{deviceWord}} 无法直接访问它，连接仍可能成功。",
         "saveAndConnect": "保存并连接",
@@ -2665,7 +2656,6 @@
     "dragAHostByIts": "拖动主机旁的把手，可在文件夹内移动它。",
     "done": "完成",
     "filterHosts": "筛选主机",
-    "clearFilterText": "清除筛选文本",
     "sortHosts": "排序主机",
     "removeFilter": "移除筛选条件 {{value}}",
     "loadingHosts": "正在加载主机…",
@@ -2674,13 +2664,11 @@
     "leaveItEmptyToTake": "留空可将主机移出文件夹。",
     "folderLikeProdWeb": "文件夹，例如 Prod / Web",
     "move": "移动",
-    "hosts": "主机",
     "selectHosts": "选择主机",
     "reorderHosts": "重新排序主机",
     "customizeList": "自定义列表",
     "chooseWhatEachHostRow": "选择每行主机显示的内容",
     "credentials2": "凭据",
-    "savedPasswordsAndKeys": "已保存的密码和密钥",
     "refresh": "刷新",
     "rowDensityFollowsSettingsAppearance": "行密度遵循“设置”中的“外观”。",
     "clearAllFilters": "清除所有筛选条件",
@@ -2704,8 +2692,6 @@
     },
     "navigation": {
       "host": {
-        "open": "打开",
-        "moreActions": "更多操作",
         "opensTheTerminalHoldFor": "打开终端。长按查看更多。",
         "shared": "已共享",
         "drag": "拖动 {{name}}",
@@ -2742,8 +2728,6 @@
       "thisHostSKeyChanged": "此主机的密钥已更改",
       "trustThisHost": "信任此主机？",
       "trust": "信任",
-      "stopTest": "停止测试",
-      "testConnection": "测试连接",
       "connecting": "正在连接..."
     },
     "useHostsData": {
@@ -2827,7 +2811,6 @@
       "couldNotOpenTheSign": "无法打开登录浏览器",
       "couldNotOpenTheSign2": "无法打开登录页面",
       "certificateProblem": "证书问题",
-      "back": "返回",
       "signIn": "登录",
       "reload": "重新加载",
       "finishSigningInInYour": "在浏览器中完成登录",
@@ -2990,7 +2973,6 @@
       "failedToRevokeAllSessions": "撤销所有会话失败",
       "activeSessions": "活跃会话",
       "signOutAllOtherSessions": "退出所有其他会话",
-      "loading": "加载中…",
       "noActiveSessionsFound": "未找到活跃会话。",
       "unknownDevice": "未知设备",
       "lastActive": "上次活跃于 {{lastActiveAt}}",
@@ -3001,7 +2983,6 @@
       "revoke": "撤销",
       "revokeAllSessions": "撤销所有会话？",
       "thisWillSignOutEvery": "这将使所有设备退出登录。您在此设备上将保持登录状态。",
-      "cancel": "取消",
       "revokeAll": "全部撤销"
     },
     "apiKeys": {
@@ -3013,7 +2994,6 @@
       "failedToDeleteApiKey": "删除 API 密钥失败",
       "apiKeys": "API 密钥",
       "newApiKey": "新建 API 密钥",
-      "loading": "加载中…",
       "apiKeysAllowProgrammaticAccess": "API 密钥允许以编程方式访问 Termix。密钥仅显示一次，请妥善保存。",
       "noApiKeysYet": "暂无 API 密钥",
       "created": "创建于 {{createdAt}}",
@@ -3026,7 +3006,6 @@
       "apiKeyCopied": "API 密钥已复制",
       "copy": "复制",
       "done": "完成",
-      "cancel": "取消",
       "create": "创建",
       "name": "名称 *",
       "eGCiPipeline": "例如 CI 流水线",
@@ -3052,7 +3031,6 @@
       "lowPowerMode": "低电量模式",
       "batterySaver": "省电模式",
       "isOnTermixChecksConnections": "{{value}} 已开启。Termix 检查连接的频率较低，且重试重新连接的等待时间较长。",
-      "backgroundSessions": "后台会话",
       "iosStopsAppsSoonAfter": "iOS 在您离开应用后很快就会停止应用，因此会话无法在后台运行。当您返回时，它们会重新连接，tmux 或 screen 会从您离开的位置继续。"
     },
     "controls": {
@@ -3072,9 +3050,6 @@
         "passwordChanged": "密码已更改",
         "couldNotChangeThePassword": "无法更改密码",
         "changePassword": "更改密码",
-        "enterYourCurrentPasswordThen": "输入当前密码，然后选择新密码。",
-        "cancel": "取消",
-        "change": "更改",
         "currentPassword": "当前密码",
         "newPassword": "新密码",
         "accountDeleted": "账户已删除",
@@ -3386,7 +3361,6 @@
         "usage": "使用统计"
       }
     },
-    "settings": "设置",
     "searchSettings": "搜索设置",
     "noSettingsMatch": "没有匹配的设置。",
     "termixMobileV": "Termix Mobile v{{appVersion}}",
@@ -3401,7 +3375,6 @@
       "failedToSaveSnippet": "保存代码片段失败",
       "snippetDeleted": "代码片段已删除",
       "failedToDeleteSnippet": "删除代码片段失败",
-      "folderNameIsRequired": "文件夹名称为必填项",
       "folderCreated": "文件夹已创建",
       "failedToCreateFolder": "创建文件夹失败",
       "folderDeleted": "文件夹已删除",
@@ -3411,9 +3384,7 @@
       "failedToSaveOrder": "保存顺序失败",
       "moveUp": "上移",
       "moveDown": "下移",
-      "runOnHosts": "在主机上运行 {{name}}",
       "copy": "复制 {{name}}",
-      "delete": "删除 {{name}}",
       "renameFolder": "重命名文件夹",
       "deleteFolder": "删除文件夹",
       "noSnippetsInThisFolder": "此文件夹中没有代码片段",
@@ -3421,7 +3392,6 @@
       "importAndExport": "导入与导出",
       "folder": "文件夹",
       "new": "新建",
-      "loading": "加载中…",
       "couldNotLoadSnippets": "无法加载代码片段",
       "checkTheConnectionToYour": "请检查与服务器的连接，然后重试。",
       "tryAgain": "重试",
@@ -3441,7 +3411,6 @@
       "descriptionOptional": "描述（可选）",
       "shortDescription": "简短描述",
       "folderOptional": "文件夹（可选）",
-      "selectFolder": "选择文件夹",
       "noFolder": "无文件夹",
       "targetHostsOptional": "目标主机（可选）",
       "none": "无",
@@ -3456,7 +3425,6 @@
       "deleteThisCannotBeUndone": "删除“{{name}}”？此操作无法撤销。",
       "renameFolder2": "重命名文件夹",
       "rename": "重命名",
-      "folderName": "文件夹名称",
       "eGSystem": "例如：系统",
       "newFolder": "新建文件夹",
       "deleteFolder2": "删除文件夹",
@@ -3489,9 +3457,6 @@
       "notSavedOnTheServer": "未保存到服务器",
       "theServerRefusedTheseChanges": "服务器拒绝了这些更改。它们将保留在此 {{deviceWord}} 上。",
       "tryAgain": "重试",
-      "proxy": "代理",
-      "onlyNeededWhenAReverse": "仅当服务器前有反向代理时才需要。",
-      "unlink": "取消链接",
       "unlinkThisServer": "取消链接此服务器",
       "minAgo": "{{value}} 分钟前",
       "signedOut": "已退出登录",
@@ -3525,7 +3490,6 @@
         "brightWhite": "亮白色",
         "customTheme": "自定义主题",
         "colorsAsHexLike1e1e2e": "颜色使用十六进制格式，例如 #1e1e2e。",
-        "cancel": "取消",
         "save": "保存",
         "isNotAHexColor": "{{label}} 不是有效的十六进制颜色"
       }
@@ -3544,7 +3508,6 @@
       "theme": "主题",
       "custom": "自定义",
       "font": "字体",
-      "active": "活动状态",
       "sizeAndSpacing": "尺寸与间距",
       "pinchTheTerminalToChange": "捏合终端也可调整大小。在 {{deviceWord}} 设置中使用大字体也会使其变大。",
       "custom2": "自定义 {{fontSize}}",
@@ -3570,7 +3533,6 @@
       "resetToDefault": "恢复默认设置",
       "fontSize": "字体大小",
       "aSizeFromTo": "大小范围为 {{MIN_FONT_SIZE}} 到 {{MAX_FONT_SIZE}}。",
-      "cancel": "取消",
       "apply": "应用",
       "resetTerminalSettings": "重置终端设置？",
       "themeFontSizeCursorBell": "主题、字体、大小、光标、提示音及其他设置将恢复为默认值。",
@@ -3587,7 +3549,6 @@
       "secretCopied": "密钥已复制",
       "backupCodesCopied": "备用代码已复制",
       "twoFactorAuthentication": "双因素认证",
-      "loading": "加载中…",
       "scanThisQrCodeWith": "使用你的身份验证器应用（如 Google Authenticator、Authy 等）扫描此二维码，然后输入 6 位验证码以确认。",
       "verifyAmpEnable": "验证并启用",
       "cancel": "取消",

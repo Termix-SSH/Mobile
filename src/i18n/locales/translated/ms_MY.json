@@ -374,7 +374,6 @@
       "reload": "Muat semula"
     },
     "pluginSettings": {
-      "loading": "Memuatkan tetapan",
       "forEveryone": "Untuk semua orang pada pelayan",
       "justForYou": "Hanya untuk anda",
       "couldNotSave": "Tidak dapat menyimpan tetapan",
@@ -835,7 +834,6 @@
     "tunnelCard": {
       "localEndpointCopied": "Hujung tempatan disalin",
       "tunnel": "Terowong | {{sourcePort}}",
-      "portMapping": "Pemetaan port",
       "connect": "Sambung",
       "disconnect": "Putuskan sambungan",
       "cancel": "Batal",
@@ -1106,7 +1104,6 @@
         "goTo": "Pergi ke {{path}}"
       },
       "fileRow": {
-        "moreActions": "Lebih banyak tindakan",
         "moreFor": "Lebih banyak untuk {{name}}"
       }
     },
@@ -1299,7 +1296,6 @@
   "hostDefaults": {
     "couldNotSaveTheDefault": "Tidak dapat menyimpan lalai",
     "couldNotResetTheDefault": "Tidak dapat menetapkan semula lalai",
-    "back": "Kembali",
     "hostDefaults": "Lalai hos",
     "newHostsStartFromThese": "Hos baru bermula dari ini",
     "managedOnTheServer": "Dikelola pada pelayan",
@@ -1442,7 +1438,6 @@
         "process": "Proses"
       },
       "processesWidget": {
-        "sortBy": "Susun mengikut {{label}}",
         "processes": "Proses",
         "running": "{{value}} berjalan | {{total}}",
         "noProcessData": "Tiada data proses",
@@ -2409,9 +2404,7 @@
       "deleted": "Memadam \"{{name}}\"",
       "couldNotDeleteTheCredential": "Tidak dapat memadam kelayakan",
       "credentials": "Kelayakan",
-      "add": "Tambah",
       "searchCredentials": "Cari kelayakan",
-      "clearSearch": "Kosongkan carian",
       "loadingCredentials": "Memuatkan kelayakan...",
       "noCredentialsMatchYourSearch": "Tiada kelayakan sepadan dengan carian anda",
       "noCredentialsYet": "Belum ada kelayakan",
@@ -2420,7 +2413,6 @@
       "delete": "Padam",
       "deleteCredential": "Padam kelayakan",
       "willBePermanentlyDeletedHosts": "\"{{name}}\" akan dipadam secara kekal. Hos yang menggunakannya akan kehilangan kelayakan yang disimpan.",
-      "cancel": "Batal",
       "hostCount_other": "{{count}} hos",
       "sshKey": "Kunci SSH",
       "password": "Kata laluan"
@@ -2561,7 +2553,6 @@
         "terminalFilesAndMore": "Terminal, fail dan lain-lain",
         "connectFrom": "Sambung dari",
         "features": "Ciri-ciri",
-        "otherProtocols": "Protokol lain",
         "more": "Lagi",
         "theTestRunsFromThis": "Ujian dijalankan dari {{deviceWord}} ini. Hos ini menyambung melalui pelayan, jadi ia masih boleh berfungsi apabila {{deviceWord}} tidak dapat mencapainya.",
         "saveAndConnect": "Simpan dan sambung",
@@ -2666,7 +2657,6 @@
     "dragAHostByIts": "Seret hos menggunakan pemegangnya untuk memindahkannya ke dalam folder.",
     "done": "Selesai",
     "filterHosts": "Tapis hos",
-    "clearFilterText": "Kosongkan teks penapis",
     "sortHosts": "Susun hos",
     "removeFilter": "Buang penapis {{value}}",
     "loadingHosts": "Memuatkan hos…",
@@ -2675,13 +2665,11 @@
     "leaveItEmptyToTake": "Biarkan kosong untuk mengeluarkan hos daripada folder.",
     "folderLikeProdWeb": "Folder, seperti Prod / Web",
     "move": "Pindahkan",
-    "hosts": "Hos",
     "selectHosts": "Pilih hos",
     "reorderHosts": "Susun semula hos",
     "customizeList": "Sesuaikan senarai",
     "chooseWhatEachHostRow": "Pilih apa yang dipaparkan oleh setiap baris hos",
     "credentials2": "Kelayakan",
-    "savedPasswordsAndKeys": "Kata laluan dan kunci yang disimpan",
     "refresh": "Muat semula",
     "rowDensityFollowsSettingsAppearance": "Ketumpatan baris mengikut Tetapan, Rupa.",
     "clearAllFilters": "Kosongkan semua penapis",
@@ -2705,8 +2693,6 @@
     },
     "navigation": {
       "host": {
-        "open": "Buka",
-        "moreActions": "Tindakan lain",
         "opensTheTerminalHoldFor": "Membuka terminal. Tahan untuk lebih banyak.",
         "shared": "Dikongsi",
         "drag": "Seret {{name}}",
@@ -2743,8 +2729,6 @@
       "thisHostSKeyChanged": "Kunci hos ini telah berubah",
       "trustThisHost": "Percayai hos ini?",
       "trust": "Percayai",
-      "stopTest": "Hentikan ujian",
-      "testConnection": "Uji sambungan",
       "connecting": "Menyambung..."
     },
     "useHostsData": {
@@ -2828,7 +2812,6 @@
       "couldNotOpenTheSign": "Tidak dapat membuka pelayar log masuk",
       "couldNotOpenTheSign2": "Tidak dapat membuka halaman log masuk",
       "certificateProblem": "Masalah sijil",
-      "back": "Kembali",
       "signIn": "Log masuk",
       "reload": "Muat semula",
       "finishSigningInInYour": "Selesaikan log masuk dalam pelayar anda",
@@ -2991,7 +2974,6 @@
       "failedToRevokeAllSessions": "Gagal menarik balik semua sesi",
       "activeSessions": "Sesi aktif",
       "signOutAllOtherSessions": "Log keluar semua sesi lain",
-      "loading": "Memuatkan…",
       "noActiveSessionsFound": "Tiada sesi aktif ditemui.",
       "unknownDevice": "Peranti tidak dikenali",
       "lastActive": "Aktif terakhir {{lastActiveAt}}",
@@ -3002,7 +2984,6 @@
       "revoke": "Tarik balik",
       "revokeAllSessions": "Tarik balik semua sesi?",
       "thisWillSignOutEvery": "Ini akan mengeluarkan log setiap peranti. Anda akan kekal log masuk pada peranti ini.",
-      "cancel": "Batal",
       "revokeAll": "Tarik balik semua"
     },
     "apiKeys": {
@@ -3014,7 +2995,6 @@
       "failedToDeleteApiKey": "Gagal memadam kunci API",
       "apiKeys": "Kunci API",
       "newApiKey": "Kunci API baharu",
-      "loading": "Memuatkan…",
       "apiKeysAllowProgrammaticAccess": "Kunci API membolehkan akses programatik ke Termix. Rahsia hanya ditunjukkan sekali, jadi simpan dengan selamat.",
       "noApiKeysYet": "Belum ada kunci API",
       "created": "Dicipta {{createdAt}}",
@@ -3027,7 +3007,6 @@
       "apiKeyCopied": "Kunci API disalin",
       "copy": "Salin",
       "done": "Selesai",
-      "cancel": "Batal",
       "create": "Cipta",
       "name": "Nama *",
       "eGCiPipeline": "cth. paip CI",
@@ -3053,7 +3032,6 @@
       "lowPowerMode": "Mod Kuasa Rendah",
       "batterySaver": "Penjimatan bateri",
       "isOnTermixChecksConnections": "{{value}} dihidupkan. Termix memeriksa sambungan kurang kerap dan menunggu lebih lama antara cubaan sambungan semula.",
-      "backgroundSessions": "Sesi latar belakang",
       "iosStopsAppsSoonAfter": "iOS menghentikan aplikasi tidak lama selepas anda meninggalkannya, jadi sesi tidak dapat berjalan di latar belakang. Ia menyambung semula apabila anda kembali, dan tmux atau screen mengambil alih dari tempat anda berhenti."
     },
     "controls": {
@@ -3073,9 +3051,6 @@
         "passwordChanged": "Kata laluan ditukar",
         "couldNotChangeThePassword": "Tidak dapat menukar kata laluan",
         "changePassword": "Tukar kata laluan",
-        "enterYourCurrentPasswordThen": "Masukkan kata laluan semasa anda, kemudian pilih yang baharu.",
-        "cancel": "Batal",
-        "change": "Tukar",
         "currentPassword": "Kata laluan semasa",
         "newPassword": "Kata laluan baharu",
         "accountDeleted": "Akaun dipadam",
@@ -3387,7 +3362,6 @@
         "usage": "Statistik penggunaan"
       }
     },
-    "settings": "Tetapan",
     "searchSettings": "Cari tetapan",
     "noSettingsMatch": "Tiada tetapan sepadan.",
     "termixMobileV": "Termix Mobile v{{appVersion}}",
@@ -3402,7 +3376,6 @@
       "failedToSaveSnippet": "Gagal menyimpan snippet",
       "snippetDeleted": "Snippet dipadam",
       "failedToDeleteSnippet": "Gagal memadam snippet",
-      "folderNameIsRequired": "Nama folder diperlukan",
       "folderCreated": "Folder dicipta",
       "failedToCreateFolder": "Gagal mencipta folder",
       "folderDeleted": "Folder dipadam",
@@ -3412,9 +3385,7 @@
       "failedToSaveOrder": "Gagal menyimpan susunan",
       "moveUp": "Gerakkan ke atas",
       "moveDown": "Gerakkan ke bawah",
-      "runOnHosts": "Jalankan {{name}} pada hos",
       "copy": "Salin {{name}}",
-      "delete": "Padam {{name}}",
       "renameFolder": "Tukar nama folder",
       "deleteFolder": "Padam folder",
       "noSnippetsInThisFolder": "Tiada snippet dalam folder ini",
@@ -3422,7 +3393,6 @@
       "importAndExport": "Import dan eksport",
       "folder": "Folder",
       "new": "Baharu",
-      "loading": "Memuatkan…",
       "couldNotLoadSnippets": "Tidak dapat memuatkan snippet",
       "checkTheConnectionToYour": "Semak sambungan ke pelayan anda dan cuba lagi.",
       "tryAgain": "Cuba lagi",
@@ -3442,7 +3412,6 @@
       "descriptionOptional": "Penerangan (pilihan)",
       "shortDescription": "Penerangan ringkas",
       "folderOptional": "Folder (pilihan)",
-      "selectFolder": "Pilih folder",
       "noFolder": "Tiada folder",
       "targetHostsOptional": "Hos sasaran (pilihan)",
       "none": "Tiada",
@@ -3457,7 +3426,6 @@
       "deleteThisCannotBeUndone": "Padam \"{{name}}\"? Tindakan ini tidak boleh dibatalkan.",
       "renameFolder2": "Tukar nama folder",
       "rename": "Tukar Nama",
-      "folderName": "Nama folder",
       "eGSystem": "cth. Sistem",
       "newFolder": "Folder baharu",
       "deleteFolder2": "Padam folder",
@@ -3490,9 +3458,6 @@
       "notSavedOnTheServer": "Tidak disimpan pada pelayan",
       "theServerRefusedTheseChanges": "Pelayan menolak perubahan ini. Ia kekal pada {{deviceWord}} ini.",
       "tryAgain": "Cuba lagi",
-      "proxy": "Proksi",
-      "onlyNeededWhenAReverse": "Hanya diperlukan apabila proksi songsang berada di hadapan pelayan.",
-      "unlink": "Putuskan pautan",
       "unlinkThisServer": "Putuskan pautan pelayan ini",
       "minAgo": "{{value}} min lalu",
       "signedOut": "Log keluar",
@@ -3526,7 +3491,6 @@
         "brightWhite": "Putih terang",
         "customTheme": "Tema tersuai",
         "colorsAsHexLike1e1e2e": "Warna sebagai heksa, seperti #1e1e2e.",
-        "cancel": "Batal",
         "save": "Simpan",
         "isNotAHexColor": "{{label}} bukan warna heksa"
       }
@@ -3545,7 +3509,6 @@
       "theme": "Tema",
       "custom": "Tersuai",
       "font": "Fon",
-      "active": "Aktif",
       "sizeAndSpacing": "Saiz dan jarak",
       "pinchTheTerminalToChange": "Cubit terminal untuk mengubah saiznya juga. Teks besar dalam tetapan {{deviceWord}} anda akan membuatnya lebih besar.",
       "custom2": "Tersuai {{fontSize}}",
@@ -3571,7 +3534,6 @@
       "resetToDefault": "Set semula ke lalai",
       "fontSize": "Saiz fon",
       "aSizeFromTo": "Saiz dari {{MIN_FONT_SIZE}} hingga {{MAX_FONT_SIZE}}.",
-      "cancel": "Batal",
       "apply": "Terapkan",
       "resetTerminalSettings": "Set semula tetapan terminal?",
       "themeFontSizeCursorBell": "Tema, fon, saiz, kursor, loceng dan selebihnya kembali ke lalai.",
@@ -3588,7 +3550,6 @@
       "secretCopied": "Rahsia disalin",
       "backupCodesCopied": "Kod sandaran disalin",
       "twoFactorAuthentication": "Pengesahan dua faktor",
-      "loading": "Memuatkan…",
       "scanThisQrCodeWith": "Imbas kod QR ini dengan aplikasi pengesah anda (Google Authenticator, Authy, dll.), kemudian masukkan kod 6 digit untuk mengesahkan.",
       "verifyAmpEnable": "Pengesahan dan pengaktifan",
       "cancel": "Batal",

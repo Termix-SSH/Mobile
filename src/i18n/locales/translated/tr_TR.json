@@ -374,7 +374,6 @@
       "reload": "Yenile"
     },
     "pluginSettings": {
-      "loading": "Ayarlar yükleniyor",
       "forEveryone": "Sunucudaki herkes için",
       "justForYou": "Sadece sizin için",
       "couldNotSave": "Ayar kaydedilemedi",
@@ -841,7 +840,6 @@
     "tunnelCard": {
       "localEndpointCopied": "Yerel uç nokta kopyalandı",
       "tunnel": "Tünel | {{sourcePort}}",
-      "portMapping": "Bağlantı noktası eşlemesi",
       "connect": "Bağlan",
       "disconnect": "Bağlantıyı Kes",
       "cancel": "İptal",
@@ -1113,7 +1111,6 @@
         "goTo": "{{path}} konumuna git"
       },
       "fileRow": {
-        "moreActions": "Diğer işlemler",
         "moreFor": "{{name}} için diğer işlemler"
       }
     },
@@ -1307,7 +1304,6 @@
   "hostDefaults": {
     "couldNotSaveTheDefault": "Varsayılanlar kaydedilemedi",
     "couldNotResetTheDefault": "Varsayılanlar sıfırlanamadı",
-    "back": "Geri",
     "hostDefaults": "Sunucu varsayılanları",
     "newHostsStartFromThese": "Yeni sunucular bunlarla başlar",
     "managedOnTheServer": "Sunucuda yönetiliyor",
@@ -1450,7 +1446,6 @@
         "process": "İşlem"
       },
       "processesWidget": {
-        "sortBy": "{{label}}'a göre sırala",
         "processes": "İşlemler",
         "running": "{{value}} çalışıyor | {{total}}",
         "noProcessData": "İşlem verisi yok",
@@ -2423,9 +2418,7 @@
       "deleted": "\"{{name}}\" silindi",
       "couldNotDeleteTheCredential": "Kimlik bilgisi silinemedi",
       "credentials": "Kimlik Bilgileri",
-      "add": "Ekle",
       "searchCredentials": "Kimlik bilgilerini ara",
-      "clearSearch": "Aramayı temizle",
       "loadingCredentials": "Kimlik bilgileri yükleniyor...",
       "noCredentialsMatchYourSearch": "Aramanızla eşleşen kimlik bilgisi yok",
       "noCredentialsYet": "Henüz kimlik bilgisi yok",
@@ -2434,7 +2427,6 @@
       "delete": "Sil",
       "deleteCredential": "Kimlik bilgisini sil",
       "willBePermanentlyDeletedHosts": "\"{{name}}\" kalıcı olarak silinecektir. Bunu kullanan ana bilgisayarlar kayıtlı kimlik bilgilerini kaybedecektir.",
-      "cancel": "İptal",
       "hostCount_one": "{{count}} ana bilgisayar",
       "hostCount_other": "{{count}} ana bilgisayar",
       "sshKey": "SSH anahtarı",
@@ -2576,7 +2568,6 @@
         "terminalFilesAndMore": "Terminal, dosyalar ve daha fazlası",
         "connectFrom": "Bağlanma kaynağı",
         "features": "Özellikler",
-        "otherProtocols": "Diğer protokoller",
         "more": "Daha fazla",
         "theTestRunsFromThis": "Test bu {{deviceWord}} üzerinden çalışır. Bu ana makine sunucu üzerinden bağlanır, bu nedenle {{deviceWord}} ona ulaşamadığında bile çalışmaya devam edebilir.",
         "saveAndConnect": "Kaydet ve bağlan",
@@ -2682,7 +2673,6 @@
     "dragAHostByIts": "Ana bilgisayarı klasörünün içinde taşımak için tutma yeriinden sürükleyin.",
     "done": "Tamam",
     "filterHosts": "Ana bilgisayarları filtrele",
-    "clearFilterText": "Filtre metnini temizle",
     "sortHosts": "Ana bilgisayarları sırala",
     "removeFilter": "{{value}} filtresini kaldır",
     "loadingHosts": "Ana bilgisayarlar yükleniyor…",
@@ -2691,13 +2681,11 @@
     "leaveItEmptyToTake": "Ana bilgisayarları klasörlerden çıkarmak için boş bırakın.",
     "folderLikeProdWeb": "Prod / Web gibi bir klasör",
     "move": "Taşı",
-    "hosts": "Ana bilgisayarlar",
     "selectHosts": "Ana bilgisayarları seç",
     "reorderHosts": "Ana bilgisayarları yeniden sırala",
     "customizeList": "Listeyi özelleştir",
     "chooseWhatEachHostRow": "Her ana bilgisayar satırının ne göstereceğini seçin",
     "credentials2": "Kimlik Bilgileri",
-    "savedPasswordsAndKeys": "Kaydedilmiş şifreler ve anahtarlar",
     "refresh": "Yenile",
     "rowDensityFollowsSettingsAppearance": "Satır yoğunluğu Ayarlar, Görünüm'e uyar.",
     "clearAllFilters": "Tüm filtreleri temizle",
@@ -2721,8 +2709,6 @@
     },
     "navigation": {
       "host": {
-        "open": "Aç",
-        "moreActions": "Daha fazla işlem",
         "opensTheTerminalHoldFor": "Terminali açar. Daha fazla seçenek için basılı tutun.",
         "shared": "Paylaşılan",
         "drag": "{{name}} sürükle",
@@ -2761,8 +2747,6 @@
       "thisHostSKeyChanged": "Bu sunucunun anahtarı değişti",
       "trustThisHost": "Bu sunucuya güvenilsin mi?",
       "trust": "Güven",
-      "stopTest": "Testi durdur",
-      "testConnection": "Bağlantıyı test et",
       "connecting": "Bağlanılıyor..."
     },
     "useHostsData": {
@@ -2848,7 +2832,6 @@
       "couldNotOpenTheSign": "Giriş tarayıcısı açılamadı",
       "couldNotOpenTheSign2": "Giriş sayfası açılamadı",
       "certificateProblem": "Sertifika sorunu",
-      "back": "Geri",
       "signIn": "Giriş yap",
       "reload": "Yenile",
       "finishSigningInInYour": "Tarayıcınızda girişi tamamlayın",
@@ -3011,7 +2994,6 @@
       "failedToRevokeAllSessions": "Tüm oturumlar iptal edilemedi",
       "activeSessions": "Aktif oturumlar",
       "signOutAllOtherSessions": "Diğer tüm oturumlardan çık",
-      "loading": "Yükleniyor…",
       "noActiveSessionsFound": "Aktif oturum bulunamadı.",
       "unknownDevice": "Bilinmeyen cihaz",
       "lastActive": "Son aktif {{lastActiveAt}}",
@@ -3022,7 +3004,6 @@
       "revoke": "İptal et",
       "revokeAllSessions": "Tüm oturumlar iptal edilsin mi?",
       "thisWillSignOutEvery": "Bu işlem tüm cihazlardan çıkış yapacaktır. Bu cihazda oturumunuz açık kalacaktır.",
-      "cancel": "İptal",
       "revokeAll": "Tümünü iptal et"
     },
     "apiKeys": {
@@ -3034,7 +3015,6 @@
       "failedToDeleteApiKey": "API anahtarı silinemedi",
       "apiKeys": "API anahtarları",
       "newApiKey": "Yeni API anahtarı",
-      "loading": "Yükleniyor…",
       "apiKeysAllowProgrammaticAccess": "API anahtarları, Termix'e programlı erişim sağlar. Gizli anahtar yalnızca bir kez gösterilir, bu yüzden onu güvenli bir şekilde saklayın.",
       "noApiKeysYet": "Henüz API anahtarı yok",
       "created": "Oluşturulma {{createdAt}}",
@@ -3047,7 +3027,6 @@
       "apiKeyCopied": "API anahtarı kopyalandı",
       "copy": "Kopyala",
       "done": "Tamam",
-      "cancel": "İptal",
       "create": "Oluştur",
       "name": "Ad *",
       "eGCiPipeline": "örn. CI hattı",
@@ -3073,7 +3052,6 @@
       "lowPowerMode": "Düşük Güç Modu",
       "batterySaver": "Pil tasarrufu",
       "isOnTermixChecksConnections": "{{value}} açık. Termix bağlantıları daha az sıklıkla kontrol eder ve yeniden bağlanma denemeleri arasında daha uzun bekler.",
-      "backgroundSessions": "Arka plan oturumları",
       "iosStopsAppsSoonAfter": "iOS, uygulamalardan ayrıldıktan kısa süre sonra uygulamaları durdurur, bu nedenle oturumlar arka planda çalışamaz. Geri döndüğünüzde yeniden bağlanırlar ve tmux veya screen kaldığınız yerden devam eder."
     },
     "controls": {
@@ -3093,9 +3071,6 @@
         "passwordChanged": "Şifre değiştirildi",
         "couldNotChangeThePassword": "Şifre değiştirilemedi",
         "changePassword": "Şifreyi değiştir",
-        "enterYourCurrentPasswordThen": "Mevcut şifrenizi girin, ardından yeni bir şifre seçin.",
-        "cancel": "İptal",
-        "change": "Değiştir",
         "currentPassword": "Mevcut şifre",
         "newPassword": "Yeni şifre",
         "accountDeleted": "Hesap silindi",
@@ -3407,7 +3382,6 @@
         "usage": "Kullanım istatistikleri"
       }
     },
-    "settings": "Ayarlar",
     "searchSettings": "Ayarları ara",
     "noSettingsMatch": "Eşleşen ayar bulunamadı.",
     "termixMobileV": "Termix Mobil v{{appVersion}}",
@@ -3422,7 +3396,6 @@
       "failedToSaveSnippet": "Kod parçası kaydedilemedi",
       "snippetDeleted": "Kod parçası silindi",
       "failedToDeleteSnippet": "Kod parçası silinemedi",
-      "folderNameIsRequired": "Klasör adı gerekli",
       "folderCreated": "Klasör oluşturuldu",
       "failedToCreateFolder": "Klasör oluşturulamadı",
       "folderDeleted": "Klasör silindi",
@@ -3432,9 +3405,7 @@
       "failedToSaveOrder": "Sıra kaydedilemedi",
       "moveUp": "Yukarı taşı",
       "moveDown": "Aşağı taşı",
-      "runOnHosts": "{{name}} kod parçasını sunucularda çalıştır",
       "copy": "{{name}} kod parçasını kopyala",
-      "delete": "{{name}} kod parçasını sil",
       "renameFolder": "Klasörü yeniden adlandır",
       "deleteFolder": "Klasörü sil",
       "noSnippetsInThisFolder": "Bu klasörde kod parçası yok",
@@ -3442,7 +3413,6 @@
       "importAndExport": "İçe ve dışa aktar",
       "folder": "Klasör",
       "new": "Yeni",
-      "loading": "Yükleniyor…",
       "couldNotLoadSnippets": "Kod parçaları yüklenemedi",
       "checkTheConnectionToYour": "Sunucunuza olan bağlantıyı kontrol edin ve tekrar deneyin.",
       "tryAgain": "Tekrar dene",
@@ -3462,7 +3432,6 @@
       "descriptionOptional": "Açıklama (isteğe bağlı)",
       "shortDescription": "Kısa açıklama",
       "folderOptional": "Klasör (isteğe bağlı)",
-      "selectFolder": "Klasör seç",
       "noFolder": "Klasör yok",
       "targetHostsOptional": "Hedef sunucular (isteğe bağlı)",
       "none": "Hiçbiri",
@@ -3477,7 +3446,6 @@
       "deleteThisCannotBeUndone": "\"{{name}}\" silinsin mi? Bu işlem geri alınamaz.",
       "renameFolder2": "Klasörü yeniden adlandır",
       "rename": "Yeniden Adlandır",
-      "folderName": "Klasör adı",
       "eGSystem": "örn. Sistem",
       "newFolder": "Yeni klasör",
       "deleteFolder2": "Klasörü sil",
@@ -3510,9 +3478,6 @@
       "notSavedOnTheServer": "Sunucuda kaydedilmedi",
       "theServerRefusedTheseChanges": "Sunucu bu değişiklikleri reddetti. Bunlar bu {{deviceWord}} üzerinde kalır.",
       "tryAgain": "Tekrar dene",
-      "proxy": "Proxy",
-      "onlyNeededWhenAReverse": "Yalnızca sunucunun önünde bir ters proxy olduğunda gereklidir.",
-      "unlink": "Bağlantıyı kaldır",
       "unlinkThisServer": "Bu sunucunun bağlantısını kaldır",
       "minAgo": "{{value}} dakika önce",
       "signedOut": "Oturum kapatıldı",
@@ -3546,7 +3511,6 @@
         "brightWhite": "Açık beyaz",
         "customTheme": "Özel tema",
         "colorsAsHexLike1e1e2e": "Renkler onaltılık olarak, örneğin #1e1e2e.",
-        "cancel": "İptal",
         "save": "Kaydet",
         "isNotAHexColor": "{{label}} onaltılık bir renk değil"
       }
@@ -3565,7 +3529,6 @@
       "theme": "Tema",
       "custom": "Özel",
       "font": "Yazı tipi",
-      "active": "Etkin",
       "sizeAndSpacing": "Boyut ve boşluk",
       "pinchTheTerminalToChange": "Terminal boyutunu da değiştirmek için terminali sıkıştırın. {{deviceWord}} ayarlarınızdaki büyük metin, boyutu daha da büyütür.",
       "custom2": "Özel {{fontSize}}",
@@ -3591,7 +3554,6 @@
       "resetToDefault": "Varsayılana sıfırla",
       "fontSize": "Yazı tipi boyutu",
       "aSizeFromTo": "{{MIN_FONT_SIZE}} ile {{MAX_FONT_SIZE}} arasında bir boyut.",
-      "cancel": "İptal",
       "apply": "Uygula",
       "resetTerminalSettings": "Terminal ayarları sıfırlansın mı?",
       "themeFontSizeCursorBell": "Tema, yazı tipi, boyut, imleç, zil ve geri kalanı varsayılana döner.",
@@ -3608,7 +3570,6 @@
       "secretCopied": "Gizli anahtar kopyalandı",
       "backupCodesCopied": "Yedek kodlar kopyalandı",
       "twoFactorAuthentication": "İki faktörlü kimlik doğrulama",
-      "loading": "Yükleniyor…",
       "scanThisQrCodeWith": "Bu QR kodunu doğrulayıcı uygulamanızla (Google Authenticator, Authy vb.) tarayın, ardından onaylamak için 6 haneli kodu girin.",
       "verifyAmpEnable": "Doğrula ve etkinleştir",
       "cancel": "İptal",

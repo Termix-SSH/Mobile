@@ -374,7 +374,6 @@
       "reload": "Ladda om"
     },
     "pluginSettings": {
-      "loading": "Laddar inställningar",
       "forEveryone": "För alla på servern",
       "justForYou": "Endast för dig",
       "couldNotSave": "Kunde inte spara inställningen",
@@ -841,7 +840,6 @@
     "tunnelCard": {
       "localEndpointCopied": "Lokal ändpunkt kopierad",
       "tunnel": "Tunnel | {{sourcePort}}",
-      "portMapping": "Portmappning",
       "connect": "Anslut",
       "disconnect": "Koppla från",
       "cancel": "Avbryt",
@@ -1113,7 +1111,6 @@
         "goTo": "Gå till {{path}}"
       },
       "fileRow": {
-        "moreActions": "Fler åtgärder",
         "moreFor": "Fler åtgärder för {{name}}"
       }
     },
@@ -1307,7 +1304,6 @@
   "hostDefaults": {
     "couldNotSaveTheDefault": "Kunde inte spara standardvärdet",
     "couldNotResetTheDefault": "Kunde inte återställa standardvärdet",
-    "back": "Tillbaka",
     "hostDefaults": "Värdstandarder",
     "newHostsStartFromThese": "Nya värdar startar med dessa",
     "managedOnTheServer": "Hanteras på servern",
@@ -1450,7 +1446,6 @@
         "process": "Process"
       },
       "processesWidget": {
-        "sortBy": "Sortera efter {{label}}",
         "processes": "Processer",
         "running": "{{value}} körs | {{total}}",
         "noProcessData": "Ingen processdata",
@@ -2423,9 +2418,7 @@
       "deleted": "Tog bort \"{{name}}\"",
       "couldNotDeleteTheCredential": "Kunde inte ta bort anmälningsuppgiften",
       "credentials": "Anmälningsuppgifter",
-      "add": "Lägg till",
       "searchCredentials": "Sök bland anmälningsuppgifter",
-      "clearSearch": "Rensa sökning",
       "loadingCredentials": "Laddar anmälningsuppgifter...",
       "noCredentialsMatchYourSearch": "Inga anmälningsuppgifter matchar din sökning",
       "noCredentialsYet": "Inga anmälningsuppgifter ännu",
@@ -2434,7 +2427,6 @@
       "delete": "Ta bort",
       "deleteCredential": "Ta bort anmälningsuppgift",
       "willBePermanentlyDeletedHosts": "\"{{name}}\" kommer att tas bort permanent. Värdar som använder den förlorar sina sparade anmälningsuppgifter.",
-      "cancel": "Avbryt",
       "hostCount_one": "{{count}} värd",
       "hostCount_other": "{{count}} värdar",
       "sshKey": "SSH-nyckel",
@@ -2576,7 +2568,6 @@
         "terminalFilesAndMore": "Terminal, filer och mer",
         "connectFrom": "Anslut från",
         "features": "Funktioner",
-        "otherProtocols": "Andra protokoll",
         "more": "Mer",
         "theTestRunsFromThis": "Testet körs från den här {{deviceWord}}. Den här värdmaskinen ansluter via servern, så den kan fortfarande fungera när {{deviceWord}} inte kan nå den.",
         "saveAndConnect": "Spara och anslut",
@@ -2682,7 +2673,6 @@
     "dragAHostByIts": "Dra en värd via dess grepp för att flytta den inom mappen.",
     "done": "Klar",
     "filterHosts": "Filtrera värdar",
-    "clearFilterText": "Rensa filtertext",
     "sortHosts": "Sortera värdar",
     "removeFilter": "Ta bort filtret {{value}}",
     "loadingHosts": "Laddar värdar…",
@@ -2691,13 +2681,11 @@
     "leaveItEmptyToTake": "Lämna tomt för att ta bort värdarna från mappar.",
     "folderLikeProdWeb": "Mapp, t.ex. Prod / Web",
     "move": "Flytta",
-    "hosts": "Värdar",
     "selectHosts": "Välj värdar",
     "reorderHosts": "Ändra ordning på värdar",
     "customizeList": "Anpassa lista",
     "chooseWhatEachHostRow": "Välj vad varje värdrad visar",
     "credentials2": "Inloggningsuppgifter",
-    "savedPasswordsAndKeys": "Sparade lösenord och nycklar",
     "refresh": "Uppdatera",
     "rowDensityFollowsSettingsAppearance": "Radtäthet följer Inställningar, Utseende.",
     "clearAllFilters": "Rensa alla filter",
@@ -2721,8 +2709,6 @@
     },
     "navigation": {
       "host": {
-        "open": "Öppna",
-        "moreActions": "Fler åtgärder",
         "opensTheTerminalHoldFor": "Öppnar terminalen. Håll in för mer.",
         "shared": "Delad",
         "drag": "Dra {{name}}",
@@ -2761,8 +2747,6 @@
       "thisHostSKeyChanged": "Värdens nyckel har ändrats",
       "trustThisHost": "Lita på denna värd?",
       "trust": "Lita på",
-      "stopTest": "Stoppa test",
-      "testConnection": "Testa anslutning",
       "connecting": "Ansluter..."
     },
     "useHostsData": {
@@ -2848,7 +2832,6 @@
       "couldNotOpenTheSign": "Kunde inte öppna inloggningswebbläsaren",
       "couldNotOpenTheSign2": "Kunde inte öppna inloggningssidan",
       "certificateProblem": "Certifikatproblem",
-      "back": "Tillbaka",
       "signIn": "Logga in",
       "reload": "Ladda om",
       "finishSigningInInYour": "Slutför inloggningen i webbläsaren",
@@ -3011,7 +2994,6 @@
       "failedToRevokeAllSessions": "Kunde inte återkalla alla sessioner",
       "activeSessions": "Aktiva sessioner",
       "signOutAllOtherSessions": "Logga ut från alla andra sessioner",
-      "loading": "Laddar…",
       "noActiveSessionsFound": "Inga aktiva sessioner hittades.",
       "unknownDevice": "Okänd enhet",
       "lastActive": "Senast aktiv {{lastActiveAt}}",
@@ -3022,7 +3004,6 @@
       "revoke": "Återkalla",
       "revokeAllSessions": "Återkalla alla sessioner?",
       "thisWillSignOutEvery": "Detta kommer att logga ut alla enheter. Du förblir inloggad på denna enhet.",
-      "cancel": "Avbryt",
       "revokeAll": "Återkalla alla"
     },
     "apiKeys": {
@@ -3034,7 +3015,6 @@
       "failedToDeleteApiKey": "Kunde inte ta bort API-nyckel",
       "apiKeys": "API-nycklar",
       "newApiKey": "Ny API-nyckel",
-      "loading": "Laddar…",
       "apiKeysAllowProgrammaticAccess": "API-nycklar möjliggör programmatisk åtkomst till Termix. Hemligheten visas bara en gång, så spara den säkert.",
       "noApiKeysYet": "Inga API-nycklar ännu",
       "created": "Skapad {{createdAt}}",
@@ -3047,7 +3027,6 @@
       "apiKeyCopied": "API-nyckel kopierad",
       "copy": "Kopiera",
       "done": "Klar",
-      "cancel": "Avbryt",
       "create": "Skapa",
       "name": "Namn *",
       "eGCiPipeline": "t.ex. CI-pipeline",
@@ -3073,7 +3052,6 @@
       "lowPowerMode": "Lågströmsläge",
       "batterySaver": "Batterisparläge",
       "isOnTermixChecksConnections": "{{value}} är på. Termix kontrollerar anslutningar mindre ofta och väntar längre mellan återanslutningsförsök.",
-      "backgroundSessions": "Bakgrundssessioner",
       "iosStopsAppsSoonAfter": "iOS stoppar appar strax efter att du lämnat dem, så sessioner kan inte köras i bakgrunden. De ansluter igen när du kommer tillbaka, och tmux eller screen tar upp där du slutade."
     },
     "controls": {
@@ -3093,9 +3071,6 @@
         "passwordChanged": "Lösenordet har ändrats",
         "couldNotChangeThePassword": "Kunde inte ändra lösenordet",
         "changePassword": "Ändra lösenord",
-        "enterYourCurrentPasswordThen": "Ange ditt nuvarande lösenord och välj sedan ett nytt.",
-        "cancel": "Avbryt",
-        "change": "Ändra",
         "currentPassword": "Nuvarande lösenord",
         "newPassword": "Nytt lösenord",
         "accountDeleted": "Kontot har raderats",
@@ -3407,7 +3382,6 @@
         "usage": "Användningsstatistik"
       }
     },
-    "settings": "Inställningar",
     "searchSettings": "Sök i inställningar",
     "noSettingsMatch": "Inga inställningar matchar.",
     "termixMobileV": "Termix Mobile v{{appVersion}}",
@@ -3422,7 +3396,6 @@
       "failedToSaveSnippet": "Kunde inte spara snippet",
       "snippetDeleted": "Snippet raderat",
       "failedToDeleteSnippet": "Kunde inte radera snippet",
-      "folderNameIsRequired": "Mappnamn krävs",
       "folderCreated": "Mapp skapad",
       "failedToCreateFolder": "Kunde inte skapa mapp",
       "folderDeleted": "Mapp raderad",
@@ -3432,9 +3405,7 @@
       "failedToSaveOrder": "Kunde inte spara ordning",
       "moveUp": "Flytta upp",
       "moveDown": "Flytta ner",
-      "runOnHosts": "Kör {{name}} på servrar",
       "copy": "Kopiera {{name}}",
-      "delete": "Ta bort {{name}}",
       "renameFolder": "Byt namn på mapp",
       "deleteFolder": "Ta bort mapp",
       "noSnippetsInThisFolder": "Inga snippets i den här mappen",
@@ -3442,7 +3413,6 @@
       "importAndExport": "Importera och exportera",
       "folder": "Mapp",
       "new": "Ny",
-      "loading": "Laddar…",
       "couldNotLoadSnippets": "Kunde inte ladda snippets",
       "checkTheConnectionToYour": "Kontrollera anslutningen till din server och försök igen.",
       "tryAgain": "Försök igen",
@@ -3462,7 +3432,6 @@
       "descriptionOptional": "Beskrivning (valfritt)",
       "shortDescription": "Kort beskrivning",
       "folderOptional": "Mapp (valfritt)",
-      "selectFolder": "Välj mapp",
       "noFolder": "Ingen mapp",
       "targetHostsOptional": "Målserver (valfritt)",
       "none": "Ingen",
@@ -3477,7 +3446,6 @@
       "deleteThisCannotBeUndone": "Ta bort \"{{name}}\"? Detta kan inte ångras.",
       "renameFolder2": "Byt namn på mapp",
       "rename": "Byt namn",
-      "folderName": "Mappnamn",
       "eGSystem": "t.ex. System",
       "newFolder": "Ny mapp",
       "deleteFolder2": "Ta bort mapp",
@@ -3510,9 +3478,6 @@
       "notSavedOnTheServer": "Inte sparad på servern",
       "theServerRefusedTheseChanges": "Servern avvisade dessa ändringar. De finns kvar på den här {{deviceWord}}.",
       "tryAgain": "Försök igen",
-      "proxy": "Proxy",
-      "onlyNeededWhenAReverse": "Endast nödvändigt när en omvänd proxy sitter framför servern.",
-      "unlink": "Koppla bort",
       "unlinkThisServer": "Koppla bort denna server",
       "minAgo": "för {{value}} min sedan",
       "signedOut": "Utloggad",
@@ -3546,7 +3511,6 @@
         "brightWhite": "Ljus vit",
         "customTheme": "Anpassat tema",
         "colorsAsHexLike1e1e2e": "Färger som hex, t.ex. #1e1e2e.",
-        "cancel": "Avbryt",
         "save": "Spara",
         "isNotAHexColor": "{{label}} är inte en hex-färg"
       }
@@ -3565,7 +3529,6 @@
       "theme": "Tema",
       "custom": "Anpassad",
       "font": "Typsnitt",
-      "active": "Aktiv",
       "sizeAndSpacing": "Storlek och avstånd",
       "pinchTheTerminalToChange": "Använd pinch-geste på terminalen för att ändra storleken också. Stor text i dina {{deviceWord}}-inställningar gör den större.",
       "custom2": "Anpassad {{fontSize}}",
@@ -3591,7 +3554,6 @@
       "resetToDefault": "Återställ till standard",
       "fontSize": "Teckenstorlek",
       "aSizeFromTo": "En storlek från {{MIN_FONT_SIZE}} till {{MAX_FONT_SIZE}}.",
-      "cancel": "Avbryt",
       "apply": "Verkställ",
       "resetTerminalSettings": "Återställ terminalinställningar?",
       "themeFontSizeCursorBell": "Tema, typsnitt, storlek, markör, klocka och resten återgår till standardvärdena.",
@@ -3608,7 +3570,6 @@
       "secretCopied": "Hemlighet kopierad",
       "backupCodesCopied": "Reservkoder kopierade",
       "twoFactorAuthentication": "Tvåfaktorsautentisering",
-      "loading": "Laddar…",
       "scanThisQrCodeWith": "Skanna denna QR-kod med din autentiseringsapp (Google Authenticator, Authy, etc.) och ange sedan 6-siffriga koden för att bekräfta.",
       "verifyAmpEnable": "Verifiera och aktivera",
       "cancel": "Avbryt",

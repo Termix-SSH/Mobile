@@ -374,7 +374,6 @@
       "reload": "Herlaai"
     },
     "pluginSettings": {
-      "loading": "Laai instellings",
       "forEveryone": "Vir almal op die bediener",
       "justForYou": "Net vir jou",
       "couldNotSave": "Kon nie die instelling stoor nie",
@@ -841,7 +840,6 @@
     "tunnelCard": {
       "localEndpointCopied": "Plaaslike eindpunt gekopieer",
       "tunnel": "Tunnel | {{sourcePort}}",
-      "portMapping": "Poorttoewysing",
       "connect": "Koppel",
       "disconnect": "Ontkoppel",
       "cancel": "Kanselleer",
@@ -1113,7 +1111,6 @@
         "goTo": "Gaan na {{path}}"
       },
       "fileRow": {
-        "moreActions": "Meer aksies",
         "moreFor": "Meer vir {{name}}"
       }
     },
@@ -1307,7 +1304,6 @@
   "hostDefaults": {
     "couldNotSaveTheDefault": "Kon nie die verstek opmaak nie",
     "couldNotResetTheDefault": "Kon nie die verstek herstel nie",
-    "back": "Terug",
     "hostDefaults": "Gasheer-verstekke",
     "newHostsStartFromThese": "Nuwe gasheer begin met hierdie",
     "managedOnTheServer": "Bestuur op die bediener",
@@ -1450,7 +1446,6 @@
         "process": "Proses"
       },
       "processesWidget": {
-        "sortBy": "Sorteer volgens {{label}}",
         "processes": "Prosesse",
         "running": "{{value}} loop | {{total}}",
         "noProcessData": "Geen prosesdata nie",
@@ -2423,9 +2418,7 @@
       "deleted": "Het \"{{name}}\" verwyder",
       "couldNotDeleteTheCredential": "Kon nie die geloofsbriewe verwyder nie",
       "credentials": "Geloofsbriewe",
-      "add": "Voeg by",
       "searchCredentials": "Soek geloofsbriewe",
-      "clearSearch": "Vee soek uit",
       "loadingCredentials": "Laai geloofsbriewe...",
       "noCredentialsMatchYourSearch": "Geen geloofsbriewe pas by jou soek nie",
       "noCredentialsYet": "Nog geen geloofsbriewe nie",
@@ -2434,7 +2427,6 @@
       "delete": "Verwyder",
       "deleteCredential": "Verwyder geloofsbriewe",
       "willBePermanentlyDeletedHosts": "\"{{name}}\" sal permanent verwyder word. Gashere wat dit gebruik, sal hul opgeslaan geloofsbriewe verloor.",
-      "cancel": "Kanselleer",
       "hostCount_one": "{{count}} gasheer",
       "hostCount_other": "{{count}} gashere",
       "sshKey": "SSH-sleutel",
@@ -2576,7 +2568,6 @@
         "terminalFilesAndMore": "Terminaal, lêers en meer",
         "connectFrom": "Verbind vanaf",
         "features": "Eienskappe",
-        "otherProtocols": "Ander protokolle",
         "more": "Meer",
         "theTestRunsFromThis": "Die toets word vanaf hierdie {{deviceWord}} uitgevoer. Hierdie host verbind deur die bediener, so dit kan steeds werk wanneer die {{deviceWord}} dit nie kan bereik nie.",
         "saveAndConnect": "Stoor en verbind",
@@ -2682,7 +2673,6 @@
     "dragAHostByIts": "Sleep 'n gasheer aan die greep om dit binne die gids te beweeg.",
     "done": "Klaar",
     "filterHosts": "Filter gasheer",
-    "clearFilterText": "Vee filterteks uit",
     "sortHosts": "Rangskik gasheer",
     "removeFilter": "Verwyder filter {{value}}",
     "loadingHosts": "Laai gasheer…",
@@ -2691,13 +2681,11 @@
     "leaveItEmptyToTake": "Laat dit leeg om die gasheer uit gidse te haal.",
     "folderLikeProdWeb": "Gids, soos Prod / Web",
     "move": "Beweeg",
-    "hosts": "Gasheer",
     "selectHosts": "Kies gasheer",
     "reorderHosts": "Herrangskik gasheer",
     "customizeList": "Pas lys aan",
     "chooseWhatEachHostRow": "Kies wat elke gasheer-ry wys",
     "credentials2": "Geloofsbewyse",
-    "savedPasswordsAndKeys": "Opgeslate wagwoorde en sleutels",
     "refresh": "Verfris",
     "rowDensityFollowsSettingsAppearance": "Ry digtheid volg Instellings, Uiterlik.",
     "clearAllFilters": "Vee alle filters uit",
@@ -2721,8 +2709,6 @@
     },
     "navigation": {
       "host": {
-        "open": "Maak oop",
-        "moreActions": "Meer aksies",
         "opensTheTerminalHoldFor": "Maak die terminaal oop. Hou vir meer.",
         "shared": "Gedeel",
         "drag": "Sleep {{name}}",
@@ -2761,8 +2747,6 @@
       "thisHostSKeyChanged": "Hierdie gasheerder se sleutel het verander",
       "trustThisHost": "Vertrou hierdie gasheerder?",
       "trust": "Vertrou",
-      "stopTest": "Stop toets",
-      "testConnection": "Toets verbinding",
       "connecting": "Koppel tans..."
     },
     "useHostsData": {
@@ -2848,7 +2832,6 @@
       "couldNotOpenTheSign": "Kon nie die aanmeldblaaier oopmaak nie",
       "couldNotOpenTheSign2": "Kon nie die aanmeldblad oopmaak nie",
       "certificateProblem": "Sertifikaatprobleem",
-      "back": "Terug",
       "signIn": "Meld aan",
       "reload": "Herlaai",
       "finishSigningInInYour": "Voltooi aanmelding in jou blaaier",
@@ -3011,7 +2994,6 @@
       "failedToRevokeAllSessions": "Kon nie alle sessies herroep nie",
       "activeSessions": "Aktiewe sessies",
       "signOutAllOtherSessions": "Teken uit van alle ander sessies",
-      "loading": "Laai tans…",
       "noActiveSessionsFound": "Geen aktiewe sessies gevind nie.",
       "unknownDevice": "Onbekende toestel",
       "lastActive": "Laas aktief {{lastActiveAt}}",
@@ -3022,7 +3004,6 @@
       "revoke": "Herroep",
       "revokeAllSessions": "Herroep alle sessies?",
       "thisWillSignOutEvery": "Dit sal elke toestel uitteken. Jy sal op hierdie toestel aangemeld bly.",
-      "cancel": "Kanselleer",
       "revokeAll": "Herroep almal"
     },
     "apiKeys": {
@@ -3034,7 +3015,6 @@
       "failedToDeleteApiKey": "Kon nie API-sleutel verwyder nie",
       "apiKeys": "API-sleutels",
       "newApiKey": "Nuwe API-sleutel",
-      "loading": "Laai tans…",
       "apiKeysAllowProgrammaticAccess": "API-sleutels stel programmatiese toegang tot Termix moontlik. Die geheim word slegs een keer vertoon, so stoor dit veilig.",
       "noApiKeysYet": "Nog geen API-sleutels nie",
       "created": "Geskep {{createdAt}}",
@@ -3047,7 +3027,6 @@
       "apiKeyCopied": "API-sleutel gekopieer",
       "copy": "Kopieer",
       "done": "Klaar",
-      "cancel": "Kanselleer",
       "create": "Skep",
       "name": "Naam *",
       "eGCiPipeline": "bv. CI-pyplyn",
@@ -3073,7 +3052,6 @@
       "lowPowerMode": "Laagkragmodus",
       "batterySaver": "Batteryspaarder",
       "isOnTermixChecksConnections": "{{value}} is aan. Termix kontroleer verbindinge minder gereeld en wag langer tussen herkoppel-pogings.",
-      "backgroundSessions": "Agtergrondsessies",
       "iosStopsAppsSoonAfter": "iOS stop apps kort nadat jy hulle verlaat, dus kan sessies nie in die agtergrond loop nie. Hulle herkoppel wanneer jy terugkeer, en tmux of screen neem op waar jy gebleef het."
     },
     "controls": {
@@ -3093,9 +3071,6 @@
         "passwordChanged": "Wagwoord verander",
         "couldNotChangeThePassword": "Kon nie die wagwoord verander nie",
         "changePassword": "Verander wagwoord",
-        "enterYourCurrentPasswordThen": "Voer jou huidige wagwoord in, en kies dan 'n nuwe een.",
-        "cancel": "Kanselleer",
-        "change": "Verander",
         "currentPassword": "Huidige wagwoord",
         "newPassword": "Nuwe wagwoord",
         "accountDeleted": "Rekening verwyder",
@@ -3407,7 +3382,6 @@
         "usage": "Gebruiksstatistieke"
       }
     },
-    "settings": "Instellings",
     "searchSettings": "Soek instellings",
     "noSettingsMatch": "Geen instellings pas nie.",
     "termixMobileV": "Termix Mobile v{{appVersion}}",
@@ -3422,7 +3396,6 @@
       "failedToSaveSnippet": "Kon nie snippet stoor nie",
       "snippetDeleted": "Snippet verwyder",
       "failedToDeleteSnippet": "Kon nie snippet verwyder nie",
-      "folderNameIsRequired": "Map naam is verpligtend",
       "folderCreated": "Map geskep",
       "failedToCreateFolder": "Kon nie map skep nie",
       "folderDeleted": "Map verwyder",
@@ -3432,9 +3405,7 @@
       "failedToSaveOrder": "Kon nie volgorde stoor nie",
       "moveUp": "Beweeg op",
       "moveDown": "Beweeg af",
-      "runOnHosts": "Voer {{name}} uit op bedieners",
       "copy": "Kopieer {{name}}",
-      "delete": "Verwyder {{name}}",
       "renameFolder": "Hernoem map",
       "deleteFolder": "Verwyder map",
       "noSnippetsInThisFolder": "Geen snippets in hierdie map nie",
@@ -3442,7 +3413,6 @@
       "importAndExport": "Invoer en uitvoer",
       "folder": "Map",
       "new": "Nuut",
-      "loading": "Laai tans…",
       "couldNotLoadSnippets": "Kon nie snippets laai nie",
       "checkTheConnectionToYour": "Kontroleer die verbinding na jou bediener en probeer weer.",
       "tryAgain": "Probeer weer",
@@ -3462,7 +3432,6 @@
       "descriptionOptional": "Beskrywing (opsioneel)",
       "shortDescription": "Kort beskrywing",
       "folderOptional": "Gids (opsioneel)",
-      "selectFolder": "Kies gids",
       "noFolder": "Geen gids nie",
       "targetHostsOptional": "Teikenhoste (opsioneel)",
       "none": "Geen",
@@ -3477,7 +3446,6 @@
       "deleteThisCannotBeUndone": "Vee \"{{name}}\" uit? Dit kan nie ongedaan gemaak word nie.",
       "renameFolder2": "Hernoem gids",
       "rename": "Hernoem",
-      "folderName": "Gidsnaam",
       "eGSystem": "bv. Stelsel",
       "newFolder": "Nuwe gids",
       "deleteFolder2": "Verwyder gids",
@@ -3510,9 +3478,6 @@
       "notSavedOnTheServer": "Nie op die bediener gestoor nie",
       "theServerRefusedTheseChanges": "Die bediener het hierdie veranderinge geweier. Hulle bly op hierdie {{deviceWord}}.",
       "tryAgain": "Probeer weer",
-      "proxy": "Proksy",
-      "onlyNeededWhenAReverse": "Slegs nodig wanneer 'n omgekeerde proksy voor die bediener sit.",
-      "unlink": "Ontkoppel",
       "unlinkThisServer": "Ontkoppel hierdie bediener",
       "minAgo": "{{value}} min gelede",
       "signedOut": "Uitgelog",
@@ -3546,7 +3511,6 @@
         "brightWhite": "Helder wit",
         "customTheme": "Aangepaste tema",
         "colorsAsHexLike1e1e2e": "Kleure as heks, soos #1e1e2e.",
-        "cancel": "Kanselleer",
         "save": "Stoor",
         "isNotAHexColor": "{{label}} is nie 'n hekskleur nie"
       }
@@ -3565,7 +3529,6 @@
       "theme": "Tema",
       "custom": "Aangepas",
       "font": "Lettertipe",
-      "active": "Aktief",
       "sizeAndSpacing": "Grootte en spasie",
       "pinchTheTerminalToChange": "Knyp die terminaal om die grootte ook te verander. Groot teks in jou {{deviceWord}}-instellings maak dit groter.",
       "custom2": "Aangepas {{fontSize}}",
@@ -3591,7 +3554,6 @@
       "resetToDefault": "Stel terug na verstek",
       "fontSize": "Lettertipegrootte",
       "aSizeFromTo": "'n Grootte van {{MIN_FONT_SIZE}} tot {{MAX_FONT_SIZE}}.",
-      "cancel": "Kanselleer",
       "apply": "Pas toe",
       "resetTerminalSettings": "Stel terminaalinstellings terug?",
       "themeFontSizeCursorBell": "Tema, lettertipe, grootte, cursor, klok en die res gaan terug na die verstek.",
@@ -3608,7 +3570,6 @@
       "secretCopied": "Geheim gekopieer",
       "backupCodesCopied": "Rugsteunkodes gekopieer",
       "twoFactorAuthentication": "Twee-faktor-verifikasie",
-      "loading": "Laai tans…",
       "scanThisQrCodeWith": "Skandeer hierdie QR-kode met jou verifikasie-app (Google Authenticator, Authy, ens.), en voer dan die 6-syfer kode in om te bevestig.",
       "verifyAmpEnable": "Verifieer en skakel aan",
       "cancel": "Kanselleer",

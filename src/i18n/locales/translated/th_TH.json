@@ -374,7 +374,6 @@
       "reload": "โหลดใหม่"
     },
     "pluginSettings": {
-      "loading": "กำลังโหลดการตั้งค่า",
       "forEveryone": "สำหรับทุกคนบนเซิร์ฟเวอร์",
       "justForYou": "เฉพาะคุณเท่านั้น",
       "couldNotSave": "ไม่สามารถบันทึกการตั้งค่าได้",
@@ -835,7 +834,6 @@
     "tunnelCard": {
       "localEndpointCopied": "คัดลอก local endpoint แล้ว",
       "tunnel": "Tunnel | {{sourcePort}}",
-      "portMapping": "การแมปพอร์ต",
       "connect": "เชื่อมต่อ",
       "disconnect": "ตัดการเชื่อมต่อ",
       "cancel": "ยกเลิก",
@@ -1106,7 +1104,6 @@
         "goTo": "ไปที่ {{path}}"
       },
       "fileRow": {
-        "moreActions": "การดำเนินการเพิ่มเติม",
         "moreFor": "เพิ่มเติมสำหรับ {{name}}"
       }
     },
@@ -1299,7 +1296,6 @@
   "hostDefaults": {
     "couldNotSaveTheDefault": "ไม่สามารถบันทึกค่าเริ่มต้นได้",
     "couldNotResetTheDefault": "ไม่สามารถรีเซ็ตค่าเริ่มต้นได้",
-    "back": "ย้อนกลับ",
     "hostDefaults": "ค่าเริ่มต้นของโฮสต์",
     "newHostsStartFromThese": "โฮสต์ใหม่จะใช้ค่าเหล่านี้",
     "managedOnTheServer": "จัดการบนเซิร์ฟเวอร์",
@@ -1442,7 +1438,6 @@
         "process": "กระบวนการ"
       },
       "processesWidget": {
-        "sortBy": "เรียงตาม {{label}}",
         "processes": "กระบวนการ",
         "running": "{{value}} กำลังทำงาน | {{total}}",
         "noProcessData": "ไม่มีข้อมูลกระบวนการ",
@@ -2409,9 +2404,7 @@
       "deleted": "ลบ \"{{name}}\" แล้ว",
       "couldNotDeleteTheCredential": "ไม่สามารถลบข้อมูลประจำตัวได้",
       "credentials": "ข้อมูลประจำตัว",
-      "add": "เพิ่ม",
       "searchCredentials": "ค้นหาข้อมูลประจำตัว",
-      "clearSearch": "ล้างการค้นหา",
       "loadingCredentials": "กำลังโหลดข้อมูลประจำตัว...",
       "noCredentialsMatchYourSearch": "ไม่มีข้อมูลประจำตัวที่ตรงกับการค้นหาของคุณ",
       "noCredentialsYet": "ยังไม่มีข้อมูลประจำตัว",
@@ -2420,7 +2413,6 @@
       "delete": "ลบ",
       "deleteCredential": "ลบข้อมูลประจำตัว",
       "willBePermanentlyDeletedHosts": "\"{{name}}\" จะถูกลบอย่างถาวร โฮสต์ที่ใช้ข้อมูลนี้จะสูญเสียข้อมูลประจำตัวที่บันทึกไว้",
-      "cancel": "ยกเลิก",
       "hostCount_other": "{{count}} โฮสต์",
       "sshKey": "คีย์ SSH",
       "password": "รหัสผ่าน"
@@ -2561,7 +2553,6 @@
         "terminalFilesAndMore": "เทอร์มินัล ไฟล์ และอื่นๆ",
         "connectFrom": "เชื่อมต่อจาก",
         "features": "ฟีเจอร์",
-        "otherProtocols": "โปรโตคอลอื่นๆ",
         "more": "เพิ่มเติม",
         "theTestRunsFromThis": "การทดสอบจะทำงานจาก {{deviceWord}} นี้ โฮสต์นี้เชื่อมต่อผ่านเซิร์ฟเวอร์ ดังนั้นจึงยังคงใช้งานได้แม้ว่า {{deviceWord}} จะไม่สามารถเข้าถึงได้",
         "saveAndConnect": "บันทึกและเชื่อมต่อ",
@@ -2666,7 +2657,6 @@
     "dragAHostByIts": "ลากโฮสต์ที่จุดจับเพื่อเคลื่อนย้ายภายในโฟลเดอร์",
     "done": "เสร็จสิ้น",
     "filterHosts": "กรองโฮสต์",
-    "clearFilterText": "ล้างข้อความกรอง",
     "sortHosts": "เรียงลำดับโฮสต์",
     "removeFilter": "ลบตัวกรอง {{value}}",
     "loadingHosts": "กำลังโหลดโฮสต์…",
@@ -2675,13 +2665,11 @@
     "leaveItEmptyToTake": "เว้นว่างไว้เพื่อเอาโฮสต์ออกจากโฟลเดอร์",
     "folderLikeProdWeb": "โฟลเดอร์ เช่น Prod / Web",
     "move": "ย้าย",
-    "hosts": "โฮสต์",
     "selectHosts": "เลือกโฮสต์",
     "reorderHosts": "จัดลำดับโฮสต์ใหม่",
     "customizeList": "ปรับแต่งรายการ",
     "chooseWhatEachHostRow": "เลือกสิ่งที่แต่ละแถวของโฮสต์แสดง",
     "credentials2": "ข้อมูลรับรอง",
-    "savedPasswordsAndKeys": "รหัสผ่านและคีย์ที่บันทึกไว้",
     "refresh": "รีเฟรช",
     "rowDensityFollowsSettingsAppearance": "ความหนาแน่นของแถวจะปรับตามการตั้งค่า > ธีม",
     "clearAllFilters": "ล้างตัวกรองทั้งหมด",
@@ -2705,8 +2693,6 @@
     },
     "navigation": {
       "host": {
-        "open": "เปิด",
-        "moreActions": "การดำเนินการเพิ่มเติม",
         "opensTheTerminalHoldFor": "เปิดเทอร์มินัล กดค้างไว้เพื่อดูเพิ่มเติม",
         "shared": "แชร์",
         "drag": "ลาก {{name}}",
@@ -2743,8 +2729,6 @@
       "thisHostSKeyChanged": "此主机的密钥已更改",
       "trustThisHost": "信任此主机？",
       "trust": "信任",
-      "stopTest": "停止测试",
-      "testConnection": "测试连接",
       "connecting": "正在连接..."
     },
     "useHostsData": {
@@ -2828,7 +2812,6 @@
       "couldNotOpenTheSign": "ไม่สามารถเปิดเบราว์เซอร์สำหรับเข้าสู่ระบบได้",
       "couldNotOpenTheSign2": "ไม่สามารถเปิดหน้าเข้าสู่ระบบได้",
       "certificateProblem": "ปัญหาเกี่ยวกับใบรับรอง",
-      "back": "ย้อนกลับ",
       "signIn": "เข้าสู่ระบบ",
       "reload": "โหลดใหม่",
       "finishSigningInInYour": "ดำเนินการเข้าสู่ระบบให้เสร็จสิ้นในเบราว์เซอร์ของคุณ",
@@ -2991,7 +2974,6 @@
       "failedToRevokeAllSessions": "ไม่สามารถยกเลิกเซสชันทั้งหมดได้",
       "activeSessions": "เซสชันที่ใช้งานอยู่",
       "signOutAllOtherSessions": "ออกจากระบบในเซสชันอื่นๆ ทั้งหมด",
-      "loading": "กำลังโหลด…",
       "noActiveSessionsFound": "ไม่พบเซสชันที่ใช้งานอยู่",
       "unknownDevice": "อุปกรณ์ที่ไม่รู้จัก",
       "lastActive": "ใช้งานล่าสุดเมื่อ {{lastActiveAt}}",
@@ -3002,7 +2984,6 @@
       "revoke": "ยกเลิก",
       "revokeAllSessions": "ยกเลิกเซสชันทั้งหมด?",
       "thisWillSignOutEvery": "การดำเนินการนี้จะออกจากระบบบนอุปกรณ์ทุกเครื่อง คุณยังคงเข้าสู่ระบบบนอุปกรณ์นี้",
-      "cancel": "ยกเลิก",
       "revokeAll": "ยกเลิกทั้งหมด"
     },
     "apiKeys": {
@@ -3014,7 +2995,6 @@
       "failedToDeleteApiKey": "ไม่สามารถลบคีย์ API ได้",
       "apiKeys": "คีย์ API",
       "newApiKey": "คีย์ API ใหม่",
-      "loading": "กำลังโหลด…",
       "apiKeysAllowProgrammaticAccess": "คีย์ API อนุญาตให้เข้าถึง Termix ผ่านโปรแกรม รหัสลับจะแสดงเพียงครั้งเดียว กรุณาเก็บรักษาอย่างปลอดภัย",
       "noApiKeysYet": "ยังไม่มีคีย์ API",
       "created": "สร้างเมื่อ {{createdAt}}",
@@ -3027,7 +3007,6 @@
       "apiKeyCopied": "คัดลอก API key แล้ว",
       "copy": "คัดลอก",
       "done": "เสร็จสิ้น",
-      "cancel": "ยกเลิก",
       "create": "สร้าง",
       "name": "ชื่อ *",
       "eGCiPipeline": "เช่น CI pipeline",
@@ -3053,7 +3032,6 @@
       "lowPowerMode": "โหมดประหยัดพลังงาน",
       "batterySaver": "ตัวประหยัดแบตเตอรี่",
       "isOnTermixChecksConnections": "{{value}} เปิดอยู่ Termix จะตรวจสอบการเชื่อมต่อน้อยลงและรอเวลานานขึ้นระหว่างการพยายามเชื่อมต่อใหม่",
-      "backgroundSessions": "เซสชันพื้นหลัง",
       "iosStopsAppsSoonAfter": "iOS จะหยุดแอปหลังจากที่คุณออกจากแอปไม่นาน ดังนั้นเซสชันจึงไม่สามารถทำงานในพื้นหลังได้ เซสชันจะเชื่อมต่อใหม่เมื่อคุณกลับมา และ tmux หรือ screen จะทำงานต่อจากจุดที่คุณหยุดไว้"
     },
     "controls": {
@@ -3073,9 +3051,6 @@
         "passwordChanged": "เปลี่ยนรหัสผ่านแล้ว",
         "couldNotChangeThePassword": "ไม่สามารถเปลี่ยนรหัสผ่านได้",
         "changePassword": "เปลี่ยนรหัสผ่าน",
-        "enterYourCurrentPasswordThen": "กรอกรหัสผ่านปัจจุบันของคุณ แล้วเลือกรหัสผ่านใหม่",
-        "cancel": "ยกเลิก",
-        "change": "เปลี่ยน",
         "currentPassword": "รหัสผ่านปัจจุบัน",
         "newPassword": "รหัสผ่านใหม่",
         "accountDeleted": "ลบบัญชีแล้ว",
@@ -3387,7 +3362,6 @@
         "usage": "สถิติการใช้งาน"
       }
     },
-    "settings": "การตั้งค่า",
     "searchSettings": "ค้นหาการตั้งค่า",
     "noSettingsMatch": "ไม่มีการตั้งค่าที่ตรงกัน",
     "termixMobileV": "Termix Mobile v{{appVersion}}",
@@ -3402,7 +3376,6 @@
       "failedToSaveSnippet": "ไม่สามารถบันทึกสแนปเล็ตได้",
       "snippetDeleted": "ลบสแนปเล็ตแล้ว",
       "failedToDeleteSnippet": "ไม่สามารถลบสแนปเล็ตได้",
-      "folderNameIsRequired": "จำเป็นต้องระบุชื่อโฟลเดอร์",
       "folderCreated": "สร้างโฟลเดอร์แล้ว",
       "failedToCreateFolder": "ไม่สามารถสร้างโฟลเดอร์ได้",
       "folderDeleted": "ลบโฟลเดอร์แล้ว",
@@ -3412,9 +3385,7 @@
       "failedToSaveOrder": "ไม่สามารถบันทึกลำดับได้",
       "moveUp": "เลื่อนขึ้น",
       "moveDown": "เลื่อนลง",
-      "runOnHosts": "เรียกใช้ {{name}} บนโฮสต์",
       "copy": "คัดลอก {{name}}",
-      "delete": "ลบ {{name}}",
       "renameFolder": "เปลี่ยนชื่อโฟลเดอร์",
       "deleteFolder": "ลบโฟลเดอร์",
       "noSnippetsInThisFolder": "ไม่มีสแนปเล็ตในโฟลเดอร์นี้",
@@ -3422,7 +3393,6 @@
       "importAndExport": "นำเข้าและส่งออก",
       "folder": "โฟลเดอร์",
       "new": "ใหม่",
-      "loading": "กำลังโหลด…",
       "couldNotLoadSnippets": "ไม่สามารถโหลดสแนปเล็ตได้",
       "checkTheConnectionToYour": "ตรวจสอบการเชื่อมต่อกับเซิร์ฟเวอร์ของคุณแล้วลองอีกครั้ง",
       "tryAgain": "ลองอีกครั้ง",
@@ -3442,7 +3412,6 @@
       "descriptionOptional": "คำอธิบาย (ไม่บังคับ)",
       "shortDescription": "คำอธิบายสั้นๆ",
       "folderOptional": "โฟลเดอร์ (ไม่บังคับ)",
-      "selectFolder": "เลือกโฟลเดอร์",
       "noFolder": "ไม่มีโฟลเดอร์",
       "targetHostsOptional": "โฮสต์เป้าหมาย (ไม่บังคับ)",
       "none": "ไม่มี",
@@ -3457,7 +3426,6 @@
       "deleteThisCannotBeUndone": "ต้องการลบ \"{{name}}\" หรือไม่ การดำเนินการนี้ไม่สามารถย้อนกลับได้",
       "renameFolder2": "เปลี่ยนชื่อโฟลเดอร์",
       "rename": "เปลี่ยนชื่อ",
-      "folderName": "ชื่อโฟลเดอร์",
       "eGSystem": "เช่น ระบบ",
       "newFolder": "โฟลเดอร์ใหม่",
       "deleteFolder2": "ลบโฟลเดอร์",
@@ -3490,9 +3458,6 @@
       "notSavedOnTheServer": "ไม่ได้บันทึกบนเซิร์ฟเวอร์",
       "theServerRefusedTheseChanges": "เซิร์ฟเวอร์ปฏิเสธการเปลี่ยนแปลงเหล่านี้ ข้อมูลจะยังคงอยู่บน {{deviceWord}} นี้",
       "tryAgain": "ลองอีกครั้ง",
-      "proxy": "พร็อกซี",
-      "onlyNeededWhenAReverse": "จำเป็นเฉพาะเมื่อมี reverse proxy อยู่หน้าเซิร์ฟเวอร์",
-      "unlink": "ยกเลิกการเชื่อมโยง",
       "unlinkThisServer": "ยกเลิกการเชื่อมโยงเซิร์ฟเวอร์นี้",
       "minAgo": "{{value}} นาทีที่แล้ว",
       "signedOut": "ออกจากระบบแล้ว",
@@ -3526,7 +3491,6 @@
         "brightWhite": "ขาวสว่าง",
         "customTheme": "ธีมแบบกำหนดเอง",
         "colorsAsHexLike1e1e2e": "สีในรูปแบบ hex เช่น #1e1e2e",
-        "cancel": "ยกเลิก",
         "save": "บันทึก",
         "isNotAHexColor": "{{label}} ไม่ใช่สี hex"
       }
@@ -3545,7 +3509,6 @@
       "theme": "ธีม",
       "custom": "แบบกำหนดเอง",
       "font": "ฟอนต์",
-      "active": "ใช้งานอยู่",
       "sizeAndSpacing": "ขนาดและระยะห่าง",
       "pinchTheTerminalToChange": "ใช้การบีบหน้าจอเพื่อปรับขนาดเทอร์มินัลด้วย หากตั้งค่าตัวอักษรขนาดใหญ่ใน {{deviceWord}} ของคุณ ขนาดตัวอักษรจะใหญ่ขึ้นตามไปด้วย",
       "custom2": "แบบกำหนดเอง {{fontSize}}",
@@ -3571,7 +3534,6 @@
       "resetToDefault": "รีเซ็ตเป็นค่าเริ่มต้น",
       "fontSize": "ขนาดฟอนต์",
       "aSizeFromTo": "ขนาดตั้งแต่ {{MIN_FONT_SIZE}} ถึง {{MAX_FONT_SIZE}}",
-      "cancel": "ยกเลิก",
       "apply": "ใช้",
       "resetTerminalSettings": "รีเซ็ตการตั้งค่าเทอร์มินัลหรือไม่",
       "themeFontSizeCursorBell": "ธีม ฟอนต์ ขนาด เคอร์เซอร์ เสียงแจ้งเตือน และอื่นๆ จะกลับเป็นค่าเริ่มต้น",
@@ -3588,7 +3550,6 @@
       "secretCopied": "คัดลอกคีย์ลับแล้ว",
       "backupCodesCopied": "คัดลอกรหัสสำรองแล้ว",
       "twoFactorAuthentication": "การยืนยันตัวตนสองขั้นตอน",
-      "loading": "กำลังโหลด…",
       "scanThisQrCodeWith": "สแกน QR โค้ดนี้ด้วยแอป Authenticator ของคุณ (เช่น Google Authenticator, Authy ฯลฯ) จากนั้นป้อนรหัส 6 หลักเพื่อยืนยัน",
       "verifyAmpEnable": "ยืนยันและเปิดใช้งาน",
       "cancel": "ยกเลิก",

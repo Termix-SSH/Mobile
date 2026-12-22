@@ -374,7 +374,6 @@
       "reload": "Újratöltés"
     },
     "pluginSettings": {
-      "loading": "Beállítások betöltése",
       "forEveryone": "Mindenki számára a szerveren",
       "justForYou": "Csak neked",
       "couldNotSave": "Nem sikerült menteni a beállítást",
@@ -841,7 +840,6 @@
     "tunnelCard": {
       "localEndpointCopied": "Helyi végpont másolva",
       "tunnel": "Alagút | {{sourcePort}}",
-      "portMapping": "Portleképezés",
       "connect": "Csatlakozás",
       "disconnect": "Leválasztás",
       "cancel": "Mégse",
@@ -1113,7 +1111,6 @@
         "goTo": "Ugrás ide: {{path}}"
       },
       "fileRow": {
-        "moreActions": "További műveletek",
         "moreFor": "Továbbiak ehhez: {{name}}"
       }
     },
@@ -1307,7 +1304,6 @@
   "hostDefaults": {
     "couldNotSaveTheDefault": "Nem sikerült menteni az alapértelmezést",
     "couldNotResetTheDefault": "Nem sikerült visszaállítani az alapértelmezést",
-    "back": "Vissza",
     "hostDefaults": "Gazdagép-alapértelmezések",
     "newHostsStartFromThese": "Az új gazdagépek ezekből indulnak ki",
     "managedOnTheServer": "A szerveren kezelt",
@@ -1450,7 +1446,6 @@
         "process": "Folyamat"
       },
       "processesWidget": {
-        "sortBy": "Rendezés: {{label}}",
         "processes": "Folyamatok",
         "running": "{{value}} fut | {{total}}",
         "noProcessData": "Nincs folyamatadat",
@@ -2423,9 +2418,7 @@
       "deleted": "A(z) \"{{name}}\" törölve",
       "couldNotDeleteTheCredential": "Nem sikerült törölni a hitelesítő adatot",
       "credentials": "Hitelesítő adatok",
-      "add": "Hozzáadás",
       "searchCredentials": "Hitelesítő adatok keresése",
-      "clearSearch": "Keresés törlése",
       "loadingCredentials": "Hitelesítő adatok betöltése...",
       "noCredentialsMatchYourSearch": "Nincs a keresésnek megfelelő hitelesítő adat",
       "noCredentialsYet": "Még nincsenek hitelesítő adatok",
@@ -2434,7 +2427,6 @@
       "delete": "Törlés",
       "deleteCredential": "Hitelesítő adat törlése",
       "willBePermanentlyDeletedHosts": "A(z) \"{{name}}\" véglegesen törlődik. Azokat a hostokat, amelyek ezt használják, elveszítik a mentett hitelesítő adataikat.",
-      "cancel": "Mégse",
       "hostCount_one": "{{count}} host",
       "hostCount_other": "{{count}} host",
       "sshKey": "SSH kulcs",
@@ -2576,7 +2568,6 @@
         "terminalFilesAndMore": "Terminál, fájlok és több",
         "connectFrom": "Kapcsolódás innen",
         "features": "Funkciók",
-        "otherProtocols": "Egyéb protokollok",
         "more": "Továbbiak",
         "theTestRunsFromThis": "A teszt ezen a {{deviceWord}}-ről fut. Ez a host a szerveren keresztül kapcsolódik, így akkor is működhet, ha a {{deviceWord}} nem éri el közvetlenül.",
         "saveAndConnect": "Mentés és csatlakozás",
@@ -2682,7 +2673,6 @@
     "dragAHostByIts": "Húzza a hostot a fogópontjánál, hogy áthelyezze a mappáján belül.",
     "done": "Kész",
     "filterHosts": "Hostok szűrése",
-    "clearFilterText": "Szűrőszöveg törlése",
     "sortHosts": "Hostok rendezése",
     "removeFilter": "{{value}} szűrő eltávolítása",
     "loadingHosts": "Hostok betöltése…",
@@ -2691,13 +2681,11 @@
     "leaveItEmptyToTake": "Hagyja üresen, ha ki szeretné venni a hostokat a mappákból.",
     "folderLikeProdWeb": "Mappa, például Prod / Web",
     "move": "Áthelyezés",
-    "hosts": "Hostok",
     "selectHosts": "Hostok kijelölése",
     "reorderHosts": "Hostok átrendezése",
     "customizeList": "Lista testreszabása",
     "chooseWhatEachHostRow": "Válassza ki, mit mutasson minden host sor",
     "credentials2": "Hitelesítő adatok",
-    "savedPasswordsAndKeys": "Mentett jelszavak és kulcsok",
     "refresh": "Frissítés",
     "rowDensityFollowsSettingsAppearance": "A sorok sűrűsége a Beállítások, Megjelenés szerint változik.",
     "clearAllFilters": "Összes szűrő törlése",
@@ -2721,8 +2709,6 @@
     },
     "navigation": {
       "host": {
-        "open": "Megnyitás",
-        "moreActions": "További műveletek",
         "opensTheTerminalHoldFor": "Megnyitja a terminált. Tartsa nyomva a többiért.",
         "shared": "Megosztott",
         "drag": "{{name}} húzása",
@@ -2761,8 +2747,6 @@
       "thisHostSKeyChanged": "A gazdagép kulcsa megváltozott",
       "trustThisHost": "Megbízol ebben a gazdagépben?",
       "trust": "Megbízás",
-      "stopTest": "Teszt leállítása",
-      "testConnection": "Kapcsolat tesztelése",
       "connecting": "Csatlakozás..."
     },
     "useHostsData": {
@@ -2848,7 +2832,6 @@
       "couldNotOpenTheSign": "Nem sikerült megnyitni a bejelentkezési böngészőt",
       "couldNotOpenTheSign2": "Nem sikerült megnyitni a bejelentkezési oldalt",
       "certificateProblem": "Tanúsítványprobléma",
-      "back": "Vissza",
       "signIn": "Bejelentkezés",
       "reload": "Újratöltés",
       "finishSigningInInYour": "Fejezze be a bejelentkezést a böngészőben",
@@ -3011,7 +2994,6 @@
       "failedToRevokeAllSessions": "Nem sikerült visszavonni az összes munkamenetet",
       "activeSessions": "Aktív munkamenetek",
       "signOutAllOtherSessions": "Kijelentkezés minden más munkamenetből",
-      "loading": "Betöltés…",
       "noActiveSessionsFound": "Nem található aktív munkamenet.",
       "unknownDevice": "Ismeretlen eszköz",
       "lastActive": "Utolsó aktivitás: {{lastActiveAt}}",
@@ -3022,7 +3004,6 @@
       "revoke": "Visszavonás",
       "revokeAllSessions": "Összes munkamenet visszavonása?",
       "thisWillSignOutEvery": "Ez kijelentkezteti az összes eszközt. Ezen az eszközön bejelentkezve marad.",
-      "cancel": "Mégse",
       "revokeAll": "Összes visszavonása"
     },
     "apiKeys": {
@@ -3034,7 +3015,6 @@
       "failedToDeleteApiKey": "Nem sikerült törölni az API-kulcsot",
       "apiKeys": "API-kulcsok",
       "newApiKey": "Új API-kulcs",
-      "loading": "Betöltés…",
       "apiKeysAllowProgrammaticAccess": "Az API-kulcsok programozott hozzáférést tesznek lehetővé a Termixhez. A titkos kulcsot csak egyszer mutatjuk meg, ezért tárolja biztonságosan.",
       "noApiKeysYet": "Még nincsenek API-kulcsok",
       "created": "Létrehozva: {{createdAt}}",
@@ -3047,7 +3027,6 @@
       "apiKeyCopied": "API-kulcs másolva",
       "copy": "Másolás",
       "done": "Kész",
-      "cancel": "Mégse",
       "create": "Létrehozás",
       "name": "Név *",
       "eGCiPipeline": "pl. CI pipeline",
@@ -3073,7 +3052,6 @@
       "lowPowerMode": "Alacsony energiafogyasztású mód",
       "batterySaver": "Akkumulátorkímélő mód",
       "isOnTermixChecksConnections": "{{value}} bekapcsolva. A Termix ritkábban ellenőrzi a kapcsolatokat, és tovább vár a újracsatlakozási kísérletek között.",
-      "backgroundSessions": "Háttérben futó munkamenetek",
       "iosStopsAppsSoonAfter": "Az iOS hamarosan leállítja az alkalmazásokat, amikor elhagyod őket, így a munkamenetek nem futtathatók háttérben. Visszatérésedkor újra csatlakoznak, és a tmux vagy a screen folytatja, ahol abbahagytad."
     },
     "controls": {
@@ -3093,9 +3071,6 @@
         "passwordChanged": "Jelszó megváltoztatva",
         "couldNotChangeThePassword": "Nem sikerült megváltoztatni a jelszót",
         "changePassword": "Jelszó megváltoztatása",
-        "enterYourCurrentPasswordThen": "Add meg a jelenlegi jelszavadat, majd válassz egy újat.",
-        "cancel": "Mégse",
-        "change": "Megváltoztatás",
         "currentPassword": "Jelenlegi jelszó",
         "newPassword": "Új jelszó",
         "accountDeleted": "Fiók törölve",
@@ -3407,7 +3382,6 @@
         "usage": "Használati statisztikák"
       }
     },
-    "settings": "Beállítások",
     "searchSettings": "Beállítások keresése",
     "noSettingsMatch": "Nincs találat a beállítások között.",
     "termixMobileV": "Termix Mobile v{{appVersion}}",
@@ -3422,7 +3396,6 @@
       "failedToSaveSnippet": "A kódrészlet mentése sikertelen",
       "snippetDeleted": "Kódrészlet törölve",
       "failedToDeleteSnippet": "A kódrészlet törlése sikertelen",
-      "folderNameIsRequired": "A mappa neve megadása kötelező",
       "folderCreated": "Mappa létrehozva",
       "failedToCreateFolder": "A mappa létrehozása sikertelen",
       "folderDeleted": "Mappa törölve",
@@ -3432,9 +3405,7 @@
       "failedToSaveOrder": "A sorrend mentése sikertelen",
       "moveUp": "Mozgatás felfelé",
       "moveDown": "Mozgatás lefelé",
-      "runOnHosts": "{{name}} futtatása a szervereken",
       "copy": "{{name}} másolása",
-      "delete": "{{name}} törlése",
       "renameFolder": "Mappa átnevezése",
       "deleteFolder": "Mappa törlése",
       "noSnippetsInThisFolder": "Nincsenek kódrészletek ebben a mappában",
@@ -3442,7 +3413,6 @@
       "importAndExport": "Importálás és exportálás",
       "folder": "Mappa",
       "new": "Új",
-      "loading": "Betöltés…",
       "couldNotLoadSnippets": "A kódrészletek betöltése sikertelen",
       "checkTheConnectionToYour": "Ellenőrizd a kapcsolatot a szervereddel, és próbáld meg újra.",
       "tryAgain": "Próbáld meg újra",
@@ -3462,7 +3432,6 @@
       "descriptionOptional": "Leírás (opcionális)",
       "shortDescription": "Rövid leírás",
       "folderOptional": "Mappa (opcionális)",
-      "selectFolder": "Mappa kiválasztása",
       "noFolder": "Nincs mappa",
       "targetHostsOptional": "Célhostok (opcionális)",
       "none": "Egyik sem",
@@ -3477,7 +3446,6 @@
       "deleteThisCannotBeUndone": "Törli a(z) \"{{name}}\" elemet? Ez nem vonható vissza.",
       "renameFolder2": "Mappa átnevezése",
       "rename": "Átnevezés",
-      "folderName": "Mappa neve",
       "eGSystem": "pl. Rendszer",
       "newFolder": "Új mappa",
       "deleteFolder2": "Mappa törlése",
@@ -3510,9 +3478,6 @@
       "notSavedOnTheServer": "Nincs mentve a szerveren",
       "theServerRefusedTheseChanges": "A szerver elutasította ezeket a módosításokat. Ezek maradnak ezen a(z) {{deviceWord}} eszközön.",
       "tryAgain": "Újrapróbálkozás",
-      "proxy": "Proxy",
-      "onlyNeededWhenAReverse": "Csak akkor szükséges, ha egy fordított proxy áll a szerver előtt.",
-      "unlink": "Kapcsolat bontása",
       "unlinkThisServer": "Ennek a szervernek a kapcsolatának bontása",
       "minAgo": "{{value}} perce",
       "signedOut": "Kijelentkezve",
@@ -3546,7 +3511,6 @@
         "brightWhite": "Világos fehér",
         "customTheme": "Egyéni téma",
         "colorsAsHexLike1e1e2e": "Színek hexadecimális formátumban, például #1e1e2e.",
-        "cancel": "Mégse",
         "save": "Mentés",
         "isNotAHexColor": "A(z) {{label}} nem hexadecimális szín"
       }
@@ -3565,7 +3529,6 @@
       "theme": "Téma",
       "custom": "Egyéni",
       "font": "Betűtípus",
-      "active": "Aktív",
       "sizeAndSpacing": "Méret és távolság",
       "pinchTheTerminalToChange": "A terminál méretét is megváltoztathatja csipkedéssel. A {{deviceWord}} beállításaiban a nagy szövegméret nagyobbá teszi azt.",
       "custom2": "Egyéni {{fontSize}}",
@@ -3591,7 +3554,6 @@
       "resetToDefault": "Visszaállítás alapértelmezettre",
       "fontSize": "Betűméret",
       "aSizeFromTo": "Méret {{MIN_FONT_SIZE}} és {{MAX_FONT_SIZE}} között.",
-      "cancel": "Mégse",
       "apply": "Alkalmaz",
       "resetTerminalSettings": "Visszaállítja a terminál beállításait?",
       "themeFontSizeCursorBell": "A téma, betűtípus, méret, kurzor, hangjelzés és a többi visszaáll az alapértelmezettre.",
@@ -3608,7 +3570,6 @@
       "secretCopied": "Titok másolva",
       "backupCodesCopied": "Biztonsági kódok másolva",
       "twoFactorAuthentication": "Kétfaktoros hitelesítés",
-      "loading": "Betöltés…",
       "scanThisQrCodeWith": "Olvasd be ezt a QR-kódot a hitelesítő alkalmazásoddal (Google Authenticator, Authy stb.), majd add meg a 6 jegyű kódot a megerősítéshez.",
       "verifyAmpEnable": "Ellenőrzés és engedélyezés",
       "cancel": "Mégse",

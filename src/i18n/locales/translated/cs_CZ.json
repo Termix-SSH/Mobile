@@ -374,7 +374,6 @@
       "reload": "Obnovit"
     },
     "pluginSettings": {
-      "loading": "Načítání nastavení",
       "forEveryone": "Pro všechny na serveru",
       "justForYou": "Pouze pro vás",
       "couldNotSave": "Nepodařilo se uložit nastavení",
@@ -853,7 +852,6 @@
     "tunnelCard": {
       "localEndpointCopied": "Lokální koncový bod zkopírován",
       "tunnel": "Tunel | {{sourcePort}}",
-      "portMapping": "Mapování portů",
       "connect": "Připojit",
       "disconnect": "Odpojit",
       "cancel": "Zrušit",
@@ -1127,7 +1125,6 @@
         "goTo": "Přejít do {{path}}"
       },
       "fileRow": {
-        "moreActions": "Další akce",
         "moreFor": "Další pro {{name}}"
       }
     },
@@ -1323,7 +1320,6 @@
   "hostDefaults": {
     "couldNotSaveTheDefault": "Výchozí hodnoty se nepodařilo uložit",
     "couldNotResetTheDefault": "Výchozí hodnoty se nepodařilo resetovat",
-    "back": "Zpět",
     "hostDefaults": "Výchozí hodnoty hostů",
     "newHostsStartFromThese": "Noví hosté začínají s těmito hodnotami",
     "managedOnTheServer": "Spravováno na serveru",
@@ -1466,7 +1462,6 @@
         "process": "Proces"
       },
       "processesWidget": {
-        "sortBy": "Seřadit podle {{label}}",
         "processes": "Procesy",
         "running": "{{value}} běží | {{total}}",
         "noProcessData": "Žádná data o procesech",
@@ -2451,9 +2446,7 @@
       "deleted": "Smazáno „{{name}}“",
       "couldNotDeleteTheCredential": "Nelze smazat přihlašovací údaje",
       "credentials": "Přihlašovací údaje",
-      "add": "Přidat",
       "searchCredentials": "Hledat přihlašovací údaje",
-      "clearSearch": "Vymazat hledání",
       "loadingCredentials": "Načítání přihlašovacích údajů...",
       "noCredentialsMatchYourSearch": "Žádné přihlašovací údaje neodpovídají vašemu hledání",
       "noCredentialsYet": "Zatím žádné přihlašovací údaje",
@@ -2462,7 +2455,6 @@
       "delete": "Smazat",
       "deleteCredential": "Smazat přihlašovací údaje",
       "willBePermanentlyDeletedHosts": "„{{name}}“ bude trvale smazáno. Hostitelé, které používají, ztratí své uložené přihlašovací údaje.",
-      "cancel": "Zrušit",
       "hostCount_one": "{{count}} hostitel",
       "hostCount_few": "{{count}} hostitelé",
       "hostCount_many": "{{count}} hostitelů",
@@ -2606,7 +2598,6 @@
         "terminalFilesAndMore": "Terminál, soubory a další",
         "connectFrom": "Připojit z",
         "features": "Funkce",
-        "otherProtocols": "Další protokoly",
         "more": "Více",
         "theTestRunsFromThis": "Test se spouští z tohoto {{deviceWord}}. Tento hostitel se připojuje přes server, takže může fungovat i tehdy, když ho {{deviceWord}} nedosáhne.",
         "saveAndConnect": "Uložit a připojit",
@@ -2714,7 +2705,6 @@
     "dragAHostByIts": "Tažením za úchyt hostitele ho přesuňte uvnitř složky.",
     "done": "Hotovo",
     "filterHosts": "Filtrovat hostitele",
-    "clearFilterText": "Vymazat text filtru",
     "sortHosts": "Seřadit hostitele",
     "removeFilter": "Odebrat filtr {{value}}",
     "loadingHosts": "Načítání hostitelů…",
@@ -2723,13 +2713,11 @@
     "leaveItEmptyToTake": "Pokud chcete hostitele vyjmout ze složek, nechte prázdné.",
     "folderLikeProdWeb": "Složka, např. Prod / Web",
     "move": "Přesunout",
-    "hosts": "Hostitelé",
     "selectHosts": "Vybrat hostitele",
     "reorderHosts": "Změnit pořadí hostitelů",
     "customizeList": "Přizpůsobit seznam",
     "chooseWhatEachHostRow": "Vyberte, co bude každý řádek hostitele zobrazovat",
     "credentials2": "Přihlašovací údaje",
-    "savedPasswordsAndKeys": "Uložená hesla a klíče",
     "refresh": "Obnovit",
     "rowDensityFollowsSettingsAppearance": "Hustota řádků odpovídá nastavení vzhledu.",
     "clearAllFilters": "Vymazat všechny filtry",
@@ -2753,8 +2741,6 @@
     },
     "navigation": {
       "host": {
-        "open": "Otevřít",
-        "moreActions": "Další akce",
         "opensTheTerminalHoldFor": "Otevře terminál. Podržte pro více možností.",
         "shared": "Sdílený",
         "drag": "Tažení {{name}}",
@@ -2797,8 +2783,6 @@
       "thisHostSKeyChanged": "Klíč tohoto hostitele se změnil",
       "trustThisHost": "Důvěřovat tomuto hostiteli?",
       "trust": "Důvěřovat",
-      "stopTest": "Zastavit test",
-      "testConnection": "Otestovat připojení",
       "connecting": "Připojování..."
     },
     "useHostsData": {
@@ -2888,7 +2872,6 @@
       "couldNotOpenTheSign": "Nelze otevřít prohlížeč pro přihlášení",
       "couldNotOpenTheSign2": "Nelze otevřít stránku pro přihlášení",
       "certificateProblem": "Problém s certifikátem",
-      "back": "Zpět",
       "signIn": "Přihlásit se",
       "reload": "Obnovit",
       "finishSigningInInYour": "Dokončete přihlášení v prohlížeči",
@@ -3051,7 +3034,6 @@
       "failedToRevokeAllSessions": "Nepodařilo se odvolat všechny relace",
       "activeSessions": "Aktivní relace",
       "signOutAllOtherSessions": "Odhlásit všechny ostatní relace",
-      "loading": "Načítání…",
       "noActiveSessionsFound": "Nebyly nalezeny žádné aktivní relace.",
       "unknownDevice": "Neznámé zařízení",
       "lastActive": "Naposledy aktivní {{lastActiveAt}}",
@@ -3062,7 +3044,6 @@
       "revoke": "Odvolat",
       "revokeAllSessions": "Odvolat všechny relace?",
       "thisWillSignOutEvery": "Tím se odhlásí všechna zařízení. Na tomto zařízení zůstane přihlášen.",
-      "cancel": "Zrušit",
       "revokeAll": "Odvolat všechny"
     },
     "apiKeys": {
@@ -3074,7 +3055,6 @@
       "failedToDeleteApiKey": "Nepodařilo se smazat API klíč",
       "apiKeys": "API klíče",
       "newApiKey": "Nový API klíč",
-      "loading": "Načítání…",
       "apiKeysAllowProgrammaticAccess": "API klíče umožňují programový přístup k Termix. Tajný klíč je zobrazen pouze jednou, takže jej bezpečně uložte.",
       "noApiKeysYet": "Zatím žádné API klíče",
       "created": "Vytvořeno {{createdAt}}",
@@ -3087,7 +3067,6 @@
       "apiKeyCopied": "API klíč zkopírován",
       "copy": "Kopírovat",
       "done": "Hotovo",
-      "cancel": "Zrušit",
       "create": "Vytvořit",
       "name": "Název *",
       "eGCiPipeline": "např. CI pipeline",
@@ -3113,7 +3092,6 @@
       "lowPowerMode": "Režim úspory energie",
       "batterySaver": "Úspora baterie",
       "isOnTermixChecksConnections": "{{value}} je zapnuto. Termix kontroluje připojení méně často a déle čeká mezi pokusy o opětovné připojení.",
-      "backgroundSessions": "Relace na pozadí",
       "iosStopsAppsSoonAfter": "iOS zastaví aplikace brzy po jejich opuštění, takže relace nemohou běžet na pozadí. Po návratu se znovu připojí a tmux nebo screen naváže tam, kde jste skončili."
     },
     "controls": {
@@ -3133,9 +3111,6 @@
         "passwordChanged": "Heslo změněno",
         "couldNotChangeThePassword": "Heslo se nepodařilo změnit",
         "changePassword": "Změnit heslo",
-        "enterYourCurrentPasswordThen": "Zadejte své aktuální heslo a poté zvolte nové.",
-        "cancel": "Zrušit",
-        "change": "Změnit",
         "currentPassword": "Aktuální heslo",
         "newPassword": "Nové heslo",
         "accountDeleted": "Účet smazán",
@@ -3447,7 +3422,6 @@
         "usage": "Statistiky využití"
       }
     },
-    "settings": "Nastavení",
     "searchSettings": "Hledat v nastavení",
     "noSettingsMatch": "Žádné nastavení neodpovídá.",
     "termixMobileV": "Termix Mobile v{{appVersion}}",
@@ -3462,7 +3436,6 @@
       "failedToSaveSnippet": "Nepodařilo se uložit úryvek",
       "snippetDeleted": "Úryvek smazán",
       "failedToDeleteSnippet": "Nepodařilo se smazat úryvek",
-      "folderNameIsRequired": "Název složky je povinný",
       "folderCreated": "Složka vytvořena",
       "failedToCreateFolder": "Nepodařilo se vytvořit složku",
       "folderDeleted": "Složka smazána",
@@ -3472,9 +3445,7 @@
       "failedToSaveOrder": "Nepodařilo se uložit pořadí",
       "moveUp": "Posunout nahoru",
       "moveDown": "Posunout dolů",
-      "runOnHosts": "Spustit {{name}} na hostitelích",
       "copy": "Kopírovat {{name}}",
-      "delete": "Smazat {{name}}",
       "renameFolder": "Přejmenovat složku",
       "deleteFolder": "Smazat složku",
       "noSnippetsInThisFolder": "V této složce nejsou žádné úryvky",
@@ -3482,7 +3453,6 @@
       "importAndExport": "Import a export",
       "folder": "Složka",
       "new": "Nový",
-      "loading": "Načítání…",
       "couldNotLoadSnippets": "Nepodařilo se načíst úryvky",
       "checkTheConnectionToYour": "Zkontrolujte připojení k vašemu serveru a zkuste to znovu.",
       "tryAgain": "Zkusit znovu",
@@ -3502,7 +3472,6 @@
       "descriptionOptional": "Popis (volitelné)",
       "shortDescription": "Krátký popis",
       "folderOptional": "Složka (volitelné)",
-      "selectFolder": "Vybrat složku",
       "noFolder": "Žádná složka",
       "targetHostsOptional": "Cílové hostitele (volitelné)",
       "none": "Žádné",
@@ -3517,7 +3486,6 @@
       "deleteThisCannotBeUndone": "Smazat „{{name}}“? Tuto akci nelze vrátit zpět.",
       "renameFolder2": "Přejmenovat složku",
       "rename": "Přejmenovat",
-      "folderName": "Název složky",
       "eGSystem": "např. Systém",
       "newFolder": "Nová složka",
       "deleteFolder2": "Smazat složku",
@@ -3550,9 +3518,6 @@
       "notSavedOnTheServer": "Neuloženo na serveru",
       "theServerRefusedTheseChanges": "Server tyto změny odmítl. Zůstanou na tomto {{deviceWord}}.",
       "tryAgain": "Zkusit znovu",
-      "proxy": "Proxy",
-      "onlyNeededWhenAReverse": "Potřebné pouze tehdy, když je před serverem reverzní proxy.",
-      "unlink": "Odpojit",
       "unlinkThisServer": "Odpojit tento server",
       "minAgo": "před {{value}} min",
       "signedOut": "Odhlášeno",
@@ -3586,7 +3551,6 @@
         "brightWhite": "Světle bílá",
         "customTheme": "Vlastní motiv",
         "colorsAsHexLike1e1e2e": "Barvy v hexadecimálním tvaru, např. #1e1e2e.",
-        "cancel": "Zrušit",
         "save": "Uložit",
         "isNotAHexColor": "{{label}} není hexadecimální barva"
       }
@@ -3605,7 +3569,6 @@
       "theme": "Motiv",
       "custom": "Vlastní",
       "font": "Písmo",
-      "active": "Aktivní",
       "sizeAndSpacing": "Velikost a rozestupy",
       "pinchTheTerminalToChange": "Chytemi terminál pro změnu velikosti. Velké písmo v nastavení {{deviceWord}} jej zvětší.",
       "custom2": "Vlastní {{fontSize}}",
@@ -3631,7 +3594,6 @@
       "resetToDefault": "Obnovit výchozí nastavení",
       "fontSize": "Velikost písma",
       "aSizeFromTo": "Velikost od {{MIN_FONT_SIZE}} do {{MAX_FONT_SIZE}}.",
-      "cancel": "Zrušit",
       "apply": "Použít",
       "resetTerminalSettings": "Obnovit nastavení terminálu?",
       "themeFontSizeCursorBell": "Téma, písmo, velikost, kurzor, zvuk a zbytek se vrátí k výchozím hodnotám.",
@@ -3648,7 +3610,6 @@
       "secretCopied": "Tajný klíč zkopírován",
       "backupCodesCopied": "Záložní kódy zkopírovány",
       "twoFactorAuthentication": "Dvoufázové ověřování",
-      "loading": "Načítání…",
       "scanThisQrCodeWith": "Naskenujte tento QR kód pomocí aplikace pro ověřování (Google Authenticator, Authy atd.) a poté zadejte 6místný kód pro potvrzení.",
       "verifyAmpEnable": "Ověřit a povolit",
       "cancel": "Zrušit",

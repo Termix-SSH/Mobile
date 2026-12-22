@@ -374,7 +374,6 @@
       "reload": "Recarregar"
     },
     "pluginSettings": {
-      "loading": "Carregando configurações",
       "forEveryone": "Para todos no servidor",
       "justForYou": "Apenas para você",
       "couldNotSave": "Não foi possível salvar a configuração",
@@ -847,7 +846,6 @@
     "tunnelCard": {
       "localEndpointCopied": "Endpoint local copiado",
       "tunnel": "Túnel | {{sourcePort}}",
-      "portMapping": "Mapeamento de portas",
       "connect": "Conectar",
       "disconnect": "Desconectar",
       "cancel": "Cancelar",
@@ -1120,7 +1118,6 @@
         "goTo": "Ir para {{path}}"
       },
       "fileRow": {
-        "moreActions": "Mais ações",
         "moreFor": "Mais para {{name}}"
       }
     },
@@ -1315,7 +1312,6 @@
   "hostDefaults": {
     "couldNotSaveTheDefault": "Não foi possível salvar o padrão",
     "couldNotResetTheDefault": "Não foi possível redefinir o padrão",
-    "back": "Voltar",
     "hostDefaults": "Padrões de host",
     "newHostsStartFromThese": "Novos hosts começam com estes",
     "managedOnTheServer": "Gerenciado no servidor",
@@ -1458,7 +1454,6 @@
         "process": "Processo"
       },
       "processesWidget": {
-        "sortBy": "Ordenar por {{label}}",
         "processes": "Processos",
         "running": "{{value}} em execução | {{total}}",
         "noProcessData": "Sem dados de processos",
@@ -2437,9 +2432,7 @@
       "deleted": "Excluído \"{{name}}\"",
       "couldNotDeleteTheCredential": "Não foi possível excluir a credencial",
       "credentials": "Credenciais",
-      "add": "Adicionar",
       "searchCredentials": "Pesquisar credenciais",
-      "clearSearch": "Limpar pesquisa",
       "loadingCredentials": "Carregando credenciais...",
       "noCredentialsMatchYourSearch": "Nenhuma credencial corresponde à sua pesquisa",
       "noCredentialsYet": "Nenhuma credencial ainda",
@@ -2448,7 +2441,6 @@
       "delete": "Excluir",
       "deleteCredential": "Excluir credencial",
       "willBePermanentlyDeletedHosts": "\"{{name}}\" será excluído permanentemente. Hosts que o utilizam perderão suas credenciais salvas.",
-      "cancel": "Cancelar",
       "hostCount_one": "{{count}} host",
       "hostCount_many": "{{count}} hosts",
       "hostCount_other": "{{count}} hosts",
@@ -2591,7 +2583,6 @@
         "terminalFilesAndMore": "Terminal, arquivos e mais",
         "connectFrom": "Conectar de",
         "features": "Recursos",
-        "otherProtocols": "Outros protocolos",
         "more": "Mais",
         "theTestRunsFromThis": "O teste é executado a partir deste {{deviceWord}}. Este host se conecta através do servidor, então ainda pode funcionar quando o {{deviceWord}} não consegue alcançá-lo.",
         "saveAndConnect": "Salvar e conectar",
@@ -2698,7 +2689,6 @@
     "dragAHostByIts": "Arraste um host pela alça para movê-lo dentro da pasta.",
     "done": "Concluído",
     "filterHosts": "Filtrar hosts",
-    "clearFilterText": "Limpar texto do filtro",
     "sortHosts": "Ordenar hosts",
     "removeFilter": "Remover filtro {{value}}",
     "loadingHosts": "Carregando hosts…",
@@ -2707,13 +2697,11 @@
     "leaveItEmptyToTake": "Deixe vazio para remover os hosts das pastas.",
     "folderLikeProdWeb": "Pasta, como Prod / Web",
     "move": "Mover",
-    "hosts": "Hosts",
     "selectHosts": "Selecionar hosts",
     "reorderHosts": "Reordenar hosts",
     "customizeList": "Personalizar lista",
     "chooseWhatEachHostRow": "Escolha o que cada linha de host exibe",
     "credentials2": "Credenciais",
-    "savedPasswordsAndKeys": "Senhas e chaves salvas",
     "refresh": "Atualizar",
     "rowDensityFollowsSettingsAppearance": "A densidade das linhas segue as configurações de Aparência.",
     "clearAllFilters": "Limpar todos os filtros",
@@ -2737,8 +2725,6 @@
     },
     "navigation": {
       "host": {
-        "open": "Abrir",
-        "moreActions": "Mais ações",
         "opensTheTerminalHoldFor": "Abre o terminal. Segure para mais opções.",
         "shared": "Compartilhado",
         "drag": "Arrastar {{name}}",
@@ -2779,8 +2765,6 @@
       "thisHostSKeyChanged": "A chave deste host mudou",
       "trustThisHost": "Confiar neste host?",
       "trust": "Confiar",
-      "stopTest": "Parar teste",
-      "testConnection": "Testar conexão",
       "connecting": "Conectando..."
     },
     "useHostsData": {
@@ -2868,7 +2852,6 @@
       "couldNotOpenTheSign": "Não foi possível abrir o navegador de login",
       "couldNotOpenTheSign2": "Não foi possível abrir a página de login",
       "certificateProblem": "Problema com o certificado",
-      "back": "Voltar",
       "signIn": "Entrar",
       "reload": "Recarregar",
       "finishSigningInInYour": "Conclua o login no seu navegador",
@@ -3031,7 +3014,6 @@
       "failedToRevokeAllSessions": "Falha ao revogar todas as sessões",
       "activeSessions": "Sessões ativas",
       "signOutAllOtherSessions": "Sair de todas as outras sessões",
-      "loading": "Carregando…",
       "noActiveSessionsFound": "Nenhuma sessão ativa encontrada.",
       "unknownDevice": "Dispositivo desconhecido",
       "lastActive": "Última atividade {{lastActiveAt}}",
@@ -3042,7 +3024,6 @@
       "revoke": "Revogar",
       "revokeAllSessions": "Revogar todas as sessões?",
       "thisWillSignOutEvery": "Isso fará logout de todos os dispositivos. Você permanecerá conectado neste dispositivo.",
-      "cancel": "Cancelar",
       "revokeAll": "Revogar todas"
     },
     "apiKeys": {
@@ -3054,7 +3035,6 @@
       "failedToDeleteApiKey": "Falha ao excluir chave de API",
       "apiKeys": "Chaves de API",
       "newApiKey": "Nova chave de API",
-      "loading": "Carregando…",
       "apiKeysAllowProgrammaticAccess": "Chaves de API permitem acesso programático ao Termix. O segredo é exibido apenas uma vez, então armazene-o com segurança.",
       "noApiKeysYet": "Nenhuma chave de API ainda",
       "created": "Criado {{createdAt}}",
@@ -3067,7 +3047,6 @@
       "apiKeyCopied": "Chave de API copiada",
       "copy": "Copiar",
       "done": "Concluído",
-      "cancel": "Cancelar",
       "create": "Criar",
       "name": "Nome *",
       "eGCiPipeline": "ex. pipeline de CI",
@@ -3093,7 +3072,6 @@
       "lowPowerMode": "Modo de baixo consumo",
       "batterySaver": "Economia de bateria",
       "isOnTermixChecksConnections": "{{value}} está ativado. O Termix verifica as conexões com menos frequência e espera mais tempo entre as tentativas de reconexão.",
-      "backgroundSessions": "Sessões em segundo plano",
       "iosStopsAppsSoonAfter": "O iOS encerra os apps logo após você sair deles, então as sessões não podem ser executadas em segundo plano. Elas se reconectam quando você volta, e o tmux ou screen retoma de onde parou."
     },
     "controls": {
@@ -3113,9 +3091,6 @@
         "passwordChanged": "Senha alterada",
         "couldNotChangeThePassword": "Não foi possível alterar a senha",
         "changePassword": "Alterar senha",
-        "enterYourCurrentPasswordThen": "Digite sua senha atual e, em seguida, escolha uma nova.",
-        "cancel": "Cancelar",
-        "change": "Alterar",
         "currentPassword": "Senha atual",
         "newPassword": "Nova senha",
         "accountDeleted": "Conta excluída",
@@ -3427,7 +3402,6 @@
         "usage": "Estatísticas de uso"
       }
     },
-    "settings": "Configurações",
     "searchSettings": "Pesquisar configurações",
     "noSettingsMatch": "Nenhuma configuração corresponde.",
     "termixMobileV": "Termix Mobile v{{appVersion}}",
@@ -3442,7 +3416,6 @@
       "failedToSaveSnippet": "Falha ao salvar snippet",
       "snippetDeleted": "Snippet excluído",
       "failedToDeleteSnippet": "Falha ao excluir snippet",
-      "folderNameIsRequired": "O nome da pasta é obrigatório",
       "folderCreated": "Pasta criada",
       "failedToCreateFolder": "Falha ao criar pasta",
       "folderDeleted": "Pasta excluída",
@@ -3452,9 +3425,7 @@
       "failedToSaveOrder": "Falha ao salvar ordem",
       "moveUp": "Mover para cima",
       "moveDown": "Mover para baixo",
-      "runOnHosts": "Executar {{name}} nos hosts",
       "copy": "Copiar {{name}}",
-      "delete": "Excluir {{name}}",
       "renameFolder": "Renomear pasta",
       "deleteFolder": "Excluir pasta",
       "noSnippetsInThisFolder": "Nenhum snippet nesta pasta",
@@ -3462,7 +3433,6 @@
       "importAndExport": "Importar e exportar",
       "folder": "Pasta",
       "new": "Novo",
-      "loading": "Carregando…",
       "couldNotLoadSnippets": "Não foi possível carregar os snippets",
       "checkTheConnectionToYour": "Verifique a conexão com seu servidor e tente novamente.",
       "tryAgain": "Tentar novamente",
@@ -3482,7 +3452,6 @@
       "descriptionOptional": "Descrição (opcional)",
       "shortDescription": "Descrição curta",
       "folderOptional": "Pasta (opcional)",
-      "selectFolder": "Selecionar pasta",
       "noFolder": "Sem pasta",
       "targetHostsOptional": "Hosts de destino (opcional)",
       "none": "Nenhum",
@@ -3497,7 +3466,6 @@
       "deleteThisCannotBeUndone": "Excluir \"{{name}}\"? Essa ação não pode ser desfeita.",
       "renameFolder2": "Renomear pasta",
       "rename": "Renomear",
-      "folderName": "Nome da pasta",
       "eGSystem": "ex. Sistema",
       "newFolder": "Nova pasta",
       "deleteFolder2": "Excluir pasta",
@@ -3530,9 +3498,6 @@
       "notSavedOnTheServer": "Não salvo no servidor",
       "theServerRefusedTheseChanges": "O servidor recusou essas alterações. Elas permanecem neste {{deviceWord}}.",
       "tryAgain": "Tentar novamente",
-      "proxy": "Proxy",
-      "onlyNeededWhenAReverse": "Necessário apenas quando há um proxy reverso na frente do servidor.",
-      "unlink": "Desvincular",
       "unlinkThisServer": "Desvincular este servidor",
       "minAgo": "{{value}} min atrás",
       "signedOut": "Sessão encerrada",
@@ -3566,7 +3531,6 @@
         "brightWhite": "Branco claro",
         "customTheme": "Tema personalizado",
         "colorsAsHexLike1e1e2e": "Cores em hexadecimal, como #1e1e2e.",
-        "cancel": "Cancelar",
         "save": "Salvar",
         "isNotAHexColor": "{{label}} não é uma cor hexadecimal"
       }
@@ -3585,7 +3549,6 @@
       "theme": "Tema",
       "custom": "Personalizado",
       "font": "Fonte",
-      "active": "Ativo",
       "sizeAndSpacing": "Tamanho e espaçamento",
       "pinchTheTerminalToChange": "Faça um gesto de pinça no terminal para alterar o tamanho também. Texto grande nas configurações do seu {{deviceWord}} aumenta o tamanho.",
       "custom2": "Personalizado {{fontSize}}",
@@ -3611,7 +3574,6 @@
       "resetToDefault": "Restaurar padrão",
       "fontSize": "Tamanho da fonte",
       "aSizeFromTo": "Um tamanho de {{MIN_FONT_SIZE}} a {{MAX_FONT_SIZE}}.",
-      "cancel": "Cancelar",
       "apply": "Aplicar",
       "resetTerminalSettings": "Restaurar configurações do terminal?",
       "themeFontSizeCursorBell": "Tema, fonte, tamanho, cursor, som de alerta e o resto voltam ao padrão.",
@@ -3628,7 +3590,6 @@
       "secretCopied": "Segredo copiado",
       "backupCodesCopied": "Códigos de backup copiados",
       "twoFactorAuthentication": "Autenticação de dois fatores",
-      "loading": "Carregando…",
       "scanThisQrCodeWith": "Escaneie este código QR com seu app de autenticação (Google Authenticator, Authy, etc.) e insira o código de 6 dígitos para confirmar.",
       "verifyAmpEnable": "Verificar e ativar",
       "cancel": "Cancelar",

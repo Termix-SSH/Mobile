@@ -374,7 +374,6 @@
       "reload": "Reîncarcă"
     },
     "pluginSettings": {
-      "loading": "Se încarcă setările",
       "forEveryone": "Pentru toți de pe server",
       "justForYou": "Doar pentru tine",
       "couldNotSave": "Nu s-a putut salva setarea",
@@ -847,7 +846,6 @@
     "tunnelCard": {
       "localEndpointCopied": "Punctul final local a fost copiat",
       "tunnel": "Tunel | {{sourcePort}}",
-      "portMapping": "Mapare porturi",
       "connect": "Conectează",
       "disconnect": "Deconectează",
       "cancel": "Anulează",
@@ -1120,7 +1118,6 @@
         "goTo": "Mergi la {{path}}"
       },
       "fileRow": {
-        "moreActions": "Mai multe acțiuni",
         "moreFor": "Mai multe pentru {{name}}"
       }
     },
@@ -1315,7 +1312,6 @@
   "hostDefaults": {
     "couldNotSaveTheDefault": "Nu s-a putut salva valoarea implicită",
     "couldNotResetTheDefault": "Nu s-a putut reseta valoarea implicită",
-    "back": "Înapoi",
     "hostDefaults": "Setări implicite pentru gazde",
     "newHostsStartFromThese": "Gazdele noi încep cu acestea",
     "managedOnTheServer": "Gestionate pe server",
@@ -1458,7 +1454,6 @@
         "process": "Proces"
       },
       "processesWidget": {
-        "sortBy": "Sortează după {{label}}",
         "processes": "Procese",
         "running": "{{value}} în execuție | {{total}}",
         "noProcessData": "Nicio date despre procese",
@@ -2437,9 +2432,7 @@
       "deleted": "Șters „{{name}}”",
       "couldNotDeleteTheCredential": "Nu s-a putut șterge acreditarea",
       "credentials": "Acreditări",
-      "add": "Adaugă",
       "searchCredentials": "Caută acreditări",
-      "clearSearch": "Șterge căutarea",
       "loadingCredentials": "Se încarcă acreditările...",
       "noCredentialsMatchYourSearch": "Nicio acreditare nu se potrivește cu căutarea",
       "noCredentialsYet": "Încă nu există acreditări",
@@ -2448,7 +2441,6 @@
       "delete": "Șterge",
       "deleteCredential": "Șterge acreditarea",
       "willBePermanentlyDeletedHosts": "„{{name}}” va fi șters definitiv. Gazdele care o folosesc își vor pierde acreditările salvate.",
-      "cancel": "Anulează",
       "hostCount_one": "{{count}} gazdă",
       "hostCount_few": "{{count}} gazde",
       "hostCount_other": "{{count}} gazde",
@@ -2591,7 +2583,6 @@
         "terminalFilesAndMore": "Terminal, fișiere și alte funcții",
         "connectFrom": "Conectare de la",
         "features": "Funcții",
-        "otherProtocols": "Alte protocoale",
         "more": "Mai multe",
         "theTestRunsFromThis": "Testul se execută de pe acest {{deviceWord}}. Această gazdă se conectează prin server, așa că poate funcționa chiar și când {{deviceWord}} nu o poate atinge direct.",
         "saveAndConnect": "Salvează și conectează",
@@ -2698,7 +2689,6 @@
     "dragAHostByIts": "Trage un host de mâner pentru a-l muta în folderul său.",
     "done": "Gata",
     "filterHosts": "Filtrează host-urile",
-    "clearFilterText": "Șterge textul filtrului",
     "sortHosts": "Sortează host-urile",
     "removeFilter": "Elimină filtrul {{value}}",
     "loadingHosts": "Se încarcă host-urile…",
@@ -2707,13 +2697,11 @@
     "leaveItEmptyToTake": "Lasă gol pentru a scoate host-urile din foldere.",
     "folderLikeProdWeb": "Folder, de exemplu Prod / Web",
     "move": "Mută",
-    "hosts": "Host-uri",
     "selectHosts": "Selectează host-uri",
     "reorderHosts": "Reordonează host-urile",
     "customizeList": "Personalizează lista",
     "chooseWhatEachHostRow": "Alege ce afișează fiecare rând de host",
     "credentials2": "Credențiale",
-    "savedPasswordsAndKeys": "Parole și chei salvate",
     "refresh": "Reîmprospătează",
     "rowDensityFollowsSettingsAppearance": "Densitatea rândurilor urmează Setări, Aspect.",
     "clearAllFilters": "Șterge toate filtrele",
@@ -2737,8 +2725,6 @@
     },
     "navigation": {
       "host": {
-        "open": "Deschide",
-        "moreActions": "Mai multe acțiuni",
         "opensTheTerminalHoldFor": "Deschide terminalul. Apasă lung pentru mai multe.",
         "shared": "Partajat",
         "drag": "Trage {{name}}",
@@ -2779,8 +2765,6 @@
       "thisHostSKeyChanged": "Cheia acestei gazde s-a schimbat",
       "trustThisHost": "Ai încredere în această gazdă?",
       "trust": "Ai încredere",
-      "stopTest": "Oprește testul",
-      "testConnection": "Testează conexiunea",
       "connecting": "Se conectează..."
     },
     "useHostsData": {
@@ -2868,7 +2852,6 @@
       "couldNotOpenTheSign": "Nu s-a putut deschide browserul pentru autentificare",
       "couldNotOpenTheSign2": "Nu s-a putut deschide pagina de autentificare",
       "certificateProblem": "Problemă cu certificatul",
-      "back": "Înapoi",
       "signIn": "Autentificare",
       "reload": "Reîncarcă",
       "finishSigningInInYour": "Finalizați autentificarea în browser",
@@ -3031,7 +3014,6 @@
       "failedToRevokeAllSessions": "Nu s-au putut revoca toate sesiunile",
       "activeSessions": "Sesiuni active",
       "signOutAllOtherSessions": "Deconectează toate celelalte sesiuni",
-      "loading": "Se încarcă…",
       "noActiveSessionsFound": "Nu s-au găsit sesiuni active.",
       "unknownDevice": "Dispozitiv necunoscut",
       "lastActive": "Ultima activitate {{lastActiveAt}}",
@@ -3042,7 +3024,6 @@
       "revoke": "Revocă",
       "revokeAllSessions": "Revoci toate sesiunile?",
       "thisWillSignOutEvery": "Acest lucru va deconecta fiecare dispozitiv. Vei rămâne conectat pe acest dispozitiv.",
-      "cancel": "Anulează",
       "revokeAll": "Revocă toate"
     },
     "apiKeys": {
@@ -3054,7 +3035,6 @@
       "failedToDeleteApiKey": "Nu s-a putut șterge cheia API",
       "apiKeys": "Chei API",
       "newApiKey": "Cheie API nouă",
-      "loading": "Se încarcă…",
       "apiKeysAllowProgrammaticAccess": "Cheile API permit accesul programatic la Termix. Secretul este afișat o singură dată, așa că păstrează-l în siguranță.",
       "noApiKeysYet": "Încă nu există chei API",
       "created": "Creat la {{createdAt}}",
@@ -3067,7 +3047,6 @@
       "apiKeyCopied": "Cheia API a fost copiată",
       "copy": "Copiază",
       "done": "Terminat",
-      "cancel": "Anulează",
       "create": "Creează",
       "name": "Nume *",
       "eGCiPipeline": "ex. pipeline CI",
@@ -3093,7 +3072,6 @@
       "lowPowerMode": "Modul de economisire a energiei",
       "batterySaver": "Economisitor de baterie",
       "isOnTermixChecksConnections": "{{value}} este activat. Termix verifică conexiunile mai rar și așteaptă mai mult între încercările de reconectare.",
-      "backgroundSessions": "Sesiuni în fundal",
       "iosStopsAppsSoonAfter": "iOS oprește aplicațiile curând după ce le părăsești, deci sesiunile nu pot rula în fundal. Ele se reconectează când revii, iar tmux sau screen preiau de unde ai rămas."
     },
     "controls": {
@@ -3113,9 +3091,6 @@
         "passwordChanged": "Parola a fost schimbată",
         "couldNotChangeThePassword": "Nu s-a putut schimba parola",
         "changePassword": "Schimbă parola",
-        "enterYourCurrentPasswordThen": "Introdu parola curentă, apoi alege una nouă.",
-        "cancel": "Anulează",
-        "change": "Schimbă",
         "currentPassword": "Parola curentă",
         "newPassword": "Parola nouă",
         "accountDeleted": "Contul a fost șters",
@@ -3427,7 +3402,6 @@
         "usage": "Statistici de utilizare"
       }
     },
-    "settings": "Setări",
     "searchSettings": "Caută în setări",
     "noSettingsMatch": "Nicio setare nu corespunde.",
     "termixMobileV": "Termix Mobile v{{appVersion}}",
@@ -3442,7 +3416,6 @@
       "failedToSaveSnippet": "Nu s-a putut salva fragmentul",
       "snippetDeleted": "Fragment șters",
       "failedToDeleteSnippet": "Nu s-a putut șterge fragmentul",
-      "folderNameIsRequired": "Numele dosarului este obligatoriu",
       "folderCreated": "Dosar creat",
       "failedToCreateFolder": "Nu s-a putut crea dosarul",
       "folderDeleted": "Dosar șters",
@@ -3452,9 +3425,7 @@
       "failedToSaveOrder": "Nu s-a putut salva ordinea",
       "moveUp": "Mută în sus",
       "moveDown": "Mută în jos",
-      "runOnHosts": "Execută {{name}} pe servere",
       "copy": "Copiază {{name}}",
-      "delete": "Șterge {{name}}",
       "renameFolder": "Redenumește dosarul",
       "deleteFolder": "Șterge dosarul",
       "noSnippetsInThisFolder": "Nu există fragmente în acest dosar",
@@ -3462,7 +3433,6 @@
       "importAndExport": "Import și export",
       "folder": "Dosar",
       "new": "Nou",
-      "loading": "Se încarcă…",
       "couldNotLoadSnippets": "Nu s-au putut încărca fragmentele",
       "checkTheConnectionToYour": "Verifică conexiunea la server și încearcă din nou.",
       "tryAgain": "Încearcă din nou",
@@ -3482,7 +3452,6 @@
       "descriptionOptional": "Descriere (opțional)",
       "shortDescription": "Descriere scurtă",
       "folderOptional": "Dosar (opțional)",
-      "selectFolder": "Selectează dosarul",
       "noFolder": "Fără dosar",
       "targetHostsOptional": "Gazde țintă (opțional)",
       "none": "Niciuna",
@@ -3497,7 +3466,6 @@
       "deleteThisCannotBeUndone": "Șterge „{{name}}”? Această acțiune nu poate fi anulată.",
       "renameFolder2": "Redenumește dosarul",
       "rename": "Redenumește",
-      "folderName": "Numele dosarului",
       "eGSystem": "ex. Sistem",
       "newFolder": "Dosar nou",
       "deleteFolder2": "Șterge dosarul",
@@ -3530,9 +3498,6 @@
       "notSavedOnTheServer": "Nu este salvat pe server",
       "theServerRefusedTheseChanges": "Serverul a refuzat aceste modificări. Acestea rămân pe acest {{deviceWord}}.",
       "tryAgain": "Încearcă din nou",
-      "proxy": "Proxy",
-      "onlyNeededWhenAReverse": "Necesar doar când un proxy invers se află în fața serverului.",
-      "unlink": "Deconectează",
       "unlinkThisServer": "Deconectează acest server",
       "minAgo": "acum {{value}} min",
       "signedOut": "Deconectat",
@@ -3566,7 +3531,6 @@
         "brightWhite": "Alb intens",
         "customTheme": "Temă personalizată",
         "colorsAsHexLike1e1e2e": "Culori în format hex, de exemplu #1e1e2e.",
-        "cancel": "Anulează",
         "save": "Salvează",
         "isNotAHexColor": "{{label}} nu este o culoare hex"
       }
@@ -3585,7 +3549,6 @@
       "theme": "Temă",
       "custom": "Personalizat",
       "font": "Font",
-      "active": "Activ",
       "sizeAndSpacing": "Dimensiune și spațiere",
       "pinchTheTerminalToChange": "Folosește gestul de pinch pe terminal pentru a modifica și dimensiunea acestuia. Dacă ai text mare în setările {{deviceWord}}, acesta va fi și mai mare.",
       "custom2": "Personalizat {{fontSize}}",
@@ -3611,7 +3574,6 @@
       "resetToDefault": "Resetează la valorile implicite",
       "fontSize": "Dimensiunea fontului",
       "aSizeFromTo": "O dimensiune de la {{MIN_FONT_SIZE}} la {{MAX_FONT_SIZE}}.",
-      "cancel": "Anulează",
       "apply": "Aplică",
       "resetTerminalSettings": "Resetezi setările terminalului?",
       "themeFontSizeCursorBell": "Tema, fontul, dimensiunea, cursorul, sunetul și restul revin la valorile implicite.",
@@ -3628,7 +3590,6 @@
       "secretCopied": "Secret copiat",
       "backupCodesCopied": "Codurile de rezervă copiate",
       "twoFactorAuthentication": "Autentificare cu doi factori",
-      "loading": "Se încarcă…",
       "scanThisQrCodeWith": "Scanează acest cod QR cu aplicația ta de autentificare (Google Authenticator, Authy etc.), apoi introdu codul de 6 cifre pentru confirmare.",
       "verifyAmpEnable": "Verifică și activează",
       "cancel": "Anulează",

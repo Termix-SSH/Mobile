@@ -374,7 +374,6 @@
       "reload": "Презареждане"
     },
     "pluginSettings": {
-      "loading": "Зареждане на настройките",
       "forEveryone": "За всички на сървъра",
       "justForYou": "Само за вас",
       "couldNotSave": "Настройката не може да бъде запазена",
@@ -841,7 +840,6 @@
     "tunnelCard": {
       "localEndpointCopied": "Локалният крайен пункт е копиран",
       "tunnel": "Тунел | {{sourcePort}}",
-      "portMapping": "Мапиране на портове",
       "connect": "Свържи",
       "disconnect": "Разкачи",
       "cancel": "Отказ",
@@ -1113,7 +1111,6 @@
         "goTo": "Отиди на {{path}}"
       },
       "fileRow": {
-        "moreActions": "Още действия",
         "moreFor": "Още за {{name}}"
       }
     },
@@ -1307,7 +1304,6 @@
   "hostDefaults": {
     "couldNotSaveTheDefault": "Стандартните настройки не могат да бъдат запазени",
     "couldNotResetTheDefault": "Стандартните настройки не могат да бъдат нулирани",
-    "back": "Назад",
     "hostDefaults": "Стандартни настройки за хостове",
     "newHostsStartFromThese": "Новите хостове започват с тези",
     "managedOnTheServer": "Управлява се от сървъра",
@@ -1450,7 +1446,6 @@
         "process": "Процес"
       },
       "processesWidget": {
-        "sortBy": "Сортиране по {{label}}",
         "processes": "Процеси",
         "running": "{{value}} работещ | {{total}}",
         "noProcessData": "Няма данни за процесите",
@@ -2423,9 +2418,7 @@
       "deleted": "Изтрито е „{{name}}“",
       "couldNotDeleteTheCredential": "Не може да се изтрият идентификационните данни",
       "credentials": "Идентификационни данни",
-      "add": "Добавяне",
       "searchCredentials": "Търсене на идентификационни данни",
-      "clearSearch": "Изчистване на търсенето",
       "loadingCredentials": "Зареждане на идентификационни данни...",
       "noCredentialsMatchYourSearch": "Няма идентификационни данни, съвпадащи с търсенето",
       "noCredentialsYet": "Все още няма идентификационни данни",
@@ -2434,7 +2427,6 @@
       "delete": "Изтриване",
       "deleteCredential": "Изтриване на идентификационни данни",
       "willBePermanentlyDeletedHosts": "„{{name}}“ ще бъде изтрито завинаги. Хостовете, които го използват, ще загубят запазените си идентификационни данни.",
-      "cancel": "Отказ",
       "hostCount_one": "{{count}} хост",
       "hostCount_other": "{{count}} хоста",
       "sshKey": "SSH ключ",
@@ -2576,7 +2568,6 @@
         "terminalFilesAndMore": "Терминал, файлове и още",
         "connectFrom": "Свържи от",
         "features": "Функции",
-        "otherProtocols": "Други протоколи",
         "more": "Още",
         "theTestRunsFromThis": "Тестът се изпълнява от това {{deviceWord}}. Този хост се свързва през сървъра, така че все още може да работи, когато {{deviceWord}} не може да го достигне.",
         "saveAndConnect": "Запази и свържи",
@@ -2682,7 +2673,6 @@
     "dragAHostByIts": "Плъзнете хоста за маркера, за да го преместите в папката му.",
     "done": "Готово",
     "filterHosts": "Филтриране на хостовете",
-    "clearFilterText": "Изчистване на текста на филтъра",
     "sortHosts": "Сортиране на хостовете",
     "removeFilter": "Премахване на филтъра {{value}}",
     "loadingHosts": "Зареждане на хостовете…",
@@ -2691,13 +2681,11 @@
     "leaveItEmptyToTake": "Оставете празно, за да извадите хостовете от папките.",
     "folderLikeProdWeb": "Папка, например Prod / Web",
     "move": "Преместване",
-    "hosts": "Хостове",
     "selectHosts": "Избор на хостове",
     "reorderHosts": "Преподреждане на хостовете",
     "customizeList": "Персонализиране на списъка",
     "chooseWhatEachHostRow": "Изберете какво да показва всеки ред с хост",
     "credentials2": "Удостоверения",
-    "savedPasswordsAndKeys": "Запазени пароли и ключове",
     "refresh": "Опресняване",
     "rowDensityFollowsSettingsAppearance": "Плътността на редовете следва настройките за външен вид.",
     "clearAllFilters": "Изчистване на всички филтри",
@@ -2721,8 +2709,6 @@
     },
     "navigation": {
       "host": {
-        "open": "Отваряне",
-        "moreActions": "Още действия",
         "opensTheTerminalHoldFor": "Отваря терминала. Дръжте за повече.",
         "shared": "Споделен",
         "drag": "Плъзгане на {{name}}",
@@ -2761,8 +2747,6 @@
       "thisHostSKeyChanged": "Ключът на този хост се е променил",
       "trustThisHost": "Да се довери на този хост?",
       "trust": "Довери",
-      "stopTest": "Спри теста",
-      "testConnection": "Тествай връзката",
       "connecting": "Свързване..."
     },
     "useHostsData": {
@@ -2848,7 +2832,6 @@
       "couldNotOpenTheSign": "Не можа да се отвори браузърът за влизане",
       "couldNotOpenTheSign2": "Не можа да се отвори страницата за влизане",
       "certificateProblem": "Проблем със сертификата",
-      "back": "Назад",
       "signIn": "Влизане",
       "reload": "Презареждане",
       "finishSigningInInYour": "Завършете влизането в браузъра си",
@@ -3011,7 +2994,6 @@
       "failedToRevokeAllSessions": "Грешка при отмяна на всички сесии",
       "activeSessions": "Активни сесии",
       "signOutAllOtherSessions": "Изход от всички други сесии",
-      "loading": "Зареждане…",
       "noActiveSessionsFound": "Няма намерени активни сесии.",
       "unknownDevice": "Непознато устройство",
       "lastActive": "Последна активност {{lastActiveAt}}",
@@ -3022,7 +3004,6 @@
       "revoke": "Отмяна",
       "revokeAllSessions": "Отмяна на всички сесии?",
       "thisWillSignOutEvery": "Това ще излезе от всяко устройство. Ще останете влезли в това устройство.",
-      "cancel": "Отказ",
       "revokeAll": "Отмяна на всички"
     },
     "apiKeys": {
@@ -3034,7 +3015,6 @@
       "failedToDeleteApiKey": "Грешка при изтриване на API ключ",
       "apiKeys": "API ключове",
       "newApiKey": "Нов API ключ",
-      "loading": "Зареждане…",
       "apiKeysAllowProgrammaticAccess": "API ключовете позволяват програмно достъп до Termix. Тайната се показва само веднъж, така че я съхранявайте безопасно.",
       "noApiKeysYet": "Все още няма API ключове",
       "created": "Създадено {{createdAt}}",
@@ -3047,7 +3027,6 @@
       "apiKeyCopied": "API ключът е копиран",
       "copy": "Копиране",
       "done": "Готово",
-      "cancel": "Отказ",
       "create": "Създаване",
       "name": "Име *",
       "eGCiPipeline": "напр. CI pipeline",
@@ -3073,7 +3052,6 @@
       "lowPowerMode": "Режим на ниска консумация",
       "batterySaver": "Пестене на батерия",
       "isOnTermixChecksConnections": "{{value}} е включено. Termix проверява връзките по-рядко и чака по-дълго между опитите за повторно свързване.",
-      "backgroundSessions": "Сесии в заден план",
       "iosStopsAppsSoonAfter": "iOS спира приложенията скоро след като ги напуснете, така че сесиите не могат да работят в заден план. Те се свързват отново, когато се върнете, а tmux или screen продължават откъдето сте спрели."
     },
     "controls": {
@@ -3093,9 +3071,6 @@
         "passwordChanged": "Паролата е променена",
         "couldNotChangeThePassword": "Не може да се промени паролата",
         "changePassword": "Промяна на паролата",
-        "enterYourCurrentPasswordThen": "Въведете текущата си парола, след което изберете нова.",
-        "cancel": "Отказ",
-        "change": "Промяна",
         "currentPassword": "Текуща парола",
         "newPassword": "Нова парола",
         "accountDeleted": "Акаунтът е изтрит",
@@ -3407,7 +3382,6 @@
         "usage": "Статистика за използване"
       }
     },
-    "settings": "Настройки",
     "searchSettings": "Търсене в настройките",
     "noSettingsMatch": "Няма съвпадащи настройки.",
     "termixMobileV": "Termix Mobile v{{appVersion}}",
@@ -3422,7 +3396,6 @@
       "failedToSaveSnippet": "Неуспешно запазване на фрагмент",
       "snippetDeleted": "Фрагментът е изтрит",
       "failedToDeleteSnippet": "Неуспешно изтриване на фрагмент",
-      "folderNameIsRequired": "Името на папката е задължително",
       "folderCreated": "Папката е създадена",
       "failedToCreateFolder": "Неуспешно създаване на папка",
       "folderDeleted": "Папката е изтрита",
@@ -3432,9 +3405,7 @@
       "failedToSaveOrder": "Неуспешно запазване на реда",
       "moveUp": "Премести нагоре",
       "moveDown": "Премести надолу",
-      "runOnHosts": "Изпълни {{name}} на хостове",
       "copy": "Копирай {{name}}",
-      "delete": "Изтрий {{name}}",
       "renameFolder": "Преименувай папка",
       "deleteFolder": "Изтрий папка",
       "noSnippetsInThisFolder": "Няма фрагменти в тази папка",
@@ -3442,7 +3413,6 @@
       "importAndExport": "Импортиране и експортиране",
       "folder": "Папка",
       "new": "Нов",
-      "loading": "Зареждане…",
       "couldNotLoadSnippets": "Неуспешно зареждане на фрагменти",
       "checkTheConnectionToYour": "Проверете връзката с вашия сървър и опитайте отново.",
       "tryAgain": "Опитайте отново",
@@ -3462,7 +3432,6 @@
       "descriptionOptional": "Описание (по избор)",
       "shortDescription": "Кратко описание",
       "folderOptional": "Папка (по избор)",
-      "selectFolder": "Избери папка",
       "noFolder": "Без папка",
       "targetHostsOptional": "Целеви хостове (по избор)",
       "none": "Няма",
@@ -3477,7 +3446,6 @@
       "deleteThisCannotBeUndone": "Да се изтрие „{{name}}“? Това действие не може да бъде отменено.",
       "renameFolder2": "Преименуване на папка",
       "rename": "Преименувай",
-      "folderName": "Име на папката",
       "eGSystem": "напр. Система",
       "newFolder": "Нова папка",
       "deleteFolder2": "Изтриване на папка",
@@ -3510,9 +3478,6 @@
       "notSavedOnTheServer": "Не е запазено на сървъра",
       "theServerRefusedTheseChanges": "Сървърът отказа тези промени. Те остават на това {{deviceWord}}.",
       "tryAgain": "Опитай отново",
-      "proxy": "Прокси",
-      "onlyNeededWhenAReverse": "Необходимо само когато има реверсивен прокси пред сървъра.",
-      "unlink": "Премахни връзката",
       "unlinkThisServer": "Премахни връзката с този сървър",
       "minAgo": "преди {{value}} мин.",
       "signedOut": "Излязъл от системата",
@@ -3546,7 +3511,6 @@
         "brightWhite": "Ярко бял",
         "customTheme": "Персонализирана тема",
         "colorsAsHexLike1e1e2e": "Цветове в шестнадесетичен формат, като #1e1e2e.",
-        "cancel": "Отказ",
         "save": "Запазване",
         "isNotAHexColor": "{{label}} не е шестнадесетичен цвят"
       }
@@ -3565,7 +3529,6 @@
       "theme": "Тема",
       "custom": "Персонализирана",
       "font": "Шрифт",
-      "active": "Активен",
       "sizeAndSpacing": "Размер и разстояние",
       "pinchTheTerminalToChange": "Използвайте жест с щипане върху терминала, за да промените и размера му. Ако в настройките на {{deviceWord}} е зададен голям шрифт, текстът ще бъде по-голям.",
       "custom2": "Персонализиран {{fontSize}}",
@@ -3591,7 +3554,6 @@
       "resetToDefault": "Възстановяване на стойностите по подразбиране",
       "fontSize": "Размер на шрифта",
       "aSizeFromTo": "Размер от {{MIN_FONT_SIZE}} до {{MAX_FONT_SIZE}}.",
-      "cancel": "Отказ",
       "apply": "Приложи",
       "resetTerminalSettings": "Възстановяване на настройките на терминала?",
       "themeFontSizeCursorBell": "Темата, шрифтът, размерът, курсорът, звукът и останалото се връщат към стойностите по подразбиране.",
@@ -3608,7 +3570,6 @@
       "secretCopied": "Тайният код е копиран",
       "backupCodesCopied": "Резервните кодове са копирани",
       "twoFactorAuthentication": "Двустепенна автентикация",
-      "loading": "Зареждане…",
       "scanThisQrCodeWith": "Сканирайте този QR код с приложението си за автентикация (Google Authenticator, Authy и др.), след което въведете 6-цифрения код за потвърждение.",
       "verifyAmpEnable": "Потвърждаване и активиране",
       "cancel": "Отказ",

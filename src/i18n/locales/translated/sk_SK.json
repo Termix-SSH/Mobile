@@ -374,7 +374,6 @@
       "reload": "Obnoviť"
     },
     "pluginSettings": {
-      "loading": "Načítavajú sa nastavenia",
       "forEveryone": "Pre všetkých na serveri",
       "justForYou": "Len pre vás",
       "couldNotSave": "Nepodarilo sa uložiť nastavenie",
@@ -853,7 +852,6 @@
     "tunnelCard": {
       "localEndpointCopied": "Lokálny koncový bod skopírovaný",
       "tunnel": "Tunel | {{sourcePort}}",
-      "portMapping": "Mapovanie portov",
       "connect": "Pripojiť",
       "disconnect": "Odpojiť",
       "cancel": "Zrušiť",
@@ -1127,7 +1125,6 @@
         "goTo": "Prejsť na {{path}}"
       },
       "fileRow": {
-        "moreActions": "Ďalšie akcie",
         "moreFor": "Ďalšie pre {{name}}"
       }
     },
@@ -1323,7 +1320,6 @@
   "hostDefaults": {
     "couldNotSaveTheDefault": "Predvolené hodnoty sa nepodarilo uložiť",
     "couldNotResetTheDefault": "Predvolené hodnoty sa nepodarilo obnoviť",
-    "back": "Späť",
     "hostDefaults": "Predvolené hodnoty hostov",
     "newHostsStartFromThese": "Nové hosty začínajú s týmito hodnotami",
     "managedOnTheServer": "Spravované na serveri",
@@ -1466,7 +1462,6 @@
         "process": "Proces"
       },
       "processesWidget": {
-        "sortBy": "Zoradiť podľa {{label}}",
         "processes": "Procesy",
         "running": "{{value}} bežiacich | {{total}}",
         "noProcessData": "Žiadne údaje o procesoch",
@@ -2451,9 +2446,7 @@
       "deleted": "Odstránené „{{name}}“",
       "couldNotDeleteTheCredential": "Nepodarilo sa odstrániť poverenie",
       "credentials": "Poverenia",
-      "add": "Pridať",
       "searchCredentials": "Hľadať poverenia",
-      "clearSearch": "Vymazať vyhľadávanie",
       "loadingCredentials": "Načítavajú sa poverenia...",
       "noCredentialsMatchYourSearch": "Žiadne poverenia nevyhovujú vášmu vyhľadávaniu",
       "noCredentialsYet": "Zatiaľ žiadne poverenia",
@@ -2462,7 +2455,6 @@
       "delete": "Odstrániť",
       "deleteCredential": "Odstrániť poverenie",
       "willBePermanentlyDeletedHosts": "„{{name}}“ bude trvalo odstránené. Hosty, ktoré ho používajú, stratia svoje uložené poverenia.",
-      "cancel": "Zrušiť",
       "hostCount_one": "{{count}} host",
       "hostCount_few": "{{count}} hosty",
       "hostCount_many": "{{count}} hostov",
@@ -2606,7 +2598,6 @@
         "terminalFilesAndMore": "Terminál, súbory a ďalšie",
         "connectFrom": "Pripojiť z",
         "features": "Funkcie",
-        "otherProtocols": "Iné protokoly",
         "more": "Viac",
         "theTestRunsFromThis": "Test sa spúšťa z tohto {{deviceWord}}. Tento hostiteľ sa pripája cez server, takže môže fungovať aj vtedy, keď ho {{deviceWord}} nedosiahne.",
         "saveAndConnect": "Uložiť a pripojiť",
@@ -2714,7 +2705,6 @@
     "dragAHostByIts": "Ťahajte hostiteľa za úchyt, aby ste ho presunuli dovnútra priečinka.",
     "done": "Hotovo",
     "filterHosts": "Filtrovať hostiteľov",
-    "clearFilterText": "Vymazať text filtra",
     "sortHosts": "Zoradiť hostiteľov",
     "removeFilter": "Odstrániť filter {{value}}",
     "loadingHosts": "Načítavajú sa hostitelia…",
@@ -2723,13 +2713,11 @@
     "leaveItEmptyToTake": "Nechajte prázdne, aby ste hostiteľov vybrali z priečinkov.",
     "folderLikeProdWeb": "Priečinok, napr. Prod / Web",
     "move": "Presunúť",
-    "hosts": "Hostitelia",
     "selectHosts": "Vybrať hostiteľov",
     "reorderHosts": "Zmeniť poradie hostiteľov",
     "customizeList": "Prispôsobiť zoznam",
     "chooseWhatEachHostRow": "Vyberte, čo bude zobrazovať každý riadok hostiteľa",
     "credentials2": "Poverenia",
-    "savedPasswordsAndKeys": "Uložené heslá a kľúče",
     "refresh": "Obnoviť",
     "rowDensityFollowsSettingsAppearance": "Hustota riadkov sa riadi nastaveniami vzhľadu.",
     "clearAllFilters": "Vymazať všetky filtre",
@@ -2753,8 +2741,6 @@
     },
     "navigation": {
       "host": {
-        "open": "Otvoriť",
-        "moreActions": "Ďalšie akcie",
         "opensTheTerminalHoldFor": "Otvorí terminál. Podržte pre viac.",
         "shared": "Zdieľaný",
         "drag": "Ťahať {{name}}",
@@ -2797,8 +2783,6 @@
       "thisHostSKeyChanged": "Kľúč tohto hostiteľa sa zmenil",
       "trustThisHost": "Dôverovať tomuto hostiteľovi?",
       "trust": "Dôverovať",
-      "stopTest": "Zastaviť test",
-      "testConnection": "Testovať pripojenie",
       "connecting": "Pripájanie..."
     },
     "useHostsData": {
@@ -2888,7 +2872,6 @@
       "couldNotOpenTheSign": "Nepodarilo sa otvoriť prehliadač na prihlásenie",
       "couldNotOpenTheSign2": "Nepodarilo sa otvoriť stránku na prihlásenie",
       "certificateProblem": "Problém s certifikátom",
-      "back": "Späť",
       "signIn": "Prihlásiť sa",
       "reload": "Obnoviť",
       "finishSigningInInYour": "Dokončite prihlásenie vo vašom prehliadači",
@@ -3051,7 +3034,6 @@
       "failedToRevokeAllSessions": "Nepodarilo sa zrušiť všetky relácie",
       "activeSessions": "Aktívne relácie",
       "signOutAllOtherSessions": "Odhlásiť všetky ostatné relácie",
-      "loading": "Načítava sa…",
       "noActiveSessionsFound": "Nenašli sa žiadne aktívne relácie.",
       "unknownDevice": "Neznáme zariadenie",
       "lastActive": "Posledná aktivita {{lastActiveAt}}",
@@ -3062,7 +3044,6 @@
       "revoke": "Zrušiť",
       "revokeAllSessions": "Zrušiť všetky relácie?",
       "thisWillSignOutEvery": "Tým sa odhlási každé zariadenie. Na tomto zariadení zostanete prihlásený.",
-      "cancel": "Zrušiť",
       "revokeAll": "Zrušiť všetky"
     },
     "apiKeys": {
@@ -3074,7 +3055,6 @@
       "failedToDeleteApiKey": "Nepodarilo sa odstrániť API kľúč",
       "apiKeys": "API kľúče",
       "newApiKey": "Nový API kľúč",
-      "loading": "Načítava sa…",
       "apiKeysAllowProgrammaticAccess": "API kľúče umožňujú programový prístup k Termix. Tajný kľúč sa zobrazí len raz, preto ho bezpečne uložte.",
       "noApiKeysYet": "Zatiaľ žiadne API kľúče",
       "created": "Vytvorené {{createdAt}}",
@@ -3087,7 +3067,6 @@
       "apiKeyCopied": "API kľúč skopírovaný",
       "copy": "Kopírovať",
       "done": "Hotovo",
-      "cancel": "Zrušiť",
       "create": "Vytvoriť",
       "name": "Názov *",
       "eGCiPipeline": "napr. CI pipeline",
@@ -3113,7 +3092,6 @@
       "lowPowerMode": "Režim úspory energie",
       "batterySaver": "Úspora batérie",
       "isOnTermixChecksConnections": "{{value}} je zapnuté. Termix kontroluje pripojenia menej často a čaká dlhšie medzi pokusmi o opätovné pripojenie.",
-      "backgroundSessions": "Relácie v pozadí",
       "iosStopsAppsSoonAfter": "iOS zastaví aplikácie krátko po ich opustení, takže relácie nemôžu bežať v pozadí. Opäť sa pripoja, keď sa vrátite, a tmux alebo screen nadviažu tam, kde ste skončili."
     },
     "controls": {
@@ -3133,9 +3111,6 @@
         "passwordChanged": "Heslo zmenené",
         "couldNotChangeThePassword": "Heslo sa nepodarilo zmeniť",
         "changePassword": "Zmeniť heslo",
-        "enterYourCurrentPasswordThen": "Zadajte svoje aktuálne heslo a potom si vyberte nové.",
-        "cancel": "Zrušiť",
-        "change": "Zmeniť",
         "currentPassword": "Aktuálne heslo",
         "newPassword": "Nové heslo",
         "accountDeleted": "Účet odstránený",
@@ -3447,7 +3422,6 @@
         "usage": "Štatistiky využitia"
       }
     },
-    "settings": "Nastavenia",
     "searchSettings": "Vyhľadávanie v nastaveniach",
     "noSettingsMatch": "Žiadne nastavenia nevyhovujú.",
     "termixMobileV": "Termix Mobile v{{appVersion}}",
@@ -3462,7 +3436,6 @@
       "failedToSaveSnippet": "Nepodarilo sa uložiť útržok",
       "snippetDeleted": "Útržok odstránený",
       "failedToDeleteSnippet": "Nepodarilo sa odstrániť útržok",
-      "folderNameIsRequired": "Názov priečinka je povinný",
       "folderCreated": "Priečinok vytvorený",
       "failedToCreateFolder": "Nepodarilo sa vytvoriť priečinok",
       "folderDeleted": "Priečinok odstránený",
@@ -3472,9 +3445,7 @@
       "failedToSaveOrder": "Nepodarilo sa uložiť poradie",
       "moveUp": "Posunúť hore",
       "moveDown": "Posunúť dole",
-      "runOnHosts": "Spustiť {{name}} na hostiteľoch",
       "copy": "Kopírovať {{name}}",
-      "delete": "Odstrániť {{name}}",
       "renameFolder": "Premenovať priečinok",
       "deleteFolder": "Odstrániť priečinok",
       "noSnippetsInThisFolder": "V tomto priečinku nie sú žiadne útržky",
@@ -3482,7 +3453,6 @@
       "importAndExport": "Import a export",
       "folder": "Priečinok",
       "new": "Nový",
-      "loading": "Načítava sa…",
       "couldNotLoadSnippets": "Nepodarilo sa načítať útržky",
       "checkTheConnectionToYour": "Skontrolujte pripojenie k vášmu serveru a skúste to znova.",
       "tryAgain": "Skúsiť znova",
@@ -3502,7 +3472,6 @@
       "descriptionOptional": "Popis (voliteľné)",
       "shortDescription": "Stručný popis",
       "folderOptional": "Priečinok (voliteľné)",
-      "selectFolder": "Vybrať priečinok",
       "noFolder": "Žiadny priečinok",
       "targetHostsOptional": "Cieľové hostiteľské servery (voliteľné)",
       "none": "Žiadne",
@@ -3517,7 +3486,6 @@
       "deleteThisCannotBeUndone": "Odstrániť „{{name}}“? Túto akciu nie je možné vrátiť späť.",
       "renameFolder2": "Premenovať priečinok",
       "rename": "Premenovať",
-      "folderName": "Názov priečinka",
       "eGSystem": "napr. Systém",
       "newFolder": "Nový priečinok",
       "deleteFolder2": "Odstrániť priečinok",
@@ -3550,9 +3518,6 @@
       "notSavedOnTheServer": "Neuložené na serveri",
       "theServerRefusedTheseChanges": "Server tieto zmeny odmietol. Zostávajú na tomto {{deviceWord}}.",
       "tryAgain": "Skúsiť znova",
-      "proxy": "Proxy",
-      "onlyNeededWhenAReverse": "Potrebné len vtedy, ak je pred serverom reverzný proxy server.",
-      "unlink": "Odpojiť",
       "unlinkThisServer": "Odpojiť tento server",
       "minAgo": "pred {{value}} min",
       "signedOut": "Odhlásený",
@@ -3586,7 +3551,6 @@
         "brightWhite": "Jasne biela",
         "customTheme": "Vlastná téma",
         "colorsAsHexLike1e1e2e": "Farby v hexadecimálnom tvare, napr. #1e1e2e.",
-        "cancel": "Zrušiť",
         "save": "Uložiť",
         "isNotAHexColor": "{{label}} nie je hexadecimálna farba"
       }
@@ -3605,7 +3569,6 @@
       "theme": "Téma",
       "custom": "Vlastné",
       "font": "Písmo",
-      "active": "Aktívny",
       "sizeAndSpacing": "Veľkosť a rozostupy",
       "pinchTheTerminalToChange": "Pre ťahom dvoma prstami zmeníte aj veľkosť terminálu. Ak máte v nastaveniach {{deviceWord}} veľký text, bude väčší aj tento.",
       "custom2": "Vlastné {{fontSize}}",
@@ -3631,7 +3594,6 @@
       "resetToDefault": "Obnoviť predvolené",
       "fontSize": "Veľkosť písma",
       "aSizeFromTo": "Veľkosť od {{MIN_FONT_SIZE}} do {{MAX_FONT_SIZE}}.",
-      "cancel": "Zrušiť",
       "apply": "Použiť",
       "resetTerminalSettings": "Obnoviť nastavenia terminálu?",
       "themeFontSizeCursorBell": "Téma, písmo, veľkosť, kurzor, zvonenie a ostatné sa vrátia k predvoleným hodnotám.",
@@ -3648,7 +3610,6 @@
       "secretCopied": "Tajný kód skopírovaný",
       "backupCodesCopied": "Záložné kódy skopírované",
       "twoFactorAuthentication": "Dvojfaktorové overenie",
-      "loading": "Načítava sa…",
       "scanThisQrCodeWith": "Naskenujte tento QR kód pomocou aplikácie na overovanie (Google Authenticator, Authy atď.) a potom zadajte 6-miestny kód na potvrdenie.",
       "verifyAmpEnable": "Overiť a povoliť",
       "cancel": "Zrušiť",

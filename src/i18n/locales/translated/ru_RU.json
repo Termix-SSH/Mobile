@@ -374,7 +374,6 @@
       "reload": "Перезагрузить"
     },
     "pluginSettings": {
-      "loading": "Загрузка настроек",
       "forEveryone": "Для всех на сервере",
       "justForYou": "Только для вас",
       "couldNotSave": "Не удалось сохранить настройку",
@@ -853,7 +852,6 @@
     "tunnelCard": {
       "localEndpointCopied": "Локальная точка доступа скопирована",
       "tunnel": "Туннель | {{sourcePort}}",
-      "portMapping": "Маппинг портов",
       "connect": "Подключиться",
       "disconnect": "Отключиться",
       "cancel": "Отмена",
@@ -1127,7 +1125,6 @@
         "goTo": "Перейти в {{path}}"
       },
       "fileRow": {
-        "moreActions": "Другие действия",
         "moreFor": "Другие действия для {{name}}"
       }
     },
@@ -1323,7 +1320,6 @@
   "hostDefaults": {
     "couldNotSaveTheDefault": "Не удалось сохранить значение по умолчанию",
     "couldNotResetTheDefault": "Не удалось сбросить значение по умолчанию",
-    "back": "Назад",
     "hostDefaults": "Параметры хостов по умолчанию",
     "newHostsStartFromThese": "Новые хосты создаются с этими параметрами",
     "managedOnTheServer": "Управляется на сервере",
@@ -1466,7 +1462,6 @@
         "process": "Процесс"
       },
       "processesWidget": {
-        "sortBy": "Сортировать по {{label}}",
         "processes": "Процессы",
         "running": "{{value}} запущен | {{total}}",
         "noProcessData": "Нет данных о процессах",
@@ -2451,9 +2446,7 @@
       "deleted": "Удалено «{{name}}»",
       "couldNotDeleteTheCredential": "Не удалось удалить учётные данные",
       "credentials": "Учётные данные",
-      "add": "Добавить",
       "searchCredentials": "Поиск учётных данных",
-      "clearSearch": "Очистить поиск",
       "loadingCredentials": "Загрузка учётных данных...",
       "noCredentialsMatchYourSearch": "Учётные данные, соответствующие вашему запросу, не найдены",
       "noCredentialsYet": "Учётных данных пока нет",
@@ -2462,7 +2455,6 @@
       "delete": "Удалить",
       "deleteCredential": "Удалить учётные данные",
       "willBePermanentlyDeletedHosts": "«{{name}}» будет удалено безвозвратно. Хосты, использующие эти учётные данные, потеряют сохранённые данные для входа.",
-      "cancel": "Отмена",
       "hostCount_one": "{{count}} хост",
       "hostCount_few": "{{count}} хоста",
       "hostCount_many": "{{count}} хостов",
@@ -2606,7 +2598,6 @@
         "terminalFilesAndMore": "Терминал, файлы и другое",
         "connectFrom": "Подключаться через",
         "features": "Возможности",
-        "otherProtocols": "Другие протоколы",
         "more": "Ещё",
         "theTestRunsFromThis": "Тест выполняется с этого {{deviceWord}}. Этот хост подключается через сервер, поэтому он может работать, даже если {{deviceWord}} не может достичь его напрямую.",
         "saveAndConnect": "Сохранить и подключиться",
@@ -2714,7 +2705,6 @@
     "dragAHostByIts": "Перетащите хост за маркер, чтобы переместить его внутри папки.",
     "done": "Готово",
     "filterHosts": "Фильтр хостов",
-    "clearFilterText": "Очистить текст фильтра",
     "sortHosts": "Сортировка хостов",
     "removeFilter": "Убрать фильтр {{value}}",
     "loadingHosts": "Загрузка хостов…",
@@ -2723,13 +2713,11 @@
     "leaveItEmptyToTake": "Оставьте пустым, чтобы вынести хосты из папок.",
     "folderLikeProdWeb": "Папка, например Prod / Web",
     "move": "Переместить",
-    "hosts": "Хосты",
     "selectHosts": "Выбрать хосты",
     "reorderHosts": "Изменить порядок хостов",
     "customizeList": "Настроить список",
     "chooseWhatEachHostRow": "Выберите, что отображать в строке каждого хоста",
     "credentials2": "Учётные данные",
-    "savedPasswordsAndKeys": "Сохранённые пароли и ключи",
     "refresh": "Обновить",
     "rowDensityFollowsSettingsAppearance": "Плотность строк соответствует настройкам «Внешний вид».",
     "clearAllFilters": "Очистить все фильтры",
@@ -2753,8 +2741,6 @@
     },
     "navigation": {
       "host": {
-        "open": "Открыть",
-        "moreActions": "Другие действия",
         "opensTheTerminalHoldFor": "Открывает терминал. Удерживайте для других действий.",
         "shared": "Общий доступ",
         "drag": "Перетащить {{name}}",
@@ -2797,8 +2783,6 @@
       "thisHostSKeyChanged": "Ключ этого хоста изменился",
       "trustThisHost": "Доверять этому хосту?",
       "trust": "Доверять",
-      "stopTest": "Остановить проверку",
-      "testConnection": "Проверить подключение",
       "connecting": "Подключение..."
     },
     "useHostsData": {
@@ -2888,7 +2872,6 @@
       "couldNotOpenTheSign": "Не удалось открыть браузер для входа",
       "couldNotOpenTheSign2": "Не удалось открыть страницу входа",
       "certificateProblem": "Проблема с сертификатом",
-      "back": "Назад",
       "signIn": "Войти",
       "reload": "Обновить",
       "finishSigningInInYour": "Завершите вход в браузере",
@@ -3051,7 +3034,6 @@
       "failedToRevokeAllSessions": "Не удалось отозвать все сеансы",
       "activeSessions": "Активные сеансы",
       "signOutAllOtherSessions": "Выйти из всех остальных сеансов",
-      "loading": "Загрузка…",
       "noActiveSessionsFound": "Активные сеансы не найдены.",
       "unknownDevice": "Неизвестное устройство",
       "lastActive": "Последняя активность: {{lastActiveAt}}",
@@ -3062,7 +3044,6 @@
       "revoke": "Отозвать",
       "revokeAllSessions": "Отозвать все сеансы?",
       "thisWillSignOutEvery": "Это приведет к выходу со всех устройств. Вы останетесь в системе на этом устройстве.",
-      "cancel": "Отмена",
       "revokeAll": "Отозвать все"
     },
     "apiKeys": {
@@ -3074,7 +3055,6 @@
       "failedToDeleteApiKey": "Не удалось удалить ключ API",
       "apiKeys": "Ключи API",
       "newApiKey": "Новый ключ API",
-      "loading": "Загрузка…",
       "apiKeysAllowProgrammaticAccess": "Ключи API позволяют программно обращаться к Termix. Секретный ключ показывается только один раз, поэтому сохраните его в надёжном месте.",
       "noApiKeysYet": "Ключей API пока нет",
       "created": "Создан: {{createdAt}}",
@@ -3087,7 +3067,6 @@
       "apiKeyCopied": "Ключ API скопирован",
       "copy": "Копировать",
       "done": "Готово",
-      "cancel": "Отмена",
       "create": "Создать",
       "name": "Имя *",
       "eGCiPipeline": "напр. CI-конвейер",
@@ -3113,7 +3092,6 @@
       "lowPowerMode": "Режим энергосбережения",
       "batterySaver": "Экономия заряда",
       "isOnTermixChecksConnections": "{{value}} включен. Termix реже проверяет соединения и дольше ждёт между попытками переподключения.",
-      "backgroundSessions": "Фоновые сессии",
       "iosStopsAppsSoonAfter": "iOS останавливает приложения вскоре после выхода из них, поэтому сессии не могут работать в фоне. Они переподключаются, когда вы возвращаетесь, а tmux или screen восстанавливают то, на чём вы остановились."
     },
     "controls": {
@@ -3133,9 +3111,6 @@
         "passwordChanged": "Пароль изменён",
         "couldNotChangeThePassword": "Не удалось изменить пароль",
         "changePassword": "Изменить пароль",
-        "enterYourCurrentPasswordThen": "Введите текущий пароль, затем выберите новый.",
-        "cancel": "Отмена",
-        "change": "Изменить",
         "currentPassword": "Текущий пароль",
         "newPassword": "Новый пароль",
         "accountDeleted": "Учётная запись удалена",
@@ -3447,7 +3422,6 @@
         "usage": "Статистика использования"
       }
     },
-    "settings": "Настройки",
     "searchSettings": "Поиск настроек",
     "noSettingsMatch": "Настройки не найдены.",
     "termixMobileV": "Termix Mobile v{{appVersion}}",
@@ -3462,7 +3436,6 @@
       "failedToSaveSnippet": "Не удалось сохранить сниппет",
       "snippetDeleted": "Сниппет удален",
       "failedToDeleteSnippet": "Не удалось удалить сниппет",
-      "folderNameIsRequired": "Имя папки обязательно",
       "folderCreated": "Папка создана",
       "failedToCreateFolder": "Не удалось создать папку",
       "folderDeleted": "Папка удалена",
@@ -3472,9 +3445,7 @@
       "failedToSaveOrder": "Не удалось сохранить порядок",
       "moveUp": "Переместить вверх",
       "moveDown": "Переместить вниз",
-      "runOnHosts": "Выполнить {{name}} на хостах",
       "copy": "Копировать {{name}}",
-      "delete": "Удалить {{name}}",
       "renameFolder": "Переименовать папку",
       "deleteFolder": "Удалить папку",
       "noSnippetsInThisFolder": "В этой папке нет сниппетов",
@@ -3482,7 +3453,6 @@
       "importAndExport": "Импорт и экспорт",
       "folder": "Папка",
       "new": "Новый",
-      "loading": "Загрузка…",
       "couldNotLoadSnippets": "Не удалось загрузить сниппеты",
       "checkTheConnectionToYour": "Проверьте подключение к серверу и повторите попытку.",
       "tryAgain": "Повторить попытку",
@@ -3502,7 +3472,6 @@
       "descriptionOptional": "Описание (необязательно)",
       "shortDescription": "Краткое описание",
       "folderOptional": "Папка (необязательно)",
-      "selectFolder": "Выбрать папку",
       "noFolder": "Без папки",
       "targetHostsOptional": "Целевые хосты (необязательно)",
       "none": "Нет",
@@ -3517,7 +3486,6 @@
       "deleteThisCannotBeUndone": "Удалить «{{name}}»? Это действие нельзя отменить.",
       "renameFolder2": "Переименовать папку",
       "rename": "Переименовать",
-      "folderName": "Название папки",
       "eGSystem": "напр. Система",
       "newFolder": "Новая папка",
       "deleteFolder2": "Удалить папку",
@@ -3550,9 +3518,6 @@
       "notSavedOnTheServer": "Не сохранено на сервере",
       "theServerRefusedTheseChanges": "Сервер отклонил эти изменения. Они остались на этом {{deviceWord}}.",
       "tryAgain": "Попробовать снова",
-      "proxy": "Прокси",
-      "onlyNeededWhenAReverse": "Требуется только если перед сервером стоит обратный прокси.",
-      "unlink": "Отвязать",
       "unlinkThisServer": "Отвязать этот сервер",
       "minAgo": "{{value}} мин. назад",
       "signedOut": "Выход выполнен",
@@ -3586,7 +3551,6 @@
         "brightWhite": "Яркий белый",
         "customTheme": "Пользовательская тема",
         "colorsAsHexLike1e1e2e": "Цвета в формате hex, например #1e1e2e.",
-        "cancel": "Отмена",
         "save": "Сохранить",
         "isNotAHexColor": "{{label}} — не hex-цвет"
       }
@@ -3605,7 +3569,6 @@
       "theme": "Тема",
       "custom": "Пользовательская",
       "font": "Шрифт",
-      "active": "Активный",
       "sizeAndSpacing": "Размер и интервалы",
       "pinchTheTerminalToChange": "Чтобы также изменить размер терминала, используйте жест щипка. Если в настройках вашего {{deviceWord}} установлен крупный шрифт, текст будет отображаться больше.",
       "custom2": "Пользовательский {{fontSize}}",
@@ -3631,7 +3594,6 @@
       "resetToDefault": "Сбросить до значений по умолчанию",
       "fontSize": "Размер шрифта",
       "aSizeFromTo": "Размер от {{MIN_FONT_SIZE}} до {{MAX_FONT_SIZE}}.",
-      "cancel": "Отмена",
       "apply": "Применить",
       "resetTerminalSettings": "Сбросить настройки терминала?",
       "themeFontSizeCursorBell": "Тема, шрифт, размер, курсор, звуковой сигнал и остальные настройки вернутся к значениям по умолчанию.",
@@ -3648,7 +3610,6 @@
       "secretCopied": "Секрет скопирован",
       "backupCodesCopied": "Резервные коды скопированы",
       "twoFactorAuthentication": "Двухфакторная аутентификация",
-      "loading": "Загрузка…",
       "scanThisQrCodeWith": "Отсканируйте этот QR-код приложением-аутентификатором (Google Authenticator, Authy и т. д.), затем введите 6-значный код для подтверждения.",
       "verifyAmpEnable": "Подтвердить и включить",
       "cancel": "Отмена",

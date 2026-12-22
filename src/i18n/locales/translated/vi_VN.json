@@ -374,7 +374,6 @@
       "reload": "Tải lại"
     },
     "pluginSettings": {
-      "loading": "Đang tải cài đặt",
       "forEveryone": "Dành cho mọi người trên máy chủ",
       "justForYou": "Chỉ dành cho bạn",
       "couldNotSave": "Không thể lưu cài đặt",
@@ -835,7 +834,6 @@
     "tunnelCard": {
       "localEndpointCopied": "Đã sao chép điểm cuối cục bộ",
       "tunnel": "Đường hầm | {{sourcePort}}",
-      "portMapping": "Ánh xạ cổng",
       "connect": "Kết nối",
       "disconnect": "Ngắt kết nối",
       "cancel": "Hủy",
@@ -1106,7 +1104,6 @@
         "goTo": "Đi đến {{path}}"
       },
       "fileRow": {
-        "moreActions": "Hành động khác",
         "moreFor": "Thêm cho {{name}}"
       }
     },
@@ -1299,7 +1296,6 @@
   "hostDefaults": {
     "couldNotSaveTheDefault": "Không thể lưu cài đặt mặc định",
     "couldNotResetTheDefault": "Không thể đặt lại cài đặt mặc định",
-    "back": "Quay lại",
     "hostDefaults": "Cài đặt mặc định cho máy chủ",
     "newHostsStartFromThese": "Máy chủ mới sẽ bắt đầu từ những cài đặt này",
     "managedOnTheServer": "Được quản lý trên máy chủ",
@@ -1442,7 +1438,6 @@
         "process": "Quá trình"
       },
       "processesWidget": {
-        "sortBy": "Sắp xếp theo {{label}}",
         "processes": "Quá trình",
         "running": "{{value}} đang chạy | {{total}}",
         "noProcessData": "Không có dữ liệu quá trình",
@@ -2409,9 +2404,7 @@
       "deleted": "Đã xóa \"{{name}}\"",
       "couldNotDeleteTheCredential": "Không thể xóa thông tin đăng nhập",
       "credentials": "Thông tin đăng nhập",
-      "add": "Thêm",
       "searchCredentials": "Tìm kiếm thông tin đăng nhập",
-      "clearSearch": "Xóa tìm kiếm",
       "loadingCredentials": "Đang tải thông tin đăng nhập...",
       "noCredentialsMatchYourSearch": "Không có thông tin đăng nhập nào khớp với tìm kiếm của bạn",
       "noCredentialsYet": "Chưa có thông tin đăng nhập nào",
@@ -2420,7 +2413,6 @@
       "delete": "Xóa",
       "deleteCredential": "Xóa thông tin đăng nhập",
       "willBePermanentlyDeletedHosts": "\"{{name}}\" sẽ bị xóa vĩnh viễn. Các máy chủ đang sử dụng nó sẽ mất thông tin đăng nhập đã lưu.",
-      "cancel": "Hủy",
       "hostCount_other": "{{count}} máy chủ",
       "sshKey": "Khóa SSH",
       "password": "Mật khẩu"
@@ -2561,7 +2553,6 @@
         "terminalFilesAndMore": "Terminal, tệp và hơn thế nữa",
         "connectFrom": "Kết nối từ",
         "features": "Tính năng",
-        "otherProtocols": "Giao thức khác",
         "more": "Thêm",
         "theTestRunsFromThis": "Bài kiểm tra chạy từ {{deviceWord}} này. Máy chủ này kết nối thông qua máy chủ, vì vậy nó vẫn có thể hoạt động khi {{deviceWord}} không thể tiếp cận được.",
         "saveAndConnect": "Lưu và kết nối",
@@ -2666,7 +2657,6 @@
     "dragAHostByIts": "Kéo host bằng tay cầm để di chuyển nó trong thư mục.",
     "done": "Xong",
     "filterHosts": "Lọc host",
-    "clearFilterText": "Xóa văn bản lọc",
     "sortHosts": "Sắp xếp host",
     "removeFilter": "Xóa bộ lọc {{value}}",
     "loadingHosts": "Đang tải host…",
@@ -2675,13 +2665,11 @@
     "leaveItEmptyToTake": "Để trống để đưa các host ra khỏi thư mục.",
     "folderLikeProdWeb": "Thư mục, như Prod / Web",
     "move": "Di chuyển",
-    "hosts": "Hosts",
     "selectHosts": "Chọn host",
     "reorderHosts": "Sắp xếp lại host",
     "customizeList": "Tùy chỉnh danh sách",
     "chooseWhatEachHostRow": "Chọn thông tin hiển thị cho mỗi hàng host",
     "credentials2": "Thông tin đăng nhập",
-    "savedPasswordsAndKeys": "Mật khẩu và khóa đã lưu",
     "refresh": "Làm mới",
     "rowDensityFollowsSettingsAppearance": "Mật độ hàng theo Cài đặt, Giao diện.",
     "clearAllFilters": "Xóa tất cả bộ lọc",
@@ -2705,8 +2693,6 @@
     },
     "navigation": {
       "host": {
-        "open": "Mở",
-        "moreActions": "Hành động khác",
         "opensTheTerminalHoldFor": "Mở terminal. Nhấn giữ để xem thêm.",
         "shared": "Đã chia sẻ",
         "drag": "Kéo {{name}}",
@@ -2743,8 +2729,6 @@
       "thisHostSKeyChanged": "Khóa của máy chủ này đã thay đổi",
       "trustThisHost": "Tin tưởng máy chủ này?",
       "trust": "Tin tưởng",
-      "stopTest": "Dừng kiểm tra",
-      "testConnection": "Kiểm tra kết nối",
       "connecting": "Đang kết nối..."
     },
     "useHostsData": {
@@ -2828,7 +2812,6 @@
       "couldNotOpenTheSign": "Không thể mở trình duyệt đăng nhập",
       "couldNotOpenTheSign2": "Không thể mở trang đăng nhập",
       "certificateProblem": "Vấn đề về chứng chỉ",
-      "back": "Quay lại",
       "signIn": "Đăng nhập",
       "reload": "Tải lại",
       "finishSigningInInYour": "Hoàn tất đăng nhập trong trình duyệt của bạn",
@@ -2991,7 +2974,6 @@
       "failedToRevokeAllSessions": "Không thể thu hồi tất cả phiên làm việc",
       "activeSessions": "Phiên làm việc đang hoạt động",
       "signOutAllOtherSessions": "Đăng xuất tất cả các phiên làm việc khác",
-      "loading": "Đang tải…",
       "noActiveSessionsFound": "Không tìm thấy phiên làm việc đang hoạt động.",
       "unknownDevice": "Thiết bị không xác định",
       "lastActive": "Hoạt động lần cuối {{lastActiveAt}}",
@@ -3002,7 +2984,6 @@
       "revoke": "Thu hồi",
       "revokeAllSessions": "Thu hồi tất cả phiên làm việc?",
       "thisWillSignOutEvery": "Điều này sẽ đăng xuất mọi thiết bị. Bạn sẽ vẫn đăng nhập trên thiết bị này.",
-      "cancel": "Hủy",
       "revokeAll": "Thu hồi tất cả"
     },
     "apiKeys": {
@@ -3014,7 +2995,6 @@
       "failedToDeleteApiKey": "Không thể xóa khóa API",
       "apiKeys": "Khóa API",
       "newApiKey": "Khóa API mới",
-      "loading": "Đang tải…",
       "apiKeysAllowProgrammaticAccess": "Khóa API cho phép truy cập theo chương trình vào Termix. Bí mật chỉ được hiển thị một lần nên hãy lưu trữ nó một cách an toàn.",
       "noApiKeysYet": "Chưa có khóa API nào",
       "created": "Được tạo {{createdAt}}",
@@ -3027,7 +3007,6 @@
       "apiKeyCopied": "Đã sao chép khóa API",
       "copy": "Sao chép",
       "done": "Xong",
-      "cancel": "Hủy",
       "create": "Tạo",
       "name": "Tên *",
       "eGCiPipeline": "ví dụ: quy trình CI",
@@ -3053,7 +3032,6 @@
       "lowPowerMode": "Chế độ tiết kiệm pin",
       "batterySaver": "Tiết kiệm pin",
       "isOnTermixChecksConnections": "{{value}} đang bật. Termix kiểm tra kết nối ít thường xuyên hơn và chờ lâu hơn giữa các lần thử kết nối lại.",
-      "backgroundSessions": "Phiên nền",
       "iosStopsAppsSoonAfter": "iOS dừng ứng dụng ngay sau khi bạn rời khỏi, nên các phiên không thể chạy ở nền. Chúng sẽ kết nối lại khi bạn quay lại, và tmux hoặc screen sẽ tiếp tục từ nơi bạn đã dừng."
     },
     "controls": {
@@ -3073,9 +3051,6 @@
         "passwordChanged": "Đã thay đổi mật khẩu",
         "couldNotChangeThePassword": "Không thể thay đổi mật khẩu",
         "changePassword": "Thay đổi mật khẩu",
-        "enterYourCurrentPasswordThen": "Nhập mật khẩu hiện tại, sau đó chọn mật khẩu mới.",
-        "cancel": "Hủy",
-        "change": "Thay đổi",
         "currentPassword": "Mật khẩu hiện tại",
         "newPassword": "Mật khẩu mới",
         "accountDeleted": "Đã xóa tài khoản",
@@ -3387,7 +3362,6 @@
         "usage": "Thống kê sử dụng"
       }
     },
-    "settings": "Cài đặt",
     "searchSettings": "Tìm kiếm cài đặt",
     "noSettingsMatch": "Không có cài đặt nào khớp.",
     "termixMobileV": "Termix Mobile v{{appVersion}}",
@@ -3402,7 +3376,6 @@
       "failedToSaveSnippet": "Không thể lưu snippet",
       "snippetDeleted": "Đã xóa snippet",
       "failedToDeleteSnippet": "Không thể xóa snippet",
-      "folderNameIsRequired": "Bắt buộc nhập tên thư mục",
       "folderCreated": "Đã tạo thư mục",
       "failedToCreateFolder": "Không thể tạo thư mục",
       "folderDeleted": "Đã xóa thư mục",
@@ -3412,9 +3385,7 @@
       "failedToSaveOrder": "Không thể lưu thứ tự",
       "moveUp": "Di chuyển lên",
       "moveDown": "Di chuyển xuống",
-      "runOnHosts": "Chạy {{name}} trên các máy chủ",
       "copy": "Sao chép {{name}}",
-      "delete": "Xóa {{name}}",
       "renameFolder": "Đổi tên thư mục",
       "deleteFolder": "Xóa thư mục",
       "noSnippetsInThisFolder": "Không có snippet nào trong thư mục này",
@@ -3422,7 +3393,6 @@
       "importAndExport": "Nhập và xuất",
       "folder": "Thư mục",
       "new": "Mới",
-      "loading": "Đang tải…",
       "couldNotLoadSnippets": "Không thể tải snippets",
       "checkTheConnectionToYour": "Kiểm tra kết nối với máy chủ của bạn và thử lại.",
       "tryAgain": "Thử lại",
@@ -3442,7 +3412,6 @@
       "descriptionOptional": "Mô tả (tùy chọn)",
       "shortDescription": "Mô tả ngắn",
       "folderOptional": "Thư mục (tùy chọn)",
-      "selectFolder": "Chọn thư mục",
       "noFolder": "Không có thư mục",
       "targetHostsOptional": "Máy chủ mục tiêu (tùy chọn)",
       "none": "Không có",
@@ -3457,7 +3426,6 @@
       "deleteThisCannotBeUndone": "Xóa \"{{name}}\"? Thao tác này không thể hoàn tác.",
       "renameFolder2": "Đổi tên thư mục",
       "rename": "Đổi tên",
-      "folderName": "Tên thư mục",
       "eGSystem": "vd. Hệ thống",
       "newFolder": "Thư mục mới",
       "deleteFolder2": "Xóa thư mục",
@@ -3490,9 +3458,6 @@
       "notSavedOnTheServer": "Chưa lưu trên máy chủ",
       "theServerRefusedTheseChanges": "Máy chủ đã từ chối những thay đổi này. Chúng vẫn ở trên {{deviceWord}} này.",
       "tryAgain": "Thử lại",
-      "proxy": "Proxy",
-      "onlyNeededWhenAReverse": "Chỉ cần khi có reverse proxy đứng trước máy chủ.",
-      "unlink": "Hủy kết nối",
       "unlinkThisServer": "Hủy kết nối máy chủ này",
       "minAgo": "{{value}} phút trước",
       "signedOut": "Đã đăng xuất",
@@ -3526,7 +3491,6 @@
         "brightWhite": "Trắng sáng",
         "customTheme": "Giao diện tùy chỉnh",
         "colorsAsHexLike1e1e2e": "Màu dưới dạng hex, ví dụ #1e1e2e.",
-        "cancel": "Hủy",
         "save": "Lưu",
         "isNotAHexColor": "{{label}} không phải là mã màu hex"
       }
@@ -3545,7 +3509,6 @@
       "theme": "Giao diện",
       "custom": "Tùy chỉnh",
       "font": "Phông chữ",
-      "active": "Hoạt động",
       "sizeAndSpacing": "Kích thước và khoảng cách",
       "pinchTheTerminalToChange": "Kéo hai ngón tay trên terminal để thay đổi kích thước. Nếu văn bản trong cài đặt {{deviceWord}} của bạn lớn, terminal cũng sẽ hiển thị lớn hơn.",
       "custom2": "Tùy chỉnh {{fontSize}}",
@@ -3571,7 +3534,6 @@
       "resetToDefault": "Đặt lại về mặc định",
       "fontSize": "Cỡ chữ",
       "aSizeFromTo": "Cỡ từ {{MIN_FONT_SIZE}} đến {{MAX_FONT_SIZE}}.",
-      "cancel": "Hủy",
       "apply": "Áp dụng",
       "resetTerminalSettings": "Đặt lại cài đặt terminal?",
       "themeFontSizeCursorBell": "Giao diện, phông chữ, cỡ chữ, con trỏ, âm thanh cảnh báo và các mục khác sẽ quay về mặc định.",
@@ -3588,7 +3550,6 @@
       "secretCopied": "Đã sao chép bí mật",
       "backupCodesCopied": "Đã sao chép mã dự phòng",
       "twoFactorAuthentication": "Xác thực hai yếu tố",
-      "loading": "Đang tải…",
       "scanThisQrCodeWith": "Quét mã QR này bằng ứng dụng xác thực của bạn (Google Authenticator, Authy, v.v.), sau đó nhập mã 6 chữ số để xác nhận.",
       "verifyAmpEnable": "Xác minh và bật",
       "cancel": "Hủy",

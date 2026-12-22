@@ -374,7 +374,6 @@
       "reload": "Herladen"
     },
     "pluginSettings": {
-      "loading": "Instellingen laden",
       "forEveryone": "Voor iedereen op de server",
       "justForYou": "Alleen voor jou",
       "couldNotSave": "De instelling kon niet worden opgeslagen",
@@ -841,7 +840,6 @@
     "tunnelCard": {
       "localEndpointCopied": "Lokaal eindpunt gekopieerd",
       "tunnel": "Tunnel | {{sourcePort}}",
-      "portMapping": "Poorttoewijzing",
       "connect": "Verbinden",
       "disconnect": "Verbinding verbreken",
       "cancel": "Annuleren",
@@ -1113,7 +1111,6 @@
         "goTo": "Ga naar {{path}}"
       },
       "fileRow": {
-        "moreActions": "Meer acties",
         "moreFor": "Meer voor {{name}}"
       }
     },
@@ -1307,7 +1304,6 @@
   "hostDefaults": {
     "couldNotSaveTheDefault": "De standaardinstelling kon niet worden opgeslagen",
     "couldNotResetTheDefault": "De standaardinstelling kon niet worden hersteld",
-    "back": "Terug",
     "hostDefaults": "Standaardinstellingen voor hosts",
     "newHostsStartFromThese": "Nieuwe hosts beginnen met deze instellingen",
     "managedOnTheServer": "Beheerd op de server",
@@ -1450,7 +1446,6 @@
         "process": "Proces"
       },
       "processesWidget": {
-        "sortBy": "Sorteren op {{label}}",
         "processes": "Processen",
         "running": "{{value}} actief | {{total}}",
         "noProcessData": "Geen procesgegevens",
@@ -2423,9 +2418,7 @@
       "deleted": "\"{{name}}\" verwijderd",
       "couldNotDeleteTheCredential": "Kon de referentie niet verwijderen",
       "credentials": "Referenties",
-      "add": "Toevoegen",
       "searchCredentials": "Referenties zoeken",
-      "clearSearch": "Zoekopdracht wissen",
       "loadingCredentials": "Referenties laden...",
       "noCredentialsMatchYourSearch": "Geen referenties gevonden die overeenkomen met je zoekopdracht",
       "noCredentialsYet": "Nog geen referenties",
@@ -2434,7 +2427,6 @@
       "delete": "Verwijderen",
       "deleteCredential": "Referentie verwijderen",
       "willBePermanentlyDeletedHosts": "\"{{name}}\" wordt permanent verwijderd. Hosts die deze gebruiken, verliezen hun opgeslagen referenties.",
-      "cancel": "Annuleren",
       "hostCount_one": "{{count}} host",
       "hostCount_other": "{{count}} hosts",
       "sshKey": "SSH-sleutel",
@@ -2576,7 +2568,6 @@
         "terminalFilesAndMore": "Terminal, bestanden en meer",
         "connectFrom": "Verbinden via",
         "features": "Functies",
-        "otherProtocols": "Andere protocollen",
         "more": "Meer",
         "theTestRunsFromThis": "De test wordt uitgevoerd vanaf dit {{deviceWord}}. Deze host verbindt via de server, dus het kan nog steeds werken als het {{deviceWord}} er geen verbinding mee kan maken.",
         "saveAndConnect": "Opslaan en verbinden",
@@ -2682,7 +2673,6 @@
     "dragAHostByIts": "Sleep een host via de greep om deze binnen de map te verplaatsen.",
     "done": "Klaar",
     "filterHosts": "Hosts filteren",
-    "clearFilterText": "Filtertekst wissen",
     "sortHosts": "Hosts sorteren",
     "removeFilter": "Filter {{value}} verwijderen",
     "loadingHosts": "Hosts laden…",
@@ -2691,13 +2681,11 @@
     "leaveItEmptyToTake": "Laat dit leeg om hosts uit mappen te halen.",
     "folderLikeProdWeb": "Map, zoals Prod / Web",
     "move": "Verplaatsen",
-    "hosts": "Hosts",
     "selectHosts": "Hosts selecteren",
     "reorderHosts": "Hosts herschikken",
     "customizeList": "Lijst aanpassen",
     "chooseWhatEachHostRow": "Kies wat elke hostregel weergeeft",
     "credentials2": "Aanmeldgegevens",
-    "savedPasswordsAndKeys": "Opgeslagen wachtwoorden en sleutels",
     "refresh": "Vernieuwen",
     "rowDensityFollowsSettingsAppearance": "Rijdichtheid volgt Instellingen, Uiterlijk.",
     "clearAllFilters": "Alle filters wissen",
@@ -2721,8 +2709,6 @@
     },
     "navigation": {
       "host": {
-        "open": "Openen",
-        "moreActions": "Meer acties",
         "opensTheTerminalHoldFor": "Opent de terminal. Houd ingedrukt voor meer.",
         "shared": "Gedeeld",
         "drag": "Sleep {{name}}",
@@ -2761,8 +2747,6 @@
       "thisHostSKeyChanged": "De sleutel van deze host is gewijzigd",
       "trustThisHost": "Deze host vertrouwen?",
       "trust": "Vertrouwen",
-      "stopTest": "Test stoppen",
-      "testConnection": "Verbinding testen",
       "connecting": "Verbinden..."
     },
     "useHostsData": {
@@ -2848,7 +2832,6 @@
       "couldNotOpenTheSign": "Kon de inlogbrowser niet openen",
       "couldNotOpenTheSign2": "Kon de inlogpagina niet openen",
       "certificateProblem": "Certificaatprobleem",
-      "back": "Terug",
       "signIn": "Inloggen",
       "reload": "Herladen",
       "finishSigningInInYour": "Voltooi het inloggen in je browser",
@@ -3011,7 +2994,6 @@
       "failedToRevokeAllSessions": "Intrekken van alle sessies mislukt",
       "activeSessions": "Actieve sessies",
       "signOutAllOtherSessions": "Afmelden van alle andere sessies",
-      "loading": "Laden…",
       "noActiveSessionsFound": "Geen actieve sessies gevonden.",
       "unknownDevice": "Onbekend apparaat",
       "lastActive": "Laatst actief {{lastActiveAt}}",
@@ -3022,7 +3004,6 @@
       "revoke": "Intrekken",
       "revokeAllSessions": "Alle sessies intrekken?",
       "thisWillSignOutEvery": "Hiermee worden alle apparaten afgemeld. Je blijft aangemeld op dit apparaat.",
-      "cancel": "Annuleren",
       "revokeAll": "Alles intrekken"
     },
     "apiKeys": {
@@ -3034,7 +3015,6 @@
       "failedToDeleteApiKey": "API-sleutel verwijderen mislukt",
       "apiKeys": "API-sleutels",
       "newApiKey": "Nieuwe API-sleutel",
-      "loading": "Laden…",
       "apiKeysAllowProgrammaticAccess": "API-sleutels stellen programmatische toegang tot Termix mogelijk. Het geheim wordt slechts één keer weergegeven, dus bewaar het veilig.",
       "noApiKeysYet": "Nog geen API-sleutels",
       "created": "Aangemaakt {{createdAt}}",
@@ -3047,7 +3027,6 @@
       "apiKeyCopied": "API-sleutel gekopieerd",
       "copy": "Kopiëren",
       "done": "Klaar",
-      "cancel": "Annuleren",
       "create": "Aanmaken",
       "name": "Naam *",
       "eGCiPipeline": "bijv. CI-pipeline",
@@ -3073,7 +3052,6 @@
       "lowPowerMode": "Energiebesparingsmodus",
       "batterySaver": "Batterijbesparing",
       "isOnTermixChecksConnections": "{{value}} is ingeschakeld. Termix controleert verbindingen minder vaak en wacht langer tussen opnieuw verbindingpogingen.",
-      "backgroundSessions": "Achtergrondsessies",
       "iosStopsAppsSoonAfter": "iOS stopt apps kort nadat je ze verlaat, dus sessies kunnen niet in de achtergrond actief blijven. Ze verbinden opnieuw als je terugkomt, en tmux of screen neemt weer op waar je gebleven was."
     },
     "controls": {
@@ -3093,9 +3071,6 @@
         "passwordChanged": "Wachtwoord gewijzigd",
         "couldNotChangeThePassword": "Kon het wachtwoord niet wijzigen",
         "changePassword": "Wachtwoord wijzigen",
-        "enterYourCurrentPasswordThen": "Voer je huidige wachtwoord in en kies er vervolgens een nieuw.",
-        "cancel": "Annuleren",
-        "change": "Wijzigen",
         "currentPassword": "Huidig wachtwoord",
         "newPassword": "Nieuw wachtwoord",
         "accountDeleted": "Account verwijderd",
@@ -3407,7 +3382,6 @@
         "usage": "Gebruiksstatistieken"
       }
     },
-    "settings": "Instellingen",
     "searchSettings": "Instellingen doorzoeken",
     "noSettingsMatch": "Geen instellingen gevonden.",
     "termixMobileV": "Termix Mobile v{{appVersion}}",
@@ -3422,7 +3396,6 @@
       "failedToSaveSnippet": "Snippet kan niet worden opgeslagen",
       "snippetDeleted": "Snippet verwijderd",
       "failedToDeleteSnippet": "Snippet kan niet worden verwijderd",
-      "folderNameIsRequired": "Mapnaam is verplicht",
       "folderCreated": "Map aangemaakt",
       "failedToCreateFolder": "Map kan niet worden aangemaakt",
       "folderDeleted": "Map verwijderd",
@@ -3432,9 +3405,7 @@
       "failedToSaveOrder": "Volgorde kan niet worden opgeslagen",
       "moveUp": "Omhoog verplaatsen",
       "moveDown": "Omlaag verplaatsen",
-      "runOnHosts": "{{name}} uitvoeren op hosts",
       "copy": "{{name}} kopiëren",
-      "delete": "{{name}} verwijderen",
       "renameFolder": "Map hernoemen",
       "deleteFolder": "Map verwijderen",
       "noSnippetsInThisFolder": "Geen snippets in deze map",
@@ -3442,7 +3413,6 @@
       "importAndExport": "Importeren en exporteren",
       "folder": "Map",
       "new": "Nieuw",
-      "loading": "Laden…",
       "couldNotLoadSnippets": "Snippets kunnen niet worden geladen",
       "checkTheConnectionToYour": "Controleer de verbinding met uw server en probeer het opnieuw.",
       "tryAgain": "Opnieuw proberen",
@@ -3462,7 +3432,6 @@
       "descriptionOptional": "Beschrijving (optioneel)",
       "shortDescription": "Korte beschrijving",
       "folderOptional": "Map (optioneel)",
-      "selectFolder": "Map selecteren",
       "noFolder": "Geen map",
       "targetHostsOptional": "Doelhosts (optioneel)",
       "none": "Geen",
@@ -3477,7 +3446,6 @@
       "deleteThisCannotBeUndone": "“{{name}}” verwijderen? Dit kan niet ongedaan worden gemaakt.",
       "renameFolder2": "Map hernoemen",
       "rename": "Hernoemen",
-      "folderName": "Mapnaam",
       "eGSystem": "bijv. Systeem",
       "newFolder": "Nieuwe map",
       "deleteFolder2": "Map verwijderen",
@@ -3510,9 +3478,6 @@
       "notSavedOnTheServer": "Niet opgeslagen op de server",
       "theServerRefusedTheseChanges": "De server weigerde deze wijzigingen. Ze blijven op deze {{deviceWord}}.",
       "tryAgain": "Opnieuw proberen",
-      "proxy": "Proxy",
-      "onlyNeededWhenAReverse": "Alleen nodig wanneer er een reverse proxy voor de server staat.",
-      "unlink": "Ontkoppelen",
       "unlinkThisServer": "Deze server ontkoppelen",
       "minAgo": "{{value}} min geleden",
       "signedOut": "Afmelding voltooid",
@@ -3546,7 +3511,6 @@
         "brightWhite": "Fell wit",
         "customTheme": "Aangepast thema",
         "colorsAsHexLike1e1e2e": "Kleuren als hex, zoals #1e1e2e.",
-        "cancel": "Annuleren",
         "save": "Opslaan",
         "isNotAHexColor": "{{label}} is geen hex-kleur"
       }
@@ -3565,7 +3529,6 @@
       "theme": "Thema",
       "custom": "Aangepast",
       "font": "Lettertype",
-      "active": "Actief",
       "sizeAndSpacing": "Grootte en opmaak",
       "pinchTheTerminalToChange": "Knijp in het terminalvenster om de grootte ook aan te passen. Grote tekst in de instellingen van uw {{deviceWord}} maakt het groter.",
       "custom2": "Aangepast {{fontSize}}",
@@ -3591,7 +3554,6 @@
       "resetToDefault": "Terug naar standaard",
       "fontSize": "Lettergrootte",
       "aSizeFromTo": "Een grootte van {{MIN_FONT_SIZE}} tot {{MAX_FONT_SIZE}}.",
-      "cancel": "Annuleren",
       "apply": "Toepassen",
       "resetTerminalSettings": "Terminalinstellingen resetten?",
       "themeFontSizeCursorBell": "Thema, lettertype, grootte, cursor, bel en de rest gaan terug naar de standaardwaarden.",
@@ -3608,7 +3570,6 @@
       "secretCopied": "Geheim gekopieerd",
       "backupCodesCopied": "Back-upcodes gekopieerd",
       "twoFactorAuthentication": "Tweefactorauthenticatie",
-      "loading": "Laden…",
       "scanThisQrCodeWith": "Scan deze QR-code met je authenticator-app (Google Authenticator, Authy, etc.) en voer vervolgens de 6-cijferige code in om te bevestigen.",
       "verifyAmpEnable": "Verifiëren en inschakelen",
       "cancel": "Annuleren",

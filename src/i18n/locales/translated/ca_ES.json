@@ -374,7 +374,6 @@
       "reload": "Torna a carregar"
     },
     "pluginSettings": {
-      "loading": "Carregant configuracions",
       "forEveryone": "Per a tothom al servidor",
       "justForYou": "Només per a tu",
       "couldNotSave": "No s'ha pogut desar la configuració",
@@ -847,7 +846,6 @@
     "tunnelCard": {
       "localEndpointCopied": "Punt final local copiat",
       "tunnel": "Túnel | {{sourcePort}}",
-      "portMapping": "Mapa de ports",
       "connect": "Connecta",
       "disconnect": "Desconnecta",
       "cancel": "Cancel·la",
@@ -1120,7 +1118,6 @@
         "goTo": "Ves a {{path}}"
       },
       "fileRow": {
-        "moreActions": "Més accions",
         "moreFor": "Més per a {{name}}"
       }
     },
@@ -1315,7 +1312,6 @@
   "hostDefaults": {
     "couldNotSaveTheDefault": "No s'ha pogut desar el valor predeterminat",
     "couldNotResetTheDefault": "No s'ha pogut restablir el valor predeterminat",
-    "back": "Enrere",
     "hostDefaults": "Valors predeterminats de l'amfitrió",
     "newHostsStartFromThese": "Els nous amfitrions comencen amb aquests",
     "managedOnTheServer": "Gestionat al servidor",
@@ -1458,7 +1454,6 @@
         "process": "Procés"
       },
       "processesWidget": {
-        "sortBy": "Ordena per {{label}}",
         "processes": "Processos",
         "running": "{{value}} en execució | {{total}}",
         "noProcessData": "Sense dades de processos",
@@ -2437,9 +2432,7 @@
       "deleted": "S'ha eliminat «{{name}}»",
       "couldNotDeleteTheCredential": "No s'ha pogut eliminar la credencial",
       "credentials": "Credencials",
-      "add": "Afegeix",
       "searchCredentials": "Cerca credencials",
-      "clearSearch": "Esborra la cerca",
       "loadingCredentials": "S'estan carregant les credencials...",
       "noCredentialsMatchYourSearch": "Cap credencial coincideix amb la teva cerca",
       "noCredentialsYet": "Encara no hi ha credencials",
@@ -2448,7 +2441,6 @@
       "delete": "Elimina",
       "deleteCredential": "Elimina credencial",
       "willBePermanentlyDeletedHosts": "«{{name}}» s'eliminarà permanentment. Els amfitrions que l'utilitzin perdran les seves credencials desades.",
-      "cancel": "Cancel·la",
       "hostCount_one": "{{count}} amfitrió",
       "hostCount_many": "{{count}} amfitrions",
       "hostCount_other": "{{count}} amfitrions",
@@ -2591,7 +2583,6 @@
         "terminalFilesAndMore": "Terminal, fitxers i més",
         "connectFrom": "Connecta des de",
         "features": "Funcions",
-        "otherProtocols": "Altres protocols",
         "more": "Més",
         "theTestRunsFromThis": "La prova s'executa des d'aquest {{deviceWord}}. Aquest host es connecta a través del servidor, així que pot funcionar encara que el {{deviceWord}} no hi pugui accedir directament.",
         "saveAndConnect": "Desa i connecta",
@@ -2698,7 +2689,6 @@
     "dragAHostByIts": "Arrossega un host pel seu mànec per moure'l dins de la seva carpeta.",
     "done": "Fet",
     "filterHosts": "Filtra els hosts",
-    "clearFilterText": "Esborra el text del filtre",
     "sortHosts": "Ordena els hosts",
     "removeFilter": "Elimina el filtre {{value}}",
     "loadingHosts": "Carregant hosts…",
@@ -2707,13 +2697,11 @@
     "leaveItEmptyToTake": "Deixa-ho buit per treure els hosts de les carpetes.",
     "folderLikeProdWeb": "Carpeta, com ara Prod / Web",
     "move": "Mou",
-    "hosts": "Hosts",
     "selectHosts": "Selecciona els hosts",
     "reorderHosts": "Reordena els hosts",
     "customizeList": "Personalitza la llista",
     "chooseWhatEachHostRow": "Tria què mostra cada fila d'host",
     "credentials2": "Credencials",
-    "savedPasswordsAndKeys": "Contrasenyes i claus desades",
     "refresh": "Actualitza",
     "rowDensityFollowsSettingsAppearance": "La densitat de les files segueix la configuració d'aspecte.",
     "clearAllFilters": "Esborra tots els filtres",
@@ -2737,8 +2725,6 @@
     },
     "navigation": {
       "host": {
-        "open": "Obre",
-        "moreActions": "Més accions",
         "opensTheTerminalHoldFor": "Obre el terminal. Mantén premut per veure'n més.",
         "shared": "Compartit",
         "drag": "Arrossega {{name}}",
@@ -2779,8 +2765,6 @@
       "thisHostSKeyChanged": "La clau d'aquest amfitrió ha canviat",
       "trustThisHost": "Confia en aquest amfitrió?",
       "trust": "Confia",
-      "stopTest": "Atura la prova",
-      "testConnection": "Prova la connexió",
       "connecting": "Connectant..."
     },
     "useHostsData": {
@@ -2868,7 +2852,6 @@
       "couldNotOpenTheSign": "No s'ha pogut obrir el navegador d'inici de sessió",
       "couldNotOpenTheSign2": "No s'ha pogut obrir la pàgina d'inici de sessió",
       "certificateProblem": "Problema amb el certificat",
-      "back": "Enrere",
       "signIn": "Inicia sessió",
       "reload": "Recarrega",
       "finishSigningInInYour": "Finalitza l'inici de sessió al navegador",
@@ -3031,7 +3014,6 @@
       "failedToRevokeAllSessions": "No s'han pogut revocar totes les sessions",
       "activeSessions": "Sessions actives",
       "signOutAllOtherSessions": "Tanca la sessió de totes les altres sessions",
-      "loading": "S'està carregant…",
       "noActiveSessionsFound": "No s'han trobat sessions actives.",
       "unknownDevice": "Dispositiu desconegut",
       "lastActive": "Última activitat {{lastActiveAt}}",
@@ -3042,7 +3024,6 @@
       "revoke": "Revoca",
       "revokeAllSessions": "Revocar totes les sessions?",
       "thisWillSignOutEvery": "Això tancarà la sessió de tots els dispositius. Continuaràs connectat en aquest dispositiu.",
-      "cancel": "Cancel·la",
       "revokeAll": "Revoca totes"
     },
     "apiKeys": {
@@ -3054,7 +3035,6 @@
       "failedToDeleteApiKey": "No s'ha pogut eliminar la clau API",
       "apiKeys": "Claus API",
       "newApiKey": "Nova clau API",
-      "loading": "S'està carregant…",
       "apiKeysAllowProgrammaticAccess": "Les claus API permeten l'accés programàtic a Termix. El secret només es mostra una vegada, així que guarda'l amb cura.",
       "noApiKeysYet": "Encara no hi ha claus API",
       "created": "Creat {{createdAt}}",
@@ -3067,7 +3047,6 @@
       "apiKeyCopied": "Clau API copiada",
       "copy": "Copia",
       "done": "Fet",
-      "cancel": "Cancel·la",
       "create": "Crea",
       "name": "Nom *",
       "eGCiPipeline": "p. ex. canalització CI",
@@ -3093,7 +3072,6 @@
       "lowPowerMode": "Mode d'estalvi d'energia",
       "batterySaver": "Estalvi de bateria",
       "isOnTermixChecksConnections": "{{value}} està activat. Termix comprova les connexions amb menys freqüència i espera més temps entre els intents de reconnectar.",
-      "backgroundSessions": "Sessions en segon pla",
       "iosStopsAppsSoonAfter": "iOS atura les aplicacions poc després de sortir-ne, de manera que les sessions no es poden executar en segon pla. Es reconnecten quan torneu, i tmux o screen continuen on havíeu quedat."
     },
     "controls": {
@@ -3113,9 +3091,6 @@
         "passwordChanged": "Contrasenya canviada",
         "couldNotChangeThePassword": "No s'ha pogut canviar la contrasenya",
         "changePassword": "Canvia la contrasenya",
-        "enterYourCurrentPasswordThen": "Introduïu la contrasenya actual i, a continuació, trieu-ne una de nova.",
-        "cancel": "Cancel·la",
-        "change": "Canvia",
         "currentPassword": "Contrasenya actual",
         "newPassword": "Contrasenya nova",
         "accountDeleted": "Compte suprimit",
@@ -3427,7 +3402,6 @@
         "usage": "Estadístiques d'ús"
       }
     },
-    "settings": "Configuració",
     "searchSettings": "Cerca configuració",
     "noSettingsMatch": "Cap opció de configuració coincideix.",
     "termixMobileV": "Termix Mobile v{{appVersion}}",
@@ -3442,7 +3416,6 @@
       "failedToSaveSnippet": "No s'ha pogut desar el fragment",
       "snippetDeleted": "Fragment eliminat",
       "failedToDeleteSnippet": "No s'ha pogut eliminar el fragment",
-      "folderNameIsRequired": "El nom de la carpeta és obligatori",
       "folderCreated": "Carpeta creada",
       "failedToCreateFolder": "No s'ha pogut crear la carpeta",
       "folderDeleted": "Carpeta eliminada",
@@ -3452,9 +3425,7 @@
       "failedToSaveOrder": "No s'ha pogut desar l'ordre",
       "moveUp": "Mou amunt",
       "moveDown": "Mou avall",
-      "runOnHosts": "Executa {{name}} als servidors",
       "copy": "Copia {{name}}",
-      "delete": "Elimina {{name}}",
       "renameFolder": "Reanomena carpeta",
       "deleteFolder": "Elimina carpeta",
       "noSnippetsInThisFolder": "No hi ha fragments en aquesta carpeta",
@@ -3462,7 +3433,6 @@
       "importAndExport": "Importa i exporta",
       "folder": "Carpeta",
       "new": "Nou",
-      "loading": "S'està carregant…",
       "couldNotLoadSnippets": "No s'han pogut carregar els fragments",
       "checkTheConnectionToYour": "Comprova la connexió amb el teu servidor i torna-ho a provar.",
       "tryAgain": "Torna-ho a provar",
@@ -3482,7 +3452,6 @@
       "descriptionOptional": "Descripció (opcional)",
       "shortDescription": "Descripció curta",
       "folderOptional": "Carpeta (opcional)",
-      "selectFolder": "Selecciona la carpeta",
       "noFolder": "Sense carpeta",
       "targetHostsOptional": "Màquines destinació (opcional)",
       "none": "Cap",
@@ -3497,7 +3466,6 @@
       "deleteThisCannotBeUndone": "Vols suprimir «{{name}}»? Aquesta acció no es pot desfer.",
       "renameFolder2": "Canviar el nom de la carpeta",
       "rename": "Canvia el nom",
-      "folderName": "Nom de la carpeta",
       "eGSystem": "p. ex. Sistema",
       "newFolder": "Nova carpeta",
       "deleteFolder2": "Eliminar carpeta",
@@ -3530,9 +3498,6 @@
       "notSavedOnTheServer": "No desat al servidor",
       "theServerRefusedTheseChanges": "El servidor ha rebutjat aquests canvis. Es conserven en aquest {{deviceWord}}.",
       "tryAgain": "Torna-ho a provar",
-      "proxy": "Proxy",
-      "onlyNeededWhenAReverse": "Només cal quan hi ha un proxy invers davant del servidor.",
-      "unlink": "Desvincula",
       "unlinkThisServer": "Desvincula aquest servidor",
       "minAgo": "Fa {{value}} min",
       "signedOut": "S'ha tancat la sessió",
@@ -3566,7 +3531,6 @@
         "brightWhite": "Blanc brillant",
         "customTheme": "Tema personalitzat",
         "colorsAsHexLike1e1e2e": "Colors en hexadecimal, com ara #1e1e2e.",
-        "cancel": "Cancel·la",
         "save": "Desa",
         "isNotAHexColor": "{{label}} no és un color hexadecimal"
       }
@@ -3585,7 +3549,6 @@
       "theme": "Tema",
       "custom": "Personalitzat",
       "font": "Tipus de lletra",
-      "active": "Actiu",
       "sizeAndSpacing": "Mida i espaiat",
       "pinchTheTerminalToChange": "Fes un gest de pinça al terminal per canviar-ne també la mida. Si tens el text gran a la configuració del teu {{deviceWord}}, es veurà més gran.",
       "custom2": "Personalitzat {{fontSize}}",
@@ -3611,7 +3574,6 @@
       "resetToDefault": "Restableix als valors predeterminats",
       "fontSize": "Mida de la font",
       "aSizeFromTo": "Una mida de {{MIN_FONT_SIZE}} a {{MAX_FONT_SIZE}}.",
-      "cancel": "Cancel·la",
       "apply": "Aplica",
       "resetTerminalSettings": "Voleu restablir la configuració del terminal?",
       "themeFontSizeCursorBell": "El tema, la font, la mida, el cursor, el so de campana i la resta tornen als valors predeterminats.",
@@ -3628,7 +3590,6 @@
       "secretCopied": "Secret copiat",
       "backupCodesCopied": "Codis de còpia de seguretat copiats",
       "twoFactorAuthentication": "Autenticació de dos factors",
-      "loading": "S'està carregant…",
       "scanThisQrCodeWith": "Escaneja aquest codi QR amb la teva aplicació d'autenticació (Google Authenticator, Authy, etc.) i, a continuació, introdueix el codi de 6 xifres per confirmar.",
       "verifyAmpEnable": "Verificar i activar",
       "cancel": "Cancel·la",

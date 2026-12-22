@@ -374,7 +374,6 @@
       "reload": "Osveži"
     },
     "pluginSettings": {
-      "loading": "Učitavanje postavki",
       "forEveryone": "Za sve na poslužitelju",
       "justForYou": "Samo za vas",
       "couldNotSave": "Postavka se nije mogla spremiti",
@@ -847,7 +846,6 @@
     "tunnelCard": {
       "localEndpointCopied": "Lokalna točka kopirana",
       "tunnel": "Tunnel | {{sourcePort}}",
-      "portMapping": "Mapiranje portova",
       "connect": "Poveži",
       "disconnect": "Prekini vezu",
       "cancel": "Otkaži",
@@ -1120,7 +1118,6 @@
         "goTo": "Idi na {{path}}"
       },
       "fileRow": {
-        "moreActions": "Više radnji",
         "moreFor": "Više za {{name}}"
       }
     },
@@ -1315,7 +1312,6 @@
   "hostDefaults": {
     "couldNotSaveTheDefault": "Zadane vrijednosti se ne mogu spremiti",
     "couldNotResetTheDefault": "Zadane vrijednosti se ne mogu resetirati",
-    "back": "Natrag",
     "hostDefaults": "Zadane vrijednosti za hostove",
     "newHostsStartFromThese": "Novi hostovi počinju s ovim postavkama",
     "managedOnTheServer": "Upravljano na poslužitelju",
@@ -1458,7 +1454,6 @@
         "process": "Proces"
       },
       "processesWidget": {
-        "sortBy": "Razvrstaj po {{label}}",
         "processes": "Procesi",
         "running": "{{value}} aktivnih | {{total}}",
         "noProcessData": "Nema podataka o procesima",
@@ -2437,9 +2432,7 @@
       "deleted": "Izbrisano \"{{name}}\"",
       "couldNotDeleteTheCredential": "Ne mogu izbrisati vjerodajnice",
       "credentials": "Vjerodajnice",
-      "add": "Dodaj",
       "searchCredentials": "Pretraži vjerodajnice",
-      "clearSearch": "Obriši pretragu",
       "loadingCredentials": "Učitavanje vjerodajnica...",
       "noCredentialsMatchYourSearch": "Nema vjerodajnica koje odgovaraju pretrazi",
       "noCredentialsYet": "Još nema vjerodajnica",
@@ -2448,7 +2441,6 @@
       "delete": "Izbriši",
       "deleteCredential": "Izbriši vjerodajnice",
       "willBePermanentlyDeletedHosts": "\"{{name}}\" će biti trajno izbrisano. Domaćini koji ga koriste izgubit će svoje spremljene vjerodajnice.",
-      "cancel": "Otkaži",
       "hostCount_one": "{{count}} domaćin",
       "hostCount_few": "{{count}} domaćina",
       "hostCount_other": "{{count}} domaćina",
@@ -2591,7 +2583,6 @@
         "terminalFilesAndMore": "Terminal, datoteke i više",
         "connectFrom": "Poveži se s",
         "features": "Značajke",
-        "otherProtocols": "Ostali protokoli",
         "more": "Više",
         "theTestRunsFromThis": "Test se pokreće s ovog {{deviceWord}}a. Ovaj host se povezuje kroz poslužitelj, pa može i dalje raditi kada {{deviceWord}} ne može doseći host.",
         "saveAndConnect": "Spremi i poveži se",
@@ -2698,7 +2689,6 @@
     "dragAHostByIts": "Povucite hosta za ručku kako biste ga premjestili unutar mape.",
     "done": "Gotovo",
     "filterHosts": "Filtriraj hostove",
-    "clearFilterText": "Izbriši tekst filtra",
     "sortHosts": "Poredaj hostove",
     "removeFilter": "Ukloni filtar {{value}}",
     "loadingHosts": "Učitavanje hostova…",
@@ -2707,13 +2697,11 @@
     "leaveItEmptyToTake": "Ostavite prazno da biste izvadili hostove iz mapa.",
     "folderLikeProdWeb": "Mapa, npr. Prod / Web",
     "move": "Premjesti",
-    "hosts": "Hostovi",
     "selectHosts": "Odaberi hostove",
     "reorderHosts": "Preuredi hostove",
     "customizeList": "Prilagodi popis",
     "chooseWhatEachHostRow": "Odaberite što će svaki redak hosta prikazivati",
     "credentials2": "Vjerodajnice",
-    "savedPasswordsAndKeys": "Spremljene lozinke i ključevi",
     "refresh": "Osvježi",
     "rowDensityFollowsSettingsAppearance": "Gustoća redaka prati postavke izgleda.",
     "clearAllFilters": "Izbriši sve filtre",
@@ -2737,8 +2725,6 @@
     },
     "navigation": {
       "host": {
-        "open": "Otvori",
-        "moreActions": "Više radnji",
         "opensTheTerminalHoldFor": "Otvara terminal. Zadržite za više.",
         "shared": "Dijeljeno",
         "drag": "Povuci {{name}}",
@@ -2779,8 +2765,6 @@
       "thisHostSKeyChanged": "Ključ ovog hosta se promijenio",
       "trustThisHost": "Vjerovati ovom hostu?",
       "trust": "Vjeruj",
-      "stopTest": "Zaustavi test",
-      "testConnection": "Testiraj povezivanje",
       "connecting": "Povezivanje..."
     },
     "useHostsData": {
@@ -2868,7 +2852,6 @@
       "couldNotOpenTheSign": "Nije moguće otvoriti preglednik za prijavu",
       "couldNotOpenTheSign2": "Nije moguće otvoriti stranicu za prijavu",
       "certificateProblem": "Problem s certifikatom",
-      "back": "Natrag",
       "signIn": "Prijava",
       "reload": "Osvježi",
       "finishSigningInInYour": "Završite prijavu u pregledniku",
@@ -3031,7 +3014,6 @@
       "failedToRevokeAllSessions": "Neuspješno opozivanje svih sesija",
       "activeSessions": "Aktivne sesije",
       "signOutAllOtherSessions": "Odjavi sve ostale sesije",
-      "loading": "Učitavanje…",
       "noActiveSessionsFound": "Nema pronađenih aktivnih sesija.",
       "unknownDevice": "Nepoznat uređaj",
       "lastActive": "Zadnja aktivnost {{lastActiveAt}}",
@@ -3042,7 +3024,6 @@
       "revoke": "Opozovi",
       "revokeAllSessions": "Opozvati sve sesije?",
       "thisWillSignOutEvery": "Time ćeš odjaviti svaki uređaj. Ostati ćeš prijavljen/na na ovom uređaju.",
-      "cancel": "Otkaži",
       "revokeAll": "Opozovi sve"
     },
     "apiKeys": {
@@ -3054,7 +3035,6 @@
       "failedToDeleteApiKey": "Neuspješno brisanje API ključa",
       "apiKeys": "API ključevi",
       "newApiKey": "Novi API ključ",
-      "loading": "Učitavanje…",
       "apiKeysAllowProgrammaticAccess": "API ključevi omogućuju programski pristup Termixu. Tajna se prikazuje samo jednom, pa je spremi na sigurno.",
       "noApiKeysYet": "Još nema API ključeva",
       "created": "Stvoreno {{createdAt}}",
@@ -3067,7 +3047,6 @@
       "apiKeyCopied": "API ključ kopiran",
       "copy": "Kopiraj",
       "done": "Gotovo",
-      "cancel": "Otkaži",
       "create": "Stvori",
       "name": "Naziv *",
       "eGCiPipeline": "npr. CI pipeline",
@@ -3093,7 +3072,6 @@
       "lowPowerMode": "Način rada za uštedu energije",
       "batterySaver": "Štednja baterije",
       "isOnTermixChecksConnections": "{{value}} je uključen. Termix rjeđe provjerava veze i duže čeka između pokušaja ponovnog povezivanja.",
-      "backgroundSessions": "Sesije u pozadini",
       "iosStopsAppsSoonAfter": "iOS zaustavlja aplikacije ubrzo nakon što ih napustite, pa sesije ne mogu raditi u pozadini. One se ponovno povezuju kada se vratite, a tmux ili screen nastavlja tamo gdje ste stali."
     },
     "controls": {
@@ -3113,9 +3091,6 @@
         "passwordChanged": "Lozinka je promijenjena",
         "couldNotChangeThePassword": "Lozinka se nije mogla promijeniti",
         "changePassword": "Promijeni lozinku",
-        "enterYourCurrentPasswordThen": "Unesite trenutnu lozinku, a zatim odaberite novu.",
-        "cancel": "Otkaži",
-        "change": "Promijeni",
         "currentPassword": "Trenutna lozinka",
         "newPassword": "Nova lozinka",
         "accountDeleted": "Račun je obrisan",
@@ -3427,7 +3402,6 @@
         "usage": "Statistika korištenja"
       }
     },
-    "settings": "Postavke",
     "searchSettings": "Pretraži postavke",
     "noSettingsMatch": "Nema podudarnih postavki.",
     "termixMobileV": "Termix Mobile v{{appVersion}}",
@@ -3442,7 +3416,6 @@
       "failedToSaveSnippet": "Neuspjelo spremanje isječka",
       "snippetDeleted": "Isječak obrisan",
       "failedToDeleteSnippet": "Neuspjelo brisanje isječka",
-      "folderNameIsRequired": "Naziv mape je obavezan",
       "folderCreated": "Mapa stvorena",
       "failedToCreateFolder": "Neuspjelo stvaranje mape",
       "folderDeleted": "Mapa obrisana",
@@ -3452,9 +3425,7 @@
       "failedToSaveOrder": "Neuspjelo spremanje redoslijeda",
       "moveUp": "Pomakni gore",
       "moveDown": "Pomakni dolje",
-      "runOnHosts": "Pokreni {{name}} na poslužiteljima",
       "copy": "Kopiraj {{name}}",
-      "delete": "Obriši {{name}}",
       "renameFolder": "Preimenuj mapu",
       "deleteFolder": "Obriši mapu",
       "noSnippetsInThisFolder": "Nema isječaka u ovoj mapi",
@@ -3462,7 +3433,6 @@
       "importAndExport": "Uvoz i izvoz",
       "folder": "Mapa",
       "new": "Novo",
-      "loading": "Učitavanje…",
       "couldNotLoadSnippets": "Neuspjelo učitavanje isječaka",
       "checkTheConnectionToYour": "Provjerite vezu s poslužiteljem i pokušajte ponovo.",
       "tryAgain": "Pokušaj ponovo",
@@ -3482,7 +3452,6 @@
       "descriptionOptional": "Opis (opcionalno)",
       "shortDescription": "Kratak opis",
       "folderOptional": "Mapa (opcionalno)",
-      "selectFolder": "Odaberi mapu",
       "noFolder": "Bez mape",
       "targetHostsOptional": "Ciljani hostovi (opcionalno)",
       "none": "Ništa",
@@ -3497,7 +3466,6 @@
       "deleteThisCannotBeUndone": "Obriši „{{name}}“? Ovo se ne može poništiti.",
       "renameFolder2": "Preimenuj mapu",
       "rename": "Preimenuj",
-      "folderName": "Naziv mape",
       "eGSystem": "npr. Sustav",
       "newFolder": "Nova mapa",
       "deleteFolder2": "Izbriši mapu",
@@ -3530,9 +3498,6 @@
       "notSavedOnTheServer": "Nije spremljeno na poslužitelju",
       "theServerRefusedTheseChanges": "Poslužitelj je odbio ove promjene. One ostaju na ovom {{deviceWord}}.",
       "tryAgain": "Pokušaj ponovno",
-      "proxy": "Proxy",
-      "onlyNeededWhenAReverse": "Potrebno samo kada je obrnuti proxy ispred poslužitelja.",
-      "unlink": "Odspoji",
       "unlinkThisServer": "Odspoji ovaj poslužitelj",
       "minAgo": "prije {{value}} min",
       "signedOut": "Odjavljeno",
@@ -3566,7 +3531,6 @@
         "brightWhite": "Svijetlo bijela",
         "customTheme": "Prilagođena tema",
         "colorsAsHexLike1e1e2e": "Boje u heksadecimalnom zapisu, poput #1e1e2e.",
-        "cancel": "Odustani",
         "save": "Spremi",
         "isNotAHexColor": "{{label}} nije heksadecimalna boja"
       }
@@ -3585,7 +3549,6 @@
       "theme": "Tema",
       "custom": "Prilagođeno",
       "font": "Font",
-      "active": "Aktivno",
       "sizeAndSpacing": "Veličina i razmak",
       "pinchTheTerminalToChange": "Povucite terminal prstima da promijenite i njegovu veličinu. Ako je tekst u postavkama vašeg uređaja {{deviceWord}} velik, terminal će biti veći.",
       "custom2": "Prilagođeno {{fontSize}}",
@@ -3611,7 +3574,6 @@
       "resetToDefault": "Vrati na zadano",
       "fontSize": "Veličina fonta",
       "aSizeFromTo": "Veličina od {{MIN_FONT_SIZE}} do {{MAX_FONT_SIZE}}.",
-      "cancel": "Otkaži",
       "apply": "Primijeni",
       "resetTerminalSettings": "Vratiti postavke terminala?",
       "themeFontSizeCursorBell": "Tema, font, veličina, kursor, zvono i ostalo vraćaju se na zadane vrijednosti.",
@@ -3628,7 +3590,6 @@
       "secretCopied": "Tajna je kopirana",
       "backupCodesCopied": "Rezervni kodovi su kopirani",
       "twoFactorAuthentication": "Dvofaktorska autentifikacija",
-      "loading": "Učitavanje…",
       "scanThisQrCodeWith": "Skenirajte ovaj QR kod pomoću aplikacije za autentifikaciju (Google Authenticator, Authy itd.), a zatim unesite 6-znamenkasti kod za potvrdu.",
       "verifyAmpEnable": "Provjeri i omogući",
       "cancel": "Otkaži",
