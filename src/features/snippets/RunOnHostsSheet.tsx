@@ -5,12 +5,24 @@ import { useRepositories } from "@/core/data/hooks";
 import { useTerminalCustomization } from "@/contexts/TerminalCustomizationContext";
 import type { Snippet, SSHHost } from "@/types";
 import { isSshActive } from "@/utils/hosts";
-import { Button, Input, Label, Sheet, SheetBody, Text, useConfirm } from "@/ui";
+import {
+  Button,
+  Field,
+  Input,
+  ListRow,
+  Sheet,
+  SheetBody,
+  Text,
+  useConfirm,
+} from "@/ui";
+import { MONO_FONT } from "@/constants/fonts";
 import { HostPicker } from "./HostPicker";
 import { inputsOf } from "./run";
 import { accountBackend, runOnHosts, type HostRunResult } from "./run-hosts";
 import { targetHosts } from "./targets";
 import { t as tr } from "@/i18n";
+
+const RESULTS = 320;
 
 const preview = (text: string) => {
   const lines = text.trim().split("\n");
@@ -102,7 +114,7 @@ export function RunOnHostsSheet({
         description={tr("snippets.runOnHostsSheet.runsOverSshOnEach")}
         footer={
           <View className="flex-row gap-2">
-            <Button variant="muted" className="flex-1" onPress={onClose}>
+            <Button variant="normal" className="flex-1" onPress={onClose}>
               {tr("snippets.runOnHostsSheet.close")}
             </Button>
             <Button
@@ -117,19 +129,17 @@ export function RunOnHostsSheet({
         }
       >
         <SheetBody>
-          <View className="gap-1">
-            <Label>{tr("snippets.runOnHostsSheet.hosts")}</Label>
-            <Button variant="muted" onPress={() => setPicking(true)}>
+          <Field label={tr("snippets.runOnHostsSheet.hosts")}>
+            <Button variant="normal" onPress={() => setPicking(true)}>
               {chosen.length === 0
                 ? tr("snippets.runOnHostsSheet.pickHosts")
                 : tr("snippets.runOnHostsSheet.hostsPicked", {
                     count: chosen.length,
                   })}
             </Button>
-          </View>
+          </Field>
           {inputs.map((input) => (
-            <View key={input.key} className="gap-1">
-              <Label>{input.label}</Label>
+            <Field key={input.key} label={input.label}>
               <Input
                 autoCapitalize="none"
                 autoCorrect={false}
@@ -138,42 +148,44 @@ export function RunOnHostsSheet({
                   setValues((v) => ({ ...v, [input.key]: t }))
                 }
               />
-            </View>
+            </Field>
           ))}
           {results.length > 0 ? (
-            <View className="gap-2">
-              <Text weight="medium" className="text-row text-foreground">
+            <View>
+              <Text weight="strong" className="text-normal">
                 {tr("snippets.runOnHostsSheet.workedFailed", {
                   value: results.length - failed,
                   failed,
                 })}
               </Text>
-              <ScrollView nestedScrollEnabled style={{ maxHeight: 320 }}>
+              <ScrollView nestedScrollEnabled style={{ maxHeight: RESULTS }}>
                 {results.map((r) => (
-                  <View
+                  <ListRow
                     key={r.host.id}
-                    className="gap-1 border-b border-border/40 py-2"
+                    title={r.host.name || r.host.ip}
+                    meta={
+                      r.via
+                        ? r.via === "phone"
+                          ? tr("snippets.runOnHostsSheet.phone")
+                          : tr("snippets.runOnHostsSheet.server")
+                        : undefined
+                    }
+                    tone={r.ok ? "ok" : "error"}
                   >
-                    <Text
-                      weight="medium"
-                      className={`text-row ${r.ok ? "text-foreground" : "text-destructive-text"}`}
-                    >
-                      {r.host.name || r.host.ip}
-                      {r.via
-                        ? ` | ${r.via === "phone" ? "phone" : "server"}`
-                        : ""}
-                    </Text>
                     {r.output.trim() ? (
-                      <Text className="font-mono text-meta text-muted-foreground">
+                      <Text
+                        className="text-small text-fg-dim"
+                        style={{ fontFamily: MONO_FONT }}
+                      >
                         {preview(r.output)}
                       </Text>
                     ) : null}
                     {r.error ? (
-                      <Text className="text-meta text-destructive-text">
+                      <Text className="text-small text-error">
                         {preview(r.error)}
                       </Text>
                     ) : null}
-                  </View>
+                  </ListRow>
                 ))}
               </ScrollView>
             </View>

@@ -1,18 +1,17 @@
 import { useState, useEffect, useCallback } from "react";
-import { View, ScrollView, Pressable, RefreshControl } from "react-native";
+import { View, ScrollView, RefreshControl } from "react-native";
 import * as Clipboard from "expo-clipboard";
 import {
-  ChevronRightIcon,
-  CopyIcon,
-  FileDirectoryOpenFillIcon,
-  CodeSquareIcon,
+  ArrowSwitchIcon,
   ChevronDownIcon,
   ChevronUpIcon,
+  CodeSquareIcon,
+  CopyIcon,
+  FileDirectoryIcon,
   PencilIcon,
-  TrashIcon,
-  CheckIcon,
   PlayIcon,
-  ArrowSwitchIcon,
+  PlusIcon,
+  TrashIcon,
 } from "@/ui/icons";
 import { useRouter } from "expo-router";
 import { Snippet, SnippetFolder } from "@/types";
@@ -20,59 +19,61 @@ import { publishSnippetSnapshot } from "@/widgets";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { Screen } from "@/components/Screen";
 import {
-  Text,
+  ActionRow,
+  Badge,
   Button,
-  Input,
-  Label,
-  Sheet,
-  SheetBody,
   EmptyState,
-  FakeSwitch,
+  IconButton,
+  InlineView,
+  List,
+  ListGroup,
+  ListRow,
+  LoadingState,
+  Pane,
+  PromptSheet,
   SettingRow,
-  ContextMenu,
-  isSecondaryClick,
+  Switch,
+  useConfirm,
+  type MenuItem,
 } from "@/ui";
+import { useBottomInset } from "@/ui/bottom-inset";
 import { useTerminalCustomization } from "@/contexts/TerminalCustomizationContext";
 import { toast } from "@/utils/toast";
 import { useRepositories } from "@/core/data/hooks";
-import { useActiveAccount } from "@/core/accounts";
-import { HostPicker } from "@/features/snippets/HostPicker";
 import { RunOnHostsSheet } from "@/features/snippets/RunOnHostsSheet";
 import { SnippetTransferSheet } from "@/features/snippets/SnippetTransferSheet";
-import {
-  filterIdOf,
-  parseHostFilter,
-  serializeHostFilter,
-} from "@/features/snippets/targets";
+import { SnippetDetail } from "@/features/snippets/SnippetDetail";
+import { SnippetEditor } from "@/features/snippets/SnippetEditor";
+import { parseHostFilter } from "@/features/snippets/targets";
 import { isSshActive } from "@/utils/hosts";
 import { groupSnippets } from "@/features/snippets/group";
+import { useWindowInfo } from "@/utils/window-class";
+import { SPACE } from "@/constants/tokens";
 import type { SSHHost } from "@/types";
 import { t } from "@/i18n";
 
-type SnippetFormData = {
-  name: string;
-  content: string;
-  description: string;
-  folder: string;
-  isNote: boolean;
-};
+/** The list beside the open snippet on wide windows. */
+const LIST_WIDTH = 320;
 
 export default function Snippets() {
   const color = useThemeColor();
+  const bottom = useBottomInset();
+  const { isWide } = useWindowInfo();
+  const confirm = useConfirm();
   const repos = useRepositories();
   const router = useRouter();
   const { config, updateConfig } = useTerminalCustomization();
-  const account = useActiveAccount();
   const [hostList, setHostList] = useState<SSHHost[]>([]);
-  const [targetIds, setTargetIds] = useState<Set<number>>(new Set());
-  const [unknownTargets, setUnknownTargets] = useState<number[]>([]);
-  const [targetsOpen, setTargetsOpen] = useState(false);
   const [runTarget, setRunTarget] = useState<Snippet | null>(null);
-  const [menu, setMenu] = useState<{
-    snippet: Snippet;
-    at: { x: number; y: number };
-  } | null>(null);
   const [transferOpen, setTransferOpen] = useState(false);
+  const [openId, setOpenId] = useState<number | null>(null);
+  /** The snippet in the editor, null for a new one. */
+  const [editing, setEditing] = useState<{ snippet: Snippet | null } | null>(
+    null,
+  );
+  const [newFolder, setNewFolder] = useState(false);
+  const [renaming, setRenaming] = useState<string | null>(null);
+  const [folderBusy, setFolderBusy] = useState(false);
 
   const [snippets, setSnippets] = useState<Snippet[]>([]);
   const [folders, setFolders] = useState<SnippetFolder[]>([]);
@@ -82,40 +83,6 @@ export default function Snippets() {
   const [collapsedFolders, setCollapsedFolders] = useState<Set<string | null>>(
     new Set(),
   );
-
-  // Create/edit dialog
-  const [editDialog, setEditDialog] = useState(false);
-  const [editingSnippet, setEditingSnippet] = useState<Snippet | null>(null);
-  const [form, setForm] = useState<SnippetFormData>({
-    name: "",
-    content: "",
-    description: "",
-    folder: "",
-    isNote: false,
-  });
-  const [saving, setSaving] = useState(false);
-
-  // Folder picker (inside edit dialog)
-  const [folderPickerOpen, setFolderPickerOpen] = useState(false);
-
-  // Delete snippet confirm
-  const [deleteTarget, setDeleteTarget] = useState<Snippet | null>(null);
-  const [deleting, setDeleting] = useState(false);
-
-  // New folder dialog
-  const [folderDialog, setFolderDialog] = useState(false);
-  const [folderName, setFolderName] = useState("");
-  const [creatingFolder, setCreatingFolder] = useState(false);
-
-  // Delete folder confirm
-  const [deleteFolderTarget, setDeleteFolderTarget] =
-    useState<SnippetFolder | null>(null);
-  const [deletingFolder, setDeletingFolder] = useState(false);
-  const [renameFolderTarget, setRenameFolderTarget] = useState<string | null>(
-    null,
-  );
-  const [renameFolderName, setRenameFolderName] = useState("");
-  const [renamingFolder, setRenamingFolder] = useState(false);
 
   const load = useCallback(async () => {
     try {
@@ -182,128 +149,72 @@ export default function Snippets() {
     toast.success(t("settings.snippets.copied", { name: snippet.name }));
   };
 
-  const openCreate = () => {
-    setEditingSnippet(null);
-    setFolderPickerOpen(false);
-    setForm({
-      name: "",
-      content: "",
-      description: "",
-      folder: "",
-      isNote: false,
+  const handleDelete = async (snippet: Snippet) => {
+    const ok = await confirm({
+      title: t("settings.snippets.deleteSnippet"),
+      description: t("settings.snippets.deleteThisCannotBeUndone", {
+        name: snippet.name,
+      }),
+      confirmLabel: t("settings.snippets.delete2"),
     });
-    setTargetIds(new Set());
-    setUnknownTargets([]);
-    setEditDialog(true);
-  };
-
-  const openEdit = (snippet: Snippet) => {
-    setEditingSnippet(snippet);
-    setFolderPickerOpen(false);
-    setForm({
-      name: snippet.name,
-      content: snippet.content,
-      description: snippet.description ?? "",
-      folder: snippet.folder ?? "",
-      isNote: !!snippet.isNote,
-    });
-    const saved = parseHostFilter(snippet.hostFilter);
-    const known = new Map(
-      hostList.map((h) => [filterIdOf(h, account.kind), h.id]),
-    );
-    setTargetIds(
-      new Set(saved.flatMap((id) => (known.has(id) ? [known.get(id)!] : []))),
-    );
-    setUnknownTargets(saved.filter((id) => !known.has(id)));
-    setEditDialog(true);
-  };
-
-  const handleSave = async () => {
-    if (!form.name.trim()) {
-      toast.error(t("settings.snippets.nameIsRequired"));
-      return;
-    }
-    if (!form.content.trim()) {
-      toast.error(t("settings.snippets.contentIsRequired"));
-      return;
-    }
-    setSaving(true);
+    if (!ok) return;
     try {
-      const payload = {
-        name: form.name.trim(),
-        content: form.content.trim(),
-        description: form.description.trim() || undefined,
-        folder: form.folder.trim(),
-        isNote: form.isNote,
-        hostFilter: serializeHostFilter([
-          ...unknownTargets,
-          ...hostList
-            .filter((h) => targetIds.has(h.id))
-            .map((h) => filterIdOf(h, account.kind)),
-        ]),
-      };
-      if (editingSnippet) {
-        await repos.snippets.update(editingSnippet.id, payload);
-        toast.success(t("settings.snippets.snippetUpdated"));
-      } else {
-        await repos.snippets.create(payload);
-        toast.success(t("settings.snippets.snippetCreated"));
-      }
-      await load();
-      setEditDialog(false);
-    } catch {
-      toast.error(t("settings.snippets.failedToSaveSnippet"));
-    } finally {
-      setSaving(false);
-    }
-  };
-
-  const handleDelete = async () => {
-    if (!deleteTarget) return;
-    setDeleting(true);
-    try {
-      await repos.snippets.remove(deleteTarget.id);
+      await repos.snippets.remove(snippet.id);
       toast.success(t("settings.snippets.snippetDeleted"));
-      setDeleteTarget(null);
+      setOpenId((id) => (id === snippet.id ? null : id));
       await load();
     } catch {
       toast.error(t("settings.snippets.failedToDeleteSnippet"));
-    } finally {
-      setDeleting(false);
     }
   };
 
-  const handleCreateFolder = async () => {
-    if (!folderName.trim()) {
-      toast.error(t("settings.snippets.folderNameIsRequired"));
-      return;
-    }
-    setCreatingFolder(true);
+  const createFolder = async (value: string) => {
+    setFolderBusy(true);
     try {
-      await repos.snippetFolders.create({ name: folderName.trim() });
+      await repos.snippetFolders.create({ name: value.trim() });
       toast.success(t("settings.snippets.folderCreated"));
-      setFolderDialog(false);
-      setFolderName("");
+      setNewFolder(false);
       await load();
     } catch {
       toast.error(t("settings.snippets.failedToCreateFolder"));
     } finally {
-      setCreatingFolder(false);
+      setFolderBusy(false);
     }
   };
 
-  const handleDeleteFolder = async () => {
-    if (!deleteFolderTarget) return;
-    setDeletingFolder(true);
+  const deleteFolder = async (name: string) => {
+    const ok = await confirm({
+      title: t("settings.snippets.deleteFolder2"),
+      description: t("settings.snippets.deleteSnippetsInThisFolder", { name }),
+      confirmLabel: t("settings.snippets.delete2"),
+    });
+    if (!ok) return;
     try {
-      await repos.snippetFolders.remove(deleteFolderTarget.name);
+      await repos.snippetFolders.remove(name);
       toast.success(t("settings.snippets.folderDeleted"));
-      setDeleteFolderTarget(null);
       await load();
     } catch {
       toast.error(t("settings.snippets.failedToDeleteFolder"));
+    }
+  };
+
+  const renameFolder = async (value: string) => {
+    const oldName = renaming;
+    const newName = value.trim();
+    if (!oldName || !newName || newName === oldName) {
+      setRenaming(null);
+      return;
+    }
+    setFolderBusy(true);
+    try {
+      await repos.snippetFolders.rename(oldName, newName);
+      setRenaming(null);
+      await load();
+      toast.success(t("settings.snippets.folderRenamed"));
+    } catch (e: any) {
+      toast.error(e?.message || t("settings.snippets.failedToRenameFolder"));
     } finally {
-      setDeletingFolder(false);
+      setFolderBusy(false);
     }
   };
 
@@ -321,27 +232,6 @@ export default function Snippets() {
         items: [] as Snippet[],
       })),
   ].sort((a, b) => a.key.localeCompare(b.key));
-
-  const submitFolderRename = async () => {
-    const oldName = renameFolderTarget;
-    const newName = renameFolderName.trim();
-    if (!oldName || !newName || newName === oldName) {
-      setRenameFolderTarget(null);
-      return;
-    }
-    setRenamingFolder(true);
-    try {
-      await repos.snippetFolders.rename(oldName, newName);
-      setRenameFolderTarget(null);
-      setRenameFolderName("");
-      await load();
-      toast.success(t("settings.snippets.folderRenamed"));
-    } catch (e: any) {
-      toast.error(e?.message || t("settings.snippets.failedToRenameFolder"));
-    } finally {
-      setRenamingFolder(false);
-    }
-  };
 
   // Reordering is persisted per folder, matching how the backend stores order.
   const moveSnippet = async (list: Snippet[], index: number, delta: number) => {
@@ -377,100 +267,65 @@ export default function Snippets() {
     }
   };
 
-  const renderSnippet = (snippet: Snippet, index: number, list: Snippet[]) => (
-    <View
-      key={snippet.id}
-      className="flex-row items-center gap-2 border-b border-border px-3 py-3 hover:bg-muted/20"
-      onPointerDown={(e) => {
-        const n = e.nativeEvent;
-        if (isSecondaryClick(n)) {
-          setMenu({ snippet, at: { x: n.pageX ?? 0, y: n.pageY ?? 0 } });
-        }
-      }}
-    >
-      <CodeSquareIcon size={14} color={color("muted-foreground")} />
-      <Pressable
-        onPress={() => handleCopy(snippet)}
-        onLongPress={snippet.isShared ? undefined : () => openEdit(snippet)}
-        className="flex-1 active:opacity-60"
-      >
-        <Text
-          weight="medium"
-          className="text-sm text-foreground"
-          numberOfLines={1}
-        >
-          {snippet.name}
-        </Text>
-        <Text
-          className="mt-0.5 text-xs text-muted-foreground"
-          numberOfLines={1}
-        >
-          {snippet.description || snippet.content}
-        </Text>
-      </Pressable>
-      {snippet.isShared ? null : (
-        <>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t("settings.snippets.moveUp")}
-            onPress={() => moveSnippet(list, index, -1)}
-            disabled={index === 0}
-            hitSlop={8}
-            className="p-1 active:opacity-60"
-            style={{ opacity: index === 0 ? 0.3 : 1 }}
-          >
-            <ChevronUpIcon size={14} color={color("muted-foreground")} />
-          </Pressable>
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t("settings.snippets.moveDown")}
-            onPress={() => moveSnippet(list, index, 1)}
-            disabled={index === list.length - 1}
-            hitSlop={8}
-            className="p-1 active:opacity-60"
-            style={{ opacity: index === list.length - 1 ? 0.3 : 1 }}
-          >
-            <ChevronDownIcon size={14} color={color("muted-foreground")} />
-          </Pressable>
-        </>
-      )}
-      {!snippet.isNote && hostList.length > 0 ? (
-        <Pressable
-          onPress={() => setRunTarget(snippet)}
-          accessibilityRole="button"
-          accessibilityLabel={t("settings.snippets.runOnHosts", {
-            name: snippet.name,
-          })}
-          hitSlop={8}
-          className="p-1 active:opacity-60"
-        >
-          <PlayIcon size={14} color={color("muted-foreground")} />
-        </Pressable>
-      ) : null}
-      <Pressable
-        accessibilityRole="button"
-        accessibilityLabel={t("settings.snippets.copy", { name: snippet.name })}
-        onPress={() => handleCopy(snippet)}
-        hitSlop={8}
-        className="p-1 active:opacity-60"
-      >
-        <CopyIcon size={14} color={color("muted-foreground")} />
-      </Pressable>
-      {snippet.isShared ? null : (
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t("settings.snippets.delete", {
-            name: snippet.name,
-          })}
-          onPress={() => setDeleteTarget(snippet)}
-          hitSlop={8}
-          className="p-1 active:opacity-60"
-        >
-          <TrashIcon size={14} color={color("destructive")} />
-        </Pressable>
-      )}
-    </View>
-  );
+  const canRun = (snippet: Snippet) => !snippet.isNote && hostList.length > 0;
+
+  const menuOf = (
+    snippet: Snippet,
+    index: number,
+    list: Snippet[],
+  ): MenuItem[] => {
+    const own = !snippet.isShared;
+    return [
+      {
+        id: "copy",
+        icon: CopyIcon,
+        label: t("settings.snippets.copy2"),
+        onPress: () => void handleCopy(snippet),
+      },
+      ...(canRun(snippet)
+        ? [
+            {
+              id: "run",
+              icon: PlayIcon,
+              label: t("settings.snippets.runOnHosts2"),
+              onPress: () => setRunTarget(snippet),
+            },
+          ]
+        : []),
+      ...(own
+        ? [
+            {
+              id: "edit",
+              icon: PencilIcon,
+              label: t("settings.snippets.edit"),
+              onPress: () => setEditing({ snippet }),
+            },
+            {
+              id: "up",
+              icon: ChevronUpIcon,
+              label: t("settings.snippets.moveUp"),
+              disabled: index === 0,
+              onPress: () => void moveSnippet(list, index, -1),
+            },
+            {
+              id: "down",
+              icon: ChevronDownIcon,
+              label: t("settings.snippets.moveDown"),
+              disabled: index === list.length - 1,
+              onPress: () => void moveSnippet(list, index, 1),
+            },
+            {
+              id: "delete",
+              icon: TrashIcon,
+              label: t("settings.snippets.delete2"),
+              destructive: true,
+              separated: true,
+              onPress: () => void handleDelete(snippet),
+            },
+          ]
+        : []),
+    ];
+  };
 
   const renderFolderSection = (
     label: string,
@@ -481,525 +336,246 @@ export default function Snippets() {
     const collapsed = isFolderCollapsed(folderKey);
     return (
       <View key={folderKey ?? "__unfoldered__"}>
-        <Pressable
-          onPress={() => toggleFolder(folderKey)}
-          className="flex-row items-center gap-2 border-b border-border bg-muted/20 px-3 py-2.5 active:bg-muted/40"
+        <ListGroup
+          count={items.length}
+          color={accentColor}
+          open={!collapsed}
+          onToggle={() => toggleFolder(folderKey)}
+          action={
+            folderKey !== null && folders.some((f) => f.name === folderKey) ? (
+              <View className="flex-row">
+                <IconButton
+                  small
+                  icon={PencilIcon}
+                  label={t("settings.snippets.renameFolder")}
+                  onPress={() => setRenaming(folderKey)}
+                />
+                <IconButton
+                  small
+                  icon={TrashIcon}
+                  label={t("settings.snippets.deleteFolder")}
+                  onPress={() => void deleteFolder(folderKey)}
+                />
+              </View>
+            ) : undefined
+          }
         >
-          <FileDirectoryOpenFillIcon
-            size={13}
-            color={accentColor ?? color("muted-foreground")}
+          {label}
+        </ListGroup>
+        {collapsed ? null : items.length === 0 ? (
+          <ListRow
+            title={t("settings.snippets.noSnippetsInThisFolder")}
+            dimmed
           />
-          <Text
-            weight="medium"
-            className="flex-1 text-xs text-foreground"
-            style={accentColor ? { color: accentColor } : undefined}
-          >
-            {label}
-          </Text>
-          <Text className="text-xs text-muted-foreground">{items.length}</Text>
-          {folderKey !== null && (
-            <>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={t("settings.snippets.renameFolder")}
-                onPress={() => {
-                  setRenameFolderTarget(folderKey);
-                  setRenameFolderName(folderKey);
-                }}
-                hitSlop={8}
-                className="p-1"
-              >
-                <PencilIcon size={12} color={color("muted-foreground")} />
-              </Pressable>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={t("settings.snippets.deleteFolder")}
-                onPress={() => {
-                  const f = folders.find((x) => x.name === folderKey);
-                  if (f) setDeleteFolderTarget(f);
-                }}
-                hitSlop={8}
-                className="p-1"
-              >
-                <TrashIcon size={12} color={color("muted-foreground")} />
-              </Pressable>
-            </>
-          )}
-          <ChevronDownIcon
-            size={13}
-            color={color("muted-foreground")}
-            style={{ transform: [{ rotate: collapsed ? "-90deg" : "0deg" }] }}
-          />
-        </Pressable>
-        {!collapsed &&
-          (items.length === 0 ? (
-            <View className="border-b border-border px-3 py-3">
-              <Text className="text-xs italic text-muted-foreground">
-                {t("settings.snippets.noSnippetsInThisFolder")}
-              </Text>
-            </View>
-          ) : (
-            items.map((sn, i) => renderSnippet(sn, i, items))
-          ))}
+        ) : (
+          items.map((snippet, index) => (
+            <ListRow
+              key={snippet.id}
+              title={snippet.name}
+              meta={snippet.description || snippet.content}
+              badges={
+                snippet.isNote ? (
+                  <Badge variant="neutral">{t("settings.snippets.note")}</Badge>
+                ) : null
+              }
+              selected={isWide && openId === snippet.id}
+              onPress={() => setOpenId(snippet.id)}
+              onLongPress={
+                snippet.isShared ? undefined : () => setEditing({ snippet })
+              }
+              end={
+                <IconButton
+                  icon={CopyIcon}
+                  label={t("settings.snippets.copy", { name: snippet.name })}
+                  onPress={() => void handleCopy(snippet)}
+                />
+              }
+              menu={menuOf(snippet, index, items)}
+            />
+          ))
+        )}
       </View>
     );
   };
+
+  const open = snippets.find((s) => s.id === openId) ?? null;
+  const detail = open ? (
+    <SnippetDetail
+      snippet={open}
+      targets={parseHostFilter(open.hostFilter).length}
+      onCopy={() => void handleCopy(open)}
+      onRun={canRun(open) ? () => setRunTarget(open) : undefined}
+      onEdit={open.isShared ? undefined : () => setEditing({ snippet: open })}
+      onDelete={open.isShared ? undefined : () => void handleDelete(open)}
+    />
+  ) : null;
+
+  const list = (
+    <ScrollView
+      className="flex-1"
+      contentContainerClassName="gap-3 p-3"
+      contentContainerStyle={{ paddingBottom: bottom + SPACE[3] }}
+      refreshControl={
+        <RefreshControl
+          refreshing={refreshing}
+          onRefresh={onRefresh}
+          tintColor={color("fg-dim")}
+          colors={[color("fg-dim")]}
+        />
+      }
+    >
+      <List>
+        {unfoldered.length > 0 &&
+          renderFolderSection(
+            t("settings.snippets.noFolder"),
+            null,
+            unfoldered,
+          )}
+        {groups.map((group) =>
+          renderFolderSection(group.label, group.key, group.items, group.color),
+        )}
+      </List>
+      <View className="px-3">
+        <SettingRow
+          label={t("settings.snippets.askBeforeRunning")}
+          description={t("settings.snippets.confirmBeforeASnippetRuns")}
+          last
+        >
+          <Switch
+            checked={!!config.confirmSnippetRun}
+            onChange={(v) =>
+              void updateConfig({ confirmSnippetRun: v }).catch(() => {})
+            }
+          />
+        </SettingRow>
+      </View>
+    </ScrollView>
+  );
 
   return (
     <Screen
       title={t("settings.snippets.snippets")}
       onBack={() => router.back()}
-      headerRight={
-        <View className="flex-row gap-2">
-          <Button
-            variant="ghost"
-            size="icon"
-            accessibilityLabel={t("settings.snippets.importAndExport")}
-            onPress={() => setTransferOpen(true)}
-            icon={
-              <ArrowSwitchIcon size={18} color={color("muted-foreground")} />
-            }
-          />
-          <Button
-            variant="ghost"
-            size="sm"
-            onPress={() => setFolderDialog(true)}
+      overlay={
+        isWide ? null : (
+          <InlineView
+            open={!!open}
+            onClose={() => setOpenId(null)}
+            title={open?.name}
+            bare
+            scroll={false}
           >
-            {t("settings.snippets.folder")}
-          </Button>
-          <Button variant="default" size="sm" onPress={openCreate}>
-            {t("settings.snippets.new")}
-          </Button>
-        </View>
+            {detail}
+          </InlineView>
+        )
       }
     >
-      {loading ? (
-        <View className="flex-1 items-center justify-center">
-          <Text className="text-sm text-muted-foreground">
-            {t("settings.snippets.loading")}
-          </Text>
-        </View>
-      ) : loadFailed && snippets.length === 0 ? (
-        <View className="flex-1 justify-center">
-          <EmptyState
-            icon={CodeSquareIcon}
-            title={t("settings.snippets.couldNotLoadSnippets")}
-            hint={t("settings.snippets.checkTheConnectionToYour")}
-            action={
-              <Button variant="default" size="lg" onPress={onRefresh}>
-                {t("settings.snippets.tryAgain")}
-              </Button>
-            }
+      <ActionRow
+        end={
+          <IconButton
+            icon={ArrowSwitchIcon}
+            label={t("settings.snippets.importAndExport")}
+            onPress={() => setTransferOpen(true)}
           />
-        </View>
-      ) : snippets.length === 0 && folders.length === 0 ? (
-        <View className="flex-1 justify-center">
-          <EmptyState
-            icon={CodeSquareIcon}
-            title={t("settings.snippets.noSnippetsYet")}
-            hint={t("settings.snippets.createYourFirstSnippetOr")}
-            action={
-              <Button variant="default" size="lg" onPress={openCreate}>
-                {t("settings.snippets.createSnippet")}
-              </Button>
-            }
-          />
-        </View>
-      ) : (
-        <ScrollView
-          refreshControl={
-            <RefreshControl
-              refreshing={refreshing}
-              onRefresh={onRefresh}
-              tintColor={color("muted-foreground")}
-              colors={[color("muted-foreground")]}
-            />
-          }
-        >
-          <View className="border-b border-border px-3">
-            <SettingRow
-              label={t("settings.snippets.askBeforeRunning")}
-              description={t("settings.snippets.confirmBeforeASnippetRuns")}
-              last
-            >
-              <FakeSwitch
-                checked={!!config.confirmSnippetRun}
-                onChange={(v) =>
-                  void updateConfig({ confirmSnippetRun: v }).catch(() => {})
-                }
-              />
-            </SettingRow>
-          </View>
-          {unfoldered.length > 0 &&
-            renderFolderSection("Uncategorized", null, unfoldered)}
-          {groups.map((group) =>
-            renderFolderSection(
-              group.label,
-              group.key,
-              group.items,
-              group.color,
-            ),
-          )}
-        </ScrollView>
-      )}
-
-      {/* Create / Edit dialog */}
-      <Sheet
-        scroll
-        visible={editDialog}
-        onClose={() => setEditDialog(false)}
-        title={
-          editingSnippet
-            ? t("settings.snippets.editSnippet")
-            : t("settings.snippets.newSnippet")
-        }
-        footer={
-          <View className="flex-row gap-2">
-            <Button
-              variant="muted"
-              className="flex-1"
-              onPress={() => setEditDialog(false)}
-            >
-              {t("settings.snippets.cancel")}
-            </Button>
-            <Button
-              variant="default"
-              className="flex-1"
-              loading={saving}
-              onPress={handleSave}
-            >
-              {editingSnippet
-                ? t("settings.snippets.save")
-                : t("settings.snippets.create")}
-            </Button>
-          </View>
         }
       >
-        <SheetBody>
-          <View className="gap-3">
-            <View className="gap-1">
-              <Label>{t("settings.snippets.name")}</Label>
-              <Input
-                value={form.name}
-                onChangeText={(v) => setForm((f) => ({ ...f, name: v }))}
-                placeholder={t("settings.snippets.eGUpdatePackages")}
-                autoCapitalize="none"
-              />
-            </View>
-            <View className="gap-1">
-              <Label>{t("settings.snippets.content")}</Label>
-              <Input
-                value={form.content}
-                onChangeText={(v) => setForm((f) => ({ ...f, content: v }))}
-                placeholder="e.g. sudo apt update && sudo apt upgrade -y"
-                autoCapitalize="none"
-                autoCorrect={false}
-                multiline
-                numberOfLines={3}
-                className="min-h-[72px]"
-              />
-            </View>
-            <View className="gap-1">
-              <Label>{t("settings.snippets.descriptionOptional")}</Label>
-              <Input
-                value={form.description}
-                onChangeText={(v) => setForm((f) => ({ ...f, description: v }))}
-                placeholder={t("settings.snippets.shortDescription")}
-                autoCapitalize="sentences"
-              />
-            </View>
-            <View className="gap-1">
-              <Label>{t("settings.snippets.folderOptional")}</Label>
-              <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={t("settings.snippets.selectFolder")}
-                accessibilityState={{ expanded: folderPickerOpen }}
-                onPress={() => setFolderPickerOpen((open) => !open)}
-                className="h-10 flex-row items-center gap-2 border border-input bg-card px-2.5 active:opacity-70"
-              >
-                <FileDirectoryOpenFillIcon
-                  size={14}
-                  color={color("muted-foreground")}
-                />
-                <Text
-                  className={`flex-1 text-sm ${form.folder ? "text-foreground" : "text-muted-foreground"}`}
-                >
-                  {form.folder || t("settings.snippets.noFolder")}
-                </Text>
-                <ChevronRightIcon size={14} color={color("muted-foreground")} />
-              </Pressable>
-              {folderPickerOpen ? (
-                <View className="border border-border">
-                  <Pressable
-                    onPress={() => {
-                      setForm((f) => ({ ...f, folder: "" }));
-                      setFolderPickerOpen(false);
-                    }}
-                    className="flex-row items-center gap-3 border-b border-border px-4 py-3 active:bg-muted/30"
-                  >
-                    <FileDirectoryOpenFillIcon
-                      size={14}
-                      color={color("muted-foreground")}
-                    />
-                    <Text className="flex-1 text-sm text-foreground">
-                      {t("settings.snippets.noFolder")}
-                    </Text>
-                    {!form.folder && (
-                      <CheckIcon size={14} color={color("fg")} />
-                    )}
-                  </Pressable>
-                  {folders.map((folder) => (
-                    <Pressable
-                      key={folder.id}
-                      onPress={() => {
-                        setForm((f) => ({ ...f, folder: folder.name }));
-                        setFolderPickerOpen(false);
-                      }}
-                      className="flex-row items-center gap-3 border-b border-border px-4 py-3 active:bg-muted/30"
-                    >
-                      <FileDirectoryOpenFillIcon
-                        size={14}
-                        color={folder.color ?? color("muted-foreground")}
-                      />
-                      <Text className="flex-1 text-sm text-foreground">
-                        {folder.name}
-                      </Text>
-                      {form.folder === folder.name && (
-                        <CheckIcon size={14} color={color("fg")} />
-                      )}
-                    </Pressable>
-                  ))}
-                </View>
-              ) : null}
-            </View>
-            {!form.isNote ? (
-              <View className="gap-1">
-                <Label>{t("settings.snippets.targetHostsOptional")}</Label>
-                <Pressable
-                  onPress={() => setTargetsOpen(true)}
-                  className="h-10 flex-row items-center gap-2 border border-input bg-card px-2.5 active:opacity-70"
-                >
-                  <Text
-                    className={`flex-1 text-sm ${targetIds.size ? "text-foreground" : "text-muted-foreground"}`}
-                  >
-                    {targetIds.size
-                      ? t("common.hostCount", { count: targetIds.size })
-                      : t("settings.snippets.none")}
-                  </Text>
-                  <ChevronRightIcon
-                    size={14}
-                    color={color("muted-foreground")}
-                  />
-                </Pressable>
-              </View>
-            ) : null}
-            <SettingRow
-              label={t("settings.snippets.note")}
-              description={t("settings.snippets.pastedIntoTheTerminalWithout")}
-              last
-            >
-              <FakeSwitch
-                checked={form.isNote}
-                onChange={(v) => setForm((f) => ({ ...f, isNote: v }))}
-              />
-            </SettingRow>
-          </View>
-        </SheetBody>
-      </Sheet>
+        <Button
+          icon={<PlusIcon />}
+          onPress={() => setEditing({ snippet: null })}
+        >
+          {t("settings.snippets.new")}
+        </Button>
+        <Button
+          variant="normal"
+          icon={<FileDirectoryIcon />}
+          onPress={() => setNewFolder(true)}
+        >
+          {t("settings.snippets.folder")}
+        </Button>
+      </ActionRow>
 
-      <HostPicker
-        visible={targetsOpen}
-        title={t("settings.snippets.targetHosts")}
-        hosts={hostList}
-        selected={targetIds}
-        onChange={setTargetIds}
-        onClose={() => setTargetsOpen(false)}
-      />
+      {loading ? (
+        <LoadingState className="flex-1" />
+      ) : loadFailed && snippets.length === 0 ? (
+        <EmptyState
+          className="flex-1"
+          icon={CodeSquareIcon}
+          title={t("settings.snippets.couldNotLoadSnippets")}
+          hint={t("settings.snippets.checkTheConnectionToYour")}
+          action={
+            <Button onPress={onRefresh}>
+              {t("settings.snippets.tryAgain")}
+            </Button>
+          }
+        />
+      ) : snippets.length === 0 && folders.length === 0 ? (
+        <EmptyState
+          className="flex-1"
+          icon={CodeSquareIcon}
+          title={t("settings.snippets.noSnippetsYet")}
+          hint={t("settings.snippets.createYourFirstSnippetOr")}
+          action={
+            <Button onPress={() => setEditing({ snippet: null })}>
+              {t("settings.snippets.createSnippet")}
+            </Button>
+          }
+        />
+      ) : isWide ? (
+        <View className="flex-1 flex-row">
+          <Pane edge="right" style={{ width: LIST_WIDTH }}>
+            {list}
+          </Pane>
+          <View className="flex-1">
+            {detail ?? (
+              <EmptyState
+                className="flex-1"
+                icon={CodeSquareIcon}
+                title={t("settings.snippets.pickASnippet")}
+              />
+            )}
+          </View>
+        </View>
+      ) : (
+        list
+      )}
+
+      {editing ? (
+        <SnippetEditor
+          key={editing.snippet?.id ?? "new"}
+          snippet={editing.snippet}
+          folders={folders}
+          hosts={hostList}
+          onClose={() => setEditing(null)}
+          onSaved={load}
+        />
+      ) : null}
       <RunOnHostsSheet snippet={runTarget} onClose={() => setRunTarget(null)} />
-      <ContextMenu
-        at={menu?.at ?? null}
-        onClose={() => setMenu(null)}
-        items={
-          menu
-            ? [
-                {
-                  id: "copy",
-                  label: t("settings.snippets.copy2"),
-                  onPress: () => handleCopy(menu.snippet),
-                },
-                ...(menu.snippet.isShared
-                  ? []
-                  : [
-                      {
-                        id: "edit",
-                        label: t("settings.snippets.edit"),
-                        onPress: () => openEdit(menu.snippet),
-                      },
-                    ]),
-                ...(!menu.snippet.isNote && hostList.length > 0
-                  ? [
-                      {
-                        id: "run",
-                        label: t("settings.snippets.runOnHosts2"),
-                        onPress: () => setRunTarget(menu.snippet),
-                      },
-                    ]
-                  : []),
-                ...(menu.snippet.isShared
-                  ? []
-                  : [
-                      {
-                        id: "delete",
-                        label: t("settings.snippets.delete2"),
-                        destructive: true,
-                        onPress: () => setDeleteTarget(menu.snippet),
-                      },
-                    ]),
-              ]
-            : []
-        }
-      />
       <SnippetTransferSheet
         visible={transferOpen}
         onClose={() => setTransferOpen(false)}
       />
-
-      {/* Delete snippet confirm */}
-      <Sheet
-        scroll
-        visible={!!deleteTarget}
-        onClose={() => setDeleteTarget(null)}
-        title={t("settings.snippets.deleteSnippet")}
-        description={t("settings.snippets.deleteThisCannotBeUndone", {
-          name: deleteTarget?.name,
-        })}
-        footer={
-          <View className="flex-row gap-2">
-            <Button
-              variant="muted"
-              className="flex-1"
-              onPress={() => setDeleteTarget(null)}
-            >
-              {t("settings.snippets.cancel")}
-            </Button>
-            <Button
-              variant="destructive"
-              className="flex-1"
-              loading={deleting}
-              onPress={handleDelete}
-            >
-              {t("settings.snippets.delete2")}
-            </Button>
-          </View>
+      <PromptSheet
+        visible={newFolder || renaming !== null}
+        title={
+          renaming !== null
+            ? t("settings.snippets.renameFolder2")
+            : t("settings.snippets.newFolder")
         }
-      />
-
-      {/* Rename folder dialog */}
-      <Sheet
-        scroll
-        visible={renameFolderTarget !== null}
-        onClose={() => setRenameFolderTarget(null)}
-        title={t("settings.snippets.renameFolder2")}
-        footer={
-          <View className="flex-row gap-2">
-            <Button
-              variant="muted"
-              className="flex-1"
-              onPress={() => setRenameFolderTarget(null)}
-            >
-              {t("settings.snippets.cancel")}
-            </Button>
-            <Button
-              variant="default"
-              className="flex-1"
-              loading={renamingFolder}
-              onPress={submitFolderRename}
-            >
-              {t("settings.snippets.rename")}
-            </Button>
-          </View>
+        placeholder={t("settings.snippets.eGSystem")}
+        defaultValue={renaming ?? ""}
+        confirmLabel={
+          renaming !== null
+            ? t("settings.snippets.rename")
+            : t("settings.snippets.create")
         }
-      >
-        <SheetBody>
-          <View className="gap-1">
-            <Label>{t("settings.snippets.folderName")}</Label>
-            <Input
-              value={renameFolderName}
-              onChangeText={setRenameFolderName}
-              placeholder={t("settings.snippets.eGSystem")}
-              autoCapitalize="words"
-            />
-          </View>
-        </SheetBody>
-      </Sheet>
-
-      {/* New folder dialog */}
-      <Sheet
-        scroll
-        visible={folderDialog}
-        onClose={() => setFolderDialog(false)}
-        title={t("settings.snippets.newFolder")}
-        footer={
-          <View className="flex-row gap-2">
-            <Button
-              variant="muted"
-              className="flex-1"
-              onPress={() => setFolderDialog(false)}
-            >
-              {t("settings.snippets.cancel")}
-            </Button>
-            <Button
-              variant="default"
-              className="flex-1"
-              loading={creatingFolder}
-              onPress={handleCreateFolder}
-            >
-              {t("settings.snippets.create")}
-            </Button>
-          </View>
+        loading={folderBusy}
+        onSubmit={(value) =>
+          void (renaming !== null ? renameFolder(value) : createFolder(value))
         }
-      >
-        <SheetBody>
-          <View className="gap-1">
-            <Label>{t("settings.snippets.folderName")}</Label>
-            <Input
-              value={folderName}
-              onChangeText={setFolderName}
-              placeholder={t("settings.snippets.eGSystem")}
-              autoCapitalize="words"
-            />
-          </View>
-        </SheetBody>
-      </Sheet>
-
-      {/* Delete folder confirm */}
-      <Sheet
-        scroll
-        visible={!!deleteFolderTarget}
-        onClose={() => setDeleteFolderTarget(null)}
-        title={t("settings.snippets.deleteFolder2")}
-        description={t("settings.snippets.deleteSnippetsInThisFolder", {
-          name: deleteFolderTarget?.name,
-        })}
-        footer={
-          <View className="flex-row gap-2">
-            <Button
-              variant="muted"
-              className="flex-1"
-              onPress={() => setDeleteFolderTarget(null)}
-            >
-              {t("settings.snippets.cancel")}
-            </Button>
-            <Button
-              variant="destructive"
-              className="flex-1"
-              loading={deletingFolder}
-              onPress={handleDeleteFolder}
-            >
-              {t("settings.snippets.delete2")}
-            </Button>
-          </View>
-        }
+        onCancel={() => {
+          setNewFolder(false);
+          setRenaming(null);
+        }}
       />
     </Screen>
   );

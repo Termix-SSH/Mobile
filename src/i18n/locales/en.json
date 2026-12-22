@@ -1860,7 +1860,9 @@
       "runOn_one": "Run {{name}} on {{count}} host?",
       "runOn_other": "Run {{name}} on {{count}} hosts?",
       "hostsPicked_one": "{{count}} host picked",
-      "hostsPicked_other": "{{count}} hosts picked"
+      "hostsPicked_other": "{{count}} hosts picked",
+      "phone": "Phone",
+      "server": "Server"
     },
     "snippetsBar": {
       "searchSnippets": "Search snippets",
@@ -3467,7 +3469,10 @@
       "eGSystem": "e.g. System",
       "newFolder": "New Folder",
       "deleteFolder2": "Delete Folder",
-      "deleteSnippetsInThisFolder": "Delete \"{{name}}\"? Snippets in this folder will become uncategorized."
+      "deleteSnippetsInThisFolder": "Delete \"{{name}}\"? Snippets in this folder will become uncategorized.",
+      "details": "Details",
+      "description": "Description",
+      "pickASnippet": "Pick a snippet"
     },
     "sync": {
       "notYet": "Not yet",

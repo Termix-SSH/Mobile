@@ -7,6 +7,7 @@ const mockRepos = {
     subscribe: () => () => {},
     create: jest.fn(),
     update: jest.fn(),
+    remove: jest.fn(),
   },
   snippetFolders: {
     list: jest.fn(async () => [{ id: 1, name: "Operations" }]),
@@ -14,6 +15,8 @@ const mockRepos = {
   },
   hosts: { list: jest.fn(async () => []), subscribe: () => () => {} },
 };
+const mockConfirm = jest.fn(async () => true);
+jest.mock("@/ui/Confirm", () => ({ useConfirm: () => mockConfirm }));
 jest.mock("@/core/data/hooks", () => ({ useRepositories: () => mockRepos }));
 jest.mock("@/core/accounts", () => ({
   useActiveAccount: () => ({ kind: "local" }),
@@ -48,6 +51,10 @@ beforeEach(() => {
   ]);
 });
 
+/** The folder field of the editor, not the list's group of loose snippets. */
+const folderField = (name: RegExp) =>
+  screen.getByRole("button", { name, expanded: false });
+
 function expectSingleModal() {
   expect(
     screen.container.queryAll(
@@ -67,7 +74,7 @@ test("creating a snippet selects a folder within the editor's modal", async () =
     screen.getByPlaceholderText("e.g. sudo apt update && sudo apt upgrade -y"),
     "uptime",
   );
-  await fireEvent.press(screen.getByText("No folder"));
+  await fireEvent.press(folderField(/^No folder$/));
   expectSingleModal();
   await fireEvent.press(screen.getAllByText("Operations").at(-1)!);
   await fireEvent.press(screen.getByText("Create"));
@@ -83,7 +90,7 @@ test("creating a snippet selects a folder within the editor's modal", async () =
 test("editing can assign a folder without opening another modal", async () => {
   await render(<Snippets />);
   await fireEvent(screen.getByText("Status"), "longPress");
-  await fireEvent.press(screen.getByText("No folder"));
+  await fireEvent.press(folderField(/^No folder$/));
   expectSingleModal();
   await fireEvent.press(screen.getAllByText("Operations").at(-1)!);
   await fireEvent.press(screen.getByText("Save"));
@@ -99,10 +106,8 @@ test("No folder clears an existing assignment", async () => {
   ]);
   await render(<Snippets />);
   await fireEvent(screen.getByText("Status"), "longPress");
-  await fireEvent.press(
-    screen.getByRole("button", { name: "Select folder", expanded: false }),
-  );
-  await fireEvent.press(screen.getByText("No folder"));
+  await fireEvent.press(folderField(/^Operations$/));
+  await fireEvent.press(screen.getAllByText("No folder").at(-1)!);
   await fireEvent.press(screen.getByText("Save"));
   expect(mockRepos.snippets.update).toHaveBeenCalledWith(
     9,
@@ -113,17 +118,27 @@ test("No folder clears an existing assignment", async () => {
 test("cancel discards an unsaved folder selection and reopening collapses the picker", async () => {
   await render(<Snippets />);
   await fireEvent(screen.getByText("Status"), "longPress");
-  await fireEvent.press(screen.getByText("No folder"));
+  await fireEvent.press(folderField(/^No folder$/));
   await fireEvent.press(screen.getAllByText("Operations").at(-1)!);
-  await fireEvent.press(screen.getByRole("button", { name: "Select folder" }));
   await fireEvent.press(screen.getByText("Cancel"));
   expect(mockRepos.snippets.update).not.toHaveBeenCalled();
   await fireEvent(screen.getByText("Status"), "longPress");
-  expect(
-    screen.getByRole("button", { name: "Select folder" }).props
-      .accessibilityState.expanded,
-  ).toBe(false);
-  expect(screen.getByText("No folder")).toBeTruthy();
+  expect(folderField(/^No folder$/)).toBeTruthy();
+});
+
+test("pressing a snippet opens it with its command and actions", async () => {
+  await render(<Snippets />);
+  await fireEvent.press(screen.getByText("Status"));
+  expect(screen.getByText("Content")).toBeTruthy();
+  expect(screen.getByText("Edit")).toBeTruthy();
+});
+
+test("deleting from the open snippet asks first", async () => {
+  await render(<Snippets />);
+  await fireEvent.press(screen.getByText("Status"));
+  await fireEvent.press(screen.getByText("Delete"));
+  expect(mockConfirm).toHaveBeenCalled();
+  expect(mockRepos.snippets.remove).toHaveBeenCalledWith(9);
 });
 
 test("creating without a folder sends an explicit empty assignment", async () => {
