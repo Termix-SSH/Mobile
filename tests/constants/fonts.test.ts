@@ -1,3 +1,5 @@
+import { Platform } from "react-native";
+import { systemFontFamily } from "@/constants/fonts";
 import { TERMINAL_FONTS } from "@/features/terminal/settings";
 import fs from "node:fs";
 import path from "node:path";
@@ -44,8 +46,8 @@ const STYLE_DEF: Record<string, [number, string]> = {
   BoldItalic: [700, "italic"],
 };
 
-// Family name stored in the font files (name table id 1).
-function familyName(rel: string) {
+// A name stored in the font files: 1 is the short family, 16 the long one.
+function fontName(rel: string, id: number) {
   const d = fs.readFileSync(path.join(root, rel));
   const tables = d.readUInt16BE(4);
   for (let i = 0; i < tables; i++) {
@@ -56,7 +58,7 @@ function familyName(rel: string) {
     const strings = off + d.readUInt16BE(off + 4);
     for (let j = 0; j < count; j++) {
       const r = off + 6 + 12 * j;
-      if (d.readUInt16BE(r) !== 3 || d.readUInt16BE(r + 6) !== 1) continue;
+      if (d.readUInt16BE(r) !== 3 || d.readUInt16BE(r + 6) !== id) continue;
       const len = d.readUInt16BE(r + 8);
       const start = strings + d.readUInt16BE(r + 10);
       return Buffer.from(d.subarray(start, start + len))
@@ -66,6 +68,8 @@ function familyName(rel: string) {
   }
   return null;
 }
+
+afterEach(() => jest.restoreAllMocks());
 
 test("every bundled style ships with its license", () => {
   for (const font of BUNDLED) {
@@ -101,10 +105,26 @@ test("Android groups each font's styles under its family", () => {
   }
 });
 
-test("family names match the font files, so iOS finds them too", () => {
+test("the saved names match the font files", () => {
   for (const font of BUNDLED)
     for (const s of font.styles)
-      expect(familyName(file(font.base, s))).toBe(font.family);
+      expect(fontName(file(font.base, s), 1)).toBe(font.family);
+});
+
+test("iOS gets the long family name, the one it lists the fonts by", () => {
+  jest.replaceProperty(Platform, "OS", "ios");
+  for (const font of BUNDLED)
+    for (const s of font.styles)
+      expect(systemFontFamily(font.family)).toBe(
+        fontName(file(font.base, s), 16) ?? font.family,
+      );
+  expect(systemFontFamily("monospace")).toBe("Menlo");
+});
+
+test("Android keeps the names app.json gives the fonts", () => {
+  jest.replaceProperty(Platform, "OS", "android");
+  for (const font of [...BUNDLED.map((f) => f.family), "monospace"])
+    expect(systemFontFamily(font)).toBe(font);
 });
 
 test("the settings list exactly the bundled fonts plus the system one", () => {

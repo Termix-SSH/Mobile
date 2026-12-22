@@ -22,6 +22,7 @@ import {
 } from "@/modules/termix-terminal";
 import { fromBase64 } from "@/modules/termix-ssh/src/base64";
 import { utf8Decode } from "@/core/db/bytes";
+import { systemFontFamily } from "@/constants/fonts";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useConfirm } from "@/ui/Confirm";
 import { showToast } from "@/utils/toast";
@@ -197,7 +198,7 @@ export const TerminalView = forwardRef<TerminalViewApi, Props>(
           style={{ flex: 1 }}
           pipeId={pipeId}
           fontSize={settings.scaledFontSize}
-          fontFamily={settings.fontFamily}
+          fontFamily={systemFontFamily(settings.fontFamily)}
           lineHeight={settings.lineHeight}
           letterSpacing={settings.letterSpacing}
           ligatures={settings.ligatures}

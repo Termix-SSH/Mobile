@@ -261,7 +261,7 @@ class TermixTerminalView: ExpoView {
   private var atBottom = true
 
   struct ViewConfig: Equatable {
-    var fontFamily = "CaskaydiaCove NFM"
+    var fontFamily = "CaskaydiaCove Nerd Font Mono"
     var cursorStyle = "block"
     var cursorBlink = true
     var lineHeight: Double = 1
@@ -429,7 +429,7 @@ class TermixTerminalView: ExpoView {
 
   private func baseConfiguration() -> TerminalConfiguration {
     var c = TerminalConfiguration.default
-      .fontFamily(config.fontFamily == "monospace" ? "Menlo" : config.fontFamily)
+      .fontFamily(config.fontFamily)
       .cursorStyle(TerminalCursorStyle(rawValue: config.cursorStyle) ?? .block)
       .cursorStyleBlink(config.cursorBlink)
       .custom("clipboard-read", "ask")

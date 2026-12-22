@@ -39,3 +39,15 @@ export const MONO_FONT_BOLD = "JetBrainsMono-Bold";
  * work without RN faking them.
  */
 export const TERMINAL_FONT = "CaskaydiaCove NFM";
+
+// iOS lists these fonts under their longer family name (name table id 16).
+const IOS_FAMILIES: Record<string, string> = {
+  "CaskaydiaCove NFM": "CaskaydiaCove Nerd Font Mono",
+  "JetBrainsMono NFM": "JetBrainsMono Nerd Font Mono",
+  monospace: "Menlo",
+};
+
+/** The name this system knows a terminal font by. */
+export function systemFontFamily(family: string): string {
+  return (Platform.OS === "ios" && IOS_FAMILIES[family]) || family;
+}

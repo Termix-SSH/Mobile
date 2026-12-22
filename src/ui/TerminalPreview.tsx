@@ -1,5 +1,6 @@
 import { View } from "react-native";
 import { Text } from "./Text";
+import { systemFontFamily } from "@/constants/fonts";
 import type { TerminalThemeColors } from "@/constants/terminal-themes";
 
 /** A few lines of fake shell output in the chosen colors and font. */
@@ -12,7 +13,7 @@ export function TerminalPreview({
   fontFamily?: string;
   fontSize?: number;
 }) {
-  const font = fontFamily === "monospace" ? undefined : fontFamily;
+  const font = fontFamily && systemFontFamily(fontFamily);
   const line = (parts: { text: string; color: string }[]) => (
     <Text
       style={{ fontFamily: font, fontSize, lineHeight: fontSize * 1.35 }}

@@ -22,7 +22,7 @@ public class TermixTerminalModule: Module {
       }
 
       Prop("fontFamily") { (view: TermixTerminalView, family: String?) in
-        view.update { $0.fontFamily = family ?? "CaskaydiaCove NFM" }
+        view.update { $0.fontFamily = family ?? "CaskaydiaCove Nerd Font Mono" }
       }
 
       Prop("lineHeight") { (view: TermixTerminalView, value: Double?) in

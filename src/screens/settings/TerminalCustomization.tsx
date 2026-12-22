@@ -12,6 +12,7 @@ import {
   TypographyIcon,
 } from "@/ui/icons";
 import { useTerminalCustomization } from "@/contexts/TerminalCustomizationContext";
+import { systemFontFamily } from "@/constants/fonts";
 import { MOBILE_DEFAULT_TERMINAL_CONFIG } from "@/constants/terminal-config";
 import { TERMINAL_THEMES } from "@/constants/terminal-themes";
 import {
@@ -215,10 +216,7 @@ export default function TerminalCustomization() {
               meta={
                 <Text
                   className="text-small text-fg-dim"
-                  style={{
-                    fontFamily:
-                      option.value === "monospace" ? undefined : option.value,
-                  }}
+                  style={{ fontFamily: systemFontFamily(option.value) }}
                 >
                   {"ls -la -> != >= 0O 1lI"}
                 </Text>
