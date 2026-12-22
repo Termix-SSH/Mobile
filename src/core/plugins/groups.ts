@@ -22,6 +22,7 @@ export const CORE_FEATURES: readonly string[] = [
   "original-layout",
   "remote-desktop",
   "secret-sources",
+  "serial",
   "simple-layout",
   "snippets",
   "ssh-terminal",
