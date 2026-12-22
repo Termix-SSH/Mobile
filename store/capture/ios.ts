@@ -131,9 +131,9 @@ function boot(device: Source): string {
     "100",
   );
   if (device.foldable) {
-    // simctl can't fold a simulator; hinge (brew) drives the hinge like Device Hub.
-    run("hinge", ["-d", udid, "open"]);
-    run("sleep", ["3"]);
+    // simctl can't fold a simulator; hinge (brew, 0.4.0+) drives the hinge like
+    // Device Hub, and --wait returns once the inner screen has taken over.
+    run("hinge", ["-d", udid, "open", "--wait"]);
   }
   return udid;
 }
