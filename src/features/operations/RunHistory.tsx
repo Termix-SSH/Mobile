@@ -188,7 +188,7 @@ export default function RunHistory() {
                 id: "result",
                 label: t("operations.runHistory.result"),
                 render: (run) => (
-                  <Text numberOfLines={3}>
+                  <Text numberOfLines={3} className="text-normal text-fg">
                     {run.summary ?? run.error ?? ""}
                   </Text>
                 ),
