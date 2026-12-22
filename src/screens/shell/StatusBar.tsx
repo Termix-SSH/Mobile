@@ -101,7 +101,10 @@ function RunningList({
 }) {
   return (
     <ScrollView
+      testID="running-list"
+      // A scroll view grows on its own, and the popover is a row.
       style={{
+        flexGrow: 0,
         width: SIZES.sidebar,
         maxHeight: SIZES.touch * LIST_ROWS,
       }}
