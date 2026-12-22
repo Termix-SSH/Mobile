@@ -311,7 +311,7 @@
       "port": "Poort",
       "thePortAfterTheAddress": "Die poort na die adres",
       "hostIcon": "Gasheer-ikoon",
-      "theIconSetOnThe": "Die ikoon wat op die gasheer gestel is",
+      "theIconSetOnThe": "Die ikoonstel op die gasheer, of sy OS-logo",
       "pinIcon": "Speldikoon",
       "marksPinnedHosts": "Merk gespeld gasheer",
       "sharedBadge": "Gedeelde badge",
@@ -323,7 +323,7 @@
       "cpuAndRam": "CPU en RAM",
       "liveUsageBarsOnOnline": "Lewendige gebruiksbalkies op aanlyn gasheer",
       "statusColors": "Statuskleure",
-      "greenBarWhenOnlineRed": "Groen balk wanneer aanlyn, rooi wanneer aflyn"
+      "greenBarWhenOnlineRed": "Groen kol wanneer aanlyn, rooi wanneer aflyn"
     },
     "uiPrefs": {
       "small": "Klein",
@@ -1318,7 +1318,9 @@
     "register": {
       "hostDefaults": "Gasheer-verstekke",
       "portUserAndOptionsFor": "Poort, gebruiker en opsies vir nuwe gasheer"
-    }
+    },
+    "defaults": "Verstekke",
+    "pluginSettings": "Inpropinstellings"
   },
   "hostMetrics": {
     "historyCard": {
@@ -2357,7 +2359,8 @@
       "cancel": "Kanselleer",
       "hostCount_one": "{{count}} gasheer",
       "hostCount_other": "{{count}} gashere",
-      "sshKey": "SSH-sleutel"
+      "sshKey": "SSH-sleutel",
+      "password": "Wagwoord"
     },
     "credentials": {
       "credentialEditor": {
@@ -2446,7 +2449,7 @@
         "connectsWithTailscaleSshNo": "Maak verbinding met Tailscale SSH. Geen wagwoord of sleutel word gestoor nie.",
         "tailscaleIsNotOnFor": "Tailscale is nie aan vir {{value}} nie. Hierdie gasheerbediener behou sy Tailscale-aanmelding.",
         "unchangedIfBlank": "Onveranderd as leeg",
-        "noCredentialsYetTapThe": "Nog geen geloofsbriewe nie. Tik op die sleutel-ikoon in Hosts om een by te voeg.",
+        "noCredentialsYetTapThe": "Nog geen geloofsbriewe nie. Voeg een by onder Meer, dan Geloofsbriewe.",
         "useCredential": "Gebruik geloofsbryf {{name}}",
         "sudoPassword": "Sudo-wagwoord",
         "typedIntoSudoPromptsWhen": "Getik in sudo-aanwysings wanneer die Terminaal-seksie dit inskakel",
@@ -2497,7 +2500,15 @@
         "features": "Eienskappe",
         "otherProtocols": "Ander protokolle",
         "more": "Meer",
-        "theTestRunsFromThis": "Die toets word vanaf hierdie {{deviceWord}} uitgevoer. Hierdie host verbind deur die bediener, so dit kan steeds werk wanneer die {{deviceWord}} dit nie kan bereik nie."
+        "theTestRunsFromThis": "Die toets word vanaf hierdie {{deviceWord}} uitgevoer. Hierdie host verbind deur die bediener, so dit kan steeds werk wanneer die {{deviceWord}} dit nie kan bereik nie.",
+        "saveAndConnect": "Stoor en verbind",
+        "delete": "Vee uit",
+        "fixProblems_one": "Herstel {{count}} probleem",
+        "fixProblems_other": "Herstel {{count}} probleme",
+        "test": "Toets",
+        "stopTest": "Stop toets",
+        "authentication": "Verifikasie",
+        "sections": "Redigeer afdelings"
       },
       "jumpHostsField": {
         "jumpHosts": "Sprong-hosts",
@@ -2548,11 +2559,11 @@
       "unpin": "Ontspeld",
       "pinToHome": "Speld aan Tuis",
       "select": "Kies",
-      "editHost": "Wysig Gasheer",
-      "copyAddress": "Kopieer Adres",
-      "addSubHost": "Voeg Sub-gasheer by",
-      "cloneHost": "Kloon Gasheer",
-      "deleteHost": "Verwyder Gasheer",
+      "editHost": "Redigeer gasheer",
+      "copyAddress": "Kopieer adres",
+      "addSubHost": "Voeg sub-gasheer by",
+      "cloneHost": "Kloon gasheer",
+      "deleteHost": "Vee gasheer uit",
       "connectThroughTheServer": "Verbind deur die bediener",
       "connectFromThis": "Verbind vanaf hierdie {{deviceWord}}"
     },
@@ -2640,7 +2651,8 @@
         "showSubHosts_one": "Wys {{count}} sub-gasheer van {{name}}",
         "showSubHosts_other": "Wys {{count}} sub-gasheer van {{name}}",
         "hideSubHosts_one": "Versteek {{count}} sub-gasheer van {{name}}",
-        "hideSubHosts_other": "Versteek {{count}} sub-gasheer van {{name}}"
+        "hideSubHosts_other": "Versteek {{count}} sub-gasheer van {{name}}",
+        "menu": "Meer aksies vir {{name}}"
       },
       "hostList": {
         "folderHosts": "Gids {{name}}, {{total}} gasheer"
@@ -2711,7 +2723,13 @@
     "movedOutOfFolders": "Verskuif uit gidse",
     "movedUnder": "Verskuif onder {{value}}",
     "openTerminals": "Maak terminale oop",
-    "theHost": "die gasheerder"
+    "theHost": "die gasheerder",
+    "pin": "Speld vas",
+    "unpin": "Maak los",
+    "pinnedDone": "Vasgespyld",
+    "unpinnedDone": "Losgemaak",
+    "deletedDone": "Verwyder",
+    "filters": "Filters en etikette"
   },
   "link": {
     "accountSteps": {

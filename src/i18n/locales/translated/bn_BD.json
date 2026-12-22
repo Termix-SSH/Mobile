@@ -311,7 +311,7 @@
       "port": "পোর্ট",
       "thePortAfterTheAddress": "ঠিকানার পরে পোর্ট",
       "hostIcon": "হোস্ট আইকন",
-      "theIconSetOnThe": "হোস্টে সেট করা আইকন",
+      "theIconSetOnThe": "হোস্টে সেট করা আইকন, অথবা এর ওএস লোগো",
       "pinIcon": "পিন আইকন",
       "marksPinnedHosts": "পিন করা হোস্ট চিহ্নিত করে",
       "sharedBadge": "শেয়ার করা ব্যাজ",
@@ -323,7 +323,7 @@
       "cpuAndRam": "CPU এবং RAM",
       "liveUsageBarsOnOnline": "অনলাইন হোস্টে লাইভ ব্যবহার বার",
       "statusColors": "স্ট্যাটাস রঙ",
-      "greenBarWhenOnlineRed": "অনলাইন থাকলে সবুজ বার, অফলাইন থাকলে লাল"
+      "greenBarWhenOnlineRed": "অনলাইনে থাকলে সবুজ বিন্দু, অফলাইনে থাকলে লাল বিন্দু"
     },
     "uiPrefs": {
       "small": "ছোট",
@@ -1318,7 +1318,9 @@
     "register": {
       "hostDefaults": "হোস্ট ডিফল্ট",
       "portUserAndOptionsFor": "নতুন হোস্টের জন্য পোর্ট, ইউজার এবং অপশন"
-    }
+    },
+    "defaults": "ডিফল্ট সেটিংস",
+    "pluginSettings": "প্লাগইন সেটিংস"
   },
   "hostMetrics": {
     "historyCard": {
@@ -2357,7 +2359,8 @@
       "cancel": "বাতিল",
       "hostCount_one": "{{count}} হোস্ট",
       "hostCount_other": "{{count}} হোস্ট",
-      "sshKey": "SSH কী"
+      "sshKey": "SSH কী",
+      "password": "পাসওয়ার্ড"
     },
     "credentials": {
       "credentialEditor": {
@@ -2446,7 +2449,7 @@
         "connectsWithTailscaleSshNo": "Tailscale SSH এর মাধ্যমে সংযোগ স্থাপন করে। কোনো পাসওয়ার্ড বা কী সংরক্ষিত থাকে না।",
         "tailscaleIsNotOnFor": "{{value}}-এর জন্য Tailscale চালু নেই। এই হোস্টটি তার নিজস্ব Tailscale সাইন ইন ব্যবহার করে।",
         "unchangedIfBlank": "খালি থাকলে পরিবর্তন হবে না",
-        "noCredentialsYetTapThe": "এখনো কোনো ক্রেডেনশিয়াল নেই। একটি যোগ করতে হোস্ট বিভাগে কী আইকনে ট্যাপ করুন।",
+        "noCredentialsYetTapThe": "এখনো কোনো ক্রেডেনশিয়াল নেই। আরও অপশন থেকে ক্রেডেনশিয়াল বিভাগে গিয়ে একটি যোগ করুন।",
         "useCredential": "ক্রেডেনশিয়াল {{name}} ব্যবহার করুন",
         "sudoPassword": "সুডো পাসওয়ার্ড",
         "typedIntoSudoPromptsWhen": "টার্মিনাল সেকশন যখন তা চালু করে তখন সুডো প্রম্পটে টাইপ করা হয়",
@@ -2497,7 +2500,15 @@
         "features": "ফিচার",
         "otherProtocols": "অন্যান্য প্রোটোকল",
         "more": "আরও",
-        "theTestRunsFromThis": "পরীক্ষাটি এই {{deviceWord}} থেকে চালানো হয়। এই হোস্টটি সার্ভারের মাধ্যমে সংযোগ স্থাপন করে, তাই যখন {{deviceWord}} এটির সাথে সরাসরি সংযোগ স্থাপন করতে পারে না তখনও এটি কাজ করতে পারে।"
+        "theTestRunsFromThis": "পরীক্ষাটি এই {{deviceWord}} থেকে চালানো হয়। এই হোস্টটি সার্ভারের মাধ্যমে সংযোগ স্থাপন করে, তাই যখন {{deviceWord}} এটির সাথে সরাসরি সংযোগ স্থাপন করতে পারে না তখনও এটি কাজ করতে পারে।",
+        "saveAndConnect": "সংরক্ষণ এবং সংযোগ করুন",
+        "delete": "মুছে ফেলুন",
+        "fixProblems_one": "{{count}}টি সমস্যা সমাধান করুন",
+        "fixProblems_other": "{{count}}টি সমস্যা সমাধান করুন",
+        "test": "পরীক্ষা করুন",
+        "stopTest": "পরীক্ষা বন্ধ করুন",
+        "authentication": "প্রমাণীকরণ",
+        "sections": "এডিটর বিভাগ"
       },
       "jumpHostsField": {
         "jumpHosts": "জাম্প হোস্ট",
@@ -2552,7 +2563,7 @@
       "copyAddress": "ঠিকানা কপি করুন",
       "addSubHost": "সাব-হোস্ট যোগ করুন",
       "cloneHost": "হোস্ট ক্লোন করুন",
-      "deleteHost": "হোস্ট মুছুন",
+      "deleteHost": "হোস্ট মুছে ফেলুন",
       "connectThroughTheServer": "সার্ভারের মাধ্যমে সংযুক্ত করুন",
       "connectFromThis": "এই {{deviceWord}} থেকে সংযুক্ত করুন"
     },
@@ -2640,7 +2651,8 @@
         "showSubHosts_one": "{{name}} এর {{count}} সাব-হোস্ট দেখান",
         "showSubHosts_other": "{{name}} এর {{count}} সাব-হোস্ট দেখান",
         "hideSubHosts_one": "{{name}} এর {{count}} সাব-হোস্ট লুকান",
-        "hideSubHosts_other": "{{name}} এর {{count}} সাব-হোস্ট লুকান"
+        "hideSubHosts_other": "{{name}} এর {{count}} সাব-হোস্ট লুকান",
+        "menu": "{{name}} এর জন্য আরও অপশন"
       },
       "hostList": {
         "folderHosts": "ফোল্ডার {{name}}, {{total}} হোস্ট"
@@ -2711,7 +2723,13 @@
     "movedOutOfFolders": "ফোল্ডার থেকে সরানো হয়েছে",
     "movedUnder": "{{value}}-এর নিচে সরানো হয়েছে",
     "openTerminals": "খোলা টার্মিনাল",
-    "theHost": "হোস্টটি"
+    "theHost": "হোস্টটি",
+    "pin": "পিন করুন",
+    "unpin": "আনপিন করুন",
+    "pinnedDone": "পিন করা হয়েছে",
+    "unpinnedDone": "আনপিন করা হয়েছে",
+    "deletedDone": "মুছে ফেলা হয়েছে",
+    "filters": "ফিল্টার এবং ট্যাগ"
   },
   "link": {
     "accountSteps": {

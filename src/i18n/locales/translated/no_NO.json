@@ -311,7 +311,7 @@
       "port": "Port",
       "thePortAfterTheAddress": "Porten etter adressen",
       "hostIcon": "Vertsikon",
-      "theIconSetOnThe": "Ikonet satt på verten",
+      "theIconSetOnThe": "Ikonsettet på verten, eller OS-logoen",
       "pinIcon": "Fest ikon",
       "marksPinnedHosts": "Markerer festede verter",
       "sharedBadge": "Delt-merke",
@@ -323,7 +323,7 @@
       "cpuAndRam": "CPU og RAM",
       "liveUsageBarsOnOnline": "Live bruksstenger på tilkoblete verter",
       "statusColors": "Statusfarger",
-      "greenBarWhenOnlineRed": "Grønn stang når tilkoblet, rød når frakoblet"
+      "greenBarWhenOnlineRed": "Grønn prikk når den er tilkoblet, rød når den er frakoblet"
     },
     "uiPrefs": {
       "small": "Liten",
@@ -1318,7 +1318,9 @@
     "register": {
       "hostDefaults": "Standardverdier for vertsmaskiner",
       "portUserAndOptionsFor": "Port, bruker og alternativer for nye vertsmaskiner"
-    }
+    },
+    "defaults": "Standardverdier",
+    "pluginSettings": "Tilleggsinnstillinger"
   },
   "hostMetrics": {
     "historyCard": {
@@ -2357,7 +2359,8 @@
       "cancel": "Avbryt",
       "hostCount_one": "{{count}} vert",
       "hostCount_other": "{{count}} verter",
-      "sshKey": "SSH-nøkkel"
+      "sshKey": "SSH-nøkkel",
+      "password": "Passord"
     },
     "credentials": {
       "credentialEditor": {
@@ -2446,7 +2449,7 @@
         "connectsWithTailscaleSshNo": "Kobler til med Tailscale SSH. Ingen passord eller nøkler lagres.",
         "tailscaleIsNotOnFor": "Tailscale er ikke aktivert for {{value}}. Denne verten beholder sin Tailscale-innlogging.",
         "unchangedIfBlank": "Uendret hvis tomt",
-        "noCredentialsYetTapThe": "Ingen innloggingsdetaljer ennå. Trykk på nøkkelikonet i Vertene for å legge til en.",
+        "noCredentialsYetTapThe": "Ingen legitimasjon ennå. Legg til en under Mer, deretter Legitimasjon.",
         "useCredential": "Bruk legitimasjon {{name}}",
         "sudoPassword": "Sudo-passord",
         "typedIntoSudoPromptsWhen": "Skrives inn i sudo-forespørsler når Terminal-seksjonen slår den på",
@@ -2497,7 +2500,15 @@
         "features": "Funksjoner",
         "otherProtocols": "Andre protokoller",
         "more": "Mer",
-        "theTestRunsFromThis": "Testen kjøres fra denne {{deviceWord}}. Denne verten kobler til gjennom serveren, så den kan fortsatt fungere når {{deviceWord}} ikke kan nå den."
+        "theTestRunsFromThis": "Testen kjøres fra denne {{deviceWord}}. Denne verten kobler til gjennom serveren, så den kan fortsatt fungere når {{deviceWord}} ikke kan nå den.",
+        "saveAndConnect": "Lagre og koble til",
+        "delete": "Slett",
+        "fixProblems_one": "Løs {{count}} problem",
+        "fixProblems_other": "Løs {{count}} problemer",
+        "test": "Test",
+        "stopTest": "Stopp test",
+        "authentication": "Autentisering",
+        "sections": "Redigeringsseksjoner"
       },
       "jumpHostsField": {
         "jumpHosts": "Hopp-verter",
@@ -2550,8 +2561,8 @@
       "select": "Velg",
       "editHost": "Rediger vert",
       "copyAddress": "Kopier adresse",
-      "addSubHost": "Legg til underordnet vert",
-      "cloneHost": "Klon vert",
+      "addSubHost": "Legg til undervert",
+      "cloneHost": "Klone vert",
       "deleteHost": "Slett vert",
       "connectThroughTheServer": "Koble til gjennom serveren",
       "connectFromThis": "Koble til fra denne {{deviceWord}}"
@@ -2640,7 +2651,8 @@
         "showSubHosts_one": "Vis {{count}} undervert av {{name}}",
         "showSubHosts_other": "Vis {{count}} underverter av {{name}}",
         "hideSubHosts_one": "Skjul {{count}} undervert av {{name}}",
-        "hideSubHosts_other": "Skjul {{count}} underverter av {{name}}"
+        "hideSubHosts_other": "Skjul {{count}} underverter av {{name}}",
+        "menu": "Flere handlinger for {{name}}"
       },
       "hostList": {
         "folderHosts": "Mappe {{name}}, {{total}} verter"
@@ -2711,7 +2723,13 @@
     "movedOutOfFolders": "Flyttet ut av mapper",
     "movedUnder": "Flyttet under {{value}}",
     "openTerminals": "Åpne terminaler",
-    "theHost": "vertsmaskinen"
+    "theHost": "vertsmaskinen",
+    "pin": "Fest",
+    "unpin": "Løsne",
+    "pinnedDone": "Festet",
+    "unpinnedDone": "Løsnede",
+    "deletedDone": "Slettet",
+    "filters": "Filtre og tagger"
   },
   "link": {
     "accountSteps": {

@@ -311,7 +311,7 @@
       "port": "Prievadas",
       "thePortAfterTheAddress": "Prievadas po adreso",
       "hostIcon": "Serverio piktograma",
-      "theIconSetOnThe": "Serverio nustatyta piktograma",
+      "theIconSetOnThe": "Piktograma, priskirta šiam hostui, arba jo OS logotipas",
       "pinIcon": "Suskaitmeninto piktograma",
       "marksPinnedHosts": "Pažymi prisegtus serverius",
       "sharedBadge": "Bendrinimo ženklelis",
@@ -323,7 +323,7 @@
       "cpuAndRam": "CPU ir RAM",
       "liveUsageBarsOnOnline": "Tikrojo laiko naudojimo juostos prisijungusiems serveriams",
       "statusColors": "Būsenos spalvos",
-      "greenBarWhenOnlineRed": "Žalia juosta, kai prisijungęs, raudona, kai atjungtas"
+      "greenBarWhenOnlineRed": "Žalias taškelis, kai prisijungta, raudonas – kai atjungta"
     },
     "uiPrefs": {
       "small": "Mažas",
@@ -1334,7 +1334,9 @@
     "register": {
       "hostDefaults": "Serverių numatytieji nustatymai",
       "portUserAndOptionsFor": "Prievadas, vartotojas ir parinktys naujiems serveriams"
-    }
+    },
+    "defaults": "Numatytieji nustatymai",
+    "pluginSettings": "Priedo nustatymai"
   },
   "hostMetrics": {
     "historyCard": {
@@ -2387,7 +2389,8 @@
       "hostCount_few": "{{count}} priimti",
       "hostCount_many": "{{count}} priimtių",
       "hostCount_other": "{{count}} priimtių",
-      "sshKey": "SSH raktas"
+      "sshKey": "SSH raktas",
+      "password": "Slaptažodis"
     },
     "credentials": {
       "credentialEditor": {
@@ -2476,7 +2479,7 @@
         "connectsWithTailscaleSshNo": "Jungiasi per Tailscale SSH. Slaptažodis ar raktas nėra saugomi.",
         "tailscaleIsNotOnFor": "Tailscale nėra įjungtas {{value}}. Šis serveris išlaiko savo Tailscale prisijungimą.",
         "unchangedIfBlank": "Nebus pakeista, jei palikta tuščia",
-        "noCredentialsYetTapThe": "Dar nėra prisijungimo duomenų. Spustelėkite rakto piktogramą skiltyje „Serveriai“, kad pridėtumėte.",
+        "noCredentialsYetTapThe": "Dar nėra prisijungimo duomenų. Pridėkite juos skiltyje „Daugiau“, tada „Prisijungimo duomenys“.",
         "useCredential": "Naudoti prisijungimo duomenis {{name}}",
         "sudoPassword": "Sudo slaptažodis",
         "typedIntoSudoPromptsWhen": "Įvedamas į sudo užklausas, kai Terminalo skiltyje tai įjungta",
@@ -2527,7 +2530,17 @@
         "features": "Funkcijos",
         "otherProtocols": "Kiti protokoliai",
         "more": "Daugiau",
-        "theTestRunsFromThis": "Testas vykdomas iš šio {{deviceWord}}. Šis hostas jungiasi per serverį, todėl jis vis tiek gali veikti, kai {{deviceWord}} negali jo pasiekti."
+        "theTestRunsFromThis": "Testas vykdomas iš šio {{deviceWord}}. Šis hostas jungiasi per serverį, todėl jis vis tiek gali veikti, kai {{deviceWord}} negali jo pasiekti.",
+        "saveAndConnect": "Išsaugoti ir prisijungti",
+        "delete": "Ištrinti",
+        "fixProblems_one": "Pataisyti {{count}} problemą",
+        "fixProblems_few": "Pataisyti {{count}} problemas",
+        "fixProblems_many": "Pataisyti {{count}} problemų",
+        "fixProblems_other": "Pataisyti {{count}} problemas",
+        "test": "Testuoti",
+        "stopTest": "Sustabdyti testą",
+        "authentication": "Autentifikacija",
+        "sections": "Redaktoriaus skiltys"
       },
       "jumpHostsField": {
         "jumpHosts": "Tarpiniai hostai",
@@ -2578,11 +2591,11 @@
       "unpin": "Atsirišti",
       "pinToHome": "Pritvirtinti prie pradžios",
       "select": "Pasirinkti",
-      "editHost": "Redaguoti serverį",
+      "editHost": "Redaguoti hostą",
       "copyAddress": "Kopijuoti adresą",
-      "addSubHost": "Pridėti po serverį",
-      "cloneHost": "Klonuoti serverį",
-      "deleteHost": "Ištrinti serverį",
+      "addSubHost": "Pridėti sub-hostą",
+      "cloneHost": "Klonuoti hostą",
+      "deleteHost": "Ištrinti hostą",
       "connectThroughTheServer": "Prisijungti per serverį",
       "connectFromThis": "Prisijungti iš šio {{deviceWord}}"
     },
@@ -2674,7 +2687,8 @@
         "hideSubHosts_one": "Slėpti {{count}} „{{name}}“ sub-hostą",
         "hideSubHosts_few": "Slėpti {{count}} „{{name}}“ sub-hostus",
         "hideSubHosts_many": "Slėpti {{count}} „{{name}}“ sub-hostų",
-        "hideSubHosts_other": "Slėpti {{count}} „{{name}}“ sub-hostų"
+        "hideSubHosts_other": "Slėpti {{count}} „{{name}}“ sub-hostų",
+        "menu": "Daugiau veiksmų hostui „{{name}}“"
       },
       "hostList": {
         "folderHosts": "Aplankas „{{name}}“, {{total}} hostų"
@@ -2749,7 +2763,13 @@
     "movedOutOfFolders": "Perkelta iš aplankų",
     "movedUnder": "Perkelta po {{value}}",
     "openTerminals": "Atidaryti terminalus",
-    "theHost": "serveris"
+    "theHost": "serveris",
+    "pin": "Pritvirtinti",
+    "unpin": "Atsieti",
+    "pinnedDone": "Pritvirtinta",
+    "unpinnedDone": "Atsiešta",
+    "deletedDone": "Ištrinta",
+    "filters": "Filtrai ir žymos"
   },
   "link": {
     "accountSteps": {

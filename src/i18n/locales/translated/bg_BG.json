@@ -311,7 +311,7 @@
       "port": "Порт",
       "thePortAfterTheAddress": "Портът след адреса",
       "hostIcon": "Икона на хоста",
-      "theIconSetOnThe": "Иконата, зададена на хоста",
+      "theIconSetOnThe": "Иконата на хоста или логото на операционната му система",
       "pinIcon": "Икона за закачане",
       "marksPinnedHosts": "Маркира закачените хостове",
       "sharedBadge": "Етикет за споделяне",
@@ -323,7 +323,7 @@
       "cpuAndRam": "CPU и RAM",
       "liveUsageBarsOnOnline": "Лентове за използване в реално време за онлайн хостове",
       "statusColors": "Цветове на статуса",
-      "greenBarWhenOnlineRed": "Зелена лента при онлайн, червена при офлайн"
+      "greenBarWhenOnlineRed": "Зелена точка при онлайн, червена при офлайн"
     },
     "uiPrefs": {
       "small": "Малък",
@@ -1318,7 +1318,9 @@
     "register": {
       "hostDefaults": "Стандартни настройки за хостове",
       "portUserAndOptionsFor": "Порт, потребител и опции за нови хостове"
-    }
+    },
+    "defaults": "Стандартни настройки",
+    "pluginSettings": "Настройки на плъгина"
   },
   "hostMetrics": {
     "historyCard": {
@@ -2357,7 +2359,8 @@
       "cancel": "Отказ",
       "hostCount_one": "{{count}} хост",
       "hostCount_other": "{{count}} хоста",
-      "sshKey": "SSH ключ"
+      "sshKey": "SSH ключ",
+      "password": "Парола"
     },
     "credentials": {
       "credentialEditor": {
@@ -2446,7 +2449,7 @@
         "connectsWithTailscaleSshNo": "Свързва се чрез Tailscale SSH. Не се запазва парола или ключ.",
         "tailscaleIsNotOnFor": "Tailscale не е активиран за {{value}}. Този хост запазва своите Tailscale данни за вписване.",
         "unchangedIfBlank": "Не се променя, ако е празно",
-        "noCredentialsYetTapThe": "Все още няма удостоверения. Натиснете иконата с ключ в Хостове, за да добавите.",
+        "noCredentialsYetTapThe": "Все още няма запазени данни за вход. Добавете такива в „Още“, след това „Данни за вход“.",
         "useCredential": "Използвай идентификационните данни {{name}}",
         "sudoPassword": "Парола за sudo",
         "typedIntoSudoPromptsWhen": "Въвежда се в промптите за sudo, когато секцията „Терминал“ е активирана",
@@ -2497,7 +2500,15 @@
         "features": "Функции",
         "otherProtocols": "Други протоколи",
         "more": "Още",
-        "theTestRunsFromThis": "Тестът се изпълнява от това {{deviceWord}}. Този хост се свързва през сървъра, така че все още може да работи, когато {{deviceWord}} не може да го достигне."
+        "theTestRunsFromThis": "Тестът се изпълнява от това {{deviceWord}}. Този хост се свързва през сървъра, така че все още може да работи, когато {{deviceWord}} не може да го достигне.",
+        "saveAndConnect": "Запази и свържи",
+        "delete": "Изтрий",
+        "fixProblems_one": "Отстрани {{count}} проблем",
+        "fixProblems_other": "Отстрани {{count}} проблема",
+        "test": "Тест",
+        "stopTest": "Спри теста",
+        "authentication": "Удостоверяване",
+        "sections": "Секции в редактора"
       },
       "jumpHostsField": {
         "jumpHosts": "Промежътни хостове",
@@ -2548,11 +2559,11 @@
       "unpin": "Откачване",
       "pinToHome": "Закачане към началния екран",
       "select": "Избор",
-      "editHost": "Редактиране на хост",
-      "copyAddress": "Копиране на адрес",
-      "addSubHost": "Добавяне на под-хост",
-      "cloneHost": "Клониране на хост",
-      "deleteHost": "Изтриване на хост",
+      "editHost": "Редактирай хоста",
+      "copyAddress": "Копирай адреса",
+      "addSubHost": "Добави подхост",
+      "cloneHost": "Клонирай хоста",
+      "deleteHost": "Изтрий хоста",
       "connectThroughTheServer": "Свързване през сървъра",
       "connectFromThis": "Свързване от това {{deviceWord}}"
     },
@@ -2640,7 +2651,8 @@
         "showSubHosts_one": "Показване на {{count}} подхост на {{name}}",
         "showSubHosts_other": "Показване на {{count}} подхоста на {{name}}",
         "hideSubHosts_one": "Скриване на {{count}} подхост на {{name}}",
-        "hideSubHosts_other": "Скриване на {{count}} подхоста на {{name}}"
+        "hideSubHosts_other": "Скриване на {{count}} подхоста на {{name}}",
+        "menu": "Още действия за {{name}}"
       },
       "hostList": {
         "folderHosts": "Папка {{name}}, {{total}} хоста"
@@ -2711,7 +2723,13 @@
     "movedOutOfFolders": "Преместен извън папките",
     "movedUnder": "Преместен под {{value}}",
     "openTerminals": "Отворени терминали",
-    "theHost": "хостът"
+    "theHost": "хостът",
+    "pin": "Закачи",
+    "unpin": "Откачи",
+    "pinnedDone": "Закачено",
+    "unpinnedDone": "Откачено",
+    "deletedDone": "Изтрито",
+    "filters": "Филтри и тагове"
   },
   "link": {
     "accountSteps": {

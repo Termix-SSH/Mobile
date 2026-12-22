@@ -311,7 +311,7 @@
       "port": "Port",
       "thePortAfterTheAddress": "Port pärast aadressi",
       "hostIcon": "Seadme ikoon",
-      "theIconSetOnThe": "Seadmele määratud ikoon",
+      "theIconSetOnThe": "Hostil määratud ikoon või selle operatsioonisüsteemi logo",
       "pinIcon": "Kinnita ikoon",
       "marksPinnedHosts": "Tähistab kinnitatud seadmeid",
       "sharedBadge": "Jagatud märge",
@@ -323,7 +323,7 @@
       "cpuAndRam": "CPU ja RAM",
       "liveUsageBarsOnOnline": "Reaalajas kasutuse ribad võrgus olevatel seadmetel",
       "statusColors": "Olekuvärvid",
-      "greenBarWhenOnlineRed": "Roheline riba võrgus olles, punane väljaspool võrgu olles"
+      "greenBarWhenOnlineRed": "Roheline punkt, kui on võrgus, punane, kui on väljaspool võrgu"
     },
     "uiPrefs": {
       "small": "Väike",
@@ -1318,7 +1318,9 @@
     "register": {
       "hostDefaults": "Peremehe vaikimisi väärtused",
       "portUserAndOptionsFor": "Port, kasutaja ja valikud uutele peremeestele"
-    }
+    },
+    "defaults": "Vaikimisi väärtused",
+    "pluginSettings": "Pärisseadistused"
   },
   "hostMetrics": {
     "historyCard": {
@@ -2357,7 +2359,8 @@
       "cancel": "Tühista",
       "hostCount_one": "{{count}} host",
       "hostCount_other": "{{count}} hosti",
-      "sshKey": "SSH võti"
+      "sshKey": "SSH võti",
+      "password": "Parool"
     },
     "credentials": {
       "credentialEditor": {
@@ -2446,7 +2449,7 @@
         "connectsWithTailscaleSshNo": "Ühendub Tailscale SSH-ga. Parooli ega klahvi ei salvestata.",
         "tailscaleIsNotOnFor": "Tailscale ei ole hostil {{value}} sisse lülitatud. See host säilitab oma Tailscale'i sisselogimise.",
         "unchangedIfBlank": "Jääb muutumatuks, kui jätta tühjaks",
-        "noCredentialsYetTapThe": "Autentimisandmeid pole veel. Lisa uus, vajutades Hostides klahvi ikoonile.",
+        "noCredentialsYetTapThe": "Sisestamata. Lisa üks menüüst Rohkem, siis Sisselogimisandmed.",
         "useCredential": "Kasuta usaldusandmeid {{name}}",
         "sudoPassword": "Sudo parool",
         "typedIntoSudoPromptsWhen": "Sisestatakse sudo küsimistesse, kui Terminaali jaotus selle lubab",
@@ -2497,7 +2500,15 @@
         "features": "Funktsioonid",
         "otherProtocols": "Muud protokollid",
         "more": "Rohkem",
-        "theTestRunsFromThis": "Test käivitub sellest {{deviceWord}}. See host ühendub serveri kaudu, seega võib see ikka töötada, kui {{deviceWord}} ei suuda sellele ligi pääseda."
+        "theTestRunsFromThis": "Test käivitub sellest {{deviceWord}}. See host ühendub serveri kaudu, seega võib see ikka töötada, kui {{deviceWord}} ei suuda sellele ligi pääseda.",
+        "saveAndConnect": "Salvesta ja ühendu",
+        "delete": "Kustuta",
+        "fixProblems_one": "Paranda {{count}} probleem",
+        "fixProblems_other": "Paranda {{count}} probleemi",
+        "test": "Testi",
+        "stopTest": "Peata test",
+        "authentication": "Autentimine",
+        "sections": "Redaktori sektsioonid"
       },
       "jumpHostsField": {
         "jumpHosts": "Hüppemajad",
@@ -2551,7 +2562,7 @@
       "editHost": "Muuda hosti",
       "copyAddress": "Kopeeri aadress",
       "addSubHost": "Lisa alamhost",
-      "cloneHost": "Kloon host",
+      "cloneHost": "Kloonida host",
       "deleteHost": "Kustuta host",
       "connectThroughTheServer": "Ühenda serveri kaudu",
       "connectFromThis": "Ühenda sellelt {{deviceWord}}"
@@ -2640,7 +2651,8 @@
         "showSubHosts_one": "Kuva {{name}} {{count}} alamhost",
         "showSubHosts_other": "Kuva {{name}} {{count}} alamhosti",
         "hideSubHosts_one": "Peida {{name}} {{count}} alamhost",
-        "hideSubHosts_other": "Peida {{name}} {{count}} alamhosti"
+        "hideSubHosts_other": "Peida {{name}} {{count}} alamhosti",
+        "menu": "Rohkem tegevusi hostile {{name}}"
       },
       "hostList": {
         "folderHosts": "Kaust {{name}}, {{total}} hosti"
@@ -2711,7 +2723,13 @@
     "movedOutOfFolders": "Liigutatud kaustadest välja",
     "movedUnder": "Liigutatud alla {{value}}",
     "openTerminals": "Ava terminalid",
-    "theHost": "host"
+    "theHost": "host",
+    "pin": "Kinnita",
+    "unpin": "Eemalda kinnitamine",
+    "pinnedDone": "Kinnitatud",
+    "unpinnedDone": "Kinnitamine eemaldatud",
+    "deletedDone": "Kustutatud",
+    "filters": "Filtrid ja sildid"
   },
   "link": {
     "accountSteps": {

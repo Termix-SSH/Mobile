@@ -311,7 +311,7 @@
       "port": "Ports",
       "thePortAfterTheAddress": "Ports pēc adreses",
       "hostIcon": "Hosta ikona",
-      "theIconSetOnThe": "Hostam iestatītā ikona",
+      "theIconSetOnThe": "Ikona, kas piešķirta serverim, vai tā operētājsistēmas logotips",
       "pinIcon": "Piespraust ikonu",
       "marksPinnedHosts": "Atzīmē piespraustos hostus",
       "sharedBadge": "Koplietotais zīmolns",
@@ -323,7 +323,7 @@
       "cpuAndRam": "CPU un RAM",
       "liveUsageBarsOnOnline": "Tiešraides izmantošanas joslas tiešsaistes hostiem",
       "statusColors": "Statusa krāsas",
-      "greenBarWhenOnlineRed": "Zaļa josla, kad tiešsaistē, sarkana, kad bezsaistē"
+      "greenBarWhenOnlineRed": "Zaļa punkta ikona, kad ir tiešsaistē, sarkana, kad ir bezsaistē"
     },
     "uiPrefs": {
       "small": "Mazs",
@@ -1326,7 +1326,9 @@
     "register": {
       "hostDefaults": "Mezglu noklusējumi",
       "portUserAndOptionsFor": "Ports, lietotājs un opcijas jauniem mezgliem"
-    }
+    },
+    "defaults": "Noklusējuma vērtības",
+    "pluginSettings": "Spraudņu iestatījumi"
   },
   "hostMetrics": {
     "historyCard": {
@@ -2372,7 +2374,8 @@
       "hostCount_zero": "{{count}} māzini",
       "hostCount_one": "{{count}} māzine",
       "hostCount_other": "{{count}} māzini",
-      "sshKey": "SSH atslēga"
+      "sshKey": "SSH atslēga",
+      "password": "Parole"
     },
     "credentials": {
       "credentialEditor": {
@@ -2461,7 +2464,7 @@
         "connectsWithTailscaleSshNo": "Savienojas ar Tailscale SSH. Parole vai atslēga netiek saglabāta.",
         "tailscaleIsNotOnFor": "Tailscale nav ieslēgts priekš {{value}}. Šis hosts saglabā savus Tailscale pieteikšanās datus.",
         "unchangedIfBlank": "Ja lauks ir tukšs, netiek mainīts",
-        "noCredentialsYetTapThe": "Vēl nav akreditācijas datu. Noklikšķiniet uz atslēgas ikonas sadaļā Hosti, lai pievienotu.",
+        "noCredentialsYetTapThe": "Pierakstīšanās dati vēl nav pievienoti. Pievienojiet vienu izvēlnē Vairāk, tad Pierakstīšanās dati.",
         "useCredential": "Izmantot akreditācijas datus {{name}}",
         "sudoPassword": "Sudo parole",
         "typedIntoSudoPromptsWhen": "Tiek ievadīta sudo aicinājumos, kad Termināļa sadaļa to ieslēdz",
@@ -2512,7 +2515,16 @@
         "features": "Funkcijas",
         "otherProtocols": "Citi protokoli",
         "more": "Vairāk",
-        "theTestRunsFromThis": "Tests tiek palaists no šī {{deviceWord}}. Šis hosts savienojas caur serveri, tāpēc tas joprojām var strādāt, kad {{deviceWord}} nevar to sasniegt."
+        "theTestRunsFromThis": "Tests tiek palaists no šī {{deviceWord}}. Šis hosts savienojas caur serveri, tāpēc tas joprojām var strādāt, kad {{deviceWord}} nevar to sasniegt.",
+        "saveAndConnect": "Saglabāt un savienot",
+        "delete": "Dzēst",
+        "fixProblems_zero": "Labot {{count}} problēmas",
+        "fixProblems_one": "Labot {{count}} problēmu",
+        "fixProblems_other": "Labot {{count}} problēmas",
+        "test": "Testēt",
+        "stopTest": "Apturēt testu",
+        "authentication": "Autentifikācija",
+        "sections": "Redaktora sadaļas"
       },
       "jumpHostsField": {
         "jumpHosts": "Jump hosti",
@@ -2563,11 +2575,11 @@
       "unpin": "Atķērt",
       "pinToHome": "Piespraust sākumlapā",
       "select": "Izvēlēties",
-      "editHost": "Rediģēt resursdatoru",
+      "editHost": "Rediģēt serveri",
       "copyAddress": "Kopēt adresi",
-      "addSubHost": "Pievienot apakšresursdatoru",
-      "cloneHost": "Klonēt resursdatoru",
-      "deleteHost": "Dzēst resursdatoru",
+      "addSubHost": "Pievienot apakšserveri",
+      "cloneHost": "Klonēt serveri",
+      "deleteHost": "Dzēst serveri",
       "connectThroughTheServer": "Savienot caur serveri",
       "connectFromThis": "Savienot no šī {{deviceWord}}"
     },
@@ -2657,7 +2669,8 @@
         "showSubHosts_other": "Rādīt {{count}} apakšhostus no {{name}}",
         "hideSubHosts_zero": "Paslēpt {{count}} apakšhostus no {{name}}",
         "hideSubHosts_one": "Paslēpt {{count}} apakšhostu no {{name}}",
-        "hideSubHosts_other": "Paslēpt {{count}} apakšhostus no {{name}}"
+        "hideSubHosts_other": "Paslēpt {{count}} apakšhostus no {{name}}",
+        "menu": "Vairāk darbību priekš {{name}}"
       },
       "hostList": {
         "folderHosts": "Mapes {{name}}, {{total}} hosti"
@@ -2730,7 +2743,13 @@
     "movedOutOfFolders": "Pārvietots ārā no mapēm",
     "movedUnder": "Pārvietots zem {{value}}",
     "openTerminals": "Atvērti termināļi",
-    "theHost": "resursdators"
+    "theHost": "resursdators",
+    "pin": "Piespraust",
+    "unpin": "Atspraust",
+    "pinnedDone": "Piesprausts",
+    "unpinnedDone": "Atsprausts",
+    "deletedDone": "Dzēsts",
+    "filters": "Filtri un birkas"
   },
   "link": {
     "accountSteps": {

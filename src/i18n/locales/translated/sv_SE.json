@@ -311,7 +311,7 @@
       "port": "Port",
       "thePortAfterTheAddress": "Porten efter adressen",
       "hostIcon": "Värdikon",
-      "theIconSetOnThe": "Ikonen som är inställd på värdmaskinen",
+      "theIconSetOnThe": "Ikonen som är inställd på värdet, eller dess OS-logotyp",
       "pinIcon": "Fäst ikon",
       "marksPinnedHosts": "Markerar fästa värdar",
       "sharedBadge": "Delad märke",
@@ -323,7 +323,7 @@
       "cpuAndRam": "CPU och RAM",
       "liveUsageBarsOnOnline": "Liveanvändningsfält för online-värdar",
       "statusColors": "Statusfärger",
-      "greenBarWhenOnlineRed": "Grön fält när online, röd när offline"
+      "greenBarWhenOnlineRed": "Grön prick när den är online, röd när den är offline"
     },
     "uiPrefs": {
       "small": "Liten",
@@ -1318,7 +1318,9 @@
     "register": {
       "hostDefaults": "Värdstandarder",
       "portUserAndOptionsFor": "Port, användare och alternativ för nya värdar"
-    }
+    },
+    "defaults": "Standardinställningar",
+    "pluginSettings": "Inställningar för tillägg"
   },
   "hostMetrics": {
     "historyCard": {
@@ -2357,7 +2359,8 @@
       "cancel": "Avbryt",
       "hostCount_one": "{{count}} värd",
       "hostCount_other": "{{count}} värdar",
-      "sshKey": "SSH-nyckel"
+      "sshKey": "SSH-nyckel",
+      "password": "Lösenord"
     },
     "credentials": {
       "credentialEditor": {
@@ -2446,7 +2449,7 @@
         "connectsWithTailscaleSshNo": "Ansluter med Tailscale SSH. Inget lösenord eller nyckel sparas.",
         "tailscaleIsNotOnFor": "Tailscale är inte aktiverat för {{value}}. Denna värd behåller sin Tailscale-inloggning.",
         "unchangedIfBlank": "Oförändrad om tom",
-        "noCredentialsYetTapThe": "Inga inloggningsuppgifter ännu. Tryck på nyckelikonen i Värdar för att lägga till en.",
+        "noCredentialsYetTapThe": "Inga inloggningsuppgifter ännu. Lägg till en under Mer, sedan Inloggningsuppgifter.",
         "useCredential": "Använd uppgift {{name}}",
         "sudoPassword": "Sudo-lösenord",
         "typedIntoSudoPromptsWhen": "Skrivs in i sudo-prompter när Terminal-sektionen aktiverar det",
@@ -2497,7 +2500,15 @@
         "features": "Funktioner",
         "otherProtocols": "Andra protokoll",
         "more": "Mer",
-        "theTestRunsFromThis": "Testet körs från den här {{deviceWord}}. Den här värdmaskinen ansluter via servern, så den kan fortfarande fungera när {{deviceWord}} inte kan nå den."
+        "theTestRunsFromThis": "Testet körs från den här {{deviceWord}}. Den här värdmaskinen ansluter via servern, så den kan fortfarande fungera när {{deviceWord}} inte kan nå den.",
+        "saveAndConnect": "Spara och anslut",
+        "delete": "Ta bort",
+        "fixProblems_one": "Åtgärda {{count}} problem",
+        "fixProblems_other": "Åtgärda {{count}} problem",
+        "test": "Testa",
+        "stopTest": "Stoppa testet",
+        "authentication": "Autentisering",
+        "sections": "Redigeraravsnitt"
       },
       "jumpHostsField": {
         "jumpHosts": "Jump hosts",
@@ -2550,7 +2561,7 @@
       "select": "Välj",
       "editHost": "Redigera värd",
       "copyAddress": "Kopiera adress",
-      "addSubHost": "Lägg till undervärd",
+      "addSubHost": "Lägg till underordnad värd",
       "cloneHost": "Klona värd",
       "deleteHost": "Ta bort värd",
       "connectThroughTheServer": "Anslut via servern",
@@ -2640,7 +2651,8 @@
         "showSubHosts_one": "Visa {{count}} underordnad värd för {{name}}",
         "showSubHosts_other": "Visa {{count}} underordnade värdar för {{name}}",
         "hideSubHosts_one": "Dölj {{count}} underordnad värd för {{name}}",
-        "hideSubHosts_other": "Dölj {{count}} underordnade värdar för {{name}}"
+        "hideSubHosts_other": "Dölj {{count}} underordnade värdar för {{name}}",
+        "menu": "Fler åtgärder för {{name}}"
       },
       "hostList": {
         "folderHosts": "Mapp {{name}}, {{total}} värdar"
@@ -2711,7 +2723,13 @@
     "movedOutOfFolders": "Flyttad ur mappar",
     "movedUnder": "Flyttad under {{value}}",
     "openTerminals": "Öppna terminaler",
-    "theHost": "värd"
+    "theHost": "värd",
+    "pin": "Fäst",
+    "unpin": "Lossa",
+    "pinnedDone": "Fäst",
+    "unpinnedDone": "Lossad",
+    "deletedDone": "Borttagen",
+    "filters": "Filter och taggar"
   },
   "link": {
     "accountSteps": {

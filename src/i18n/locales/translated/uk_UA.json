@@ -311,7 +311,7 @@
       "port": "Порт",
       "thePortAfterTheAddress": "Порт після адреси",
       "hostIcon": "Іконка хоста",
-      "theIconSetOnThe": "Іконка, встановлена на хості",
+      "theIconSetOnThe": "Іконка, встановлена на хості, або логотип його ОС",
       "pinIcon": "Закріпити іконку",
       "marksPinnedHosts": "Позначає закріплені хости",
       "sharedBadge": "Значок спільного доступу",
@@ -323,7 +323,7 @@
       "cpuAndRam": "CPU та RAM",
       "liveUsageBarsOnOnline": "Живі індикатори використання для онлайн-хостів",
       "statusColors": "Кольори статусу",
-      "greenBarWhenOnlineRed": "Зелений індикатор, коли онлайн, червоний — коли офлайн"
+      "greenBarWhenOnlineRed": "Зелена крапка, коли онлайн, червона — коли офлайн"
     },
     "uiPrefs": {
       "small": "Маленький",
@@ -1334,7 +1334,9 @@
     "register": {
       "hostDefaults": "Параметри хостів за замовчуванням",
       "portUserAndOptionsFor": "Порт, користувач та параметри для нових хостів"
-    }
+    },
+    "defaults": "За замовчуванням",
+    "pluginSettings": "Налаштування плагінів"
   },
   "hostMetrics": {
     "historyCard": {
@@ -2387,7 +2389,8 @@
       "hostCount_few": "{{count}} хости",
       "hostCount_many": "{{count}} хостів",
       "hostCount_other": "{{count}} хостів",
-      "sshKey": "SSH-ключ"
+      "sshKey": "SSH-ключ",
+      "password": "Пароль"
     },
     "credentials": {
       "credentialEditor": {
@@ -2476,7 +2479,7 @@
         "connectsWithTailscaleSshNo": "Підключається через Tailscale SSH. Пароль або ключ не зберігаються.",
         "tailscaleIsNotOnFor": "Tailscale не увімкнено для {{value}}. Цей хост зберігає свої облікові дані Tailscale.",
         "unchangedIfBlank": "Не змінюється, якщо порожнє",
-        "noCredentialsYetTapThe": "Облікових даних ще немає. Натисніть значок ключа в розділі «Хости», щоб додати.",
+        "noCredentialsYetTapThe": "Облікових даних ще немає. Додайте їх у розділі «Більше», потім «Облікові дані».",
         "useCredential": "Використовувати облікові дані {{name}}",
         "sudoPassword": "Пароль sudo",
         "typedIntoSudoPromptsWhen": "Вводиться у запити sudo, коли розділ Термінал увімкнено",
@@ -2527,7 +2530,17 @@
         "features": "Можливості",
         "otherProtocols": "Інші протоколи",
         "more": "Більше",
-        "theTestRunsFromThis": "Перевірка виконується з цього {{deviceWord}}. Цей хост підключається через сервер, тому він може працювати навіть тоді, коли {{deviceWord}} не може досягти його напряму."
+        "theTestRunsFromThis": "Перевірка виконується з цього {{deviceWord}}. Цей хост підключається через сервер, тому він може працювати навіть тоді, коли {{deviceWord}} не може досягти його напряму.",
+        "saveAndConnect": "Зберегти та підключитися",
+        "delete": "Видалити",
+        "fixProblems_one": "Виправити {{count}} проблему",
+        "fixProblems_few": "Виправити {{count}} проблеми",
+        "fixProblems_many": "Виправити {{count}} проблем",
+        "fixProblems_other": "Виправити {{count}} проблем",
+        "test": "Перевірка",
+        "stopTest": "Зупинити перевірку",
+        "authentication": "Автентифікація",
+        "sections": "Розділи редактора"
       },
       "jumpHostsField": {
         "jumpHosts": "Проміжні хости",
@@ -2674,7 +2687,8 @@
         "hideSubHosts_one": "Сховати {{count}} підхост {{name}}",
         "hideSubHosts_few": "Сховати {{count}} підхости {{name}}",
         "hideSubHosts_many": "Сховати {{count}} підхостів {{name}}",
-        "hideSubHosts_other": "Сховати {{count}} підхостів {{name}}"
+        "hideSubHosts_other": "Сховати {{count}} підхостів {{name}}",
+        "menu": "Більше дій для {{name}}"
       },
       "hostList": {
         "folderHosts": "Папка {{name}}, {{total}} хостів"
@@ -2749,7 +2763,13 @@
     "movedOutOfFolders": "Переміщено з папок",
     "movedUnder": "Переміщено під {{value}}",
     "openTerminals": "Відкриті термінали",
-    "theHost": "хост"
+    "theHost": "хост",
+    "pin": "Закріпити",
+    "unpin": "Відкріпити",
+    "pinnedDone": "Закріплено",
+    "unpinnedDone": "Відкріплено",
+    "deletedDone": "Видалено",
+    "filters": "Фільтри та теги"
   },
   "link": {
     "accountSteps": {

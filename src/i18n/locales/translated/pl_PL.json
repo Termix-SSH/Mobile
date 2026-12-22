@@ -311,7 +311,7 @@
       "port": "Port",
       "thePortAfterTheAddress": "Port po adresie",
       "hostIcon": "Ikona hosta",
-      "theIconSetOnThe": "Ikona ustawiona na hoście",
+      "theIconSetOnThe": "Ikona przypisana do hosta lub logo jego systemu operacyjnego",
       "pinIcon": "Przypnij ikonę",
       "marksPinnedHosts": "Oznacza przypięte hosty",
       "sharedBadge": "Odznaka udostępnienia",
@@ -323,7 +323,7 @@
       "cpuAndRam": "CPU i RAM",
       "liveUsageBarsOnOnline": "Paski użycia w czasie rzeczywistym dla hostów online",
       "statusColors": "Kolory statusu",
-      "greenBarWhenOnlineRed": "Zielony pasek, gdy online, czerwony, gdy offline"
+      "greenBarWhenOnlineRed": "Zielona kropka, gdy host jest online, czerwona, gdy offline"
     },
     "uiPrefs": {
       "small": "Mały",
@@ -1334,7 +1334,9 @@
     "register": {
       "hostDefaults": "Domyślne ustawienia hosta",
       "portUserAndOptionsFor": "Port, użytkownik i opcje dla nowych hostów"
-    }
+    },
+    "defaults": "Domyślne ustawienia",
+    "pluginSettings": "Ustawienia wtyczek"
   },
   "hostMetrics": {
     "historyCard": {
@@ -2387,7 +2389,8 @@
       "hostCount_few": "{{count}} hosty",
       "hostCount_many": "{{count}} hostów",
       "hostCount_other": "{{count}} hostów",
-      "sshKey": "Klucz SSH"
+      "sshKey": "Klucz SSH",
+      "password": "Hasło"
     },
     "credentials": {
       "credentialEditor": {
@@ -2476,7 +2479,7 @@
         "connectsWithTailscaleSshNo": "Łączy się za pomocą Tailscale SSH. Nie przechowuje hasła ani klucza.",
         "tailscaleIsNotOnFor": "Tailscale nie jest włączony dla {{value}}. Ten host zachowuje swoje logowanie Tailscale.",
         "unchangedIfBlank": "Niezmienione, jeśli puste",
-        "noCredentialsYetTapThe": "Brak poświadczeń. Kliknij ikonę klucza w Hostach, aby dodać.",
+        "noCredentialsYetTapThe": "Brak zapisanych danych logowania. Dodaj je w sekcji Więcej, a następnie Dane logowania.",
         "useCredential": "Użyj poświadczenia {{name}}",
         "sudoPassword": "Hasło sudo",
         "typedIntoSudoPromptsWhen": "Wpisuje się w monity sudo, gdy sekcja Terminal to włączy",
@@ -2527,7 +2530,17 @@
         "features": "Funkcje",
         "otherProtocols": "Inne protokoły",
         "more": "Więcej",
-        "theTestRunsFromThis": "Test jest uruchamiany z tego {{deviceWord}}. Ten host łączy się przez serwer, więc może nadal działać, gdy {{deviceWord}} nie może się z nim połączyć."
+        "theTestRunsFromThis": "Test jest uruchamiany z tego {{deviceWord}}. Ten host łączy się przez serwer, więc może nadal działać, gdy {{deviceWord}} nie może się z nim połączyć.",
+        "saveAndConnect": "Zapisz i połącz",
+        "delete": "Usuń",
+        "fixProblems_one": "Napraw {{count}} problem",
+        "fixProblems_few": "Napraw {{count}} problemy",
+        "fixProblems_many": "Napraw {{count}} problemów",
+        "fixProblems_other": "Napraw {{count}} problemów",
+        "test": "Testuj",
+        "stopTest": "Zatrzymaj test",
+        "authentication": "Uwierzytelnianie",
+        "sections": "Sekcje edytora"
       },
       "jumpHostsField": {
         "jumpHosts": "Hosty przeskoku",
@@ -2674,7 +2687,8 @@
         "hideSubHosts_one": "Ukryj {{count}} podhosta {{name}}",
         "hideSubHosts_few": "Ukryj {{count}} podhosty {{name}}",
         "hideSubHosts_many": "Ukryj {{count}} podhostów {{name}}",
-        "hideSubHosts_other": "Ukryj {{count}} podhostów {{name}}"
+        "hideSubHosts_other": "Ukryj {{count}} podhostów {{name}}",
+        "menu": "Więcej akcji dla {{name}}"
       },
       "hostList": {
         "folderHosts": "Folder {{name}}, {{total}} hostów"
@@ -2749,7 +2763,13 @@
     "movedOutOfFolders": "Przeniesiono poza foldery",
     "movedUnder": "Przeniesiono pod {{value}}",
     "openTerminals": "Otwórz terminale",
-    "theHost": "host"
+    "theHost": "host",
+    "pin": "Przypnij",
+    "unpin": "Odepnij",
+    "pinnedDone": "Przypięto",
+    "unpinnedDone": "Odepnięto",
+    "deletedDone": "Usunięto",
+    "filters": "Filtry i tagi"
   },
   "link": {
     "accountSteps": {

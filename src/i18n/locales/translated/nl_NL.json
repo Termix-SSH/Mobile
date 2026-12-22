@@ -311,7 +311,7 @@
       "port": "Poort",
       "thePortAfterTheAddress": "De poort na het adres",
       "hostIcon": "Hostpictogram",
-      "theIconSetOnThe": "Het pictogram dat op de host is ingesteld",
+      "theIconSetOnThe": "Het pictogram van de host, of het logo van het besturingssysteem",
       "pinIcon": "Pictogram vastmaken",
       "marksPinnedHosts": "Markeert vastgemaakte hosts",
       "sharedBadge": "Gedeeld-badge",
@@ -323,7 +323,7 @@
       "cpuAndRam": "CPU en RAM",
       "liveUsageBarsOnOnline": "Live-gebruiksbalken bij online hosts",
       "statusColors": "Statuskleuren",
-      "greenBarWhenOnlineRed": "Groene balk bij online, rood bij offline"
+      "greenBarWhenOnlineRed": "Groen stipje als online, rood als offline"
     },
     "uiPrefs": {
       "small": "Klein",
@@ -1318,7 +1318,9 @@
     "register": {
       "hostDefaults": "Standaardinstellingen voor hosts",
       "portUserAndOptionsFor": "Poort, gebruiker en opties voor nieuwe hosts"
-    }
+    },
+    "defaults": "Standaardwaarden",
+    "pluginSettings": "Plugin-instellingen"
   },
   "hostMetrics": {
     "historyCard": {
@@ -2357,7 +2359,8 @@
       "cancel": "Annuleren",
       "hostCount_one": "{{count}} host",
       "hostCount_other": "{{count}} hosts",
-      "sshKey": "SSH-sleutel"
+      "sshKey": "SSH-sleutel",
+      "password": "Wachtwoord"
     },
     "credentials": {
       "credentialEditor": {
@@ -2446,7 +2449,7 @@
         "connectsWithTailscaleSshNo": "Verbinding maken met Tailscale SSH. Er wordt geen wachtwoord of sleutel opgeslagen.",
         "tailscaleIsNotOnFor": "Tailscale is niet ingeschakeld voor {{value}}. Deze host behoudt zijn Tailscale-inloggegevens.",
         "unchangedIfBlank": "Onveranderd als leeg",
-        "noCredentialsYetTapThe": "Nog geen inloggegevens. Tik op het sleutelpictogram in Hosts om er een toe te voegen.",
+        "noCredentialsYetTapThe": "Nog geen referenties. Voeg er een toe onder Meer, dan Referenties.",
         "useCredential": "Gebruik referentie {{name}}",
         "sudoPassword": "Sudo-wachtwoord",
         "typedIntoSudoPromptsWhen": "Wordt ingevoerd bij sudo-prompten als de sectie Terminal dit inschakelt",
@@ -2497,7 +2500,15 @@
         "features": "Functies",
         "otherProtocols": "Andere protocollen",
         "more": "Meer",
-        "theTestRunsFromThis": "De test wordt uitgevoerd vanaf dit {{deviceWord}}. Deze host verbindt via de server, dus het kan nog steeds werken als het {{deviceWord}} er geen verbinding mee kan maken."
+        "theTestRunsFromThis": "De test wordt uitgevoerd vanaf dit {{deviceWord}}. Deze host verbindt via de server, dus het kan nog steeds werken als het {{deviceWord}} er geen verbinding mee kan maken.",
+        "saveAndConnect": "Opslaan en verbinden",
+        "delete": "Verwijderen",
+        "fixProblems_one": "Los {{count}} probleem op",
+        "fixProblems_other": "Los {{count}} problemen op",
+        "test": "Testen",
+        "stopTest": "Test stoppen",
+        "authentication": "Authenticatie",
+        "sections": "Bewerkingssecties"
       },
       "jumpHostsField": {
         "jumpHosts": "Jump hosts",
@@ -2640,7 +2651,8 @@
         "showSubHosts_one": "{{count}} sub-host van {{name}} tonen",
         "showSubHosts_other": "{{count}} sub-hosts van {{name}} tonen",
         "hideSubHosts_one": "{{count}} sub-host van {{name}} verbergen",
-        "hideSubHosts_other": "{{count}} sub-hosts van {{name}} verbergen"
+        "hideSubHosts_other": "{{count}} sub-hosts van {{name}} verbergen",
+        "menu": "Meer acties voor {{name}}"
       },
       "hostList": {
         "folderHosts": "Map {{name}}, {{total}} hosts"
@@ -2711,7 +2723,13 @@
     "movedOutOfFolders": "Verplaatst uit mappen",
     "movedUnder": "Verplaatst onder {{value}}",
     "openTerminals": "Open terminals",
-    "theHost": "de host"
+    "theHost": "de host",
+    "pin": "Vastmaken",
+    "unpin": "Losmaken",
+    "pinnedDone": "Vastgemaakt",
+    "unpinnedDone": "Losgemaakt",
+    "deletedDone": "Verwijderd",
+    "filters": "Filters en labels"
   },
   "link": {
     "accountSteps": {

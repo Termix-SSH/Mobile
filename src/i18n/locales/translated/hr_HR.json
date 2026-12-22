@@ -311,7 +311,7 @@
       "port": "Port",
       "thePortAfterTheAddress": "Port nakon adrese",
       "hostIcon": "Ikona hosta",
-      "theIconSetOnThe": "Ikona postavljena na hostu",
+      "theIconSetOnThe": "Ikona postavljena na hostu ili logotip njegovog OS-a",
       "pinIcon": "Ikona za pinanje",
       "marksPinnedHosts": "Označava pinane hostove",
       "sharedBadge": "Oznaka dijeljenja",
@@ -323,7 +323,7 @@
       "cpuAndRam": "CPU i RAM",
       "liveUsageBarsOnOnline": "Trake potrošnje u stvarnom vremenu na povezanim hostovima",
       "statusColors": "Boje statusa",
-      "greenBarWhenOnlineRed": "Zelena traka kada je povezan, crvena kada je isključen"
+      "greenBarWhenOnlineRed": "Zeleni krug kada je online, crveni kada je offline"
     },
     "uiPrefs": {
       "small": "Malo",
@@ -1326,7 +1326,9 @@
     "register": {
       "hostDefaults": "Zadane vrijednosti za hostove",
       "portUserAndOptionsFor": "Port, korisnik i opcije za nove hostove"
-    }
+    },
+    "defaults": "Zadane vrijednosti",
+    "pluginSettings": "Postavke dodataka"
   },
   "hostMetrics": {
     "historyCard": {
@@ -2372,7 +2374,8 @@
       "hostCount_one": "{{count}} domaćin",
       "hostCount_few": "{{count}} domaćina",
       "hostCount_other": "{{count}} domaćina",
-      "sshKey": "SSH ključ"
+      "sshKey": "SSH ključ",
+      "password": "Lozinka"
     },
     "credentials": {
       "credentialEditor": {
@@ -2461,7 +2464,7 @@
         "connectsWithTailscaleSshNo": "Povezuje se putem Tailscale SSH-a. Ne čuva se lozinka niti ključ.",
         "tailscaleIsNotOnFor": "Tailscale nije uključen za {{value}}. Ovaj poslužitelj zadržava svoju Tailscale prijavu.",
         "unchangedIfBlank": "Ne mijenja se ako je prazno",
-        "noCredentialsYetTapThe": "Još nema vjerodajnica. Dodirni ikonu ključa u Poslužiteljima da dodaš jednu.",
+        "noCredentialsYetTapThe": "Još nema vjerodajnica. Dodajte jednu u izborniku Više, zatim Vjerodajnice.",
         "useCredential": "Koristi vjerodajnicu {{name}}",
         "sudoPassword": "Lozinka za sudo",
         "typedIntoSudoPromptsWhen": "Unosi se u sudo upite kada se to uključi u odjeljku Terminal",
@@ -2512,7 +2515,16 @@
         "features": "Značajke",
         "otherProtocols": "Ostali protokoli",
         "more": "Više",
-        "theTestRunsFromThis": "Test se pokreće s ovog {{deviceWord}}a. Ovaj host se povezuje kroz poslužitelj, pa može i dalje raditi kada {{deviceWord}} ne može doseći host."
+        "theTestRunsFromThis": "Test se pokreće s ovog {{deviceWord}}a. Ovaj host se povezuje kroz poslužitelj, pa može i dalje raditi kada {{deviceWord}} ne može doseći host.",
+        "saveAndConnect": "Spremi i poveži se",
+        "delete": "Izbriši",
+        "fixProblems_one": "Popravi {{count}} problem",
+        "fixProblems_few": "Popravi {{count}} problema",
+        "fixProblems_other": "Popravi {{count}} problema",
+        "test": "Testiraj",
+        "stopTest": "Zaustavi test",
+        "authentication": "Autentifikacija",
+        "sections": "Odjeljci uređivača"
       },
       "jumpHostsField": {
         "jumpHosts": "Posredni hostovi",
@@ -2657,7 +2669,8 @@
         "showSubHosts_other": "Prikaži {{count}} pod-hostova od {{name}}",
         "hideSubHosts_one": "Sakrij {{count}} pod-hosta od {{name}}",
         "hideSubHosts_few": "Sakrij {{count}} pod-hosta od {{name}}",
-        "hideSubHosts_other": "Sakrij {{count}} pod-hostova od {{name}}"
+        "hideSubHosts_other": "Sakrij {{count}} pod-hostova od {{name}}",
+        "menu": "Više radnji za {{name}}"
       },
       "hostList": {
         "folderHosts": "Mapa {{name}}, {{total}} hostova"
@@ -2730,7 +2743,13 @@
     "movedOutOfFolders": "Pomaknuto izvan mapa",
     "movedUnder": "Pomaknuto ispod {{value}}",
     "openTerminals": "Otvoreni terminali",
-    "theHost": "host"
+    "theHost": "host",
+    "pin": "Prikvači",
+    "unpin": "Otkvači",
+    "pinnedDone": "Prikvačeno",
+    "unpinnedDone": "Otkvačeno",
+    "deletedDone": "Izbrisano",
+    "filters": "Filteri i oznake"
   },
   "link": {
     "accountSteps": {

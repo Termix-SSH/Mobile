@@ -311,7 +311,7 @@
       "port": "Port",
       "thePortAfterTheAddress": "Der Port nach der Adresse",
       "hostIcon": "Host-Symbol",
-      "theIconSetOnThe": "Das auf dem Host eingestellte Symbol",
+      "theIconSetOnThe": "Das auf dem Host eingestellte Symbol oder sein Betriebssystem-Logo",
       "pinIcon": "Symbol anheften",
       "marksPinnedHosts": "Markiert angeheftete Hosts",
       "sharedBadge": "Freigabe-Badge",
@@ -323,7 +323,7 @@
       "cpuAndRam": "CPU und RAM",
       "liveUsageBarsOnOnline": "Live-Nutzungsleisten bei online-Hosts",
       "statusColors": "Statusfarben",
-      "greenBarWhenOnlineRed": "Grüne Leiste bei Online, rote bei Offline"
+      "greenBarWhenOnlineRed": "Grüner Punkt bei Online, roter bei Offline"
     },
     "uiPrefs": {
       "small": "Klein",
@@ -1318,7 +1318,9 @@
     "register": {
       "hostDefaults": "Host-Standards",
       "portUserAndOptionsFor": "Port, Benutzer und Optionen für neue Hosts"
-    }
+    },
+    "defaults": "Standardeinstellungen",
+    "pluginSettings": "Plugin-Einstellungen"
   },
   "hostMetrics": {
     "historyCard": {
@@ -2357,7 +2359,8 @@
       "cancel": "Abbrechen",
       "hostCount_one": "{{count}} Host",
       "hostCount_other": "{{count}} Hosts",
-      "sshKey": "SSH-Schlüssel"
+      "sshKey": "SSH-Schlüssel",
+      "password": "Passwort"
     },
     "credentials": {
       "credentialEditor": {
@@ -2446,7 +2449,7 @@
         "connectsWithTailscaleSshNo": "Verbindet sich mit Tailscale SSH. Es wird kein Passwort oder Schlüssel gespeichert.",
         "tailscaleIsNotOnFor": "Tailscale ist für {{value}} nicht aktiv. Dieser Host behält seine Tailscale-Anmeldung.",
         "unchangedIfBlank": "Unverändert, wenn leer",
-        "noCredentialsYetTapThe": "Noch keine Anmeldeinformationen. Tippen Sie auf das Schlüsselsymbol in Hosts, um eine hinzuzufügen.",
+        "noCredentialsYetTapThe": "Noch keine Anmeldeinformationen vorhanden. Fügen Sie eine unter „Mehr“ > „Anmeldeinformationen“ hinzu.",
         "useCredential": "Anmeldeinformationen {{name}} verwenden",
         "sudoPassword": "Sudo-Passwort",
         "typedIntoSudoPromptsWhen": "Wird in Sudo-Aufforderungen eingegeben, wenn der Terminal-Bereich dies aktiviert",
@@ -2497,7 +2500,15 @@
         "features": "Funktionen",
         "otherProtocols": "Andere Protokolle",
         "more": "Mehr",
-        "theTestRunsFromThis": "Der Test wird von diesem {{deviceWord}} aus ausgeführt. Dieser Host verbindet sich über den Server, sodass er weiterhin funktioniert, wenn der {{deviceWord}} ihn nicht erreichen kann."
+        "theTestRunsFromThis": "Der Test wird von diesem {{deviceWord}} aus ausgeführt. Dieser Host verbindet sich über den Server, sodass er weiterhin funktioniert, wenn der {{deviceWord}} ihn nicht erreichen kann.",
+        "saveAndConnect": "Speichern und verbinden",
+        "delete": "Löschen",
+        "fixProblems_one": "{{count}} Problem beheben",
+        "fixProblems_other": "{{count}} Probleme beheben",
+        "test": "Testen",
+        "stopTest": "Test stoppen",
+        "authentication": "Authentifizierung",
+        "sections": "Editor-Bereiche"
       },
       "jumpHostsField": {
         "jumpHosts": "Jump-Hosts",
@@ -2550,7 +2561,7 @@
       "select": "Auswählen",
       "editHost": "Host bearbeiten",
       "copyAddress": "Adresse kopieren",
-      "addSubHost": "Unter-Host hinzufügen",
+      "addSubHost": "Unterhost hinzufügen",
       "cloneHost": "Host klonen",
       "deleteHost": "Host löschen",
       "connectThroughTheServer": "Über den Server verbinden",
@@ -2640,7 +2651,8 @@
         "showSubHosts_one": "{{count}} Unterhost von {{name}} anzeigen",
         "showSubHosts_other": "{{count}} Unterhosts von {{name}} anzeigen",
         "hideSubHosts_one": "{{count}} Unterhost von {{name}} ausblenden",
-        "hideSubHosts_other": "{{count}} Unterhosts von {{name}} ausblenden"
+        "hideSubHosts_other": "{{count}} Unterhosts von {{name}} ausblenden",
+        "menu": "Weitere Aktionen für {{name}}"
       },
       "hostList": {
         "folderHosts": "Ordner {{name}}, {{total}} Hosts"
@@ -2711,7 +2723,13 @@
     "movedOutOfFolders": "Aus Ordnern entfernt",
     "movedUnder": "Unter {{value}} verschoben",
     "openTerminals": "Terminals öffnen",
-    "theHost": "der Host"
+    "theHost": "der Host",
+    "pin": "Anheften",
+    "unpin": "Loslösen",
+    "pinnedDone": "Angeheftet",
+    "unpinnedDone": "Losgelöst",
+    "deletedDone": "Gelöscht",
+    "filters": "Filter und Tags"
   },
   "link": {
     "accountSteps": {

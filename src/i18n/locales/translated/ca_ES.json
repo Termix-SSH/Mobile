@@ -311,7 +311,7 @@
       "port": "Port",
       "thePortAfterTheAddress": "El port després de l'adreça",
       "hostIcon": "Icona de l'amfitrió",
-      "theIconSetOnThe": "La icona establerta a l'amfitrió",
+      "theIconSetOnThe": "El conjunt d'icones de l'amfitrió o el logotip del seu SO",
       "pinIcon": "Icona de fixar",
       "marksPinnedHosts": "Marca els amfitrions fixats",
       "sharedBadge": "Insignia compartida",
@@ -323,7 +323,7 @@
       "cpuAndRam": "CPU i RAM",
       "liveUsageBarsOnOnline": "Barres d'ús en directe en amfitrions en línia",
       "statusColors": "Colors d'estat",
-      "greenBarWhenOnlineRed": "Barra verda quan està en línia, vermella quan està fora de línia"
+      "greenBarWhenOnlineRed": "Punt verd quan està en línia, vermell quan està fora de línia"
     },
     "uiPrefs": {
       "small": "Petita",
@@ -1326,7 +1326,9 @@
     "register": {
       "hostDefaults": "Valors predeterminats de l'amfitrió",
       "portUserAndOptionsFor": "Port, usuari i opcions per als nous amfitrions"
-    }
+    },
+    "defaults": "Valors predeterminats",
+    "pluginSettings": "Configuració del connector"
   },
   "hostMetrics": {
     "historyCard": {
@@ -2372,7 +2374,8 @@
       "hostCount_one": "{{count}} amfitrió",
       "hostCount_many": "{{count}} amfitrions",
       "hostCount_other": "{{count}} amfitrions",
-      "sshKey": "Clau SSH"
+      "sshKey": "Clau SSH",
+      "password": "Contrasenya"
     },
     "credentials": {
       "credentialEditor": {
@@ -2461,7 +2464,7 @@
         "connectsWithTailscaleSshNo": "Es connecta amb Tailscale SSH. No es guarda cap contrasenya ni clau.",
         "tailscaleIsNotOnFor": "Tailscale no està activat per a {{value}}. Aquest servidor conserva la seva connexió de Tailscale.",
         "unchangedIfBlank": "Sense canvis si està buit",
-        "noCredentialsYetTapThe": "Encara no hi ha credencials. Fes clic a la icona de clau a Servidors per afegir-ne una.",
+        "noCredentialsYetTapThe": "Encara no hi ha credencials. Afegeix-ne una a Més > Credencials.",
         "useCredential": "Utilitza la credencial {{name}}",
         "sudoPassword": "Contrasenya de sudo",
         "typedIntoSudoPromptsWhen": "S'escriu als missatges de sudo quan la secció Terminal l'activa",
@@ -2512,7 +2515,16 @@
         "features": "Funcions",
         "otherProtocols": "Altres protocols",
         "more": "Més",
-        "theTestRunsFromThis": "La prova s'executa des d'aquest {{deviceWord}}. Aquest host es connecta a través del servidor, així que pot funcionar encara que el {{deviceWord}} no hi pugui accedir directament."
+        "theTestRunsFromThis": "La prova s'executa des d'aquest {{deviceWord}}. Aquest host es connecta a través del servidor, així que pot funcionar encara que el {{deviceWord}} no hi pugui accedir directament.",
+        "saveAndConnect": "Desa i connecta",
+        "delete": "Suprimeix",
+        "fixProblems_one": "Corregeix {{count}} problema",
+        "fixProblems_many": "Corregeix {{count}} problemes",
+        "fixProblems_other": "Corregeix {{count}} problemes",
+        "test": "Prova",
+        "stopTest": "Atura la prova",
+        "authentication": "Autenticació",
+        "sections": "Seccions de l'editor"
       },
       "jumpHostsField": {
         "jumpHosts": "Hosts de salt",
@@ -2657,7 +2669,8 @@
         "showSubHosts_other": "Mostra {{count}} subhosts de {{name}}",
         "hideSubHosts_one": "Amaga {{count}} subhost de {{name}}",
         "hideSubHosts_many": "Amaga {{count}} subhosts de {{name}}",
-        "hideSubHosts_other": "Amaga {{count}} subhosts de {{name}}"
+        "hideSubHosts_other": "Amaga {{count}} subhosts de {{name}}",
+        "menu": "Més accions per a {{name}}"
       },
       "hostList": {
         "folderHosts": "Carpeta {{name}}, {{total}} hosts"
@@ -2730,7 +2743,13 @@
     "movedOutOfFolders": "S'ha mogut fora de les carpetes",
     "movedUnder": "S'ha mogut sota {{value}}",
     "openTerminals": "Terminals oberts",
-    "theHost": "l'amfitrió"
+    "theHost": "l'amfitrió",
+    "pin": "Fixa",
+    "unpin": "Desfixa",
+    "pinnedDone": "Fixat",
+    "unpinnedDone": "Desfixat",
+    "deletedDone": "Suprimit",
+    "filters": "Filtres i etiquetes"
   },
   "link": {
     "accountSteps": {

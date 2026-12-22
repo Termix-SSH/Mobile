@@ -311,7 +311,7 @@
       "port": "Porta",
       "thePortAfterTheAddress": "A porta após o endereço",
       "hostIcon": "Ícone do host",
-      "theIconSetOnThe": "O ícone definido no host",
+      "theIconSetOnThe": "O ícone definido no host ou o logotipo do SO",
       "pinIcon": "Ícone de fixar",
       "marksPinnedHosts": "Marca hosts fixados",
       "sharedBadge": "Indicador de compartilhado",
@@ -323,7 +323,7 @@
       "cpuAndRam": "CPU e RAM",
       "liveUsageBarsOnOnline": "Barras de uso em tempo real em hosts online",
       "statusColors": "Cores de status",
-      "greenBarWhenOnlineRed": "Barra verde quando online, vermelha quando offline"
+      "greenBarWhenOnlineRed": "Ponto verde quando online, vermelho quando offline"
     },
     "uiPrefs": {
       "small": "Pequeno",
@@ -1326,7 +1326,9 @@
     "register": {
       "hostDefaults": "Padrões de host",
       "portUserAndOptionsFor": "Porta, usuário e opções para novos hosts"
-    }
+    },
+    "defaults": "Padrões",
+    "pluginSettings": "Configurações do plugin"
   },
   "hostMetrics": {
     "historyCard": {
@@ -2372,7 +2374,8 @@
       "hostCount_one": "{{count}} host",
       "hostCount_many": "{{count}} hosts",
       "hostCount_other": "{{count}} hosts",
-      "sshKey": "Chave SSH"
+      "sshKey": "Chave SSH",
+      "password": "Senha"
     },
     "credentials": {
       "credentialEditor": {
@@ -2461,7 +2464,7 @@
         "connectsWithTailscaleSshNo": "Conecta com Tailscale SSH. Nenhuma senha ou chave é armazenada.",
         "tailscaleIsNotOnFor": "Tailscale não está ativado para {{value}}. Este host mantém seu login do Tailscale.",
         "unchangedIfBlank": "Não alterado se vazio",
-        "noCredentialsYetTapThe": "Nenhuma credencial ainda. Toque no ícone de chave em Hosts para adicionar uma.",
+        "noCredentialsYetTapThe": "Nenhuma credencial ainda. Adicione uma em Mais, depois Credenciais.",
         "useCredential": "Usar credencial {{name}}",
         "sudoPassword": "Senha do sudo",
         "typedIntoSudoPromptsWhen": "Digitada nos prompts do sudo quando a seção Terminal estiver ativada",
@@ -2512,7 +2515,16 @@
         "features": "Recursos",
         "otherProtocols": "Outros protocolos",
         "more": "Mais",
-        "theTestRunsFromThis": "O teste é executado a partir deste {{deviceWord}}. Este host se conecta através do servidor, então ainda pode funcionar quando o {{deviceWord}} não consegue alcançá-lo."
+        "theTestRunsFromThis": "O teste é executado a partir deste {{deviceWord}}. Este host se conecta através do servidor, então ainda pode funcionar quando o {{deviceWord}} não consegue alcançá-lo.",
+        "saveAndConnect": "Salvar e conectar",
+        "delete": "Excluir",
+        "fixProblems_one": "Corrigir {{count}} problema",
+        "fixProblems_many": "Corrigir {{count}} problemas",
+        "fixProblems_other": "Corrigir {{count}} problemas",
+        "test": "Testar",
+        "stopTest": "Parar teste",
+        "authentication": "Autenticação",
+        "sections": "Seções do editor"
       },
       "jumpHostsField": {
         "jumpHosts": "Hosts de salto",
@@ -2563,11 +2575,11 @@
       "unpin": "Desafixar",
       "pinToHome": "Fixar na Home",
       "select": "Selecionar",
-      "editHost": "Editar Host",
-      "copyAddress": "Copiar Endereço",
-      "addSubHost": "Adicionar Sub-host",
-      "cloneHost": "Clonar Host",
-      "deleteHost": "Excluir Host",
+      "editHost": "Editar host",
+      "copyAddress": "Copiar endereço",
+      "addSubHost": "Adicionar sub-host",
+      "cloneHost": "Clonar host",
+      "deleteHost": "Excluir host",
       "connectThroughTheServer": "Conectar através do servidor",
       "connectFromThis": "Conectar deste {{deviceWord}}"
     },
@@ -2657,7 +2669,8 @@
         "showSubHosts_other": "Mostrar {{count}} sub-hosts de {{name}}",
         "hideSubHosts_one": "Ocultar {{count}} sub-host de {{name}}",
         "hideSubHosts_many": "Ocultar {{count}} sub-hosts de {{name}}",
-        "hideSubHosts_other": "Ocultar {{count}} sub-hosts de {{name}}"
+        "hideSubHosts_other": "Ocultar {{count}} sub-hosts de {{name}}",
+        "menu": "Mais ações para {{name}}"
       },
       "hostList": {
         "folderHosts": "Pasta {{name}}, {{total}} hosts"
@@ -2730,7 +2743,13 @@
     "movedOutOfFolders": "Movido para fora das pastas",
     "movedUnder": "Movido para baixo de {{value}}",
     "openTerminals": "Terminais abertos",
-    "theHost": "o host"
+    "theHost": "o host",
+    "pin": "Fixar",
+    "unpin": "Desafixar",
+    "pinnedDone": "Fixado",
+    "unpinnedDone": "Desafixado",
+    "deletedDone": "Excluído",
+    "filters": "Filtros e tags"
   },
   "link": {
     "accountSteps": {

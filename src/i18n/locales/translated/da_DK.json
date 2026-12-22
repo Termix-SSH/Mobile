@@ -311,7 +311,7 @@
       "port": "Port",
       "thePortAfterTheAddress": "Porten efter adressen",
       "hostIcon": "Vært-ikon",
-      "theIconSetOnThe": "Ikonet sat på værten",
+      "theIconSetOnThe": "Ikonsettet på værten eller dens OS-logo",
       "pinIcon": "Fastgør ikon",
       "marksPinnedHosts": "Markerer fastgjorte værter",
       "sharedBadge": "Delt-badge",
@@ -323,7 +323,7 @@
       "cpuAndRam": "CPU og RAM",
       "liveUsageBarsOnOnline": "Live-forbrugsstolper på online-værter",
       "statusColors": "Statusfarver",
-      "greenBarWhenOnlineRed": "Grøn stolpe når online, rød når offline"
+      "greenBarWhenOnlineRed": "Grøn prik når online, rød når offline"
     },
     "uiPrefs": {
       "small": "Lille",
@@ -1318,7 +1318,9 @@
     "register": {
       "hostDefaults": "Standardværdier for værter",
       "portUserAndOptionsFor": "Port, bruger og indstillinger til nye værter"
-    }
+    },
+    "defaults": "Standardindstillinger",
+    "pluginSettings": "Plugin-indstillinger"
   },
   "hostMetrics": {
     "historyCard": {
@@ -2357,7 +2359,8 @@
       "cancel": "Annuller",
       "hostCount_one": "{{count}} vært",
       "hostCount_other": "{{count}} værter",
-      "sshKey": "SSH-nøgle"
+      "sshKey": "SSH-nøgle",
+      "password": "Adgangskode"
     },
     "credentials": {
       "credentialEditor": {
@@ -2446,7 +2449,7 @@
         "connectsWithTailscaleSshNo": "Forbinder med Tailscale SSH. Ingen adgangskode eller nøgle gemmes.",
         "tailscaleIsNotOnFor": "Tailscale er ikke aktiveret for {{value}}. Denne vært beholder sin Tailscale-login.",
         "unchangedIfBlank": "Uændret, hvis tomt",
-        "noCredentialsYetTapThe": "Ingen legitimationsoplysninger endnu. Tryk på nøgleikonet i Værter for at tilføje en.",
+        "noCredentialsYetTapThe": "Ingen legitimationsoplysninger endnu. Tilføj en under Mere, derefter Legitimationsoplysninger.",
         "useCredential": "Brug legitimationsoplysning {{name}}",
         "sudoPassword": "Sudo-adgangskode",
         "typedIntoSudoPromptsWhen": "Indtastes i sudo-prompter, når Terminal-sektionen aktiverer det",
@@ -2497,7 +2500,15 @@
         "features": "Funktioner",
         "otherProtocols": "Andre protokoller",
         "more": "Mere",
-        "theTestRunsFromThis": "Testen kører fra denne {{deviceWord}}. Denne vært forbinder gennem serveren, så den kan stadig fungere, når {{deviceWord}} ikke kan nå den."
+        "theTestRunsFromThis": "Testen kører fra denne {{deviceWord}}. Denne vært forbinder gennem serveren, så den kan stadig fungere, når {{deviceWord}} ikke kan nå den.",
+        "saveAndConnect": "Gem og opret forbindelse",
+        "delete": "Slet",
+        "fixProblems_one": "Løs {{count}} problem",
+        "fixProblems_other": "Løs {{count}} problemer",
+        "test": "Test",
+        "stopTest": "Stop test",
+        "authentication": "Godkendelse",
+        "sections": "Redigeringssektioner"
       },
       "jumpHostsField": {
         "jumpHosts": "Jump hosts",
@@ -2640,7 +2651,8 @@
         "showSubHosts_one": "Vis {{count}} underhost af {{name}}",
         "showSubHosts_other": "Vis {{count}} underhosts af {{name}}",
         "hideSubHosts_one": "Skjul {{count}} underhost af {{name}}",
-        "hideSubHosts_other": "Skjul {{count}} underhosts af {{name}}"
+        "hideSubHosts_other": "Skjul {{count}} underhosts af {{name}}",
+        "menu": "Flere handlinger for {{name}}"
       },
       "hostList": {
         "folderHosts": "Mappe {{name}}, {{total}} hosts"
@@ -2711,7 +2723,13 @@
     "movedOutOfFolders": "Flyttet ud af mapper",
     "movedUnder": "Flyttet under {{value}}",
     "openTerminals": "Åbn terminaler",
-    "theHost": "værten"
+    "theHost": "værten",
+    "pin": "Fastgør",
+    "unpin": "Frigør",
+    "pinnedDone": "Fastgjort",
+    "unpinnedDone": "Frigjort",
+    "deletedDone": "Slettet",
+    "filters": "Filtre og tags"
   },
   "link": {
     "accountSteps": {

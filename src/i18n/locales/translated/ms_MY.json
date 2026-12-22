@@ -311,7 +311,7 @@
       "port": "Port",
       "thePortAfterTheAddress": "Port selepas alamat",
       "hostIcon": "Ikon hos",
-      "theIconSetOnThe": "Ikon ditetapkan pada hos",
+      "theIconSetOnThe": "Set ikon pada hos, atau logo OSnya",
       "pinIcon": "Ikon pin",
       "marksPinnedHosts": "Menandakan hos yang dipin",
       "sharedBadge": "Lencana dikongsi",
@@ -323,7 +323,7 @@
       "cpuAndRam": "CPU dan RAM",
       "liveUsageBarsOnOnline": "Bar penggunaan langsung pada hos dalam talian",
       "statusColors": "Warna status",
-      "greenBarWhenOnlineRed": "Bar hijau apabila dalam talian, merah apabila luar talian"
+      "greenBarWhenOnlineRed": "Titik hijau apabila dalam talian, merah apabila luar talian"
     },
     "uiPrefs": {
       "small": "Kecil",
@@ -1310,7 +1310,9 @@
     "register": {
       "hostDefaults": "Lalai hos",
       "portUserAndOptionsFor": "Port, pengguna dan pilihan untuk hos baru"
-    }
+    },
+    "defaults": "Lalai",
+    "pluginSettings": "Tetapan plugin"
   },
   "hostMetrics": {
     "historyCard": {
@@ -2342,7 +2344,8 @@
       "willBePermanentlyDeletedHosts": "\"{{name}}\" akan dipadam secara kekal. Hos yang menggunakannya akan kehilangan kelayakan yang disimpan.",
       "cancel": "Batal",
       "hostCount_other": "{{count}} hos",
-      "sshKey": "Kunci SSH"
+      "sshKey": "Kunci SSH",
+      "password": "Kata laluan"
     },
     "credentials": {
       "credentialEditor": {
@@ -2431,7 +2434,7 @@
         "connectsWithTailscaleSshNo": "Sambung dengan Tailscale SSH. Tiada kata laluan atau kunci disimpan.",
         "tailscaleIsNotOnFor": "Tailscale tidak diaktifkan untuk {{value}}. Hos ini mengekalkan log masuk Tailscale-nya.",
         "unchangedIfBlank": "Tidak berubah jika kosong",
-        "noCredentialsYetTapThe": "Tiada kredensial lagi. Ketik ikon kunci dalam Hos untuk menambah satu.",
+        "noCredentialsYetTapThe": "Tiada kelayakan lagi. Tambah satu di bawah Lebih, kemudian Kelayakan.",
         "useCredential": "Gunakan kelayakan {{name}}",
         "sudoPassword": "Kata laluan sudo",
         "typedIntoSudoPromptsWhen": "Diketik ke dalam petikan sudo apabila bahagian Terminal mengaktifkannya",
@@ -2482,7 +2485,14 @@
         "features": "Ciri-ciri",
         "otherProtocols": "Protokol lain",
         "more": "Lagi",
-        "theTestRunsFromThis": "Ujian dijalankan dari {{deviceWord}} ini. Hos ini menyambung melalui pelayan, jadi ia masih boleh berfungsi apabila {{deviceWord}} tidak dapat mencapainya."
+        "theTestRunsFromThis": "Ujian dijalankan dari {{deviceWord}} ini. Hos ini menyambung melalui pelayan, jadi ia masih boleh berfungsi apabila {{deviceWord}} tidak dapat mencapainya.",
+        "saveAndConnect": "Simpan dan sambung",
+        "delete": "Padam",
+        "fixProblems_other": "Baiki {{count}} masalah",
+        "test": "Uji",
+        "stopTest": "Henti ujian",
+        "authentication": "Pengesahan",
+        "sections": "Bahagian editor"
       },
       "jumpHostsField": {
         "jumpHosts": "Hos lompat",
@@ -2533,11 +2543,11 @@
       "unpin": "Nyahpin",
       "pinToHome": "Pin ke Utama",
       "select": "Pilih",
-      "editHost": "Sunting Hos",
-      "copyAddress": "Salin Alamat",
-      "addSubHost": "Tambah Sub-hos",
-      "cloneHost": "Klon Hos",
-      "deleteHost": "Padam Hos",
+      "editHost": "Sunting hos",
+      "copyAddress": "Salin alamat",
+      "addSubHost": "Tambah sub-hos",
+      "cloneHost": "Klon hos",
+      "deleteHost": "Padam hos",
       "connectThroughTheServer": "Sambung melalui pelayan",
       "connectFromThis": "Sambung dari {{deviceWord}} ini"
     },
@@ -2623,7 +2633,8 @@
         "shared": "Dikongsi",
         "drag": "Seret {{name}}",
         "showSubHosts_other": "Paparkan {{count}} sub-hos {{name}}",
-        "hideSubHosts_other": "Sembunyikan {{count}} sub-hos {{name}}"
+        "hideSubHosts_other": "Sembunyikan {{count}} sub-hos {{name}}",
+        "menu": "Lebih tindakan untuk {{name}}"
       },
       "hostList": {
         "folderHosts": "Folder {{name}}, {{total}} hos"
@@ -2640,7 +2651,7 @@
       "username": "Nama pengguna",
       "password": "Kata Laluan",
       "key": "Kunci",
-      "privateKey": "Kunci Peribadi",
+      "privateKey": "Kunci peribadi",
       "saveToMyHosts": "Simpan ke hos saya",
       "keepThisHostAfterConnecting": "Kekalkan hos ini selepas menyambung",
       "cancel": "Batal",
@@ -2692,7 +2703,13 @@
     "movedOutOfFolders": "Dipindahkan keluar dari folder",
     "movedUnder": "Dipindahkan di bawah {{value}}",
     "openTerminals": "Terminal terbuka",
-    "theHost": "hos"
+    "theHost": "hos",
+    "pin": "Pin",
+    "unpin": "Nyahpin",
+    "pinnedDone": "Dipin",
+    "unpinnedDone": "Dinyahpin",
+    "deletedDone": "Dipadam",
+    "filters": "Penapis dan tag"
   },
   "link": {
     "accountSteps": {

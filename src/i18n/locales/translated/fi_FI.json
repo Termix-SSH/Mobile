@@ -311,7 +311,7 @@
       "port": "Portti",
       "thePortAfterTheAddress": "Portti osoitteen jälkeen",
       "hostIcon": "Palvelimen kuvake",
-      "theIconSetOnThe": "Palvelimelle asetettu kuvake",
+      "theIconSetOnThe": "Isäntäkohtainen kuvake tai käyttöjärjestelmän logo",
       "pinIcon": "Kiinnitä kuvake",
       "marksPinnedHosts": "Merkitsee kiinnitetyt palvelimet",
       "sharedBadge": "Jaettu merkki",
@@ -323,7 +323,7 @@
       "cpuAndRam": "CPU ja RAM",
       "liveUsageBarsOnOnline": "Reaaliaikaiset käyttöviivat online-palvelimilla",
       "statusColors": "Tilan värit",
-      "greenBarWhenOnlineRed": "Vihreä viiva, kun online, punainen, kun offline"
+      "greenBarWhenOnlineRed": "Vihreä piste, kun yhteydessä; punainen, kun katkennut"
     },
     "uiPrefs": {
       "small": "Pieni",
@@ -1318,7 +1318,9 @@
     "register": {
       "hostDefaults": "Isäntien oletusarvot",
       "portUserAndOptionsFor": "Portti, käyttäjä ja vaihtoehdot uusille isännille"
-    }
+    },
+    "defaults": "Oletusarvot",
+    "pluginSettings": "Liitännäisasennukset"
   },
   "hostMetrics": {
     "historyCard": {
@@ -2357,7 +2359,8 @@
       "cancel": "Peruuta",
       "hostCount_one": "{{count}} isäntäpalvelin",
       "hostCount_other": "{{count}} isäntäpalvelinta",
-      "sshKey": "SSH-avain"
+      "sshKey": "SSH-avain",
+      "password": "Salasana"
     },
     "credentials": {
       "credentialEditor": {
@@ -2446,7 +2449,7 @@
         "connectsWithTailscaleSshNo": "Yhdistetään Tailscale SSH:n kautta. Salasanaa tai avainta ei tallenneta.",
         "tailscaleIsNotOnFor": "Tailscale ei ole käytössä kohteessa {{value}}. Tämä palvelin säilyttää omat Tailscale-kirjautumistietonsa.",
         "unchangedIfBlank": "Jää ennalleen, jos jätetään tyhjäksi",
-        "noCredentialsYetTapThe": "Kirjautumistietoja ei ole vielä. Lisää uusi painamalla avainkuvaketta Palvelimet-näkymässä.",
+        "noCredentialsYetTapThe": "Tunnuksia ei ole vielä. Lisää yksi kohdasta Lisää → Tunnukset.",
         "useCredential": "Käytä tunnuksia {{name}}",
         "sudoPassword": "Sudo-salasana",
         "typedIntoSudoPromptsWhen": "Syötetään sudo-pyyntöihin, kun Terminaaliosio ottaa sen käyttöön",
@@ -2497,7 +2500,15 @@
         "features": "Ominaisuudet",
         "otherProtocols": "Muut protokollat",
         "more": "Lisää",
-        "theTestRunsFromThis": "Testi suoritetaan tästä {{deviceWord}}sta. Tämä isäntäkonetta yhdistää palvelimen kautta, joten se voi edelleen toimia, kun {{deviceWord}} ei pääse siihen."
+        "theTestRunsFromThis": "Testi suoritetaan tästä {{deviceWord}}sta. Tämä isäntäkonetta yhdistää palvelimen kautta, joten se voi edelleen toimia, kun {{deviceWord}} ei pääse siihen.",
+        "saveAndConnect": "Tallenna ja yhdistä",
+        "delete": "Poista",
+        "fixProblems_one": "Korjaa {{count}} ongelma",
+        "fixProblems_other": "Korjaa {{count}} ongelmaa",
+        "test": "Testaa",
+        "stopTest": "Pysäytä testi",
+        "authentication": "Todennus",
+        "sections": "Muokkaimen osiot"
       },
       "jumpHostsField": {
         "jumpHosts": "Välikoneet",
@@ -2548,11 +2559,11 @@
       "unpin": "Poista kiinnitys",
       "pinToHome": "Kiinnitä etusivulle",
       "select": "Valitse",
-      "editHost": "Muokkaa isäntäpalvelinta",
+      "editHost": "Muokkaa isäntää",
       "copyAddress": "Kopioi osoite",
-      "addSubHost": "Lisää alaisisäntä",
-      "cloneHost": "Kloonaa isäntäpalvelin",
-      "deleteHost": "Poista isäntäpalvelin",
+      "addSubHost": "Lisää alisisäntä",
+      "cloneHost": "Kloonaa isäntä",
+      "deleteHost": "Poista isäntä",
       "connectThroughTheServer": "Yhdistä palvelimen kautta",
       "connectFromThis": "Yhdistä tältä {{deviceWord}}:ltä"
     },
@@ -2640,7 +2651,8 @@
         "showSubHosts_one": "Näytä {{count}} alaisäntä isännältä {{name}}",
         "showSubHosts_other": "Näytä {{count}} alaisäntää isännältä {{name}}",
         "hideSubHosts_one": "Piilota {{count}} alaisäntä isännältä {{name}}",
-        "hideSubHosts_other": "Piilota {{count}} alaisäntää isännältä {{name}}"
+        "hideSubHosts_other": "Piilota {{count}} alaisäntää isännältä {{name}}",
+        "menu": "Lisätoiminnot kohteelle {{name}}"
       },
       "hostList": {
         "folderHosts": "Kansio {{name}}, {{total}} isäntää"
@@ -2711,7 +2723,13 @@
     "movedOutOfFolders": "Siirretty kansioiden ulkopuolelle",
     "movedUnder": "Siirretty kohteen {{value}} alle",
     "openTerminals": "Avoinna olevat terminaali-ikkunat",
-    "theHost": "isäntä"
+    "theHost": "isäntä",
+    "pin": "Kiinnitä",
+    "unpin": "Irrota kiinnitys",
+    "pinnedDone": "Kiinnitetty",
+    "unpinnedDone": "Kiinnitys irrotettu",
+    "deletedDone": "Poistettu",
+    "filters": "Suodattimet ja tunnisteet"
   },
   "link": {
     "accountSteps": {

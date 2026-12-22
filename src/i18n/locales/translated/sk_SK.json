@@ -311,7 +311,7 @@
       "port": "Port",
       "thePortAfterTheAddress": "Port za adresou",
       "hostIcon": "Ikona hostiteľa",
-      "theIconSetOnThe": "Ikona nastavená na hostiteľovi",
+      "theIconSetOnThe": "Ikona nastavená na hostiteľovi alebo logo jeho operačného systému",
       "pinIcon": "Pripnúť ikonu",
       "marksPinnedHosts": "Označuje pripnuté hostiteľov",
       "sharedBadge": "Odznak zdieľania",
@@ -323,7 +323,7 @@
       "cpuAndRam": "CPU a RAM",
       "liveUsageBarsOnOnline": "Živé ukazovatele využitia na pripojených hostiteľoch",
       "statusColors": "Farby stavu",
-      "greenBarWhenOnlineRed": "Zelený ukazovateľ keď je online, červený keď je offline"
+      "greenBarWhenOnlineRed": "Zelený bod, keď je online, červený, keď je offline"
     },
     "uiPrefs": {
       "small": "Malé",
@@ -1334,7 +1334,9 @@
     "register": {
       "hostDefaults": "Predvolené hodnoty hostov",
       "portUserAndOptionsFor": "Port, používateľ a možnosti pre nových hostov"
-    }
+    },
+    "defaults": "Predvolené hodnoty",
+    "pluginSettings": "Nastavenia pluginov"
   },
   "hostMetrics": {
     "historyCard": {
@@ -2387,7 +2389,8 @@
       "hostCount_few": "{{count}} hosty",
       "hostCount_many": "{{count}} hostov",
       "hostCount_other": "{{count}} hostov",
-      "sshKey": "SSH kľúč"
+      "sshKey": "SSH kľúč",
+      "password": "Heslo"
     },
     "credentials": {
       "credentialEditor": {
@@ -2476,7 +2479,7 @@
         "connectsWithTailscaleSshNo": "Pripája sa pomocou Tailscale SSH. Neukladá sa žiadne heslo ani kľúč.",
         "tailscaleIsNotOnFor": "Tailscale nie je zapnutý pre {{value}}. Tento host si uchováva svoje prihlásenie Tailscale.",
         "unchangedIfBlank": "Ak je prázdne, nezmení sa",
-        "noCredentialsYetTapThe": "Zatiaľ žiadne poverenia. Klepnite na ikonu kľúča v Hostoch na pridanie.",
+        "noCredentialsYetTapThe": "Zatiaľ žiadne poverenia. Pridajte ich v časti Viac > Poverenia.",
         "useCredential": "Použiť poverenie {{name}}",
         "sudoPassword": "Heslo pre sudo",
         "typedIntoSudoPromptsWhen": "Zadáva sa do výziev sudo, keď je táto funkcia zapnutá v sekcii Terminál",
@@ -2527,7 +2530,17 @@
         "features": "Funkcie",
         "otherProtocols": "Iné protokoly",
         "more": "Viac",
-        "theTestRunsFromThis": "Test sa spúšťa z tohto {{deviceWord}}. Tento hostiteľ sa pripája cez server, takže môže fungovať aj vtedy, keď ho {{deviceWord}} nedosiahne."
+        "theTestRunsFromThis": "Test sa spúšťa z tohto {{deviceWord}}. Tento hostiteľ sa pripája cez server, takže môže fungovať aj vtedy, keď ho {{deviceWord}} nedosiahne.",
+        "saveAndConnect": "Uložiť a pripojiť",
+        "delete": "Odstrániť",
+        "fixProblems_one": "Opraviť {{count}} problém",
+        "fixProblems_few": "Opraviť {{count}} problémy",
+        "fixProblems_many": "Opraviť {{count}} problémov",
+        "fixProblems_other": "Opraviť {{count}} problémov",
+        "test": "Testovať",
+        "stopTest": "Zastaviť test",
+        "authentication": "Overenie",
+        "sections": "Sekcie editora"
       },
       "jumpHostsField": {
         "jumpHosts": "Preskakovacie hostiteľe",
@@ -2674,7 +2687,8 @@
         "hideSubHosts_one": "Skryť {{count}} podhostiteľa z {{name}}",
         "hideSubHosts_few": "Skryť {{count}} podhostiteľov z {{name}}",
         "hideSubHosts_many": "Skryť {{count}} podhostiteľov z {{name}}",
-        "hideSubHosts_other": "Skryť {{count}} podhostiteľov z {{name}}"
+        "hideSubHosts_other": "Skryť {{count}} podhostiteľov z {{name}}",
+        "menu": "Ďalšie akcie pre {{name}}"
       },
       "hostList": {
         "folderHosts": "Priečinok {{name}}, {{total}} hostiteľov"
@@ -2749,7 +2763,13 @@
     "movedOutOfFolders": "Presunuté mimo priečinkov",
     "movedUnder": "Presunuté pod {{value}}",
     "openTerminals": "Otvorené terminály",
-    "theHost": "hostiteľ"
+    "theHost": "hostiteľ",
+    "pin": "Pripnúť",
+    "unpin": "Odpnúť",
+    "pinnedDone": "Pripnuté",
+    "unpinnedDone": "Odpnuté",
+    "deletedDone": "Odstránené",
+    "filters": "Filtre a značky"
   },
   "link": {
     "accountSteps": {

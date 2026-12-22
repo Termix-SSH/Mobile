@@ -311,7 +311,7 @@
       "port": "포트",
       "thePortAfterTheAddress": "주소 뒤의 포트",
       "hostIcon": "호스트 아이콘",
-      "theIconSetOnThe": "호스트에 설정된 아이콘",
+      "theIconSetOnThe": "호스트에 설정된 아이콘 또는 OS 로고",
       "pinIcon": "고정 아이콘",
       "marksPinnedHosts": "고정된 호스트 표시",
       "sharedBadge": "공유 배지",
@@ -323,7 +323,7 @@
       "cpuAndRam": "CPU 및 RAM",
       "liveUsageBarsOnOnline": "온라인 호스트의 실시간 사용량 표시줄",
       "statusColors": "상태 색상",
-      "greenBarWhenOnlineRed": "온라인 시 녹색, 오프라인 시 빨간색 표시줄"
+      "greenBarWhenOnlineRed": "온라인 시 녹색 점, 오프라인 시 빨간색 점"
     },
     "uiPrefs": {
       "small": "작게",
@@ -1309,7 +1309,9 @@
     "register": {
       "hostDefaults": "호스트 기본값",
       "portUserAndOptionsFor": "새 호스트용 포트, 사용자 및 옵션"
-    }
+    },
+    "defaults": "기본값",
+    "pluginSettings": "플러그인 설정"
   },
   "hostMetrics": {
     "historyCard": {
@@ -2341,7 +2343,8 @@
       "willBePermanentlyDeletedHosts": "\"{{name}}\"이(가) 영구적으로 삭제됩니다. 이를 사용하는 호스트는 저장된 신원 정보를 잃게 됩니다.",
       "cancel": "취소",
       "hostCount_other": "{{count}}개 호스트",
-      "sshKey": "SSH 키"
+      "sshKey": "SSH 키",
+      "password": "비밀번호"
     },
     "credentials": {
       "credentialEditor": {
@@ -2430,7 +2433,7 @@
         "connectsWithTailscaleSshNo": "Tailscale SSH로 연결합니다. 비밀번호나 키는 저장되지 않습니다.",
         "tailscaleIsNotOnFor": "{{value}}에서 Tailscale이 켜져 있지 않습니다. 이 호스트는 Tailscale 로그인 정보를 유지합니다.",
         "unchangedIfBlank": "비어 있으면 변경 안 함",
-        "noCredentialsYetTapThe": "아직 자격 증명이 없습니다. 호스트에서 키 아이콘을 탭하여 추가하세요.",
+        "noCredentialsYetTapThe": "저장된 자격 증명이 없습니다. '더보기' > '자격 증명'에서 추가하세요.",
         "useCredential": "자격 증명 {{name}} 사용",
         "sudoPassword": "Sudo 비밀번호",
         "typedIntoSudoPromptsWhen": "터미널 섹션에서 이를 켤 때 sudo 프롬프트에 입력됨",
@@ -2481,7 +2484,14 @@
         "features": "기능",
         "otherProtocols": "기타 프로토콜",
         "more": "더 보기",
-        "theTestRunsFromThis": "테스트는 이 {{deviceWord}}에서 실행됩니다. 이 호스트는 서버를 통해 연결되므로 {{deviceWord}}에서 호스트에 직접 도달할 수 없더라도 작동할 수 있습니다."
+        "theTestRunsFromThis": "테스트는 이 {{deviceWord}}에서 실행됩니다. 이 호스트는 서버를 통해 연결되므로 {{deviceWord}}에서 호스트에 직접 도달할 수 없더라도 작동할 수 있습니다.",
+        "saveAndConnect": "저장 및 연결",
+        "delete": "삭제",
+        "fixProblems_other": "{{count}}개 문제 수정",
+        "test": "테스트",
+        "stopTest": "테스트 중지",
+        "authentication": "인증",
+        "sections": "편집기 섹션"
       },
       "jumpHostsField": {
         "jumpHosts": "점프 호스트",
@@ -2534,7 +2544,7 @@
       "select": "선택",
       "editHost": "호스트 편집",
       "copyAddress": "주소 복사",
-      "addSubHost": "하위 호스트 추가",
+      "addSubHost": "서브 호스트 추가",
       "cloneHost": "호스트 복제",
       "deleteHost": "호스트 삭제",
       "connectThroughTheServer": "서버를 통해 연결",
@@ -2622,7 +2632,8 @@
         "shared": "공유됨",
         "drag": "{{name}} 드래그",
         "showSubHosts_other": "{{name}}의 {{count}}개 하위 호스트 표시",
-        "hideSubHosts_other": "{{name}}의 {{count}}개 하위 호스트 숨기기"
+        "hideSubHosts_other": "{{name}}의 {{count}}개 하위 호스트 숨기기",
+        "menu": "{{name}}의 기타 작업"
       },
       "hostList": {
         "folderHosts": "폴더 {{name}}, 호스트 {{total}}개"
@@ -2691,7 +2702,13 @@
     "movedOutOfFolders": "폴더에서 제거",
     "movedUnder": "{{value}} 아래로 이동",
     "openTerminals": "열린 터미널",
-    "theHost": "호스트"
+    "theHost": "호스트",
+    "pin": "고정",
+    "unpin": "고정 해제",
+    "pinnedDone": "고정됨",
+    "unpinnedDone": "고정 해제됨",
+    "deletedDone": "삭제됨",
+    "filters": "필터 및 태그"
   },
   "link": {
     "accountSteps": {

@@ -311,7 +311,7 @@
       "port": "Porta",
       "thePortAfterTheAddress": "La porta dopo l'indirizzo",
       "hostIcon": "Icona host",
-      "theIconSetOnThe": "L'icona impostata sull'host",
+      "theIconSetOnThe": "L'icona impostata sull'host o il logo del suo sistema operativo",
       "pinIcon": "Icona fissata",
       "marksPinnedHosts": "Indica gli host fissati",
       "sharedBadge": "Badge condiviso",
@@ -323,7 +323,7 @@
       "cpuAndRam": "CPU e RAM",
       "liveUsageBarsOnOnline": "Barre di utilizzo in tempo reale per gli host online",
       "statusColors": "Colori di stato",
-      "greenBarWhenOnlineRed": "Barra verde quando online, rossa quando offline"
+      "greenBarWhenOnlineRed": "Punto verde quando è online, rosso quando è offline"
     },
     "uiPrefs": {
       "small": "Piccolo",
@@ -1326,7 +1326,9 @@
     "register": {
       "hostDefaults": "Valori predefiniti host",
       "portUserAndOptionsFor": "Porta, utente e opzioni per i nuovi host"
-    }
+    },
+    "defaults": "Predefiniti",
+    "pluginSettings": "Impostazioni plugin"
   },
   "hostMetrics": {
     "historyCard": {
@@ -2372,7 +2374,8 @@
       "hostCount_one": "{{count}} host",
       "hostCount_many": "{{count}} host",
       "hostCount_other": "{{count}} host",
-      "sshKey": "Chiave SSH"
+      "sshKey": "Chiave SSH",
+      "password": "Password"
     },
     "credentials": {
       "credentialEditor": {
@@ -2461,7 +2464,7 @@
         "connectsWithTailscaleSshNo": "Si connette con Tailscale SSH. Non vengono memorizzate password o chiavi.",
         "tailscaleIsNotOnFor": "Tailscale non è attivo per {{value}}. Questo host mantiene il proprio accesso Tailscale.",
         "unchangedIfBlank": "Invariato se vuoto",
-        "noCredentialsYetTapThe": "Nessuna credenziale. Tocca l'icona della chiave in Host per aggiungerne una.",
+        "noCredentialsYetTapThe": "Nessuna credenziale ancora. Aggiungine una in Altro, quindi Credenziali.",
         "useCredential": "Usa le credenziali {{name}}",
         "sudoPassword": "Password sudo",
         "typedIntoSudoPromptsWhen": "Inserita automaticamente nelle richieste sudo quando la sezione Terminale è attiva",
@@ -2512,7 +2515,16 @@
         "features": "Funzionalità",
         "otherProtocols": "Altri protocolli",
         "more": "Altro",
-        "theTestRunsFromThis": "Il test viene eseguito da questo {{deviceWord}}. Questo host si connette tramite il server, quindi può funzionare anche quando il {{deviceWord}} non riesce a raggiungerlo direttamente."
+        "theTestRunsFromThis": "Il test viene eseguito da questo {{deviceWord}}. Questo host si connette tramite il server, quindi può funzionare anche quando il {{deviceWord}} non riesce a raggiungerlo direttamente.",
+        "saveAndConnect": "Salva e connetti",
+        "delete": "Elimina",
+        "fixProblems_one": "Correggi {{count}} problema",
+        "fixProblems_many": "Correggi {{count}} problemi",
+        "fixProblems_other": "Correggi {{count}} problemi",
+        "test": "Test",
+        "stopTest": "Interrompi test",
+        "authentication": "Autenticazione",
+        "sections": "Sezioni editor"
       },
       "jumpHostsField": {
         "jumpHosts": "Host di salto",
@@ -2563,11 +2575,11 @@
       "unpin": "Rimuovi fissaggio",
       "pinToHome": "Fissa alla Home",
       "select": "Seleziona",
-      "editHost": "Modifica Host",
-      "copyAddress": "Copia Indirizzo",
-      "addSubHost": "Aggiungi Sotto-host",
-      "cloneHost": "Clona Host",
-      "deleteHost": "Elimina Host",
+      "editHost": "Modifica host",
+      "copyAddress": "Copia indirizzo",
+      "addSubHost": "Aggiungi sotto-host",
+      "cloneHost": "Clona host",
+      "deleteHost": "Elimina host",
       "connectThroughTheServer": "Connetti tramite il server",
       "connectFromThis": "Connetti da questo {{deviceWord}}"
     },
@@ -2657,7 +2669,8 @@
         "showSubHosts_other": "Mostra {{count}} sotto-host di {{name}}",
         "hideSubHosts_one": "Nascondi {{count}} sotto-host di {{name}}",
         "hideSubHosts_many": "Nascondi {{count}} sotto-host di {{name}}",
-        "hideSubHosts_other": "Nascondi {{count}} sotto-host di {{name}}"
+        "hideSubHosts_other": "Nascondi {{count}} sotto-host di {{name}}",
+        "menu": "Altre azioni per {{name}}"
       },
       "hostList": {
         "folderHosts": "Cartella {{name}}, {{total}} host"
@@ -2730,7 +2743,13 @@
     "movedOutOfFolders": "Rimosso dalle cartelle",
     "movedUnder": "Spostato sotto {{value}}",
     "openTerminals": "Terminali aperti",
-    "theHost": "l'host"
+    "theHost": "l'host",
+    "pin": "Fissa",
+    "unpin": "Sblocca",
+    "pinnedDone": "Fissato",
+    "unpinnedDone": "Sbloccato",
+    "deletedDone": "Eliminato",
+    "filters": "Filtri e tag"
   },
   "link": {
     "accountSteps": {

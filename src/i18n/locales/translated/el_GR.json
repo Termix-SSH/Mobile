@@ -311,7 +311,7 @@
       "port": "Θύρα",
       "thePortAfterTheAddress": "Η θύρα μετά τη διεύθυνση",
       "hostIcon": "Εικονίδιο υπολογιστή",
-      "theIconSetOnThe": "Το εικονίδιο που ορίστηκε στον υπολογιστή",
+      "theIconSetOnThe": "Το εικονίδιο που έχει οριστεί στον host, ή το λογότυπο του λειτουργικού συστήματός του",
       "pinIcon": "Στερεωμένο εικονίδιο",
       "marksPinnedHosts": "Σημαδιάζει τους στερεωμένους υπολογιστές",
       "sharedBadge": "Σήμα κοινοποίησης",
@@ -323,7 +323,7 @@
       "cpuAndRam": "CPU και RAM",
       "liveUsageBarsOnOnline": "Μπάρες χρήσης σε πραγματικό χρόνο για ενεργούς υπολογιστές",
       "statusColors": "Χρώματα κατάστασης",
-      "greenBarWhenOnlineRed": "Πράσινη μπάρα όταν είναι ενεργός, κόκκινη όταν είναι εκτός σύνδεσης"
+      "greenBarWhenOnlineRed": "Πράσινο κουμπί όταν είναι online, κόκκινο όταν είναι offline"
     },
     "uiPrefs": {
       "small": "Μικρό",
@@ -1318,7 +1318,9 @@
     "register": {
       "hostDefaults": "Προεπιλογές host",
       "portUserAndOptionsFor": "Θύρα, χρήστης και επιλογές για νέα hosts"
-    }
+    },
+    "defaults": "Προεπιλογές",
+    "pluginSettings": "Ρυθμίσεις πρόσθετων"
   },
   "hostMetrics": {
     "historyCard": {
@@ -2357,7 +2359,8 @@
       "cancel": "Ακύρωση",
       "hostCount_one": "{{count}} host",
       "hostCount_other": "{{count}} hosts",
-      "sshKey": "Κλειδί SSH"
+      "sshKey": "Κλειδί SSH",
+      "password": "Κωδικός πρόσβασης"
     },
     "credentials": {
       "credentialEditor": {
@@ -2446,7 +2449,7 @@
         "connectsWithTailscaleSshNo": "Συνδέεται με Tailscale SSH. Δεν αποθηκεύεται κωδικός πρόσβασης ή κλειδί.",
         "tailscaleIsNotOnFor": "Το Tailscale δεν είναι ενεργό για το {{value}}. Αυτός ο διακομιστής διατηρεί τη σύνδεσή του στο Tailscale.",
         "unchangedIfBlank": "Αμετάβλητο αν είναι κενό",
-        "noCredentialsYetTapThe": "Δεν υπάρχουν ακόμη στοιχεία σύνδεσης. Πατήστε το εικονίδιο κλειδιού στους Διακομιστές για να προσθέσετε ένα.",
+        "noCredentialsYetTapThe": "Δεν υπάρχουν ακόμη διαπιστευτήρια. Προσθέστε ένα στην ενότητα Περισσότερα, στη συνέχεια Διαπιστευτήρια.",
         "useCredential": "Χρήση διαπιστευτηρίου {{name}}",
         "sudoPassword": "Κωδικός sudo",
         "typedIntoSudoPromptsWhen": "Πληκτρολογείται στα prompts του sudo όταν η ενότητα Terminal το ενεργοποιεί",
@@ -2497,7 +2500,15 @@
         "features": "Χαρακτηριστικά",
         "otherProtocols": "Άλλα πρωτόκολλα",
         "more": "Περισσότερα",
-        "theTestRunsFromThis": "Η δοκιμή εκτελείται από αυτή τη {{deviceWord}}. Αυτός ο host συνδέεται μέσω του server, οπότε μπορεί να λειτουργεί ακόμα και όταν η {{deviceWord}} δεν μπορεί να τον φτάσει."
+        "theTestRunsFromThis": "Η δοκιμή εκτελείται από αυτή τη {{deviceWord}}. Αυτός ο host συνδέεται μέσω του server, οπότε μπορεί να λειτουργεί ακόμα και όταν η {{deviceWord}} δεν μπορεί να τον φτάσει.",
+        "saveAndConnect": "Αποθήκευση και σύνδεση",
+        "delete": "Διαγραφή",
+        "fixProblems_one": "Διόρθωση {{count}} προβλήματος",
+        "fixProblems_other": "Διόρθωση {{count}} προβλημάτων",
+        "test": "Δοκιμή",
+        "stopTest": "Διακοπή δοκιμής",
+        "authentication": "Επαλήθευση",
+        "sections": "Ενότητες επεξεργαστή"
       },
       "jumpHostsField": {
         "jumpHosts": "Jump hosts",
@@ -2548,11 +2559,11 @@
       "unpin": "Αποσύνδεση",
       "pinToHome": "Καρφίτσωμα στην Αρχική",
       "select": "Επιλογή",
-      "editHost": "Επεξεργασία Host",
-      "copyAddress": "Αντιγραφή Διεύθυνσης",
-      "addSubHost": "Προσθήκη Υπο-host",
-      "cloneHost": "Αντιγραφή Host",
-      "deleteHost": "Διαγραφή Host",
+      "editHost": "Επεξεργασία host",
+      "copyAddress": "Αντιγραφή διεύθυνσης",
+      "addSubHost": "Προσθήκη υπο-host",
+      "cloneHost": "Αντιγραφή host",
+      "deleteHost": "Διαγραφή host",
       "connectThroughTheServer": "Σύνδεση μέσω του server",
       "connectFromThis": "Σύνδεση από αυτή τη {{deviceWord}}"
     },
@@ -2640,7 +2651,8 @@
         "showSubHosts_one": "Εμφάνιση {{count}} υπο-host του {{name}}",
         "showSubHosts_other": "Εμφάνιση {{count}} υπο-hosts του {{name}}",
         "hideSubHosts_one": "Απόκρυψη {{count}} υπο-host του {{name}}",
-        "hideSubHosts_other": "Απόκρυψη {{count}} υπο-hosts του {{name}}"
+        "hideSubHosts_other": "Απόκρυψη {{count}} υπο-hosts του {{name}}",
+        "menu": "Περισσότερες ενέργειες για {{name}}"
       },
       "hostList": {
         "folderHosts": "Φάκελος {{name}}, {{total}} hosts"
@@ -2711,7 +2723,13 @@
     "movedOutOfFolders": "Μετακινήθηκε εκτός φακέλων",
     "movedUnder": "Μετακινήθηκε κάτω από {{value}}",
     "openTerminals": "Ανοιχτά τερματικά",
-    "theHost": "ο host"
+    "theHost": "ο host",
+    "pin": "Καρφίτσωμα",
+    "unpin": "Αποκαρφίτσωμα",
+    "pinnedDone": "Καρφίτσωμα",
+    "unpinnedDone": "Αποκαρφίτσωμα",
+    "deletedDone": "Διαγραφή",
+    "filters": "Φίλτρα και ετικέτες"
   },
   "link": {
     "accountSteps": {

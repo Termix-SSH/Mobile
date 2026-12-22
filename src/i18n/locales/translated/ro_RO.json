@@ -311,7 +311,7 @@
       "port": "Port",
       "thePortAfterTheAddress": "Portul după adresă",
       "hostIcon": "Iconița gazdei",
-      "theIconSetOnThe": "Iconița setată pe gazdă",
+      "theIconSetOnThe": "Setul de pictograme de pe gazdă sau logo-ul sistemului de operare",
       "pinIcon": "Fixează iconița",
       "marksPinnedHosts": "Marchează gazdele fixate",
       "sharedBadge": "Insignă partajată",
@@ -323,7 +323,7 @@
       "cpuAndRam": "CPU și RAM",
       "liveUsageBarsOnOnline": "Bare de utilizare în timp real pe gazdele online",
       "statusColors": "Culori stare",
-      "greenBarWhenOnlineRed": "Bară verde când este online, roșie când este offline"
+      "greenBarWhenOnlineRed": "Punct verde când este online, roșu când este offline"
     },
     "uiPrefs": {
       "small": "Mic",
@@ -1326,7 +1326,9 @@
     "register": {
       "hostDefaults": "Setări implicite pentru gazde",
       "portUserAndOptionsFor": "Port, utilizator și opțiuni pentru gazdele noi"
-    }
+    },
+    "defaults": "Setări implicite",
+    "pluginSettings": "Setări plugin"
   },
   "hostMetrics": {
     "historyCard": {
@@ -2372,7 +2374,8 @@
       "hostCount_one": "{{count}} gazdă",
       "hostCount_few": "{{count}} gazde",
       "hostCount_other": "{{count}} gazde",
-      "sshKey": "Cheie SSH"
+      "sshKey": "Cheie SSH",
+      "password": "Parolă"
     },
     "credentials": {
       "credentialEditor": {
@@ -2461,7 +2464,7 @@
         "connectsWithTailscaleSshNo": "Se conectează prin Tailscale SSH. Nu se păstrează nicio parolă sau cheie.",
         "tailscaleIsNotOnFor": "Tailscale nu este activat pentru {{value}}. Acest host își păstrează autentificarea Tailscale.",
         "unchangedIfBlank": "Rămâne neschimbat dacă este gol",
-        "noCredentialsYetTapThe": "Nu există credentiale încă. Apasă pe pictograma de cheie din Hosts pentru a adăuga una.",
+        "noCredentialsYetTapThe": "Încă nu există credentiale. Adaugă una la Mai mult, apoi Credentiale.",
         "useCredential": "Folosește acreditarea {{name}}",
         "sudoPassword": "Parolă sudo",
         "typedIntoSudoPromptsWhen": "Se introduce în prompturile sudo când secțiunea Terminal activează această opțiune",
@@ -2512,7 +2515,16 @@
         "features": "Funcții",
         "otherProtocols": "Alte protocoale",
         "more": "Mai multe",
-        "theTestRunsFromThis": "Testul se execută de pe acest {{deviceWord}}. Această gazdă se conectează prin server, așa că poate funcționa chiar și când {{deviceWord}} nu o poate atinge direct."
+        "theTestRunsFromThis": "Testul se execută de pe acest {{deviceWord}}. Această gazdă se conectează prin server, așa că poate funcționa chiar și când {{deviceWord}} nu o poate atinge direct.",
+        "saveAndConnect": "Salvează și conectează",
+        "delete": "Șterge",
+        "fixProblems_one": "Rezolvă {{count}} problemă",
+        "fixProblems_few": "Rezolvă {{count}} probleme",
+        "fixProblems_other": "Rezolvă {{count}} probleme",
+        "test": "Testează",
+        "stopTest": "Oprește testul",
+        "authentication": "Autentificare",
+        "sections": "Secțiuni editor"
       },
       "jumpHostsField": {
         "jumpHosts": "Gazde de salt",
@@ -2657,7 +2669,8 @@
         "showSubHosts_other": "Afișează {{count}} sub-host-uri ale lui {{name}}",
         "hideSubHosts_one": "Ascunde {{count}} sub-host al lui {{name}}",
         "hideSubHosts_few": "Ascunde {{count}} sub-host-uri ale lui {{name}}",
-        "hideSubHosts_other": "Ascunde {{count}} sub-host-uri ale lui {{name}}"
+        "hideSubHosts_other": "Ascunde {{count}} sub-host-uri ale lui {{name}}",
+        "menu": "Mai multe acțiuni pentru {{name}}"
       },
       "hostList": {
         "folderHosts": "Folder {{name}}, {{total}} host-uri"
@@ -2730,7 +2743,13 @@
     "movedOutOfFolders": "Mutat din dosare",
     "movedUnder": "Mutat sub {{value}}",
     "openTerminals": "Terminale deschise",
-    "theHost": "gazda"
+    "theHost": "gazda",
+    "pin": "Fixează",
+    "unpin": "Dezactivează fixarea",
+    "pinnedDone": "Fixat",
+    "unpinnedDone": "Dezactivat fixarea",
+    "deletedDone": "Șters",
+    "filters": "Filtre și etichete"
   },
   "link": {
     "accountSteps": {

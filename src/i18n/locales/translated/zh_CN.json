@@ -311,7 +311,7 @@
       "port": "端口",
       "thePortAfterTheAddress": "地址后的端口",
       "hostIcon": "主机图标",
-      "theIconSetOnThe": "主机上设置的图标",
+      "theIconSetOnThe": "主机上设置的图标，或其操作系统徽标",
       "pinIcon": "固定图标",
       "marksPinnedHosts": "标记已固定的主机",
       "sharedBadge": "共享徽章",
@@ -323,7 +323,7 @@
       "cpuAndRam": "CPU 和 RAM",
       "liveUsageBarsOnOnline": "在线主机的实时使用率条",
       "statusColors": "状态颜色",
-      "greenBarWhenOnlineRed": "在线时显示绿色条，离线时显示红色条"
+      "greenBarWhenOnlineRed": "在线时显示绿点，离线时显示红点"
     },
     "uiPrefs": {
       "small": "小",
@@ -1309,7 +1309,9 @@
     "register": {
       "hostDefaults": "主机默认设置",
       "portUserAndOptionsFor": "新主机的端口、用户和选项"
-    }
+    },
+    "defaults": "默认设置",
+    "pluginSettings": "插件设置"
   },
   "hostMetrics": {
     "historyCard": {
@@ -2341,7 +2343,8 @@
       "willBePermanentlyDeletedHosts": "“{{name}}”将被永久删除。使用它的主机将丢失其保存的凭据。",
       "cancel": "取消",
       "hostCount_other": "{{count}} 个主机",
-      "sshKey": "SSH 密钥"
+      "sshKey": "SSH 密钥",
+      "password": "密码"
     },
     "credentials": {
       "credentialEditor": {
@@ -2430,7 +2433,7 @@
         "connectsWithTailscaleSshNo": "使用 Tailscale SSH 连接。不保存密码或密钥。",
         "tailscaleIsNotOnFor": "{{value}} 未启用 Tailscale。此主机保留其 Tailscale 登录信息。",
         "unchangedIfBlank": "留空则不更改",
-        "noCredentialsYetTapThe": "暂无凭据。点击“主机”中的密钥图标添加一个。",
+        "noCredentialsYetTapThe": "暂无凭据。请在“更多”下的“凭据”中添加一个。",
         "useCredential": "使用凭据 {{name}}",
         "sudoPassword": "Sudo 密码",
         "typedIntoSudoPromptsWhen": "当终端部分开启此功能时，输入到 sudo 提示符中",
@@ -2481,7 +2484,14 @@
         "features": "功能",
         "otherProtocols": "其他协议",
         "more": "更多",
-        "theTestRunsFromThis": "测试从此 {{deviceWord}} 运行。此主机通过服务器连接，因此即使 {{deviceWord}} 无法直接访问它，连接仍可能成功。"
+        "theTestRunsFromThis": "测试从此 {{deviceWord}} 运行。此主机通过服务器连接，因此即使 {{deviceWord}} 无法直接访问它，连接仍可能成功。",
+        "saveAndConnect": "保存并连接",
+        "delete": "删除",
+        "fixProblems_other": "修复 {{count}} 个问题",
+        "test": "测试",
+        "stopTest": "停止测试",
+        "authentication": "身份验证",
+        "sections": "编辑器分区"
       },
       "jumpHostsField": {
         "jumpHosts": "跳板主机",
@@ -2622,7 +2632,8 @@
         "shared": "已共享",
         "drag": "拖动 {{name}}",
         "showSubHosts_other": "显示 {{name}} 的 {{count}} 个子主机",
-        "hideSubHosts_other": "隐藏 {{name}} 的 {{count}} 个子主机"
+        "hideSubHosts_other": "隐藏 {{name}} 的 {{count}} 个子主机",
+        "menu": "{{name}} 的更多操作"
       },
       "hostList": {
         "folderHosts": "文件夹 {{name}}，共 {{total}} 台主机"
@@ -2691,7 +2702,13 @@
     "movedOutOfFolders": "已移出文件夹",
     "movedUnder": "已移动到 {{value}} 下",
     "openTerminals": "打开终端",
-    "theHost": "该主机"
+    "theHost": "该主机",
+    "pin": "置顶",
+    "unpin": "取消置顶",
+    "pinnedDone": "已置顶",
+    "unpinnedDone": "已取消置顶",
+    "deletedDone": "已删除",
+    "filters": "筛选器和标签"
   },
   "link": {
     "accountSteps": {

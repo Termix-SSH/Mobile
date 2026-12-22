@@ -311,7 +311,7 @@
       "port": "Порт",
       "thePortAfterTheAddress": "Порт после адресе",
       "hostIcon": "Икона хоста",
-      "theIconSetOnThe": "Икона постављена на хосту",
+      "theIconSetOnThe": "Икона постављена на хосту или лого његовог оперативног система",
       "pinIcon": "Закачи икону",
       "marksPinnedHosts": "Означава закачене хостове",
       "sharedBadge": "Ознака за дељење",
@@ -323,7 +323,7 @@
       "cpuAndRam": "CPU и RAM",
       "liveUsageBarsOnOnline": "Траке потрошње у реалном времену за активне хостове",
       "statusColors": "Боје статуса",
-      "greenBarWhenOnlineRed": "Зелена трака када је активан, црвена када је неактиван"
+      "greenBarWhenOnlineRed": "Зелена тачка када је доступан, црвена када није"
     },
     "uiPrefs": {
       "small": "Мало",
@@ -1326,7 +1326,9 @@
     "register": {
       "hostDefaults": "Подразумевана подешавања за хостове",
       "portUserAndOptionsFor": "Порт, корисник и опције за нове хостове"
-    }
+    },
+    "defaults": "Подразумевано",
+    "pluginSettings": "Подешавања додатака"
   },
   "hostMetrics": {
     "historyCard": {
@@ -2372,7 +2374,8 @@
       "hostCount_one": "{{count}} домаћин",
       "hostCount_few": "{{count}} домаћина",
       "hostCount_other": "{{count}} домаћина",
-      "sshKey": "SSH кључ"
+      "sshKey": "SSH кључ",
+      "password": "Лозинка"
     },
     "credentials": {
       "credentialEditor": {
@@ -2461,7 +2464,7 @@
         "connectsWithTailscaleSshNo": "Повезује се преко Tailscale SSH. Лозинка или кључ се не чувају.",
         "tailscaleIsNotOnFor": "Tailscale није укључен за {{value}}. Овај хост задржава своје Tailscale пријављивање.",
         "unchangedIfBlank": "Немења се ако је празно",
-        "noCredentialsYetTapThe": "Још нема акредитива. Кликни на иконицу кључа у Хостовима да додаш један.",
+        "noCredentialsYetTapThe": "Још нема акредитива. Додајте један у делу Више, затим Акредитиви.",
         "useCredential": "Користи акредитив {{name}}",
         "sudoPassword": "Лозинка за sudo",
         "typedIntoSudoPromptsWhen": "Уноси се у sudo захтеве када секција Терминал то омогући",
@@ -2512,7 +2515,16 @@
         "features": "Функције",
         "otherProtocols": "Остали протоколи",
         "more": "Више",
-        "theTestRunsFromThis": "Тест се покреће са овог {{deviceWord}}-а. Овај хост се повезује кроз сервер, па може радити чак и када {{deviceWord}} не може да га достигне."
+        "theTestRunsFromThis": "Тест се покреће са овог {{deviceWord}}-а. Овај хост се повезује кроз сервер, па може радити чак и када {{deviceWord}} не може да га достигне.",
+        "saveAndConnect": "Сачувај и повези",
+        "delete": "Обриши",
+        "fixProblems_one": "Поправи {{count}} проблем",
+        "fixProblems_few": "Поправи {{count}} проблема",
+        "fixProblems_other": "Поправи {{count}} проблема",
+        "test": "Тестирај",
+        "stopTest": "Заустави тест",
+        "authentication": "Аутентификација",
+        "sections": "Секције уређивача"
       },
       "jumpHostsField": {
         "jumpHosts": "Џамп хостови",
@@ -2565,7 +2577,7 @@
       "select": "Изабери",
       "editHost": "Уреди хост",
       "copyAddress": "Копирај адресу",
-      "addSubHost": "Додај подхост",
+      "addSubHost": "Додај под-хост",
       "cloneHost": "Клонирај хост",
       "deleteHost": "Обриши хост",
       "connectThroughTheServer": "Повежи се кроз сервер",
@@ -2657,7 +2669,8 @@
         "showSubHosts_other": "Прикажи {{count}} под-хостова од {{name}}",
         "hideSubHosts_one": "Сакриј {{count}} под-хост од {{name}}",
         "hideSubHosts_few": "Сакриј {{count}} под-хоста од {{name}}",
-        "hideSubHosts_other": "Сакриј {{count}} под-хостова од {{name}}"
+        "hideSubHosts_other": "Сакриј {{count}} под-хостова од {{name}}",
+        "menu": "Више радњи за {{name}}"
       },
       "hostList": {
         "folderHosts": "Фасцикла {{name}}, {{total}} хостова"
@@ -2730,7 +2743,13 @@
     "movedOutOfFolders": "Премештено из фолдера",
     "movedUnder": "Премештено испод {{value}}",
     "openTerminals": "Отвори терминале",
-    "theHost": "хост"
+    "theHost": "хост",
+    "pin": "Закачи",
+    "unpin": "Откачи",
+    "pinnedDone": "Закачено",
+    "unpinnedDone": "Откачено",
+    "deletedDone": "Обрисано",
+    "filters": "Филтери и ознаке"
   },
   "link": {
     "accountSteps": {

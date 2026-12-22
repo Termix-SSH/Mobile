@@ -311,7 +311,7 @@
       "port": "Порт",
       "thePortAfterTheAddress": "Порт после адреса",
       "hostIcon": "Иконка хоста",
-      "theIconSetOnThe": "Иконка, установленная на хосте",
+      "theIconSetOnThe": "Иконка хоста или логотип его ОС",
       "pinIcon": "Закрепить иконку",
       "marksPinnedHosts": "Отмечает закрепленные хосты",
       "sharedBadge": "Значок общего доступа",
@@ -323,7 +323,7 @@
       "cpuAndRam": "CPU и RAM",
       "liveUsageBarsOnOnline": "Индикаторы использования в реальном времени для онлайн-хостов",
       "statusColors": "Цвета статуса",
-      "greenBarWhenOnlineRed": "Зелёная полоса при наличии соединения, красная при отсутствии"
+      "greenBarWhenOnlineRed": "Зелёный индикатор при наличии соединения, красный — при отсутствии"
     },
     "uiPrefs": {
       "small": "Маленький",
@@ -1334,7 +1334,9 @@
     "register": {
       "hostDefaults": "Параметры хостов по умолчанию",
       "portUserAndOptionsFor": "Порт, пользователь и параметры для новых хостов"
-    }
+    },
+    "defaults": "По умолчанию",
+    "pluginSettings": "Настройки плагинов"
   },
   "hostMetrics": {
     "historyCard": {
@@ -2387,7 +2389,8 @@
       "hostCount_few": "{{count}} хоста",
       "hostCount_many": "{{count}} хостов",
       "hostCount_other": "{{count}} хостов",
-      "sshKey": "SSH-ключ"
+      "sshKey": "SSH-ключ",
+      "password": "Пароль"
     },
     "credentials": {
       "credentialEditor": {
@@ -2476,7 +2479,7 @@
         "connectsWithTailscaleSshNo": "Подключение через Tailscale SSH. Пароль или ключ не сохраняются.",
         "tailscaleIsNotOnFor": "Tailscale не включён для {{value}}. Этот хост сохраняет свои учётные данные Tailscale.",
         "unchangedIfBlank": "Не изменится, если пусто",
-        "noCredentialsYetTapThe": "Учётных данных пока нет. Нажмите на значок ключа в разделе «Хосты», чтобы добавить.",
+        "noCredentialsYetTapThe": "Учётные данные ещё не добавлены. Добавьте их в разделе «Ещё» → «Учётные данные».",
         "useCredential": "Использовать учётные данные {{name}}",
         "sudoPassword": "Пароль для sudo",
         "typedIntoSudoPromptsWhen": "Вводится в запросы sudo, если это включено в разделе Терминал",
@@ -2527,7 +2530,17 @@
         "features": "Возможности",
         "otherProtocols": "Другие протоколы",
         "more": "Ещё",
-        "theTestRunsFromThis": "Тест выполняется с этого {{deviceWord}}. Этот хост подключается через сервер, поэтому он может работать, даже если {{deviceWord}} не может достичь его напрямую."
+        "theTestRunsFromThis": "Тест выполняется с этого {{deviceWord}}. Этот хост подключается через сервер, поэтому он может работать, даже если {{deviceWord}} не может достичь его напрямую.",
+        "saveAndConnect": "Сохранить и подключиться",
+        "delete": "Удалить",
+        "fixProblems_one": "Исправить {{count}} проблему",
+        "fixProblems_few": "Исправить {{count}} проблемы",
+        "fixProblems_many": "Исправить {{count}} проблем",
+        "fixProblems_other": "Исправить {{count}} проблем",
+        "test": "Проверить",
+        "stopTest": "Остановить проверку",
+        "authentication": "Аутентификация",
+        "sections": "Разделы редактора"
       },
       "jumpHostsField": {
         "jumpHosts": "Промежуточные хосты",
@@ -2674,7 +2687,8 @@
         "hideSubHosts_one": "Скрыть {{count}} подхост {{name}}",
         "hideSubHosts_few": "Скрыть {{count}} подхоста {{name}}",
         "hideSubHosts_many": "Скрыть {{count}} подхостов {{name}}",
-        "hideSubHosts_other": "Скрыть {{count}} подхостов {{name}}"
+        "hideSubHosts_other": "Скрыть {{count}} подхостов {{name}}",
+        "menu": "Дополнительные действия для {{name}}"
       },
       "hostList": {
         "folderHosts": "Папка {{name}}, {{total}} хостов"
@@ -2749,7 +2763,13 @@
     "movedOutOfFolders": "Перемещено из папок",
     "movedUnder": "Перемещено под {{value}}",
     "openTerminals": "Открыть терминалы",
-    "theHost": "хост"
+    "theHost": "хост",
+    "pin": "Закрепить",
+    "unpin": "Открепить",
+    "pinnedDone": "Закреплено",
+    "unpinnedDone": "Откреплено",
+    "deletedDone": "Удалено",
+    "filters": "Фильтры и теги"
   },
   "link": {
     "accountSteps": {

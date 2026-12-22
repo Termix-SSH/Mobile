@@ -311,7 +311,7 @@
       "port": "Port",
       "thePortAfterTheAddress": "A port a cím után",
       "hostIcon": "Host ikon",
-      "theIconSetOnThe": "A hoston beállított ikon",
+      "theIconSetOnThe": "A gazdagon beállított ikon vagy az operációs rendszer logója",
       "pinIcon": "Ikon rögzítése",
       "marksPinnedHosts": "Megjelöli a rögzített hostokat",
       "sharedBadge": "Megosztott jelvény",
@@ -323,7 +323,7 @@
       "cpuAndRam": "CPU és RAM",
       "liveUsageBarsOnOnline": "Élő használati sávok az online hostokon",
       "statusColors": "Állapot színek",
-      "greenBarWhenOnlineRed": "Zöld sáv online állapotban, piros offline állapotban"
+      "greenBarWhenOnlineRed": "Zöld pont online állapotban, piros offline állapotban"
     },
     "uiPrefs": {
       "small": "Kicsi",
@@ -1318,7 +1318,9 @@
     "register": {
       "hostDefaults": "Gazdagép-alapértelmezések",
       "portUserAndOptionsFor": "Port, felhasználó és beállítások az új gazdagépekhez"
-    }
+    },
+    "defaults": "Alapértelmezések",
+    "pluginSettings": "Bővítménybeállítások"
   },
   "hostMetrics": {
     "historyCard": {
@@ -2357,7 +2359,8 @@
       "cancel": "Mégse",
       "hostCount_one": "{{count}} host",
       "hostCount_other": "{{count}} host",
-      "sshKey": "SSH kulcs"
+      "sshKey": "SSH kulcs",
+      "password": "Jelszó"
     },
     "credentials": {
       "credentialEditor": {
@@ -2446,7 +2449,7 @@
         "connectsWithTailscaleSshNo": "Tailscale SSH-val kapcsolódik. Nem tárol jelszót vagy kulcsot.",
         "tailscaleIsNotOnFor": "A Tailscale nincs bekapcsolva a(z) {{value}} számára. Ez a szerver megőrzi a Tailscale-bejelentkezését.",
         "unchangedIfBlank": "Ha üres, nem változik",
-        "noCredentialsYetTapThe": "Még nincsenek hitelesítő adatok. Koppints a kulcs ikonra a Szerverek oldalon, hogy hozzáadj egyet.",
+        "noCredentialsYetTapThe": "Még nincsenek hitelesítő adatok. Adj hozzá egyet a Továbbiak, majd Hitelesítő adatok menüpont alatt.",
         "useCredential": "Hitelesítő adat használata: {{name}}",
         "sudoPassword": "Sudo jelszó",
         "typedIntoSudoPromptsWhen": "A sudo kérésekbe írandó, ha a Terminál szakasz engedélyezi",
@@ -2497,7 +2500,15 @@
         "features": "Funkciók",
         "otherProtocols": "Egyéb protokollok",
         "more": "Továbbiak",
-        "theTestRunsFromThis": "A teszt ezen a {{deviceWord}}-ről fut. Ez a host a szerveren keresztül kapcsolódik, így akkor is működhet, ha a {{deviceWord}} nem éri el közvetlenül."
+        "theTestRunsFromThis": "A teszt ezen a {{deviceWord}}-ről fut. Ez a host a szerveren keresztül kapcsolódik, így akkor is működhet, ha a {{deviceWord}} nem éri el közvetlenül.",
+        "saveAndConnect": "Mentés és csatlakozás",
+        "delete": "Törlés",
+        "fixProblems_one": "{{count}} hiba javítása",
+        "fixProblems_other": "{{count}} hiba javítása",
+        "test": "Teszt",
+        "stopTest": "Teszt leállítása",
+        "authentication": "Hitelesítés",
+        "sections": "Szerkesztő szakaszok"
       },
       "jumpHostsField": {
         "jumpHosts": "Átjáró hostok",
@@ -2548,11 +2559,11 @@
       "unpin": "Kitűzés megszüntetése",
       "pinToHome": "Kitűzés a Főoldalra",
       "select": "Kijelölés",
-      "editHost": "Host szerkesztése",
+      "editHost": "Gazda szerkesztése",
       "copyAddress": "Cím másolása",
-      "addSubHost": "Alhost hozzáadása",
-      "cloneHost": "Host klónozása",
-      "deleteHost": "Host törlése",
+      "addSubHost": "Algazda hozzáadása",
+      "cloneHost": "Gazda klónozása",
+      "deleteHost": "Gazda törlése",
       "connectThroughTheServer": "Kapcsolódás a szerveren keresztül",
       "connectFromThis": "Kapcsolódás erről a {{deviceWord}}ról"
     },
@@ -2640,7 +2651,8 @@
         "showSubHosts_one": "{{name}} {{count}} alhostjának megjelenítése",
         "showSubHosts_other": "{{name}} {{count}} alhostjának megjelenítése",
         "hideSubHosts_one": "{{name}} {{count}} alhostjának elrejtése",
-        "hideSubHosts_other": "{{name}} {{count}} alhostjának elrejtése"
+        "hideSubHosts_other": "{{name}} {{count}} alhostjának elrejtése",
+        "menu": "További műveletek a(z) {{name}} gazdához"
       },
       "hostList": {
         "folderHosts": "{{name}} mappa, {{total}} host"
@@ -2711,7 +2723,13 @@
     "movedOutOfFolders": "Áthelyezve a mappákból",
     "movedUnder": "Áthelyezve ide: {{value}} alá",
     "openTerminals": "Nyitott terminálok",
-    "theHost": "a gazdagép"
+    "theHost": "a gazdagép",
+    "pin": "Rögzítés",
+    "unpin": "Rögzítés feloldása",
+    "pinnedDone": "Rögzítve",
+    "unpinnedDone": "Rögzítés feloldva",
+    "deletedDone": "Törölve",
+    "filters": "Szűrők és címkék"
   },
   "link": {
     "accountSteps": {

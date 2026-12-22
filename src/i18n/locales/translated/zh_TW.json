@@ -311,7 +311,7 @@
       "port": "連接埠",
       "thePortAfterTheAddress": "位址後的連接埠",
       "hostIcon": "主機圖示",
-      "theIconSetOnThe": "設定於主機上的圖示",
+      "theIconSetOnThe": "主機上的圖示，或其作業系統標誌",
       "pinIcon": "釘選圖示",
       "marksPinnedHosts": "標記已釘選的主機",
       "sharedBadge": "共用徽章",
@@ -323,7 +323,7 @@
       "cpuAndRam": "CPU 與 RAM",
       "liveUsageBarsOnOnline": "線上主機的即時使用量長條圖",
       "statusColors": "狀態顏色",
-      "greenBarWhenOnlineRed": "線上時顯示綠色長條，離線時顯示紅色"
+      "greenBarWhenOnlineRed": "線上時顯示綠點，離線時顯示紅點"
     },
     "uiPrefs": {
       "small": "小",
@@ -1309,7 +1309,9 @@
     "register": {
       "hostDefaults": "主機預設值",
       "portUserAndOptionsFor": "新主機的埠、使用者與選項"
-    }
+    },
+    "defaults": "預設值",
+    "pluginSettings": "外掛設定"
   },
   "hostMetrics": {
     "historyCard": {
@@ -2341,7 +2343,8 @@
       "willBePermanentlyDeletedHosts": "「{{name}}」將被永久刪除。使用此憑證的主機將遺失其儲存的憑證資訊。",
       "cancel": "取消",
       "hostCount_other": "{{count}} 個主機",
-      "sshKey": "SSH 金鑰"
+      "sshKey": "SSH 金鑰",
+      "password": "密碼"
     },
     "credentials": {
       "credentialEditor": {
@@ -2430,7 +2433,7 @@
         "connectsWithTailscaleSshNo": "使用 Tailscale SSH 連線。不會儲存密碼或金鑰。",
         "tailscaleIsNotOnFor": "{{value}} 未啟用 Tailscale。此主機將保留其 Tailscale 登入資訊。",
         "unchangedIfBlank": "留空則保持不變",
-        "noCredentialsYetTapThe": "尚無憑證。點擊「主機」中的金鑰圖示以新增。",
+        "noCredentialsYetTapThe": "尚無憑證。請在「更多」下方新增「憑證」。",
         "useCredential": "使用憑證 {{name}}",
         "sudoPassword": "Sudo 密碼",
         "typedIntoSudoPromptsWhen": "當終端機區段開啟此功能時，會輸入至 sudo 提示中",
@@ -2481,7 +2484,14 @@
         "features": "功能",
         "otherProtocols": "其他通訊協定",
         "more": "更多",
-        "theTestRunsFromThis": "測試將從此 {{deviceWord}} 執行。此主機透過伺服器連線，因此即使 {{deviceWord}} 無法直接連線到它，仍可正常運作。"
+        "theTestRunsFromThis": "測試將從此 {{deviceWord}} 執行。此主機透過伺服器連線，因此即使 {{deviceWord}} 無法直接連線到它，仍可正常運作。",
+        "saveAndConnect": "儲存並連線",
+        "delete": "刪除",
+        "fixProblems_other": "修復 {{count}} 個問題",
+        "test": "測試",
+        "stopTest": "停止測試",
+        "authentication": "驗證",
+        "sections": "編輯器區段"
       },
       "jumpHostsField": {
         "jumpHosts": "跳板主機",
@@ -2622,7 +2632,8 @@
         "shared": "已共用",
         "drag": "拖曳 {{name}}",
         "showSubHosts_other": "顯示 {{name}} 的 {{count}} 個子主機",
-        "hideSubHosts_other": "隱藏 {{name}} 的 {{count}} 個子主機"
+        "hideSubHosts_other": "隱藏 {{name}} 的 {{count}} 個子主機",
+        "menu": "{{name}} 的更多操作"
       },
       "hostList": {
         "folderHosts": "資料夾 {{name}}，共 {{total}} 個主機"
@@ -2691,7 +2702,13 @@
     "movedOutOfFolders": "已移出資料夾",
     "movedUnder": "已移至 {{value}} 下方",
     "openTerminals": "開啟終端機",
-    "theHost": "該主機"
+    "theHost": "該主機",
+    "pin": "釘選",
+    "unpin": "取消釘選",
+    "pinnedDone": "已釘選",
+    "unpinnedDone": "已取消釘選",
+    "deletedDone": "已刪除",
+    "filters": "篩選器與標籤"
   },
   "link": {
     "accountSteps": {

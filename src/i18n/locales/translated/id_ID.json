@@ -311,7 +311,7 @@
       "port": "Port",
       "thePortAfterTheAddress": "Port setelah alamat",
       "hostIcon": "Ikon host",
-      "theIconSetOnThe": "Ikon yang ditetapkan pada host",
+      "theIconSetOnThe": "Ikon pada host, atau logo OS-nya",
       "pinIcon": "Ikon pin",
       "marksPinnedHosts": "Menandai host yang dipin",
       "sharedBadge": "Lencana bersama",
@@ -323,7 +323,7 @@
       "cpuAndRam": "CPU dan RAM",
       "liveUsageBarsOnOnline": "Bar penggunaan langsung pada host online",
       "statusColors": "Warna status",
-      "greenBarWhenOnlineRed": "Bar hijau saat online, merah saat offline"
+      "greenBarWhenOnlineRed": "Titik hijau saat online, merah saat offline"
     },
     "uiPrefs": {
       "small": "Kecil",
@@ -1310,7 +1310,9 @@
     "register": {
       "hostDefaults": "Default host",
       "portUserAndOptionsFor": "Port, pengguna, dan opsi untuk host baru"
-    }
+    },
+    "defaults": "Pengaturan default",
+    "pluginSettings": "Pengaturan plugin"
   },
   "hostMetrics": {
     "historyCard": {
@@ -2342,7 +2344,8 @@
       "willBePermanentlyDeletedHosts": "\"{{name}}\" akan dihapus secara permanen. Host yang menggunakannya akan kehilangan kredensial yang disimpan.",
       "cancel": "Batal",
       "hostCount_other": "{{count}} host",
-      "sshKey": "Kunci SSH"
+      "sshKey": "Kunci SSH",
+      "password": "Kata sandi"
     },
     "credentials": {
       "credentialEditor": {
@@ -2431,7 +2434,7 @@
         "connectsWithTailscaleSshNo": "Terhubung dengan Tailscale SSH. Tidak ada kata sandi atau kunci yang disimpan.",
         "tailscaleIsNotOnFor": "Tailscale tidak aktif untuk {{value}}. Host ini menyimpan login Tailscale-nya.",
         "unchangedIfBlank": "Tidak berubah jika kosong",
-        "noCredentialsYetTapThe": "Belum ada kredensial. Ketuk ikon kunci di Host untuk menambahkannya.",
+        "noCredentialsYetTapThe": "Belum ada kredensial. Tambahkan di bawah Lainnya, lalu Kredensial.",
         "useCredential": "Gunakan kredensial {{name}}",
         "sudoPassword": "Kata sandi sudo",
         "typedIntoSudoPromptsWhen": "Diketikkan ke prompt sudo ketika bagian Terminal mengaktifkannya",
@@ -2482,7 +2485,14 @@
         "features": "Fitur",
         "otherProtocols": "Protokol lainnya",
         "more": "Lainnya",
-        "theTestRunsFromThis": "Tes dijalankan dari {{deviceWord}} ini. Host ini terhubung melalui server, sehingga tetap dapat berfungsi ketika {{deviceWord}} tidak dapat menjangkaunya."
+        "theTestRunsFromThis": "Tes dijalankan dari {{deviceWord}} ini. Host ini terhubung melalui server, sehingga tetap dapat berfungsi ketika {{deviceWord}} tidak dapat menjangkaunya.",
+        "saveAndConnect": "Simpan dan sambungkan",
+        "delete": "Hapus",
+        "fixProblems_other": "Perbaiki {{count}} masalah",
+        "test": "Uji",
+        "stopTest": "Hentikan uji",
+        "authentication": "Autentikasi",
+        "sections": "Bagian editor"
       },
       "jumpHostsField": {
         "jumpHosts": "Host lompat",
@@ -2533,11 +2543,11 @@
       "unpin": "Lepas pin",
       "pinToHome": "Pin ke Beranda",
       "select": "Pilih",
-      "editHost": "Edit Host",
-      "copyAddress": "Salin Alamat",
-      "addSubHost": "Tambah Sub-host",
-      "cloneHost": "Klon Host",
-      "deleteHost": "Hapus Host",
+      "editHost": "Sunting host",
+      "copyAddress": "Salin alamat",
+      "addSubHost": "Tambahkan sub-host",
+      "cloneHost": "Duplikat host",
+      "deleteHost": "Hapus host",
       "connectThroughTheServer": "Hubungkan melalui server",
       "connectFromThis": "Hubungkan dari {{deviceWord}} ini"
     },
@@ -2623,7 +2633,8 @@
         "shared": "Dibagikan",
         "drag": "Seret {{name}}",
         "showSubHosts_other": "Tampilkan {{count}} sub-host dari {{name}}",
-        "hideSubHosts_other": "Sembunyikan {{count}} sub-host dari {{name}}"
+        "hideSubHosts_other": "Sembunyikan {{count}} sub-host dari {{name}}",
+        "menu": "Lebih banyak tindakan untuk {{name}}"
       },
       "hostList": {
         "folderHosts": "Folder {{name}}, {{total}} host"
@@ -2640,7 +2651,7 @@
       "username": "Nama pengguna",
       "password": "Kata Sandi",
       "key": "Kunci",
-      "privateKey": "Kunci Pribadi",
+      "privateKey": "Kunci privat",
       "saveToMyHosts": "Simpan ke host saya",
       "keepThisHostAfterConnecting": "Simpan host ini setelah terhubung",
       "cancel": "Batal",
@@ -2692,7 +2703,13 @@
     "movedOutOfFolders": "Dipindahkan keluar dari folder",
     "movedUnder": "Dipindahkan ke bawah {{value}}",
     "openTerminals": "Terminal terbuka",
-    "theHost": "host"
+    "theHost": "host",
+    "pin": "Sematkan",
+    "unpin": "Lepas sematan",
+    "pinnedDone": "Tersemat",
+    "unpinnedDone": "Sematan dilepas",
+    "deletedDone": "Dihapus",
+    "filters": "Filter dan tag"
   },
   "link": {
     "accountSteps": {

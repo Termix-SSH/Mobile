@@ -311,7 +311,7 @@
       "port": "Port",
       "thePortAfterTheAddress": "Port za adresou",
       "hostIcon": "Ikona hostitele",
-      "theIconSetOnThe": "Ikona nastavená na hostiteli",
+      "theIconSetOnThe": "Ikona přiřazená hostiteli nebo logo jeho operačního systému",
       "pinIcon": "Připnout ikonu",
       "marksPinnedHosts": "Označuje připnuté hostitele",
       "sharedBadge": "Označení sdílení",
@@ -323,7 +323,7 @@
       "cpuAndRam": "CPU a RAM",
       "liveUsageBarsOnOnline": "Živé ukazatele využití u online hostitelů",
       "statusColors": "Barvy stavu",
-      "greenBarWhenOnlineRed": "Zelený pruh online, červený offline"
+      "greenBarWhenOnlineRed": "Zelený bod, když je online, červený, když je offline"
     },
     "uiPrefs": {
       "small": "Malé",
@@ -1334,7 +1334,9 @@
     "register": {
       "hostDefaults": "Výchozí hodnoty hostů",
       "portUserAndOptionsFor": "Port, uživatel a možnosti pro nové hosty"
-    }
+    },
+    "defaults": "Výchozí hodnoty",
+    "pluginSettings": "Nastavení pluginů"
   },
   "hostMetrics": {
     "historyCard": {
@@ -2387,7 +2389,8 @@
       "hostCount_few": "{{count}} hostitelé",
       "hostCount_many": "{{count}} hostitelů",
       "hostCount_other": "{{count}} hostitelů",
-      "sshKey": "SSH klíč"
+      "sshKey": "SSH klíč",
+      "password": "Heslo"
     },
     "credentials": {
       "credentialEditor": {
@@ -2476,7 +2479,7 @@
         "connectsWithTailscaleSshNo": "Připojení pomocí Tailscale SSH. Neukládá se žádné heslo ani klíč.",
         "tailscaleIsNotOnFor": "Tailscale není zapnutý pro {{value}}. Tento hostitel si uchovává své přihlášení k Tailscale.",
         "unchangedIfBlank": "Pokud je prázdné, zůstane beze změny",
-        "noCredentialsYetTapThe": "Zatím žádné přihlašovací údaje. Klepněte na ikonu klíče v Hostitech pro přidání.",
+        "noCredentialsYetTapThe": "Zatím žádné přihlašovací údaje. Přidejte je v sekci Více, pak Přihlašovací údaje.",
         "useCredential": "Použít přihlašovací údaje {{name}}",
         "sudoPassword": "Heslo pro sudo",
         "typedIntoSudoPromptsWhen": "Zadáno do výzev sudo, když je to povoleno v sekci Terminál",
@@ -2527,7 +2530,17 @@
         "features": "Funkce",
         "otherProtocols": "Další protokoly",
         "more": "Více",
-        "theTestRunsFromThis": "Test se spouští z tohoto {{deviceWord}}. Tento hostitel se připojuje přes server, takže může fungovat i tehdy, když ho {{deviceWord}} nedosáhne."
+        "theTestRunsFromThis": "Test se spouští z tohoto {{deviceWord}}. Tento hostitel se připojuje přes server, takže může fungovat i tehdy, když ho {{deviceWord}} nedosáhne.",
+        "saveAndConnect": "Uložit a připojit",
+        "delete": "Smazat",
+        "fixProblems_one": "Opravit {{count}} problém",
+        "fixProblems_few": "Opravit {{count}} problémy",
+        "fixProblems_many": "Opravit {{count}} problémů",
+        "fixProblems_other": "Opravit {{count}} problémů",
+        "test": "Test",
+        "stopTest": "Zastavit test",
+        "authentication": "Ověřování",
+        "sections": "Sekce editoru"
       },
       "jumpHostsField": {
         "jumpHosts": "Přeskočovací hostitelé",
@@ -2674,7 +2687,8 @@
         "hideSubHosts_one": "Skrýt {{count}} podhostitele z {{name}}",
         "hideSubHosts_few": "Skrýt {{count}} podhostitelů z {{name}}",
         "hideSubHosts_many": "Skrýt {{count}} podhostitelů z {{name}}",
-        "hideSubHosts_other": "Skrýt {{count}} podhostitelů z {{name}}"
+        "hideSubHosts_other": "Skrýt {{count}} podhostitelů z {{name}}",
+        "menu": "Další akce pro {{name}}"
       },
       "hostList": {
         "folderHosts": "Složka {{name}}, {{total}} hostitelů"
@@ -2749,7 +2763,13 @@
     "movedOutOfFolders": "Přesunuto ze složek",
     "movedUnder": "Přesunuto pod {{value}}",
     "openTerminals": "Otevřené terminály",
-    "theHost": "hostitel"
+    "theHost": "hostitel",
+    "pin": "Připnout",
+    "unpin": "Odepnout",
+    "pinnedDone": "Připnuto",
+    "unpinnedDone": "Odepnuto",
+    "deletedDone": "Smazáno",
+    "filters": "Filtry a štítky"
   },
   "link": {
     "accountSteps": {

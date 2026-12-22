@@ -311,7 +311,7 @@
       "port": "Cổng",
       "thePortAfterTheAddress": "Cổng sau địa chỉ",
       "hostIcon": "Biểu tượng máy chủ",
-      "theIconSetOnThe": "Biểu tượng đặt trên máy chủ",
+      "theIconSetOnThe": "Bộ biểu tượng trên máy chủ, hoặc logo hệ điều hành của nó",
       "pinIcon": "Biểu tượng ghim",
       "marksPinnedHosts": "Đánh dấu máy chủ đã ghim",
       "sharedBadge": "Huy hiệu chia sẻ",
@@ -323,7 +323,7 @@
       "cpuAndRam": "CPU và RAM",
       "liveUsageBarsOnOnline": "Thanh sử dụng trực tiếp trên máy chủ trực tuyến",
       "statusColors": "Màu trạng thái",
-      "greenBarWhenOnlineRed": "Thanh xanh khi trực tuyến, đỏ khi ngoại tuyến"
+      "greenBarWhenOnlineRed": "Chấm xanh khi trực tuyến, chấm đỏ khi ngoại tuyến"
     },
     "uiPrefs": {
       "small": "Nhỏ",
@@ -1310,7 +1310,9 @@
     "register": {
       "hostDefaults": "Cài đặt mặc định cho máy chủ",
       "portUserAndOptionsFor": "Cổng, người dùng và tùy chọn cho máy chủ mới"
-    }
+    },
+    "defaults": "Mặc định",
+    "pluginSettings": "Cài đặt plugin"
   },
   "hostMetrics": {
     "historyCard": {
@@ -2342,7 +2344,8 @@
       "willBePermanentlyDeletedHosts": "\"{{name}}\" sẽ bị xóa vĩnh viễn. Các máy chủ đang sử dụng nó sẽ mất thông tin đăng nhập đã lưu.",
       "cancel": "Hủy",
       "hostCount_other": "{{count}} máy chủ",
-      "sshKey": "Khóa SSH"
+      "sshKey": "Khóa SSH",
+      "password": "Mật khẩu"
     },
     "credentials": {
       "credentialEditor": {
@@ -2431,7 +2434,7 @@
         "connectsWithTailscaleSshNo": "Kết nối bằng Tailscale SSH. Không lưu mật khẩu hay khóa.",
         "tailscaleIsNotOnFor": "Tailscale chưa bật cho {{value}}. Máy chủ này giữ nguyên thông tin đăng nhập Tailscale.",
         "unchangedIfBlank": "Giữ nguyên nếu để trống",
-        "noCredentialsYetTapThe": "Chưa có thông tin đăng nhập nào. Nhấn biểu tượng khóa trong Máy chủ để thêm.",
+        "noCredentialsYetTapThe": "Chưa có thông tin đăng nhập. Thêm một mục dưới mục Khác, rồi chọn Thông tin đăng nhập.",
         "useCredential": "Sử dụng thông tin đăng nhập {{name}}",
         "sudoPassword": "Mật khẩu sudo",
         "typedIntoSudoPromptsWhen": "Được nhập vào các lời nhắc sudo khi phần Terminal bật tính năng này",
@@ -2482,7 +2485,14 @@
         "features": "Tính năng",
         "otherProtocols": "Giao thức khác",
         "more": "Thêm",
-        "theTestRunsFromThis": "Bài kiểm tra chạy từ {{deviceWord}} này. Máy chủ này kết nối thông qua máy chủ, vì vậy nó vẫn có thể hoạt động khi {{deviceWord}} không thể tiếp cận được."
+        "theTestRunsFromThis": "Bài kiểm tra chạy từ {{deviceWord}} này. Máy chủ này kết nối thông qua máy chủ, vì vậy nó vẫn có thể hoạt động khi {{deviceWord}} không thể tiếp cận được.",
+        "saveAndConnect": "Lưu và kết nối",
+        "delete": "Xóa",
+        "fixProblems_other": "Sửa {{count}} lỗi",
+        "test": "Kiểm tra",
+        "stopTest": "Dừng kiểm tra",
+        "authentication": "Xác thực",
+        "sections": "Mục chỉnh sửa"
       },
       "jumpHostsField": {
         "jumpHosts": "Máy chủ nhảy",
@@ -2533,11 +2543,11 @@
       "unpin": "Bỏ ghim",
       "pinToHome": "Ghim lên Trang chủ",
       "select": "Chọn",
-      "editHost": "Chỉnh sửa Host",
-      "copyAddress": "Sao chép Địa chỉ",
-      "addSubHost": "Thêm Sub-host",
-      "cloneHost": "Nhân bản Host",
-      "deleteHost": "Xóa Host",
+      "editHost": "Chỉnh sửa máy chủ",
+      "copyAddress": "Sao chép địa chỉ",
+      "addSubHost": "Thêm máy chủ con",
+      "cloneHost": "Nhân bản máy chủ",
+      "deleteHost": "Xóa máy chủ",
       "connectThroughTheServer": "Kết nối qua máy chủ",
       "connectFromThis": "Kết nối từ {{deviceWord}} này"
     },
@@ -2623,7 +2633,8 @@
         "shared": "Đã chia sẻ",
         "drag": "Kéo {{name}}",
         "showSubHosts_other": "Hiển thị {{count}} host con của {{name}}",
-        "hideSubHosts_other": "Ẩn {{count}} host con của {{name}}"
+        "hideSubHosts_other": "Ẩn {{count}} host con của {{name}}",
+        "menu": "Thêm hành động cho {{name}}"
       },
       "hostList": {
         "folderHosts": "Thư mục {{name}}, {{total}} host"
@@ -2692,7 +2703,13 @@
     "movedOutOfFolders": "Đã di chuyển ra khỏi thư mục",
     "movedUnder": "Đã di chuyển vào {{value}}",
     "openTerminals": "Mở terminal",
-    "theHost": "máy chủ"
+    "theHost": "máy chủ",
+    "pin": "Ghim",
+    "unpin": "Bỏ ghim",
+    "pinnedDone": "Đã ghim",
+    "unpinnedDone": "Đã bỏ ghim",
+    "deletedDone": "Đã xóa",
+    "filters": "Bộ lọc và thẻ"
   },
   "link": {
     "accountSteps": {

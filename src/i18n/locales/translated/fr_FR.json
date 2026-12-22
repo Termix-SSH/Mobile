@@ -311,7 +311,7 @@
       "port": "Port",
       "thePortAfterTheAddress": "Le port après l'adresse",
       "hostIcon": "Icône de l'hôte",
-      "theIconSetOnThe": "L'icône définie sur l'hôte",
+      "theIconSetOnThe": "L'icône définie sur l'hôte, ou son logo de système d'exploitation",
       "pinIcon": "Icône d'épinglage",
       "marksPinnedHosts": "Indique les hôtes épinglés",
       "sharedBadge": "Badge de partage",
@@ -323,7 +323,7 @@
       "cpuAndRam": "CPU et RAM",
       "liveUsageBarsOnOnline": "Barres d'utilisation en temps réel sur les hôtes en ligne",
       "statusColors": "Couleurs de statut",
-      "greenBarWhenOnlineRed": "Barre verte en ligne, rouge hors ligne"
+      "greenBarWhenOnlineRed": "Point vert en ligne, rouge hors ligne"
     },
     "uiPrefs": {
       "small": "Petit",
@@ -1326,7 +1326,9 @@
     "register": {
       "hostDefaults": "Paramètres par défaut des hôtes",
       "portUserAndOptionsFor": "Port, utilisateur et options pour les nouveaux hôtes"
-    }
+    },
+    "defaults": "Paramètres par défaut",
+    "pluginSettings": "Paramètres des plugins"
   },
   "hostMetrics": {
     "historyCard": {
@@ -2372,7 +2374,8 @@
       "hostCount_one": "{{count}} hôte",
       "hostCount_many": "{{count}} hôtes",
       "hostCount_other": "{{count}} hôtes",
-      "sshKey": "Clé SSH"
+      "sshKey": "Clé SSH",
+      "password": "Mot de passe"
     },
     "credentials": {
       "credentialEditor": {
@@ -2461,7 +2464,7 @@
         "connectsWithTailscaleSshNo": "Se connecte via Tailscale SSH. Aucun mot de passe ou clé n'est conservé.",
         "tailscaleIsNotOnFor": "Tailscale n'est pas activé pour {{value}}. Cet hôte conserve sa connexion Tailscale.",
         "unchangedIfBlank": "Non modifié si vide",
-        "noCredentialsYetTapThe": "Aucun identifiant pour le moment. Appuyez sur l'icône de clé dans Hôtes pour en ajouter un.",
+        "noCredentialsYetTapThe": "Aucune identifiants pour le moment. Ajoutez-en un sous Plus, puis Identifiants.",
         "useCredential": "Utiliser l'identifiant {{name}}",
         "sudoPassword": "Mot de passe sudo",
         "typedIntoSudoPromptsWhen": "Saisi dans les invites sudo lorsque la section Terminal l'active",
@@ -2512,7 +2515,16 @@
         "features": "Fonctionnalités",
         "otherProtocols": "Autres protocoles",
         "more": "Plus",
-        "theTestRunsFromThis": "Le test s'exécute depuis cet {{deviceWord}}. Cet hôte se connecte via le serveur, il peut donc toujours fonctionner même si l'{{deviceWord}} ne peut pas l'atteindre."
+        "theTestRunsFromThis": "Le test s'exécute depuis cet {{deviceWord}}. Cet hôte se connecte via le serveur, il peut donc toujours fonctionner même si l'{{deviceWord}} ne peut pas l'atteindre.",
+        "saveAndConnect": "Enregistrer et se connecter",
+        "delete": "Supprimer",
+        "fixProblems_one": "Corriger {{count}} problème",
+        "fixProblems_many": "Corriger {{count}} problèmes",
+        "fixProblems_other": "Corriger {{count}} problèmes",
+        "test": "Tester",
+        "stopTest": "Arrêter le test",
+        "authentication": "Authentification",
+        "sections": "Sections de l'éditeur"
       },
       "jumpHostsField": {
         "jumpHosts": "Hôtes de saut",
@@ -2657,7 +2669,8 @@
         "showSubHosts_other": "Afficher {{count}} sous-hôtes de {{name}}",
         "hideSubHosts_one": "Masquer {{count}} sous-hôte de {{name}}",
         "hideSubHosts_many": "Masquer {{count}} sous-hôtes de {{name}}",
-        "hideSubHosts_other": "Masquer {{count}} sous-hôtes de {{name}}"
+        "hideSubHosts_other": "Masquer {{count}} sous-hôtes de {{name}}",
+        "menu": "Plus d'actions pour {{name}}"
       },
       "hostList": {
         "folderHosts": "Dossier {{name}}, {{total}} hôtes"
@@ -2730,7 +2743,13 @@
     "movedOutOfFolders": "Déplacé hors des dossiers",
     "movedUnder": "Déplacé sous {{value}}",
     "openTerminals": "Ouvrir les terminaux",
-    "theHost": "l'hôte"
+    "theHost": "l'hôte",
+    "pin": "Épingler",
+    "unpin": "Désépingler",
+    "pinnedDone": "Épinglé",
+    "unpinnedDone": "Désépinglé",
+    "deletedDone": "Supprimé",
+    "filters": "Filtres et étiquettes"
   },
   "link": {
     "accountSteps": {

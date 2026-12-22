@@ -311,7 +311,7 @@
       "port": "Vrata",
       "thePortAfterTheAddress": "Vrata za naslovom",
       "hostIcon": "Ikona strežnika",
-      "theIconSetOnThe": "Ikona, nastavljena na strežniku",
+      "theIconSetOnThe": "Ikona, nastavljena na gostitelju, ali logotip njegovega operacijskega sistema",
       "pinIcon": "Zakleni ikono",
       "marksPinnedHosts": "Označi zaklenjene strežnike",
       "sharedBadge": "Znamka za deljenje",
@@ -323,7 +323,7 @@
       "cpuAndRam": "CPU in RAM",
       "liveUsageBarsOnOnline": "Vrstice porabe v živo za povezane strežnike",
       "statusColors": "Barve stanja",
-      "greenBarWhenOnlineRed": "Zelena vrstica, ko je povezan, rdeča, ko je izklopljen"
+      "greenBarWhenOnlineRed": "Zelena pika, ko je na voljo, rdeča, ko ni na voljo"
     },
     "uiPrefs": {
       "small": "Majhno",
@@ -1334,7 +1334,9 @@
     "register": {
       "hostDefaults": "Privzete nastavitve gostitelja",
       "portUserAndOptionsFor": "Vrata, uporabnik in možnosti za nove gostitelje"
-    }
+    },
+    "defaults": "Privzete nastavitve",
+    "pluginSettings": "Nastavitve vtičnika"
   },
   "hostMetrics": {
     "historyCard": {
@@ -2387,7 +2389,8 @@
       "hostCount_two": "{{count}} gostitelja",
       "hostCount_few": "{{count}} gostitelji",
       "hostCount_other": "{{count}} gostiteljev",
-      "sshKey": "SSH ključ"
+      "sshKey": "SSH ključ",
+      "password": "Geslo"
     },
     "credentials": {
       "credentialEditor": {
@@ -2476,7 +2479,7 @@
         "connectsWithTailscaleSshNo": "Povezava prek Tailscale SSH. Geslo ali ključ se ne shranita.",
         "tailscaleIsNotOnFor": "Tailscale ni vklopljen za {{value}}. Ta gostitelj hrani svojo prijavo Tailscale.",
         "unchangedIfBlank": "Ne spremeni, če je prazno",
-        "noCredentialsYetTapThe": "Še ni poverilnic. Kliknite ikono ključa v Gostiteljih za dodajanje.",
+        "noCredentialsYetTapThe": "Še ni prijavnih podatkov. Dodajte jih pod Več, nato Prijavni podatki.",
         "useCredential": "Uporabi poverilnico {{name}}",
         "sudoPassword": "Geslo za sudo",
         "typedIntoSudoPromptsWhen": "Vnešeno v pozive sudo, ko je to omogočeno v razdelku Terminal",
@@ -2527,7 +2530,17 @@
         "features": "Funkcije",
         "otherProtocols": "Drugi protokoli",
         "more": "Več",
-        "theTestRunsFromThis": "Preizkus se izvaja iz tega {{deviceWord}}. Ta gostitelj se poveže prek strežnika, zato lahko deluje tudi, ko {{deviceWord}} ne more doseči strežnika."
+        "theTestRunsFromThis": "Preizkus se izvaja iz tega {{deviceWord}}. Ta gostitelj se poveže prek strežnika, zato lahko deluje tudi, ko {{deviceWord}} ne more doseči strežnika.",
+        "saveAndConnect": "Shrani in poveži",
+        "delete": "Izbriši",
+        "fixProblems_one": "Odpravi {{count}} težavo",
+        "fixProblems_two": "Odpravi {{count}} težavi",
+        "fixProblems_few": "Odpravi {{count}} težave",
+        "fixProblems_other": "Odpravi {{count}} težav",
+        "test": "Preizkus",
+        "stopTest": "Ustavi preizkus",
+        "authentication": "Overitev",
+        "sections": "Sekcije urejevalnika"
       },
       "jumpHostsField": {
         "jumpHosts": "Vmesni gostitelji",
@@ -2674,7 +2687,8 @@
         "hideSubHosts_one": "Skrij {{count}} podgostitelja od {{name}}",
         "hideSubHosts_two": "Skrij {{count}} podgostitelja od {{name}}",
         "hideSubHosts_few": "Skrij {{count}} podgostitelje od {{name}}",
-        "hideSubHosts_other": "Skrij {{count}} podgostiteljev od {{name}}"
+        "hideSubHosts_other": "Skrij {{count}} podgostiteljev od {{name}}",
+        "menu": "Več dejanj za {{name}}"
       },
       "hostList": {
         "folderHosts": "Mapa {{name}}, {{total}} gostiteljev"
@@ -2749,7 +2763,13 @@
     "movedOutOfFolders": "Premaknjeno iz map",
     "movedUnder": "Premaknjeno pod {{value}}",
     "openTerminals": "Odprti terminali",
-    "theHost": "gostitelj"
+    "theHost": "gostitelj",
+    "pin": "Pripni",
+    "unpin": "Odpni",
+    "pinnedDone": "Pripeto",
+    "unpinnedDone": "Odpnito",
+    "deletedDone": "Izbrisano",
+    "filters": "Filtri in oznake"
   },
   "link": {
     "accountSteps": {

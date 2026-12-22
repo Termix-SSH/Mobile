@@ -311,7 +311,7 @@
       "port": "พอร์ต",
       "thePortAfterTheAddress": "พอร์ตที่อยู่หลังที่อยู่",
       "hostIcon": "ไอคอนโฮสต์",
-      "theIconSetOnThe": "ไอคอนที่ตั้งบนโฮสต์",
+      "theIconSetOnThe": "ไอคอนที่ตั้งบนโฮสต์ หรือโลโก้ระบบปฏิบัติการ",
       "pinIcon": "ไอคอนปักหมุด",
       "marksPinnedHosts": "แสดงโฮสต์ที่ปักหมุด",
       "sharedBadge": "ป้ายแชร์",
@@ -323,7 +323,7 @@
       "cpuAndRam": "CPU และ RAM",
       "liveUsageBarsOnOnline": "แถบการใช้งานแบบเรียลไทม์บนโฮสต์ออนไลน์",
       "statusColors": "สีสถานะ",
-      "greenBarWhenOnlineRed": "แถบสีเขียวเมื่อออนไลน์ สีแดงเมื่อออฟไลน์"
+      "greenBarWhenOnlineRed": "จุดสีเขียวเมื่อออนไลน์ สีแดงเมื่อออฟไลน์"
     },
     "uiPrefs": {
       "small": "เล็ก",
@@ -1310,7 +1310,9 @@
     "register": {
       "hostDefaults": "ค่าเริ่มต้นของโฮสต์",
       "portUserAndOptionsFor": "พอร์ต ผู้ใช้ และตัวเลือกสำหรับโฮสต์ใหม่"
-    }
+    },
+    "defaults": "ค่าเริ่มต้น",
+    "pluginSettings": "การตั้งค่าปลั๊กอิน"
   },
   "hostMetrics": {
     "historyCard": {
@@ -2342,7 +2344,8 @@
       "willBePermanentlyDeletedHosts": "\"{{name}}\" จะถูกลบอย่างถาวร โฮสต์ที่ใช้ข้อมูลนี้จะสูญเสียข้อมูลประจำตัวที่บันทึกไว้",
       "cancel": "ยกเลิก",
       "hostCount_other": "{{count}} โฮสต์",
-      "sshKey": "คีย์ SSH"
+      "sshKey": "คีย์ SSH",
+      "password": "รหัสผ่าน"
     },
     "credentials": {
       "credentialEditor": {
@@ -2431,7 +2434,7 @@
         "connectsWithTailscaleSshNo": "เชื่อมต่อด้วย Tailscale SSH ไม่เก็บรหัสผ่านหรือคีย์",
         "tailscaleIsNotOnFor": "Tailscale ไม่ได้เปิดใช้งานสำหรับ {{value}} โฮสต์นี้จะเก็บข้อมูลการลงชื่อเข้าใช้ Tailscale ไว้",
         "unchangedIfBlank": "จะไม่เปลี่ยนแปลงหากเว้นว่าง",
-        "noCredentialsYetTapThe": "ยังไม่มีข้อมูลรับรอง แตะไอคอนคีย์ในโฮสต์เพื่อเพิ่ม",
+        "noCredentialsYetTapThe": "ยังไม่มีข้อมูลเข้าสู่ระบบ เพิ่มได้ที่เมนูเพิ่มเติม แล้วเลือกข้อมูลเข้าสู่ระบบ",
         "useCredential": "ใช้ข้อมูลรับรอง {{name}}",
         "sudoPassword": "รหัสผ่าน sudo",
         "typedIntoSudoPromptsWhen": "ป้อนลงในช่องขอสิทธิ์ sudo เมื่อส่วนเทอร์มินัลเปิดใช้งานไว้",
@@ -2482,7 +2485,14 @@
         "features": "ฟีเจอร์",
         "otherProtocols": "โปรโตคอลอื่นๆ",
         "more": "เพิ่มเติม",
-        "theTestRunsFromThis": "การทดสอบจะทำงานจาก {{deviceWord}} นี้ โฮสต์นี้เชื่อมต่อผ่านเซิร์ฟเวอร์ ดังนั้นจึงยังคงใช้งานได้แม้ว่า {{deviceWord}} จะไม่สามารถเข้าถึงได้"
+        "theTestRunsFromThis": "การทดสอบจะทำงานจาก {{deviceWord}} นี้ โฮสต์นี้เชื่อมต่อผ่านเซิร์ฟเวอร์ ดังนั้นจึงยังคงใช้งานได้แม้ว่า {{deviceWord}} จะไม่สามารถเข้าถึงได้",
+        "saveAndConnect": "บันทึกและเชื่อมต่อ",
+        "delete": "ลบ",
+        "fixProblems_other": "แก้ไข {{count}} ปัญหา",
+        "test": "ทดสอบ",
+        "stopTest": "หยุดการทดสอบ",
+        "authentication": "การตรวจสอบสิทธิ์",
+        "sections": "ส่วนต่างๆ ของตัวแก้ไข"
       },
       "jumpHostsField": {
         "jumpHosts": "Jump hosts",
@@ -2623,7 +2633,8 @@
         "shared": "แชร์",
         "drag": "ลาก {{name}}",
         "showSubHosts_other": "แสดง {{count}} โฮสต์ย่อยของ {{name}}",
-        "hideSubHosts_other": "ซ่อน {{count}} โฮสต์ย่อยของ {{name}}"
+        "hideSubHosts_other": "ซ่อน {{count}} โฮสต์ย่อยของ {{name}}",
+        "menu": "การดำเนินการเพิ่มเติมสำหรับ {{name}}"
       },
       "hostList": {
         "folderHosts": "โฟลเดอร์ {{name}}, {{total}} โฮสต์"
@@ -2692,7 +2703,13 @@
     "movedOutOfFolders": "已移出文件夹",
     "movedUnder": "已移动到 {{value}} 下",
     "openTerminals": "打开终端",
-    "theHost": "主机"
+    "theHost": "主机",
+    "pin": "ปักหมุด",
+    "unpin": "ยกเลิกปักหมุด",
+    "pinnedDone": "ปักหมุดแล้ว",
+    "unpinnedDone": "ยกเลิกปักหมุดแล้ว",
+    "deletedDone": "ลบแล้ว",
+    "filters": "ตัวกรองและแท็ก"
   },
   "link": {
     "accountSteps": {

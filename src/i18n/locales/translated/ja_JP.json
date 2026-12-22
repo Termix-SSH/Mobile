@@ -311,7 +311,7 @@
       "port": "ポート",
       "thePortAfterTheAddress": "アドレスの後のポート",
       "hostIcon": "ホストアイコン",
-      "theIconSetOnThe": "ホストに設定されたアイコン",
+      "theIconSetOnThe": "ホストに設定されたアイコン、または OS のロゴ",
       "pinIcon": "ピン留めアイコン",
       "marksPinnedHosts": "ピン留めされたホストを示します",
       "sharedBadge": "共有バッジ",
@@ -323,7 +323,7 @@
       "cpuAndRam": "CPU と RAM",
       "liveUsageBarsOnOnline": "オンラインホストのライブ使用量バー",
       "statusColors": "ステータスカラー",
-      "greenBarWhenOnlineRed": "オンライン時は緑、オフライン時は赤のバー"
+      "greenBarWhenOnlineRed": "オンライン時は緑、オフライン時は赤のドット"
     },
     "uiPrefs": {
       "small": "小",
@@ -1310,7 +1310,9 @@
     "register": {
       "hostDefaults": "ホストのデフォルト",
       "portUserAndOptionsFor": "新しいホスト用のポート、ユーザー、オプション"
-    }
+    },
+    "defaults": "デフォルト設定",
+    "pluginSettings": "プラグイン設定"
   },
   "hostMetrics": {
     "historyCard": {
@@ -2342,7 +2344,8 @@
       "willBePermanentlyDeletedHosts": "\"{{name}}\" は完全に削除されます。これを使用しているホストは保存された資格情報を失います。",
       "cancel": "キャンセル",
       "hostCount_other": "{{count}} 台のホスト",
-      "sshKey": "SSH キー"
+      "sshKey": "SSH キー",
+      "password": "パスワード"
     },
     "credentials": {
       "credentialEditor": {
@@ -2431,7 +2434,7 @@
         "connectsWithTailscaleSshNo": "Tailscale SSH で接続します。パスワードやキーは保存されません。",
         "tailscaleIsNotOnFor": "{{value}} では Tailscale が有効ではありません。このホストは Tailscale のサインイン情報を保持します。",
         "unchangedIfBlank": "空白の場合は変更なし",
-        "noCredentialsYetTapThe": "認証情報がまだありません。[ホスト] のキーアイコンをタップして追加してください。",
+        "noCredentialsYetTapThe": "認証情報はまだありません。「もっと」>「認証情報」から追加してください。",
         "useCredential": "資格情報 {{name}} を使用する",
         "sudoPassword": "Sudo パスワード",
         "typedIntoSudoPromptsWhen": "ターミナルセクションで有効にすると、sudo プロンプトに入力されます",
@@ -2482,7 +2485,14 @@
         "features": "機能",
         "otherProtocols": "その他のプロトコル",
         "more": "もっと",
-        "theTestRunsFromThis": "テストはこの {{deviceWord}} から実行されます。このホストはサーバー経由で接続するため、{{deviceWord}} が到達できない場合でも動作する可能性があります。"
+        "theTestRunsFromThis": "テストはこの {{deviceWord}} から実行されます。このホストはサーバー経由で接続するため、{{deviceWord}} が到達できない場合でも動作する可能性があります。",
+        "saveAndConnect": "保存して接続",
+        "delete": "削除",
+        "fixProblems_other": "{{count}} 個の問題を修正",
+        "test": "テスト",
+        "stopTest": "テストを停止",
+        "authentication": "認証",
+        "sections": "エディタのセクション"
       },
       "jumpHostsField": {
         "jumpHosts": "ジャンプホスト",
@@ -2623,7 +2633,8 @@
         "shared": "共有",
         "drag": "{{name}} をドラッグ",
         "showSubHosts_other": "{{name}} の {{count}} 件のサブホストを表示",
-        "hideSubHosts_other": "{{name}} の {{count}} 件のサブホストを非表示"
+        "hideSubHosts_other": "{{name}} の {{count}} 件のサブホストを非表示",
+        "menu": "{{name}} のその他の操作"
       },
       "hostList": {
         "folderHosts": "フォルダ {{name}}、{{total}} 件のホスト"
@@ -2692,7 +2703,13 @@
     "movedOutOfFolders": "フォルダから移動しました",
     "movedUnder": "{{value}} の下に移動しました",
     "openTerminals": "ターミナルを開く",
-    "theHost": "ホスト"
+    "theHost": "ホスト",
+    "pin": "ピン留め",
+    "unpin": "ピン留め解除",
+    "pinnedDone": "ピン留めしました",
+    "unpinnedDone": "ピン留めを解除しました",
+    "deletedDone": "削除しました",
+    "filters": "フィルターとタグ"
   },
   "link": {
     "accountSteps": {

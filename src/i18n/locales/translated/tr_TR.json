@@ -311,7 +311,7 @@
       "port": "Port",
       "thePortAfterTheAddress": "Adresten sonraki port",
       "hostIcon": "Sunucu simgesi",
-      "theIconSetOnThe": "Sunucuya ayarlanan simge",
+      "theIconSetOnThe": "Ana bilgisayarda ayarlanan simge veya işletim sistemi logosu",
       "pinIcon": "Sabit simge",
       "marksPinnedHosts": "Sabitlenmiş sunucuları işaretler",
       "sharedBadge": "Paylaşılan rozeti",
@@ -323,7 +323,7 @@
       "cpuAndRam": "CPU ve RAM",
       "liveUsageBarsOnOnline": "Çevrimiçi sunucularda canlı kullanım çubukları",
       "statusColors": "Durum renkleri",
-      "greenBarWhenOnlineRed": "Çevrimiçi olduğunda yeşil, çevrimdışı olduğunda kırmızı çubuk"
+      "greenBarWhenOnlineRed": "Çevrimiçi olduğunda yeşil nokta, çevrimdışı olduğunda kırmızı"
     },
     "uiPrefs": {
       "small": "Küçük",
@@ -1318,7 +1318,9 @@
     "register": {
       "hostDefaults": "Sunucu varsayılanları",
       "portUserAndOptionsFor": "Yeni sunucular için bağlantı noktası, kullanıcı ve seçenekler"
-    }
+    },
+    "defaults": "Varsayılanlar",
+    "pluginSettings": "Eklenti ayarları"
   },
   "hostMetrics": {
     "historyCard": {
@@ -2357,7 +2359,8 @@
       "cancel": "İptal",
       "hostCount_one": "{{count}} ana bilgisayar",
       "hostCount_other": "{{count}} ana bilgisayar",
-      "sshKey": "SSH anahtarı"
+      "sshKey": "SSH anahtarı",
+      "password": "Şifre"
     },
     "credentials": {
       "credentialEditor": {
@@ -2446,7 +2449,7 @@
         "connectsWithTailscaleSshNo": "Tailscale SSH ile bağlanır. Şifre veya anahtar saklanmaz.",
         "tailscaleIsNotOnFor": "{{value}} için Tailscale açık değil. Bu sunucu Tailscale oturum açma bilgilerini korur.",
         "unchangedIfBlank": "Boş bırakılırsa değiştirilmez",
-        "noCredentialsYetTapThe": "Henüz kimlik bilgisi yok. Eklemek için Sunucular'daki anahtar simgesine dokunun.",
+        "noCredentialsYetTapThe": "Henüz kimlik bilgisi yok. Daha Fazla > Kimlik Bilgileri bölümünden ekleyin.",
         "useCredential": "{{name}} kimlik bilgilerini kullan",
         "sudoPassword": "Sudo şifresi",
         "typedIntoSudoPromptsWhen": "Terminal bölümü bunu etkinleştirdiğinde sudo istemlerine yazılır",
@@ -2497,7 +2500,15 @@
         "features": "Özellikler",
         "otherProtocols": "Diğer protokoller",
         "more": "Daha fazla",
-        "theTestRunsFromThis": "Test bu {{deviceWord}} üzerinden çalışır. Bu ana makine sunucu üzerinden bağlanır, bu nedenle {{deviceWord}} ona ulaşamadığında bile çalışmaya devam edebilir."
+        "theTestRunsFromThis": "Test bu {{deviceWord}} üzerinden çalışır. Bu ana makine sunucu üzerinden bağlanır, bu nedenle {{deviceWord}} ona ulaşamadığında bile çalışmaya devam edebilir.",
+        "saveAndConnect": "Kaydet ve bağlan",
+        "delete": "Sil",
+        "fixProblems_one": "{{count}} sorunu düzelt",
+        "fixProblems_other": "{{count}} sorunu düzelt",
+        "test": "Test et",
+        "stopTest": "Testi durdur",
+        "authentication": "Kimlik Doğrulama",
+        "sections": "Düzenleyici bölümleri"
       },
       "jumpHostsField": {
         "jumpHosts": "Atlayıcı ana makineler",
@@ -2548,11 +2559,11 @@
       "unpin": "Sabitlemeyi kaldır",
       "pinToHome": "Ana Sayfaya Sabitle",
       "select": "Seç",
-      "editHost": "Ana Bilgisayarı Düzenle",
-      "copyAddress": "Adresi Kopyala",
-      "addSubHost": "Alt Ana Bilgisayar Ekle",
-      "cloneHost": "Ana Bilgisayarı Klonla",
-      "deleteHost": "Ana Bilgisayarı Sil",
+      "editHost": "Ana bilgisayarı düzenle",
+      "copyAddress": "Adresi kopyala",
+      "addSubHost": "Alt ana bilgisayar ekle",
+      "cloneHost": "Ana bilgisayarı kopyala",
+      "deleteHost": "Ana bilgisayarı sil",
       "connectThroughTheServer": "Sunucu üzerinden bağlan",
       "connectFromThis": "Bu {{deviceWord}} üzerinden bağlan"
     },
@@ -2640,7 +2651,8 @@
         "showSubHosts_one": "{{name}}'in {{count}} alt ana bilgisayarını göster",
         "showSubHosts_other": "{{name}}'in {{count}} alt ana bilgisayarını göster",
         "hideSubHosts_one": "{{name}}'in {{count}} alt ana bilgisayarını gizle",
-        "hideSubHosts_other": "{{name}}'in {{count}} alt ana bilgisayarını gizle"
+        "hideSubHosts_other": "{{name}}'in {{count}} alt ana bilgisayarını gizle",
+        "menu": "{{name}} için daha fazla işlem"
       },
       "hostList": {
         "folderHosts": "{{name}} klasörü, {{total}} ana bilgisayar"
@@ -2657,7 +2669,7 @@
       "username": "Kullanıcı adı",
       "password": "Şifre",
       "key": "Anahtar",
-      "privateKey": "Özel Anahtar",
+      "privateKey": "Özel anahtar",
       "saveToMyHosts": "Sunucularımı kaydet",
       "keepThisHostAfterConnecting": "Bağlandıktan sonra bu sunucuyu koru",
       "cancel": "İptal",
@@ -2711,7 +2723,13 @@
     "movedOutOfFolders": "Klasörlerden çıkarıldı",
     "movedUnder": "{{value}} altına taşındı",
     "openTerminals": "Açık terminaller",
-    "theHost": "sunucu"
+    "theHost": "sunucu",
+    "pin": "Sabitle",
+    "unpin": "Sabitlemeyi kaldır",
+    "pinnedDone": "Sabitlendi",
+    "unpinnedDone": "Sabitleme kaldırıldı",
+    "deletedDone": "Silindi",
+    "filters": "Filtreler ve etiketler"
   },
   "link": {
     "accountSteps": {

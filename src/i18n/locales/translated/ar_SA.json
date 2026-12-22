@@ -311,7 +311,7 @@
       "port": "المنفذ",
       "thePortAfterTheAddress": "المنفذ بعد العنوان",
       "hostIcon": "أيقونة المضيف",
-      "theIconSetOnThe": "الأيقونة المحددة على المضيف",
+      "theIconSetOnThe": "أيقونة المضيف، أو شعار نظام التشغيل الخاص به",
       "pinIcon": "تثبيت الأيقونة",
       "marksPinnedHosts": "يحدد المضيفين المثبتين",
       "sharedBadge": "شارة المشاركة",
@@ -323,7 +323,7 @@
       "cpuAndRam": "وحدة المعالجة المركزية والذاكرة العشوائية",
       "liveUsageBarsOnOnline": "أشرطة الاستخدام المباشرة على المضيفين المتصلين",
       "statusColors": "ألوان الحالة",
-      "greenBarWhenOnlineRed": "شريط أخضر عند الاتصال، وأحمر عند الانقطاع"
+      "greenBarWhenOnlineRed": "نقطة خضراء عند الاتصال، وحمراء عند الانقطاع"
     },
     "uiPrefs": {
       "small": "صغير",
@@ -1350,7 +1350,9 @@
     "register": {
       "hostDefaults": "الإعدادات الافتراضية للمضيفين",
       "portUserAndOptionsFor": "المنفذ والمستخدم والخيارات للمضيفين الجدد"
-    }
+    },
+    "defaults": "الإعدادات الافتراضية",
+    "pluginSettings": "إعدادات الإضافة"
   },
   "hostMetrics": {
     "historyCard": {
@@ -2417,7 +2419,8 @@
       "hostCount_few": "{{count}} مضيفين",
       "hostCount_many": "{{count}} مضيفًا",
       "hostCount_other": "{{count}} مضيف",
-      "sshKey": "مفتاح SSH"
+      "sshKey": "مفتاح SSH",
+      "password": "كلمة المرور"
     },
     "credentials": {
       "credentialEditor": {
@@ -2506,7 +2509,7 @@
         "connectsWithTailscaleSshNo": "يتصل عبر Tailscale SSH. لا يتم الاحتفاظ بكلمة مرور أو مفتاح.",
         "tailscaleIsNotOnFor": "Tailscale غير مفعّل لـ {{value}}. يحتفظ هذا المضيف بتسجيل الدخول الخاص بـ Tailscale.",
         "unchangedIfBlank": "يظل دون تغيير إذا كان فارغاً",
-        "noCredentialsYetTapThe": "لا توجد بيانات اعتماد بعد. انقر على أيقونة المفتاح في المضيفين لإضافة واحدة.",
+        "noCredentialsYetTapThe": "لا توجد بيانات اعتماد بعد. أضف واحدة من خلال المزيد، ثم بيانات الاعتماد.",
         "useCredential": "استخدام بيانات الاعتماد {{name}}",
         "sudoPassword": "كلمة مرور sudo",
         "typedIntoSudoPromptsWhen": "يتم إدخالها في مطالبات sudo عندما يقوم قسم المحطة الطرفية بتفعيل ذلك",
@@ -2557,7 +2560,19 @@
         "features": "الميزات",
         "otherProtocols": "بروتوكولات أخرى",
         "more": "المزيد",
-        "theTestRunsFromThis": "يتم تشغيل الاختبار من هذا {{deviceWord}}. يتصل هذا المضيف عبر الخادم، لذا يمكنه الاستمرار في العمل عندما لا يتمكن {{deviceWord}} من الوصول إليه."
+        "theTestRunsFromThis": "يتم تشغيل الاختبار من هذا {{deviceWord}}. يتصل هذا المضيف عبر الخادم، لذا يمكنه الاستمرار في العمل عندما لا يتمكن {{deviceWord}} من الوصول إليه.",
+        "saveAndConnect": "حفظ والاتصال",
+        "delete": "حذف",
+        "fixProblems_zero": "إصلاح {{count}} مشكلة",
+        "fixProblems_one": "إصلاح {{count}} مشكلة",
+        "fixProblems_two": "إصلاح {{count}} مشكلتين",
+        "fixProblems_few": "إصلاح {{count}} مشاكل",
+        "fixProblems_many": "إصلاح {{count}} مشكلة",
+        "fixProblems_other": "إصلاح {{count}} مشكلة",
+        "test": "اختبار",
+        "stopTest": "إيقاف الاختبار",
+        "authentication": "المصادقة",
+        "sections": "أقسام المحرر"
       },
       "jumpHostsField": {
         "jumpHosts": "مضيفي القفز",
@@ -2708,7 +2723,8 @@
         "hideSubHosts_two": "إخفاء {{count}} مضيفين فرعيين من {{name}}",
         "hideSubHosts_few": "إخفاء {{count}} مضيفين فرعيين من {{name}}",
         "hideSubHosts_many": "إخفاء {{count}} مضيفًا فرعيًا من {{name}}",
-        "hideSubHosts_other": "إخفاء {{count}} مضيف فرعي من {{name}}"
+        "hideSubHosts_other": "إخفاء {{count}} مضيف فرعي من {{name}}",
+        "menu": "المزيد من الإجراءات لـ {{name}}"
       },
       "hostList": {
         "folderHosts": "مجلد {{name}}، {{total}} مضيف"
@@ -2787,7 +2803,13 @@
     "movedOutOfFolders": "تم النقل خارج المجلدات",
     "movedUnder": "تم النقل تحت {{value}}",
     "openTerminals": "المحطات المفتوحة",
-    "theHost": "المضيف"
+    "theHost": "المضيف",
+    "pin": "تثبيت",
+    "unpin": "إلغاء التثبيت",
+    "pinnedDone": "تم التثبيت",
+    "unpinnedDone": "تم إلغاء التثبيت",
+    "deletedDone": "تم الحذف",
+    "filters": "الفلاتر والوسوم"
   },
   "link": {
     "accountSteps": {

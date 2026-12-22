@@ -311,7 +311,7 @@
       "port": "פורט",
       "thePortAfterTheAddress": "הפורט אחרי הכתובת",
       "hostIcon": "סמל מארח",
-      "theIconSetOnThe": "הסמל שנקבע למארח",
+      "theIconSetOnThe": "סט האייקונים של המארח, או לוגו מערכת ההפעלה שלו",
       "pinIcon": "סמל סימון",
       "marksPinnedHosts": "מסמן מארחים שמוקמו",
       "sharedBadge": "תגית שיתוף",
@@ -323,7 +323,7 @@
       "cpuAndRam": "מעבד וזיכרון",
       "liveUsageBarsOnOnline": "סרגלי שימוש חיים במארחים מחוברים",
       "statusColors": "צבעי סטטוס",
-      "greenBarWhenOnlineRed": "סרגל ירוק כשמתחבר, אדום כשלא מחובר"
+      "greenBarWhenOnlineRed": "נקודה ירוקה כאשר מחובר, אדומה כאשר לא מחובר"
     },
     "uiPrefs": {
       "small": "קטן",
@@ -1326,7 +1326,9 @@
     "register": {
       "hostDefaults": "ברירות מחדל למארחים",
       "portUserAndOptionsFor": "פורט, משתמש ואפשרויות למארחים חדשים"
-    }
+    },
+    "defaults": "ברירות מחדל",
+    "pluginSettings": "הגדרות תוסף"
   },
   "hostMetrics": {
     "historyCard": {
@@ -2372,7 +2374,8 @@
       "hostCount_one": "{{count}} מארח",
       "hostCount_two": "{{count}} מארחים",
       "hostCount_other": "{{count}} מארחים",
-      "sshKey": "מפתח SSH"
+      "sshKey": "מפתח SSH",
+      "password": "סיסמה"
     },
     "credentials": {
       "credentialEditor": {
@@ -2461,7 +2464,7 @@
         "connectsWithTailscaleSshNo": "מתחבר עם Tailscale SSH. אין שמירה של סיסמה או מפתח.",
         "tailscaleIsNotOnFor": "Tailscale לא פעיל עבור {{value}}. שרת זה שומר את התחברות ה-Tailscale שלו.",
         "unchangedIfBlank": "לא משתנה אם ריק",
-        "noCredentialsYetTapThe": "אין אישורי זהות עדיין. לחץ על סמל המפתח בשרתים כדי להוסיף אחד.",
+        "noCredentialsYetTapThe": "אין פרטי כניסה עדיין. הוסף אחד תחת עוד, ואז פרטי כניסה.",
         "useCredential": "השתמש באישור {{name}}",
         "sudoPassword": "סיסמת sudo",
         "typedIntoSudoPromptsWhen": "מוקלד בקריאות sudo כאשר חלק הטרמינל מפעיל זאת",
@@ -2512,7 +2515,16 @@
         "features": "תכונות",
         "otherProtocols": "פרוטוקולים אחרים",
         "more": "עוד",
-        "theTestRunsFromThis": "הבדיקה מתבצעת מ-{{deviceWord}} זה. מארח זה מתחבר דרך השרת, כך שהוא עדיין יכול לעבוד כאשר {{deviceWord}} זה לא יכול להגיע אליו."
+        "theTestRunsFromThis": "הבדיקה מתבצעת מ-{{deviceWord}} זה. מארח זה מתחבר דרך השרת, כך שהוא עדיין יכול לעבוד כאשר {{deviceWord}} זה לא יכול להגיע אליו.",
+        "saveAndConnect": "שמור וחבר",
+        "delete": "מחק",
+        "fixProblems_one": "תקן {{count}} בעיה",
+        "fixProblems_two": "תקן {{count}} בעיות",
+        "fixProblems_other": "תקן {{count}} בעיות",
+        "test": "בדוק",
+        "stopTest": "עצור בדיקה",
+        "authentication": "אימות",
+        "sections": "קטעי עורך"
       },
       "jumpHostsField": {
         "jumpHosts": "מארחי קפיצה",
@@ -2563,11 +2575,11 @@
       "unpin": "בטל עיגון",
       "pinToHome": "עגן לדף הבית",
       "select": "בחר",
-      "editHost": "ערוך שרת",
+      "editHost": "ערוך מארח",
       "copyAddress": "העתק כתובת",
-      "addSubHost": "הוסף שרת משני",
-      "cloneHost": "שכפל שרת",
-      "deleteHost": "מחק שרת",
+      "addSubHost": "הוסף תת-מארח",
+      "cloneHost": "שכפל מארח",
+      "deleteHost": "מחק מארח",
       "connectThroughTheServer": "התחבר דרך השרת",
       "connectFromThis": "התחבר מ-{{deviceWord}} זה"
     },
@@ -2657,7 +2669,8 @@
         "showSubHosts_other": "הצג {{count}} תת-מארחים של {{name}}",
         "hideSubHosts_one": "הסתר {{count}} תת-מארח של {{name}}",
         "hideSubHosts_two": "הסתר {{count}} תת-מארחים של {{name}}",
-        "hideSubHosts_other": "הסתר {{count}} תת-מארחים של {{name}}"
+        "hideSubHosts_other": "הסתר {{count}} תת-מארחים של {{name}}",
+        "menu": "פעולות נוספות עבור {{name}}"
       },
       "hostList": {
         "folderHosts": "תיקייה {{name}}, {{total}} מארחים"
@@ -2730,7 +2743,13 @@
     "movedOutOfFolders": "הועבר מחוץ לתיקיות",
     "movedUnder": "הועבר מתחת ל-{{value}}",
     "openTerminals": "טרמינלים פתוחים",
-    "theHost": "המארח"
+    "theHost": "המארח",
+    "pin": "צמד",
+    "unpin": "בטל צימוד",
+    "pinnedDone": "מצומד",
+    "unpinnedDone": "צימוד בוטל",
+    "deletedDone": "נמחק",
+    "filters": "מסננים ותגיות"
   },
   "link": {
     "accountSteps": {

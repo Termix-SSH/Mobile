@@ -311,7 +311,7 @@
       "port": "पोर्ट",
       "thePortAfterTheAddress": "पते के बाद पोर्ट",
       "hostIcon": "होस्ट आइकन",
-      "theIconSetOnThe": "होस्ट पर सेट आइकन",
+      "theIconSetOnThe": "होस्ट पर सेट आइकन, या उसका OS लोगो",
       "pinIcon": "पिन आइकन",
       "marksPinnedHosts": "पिन किए गए होस्ट्स को चिह्नित करता है",
       "sharedBadge": "शेयर किया गया बैज",
@@ -323,7 +323,7 @@
       "cpuAndRam": "CPU और RAM",
       "liveUsageBarsOnOnline": "ऑनलाइन होस्ट्स पर लाइव उपयोग बार",
       "statusColors": "स्थिति रंग",
-      "greenBarWhenOnlineRed": "ऑनलाइन होने पर हरा बार, ऑफ़लाइन होने पर लाल"
+      "greenBarWhenOnlineRed": "ऑनलाइन होने पर हरा बिंदु, ऑफलाइन होने पर लाल"
     },
     "uiPrefs": {
       "small": "छोटा",
@@ -1318,7 +1318,9 @@
     "register": {
       "hostDefaults": "होस्ट डिफ़ॉल्ट",
       "portUserAndOptionsFor": "नए होस्ट के लिए पोर्ट, उपयोगकर्ता और विकल्प"
-    }
+    },
+    "defaults": "डिफ़ॉल्ट सेटिंग्स",
+    "pluginSettings": "प्लगइन सेटिंग्स"
   },
   "hostMetrics": {
     "historyCard": {
@@ -2357,7 +2359,8 @@
       "cancel": "रद्द करें",
       "hostCount_one": "{{count}} होस्ट",
       "hostCount_other": "{{count}} होस्ट",
-      "sshKey": "SSH की"
+      "sshKey": "SSH की",
+      "password": "पासवर्ड"
     },
     "credentials": {
       "credentialEditor": {
@@ -2446,7 +2449,7 @@
         "connectsWithTailscaleSshNo": "Tailscale SSH के साथ कनेक्ट करता है। कोई पासवर्ड या की सहेजी नहीं जाती।",
         "tailscaleIsNotOnFor": "{{value}} के लिए Tailscale चालू नहीं है। यह होस्ट अपना Tailscale साइन इन रखता है।",
         "unchangedIfBlank": "खाली होने पर अपरिवर्तित",
-        "noCredentialsYetTapThe": "अभी तक कोई प्रमाणपत्र नहीं। एक जोड़ने के लिए होस्ट में की आइकन पर टैप करें।",
+        "noCredentialsYetTapThe": "अभी तक कोई क्रेडेंशियल नहीं। 'और' के तहत 'क्रेडेंशियल' में एक जोड़ें।",
         "useCredential": "सिद्धांत {{name}} का उपयोग करें",
         "sudoPassword": "Sudo पासवर्ड",
         "typedIntoSudoPromptsWhen": "जब टर्मिनल सेक्शन इसे चालू करता है तो sudo प्रॉम्प्ट में टाइप किया जाता है",
@@ -2497,7 +2500,15 @@
         "features": "विशेषताएं",
         "otherProtocols": "अन्य प्रोटोकॉल",
         "more": "और",
-        "theTestRunsFromThis": "परीक्षण इस {{deviceWord}} से चलता है। यह होस्ट सर्वर के माध्यम से कनेक्ट करता है, इसलिए यह तब भी काम कर सकता है जब {{deviceWord}} इसे नहीं पहुंच पाता।"
+        "theTestRunsFromThis": "परीक्षण इस {{deviceWord}} से चलता है। यह होस्ट सर्वर के माध्यम से कनेक्ट करता है, इसलिए यह तब भी काम कर सकता है जब {{deviceWord}} इसे नहीं पहुंच पाता।",
+        "saveAndConnect": "सेव करें और कनेक्ट करें",
+        "delete": "हटाएं",
+        "fixProblems_one": "{{count}} समस्या ठीक करें",
+        "fixProblems_other": "{{count}} समस्याएं ठीक करें",
+        "test": "टेस्ट करें",
+        "stopTest": "टेस्ट रोकें",
+        "authentication": "प्रमाणीकरण",
+        "sections": "एडिटर सेक्शन"
       },
       "jumpHostsField": {
         "jumpHosts": "जंप होस्ट",
@@ -2550,7 +2561,7 @@
       "select": "चुनें",
       "editHost": "होस्ट संपादित करें",
       "copyAddress": "पता कॉपी करें",
-      "addSubHost": "उप-होस्ट जोड़ें",
+      "addSubHost": "सब-होस्ट जोड़ें",
       "cloneHost": "होस्ट क्लोन करें",
       "deleteHost": "होस्ट हटाएं",
       "connectThroughTheServer": "सर्वर के माध्यम से कनेक्ट करें",
@@ -2640,7 +2651,8 @@
         "showSubHosts_one": "{{name}} का {{count}} उप-होस्ट दिखाएं",
         "showSubHosts_other": "{{name}} के {{count}} उप-होस्ट दिखाएं",
         "hideSubHosts_one": "{{name}} का {{count}} उप-होस्ट छिपाएं",
-        "hideSubHosts_other": "{{name}} के {{count}} उप-होस्ट छिपाएं"
+        "hideSubHosts_other": "{{name}} के {{count}} उप-होस्ट छिपाएं",
+        "menu": "{{name}} के लिए और एक्शन"
       },
       "hostList": {
         "folderHosts": "फ़ोल्डर {{name}}, {{total}} होस्ट"
@@ -2711,7 +2723,13 @@
     "movedOutOfFolders": "फ़ोल्डर्स से बाहर स्थानांतरित किया गया",
     "movedUnder": "{{value}} के नीचे स्थानांतरित किया गया",
     "openTerminals": "खुले टर्मिनल",
-    "theHost": "होस्ट"
+    "theHost": "होस्ट",
+    "pin": "पिन करें",
+    "unpin": "पिन हटाएं",
+    "pinnedDone": "पिन किया गया",
+    "unpinnedDone": "पिन हटाया गया",
+    "deletedDone": "हटाया गया",
+    "filters": "फ़िल्टर और टैग"
   },
   "link": {
     "accountSteps": {
