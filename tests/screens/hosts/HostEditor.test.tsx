@@ -18,6 +18,7 @@ jest.mock("@/utils/toast", () => ({
   toast: { success: jest.fn(), error: jest.fn() },
 }));
 jest.mock("@/utils/window-class", () => ({
+  MEDIUM_MIN_WIDTH: 600,
   useWindowInfo: () => ({ isWide: mockWide }),
 }));
 jest.mock("@/contexts/ThemeContext", () => ({

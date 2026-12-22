@@ -102,7 +102,7 @@ export function NavRow({
         style={{ paddingLeft: SPACE[3] + depth * SPACE[3] }}
       >
         {icon ? (
-          <View className="w-4 shrink-0 items-center">{icon}</View>
+          <View className="min-w-4 shrink-0 items-center">{icon}</View>
         ) : null}
         <Text
           numberOfLines={1}

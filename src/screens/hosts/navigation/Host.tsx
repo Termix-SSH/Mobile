@@ -27,6 +27,7 @@ import { SIZES, SPACE } from "@/constants/tokens";
 import type { HostBadgeDef, HostRowDataDef } from "@/core/features";
 import { parseDataValue } from "@/core/data-values/data-value";
 import { useActiveAccount } from "@/core/accounts";
+import { useWindowInfo } from "@/utils/window-class";
 import { osLogoId, useHostOs } from "@/core/hosts/host-os";
 import { DataValues } from "@/ui/DataValues";
 import type { HostListPrefs } from "@/core/host-list-prefs";
@@ -106,6 +107,8 @@ function Host({
 }: HostProps) {
   const color = useThemeColor();
   const accountId = useActiveAccount().id;
+  // On a phone the badges would cut the name short, so they sit under it.
+  const wide = useWindowInfo().isWide;
   const online = status === "online";
   const tone: StatusTone = online
     ? prefs.statusColors
@@ -132,6 +135,8 @@ function Host({
   const address = `${prefs.showUsername && host.username ? `${host.username}@` : ""}${host.ip}${prefs.showPort && host.port ? `:${host.port}` : ""}`;
   const menu = onMenu ? () => onMenu(host) : undefined;
   const tags = prefs.showTags ? (host.tags ?? []) : [];
+  const protocolBadges = protocols.map((p) => <Badge key={p}>{p}</Badge>);
+  const under = !wide && protocols.length > 0;
 
   return (
     <ListRow
@@ -168,9 +173,7 @@ function Host({
           {prefs.showSharedBadge && host.shared ? (
             <Badge variant="accent">{t("hosts.navigation.host.shared")}</Badge>
           ) : null}
-          {protocols.map((p) => (
-            <Badge key={p}>{p}</Badge>
-          ))}
+          {wide ? protocolBadges : null}
         </>
       }
       meta={prefs.showAddress ? address : undefined}
@@ -213,9 +216,14 @@ function Host({
         </View>
       }
     >
-      {live.length > 0 || tags.length > 0 ? (
+      {live.length > 0 || tags.length > 0 || under ? (
         <View className={compact ? "gap-1" : "gap-1 pt-1"}>
           <DataValues values={live} />
+          {under ? (
+            <View className="flex-row flex-wrap items-center gap-1">
+              {protocolBadges}
+            </View>
+          ) : null}
           {tags.length > 0 ? (
             <View className="flex-row flex-wrap items-center gap-1">
               {tags.slice(0, 4).map((tag, i) => (

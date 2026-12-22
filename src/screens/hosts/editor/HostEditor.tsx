@@ -24,7 +24,7 @@ import {
 import { SIZES } from "@/constants/tokens";
 import { useOpenHost } from "@/screens/hosts/useOpenHost";
 import { useHostWrites } from "@/screens/hosts/useHostWrites";
-import { useWindowInfo } from "@/utils/window-class";
+import { MEDIUM_MIN_WIDTH, useWindowInfo } from "@/utils/window-class";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import {
   useHostEditorSections,
@@ -96,7 +96,10 @@ export default function HostEditor({
   const toggles = useHostToggles();
   const openHost = useOpenHost();
   const writes = useHostWrites(repos);
-  const wide = useWindowInfo().isWide;
+  // The section list needs room beside the form, which a sidebar can take.
+  const [room, setRoom] = useState(0);
+  const wide =
+    useWindowInfo().isWide && (room === 0 || room >= MEDIUM_MIN_WIDTH);
   const allSections = useHostEditorSections();
   const isEdit = !!host;
   const picksOrigin = account.kind === "server";
@@ -721,7 +724,10 @@ export default function HostEditor({
         />
       }
     >
-      <View className="flex-1 flex-row">
+      <View
+        className="flex-1 flex-row"
+        onLayout={(e) => setRoom(e.nativeEvent.layout.width)}
+      >
         {wide ? (
           <Pane tone="frame" edge="right" style={{ width: SIZES.sideList }}>
             <ScrollView
