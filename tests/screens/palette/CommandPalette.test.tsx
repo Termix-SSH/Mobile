@@ -23,7 +23,7 @@ jest.mock("react-native-safe-area-context", () => ({
 jest.mock("@/screens/tools/HostPicker", () => ({ HostPicker: () => null }));
 jest.mock("@/contexts/ThemeContext", () => ({
   useThemeColor: () => () => "#888",
-  useTheme: () => ({ resolvedTheme: "dark" }),
+  useTheme: () => ({ isDark: true }),
 }));
 jest.mock("@/contexts/TerminalSessionsContext", () => ({
   useTerminalSessions: () => ({ navigateToSessions: jest.fn() }),

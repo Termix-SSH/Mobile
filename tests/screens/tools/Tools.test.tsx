@@ -35,7 +35,7 @@ jest.mock("@/screens/shell/store", () => ({
 }));
 jest.mock("@/contexts/ThemeContext", () => ({
   useThemeColor: () => () => "#888",
-  useTheme: () => ({ resolvedTheme: "dark" }),
+  useTheme: () => ({ isDark: true }),
 }));
 jest.mock("@/contexts/TerminalSessionsContext", () => ({
   useTerminalSessions: () => ({ navigateToSessions: mockNavigate }),

@@ -22,7 +22,7 @@ jest.mock("@/utils/window-class", () => ({
 }));
 jest.mock("@/contexts/ThemeContext", () => ({
   useThemeColor: () => () => "#888",
-  useTheme: () => ({ resolvedTheme: "dark" }),
+  useTheme: () => ({ isDark: true }),
 }));
 jest.mock("@/ui/Confirm", () => ({
   useConfirm: () => jest.fn(async () => true),

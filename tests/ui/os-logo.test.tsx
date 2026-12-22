@@ -5,7 +5,7 @@ import { osLogoId } from "@/core/hosts/host-os";
 
 jest.mock("@/contexts/ThemeContext", () => ({
   useThemeColor: () => () => "#888888",
-  useTheme: () => ({ resolvedTheme: "dark" }),
+  useTheme: () => ({ isDark: true }),
 }));
 
 test("every OS we can name has a logo", () => {
