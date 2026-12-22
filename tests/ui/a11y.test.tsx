@@ -17,8 +17,6 @@ import { toast } from "@/utils/toast";
 
 jest.mock("@/contexts/ThemeContext", () => ({
   useThemeColor: () => () => "#888888",
-  useUiColors: () =>
-    new Proxy({}, { get: () => "#888888" }) as Record<string, string>,
   useTheme: () => ({ isDark: true }),
 }));
 jest.mock("sonner-native", () => {

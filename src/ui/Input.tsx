@@ -13,7 +13,7 @@ import {
   type TextInputProps,
   View,
 } from "react-native";
-import { FONT_SIZES, hitSlopFor, SIZES } from "@/constants/tokens";
+import { FONT_SIZES, hitSlopFor, SIZES, SPACE } from "@/constants/tokens";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { EyeClosedIcon, EyeIcon, SearchIcon, XIcon } from "@/ui/icons";
 import { t } from "@/i18n";
@@ -132,7 +132,7 @@ export const Input = forwardRef<TextInput, InputProps>(function Input(
             ? { fontSize: FONT_SIZE, lineHeight: LINE }
             : { fontSize: FONT_SIZE },
           multiline
-            ? { textAlignVertical: "top", minHeight: LINE + 6 }
+            ? { textAlignVertical: "top", minHeight: LINE + SPACE[2] }
             : { textAlignVertical: "center" },
           style,
         ]}

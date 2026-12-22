@@ -121,7 +121,10 @@ export function ToolTab({
             }
           : undefined
       }
-      style={{ height: PILL_HEIGHT, maxWidth: compact ? 150 : 180 }}
+      style={{
+        height: PILL_HEIGHT,
+        maxWidth: compact ? SIZES.formLabel : SIZES.menu,
+      }}
       className={`flex-row items-center gap-2 rounded-control pl-3 ${onClose ? "" : "pr-3"} ${active || held ? "bg-hover" : ""}`}
     >
       {Icon ? <Icon color={color(ink)} /> : null}

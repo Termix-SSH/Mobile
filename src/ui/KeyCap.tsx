@@ -1,6 +1,6 @@
 import { Pressable, View, type PressableProps } from "react-native";
 import { useThemeColor } from "@/contexts/ThemeContext";
-import { hitSlopFor } from "@/constants/tokens";
+import { hitSlopFor, MARK_WIDTH } from "@/constants/tokens";
 import type { IconComponent } from "@/ui/icons";
 import { Text } from "./Text";
 
@@ -72,7 +72,8 @@ export function KeyCap({
       {locked ? (
         <View
           testID="key-locked"
-          className="absolute inset-x-1 bottom-0.5 h-0.5 bg-selected-fg"
+          className="absolute inset-x-1 bottom-0 bg-selected-fg"
+          style={{ height: MARK_WIDTH }}
         />
       ) : null}
       {more ? (

@@ -1,10 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { FlatList, View } from "react-native";
-import { Spinner } from "@/ui/Spinner";
 import { useIncomingShare } from "expo-sharing";
 import { FileIcon, ServerIcon } from "@/ui/icons";
 import { Screen } from "@/components/Screen";
-import { useThemeColor, useUiColors } from "@/contexts/ThemeContext";
+import { useThemeColor } from "@/contexts/ThemeContext";
 import { useAccounts, accountLabel } from "@/core/accounts";
 import { SessionAccountProvider } from "@/core/accounts/session";
 import { useLiveList, useSessionRepositories } from "@/core/data/hooks";
@@ -22,6 +21,7 @@ import {
   EmptyState,
   ErrorLine,
   ListRow,
+  LoadingState,
   Pane,
   Text,
   useConfirm,
@@ -33,13 +33,12 @@ import { toSharedFiles, type SharedFile } from "./incoming";
 import { t } from "@/i18n";
 
 function HostPicker({ onPick }: { onPick: (host: SSHHost) => void }) {
-  const colors = useUiColors();
   const color = useThemeColor();
   const repos = useSessionRepositories();
   const hosts = useLiveList(repos.hosts, () => repos.hosts.list(), [repos]);
   const ssh = hosts.data.filter(isSshHost);
   if (hosts.loading && !ssh.length) {
-    return <Spinner color={colors.textMuted} className="mt-6" />;
+    return <LoadingState />;
   }
   return (
     <FlatList
@@ -65,7 +64,6 @@ function HostPicker({ onPick }: { onPick: (host: SSHHost) => void }) {
 
 /** Where files other apps share with Termix land: pick a host and a folder, then upload. */
 export default function ShareTarget() {
-  const colors = useUiColors();
   const { accounts, active } = useAccounts();
   const share = useIncomingShare();
   const [files, setFiles] = useState<SharedFile[] | null>(null);
@@ -134,11 +132,12 @@ export default function ShareTarget() {
       onBack={back}
     >
       {!files ? (
-        <View className="flex-1 items-center justify-center gap-3">
-          <Spinner color={colors.brand} />
+        <View className="flex-1 items-center justify-center p-4">
           {share.error ? (
             <ErrorLine>{toUserMessage(share.error)}</ErrorLine>
-          ) : null}
+          ) : (
+            <LoadingState />
+          )}
         </View>
       ) : !files.length ? (
         <EmptyState
@@ -166,7 +165,7 @@ export default function ShareTarget() {
             ))}
             {files.length > 3 ? (
               <Text className="text-small text-fg-dim">
-                {`and ${files.length - 3} more`}
+                {t("share.shareTarget.andMore", { count: files.length - 3 })}
               </Text>
             ) : null}
           </Pane>

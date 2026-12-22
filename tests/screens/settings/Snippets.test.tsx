@@ -23,7 +23,6 @@ jest.mock("@/core/accounts", () => ({
 }));
 jest.mock("@/contexts/ThemeContext", () => ({
   useThemeColor: () => () => "#000000",
-  useUiColors: () => ({}),
 }));
 jest.mock("@/contexts/TerminalCustomizationContext", () => ({
   useTerminalCustomization: () => ({ config: {}, updateConfig: jest.fn() }),

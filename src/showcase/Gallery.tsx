@@ -459,7 +459,7 @@ function Cards() {
 function Form() {
   const top = useTopInset();
   return (
-    <View className="flex-1 bg-frame" style={{ paddingTop: top }}>
+    <Pane tone="frame" className="flex-1" style={{ paddingTop: top }}>
       <FormPage
         title="Edit web-1"
         actions={
@@ -492,7 +492,7 @@ function Form() {
         </SectionCard>
         <AdvancedBlock>{null}</AdvancedBlock>
       </FormPage>
-    </View>
+    </Pane>
   );
 }
 
@@ -617,12 +617,9 @@ function Floats() {
           ]}
           onPick={none}
         />
-        <View
-          className="rounded-card border border-line bg-frame p-3"
-          style={shadow}
-        >
+        <FloatBox className="p-3" style={shadow}>
           <Text className="text-normal">A dialog shadow</Text>
-        </View>
+        </FloatBox>
       </View>
       <Toaster />
     </Page>

@@ -1,10 +1,16 @@
 import { useCallback, useEffect, useState } from "react";
-import { ScrollView, View } from "react-native";
-import { Spinner } from "@/ui/Spinner";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { PlayIcon, ServerIcon } from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
-import { Sheet, SheetRow, Text } from "@/ui";
+import {
+  EmptyState,
+  LoadingState,
+  Sheet,
+  SheetBody,
+  SheetRow,
+  Spinner,
+  Text,
+} from "@/ui";
 import { toast } from "@/utils/toast";
 import { systemLogger } from "@/core/log/logger";
 import type { SSHHost, Snippet } from "@/types";
@@ -139,6 +145,7 @@ export function RunSnippetSheet({ snippet, onClose }: RunSnippetSheetProps) {
 
   return (
     <Sheet
+      scroll
       visible={visible}
       onClose={runningHostId === null ? onClose : () => {}}
       title={
@@ -148,59 +155,49 @@ export function RunSnippetSheet({ snippet, onClose }: RunSnippetSheetProps) {
       }
     >
       {snippet?.content ? (
-        <View className="border-b border-border bg-card px-4 py-2.5">
+        <SheetBody>
           <Text
-            className="text-[11px] text-muted-foreground"
+            className="font-mono text-small text-fg-dim"
             numberOfLines={2}
             ellipsizeMode="tail"
           >
             {snippet.content.trim()}
           </Text>
-        </View>
+        </SheetBody>
       ) : null}
 
       {loading ? (
-        <View className="items-center gap-2 py-8">
-          <Spinner color={color("accent-brand")} />
-          <Text className="text-xs text-muted-foreground">
-            {t("widgets.runSnippetSheet.loadingHosts")}
-          </Text>
-        </View>
+        <LoadingState label={t("widgets.runSnippetSheet.loadingHosts")} />
       ) : ordered.length === 0 ? (
-        <View className="items-center gap-1 px-4 py-8">
-          <Text weight="medium" className="text-sm text-foreground">
-            {t("widgets.runSnippetSheet.noHostsAvailable")}
-          </Text>
-          <Text className="text-center text-[11px] text-muted-foreground">
-            {t("widgets.runSnippetSheet.addAHostInTermix")}
-          </Text>
-        </View>
+        <EmptyState
+          icon={ServerIcon}
+          title={t("widgets.runSnippetSheet.noHostsAvailable")}
+          hint={t("widgets.runSnippetSheet.addAHostInTermix")}
+        />
       ) : (
-        <ScrollView style={{ maxHeight: 340 }}>
-          {ordered.map((host) => (
-            <SheetRow
-              key={host.id}
-              icon={
-                runningHostId === host.id ? (
-                  <Spinner size="small" color={color("accent-brand")} />
-                ) : host.id === lastHostId ? (
-                  <PlayIcon size={16} color={color("accent-brand")} />
-                ) : (
-                  <ServerIcon size={16} color={color("muted-foreground")} />
-                )
-              }
-              label={host.name || host.ip}
-              onPress={() => run(host)}
-              trailing={
-                <Text className="text-[10px] text-muted-foreground">
-                  {host.id === lastHostId
-                    ? t("widgets.runSnippetSheet.lastUsed")
-                    : host.ip}
-                </Text>
-              }
-            />
-          ))}
-        </ScrollView>
+        ordered.map((host) => (
+          <SheetRow
+            key={host.id}
+            icon={
+              runningHostId === host.id ? (
+                <Spinner size="small" />
+              ) : host.id === lastHostId ? (
+                <PlayIcon color={color("accent")} />
+              ) : (
+                <ServerIcon color={color("fg-dim")} />
+              )
+            }
+            label={host.name || host.ip}
+            onPress={() => run(host)}
+            trailing={
+              <Text className="text-small text-fg-dim">
+                {host.id === lastHostId
+                  ? t("widgets.runSnippetSheet.lastUsed")
+                  : host.ip}
+              </Text>
+            }
+          />
+        ))
       )}
     </Sheet>
   );

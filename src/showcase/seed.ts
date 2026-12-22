@@ -1,3 +1,4 @@
+import { SUGGESTED_FOLDER_COLORS } from "@/constants/picker-colors";
 import { LOCAL_ACCOUNT_ID } from "@/core/accounts/types";
 import type { DataRepositories } from "@/core/data/types";
 import { rememberHostOs } from "@/core/hosts/host-os";
@@ -47,10 +48,14 @@ const tunnel = (
   autoStart,
 });
 
+// The colors people can pick, in the picker's order.
+const [ORANGE, RED, YELLOW, GREEN, TEAL, BLUE, , PURPLE] =
+  SUGGESTED_FOLDER_COLORS;
+
 /** A small homelab plus a few production boxes. */
 export const SEED_HOSTS: SeedHost[] = [
   ssh("web-01", "10.20.1.11", "Prod / Web", {
-    color: "#22c55e",
+    color: GREEN,
     icon: "globe",
     pin: true,
     enableDocker: true,
@@ -64,56 +69,56 @@ export const SEED_HOSTS: SeedHost[] = [
     tags: ["nginx", "prod"],
   }),
   ssh("web-02", "10.20.1.12", "Prod / Web", {
-    color: "#22c55e",
+    color: GREEN,
     os: "Ubuntu 24.04",
     enableDocker: true,
     tags: ["nginx", "prod"],
   }),
   ssh("db-primary", "10.20.2.10", "Prod / Databases", {
-    color: "#3b82f6",
+    color: BLUE,
     icon: "database",
     pin: true,
     tags: ["postgres", "prod"],
   }),
   ssh("db-replica", "10.20.2.11", "Prod / Databases", {
-    color: "#3b82f6",
+    color: BLUE,
     os: "Debian 13",
     tags: ["postgres"],
   }),
   ssh("pve-node1", "10.20.3.2", "Homelab / Proxmox", {
-    color: "#f59145",
+    color: ORANGE,
     icon: "server",
     enableDocker: true,
     tags: ["proxmox"],
   }),
   ssh("pve-node2", "10.20.3.3", "Homelab / Proxmox", {
-    color: "#f59145",
+    color: ORANGE,
     os: "Proxmox VE 9",
     tags: ["proxmox"],
   }),
   ssh("nas", "10.20.3.20", "Homelab", {
-    color: "#a855f7",
+    color: PURPLE,
     icon: "hard-drive",
     enableDocker: true,
     tags: ["storage"],
   }),
   ssh("pihole", "10.20.3.53", "Homelab", {
-    color: "#ef4444",
+    color: RED,
     icon: "shield",
     tags: ["dns"],
   }),
   ssh("home-assistant", "10.20.3.40", "Homelab", {
-    color: "#06b6d4",
+    color: TEAL,
     icon: "house",
     enableDocker: true,
   }),
   ssh("edge-fra", "10.20.4.1", "Edge", {
-    color: "#eab308",
+    color: YELLOW,
     icon: "cloud",
     tags: ["vps"],
   }),
   ssh("edge-nyc", "10.20.4.2", "Edge", {
-    color: "#eab308",
+    color: YELLOW,
     icon: "cloud",
     tags: ["vps"],
   }),
@@ -125,9 +130,9 @@ export const SEED_HOSTS: SeedHost[] = [
 ];
 
 export const SEED_SNIPPET_FOLDERS = [
-  { name: "Updates", color: "#22c55e", icon: "download" },
-  { name: "Docker", color: "#3b82f6", icon: "container" },
-  { name: "Debug", color: "#f59145", icon: "bug" },
+  { name: "Updates", color: GREEN, icon: "download" },
+  { name: "Docker", color: BLUE, icon: "container" },
+  { name: "Debug", color: ORANGE, icon: "bug" },
 ];
 
 export const SEED_SNIPPETS = [

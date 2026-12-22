@@ -1,4 +1,5 @@
 import { Pressable, ScrollView, View } from "react-native";
+import { MARK_WIDTH } from "@/constants/tokens";
 import { Text } from "./Text";
 
 /**
@@ -40,7 +41,10 @@ export function Tabs<T extends string>({
           {opt.label}
         </Text>
         {active ? (
-          <View className="absolute inset-x-0 bottom-0 h-0.5 bg-accent" />
+          <View
+            className="absolute inset-x-0 bottom-0 bg-accent"
+            style={{ height: MARK_WIDTH }}
+          />
         ) : null}
       </Pressable>
     );

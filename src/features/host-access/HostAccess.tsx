@@ -191,7 +191,7 @@ export default function HostAccess() {
     return next;
   };
 
-  const muted = color("muted-foreground");
+  const muted = color("fg-dim");
 
   return (
     <Screen

@@ -5,7 +5,6 @@ import { osLogoId } from "@/core/hosts/host-os";
 
 jest.mock("@/contexts/ThemeContext", () => ({
   useThemeColor: () => () => "#888888",
-  useUiColors: () => ({ brand: "#888888" }),
   useTheme: () => ({ resolvedTheme: "dark" }),
 }));
 

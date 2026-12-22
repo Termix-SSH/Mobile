@@ -1,7 +1,7 @@
 import { Pressable, View } from "react-native";
 import { CheckIcon, DashIcon } from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
-import { hitSlopFor, SIZES, SPACE } from "@/constants/tokens";
+import { hitSlopFor, LINE_WIDTH, SIZES, SPACE } from "@/constants/tokens";
 import { useFieldLabel } from "./Field";
 
 interface ToggleProps {
@@ -37,8 +37,10 @@ export function Switch({
           width: SPACE[3],
           height: SPACE[3],
           backgroundColor: color(checked ? "accent-fg" : "fg-dim"),
-          // A pixel from the line on either side.
-          marginLeft: checked ? SIZES.control - SPACE[3] - 3 : 1,
+          // One line width from the line on either side.
+          marginLeft: checked
+            ? SIZES.control - SPACE[3] - LINE_WIDTH * 3
+            : LINE_WIDTH,
         }}
       />
     </Pressable>

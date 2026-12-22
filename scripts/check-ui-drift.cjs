@@ -4,13 +4,8 @@
  *
  * Every visual value comes from the tokens, lines and backgrounds are drawn
  * only by the shared parts in src/ui and src/components, and nothing moves but
- * the list in src/ui/motion.ts. Old screens still break this, so
- * ui-drift-baseline.json holds their counts per file and rule. A new file or a
- * higher count fails. Lower counts are written back, except on CI, so the
- * baseline only shrinks.
- *
- *   npm run check:drift             check src and app
- *   npm run check:drift -- --list   show every fault, baseline or not
+ * the list in src/ui/motion.ts. There is no allowlist: any fault in src or app
+ * fails `npm run check:drift`.
  */
 
 const fs = require("node:fs");
@@ -19,11 +14,10 @@ const ts = require("typescript");
 const core = require("../src/constants/core-tokens.json");
 
 const ROOT = path.resolve(__dirname, "..");
-const BASELINE = path.join(__dirname, "ui-drift-baseline.json");
 
 const RULES = {
   "raw-color":
-    "a color that is not a theme token (hex, rgb(), a palette or old color class, a see through mix)",
+    "a color that is not a theme token (hex, rgb(), a palette color class, a see through mix)",
   "raw-length":
     "a number for a size or space in a style (use @/constants/tokens)",
   scale:
@@ -36,42 +30,50 @@ const RULES = {
   dialog: "React Native's Modal or Alert (use Sheet, useConfirm or toast)",
 };
 
-/** Folders no rule looks at. */
-const SKIP = [
-  // The shared parts.
-  "src/ui/",
-  "src/components/",
-  // The themes and tokens.
-  "src/constants/",
-  "src/i18n/",
-];
+/** Where the themes, tokens and texts live. No rule looks here. */
+const SKIP = ["src/constants/", "src/i18n/"];
 
-/** Paths a single rule never looks at, and why. */
-const EXEMPT = {
+// The shared parts draw the lines, float over the app and hold the motion.
+const PARTS = ["src/ui/", "src/components/"];
+
+/** The folders that own what a rule is about. */
+const OWNERS = {
+  line: PARTS,
+  dialog: PARTS,
+  motion: PARTS,
   // Plugins name Lucide icons in their manifests.
   lucide: ["src/features/plugin-webview/"],
-  "raw-color": [
-    // Turns the tokens into color strings.
-    "src/contexts/ThemeContext.tsx",
-    // Colors in the developer console.
-    "src/core/log/logger.ts",
-    // Scanners need black on white.
-    "src/features/host-transfer/QrCode.tsx",
-  ],
-  // Shows the parts, never in a normal build.
-  line: ["src/showcase/Gallery.tsx"],
 };
 
 const PALETTE =
   "red|orange|amber|yellow|lime|green|emerald|teal|cyan|sky|blue|indigo|violet|purple|fuchsia|pink|rose|slate|gray|zinc|neutral|stone";
-// Colors from before core's tokens, still in tailwind.config.js.
-const OLD_COLORS =
-  "accent-brand|accent-text|warning-text|success-text|destructive-text|accent-foreground|primary-foreground|background|foreground|card(?:-foreground)?|popover(?:-foreground)?|secondary(?:-foreground)?|muted(?:-foreground)?|sidebar|destructive|warning|success|terminal-bg|border|input|ring|surface(?:-dim)?|chart-\\d";
 const COLOR_UTIL =
   "bg|text|border(?:-[trblxyse])?|fill|stroke|ring|outline|from|via|to|divide|shadow|decoration|accent|caret|placeholder";
 const RAW_CLASS = new RegExp(
-  `^(?:${COLOR_UTIL})-(?:(?:${PALETTE})-\\d{2,3}|white|black|${OLD_COLORS})(?:\\/\\d+)?$`,
+  `^(?:${COLOR_UTIL})-(?:(?:${PALETTE})-\\d{2,3}|white|black)(?:\\/\\d+)?$`,
 );
+// What bg- and text- can be besides a color. Any other word is not a token and
+// draws nothing.
+const NOT_A_COLOR = {
+  bg: ["transparent"],
+  text: ["left", "center", "right", "justify", "auto", "transparent"].concat(
+    core.tokens
+      .filter((t) => t.name.startsWith("font-"))
+      .map((t) => t.name.replace("font-", "")),
+  ),
+};
+const COLORS = new Set(
+  core.tokens.filter((t) => t.kind === "color").map((t) => t.name),
+);
+function unknownColor(cls) {
+  const [, util, name] = /^(bg|text)-([a-z][a-z-]*)$/.exec(cls) ?? [];
+  return (
+    !!util &&
+    !COLORS.has(name) &&
+    !NOT_A_COLOR[util].includes(name) &&
+    !classFaults(cls).length
+  );
+}
 const SEE_THROUGH = new RegExp(`^(?:${COLOR_UTIL})-[a-z][\\w-]*\\/\\d+$`);
 const HEX =
   /(?<![\w&$/])#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{3,4})(?![\w-])/g;
@@ -91,7 +93,7 @@ const SPACING_OK = new Set([
     .map((t) => t.name.replace("space-", "")),
 ]);
 const OTHER_SCALE = [
-  /^text-(?:2xs|meta|row|screen-title|xs|sm|base|lg|\d?xl)$/,
+  /^text-(?:xs|sm|base|lg|\d?xl)$/,
   /^font-(?:sans|serif|thin|extralight|light|medium|semibold|bold|extrabold|black)$/,
   /^leading-/,
   /^tracking-/,
@@ -224,8 +226,14 @@ function scriptFaults(source, file = "x.tsx") {
     for (const fn of value.match(COLOR_FN) || []) add("raw-color", node, fn);
     // A lone plain word ("shadow", "border") is usually data, not a class.
     if (/^[a-z]+$/.test(value) && !inClassName(node)) return;
-    for (const token of value.split(/\s+/))
+    const tokens = value.split(/\s+/);
+    // A lone "text-size" outside a className is an id.
+    const isClass = tokens.length > 1 || inClassName(node);
+    for (const token of tokens) {
       for (const rule of classFaults(token)) add(rule, node, token);
+      if (isClass && unknownColor(baseClass(token)))
+        add("raw-color", node, token);
+    }
   };
 
   const visit = (node) => {
@@ -320,88 +328,37 @@ function scan(root = ROOT) {
     if (SKIP.some((prefix) => file.startsWith(prefix))) continue;
     const faults = scriptFaults(fs.readFileSync(full, "utf8"), file).filter(
       (fault) =>
-        !(EXEMPT[fault.rule] ?? []).some((prefix) => file.startsWith(prefix)),
+        !(OWNERS[fault.rule] ?? []).some((prefix) => file.startsWith(prefix)),
     );
     if (faults.length) byFile[file] = faults;
   }
   return byFile;
 }
 
-/** Counts per file and rule, sorted, as the baseline keeps them. */
-function countsOf(byFile) {
-  const counts = {};
-  for (const file of Object.keys(byFile).sort()) {
-    counts[file] = {};
-    for (const rule of Object.keys(RULES)) {
-      const n = byFile[file].filter((fault) => fault.rule === rule).length;
-      if (n) counts[file][rule] = n;
-    }
-  }
-  return counts;
-}
-
-/** One line per file and rule that went over the baseline. */
-function problemsIn(byFile, baseline) {
+/** One line per file and rule with faults. */
+function problemsIn(byFile) {
   const problems = [];
-  for (const [file, rules] of Object.entries(countsOf(byFile))) {
-    for (const [rule, count] of Object.entries(rules)) {
-      const allowed = baseline[file]?.[rule] ?? 0;
-      if (count <= allowed) continue;
-      const examples = byFile[file]
-        .filter((fault) => fault.rule === rule)
-        .slice(0, 5)
-        .map((fault) => `line ${fault.line}: ${fault.what}`)
-        .join(", ");
-      problems.push(
-        `${file}: ${count} x ${RULES[rule]}, ${allowed} allowed. ${examples}`,
-      );
+  for (const [file, faults] of Object.entries(byFile)) {
+    for (const rule of Object.keys(RULES)) {
+      const found = faults.filter((fault) => fault.rule === rule);
+      if (!found.length) continue;
+      const places = found.map((f) => `line ${f.line}: ${f.what}`).join(", ");
+      problems.push(`${file}: ${RULES[rule]}. ${places}`);
     }
   }
   return problems;
 }
 
-/** The whole check. Lower counts go back to the baseline file. */
-function check({ root = ROOT, baselineFile = BASELINE, write = true } = {}) {
-  const baseline = JSON.parse(fs.readFileSync(baselineFile, "utf8"));
-  const byFile = scan(root);
-  const problems = problemsIn(byFile, baseline);
-  const next = JSON.stringify(countsOf(byFile), null, 2) + "\n";
-  const shrunk =
-    !problems.length && next !== JSON.stringify(baseline, null, 2) + "\n";
-  if (shrunk && write) fs.writeFileSync(baselineFile, next);
-  return { problems, shrunk };
-}
-
 function main() {
-  if (process.argv.includes("--list")) {
-    for (const [file, faults] of Object.entries(scan()))
-      for (const f of faults)
-        console.log(`${file}:${f.line} ${f.rule} ${f.what}`);
-    return;
-  }
-  const { problems, shrunk } = check({ write: !process.env.CI });
+  const problems = problemsIn(scan());
   if (problems.length) {
     console.error(problems.join("\n"));
-    console.error(
-      "\nUI drift: use the theme tokens and the parts in src/ui. The baseline only goes down.",
-    );
+    console.error("\nUI drift: use the theme tokens and the parts in src/ui.");
     process.exit(1);
   }
-  console.log(
-    shrunk
-      ? "ui drift: ok, less than before. Commit scripts/ui-drift-baseline.json."
-      : "ui drift: ok",
-  );
+  console.log("ui drift: ok");
 }
 
 if (require.main === module) main();
 
-module.exports = {
-  check,
-  scan,
-  countsOf,
-  problemsIn,
-  classFaults,
-  scriptFaults,
-  RULES,
-};
+module.exports = { scan, problemsIn, classFaults, scriptFaults, RULES };

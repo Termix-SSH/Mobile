@@ -59,6 +59,9 @@ export const CORNERS = {
 
 export const LINE_WIDTH = px("line-width");
 
+/** The accent mark under an open tab. */
+export const MARK_WIDTH = 2 * LINE_WIDTH;
+
 export const FONT_SIZES = {
   small: px("font-small"),
   normal: px("font-normal"),
@@ -84,45 +87,3 @@ export function boxShadow(token: string): string {
 export function hitSlopFor(height: number): number {
   return Math.max(0, Math.ceil((SIZES.touch - height) / 2));
 }
-
-// ---------------------------------------------------------------------------
-// LEGACY sizes from the classic layout. Only for parts that still use them;
-// don't use them in new code. The last step of the redesign deletes this.
-// ---------------------------------------------------------------------------
-export const SPACING = {
-  /** Panel body padding (core p-2.5). */
-  body: 10,
-  /** Gap between stacked items (core gap-2). */
-  gap: 8,
-  /** Header and band padding (core px-3 py-2). */
-  bandX: 12,
-  bandY: 8,
-} as const;
-
-export const HEIGHTS = {
-  /** Screen header and tab bar (core h-12.5). */
-  header: 50,
-  controlXs: 28,
-  controlSm: 32,
-  control: 36,
-  /** Text fields (Input default size). */
-  field: 40,
-  controlLg: 44,
-  /** Smallest comfortable touch target. */
-  touch: SIZES.touch,
-} as const;
-
-export const TYPE = {
-  label: 10,
-  meta: 11,
-  body: 12,
-  rowTitle: 13,
-  heading: 14,
-  title: 17,
-} as const;
-
-export const ICON_SIZES = {
-  sm: 14,
-  md: 16,
-  lg: 20,
-} as const;

@@ -8,11 +8,8 @@ import {
 } from "@/constants/contrast";
 import {
   BUILTIN_THEMES,
-  DEFAULT_ACCENT,
   hexToRgbTriplet,
   THEME_VARS,
-  textTokens,
-  uiColorsFor,
   withAccent,
 } from "@/constants/theme";
 
@@ -42,28 +39,10 @@ test("marks on an accent show at 3 to 1 or more", () => {
 });
 
 test.each(themes)("%s: body and muted text read on every surface", (_, v) => {
-  for (const surface of ["background", "card", "popover"]) {
-    expect(contrastRatio(v.foreground, v[surface])).toBeGreaterThanOrEqual(AA);
-    expect(
-      contrastRatio(v["muted-foreground"], v[surface]),
-    ).toBeGreaterThanOrEqual(AA);
+  for (const surface of ["content", "frame", "group", "field"]) {
+    expect(contrastRatio(v.fg, v[surface])).toBeGreaterThanOrEqual(AA);
+    expect(contrastRatio(v["fg-dim"], v[surface])).toBeGreaterThanOrEqual(AA);
   }
-});
-
-// Accents people pick, plus the default, which is too light for the light theme.
-const ACCENTS = [DEFAULT_ACCENT, "#facc15", "#3b82f6", "#22c55e", "#a855f7"];
-
-test.each(themes)("%s: accent, warning and destructive text read", (id, v) => {
-  for (const accent of ACCENTS) {
-    const t = textTokens(v, hexToRgbTriplet(accent)!);
-    for (const value of Object.values(t)) {
-      expect(contrastRatio(value, v.background)).toBeGreaterThanOrEqual(AA);
-    }
-  }
-  const faint = hexToRgbTriplet(
-    uiColorsFor(id as never, DEFAULT_ACCENT).textFaint,
-  )!;
-  expect(contrastRatio(faint, v.background)).toBeGreaterThanOrEqual(AA);
 });
 
 test("a color that already reads is kept as is", () => {

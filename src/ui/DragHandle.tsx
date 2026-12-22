@@ -32,7 +32,7 @@ export function DragHandle({
     >
       {locked ? (
         wide ? (
-          <View testID="drag-line" className="w-px flex-1 bg-line" />
+          <View testID="drag-line" className="flex-1 border-l border-line" />
         ) : null
       ) : (
         <View

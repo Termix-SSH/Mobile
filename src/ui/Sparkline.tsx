@@ -1,4 +1,5 @@
 import { View } from "react-native";
+import { LINE_WIDTH } from "@/constants/tokens";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { meterTone } from "./Meter";
 
@@ -28,7 +29,7 @@ export function Sparkline({
       accessible={!!label}
       accessibilityLabel={label}
       className="flex-row items-end"
-      style={{ height, gap: 1 }}
+      style={{ height, gap: LINE_WIDTH }}
     >
       {data.map((v, i) => {
         const tone = meterTone(v);

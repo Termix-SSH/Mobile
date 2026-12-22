@@ -13,11 +13,10 @@ import * as SystemUI from "expo-system-ui";
 import {
   styleVars,
   tripletToHex,
-  uiColorsFor,
   type AppTheme,
   type ThemeId,
-  type UiColors,
 } from "@/constants/theme";
+import { cssColor } from "@/constants/contrast";
 import { boxShadow } from "@/constants/tokens";
 import {
   loadLook,
@@ -120,12 +119,6 @@ export function useTheme(): ThemeContextValue {
   return ctx;
 }
 
-/** Theme colors as hex, for style props on the session and keyboard surfaces. */
-export function useUiColors(): UiColors {
-  const { appTheme } = useTheme();
-  return useMemo(() => uiColorsFor(appTheme), [appTheme]);
-}
-
 /** Resolve a token name (e.g. "accent", "fg-dim") to an rgb() string,
  *  optionally with alpha. Useful for non-className props (icon colors,
  *  WebView injection, chart fills). A shadow token comes back as the value of
@@ -139,9 +132,7 @@ export function useThemeColor() {
       const triplet = appTheme.vars[token];
       // Every theme has the full token set; a typo shows as nothing.
       if (!triplet) return "transparent";
-      return alpha >= 1
-        ? `rgb(${triplet.split(" ").join(",")})`
-        : `rgba(${triplet.split(" ").join(",")},${alpha})`;
+      return cssColor(triplet, alpha);
     },
     [appTheme],
   );

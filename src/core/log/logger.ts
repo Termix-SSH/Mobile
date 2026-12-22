@@ -102,13 +102,11 @@ function errorText(error: unknown): string {
 class FrontendLogger {
   private serviceName: string;
   private serviceIcon: string;
-  private serviceColor: string;
   private isDevelopment: boolean;
 
-  constructor(serviceName: string, serviceIcon: string, serviceColor: string) {
+  constructor(serviceName: string, serviceIcon: string) {
     this.serviceName = serviceName;
     this.serviceIcon = serviceIcon;
-    this.serviceColor = serviceColor;
     this.isDevelopment = __DEV__ || process.env.NODE_ENV === "development";
   }
 
@@ -433,13 +431,13 @@ class FrontendLogger {
   }
 }
 
-export const apiLogger = new FrontendLogger("API", "🌐", "#3b82f6");
-export const authLogger = new FrontendLogger("AUTH", "🔐", "#dc2626");
-export const sshLogger = new FrontendLogger("SSH", "🖥️", "#1e3a8a");
-export const tunnelLogger = new FrontendLogger("TUNNEL", "📡", "#1e3a8a");
-export const fileLogger = new FrontendLogger("FILE", "📁", "#1e3a8a");
-export const statsLogger = new FrontendLogger("STATS", "📊", "#22c55e");
-export const systemLogger = new FrontendLogger("SYSTEM", "🚀", "#1e3a8a");
+export const apiLogger = new FrontendLogger("API", "🌐");
+export const authLogger = new FrontendLogger("AUTH", "🔐");
+export const sshLogger = new FrontendLogger("SSH", "🖥️");
+export const tunnelLogger = new FrontendLogger("TUNNEL", "📡");
+export const fileLogger = new FrontendLogger("FILE", "📁");
+export const statsLogger = new FrontendLogger("STATS", "📊");
+export const systemLogger = new FrontendLogger("SYSTEM", "🚀");
 
 export const logger = systemLogger;
 
@@ -447,5 +445,5 @@ export type Logger = FrontendLogger;
 
 /** A logger for one area of the app, shown as its tag in the console. */
 export function createLogger(scope: string, icon = "•"): Logger {
-  return new FrontendLogger(scope.toUpperCase(), icon, "#1e3a8a");
+  return new FrontendLogger(scope.toUpperCase(), icon);
 }

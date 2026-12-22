@@ -12,7 +12,6 @@ jest.mock("react-native-safe-area-context", () => ({
 }));
 jest.mock("@/contexts/ThemeContext", () => ({
   useThemeColor: () => () => "#888",
-  useUiColors: () => ({}),
 }));
 jest.mock("@/utils/toast", () => ({
   toast: { error: jest.fn(), success: jest.fn() },

@@ -1,5 +1,6 @@
 import { Pressable, View } from "react-native";
 import { CheckIcon, CircleSlashIcon } from "@/ui/icons";
+import { markOn } from "@/constants/accent";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { Text } from "./Text";
 
@@ -35,7 +36,7 @@ export function Swatch({
           style={{ backgroundColor: fill }}
           className="h-control w-control items-center justify-center rounded-control"
         >
-          {selected ? <CheckIcon color="#ffffff" /> : null}
+          {selected ? <CheckIcon color={markOn(fill)} /> : null}
         </View>
       ) : typeof children === "string" ? (
         <Text className="text-small text-fg-dim">{children}</Text>

@@ -4,7 +4,6 @@
  */
 
 import { accentTokens } from "./accent";
-import { blend, readableOn } from "./contrast";
 import type { ThemeFile } from "./theme-file";
 import {
   PRESETS,
@@ -16,7 +15,7 @@ import {
 } from "./theme-tokens";
 
 export { hexToRgbTriplet } from "./contrast";
-export { styleVars, textTokens, type ThemeVars } from "./theme-tokens";
+export { styleVars, type ThemeVars } from "./theme-tokens";
 
 /** Core's theme ids. The presets kept the ids the app saved before 2.2. */
 export type ConcreteThemeId =
@@ -153,49 +152,3 @@ export function tripletToHex(triplet: string): string {
 
 /** Core's own accent, for places that have no theme at hand. */
 export const DEFAULT_ACCENT = String(BUILTIN_THEMES.dark.tokens.accent);
-
-export interface UiColors {
-  background: string;
-  surface: string;
-  card: string;
-  muted: string;
-  active: string;
-  border: string;
-  text: string;
-  textMuted: string;
-  textFaint: string;
-  brand: string;
-  success: string;
-  warning: string;
-  destructive: string;
-  terminal: string;
-}
-
-/** Theme colors as hex, for style props. Takes a theme or a built in id. */
-export function uiColorsFor(
-  theme: AppTheme | ConcreteThemeId,
-  accent: string | null = null,
-): UiColors {
-  const base = typeof theme === "string" ? BUILTIN_THEMES[theme] : theme;
-  const v = withAccent(base, accent).vars;
-  const hex = (token: string) => tripletToHex(v[token]);
-  return {
-    background: hex("content"),
-    surface: hex("frame"),
-    card: hex("frame"),
-    muted: hex("hover"),
-    active: hex("hover"),
-    border: hex("line"),
-    text: hex("fg"),
-    textMuted: hex("fg-dim"),
-    // Faded, but never under 4.5:1.
-    textFaint: tripletToHex(
-      readableOn(blend(v["fg-dim"], v.content, 0.7), v.content),
-    ),
-    brand: hex("accent"),
-    success: hex("ok"),
-    warning: hex("warn"),
-    destructive: hex("error"),
-    terminal: hex("content"),
-  };
-}

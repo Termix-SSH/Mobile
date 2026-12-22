@@ -17,6 +17,7 @@ import {
   type Ref,
 } from "react";
 import { View } from "react-native";
+import { LINE_WIDTH } from "@/constants/tokens";
 import type { AccountClient } from "@/core/api/AccountClient";
 import type { ServerPlugin } from "@/core/api/compat/server-features";
 import { apiFit } from "@/core/plugins/compat";
@@ -359,7 +360,12 @@ export function useForeignParts(options: {
           <View
             key={`probe:${pluginId}`}
             pointerEvents="none"
-            style={{ position: "absolute", width: 1, height: 1, opacity: 0 }}
+            style={{
+              position: "absolute",
+              width: LINE_WIDTH,
+              height: LINE_WIDTH,
+              opacity: 0,
+            }}
           >
             <PartView
               ref={(next: PartWebViewHandle | null) => {

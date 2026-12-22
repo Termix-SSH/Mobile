@@ -7,7 +7,6 @@ import { ConfirmProvider } from "@/ui";
 
 jest.mock("@/contexts/ThemeContext", () => ({
   useThemeColor: () => () => "#000000",
-  useUiColors: () => ({}),
   useTheme: () => ({ isDark: true }),
 }));
 jest.mock("react-native-safe-area-context", () => ({

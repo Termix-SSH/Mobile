@@ -2,7 +2,11 @@ import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";
 
-const { check, scriptFaults } = require("../../scripts/check-ui-drift.cjs");
+const {
+  problemsIn,
+  scan,
+  scriptFaults,
+} = require("../../scripts/check-ui-drift.cjs");
 
 const rules = (source: string): string[] =>
   scriptFaults(source).map((f: { rule: string }) => f.rule);
@@ -19,6 +23,7 @@ test("token classes and layout pass", () => {
 test.each([
   ["text-red-500", "raw-color"],
   ["text-muted-foreground", "raw-color"],
+  ["bg-card", "line"],
   ["text-fg/40", "raw-color"],
   ["p-5", "scale"],
   ["-mt-0.5", "scale"],
@@ -93,57 +98,51 @@ test("motion, dialogs and Lucide", () => {
   expect(rules('import { X } from "lucide-react-native";')).toEqual(["lucide"]);
 });
 
-describe("the baseline", () => {
+test("a color name that is not a token draws nothing, so it is a fault", () => {
+  expect(cls("text-foo")).toEqual(["raw-color"]);
+  expect(cls("text-center text-title text-fg")).toEqual([]);
+  // A lone word like this is an id.
+  expect(rules('const a = { id: "text-size" };')).toEqual([]);
+});
+
+describe("a tree", () => {
   let root: string;
-  let baselineFile: string;
   const file = (name: string, body: string) => {
     const full = path.join(root, name);
     fs.mkdirSync(path.dirname(full), { recursive: true });
     fs.writeFileSync(full, body);
   };
-  const saved = () => JSON.parse(fs.readFileSync(baselineFile, "utf8"));
-  const start = { "src/screens/A.tsx": { scale: 2 } };
-
   beforeEach(() => {
     root = fs.mkdtempSync(path.join(os.tmpdir(), "drift-"));
-    baselineFile = path.join(root, "baseline.json");
-    fs.writeFileSync(baselineFile, JSON.stringify(start, null, 2) + "\n");
-    file("src/screens/A.tsx", 'const a = "p-5 m-5";');
-    file("src/ui/Part.tsx", 'const a = "p-5 border-line";');
   });
   afterEach(() => fs.rmSync(root, { recursive: true, force: true }));
 
-  test("the same counts pass and leave the file alone", () => {
-    expect(check({ root, baselineFile })).toEqual({
-      problems: [],
-      shrunk: false,
-    });
-    expect(saved()).toEqual(start);
+  test("any fault is a problem that names its file and line", () => {
+    file("src/screens/A.tsx", 'const a = "p-3 gap-2";');
+    expect(problemsIn(scan(root))).toEqual([]);
+    file("app/b.tsx", '\nconst a = "p-5 m-5";');
+    const [problem, ...rest] = problemsIn(scan(root));
+    expect(rest).toEqual([]);
+    expect(problem).toContain("app/b.tsx: a Tailwind default class");
+    expect(problem).toContain("line 2: p-5, line 2: m-5");
   });
 
-  test("a higher count, another rule or a new file fails", () => {
-    file("src/screens/A.tsx", 'const a = "p-5 m-5 h-5";');
-    file("src/screens/B.tsx", 'const a = "text-[11px]";');
-    const { problems } = check({ root, baselineFile });
-    expect(problems).toHaveLength(2);
-    expect(problems[0]).toContain("src/screens/A.tsx: 3 x");
-    expect(problems[0]).toContain("2 allowed");
-    expect(problems[1]).toContain("src/screens/B.tsx: 1 x");
-    expect(saved()).toEqual(start);
+  test("the shared parts draw lines, but have no values of their own", () => {
+    file("src/ui/Part.tsx", 'const a = "border border-line bg-frame p-3";');
+    expect(problemsIn(scan(root))).toEqual([]);
+    file("src/ui/Part.tsx", 'const a = "border border-line p-5";');
+    expect(problemsIn(scan(root))).toHaveLength(1);
   });
 
-  test("a lower count is written back, unless told not to", () => {
-    file("src/screens/A.tsx", 'const a = "p-5";');
-    expect(check({ root, baselineFile, write: false }).shrunk).toBe(true);
-    expect(saved()).toEqual(start);
-    expect(check({ root, baselineFile }).shrunk).toBe(true);
-    expect(saved()).toEqual({ "src/screens/A.tsx": { scale: 1 } });
+  test("only the plugin area names Lucide icons", () => {
+    const body = 'import { X } from "lucide-react-native";';
+    file("src/features/plugin-webview/icons.ts", body);
+    expect(problemsIn(scan(root))).toEqual([]);
+    file("src/ui/icons.ts", body);
+    expect(problemsIn(scan(root))).toHaveLength(1);
   });
+});
 
-  test("one file going down does not hide another going up", () => {
-    file("src/screens/A.tsx", 'const a = "p-5";');
-    file("src/screens/B.tsx", 'const a = "p-5";');
-    expect(check({ root, baselineFile }).problems).toHaveLength(1);
-    expect(saved()).toEqual(start);
-  });
+test("the app has no faults", () => {
+  expect(problemsIn(scan())).toEqual([]);
 });

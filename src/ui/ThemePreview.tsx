@@ -1,4 +1,5 @@
 import { View } from "react-native";
+import { MARK_WIDTH } from "@/constants/tokens";
 
 /** The colors of a theme, as the small window in its picker shows them. */
 export interface PreviewColors {
@@ -23,8 +24,12 @@ export function ThemePreview({ themes }: { themes: PreviewColors[] }) {
             className="h-full w-1"
           />
           <View className="flex-1 gap-1 p-1">
-            <View style={{ backgroundColor: colors.accent, height: 3 }} />
-            <View style={{ backgroundColor: colors.text, height: 2 }} />
+            <View
+              style={{ backgroundColor: colors.accent, height: MARK_WIDTH }}
+            />
+            <View
+              style={{ backgroundColor: colors.text, height: MARK_WIDTH }}
+            />
           </View>
         </View>
       ))}

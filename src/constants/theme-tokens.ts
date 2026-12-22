@@ -5,7 +5,7 @@
  */
 
 import core from "./core-tokens.json";
-import { blend, hexToRgbTriplet, readableOn } from "./contrast";
+import { blend, hexToRgbTriplet } from "./contrast";
 
 export type TokenKind = "color" | "length" | "number" | "font" | "shadow";
 export type TokenValue = string | number;
@@ -69,79 +69,6 @@ function readHex(value: TokenValue): { triplet: string; alpha: number } {
 }
 
 /**
- * Text versions of the accent, warning, destructive and success colors,
- * darkened or lightened until they read at 4.5:1 on the theme background.
- * Legacy: core's link, ok, warn and error tokens already read as text.
- */
-export function textTokens(
-  themeVars: ThemeVars,
-  accentTriplet: string,
-): Record<
-  "accent-text" | "warning-text" | "destructive-text" | "success-text",
-  string
-> {
-  const bg = themeVars.background;
-  return {
-    "accent-text": readableOn(accentTriplet, bg),
-    "warning-text": readableOn(themeVars.warning, bg),
-    "destructive-text": readableOn(themeVars.destructive, bg),
-    "success-text": readableOn(themeVars.success, bg),
-  };
-}
-
-// ---------------------------------------------------------------------------
-// LEGACY names from before core's tokens. Only for screens that still use them;
-// don't use them in new code. The last step of the redesign deletes this.
-// "accent" and "primary" are core's tokens now, so they are not in here.
-// ---------------------------------------------------------------------------
-const LEGACY_VARS: Readonly<Record<string, string>> = {
-  "accent-brand": "accent",
-  background: "content",
-  foreground: "fg",
-  card: "frame",
-  "card-foreground": "fg",
-  popover: "frame",
-  "popover-foreground": "fg",
-  "primary-foreground": "primary-fg",
-  secondary: "hover",
-  "secondary-foreground": "fg",
-  muted: "hover",
-  "muted-foreground": "fg-dim",
-  "accent-foreground": "fg",
-  destructive: "error",
-  border: "line",
-  input: "line",
-  ring: "focus",
-  "chart-1": "accent",
-  "chart-2": "ok",
-  "chart-3": "warn",
-  "chart-4": "error",
-  "chart-5": "link",
-  surface: "group",
-  "surface-dim": "field",
-  sidebar: "frame",
-  "sidebar-foreground": "fg",
-  "sidebar-primary": "accent",
-  "sidebar-primary-foreground": "accent-fg",
-  "sidebar-accent": "hover",
-  "sidebar-accent-foreground": "fg",
-  "sidebar-border": "line",
-  "sidebar-ring": "focus",
-  warning: "warn",
-  success: "ok",
-  "terminal-bg": "content",
-};
-
-function legacyVars(vars: ThemeVars): ThemeVars {
-  const out: ThemeVars = {};
-  for (const [name, token] of Object.entries(LEGACY_VARS)) {
-    out[name] = vars[token];
-  }
-  return { ...out, ...textTokens(out, vars.accent) };
-}
-// --------------------------------------------------------------- end of legacy
-
-/**
  * Colors as "R G B" triplets, for vars() and Tailwind's
  * rgb(var(--name) / <alpha-value>). A see through color is laid on the content
  * color, except the overlay, which keeps its alpha in overlay-alpha.
@@ -156,7 +83,7 @@ export function themeVars(tokens: TokenMap): ThemeVars {
         ? triplet
         : blend(triplet, content, alpha);
   }
-  return { ...vars, ...legacyVars(vars) };
+  return vars;
 }
 
 export function overlayAlpha(tokens: TokenMap): number {

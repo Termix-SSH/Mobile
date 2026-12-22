@@ -12,21 +12,7 @@ const SIZES: Record<string, [number, number]> = {
   "text-medium": token(FONT_SIZES.medium),
   "text-large": token(FONT_SIZES.large),
   "text-title": token(FONT_SIZES.title),
-  // Legacy, like the classes themselves.
-  "text-2xs": [10, 14],
-  "text-meta": [11, 15],
-  "text-xs": [12, 16],
-  "text-row": [13, 17],
-  "text-sm": [14, 20],
-  "text-base": [16, 24],
-  "text-lg": [18, 28],
-  "text-xl": [20, 28],
-  "text-2xl": [24, 32],
-  "text-3xl": [30, 36],
-  "text-screen-title": [17, 22],
 };
-
-const ARBITRARY = /^text-\[(\d+(?:\.\d+)?)px\]$/;
 
 /**
  * Size of the last size class in a className, or null when it has none.
@@ -35,18 +21,7 @@ const ARBITRARY = /^text-\[(\d+(?:\.\d+)?)px\]$/;
 export function classSize(className?: string): [number, number] | null {
   if (!className) return null;
   let found: [number, number] | null = null;
-  for (const token of className.split(/\s+/)) {
-    const known = SIZES[token];
-    if (known) {
-      found = known;
-      continue;
-    }
-    const m = ARBITRARY.exec(token);
-    if (m) {
-      const px = Number(m[1]);
-      found = [px, Math.round(px * 1.35)];
-    }
-  }
+  for (const token of className.split(/\s+/)) found = SIZES[token] ?? found;
   return found;
 }
 
@@ -63,7 +38,7 @@ export function scaledTextStyle(
   };
 }
 
-const NOT_A_COLOR = /^text-(left|right|center|justify|auto|\[\d.*)$/;
+const NOT_A_COLOR = /^text-(left|right|center|justify|auto)$/;
 
 /**
  * Whether a className sets the text color. Two color classes on one text are

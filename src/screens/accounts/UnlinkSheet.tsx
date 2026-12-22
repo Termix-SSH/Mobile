@@ -63,11 +63,11 @@ export function UnlinkSheet({
         value: account ? accountLabel(account) : "server",
       })}
       description={t("accounts.unlinkSheet.thisSignsOutOfThe", { deviceWord })}
-      icon={<UnlinkIcon size={18} color={color("foreground")} />}
+      icon={<UnlinkIcon size={18} color={color("fg")} />}
     >
       {synced ? (
         <SheetRow
-          icon={<CopyIcon size={18} color={color("foreground")} />}
+          icon={<CopyIcon size={18} color={color("fg")} />}
           label={t("accounts.unlinkSheet.keepACopyOnThis")}
           description={t("accounts.unlinkSheet.yourOwnHostsCredentialsAnd")}
           onPress={() => void run(true)}
@@ -75,7 +75,7 @@ export function UnlinkSheet({
         />
       ) : null}
       <SheetRow
-        icon={<TrashIcon size={18} color={color("destructive")} />}
+        icon={<TrashIcon size={18} color={color("error")} />}
         label={t("accounts.unlinkSheet.deleteFromThis", { deviceWord })}
         description={t("accounts.unlinkSheet.everythingThisHasForThe", {
           deviceWord,

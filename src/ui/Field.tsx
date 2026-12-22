@@ -31,7 +31,7 @@ export function ErrorLine({
   const color = useThemeColor();
   return (
     <View className={`flex-row items-start gap-1 ${className ?? ""}`}>
-      <AlertIcon color={color("error")} style={{ marginTop: 2 }} />
+      <AlertIcon color={color("error")} />
       <Text
         className="min-w-0 shrink text-small text-error"
         accessibilityLiveRegion="polite"

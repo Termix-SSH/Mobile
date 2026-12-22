@@ -3653,7 +3653,8 @@
       "uploadsStillGoing_other": "{{count}} uploads are still going. Leaving stops them.",
       "filesSize_one": "{{count}} file | {{size}}",
       "filesSize_other": "{{count}} files | {{size}}",
-      "readingWhatWasShared": "Reading what was shared"
+      "readingWhatWasShared": "Reading what was shared",
+      "andMore": "and {{count}} more"
     }
   },
   "shell": {

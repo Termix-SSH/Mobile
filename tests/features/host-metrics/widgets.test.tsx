@@ -7,11 +7,6 @@ import type { ServerMetrics } from "@/types";
 
 jest.mock("@/contexts/ThemeContext", () => ({
   useThemeColor: () => () => "#000000",
-  useUiColors: () => ({
-    brand: "#f59145",
-    warning: "#f3ca3e",
-    destructive: "#ff6467",
-  }),
 }));
 
 const base: ServerMetrics = {

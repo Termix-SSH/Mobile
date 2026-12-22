@@ -87,3 +87,9 @@ export function lowContrastPairs(
     ratio: contrastRatio(vars[fg], vars[bg]),
   })).filter((pair) => pair.ratio < MIN_TEXT_CONTRAST);
 }
+
+/** A triplet as a CSS color, for style props and web views. */
+export function cssColor(triplet: string, alpha = 1): string {
+  const rgb = triplet.split(" ").join(",");
+  return alpha >= 1 ? `rgb(${rgb})` : `rgba(${rgb},${alpha})`;
+}

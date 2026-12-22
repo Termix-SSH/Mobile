@@ -64,7 +64,7 @@ function Bar({ item, layout }: { item: DataBar; layout: DataLayout }) {
   return (
     <View className="flex-row items-center gap-1" testID="data-bar">
       <Text className="text-small text-fg-dim">{item.label}</Text>
-      <View className="w-9">
+      <View className="w-control">
         <Meter percent={percent} fill={fill} />
       </View>
       <Text className="text-small text-fg-dim">{text}</Text>

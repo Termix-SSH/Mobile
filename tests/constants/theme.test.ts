@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import resolveConfig from "tailwindcss/resolveConfig";
 import core from "@/constants/core-tokens.json";
 import { TERMINAL_THEMES } from "@/constants/terminal-themes";
 import {
@@ -14,7 +15,6 @@ import {
   resolveTheme,
   themeFromFile,
   tripletToHex,
-  uiColorsFor,
   withAccent,
   type ConcreteThemeId,
 } from "@/constants/theme";
@@ -83,14 +83,6 @@ test("every theme has every core token and the same variables", () => {
   }
 });
 
-test("the old names still point at core's tokens", () => {
-  const { dark } = THEME_VARS;
-  expect(dark.background).toBe(dark.content);
-  expect(dark["muted-foreground"]).toBe(dark["fg-dim"]);
-  expect(dark.border).toBe(dark.line);
-  expect(dark["accent-brand"]).toBe(dark.accent);
-});
-
 test("a theme is dark or light by its base", () => {
   for (const { id, base } of core.presets)
     expect(THEME_IS_DARK[id as ConcreteThemeId]).toBe(base === "dark");
@@ -140,19 +132,6 @@ test("hex and triplet helpers round trip", () => {
   expect(tripletToHex("0 1 2")).toBe("#000102");
 });
 
-test("uiColorsFor maps tokens to hex colors", () => {
-  const { tokens } = BUILTIN_THEMES.dark;
-  const ui = uiColorsFor("dark", "#ffffff");
-  expect(ui.background).toBe(tokens.content);
-  expect(ui.terminal).toBe(tokens.content);
-  expect(ui.border).toBe(tokens.line);
-  expect(ui.brand).toBe("#ffffff");
-  expect(ui.textFaint).toMatch(/^#[0-9a-f]{6}$/);
-  expect(uiColorsFor("light", "nope").brand).toBe(
-    BUILTIN_THEMES.light.tokens.accent,
-  );
-});
-
 test("global.css starts from the tokens (run npm run sync:theme-tokens)", () => {
   const css = fs.readFileSync(path.join(__dirname, "../../global.css"), "utf8");
   expect(renderCss(css)).toBe(css);
@@ -172,4 +151,31 @@ test("the store slides can load the theme without the app", () => {
     "utf8",
   );
   expect(source).not.toMatch(/from "@\//);
+});
+
+test("Tailwind only has token values, its own scales are off", () => {
+  const theme = resolveConfig(require("../../tailwind.config.js")).theme;
+  const names = (group: string, cut = "") =>
+    TOKENS.filter((token) => token.group === group).map((token) =>
+      token.name.replace(cut, ""),
+    );
+  expect(Object.keys(theme.spacing).sort()).toEqual(
+    ["0", ...names("spacing", "space-"), ...names("sizes")].sort(),
+  );
+  expect(Object.keys(theme.borderRadius).sort()).toEqual(
+    names("corners", "radius-").sort(),
+  );
+  expect(Object.keys(theme.colors).sort()).toEqual(
+    [
+      "transparent",
+      ...TOKENS.filter((t) => t.kind === "color").map((t) => t.name),
+    ].sort(),
+  );
+  expect(Object.keys(theme.fontSize)).toEqual([
+    "small",
+    "normal",
+    "medium",
+    "large",
+    "title",
+  ]);
 });

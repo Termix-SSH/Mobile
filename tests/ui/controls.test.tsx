@@ -64,10 +64,10 @@ describe("Text", () => {
   it("adds its color only when the classes have none", async () => {
     await render(<Text className="text-small">hi</Text>);
     expect(screen.getByText("hi").props.className).toBe("text-fg text-small");
-    expect(hasTextColor("text-small text-center text-[10px]")).toBe(false);
+    expect(hasTextColor("text-small text-center")).toBe(false);
     expect(hasTextColor(undefined)).toBe(false);
     expect(hasTextColor("text-small text-fg-dim")).toBe(true);
-    expect(hasTextColor("text-muted-foreground")).toBe(true);
+    expect(hasTextColor("text-fg-dim")).toBe(true);
   });
 });
 

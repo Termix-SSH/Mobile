@@ -18,23 +18,8 @@ import type {
 import { resetFileSettingsForTests } from "@/features/file-manager/settings";
 import { resetStorage } from "../../helpers/http";
 
-const COLORS = {
-  background: "#000000",
-  surface: "#000000",
-  card: "#000000",
-  muted: "#000000",
-  active: "#000000",
-  border: "#000000",
-  text: "#ffffff",
-  textMuted: "#888888",
-  textFaint: "#444444",
-  brand: "#ff8800",
-  terminal: "#000000",
-};
-
 jest.mock("@/contexts/ThemeContext", () => ({
   useThemeColor: () => () => "#000000",
-  useUiColors: () => COLORS,
   useTheme: () => ({ isDark: true }),
 }));
 jest.mock("react-native-safe-area-context", () => ({

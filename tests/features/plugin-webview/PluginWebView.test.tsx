@@ -9,23 +9,8 @@ import {
   PluginWebView,
 } from "@/features/plugin-webview/PluginWebView";
 
-const COLORS = {
-  background: "#000000",
-  surface: "#000000",
-  card: "#000000",
-  muted: "#000000",
-  active: "#000000",
-  border: "#000000",
-  text: "#ffffff",
-  textMuted: "#888888",
-  textFaint: "#444444",
-  brand: "#ff8800",
-  terminal: "#000000",
-};
-
 jest.mock("@/contexts/ThemeContext", () => ({
   useThemeColor: () => () => "#000000",
-  useUiColors: () => COLORS,
   useTheme: () => ({
     isDark: true,
     appTheme: jest.requireActual("@/constants/theme").BUILTIN_THEMES.dark,

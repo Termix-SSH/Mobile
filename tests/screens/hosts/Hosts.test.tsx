@@ -46,7 +46,6 @@ jest.mock("@/screens/hosts/HostActionSheet", () => ({
 }));
 jest.mock("@/contexts/ThemeContext", () => ({
   useThemeColor: () => () => "#888",
-  useUiColors: () => ({ brand: "#888" }),
   useTheme: () => ({ resolvedTheme: "dark" }),
 }));
 jest.mock("@/contexts/AppContext", () => ({

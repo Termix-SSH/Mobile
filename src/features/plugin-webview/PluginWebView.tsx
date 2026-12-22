@@ -7,7 +7,7 @@ import {
   useRef,
   useState,
 } from "react";
-import { Linking, View } from "react-native";
+import { Linking, type View } from "react-native";
 import { Spinner } from "@/ui/Spinner";
 import { Asset } from "expo-asset";
 import { useNetworkState } from "expo-network";
@@ -16,10 +16,11 @@ import {
   WebView,
   type WebViewHandle,
   type WebViewMessageEvent,
+  webFill,
 } from "@/ui/web-view";
 import type { ShouldStartLoadRequest } from "react-native-webview/lib/WebViewTypes";
 import { CloudOfflineIcon, DownloadIcon, AlertIcon } from "@/ui/icons";
-import { useTheme, useUiColors } from "@/contexts/ThemeContext";
+import { useTheme, useThemeColor } from "@/contexts/ThemeContext";
 import type { AccountClient } from "@/core/api/AccountClient";
 import { fitMessage } from "@/core/plugins/compat";
 import { frameFold, sameFold, type FrameRect } from "@/core/plugins/frame-fold";
@@ -37,7 +38,7 @@ import {
 } from "@/core/plugins/frame-protocol";
 import type { FramePlugin } from "@/core/plugins/webview";
 import { systemLogger } from "@/core/log/logger";
-import { Button, EmptyState, Text, useConfirm } from "@/ui";
+import { Button, Cover, EmptyState, Surface, Text, useConfirm } from "@/ui";
 import { readLocalText } from "@/utils/localFile";
 import { useWindowInfo } from "@/utils/window-class";
 import { PluginIcon } from "./PluginIcon";
@@ -109,7 +110,7 @@ export const PluginWebView = forwardRef<
     { client, plugin, view, onShell, mode = "view", onReady, onPartSize },
     ref,
   ) => {
-    const colors = useUiColors();
+    const color = useThemeColor();
     const { appTheme, isDark } = useTheme();
     const confirm = useConfirm();
     const network = useNetworkState();
@@ -496,10 +497,10 @@ export const PluginWebView = forwardRef<
     }
 
     return (
-      <View
+      <Surface
         ref={box}
         testID="plugin-box"
-        className="flex-1 bg-background"
+        className="flex-1"
         collapsable={false}
         onLayout={measure}
         // A real touch on the view, which the page can't fake: a few core
@@ -539,18 +540,18 @@ export const PluginWebView = forwardRef<
             webviewDebuggingEnabled={__DEV__}
             onContentProcessDidTerminate={() => setAttempt((n) => n + 1)}
             onRenderProcessGone={() => setAttempt((n) => n + 1)}
-            style={{ flex: 1, backgroundColor: colors.background }}
+            style={webFill(color("content"))}
           />
         ) : null}
         {mode === "view" && state.kind === "ready" ? foreign.layer : null}
         {state.kind === "loading" ? (
-          <View className="absolute inset-0 items-center justify-center gap-3 bg-background">
-            <PluginIcon name={plugin.icon} size={28} color={colors.textMuted} />
-            <Text className="text-sm text-foreground">{plugin.name}</Text>
-            <Spinner color={colors.textMuted} />
-          </View>
+          <Cover>
+            <PluginIcon name={plugin.icon} size={24} color={color("fg-dim")} />
+            <Text className="text-medium">{plugin.name}</Text>
+            <Spinner color={color("fg-dim")} />
+          </Cover>
         ) : null}
-      </View>
+      </Surface>
     );
   },
 );
