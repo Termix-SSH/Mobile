@@ -71,7 +71,7 @@ export default function TunnelCard({
       meta={
         tunnel.mode === "dynamic"
           ? `localhost:${tunnel.sourcePort} (SOCKS5 Proxy)`
-          : `localhost:${tunnel.sourcePort} → ${tunnel.endpointHost}:${tunnel.endpointPort}`
+          : `localhost:${tunnel.sourcePort} → ${tunnel.endpointHost || tunnel.targetHost || "127.0.0.1"}:${tunnel.endpointPort}`
       }
       tone={info.tone}
       trailing={<Badge variant={BADGE[info.tone]}>{info.label}</Badge>}

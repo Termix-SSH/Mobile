@@ -47,3 +47,16 @@ test("a failed tunnel says why", async () => {
   await show("error");
   expect(screen.getByText("refused")).toBeTruthy();
 });
+
+test("a tunnel with no end host shows where it ends up", async () => {
+  await render(
+    <TunnelCard
+      tunnel={{ ...tunnel, endpointHost: undefined }}
+      tunnelName="web"
+      status={null}
+      isLoading={false}
+      onAction={async () => {}}
+    />,
+  );
+  expect(screen.getByText("localhost:5432 → 127.0.0.1:5432")).toBeTruthy();
+});
