@@ -137,6 +137,7 @@ export function usePaletteItems({
         section: "pages",
         label: tab.label,
         icon: tab.icon,
+        suggested: true,
         run: go(tabHref(tab.name)),
       });
     }
@@ -241,7 +242,6 @@ export function usePaletteItems({
     }
     return items;
   }, [
-    account.kind,
     activeSessionId,
     canQuickConnect,
     close,
