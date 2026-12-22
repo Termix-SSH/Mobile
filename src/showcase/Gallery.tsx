@@ -72,6 +72,7 @@ import {
   TOOL_ROW_HEIGHT,
   useConfirm,
   useFloatShadow,
+  useSideInsets,
   useTopInset,
   type MenuItem,
 } from "@/ui";
@@ -462,8 +463,13 @@ function Cards() {
 
 function Form() {
   const top = useTopInset();
+  const side = useSideInsets();
   return (
-    <Pane tone="frame" className="flex-1" style={{ paddingTop: top }}>
+    <Pane
+      tone="frame"
+      className="flex-1"
+      style={{ paddingTop: top, paddingRight: side.right }}
+    >
       <FormPage
         title="Edit web-1"
         actions={
