@@ -67,7 +67,11 @@ export default function UpdateRequired() {
         />
         <Version
           label={t("authentication.updateRequired.latest")}
-          value={`v${latestRelease?.version || t("authentication.updateRequired.unknown")}`}
+          value={
+            latestRelease?.version
+              ? `v${latestRelease.version}`
+              : t("authentication.updateRequired.unknown")
+          }
         />
         {latestRelease?.tagName ? (
           <Version
