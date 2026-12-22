@@ -15,6 +15,7 @@ export const CORE_FEATURES: readonly string[] = [
   "host-metrics",
   "host-status",
   "import-export",
+  "ldap",
   "opkssh",
   "original-layout",
   "remote-desktop",
