@@ -24,6 +24,7 @@ import { NavRow } from "@/ui";
 import Host, { type HostMetrics } from "./Host";
 import {
   folderCountMap,
+  folderLabel,
   reorderInFolder,
   type GetHostStatus,
   type HostListRow,
@@ -49,7 +50,7 @@ const FolderRow = memo(function FolderRow({
     <NavRow
       group
       depth={row.depth}
-      label={node.name}
+      label={folderLabel(node.name)}
       note={online > 0 ? `${online}/${total}` : `0/${total}`}
       icon={
         <View className="flex-row items-center gap-1">
@@ -61,7 +62,7 @@ const FolderRow = memo(function FolderRow({
       }
       onPress={() => onToggle(node.path)}
       accessibilityLabel={t("hosts.navigation.hostList.folderHosts", {
-        name: node.name,
+        name: folderLabel(node.name),
         total,
       })}
       accessibilityState={{ expanded: open }}

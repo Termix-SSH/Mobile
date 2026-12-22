@@ -6,6 +6,7 @@ import {
   flattenTree,
   folderCountMap,
   folderCounts,
+  folderLabel,
   reorderInFolder,
   sortHostTree,
 } from "@/screens/hosts/navigation/hostTree";
@@ -21,6 +22,12 @@ const hosts = [
 ];
 const ids = (nodes: any[]): number[] =>
   nodes.flatMap((n) => (n.kind === "host" ? [n.host.id] : ids(n.children)));
+
+test("hosts in no folder sit under a name in sentence case", () => {
+  const [top] = buildHostTree(hosts);
+  expect(top.kind === "folder" && folderLabel(top.name)).toBe("No folder");
+  expect(folderLabel("Prod")).toBe("Prod");
+});
 
 test("ssh is a built in filter, others come from matchers", () => {
   const tree = buildHostTree(hosts);

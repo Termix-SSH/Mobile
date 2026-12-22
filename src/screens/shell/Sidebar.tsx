@@ -17,7 +17,7 @@ import { useSessionStatuses } from "@/core/sessions/status";
 import { useHostStatuses } from "@/core/status";
 import { HostActionSheet } from "@/screens/hosts/HostActionSheet";
 import { useHostWrites } from "@/screens/hosts/useHostWrites";
-import { NO_FOLDER } from "@/screens/hosts/navigation/hostTree";
+import { folderLabel } from "@/screens/hosts/navigation/hostTree";
 import { useOpenHost } from "@/screens/hosts/useOpenHost";
 import { palette } from "@/screens/palette/store";
 import { HostPicker } from "@/screens/tools/HostPicker";
@@ -173,9 +173,7 @@ export const Sidebar = memo(function Sidebar() {
         <NavRow
           group
           depth={item.depth}
-          label={
-            node.name === NO_FOLDER ? t("shell.sidebar.noFolder") : node.name
-          }
+          label={folderLabel(node.name)}
           note={`(${count})`}
           accessibilityState={{ expanded: open }}
           icon={

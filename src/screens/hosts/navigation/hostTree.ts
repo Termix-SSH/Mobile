@@ -1,9 +1,13 @@
 import { SSHHost, HostTreeNode } from "@/types";
+import { t } from "@/i18n";
 
 export type HostStatus = "online" | "offline" | "unknown";
 export type GetHostStatus = (hostId: number) => HostStatus;
 
-export const NO_FOLDER = "No Folder";
+const NO_FOLDER = "No Folder";
+/** The name a folder shows. Hosts in no folder sit in one of their own. */
+export const folderLabel = (name: string): string =>
+  name === NO_FOLDER ? t("shell.sidebar.noFolder") : name;
 // One collator for every compare; localeCompare builds one per call on Hermes.
 const ORDER = new Intl.Collator();
 const compareText = (a: string, b: string) => ORDER.compare(a, b);
