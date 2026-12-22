@@ -4,6 +4,7 @@ import { ChevronDownIcon, ChevronRightIcon, ChevronUpIcon } from "@/ui/icons";
 import { StatusDot } from "./Badge";
 import { CARD_BOX, Rows } from "./Card";
 import { ListRow } from "./ListRow";
+import { PaddedBox } from "./row";
 import { Text } from "./Text";
 
 /** The rounded box around rows. Give it flex-1 when a FlatList is inside. */
@@ -17,7 +18,10 @@ export function List({
   const fills = /(^|\s)flex-1(\s|$)/.test(className ?? "");
   return (
     <View className={`${CARD_BOX} ${className ?? ""}`}>
-      <Rows className={fills ? "flex-1" : undefined}>{children}</Rows>
+      {/* The box has no padding, whatever it is inside of. */}
+      <PaddedBox.Provider value={null}>
+        <Rows className={fills ? "flex-1" : undefined}>{children}</Rows>
+      </PaddedBox.Provider>
     </View>
   );
 }

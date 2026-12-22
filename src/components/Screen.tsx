@@ -12,12 +12,15 @@ export function ScreenHeader({
   onBack,
   headerLeft,
   headerRight,
+  status,
 }: {
   title?: string;
   titleNode?: React.ReactNode;
   subtitle?: string;
   onBack?: () => void;
   headerLeft?: React.ReactNode;
+  /** A state badge at the right. */
+  status?: React.ReactNode;
   headerRight?: React.ReactNode;
 }) {
   return (
@@ -26,6 +29,7 @@ export function ScreenHeader({
       subtitle={subtitle}
       onBack={onBack}
       left={headerLeft}
+      status={status}
       actions={headerRight}
     />
   );
@@ -44,6 +48,7 @@ export function Screen({
   keyboardAvoiding,
   overlay,
   topBar,
+  frameTop,
 }: {
   title?: string;
   /** Drawn in place of the title, like the account switcher. */
@@ -62,6 +67,8 @@ export function Screen({
   overlay?: React.ReactNode;
   /** Drawn instead of the header, like the strip of a main tab. */
   topBar?: React.ReactNode;
+  /** The children start with a header of their own. */
+  frameTop?: boolean;
 }) {
   const topInset = useTopInset();
   const side = useSideInsets();
@@ -71,7 +78,7 @@ export function Screen({
   return (
     <View
       // The status bar strip belongs to the header under it.
-      className={`flex-1 ${hasHeader || topBar ? "bg-frame" : "bg-content"}`}
+      className={`flex-1 ${hasHeader || topBar || frameTop ? "bg-frame" : "bg-content"}`}
       style={{
         paddingTop: topInset,
         paddingLeft: side.left,

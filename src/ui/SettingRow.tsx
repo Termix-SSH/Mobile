@@ -53,3 +53,25 @@ export function SettingRow({
     </View>
   );
 }
+
+/** Something to read, not to change: its name on the left, the value beside it. */
+export function DetailRow({
+  label,
+  value,
+  last,
+}: {
+  label: string;
+  value: string;
+  last?: boolean;
+}) {
+  const height = useRowHeight();
+  const box = useRowBox(last);
+  return (
+    <View className={`${height} flex-row items-center gap-3 ${box}`}>
+      <Text className="shrink-0 text-normal text-fg-dim">{label}</Text>
+      <Text selectable className="min-w-0 flex-1 text-right text-normal">
+        {value}
+      </Text>
+    </View>
+  );
+}

@@ -82,6 +82,53 @@ export function OptionsSheet<T extends string>({
   );
 }
 
+/** The field of a Select, for a choice that is made somewhere else. */
+export function PickField({
+  value,
+  placeholder,
+  icon,
+  open = false,
+  disabled,
+  title,
+  onPress,
+  className,
+}: {
+  /** What is picked now. */
+  value?: string;
+  placeholder?: string;
+  icon?: React.ReactNode;
+  open?: boolean;
+  disabled?: boolean;
+  /** Names the field. Defaults to the FormRow's label. */
+  title?: string;
+  onPress: () => void;
+  className?: string;
+}) {
+  const color = useThemeColor();
+  const label = useFieldLabel();
+  const error = useFieldError();
+  const text = value ?? placeholder ?? t("ui.select.choose");
+  return (
+    <Pressable
+      disabled={disabled}
+      onPress={onPress}
+      accessibilityRole="combobox"
+      accessibilityLabel={`${title ?? label ?? t("ui.select.choose")}: ${text}`}
+      accessibilityState={{ expanded: open, disabled: !!disabled }}
+      className={`min-h-touch flex-row items-center gap-2 px-3 ${fieldBox({ focused: open, error })} ${className ?? ""}`}
+    >
+      {icon ?? null}
+      <Text
+        numberOfLines={1}
+        className={`min-w-0 flex-1 text-normal ${value !== undefined && !disabled ? "text-fg" : "text-fg-dim"}`}
+      >
+        {text}
+      </Text>
+      <ChevronDownIcon color={color("fg-dim")} />
+    </Pressable>
+  );
+}
+
 /** Picks one of many. The choices open in a sheet. */
 export function Select<T extends string>({
   options,
@@ -102,31 +149,21 @@ export function Select<T extends string>({
   className?: string;
 }) {
   const [open, setOpen] = useState(false);
-  const color = useThemeColor();
   const label = useFieldLabel();
-  const error = useFieldError();
   const name = title ?? label ?? t("ui.select.choose");
   const current = options.find((o) => o.value === value);
-  const text = current?.label ?? placeholder ?? t("ui.select.choose");
   return (
     <>
-      <Pressable
+      <PickField
+        value={current?.label}
+        placeholder={placeholder}
+        icon={current?.icon}
+        open={open}
         disabled={disabled}
+        title={name}
         onPress={() => setOpen(true)}
-        accessibilityRole="combobox"
-        accessibilityLabel={`${name}: ${text}`}
-        accessibilityState={{ expanded: open, disabled: !!disabled }}
-        className={`min-h-touch flex-row items-center gap-2 px-3 ${fieldBox({ focused: open, error })} ${className ?? ""}`}
-      >
-        {current?.icon ?? null}
-        <Text
-          numberOfLines={1}
-          className={`min-w-0 flex-1 text-normal ${current && !disabled ? "text-fg" : "text-fg-dim"}`}
-        >
-          {text}
-        </Text>
-        <ChevronDownIcon color={color("fg-dim")} />
-      </Pressable>
+        className={className}
+      />
       <OptionsSheet
         open={open}
         onClose={() => setOpen(false)}

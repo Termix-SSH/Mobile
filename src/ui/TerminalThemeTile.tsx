@@ -1,5 +1,5 @@
 import { Pressable, View } from "react-native";
-import { FONT_SIZES, SPACE } from "@/constants/tokens";
+import { FONT_SIZES } from "@/constants/tokens";
 import type { TerminalThemeColors } from "@/constants/terminal-themes";
 import { Text } from "./Text";
 
@@ -24,8 +24,6 @@ export function TerminalThemeTile({
       accessibilityLabel={label}
       accessibilityState={{ selected }}
       onPress={onPress}
-      // Three or more to a line, as wide as there is room for.
-      style={{ flexBasis: SPACE[6] * 4, flexGrow: 1 }}
       className={`overflow-hidden rounded-control border ${selected ? "border-accent" : "border-line"}`}
     >
       <View

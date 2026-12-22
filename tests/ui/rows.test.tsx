@@ -1,5 +1,5 @@
 import { render, screen } from "@testing-library/react-native";
-import { AccordionSection, SectionCard, SettingRow } from "@/ui";
+import { AccordionSection, DetailRow, SectionCard, SettingRow } from "@/ui";
 import { paddingOf } from "@/ui/row";
 
 jest.mock("@/contexts/ThemeContext", () => ({
@@ -36,4 +36,15 @@ test("between form fields it is a plain line of the form", async () => {
     </AccordionSection>,
   );
   expect(rowClass("Keep open")).not.toMatch(/border-b|-mx-3|py-2/);
+});
+
+test("a detail row lines up with setting rows", async () => {
+  await render(
+    <SectionCard title="Container">
+      <SettingRow label="Restart">{null}</SettingRow>
+      <DetailRow label="Image" value="nginx:1.27" last />
+    </SectionCard>,
+  );
+  expect(rowClass("Image")).toContain("-mx-3");
+  expect(rowClass("Image")).not.toContain("border-b");
 });

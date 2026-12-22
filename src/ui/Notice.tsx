@@ -39,7 +39,7 @@ export function Notice({
         <Text
           accessibilityLiveRegion="polite"
           numberOfLines={lines}
-          className={`min-w-0 flex-1 text-small ${tone === "error" ? "text-error" : "text-fg"}`}
+          className={`min-w-0 flex-1 text-small ${tone === "error" ? "text-error" : tone || busy ? "text-fg" : "text-fg-dim"}`}
         >
           {children}
         </Text>

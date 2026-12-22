@@ -5,6 +5,7 @@ import {
   View,
   type GestureResponderEvent,
 } from "react-native";
+import { useWindowInfo } from "@/utils/window-class";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { hitSlopFor, LINE_WIDTH, SIZES, SPACE } from "@/constants/tokens";
 import { XIcon, type IconComponent } from "@/ui/icons";
@@ -100,6 +101,7 @@ export function ToolTab({
   closeLabel?: string;
 }) {
   const color = useThemeColor();
+  const { isWide } = useWindowInfo();
   const [held, setHeld] = useState(false);
   const slop = hitSlopFor(PILL_HEIGHT);
   const ink = active || held ? "fg" : "fg-dim";
@@ -123,7 +125,11 @@ export function ToolTab({
       }
       style={{
         height: PILL_HEIGHT,
-        maxWidth: compact ? SIZES.formLabel : SIZES.menu,
+        maxWidth: compact
+          ? SIZES.formLabel
+          : isWide
+            ? 1.5 * SIZES.menu
+            : SIZES.menu,
       }}
       className={`flex-row items-center gap-2 rounded-control pl-3 ${onClose ? "" : "pr-3"} ${active || held ? "bg-hover" : ""}`}
     >

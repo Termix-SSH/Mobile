@@ -34,6 +34,7 @@ export function ViewHeader({
   onBack,
   left,
   icon,
+  status,
   actions,
 }: {
   title?: React.ReactNode;
@@ -42,6 +43,8 @@ export function ViewHeader({
   /** Drawn where Back would be. */
   left?: React.ReactNode;
   icon?: React.ReactNode;
+  /** A state badge at the right, with nothing to press. */
+  status?: React.ReactNode;
   actions?: React.ReactNode;
 }) {
   const { onLayout, pad } = useCornerPad();
@@ -78,6 +81,7 @@ export function ViewHeader({
           </Text>
         ) : null}
       </View>
+      {status ? <View className="shrink-0">{status}</View> : null}
       {actions ? (
         <View className="shrink-0 flex-row items-center gap-1">{actions}</View>
       ) : null}

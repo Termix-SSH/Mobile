@@ -1,4 +1,4 @@
-import { Fragment, isValidElement, useEffect, useState } from "react";
+import { Children, Fragment, isValidElement, useEffect, useState } from "react";
 import {
   BackHandler,
   Keyboard,
@@ -90,7 +90,10 @@ export function Sheet({
   tone?: "default" | "destructive";
   /** Pinned over the body, like a search box. */
   toolbar?: React.ReactNode;
-  /** Pinned under the body, usually Cancel and a main action. */
+  /**
+   * Pinned under the body, usually Cancel and a main action. Buttons in a
+   * fragment share the width.
+   */
   footer?: React.ReactNode;
   children?: React.ReactNode;
   scroll?: boolean;
@@ -122,6 +125,11 @@ export function Sheet({
   // A full width sheet keeps its rows clear of a notch held sideways.
   const fullWidth =
     area.width <= SHEET_MAX_WIDTH + 2 * Math.max(padLeft, padRight);
+  const shared =
+    isValidElement<{ children?: React.ReactNode }>(footer) &&
+    footer.type === Fragment
+      ? Children.toArray(footer.props.children)
+      : null;
   // On a short window any sheet can run past its cap, so it always scrolls.
   const scrolls = scroll || height < 500;
   useEffect(() => {
@@ -226,9 +234,15 @@ export function Sheet({
             ) : null}
             {footer ? (
               <View
-                className={`bg-frame p-3 ${children ? "border-t border-line" : ""} ${isValidElement(footer) && footer.type === Fragment ? "flex-row justify-end gap-2" : ""}`}
+                className={`bg-frame p-3 ${children ? "border-t border-line" : ""} ${shared ? "flex-row gap-2" : ""}`}
               >
-                {footer}
+                {shared
+                  ? shared.map((button, i) => (
+                      <View key={i} className="min-w-0 flex-1">
+                        {button}
+                      </View>
+                    ))
+                  : footer}
               </View>
             ) : null}
           </View>

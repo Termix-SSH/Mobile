@@ -7,6 +7,7 @@ import {
   StyleSheet,
   View,
 } from "react-native";
+import { useWindowInfo } from "@/utils/window-class";
 import { SPACE } from "@/constants/tokens";
 import { PaddedBox } from "./row";
 import { ViewHeader } from "./ViewHeader";
@@ -51,9 +52,13 @@ export function InlineView({
   safeTop?: boolean;
   children: React.ReactNode;
 }) {
+  const { isWide } = useWindowInfo();
   const topInset = useTopInset();
   const side = useSideInsets();
   const bottomInset = useBottomInset();
+  // The strip on top is part of the row under it. A form header is a row of
+  // buttons on a tablet, on the content color.
+  const strip = header && isWide ? "bg-content" : "bg-frame";
 
   const requestClose = useCallback(async () => {
     if (onBeforeClose && !(await onBeforeClose())) return;
@@ -87,7 +92,7 @@ export function InlineView({
             paddingRight: side.right,
           },
         ]}
-        className="bg-content"
+        className={strip}
       >
         <KeyboardAvoidingView
           // Edge to edge Android no longer resizes for the keyboard.
@@ -105,7 +110,7 @@ export function InlineView({
           )}
           {scroll ? (
             <ScrollView
-              className="flex-1"
+              className="flex-1 bg-content"
               keyboardShouldPersistTaps="handled"
               contentContainerStyle={{
                 paddingBottom: footer ? 0 : bottomInset,
@@ -114,7 +119,7 @@ export function InlineView({
               {body}
             </ScrollView>
           ) : (
-            <View className="flex-1">{body}</View>
+            <View className="flex-1 bg-content">{body}</View>
           )}
           {footer ? (
             <View

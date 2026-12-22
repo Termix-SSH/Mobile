@@ -86,7 +86,7 @@ export function Card({
         <View className={bodyClassName}>{children}</View>
       )}
       {footer ? (
-        <View className="flex-row items-center gap-2 border-t border-line p-2">
+        <View className="flex-row items-center gap-2 border-t border-line px-3 py-2">
           {footer}
         </View>
       ) : null}
