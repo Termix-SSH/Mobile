@@ -499,7 +499,8 @@
         "password": "पासवर्ड",
         "sshKey": "SSH कुंजी",
         "pastePrivateKey": "निजी कुंजी चिपकाएं",
-        "keyPassphraseOptional": "कुंजी पासफ्रेज़ (वैकल्पिक)"
+        "keyPassphraseOptional": "कुंजी पासफ्रेज़ (वैकल्पिक)",
+        "secondsLeft": "{{totpCountdown}}s बाकी"
       },
       "connectionError": {
         "tryAgain": "पुनः प्रयास करें",
@@ -537,6 +538,9 @@
         "warpgateAuthenticationFailed": "Warpgate प्रमाणीकरण विफल रहा",
         "authenticationCancelled": "प्रमाणीकरण रद्द किया गया"
       }
+    },
+    "sideList": {
+      "title": "स्निपेट और इतिहास"
     }
   },
   "shortcuts": {
@@ -1000,9 +1004,7 @@
       "followTheTerminal": "टर्मिनल का अनुसरण करें",
       "goToTheTerminalS": "टर्मिनल की फ़ोल्डर में जाएं",
       "cdTheTerminalHere": "टर्मिनल को यहाँ cd करें",
-      "folderHistory": "फ़ोल्डर इतिहास",
-      "mostUsedFirstThenRecent": "सबसे पहले सबसे अधिक उपयोग किए गए, फिर हाल के",
-      "noFoldersYet": "अभी तक कोई फ़ोल्डर नहीं"
+      "folderHistory": "फ़ोल्डर इतिहास"
     },
     "connection": {
       "useFileBackend": {
@@ -1019,11 +1021,7 @@
     "couldNotOpenThisFolder": "इस फ़ोल्डर को नहीं खोला जा सका",
     "couldNotSaveToThe": "फ़ोल्डर में सहेजा नहीं जा सका",
     "failed": "{{label}} विफल रहा",
-    "uploading": "{{name}} अपलोड हो रहा है",
-    "uploadingFiles": "फ़ाइलें अपलोड हो रही हैं: {{count}}",
-    "downloadingToFilesOnMy": "फ़ाइलों, मेरे iPhone पर, Termix में डाउनलोड हो रहा है",
-    "downloading": "{{name}} डाउनलोड हो रहा है",
-    "downloadingFiles": "फ़ाइलें डाउनलोड हो रही हैं: {{count}}",
+    "downloadingToFilesOnMy": "डाउनलोड Files, On My iPhone, Termix में जाएंगे",
     "openALargeFile": "एक बड़ी फ़ाइल खोलें?",
     "isBigForAEditor": "{{name}} एक {{deviceWord}} एडिटर के लिए बड़ा है। यह धीमा हो सकता है।",
     "open": "खोलें",
@@ -1063,9 +1061,7 @@
     "filterByName": "नाम से फ़िल्टर करें",
     "closeSearch": "खोज बंद करें",
     "search": "खोजें",
-    "changeSort": "क्रम बदलें",
     "paste": "{{count}} पेस्ट करें",
-    "upload": "अपलोड",
     "transfers2": "स्थानांतरण",
     "more": "अधिक",
     "nothingMatches": "कुछ भी मेल नहीं खाता",
@@ -1117,7 +1113,11 @@
     "permissionsDialog": {
       "permissions": "अनुमतियाँ",
       "cancel": "रद्द करें",
-      "apply": "लागू करें ({{octal}})"
+      "apply": "लागू करें ({{octal}})",
+      "others": "अन्य",
+      "read": "पढ़ें",
+      "write": "लिखें",
+      "run": "चलाएं"
     },
     "previewView": {
       "couldNotOpenIt": "इसे खोल नहीं पाए",
@@ -1141,7 +1141,10 @@
       "notShownForFolders": "फ़ोल्डरों के लिए नहीं दिखाया गया",
       "file": "फ़ाइल",
       "folder": "फ़ोल्डर",
-      "link": "लिंक"
+      "link": "लिंक",
+      "counting": "गिन रहे हैं...",
+      "unknown": "अज्ञात",
+      "sizeInBytes": "{{size}} ({{bytes}} बाइट)"
     },
     "register": {
       "fileManager": "फ़ाइल मैनेजर",
@@ -1169,7 +1172,8 @@
         "paused": "विरामित",
         "done": "पूर्ण",
         "failed": "विफल",
-        "cancelled": "रद्द किया गया"
+        "cancelled": "रद्द किया गया",
+        "doneOf": "{{done}} / {{total}}"
       }
     },
     "trashView": {
@@ -1184,8 +1188,8 @@
       "close": "Close",
       "emptyTrash": "Empty Trash",
       "trashIsEmpty": "Trash is empty",
-      "restore": "Restore {{name}}",
-      "deleteForGood": "Delete {{name}} for good"
+      "restore2": "पुनर्स्थापित करें",
+      "deleteForGood2": "स्थायी रूप से हटाएं"
     },
     "utils": {
       "fileUtils": {
@@ -1200,9 +1204,23 @@
     "actions": {
       "hasMoreThanFilesDownload": "{{name}} has more than {{limit}} files. Download smaller folders."
     },
-    "downloadingToFilesOnMyIpad": "Downloading to Files, On My iPad, Termix",
+    "downloadingToFilesOnMyIpad": "डाउनलोड Files, On My iPad, Termix में जाएंगे",
     "size": "Size",
-    "date": "Date"
+    "date": "Date",
+    "deleting": "हटा रहे हैं",
+    "move": "स्थानांतरित करें",
+    "add": "जोड़ें",
+    "uploadFiles": "फ़ाइलें अपलोड करें",
+    "sortByName": "नाम से क्रमबद्ध करें",
+    "sortBySize": "आकार से क्रमबद्ध करें",
+    "sortByDate": "तारीख़ से क्रमबद्ध करें",
+    "selectedCount": "{{count}} चयनित",
+    "places": {
+      "places": "स्थान",
+      "home": "होम",
+      "root": "रूट",
+      "usedBefore": "पहले उपयोग किए गए"
+    }
   },
   "homepage": {
     "homepageCard": {
@@ -1666,7 +1684,6 @@
       "alt": "Alt",
       "shift": "Shift",
       "win": "Win",
-      "done": "हो गया",
       "keyboard": "कीबोर्ड",
       "esc": "Esc",
       "tab": "Tab",
@@ -1677,13 +1694,12 @@
       "enter": "Enter",
       "fn": "Fn",
       "settings": "सेटिंग्स",
-      "remoteSettings": "रिमोट सेटिंग्स",
+      "remoteSettings": "रिमोट डेस्कटॉप सेटिंग्स",
       "mouseMode": "माउस मोड",
       "touch": "टच",
       "trackpad": "ट्रैकपैड",
       "tapWhereYouWantTo": "क्लिक करने के लिए जहाँ चाहें टैप करें। राइट क्लिक के लिए होल्ड करें, खींचने के लिए ड्रैग करें।",
       "dragToMoveThePointer": "पॉइंटर को चलाने के लिए ड्रैग करें। क्लिक करने के लिए टैप करें, राइट क्लिक के लिए दो उंगलियों से टैप करें, खींचने के लिए टैप करके ड्रैग करें।",
-      "zoomXPinchAnywhereTo": "ज़ूम: {{value}}x। ज़ूम करने के लिए कहीं भी पिंच करें",
       "reset": "रीसेट",
       "cancel": "रद्द करें",
       "connect": "कनेक्ट करें",
@@ -1695,12 +1711,25 @@
       "upArrow": "ऊपर वाला तीर",
       "downArrow": "नीचे वाला तीर",
       "rightArrow": "दायाँ तीर",
-      "rdpSignIn": "RDP साइन-इन"
+      "rdpSignIn": "RDP साइन-इन",
+      "hideKeyboard": "कीबोर्ड छिपाएं",
+      "pgUp": "PgUp",
+      "pgDn": "PgDn",
+      "cad": "CAD",
+      "ctrlAltDel": "Ctrl+Alt+Del",
+      "pressWin": "Win कुंजी दबाएं",
+      "leftButtonKey": "L",
+      "middleButtonKey": "M",
+      "rightButtonKey": "R",
+      "leftButton": "बाएं माउस बटन दबाए रखें",
+      "middleButton": "मध्य माउस बटन दबाए रखें",
+      "rightButton": "दाएं माउस बटन दबाए रखें",
+      "zoom": "ज़ूम: {{value}}x",
+      "pinchToZoom": "ज़ूम करने के लिए कहीं भी पिंच करें"
     },
     "theRemoteDesktopDropped": "रिमोट डेस्कटॉप कनेक्शन टूट गया",
     "theyWillNotBeSaved": "{{errorMessage}} ये सेव नहीं होंगे।",
     "enterCredentialsForTheyWill": "{{title}} के लिए क्रेडेंशियल दर्ज करें। ये सेव नहीं होंगे।",
-    "connecting": "कनेक्ट हो रहा है",
     "connectionFailed": "कनेक्शन विफल",
     "disconnected": "डिस्कनेक्ट",
     "reconnect": "फिर से कनेक्ट करें",
@@ -1715,7 +1744,8 @@
     "theRemoteRefusedTheSaved": "रिमोट ने सेव किया गया लॉगिन अस्वीकार कर दिया। इस होस्ट पर RDP लॉगिन की जाँच करें।",
     "remoteSessionFailed": "रिमोट सेशन विफल",
     "remoteSessionReturnedAnInvalid": "रिमोट सेशन ने अमान्य संदेश लौटाया",
-    "failedToLoadTheRemote": "रिमोट डेस्कटॉप क्लाइंट लोड करने में विफल"
+    "failedToLoadTheRemote": "रिमोट डेस्कटॉप क्लाइंट लोड करने में विफल",
+    "connectingTo": "{{protocol}} से कनेक्ट हो रहे हैं"
   },
   "services": {
     "journalView": {
@@ -1784,7 +1814,6 @@
     },
     "register": {
       "snippets": "स्निपेट्स",
-      "snippets2": "स्निपेट्स",
       "savedCommandsToRunOn": "किसी भी होस्ट पर चलाने के लिए सहेजे गए कमांड"
     },
     "runHosts": {
@@ -1816,7 +1845,8 @@
       "addSnippetsInSettingsSnippets": "सेटिंग्स, स्निपेट्स में स्निपेट्स जोड़ें",
       "run": "चलाएं",
       "insertWithoutRunning": "बिना चलाए डालें",
-      "copy": "कॉपी करें"
+      "copy": "कॉपी करें",
+      "copied": "कॉपी किया गया"
     },
     "snippetsCard": {
       "snippets": "स्निपेट्स",
@@ -1890,7 +1920,8 @@
         "typeWithoutRunning": "चलाए बिना टाइप करें",
         "copy": "कॉपी करें",
         "delete": "हटाएं",
-        "historyCleared": "इतिहास साफ़ किया गया"
+        "historyCleared": "इतिहास साफ़ किया गया",
+        "copied": "कॉपी किया गया"
       },
       "suggestionStrip": {
         "use": "{{command}} का उपयोग करें"
@@ -1937,11 +1968,6 @@
       "removeVariable": "वेरिएबल हटाएं",
       "addVariable": "वेरिएबल जोड़ें"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "कीबोर्ड"
-      }
-    },
     "keys": {
       "edit": {
         "row": "पंक्ति",
@@ -1963,7 +1989,6 @@
       "keyLayoutEditor": {
         "ctrl": "Ctrl+{{value}}",
         "cancel": "रद्द करें",
-        "remove": "{{what}} हटाएं?",
         "remove2": "हटाएं",
         "dragToReorder": "पुनः क्रमबद्ध करने के लिए खींचें",
         "rowName": "पंक्ति का नाम",
@@ -1989,7 +2014,19 @@
         "letter": "अक्षर",
         "command": "कमांड",
         "text": "पाठ",
-        "resetToDefault": "डिफ़ॉल्ट पर रीसेट करें"
+        "resetToDefault": "डिफ़ॉल्ट पर रीसेट करें",
+        "removeRow": "{{name}} पंक्ति हटाएं?",
+        "removeGroup": "{{name}} समूह हटाएं?",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "संशोधक",
+          "ctrl": "Ctrl",
+          "actions": "कार्रवाई",
+          "function": "फ़ंक्शन",
+          "keys": "कुंजियां",
+          "symbols": "प्रतीक",
+          "other": "अन्य"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "सेटिंग्स, कीबोर्ड में कीज़ बदलें"
@@ -2066,7 +2103,10 @@
       "wholeWord": "पूरा शब्द",
       "regularExpression": "नियमित अभिव्यक्ति",
       "find": "खोजें",
-      "closeFind": "खोज बंद करें"
+      "closeFind": "खोज बंद करें",
+      "previous": "पिछला",
+      "next": "अगला",
+      "hit": "{{index}} / {{total}}"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2101,7 +2141,8 @@
       "scrollToBottom": "नीचे स्क्रॉल करें",
       "onlyWebLinksCanOpen": "टर्मिनल से केवल वेब लिंक खोल सकते हैं",
       "couldNotOpenLink": "लिंक खोल नहीं सका",
-      "copiedFromTheTerminal": "टर्मिनल से कॉपी किया गया"
+      "copiedFromTheTerminal": "टर्मिनल से कॉपी किया गया",
+      "copied": "कॉपी किया गया"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2208,16 +2249,16 @@
       "keyPassphrase": "की पासफ्रेज़"
     },
     "sSHAuthDialog": {
-      "sshAuthenticationRequired": "SSH प्रमाणीकरण आवश्यक है",
+      "sshAuthenticationRequired": "SSH लॉगिन आवश्यक है",
       "cancel": "रद्द करें",
       "connect": "कनेक्ट करें",
       "password": "पासवर्ड",
-      "sshKey": "SSH की",
+      "sshKey": "SSH कुंजी",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\nअपनी प्राइवेट की यहाँ पेस्ट करें...\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "की पासफ्रेज़ (वैकल्पिक)",
-      "keyboardInteractiveAuthIsNot": "कीबोर्ड-इंटरैक्टिव प्रमाणीकरण उपलब्ध नहीं है। सीधे क्रेडेंशियल दर्ज करें।",
-      "authenticationFailedPleaseReEnter": "प्रमाणीकरण विफल रहा। कृपया अपने क्रेडेंशियल फिर से दर्ज करें।",
-      "connectionTimedOutPleaseTry": "कनेक्शन टाइम आउट हो गया। कृपया अपने क्रेडेंशियल के साथ फिर से प्रयास करें।"
+      "keyboardInteractiveAuthIsNot": "यह होस्ट स्वयं लॉगिन नहीं मांग सकता। यहाँ दर्ज करें।",
+      "authenticationFailedPleaseReEnter": "लॉगिन काम नहीं किया। इसे फिर से दर्ज करें।",
+      "connectionTimedOutPleaseTry": "कनेक्शन टाइम आउट हो गया। अपने लॉगिन के साथ पुनः प्रयास करें।"
     },
     "tailscaleCheckDialog": {
       "tailscaleSshCheck": "Tailscale SSH जांच",
@@ -2236,18 +2277,18 @@
       "password": "पासवर्ड",
       "pasteCode": "कोड पेस्ट करें",
       "passwordRequired": "पासवर्ड आवश्यक है",
-      "twoFactorAuthentication": "दो-कारक प्रमाणीकरण",
+      "twoFactorAuthentication": "दो-कारक लॉगिन",
       "enterYourPasswordToContinue": "जारी रखने के लिए अपना पासवर्ड दर्ज करें।",
       "enterThe6DigitCode": "अपने ऑथेंटिकेटर ऐप से 6-अंकों का कोड दर्ज करें।"
     },
     "warpgateDialog": {
-      "warpgateAuthentication": "Warpgate प्रमाणीकरण",
-      "authenticateViaTheWarpgatePortal": "Warpgate पोर्टल के माध्यम से प्रमाणीकरण करें, फिर जारी रखें पर टैप करें।",
+      "warpgateAuthentication": "Warpgate लॉगिन",
+      "authenticateViaTheWarpgatePortal": "Warpgate पेज पर लॉगिन करें, फिर जारी रखें पर टैप करें।",
       "cancel": "रद्द करें",
       "openBrowser": "ब्राउज़र खोलें",
       "continue": "जारी रखें",
-      "securityKey": "सिक्योरिटी की",
-      "authUrl": "प्रमाणीकरण URL",
+      "securityKey": "सुरक्षा कुंजी",
+      "authUrl": "लॉगिन पेज",
       "copied": "कॉपी किया गया",
       "copy": "कॉपी करें",
       "urlCopied": "URL कॉपी किया गया",

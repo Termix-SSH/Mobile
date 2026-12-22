@@ -503,7 +503,8 @@
         "password": "Heslo",
         "sshKey": "SSH kľúč",
         "pastePrivateKey": "Vložiť súkromný kľúč",
-        "keyPassphraseOptional": "Heslo kľúča (voliteľné)"
+        "keyPassphraseOptional": "Heslo kľúča (voliteľné)",
+        "secondsLeft": "{{totpCountdown}} s zostáva"
       },
       "connectionError": {
         "tryAgain": "Skúsiť znova",
@@ -541,6 +542,9 @@
         "warpgateAuthenticationFailed": "Overenie cez Warpgate zlyhalo",
         "authenticationCancelled": "Overenie zrušené"
       }
+    },
+    "sideList": {
+      "title": "Útržky a história"
     }
   },
   "shortcuts": {
@@ -1014,9 +1018,7 @@
       "followTheTerminal": "Sledovať terminál",
       "goToTheTerminalS": "Prejsť do priečinka terminálu",
       "cdTheTerminalHere": "cd terminálu sem",
-      "folderHistory": "História priečinkov",
-      "mostUsedFirstThenRecent": "Najprv najčastejšie používané, potom nedávne",
-      "noFoldersYet": "Zatiaľ žiadne priečinky"
+      "folderHistory": "História priečinkov"
     },
     "connection": {
       "useFileBackend": {
@@ -1033,11 +1035,7 @@
     "couldNotOpenThisFolder": "Nepodarilo sa otvoriť tento priečinok",
     "couldNotSaveToThe": "Nepodarilo sa uložiť do priečinka",
     "failed": "{{label}} zlyhalo",
-    "uploading": "Nahráva sa {{name}}",
-    "uploadingFiles": "Nahrávam {{count}} súborov",
-    "downloadingToFilesOnMy": "Sťahovanie do Súborov, Na mojom iPhone, Termix",
-    "downloading": "Sťahuje sa {{name}}",
-    "downloadingFiles": "Sťahujem {{count}} súborov",
+    "downloadingToFilesOnMy": "Súbory sa sťahujú do aplikácie Súbory, Na mojich iPhone, Termix",
     "openALargeFile": "Otvoriť veľký súbor?",
     "isBigForAEditor": "{{name}} je veľký pre editor na {{deviceWord}}. Môže byť pomalý.",
     "open": "Otvoriť",
@@ -1077,9 +1075,7 @@
     "filterByName": "Filtrovať podľa názvu",
     "closeSearch": "Zavrieť vyhľadávanie",
     "search": "Hľadať",
-    "changeSort": "Zmeniť zoradenie",
     "paste": "Vložiť {{count}}",
-    "upload": "Nahrať",
     "transfers2": "Prenosy",
     "more": "Viac",
     "nothingMatches": "Žiadne zhody",
@@ -1131,7 +1127,11 @@
     "permissionsDialog": {
       "permissions": "Oprávnenia",
       "cancel": "Zrušiť",
-      "apply": "Použiť ({{octal}})"
+      "apply": "Použiť ({{octal}})",
+      "others": "Ostatní",
+      "read": "Čítanie",
+      "write": "Zápis",
+      "run": "Spustenie"
     },
     "previewView": {
       "couldNotOpenIt": "Nepodarilo sa ho otvoriť",
@@ -1155,7 +1155,10 @@
       "notShownForFolders": "Nezobrazuje sa pre adresáre",
       "file": "Súbor",
       "folder": "Adresár",
-      "link": "Odkaz"
+      "link": "Odkaz",
+      "counting": "Počítanie...",
+      "unknown": "Neznáme",
+      "sizeInBytes": "{{size}} ({{bytes}} bajtov)"
     },
     "register": {
       "fileManager": "Správca súborov",
@@ -1183,7 +1186,8 @@
         "paused": "Pozastavené",
         "done": "Dokončené",
         "failed": "Zlyhalé",
-        "cancelled": "Zrušené"
+        "cancelled": "Zrušené",
+        "doneOf": "{{done}} z {{total}}"
       }
     },
     "trashView": {
@@ -1198,8 +1202,8 @@
       "close": "Zavrieť",
       "emptyTrash": "Vyprázdniť kôš",
       "trashIsEmpty": "Kôš je prázdny",
-      "restore": "Obnoviť {{name}}",
-      "deleteForGood": "Trvalo odstrániť {{name}}"
+      "restore2": "Obnoviť",
+      "deleteForGood2": "Trvalo odstrániť"
     },
     "utils": {
       "fileUtils": {
@@ -1216,9 +1220,23 @@
     "actions": {
       "hasMoreThanFilesDownload": "{{name}} obsahuje viac ako {{limit}} súborov. Stiahnite menšie priečinky."
     },
-    "downloadingToFilesOnMyIpad": "Sťahovanie do Súborov, Na mojom iPade, Termix",
+    "downloadingToFilesOnMyIpad": "Súbory sa sťahujú do aplikácie Súbory, Na mojom iPade, Termix",
     "size": "Veľkosť",
-    "date": "Dátum"
+    "date": "Dátum",
+    "deleting": "Odstraňuje sa",
+    "move": "Presunúť",
+    "add": "Pridať",
+    "uploadFiles": "Nahrať súbory",
+    "sortByName": "Zoradiť podľa názvu",
+    "sortBySize": "Zoradiť podľa veľkosti",
+    "sortByDate": "Zoradiť podľa dátumu",
+    "selectedCount": "{{count}} vybraných",
+    "places": {
+      "places": "Miesta",
+      "home": "Domov",
+      "root": "Koreň",
+      "usedBefore": "Použité predtým"
+    }
   },
   "homepage": {
     "homepageCard": {
@@ -1684,7 +1702,6 @@
       "alt": "Alt",
       "shift": "Shift",
       "win": "Win",
-      "done": "Hotovo",
       "keyboard": "Klávesnica",
       "esc": "Esc",
       "tab": "Tab",
@@ -1695,13 +1712,12 @@
       "enter": "Enter",
       "fn": "Fn",
       "settings": "Nastavenia",
-      "remoteSettings": "Vzdialené nastavenia",
+      "remoteSettings": "Nastavenia vzdialenej plochy",
       "mouseMode": "Režim myši",
       "touch": "Dotyk",
       "trackpad": "Trackpad",
       "tapWhereYouWantTo": "Klepnite tam, kde chcete kliknúť. Podržte pre kliknutie pravým tlačidlom, ťahajte pre presúvanie.",
       "dragToMoveThePointer": "Ťahajte na presunutie kurzora. Klepnite na kliknutie, klepnutím dvoma prstami na kliknutie pravým tlačidlom, klepnite a ťahajte na presúvanie.",
-      "zoomXPinchAnywhereTo": "Priblíženie: {{value}}x. Ťahajte dvoma prstami na priblíženie",
       "reset": "Obnoviť",
       "cancel": "Zrušiť",
       "connect": "Pripojiť",
@@ -1713,12 +1729,25 @@
       "upArrow": "Šípka hore",
       "downArrow": "Šípka dole",
       "rightArrow": "Šípka doprava",
-      "rdpSignIn": "Prihlásenie do RDP"
+      "rdpSignIn": "Prihlásenie do RDP",
+      "hideKeyboard": "Skryť klávesnicu",
+      "pgUp": "PgUp",
+      "pgDn": "PgDn",
+      "cad": "CAD",
+      "ctrlAltDel": "Ctrl+Alt+Del",
+      "pressWin": "Stlačte kláves Win",
+      "leftButtonKey": "L",
+      "middleButtonKey": "M",
+      "rightButtonKey": "R",
+      "leftButton": "Podržte ľavé tlačidlo myši",
+      "middleButton": "Podržte stredné tlačidlo myši",
+      "rightButton": "Podržte pravé tlačidlo myši",
+      "zoom": "Priblíženie: {{value}}x",
+      "pinchToZoom": "Priblížte ťahom dvoma prstami"
     },
     "theRemoteDesktopDropped": "Vzdialená plocha bola odpojená",
     "theyWillNotBeSaved": "{{errorMessage}} Nebudú uložené.",
     "enterCredentialsForTheyWill": "Zadajte prihlasovacie údaje pre {{title}}. Nebudú uložené.",
-    "connecting": "Pripájanie",
     "connectionFailed": "Pripojenie zlyhalo",
     "disconnected": "Odpojené",
     "reconnect": "Znova pripojiť",
@@ -1733,7 +1762,8 @@
     "theRemoteRefusedTheSaved": "Vzdialený systém zamietol uložené prihlasovacie údaje. Skontrolujte prihlasovacie údaje RDP na tomto hostiteľovi.",
     "remoteSessionFailed": "Vzdialená relácia zlyhala",
     "remoteSessionReturnedAnInvalid": "Vzdialená relácia vrátila neplatnú správu",
-    "failedToLoadTheRemote": "Nepodarilo sa načítať klienta vzdialenej plochy"
+    "failedToLoadTheRemote": "Nepodarilo sa načítať klienta vzdialenej plochy",
+    "connectingTo": "Pripájanie {{protocol}}"
   },
   "services": {
     "journalView": {
@@ -1802,7 +1832,6 @@
     },
     "register": {
       "snippets": "Útržky",
-      "snippets2": "ÚTRŽKY",
       "savedCommandsToRunOn": "Uložené príkazy na spustenie na ľubovoľnom hostiteľovi"
     },
     "runHosts": {
@@ -1838,7 +1867,8 @@
       "addSnippetsInSettingsSnippets": "Pridajte útržky v Nastaveniach, Útržky",
       "run": "Spustiť",
       "insertWithoutRunning": "Vložiť bez spustenia",
-      "copy": "Kopírovať"
+      "copy": "Kopírovať",
+      "copied": "Skopírované"
     },
     "snippetsCard": {
       "snippets": "Útržky",
@@ -1914,7 +1944,8 @@
         "typeWithoutRunning": "Napísať bez spustenia",
         "copy": "Kopírovať",
         "delete": "Odstrániť",
-        "historyCleared": "História vymazaná"
+        "historyCleared": "História vymazaná",
+        "copied": "Skopírované"
       },
       "suggestionStrip": {
         "use": "Použiť {{command}}"
@@ -1961,11 +1992,6 @@
       "removeVariable": "Odstrániť premennú",
       "addVariable": "Pridať premennú"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "KLÁVESNICA"
-      }
-    },
     "keys": {
       "edit": {
         "row": "Riadok",
@@ -1987,7 +2013,6 @@
       "keyLayoutEditor": {
         "ctrl": "Ctrl+{{value}}",
         "cancel": "Zrušiť",
-        "remove": "Odstrániť {{what}}?",
         "remove2": "Odstrániť",
         "dragToReorder": "Ťahaním zmeniť poradie",
         "rowName": "Názov riadku",
@@ -2013,7 +2038,19 @@
         "letter": "Písmeno",
         "command": "Príkaz",
         "text": "Text",
-        "resetToDefault": "Obnoviť predvolené"
+        "resetToDefault": "Obnoviť predvolené",
+        "removeRow": "Odstrániť riadok {{name}}?",
+        "removeGroup": "Odstrániť skupinu {{name}}?",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "Modifikátory",
+          "ctrl": "Ctrl",
+          "actions": "Akcie",
+          "function": "Funkčné klávesy",
+          "keys": "Klávesy",
+          "symbols": "Symboly",
+          "other": "Ostatné"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "Zmeňte klávesy v Nastaveniach, Klávesnica"
@@ -2078,7 +2115,7 @@
     "register": {
       "terminal": "Terminál",
       "terminalAndKeepalive": "Terminál a keepalive",
-      "history": "HISTÓRIA",
+      "history": "História",
       "find": "Hľadať",
       "tmuxWindows": "tmux okná",
       "connectionLog": "Záznam pripojenia",
@@ -2090,7 +2127,10 @@
       "wholeWord": "Celé slovo",
       "regularExpression": "Regulárny výraz",
       "find": "Nájsť",
-      "closeFind": "Zatvoriť vyhľadávanie"
+      "closeFind": "Zatvoriť vyhľadávanie",
+      "previous": "Predchádzajúci",
+      "next": "Ďalší",
+      "hit": "{{index}} z {{total}}"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2125,7 +2165,8 @@
       "scrollToBottom": "Posunúť sa na koniec",
       "onlyWebLinksCanOpen": "Z terminálu sa dajú otvoriť iba webové odkazy",
       "couldNotOpenLink": "Nepodarilo sa otvoriť odkaz",
-      "copiedFromTheTerminal": "Skopírované z terminálu"
+      "copiedFromTheTerminal": "Skopírované z terminálu",
+      "copied": "Skopírované"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2236,16 +2277,16 @@
       "keyPassphrase": "Heslo kľúča"
     },
     "sSHAuthDialog": {
-      "sshAuthenticationRequired": "Vyžaduje sa SSH autentifikácia",
+      "sshAuthenticationRequired": "Vyžaduje sa prihlásenie cez SSH",
       "cancel": "Zrušiť",
       "connect": "Pripojiť",
       "password": "Heslo",
       "sshKey": "SSH kľúč",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\nSem vložte svoj súkromný kľúč...\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "Heslo kľúča (voliteľné)",
-      "keyboardInteractiveAuthIsNot": "Interaktívna autentifikácia cez klávesnicu nie je dostupná. Zadajte prihlasovacie údaje priamo.",
-      "authenticationFailedPleaseReEnter": "Autentifikácia zlyhala. Prosím, zadajte svoje prihlasovacie údaje znova.",
-      "connectionTimedOutPleaseTry": "Čas pripojenia vypršal. Prosím, skúste to znova so svojimi prihlasovacími údajmi."
+      "keyboardInteractiveAuthIsNot": "Tento hostiteľ sa nemôže opýtať na prihlasovacie údaje sám. Zadajte ich sem.",
+      "authenticationFailedPleaseReEnter": "Prihlásenie zlyhalo. Skúste to znova.",
+      "connectionTimedOutPleaseTry": "Spojenie vypršalo. Skúste to znova s vašimi prihlasovacími údajmi."
     },
     "tailscaleCheckDialog": {
       "tailscaleSshCheck": "Kontrola Tailscale SSH",
@@ -2269,13 +2310,13 @@
       "enterThe6DigitCode": "Zadajte 6-miestny kód z vašej aplikácie na overovanie."
     },
     "warpgateDialog": {
-      "warpgateAuthentication": "Overenie Warpgate",
-      "authenticateViaTheWarpgatePortal": "Overte sa cez portál Warpgate a potom klepnite na Pokračovať.",
+      "warpgateAuthentication": "Prihlásenie cez Warpgate",
+      "authenticateViaTheWarpgatePortal": "Prihláste sa na stránke Warpgate a potom kliknite na Pokračovať.",
       "cancel": "Zrušiť",
       "openBrowser": "Otvoriť prehliadač",
       "continue": "Pokračovať",
       "securityKey": "Bezpečnostný kľúč",
-      "authUrl": "URL overenia",
+      "authUrl": "Prihlasovacia stránka",
       "copied": "Skopírované",
       "copy": "Kopírovať",
       "urlCopied": "URL skopírované",

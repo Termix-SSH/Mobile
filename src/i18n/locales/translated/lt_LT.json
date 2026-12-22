@@ -503,7 +503,8 @@
         "password": "Slaptažodis",
         "sshKey": "SSH raktas",
         "pastePrivateKey": "Įklijuoti privatų raktą",
-        "keyPassphraseOptional": "Rakto slaptažodis (nebūtina)"
+        "keyPassphraseOptional": "Rakto slaptažodis (nebūtina)",
+        "secondsLeft": "{{totpCountdown}} s liko"
       },
       "connectionError": {
         "tryAgain": "Bandyti dar kartą",
@@ -541,6 +542,9 @@
         "warpgateAuthenticationFailed": "Warpgate autentifikavimas nepavyko",
         "authenticationCancelled": "Autentifikavimas atšauktas"
       }
+    },
+    "sideList": {
+      "title": "Ištraukos ir istorija"
     }
   },
   "shortcuts": {
@@ -1014,9 +1018,7 @@
       "followTheTerminal": "Sekti terminalą",
       "goToTheTerminalS": "Eiti į terminalo aplanką",
       "cdTheTerminalHere": "cd terminalą čia",
-      "folderHistory": "Aplankų istorija",
-      "mostUsedFirstThenRecent": "Pirmiausia dažniausiai naudojami, tada naujausi",
-      "noFoldersYet": "Dar nėra aplankų"
+      "folderHistory": "Aplankų istorija"
     },
     "connection": {
       "useFileBackend": {
@@ -1033,11 +1035,7 @@
     "couldNotOpenThisFolder": "Nepavyko atidaryti šio aplanko",
     "couldNotSaveToThe": "Nepavyko išsaugoti į aplanką",
     "failed": "{{label}} nepavyko",
-    "uploading": "Įkeliamas {{name}}",
-    "uploadingFiles": "Įkeliami {{count}} failai",
-    "downloadingToFilesOnMy": "Atsisiunčiama į „Files“, „On My iPhone“, „Termix“",
-    "downloading": "Atsisiunčiamas {{name}}",
-    "downloadingFiles": "Atsisiunčiami {{count}} failai",
+    "downloadingToFilesOnMy": "Atsisiuntimai saugomi „Files“, „On My iPhone“, „Termix“",
     "openALargeFile": "Atidaryti didelį failą?",
     "isBigForAEditor": "{{name}} yra didelis {{deviceWord}} redaktoriui. Jis gali veikti lėtai.",
     "open": "Atidaryti",
@@ -1077,9 +1075,7 @@
     "filterByName": "Filtruoti pagal pavadinimą",
     "closeSearch": "Uždaryti paiešką",
     "search": "Paieška",
-    "changeSort": "Keisti rikiavimą",
     "paste": "Įklijuoti {{count}}",
-    "upload": "Įkelti",
     "transfers2": "Perdavimai",
     "more": "Daugiau",
     "nothingMatches": "Niekas neatitinka",
@@ -1131,7 +1127,11 @@
     "permissionsDialog": {
       "permissions": "Leidimai",
       "cancel": "Atšaukti",
-      "apply": "Taikyti ({{octal}})"
+      "apply": "Taikyti ({{octal}})",
+      "others": "Kiti",
+      "read": "Skaitymas",
+      "write": "Rašymas",
+      "run": "Vykdyti"
     },
     "previewView": {
       "couldNotOpenIt": "Nepavyko atidaryti",
@@ -1155,7 +1155,10 @@
       "notShownForFolders": "Nerodoma aplankams",
       "file": "Failas",
       "folder": "Aplankas",
-      "link": "Nuoroda"
+      "link": "Nuoroda",
+      "counting": "Skaičiuojama...",
+      "unknown": "Nežinoma",
+      "sizeInBytes": "{{size}} ({{bytes}} baitų)"
     },
     "register": {
       "fileManager": "Failų tvarkytuvė",
@@ -1183,7 +1186,8 @@
         "paused": "Pristabdyta",
         "done": "Atlikta",
         "failed": "Nepavyko",
-        "cancelled": "Atšaukta"
+        "cancelled": "Atšaukta",
+        "doneOf": "{{done}} iš {{total}}"
       }
     },
     "trashView": {
@@ -1198,8 +1202,8 @@
       "close": "Uždaryti",
       "emptyTrash": "Išvalyti šiukšlinę",
       "trashIsEmpty": "Šiukšlinė tuščia",
-      "restore": "Atkurti {{name}}",
-      "deleteForGood": "Visam laikui ištrinti {{name}}"
+      "restore2": "Atkurti",
+      "deleteForGood2": "Visam laikui ištrinti"
     },
     "utils": {
       "fileUtils": {
@@ -1216,9 +1220,23 @@
     "actions": {
       "hasMoreThanFilesDownload": "{{name}} turi daugiau nei {{limit}} failų. Atsisiųskite mažesnes aplankus."
     },
-    "downloadingToFilesOnMyIpad": "Atsisiunčiama į „Files“, „On My iPad“, „Termix“",
+    "downloadingToFilesOnMyIpad": "Atsisiuntimai saugomi „Files“, „On My iPad“, „Termix“",
     "size": "Dydis",
-    "date": "Data"
+    "date": "Data",
+    "deleting": "Ištrinama",
+    "move": "Perkelti",
+    "add": "Pridėti",
+    "uploadFiles": "Įkelti failus",
+    "sortByName": "Rūšiuoti pagal pavadinimą",
+    "sortBySize": "Rūšiuoti pagal dydį",
+    "sortByDate": "Rūšiuoti pagal datą",
+    "selectedCount": "Pasirinkta: {{count}}",
+    "places": {
+      "places": "Vietos",
+      "home": "Namai",
+      "root": "Šaknis",
+      "usedBefore": "Anksčiau naudota"
+    }
   },
   "homepage": {
     "homepageCard": {
@@ -1656,7 +1674,7 @@
         "enterTheLoginForIt": "Įveskite prisijungimo duomenis hostui {{title}}. Jie nebus išsaugoti.",
         "reconnecting": "Vėl jungiamasi prie {{label}}",
         "connecting": "Jungiamasi prie {{label}}",
-        "connectionFailed": "Ryšio nustatymas nepavyko",
+        "connectionFailed": "Nepavyko prisijungti",
         "disconnected": "Atsijungta",
         "reconnect": "Jungtis iš naujo",
         "connectThroughTheServer": "Jungtis per serverį",
@@ -1684,7 +1702,6 @@
       "alt": "Alt",
       "shift": "Shift",
       "win": "Win",
-      "done": "Atlikta",
       "keyboard": "Klaviatūra",
       "esc": "Esc",
       "tab": "Tab",
@@ -1695,13 +1712,12 @@
       "enter": "Enter",
       "fn": "Fn",
       "settings": "Nustatymai",
-      "remoteSettings": "Nuotoliniai nustatymai",
+      "remoteSettings": "Nuotolinio darbalaukio nustatymai",
       "mouseMode": "Pelės režimas",
       "touch": "Jutiklinis ekranas",
       "trackpad": "Taktilinė plokštė",
       "tapWhereYouWantTo": "Bakstelėkite ten, kur norite spustelėti. Laikykite nuspaudę dešiniuoju pelės mygtuku, vilkite, kad vilktumėte.",
       "dragToMoveThePointer": "Vilkite, kad judintumėte žymeklį. Bakstelėkite, kad spustelėtumėte, bakstelėkite dviem pirštais dešiniuoju pelės mygtuku, bakstelėkite ir vilkite, kad vilktumėte.",
-      "zoomXPinchAnywhereTo": "Priartinimas: {{value}}x. Suspauskite bet kur, kad priartintumėte",
       "reset": "Atstatyti",
       "cancel": "Atšaukti",
       "connect": "Prisijungti",
@@ -1713,12 +1729,25 @@
       "upArrow": "Rodyklė į viršų",
       "downArrow": "Rodyklė žemyn",
       "rightArrow": "Rodyklė į dešinę",
-      "rdpSignIn": "RDP prisijungimas"
+      "rdpSignIn": "RDP prisijungimas",
+      "hideKeyboard": "Paslėpti klaviatūrą",
+      "pgUp": "PgUp",
+      "pgDn": "PgDn",
+      "cad": "CAD",
+      "ctrlAltDel": "Ctrl+Alt+Del",
+      "pressWin": "Paspauskite Win klavišą",
+      "leftButtonKey": "L",
+      "middleButtonKey": "M",
+      "rightButtonKey": "R",
+      "leftButton": "Laikykite nuspaustą kairįjį pelės mygtuką",
+      "middleButton": "Laikykite nuspaustą vidurinį pelės mygtuką",
+      "rightButton": "Laikykite nuspaustą dešinįjį pelės mygtuką",
+      "zoom": "Priartinimas: {{value}}x",
+      "pinchToZoom": "Priartinti galima bet kurioje vietoje"
     },
     "theRemoteDesktopDropped": "Nuotolinis darbalaukis atjungtas",
     "theyWillNotBeSaved": "{{errorMessage}} Jie nebus išsaugoti.",
     "enterCredentialsForTheyWill": "Įveskite prisijungimo duomenis prie {{title}}. Jie nebus išsaugoti.",
-    "connecting": "Jungiamasi",
     "connectionFailed": "Nepavyko prisijungti",
     "disconnected": "Atjungta",
     "reconnect": "Prijungti iš naujo",
@@ -1733,7 +1762,8 @@
     "theRemoteRefusedTheSaved": "Nuotolinis serveris atmetė išsaugotus prisijungimo duomenis. Patikrinkite RDP prisijungimą šiame serveryje.",
     "remoteSessionFailed": "Nuotolinė sesija nepavyko",
     "remoteSessionReturnedAnInvalid": "Nuotolinė sesija grąžino neteisingą žinutę",
-    "failedToLoadTheRemote": "Nepavyko įkelti nuotolinio darbalaukio kliento"
+    "failedToLoadTheRemote": "Nepavyko įkelti nuotolinio darbalaukio kliento",
+    "connectingTo": "Prisijungiama per {{protocol}}"
   },
   "services": {
     "journalView": {
@@ -1802,7 +1832,6 @@
     },
     "register": {
       "snippets": "Kodų fragmentai",
-      "snippets2": "KODŲ FRAGMENTAI",
       "savedCommandsToRunOn": "Išsaugotos komandos, kurias galima vykdyti bet kuriame serveryje"
     },
     "runHosts": {
@@ -1838,7 +1867,8 @@
       "addSnippetsInSettingsSnippets": "Pridėkite kodų fragmentus skiltyje Nustatymai, Kodų fragmentai",
       "run": "Vykdyti",
       "insertWithoutRunning": "Įterpti nevykdant",
-      "copy": "Kopijuoti"
+      "copy": "Kopijuoti",
+      "copied": "Nukopijuota"
     },
     "snippetsCard": {
       "snippets": "Kodų fragmentai",
@@ -1914,7 +1944,8 @@
         "typeWithoutRunning": "Įvesti nevykdant",
         "copy": "Kopijuoti",
         "delete": "Ištrinti",
-        "historyCleared": "Istorija išvalyta"
+        "historyCleared": "Istorija išvalyta",
+        "copied": "Nukopijuota"
       },
       "suggestionStrip": {
         "use": "Naudoti {{command}}"
@@ -1961,11 +1992,6 @@
       "removeVariable": "Pašalinti kintamąjį",
       "addVariable": "Pridėti kintamąjį"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "KLAVIATŪRA"
-      }
-    },
     "keys": {
       "edit": {
         "row": "Eilutė",
@@ -1987,7 +2013,6 @@
       "keyLayoutEditor": {
         "ctrl": "Ctrl+{{value}}",
         "cancel": "Atšaukti",
-        "remove": "Pašalinti {{what}}?",
         "remove2": "Pašalinti",
         "dragToReorder": "Vilkite, kad pakeistumėte tvarką",
         "rowName": "Eilutės pavadinimas",
@@ -2013,7 +2038,19 @@
         "letter": "Rašmenas",
         "command": "Komanda",
         "text": "Tekstas",
-        "resetToDefault": "Atstatyti numatytąjį"
+        "resetToDefault": "Atstatyti numatytąjį",
+        "removeRow": "Pašalinti eilutę „{{name}}“?",
+        "removeGroup": "Pašalinti grupę „{{name}}“?",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "Modifikatoriai",
+          "ctrl": "Ctrl",
+          "actions": "Veiksmai",
+          "function": "Funkcijos",
+          "keys": "Klavišai",
+          "symbols": "Simboliai",
+          "other": "Kita"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "Keisti klavišus nustatymuose, skiltyje „Klaviatūra“"
@@ -2078,7 +2115,7 @@
     "register": {
       "terminal": "Terminalas",
       "terminalAndKeepalive": "Terminalas ir ryšio palaikymas",
-      "history": "ISTORIJA",
+      "history": "Istorija",
       "find": "Ieškoti",
       "tmuxWindows": "tmux langai",
       "connectionLog": "Ryšio žurnalas",
@@ -2090,7 +2127,10 @@
       "wholeWord": "Visas žodis",
       "regularExpression": "Reguliarusis reiškinys",
       "find": "Ieškoti",
-      "closeFind": "Uždaryti paiešką"
+      "closeFind": "Uždaryti paiešką",
+      "previous": "Ankstesnis",
+      "next": "Kitas",
+      "hit": "{{index}} iš {{total}}"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2125,7 +2165,8 @@
       "scrollToBottom": "Slinkti į apačią",
       "onlyWebLinksCanOpen": "Iš terminalo galima atidaryti tik svetainių nuorodas",
       "couldNotOpenLink": "Nepavyko atidaryti nuorodos",
-      "copiedFromTheTerminal": "Nukopijuota iš terminalo"
+      "copiedFromTheTerminal": "Nukopijuota iš terminalo",
+      "copied": "Nukopijuota"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2236,16 +2277,16 @@
       "keyPassphrase": "Rakto slaptafraze"
     },
     "sSHAuthDialog": {
-      "sshAuthenticationRequired": "Reikalinga SSH autentifikacija",
+      "sshAuthenticationRequired": "Reikalingas SSH prisijungimas",
       "cancel": "Atšaukti",
       "connect": "Prisijungti",
       "password": "Slaptažodis",
       "sshKey": "SSH raktas",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\nČia įklijuokite savo privatų raktą...\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "Rakto slaptafraze (nebūtina)",
-      "keyboardInteractiveAuthIsNot": "Klaviatūros interaktyvi autentifikacija nepasiekiama. Įveskite prisijungimo duomenis tiesiogiai.",
-      "authenticationFailedPleaseReEnter": "Autentifikacija nepavyko. Pabandykite įvesti prisijungimo duomenis dar kartą.",
-      "connectionTimedOutPleaseTry": "Ryšio laikas baigėsi. Pabandykite dar kartą su savo prisijungimo duomenimis."
+      "keyboardInteractiveAuthIsNot": "Šis serveris negali pats paprašyti prisijungimo. Įveskite jį čia.",
+      "authenticationFailedPleaseReEnter": "Prisijungimas nepavyko. Įveskite dar kartą.",
+      "connectionTimedOutPleaseTry": "Nustatytas ryšio laiko limitas. Bandykite dar kartą su savo prisijungimo duomenimis."
     },
     "tailscaleCheckDialog": {
       "tailscaleSshCheck": "Tailscale SSH patikra",
@@ -2264,18 +2305,18 @@
       "password": "Slaptažodis",
       "pasteCode": "Įklijuoti kodą",
       "passwordRequired": "Reikalingas slaptažodis",
-      "twoFactorAuthentication": "Dvejetainė autentifikacija",
+      "twoFactorAuthentication": "Dvejetainis prisijungimas",
       "enterYourPasswordToContinue": "Įveskite slaptažodį, kad tęstumėte.",
       "enterThe6DigitCode": "Įveskite 6 skaitmenų kodą iš savo autentifikatoriaus programėlės."
     },
     "warpgateDialog": {
-      "warpgateAuthentication": "Warpgate autentifikacija",
-      "authenticateViaTheWarpgatePortal": "Autentikuokitės per Warpgate portalą, tada bakstelėkite Tęsti.",
+      "warpgateAuthentication": "Warpgate prisijungimas",
+      "authenticateViaTheWarpgatePortal": "Prisijunkite Warpgate puslapyje, tada spauskite Tęsti.",
       "cancel": "Atšaukti",
       "openBrowser": "Atidaryti naršyklę",
       "continue": "Tęsti",
       "securityKey": "Saugumo raktas",
-      "authUrl": "Autentifikavimo URL",
+      "authUrl": "Prisijungimo puslapis",
       "copied": "Nukopijuota",
       "copy": "Kopijuoti",
       "urlCopied": "URL nukopijuotas",

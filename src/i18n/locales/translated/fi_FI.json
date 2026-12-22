@@ -499,7 +499,8 @@
         "password": "Salasana",
         "sshKey": "SSH-avain",
         "pastePrivateKey": "Liitä yksityinen avain",
-        "keyPassphraseOptional": "Avaimen salasanake (valinnainen)"
+        "keyPassphraseOptional": "Avaimen salasanake (valinnainen)",
+        "secondsLeft": "{{totpCountdown}}s jäljellä"
       },
       "connectionError": {
         "tryAgain": "Yritä uudelleen",
@@ -537,6 +538,9 @@
         "warpgateAuthenticationFailed": "Warpgate-tunnistus epäonnistui",
         "authenticationCancelled": "Tunnistus peruutettu"
       }
+    },
+    "sideList": {
+      "title": "Koodinpätkät ja historia"
     }
   },
   "shortcuts": {
@@ -1000,9 +1004,7 @@
       "followTheTerminal": "Seuraa pääteikkunaa",
       "goToTheTerminalS": "Siirry pääteen kansioon",
       "cdTheTerminalHere": "Siirrä pääte tähän kansioon",
-      "folderHistory": "Kansioiden historia",
-      "mostUsedFirstThenRecent": "Useimmin käytetyt ensin, sitten viimeisimmät",
-      "noFoldersYet": "Ei kansiota vielä"
+      "folderHistory": "Kansioiden historia"
     },
     "connection": {
       "useFileBackend": {
@@ -1019,11 +1021,7 @@
     "couldNotOpenThisFolder": "Tätä kansiota ei voitu avata",
     "couldNotSaveToThe": "Tallentaminen kansioon epäonnistui",
     "failed": "{{label}} epäonnistui",
-    "uploading": "Ladataan {{name}}",
-    "uploadingFiles": "Tiedostoja {{count}} ladattavana",
-    "downloadingToFilesOnMy": "Ladataan tiedostoihin, iPhone-tiedostoihin, Termixiin",
-    "downloading": "Ladataan {{name}}",
-    "downloadingFiles": "Tiedostoja {{count}} ladattavana",
+    "downloadingToFilesOnMy": "Lataukset tallennetaan Tiedostot-sovellukseen, kohdassa iPhone, Termix",
     "openALargeFile": "Avataanko suuri tiedosto?",
     "isBigForAEditor": "{{name}} on suuri {{deviceWord}}-muokkainta varten. Se voi olla hidas.",
     "open": "Avaa",
@@ -1063,9 +1061,7 @@
     "filterByName": "Suodata nimellä",
     "closeSearch": "Sulje haku",
     "search": "Hae",
-    "changeSort": "Vaihda järjestystä",
     "paste": "Liitä {{count}}",
-    "upload": "Lataa ylös",
     "transfers2": "Siirrot",
     "more": "Lisää",
     "nothingMatches": "Ei tuloksia",
@@ -1117,7 +1113,11 @@
     "permissionsDialog": {
       "permissions": "Oikeudet",
       "cancel": "Peruuta",
-      "apply": "Käytä ({{octal}})"
+      "apply": "Käytä ({{octal}})",
+      "others": "Muut",
+      "read": "Luku",
+      "write": "Kirjoitus",
+      "run": "Suoritus"
     },
     "previewView": {
       "couldNotOpenIt": "Avaa epäonnistui",
@@ -1141,7 +1141,10 @@
       "notShownForFolders": "Ei näytetä kansioille",
       "file": "Tiedosto",
       "folder": "Kansio",
-      "link": "Linkki"
+      "link": "Linkki",
+      "counting": "Lasketaan...",
+      "unknown": "Tuntematon",
+      "sizeInBytes": "{{size}} ({{bytes}} tavua)"
     },
     "register": {
       "fileManager": "Tiedostonhallinta",
@@ -1169,7 +1172,8 @@
         "paused": "Keskeytetty",
         "done": "Valmis",
         "failed": "Epäonnistunut",
-        "cancelled": "Peruutettu"
+        "cancelled": "Peruutettu",
+        "doneOf": "{{done}} / {{total}}"
       }
     },
     "trashView": {
@@ -1184,8 +1188,8 @@
       "close": "Sulje",
       "emptyTrash": "Tyhjennä roskakori",
       "trashIsEmpty": "Roskakori on tyhjä",
-      "restore": "Palauta {{name}}",
-      "deleteForGood": "Poista {{name}} pysyvästi"
+      "restore2": "Palauta",
+      "deleteForGood2": "Poista lopullisesti"
     },
     "utils": {
       "fileUtils": {
@@ -1200,9 +1204,23 @@
     "actions": {
       "hasMoreThanFilesDownload": "Kohteessa {{name}} on yli {{limit}} tiedostoa. Lataa pienempiä kansioita."
     },
-    "downloadingToFilesOnMyIpad": "Ladataan Tiedostot-sovellukseen, iPadilleni, Termix",
+    "downloadingToFilesOnMyIpad": "Lataukset tallennetaan Tiedostot-sovellukseen, kohdassa iPad, Termix",
     "size": "Koko",
-    "date": "Päivämäärä"
+    "date": "Päivämäärä",
+    "deleting": "Poistetaan",
+    "move": "Siirrä",
+    "add": "Lisää",
+    "uploadFiles": "Lataa tiedostoja",
+    "sortByName": "Järjestä nimen mukaan",
+    "sortBySize": "Järjestä koon mukaan",
+    "sortByDate": "Järjestä päivämäärän mukaan",
+    "selectedCount": "{{count}} valittu",
+    "places": {
+      "places": "Sijainnit",
+      "home": "Koti",
+      "root": "Juuri",
+      "usedBefore": "Aiemmin käytetty"
+    }
   },
   "homepage": {
     "homepageCard": {
@@ -1666,7 +1684,6 @@
       "alt": "Alt",
       "shift": "Shift",
       "win": "Win",
-      "done": "Valmis",
       "keyboard": "Näppäimistö",
       "esc": "Esc",
       "tab": "Tab",
@@ -1677,13 +1694,12 @@
       "enter": "Enter",
       "fn": "Fn",
       "settings": "Asetukset",
-      "remoteSettings": "Etäasetukset",
+      "remoteSettings": "Kaukokatselun asetukset",
       "mouseMode": "Hiiren tila",
       "touch": "Kosketus",
       "trackpad": "Kosketuslevy",
       "tapWhereYouWantTo": "Napauta kohdassa, johon haluat klikata. Pidä painettuna oikealle klikkaukselle, vedä vetämistä varten.",
       "dragToMoveThePointer": "Vedä osoittimen siirtämiseksi. Napauta klikkaaksesi, napauta kahdella sormella oikealle klikkaukselle, napauta ja vedä vetämistä varten.",
-      "zoomXPinchAnywhereTo": "Zoomaus: {{value}}x. Pura mistä tahansa zoomataksesi",
       "reset": "Palauta",
       "cancel": "Peruuta",
       "connect": "Yhdistä",
@@ -1695,12 +1711,25 @@
       "upArrow": "Ylänuoli",
       "downArrow": "Alanuoli",
       "rightArrow": "Oikea nuoli",
-      "rdpSignIn": "RDP-kirjautuminen"
+      "rdpSignIn": "RDP-kirjautuminen",
+      "hideKeyboard": "Piilota näppäimistö",
+      "pgUp": "PgUp",
+      "pgDn": "PgDn",
+      "cad": "CAD",
+      "ctrlAltDel": "Ctrl+Alt+Del",
+      "pressWin": "Paina Win-näppäintä",
+      "leftButtonKey": "V",
+      "middleButtonKey": "K",
+      "rightButtonKey": "O",
+      "leftButton": "Paina vasenta hiiren painiketta",
+      "middleButton": "Paina keskimmäistä hiiren painiketta",
+      "rightButton": "Paina oikeaa hiiren painiketta",
+      "zoom": "Zoomaus: {{value}}x",
+      "pinchToZoom": "Nypistä mistä tahansa zoomataksesi"
     },
     "theRemoteDesktopDropped": "Etätyöpöydän yhteys katkesi",
     "theyWillNotBeSaved": "{{errorMessage}} Niitä ei tallenneta.",
     "enterCredentialsForTheyWill": "Syötä kirjautumistiedot kohteelle {{title}}. Niitä ei tallenneta.",
-    "connecting": "Yhdistetään",
     "connectionFailed": "Yhteys epäonnistui",
     "disconnected": "Yhteys katkaistu",
     "reconnect": "Yhdistä uudelleen",
@@ -1715,7 +1744,8 @@
     "theRemoteRefusedTheSaved": "Etäpääte hylkäsi tallennetun kirjautumisen. Tarkista RDP-kirjautuminen tässä isännässä.",
     "remoteSessionFailed": "Etäistunto epäonnistui",
     "remoteSessionReturnedAnInvalid": "Etäistunto palautti virheellisen viestin",
-    "failedToLoadTheRemote": "Etätyöpöytäasiakkaan lataaminen epäonnistui"
+    "failedToLoadTheRemote": "Etätyöpöytäasiakkaan lataaminen epäonnistui",
+    "connectingTo": "Yhdistetään {{protocol}}"
   },
   "services": {
     "journalView": {
@@ -1784,7 +1814,6 @@
     },
     "register": {
       "snippets": "Koodinpätkät",
-      "snippets2": "KOODINPÄTKÄT",
       "savedCommandsToRunOn": "Tallennetut komennot, jotka voidaan suorittaa mille tahansa isäntäpalvelimelle"
     },
     "runHosts": {
@@ -1816,7 +1845,8 @@
       "addSnippetsInSettingsSnippets": "Lisää koodinpätkiä Asetukset, Koodinpätkät -kohdasta",
       "run": "Suorita",
       "insertWithoutRunning": "Lisää ilman suorittamista",
-      "copy": "Kopioi"
+      "copy": "Kopioi",
+      "copied": "Kopioitu"
     },
     "snippetsCard": {
       "snippets": "Koodinpätkät",
@@ -1890,7 +1920,8 @@
         "typeWithoutRunning": "Kirjoita suorittamatta",
         "copy": "Kopioi",
         "delete": "Poista",
-        "historyCleared": "Historia tyhjennetty"
+        "historyCleared": "Historia tyhjennetty",
+        "copied": "Kopioitu"
       },
       "suggestionStrip": {
         "use": "Käytä komentoa {{command}}"
@@ -1937,11 +1968,6 @@
       "removeVariable": "Poista muuttuja",
       "addVariable": "Lisää muuttuja"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "NÄPPÄIMISTÖ"
-      }
-    },
     "keys": {
       "edit": {
         "row": "Rivi",
@@ -1963,7 +1989,6 @@
       "keyLayoutEditor": {
         "ctrl": "Ctrl+{{value}}",
         "cancel": "Peruuta",
-        "remove": "Poistetaanko {{what}}?",
         "remove2": "Poista",
         "dragToReorder": "Vedä uudelleenjärjestääksesi",
         "rowName": "Rivin nimi",
@@ -1989,7 +2014,19 @@
         "letter": "Kirjain",
         "command": "Komento",
         "text": "Teksti",
-        "resetToDefault": "Palauta oletusasetukset"
+        "resetToDefault": "Palauta oletusasetukset",
+        "removeRow": "Haluatko poistaa rivin {{name}}?",
+        "removeGroup": "Haluatko poistaa ryhmän {{name}}?",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "Muuttimet",
+          "ctrl": "Ctrl",
+          "actions": "Toiminnot",
+          "function": "Funktio",
+          "keys": "Näppäimet",
+          "symbols": "Symbolit",
+          "other": "Muut"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "Muuta näppäimiä Asetukset → Näppäimistö"
@@ -2054,7 +2091,7 @@
     "register": {
       "terminal": "Pääte",
       "terminalAndKeepalive": "Pääte ja keepalive",
-      "history": "HISTORIA",
+      "history": "Historia",
       "find": "Etsi",
       "tmuxWindows": "tmux-ikkunat",
       "connectionLog": "Yhteyden loki",
@@ -2066,7 +2103,10 @@
       "wholeWord": "Koko sana",
       "regularExpression": "Säännöllinen lauseke",
       "find": "Etsi",
-      "closeFind": "Sulje etsintä"
+      "closeFind": "Sulje etsintä",
+      "previous": "Edellinen",
+      "next": "Seuraava",
+      "hit": "{{index}} / {{total}}"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2101,7 +2141,8 @@
       "scrollToBottom": "Vieritä alaspäin",
       "onlyWebLinksCanOpen": "Vain verkkolinkkejä voidaan avata terminaalista",
       "couldNotOpenLink": "Linkkiä ei voitu avata",
-      "copiedFromTheTerminal": "Kopioitu terminaalista"
+      "copiedFromTheTerminal": "Kopioitu terminaalista",
+      "copied": "Kopioitu"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2208,16 +2249,16 @@
       "keyPassphrase": "Avaimen salasanake"
     },
     "sSHAuthDialog": {
-      "sshAuthenticationRequired": "SSH-todennus vaaditaan",
+      "sshAuthenticationRequired": "SSH- kirjautuminen vaaditaan",
       "cancel": "Peruuta",
       "connect": "Yhdistä",
       "password": "Salasana",
       "sshKey": "SSH-avain",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\nLiitä yksityinen avain tähän...\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "Avaimen salasanake (valinnainen)",
-      "keyboardInteractiveAuthIsNot": "Näppäimistöpohjainen interaktiivinen todennus ei ole käytettävissä. Syötä tunnus tiedot suoraan.",
-      "authenticationFailedPleaseReEnter": "Todennus epäonnistui. Syötä tunnus tiedot uudelleen.",
-      "connectionTimedOutPleaseTry": "Yhteys aikakatkaistiin. Yritä uudelleen tunnus tiedoillasi."
+      "keyboardInteractiveAuthIsNot": "Tämä isäntä ei voi pyytää kirjautumistietoja itse. Syötä ne tähän.",
+      "authenticationFailedPleaseReEnter": "Kirjautuminen epäonnistui. Yritä uudelleen.",
+      "connectionTimedOutPleaseTry": "Yhteys aikakatkaistiin. Yritä uudelleen kirjautumistiedoillasi."
     },
     "tailscaleCheckDialog": {
       "tailscaleSshCheck": "Tailscale SSH-tarkistus",
@@ -2236,18 +2277,18 @@
       "password": "Salasana",
       "pasteCode": "Liitä koodi",
       "passwordRequired": "Salasana vaaditaan",
-      "twoFactorAuthentication": "Kaksivaiheinen tunnistautuminen",
+      "twoFactorAuthentication": "Kaksivaiheinen kirjautuminen",
       "enterYourPasswordToContinue": "Syötä salasanasi jatkaaksesi.",
       "enterThe6DigitCode": "Syötä 6-numeroinen koodi todennussovelluksestasi."
     },
     "warpgateDialog": {
-      "warpgateAuthentication": "Warpgate-tunnistautuminen",
-      "authenticateViaTheWarpgatePortal": "Tunnista itsesi Warpgate-palvelimessa ja napauta jatkaaksesi.",
+      "warpgateAuthentication": "Warpgate-kirjautuminen",
+      "authenticateViaTheWarpgatePortal": "Kirjaudu Warpgate-sivulle ja paina jatka.",
       "cancel": "Peruuta",
       "openBrowser": "Avaa selain",
       "continue": "Jatka",
       "securityKey": "Turvallisuusavain",
-      "authUrl": "Tunnistautumis-URL",
+      "authUrl": "Kirjautumissivu",
       "copied": "Kopioitu",
       "copy": "Kopioi",
       "urlCopied": "URL kopioitu",

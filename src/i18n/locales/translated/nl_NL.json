@@ -499,7 +499,8 @@
         "password": "Wachtwoord",
         "sshKey": "SSH-sleutel",
         "pastePrivateKey": "Plak privésleutel",
-        "keyPassphraseOptional": "Wachtwoord van sleutel (optioneel)"
+        "keyPassphraseOptional": "Wachtwoord van sleutel (optioneel)",
+        "secondsLeft": "{{totpCountdown}}s resterend"
       },
       "connectionError": {
         "tryAgain": "Opnieuw proberen",
@@ -537,6 +538,9 @@
         "warpgateAuthenticationFailed": "Warpgate-authenticatie mislukt",
         "authenticationCancelled": "Authenticatie geannuleerd"
       }
+    },
+    "sideList": {
+      "title": "Snippets en geschiedenis"
     }
   },
   "shortcuts": {
@@ -1000,9 +1004,7 @@
       "followTheTerminal": "Terminal volgen",
       "goToTheTerminalS": "Ga naar de map van de terminal",
       "cdTheTerminalHere": "cd de terminal hierheen",
-      "folderHistory": "Mapgeschiedenis",
-      "mostUsedFirstThenRecent": "Meest gebruikt eerst, dan recent",
-      "noFoldersYet": "Nog geen mappen"
+      "folderHistory": "Mapgeschiedenis"
     },
     "connection": {
       "useFileBackend": {
@@ -1019,11 +1021,7 @@
     "couldNotOpenThisFolder": "Deze map kon niet worden geopend",
     "couldNotSaveToThe": "Kon niet opslaan in de map",
     "failed": "{{label}} is mislukt",
-    "uploading": "{{name}} uploaden",
-    "uploadingFiles": "{{count}} bestanden uploaden",
-    "downloadingToFilesOnMy": "Downloaden naar Bestanden, Op mijn iPhone, Termix",
-    "downloading": "{{name}} downloaden",
-    "downloadingFiles": "{{count}} bestanden downloaden",
+    "downloadingToFilesOnMy": "Downloads worden opgeslagen in Bestanden, Op mijn iPhone, Termix",
     "openALargeFile": "Een groot bestand openen?",
     "isBigForAEditor": "{{name}} is groot voor een {{deviceWord}}-editor. Het kan traag zijn.",
     "open": "Openen",
@@ -1063,9 +1061,7 @@
     "filterByName": "Filteren op naam",
     "closeSearch": "Zoeken sluiten",
     "search": "Zoeken",
-    "changeSort": "Sortering wijzigen",
     "paste": "Plakken {{count}}",
-    "upload": "Uploaden",
     "transfers2": "Overdrachten",
     "more": "Meer",
     "nothingMatches": "Niets komt overeen",
@@ -1117,7 +1113,11 @@
     "permissionsDialog": {
       "permissions": "Machtigingen",
       "cancel": "Annuleren",
-      "apply": "Toepassen ({{octal}})"
+      "apply": "Toepassen ({{octal}})",
+      "others": "Overigen",
+      "read": "Lezen",
+      "write": "Schrijven",
+      "run": "Uitvoeren"
     },
     "previewView": {
       "couldNotOpenIt": "Kon het niet openen",
@@ -1141,7 +1141,10 @@
       "notShownForFolders": "Niet weergegeven voor mappen",
       "file": "Bestand",
       "folder": "Map",
-      "link": "Koppeling"
+      "link": "Koppeling",
+      "counting": "Aan het tellen...",
+      "unknown": "Onbekend",
+      "sizeInBytes": "{{size}} ({{bytes}} bytes)"
     },
     "register": {
       "fileManager": "Bestandsbeheerder",
@@ -1169,7 +1172,8 @@
         "paused": "Gepauzeerd",
         "done": "Klaar",
         "failed": "Mislukt",
-        "cancelled": "Geannuleerd"
+        "cancelled": "Geannuleerd",
+        "doneOf": "{{done}} van {{total}}"
       }
     },
     "trashView": {
@@ -1184,8 +1188,8 @@
       "close": "Sluiten",
       "emptyTrash": "Prullenbak legen",
       "trashIsEmpty": "Prullenbak is leeg",
-      "restore": "Herstel {{name}}",
-      "deleteForGood": "Verwijder {{name}} definitief"
+      "restore2": "Herstellen",
+      "deleteForGood2": "Definitief verwijderen"
     },
     "utils": {
       "fileUtils": {
@@ -1200,9 +1204,23 @@
     "actions": {
       "hasMoreThanFilesDownload": "{{name}} bevat meer dan {{limit}} bestanden. Download kleinere mappen."
     },
-    "downloadingToFilesOnMyIpad": "Downloaden naar Bestanden, Op mijn iPad, Termix",
+    "downloadingToFilesOnMyIpad": "Downloads worden opgeslagen in Bestanden, Op mijn iPad, Termix",
     "size": "Grootte",
-    "date": "Datum"
+    "date": "Datum",
+    "deleting": "Aan het verwijderen",
+    "move": "Verplaatsen",
+    "add": "Toevoegen",
+    "uploadFiles": "Bestanden uploaden",
+    "sortByName": "Sorteren op naam",
+    "sortBySize": "Sorteren op grootte",
+    "sortByDate": "Sorteren op datum",
+    "selectedCount": "{{count}} geselecteerd",
+    "places": {
+      "places": "Locaties",
+      "home": "Home",
+      "root": "Root",
+      "usedBefore": "Voorheen gebruikt"
+    }
   },
   "homepage": {
     "homepageCard": {
@@ -1666,7 +1684,6 @@
       "alt": "Alt",
       "shift": "Shift",
       "win": "Win",
-      "done": "Klaar",
       "keyboard": "Toetsenbord",
       "esc": "Esc",
       "tab": "Tab",
@@ -1677,13 +1694,12 @@
       "enter": "Enter",
       "fn": "Fn",
       "settings": "Instellingen",
-      "remoteSettings": "Externe instellingen",
+      "remoteSettings": "Instellingen voor remote desktop",
       "mouseMode": "Muismodus",
       "touch": "Touch",
       "trackpad": "Trackpad",
       "tapWhereYouWantTo": "Tik waar je wilt klikken. Houd ingedrukt voor rechtermuisknop, sleep om te slepen.",
       "dragToMoveThePointer": "Sleep om de aanwijzer te verplaatsen. Tik om te klikken, tik met twee vingers voor rechtermuisknop, tik en sleep om te slepen.",
-      "zoomXPinchAnywhereTo": "Zoom: {{value}}x. Knijp overal om te zoomen",
       "reset": "Resetten",
       "cancel": "Annuleren",
       "connect": "Verbinden",
@@ -1695,12 +1711,25 @@
       "upArrow": "Bovenste pijl",
       "downArrow": "Onderste pijl",
       "rightArrow": "Rechter pijl",
-      "rdpSignIn": "RDP-aanmelden"
+      "rdpSignIn": "RDP-aanmelden",
+      "hideKeyboard": "Toetsenbord verbergen",
+      "pgUp": "PgUp",
+      "pgDn": "PgDn",
+      "cad": "CAD",
+      "ctrlAltDel": "Ctrl+Alt+Del",
+      "pressWin": "Druk op de Win-toets",
+      "leftButtonKey": "L",
+      "middleButtonKey": "M",
+      "rightButtonKey": "R",
+      "leftButton": "Houd de linkermuisknop ingedrukt",
+      "middleButton": "Houd de middelste muisknop ingedrukt",
+      "rightButton": "Houd de rechtermuisknop ingedrukt",
+      "zoom": "Zoom: {{value}}x",
+      "pinchToZoom": "Knijp ergens om te zoomen"
     },
     "theRemoteDesktopDropped": "De externe bureaubladverbinding is verbroken",
     "theyWillNotBeSaved": "{{errorMessage}} Ze worden niet opgeslagen.",
     "enterCredentialsForTheyWill": "Voer inloggegevens in voor {{title}}. Ze worden niet opgeslagen.",
-    "connecting": "Verbinden",
     "connectionFailed": "Verbinding mislukt",
     "disconnected": "Verbinding verbroken",
     "reconnect": "Opnieuw verbinden",
@@ -1715,7 +1744,8 @@
     "theRemoteRefusedTheSaved": "De externe server weigerde de opgeslagen aanmeldgegevens. Controleer de RDP-aanmelding op deze host.",
     "remoteSessionFailed": "Externe sessie mislukt",
     "remoteSessionReturnedAnInvalid": "Externe sessie gaf een ongeldig bericht terug",
-    "failedToLoadTheRemote": "Kan de externe bureaubladclient niet laden"
+    "failedToLoadTheRemote": "Kan de externe bureaubladclient niet laden",
+    "connectingTo": "Verbinding maken met {{protocol}}"
   },
   "services": {
     "journalView": {
@@ -1784,7 +1814,6 @@
     },
     "register": {
       "snippets": "Codefragmenten",
-      "snippets2": "CODEFRAGMENTEN",
       "savedCommandsToRunOn": "Opgeslagen opdrachten om op elke host uit te voeren"
     },
     "runHosts": {
@@ -1816,7 +1845,8 @@
       "addSnippetsInSettingsSnippets": "Voeg codefragmenten toe in Instellingen, Codefragmenten",
       "run": "Uitvoeren",
       "insertWithoutRunning": "Invoegen zonder uit te voeren",
-      "copy": "Kopiëren"
+      "copy": "Kopiëren",
+      "copied": "Gekopieerd"
     },
     "snippetsCard": {
       "snippets": "Codefragmenten",
@@ -1890,7 +1920,8 @@
         "typeWithoutRunning": "Typen zonder uit te voeren",
         "copy": "Kopiëren",
         "delete": "Verwijderen",
-        "historyCleared": "Geschiedenis gewist"
+        "historyCleared": "Geschiedenis gewist",
+        "copied": "Gekopieerd"
       },
       "suggestionStrip": {
         "use": "{{command}} gebruiken"
@@ -1937,11 +1968,6 @@
       "removeVariable": "Variabele verwijderen",
       "addVariable": "Variabele toevoegen"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "TOETSENBOORD"
-      }
-    },
     "keys": {
       "edit": {
         "row": "Rij",
@@ -1963,7 +1989,6 @@
       "keyLayoutEditor": {
         "ctrl": "Ctrl+{{value}}",
         "cancel": "Annuleren",
-        "remove": "{{what}} verwijderen?",
         "remove2": "Verwijderen",
         "dragToReorder": "Slepen om te herschikken",
         "rowName": "Rijnaam",
@@ -1989,7 +2014,19 @@
         "letter": "Letter",
         "command": "Opdracht",
         "text": "Tekst",
-        "resetToDefault": "Terugzetten naar standaard"
+        "resetToDefault": "Terugzetten naar standaard",
+        "removeRow": "De rij {{name}} verwijderen?",
+        "removeGroup": "De groep {{name}} verwijderen?",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "Wijzigingen",
+          "ctrl": "Ctrl",
+          "actions": "Acties",
+          "function": "Functie",
+          "keys": "Toetsen",
+          "symbols": "Symbolen",
+          "other": "Overig"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "Wijzig toetsen in Instellingen, Toetsenbord"
@@ -2054,7 +2091,7 @@
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal en keepalive",
-      "history": "GESCHIEDENIS",
+      "history": "Geschiedenis",
       "find": "Zoeken",
       "tmuxWindows": "tmux-vensters",
       "connectionLog": "Verbindingslogboek",
@@ -2066,7 +2103,10 @@
       "wholeWord": "Heel woord",
       "regularExpression": "Reguliere expressie",
       "find": "Zoeken",
-      "closeFind": "Zoekbalk sluiten"
+      "closeFind": "Zoekbalk sluiten",
+      "previous": "Vorige",
+      "next": "Volgende",
+      "hit": "{{index}} van {{total}}"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2101,7 +2141,8 @@
       "scrollToBottom": "Naar beneden scrollen",
       "onlyWebLinksCanOpen": "Alleen webkoppelingen kunnen vanuit de terminal worden geopend",
       "couldNotOpenLink": "Kon koppeling niet openen",
-      "copiedFromTheTerminal": "Gekopieerd vanuit de terminal"
+      "copiedFromTheTerminal": "Gekopieerd vanuit de terminal",
+      "copied": "Gekopieerd"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2208,16 +2249,16 @@
       "keyPassphrase": "Sleutelwachtwoordzin"
     },
     "sSHAuthDialog": {
-      "sshAuthenticationRequired": "SSH-authenticatie vereist",
+      "sshAuthenticationRequired": "SSH-inloggegevens vereist",
       "cancel": "Annuleren",
       "connect": "Verbinden",
       "password": "Wachtwoord",
       "sshKey": "SSH-sleutel",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\nPlak je privésleutel hier...\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "Sleutelwachtwoordzin (optioneel)",
-      "keyboardInteractiveAuthIsNot": "Keyboard-interactive-authenticatie is niet beschikbaar. Voer je inloggegevens direct in.",
-      "authenticationFailedPleaseReEnter": "Authenticatie mislukt. Voer je inloggegevens opnieuw in.",
-      "connectionTimedOutPleaseTry": "Verbinding verlopen. Probeer het opnieuw met je inloggegevens."
+      "keyboardInteractiveAuthIsNot": "Deze host kan niet zelf om inloggegevens vragen. Voer ze hier in.",
+      "authenticationFailedPleaseReEnter": "De inloggegevens zijn niet correct. Voer ze opnieuw in.",
+      "connectionTimedOutPleaseTry": "De verbinding is verlopen. Probeer het opnieuw met je inloggegevens."
     },
     "tailscaleCheckDialog": {
       "tailscaleSshCheck": "Tailscale SSH-controle",
@@ -2242,12 +2283,12 @@
     },
     "warpgateDialog": {
       "warpgateAuthentication": "Warpgate-authenticatie",
-      "authenticateViaTheWarpgatePortal": "Authenticeer via het Warpgate-portaal en tik vervolgens op Doorgaan.",
+      "authenticateViaTheWarpgatePortal": "Log in op de Warpgate-pagina en tik vervolgens op Doorgaan.",
       "cancel": "Annuleren",
       "openBrowser": "Browser openen",
       "continue": "Doorgaan",
       "securityKey": "Beveiligingssleutel",
-      "authUrl": "Authenticatie-URL",
+      "authUrl": "Inlogpagina",
       "copied": "Gekopieerd",
       "copy": "Kopiëren",
       "urlCopied": "URL gekopieerd",

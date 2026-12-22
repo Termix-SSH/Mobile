@@ -503,7 +503,8 @@
         "password": "Пароль",
         "sshKey": "SSH-ключ",
         "pastePrivateKey": "Вставить закрытый ключ",
-        "keyPassphraseOptional": "Фраза-пароль ключа (необязательно)"
+        "keyPassphraseOptional": "Фраза-пароль ключа (необязательно)",
+        "secondsLeft": "{{totpCountdown}} с."
       },
       "connectionError": {
         "tryAgain": "Попробовать снова",
@@ -541,6 +542,9 @@
         "warpgateAuthenticationFailed": "Ошибка аутентификации Warpgate",
         "authenticationCancelled": "Аутентификация отменена"
       }
+    },
+    "sideList": {
+      "title": "Сниппеты и история"
     }
   },
   "shortcuts": {
@@ -1014,9 +1018,7 @@
       "followTheTerminal": "Отслеживать терминал",
       "goToTheTerminalS": "Перейти в папку терминала",
       "cdTheTerminalHere": "Перейти в терминал в эту папку",
-      "folderHistory": "История папок",
-      "mostUsedFirstThenRecent": "Сначала часто используемые, затем недавние",
-      "noFoldersYet": "Папок пока нет"
+      "folderHistory": "История папок"
     },
     "connection": {
       "useFileBackend": {
@@ -1033,11 +1035,7 @@
     "couldNotOpenThisFolder": "Не удалось открыть эту папку",
     "couldNotSaveToThe": "Не удалось сохранить в папку",
     "failed": "{{label}} не удалось",
-    "uploading": "Загрузка {{name}}",
-    "uploadingFiles": "Загрузка {{count}} файлов",
-    "downloadingToFilesOnMy": "Загрузка в «Файлы», «На моём iPhone», Termix",
-    "downloading": "Загрузка {{name}}",
-    "downloadingFiles": "Загрузка {{count}} файлов",
+    "downloadingToFilesOnMy": "Файлы сохраняются в «Файлы» → «На iPhone» → Termix",
     "openALargeFile": "Открыть большой файл?",
     "isBigForAEditor": "{{name}} большой для редактора на {{deviceWord}}. Это может работать медленно.",
     "open": "Открыть",
@@ -1077,9 +1075,7 @@
     "filterByName": "Фильтр по имени",
     "closeSearch": "Закрыть поиск",
     "search": "Поиск",
-    "changeSort": "Изменить сортировку",
     "paste": "Вставить {{count}}",
-    "upload": "Загрузить",
     "transfers2": "Передачи",
     "more": "Ещё",
     "nothingMatches": "Ничего не найдено",
@@ -1131,7 +1127,11 @@
     "permissionsDialog": {
       "permissions": "Разрешения",
       "cancel": "Отмена",
-      "apply": "Применить ({{octal}})"
+      "apply": "Применить ({{octal}})",
+      "others": "Остальные",
+      "read": "Чтение",
+      "write": "Запись",
+      "run": "Запуск"
     },
     "previewView": {
       "couldNotOpenIt": "Не удалось открыть",
@@ -1155,7 +1155,10 @@
       "notShownForFolders": "Не отображается для папок",
       "file": "Файл",
       "folder": "Папка",
-      "link": "Ссылка"
+      "link": "Ссылка",
+      "counting": "Подсчёт...",
+      "unknown": "Неизвестно",
+      "sizeInBytes": "{{size}} ({{bytes}} байт)"
     },
     "register": {
       "fileManager": "Файловый менеджер",
@@ -1183,7 +1186,8 @@
         "paused": "На паузе",
         "done": "Готово",
         "failed": "Ошибка",
-        "cancelled": "Отменено"
+        "cancelled": "Отменено",
+        "doneOf": "{{done}} из {{total}}"
       }
     },
     "trashView": {
@@ -1198,8 +1202,8 @@
       "close": "Закрыть",
       "emptyTrash": "Очистить корзину",
       "trashIsEmpty": "Корзина пуста",
-      "restore": "Восстановить {{name}}",
-      "deleteForGood": "Удалить {{name}} навсегда"
+      "restore2": "Восстановить",
+      "deleteForGood2": "Удалить навсегда"
     },
     "utils": {
       "fileUtils": {
@@ -1216,9 +1220,23 @@
     "actions": {
       "hasMoreThanFilesDownload": "В {{name}} более {{limit}} файлов. Скачивайте папки меньшего размера."
     },
-    "downloadingToFilesOnMyIpad": "Загрузка в «Файлы», «На моем iPad», Termix",
+    "downloadingToFilesOnMyIpad": "Файлы сохраняются в «Файлы» → «На iPad» → Termix",
     "size": "Размер",
-    "date": "Дата"
+    "date": "Дата",
+    "deleting": "Удаление",
+    "move": "Переместить",
+    "add": "Добавить",
+    "uploadFiles": "Загрузить файлы",
+    "sortByName": "По имени",
+    "sortBySize": "По размеру",
+    "sortByDate": "По дате",
+    "selectedCount": "Выбрано: {{count}}",
+    "places": {
+      "places": "Места",
+      "home": "Домашняя",
+      "root": "Корень",
+      "usedBefore": "Недавние"
+    }
   },
   "homepage": {
     "homepageCard": {
@@ -1656,7 +1674,7 @@
         "enterTheLoginForIt": "Введите данные для входа в {{title}}. Они не будут сохранены.",
         "reconnecting": "Повторное подключение {{label}}",
         "connecting": "Подключение {{label}}",
-        "connectionFailed": "Ошибка подключения",
+        "connectionFailed": "Не удалось подключиться",
         "disconnected": "Отключено",
         "reconnect": "Переподключиться",
         "connectThroughTheServer": "Подключиться через сервер",
@@ -1684,7 +1702,6 @@
       "alt": "Alt",
       "shift": "Shift",
       "win": "Win",
-      "done": "Готово",
       "keyboard": "Клавиатура",
       "esc": "Esc",
       "tab": "Tab",
@@ -1695,13 +1712,12 @@
       "enter": "Enter",
       "fn": "Fn",
       "settings": "Настройки",
-      "remoteSettings": "Удалённые настройки",
+      "remoteSettings": "Настройки удалённого рабочего стола",
       "mouseMode": "Режим мыши",
       "touch": "Сенсорный",
       "trackpad": "Тачпад",
       "tapWhereYouWantTo": "Нажмите в месте клика. Удерживайте для правого клика, перетаскивайте для перемещения.",
       "dragToMoveThePointer": "Перетаскивайте для перемещения курсора. Нажмите для клика, двойное касание двумя пальцами для правого клика, нажмите и перетащите для перемещения.",
-      "zoomXPinchAnywhereTo": "Масштаб: {{value}}x. Щипок в любом месте для масштабирования",
       "reset": "Сбросить",
       "cancel": "Отмена",
       "connect": "Подключиться",
@@ -1713,13 +1729,26 @@
       "upArrow": "Стрелка вверх",
       "downArrow": "Стрелка вниз",
       "rightArrow": "Стрелка вправо",
-      "rdpSignIn": "Вход в RDP"
+      "rdpSignIn": "Вход в RDP",
+      "hideKeyboard": "Скрыть клавиатуру",
+      "pgUp": "PgUp",
+      "pgDn": "PgDn",
+      "cad": "CAD",
+      "ctrlAltDel": "Ctrl+Alt+Del",
+      "pressWin": "Нажмите клавишу Win",
+      "leftButtonKey": "Л",
+      "middleButtonKey": "С",
+      "rightButtonKey": "П",
+      "leftButton": "Удерживайте левую кнопку мыши",
+      "middleButton": "Удерживайте среднюю кнопку мыши",
+      "rightButton": "Удерживайте правую кнопку мыши",
+      "zoom": "Масштаб: {{value}}x",
+      "pinchToZoom": "Щипок для масштабирования"
     },
     "theRemoteDesktopDropped": "Соединение с удалённым рабочим столом разорвано",
     "theyWillNotBeSaved": "{{errorMessage}} Они не будут сохранены.",
     "enterCredentialsForTheyWill": "Введите учётные данные для {{title}}. Они не будут сохранены.",
-    "connecting": "Подключение",
-    "connectionFailed": "Ошибка подключения",
+    "connectionFailed": "Не удалось подключиться",
     "disconnected": "Отключено",
     "reconnect": "Переподключиться",
     "route": {
@@ -1733,7 +1762,8 @@
     "theRemoteRefusedTheSaved": "Удалённый хост отклонил сохранённые учётные данные. Проверьте учётные данные RDP на этом хосте.",
     "remoteSessionFailed": "Ошибка удалённого сеанса",
     "remoteSessionReturnedAnInvalid": "Удалённый сеанс вернул недопустимое сообщение",
-    "failedToLoadTheRemote": "Не удалось загрузить клиент удалённого рабочего стола"
+    "failedToLoadTheRemote": "Не удалось загрузить клиент удалённого рабочего стола",
+    "connectingTo": "Подключение {{protocol}}"
   },
   "services": {
     "journalView": {
@@ -1802,7 +1832,6 @@
     },
     "register": {
       "snippets": "Сниппеты",
-      "snippets2": "СНИППЕТЫ",
       "savedCommandsToRunOn": "Сохранённые команды для выполнения на любом хосте"
     },
     "runHosts": {
@@ -1838,7 +1867,8 @@
       "addSnippetsInSettingsSnippets": "Добавьте сниппеты в Настройках, Сниппеты",
       "run": "Выполнить",
       "insertWithoutRunning": "Вставить без выполнения",
-      "copy": "Копировать"
+      "copy": "Копировать",
+      "copied": "Скопировано"
     },
     "snippetsCard": {
       "snippets": "Сниппеты",
@@ -1914,7 +1944,8 @@
         "typeWithoutRunning": "Ввести без выполнения",
         "copy": "Копировать",
         "delete": "Удалить",
-        "historyCleared": "История очищена"
+        "historyCleared": "История очищена",
+        "copied": "Скопировано"
       },
       "suggestionStrip": {
         "use": "Использовать {{command}}"
@@ -1961,11 +1992,6 @@
       "removeVariable": "Удалить переменную",
       "addVariable": "Добавить переменную"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "КЛАВИАТУРА"
-      }
-    },
     "keys": {
       "edit": {
         "row": "Ряд",
@@ -1987,7 +2013,6 @@
       "keyLayoutEditor": {
         "ctrl": "Ctrl+{{value}}",
         "cancel": "Отмена",
-        "remove": "Удалить {{what}}?",
         "remove2": "Удалить",
         "dragToReorder": "Перетащите для изменения порядка",
         "rowName": "Имя ряда",
@@ -2013,7 +2038,19 @@
         "letter": "Буква",
         "command": "Команда",
         "text": "Текст",
-        "resetToDefault": "Сбросить по умолчанию"
+        "resetToDefault": "Сбросить по умолчанию",
+        "removeRow": "Удалить ряд «{{name}}»?",
+        "removeGroup": "Удалить группу «{{name}}»?",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "Модификаторы",
+          "ctrl": "Ctrl",
+          "actions": "Действия",
+          "function": "Функции",
+          "keys": "Клавиши",
+          "symbols": "Символы",
+          "other": "Другое"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "Измените клавиши в Настройках, Клавиатура"
@@ -2078,7 +2115,7 @@
     "register": {
       "terminal": "Терминал",
       "terminalAndKeepalive": "Терминал и keepalive",
-      "history": "ИСТОРИЯ",
+      "history": "История",
       "find": "Найти",
       "tmuxWindows": "окна tmux",
       "connectionLog": "Журнал подключений",
@@ -2090,7 +2127,10 @@
       "wholeWord": "Целое слово",
       "regularExpression": "Регулярное выражение",
       "find": "Найти",
-      "closeFind": "Закрыть поиск"
+      "closeFind": "Закрыть поиск",
+      "previous": "Назад",
+      "next": "Вперёд",
+      "hit": "{{index}} из {{total}}"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2125,7 +2165,8 @@
       "scrollToBottom": "Прокрутить вниз",
       "onlyWebLinksCanOpen": "Из терминала можно открывать только веб-ссылки",
       "couldNotOpenLink": "Не удалось открыть ссылку",
-      "copiedFromTheTerminal": "Скопировано из терминала"
+      "copiedFromTheTerminal": "Скопировано из терминала",
+      "copied": "Скопировано"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2229,23 +2270,23 @@
       "hostFingerprint": "Отпечаток хоста"
     },
     "passphraseDialog": {
-      "passphraseRequired": "Требуется парольная фраза",
+      "passphraseRequired": "Требуется пароль",
       "enterThePassphraseForYour": "Введите парольную фразу для вашего SSH-ключа.",
       "cancel": "Отмена",
       "connect": "Подключиться",
       "keyPassphrase": "Парольная фраза ключа"
     },
     "sSHAuthDialog": {
-      "sshAuthenticationRequired": "Требуется аутентификация SSH",
+      "sshAuthenticationRequired": "Требуется вход по SSH",
       "cancel": "Отмена",
       "connect": "Подключиться",
       "password": "Пароль",
       "sshKey": "SSH-ключ",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\nВставьте ваш закрытый ключ сюда...\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "Парольная фраза ключа (необязательно)",
-      "keyboardInteractiveAuthIsNot": "Интерактивная аутентификация с клавиатуры недоступна. Введите учётные данные напрямую.",
-      "authenticationFailedPleaseReEnter": "Ошибка аутентификации. Пожалуйста, введите учётные данные ещё раз.",
-      "connectionTimedOutPleaseTry": "Время ожидания подключения истекло. Пожалуйста, попробуйте снова ввести учётные данные."
+      "keyboardInteractiveAuthIsNot": "Этот хост не может запросить данные для входа самостоятельно. Введите их здесь.",
+      "authenticationFailedPleaseReEnter": "Вход не удался. Повторите ввод.",
+      "connectionTimedOutPleaseTry": "Время ожидания соединения истекло. Попробуйте войти снова."
     },
     "tailscaleCheckDialog": {
       "tailscaleSshCheck": "Проверка SSH через Tailscale",
@@ -2269,13 +2310,13 @@
       "enterThe6DigitCode": "Введите 6-значный код из приложения-аутентификатора."
     },
     "warpgateDialog": {
-      "warpgateAuthentication": "Аутентификация Warpgate",
-      "authenticateViaTheWarpgatePortal": "Выполните аутентификацию в портале Warpgate, затем нажмите Продолжить.",
+      "warpgateAuthentication": "Вход в Warpgate",
+      "authenticateViaTheWarpgatePortal": "Войдите на странице Warpgate, затем нажмите Продолжить.",
       "cancel": "Отмена",
       "openBrowser": "Открыть браузер",
       "continue": "Продолжить",
       "securityKey": "Ключ безопасности",
-      "authUrl": "URL-адрес аутентификации",
+      "authUrl": "Страница входа",
       "copied": "Скопировано",
       "copy": "Копировать",
       "urlCopied": "URL-адрес скопирован",

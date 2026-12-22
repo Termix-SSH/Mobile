@@ -501,7 +501,8 @@
         "password": "Contrasenya",
         "sshKey": "Clau SSH",
         "pastePrivateKey": "Enganxa la clau privada",
-        "keyPassphraseOptional": "Frase de pas de la clau (opcional)"
+        "keyPassphraseOptional": "Frase de pas de la clau (opcional)",
+        "secondsLeft": "{{totpCountdown}}s restants"
       },
       "connectionError": {
         "tryAgain": "Torna-ho a provar",
@@ -539,6 +540,9 @@
         "warpgateAuthenticationFailed": "Ha fallat l'autenticació de Warpgate",
         "authenticationCancelled": "Autenticació cancel·lada"
       }
+    },
+    "sideList": {
+      "title": "Fragments i historial"
     }
   },
   "shortcuts": {
@@ -1007,9 +1011,7 @@
       "followTheTerminal": "Segueix el terminal",
       "goToTheTerminalS": "Vés a la carpeta del terminal",
       "cdTheTerminalHere": "Canvia el directori del terminal aquí",
-      "folderHistory": "Historial de carpetes",
-      "mostUsedFirstThenRecent": "Primer els més utilitzats, després els recents",
-      "noFoldersYet": "Encara no hi ha carpetes"
+      "folderHistory": "Historial de carpetes"
     },
     "connection": {
       "useFileBackend": {
@@ -1026,11 +1028,7 @@
     "couldNotOpenThisFolder": "No s'ha pogut obrir aquesta carpeta",
     "couldNotSaveToThe": "No s'ha pogut desar a la carpeta",
     "failed": "{{label}} ha fallat",
-    "uploading": "Pujant {{name}}",
-    "uploadingFiles": "Pujant {{count}} fitxers",
-    "downloadingToFilesOnMy": "Descarregant a Fitxers, Al meu iPhone, Termix",
-    "downloading": "Descarregant {{name}}",
-    "downloadingFiles": "Descarregant {{count}} fitxers",
+    "downloadingToFilesOnMy": "Les descàrregues es guarden a Fitxers, Al meu iPhone, Termix",
     "openALargeFile": "Vols obrir un fitxer gran?",
     "isBigForAEditor": "{{name}} és gran per a un editor de {{deviceWord}}. Potser serà lent.",
     "open": "Obre",
@@ -1070,9 +1068,7 @@
     "filterByName": "Filtra per nom",
     "closeSearch": "Tanca la cerca",
     "search": "Cerca",
-    "changeSort": "Canvia l'ordenació",
     "paste": "Enganxa {{count}}",
-    "upload": "Pujar",
     "transfers2": "Transferències",
     "more": "Més",
     "nothingMatches": "Cap resultat",
@@ -1124,7 +1120,11 @@
     "permissionsDialog": {
       "permissions": "Permisos",
       "cancel": "Cancel·la",
-      "apply": "Aplica ({{octal}})"
+      "apply": "Aplica ({{octal}})",
+      "others": "Altres",
+      "read": "Lectura",
+      "write": "Escriptura",
+      "run": "Execució"
     },
     "previewView": {
       "couldNotOpenIt": "No s'ha pogut obrir",
@@ -1148,7 +1148,10 @@
       "notShownForFolders": "No es mostra per a carpetes",
       "file": "Fitxer",
       "folder": "Carpeta",
-      "link": "Enllaç"
+      "link": "Enllaç",
+      "counting": "Comptant...",
+      "unknown": "Desconegut",
+      "sizeInBytes": "{{size}} ({{bytes}} bytes)"
     },
     "register": {
       "fileManager": "Gestor de fitxers",
@@ -1176,7 +1179,8 @@
         "paused": "En pausa",
         "done": "Finalitzat",
         "failed": "Ha fallat",
-        "cancelled": "Cancel·lat"
+        "cancelled": "Cancel·lat",
+        "doneOf": "{{done}} de {{total}}"
       }
     },
     "trashView": {
@@ -1191,8 +1195,8 @@
       "close": "Tanca",
       "emptyTrash": "Buida la paperera",
       "trashIsEmpty": "La paperera és buida",
-      "restore": "Restaura {{name}}",
-      "deleteForGood": "Suprimeix {{name}} definitivament"
+      "restore2": "Restaurar",
+      "deleteForGood2": "Eliminar definitivament"
     },
     "utils": {
       "fileUtils": {
@@ -1208,9 +1212,23 @@
     "actions": {
       "hasMoreThanFilesDownload": "{{name}} té més de {{limit}} fitxers. Descarrega carpetes més petites."
     },
-    "downloadingToFilesOnMyIpad": "S'està descarregant a Fitxers, Al meu iPad, Termix",
+    "downloadingToFilesOnMyIpad": "Les descàrregues es guarden a Fitxers, Al meu iPad, Termix",
     "size": "Mida",
-    "date": "Data"
+    "date": "Data",
+    "deleting": "Eliminant",
+    "move": "Moure",
+    "add": "Afegir",
+    "uploadFiles": "Pujar fitxers",
+    "sortByName": "Ordenar per nom",
+    "sortBySize": "Ordenar per mida",
+    "sortByDate": "Ordenar per data",
+    "selectedCount": "{{count}} seleccionats",
+    "places": {
+      "places": "Llocs",
+      "home": "Inici",
+      "root": "Arrel",
+      "usedBefore": "Utilitzats abans"
+    }
   },
   "homepage": {
     "homepageCard": {
@@ -1675,7 +1693,6 @@
       "alt": "Alt",
       "shift": "Maj",
       "win": "Win",
-      "done": "Fet",
       "keyboard": "Teclat",
       "esc": "Esc",
       "tab": "Tab",
@@ -1686,13 +1703,12 @@
       "enter": "Retorn",
       "fn": "Fn",
       "settings": "Configuració",
-      "remoteSettings": "Configuració remota",
+      "remoteSettings": "Configuració de l'escriptori remot",
       "mouseMode": "Mode del ratolí",
       "touch": "Tàctil",
       "trackpad": "Taqueta tàctil",
       "tapWhereYouWantTo": "Toca on vulguis fer clic. Mantén premut per fer clic dret i arrossega per arrossegar.",
       "dragToMoveThePointer": "Arrossega per moure el punter. Toca per fer clic, toca amb dos dits per fer clic dret i toca i arrossega per arrossegar.",
-      "zoomXPinchAnywhereTo": "Zoom: {{value}}x. Fes pinça en qualsevol lloc per fer zoom",
       "reset": "Restableix",
       "cancel": "Cancel·la",
       "connect": "Connecta",
@@ -1704,12 +1720,25 @@
       "upArrow": "Fletxa amunt",
       "downArrow": "Fletxa avall",
       "rightArrow": "Fletxa dreta",
-      "rdpSignIn": "Inici de sessió RDP"
+      "rdpSignIn": "Inici de sessió RDP",
+      "hideKeyboard": "Amagar el teclat",
+      "pgUp": "PgUp",
+      "pgDn": "PgDn",
+      "cad": "CAD",
+      "ctrlAltDel": "Ctrl+Alt+Del",
+      "pressWin": "Premeu la tecla Win",
+      "leftButtonKey": "L",
+      "middleButtonKey": "M",
+      "rightButtonKey": "R",
+      "leftButton": "Mantenir premut el botó esquerre del ratolí",
+      "middleButton": "Mantenir premut el botó central del ratolí",
+      "rightButton": "Mantenir premut el botó dret del ratolí",
+      "zoom": "Zoom: {{value}}x",
+      "pinchToZoom": "Feu pinça en qualsevol lloc per fer zoom"
     },
     "theRemoteDesktopDropped": "S'ha tancat l'escriptori remot",
     "theyWillNotBeSaved": "{{errorMessage}} No es desaran.",
     "enterCredentialsForTheyWill": "Introdueix les credencials per a {{title}}. No es desaran.",
-    "connecting": "Connectant",
     "connectionFailed": "Ha fallat la connexió",
     "disconnected": "Desconnectat",
     "reconnect": "Torna a connectar",
@@ -1724,7 +1753,8 @@
     "theRemoteRefusedTheSaved": "El remot ha rebutjat l'inici de sessió desat. Comprova l'inici de sessió RDP en aquest amfitrió.",
     "remoteSessionFailed": "Ha fallat la sessió remota",
     "remoteSessionReturnedAnInvalid": "La sessió remota ha retornat un missatge no vàlid",
-    "failedToLoadTheRemote": "No s'ha pogut carregar el client d'escriptori remot"
+    "failedToLoadTheRemote": "No s'ha pogut carregar el client d'escriptori remot",
+    "connectingTo": "Connectant {{protocol}}"
   },
   "services": {
     "journalView": {
@@ -1793,7 +1823,6 @@
     },
     "register": {
       "snippets": "Fragments",
-      "snippets2": "FRAGMENTS",
       "savedCommandsToRunOn": "Ordres desades per executar en qualsevol amfitrió"
     },
     "runHosts": {
@@ -1827,7 +1856,8 @@
       "addSnippetsInSettingsSnippets": "Afegeix fragments a Configuració, Fragments",
       "run": "Executa",
       "insertWithoutRunning": "Insereix sense executar",
-      "copy": "Copia"
+      "copy": "Copia",
+      "copied": "Copiat"
     },
     "snippetsCard": {
       "snippets": "Fragments",
@@ -1902,7 +1932,8 @@
         "typeWithoutRunning": "Escriu sense executar",
         "copy": "Copia",
         "delete": "Suprimeix",
-        "historyCleared": "Historial esborrat"
+        "historyCleared": "Historial esborrat",
+        "copied": "Copiat"
       },
       "suggestionStrip": {
         "use": "Fes servir {{command}}"
@@ -1949,11 +1980,6 @@
       "removeVariable": "Elimina la variable",
       "addVariable": "Afegeix una variable"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "TECLAT"
-      }
-    },
     "keys": {
       "edit": {
         "row": "Fila",
@@ -1975,7 +2001,6 @@
       "keyLayoutEditor": {
         "ctrl": "Ctrl+{{value}}",
         "cancel": "Cancel·la",
-        "remove": "Vols eliminar {{what}}?",
         "remove2": "Elimina",
         "dragToReorder": "Arrossega per reordenar",
         "rowName": "Nom de la fila",
@@ -2001,7 +2026,19 @@
         "letter": "Lletra",
         "command": "Comanda",
         "text": "Text",
-        "resetToDefault": "Restablir als valors predeterminats"
+        "resetToDefault": "Restablir als valors predeterminats",
+        "removeRow": "Voleu eliminar la fila {{name}}?",
+        "removeGroup": "Voleu eliminar el grup {{name}}?",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "Modificadors",
+          "ctrl": "Ctrl",
+          "actions": "Accions",
+          "function": "Funció",
+          "keys": "Teclat",
+          "symbols": "Símbols",
+          "other": "Altres"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "Canvia les tecles a Configuració, Teclat"
@@ -2066,7 +2103,7 @@
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal i manteniment de connexió",
-      "history": "HISTORIAL",
+      "history": "Historial",
       "find": "Cercar",
       "tmuxWindows": "finestres de tmux",
       "connectionLog": "Registre de connexió",
@@ -2078,7 +2115,10 @@
       "wholeWord": "Paraula sencera",
       "regularExpression": "Expressió regular",
       "find": "Cerca",
-      "closeFind": "Tanca la cerca"
+      "closeFind": "Tanca la cerca",
+      "previous": "Anterior",
+      "next": "Següent",
+      "hit": "{{index}} de {{total}}"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2113,7 +2153,8 @@
       "scrollToBottom": "Desplaça fins al final",
       "onlyWebLinksCanOpen": "Només es poden obrir enllaços web des del terminal",
       "couldNotOpenLink": "No s'ha pogut obrir l'enllaç",
-      "copiedFromTheTerminal": "Copiat des del terminal"
+      "copiedFromTheTerminal": "Copiat des del terminal",
+      "copied": "Copiat"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2215,23 +2256,23 @@
       "hostFingerprint": "Empremta digital de l'amfitrió"
     },
     "passphraseDialog": {
-      "passphraseRequired": "Cal la frase de contrasenya",
+      "passphraseRequired": "Es requereix la frase de contrasenya",
       "enterThePassphraseForYour": "Introduïu la frase de contrasenya de la vostra clau SSH.",
       "cancel": "Cancel·la",
       "connect": "Connecta",
       "keyPassphrase": "Frase de contrasenya de la clau"
     },
     "sSHAuthDialog": {
-      "sshAuthenticationRequired": "Cal l'autenticació SSH",
+      "sshAuthenticationRequired": "Cal iniciar sessió amb SSH",
       "cancel": "Cancel·la",
       "connect": "Connecta",
       "password": "Contrasenya",
       "sshKey": "Clau SSH",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\nEnganxeu aquí la vostra clau privada...\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "Frase de contrasenya de la clau (opcional)",
-      "keyboardInteractiveAuthIsNot": "L'autenticació interactiva per teclat no està disponible. Introduïu les credencials directament.",
-      "authenticationFailedPleaseReEnter": "Ha fallat l'autenticació. Torneu a introduir les credencials.",
-      "connectionTimedOutPleaseTry": "La connexió ha caducat. Torneu-ho a provar amb les vostres credencials."
+      "keyboardInteractiveAuthIsNot": "Aquest host no pot sol·licitar les credencials per si mateix. Introdueix-les aquí.",
+      "authenticationFailedPleaseReEnter": "L'inici de sessió ha fallat. Torna-ho a introduir.",
+      "connectionTimedOutPleaseTry": "La connexió ha caducat. Torna-ho a intentar amb les teves credencials."
     },
     "tailscaleCheckDialog": {
       "tailscaleSshCheck": "Comprovació SSH de Tailscale",
@@ -2249,19 +2290,19 @@
       "verify": "Verifica",
       "password": "Contrasenya",
       "pasteCode": "Enganxa el codi",
-      "passwordRequired": "Cal la contrasenya",
-      "twoFactorAuthentication": "Autenticació de dos factors",
+      "passwordRequired": "Es requereix la contrasenya",
+      "twoFactorAuthentication": "Inici de sessió de dos factors",
       "enterYourPasswordToContinue": "Introdueix la teva contrasenya per continuar.",
       "enterThe6DigitCode": "Introdueix el codi de 6 xifres de la teva aplicació d'autenticació."
     },
     "warpgateDialog": {
-      "warpgateAuthentication": "Autenticació de Warpgate",
-      "authenticateViaTheWarpgatePortal": "Autentica't a través del portal de Warpgate i, a continuació, toca Continua.",
+      "warpgateAuthentication": "Inici de sessió de Warpgate",
+      "authenticateViaTheWarpgatePortal": "Inicia sessió a la pàgina de Warpgate i, a continuació, prem Continua.",
       "cancel": "Cancel·la",
       "openBrowser": "Obre el navegador",
       "continue": "Continua",
       "securityKey": "Clau de seguretat",
-      "authUrl": "URL d'autenticació",
+      "authUrl": "Pàgina d'inici de sessió",
       "copied": "Copiat",
       "copy": "Copia",
       "urlCopied": "URL copiada",

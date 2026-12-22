@@ -503,7 +503,8 @@
         "password": "Пароль",
         "sshKey": "SSH-ключ",
         "pastePrivateKey": "Вставити приватний ключ",
-        "keyPassphraseOptional": "Гасло ключа (необов’язково)"
+        "keyPassphraseOptional": "Гасло ключа (необов’язково)",
+        "secondsLeft": "{{totpCountdown}} с залишилось"
       },
       "connectionError": {
         "tryAgain": "Спробувати ще раз",
@@ -541,6 +542,9 @@
         "warpgateAuthenticationFailed": "Помилка автентифікації Warpgate",
         "authenticationCancelled": "Автентифікацію скасовано"
       }
+    },
+    "sideList": {
+      "title": "Сніпети та історія"
     }
   },
   "shortcuts": {
@@ -1014,9 +1018,7 @@
       "followTheTerminal": "Слідкувати за терміналом",
       "goToTheTerminalS": "Перейти до папки терміналу",
       "cdTheTerminalHere": "Перейти в терміналі сюди",
-      "folderHistory": "Історія папок",
-      "mostUsedFirstThenRecent": "Спочатку найчастіші, потім останні",
-      "noFoldersYet": "Ще немає папок"
+      "folderHistory": "Історія папок"
     },
     "connection": {
       "useFileBackend": {
@@ -1033,11 +1035,7 @@
     "couldNotOpenThisFolder": "Не вдалося відкрити цю папку",
     "couldNotSaveToThe": "Не вдалося зберегти в папку",
     "failed": "{{label}} не вдалося",
-    "uploading": "Завантаження {{name}}",
-    "uploadingFiles": "Завантаження {{count}} файлів",
-    "downloadingToFilesOnMy": "Завантаження в «Файли», «На моєму iPhone», Termix",
-    "downloading": "Завантаження {{name}}",
-    "downloadingFiles": "Завантаження {{count}} файлів",
+    "downloadingToFilesOnMy": "Завантаження зберігаються в «Файли», «На моєму iPhone», Termix",
     "openALargeFile": "Відкрити великий файл?",
     "isBigForAEditor": "{{name}} — великий файл для редактора на {{deviceWord}}. Це може працювати повільно.",
     "open": "Відкрити",
@@ -1077,9 +1075,7 @@
     "filterByName": "Фільтр за назвою",
     "closeSearch": "Закрити пошук",
     "search": "Пошук",
-    "changeSort": "Змінити сортування",
     "paste": "Вставити {{count}}",
-    "upload": "Завантажити",
     "transfers2": "Передачі",
     "more": "Більше",
     "nothingMatches": "Нічого не знайдено",
@@ -1131,7 +1127,11 @@
     "permissionsDialog": {
       "permissions": "Дозволи",
       "cancel": "Скасувати",
-      "apply": "Застосувати ({{octal}})"
+      "apply": "Застосувати ({{octal}})",
+      "others": "Інші",
+      "read": "Читання",
+      "write": "Запис",
+      "run": "Виконання"
     },
     "previewView": {
       "couldNotOpenIt": "Не вдалося відкрити",
@@ -1155,7 +1155,10 @@
       "notShownForFolders": "Не відображається для тек",
       "file": "Файл",
       "folder": "Тека",
-      "link": "Посилання"
+      "link": "Посилання",
+      "counting": "Підрахунок...",
+      "unknown": "Невідомо",
+      "sizeInBytes": "{{size}} ({{bytes}} байт)"
     },
     "register": {
       "fileManager": "Файловий менеджер",
@@ -1183,7 +1186,8 @@
         "paused": "Призупинено",
         "done": "Готово",
         "failed": "Не вдалося",
-        "cancelled": "Скасовано"
+        "cancelled": "Скасовано",
+        "doneOf": "{{done}} з {{total}}"
       }
     },
     "trashView": {
@@ -1198,8 +1202,8 @@
       "close": "Закрити",
       "emptyTrash": "Очистити кошик",
       "trashIsEmpty": "Кошик порожній",
-      "restore": "Відновити {{name}}",
-      "deleteForGood": "Видалити {{name}} назавжди"
+      "restore2": "Відновити",
+      "deleteForGood2": "Видалити назавжди"
     },
     "utils": {
       "fileUtils": {
@@ -1216,9 +1220,23 @@
     "actions": {
       "hasMoreThanFilesDownload": "У {{name}} більше ніж {{limit}} файлів. Завантажуйте менші папки."
     },
-    "downloadingToFilesOnMyIpad": "Завантаження в «Файли», «На моєму iPad», Termix",
+    "downloadingToFilesOnMyIpad": "Завантаження зберігаються в «Файли», «На моєму iPad», Termix",
     "size": "Розмір",
-    "date": "Дата"
+    "date": "Дата",
+    "deleting": "Видалення",
+    "move": "Перемістити",
+    "add": "Додати",
+    "uploadFiles": "Завантажити файли",
+    "sortByName": "Сортувати за назвою",
+    "sortBySize": "Сортувати за розміром",
+    "sortByDate": "Сортувати за датою",
+    "selectedCount": "Вибрано: {{count}}",
+    "places": {
+      "places": "Місця",
+      "home": "Домівка",
+      "root": "Корінь",
+      "usedBefore": "Використовувалося раніше"
+    }
   },
   "homepage": {
     "homepageCard": {
@@ -1684,7 +1702,6 @@
       "alt": "Alt",
       "shift": "Shift",
       "win": "Win",
-      "done": "Готово",
       "keyboard": "Клавіатура",
       "esc": "Esc",
       "tab": "Tab",
@@ -1695,13 +1712,12 @@
       "enter": "Enter",
       "fn": "Fn",
       "settings": "Налаштування",
-      "remoteSettings": "Віддалені налаштування",
+      "remoteSettings": "Налаштування віддаленого робочого столу",
       "mouseMode": "Режим миші",
       "touch": "Сенсорний",
       "trackpad": "Тачпад",
       "tapWhereYouWantTo": "Торкніться там, де хочете клацнути. Утримуйте для правого клацання, перетягуйте для перетягування.",
       "dragToMoveThePointer": "Перетягуйте, щоб перемістити вказівник. Торкніться для клацання, торкніться двома пальцями для правого клацання, торкніться та перетягніть для перетягування.",
-      "zoomXPinchAnywhereTo": "Масштаб: {{value}}x. Щипок будь-де для масштабування",
       "reset": "Скинути",
       "cancel": "Скасувати",
       "connect": "Підключитися",
@@ -1713,12 +1729,25 @@
       "upArrow": "Стрілка вгору",
       "downArrow": "Стрілка вниз",
       "rightArrow": "Стрілка вправо",
-      "rdpSignIn": "Вхід через RDP"
+      "rdpSignIn": "Вхід через RDP",
+      "hideKeyboard": "Сховати клавіатуру",
+      "pgUp": "PgUp",
+      "pgDn": "PgDn",
+      "cad": "CAD",
+      "ctrlAltDel": "Ctrl+Alt+Del",
+      "pressWin": "Натисніть клавішу Win",
+      "leftButtonKey": "Л",
+      "middleButtonKey": "С",
+      "rightButtonKey": "П",
+      "leftButton": "Утримуйте ліву кнопку миші",
+      "middleButton": "Утримуйте середню кнопку миші",
+      "rightButton": "Утримуйте праву кнопку миші",
+      "zoom": "Масштаб: {{value}}x",
+      "pinchToZoom": "Розтягніть пальцями будь-де, щоб змінити масштаб"
     },
     "theRemoteDesktopDropped": "З'єднання з віддаленим робочим столом втрачено",
     "theyWillNotBeSaved": "{{errorMessage}} Вони не будуть збережені.",
     "enterCredentialsForTheyWill": "Введіть облікові дані для {{title}}. Вони не будуть збережені.",
-    "connecting": "Підключення",
     "connectionFailed": "Помилка підключення",
     "disconnected": "Відключено",
     "reconnect": "Підключитися знову",
@@ -1733,7 +1762,8 @@
     "theRemoteRefusedTheSaved": "Віддалений сервер відхилив збережені облікові дані. Перевірте вхід RDP на цьому хості.",
     "remoteSessionFailed": "Помилка віддаленої сесії",
     "remoteSessionReturnedAnInvalid": "Віддалена сесія повернула невірне повідомлення",
-    "failedToLoadTheRemote": "Не вдалося завантажити клієнт віддаленого робочого столу"
+    "failedToLoadTheRemote": "Не вдалося завантажити клієнт віддаленого робочого столу",
+    "connectingTo": "Підключення {{protocol}}"
   },
   "services": {
     "journalView": {
@@ -1802,7 +1832,6 @@
     },
     "register": {
       "snippets": "Сніпети",
-      "snippets2": "СНІПЕТИ",
       "savedCommandsToRunOn": "Збережені команди для виконання на будь-якому хості"
     },
     "runHosts": {
@@ -1838,7 +1867,8 @@
       "addSnippetsInSettingsSnippets": "Додайте сніпети в Налаштуваннях, Сніпети",
       "run": "Виконати",
       "insertWithoutRunning": "Вставити без виконання",
-      "copy": "Копіювати"
+      "copy": "Копіювати",
+      "copied": "Скопійовано"
     },
     "snippetsCard": {
       "snippets": "Сніпети",
@@ -1914,7 +1944,8 @@
         "typeWithoutRunning": "Ввести без запуску",
         "copy": "Копіювати",
         "delete": "Видалити",
-        "historyCleared": "Історію очищено"
+        "historyCleared": "Історію очищено",
+        "copied": "Скопійовано"
       },
       "suggestionStrip": {
         "use": "Використати {{command}}"
@@ -1961,11 +1992,6 @@
       "removeVariable": "Видалити змінну",
       "addVariable": "Додати змінну"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "КЛАВІАТУРА"
-      }
-    },
     "keys": {
       "edit": {
         "row": "Рядок",
@@ -1987,7 +2013,6 @@
       "keyLayoutEditor": {
         "ctrl": "Ctrl+{{value}}",
         "cancel": "Скасувати",
-        "remove": "Видалити {{what}}?",
         "remove2": "Видалити",
         "dragToReorder": "Перетягніть, щоб змінити порядок",
         "rowName": "Назва рядка",
@@ -2013,7 +2038,19 @@
         "letter": "Літера",
         "command": "Команда",
         "text": "Текст",
-        "resetToDefault": "Скинути до типових"
+        "resetToDefault": "Скинути до типових",
+        "removeRow": "Видалити рядок «{{name}}»?",
+        "removeGroup": "Видалити групу «{{name}}»?",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "Модифікатори",
+          "ctrl": "Ctrl",
+          "actions": "Дії",
+          "function": "Функціональні",
+          "keys": "Клавіші",
+          "symbols": "Символи",
+          "other": "Інше"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "Змінити клавіші в Налаштуваннях, Клавіатура"
@@ -2078,7 +2115,7 @@
     "register": {
       "terminal": "Термінал",
       "terminalAndKeepalive": "Термінал та keepalive",
-      "history": "ІСТОРІЯ",
+      "history": "Історія",
       "find": "Знайти",
       "tmuxWindows": "вікна tmux",
       "connectionLog": "Журнал підключення",
@@ -2090,7 +2127,10 @@
       "wholeWord": "Ціле слово",
       "regularExpression": "Регулярний вираз",
       "find": "Знайти",
-      "closeFind": "Закрити пошук"
+      "closeFind": "Закрити пошук",
+      "previous": "Попередній",
+      "next": "Наступний",
+      "hit": "{{index}} з {{total}}"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2125,7 +2165,8 @@
       "scrollToBottom": "Прокрутити вниз",
       "onlyWebLinksCanOpen": "З терміналу можна відкривати лише веб-посилання",
       "couldNotOpenLink": "Не вдалося відкрити посилання",
-      "copiedFromTheTerminal": "Скопійовано з терміналу"
+      "copiedFromTheTerminal": "Скопійовано з терміналу",
+      "copied": "Скопійовано"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2236,16 +2277,16 @@
       "keyPassphrase": "Пароль ключа"
     },
     "sSHAuthDialog": {
-      "sshAuthenticationRequired": "Потрібна автентифікація SSH",
+      "sshAuthenticationRequired": "Потрібен вхід через SSH",
       "cancel": "Скасувати",
       "connect": "Підключитися",
       "password": "Пароль",
       "sshKey": "SSH-ключ",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\nВставте ваш приватний ключ сюди...\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "Пароль ключа (необов'язково)",
-      "keyboardInteractiveAuthIsNot": "Інтерактивна автентифікація з клавіатури недоступна. Введіть облікові дані безпосередньо.",
-      "authenticationFailedPleaseReEnter": "Автентифікація не вдалася. Будь ласка, введіть облікові дані ще раз.",
-      "connectionTimedOutPleaseTry": "Час очікування з'єднання вичерпано. Будь ласка, спробуйте ще раз, ввівши облікові дані."
+      "keyboardInteractiveAuthIsNot": "Цей хост не може самостійно запитувати дані для входу. Введіть їх тут.",
+      "authenticationFailedPleaseReEnter": "Вхід не вдалося виконати. Спробуйте ще раз.",
+      "connectionTimedOutPleaseTry": "Час з’єднання вичерпано. Спробуйте знову ввести дані для входу."
     },
     "tailscaleCheckDialog": {
       "tailscaleSshCheck": "Перевірка SSH Tailscale",
@@ -2264,18 +2305,18 @@
       "password": "Пароль",
       "pasteCode": "Вставити код",
       "passwordRequired": "Потрібен пароль",
-      "twoFactorAuthentication": "Двофакторна аутентифікація",
+      "twoFactorAuthentication": "Двофакторний вхід",
       "enterYourPasswordToContinue": "Введіть пароль, щоб продовжити.",
       "enterThe6DigitCode": "Введіть 6-значний код із вашого додатка для аутентифікації."
     },
     "warpgateDialog": {
-      "warpgateAuthentication": "Аутентифікація Warpgate",
-      "authenticateViaTheWarpgatePortal": "Пройдіть аутентифікацію через портал Warpgate, а потім натисніть «Продовжити».",
+      "warpgateAuthentication": "Вхід через Warpgate",
+      "authenticateViaTheWarpgatePortal": "Увійдіть на сторінці Warpgate, а потім натисніть «Продовжити».",
       "cancel": "Скасувати",
       "openBrowser": "Відкрити браузер",
       "continue": "Продовжити",
       "securityKey": "Ключ безпеки",
-      "authUrl": "URL аутентифікації",
+      "authUrl": "Сторінка входу",
       "copied": "Скопійовано",
       "copy": "Копіювати",
       "urlCopied": "URL скопійовано",

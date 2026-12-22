@@ -497,7 +497,8 @@
         "password": "비밀번호",
         "sshKey": "SSH 키",
         "pastePrivateKey": "개인 키 붙여넣기",
-        "keyPassphraseOptional": "키 암호구문 (선택사항)"
+        "keyPassphraseOptional": "키 암호구문 (선택사항)",
+        "secondsLeft": "{{totpCountdown}}초 남음"
       },
       "connectionError": {
         "tryAgain": "다시 시도",
@@ -535,6 +536,9 @@
         "warpgateAuthenticationFailed": "Warpgate 인증 실패",
         "authenticationCancelled": "인증 취소됨"
       }
+    },
+    "sideList": {
+      "title": "스니펫 및 기록"
     }
   },
   "shortcuts": {
@@ -993,9 +997,7 @@
       "followTheTerminal": "터미널 팔로우",
       "goToTheTerminalS": "터미널 폴더로 이동",
       "cdTheTerminalHere": "터미널을 여기로 cd",
-      "folderHistory": "폴더 기록",
-      "mostUsedFirstThenRecent": "가장 많이 사용된 순서, 그 다음 최근 사용 순서",
-      "noFoldersYet": "아직 폴더가 없습니다"
+      "folderHistory": "폴더 기록"
     },
     "connection": {
       "useFileBackend": {
@@ -1012,11 +1014,7 @@
     "couldNotOpenThisFolder": "이 폴더를 열 수 없습니다",
     "couldNotSaveToThe": "폴더에 저장할 수 없습니다",
     "failed": "{{label}} 실패",
-    "uploading": "{{name}} 업로드 중",
-    "uploadingFiles": "파일 {{count}}개 업로드 중",
-    "downloadingToFilesOnMy": "Files, 내 iPhone의 파일, Termix로 다운로드 중",
-    "downloading": "{{name}} 다운로드 중",
-    "downloadingFiles": "파일 {{count}}개 다운로드 중",
+    "downloadingToFilesOnMy": "다운로드 파일은 파일 앱의 내 iPhone > Termix 폴더에 저장됩니다",
     "openALargeFile": "대용량 파일을 열까요?",
     "isBigForAEditor": "{{name}}은(는) {{deviceWord}} 편집기에 비해 크기가 큽니다. 속도가 느릴 수 있습니다.",
     "open": "열기",
@@ -1056,9 +1054,7 @@
     "filterByName": "이름으로 필터링",
     "closeSearch": "검색 닫기",
     "search": "검색",
-    "changeSort": "정렬 변경",
     "paste": "{{count}}개 붙여넣기",
-    "upload": "업로드",
     "transfers2": "전송",
     "more": "더 보기",
     "nothingMatches": "일치하는 항목이 없습니다",
@@ -1110,7 +1106,11 @@
     "permissionsDialog": {
       "permissions": "권한",
       "cancel": "취소",
-      "apply": "적용 ({{octal}})"
+      "apply": "적용 ({{octal}})",
+      "others": "기타",
+      "read": "읽기",
+      "write": "쓰기",
+      "run": "실행"
     },
     "previewView": {
       "couldNotOpenIt": "열 수 없습니다",
@@ -1134,7 +1134,10 @@
       "notShownForFolders": "폴더에는 표시되지 않음",
       "file": "파일",
       "folder": "폴더",
-      "link": "링크"
+      "link": "링크",
+      "counting": "계산 중...",
+      "unknown": "알 수 없음",
+      "sizeInBytes": "{{size}} ({{bytes}}바이트)"
     },
     "register": {
       "fileManager": "파일 관리자",
@@ -1162,7 +1165,8 @@
         "paused": "일시 정지됨",
         "done": "완료",
         "failed": "실패",
-        "cancelled": "취소됨"
+        "cancelled": "취소됨",
+        "doneOf": "{{total}}개 중 {{done}}개"
       }
     },
     "trashView": {
@@ -1177,8 +1181,8 @@
       "close": "Close",
       "emptyTrash": "Empty Trash",
       "trashIsEmpty": "Trash is empty",
-      "restore": "Restore {{name}}",
-      "deleteForGood": "Delete {{name}} for good"
+      "restore2": "복원",
+      "deleteForGood2": "영구 삭제"
     },
     "utils": {
       "fileUtils": {
@@ -1192,9 +1196,23 @@
     "actions": {
       "hasMoreThanFilesDownload": "{{name}} has more than {{limit}} files. Download smaller folders."
     },
-    "downloadingToFilesOnMyIpad": "Downloading to Files, On My iPad, Termix",
+    "downloadingToFilesOnMyIpad": "다운로드 파일은 파일 앱의 내 iPad > Termix 폴더에 저장됩니다",
     "size": "Size",
-    "date": "Date"
+    "date": "Date",
+    "deleting": "삭제 중",
+    "move": "이동",
+    "add": "추가",
+    "uploadFiles": "파일 업로드",
+    "sortByName": "이름순 정렬",
+    "sortBySize": "크기순 정렬",
+    "sortByDate": "날짜순 정렬",
+    "selectedCount": "{{count}}개 선택됨",
+    "places": {
+      "places": "장소",
+      "home": "홈",
+      "root": "루트",
+      "usedBefore": "이전 사용 기록"
+    }
   },
   "homepage": {
     "homepageCard": {
@@ -1656,7 +1674,6 @@
       "alt": "Alt",
       "shift": "Shift",
       "win": "Win",
-      "done": "완료",
       "keyboard": "키보드",
       "esc": "Esc",
       "tab": "Tab",
@@ -1667,13 +1684,12 @@
       "enter": "Enter",
       "fn": "Fn",
       "settings": "설정",
-      "remoteSettings": "원격 설정",
+      "remoteSettings": "원격 데스크톱 설정",
       "mouseMode": "마우스 모드",
       "touch": "터치",
       "trackpad": "트랙패드",
       "tapWhereYouWantTo": "클릭할 위치를 탭하세요. 길게 누르면 오른쪽 클릭, 드래그하면 드래그됩니다.",
       "dragToMoveThePointer": "드래그하여 포인터를 이동하세요. 탭하면 클릭, 두 손가락 탭하면 오른쪽 클릭, 탭 후 드래그하면 드래그됩니다.",
-      "zoomXPinchAnywhereTo": "확대: {{value}}배. 아무 곳이나 핀치하여 확대하세요",
       "reset": "초기화",
       "cancel": "취소",
       "connect": "연결",
@@ -1685,12 +1701,25 @@
       "upArrow": "위쪽 화살표",
       "downArrow": "아래쪽 화살표",
       "rightArrow": "오른쪽 화살표",
-      "rdpSignIn": "RDP 로그인"
+      "rdpSignIn": "RDP 로그인",
+      "hideKeyboard": "키보드 숨기기",
+      "pgUp": "PgUp",
+      "pgDn": "PgDn",
+      "cad": "CAD",
+      "ctrlAltDel": "Ctrl+Alt+Del",
+      "pressWin": "Win 키 누르기",
+      "leftButtonKey": "L",
+      "middleButtonKey": "M",
+      "rightButtonKey": "R",
+      "leftButton": "마우스 왼쪽 버튼 누르기",
+      "middleButton": "마우스 가운데 버튼 누르기",
+      "rightButton": "마우스 오른쪽 버튼 누르기",
+      "zoom": "확대/축소: {{value}}배",
+      "pinchToZoom": "어디든 두 손가락으로 벌려 확대/축소"
     },
     "theRemoteDesktopDropped": "원격 데스크톱 연결이 끊겼습니다",
     "theyWillNotBeSaved": "{{errorMessage}} 저장되지 않습니다.",
     "enterCredentialsForTheyWill": "{{title}}의 자격 증명을 입력하세요. 저장되지 않습니다.",
-    "connecting": "연결 중",
     "connectionFailed": "연결 실패",
     "disconnected": "연결 끊김",
     "reconnect": "재연결",
@@ -1705,7 +1734,8 @@
     "theRemoteRefusedTheSaved": "원격 호스트가 저장된 로그인을 거부했습니다. 이 호스트의 RDP 로그인을 확인하세요.",
     "remoteSessionFailed": "원격 세션 실패",
     "remoteSessionReturnedAnInvalid": "원격 세션에서 잘못된 메시지를 반환했습니다",
-    "failedToLoadTheRemote": "원격 데스크톱 클라이언트 로드 실패"
+    "failedToLoadTheRemote": "원격 데스크톱 클라이언트 로드 실패",
+    "connectingTo": "{{protocol}} 연결 중"
   },
   "services": {
     "journalView": {
@@ -1774,7 +1804,6 @@
     },
     "register": {
       "snippets": "스니펫",
-      "snippets2": "스니펫",
       "savedCommandsToRunOn": "모든 호스트에서 실행할 저장된 명령어"
     },
     "runHosts": {
@@ -1804,7 +1833,8 @@
       "addSnippetsInSettingsSnippets": "설정 > 스니펫에서 추가하세요",
       "run": "실행",
       "insertWithoutRunning": "실행 없이 삽입",
-      "copy": "복사"
+      "copy": "복사",
+      "copied": "복사됨"
     },
     "snippetsCard": {
       "snippets": "스니펫",
@@ -1877,7 +1907,8 @@
         "typeWithoutRunning": "실행 없이 입력",
         "copy": "복사",
         "delete": "삭제",
-        "historyCleared": "기록이 지워졌습니다"
+        "historyCleared": "기록이 지워졌습니다",
+        "copied": "복사됨"
       },
       "suggestionStrip": {
         "use": "{{command}} 사용"
@@ -1924,11 +1955,6 @@
       "removeVariable": "변수 제거",
       "addVariable": "변수 추가"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "키보드"
-      }
-    },
     "keys": {
       "edit": {
         "row": "행",
@@ -1950,7 +1976,6 @@
       "keyLayoutEditor": {
         "ctrl": "Ctrl+{{value}}",
         "cancel": "취소",
-        "remove": "{{what}}을(를) 제거하시겠습니까?",
         "remove2": "제거",
         "dragToReorder": "드래그하여 순서 변경",
         "rowName": "행 이름",
@@ -1976,7 +2001,19 @@
         "letter": "글자",
         "command": "명령어",
         "text": "텍스트",
-        "resetToDefault": "기본값으로 재설정"
+        "resetToDefault": "기본값으로 재설정",
+        "removeRow": "{{name}} 행을 삭제하시겠습니까?",
+        "removeGroup": "{{name}} 그룹을 삭제하시겠습니까?",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "수정자",
+          "ctrl": "Ctrl",
+          "actions": "동작",
+          "function": "기능",
+          "keys": "키",
+          "symbols": "기호",
+          "other": "기타"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "설정 > 키보드에서 키 변경"
@@ -2041,7 +2078,7 @@
     "register": {
       "terminal": "터미널",
       "terminalAndKeepalive": "터미널 및 연결 유지",
-      "history": "이력",
+      "history": "기록",
       "find": "찾기",
       "tmuxWindows": "tmux 창",
       "connectionLog": "연결 로그",
@@ -2053,7 +2090,10 @@
       "wholeWord": "전체 단어",
       "regularExpression": "정규 표현식",
       "find": "찾기",
-      "closeFind": "찾기 닫기"
+      "closeFind": "찾기 닫기",
+      "previous": "이전",
+      "next": "다음",
+      "hit": "{{total}}개 중 {{index}}개"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2088,7 +2128,8 @@
       "scrollToBottom": "맨 아래로 스크롤",
       "onlyWebLinksCanOpen": "터미널에서는 웹 링크만 열 수 있습니다",
       "couldNotOpenLink": "링크를 열 수 없습니다",
-      "copiedFromTheTerminal": "터미널에서 복사됨"
+      "copiedFromTheTerminal": "터미널에서 복사됨",
+      "copied": "복사됨"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2186,23 +2227,23 @@
       "hostFingerprint": "호스트 지문"
     },
     "passphraseDialog": {
-      "passphraseRequired": "암구호 필요",
+      "passphraseRequired": "암호구문 필요",
       "enterThePassphraseForYour": "SSH 키의 암구호를 입력하세요.",
       "cancel": "취소",
       "connect": "연결",
       "keyPassphrase": "키 암구호"
     },
     "sSHAuthDialog": {
-      "sshAuthenticationRequired": "SSH 인증 필요",
+      "sshAuthenticationRequired": "SSH 로그인 필요",
       "cancel": "취소",
       "connect": "연결",
       "password": "비밀번호",
       "sshKey": "SSH 키",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\n개인 키를 여기에 붙여넣으세요...\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "키 암구호 (선택사항)",
-      "keyboardInteractiveAuthIsNot": "키보드 인터랙티브 인증을 사용할 수 없습니다. 자격 증명을 직접 입력하세요.",
-      "authenticationFailedPleaseReEnter": "인증에 실패했습니다. 자격 증명을 다시 입력하세요.",
-      "connectionTimedOutPleaseTry": "연결 시간이 초과되었습니다. 자격 증명으로 다시 시도하세요."
+      "keyboardInteractiveAuthIsNot": "이 호스트는 직접 로그인을 요청할 수 없습니다. 여기에 로그인 정보를 입력하세요.",
+      "authenticationFailedPleaseReEnter": "로그인에 실패했습니다. 다시 입력하세요.",
+      "connectionTimedOutPleaseTry": "연결 시간이 초과되었습니다. 로그인 정보로 다시 시도하세요."
     },
     "tailscaleCheckDialog": {
       "tailscaleSshCheck": "Tailscale SSH 확인",
@@ -2221,18 +2262,18 @@
       "password": "비밀번호",
       "pasteCode": "코드 붙여넣기",
       "passwordRequired": "비밀번호 필요",
-      "twoFactorAuthentication": "이중 인증",
+      "twoFactorAuthentication": "이중 인증 로그인",
       "enterYourPasswordToContinue": "계속하려면 비밀번호를 입력하세요.",
       "enterThe6DigitCode": "인증 앱에서 받은 6자리 코드를 입력하세요."
     },
     "warpgateDialog": {
-      "warpgateAuthentication": "Warpgate 인증",
-      "authenticateViaTheWarpgatePortal": "Warpgate 포털에서 인증한 후 계속을 탭하세요.",
+      "warpgateAuthentication": "Warpgate 로그인",
+      "authenticateViaTheWarpgatePortal": "Warpgate 페이지에서 로그인한 후 계속을 탭하세요.",
       "cancel": "취소",
       "openBrowser": "브라우저 열기",
       "continue": "계속",
       "securityKey": "보안 키",
-      "authUrl": "인증 URL",
+      "authUrl": "로그인 페이지",
       "copied": "복사됨",
       "copy": "복사",
       "urlCopied": "URL 복사됨",

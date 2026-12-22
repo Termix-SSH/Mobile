@@ -499,7 +499,8 @@
         "password": "Wagwoord",
         "sshKey": "SSH-sleutel",
         "pastePrivateKey": "Plak privaat sleutel",
-        "keyPassphraseOptional": "Sleutelwagwoord (opsioneel)"
+        "keyPassphraseOptional": "Sleutelwagwoord (opsioneel)",
+        "secondsLeft": "{{totpCountdown}}s oor"
       },
       "connectionError": {
         "tryAgain": "Probeer weer",
@@ -537,6 +538,9 @@
         "warpgateAuthenticationFailed": "Warpgate-verifikasie het misluk",
         "authenticationCancelled": "Verifikasie gekanselleer"
       }
+    },
+    "sideList": {
+      "title": "Sneppets en geskiedenis"
     }
   },
   "shortcuts": {
@@ -1000,9 +1004,7 @@
       "followTheTerminal": "Volg die terminaal",
       "goToTheTerminalS": "Gaan na die terminaal se gids",
       "cdTheTerminalHere": "cd die terminaal hierheen",
-      "folderHistory": "Gids-geskiedenis",
-      "mostUsedFirstThenRecent": "Mees gebruikte eerste, dan onlangse",
-      "noFoldersYet": "Nog geen gidse nie"
+      "folderHistory": "Gids-geskiedenis"
     },
     "connection": {
       "useFileBackend": {
@@ -1019,11 +1021,7 @@
     "couldNotOpenThisFolder": "Kon hierdie gids nie oopmaak nie",
     "couldNotSaveToThe": "Kon nie na die gids stoor nie",
     "failed": "{{label}} het misluk",
-    "uploading": "Laai {{name}} op",
-    "uploadingFiles": "Laai {{count}} lêers op",
-    "downloadingToFilesOnMy": "Laai af na Lêers, Op My iPhone, Termix",
-    "downloading": "Laai {{name}} af",
-    "downloadingFiles": "Laai {{count}} lêers af",
+    "downloadingToFilesOnMy": "Aflaaiings word gestoor in Lêers, Op my iPhone, Termix",
     "openALargeFile": "Maak 'n groot lêer oop?",
     "isBigForAEditor": "{{name}} is groot vir 'n {{deviceWord}} redigeerder. Dit kan stadig wees.",
     "open": "Maak oop",
@@ -1063,9 +1061,7 @@
     "filterByName": "Filter volgens naam",
     "closeSearch": "Maak soeksluit",
     "search": "Soek",
-    "changeSort": "Verander sortering",
     "paste": "Plak {{count}}",
-    "upload": "Laai op",
     "transfers2": "Oordragte",
     "more": "Meer",
     "nothingMatches": "Niets pas nie",
@@ -1117,7 +1113,11 @@
     "permissionsDialog": {
       "permissions": "Toestemmings",
       "cancel": "Kanselleer",
-      "apply": "Pas toe ({{octal}})"
+      "apply": "Pas toe ({{octal}})",
+      "others": "Ander",
+      "read": "Lees",
+      "write": "Skryf",
+      "run": "Voer uit"
     },
     "previewView": {
       "couldNotOpenIt": "Kon nie oopmaak nie",
@@ -1141,7 +1141,10 @@
       "notShownForFolders": "Nie vir vouers getoon nie",
       "file": "Lêer",
       "folder": "Vouer",
-      "link": "Skakel"
+      "link": "Skakel",
+      "counting": "Tel tans...",
+      "unknown": "Onbekend",
+      "sizeInBytes": "{{size}} ({{bytes}} bytes)"
     },
     "register": {
       "fileManager": "Lêerbestuurder",
@@ -1169,7 +1172,8 @@
         "paused": "Gepouseer",
         "done": "Klaar",
         "failed": "Misluk",
-        "cancelled": "Gekanselleer"
+        "cancelled": "Gekanselleer",
+        "doneOf": "{{done}} van {{total}}"
       }
     },
     "trashView": {
@@ -1184,8 +1188,8 @@
       "close": "Maak toe",
       "emptyTrash": "Maak Prulbak Leeg",
       "trashIsEmpty": "Prulbak is leeg",
-      "restore": "Herstel {{name}}",
-      "deleteForGood": "Verwyder {{name}} permanent"
+      "restore2": "Herstel",
+      "deleteForGood2": "Verwyder permanent"
     },
     "utils": {
       "fileUtils": {
@@ -1200,9 +1204,23 @@
     "actions": {
       "hasMoreThanFilesDownload": "{{name}} het meer as {{limit}} lêers. Laai kleiner vouers af."
     },
-    "downloadingToFilesOnMyIpad": "Aflaai na Lêers, Op My iPad, Termix",
+    "downloadingToFilesOnMyIpad": "Aflaaiings word gestoor in Lêers, Op my iPad, Termix",
     "size": "Grootte",
-    "date": "Datum"
+    "date": "Datum",
+    "deleting": "Verwyder tans",
+    "move": "Skuif",
+    "add": "Voeg by",
+    "uploadFiles": "Laai lêers op",
+    "sortByName": "Rangskik volgens naam",
+    "sortBySize": "Rangskik volgens grootte",
+    "sortByDate": "Rangskik volgens datum",
+    "selectedCount": "{{count}} gekies",
+    "places": {
+      "places": "Plekke",
+      "home": "Tuis",
+      "root": "Wortel",
+      "usedBefore": "Voorheen gebruik"
+    }
   },
   "homepage": {
     "homepageCard": {
@@ -1666,7 +1684,6 @@
       "alt": "Alt",
       "shift": "Shift",
       "win": "Win",
-      "done": "Klaar",
       "keyboard": "Sleutelbord",
       "esc": "Esc",
       "tab": "Tab",
@@ -1677,13 +1694,12 @@
       "enter": "Enter",
       "fn": "Fn",
       "settings": "Instellings",
-      "remoteSettings": "Afstandbediening-instellings",
+      "remoteSettings": "Verre skerm-instellings",
       "mouseMode": "Muismodus",
       "touch": "Aanraak",
       "trackpad": "Streeppad",
       "tapWhereYouWantTo": "Tik waar jy wil klik. Hou vas vir 'n regterklik, sleep om te sleep.",
       "dragToMoveThePointer": "Sleep om die aanwyser te beweeg. Tik om te klik, twee-vinger tik vir 'n regterklik, tik en dan sleep om te sleep.",
-      "zoomXPinchAnywhereTo": "Zoom: {{value}}x. Knyp oralom om te zoom",
       "reset": "Herstel",
       "cancel": "Kanselleer",
       "connect": "Koppel",
@@ -1695,12 +1711,25 @@
       "upArrow": "Bo pyltjie",
       "downArrow": "Onder pyltjie",
       "rightArrow": "Regs pyltjie",
-      "rdpSignIn": "RDP-aanmelding"
+      "rdpSignIn": "RDP-aanmelding",
+      "hideKeyboard": "Versteek toetsbord",
+      "pgUp": "PgUp",
+      "pgDn": "PgDn",
+      "cad": "CAD",
+      "ctrlAltDel": "Ctrl+Alt+Del",
+      "pressWin": "Druk die Win-toets",
+      "leftButtonKey": "L",
+      "middleButtonKey": "M",
+      "rightButtonKey": "R",
+      "leftButton": "Hou die linkermuisknop ingedruk",
+      "middleButton": "Hou die middelste muisknop ingedruk",
+      "rightButton": "Hou die regtermuisknop ingedruk",
+      "zoom": "Zoom: {{value}}x",
+      "pinchToZoom": "Knyp enige plek om te zoom"
     },
     "theRemoteDesktopDropped": "Die afstandsbureaublad is verloor",
     "theyWillNotBeSaved": "{{errorMessage}} Hulle sal nie gestoor word nie.",
     "enterCredentialsForTheyWill": "Voer geloofsbriewe in vir {{title}}. Hulle sal nie gestoor word nie.",
-    "connecting": "Koppel tans",
     "connectionFailed": "Verbinding misluk",
     "disconnected": "Ontkoppel",
     "reconnect": "Herkoppel",
@@ -1715,7 +1744,8 @@
     "theRemoteRefusedTheSaved": "Die afstandsbureaublad het die gestoorde aanmelding verwerp. Kontroleer die RDP-aanmelding op hierdie gasheer.",
     "remoteSessionFailed": "Afstandsgebeurtenis het misluk",
     "remoteSessionReturnedAnInvalid": "Afstandsgebeurtenis het 'n ongeldige boodskap teruggegee",
-    "failedToLoadTheRemote": "Kon nie die afstandsbureaublad-kliënt laai nie"
+    "failedToLoadTheRemote": "Kon nie die afstandsbureaublad-kliënt laai nie",
+    "connectingTo": "Maak verbind {{protocol}}"
   },
   "services": {
     "journalView": {
@@ -1784,7 +1814,6 @@
     },
     "register": {
       "snippets": "Sneppies",
-      "snippets2": "SNEPPIES",
       "savedCommandsToRunOn": "Opgeslae opdragte om op enige gasheer uit te voer"
     },
     "runHosts": {
@@ -1816,7 +1845,8 @@
       "addSnippetsInSettingsSnippets": "Voeg sneppies by in Instellings, Sneppies",
       "run": "Voer uit",
       "insertWithoutRunning": "Voeg in sonder om uit te voer",
-      "copy": "Kopieer"
+      "copy": "Kopieer",
+      "copied": "Gekopieer"
     },
     "snippetsCard": {
       "snippets": "Sneppies",
@@ -1890,7 +1920,8 @@
         "typeWithoutRunning": "Tik sonder om uit te voer",
         "copy": "Kopieer",
         "delete": "Verwyder",
-        "historyCleared": "Geskiedenis uitgevee"
+        "historyCleared": "Geskiedenis uitgevee",
+        "copied": "Gekopieer"
       },
       "suggestionStrip": {
         "use": "Gebruik {{command}}"
@@ -1937,11 +1968,6 @@
       "removeVariable": "Verwyder veranderlike",
       "addVariable": "Voeg veranderlike by"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "SLEutelbord"
-      }
-    },
     "keys": {
       "edit": {
         "row": "Ry",
@@ -1963,7 +1989,6 @@
       "keyLayoutEditor": {
         "ctrl": "Ctrl+{{value}}",
         "cancel": "Kanselleer",
-        "remove": "Verwyder {{what}}?",
         "remove2": "Verwyder",
         "dragToReorder": "Sleep om te herskik",
         "rowName": "Ry-naam",
@@ -1989,7 +2014,19 @@
         "letter": "Letter",
         "command": "Opdrag",
         "text": "Teks",
-        "resetToDefault": "Stel terug na verstek"
+        "resetToDefault": "Stel terug na verstek",
+        "removeRow": "Verwyder die {{name}}-ry?",
+        "removeGroup": "Verwyder die {{name}}-groep?",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "Wysigers",
+          "ctrl": "Ctrl",
+          "actions": "Aksies",
+          "function": "Funksie",
+          "keys": "Toetse",
+          "symbols": "Simbole",
+          "other": "Ander"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "Verander sleutels in Instellings, Toetsbord"
@@ -2054,7 +2091,7 @@
     "register": {
       "terminal": "Terminaal",
       "terminalAndKeepalive": "Terminaal en keepalive",
-      "history": "GESKIEDENIS",
+      "history": "Geskiedenis",
       "find": "Soek",
       "tmuxWindows": "tmux-vensters",
       "connectionLog": "Verbindingslogboek",
@@ -2066,7 +2103,10 @@
       "wholeWord": "Hele woord",
       "regularExpression": "Regular expression",
       "find": "Soek",
-      "closeFind": "Maak soekvenster toe"
+      "closeFind": "Maak soekvenster toe",
+      "previous": "Vorige",
+      "next": "Volgende",
+      "hit": "{{index}} van {{total}}"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2101,7 +2141,8 @@
       "scrollToBottom": "Rol na onder",
       "onlyWebLinksCanOpen": "Slegs web-skakels kan vanaf die terminaal oopgemaak word",
       "couldNotOpenLink": "Kon nie skakel oopmaak nie",
-      "copiedFromTheTerminal": "Gekopieer vanaf die terminaal"
+      "copiedFromTheTerminal": "Gekopieer vanaf die terminaal",
+      "copied": "Gekopieer"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2201,30 +2242,30 @@
       "hostFingerprint": "Gasheer vingerafdruk"
     },
     "passphraseDialog": {
-      "passphraseRequired": "Wagwoordfrase Vereis",
+      "passphraseRequired": "Wagwoordfrase vereis",
       "enterThePassphraseForYour": "Voer die wagwoordfrase vir jou SSH-sleutel in.",
       "cancel": "Kanselleer",
       "connect": "Maak verbinding",
       "keyPassphrase": "Sleutel wagwoordfrase"
     },
     "sSHAuthDialog": {
-      "sshAuthenticationRequired": "SSH-verifikasie Vereis",
+      "sshAuthenticationRequired": "SSH-aanmelding nodig",
       "cancel": "Kanselleer",
       "connect": "Maak verbinding",
       "password": "Wagwoord",
       "sshKey": "SSH-sleutel",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\nPlak jou privaat sleutel hier...\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "Sleutel wagwoordfrase (opsioneel)",
-      "keyboardInteractiveAuthIsNot": "Sleutelbord-interaktiewe verifikasie is nie beskikbaar nie. Voer geloofsbriewe direk in.",
-      "authenticationFailedPleaseReEnter": "Verifikasie het misluk. Voer asseblief jou geloofsbriewe weer in.",
-      "connectionTimedOutPleaseTry": "Verbinding het verstryk. Probeer asseblief weer met jou geloofsbriewe."
+      "keyboardInteractiveAuthIsNot": "Hierdie gasheer kan nie self om aanmelding vra nie. Voer dit hier in.",
+      "authenticationFailedPleaseReEnter": "Die aanmelding het nie gewerk nie. Voer dit weer in.",
+      "connectionTimedOutPleaseTry": "Die verbinding het verstryk. Probeer weer met jou aanmeldingsbesonderhede."
     },
     "tailscaleCheckDialog": {
       "tailscaleSshCheck": "Tailscale SSH-kontrole",
       "completeTheTailscaleSshCheck": "Voltooi die Tailscale SSH-kontrole in jou blaaier om voort te gaan.",
       "cancel": "Kanselleer",
       "copyUrl": "Kopieer URL",
-      "openBrowser": "Maak Blaaiers oop",
+      "openBrowser": "Maak blaaier oop",
       "urlCopied": "URL gekopieer",
       "failedToCopy": "Kon nie kopieer nie",
       "couldNotOpenBrowser": "Kon nie blaaier oopmaak nie"
@@ -2235,19 +2276,19 @@
       "verify": "Verifieer",
       "password": "Wagwoord",
       "pasteCode": "Plak kode",
-      "passwordRequired": "Wagwoord Verpligtend",
-      "twoFactorAuthentication": "Twee-Faktor Verifikasie",
+      "passwordRequired": "Wagwoord vereis",
+      "twoFactorAuthentication": "Tweefaktor-aanmelding",
       "enterYourPasswordToContinue": "Voer jou wagwoord in om voort te gaan.",
       "enterThe6DigitCode": "Voer die 6-syfer kode in van jou verifikasie-toepassing."
     },
     "warpgateDialog": {
-      "warpgateAuthentication": "Warpgate Verifikasie",
-      "authenticateViaTheWarpgatePortal": "Verifieer via die Warpgate-portaal, en tik dan op Voortgaan.",
+      "warpgateAuthentication": "Warpgate-aanmelding",
+      "authenticateViaTheWarpgatePortal": "Meld aan op die Warpgate-bladsy, en tik dan op Aangaan.",
       "cancel": "Kanselleer",
-      "openBrowser": "Maak Blaaier Oop",
+      "openBrowser": "Maak blaaier oop",
       "continue": "Voortgaan",
       "securityKey": "Veiligheidssleutel",
-      "authUrl": "Verifikasie-URL",
+      "authUrl": "Aanmeldbladsy",
       "copied": "Gekopieer",
       "copy": "Kopieer",
       "urlCopied": "URL gekopieer",

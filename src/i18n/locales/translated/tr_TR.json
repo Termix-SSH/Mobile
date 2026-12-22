@@ -499,7 +499,8 @@
         "password": "Şifre",
         "sshKey": "SSH Anahtarı",
         "pastePrivateKey": "Özel anahtarı yapıştır",
-        "keyPassphraseOptional": "Anahtar parolası (isteğe bağlı)"
+        "keyPassphraseOptional": "Anahtar parolası (isteğe bağlı)",
+        "secondsLeft": "{{totpCountdown}}s kaldı"
       },
       "connectionError": {
         "tryAgain": "Tekrar dene",
@@ -537,6 +538,9 @@
         "warpgateAuthenticationFailed": "Warpgate kimlik doğrulaması başarısız oldu",
         "authenticationCancelled": "Kimlik doğrulama iptal edildi"
       }
+    },
+    "sideList": {
+      "title": "Kısa komutlar ve geçmiş"
     }
   },
   "shortcuts": {
@@ -1000,9 +1004,7 @@
       "followTheTerminal": "Terminali takip et",
       "goToTheTerminalS": "Terminalin klasörüne git",
       "cdTheTerminalHere": "Terminali buraya cd yap",
-      "folderHistory": "Klasör geçmişi",
-      "mostUsedFirstThenRecent": "Önce en çok kullanılanlar, sonra son kullanılanlar",
-      "noFoldersYet": "Henüz klasör yok"
+      "folderHistory": "Klasör geçmişi"
     },
     "connection": {
       "useFileBackend": {
@@ -1019,11 +1021,7 @@
     "couldNotOpenThisFolder": "Bu klasör açılamadı",
     "couldNotSaveToThe": "Klasöre kaydedilemedi",
     "failed": "{{label}} başarısız oldu",
-    "uploading": "{{name}} yükleniyor",
-    "uploadingFiles": "Dosyalar yükleniyor: {{count}}",
-    "downloadingToFilesOnMy": "Dosyalara, iPhone’umda, Termix’e indiriliyor",
-    "downloading": "{{name}} indiriliyor",
-    "downloadingFiles": "Dosyalar indiriliyor: {{count}}",
+    "downloadingToFilesOnMy": "İndirilenler Dosyalar, iPhone’umda, Termix klasörüne kaydedilir",
     "openALargeFile": "Büyük bir dosya açılsın mı?",
     "isBigForAEditor": "{{name}}, {{deviceWord}} düzenleyicisi için büyük. Yavaş olabilir.",
     "open": "Aç",
@@ -1063,9 +1061,7 @@
     "filterByName": "İsme göre filtrele",
     "closeSearch": "Aramayı kapat",
     "search": "Ara",
-    "changeSort": "Sıralamayı değiştir",
     "paste": "Yapıştır {{count}}",
-    "upload": "Yükle",
     "transfers2": "İşlemler",
     "more": "Daha fazla",
     "nothingMatches": "Eşleşen bir şey yok",
@@ -1117,7 +1113,11 @@
     "permissionsDialog": {
       "permissions": "İzinler",
       "cancel": "İptal",
-      "apply": "Uygula ({{octal}})"
+      "apply": "Uygula ({{octal}})",
+      "others": "Diğerleri",
+      "read": "Okuma",
+      "write": "Yazma",
+      "run": "Çalıştırma"
     },
     "previewView": {
       "couldNotOpenIt": "Açılamadı",
@@ -1141,7 +1141,10 @@
       "notShownForFolders": "Klasörler için gösterilmez",
       "file": "Dosya",
       "folder": "Klasör",
-      "link": "Bağlantı"
+      "link": "Bağlantı",
+      "counting": "Sayılıyor...",
+      "unknown": "Bilinmiyor",
+      "sizeInBytes": "{{size}} ({{bytes}} bayt)"
     },
     "register": {
       "fileManager": "Dosya Yöneticisi",
@@ -1169,7 +1172,8 @@
         "paused": "Duraklatıldı",
         "done": "Tamamlandı",
         "failed": "Başarısız",
-        "cancelled": "İptal edildi"
+        "cancelled": "İptal edildi",
+        "doneOf": "{{total}} / {{done}}"
       }
     },
     "trashView": {
@@ -1184,8 +1188,8 @@
       "close": "Kapat",
       "emptyTrash": "Çöp Kutusunu Boşalt",
       "trashIsEmpty": "Çöp kutusu boş",
-      "restore": "{{name}} öğesini geri yükle",
-      "deleteForGood": "{{name}} öğesini kalıcı olarak sil"
+      "restore2": "Geri yükle",
+      "deleteForGood2": "Kalıcı olarak sil"
     },
     "utils": {
       "fileUtils": {
@@ -1200,9 +1204,23 @@
     "actions": {
       "hasMoreThanFilesDownload": "{{name}}, {{limit}} dosyadan fazla içeriyor. Daha küçük klasörleri indirin."
     },
-    "downloadingToFilesOnMyIpad": "Dosyalar'a, iPad'im'de, Termix'e indiriliyor",
+    "downloadingToFilesOnMyIpad": "İndirilenler Dosyalar, iPad’im, Termix klasörüne kaydedilir",
     "size": "Boyut",
-    "date": "Tarih"
+    "date": "Tarih",
+    "deleting": "Siliniyor",
+    "move": "Taşı",
+    "add": "Ekle",
+    "uploadFiles": "Dosya yükle",
+    "sortByName": "İsme göre sırala",
+    "sortBySize": "Boyuta göre sırala",
+    "sortByDate": "Tarihe göre sırala",
+    "selectedCount": "{{count}} seçili",
+    "places": {
+      "places": "Konumlar",
+      "home": "Ana dizin",
+      "root": "Kök dizin",
+      "usedBefore": "Daha önce kullanıldı"
+    }
   },
   "homepage": {
     "homepageCard": {
@@ -1638,7 +1656,7 @@
         "enterTheLoginForIt": "{{title}} için oturum açma bilgilerini girin. Kaydedilmeyecek.",
         "reconnecting": "{{label}} yeniden bağlanıyor",
         "connecting": "{{label}} bağlanıyor",
-        "connectionFailed": "Bağlantı Başarısız",
+        "connectionFailed": "Bağlantı başarısız",
         "disconnected": "Bağlantı kesildi",
         "reconnect": "Yeniden bağlan",
         "connectThroughTheServer": "Sunucu üzerinden bağlan",
@@ -1666,7 +1684,6 @@
       "alt": "Alt",
       "shift": "Shift",
       "win": "Win",
-      "done": "Tamam",
       "keyboard": "Klavye",
       "esc": "Esc",
       "tab": "Tab",
@@ -1677,13 +1694,12 @@
       "enter": "Enter",
       "fn": "Fn",
       "settings": "Ayarlar",
-      "remoteSettings": "Uzaktan Ayarlar",
-      "mouseMode": "Fare Modu",
+      "remoteSettings": "Uzaktan masaüstü ayarları",
+      "mouseMode": "Fare modu",
       "touch": "Dokunmatik",
       "trackpad": "Touchpad",
       "tapWhereYouWantTo": "Tıklamak istediğiniz yere dokunun. Sağ tık için basılı tutun, sürüklemek için sürükleyin.",
       "dragToMoveThePointer": "İmleci hareket ettirmek için sürükleyin. Tıklamak için dokunun, sağ tık için iki parmakla dokunun, sürüklemek için dokunup sürükleyin.",
-      "zoomXPinchAnywhereTo": "Yakınlaştırma: {{value}}x. Yakınlaştırmak için herhangi bir yeri sıkıştırın",
       "reset": "Sıfırla",
       "cancel": "İptal",
       "connect": "Bağlan",
@@ -1695,13 +1711,26 @@
       "upArrow": "Yukarı ok",
       "downArrow": "Aşağı ok",
       "rightArrow": "Sağ ok",
-      "rdpSignIn": "RDP oturum açma"
+      "rdpSignIn": "RDP oturum açma",
+      "hideKeyboard": "Klavyeyi gizle",
+      "pgUp": "PgUp",
+      "pgDn": "PgDn",
+      "cad": "CAD",
+      "ctrlAltDel": "Ctrl+Alt+Del",
+      "pressWin": "Win tuşuna bas",
+      "leftButtonKey": "S",
+      "middleButtonKey": "O",
+      "rightButtonKey": "S",
+      "leftButton": "Sol fare tuşunu basılı tut",
+      "middleButton": "Orta fare tuşunu basılı tut",
+      "rightButton": "Sağ fare tuşunu basılı tut",
+      "zoom": "Yakınlaştırma: {{value}}x",
+      "pinchToZoom": "Yakınlaştırmak için herhangi bir yeri sıkıştır"
     },
     "theRemoteDesktopDropped": "Uzaktan masaüstü bağlantısı koptu",
     "theyWillNotBeSaved": "{{errorMessage}} Kaydedilmeyecekler.",
     "enterCredentialsForTheyWill": "{{title}} için kimlik bilgilerini girin. Kaydedilmeyecekler.",
-    "connecting": "Bağlanıyor",
-    "connectionFailed": "Bağlantı Başarısız",
+    "connectionFailed": "Bağlantı başarısız",
     "disconnected": "Bağlantı Kesildi",
     "reconnect": "Yeniden Bağlan",
     "route": {
@@ -1715,7 +1744,8 @@
     "theRemoteRefusedTheSaved": "Uzaktaki sistem kayıtlı oturum açmayı reddetti. Bu ana bilgisayardaki RDP oturum açma ayarlarını kontrol edin.",
     "remoteSessionFailed": "Uzaktan oturum başarısız oldu",
     "remoteSessionReturnedAnInvalid": "Uzaktan oturum geçersiz bir mesaj döndürdü",
-    "failedToLoadTheRemote": "Uzaktan masaüstü istemcisi yüklenemedi"
+    "failedToLoadTheRemote": "Uzaktan masaüstü istemcisi yüklenemedi",
+    "connectingTo": "{{protocol}} bağlanılıyor"
   },
   "services": {
     "journalView": {
@@ -1784,7 +1814,6 @@
     },
     "register": {
       "snippets": "Kod Parçacıkları",
-      "snippets2": "KOD PARÇACIKLARI",
       "savedCommandsToRunOn": "Herhangi bir sunucuda çalıştırılmak üzere kaydedilmiş komutlar"
     },
     "runHosts": {
@@ -1816,7 +1845,8 @@
       "addSnippetsInSettingsSnippets": "Ayarlar, Kod Parçacıkları bölümünden kod parçacıkları ekleyin",
       "run": "Çalıştır",
       "insertWithoutRunning": "Çalıştırmadan ekle",
-      "copy": "Kopyala"
+      "copy": "Kopyala",
+      "copied": "Kopyalandı"
     },
     "snippetsCard": {
       "snippets": "Kod Parçacıkları",
@@ -1890,7 +1920,8 @@
         "typeWithoutRunning": "Çalıştırmadan yaz",
         "copy": "Kopyala",
         "delete": "Sil",
-        "historyCleared": "Geçmiş temizlendi"
+        "historyCleared": "Geçmiş temizlendi",
+        "copied": "Kopyalandı"
       },
       "suggestionStrip": {
         "use": "{{command}} kullan"
@@ -1937,11 +1968,6 @@
       "removeVariable": "Değişkeni kaldır",
       "addVariable": "Değişken ekle"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "KLAVYE"
-      }
-    },
     "keys": {
       "edit": {
         "row": "Satır",
@@ -1963,7 +1989,6 @@
       "keyLayoutEditor": {
         "ctrl": "Ctrl+{{value}}",
         "cancel": "İptal",
-        "remove": "{{what}} kaldırılsın mı?",
         "remove2": "Kaldır",
         "dragToReorder": "Sıralamayı değiştirmek için sürükleyin",
         "rowName": "Satır adı",
@@ -1989,7 +2014,19 @@
         "letter": "Harf",
         "command": "Komut",
         "text": "Metin",
-        "resetToDefault": "Varsayılana sıfırla"
+        "resetToDefault": "Varsayılana sıfırla",
+        "removeRow": "{{name}} satırı kaldırılsın mı?",
+        "removeGroup": "{{name}} grubu kaldırılsın mı?",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "Değiştiriciler",
+          "ctrl": "Ctrl",
+          "actions": "Eylemler",
+          "function": "İşlev",
+          "keys": "Tuşlar",
+          "symbols": "Semboller",
+          "other": "Diğer"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "Ayarlar, Klavye bölümünden tuşları değiştir"
@@ -2054,7 +2091,7 @@
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal ve bağlantıyı canlı tutma",
-      "history": "GEÇMİŞ",
+      "history": "Geçmiş",
       "find": "Bul",
       "tmuxWindows": "tmux pencereleri",
       "connectionLog": "Bağlantı günlüğü",
@@ -2066,7 +2103,10 @@
       "wholeWord": "Tam kelime",
       "regularExpression": "Düzenli ifade",
       "find": "Bul",
-      "closeFind": "Bulmayı kapat"
+      "closeFind": "Bulmayı kapat",
+      "previous": "Önceki",
+      "next": "Sonraki",
+      "hit": "{{index}} / {{total}}"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2101,7 +2141,8 @@
       "scrollToBottom": "En alta kaydır",
       "onlyWebLinksCanOpen": "Terminalden yalnızca web bağlantıları açılabilir",
       "couldNotOpenLink": "Bağlantı açılamadı",
-      "copiedFromTheTerminal": "Terminalden kopyalandı"
+      "copiedFromTheTerminal": "Terminalden kopyalandı",
+      "copied": "Kopyalandı"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2201,30 +2242,30 @@
       "hostFingerprint": "Ana bilgisayar parmak izi"
     },
     "passphraseDialog": {
-      "passphraseRequired": "Parola Gerekli",
+      "passphraseRequired": "Parola ifadesi gerekli",
       "enterThePassphraseForYour": "SSH anahtarınız için parolayı girin.",
       "cancel": "İptal",
       "connect": "Bağlan",
       "keyPassphrase": "Anahtar parolası"
     },
     "sSHAuthDialog": {
-      "sshAuthenticationRequired": "SSH Kimlik Doğrulaması Gerekli",
+      "sshAuthenticationRequired": "SSH girişi gerekli",
       "cancel": "İptal",
       "connect": "Bağlan",
       "password": "Şifre",
-      "sshKey": "SSH Anahtarı",
+      "sshKey": "SSH anahtarı",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\nÖzel anahtarınızı buraya yapıştırın...\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "Anahtar parolası (isteğe bağlı)",
-      "keyboardInteractiveAuthIsNot": "Klavye ile etkileşimli kimlik doğrulama mevcut değil. Kimlik bilgilerini doğrudan girin.",
-      "authenticationFailedPleaseReEnter": "Kimlik doğrulama başarısız oldu. Lütfen kimlik bilgilerinizi yeniden girin.",
-      "connectionTimedOutPleaseTry": "Bağlantı zaman aşımına uğradı. Lütfen kimlik bilgilerinizle tekrar deneyin."
+      "keyboardInteractiveAuthIsNot": "Bu sunucu kendi başına giriş isteyemez. Giriş bilgilerini buraya girin.",
+      "authenticationFailedPleaseReEnter": "Giriş başarısız oldu. Tekrar deneyin.",
+      "connectionTimedOutPleaseTry": "Bağlantı zaman aşımına uğradı. Giriş bilgilerinizle tekrar deneyin."
     },
     "tailscaleCheckDialog": {
       "tailscaleSshCheck": "Tailscale SSH kontrolü",
       "completeTheTailscaleSshCheck": "Devam etmek için tarayıcınızda Tailscale SSH kontrolünü tamamlayın.",
       "cancel": "İptal",
       "copyUrl": "URL'yi Kopyala",
-      "openBrowser": "Tarayıcıyı Aç",
+      "openBrowser": "Tarayıcıyı aç",
       "urlCopied": "URL kopyalandı",
       "failedToCopy": "Kopyalanamadı",
       "couldNotOpenBrowser": "Tarayıcı açılamadı"
@@ -2235,19 +2276,19 @@
       "verify": "Doğrula",
       "password": "Şifre",
       "pasteCode": "Kodu yapıştır",
-      "passwordRequired": "Şifre Gerekli",
-      "twoFactorAuthentication": "İki Faktörlü Kimlik Doğrulama",
+      "passwordRequired": "Şifre gerekli",
+      "twoFactorAuthentication": "İki faktörlü giriş",
       "enterYourPasswordToContinue": "Devam etmek için şifrenizi girin.",
       "enterThe6DigitCode": "Kimlik doğrulayıcı uygulamanızdan 6 haneli kodu girin."
     },
     "warpgateDialog": {
-      "warpgateAuthentication": "Warpgate Kimlik Doğrulaması",
-      "authenticateViaTheWarpgatePortal": "Warpgate portalı üzerinden kimlik doğrulaması yapın, ardından Devam'a dokunun.",
+      "warpgateAuthentication": "Warpgate girişi",
+      "authenticateViaTheWarpgatePortal": "Warpgate sayfasında giriş yapın, ardından Devam'a dokunun.",
       "cancel": "İptal",
-      "openBrowser": "Tarayıcıyı Aç",
+      "openBrowser": "Tarayıcıyı aç",
       "continue": "Devam",
-      "securityKey": "Güvenlik Anahtarı",
-      "authUrl": "Doğrulama URL'si",
+      "securityKey": "Güvenlik anahtarı",
+      "authUrl": "Giriş sayfası",
       "copied": "Kopyalandı",
       "copy": "Kopyala",
       "urlCopied": "URL kopyalandı",

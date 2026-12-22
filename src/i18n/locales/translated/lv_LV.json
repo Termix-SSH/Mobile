@@ -501,7 +501,8 @@
         "password": "Parole",
         "sshKey": "SSH atslēga",
         "pastePrivateKey": "Ielīmēt privāto atslēgu",
-        "keyPassphraseOptional": "Atslēgas parolē (neobligāti)"
+        "keyPassphraseOptional": "Atslēgas parolē (neobligāti)",
+        "secondsLeft": "{{totpCountdown}} s atlikušas"
       },
       "connectionError": {
         "tryAgain": "Mēģināt vēlreiz",
@@ -539,6 +540,9 @@
         "warpgateAuthenticationFailed": "Warpgate autentifikācija neizdevās",
         "authenticationCancelled": "Autentifikācija atcelta"
       }
+    },
+    "sideList": {
+      "title": "Kodumu fragmenti un vēsture"
     }
   },
   "shortcuts": {
@@ -1007,9 +1011,7 @@
       "followTheTerminal": "Sekot terminālam",
       "goToTheTerminalS": "Doties uz termināla mapi",
       "cdTheTerminalHere": "Pārvietot terminālu šeit",
-      "folderHistory": "Mapju vēsture",
-      "mostUsedFirstThenRecent": "Visbiežāk lietotās pirmās, tad nesenās",
-      "noFoldersYet": "Vēl nav mapju"
+      "folderHistory": "Mapju vēsture"
     },
     "connection": {
       "useFileBackend": {
@@ -1026,11 +1028,7 @@
     "couldNotOpenThisFolder": "Neizdevās atvērt šo mapi",
     "couldNotSaveToThe": "Neizdevās saglabāt mapē",
     "failed": "{{label}} neizdevās",
-    "uploading": "Augšupielādē {{name}}",
-    "uploadingFiles": "Augšupielādē {{count}} failus",
-    "downloadingToFilesOnMy": "Lejupielādē uz Failiem, Uz mana iPhone, Termix",
-    "downloading": "Lejupielādē {{name}}",
-    "downloadingFiles": "Lejupielādē {{count}} failus",
+    "downloadingToFilesOnMy": "Lejupielādes tiek saglabātas lietotnē „Files”, sadaļā „On My iPhone”, „Termix”",
     "openALargeFile": "Atvērt lielu failu?",
     "isBigForAEditor": "{{name}} ir liels {{deviceWord}} redaktoram. Tas varētu būt lēns.",
     "open": "Atvērt",
@@ -1070,9 +1068,7 @@
     "filterByName": "Filtrēt pēc nosaukuma",
     "closeSearch": "Aizvērt meklēšanu",
     "search": "Meklēt",
-    "changeSort": "Mainīt kārtošanu",
     "paste": "Ielīmēt {{count}}",
-    "upload": "Augšupielādēt",
     "transfers2": "Pārnesumi",
     "more": "Vairāk",
     "nothingMatches": "Nav atbilstošu rezultātu",
@@ -1124,7 +1120,11 @@
     "permissionsDialog": {
       "permissions": "Atļaujas",
       "cancel": "Atcelt",
-      "apply": "Piemērot ({{octal}})"
+      "apply": "Piemērot ({{octal}})",
+      "others": "Citi",
+      "read": "Lasīšana",
+      "write": "Rakstīšana",
+      "run": "Izpildīšana"
     },
     "previewView": {
       "couldNotOpenIt": "Neizdevās to atvērt",
@@ -1148,7 +1148,10 @@
       "notShownForFolders": "Nav rādāms mapēm",
       "file": "Fails",
       "folder": "Mape",
-      "link": "Saite"
+      "link": "Saite",
+      "counting": "Saskaita...",
+      "unknown": "Nezināms",
+      "sizeInBytes": "{{size}} ({{bytes}} baiti)"
     },
     "register": {
       "fileManager": "Failu pārvaldnieks",
@@ -1176,7 +1179,8 @@
         "paused": "Pārtraukts",
         "done": "Pabeigts",
         "failed": "Neizdevās",
-        "cancelled": "Atcelts"
+        "cancelled": "Atcelts",
+        "doneOf": "{{done}} no {{total}}"
       }
     },
     "trashView": {
@@ -1191,8 +1195,8 @@
       "close": "Aizvērt",
       "emptyTrash": "Iztukšot lauku grozu",
       "trashIsEmpty": "Lauku grozs ir tukšs",
-      "restore": "Atjaunot {{name}}",
-      "deleteForGood": "Neatgriezeniski dzēst {{name}}"
+      "restore2": "Atjaunot",
+      "deleteForGood2": "Dzēst neatgriezeniski"
     },
     "utils": {
       "fileUtils": {
@@ -1208,9 +1212,23 @@
     "actions": {
       "hasMoreThanFilesDownload": "{{name}} satur vairāk nekā {{limit}} failus. Lejupielādējiet mazākas mapes."
     },
-    "downloadingToFilesOnMyIpad": "Lejupielādē uz Failiem, Uz mana iPad, Termix",
+    "downloadingToFilesOnMyIpad": "Lejupielādes tiek saglabātas lietotnē „Files”, sadaļā „On My iPad”, „Termix”",
     "size": "Izmērs",
-    "date": "Datums"
+    "date": "Datums",
+    "deleting": "Dzēš",
+    "move": "Pārvietot",
+    "add": "Pievienot",
+    "uploadFiles": "Augšupielādēt failus",
+    "sortByName": "Kārtot pēc nosaukuma",
+    "sortBySize": "Kārtot pēc izmēra",
+    "sortByDate": "Kārtot pēc datuma",
+    "selectedCount": "Atlasīts {{count}}",
+    "places": {
+      "places": "Vietas",
+      "home": "Sākums",
+      "root": "Sakne",
+      "usedBefore": "Izmantots iepriekš"
+    }
   },
   "homepage": {
     "homepageCard": {
@@ -1675,7 +1693,6 @@
       "alt": "Alt",
       "shift": "Shift",
       "win": "Win",
-      "done": "Gatavs",
       "keyboard": "Tastatūra",
       "esc": "Esc",
       "tab": "Tab",
@@ -1686,13 +1703,12 @@
       "enter": "Enter",
       "fn": "Fn",
       "settings": "Iestatījumi",
-      "remoteSettings": "Tālinostatījumi",
+      "remoteSettings": "Tālvadības darbvirsmas iestatījumi",
       "mouseMode": "Peles režīms",
       "touch": "Pieskāriens",
       "trackpad": "Skārienpaliktnis",
       "tapWhereYouWantTo": "Pieskarieties tur, kur vēlaties noklikšķināt. Turiet nospiestu, lai veiktu labo klikšķi, velciet, lai vilktu.",
       "dragToMoveThePointer": "Velciet, lai pārvietotu kursoru. Pieskarieties, lai noklikšķinātu, pieskarieties ar diviem pirkstiem, lai veiktu labo klikšķi, pieskarieties un velciet, lai vilktu.",
-      "zoomXPinchAnywhereTo": "Tuvinājums: {{value}}x. Pieskarieties jebkur, lai tuvinātu",
       "reset": "Atiestatīt",
       "cancel": "Atcelt",
       "connect": "Savienot",
@@ -1704,12 +1720,25 @@
       "upArrow": "Bulta uz augšu",
       "downArrow": "Bulta uz leju",
       "rightArrow": "Bulta pa labi",
-      "rdpSignIn": "RDP pieteikšanās"
+      "rdpSignIn": "RDP pieteikšanās",
+      "hideKeyboard": "Paslēpt tastatūru",
+      "pgUp": "PgUp",
+      "pgDn": "PgDn",
+      "cad": "CAD",
+      "ctrlAltDel": "Ctrl+Alt+Del",
+      "pressWin": "Nospiediet taustiņu Win",
+      "leftButtonKey": "L",
+      "middleButtonKey": "M",
+      "rightButtonKey": "R",
+      "leftButton": "Turiet nospiestu peles kreiso pogu",
+      "middleButton": "Turiet nospiestu peles vidējo pogu",
+      "rightButton": "Turiet nospiestu peles labo pogu",
+      "zoom": "Tuvplāns: {{value}}x",
+      "pinchToZoom": "Pieskarieties ar diviem pirkstiem jebkur, lai tuvinātu"
     },
     "theRemoteDesktopDropped": "Tālinādarbības sesija tika pārtraukta",
     "theyWillNotBeSaved": "{{errorMessage}} Tie netiks saglabāti.",
     "enterCredentialsForTheyWill": "Ievadiet pieteikšanās datus priekš {{title}}. Tie netiks saglabāti.",
-    "connecting": "Notiek savienošana",
     "connectionFailed": "Savienojums neizdevās",
     "disconnected": "Atvienots",
     "reconnect": "Atkārtoti savienot",
@@ -1724,7 +1753,8 @@
     "theRemoteRefusedTheSaved": "Tālinādarbība noraidīja saglabātos pieteikšanās datus. Pārbaudiet RDP pieteikšanos šajā resursdatorā.",
     "remoteSessionFailed": "Tālinādarbības sesija neizdevās",
     "remoteSessionReturnedAnInvalid": "Tālinādarbības sesija atgrieza nederīgu ziņojumu",
-    "failedToLoadTheRemote": "Neizdevās ielādēt tālinādarbības klientu"
+    "failedToLoadTheRemote": "Neizdevās ielādēt tālinādarbības klientu",
+    "connectingTo": "Savieno ar {{protocol}}"
   },
   "services": {
     "journalView": {
@@ -1793,7 +1823,6 @@
     },
     "register": {
       "snippets": "Koda fragmenti",
-      "snippets2": "KODA FRAGMENTI",
       "savedCommandsToRunOn": "Saglabātas komandas, kas jāizpilda jebkurā mezglā"
     },
     "runHosts": {
@@ -1827,7 +1856,8 @@
       "addSnippetsInSettingsSnippets": "Pievienojiet koda fragmentus Iestatījumos, sadaļā Koda fragmenti",
       "run": "Izpildīt",
       "insertWithoutRunning": "Ievietot, neizpildot",
-      "copy": "Kopēt"
+      "copy": "Kopēt",
+      "copied": "Kopēts"
     },
     "snippetsCard": {
       "snippets": "Koda fragmenti",
@@ -1902,7 +1932,8 @@
         "typeWithoutRunning": "Ierakstīt, nepalaidot",
         "copy": "Kopēt",
         "delete": "Dzēst",
-        "historyCleared": "Vēsture notīrīta"
+        "historyCleared": "Vēsture notīrīta",
+        "copied": "Kopēts"
       },
       "suggestionStrip": {
         "use": "Izmantot {{command}}"
@@ -1949,11 +1980,6 @@
       "removeVariable": "Noņemt mainīgo",
       "addVariable": "Pievienot mainīgo"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "TASTATŪRA"
-      }
-    },
     "keys": {
       "edit": {
         "row": "Rinda",
@@ -1975,7 +2001,6 @@
       "keyLayoutEditor": {
         "ctrl": "Ctrl+{{value}}",
         "cancel": "Atcelt",
-        "remove": "Noņemt {{what}}?",
         "remove2": "Noņemt",
         "dragToReorder": "Velciet, lai pārkārtotu",
         "rowName": "Rindas nosaukums",
@@ -2001,7 +2026,19 @@
         "letter": "Burtu",
         "command": "Komanda",
         "text": "Teksts",
-        "resetToDefault": "Atjaunot noklusējumu"
+        "resetToDefault": "Atjaunot noklusējumu",
+        "removeRow": "Vai noņemt rindu „{{name}}”?",
+        "removeGroup": "Vai noņemt grupu „{{name}}”?",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "Modifikatori",
+          "ctrl": "Ctrl",
+          "actions": "Darbības",
+          "function": "Funkcijas",
+          "keys": "Taustiņi",
+          "symbols": "Simboli",
+          "other": "Citi"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "Mainīt taustiņus Iestatījumos, Taustiņu panelī"
@@ -2066,7 +2103,7 @@
     "register": {
       "terminal": "Terminālis",
       "terminalAndKeepalive": "Terminālis un savienojuma uzturēšana",
-      "history": "VĒSTURE",
+      "history": "Vēsture",
       "find": "Meklēt",
       "tmuxWindows": "tmux logi",
       "connectionLog": "Savienojuma žurnāls",
@@ -2078,7 +2115,10 @@
       "wholeWord": "Vēlams vārds",
       "regularExpression": "Regulārais izteiksmes",
       "find": "Atrast",
-      "closeFind": "Aizvērt meklēšanu"
+      "closeFind": "Aizvērt meklēšanu",
+      "previous": "Iepriekšējais",
+      "next": "Nākamais",
+      "hit": "{{index}} no {{total}}"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2113,7 +2153,8 @@
       "scrollToBottom": "Ritināt uz leju",
       "onlyWebLinksCanOpen": "No termināļa var atvērt tikai tīmekļa saites",
       "couldNotOpenLink": "Neizdevās atvērt saiti",
-      "copiedFromTheTerminal": "Nokopēts no termināļa"
+      "copiedFromTheTerminal": "Nokopēts no termināļa",
+      "copied": "Kopēts"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2222,16 +2263,16 @@
       "keyPassphrase": "Atslēgas paroles frāze"
     },
     "sSHAuthDialog": {
-      "sshAuthenticationRequired": "Nepieciešama SSH autentifikācija",
+      "sshAuthenticationRequired": "Nepieciešama SSH pieteikšanās",
       "cancel": "Atcelt",
       "connect": "Savienot",
       "password": "Parole",
       "sshKey": "SSH atslēga",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\nIelīmējiet savu privāto atslēgu šeit...\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "Atslēgas paroles frāze (neobligāta)",
-      "keyboardInteractiveAuthIsNot": "Tastatūras interaktīvā autentifikācija nav pieejama. Ievadiet pieteikšanās datus tieši.",
-      "authenticationFailedPleaseReEnter": "Autentifikācija neizdevās. Lūdzu, vēlreiz ievadiet savus pieteikšanās datus.",
-      "connectionTimedOutPleaseTry": "Savienojuma laiks beidzās. Lūdzu, mēģiniet vēlreiz ar saviem pieteikšanās datiem."
+      "keyboardInteractiveAuthIsNot": "Šis resursdators nevar pats pieprasīt pieteikšanās datus. Ievadiet tos šeit.",
+      "authenticationFailedPleaseReEnter": "Pieteikšanās neizdevās. Mēģiniet vēlreiz.",
+      "connectionTimedOutPleaseTry": "Savienojuma laiks beidzās. Mēģiniet vēlreiz ar saviem pieteikšanās datiem."
     },
     "tailscaleCheckDialog": {
       "tailscaleSshCheck": "Tailscale SSH pārbaude",
@@ -2256,12 +2297,12 @@
     },
     "warpgateDialog": {
       "warpgateAuthentication": "Warpgate autentifikācija",
-      "authenticateViaTheWarpgatePortal": "Autentificējieties Warpgate portālā, pēc tam pieskarieties pogai Turpināt.",
+      "authenticateViaTheWarpgatePortal": "Piesakieties Warpgate lapā un pēc tam noklikšķiniet uz Turpināt.",
       "cancel": "Atcelt",
       "openBrowser": "Atvērt pārlūkprogrammu",
       "continue": "Turpināt",
       "securityKey": "Drošības atslēga",
-      "authUrl": "Autentifikācijas URL",
+      "authUrl": "Pieteikšanās lapa",
       "copied": "Kopēts",
       "copy": "Kopēt",
       "urlCopied": "URL nokopēts",

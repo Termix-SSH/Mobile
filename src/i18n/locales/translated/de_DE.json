@@ -499,7 +499,8 @@
         "password": "Passwort",
         "sshKey": "SSH-Schlüssel",
         "pastePrivateKey": "Privaten Schlüssel einfügen",
-        "keyPassphraseOptional": "Schlüsselphrase (optional)"
+        "keyPassphraseOptional": "Schlüsselphrase (optional)",
+        "secondsLeft": "{{totpCountdown}}s übrig"
       },
       "connectionError": {
         "tryAgain": "Erneut versuchen",
@@ -537,6 +538,9 @@
         "warpgateAuthenticationFailed": "Warpgate-Authentifizierung fehlgeschlagen",
         "authenticationCancelled": "Authentifizierung abgebrochen"
       }
+    },
+    "sideList": {
+      "title": "Snippets und Verlauf"
     }
   },
   "shortcuts": {
@@ -1000,9 +1004,7 @@
       "followTheTerminal": "Terminal verfolgen",
       "goToTheTerminalS": "Zum Ordner des Terminals wechseln",
       "cdTheTerminalHere": "Terminal hierher wechseln (cd)",
-      "folderHistory": "Ordnerverlauf",
-      "mostUsedFirstThenRecent": "Zuerst am häufigsten genutzt, dann aktuellste",
-      "noFoldersYet": "Noch keine Ordner"
+      "folderHistory": "Ordnerverlauf"
     },
     "connection": {
       "useFileBackend": {
@@ -1019,11 +1021,7 @@
     "couldNotOpenThisFolder": "Dieser Ordner konnte nicht geöffnet werden",
     "couldNotSaveToThe": "Speichern im Ordner fehlgeschlagen",
     "failed": "{{label}} fehlgeschlagen",
-    "uploading": "{{name}} wird hochgeladen",
-    "uploadingFiles": "Lade {{count}} Dateien hoch",
-    "downloadingToFilesOnMy": "Download in Dateien, Auf meinem iPhone, Termix",
-    "downloading": "{{name}} wird heruntergeladen",
-    "downloadingFiles": "Lade {{count}} Dateien herunter",
+    "downloadingToFilesOnMy": "Downloads landen in Dateien, Auf meinem iPhone, Termix",
     "openALargeFile": "Große Datei öffnen?",
     "isBigForAEditor": "{{name}} ist für einen {{deviceWord}}-Editor groß. Die Bearbeitung kann langsam sein.",
     "open": "Öffnen",
@@ -1063,9 +1061,7 @@
     "filterByName": "Nach Name filtern",
     "closeSearch": "Suche schließen",
     "search": "Suchen",
-    "changeSort": "Sortierung ändern",
     "paste": "Einfügen {{count}}",
-    "upload": "Hochladen",
     "transfers2": "Übertragungen",
     "more": "Mehr",
     "nothingMatches": "Keine Übereinstimmung",
@@ -1117,7 +1113,11 @@
     "permissionsDialog": {
       "permissions": "Berechtigungen",
       "cancel": "Abbrechen",
-      "apply": "Anwenden ({{octal}})"
+      "apply": "Anwenden ({{octal}})",
+      "others": "Andere",
+      "read": "Lesen",
+      "write": "Schreiben",
+      "run": "Ausführen"
     },
     "previewView": {
       "couldNotOpenIt": "Konnte nicht geöffnet werden",
@@ -1141,7 +1141,10 @@
       "notShownForFolders": "Wird für Ordner nicht angezeigt",
       "file": "Datei",
       "folder": "Ordner",
-      "link": "Verknüpfung"
+      "link": "Verknüpfung",
+      "counting": "Zähle...",
+      "unknown": "Unbekannt",
+      "sizeInBytes": "{{size}} ({{bytes}} Bytes)"
     },
     "register": {
       "fileManager": "Dateimanager",
@@ -1169,7 +1172,8 @@
         "paused": "Pausiert",
         "done": "Fertig",
         "failed": "Fehlgeschlagen",
-        "cancelled": "Abgebrochen"
+        "cancelled": "Abgebrochen",
+        "doneOf": "{{done}} von {{total}}"
       }
     },
     "trashView": {
@@ -1184,8 +1188,8 @@
       "close": "Schließen",
       "emptyTrash": "Papierkorb leeren",
       "trashIsEmpty": "Papierkorb ist leer",
-      "restore": "{{name}} wiederherstellen",
-      "deleteForGood": "{{name}} endgültig löschen"
+      "restore2": "Wiederherstellen",
+      "deleteForGood2": "Endgültig löschen"
     },
     "utils": {
       "fileUtils": {
@@ -1200,9 +1204,23 @@
     "actions": {
       "hasMoreThanFilesDownload": "{{name}} enthält mehr als {{limit}} Dateien. Lade kleinere Ordner herunter."
     },
-    "downloadingToFilesOnMyIpad": "Herunterladen nach Dateien, Auf meinem iPad, Termix",
+    "downloadingToFilesOnMyIpad": "Downloads landen in Dateien, Auf meinem iPad, Termix",
     "size": "Größe",
-    "date": "Datum"
+    "date": "Datum",
+    "deleting": "Löschen",
+    "move": "Verschieben",
+    "add": "Hinzufügen",
+    "uploadFiles": "Dateien hochladen",
+    "sortByName": "Nach Name sortieren",
+    "sortBySize": "Nach Größe sortieren",
+    "sortByDate": "Nach Datum sortieren",
+    "selectedCount": "{{count}} ausgewählt",
+    "places": {
+      "places": "Orte",
+      "home": "Home",
+      "root": "Root",
+      "usedBefore": "Zuvor verwendet"
+    }
   },
   "homepage": {
     "homepageCard": {
@@ -1666,7 +1684,6 @@
       "alt": "Alt",
       "shift": "Umschalt",
       "win": "Win",
-      "done": "Fertig",
       "keyboard": "Tastatur",
       "esc": "Esc",
       "tab": "Tab",
@@ -1677,13 +1694,12 @@
       "enter": "Eingabe",
       "fn": "Fn",
       "settings": "Einstellungen",
-      "remoteSettings": "Remote-Einstellungen",
+      "remoteSettings": "Einstellungen für Remote Desktop",
       "mouseMode": "Mausmodus",
       "touch": "Touch",
       "trackpad": "Trackpad",
       "tapWhereYouWantTo": "Tippen, um zu klicken. Halten für Rechtsklick, ziehen zum Ziehen.",
       "dragToMoveThePointer": "Ziehen, um den Zeiger zu bewegen. Tippen zum Klicken, Doppeltippen mit zwei Fingern für Rechtsklick, tippen und ziehen zum Ziehen.",
-      "zoomXPinchAnywhereTo": "Zoom: {{value}}x. Überall kneifen zum Zoomen",
       "reset": "Zurücksetzen",
       "cancel": "Abbrechen",
       "connect": "Verbinden",
@@ -1695,12 +1711,25 @@
       "upArrow": "Pfeil hoch",
       "downArrow": "Pfeil runter",
       "rightArrow": "Pfeil rechts",
-      "rdpSignIn": "RDP-Anmeldung"
+      "rdpSignIn": "RDP-Anmeldung",
+      "hideKeyboard": "Tastatur ausblenden",
+      "pgUp": "Bild↑",
+      "pgDn": "Bild↓",
+      "cad": "CAD",
+      "ctrlAltDel": "Strg+Alt+Entf",
+      "pressWin": "Win-Taste drücken",
+      "leftButtonKey": "L",
+      "middleButtonKey": "M",
+      "rightButtonKey": "R",
+      "leftButton": "Linke Maustaste gedrückt halten",
+      "middleButton": "Mittlere Maustaste gedrückt halten",
+      "rightButton": "Rechte Maustaste gedrückt halten",
+      "zoom": "Zoom: {{value}}x",
+      "pinchToZoom": "Zum Zoomen überall auseinanderziehen"
     },
     "theRemoteDesktopDropped": "Die Remote-Desktop-Verbindung wurde getrennt",
     "theyWillNotBeSaved": "{{errorMessage}} Sie werden nicht gespeichert.",
     "enterCredentialsForTheyWill": "Anmeldedaten für {{title}} eingeben. Sie werden nicht gespeichert.",
-    "connecting": "Verbinden",
     "connectionFailed": "Verbindung fehlgeschlagen",
     "disconnected": "Getrennt",
     "reconnect": "Erneut verbinden",
@@ -1715,7 +1744,8 @@
     "theRemoteRefusedTheSaved": "Der Remote-Host hat die gespeicherte Anmeldung abgelehnt. Überprüfen Sie die RDP-Anmeldung auf diesem Host.",
     "remoteSessionFailed": "Remote-Sitzung fehlgeschlagen",
     "remoteSessionReturnedAnInvalid": "Remote-Sitzung hat eine ungültige Nachricht zurückgegeben",
-    "failedToLoadTheRemote": "Remote-Desktop-Client konnte nicht geladen werden"
+    "failedToLoadTheRemote": "Remote-Desktop-Client konnte nicht geladen werden",
+    "connectingTo": "Verbindung zu {{protocol}} wird hergestellt"
   },
   "services": {
     "journalView": {
@@ -1784,7 +1814,6 @@
     },
     "register": {
       "snippets": "Code-Schnipsel",
-      "snippets2": "CODE-SCHNIPSEL",
       "savedCommandsToRunOn": "Gespeicherte Befehle, die auf jedem Host ausgeführt werden können"
     },
     "runHosts": {
@@ -1816,7 +1845,8 @@
       "addSnippetsInSettingsSnippets": "Code-Schnipsel in Einstellungen, Code-Schnipsel hinzufügen",
       "run": "Ausführen",
       "insertWithoutRunning": "Einfügen ohne Ausführen",
-      "copy": "Kopieren"
+      "copy": "Kopieren",
+      "copied": "Kopiert"
     },
     "snippetsCard": {
       "snippets": "Code-Schnipsel",
@@ -1890,7 +1920,8 @@
         "typeWithoutRunning": "Eingeben, ohne auszuführen",
         "copy": "Kopieren",
         "delete": "Löschen",
-        "historyCleared": "Verlauf gelöscht"
+        "historyCleared": "Verlauf gelöscht",
+        "copied": "Kopiert"
       },
       "suggestionStrip": {
         "use": "{{command}} verwenden"
@@ -1937,11 +1968,6 @@
       "removeVariable": "Variable entfernen",
       "addVariable": "Variable hinzufügen"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "TASTATUR"
-      }
-    },
     "keys": {
       "edit": {
         "row": "Reihe",
@@ -1963,7 +1989,6 @@
       "keyLayoutEditor": {
         "ctrl": "Strg+{{value}}",
         "cancel": "Abbrechen",
-        "remove": "{{what}} entfernen?",
         "remove2": "Entfernen",
         "dragToReorder": "Zum Neuordnen ziehen",
         "rowName": "Reihenname",
@@ -1989,7 +2014,19 @@
         "letter": "Buchstabe",
         "command": "Befehl",
         "text": "Text",
-        "resetToDefault": "Auf Standard zurücksetzen"
+        "resetToDefault": "Auf Standard zurücksetzen",
+        "removeRow": "Zeile „{{name}}“ entfernen?",
+        "removeGroup": "Gruppe „{{name}}“ entfernen?",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "Modifikatoren",
+          "ctrl": "Strg",
+          "actions": "Aktionen",
+          "function": "Funktion",
+          "keys": "Tasten",
+          "symbols": "Symbole",
+          "other": "Andere"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "Tasten in Einstellungen, Tastatur ändern"
@@ -2054,7 +2091,7 @@
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal und Keepalive",
-      "history": "VERLAUF",
+      "history": "Verlauf",
       "find": "Suchen",
       "tmuxWindows": "tmux-Fenster",
       "connectionLog": "Verbindungsprotokoll",
@@ -2066,7 +2103,10 @@
       "wholeWord": "Ganzes Wort",
       "regularExpression": "Regulärer Ausdruck",
       "find": "Suchen",
-      "closeFind": "Suche schließen"
+      "closeFind": "Suche schließen",
+      "previous": "Vorherige",
+      "next": "Nächste",
+      "hit": "{{index}} von {{total}}"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2101,7 +2141,8 @@
       "scrollToBottom": "Zum Ende scrollen",
       "onlyWebLinksCanOpen": "Nur Web-Links können aus dem Terminal geöffnet werden",
       "couldNotOpenLink": "Link konnte nicht geöffnet werden",
-      "copiedFromTheTerminal": "Aus dem Terminal kopiert"
+      "copiedFromTheTerminal": "Aus dem Terminal kopiert",
+      "copied": "Kopiert"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2208,16 +2249,16 @@
       "keyPassphrase": "Schlüssel-Passphrase"
     },
     "sSHAuthDialog": {
-      "sshAuthenticationRequired": "SSH-Authentifizierung erforderlich",
+      "sshAuthenticationRequired": "SSH-Anmeldung erforderlich",
       "cancel": "Abbrechen",
       "connect": "Verbinden",
       "password": "Passwort",
       "sshKey": "SSH-Schlüssel",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\nFügen Sie Ihren privaten Schlüssel hier ein...\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "Schlüssel-Passphrase (optional)",
-      "keyboardInteractiveAuthIsNot": "Keyboard-interactive-Authentifizierung ist nicht verfügbar. Geben Sie die Anmeldeinformationen direkt ein.",
-      "authenticationFailedPleaseReEnter": "Authentifizierung fehlgeschlagen. Bitte geben Sie Ihre Anmeldeinformationen erneut ein.",
-      "connectionTimedOutPleaseTry": "Verbindungstimeout. Bitte versuchen Sie es erneut mit Ihren Anmeldeinformationen."
+      "keyboardInteractiveAuthIsNot": "Dieser Host kann keine Anmeldedaten anfordern. Geben Sie diese hier ein.",
+      "authenticationFailedPleaseReEnter": "Die Anmeldung ist fehlgeschlagen. Geben Sie die Daten erneut ein.",
+      "connectionTimedOutPleaseTry": "Die Verbindung wurde zeitüberschritten. Versuchen Sie es erneut mit Ihren Anmeldedaten."
     },
     "tailscaleCheckDialog": {
       "tailscaleSshCheck": "Tailscale SSH-Prüfung",
@@ -2236,18 +2277,18 @@
       "password": "Passwort",
       "pasteCode": "Code einfügen",
       "passwordRequired": "Passwort erforderlich",
-      "twoFactorAuthentication": "Zwei-Faktor-Authentifizierung",
+      "twoFactorAuthentication": "Zwei-Faktor-Anmeldung",
       "enterYourPasswordToContinue": "Geben Sie Ihr Passwort ein, um fortzufahren.",
       "enterThe6DigitCode": "Geben Sie den 6-stelligen Code aus Ihrer Authenticator-App ein."
     },
     "warpgateDialog": {
-      "warpgateAuthentication": "Warpgate-Authentifizierung",
-      "authenticateViaTheWarpgatePortal": "Authentifizieren Sie sich über das Warpgate-Portal und tippen Sie dann auf Weiter.",
+      "warpgateAuthentication": "Warpgate-Anmeldung",
+      "authenticateViaTheWarpgatePortal": "Melden Sie sich auf der Warpgate-Seite an und tippen Sie dann auf Weiter.",
       "cancel": "Abbrechen",
       "openBrowser": "Browser öffnen",
       "continue": "Weiter",
       "securityKey": "Sicherheitsschlüssel",
-      "authUrl": "Auth-URL",
+      "authUrl": "Anmeldeseite",
       "copied": "Kopiert",
       "copy": "Kopieren",
       "urlCopied": "URL kopiert",

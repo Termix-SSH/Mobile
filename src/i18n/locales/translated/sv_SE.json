@@ -499,7 +499,8 @@
         "password": "Lösenord",
         "sshKey": "SSH-nyckel",
         "pastePrivateKey": "Klistra in privat nyckel",
-        "keyPassphraseOptional": "Nyckelns lösenfras (valfritt)"
+        "keyPassphraseOptional": "Nyckelns lösenfras (valfritt)",
+        "secondsLeft": "{{totpCountdown}}s kvar"
       },
       "connectionError": {
         "tryAgain": "Försök igen",
@@ -537,6 +538,9 @@
         "warpgateAuthenticationFailed": "Warpgate-autentiseringen misslyckades",
         "authenticationCancelled": "Autentisering avbruten"
       }
+    },
+    "sideList": {
+      "title": "Snippets och historik"
     }
   },
   "shortcuts": {
@@ -1000,9 +1004,7 @@
       "followTheTerminal": "Följ terminalen",
       "goToTheTerminalS": "Gå till terminalens mapp",
       "cdTheTerminalHere": "cd terminalen hit",
-      "folderHistory": "Mapphistorik",
-      "mostUsedFirstThenRecent": "Mest använda först, sedan senaste",
-      "noFoldersYet": "Inga mappar ännu"
+      "folderHistory": "Mapphistorik"
     },
     "connection": {
       "useFileBackend": {
@@ -1019,11 +1021,7 @@
     "couldNotOpenThisFolder": "Kunde inte öppna denna mapp",
     "couldNotSaveToThe": "Kunde inte spara till mappen",
     "failed": "{{label}} misslyckades",
-    "uploading": "Laddar upp {{name}}",
-    "uploadingFiles": "Laddar upp {{count}} filer",
-    "downloadingToFilesOnMy": "Laddar ner till Filer, På min iPhone, Termix",
-    "downloading": "Laddar ner {{name}}",
-    "downloadingFiles": "Laddar ner {{count}} filer",
+    "downloadingToFilesOnMy": "Nedladdningar hamnar i Filer, På min iPhone, Termix",
     "openALargeFile": "Öppna en stor fil?",
     "isBigForAEditor": "{{name}} är stor för en {{deviceWord}}-redigerare. Den kan vara långsam.",
     "open": "Öppna",
@@ -1063,9 +1061,7 @@
     "filterByName": "Filtrera efter namn",
     "closeSearch": "Stäng sök",
     "search": "Sök",
-    "changeSort": "Ändra sortering",
     "paste": "Klistra in {{count}}",
-    "upload": "Ladda upp",
     "transfers2": "Överföringar",
     "more": "Mer",
     "nothingMatches": "Inget matchar",
@@ -1117,7 +1113,11 @@
     "permissionsDialog": {
       "permissions": "Behörigheter",
       "cancel": "Avbryt",
-      "apply": "Verkställ ({{octal}})"
+      "apply": "Verkställ ({{octal}})",
+      "others": "Övriga",
+      "read": "Läs",
+      "write": "Skriv",
+      "run": "Kör"
     },
     "previewView": {
       "couldNotOpenIt": "Kunde inte öppna den",
@@ -1141,7 +1141,10 @@
       "notShownForFolders": "Visas inte för mappar",
       "file": "Fil",
       "folder": "Mapp",
-      "link": "Länk"
+      "link": "Länk",
+      "counting": "Räknar...",
+      "unknown": "Okänd",
+      "sizeInBytes": "{{size}} ({{bytes}} byte)"
     },
     "register": {
       "fileManager": "Filhanterare",
@@ -1169,7 +1172,8 @@
         "paused": "Pausad",
         "done": "Klar",
         "failed": "Misslyckad",
-        "cancelled": "Avbruten"
+        "cancelled": "Avbruten",
+        "doneOf": "{{done}} av {{total}}"
       }
     },
     "trashView": {
@@ -1184,8 +1188,8 @@
       "close": "Stäng",
       "emptyTrash": "Töm papperskorgen",
       "trashIsEmpty": "Papperskorgen är tom",
-      "restore": "Återställ {{name}}",
-      "deleteForGood": "Ta bort {{name}} permanent"
+      "restore2": "Återställ",
+      "deleteForGood2": "Ta bort permanent"
     },
     "utils": {
       "fileUtils": {
@@ -1200,9 +1204,23 @@
     "actions": {
       "hasMoreThanFilesDownload": "{{name}} har fler än {{limit}} filer. Ladda ner mindre mappar."
     },
-    "downloadingToFilesOnMyIpad": "Laddar ner till Filer, På min iPad, Termix",
+    "downloadingToFilesOnMyIpad": "Nedladdningar hamnar i Filer, På min iPad, Termix",
     "size": "Storlek",
-    "date": "Datum"
+    "date": "Datum",
+    "deleting": "Tar bort",
+    "move": "Flytta",
+    "add": "Lägg till",
+    "uploadFiles": "Ladda upp filer",
+    "sortByName": "Sortera efter namn",
+    "sortBySize": "Sortera efter storlek",
+    "sortByDate": "Sortera efter datum",
+    "selectedCount": "{{count}} valda",
+    "places": {
+      "places": "Platser",
+      "home": "Hem",
+      "root": "Rot",
+      "usedBefore": "Använt tidigare"
+    }
   },
   "homepage": {
     "homepageCard": {
@@ -1666,7 +1684,6 @@
       "alt": "Alt",
       "shift": "Shift",
       "win": "Win",
-      "done": "Klar",
       "keyboard": "Tangentbord",
       "esc": "Esc",
       "tab": "Tab",
@@ -1677,13 +1694,12 @@
       "enter": "Enter",
       "fn": "Fn",
       "settings": "Inställningar",
-      "remoteSettings": "Fjärrinställningar",
+      "remoteSettings": "Inställningar för fjärrskrivbord",
       "mouseMode": "Musläge",
       "touch": "Pekskärm",
       "trackpad": "Spårplatta",
       "tapWhereYouWantTo": "Tryck där du vill klicka. Håll in för högerklick, dra för att dra.",
       "dragToMoveThePointer": "Dra för att flytta markören. Tryck för att klicka, tryck med två fingrar för högerklick, tryck och dra för att dra.",
-      "zoomXPinchAnywhereTo": "Zoom: {{value}}x. Nyp var som helst för att zooma",
       "reset": "Återställ",
       "cancel": "Avbryt",
       "connect": "Anslut",
@@ -1695,12 +1711,25 @@
       "upArrow": "Upppiltangent",
       "downArrow": "Nedpiltangent",
       "rightArrow": "Högerpil",
-      "rdpSignIn": "RDP-inloggning"
+      "rdpSignIn": "RDP-inloggning",
+      "hideKeyboard": "Dölj tangentbord",
+      "pgUp": "PgUp",
+      "pgDn": "PgDn",
+      "cad": "CAD",
+      "ctrlAltDel": "Ctrl+Alt+Del",
+      "pressWin": "Tryck på Win-tangenten",
+      "leftButtonKey": "L",
+      "middleButtonKey": "M",
+      "rightButtonKey": "R",
+      "leftButton": "Håll inne vänster musknapp",
+      "middleButton": "Håll inne mittenmusknapp",
+      "rightButton": "Håll inne höger musknapp",
+      "zoom": "Zoom: {{value}}x",
+      "pinchToZoom": "Nyp var som helst för att zooma"
     },
     "theRemoteDesktopDropped": "Fjärrskrivbordet har kopplats bort",
     "theyWillNotBeSaved": "{{errorMessage}} De sparas inte.",
     "enterCredentialsForTheyWill": "Ange inloggningsuppgifter för {{title}}. De sparas inte.",
-    "connecting": "Ansluter",
     "connectionFailed": "Anslutningen misslyckades",
     "disconnected": "Kopplad bort",
     "reconnect": "Anslut igen",
@@ -1715,7 +1744,8 @@
     "theRemoteRefusedTheSaved": "Fjärrsystemet avvisade de sparade inloggningsuppgifterna. Kontrollera RDP-inloggningen på den här värdens.",
     "remoteSessionFailed": "Fjärrsessionen misslyckades",
     "remoteSessionReturnedAnInvalid": "Fjärrsessionen returnerade ett ogiltigt meddelande",
-    "failedToLoadTheRemote": "Kunde inte ladda klienten för fjärrskrivbordet"
+    "failedToLoadTheRemote": "Kunde inte ladda klienten för fjärrskrivbordet",
+    "connectingTo": "Ansluter {{protocol}}"
   },
   "services": {
     "journalView": {
@@ -1784,7 +1814,6 @@
     },
     "register": {
       "snippets": "Snippets",
-      "snippets2": "SNIPPETS",
       "savedCommandsToRunOn": "Sparade kommandon att köra på valfri host"
     },
     "runHosts": {
@@ -1816,7 +1845,8 @@
       "addSnippetsInSettingsSnippets": "Lägg till snippets i Inställningar, Snippets",
       "run": "Kör",
       "insertWithoutRunning": "Infoga utan att köra",
-      "copy": "Kopiera"
+      "copy": "Kopiera",
+      "copied": "Kopierad"
     },
     "snippetsCard": {
       "snippets": "Snippets",
@@ -1890,7 +1920,8 @@
         "typeWithoutRunning": "Skriv utan att köra",
         "copy": "Kopiera",
         "delete": "Ta bort",
-        "historyCleared": "Historik rensad"
+        "historyCleared": "Historik rensad",
+        "copied": "Kopierad"
       },
       "suggestionStrip": {
         "use": "Använd {{command}}"
@@ -1937,11 +1968,6 @@
       "removeVariable": "Ta bort variabel",
       "addVariable": "Lägg till variabel"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "TANGENTBORD"
-      }
-    },
     "keys": {
       "edit": {
         "row": "Rad",
@@ -1963,7 +1989,6 @@
       "keyLayoutEditor": {
         "ctrl": "Ctrl+{{value}}",
         "cancel": "Avbryt",
-        "remove": "Ta bort {{what}}?",
         "remove2": "Ta bort",
         "dragToReorder": "Dra för att ändra ordning",
         "rowName": "Radnamn",
@@ -1989,7 +2014,19 @@
         "letter": "Bokstav",
         "command": "Kommando",
         "text": "Text",
-        "resetToDefault": "Återställ till standard"
+        "resetToDefault": "Återställ till standard",
+        "removeRow": "Ta bort raden {{name}}?",
+        "removeGroup": "Ta bort gruppen {{name}}?",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "Modifierare",
+          "ctrl": "Ctrl",
+          "actions": "Åtgärder",
+          "function": "Funktion",
+          "keys": "Tangenter",
+          "symbols": "Symboler",
+          "other": "Övrigt"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "Ändra tangenter i Inställningar, Tangentbord"
@@ -2054,7 +2091,7 @@
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal och keepalive",
-      "history": "HISTORIK",
+      "history": "Historik",
       "find": "Sök",
       "tmuxWindows": "tmux-fönster",
       "connectionLog": "Anslutningslogg",
@@ -2066,7 +2103,10 @@
       "wholeWord": "Helt ord",
       "regularExpression": "Reguljärt uttryck",
       "find": "Sök",
-      "closeFind": "Stäng sök"
+      "closeFind": "Stäng sök",
+      "previous": "Föregående",
+      "next": "Nästa",
+      "hit": "{{index}} av {{total}}"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2101,7 +2141,8 @@
       "scrollToBottom": "Rulla till botten",
       "onlyWebLinksCanOpen": "Endast webblänkar kan öppnas från terminalen",
       "couldNotOpenLink": "Kunde inte öppna länken",
-      "copiedFromTheTerminal": "Kopierat från terminalen"
+      "copiedFromTheTerminal": "Kopierat från terminalen",
+      "copied": "Kopierat"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2208,16 +2249,16 @@
       "keyPassphrase": "Nyckelns lösenfras"
     },
     "sSHAuthDialog": {
-      "sshAuthenticationRequired": "SSH-autentisering krävs",
+      "sshAuthenticationRequired": "SSH-inloggning krävs",
       "cancel": "Avbryt",
       "connect": "Anslut",
       "password": "Lösenord",
       "sshKey": "SSH-nyckel",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\nKlistra in din privata nyckel här...\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "Nyckelns lösenfras (valfritt)",
-      "keyboardInteractiveAuthIsNot": "Tangentbordsinteraktiv autentisering är inte tillgänglig. Ange inloggningsuppgifter direkt.",
-      "authenticationFailedPleaseReEnter": "Autentisering misslyckades. Ange dina inloggningsuppgifter igen.",
-      "connectionTimedOutPleaseTry": "Anslutningen timed out. Försök igen med dina inloggningsuppgifter."
+      "keyboardInteractiveAuthIsNot": "Den här värdens kan inte be om inloggning själv. Ange den här.",
+      "authenticationFailedPleaseReEnter": "Inloggningen misslyckades. Ange den igen.",
+      "connectionTimedOutPleaseTry": "Anslutningen löpte ut. Försök igen med dina inloggningsuppgifter."
     },
     "tailscaleCheckDialog": {
       "tailscaleSshCheck": "Tailscale SSH-kontroll",
@@ -2236,18 +2277,18 @@
       "password": "Lösenord",
       "pasteCode": "Klistra in kod",
       "passwordRequired": "Lösenord krävs",
-      "twoFactorAuthentication": "Tvåfaktorsautentisering",
+      "twoFactorAuthentication": "Tvåfaktorsinloggning",
       "enterYourPasswordToContinue": "Ange ditt lösenord för att fortsätta.",
       "enterThe6DigitCode": "Ange den 6-siffriga koden från din autentiseringsapp."
     },
     "warpgateDialog": {
-      "warpgateAuthentication": "Warpgate-autentisering",
-      "authenticateViaTheWarpgatePortal": "Autentisera via Warpgate-portalen och tryck sedan på Fortsätt.",
+      "warpgateAuthentication": "Warpgate-inloggning",
+      "authenticateViaTheWarpgatePortal": "Logga in på Warpgate-sidan och tryck sedan på Fortsätt.",
       "cancel": "Avbryt",
       "openBrowser": "Öppna webbläsare",
       "continue": "Fortsätt",
       "securityKey": "Säkerhetsnyckel",
-      "authUrl": "Autentiserings-URL",
+      "authUrl": "Inloggningssida",
       "copied": "Kopierad",
       "copy": "Kopiera",
       "urlCopied": "URL kopierad",

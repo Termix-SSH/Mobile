@@ -497,7 +497,8 @@
         "password": "Kata sandi",
         "sshKey": "Kunci SSH",
         "pastePrivateKey": "Tempelkan kunci privat",
-        "keyPassphraseOptional": "Frasa sandi kunci (opsional)"
+        "keyPassphraseOptional": "Frasa sandi kunci (opsional)",
+        "secondsLeft": "{{totpCountdown}}s tersisa"
       },
       "connectionError": {
         "tryAgain": "Coba lagi",
@@ -535,6 +536,9 @@
         "warpgateAuthenticationFailed": "Autentikasi Warpgate gagal",
         "authenticationCancelled": "Autentikasi dibatalkan"
       }
+    },
+    "sideList": {
+      "title": "Snippet dan riwayat"
     }
   },
   "shortcuts": {
@@ -993,9 +997,7 @@
       "followTheTerminal": "Ikuti terminal",
       "goToTheTerminalS": "Buka folder terminal",
       "cdTheTerminalHere": "cd terminal ke sini",
-      "folderHistory": "Riwayat folder",
-      "mostUsedFirstThenRecent": "Paling sering digunakan dulu, lalu terbaru",
-      "noFoldersYet": "Belum ada folder"
+      "folderHistory": "Riwayat folder"
     },
     "connection": {
       "useFileBackend": {
@@ -1012,11 +1014,7 @@
     "couldNotOpenThisFolder": "Gagal membuka folder ini",
     "couldNotSaveToThe": "Gagal menyimpan ke folder",
     "failed": "{{label}} gagal",
-    "uploading": "Mengunggah {{name}}",
-    "uploadingFiles": "Mengunggah {{count}} file",
-    "downloadingToFilesOnMy": "Mengunduh ke Files, Di iPhone Saya, Termix",
-    "downloading": "Mengunduh {{name}}",
-    "downloadingFiles": "Mengunduh {{count}} file",
+    "downloadingToFilesOnMy": "Unduhan disimpan di Files, On My iPhone, Termix",
     "openALargeFile": "Buka file besar?",
     "isBigForAEditor": "{{name}} terlalu besar untuk editor {{deviceWord}}. Mungkin akan lambat.",
     "open": "Buka",
@@ -1056,9 +1054,7 @@
     "filterByName": "Filter berdasarkan nama",
     "closeSearch": "Tutup pencarian",
     "search": "Cari",
-    "changeSort": "Ubah pengurutan",
     "paste": "Tempel {{count}}",
-    "upload": "Unggah",
     "transfers2": "Transfer",
     "more": "Lainnya",
     "nothingMatches": "Tidak ada yang cocok",
@@ -1110,7 +1106,11 @@
     "permissionsDialog": {
       "permissions": "Izin",
       "cancel": "Batal",
-      "apply": "Terapkan ({{octal}})"
+      "apply": "Terapkan ({{octal}})",
+      "others": "Lainnya",
+      "read": "Baca",
+      "write": "Tulis",
+      "run": "Jalankan"
     },
     "previewView": {
       "couldNotOpenIt": "Tidak dapat membuka file ini",
@@ -1134,7 +1134,10 @@
       "notShownForFolders": "Tidak ditampilkan untuk folder",
       "file": "File",
       "folder": "Folder",
-      "link": "Tautan"
+      "link": "Tautan",
+      "counting": "Menghitung...",
+      "unknown": "Tidak diketahui",
+      "sizeInBytes": "{{size}} ({{bytes}} byte)"
     },
     "register": {
       "fileManager": "File Manager",
@@ -1162,7 +1165,8 @@
         "paused": "Dijeda",
         "done": "Selesai",
         "failed": "Gagal",
-        "cancelled": "Dibatalkan"
+        "cancelled": "Dibatalkan",
+        "doneOf": "{{done}} dari {{total}}"
       }
     },
     "trashView": {
@@ -1177,8 +1181,8 @@
       "close": "Tutup",
       "emptyTrash": "Kosongkan Sampah",
       "trashIsEmpty": "Sampah kosong",
-      "restore": "Pulihkan {{name}}",
-      "deleteForGood": "Hapus {{name}} secara permanen"
+      "restore2": "Pulihkan",
+      "deleteForGood2": "Hapus permanen"
     },
     "utils": {
       "fileUtils": {
@@ -1192,9 +1196,23 @@
     "actions": {
       "hasMoreThanFilesDownload": "{{name}} memiliki lebih dari {{limit}} file. Unduh folder yang lebih kecil."
     },
-    "downloadingToFilesOnMyIpad": "Mengunduh ke Files, Di iPad Saya, Termix",
+    "downloadingToFilesOnMyIpad": "Unduhan disimpan di Files, On My iPad, Termix",
     "size": "Ukuran",
-    "date": "Tanggal"
+    "date": "Tanggal",
+    "deleting": "Menghapus",
+    "move": "Pindahkan",
+    "add": "Tambah",
+    "uploadFiles": "Unggah file",
+    "sortByName": "Urutkan berdasarkan nama",
+    "sortBySize": "Urutkan berdasarkan ukuran",
+    "sortByDate": "Urutkan berdasarkan tanggal",
+    "selectedCount": "{{count}} dipilih",
+    "places": {
+      "places": "Lokasi",
+      "home": "Beranda",
+      "root": "Root",
+      "usedBefore": "Digunakan sebelumnya"
+    }
   },
   "homepage": {
     "homepageCard": {
@@ -1629,7 +1647,7 @@
         "enterTheLoginForIt": "Masukkan login untuk {{title}}. Ini tidak akan disimpan.",
         "reconnecting": "Menghubungkan kembali {{label}}",
         "connecting": "Menghubungkan {{label}}",
-        "connectionFailed": "Koneksi Gagal",
+        "connectionFailed": "Koneksi gagal",
         "disconnected": "Terputus",
         "reconnect": "Hubungkan kembali",
         "connectThroughTheServer": "Hubungkan melalui server",
@@ -1657,7 +1675,6 @@
       "alt": "Alt",
       "shift": "Shift",
       "win": "Win",
-      "done": "Selesai",
       "keyboard": "Papan Ketik",
       "esc": "Esc",
       "tab": "Tab",
@@ -1668,13 +1685,12 @@
       "enter": "Enter",
       "fn": "Fn",
       "settings": "Pengaturan",
-      "remoteSettings": "Pengaturan Jarak Jauh",
-      "mouseMode": "Mode Tetikus",
+      "remoteSettings": "Pengaturan desktop jarak jauh",
+      "mouseMode": "Mode mouse",
       "touch": "Sentuh",
       "trackpad": "Trackpad",
       "tapWhereYouWantTo": "Ketuk di mana Anda ingin mengklik. Tahan untuk klik kanan, seret untuk menyeret.",
       "dragToMoveThePointer": "Seret untuk memindahkan penunjuk. Ketuk untuk mengklik, ketuk dua jari untuk klik kanan, ketuk lalu seret untuk menyeret.",
-      "zoomXPinchAnywhereTo": "Zoom: {{value}}x. Cubit di mana saja untuk zoom",
       "reset": "Setel Ulang",
       "cancel": "Batal",
       "connect": "Sambungkan",
@@ -1686,13 +1702,26 @@
       "upArrow": "Panah atas",
       "downArrow": "Panah bawah",
       "rightArrow": "Panah kanan",
-      "rdpSignIn": "Masuk RDP"
+      "rdpSignIn": "Masuk RDP",
+      "hideKeyboard": "Sembunyikan keyboard",
+      "pgUp": "PgUp",
+      "pgDn": "PgDn",
+      "cad": "CAD",
+      "ctrlAltDel": "Ctrl+Alt+Del",
+      "pressWin": "Tekan tombol Win",
+      "leftButtonKey": "L",
+      "middleButtonKey": "M",
+      "rightButtonKey": "R",
+      "leftButton": "Tahan tombol kiri mouse",
+      "middleButton": "Tahan tombol tengah mouse",
+      "rightButton": "Tahan tombol kanan mouse",
+      "zoom": "Zoom: {{value}}x",
+      "pinchToZoom": "Cubit di mana saja untuk zoom"
     },
     "theRemoteDesktopDropped": "Sesi desktop jarak jauh terputus",
     "theyWillNotBeSaved": "{{errorMessage}} Data tidak akan disimpan.",
     "enterCredentialsForTheyWill": "Masukkan kredensial untuk {{title}}. Data tidak akan disimpan.",
-    "connecting": "Menyambung",
-    "connectionFailed": "Koneksi Gagal",
+    "connectionFailed": "Koneksi gagal",
     "disconnected": "Terputus",
     "reconnect": "Sambung Ulang",
     "route": {
@@ -1706,7 +1735,8 @@
     "theRemoteRefusedTheSaved": "Sisi jarak jauh menolak login yang disimpan. Periksa login RDP pada host ini.",
     "remoteSessionFailed": "Sesi jarak jauh gagal",
     "remoteSessionReturnedAnInvalid": "Sesi jarak jauh mengembalikan pesan tidak valid",
-    "failedToLoadTheRemote": "Gagal memuat klien desktop jarak jauh"
+    "failedToLoadTheRemote": "Gagal memuat klien desktop jarak jauh",
+    "connectingTo": "Menghubungkan {{protocol}}"
   },
   "services": {
     "journalView": {
@@ -1775,7 +1805,6 @@
     },
     "register": {
       "snippets": "Snippets",
-      "snippets2": "SNIPPETS",
       "savedCommandsToRunOn": "Perintah tersimpan untuk dijalankan di host mana pun"
     },
     "runHosts": {
@@ -1805,7 +1834,8 @@
       "addSnippetsInSettingsSnippets": "Tambahkan snippets di Pengaturan, Snippets",
       "run": "Jalankan",
       "insertWithoutRunning": "Sisipkan tanpa menjalankan",
-      "copy": "Salin"
+      "copy": "Salin",
+      "copied": "Disalin"
     },
     "snippetsCard": {
       "snippets": "Snippets",
@@ -1878,7 +1908,8 @@
         "typeWithoutRunning": "Ketik tanpa menjalankan",
         "copy": "Salin",
         "delete": "Hapus",
-        "historyCleared": "Riwayat dihapus"
+        "historyCleared": "Riwayat dihapus",
+        "copied": "Disalin"
       },
       "suggestionStrip": {
         "use": "Gunakan {{command}}"
@@ -1925,11 +1956,6 @@
       "removeVariable": "Hapus variabel",
       "addVariable": "Tambah variabel"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "KEYBOARD"
-      }
-    },
     "keys": {
       "edit": {
         "row": "Baris",
@@ -1951,7 +1977,6 @@
       "keyLayoutEditor": {
         "ctrl": "Ctrl+{{value}}",
         "cancel": "Batal",
-        "remove": "Hapus {{what}}?",
         "remove2": "Hapus",
         "dragToReorder": "Seret untuk mengurutkan ulang",
         "rowName": "Nama baris",
@@ -1977,7 +2002,19 @@
         "letter": "Huruf",
         "command": "Perintah",
         "text": "Teks",
-        "resetToDefault": "Atur ulang ke bawaan"
+        "resetToDefault": "Atur ulang ke bawaan",
+        "removeRow": "Hapus baris {{name}}?",
+        "removeGroup": "Hapus grup {{name}}?",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "Modifikasi",
+          "ctrl": "Ctrl",
+          "actions": "Aksi",
+          "function": "Fungsi",
+          "keys": "Tombol",
+          "symbols": "Simbol",
+          "other": "Lainnya"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "Ubah tombol di Pengaturan, Papan Ketik"
@@ -2042,7 +2079,7 @@
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal dan keepalive",
-      "history": "RIWAYAT",
+      "history": "Riwayat",
       "find": "Cari",
       "tmuxWindows": "jendela tmux",
       "connectionLog": "Log koneksi",
@@ -2054,7 +2091,10 @@
       "wholeWord": "Seluruh kata",
       "regularExpression": "Ekspresi reguler",
       "find": "Cari",
-      "closeFind": "Tutup pencarian"
+      "closeFind": "Tutup pencarian",
+      "previous": "Sebelumnya",
+      "next": "Selanjutnya",
+      "hit": "{{index}} dari {{total}}"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2089,7 +2129,8 @@
       "scrollToBottom": "Gulir ke bawah",
       "onlyWebLinksCanOpen": "Hanya tautan web yang dapat dibuka dari terminal",
       "couldNotOpenLink": "Tidak dapat membuka tautan",
-      "copiedFromTheTerminal": "Disalin dari terminal"
+      "copiedFromTheTerminal": "Disalin dari terminal",
+      "copied": "Disalin"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2187,30 +2228,30 @@
       "hostFingerprint": "Sidik jari host"
     },
     "passphraseDialog": {
-      "passphraseRequired": "Passphrase Diperlukan",
+      "passphraseRequired": "Passphrase diperlukan",
       "enterThePassphraseForYour": "Masukkan passphrase untuk kunci SSH Anda.",
       "cancel": "Batal",
       "connect": "Sambungkan",
       "keyPassphrase": "Passphrase kunci"
     },
     "sSHAuthDialog": {
-      "sshAuthenticationRequired": "Autentikasi SSH Diperlukan",
+      "sshAuthenticationRequired": "Login SSH diperlukan",
       "cancel": "Batal",
       "connect": "Sambungkan",
       "password": "Kata sandi",
       "sshKey": "Kunci SSH",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\nTempelkan kunci privat Anda di sini...\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "Passphrase kunci (opsional)",
-      "keyboardInteractiveAuthIsNot": "Autentikasi interaktif keyboard tidak tersedia. Masukkan kredensial secara langsung.",
-      "authenticationFailedPleaseReEnter": "Autentikasi gagal. Silakan masukkan kembali kredensial Anda.",
-      "connectionTimedOutPleaseTry": "Koneksi waktu habis. Silakan coba lagi dengan kredensial Anda."
+      "keyboardInteractiveAuthIsNot": "Host ini tidak dapat meminta login secara mandiri. Masukkan di sini.",
+      "authenticationFailedPleaseReEnter": "Login gagal. Masukkan kembali.",
+      "connectionTimedOutPleaseTry": "Koneksi time out. Coba lagi dengan login Anda."
     },
     "tailscaleCheckDialog": {
       "tailscaleSshCheck": "Pemeriksaan SSH Tailscale",
       "completeTheTailscaleSshCheck": "Selesaikan pemeriksaan SSH Tailscale di browser Anda untuk melanjutkan.",
       "cancel": "Batal",
       "copyUrl": "Salin URL",
-      "openBrowser": "Buka Browser",
+      "openBrowser": "Buka browser",
       "urlCopied": "URL disalin",
       "failedToCopy": "Gagal menyalin",
       "couldNotOpenBrowser": "Tidak dapat membuka browser"
@@ -2221,19 +2262,19 @@
       "verify": "Verifikasi",
       "password": "Kata sandi",
       "pasteCode": "Tempel kode",
-      "passwordRequired": "Kata Sandi Diperlukan",
-      "twoFactorAuthentication": "Autentikasi Dua Faktor",
+      "passwordRequired": "Kata sandi diperlukan",
+      "twoFactorAuthentication": "Login dua faktor",
       "enterYourPasswordToContinue": "Masukkan kata sandi Anda untuk melanjutkan.",
       "enterThe6DigitCode": "Masukkan kode 6 digit dari aplikasi autentikator Anda."
     },
     "warpgateDialog": {
-      "warpgateAuthentication": "Autentikasi Warpgate",
-      "authenticateViaTheWarpgatePortal": "Lakukan autentikasi melalui portal Warpgate, lalu ketuk Lanjutkan.",
+      "warpgateAuthentication": "Login Warpgate",
+      "authenticateViaTheWarpgatePortal": "Login di halaman Warpgate, lalu ketuk Lanjutkan.",
       "cancel": "Batal",
-      "openBrowser": "Buka Browser",
+      "openBrowser": "Buka browser",
       "continue": "Lanjutkan",
-      "securityKey": "Kunci Keamanan",
-      "authUrl": "URL Autentikasi",
+      "securityKey": "Kunci keamanan",
+      "authUrl": "Halaman login",
       "copied": "Disalin",
       "copy": "Salin",
       "urlCopied": "URL disalin",

@@ -501,7 +501,8 @@
         "password": "Лозинка",
         "sshKey": "SSH кључ",
         "pastePrivateKey": "Залепи приватни кључ",
-        "keyPassphraseOptional": "Лозинка за кључ (опционо)"
+        "keyPassphraseOptional": "Лозинка за кључ (опционо)",
+        "secondsLeft": "{{totpCountdown}}s преостало"
       },
       "connectionError": {
         "tryAgain": "Покушај поново",
@@ -539,6 +540,9 @@
         "warpgateAuthenticationFailed": "Аутентификација преко Warpgate-а није успела",
         "authenticationCancelled": "Аутентификација је отказана"
       }
+    },
+    "sideList": {
+      "title": "Исечци и историја"
     }
   },
   "shortcuts": {
@@ -1007,9 +1011,7 @@
       "followTheTerminal": "Прати терминал",
       "goToTheTerminalS": "Иди у фолдер терминала",
       "cdTheTerminalHere": "cd терминал овде",
-      "folderHistory": "Историја фолдера",
-      "mostUsedFirstThenRecent": "Најчешће коришћени први, затим недавни",
-      "noFoldersYet": "Још нема фолдера"
+      "folderHistory": "Историја фолдера"
     },
     "connection": {
       "useFileBackend": {
@@ -1026,11 +1028,7 @@
     "couldNotOpenThisFolder": "Није могуће отворити овај фолдер",
     "couldNotSaveToThe": "Није могуће сачувати у фолдер",
     "failed": "{{label}} није успело",
-    "uploading": "Отпремам {{name}}",
-    "uploadingFiles": "Отпремам {{count}} фајлова",
-    "downloadingToFilesOnMy": "Преузимам у Files, On My iPhone, Termix",
-    "downloading": "Преузимам {{name}}",
-    "downloadingFiles": "Преузимам {{count}} фајлова",
+    "downloadingToFilesOnMy": "Преузимања се чувају у Файлови, На мом iPhone-у, Termix",
     "openALargeFile": "Отворити велики фајл?",
     "isBigForAEditor": "{{name}} је велики за {{deviceWord}} едитор. Може бити споро.",
     "open": "Отвори",
@@ -1070,9 +1068,7 @@
     "filterByName": "Филтрирај по имену",
     "closeSearch": "Затвори претрагу",
     "search": "Претрага",
-    "changeSort": "Промени сортирање",
     "paste": "Залепи {{count}}",
-    "upload": "Отпреми",
     "transfers2": "Преноси",
     "more": "Више",
     "nothingMatches": "Ништа се не поклапа",
@@ -1124,7 +1120,11 @@
     "permissionsDialog": {
       "permissions": "Дозволе",
       "cancel": "Откажи",
-      "apply": "Примени ({{octal}})"
+      "apply": "Примени ({{octal}})",
+      "others": "Остали",
+      "read": "Читање",
+      "write": "Записивање",
+      "run": "Изврши"
     },
     "previewView": {
       "couldNotOpenIt": "Није могуће отворити",
@@ -1148,7 +1148,10 @@
       "notShownForFolders": "Не приказује се за фолдере",
       "file": "Датотека",
       "folder": "Фолдер",
-      "link": "Веза"
+      "link": "Веза",
+      "counting": "Броји се...",
+      "unknown": "Непознато",
+      "sizeInBytes": "{{size}} ({{bytes}} бајтова)"
     },
     "register": {
       "fileManager": "Управник датотека",
@@ -1176,7 +1179,8 @@
         "paused": "Паузирано",
         "done": "Завршено",
         "failed": "Неуспешно",
-        "cancelled": "Отказано"
+        "cancelled": "Отказано",
+        "doneOf": "{{done}} од {{total}}"
       }
     },
     "trashView": {
@@ -1191,8 +1195,8 @@
       "close": "Затвори",
       "emptyTrash": "Испразни канту за смеће",
       "trashIsEmpty": "Канта за смеће је празна",
-      "restore": "Врати {{name}}",
-      "deleteForGood": "Заувек обриши {{name}}"
+      "restore2": "Врати",
+      "deleteForGood2": "Обриши трајно"
     },
     "utils": {
       "fileUtils": {
@@ -1208,9 +1212,23 @@
     "actions": {
       "hasMoreThanFilesDownload": "{{name}} има више од {{limit}} фајлова. Преузмите мање фолдере."
     },
-    "downloadingToFilesOnMyIpad": "Преузимање у Files, On My iPad, Termix",
+    "downloadingToFilesOnMyIpad": "Преузимања се чувају у Файлови, На мом iPad-у, Termix",
     "size": "Величина",
-    "date": "Датум"
+    "date": "Датум",
+    "deleting": "Брише се",
+    "move": "Помери",
+    "add": "Додај",
+    "uploadFiles": "Отпреми фајлове",
+    "sortByName": "Сортирај по имену",
+    "sortBySize": "Сортирај по величини",
+    "sortByDate": "Сортирај по датуму",
+    "selectedCount": "{{count}} изабрано",
+    "places": {
+      "places": "Локације",
+      "home": "Почетна",
+      "root": "Корен",
+      "usedBefore": "Коришћено раније"
+    }
   },
   "homepage": {
     "homepageCard": {
@@ -1647,7 +1665,7 @@
         "enterTheLoginForIt": "Унесите пријаву за {{title}}. Неће бити сачувано.",
         "reconnecting": "Поново се повезујем на {{label}}",
         "connecting": "Повезивање на {{label}}",
-        "connectionFailed": "Веза неуспешна",
+        "connectionFailed": "Повезавање није успело",
         "disconnected": "Прекинуто",
         "reconnect": "Поново се повези",
         "connectThroughTheServer": "Повези се преко сервера",
@@ -1675,7 +1693,6 @@
       "alt": "Alt",
       "shift": "Shift",
       "win": "Win",
-      "done": "Звршено",
       "keyboard": "Тастатура",
       "esc": "Esc",
       "tab": "Tab",
@@ -1686,13 +1703,12 @@
       "enter": "Enter",
       "fn": "Fn",
       "settings": "Подешавања",
-      "remoteSettings": "Далечинска подешавања",
+      "remoteSettings": "Подешавања удаљеног радног стола",
       "mouseMode": "Режим миша",
       "touch": "Додир",
       "trackpad": "Трацпад",
       "tapWhereYouWantTo": "Додирните где желите да кликнете. Држите за десни клик, превуците за превлачење.",
       "dragToMoveThePointer": "Превуците да померите показивач. Додирните за клик, двоструки додир за десни клик, додирните и превуците за превлачење.",
-      "zoomXPinchAnywhereTo": "Зум: {{value}}x. Притисните и растегните било где за зумирање",
       "reset": "Ресетуј",
       "cancel": "Откажи",
       "connect": "Повези се",
@@ -1704,13 +1720,26 @@
       "upArrow": "Горња стрелица",
       "downArrow": "Доња стрелица",
       "rightArrow": "Десна стрелица",
-      "rdpSignIn": "RDP пријава"
+      "rdpSignIn": "RDP пријава",
+      "hideKeyboard": "Сакриј тастатуру",
+      "pgUp": "PgUp",
+      "pgDn": "PgDn",
+      "cad": "CAD",
+      "ctrlAltDel": "Ctrl+Alt+Del",
+      "pressWin": "Притисни Win тастер",
+      "leftButtonKey": "Л",
+      "middleButtonKey": "С",
+      "rightButtonKey": "Д",
+      "leftButton": "Држи леву тастер миша",
+      "middleButton": "Држи средњи тастер миша",
+      "rightButton": "Држи десни тастер миша",
+      "zoom": "Зум: {{value}}x",
+      "pinchToZoom": "Штипај било где за зумирање"
     },
     "theRemoteDesktopDropped": "Далечинска радна површ је прекинута",
     "theyWillNotBeSaved": "{{errorMessage}} Неће бити сачувани.",
     "enterCredentialsForTheyWill": "Унесите акредитиве за {{title}}. Неће бити сачувани.",
-    "connecting": "Повезивање",
-    "connectionFailed": "Повезивање неуспешно",
+    "connectionFailed": "Повезавање није успело",
     "disconnected": "Прекинуто",
     "reconnect": "Поново повези",
     "route": {
@@ -1724,7 +1753,8 @@
     "theRemoteRefusedTheSaved": "Далечински систем је одбио сачувану пријаву. Проверите RDP пријаву на овом хосту.",
     "remoteSessionFailed": "Далечинска сесија неуспешна",
     "remoteSessionReturnedAnInvalid": "Далечинска сесија је вратила неважећу поруку",
-    "failedToLoadTheRemote": "Неуспешно учитавање клијента за далечинску радну површ"
+    "failedToLoadTheRemote": "Неуспешно учитавање клијента за далечинску радну површ",
+    "connectingTo": "Повезује се {{protocol}}"
   },
   "services": {
     "journalView": {
@@ -1793,7 +1823,6 @@
     },
     "register": {
       "snippets": "Исечци",
-      "snippets2": "ИСЕЦЦИ",
       "savedCommandsToRunOn": "Сачуване команде за покретање на било ком хосту"
     },
     "runHosts": {
@@ -1827,7 +1856,8 @@
       "addSnippetsInSettingsSnippets": "Додај исечке у Подешавања, Исечци",
       "run": "Покрени",
       "insertWithoutRunning": "Уметни без покретања",
-      "copy": "Копирај"
+      "copy": "Копирај",
+      "copied": "Копирано"
     },
     "snippetsCard": {
       "snippets": "Исечци",
@@ -1902,7 +1932,8 @@
         "typeWithoutRunning": "Унеси без покретања",
         "copy": "Копирај",
         "delete": "Обриши",
-        "historyCleared": "Историја је обрисана"
+        "historyCleared": "Историја је обрисана",
+        "copied": "Копирано"
       },
       "suggestionStrip": {
         "use": "Користи {{command}}"
@@ -1949,11 +1980,6 @@
       "removeVariable": "Уклони променљиву",
       "addVariable": "Додај променљиву"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "Тастатура"
-      }
-    },
     "keys": {
       "edit": {
         "row": "Ред",
@@ -1975,7 +2001,6 @@
       "keyLayoutEditor": {
         "ctrl": "Ctrl+{{value}}",
         "cancel": "Откажи",
-        "remove": "Уклонити {{what}}?",
         "remove2": "Уклони",
         "dragToReorder": "Превуци за промену реда",
         "rowName": "Назив реда",
@@ -2001,7 +2026,19 @@
         "letter": "Слово",
         "command": "Команда",
         "text": "Текст",
-        "resetToDefault": "Ресетуј на подразумевано"
+        "resetToDefault": "Ресетуј на подразумевано",
+        "removeRow": "Уклонити ред {{name}}?",
+        "removeGroup": "Уклонити групу {{name}}?",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "Модификатори",
+          "ctrl": "Ctrl",
+          "actions": "Акције",
+          "function": "Функције",
+          "keys": "Тастери",
+          "symbols": "Симболи",
+          "other": "Остало"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "Промените тастере у Подешавањима, Тастатура"
@@ -2066,7 +2103,7 @@
     "register": {
       "terminal": "Терминал",
       "terminalAndKeepalive": "Терминал и keepalive",
-      "history": "ИСТОРИЈА",
+      "history": "Историја",
       "find": "Пронађи",
       "tmuxWindows": "tmux прозори",
       "connectionLog": "Лог везе",
@@ -2078,7 +2115,10 @@
       "wholeWord": "Цела реч",
       "regularExpression": "Регуларни израз",
       "find": "Пронађи",
-      "closeFind": "Затвори претрагу"
+      "closeFind": "Затвори претрагу",
+      "previous": "Претходно",
+      "next": "Следеће",
+      "hit": "{{index}} од {{total}}"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2113,7 +2153,8 @@
       "scrollToBottom": "Скролуј до дна",
       "onlyWebLinksCanOpen": "Само веб линкови могу бити отворени из терминала",
       "couldNotOpenLink": "Није могуће отворити линк",
-      "copiedFromTheTerminal": "Копирано из терминала"
+      "copiedFromTheTerminal": "Копирано из терминала",
+      "copied": "Копирано"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2215,23 +2256,23 @@
       "hostFingerprint": "Отисак хоста"
     },
     "passphraseDialog": {
-      "passphraseRequired": "Потребна лозинка",
+      "passphraseRequired": "Потребна је лозинка",
       "enterThePassphraseForYour": "Унесите лозинку за ваш SSH кључ.",
       "cancel": "Откажи",
       "connect": "Повези се",
       "keyPassphrase": "Лозинка кључа"
     },
     "sSHAuthDialog": {
-      "sshAuthenticationRequired": "Потребна SSH аутентификација",
+      "sshAuthenticationRequired": "Потребна је SSH пријава",
       "cancel": "Откажи",
       "connect": "Повези се",
       "password": "Лозинка",
       "sshKey": "SSH кључ",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\nНалепите ваш приватни кључ овде...\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "Лозинка кључа (опционо)",
-      "keyboardInteractiveAuthIsNot": "Интерактивна аутентификација са тастатуре није доступна. Унесите акредитиве директно.",
-      "authenticationFailedPleaseReEnter": "Аутентификација није успела. Поново унесите акредитиве.",
-      "connectionTimedOutPleaseTry": "Веза је истекла. Покушајте поново са вашим акредитивима."
+      "keyboardInteractiveAuthIsNot": "Овај хост не може сам затражити пријаву. Унесите је овде.",
+      "authenticationFailedPleaseReEnter": "Пријава није успела. Унесите је поново.",
+      "connectionTimedOutPleaseTry": "Веза је истекла. Покушајте поново са својим подацима за пријаву."
     },
     "tailscaleCheckDialog": {
       "tailscaleSshCheck": "Tailscale SSH провера",
@@ -2249,19 +2290,19 @@
       "verify": "Потврди",
       "password": "Лозинка",
       "pasteCode": "Налепи код",
-      "passwordRequired": "Лозинка је обавезна",
-      "twoFactorAuthentication": "Двофакторска аутентификација",
+      "passwordRequired": "Потребна је лозинка",
+      "twoFactorAuthentication": "Двостепена пријава",
       "enterYourPasswordToContinue": "Унесите лозинку да наставите.",
       "enterThe6DigitCode": "Унесите шифру од 6 цифара из ваше апликације за аутентификацију."
     },
     "warpgateDialog": {
-      "warpgateAuthentication": "Warpgate аутентификација",
-      "authenticateViaTheWarpgatePortal": "Аутентификујте се преко Warpgate портала, затим додирните Настави.",
+      "warpgateAuthentication": "Warpgate пријава",
+      "authenticateViaTheWarpgatePortal": "Пријавите се на Warpgate страници, затим додирните Настави.",
       "cancel": "Откажи",
       "openBrowser": "Отвори прегледач",
       "continue": "Настави",
-      "securityKey": "Кључ за безбедност",
-      "authUrl": "Auth URL",
+      "securityKey": "Безбедносни кључ",
+      "authUrl": "Страница за пријаву",
       "copied": "Копирано",
       "copy": "Копирај",
       "urlCopied": "URL је копиран",

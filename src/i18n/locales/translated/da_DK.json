@@ -499,7 +499,8 @@
         "password": "Adgangskode",
         "sshKey": "SSH-nøgle",
         "pastePrivateKey": "Indsæt privat nøgle",
-        "keyPassphraseOptional": "Nøglen adgangskode (valgfrit)"
+        "keyPassphraseOptional": "Nøglen adgangskode (valgfrit)",
+        "secondsLeft": "{{totpCountdown}}s tilbage"
       },
       "connectionError": {
         "tryAgain": "Prøv igen",
@@ -537,6 +538,9 @@
         "warpgateAuthenticationFailed": "Warpgate-autentificering mislykkedes",
         "authenticationCancelled": "Autentificering afbrudt"
       }
+    },
+    "sideList": {
+      "title": "Snippets og historik"
     }
   },
   "shortcuts": {
@@ -1000,9 +1004,7 @@
       "followTheTerminal": "Følg terminalen",
       "goToTheTerminalS": "Gå til terminalens mappe",
       "cdTheTerminalHere": "cd terminalen her",
-      "folderHistory": "Mappehistorik",
-      "mostUsedFirstThenRecent": "Mest brugte først, derefter seneste",
-      "noFoldersYet": "Ingen mapper endnu"
+      "folderHistory": "Mappehistorik"
     },
     "connection": {
       "useFileBackend": {
@@ -1019,11 +1021,7 @@
     "couldNotOpenThisFolder": "Kunne ikke åbne denne mappe",
     "couldNotSaveToThe": "Kunne ikke gemme i mappen",
     "failed": "{{label}} fejlede",
-    "uploading": "Uploader {{name}}",
-    "uploadingFiles": "Uploader {{count}} filer",
-    "downloadingToFilesOnMy": "Downloader til Filer, På min iPhone, Termix",
-    "downloading": "Downloader {{name}}",
-    "downloadingFiles": "Downloader {{count}} filer",
+    "downloadingToFilesOnMy": "Downloads gemmes i Filer, På min iPhone, Termix",
     "openALargeFile": "Åbn en stor fil?",
     "isBigForAEditor": "{{name}} er stor til en {{deviceWord}}-editor. Den kan være langsom.",
     "open": "Åbn",
@@ -1063,9 +1061,7 @@
     "filterByName": "Filtrer efter navn",
     "closeSearch": "Luk søgning",
     "search": "Søg",
-    "changeSort": "Skift sortering",
     "paste": "Indsæt {{count}}",
-    "upload": "Upload",
     "transfers2": "Overførsler",
     "more": "Mere",
     "nothingMatches": "Ingen resultater",
@@ -1117,7 +1113,11 @@
     "permissionsDialog": {
       "permissions": "Tilladelser",
       "cancel": "Annullér",
-      "apply": "Anvend ({{octal}})"
+      "apply": "Anvend ({{octal}})",
+      "others": "Andre",
+      "read": "Læs",
+      "write": "Skriv",
+      "run": "Kør"
     },
     "previewView": {
       "couldNotOpenIt": "Kunne ikke åbne den",
@@ -1141,7 +1141,10 @@
       "notShownForFolders": "Vises ikke for mapper",
       "file": "Fil",
       "folder": "Mappe",
-      "link": "Link"
+      "link": "Link",
+      "counting": "Tæller...",
+      "unknown": "Ukendt",
+      "sizeInBytes": "{{size}} ({{bytes}} bytes)"
     },
     "register": {
       "fileManager": "Filhåndtering",
@@ -1169,7 +1172,8 @@
         "paused": "På pause",
         "done": "Færdig",
         "failed": "Mislykket",
-        "cancelled": "Annulleret"
+        "cancelled": "Annulleret",
+        "doneOf": "{{done}} af {{total}}"
       }
     },
     "trashView": {
@@ -1184,8 +1188,8 @@
       "close": "Luk",
       "emptyTrash": "Tøm papirkurv",
       "trashIsEmpty": "Papirkurven er tom",
-      "restore": "Gendan {{name}}",
-      "deleteForGood": "Slet {{name}} permanent"
+      "restore2": "Gendan",
+      "deleteForGood2": "Slet permanent"
     },
     "utils": {
       "fileUtils": {
@@ -1200,9 +1204,23 @@
     "actions": {
       "hasMoreThanFilesDownload": "{{name}} har mere end {{limit}} filer. Download mindre mapper."
     },
-    "downloadingToFilesOnMyIpad": "Downloader til Filer, På min iPad, Termix",
+    "downloadingToFilesOnMyIpad": "Downloads gemmes i Filer, På min iPad, Termix",
     "size": "Størrelse",
-    "date": "Dato"
+    "date": "Dato",
+    "deleting": "Sletter",
+    "move": "Flyt",
+    "add": "Tilføj",
+    "uploadFiles": "Upload filer",
+    "sortByName": "Sorter efter navn",
+    "sortBySize": "Sorter efter størrelse",
+    "sortByDate": "Sorter efter dato",
+    "selectedCount": "{{count}} valgt",
+    "places": {
+      "places": "Steder",
+      "home": "Hjem",
+      "root": "Rod",
+      "usedBefore": "Brugt før"
+    }
   },
   "homepage": {
     "homepageCard": {
@@ -1666,7 +1684,6 @@
       "alt": "Alt",
       "shift": "Shift",
       "win": "Win",
-      "done": "Færdig",
       "keyboard": "Tastatur",
       "esc": "Esc",
       "tab": "Tab",
@@ -1677,13 +1694,12 @@
       "enter": "Enter",
       "fn": "Fn",
       "settings": "Indstillinger",
-      "remoteSettings": "Fjernindstillinger",
-      "mouseMode": "Musetilstand",
+      "remoteSettings": "Indstillinger for fjernskrivebord",
+      "mouseMode": "Musemodus",
       "touch": "Touch",
       "trackpad": "Trackpad",
       "tapWhereYouWantTo": "Tryk, hvor du vil klikke. Hold nede for højreklik, træk for at trække.",
       "dragToMoveThePointer": "Træk for at flytte markøren. Tryk for at klikke, tryk med to fingre for højreklik, tryk og træk for at trække.",
-      "zoomXPinchAnywhereTo": "Zoom: {{value}}x. Klem sammen overalt for at zoome",
       "reset": "Nulstil",
       "cancel": "Annuller",
       "connect": "Forbind",
@@ -1695,13 +1711,26 @@
       "upArrow": "Opad pil",
       "downArrow": "Nedad pil",
       "rightArrow": "Højre pil",
-      "rdpSignIn": "RDP-login"
+      "rdpSignIn": "RDP-login",
+      "hideKeyboard": "Skjul tastatur",
+      "pgUp": "PgUp",
+      "pgDn": "PgDn",
+      "cad": "CAD",
+      "ctrlAltDel": "Ctrl+Alt+Del",
+      "pressWin": "Tryk på Win-tasten",
+      "leftButtonKey": "L",
+      "middleButtonKey": "M",
+      "rightButtonKey": "R",
+      "leftButton": "Hold venstre museknap nede",
+      "middleButton": "Hold midterste museknap nede",
+      "rightButton": "Hold højre museknap nede",
+      "zoom": "Zoom: {{value}}x",
+      "pinchToZoom": "Klem for at zoome"
     },
     "theRemoteDesktopDropped": "Fjernskrivebordet blev afbrudt",
     "theyWillNotBeSaved": "{{errorMessage}} De bliver ikke gemt.",
     "enterCredentialsForTheyWill": "Indtast loginoplysninger for {{title}}. De bliver ikke gemt.",
-    "connecting": "Forbinder",
-    "connectionFailed": "Forbindelse mislykkedes",
+    "connectionFailed": "Forbindelsen mislykkedes",
     "disconnected": "Frakoblet",
     "reconnect": "Forbind igen",
     "route": {
@@ -1715,7 +1744,8 @@
     "theRemoteRefusedTheSaved": "Fjersystemet afviste den gemte login. Tjek RDP-login på denne vært.",
     "remoteSessionFailed": "Fjernsessionen mislykkedes",
     "remoteSessionReturnedAnInvalid": "Fjernsessionen returnerede en ugyldig besked",
-    "failedToLoadTheRemote": "Kunne ikke indlæse fjernskrivebordsklienten"
+    "failedToLoadTheRemote": "Kunne ikke indlæse fjernskrivebordsklienten",
+    "connectingTo": "Forbinder {{protocol}}"
   },
   "services": {
     "journalView": {
@@ -1784,7 +1814,6 @@
     },
     "register": {
       "snippets": "Snippets",
-      "snippets2": "SNIPPETS",
       "savedCommandsToRunOn": "Gemte kommandoer, der kan køres på enhver host"
     },
     "runHosts": {
@@ -1816,7 +1845,8 @@
       "addSnippetsInSettingsSnippets": "Tilføj snippets i Indstillinger, Snippets",
       "run": "Kør",
       "insertWithoutRunning": "Indsæt uden at køre",
-      "copy": "Kopiér"
+      "copy": "Kopiér",
+      "copied": "Kopieret"
     },
     "snippetsCard": {
       "snippets": "Snippets",
@@ -1890,7 +1920,8 @@
         "typeWithoutRunning": "Tast uden at køre",
         "copy": "Kopiér",
         "delete": "Slet",
-        "historyCleared": "Historik ryddet"
+        "historyCleared": "Historik ryddet",
+        "copied": "Kopieret"
       },
       "suggestionStrip": {
         "use": "Brug {{command}}"
@@ -1937,11 +1968,6 @@
       "removeVariable": "Fjern variabel",
       "addVariable": "Tilføj variabel"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "TASTATUR"
-      }
-    },
     "keys": {
       "edit": {
         "row": "Række",
@@ -1963,7 +1989,6 @@
       "keyLayoutEditor": {
         "ctrl": "Ctrl+{{value}}",
         "cancel": "Annuller",
-        "remove": "Fjern {{what}}?",
         "remove2": "Fjern",
         "dragToReorder": "Træk for at omarrangere",
         "rowName": "Rækkens navn",
@@ -1989,7 +2014,19 @@
         "letter": "Bogstav",
         "command": "Kommando",
         "text": "Tekst",
-        "resetToDefault": "Nulstil til standard"
+        "resetToDefault": "Nulstil til standard",
+        "removeRow": "Fjern rækken {{name}}?",
+        "removeGroup": "Fjern gruppen {{name}}?",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "Modifierere",
+          "ctrl": "Ctrl",
+          "actions": "Handlinger",
+          "function": "Funktion",
+          "keys": "Taster",
+          "symbols": "Symboler",
+          "other": "Andet"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "Ændr taster i Indstillinger, Tastatur"
@@ -2054,7 +2091,7 @@
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal og keepalive",
-      "history": "HISTORIK",
+      "history": "Historik",
       "find": "Find",
       "tmuxWindows": "tmux-vinduer",
       "connectionLog": "Forbindelseslog",
@@ -2066,7 +2103,10 @@
       "wholeWord": "Hele ord",
       "regularExpression": "Regulært udtryk",
       "find": "Find",
-      "closeFind": "Luk søgning"
+      "closeFind": "Luk søgning",
+      "previous": "Forrige",
+      "next": "Næste",
+      "hit": "{{index}} af {{total}}"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2101,7 +2141,8 @@
       "scrollToBottom": "Rul til bunden",
       "onlyWebLinksCanOpen": "Kun weblinks kan åbnes fra terminalen",
       "couldNotOpenLink": "Kunne ikke åbne link",
-      "copiedFromTheTerminal": "Kopieret fra terminalen"
+      "copiedFromTheTerminal": "Kopieret fra terminalen",
+      "copied": "Kopieret"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2208,16 +2249,16 @@
       "keyPassphrase": "Nøglen adgangskode"
     },
     "sSHAuthDialog": {
-      "sshAuthenticationRequired": "SSH-autentifikation påkrævet",
+      "sshAuthenticationRequired": "SSH-login påkrævet",
       "cancel": "Annullér",
       "connect": "Forbind",
       "password": "Adgangskode",
       "sshKey": "SSH-nøgle",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\nIndsæt din private nøgle her...\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "Nøglen adgangskode (valgfrit)",
-      "keyboardInteractiveAuthIsNot": "Keyboard-interactive autentifikation er ikke tilgængelig. Indtast legitimationsoplysninger direkte.",
-      "authenticationFailedPleaseReEnter": "Autentifikation mislykkedes. Indtast venligst dine legitimationsoplysninger igen.",
-      "connectionTimedOutPleaseTry": "Forbindelsen udløb. Prøv venligst igen med dine legitimationsoplysninger."
+      "keyboardInteractiveAuthIsNot": "Denne vært kan ikke anmode om login selv. Indtast det her.",
+      "authenticationFailedPleaseReEnter": "Login lykkedes ikke. Prøv igen.",
+      "connectionTimedOutPleaseTry": "Forbindelsen udløb. Prøv igen med dine loginoplysninger."
     },
     "tailscaleCheckDialog": {
       "tailscaleSshCheck": "Tailscale SSH-tjek",
@@ -2236,18 +2277,18 @@
       "password": "Adgangskode",
       "pasteCode": "Indsæt kode",
       "passwordRequired": "Adgangskode påkrævet",
-      "twoFactorAuthentication": "To-faktor godkendelse",
+      "twoFactorAuthentication": "To-faktor login",
       "enterYourPasswordToContinue": "Indtast din adgangskode for at fortsætte.",
       "enterThe6DigitCode": "Indtast den 6-cifrede kode fra din autentifikationsapp."
     },
     "warpgateDialog": {
-      "warpgateAuthentication": "Warpgate-godkendelse",
-      "authenticateViaTheWarpgatePortal": "Godkend via Warpgate-portalen, og tryk derefter på Fortsæt.",
+      "warpgateAuthentication": "Warpgate login",
+      "authenticateViaTheWarpgatePortal": "Log ind på Warpgate-siden, og tryk derefter på Fortsæt.",
       "cancel": "Annuller",
       "openBrowser": "Åbn browser",
       "continue": "Fortsæt",
       "securityKey": "Sikkerhedsnøgle",
-      "authUrl": "Godkendelses-URL",
+      "authUrl": "Loginside",
       "copied": "Kopieret",
       "copy": "Kopier",
       "urlCopied": "URL kopieret",

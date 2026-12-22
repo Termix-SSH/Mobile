@@ -507,7 +507,8 @@
         "password": "كلمة المرور",
         "sshKey": "مفتاح SSH",
         "pastePrivateKey": "لصق المفتاح الخاص",
-        "keyPassphraseOptional": "عبارة مرور المفتاح (اختياري)"
+        "keyPassphraseOptional": "عبارة مرور المفتاح (اختياري)",
+        "secondsLeft": "{{totpCountdown}} ثانية متبقية"
       },
       "connectionError": {
         "tryAgain": "حاول مرة أخرى",
@@ -545,6 +546,9 @@
         "warpgateAuthenticationFailed": "فشل مصادقة Warpgate",
         "authenticationCancelled": "تم إلغاء المصادقة"
       }
+    },
+    "sideList": {
+      "title": "المقتطفات والسجل"
     }
   },
   "shortcuts": {
@@ -1028,9 +1032,7 @@
       "followTheTerminal": "متابعة المحطة",
       "goToTheTerminalS": "الانتقال إلى مجلد المحطة",
       "cdTheTerminalHere": "تغيير مسار المحطة إلى هنا",
-      "folderHistory": "سجل المجلدات",
-      "mostUsedFirstThenRecent": "الأكثر استخداماً أولاً، ثم الأحدث",
-      "noFoldersYet": "لا توجد مجلدات بعد"
+      "folderHistory": "سجل المجلدات"
     },
     "connection": {
       "useFileBackend": {
@@ -1047,11 +1049,7 @@
     "couldNotOpenThisFolder": "تعذر فتح هذا المجلد",
     "couldNotSaveToThe": "تعذر الحفظ في المجلد",
     "failed": "فشل {{label}}",
-    "uploading": "جارٍ رفع {{name}}",
-    "uploadingFiles": "جارٍ رفع {{count}} ملفات",
-    "downloadingToFilesOnMy": "جارٍ التحميل إلى الملفات، على أجهزتي، Termix",
-    "downloading": "جارٍ تنزيل {{name}}",
-    "downloadingFiles": "جارٍ تنزيل {{count}} ملفات",
+    "downloadingToFilesOnMy": "تُحفظ التنزيلات في الملفات، على آي فوني، Termix",
     "openALargeFile": "فتح ملف كبير؟",
     "isBigForAEditor": "{{name}} كبير لمحرر {{deviceWord}}. قد يكون بطيئاً.",
     "open": "فتح",
@@ -1091,9 +1089,7 @@
     "filterByName": "تصفية حسب الاسم",
     "closeSearch": "إغلاق البحث",
     "search": "بحث",
-    "changeSort": "تغيير الترتيب",
     "paste": "لصق {{count}}",
-    "upload": "رفع",
     "transfers2": "النقلات",
     "more": "المزيد",
     "nothingMatches": "لا توجد نتائج مطابقة",
@@ -1145,7 +1141,11 @@
     "permissionsDialog": {
       "permissions": "الصلاحيات",
       "cancel": "إلغاء",
-      "apply": "تطبيق ({{octal}})"
+      "apply": "تطبيق ({{octal}})",
+      "others": "الآخرون",
+      "read": "قراءة",
+      "write": "كتابة",
+      "run": "تشغيل"
     },
     "previewView": {
       "couldNotOpenIt": "تعذر فتحه",
@@ -1169,7 +1169,10 @@
       "notShownForFolders": "غير معروض للمجلدات",
       "file": "ملف",
       "folder": "مجلد",
-      "link": "رابط"
+      "link": "رابط",
+      "counting": "جارٍ العد...",
+      "unknown": "غير معروف",
+      "sizeInBytes": "{{size}} ({{bytes}} بايت)"
     },
     "register": {
       "fileManager": "مدير الملفات",
@@ -1197,7 +1200,8 @@
         "paused": "متوقفة مؤقتاً",
         "done": "مكتملة",
         "failed": "فشل",
-        "cancelled": "ملغاة"
+        "cancelled": "ملغاة",
+        "doneOf": "{{done}} من {{total}}"
       }
     },
     "trashView": {
@@ -1212,8 +1216,8 @@
       "close": "إغلاق",
       "emptyTrash": "إفراغ سلة المهملات",
       "trashIsEmpty": "سلة المهملات فارغة",
-      "restore": "استعادة {{name}}",
-      "deleteForGood": "حذف {{name}} نهائيًا"
+      "restore2": "استعادة",
+      "deleteForGood2": "حذف نهائي"
     },
     "utils": {
       "fileUtils": {
@@ -1232,9 +1236,23 @@
     "actions": {
       "hasMoreThanFilesDownload": "يحتوي {{name}} على أكثر من {{limit}} ملفًا. قم بتنزيل المجلدات الأصغر حجمًا."
     },
-    "downloadingToFilesOnMyIpad": "جاري التنزيل إلى الملفات، على iPad الخاص بي، Termix",
+    "downloadingToFilesOnMyIpad": "تُحفظ التنزيلات في الملفات، على آي باد، Termix",
     "size": "الحجم",
-    "date": "التاريخ"
+    "date": "التاريخ",
+    "deleting": "جارٍ الحذف",
+    "move": "نقل",
+    "add": "إضافة",
+    "uploadFiles": "رفع الملفات",
+    "sortByName": "ترتيب حسب الاسم",
+    "sortBySize": "ترتيب حسب الحجم",
+    "sortByDate": "ترتيب حسب التاريخ",
+    "selectedCount": "تم تحديد {{count}}",
+    "places": {
+      "places": "الأماكن",
+      "home": "الرئيسية",
+      "root": "الجذر",
+      "usedBefore": "تم الاستخدام سابقاً"
+    }
   },
   "homepage": {
     "homepageCard": {
@@ -1702,7 +1720,6 @@
       "alt": "Alt",
       "shift": "Shift",
       "win": "Win",
-      "done": "تم",
       "keyboard": "لوحة المفاتيح",
       "esc": "Esc",
       "tab": "Tab",
@@ -1713,13 +1730,12 @@
       "enter": "Enter",
       "fn": "Fn",
       "settings": "الإعدادات",
-      "remoteSettings": "إعدادات عن بُعد",
+      "remoteSettings": "إعدادات سطح المكتب البعيد",
       "mouseMode": "وضع الماوس",
       "touch": "اللمس",
       "trackpad": "لوحة التتبع",
       "tapWhereYouWantTo": "انقر حيث تريد النقر. اضغط مطولاً للنقر بزر الماوس الأيمن، واسحب للسحب.",
       "dragToMoveThePointer": "اسحب لتحريك المؤشر. انقر للنقر، وانقر بإصبعين للنقر بزر الماوس الأيمن، وانقر ثم اسحب للسحب.",
-      "zoomXPinchAnywhereTo": "التكبير: {{value}}x. اضغط بإصبعين للتكبير في أي مكان",
       "reset": "إعادة تعيين",
       "cancel": "إلغاء",
       "connect": "اتصال",
@@ -1731,12 +1747,25 @@
       "upArrow": "سهم فوق",
       "downArrow": "سهم تحت",
       "rightArrow": "سهم يمين",
-      "rdpSignIn": "تسجيل الدخول عبر RDP"
+      "rdpSignIn": "تسجيل الدخول عبر RDP",
+      "hideKeyboard": "إخفاء لوحة المفاتيح",
+      "pgUp": "PgUp",
+      "pgDn": "PgDn",
+      "cad": "CAD",
+      "ctrlAltDel": "Ctrl+Alt+Del",
+      "pressWin": "اضغط على مفتاح Win",
+      "leftButtonKey": "L",
+      "middleButtonKey": "M",
+      "rightButtonKey": "R",
+      "leftButton": "اضغط باستمرار على الزر الأيسر للماوس",
+      "middleButton": "اضغط باستمرار على الزر الأوسط للماوس",
+      "rightButton": "اضغط باستمرار على الزر الأيمن للماوس",
+      "zoom": "التكبير: {{value}}x",
+      "pinchToZoom": "قم بالتقريب بإصبعين في أي مكان"
     },
     "theRemoteDesktopDropped": "انقطع اتصال سطح المكتب عن بُعد",
     "theyWillNotBeSaved": "{{errorMessage}} لن يتم حفظها.",
     "enterCredentialsForTheyWill": "أدخل بيانات الاعتماد لـ {{title}}. لن يتم حفظها.",
-    "connecting": "جاري الاتصال",
     "connectionFailed": "فشل الاتصال",
     "disconnected": "غير متصل",
     "reconnect": "إعادة الاتصال",
@@ -1751,7 +1780,8 @@
     "theRemoteRefusedTheSaved": "رفض الطرف البعيد بيانات تسجيل الدخول المحفوظة. تحقق من تسجيل الدخول عبر RDP على هذا المضيف.",
     "remoteSessionFailed": "فشلت الجلسة عن بُعد",
     "remoteSessionReturnedAnInvalid": "أرجعت الجلسة عن بُعد رسالة غير صالحة",
-    "failedToLoadTheRemote": "فشل تحميل عميل سطح المكتب عن بُعد"
+    "failedToLoadTheRemote": "فشل تحميل عميل سطح المكتب عن بُعد",
+    "connectingTo": "جارٍ الاتصال بـ {{protocol}}"
   },
   "services": {
     "journalView": {
@@ -1820,7 +1850,6 @@
     },
     "register": {
       "snippets": "المقتطفات",
-      "snippets2": "المقتطفات",
       "savedCommandsToRunOn": "أوامر محفوظة للتشغيل على أي مضيف"
     },
     "runHosts": {
@@ -1860,7 +1889,8 @@
       "addSnippetsInSettingsSnippets": "أضف مقتطفات في الإعدادات، المقتطفات",
       "run": "تشغيل",
       "insertWithoutRunning": "إدراج دون تشغيل",
-      "copy": "نسخ"
+      "copy": "نسخ",
+      "copied": "تم النسخ"
     },
     "snippetsCard": {
       "snippets": "المقتطفات",
@@ -1938,7 +1968,8 @@
         "typeWithoutRunning": "الكتابة دون التنفيذ",
         "copy": "نسخ",
         "delete": "حذف",
-        "historyCleared": "تم مسح السجل"
+        "historyCleared": "تم مسح السجل",
+        "copied": "تم النسخ"
       },
       "suggestionStrip": {
         "use": "استخدام {{command}}"
@@ -1985,11 +2016,6 @@
       "removeVariable": "إزالة المتغير",
       "addVariable": "إضافة متغير"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "لوحة المفاتيح"
-      }
-    },
     "keys": {
       "edit": {
         "row": "الصف",
@@ -2011,7 +2037,6 @@
       "keyLayoutEditor": {
         "ctrl": "Ctrl+{{value}}",
         "cancel": "إلغاء",
-        "remove": "إزالة {{what}}؟",
         "remove2": "إزالة",
         "dragToReorder": "اسحب لإعادة الترتيب",
         "rowName": "اسم الصف",
@@ -2037,7 +2062,19 @@
         "letter": "حرف",
         "command": "أمر",
         "text": "نص",
-        "resetToDefault": "إعادة التعيين إلى الافتراضي"
+        "resetToDefault": "إعادة التعيين إلى الافتراضي",
+        "removeRow": "هل تريد إزالة الصف {{name}}؟",
+        "removeGroup": "هل تريد إزالة المجموعة {{name}}؟",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "المعدّلات",
+          "ctrl": "Ctrl",
+          "actions": "الإجراءات",
+          "function": "وظائف",
+          "keys": "المفاتيح",
+          "symbols": "الرموز",
+          "other": "أخرى"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "تغيير المفاتيح في الإعدادات، لوحة المفاتيح"
@@ -2114,7 +2151,10 @@
       "wholeWord": "كلمة كاملة",
       "regularExpression": "تعبير نمطي",
       "find": "بحث",
-      "closeFind": "إغلاق البحث"
+      "closeFind": "إغلاق البحث",
+      "previous": "السابق",
+      "next": "التالي",
+      "hit": "{{index}} من {{total}}"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2149,7 +2189,8 @@
       "scrollToBottom": "التمرير إلى الأسفل",
       "onlyWebLinksCanOpen": "يمكن فتح روابط الويب فقط من المحطة الطرفية",
       "couldNotOpenLink": "تعذر فتح الرابط",
-      "copiedFromTheTerminal": "تم النسخ من المحطة الطرفية"
+      "copiedFromTheTerminal": "تم النسخ من المحطة الطرفية",
+      "copied": "تم النسخ"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2264,16 +2305,16 @@
       "keyPassphrase": "عبارة مرور المفتاح"
     },
     "sSHAuthDialog": {
-      "sshAuthenticationRequired": "مطلوب مصادقة SSH",
+      "sshAuthenticationRequired": "مطلوب تسجيل الدخول عبر SSH",
       "cancel": "إلغاء",
       "connect": "اتصال",
       "password": "كلمة المرور",
       "sshKey": "مفتاح SSH",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\nالصق مفتاحك الخاص هنا...\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "عبارة مرور المفتاح (اختياري)",
-      "keyboardInteractiveAuthIsNot": "مصادقة لوحة المفاتيح التفاعلية غير متاحة. أدخل بيانات الاعتماد مباشرة.",
-      "authenticationFailedPleaseReEnter": "فشل المصادقة. يرجى إعادة إدخال بيانات الاعتماد الخاصة بك.",
-      "connectionTimedOutPleaseTry": "انتهت مهلة الاتصال. يرجى المحاولة مرة أخرى باستخدام بيانات الاعتماد الخاصة بك."
+      "keyboardInteractiveAuthIsNot": "لا يمكن لهذا المضيف طلب بيانات الدخول تلقائيًا. أدخلها هنا.",
+      "authenticationFailedPleaseReEnter": "فشل تسجيل الدخول. حاول إدخالها مرة أخرى.",
+      "connectionTimedOutPleaseTry": "انتهت مهلة الاتصال. حاول مرة أخرى باستخدام بيانات الدخول الخاصة بك."
     },
     "tailscaleCheckDialog": {
       "tailscaleSshCheck": "فحص SSH الخاص بـ Tailscale",
@@ -2291,19 +2332,19 @@
       "verify": "تحقق",
       "password": "كلمة المرور",
       "pasteCode": "لصق الرمز",
-      "passwordRequired": "كلمة المرور مطلوبة",
-      "twoFactorAuthentication": "المصادقة الثنائية",
+      "passwordRequired": "مطلوب كلمة المرور",
+      "twoFactorAuthentication": "تسجيل الدخول الثنائي",
       "enterYourPasswordToContinue": "أدخل كلمة المرور للمتابعة.",
       "enterThe6DigitCode": "أدخل الرمز المكوّن من 6 أرقام من تطبيق المصادقة الخاص بك."
     },
     "warpgateDialog": {
-      "warpgateAuthentication": "مصادقة Warpgate",
-      "authenticateViaTheWarpgatePortal": "قم بالمصادقة عبر بوابة Warpgate، ثم انقر على متابعة.",
+      "warpgateAuthentication": "تسجيل الدخول عبر Warpgate",
+      "authenticateViaTheWarpgatePortal": "قم بتسجيل الدخول في صفحة Warpgate، ثم انقر على متابعة.",
       "cancel": "إلغاء",
       "openBrowser": "فتح المتصفح",
       "continue": "متابعة",
       "securityKey": "مفتاح الأمان",
-      "authUrl": "رابط المصادقة",
+      "authUrl": "صفحة تسجيل الدخول",
       "copied": "تم النسخ",
       "copy": "نسخ",
       "urlCopied": "تم نسخ الرابط",

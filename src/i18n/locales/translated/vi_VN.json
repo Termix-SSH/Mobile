@@ -497,7 +497,8 @@
         "password": "Mật khẩu",
         "sshKey": "Khóa SSH",
         "pastePrivateKey": "Dán khóa riêng",
-        "keyPassphraseOptional": "Mật khẩu khóa (tùy chọn)"
+        "keyPassphraseOptional": "Mật khẩu khóa (tùy chọn)",
+        "secondsLeft": "{{totpCountdown}}s còn lại"
       },
       "connectionError": {
         "tryAgain": "Thử lại",
@@ -535,6 +536,9 @@
         "warpgateAuthenticationFailed": "Xác thực Warpgate thất bại",
         "authenticationCancelled": "Đã hủy xác thực"
       }
+    },
+    "sideList": {
+      "title": "Mảnh lệnh và lịch sử"
     }
   },
   "shortcuts": {
@@ -993,9 +997,7 @@
       "followTheTerminal": "Theo dõi terminal",
       "goToTheTerminalS": "Đi đến thư mục của terminal",
       "cdTheTerminalHere": "cd terminal đến đây",
-      "folderHistory": "Lịch sử thư mục",
-      "mostUsedFirstThenRecent": "Sử dụng nhiều nhất trước, sau đó là gần đây",
-      "noFoldersYet": "Chưa có thư mục nào"
+      "folderHistory": "Lịch sử thư mục"
     },
     "connection": {
       "useFileBackend": {
@@ -1012,11 +1014,7 @@
     "couldNotOpenThisFolder": "Không thể mở thư mục này",
     "couldNotSaveToThe": "Không thể lưu vào thư mục",
     "failed": "{{label}} thất bại",
-    "uploading": "Đang tải lên {{name}}",
-    "uploadingFiles": "Đang tải lên {{count}} tệp",
-    "downloadingToFilesOnMy": "Đang tải xuống vào Files, On My iPhone, Termix",
-    "downloading": "Đang tải xuống {{name}}",
-    "downloadingFiles": "Đang tải xuống {{count}} tệp",
+    "downloadingToFilesOnMy": "Tệp tải xuống nằm trong Files, Trên iPhone của tôi, Termix",
     "openALargeFile": "Mở một tệp lớn?",
     "isBigForAEditor": "{{name}} khá lớn cho trình soạn thảo {{deviceWord}}. Nó có thể chạy chậm.",
     "open": "Mở",
@@ -1056,9 +1054,7 @@
     "filterByName": "Lọc theo tên",
     "closeSearch": "Đóng tìm kiếm",
     "search": "Tìm kiếm",
-    "changeSort": "Thay đổi sắp xếp",
     "paste": "Dán {{count}}",
-    "upload": "Tải lên",
     "transfers2": "Truyền tệp",
     "more": "Thêm",
     "nothingMatches": "Không có kết quả phù hợp",
@@ -1110,7 +1106,11 @@
     "permissionsDialog": {
       "permissions": "Quyền truy cập",
       "cancel": "Hủy",
-      "apply": "Áp dụng ({{octal}})"
+      "apply": "Áp dụng ({{octal}})",
+      "others": "Người khác",
+      "read": "Đọc",
+      "write": "Viết",
+      "run": "Chạy"
     },
     "previewView": {
       "couldNotOpenIt": "Không thể mở tệp",
@@ -1134,7 +1134,10 @@
       "notShownForFolders": "Không hiển thị cho thư mục",
       "file": "Tệp",
       "folder": "Thư mục",
-      "link": "Liên kết"
+      "link": "Liên kết",
+      "counting": "Đang đếm...",
+      "unknown": "Không xác định",
+      "sizeInBytes": "{{size}} ({{bytes}} byte)"
     },
     "register": {
       "fileManager": "Trình quản lý tệp",
@@ -1162,7 +1165,8 @@
         "paused": "Đã tạm dừng",
         "done": "Hoàn thành",
         "failed": "Thất bại",
-        "cancelled": "Đã hủy"
+        "cancelled": "Đã hủy",
+        "doneOf": "{{done}} trên {{total}}"
       }
     },
     "trashView": {
@@ -1177,8 +1181,8 @@
       "close": "Đóng",
       "emptyTrash": "Dọn sạch thùng rác",
       "trashIsEmpty": "Thùng rác trống",
-      "restore": "Khôi phục {{name}}",
-      "deleteForGood": "Xóa vĩnh viễn {{name}}"
+      "restore2": "Khôi phục",
+      "deleteForGood2": "Xóa vĩnh viễn"
     },
     "utils": {
       "fileUtils": {
@@ -1192,9 +1196,23 @@
     "actions": {
       "hasMoreThanFilesDownload": "{{name}} có nhiều hơn {{limit}} tệp. Hãy tải xuống các thư mục nhỏ hơn."
     },
-    "downloadingToFilesOnMyIpad": "Đang tải xuống vào Files, Trên iPad của tôi, Termix",
+    "downloadingToFilesOnMyIpad": "Tệp tải xuống nằm trong Files, Trên iPad của tôi, Termix",
     "size": "Kích thước",
-    "date": "Ngày"
+    "date": "Ngày",
+    "deleting": "Đang xóa",
+    "move": "Di chuyển",
+    "add": "Thêm",
+    "uploadFiles": "Tải lên tệp",
+    "sortByName": "Sắp xếp theo tên",
+    "sortBySize": "Sắp xếp theo kích thước",
+    "sortByDate": "Sắp xếp theo ngày",
+    "selectedCount": "Đã chọn {{count}}",
+    "places": {
+      "places": "Vị trí",
+      "home": "Trang chủ",
+      "root": "Gốc",
+      "usedBefore": "Đã dùng trước đó"
+    }
   },
   "homepage": {
     "homepageCard": {
@@ -1657,7 +1675,6 @@
       "alt": "Alt",
       "shift": "Shift",
       "win": "Win",
-      "done": "Xong",
       "keyboard": "Bàn phím",
       "esc": "Esc",
       "tab": "Tab",
@@ -1668,13 +1685,12 @@
       "enter": "Enter",
       "fn": "Fn",
       "settings": "Cài đặt",
-      "remoteSettings": "Cài đặt từ xa",
+      "remoteSettings": "Cài đặt máy tính từ xa",
       "mouseMode": "Chế độ chuột",
       "touch": "Chạm",
       "trackpad": "Bàn di chuột",
       "tapWhereYouWantTo": "Chạm vào nơi bạn muốn nhấp. Giữ để nhấp chuột phải, kéo để di chuyển.",
       "dragToMoveThePointer": "Kéo để di chuyển con trỏ. Chạm để nhấp, chạm hai ngón tay để nhấp chuột phải, chạm rồi kéo để di chuyển.",
-      "zoomXPinchAnywhereTo": "Thu phóng: {{value}}x. Chụm ngón tay ở bất kỳ đâu để thu phóng",
       "reset": "Đặt lại",
       "cancel": "Hủy",
       "connect": "Kết nối",
@@ -1686,12 +1702,25 @@
       "upArrow": "Mũi tên lên",
       "downArrow": "Mũi tên xuống",
       "rightArrow": "Mũi tên phải",
-      "rdpSignIn": "Đăng nhập RDP"
+      "rdpSignIn": "Đăng nhập RDP",
+      "hideKeyboard": "Ẩn bàn phím",
+      "pgUp": "PgUp",
+      "pgDn": "PgDn",
+      "cad": "CAD",
+      "ctrlAltDel": "Ctrl+Alt+Del",
+      "pressWin": "Nhấn phím Win",
+      "leftButtonKey": "L",
+      "middleButtonKey": "M",
+      "rightButtonKey": "R",
+      "leftButton": "Giữ nút chuột trái",
+      "middleButton": "Giữ nút chuột giữa",
+      "rightButton": "Giữ nút chuột phải",
+      "zoom": "Thu phóng: {{value}}x",
+      "pinchToZoom": "Chụm ngón tay ở bất kỳ đâu để thu phóng"
     },
     "theRemoteDesktopDropped": "Màn hình từ xa đã ngắt kết nối",
     "theyWillNotBeSaved": "{{errorMessage}} Chúng sẽ không được lưu.",
     "enterCredentialsForTheyWill": "Nhập thông tin đăng nhập cho {{title}}. Chúng sẽ không được lưu.",
-    "connecting": "Đang kết nối",
     "connectionFailed": "Kết nối thất bại",
     "disconnected": "Đã ngắt kết nối",
     "reconnect": "Kết nối lại",
@@ -1706,7 +1735,8 @@
     "theRemoteRefusedTheSaved": "Máy từ xa đã từ chối thông tin đăng nhập đã lưu. Kiểm tra thông tin đăng nhập RDP trên máy chủ này.",
     "remoteSessionFailed": "Phiên từ xa thất bại",
     "remoteSessionReturnedAnInvalid": "Phiên từ xa trả về thông điệp không hợp lệ",
-    "failedToLoadTheRemote": "Không thể tải ứng dụng khách màn hình từ xa"
+    "failedToLoadTheRemote": "Không thể tải ứng dụng khách màn hình từ xa",
+    "connectingTo": "Đang kết nối {{protocol}}"
   },
   "services": {
     "journalView": {
@@ -1775,7 +1805,6 @@
     },
     "register": {
       "snippets": "Mảnh lệnh",
-      "snippets2": "MẢNH LỆNH",
       "savedCommandsToRunOn": "Các lệnh đã lưu để chạy trên bất kỳ máy chủ nào"
     },
     "runHosts": {
@@ -1805,7 +1834,8 @@
       "addSnippetsInSettingsSnippets": "Thêm mảnh lệnh trong Cài đặt, Mảnh lệnh",
       "run": "Chạy",
       "insertWithoutRunning": "Chèn mà không chạy",
-      "copy": "Sao chép"
+      "copy": "Sao chép",
+      "copied": "Đã sao chép"
     },
     "snippetsCard": {
       "snippets": "Mảnh lệnh",
@@ -1878,7 +1908,8 @@
         "typeWithoutRunning": "Nhập mà không chạy",
         "copy": "Sao chép",
         "delete": "Xóa",
-        "historyCleared": "Đã xóa lịch sử"
+        "historyCleared": "Đã xóa lịch sử",
+        "copied": "Đã sao chép"
       },
       "suggestionStrip": {
         "use": "Sử dụng {{command}}"
@@ -1925,11 +1956,6 @@
       "removeVariable": "Xóa biến",
       "addVariable": "Thêm biến"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "BÀN PHÍM"
-      }
-    },
     "keys": {
       "edit": {
         "row": "Hàng",
@@ -1951,7 +1977,6 @@
       "keyLayoutEditor": {
         "ctrl": "Ctrl+{{value}}",
         "cancel": "Hủy",
-        "remove": "Xóa {{what}}?",
         "remove2": "Xóa",
         "dragToReorder": "Kéo để sắp xếp lại",
         "rowName": "Tên hàng",
@@ -1977,7 +2002,19 @@
         "letter": "Chữ cái",
         "command": "Lệnh",
         "text": "Văn bản",
-        "resetToDefault": "Đặt lại về mặc định"
+        "resetToDefault": "Đặt lại về mặc định",
+        "removeRow": "Xóa hàng {{name}}?",
+        "removeGroup": "Xóa nhóm {{name}}?",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "Phím điều chỉnh",
+          "ctrl": "Ctrl",
+          "actions": "Hành động",
+          "function": "Chức năng",
+          "keys": "Phím",
+          "symbols": "Ký tự",
+          "other": "Khác"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "Thay đổi phím trong Cài đặt, Bàn phím"
@@ -2042,7 +2079,7 @@
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal và keepalive",
-      "history": "LỊCH SỬ",
+      "history": "Lịch sử",
       "find": "Tìm kiếm",
       "tmuxWindows": "cửa sổ tmux",
       "connectionLog": "Nhật ký kết nối",
@@ -2054,7 +2091,10 @@
       "wholeWord": "Toàn bộ từ",
       "regularExpression": "Biểu thức chính quy",
       "find": "Tìm",
-      "closeFind": "Đóng tìm kiếm"
+      "closeFind": "Đóng tìm kiếm",
+      "previous": "Trước",
+      "next": "Tiếp",
+      "hit": "{{index}} / {{total}}"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2089,7 +2129,8 @@
       "scrollToBottom": "Cuộn xuống cuối",
       "onlyWebLinksCanOpen": "Chỉ có thể mở liên kết web từ terminal",
       "couldNotOpenLink": "Không thể mở liên kết",
-      "copiedFromTheTerminal": "Đã sao chép từ terminal"
+      "copiedFromTheTerminal": "Đã sao chép từ terminal",
+      "copied": "Đã sao chép"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2194,16 +2235,16 @@
       "keyPassphrase": "Mật khẩu khóa"
     },
     "sSHAuthDialog": {
-      "sshAuthenticationRequired": "Yêu cầu xác thực SSH",
+      "sshAuthenticationRequired": "Cần đăng nhập SSH",
       "cancel": "Hủy",
       "connect": "Kết nối",
       "password": "Mật khẩu",
       "sshKey": "Khóa SSH",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\nDán khóa riêng của bạn vào đây...\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "Mật khẩu khóa (tùy chọn)",
-      "keyboardInteractiveAuthIsNot": "Xác thực tương tác bàn phím không khả dụng. Nhập thông tin đăng nhập trực tiếp.",
-      "authenticationFailedPleaseReEnter": "Xác thực thất bại. Vui lòng nhập lại thông tin đăng nhập của bạn.",
-      "connectionTimedOutPleaseTry": "Kết nối hết giờ. Vui lòng thử lại với thông tin đăng nhập của bạn."
+      "keyboardInteractiveAuthIsNot": "Máy chủ này không thể yêu cầu đăng nhập tự động. Vui lòng nhập thông tin đăng nhập tại đây.",
+      "authenticationFailedPleaseReEnter": "Đăng nhập thất bại. Vui lòng thử lại.",
+      "connectionTimedOutPleaseTry": "Kết nối đã hết thời gian chờ. Vui lòng thử lại với thông tin đăng nhập của bạn."
     },
     "tailscaleCheckDialog": {
       "tailscaleSshCheck": "Kiểm tra SSH Tailscale",
@@ -2222,18 +2263,18 @@
       "password": "Mật khẩu",
       "pasteCode": "Dán mã",
       "passwordRequired": "Yêu cầu mật khẩu",
-      "twoFactorAuthentication": "Xác thực hai yếu tố",
+      "twoFactorAuthentication": "Đăng nhập xác thực hai yếu tố",
       "enterYourPasswordToContinue": "Nhập mật khẩu của bạn để tiếp tục.",
       "enterThe6DigitCode": "Nhập mã 6 chữ số từ ứng dụng xác thực của bạn."
     },
     "warpgateDialog": {
-      "warpgateAuthentication": "Xác thực Warpgate",
-      "authenticateViaTheWarpgatePortal": "Xác thực qua cổng Warpgate, sau đó nhấn Tiếp tục.",
+      "warpgateAuthentication": "Đăng nhập Warpgate",
+      "authenticateViaTheWarpgatePortal": "Đăng nhập trên trang Warpgate, sau đó nhấn Tiếp tục.",
       "cancel": "Hủy",
       "openBrowser": "Mở trình duyệt",
       "continue": "Tiếp tục",
       "securityKey": "Khóa bảo mật",
-      "authUrl": "URL xác thực",
+      "authUrl": "Trang đăng nhập",
       "copied": "Đã sao chép",
       "copy": "Sao chép",
       "urlCopied": "Đã sao chép URL",

@@ -503,7 +503,8 @@
         "password": "Geslo",
         "sshKey": "SSH ključ",
         "pastePrivateKey": "Prilepi zasebni ključ",
-        "keyPassphraseOptional": "Geslo za ključ (izbirno)"
+        "keyPassphraseOptional": "Geslo za ključ (izbirno)",
+        "secondsLeft": "{{totpCountdown}} s do izteka"
       },
       "connectionError": {
         "tryAgain": "Poskusi znova",
@@ -541,6 +542,9 @@
         "warpgateAuthenticationFailed": "Preverjanje pristnosti Warpgate ni uspelo",
         "authenticationCancelled": "Preverjanje pristnosti preklicano"
       }
+    },
+    "sideList": {
+      "title": "Utripki in zgodovina"
     }
   },
   "shortcuts": {
@@ -1014,9 +1018,7 @@
       "followTheTerminal": "Sledi konzoli",
       "goToTheTerminalS": "Pojdi v mapo konzole",
       "cdTheTerminalHere": "cd konzole sem",
-      "folderHistory": "Zgodovina map",
-      "mostUsedFirstThenRecent": "Najprej najbolj uporabljane, nato nedavne",
-      "noFoldersYet": "Še ni map"
+      "folderHistory": "Zgodovina map"
     },
     "connection": {
       "useFileBackend": {
@@ -1033,11 +1035,7 @@
     "couldNotOpenThisFolder": "Te mape ni bilo mogoče odpreti",
     "couldNotSaveToThe": "Ni bilo mogoče shraniti v mapo",
     "failed": "{{label}} ni uspelo",
-    "uploading": "Nalaganje {{name}}",
-    "uploadingFiles": "Nalaganje {{count}} datotek",
-    "downloadingToFilesOnMy": "Prenašanje v Datoteke, Na mojem iPhoneu, Termix",
-    "downloading": "Prenašanje {{name}}",
-    "downloadingFiles": "Prenašanje {{count}} datotek",
+    "downloadingToFilesOnMy": "Prenosi se shranijo v Datoteke, Na mojem iPhoneu, Termix",
     "openALargeFile": "Odpreti veliko datoteko?",
     "isBigForAEditor": "{{name}} je velik za urejevalnik na {{deviceWord}}. Lahko bo počasen.",
     "open": "Odpri",
@@ -1077,9 +1075,7 @@
     "filterByName": "Filtriraj po imenu",
     "closeSearch": "Zapri iskanje",
     "search": "Iskanje",
-    "changeSort": "Spremeni razvrščanje",
     "paste": "Prilepi {{count}}",
-    "upload": "Naloži",
     "transfers2": "Prenosi",
     "more": "Več",
     "nothingMatches": "Ni ujemajočih se rezultatov",
@@ -1131,7 +1127,11 @@
     "permissionsDialog": {
       "permissions": "Dovoljenja",
       "cancel": "Prekliči",
-      "apply": "Uporabi ({{octal}})"
+      "apply": "Uporabi ({{octal}})",
+      "others": "Drugi",
+      "read": "Branje",
+      "write": "Pisanje",
+      "run": "Zaženi"
     },
     "previewView": {
       "couldNotOpenIt": "Ni mogoče odpreti",
@@ -1155,7 +1155,10 @@
       "notShownForFolders": "Ni prikazano za mape",
       "file": "Datoteka",
       "folder": "Mapa",
-      "link": "Povezava"
+      "link": "Povezava",
+      "counting": "Štetje...",
+      "unknown": "Neznano",
+      "sizeInBytes": "{{size}} ({{bytes}} bajtov)"
     },
     "register": {
       "fileManager": "Upravitelj datotek",
@@ -1183,7 +1186,8 @@
         "paused": "V premoru",
         "done": "Končano",
         "failed": "Napaka",
-        "cancelled": "Preklicano"
+        "cancelled": "Preklicano",
+        "doneOf": "{{done}} od {{total}}"
       }
     },
     "trashView": {
@@ -1198,8 +1202,8 @@
       "close": "Zapri",
       "emptyTrash": "Izprazni smetnjak",
       "trashIsEmpty": "Smetnjak je prazen",
-      "restore": "Obnovi {{name}}",
-      "deleteForGood": "Trajno izbriši {{name}}"
+      "restore2": "Obnovi",
+      "deleteForGood2": "Trajno izbriši"
     },
     "utils": {
       "fileUtils": {
@@ -1216,9 +1220,23 @@
     "actions": {
       "hasMoreThanFilesDownload": "{{name}} vsebuje več kot {{limit}} datotek. Prenesite manjše mape."
     },
-    "downloadingToFilesOnMyIpad": "Prenašanje v Datoteke, Na mojem iPadu, Termix",
+    "downloadingToFilesOnMyIpad": "Prenosi se shranijo v Datoteke, Na mojem iPadu, Termix",
     "size": "Velikost",
-    "date": "Datum"
+    "date": "Datum",
+    "deleting": "Brisanje",
+    "move": "Premakni",
+    "add": "Dodaj",
+    "uploadFiles": "Naloži datoteke",
+    "sortByName": "Razvrsti po imenu",
+    "sortBySize": "Razvrsti po velikosti",
+    "sortByDate": "Razvrsti po datumu",
+    "selectedCount": "{{count}} izbranih",
+    "places": {
+      "places": "Lokacije",
+      "home": "Domov",
+      "root": "Koren",
+      "usedBefore": "Uporabljeni prej"
+    }
   },
   "homepage": {
     "homepageCard": {
@@ -1684,7 +1702,6 @@
       "alt": "Alt",
       "shift": "Shift",
       "win": "Win",
-      "done": "Končano",
       "keyboard": "Tipkovnica",
       "esc": "Esc",
       "tab": "Tab",
@@ -1695,13 +1712,12 @@
       "enter": "Enter",
       "fn": "Fn",
       "settings": "Nastavitve",
-      "remoteSettings": "Oddaljene nastavitve",
+      "remoteSettings": "Nastavitve oddaljene namizne površine",
       "mouseMode": "Način miške",
       "touch": "Dotik",
       "trackpad": "Sledilna ploščica",
       "tapWhereYouWantTo": "Tapnite, kjer želite klikniti. Držite za desni klik, povlecite za vlečenje.",
       "dragToMoveThePointer": "Povlecite za premikanje kazalca. Tapnite za klik, dvakrat tapnite z dvema prstoma za desni klik, tapnite in povlecite za vlečenje.",
-      "zoomXPinchAnywhereTo": "Povečava: {{value}}x. Stisnite kjerkoli za povečavo",
       "reset": "Ponastavi",
       "cancel": "Prekliči",
       "connect": "Poveži",
@@ -1713,12 +1729,25 @@
       "upArrow": "Puščica gor",
       "downArrow": "Puščica dol",
       "rightArrow": "Puščica desno",
-      "rdpSignIn": "RDP prijava"
+      "rdpSignIn": "RDP prijava",
+      "hideKeyboard": "Skrij tipkovnico",
+      "pgUp": "PgUp",
+      "pgDn": "PgDn",
+      "cad": "CAD",
+      "ctrlAltDel": "Ctrl+Alt+Del",
+      "pressWin": "Pritisnite tipko Win",
+      "leftButtonKey": "L",
+      "middleButtonKey": "M",
+      "rightButtonKey": "R",
+      "leftButton": "Držite levi gumb miške",
+      "middleButton": "Držite srednji gumb miške",
+      "rightButton": "Držite desni gumb miške",
+      "zoom": "Povečava: {{value}}x",
+      "pinchToZoom": "Povlecite s prsti za povečavo"
     },
     "theRemoteDesktopDropped": "Oddaljena namizna povezava je prekinjena",
     "theyWillNotBeSaved": "{{errorMessage}} Ne bodo shranjeni.",
     "enterCredentialsForTheyWill": "Vnesite poverilnice za {{title}}. Ne bodo shranjene.",
-    "connecting": "Povezovanje",
     "connectionFailed": "Povezava ni uspela",
     "disconnected": "Prekinjeno",
     "reconnect": "Ponovno poveži",
@@ -1733,7 +1762,8 @@
     "theRemoteRefusedTheSaved": "Oddaljeni strežnik je zavrl shranjeno prijavo. Preverite RDP prijavo na tem gostitelju.",
     "remoteSessionFailed": "Oddaljena seja ni uspela",
     "remoteSessionReturnedAnInvalid": "Oddaljena seja je vrnila neveljavno sporočilo",
-    "failedToLoadTheRemote": "Nalaganje odjemalca oddaljenega namizja ni uspelo"
+    "failedToLoadTheRemote": "Nalaganje odjemalca oddaljenega namizja ni uspelo",
+    "connectingTo": "Povezovanje {{protocol}}"
   },
   "services": {
     "journalView": {
@@ -1802,7 +1832,6 @@
     },
     "register": {
       "snippets": "Utripki",
-      "snippets2": "UTRIPKI",
       "savedCommandsToRunOn": "Shranjeni ukazi za izvajanje na katerem koli gostitelju"
     },
     "runHosts": {
@@ -1838,7 +1867,8 @@
       "addSnippetsInSettingsSnippets": "Dodaj utripke v Nastavitve, Utripki",
       "run": "Izvedi",
       "insertWithoutRunning": "Vstavi brez izvajanja",
-      "copy": "Kopiraj"
+      "copy": "Kopiraj",
+      "copied": "Kopirano"
     },
     "snippetsCard": {
       "snippets": "Utripki",
@@ -1914,7 +1944,8 @@
         "typeWithoutRunning": "Vpiši brez izvedbe",
         "copy": "Kopiraj",
         "delete": "Izbriši",
-        "historyCleared": "Zgodovina je očiščena"
+        "historyCleared": "Zgodovina je očiščena",
+        "copied": "Kopirano"
       },
       "suggestionStrip": {
         "use": "Uporabi {{command}}"
@@ -1961,11 +1992,6 @@
       "removeVariable": "Odstrani spremenljivko",
       "addVariable": "Dodaj spremenljivko"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "KLAVIATURA"
-      }
-    },
     "keys": {
       "edit": {
         "row": "Vrstica",
@@ -1987,7 +2013,6 @@
       "keyLayoutEditor": {
         "ctrl": "Ctrl+{{value}}",
         "cancel": "Prekliči",
-        "remove": "Odstraniti {{what}}?",
         "remove2": "Odstrani",
         "dragToReorder": "Povlecite za spremembo vrstnega reda",
         "rowName": "Ime vrstice",
@@ -2013,7 +2038,19 @@
         "letter": "Črka",
         "command": "Ukaz",
         "text": "Besedilo",
-        "resetToDefault": "Ponastavi na privzeto"
+        "resetToDefault": "Ponastavi na privzeto",
+        "removeRow": "Želite odstraniti vrstico {{name}}?",
+        "removeGroup": "Želite odstraniti skupino {{name}}?",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "Spremenilniki",
+          "ctrl": "Ctrl",
+          "actions": "Dejanja",
+          "function": "Funkcijske tipke",
+          "keys": "Tipke",
+          "symbols": "Simboli",
+          "other": "Drugo"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "Spremenite tipke v Nastavitvah, Tipkovnica"
@@ -2078,7 +2115,7 @@
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal in ohranjanje povezave",
-      "history": "ZGODOVINA",
+      "history": "Zgodovina",
       "find": "Poišči",
       "tmuxWindows": "tmux okna",
       "connectionLog": "Dnevnik povezav",
@@ -2090,7 +2127,10 @@
       "wholeWord": "Celotna beseda",
       "regularExpression": "Redni izraz",
       "find": "Poišči",
-      "closeFind": "Zapri iskanje"
+      "closeFind": "Zapri iskanje",
+      "previous": "Prejšnji",
+      "next": "Naslednji",
+      "hit": "{{index}} od {{total}}"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2125,7 +2165,8 @@
       "scrollToBottom": "Pomakni se na dno",
       "onlyWebLinksCanOpen": "Iz terminala lahko odprete le spletne povezave",
       "couldNotOpenLink": "Povezave ni bilo mogoče odpreti",
-      "copiedFromTheTerminal": "Kopirano iz terminala"
+      "copiedFromTheTerminal": "Kopirano iz terminala",
+      "copied": "Kopirano"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2229,22 +2270,22 @@
       "hostFingerprint": "Odtis prsta gostitelja"
     },
     "passphraseDialog": {
-      "passphraseRequired": "Potrebna geselska fraza",
+      "passphraseRequired": "Potrebna je geselska fraza",
       "enterThePassphraseForYour": "Vnesite geselsko frazo za vaš SSH ključ.",
       "cancel": "Prekliči",
       "connect": "Poveži",
       "keyPassphrase": "Geselska fraza ključa"
     },
     "sSHAuthDialog": {
-      "sshAuthenticationRequired": "Potrebna je SSH overitev",
+      "sshAuthenticationRequired": "Potrebna je SSH prijava",
       "cancel": "Prekliči",
       "connect": "Poveži",
       "password": "Geslo",
       "sshKey": "SSH ključ",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\nSem prilepite svoj zasebni ključ …\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "Geselska fraza ključa (izbirno)",
-      "keyboardInteractiveAuthIsNot": "Interaktivna overitev s tipkovnico ni na voljo. Vnesite poverilnice neposredno.",
-      "authenticationFailedPleaseReEnter": "Overitev ni uspela. Ponovno vnesite svoje poverilnice.",
+      "keyboardInteractiveAuthIsNot": "Ta strežnik ne more sam zahtevati prijave. Vnesite jo tukaj.",
+      "authenticationFailedPleaseReEnter": "Prijava ni uspela. Poskusite znova.",
       "connectionTimedOutPleaseTry": "Povezava je potekla. Poskusite znova s svojimi poverilnicami."
     },
     "tailscaleCheckDialog": {
@@ -2263,19 +2304,19 @@
       "verify": "Preveri",
       "password": "Geslo",
       "pasteCode": "Prilepi kodo",
-      "passwordRequired": "Geslo je obvezno",
+      "passwordRequired": "Potrebno je geslo",
       "twoFactorAuthentication": "Dvofaktorska preverjanje",
       "enterYourPasswordToContinue": "Vnesite geslo za nadaljevanje.",
       "enterThe6DigitCode": "Vnesite 6-mestno kodo iz aplikacije za preverjanje pristnosti."
     },
     "warpgateDialog": {
-      "warpgateAuthentication": "Preverjanje pristnosti Warpgate",
-      "authenticateViaTheWarpgatePortal": "Preverite pristnost prek portala Warpgate, nato pa pritisnite Nadaljuj.",
+      "warpgateAuthentication": "Prijava v Warpgate",
+      "authenticateViaTheWarpgatePortal": "Prijavite se na strani Warpgate, nato pa kliknite Nadaljuj.",
       "cancel": "Prekliči",
       "openBrowser": "Odpri brskalnik",
       "continue": "Nadaljuj",
       "securityKey": "Varnostni ključ",
-      "authUrl": "URL za preverjanje",
+      "authUrl": "Prijava stran",
       "copied": "Kopirano",
       "copy": "Kopiraj",
       "urlCopied": "URL je kopiran",

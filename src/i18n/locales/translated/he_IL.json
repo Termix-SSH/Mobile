@@ -501,7 +501,8 @@
         "password": "סיסמה",
         "sshKey": "מפתח SSH",
         "pastePrivateKey": "הדבק מפתח פרטי",
-        "keyPassphraseOptional": "מילת צופן של מפתח (אופציונלי)"
+        "keyPassphraseOptional": "מילת צופן של מפתח (אופציונלי)",
+        "secondsLeft": "{{totpCountdown}} שניות נותרו"
       },
       "connectionError": {
         "tryAgain": "נסה שוב",
@@ -539,6 +540,9 @@
         "warpgateAuthenticationFailed": "אימות Warpgate נכשל",
         "authenticationCancelled": "האימות בוטל"
       }
+    },
+    "sideList": {
+      "title": "קטעי קוד והיסטוריה"
     }
   },
   "shortcuts": {
@@ -1007,9 +1011,7 @@
       "followTheTerminal": "עקוב אחר הטרמינל",
       "goToTheTerminalS": "עבור לתיקייה של הטרמינל",
       "cdTheTerminalHere": "העבר את הטרמינל לכאן",
-      "folderHistory": "היסטוריית תיקיות",
-      "mostUsedFirstThenRecent": "הנפוצים ביותר קודם, ואז האחרונים",
-      "noFoldersYet": "אין תיקיות עדיין"
+      "folderHistory": "היסטוריית תיקיות"
     },
     "connection": {
       "useFileBackend": {
@@ -1026,11 +1028,7 @@
     "couldNotOpenThisFolder": "לא ניתן היה לפתוח תיקייה זו",
     "couldNotSaveToThe": "לא ניתן היה לשמור לתיקייה",
     "failed": "{{label}} נכשל",
-    "uploading": "מעלה את {{name}}",
-    "uploadingFiles": "מעלה {{count}} קבצים",
-    "downloadingToFilesOnMy": "מוריד ל-Files, On My iPhone, Termix",
-    "downloading": "מוריד את {{name}}",
-    "downloadingFiles": "מוריד {{count}} קבצים",
+    "downloadingToFilesOnMy": "ההורדות יישמרו ב-Files, On My iPhone, Termix",
     "openALargeFile": "לפתוח קובץ גדול?",
     "isBigForAEditor": "{{name}} הוא קובץ גדול לעורך {{deviceWord}}. ייתכן שהוא יהיה איטי.",
     "open": "פתח",
@@ -1070,9 +1068,7 @@
     "filterByName": "סינון לפי שם",
     "closeSearch": "סגירת חיפוש",
     "search": "חיפוש",
-    "changeSort": "שינוי מיון",
     "paste": "הדבקה {{count}}",
-    "upload": "העלאה",
     "transfers2": "העברות",
     "more": "עוד",
     "nothingMatches": "אין תוצאות תואמות",
@@ -1124,7 +1120,11 @@
     "permissionsDialog": {
       "permissions": "הרשאות",
       "cancel": "ביטול",
-      "apply": "החל ({{octal}})"
+      "apply": "החל ({{octal}})",
+      "others": "אחרים",
+      "read": "קריאה",
+      "write": "כתיבה",
+      "run": "הרצה"
     },
     "previewView": {
       "couldNotOpenIt": "לא ניתן לפתוח",
@@ -1148,7 +1148,10 @@
       "notShownForFolders": "לא מוצג עבור תיקיות",
       "file": "קובץ",
       "folder": "תיקייה",
-      "link": "קישור"
+      "link": "קישור",
+      "counting": "מספור...",
+      "unknown": "לא ידוע",
+      "sizeInBytes": "{{size}} ({{bytes}} בתים)"
     },
     "register": {
       "fileManager": "מנהל קבצים",
@@ -1176,7 +1179,8 @@
         "paused": "מושהה",
         "done": "הושלם",
         "failed": "נכשל",
-        "cancelled": "בוטל"
+        "cancelled": "בוטל",
+        "doneOf": "{{done}} מתוך {{total}}"
       }
     },
     "trashView": {
@@ -1191,8 +1195,8 @@
       "close": "סגור",
       "emptyTrash": "רוקן פח אשפה",
       "trashIsEmpty": "פח האשפה ריק",
-      "restore": "שחזר את {{name}}",
-      "deleteForGood": "מחק את {{name}} לצמיתות"
+      "restore2": "שחזור",
+      "deleteForGood2": "מחיקה סופית"
     },
     "utils": {
       "fileUtils": {
@@ -1208,9 +1212,23 @@
     "actions": {
       "hasMoreThanFilesDownload": "ב-{{name}} יש יותר מ-{{limit}} קבצים. הורד תיקיות קטנות יותר."
     },
-    "downloadingToFilesOnMyIpad": "מוריד ל-Files, On My iPad, Termix",
+    "downloadingToFilesOnMyIpad": "ההורדות יישמרו ב-Files, On My iPad, Termix",
     "size": "גודל",
-    "date": "תאריך"
+    "date": "תאריך",
+    "deleting": "מחיקה",
+    "move": "העברה",
+    "add": "הוספה",
+    "uploadFiles": "העלאת קבצים",
+    "sortByName": "מייון לפי שם",
+    "sortBySize": "מייון לפי גודל",
+    "sortByDate": "מייון לפי תאריך",
+    "selectedCount": "{{count}} נבחרו",
+    "places": {
+      "places": "מקומות",
+      "home": "בית",
+      "root": "שורש",
+      "usedBefore": "שימש בעבר"
+    }
   },
   "homepage": {
     "homepageCard": {
@@ -1675,7 +1693,6 @@
       "alt": "Alt",
       "shift": "Shift",
       "win": "Win",
-      "done": "בוצע",
       "keyboard": "מקלדת",
       "esc": "Esc",
       "tab": "Tab",
@@ -1686,13 +1703,12 @@
       "enter": "Enter",
       "fn": "Fn",
       "settings": "הגדרות",
-      "remoteSettings": "הגדרות מרחוק",
+      "remoteSettings": "הגדרות שולחן עבודה מרוחק",
       "mouseMode": "מצב עכבר",
       "touch": "מגע",
       "trackpad": "משטח מגע",
       "tapWhereYouWantTo": "גע במקום שבו תרצה ללחוץ. החזק ללחיצה ימנית, וגרור כדי לגרור.",
       "dragToMoveThePointer": "גרור כדי להזיז את הסמן. גע ללחיצה, גע באצבעות ללחיצה ימנית, גע ואז גרור כדי לגרור.",
-      "zoomXPinchAnywhereTo": "תקריב: {{value}}x. צמצם בכל מקום כדי להתקרב",
       "reset": "אפס",
       "cancel": "ביטול",
       "connect": "חיבור",
@@ -1704,12 +1720,25 @@
       "upArrow": "חץ למעלה",
       "downArrow": "חץ למטה",
       "rightArrow": "חץ ימינה",
-      "rdpSignIn": "התחברות RDP"
+      "rdpSignIn": "התחברות RDP",
+      "hideKeyboard": "הסתרת מקלדת",
+      "pgUp": "PgUp",
+      "pgDn": "PgDn",
+      "cad": "CAD",
+      "ctrlAltDel": "Ctrl+Alt+Del",
+      "pressWin": "לחץ על מקש Win",
+      "leftButtonKey": "L",
+      "middleButtonKey": "M",
+      "rightButtonKey": "R",
+      "leftButton": "החזק את לחצן העכבר השמאלי",
+      "middleButton": "החזק את לחצן העכבר האמצעי",
+      "rightButton": "החזק את לחצן העכבר הימני",
+      "zoom": "תקריב: {{value}}x",
+      "pinchToZoom": "הפעל פיצול באצבעות בכל מקום כדי להתקרב"
     },
     "theRemoteDesktopDropped": "החיבור לשולחן העבודה המרוחק נותק",
     "theyWillNotBeSaved": "{{errorMessage}} הם לא יישמרו.",
     "enterCredentialsForTheyWill": "הזן פרטי התחברות עבור {{title}}. הם לא יישמרו.",
-    "connecting": "מתחבר",
     "connectionFailed": "החיבור נכשל",
     "disconnected": "נותק",
     "reconnect": "חבר מחדש",
@@ -1724,7 +1753,8 @@
     "theRemoteRefusedTheSaved": "המארח המרוחק דחה את פרטי ההתחברות השמורים. בדוק את פרטי ההתחברות ל-RDP במארח זה.",
     "remoteSessionFailed": "הפעלה מרחוק נכשלה",
     "remoteSessionReturnedAnInvalid": "הפעלה מרחוק החזירה הודעה לא תקינה",
-    "failedToLoadTheRemote": "טעינת לקוח שולחן העבודה המרוחק נכשלה"
+    "failedToLoadTheRemote": "טעינת לקוח שולחן העבודה המרוחק נכשלה",
+    "connectingTo": "מתחבר {{protocol}}"
   },
   "services": {
     "journalView": {
@@ -1793,7 +1823,6 @@
     },
     "register": {
       "snippets": "קטעי קוד",
-      "snippets2": "קטעי קוד",
       "savedCommandsToRunOn": "פקודות שמורות להרצה על כל מארח"
     },
     "runHosts": {
@@ -1827,7 +1856,8 @@
       "addSnippetsInSettingsSnippets": "הוסף קטעי קוד בהגדרות, קטעי קוד",
       "run": "הרץ",
       "insertWithoutRunning": "הכנס ללא הרצה",
-      "copy": "העתק"
+      "copy": "העתק",
+      "copied": "הועתק"
     },
     "snippetsCard": {
       "snippets": "קטעי קוד",
@@ -1902,7 +1932,8 @@
         "typeWithoutRunning": "הקלד ללא הרצה",
         "copy": "העתק",
         "delete": "מחק",
-        "historyCleared": "ההיסטוריה נוקתה"
+        "historyCleared": "ההיסטוריה נוקתה",
+        "copied": "הועתק"
       },
       "suggestionStrip": {
         "use": "השתמש ב-{{command}}"
@@ -1949,11 +1980,6 @@
       "removeVariable": "הסר משתנה",
       "addVariable": "הוסף משתנה"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "מקלדת"
-      }
-    },
     "keys": {
       "edit": {
         "row": "שורה",
@@ -1975,7 +2001,6 @@
       "keyLayoutEditor": {
         "ctrl": "Ctrl+{{value}}",
         "cancel": "ביטול",
-        "remove": "להסיר את {{what}}?",
         "remove2": "הסר",
         "dragToReorder": "גרור לסידור מחדש",
         "rowName": "שם שורה",
@@ -2001,7 +2026,19 @@
         "letter": "אות",
         "command": "פקודה",
         "text": "טקסט",
-        "resetToDefault": "איפוס לברירת מחדל"
+        "resetToDefault": "איפוס לברירת מחדל",
+        "removeRow": "להסיר את השורה {{name}}?",
+        "removeGroup": "להסיר את הקבוצה {{name}}?",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "משתנים",
+          "ctrl": "Ctrl",
+          "actions": "פעולות",
+          "function": "פונקציה",
+          "keys": "מקשים",
+          "symbols": "סמלים",
+          "other": "אחר"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "שנה מקשים בהגדרות, מקלדת"
@@ -2066,7 +2103,7 @@
     "register": {
       "terminal": "טרמינל",
       "terminalAndKeepalive": "טרמינל ושמירה על חיבור",
-      "history": "HISTORY",
+      "history": "היסטוריה",
       "find": "חפש",
       "tmuxWindows": "חלונות tmux",
       "connectionLog": "יומן חיבורים",
@@ -2078,7 +2115,10 @@
       "wholeWord": "מילה שלמה",
       "regularExpression": "ביטוי רגולרי",
       "find": "חיפוש",
-      "closeFind": "סגירת חיפוש"
+      "closeFind": "סגירת חיפוש",
+      "previous": "קודם",
+      "next": "הבא",
+      "hit": "{{index}} מתוך {{total}}"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2113,7 +2153,8 @@
       "scrollToBottom": "גלילה לתחתית",
       "onlyWebLinksCanOpen": "רק קישורים אינטרנט יכולים להיפתח מהטרמינל",
       "couldNotOpenLink": "לא ניתן לפתוח את הקישור",
-      "copiedFromTheTerminal": "הועתק מהטרמינל"
+      "copiedFromTheTerminal": "הועתק מהטרמינל",
+      "copied": "הועתק"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2215,23 +2256,23 @@
       "hostFingerprint": "טביעת אצבע של המכשיר"
     },
     "passphraseDialog": {
-      "passphraseRequired": "נדרש סיסמת הגנה",
+      "passphraseRequired": "נדרשת משפט סיסמה",
       "enterThePassphraseForYour": "הזן את סיסמת ההגנה למפתח ה-SSH שלך.",
       "cancel": "ביטול",
       "connect": "התחבר",
       "keyPassphrase": "סיסמת הגנה למפתח"
     },
     "sSHAuthDialog": {
-      "sshAuthenticationRequired": "נדרש אימות SSH",
+      "sshAuthenticationRequired": "נדרש כניסה ל-SSH",
       "cancel": "ביטול",
       "connect": "התחבר",
       "password": "סיסמה",
       "sshKey": "מפתח SSH",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\nהדבק כאן את המפתח הפרטי שלך...\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "סיסמת הגנה למפתח (אופציונלי)",
-      "keyboardInteractiveAuthIsNot": "אימות אינטראקטיבי דרך המקלדת אינו זמין. הזן פרטי התחברות ישירות.",
-      "authenticationFailedPleaseReEnter": "האימות נכשל. אנא הזן מחדש את פרטי ההתחברות שלך.",
-      "connectionTimedOutPleaseTry": "פג תוקף החיבור. אנא נסה שוב עם פרטי ההתחברות שלך."
+      "keyboardInteractiveAuthIsNot": "מארח זה אינו יכול לבקש פרטי כניסה בעצמו. הזן אותם כאן.",
+      "authenticationFailedPleaseReEnter": "הכניסה נכשלה. נסה שוב.",
+      "connectionTimedOutPleaseTry": "פסק זמן לחיבור. נסה שוב עם פרטי הכניסה שלך."
     },
     "tailscaleCheckDialog": {
       "tailscaleSshCheck": "בדיקת SSH של Tailscale",
@@ -2250,18 +2291,18 @@
       "password": "סיסמה",
       "pasteCode": "הדבקת קוד",
       "passwordRequired": "נדרשת סיסמה",
-      "twoFactorAuthentication": "אימות דו-שלבי",
+      "twoFactorAuthentication": "כניסה דו-שלבית",
       "enterYourPasswordToContinue": "הזן את הסיסמה שלך כדי להמשיך.",
       "enterThe6DigitCode": "הזן את הקוד בן 6 הספרות מאפליקציית האימות שלך."
     },
     "warpgateDialog": {
-      "warpgateAuthentication": "אימות Warpgate",
-      "authenticateViaTheWarpgatePortal": "בצע אימות דרך פורטל Warpgate, ואז לחץ על המשך.",
+      "warpgateAuthentication": "כניסה ל-Warpgate",
+      "authenticateViaTheWarpgatePortal": "התחבר לדף Warpgate, ואז לחץ על המשך.",
       "cancel": "ביטול",
-      "openBrowser": "פתיחת דפדפן",
+      "openBrowser": "פתח דפדפן",
       "continue": "המשך",
       "securityKey": "מפתח אבטחה",
-      "authUrl": "כתובת אימות",
+      "authUrl": "דף כניסה",
       "copied": "הועתק",
       "copy": "העתקה",
       "urlCopied": "ה-URL הועתק",

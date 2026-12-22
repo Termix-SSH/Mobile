@@ -497,7 +497,8 @@
         "password": "密码",
         "sshKey": "SSH 密钥",
         "pastePrivateKey": "粘贴私钥",
-        "keyPassphraseOptional": "密钥短语（可选）"
+        "keyPassphraseOptional": "密钥短语（可选）",
+        "secondsLeft": "{{totpCountdown}}秒后过期"
       },
       "connectionError": {
         "tryAgain": "重试",
@@ -535,6 +536,9 @@
         "warpgateAuthenticationFailed": "Warpgate 身份验证失败",
         "authenticationCancelled": "身份验证已取消"
       }
+    },
+    "sideList": {
+      "title": "代码片段与历史记录"
     }
   },
   "shortcuts": {
@@ -992,9 +996,7 @@
       "followTheTerminal": "跟随终端",
       "goToTheTerminalS": "前往终端所在文件夹",
       "cdTheTerminalHere": "将终端切换到此目录",
-      "folderHistory": "文件夹历史记录",
-      "mostUsedFirstThenRecent": "按使用频率排序，最近使用的排在后面",
-      "noFoldersYet": "暂无文件夹"
+      "folderHistory": "文件夹历史记录"
     },
     "connection": {
       "useFileBackend": {
@@ -1011,11 +1013,7 @@
     "couldNotOpenThisFolder": "无法打开此文件夹",
     "couldNotSaveToThe": "无法保存到文件夹",
     "failed": "{{label}} 失败",
-    "uploading": "正在上传 {{name}}",
-    "uploadingFiles": "正在上传 {{count}} 个文件",
-    "downloadingToFilesOnMy": "正在下载到“文件”应用中的“我的 iPhone” > “Termix”",
-    "downloading": "正在下载 {{name}}",
-    "downloadingFiles": "正在下载 {{count}} 个文件",
+    "downloadingToFilesOnMy": "下载文件将保存至“文件”App中的“我的 iPhone” > Termix",
     "openALargeFile": "要打开这个大文件吗？",
     "isBigForAEditor": "{{name}} 对于 {{deviceWord}} 编辑器来说太大了，可能会导致运行缓慢。",
     "open": "打开",
@@ -1055,9 +1053,7 @@
     "filterByName": "按名称筛选",
     "closeSearch": "关闭搜索",
     "search": "搜索",
-    "changeSort": "更改排序",
     "paste": "粘贴 {{count}} 项",
-    "upload": "上传",
     "transfers2": "传输",
     "more": "更多",
     "nothingMatches": "无匹配项",
@@ -1109,7 +1105,11 @@
     "permissionsDialog": {
       "permissions": "权限",
       "cancel": "取消",
-      "apply": "应用 ({{octal}})"
+      "apply": "应用 ({{octal}})",
+      "others": "其他用户",
+      "read": "读取",
+      "write": "写入",
+      "run": "执行"
     },
     "previewView": {
       "couldNotOpenIt": "无法打开",
@@ -1133,7 +1133,10 @@
       "notShownForFolders": "文件夹不显示此项",
       "file": "文件",
       "folder": "文件夹",
-      "link": "链接"
+      "link": "链接",
+      "counting": "正在统计...",
+      "unknown": "未知",
+      "sizeInBytes": "{{size}}（{{bytes}} 字节）"
     },
     "register": {
       "fileManager": "文件管理器",
@@ -1161,7 +1164,8 @@
         "paused": "已暂停",
         "done": "已完成",
         "failed": "失败",
-        "cancelled": "已取消"
+        "cancelled": "已取消",
+        "doneOf": "{{done}} / {{total}}"
       }
     },
     "trashView": {
@@ -1176,8 +1180,8 @@
       "close": "关闭",
       "emptyTrash": "清空回收站",
       "trashIsEmpty": "回收站为空",
-      "restore": "恢复 {{name}}",
-      "deleteForGood": "永久删除 {{name}}"
+      "restore2": "恢复",
+      "deleteForGood2": "永久删除"
     },
     "utils": {
       "fileUtils": {
@@ -1191,9 +1195,23 @@
     "actions": {
       "hasMoreThanFilesDownload": "{{name}} 包含超过 {{limit}} 个文件。请下载较小的文件夹。"
     },
-    "downloadingToFilesOnMyIpad": "正在下载至“文件”App 中的“我的 iPad” > Termix",
+    "downloadingToFilesOnMyIpad": "下载文件将保存至“文件”App中的“我的 iPad” > Termix",
     "size": "大小",
-    "date": "日期"
+    "date": "日期",
+    "deleting": "正在删除",
+    "move": "移动",
+    "add": "添加",
+    "uploadFiles": "上传文件",
+    "sortByName": "按名称排序",
+    "sortBySize": "按大小排序",
+    "sortByDate": "按日期排序",
+    "selectedCount": "已选择 {{count}} 项",
+    "places": {
+      "places": "位置",
+      "home": "主目录",
+      "root": "根目录",
+      "usedBefore": "最近使用"
+    }
   },
   "homepage": {
     "homepageCard": {
@@ -1656,7 +1674,6 @@
       "alt": "Alt",
       "shift": "Shift",
       "win": "Win",
-      "done": "完成",
       "keyboard": "键盘",
       "esc": "Esc",
       "tab": "Tab",
@@ -1667,13 +1684,12 @@
       "enter": "Enter",
       "fn": "Fn",
       "settings": "设置",
-      "remoteSettings": "远程设置",
+      "remoteSettings": "远程桌面设置",
       "mouseMode": "鼠标模式",
       "touch": "触控",
       "trackpad": "触控板",
       "tapWhereYouWantTo": "点击要单击的位置。长按右键单击，拖动以拖拽。",
       "dragToMoveThePointer": "拖动以移动指针。单击左键，双指点击右键，点击后拖动以拖拽。",
-      "zoomXPinchAnywhereTo": "缩放：{{value}}x。在任意位置捏合以缩放",
       "reset": "重置",
       "cancel": "取消",
       "connect": "连接",
@@ -1685,12 +1701,25 @@
       "upArrow": "上箭头",
       "downArrow": "下箭头",
       "rightArrow": "右箭头",
-      "rdpSignIn": "RDP 登录"
+      "rdpSignIn": "RDP 登录",
+      "hideKeyboard": "隐藏键盘",
+      "pgUp": "PgUp",
+      "pgDn": "PgDn",
+      "cad": "CAD",
+      "ctrlAltDel": "Ctrl+Alt+Del",
+      "pressWin": "按下 Win 键",
+      "leftButtonKey": "L",
+      "middleButtonKey": "M",
+      "rightButtonKey": "R",
+      "leftButton": "按住鼠标左键",
+      "middleButton": "按住鼠标中键",
+      "rightButton": "按住鼠标右键",
+      "zoom": "缩放：{{value}}x",
+      "pinchToZoom": "双指捏合以缩放"
     },
     "theRemoteDesktopDropped": "远程桌面已断开",
     "theyWillNotBeSaved": "{{errorMessage}} 它们不会被保存。",
     "enterCredentialsForTheyWill": "输入 {{title}} 的凭据。它们不会被保存。",
-    "connecting": "正在连接",
     "connectionFailed": "连接失败",
     "disconnected": "已断开连接",
     "reconnect": "重新连接",
@@ -1705,7 +1734,8 @@
     "theRemoteRefusedTheSaved": "远程端拒绝了保存的登录信息。请检查此主机上的 RDP 登录设置。",
     "remoteSessionFailed": "远程会话失败",
     "remoteSessionReturnedAnInvalid": "远程会话返回了无效消息",
-    "failedToLoadTheRemote": "加载远程桌面客户端失败"
+    "failedToLoadTheRemote": "加载远程桌面客户端失败",
+    "connectingTo": "正在连接 {{protocol}}"
   },
   "services": {
     "journalView": {
@@ -1774,7 +1804,6 @@
     },
     "register": {
       "snippets": "代码片段",
-      "snippets2": "代码片段",
       "savedCommandsToRunOn": "保存的命令，可在任意主机上运行"
     },
     "runHosts": {
@@ -1804,7 +1833,8 @@
       "addSnippetsInSettingsSnippets": "在“设置”>“代码片段”中添加代码片段",
       "run": "运行",
       "insertWithoutRunning": "插入而不运行",
-      "copy": "复制"
+      "copy": "复制",
+      "copied": "已复制"
     },
     "snippetsCard": {
       "snippets": "代码片段",
@@ -1877,7 +1907,8 @@
         "typeWithoutRunning": "输入但不运行",
         "copy": "复制",
         "delete": "删除",
-        "historyCleared": "历史记录已清除"
+        "historyCleared": "历史记录已清除",
+        "copied": "已复制"
       },
       "suggestionStrip": {
         "use": "使用 {{command}}"
@@ -1924,11 +1955,6 @@
       "removeVariable": "移除变量",
       "addVariable": "添加变量"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "键盘"
-      }
-    },
     "keys": {
       "edit": {
         "row": "行",
@@ -1950,7 +1976,6 @@
       "keyLayoutEditor": {
         "ctrl": "Ctrl+{{value}}",
         "cancel": "取消",
-        "remove": "移除 {{what}}？",
         "remove2": "移除",
         "dragToReorder": "拖拽以重新排序",
         "rowName": "行名称",
@@ -1976,7 +2001,19 @@
         "letter": "字母",
         "command": "命令",
         "text": "文本",
-        "resetToDefault": "恢复默认"
+        "resetToDefault": "恢复默认",
+        "removeRow": "要移除“{{name}}”行吗？",
+        "removeGroup": "要移除“{{name}}”组吗？",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "修饰键",
+          "ctrl": "Ctrl",
+          "actions": "操作",
+          "function": "功能键",
+          "keys": "按键",
+          "symbols": "符号",
+          "other": "其他"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "在“设置”>“键盘”中更改按键"
@@ -2053,7 +2090,10 @@
       "wholeWord": "全字匹配",
       "regularExpression": "正则表达式",
       "find": "查找",
-      "closeFind": "关闭查找"
+      "closeFind": "关闭查找",
+      "previous": "上一个",
+      "next": "下一个",
+      "hit": "{{index}} / {{total}}"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2088,7 +2128,8 @@
       "scrollToBottom": "滚动到底部",
       "onlyWebLinksCanOpen": "只能从终端打开网页链接",
       "couldNotOpenLink": "无法打开链接",
-      "copiedFromTheTerminal": "已从终端复制"
+      "copiedFromTheTerminal": "已从终端复制",
+      "copied": "已复制"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2186,23 +2227,23 @@
       "hostFingerprint": "主机指纹"
     },
     "passphraseDialog": {
-      "passphraseRequired": "需要密码短语",
+      "passphraseRequired": "需要输入密码短语",
       "enterThePassphraseForYour": "输入您 SSH 密钥的密码短语。",
       "cancel": "取消",
       "connect": "连接",
       "keyPassphrase": "密钥密码短语"
     },
     "sSHAuthDialog": {
-      "sshAuthenticationRequired": "需要 SSH 身份验证",
+      "sshAuthenticationRequired": "需要 SSH 登录",
       "cancel": "取消",
       "connect": "连接",
       "password": "密码",
       "sshKey": "SSH 密钥",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\n在此粘贴您的私钥...\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "密钥密码短语（可选）",
-      "keyboardInteractiveAuthIsNot": "键盘交互式身份验证不可用。请直接输入凭据。",
-      "authenticationFailedPleaseReEnter": "身份验证失败。请重新输入您的凭据。",
-      "connectionTimedOutPleaseTry": "连接超时。请使用您的凭据重试。"
+      "keyboardInteractiveAuthIsNot": "此主机无法自行请求登录信息。请在此处输入。",
+      "authenticationFailedPleaseReEnter": "登录失败。请重新输入。",
+      "connectionTimedOutPleaseTry": "连接超时。请使用您的登录信息重试。"
     },
     "tailscaleCheckDialog": {
       "tailscaleSshCheck": "Tailscale SSH 检查",
@@ -2220,19 +2261,19 @@
       "verify": "验证",
       "password": "密码",
       "pasteCode": "粘贴代码",
-      "passwordRequired": "需要密码",
-      "twoFactorAuthentication": "双因素认证",
+      "passwordRequired": "需要输入密码",
+      "twoFactorAuthentication": "双因素登录",
       "enterYourPasswordToContinue": "输入密码以继续。",
       "enterThe6DigitCode": "输入来自身份验证器应用的 6 位代码。"
     },
     "warpgateDialog": {
-      "warpgateAuthentication": "Warpgate 认证",
-      "authenticateViaTheWarpgatePortal": "通过 Warpgate 门户进行认证，然后点按继续。",
+      "warpgateAuthentication": "Warpgate 登录",
+      "authenticateViaTheWarpgatePortal": "请在 Warpgate 页面登录，然后点击继续。",
       "cancel": "取消",
       "openBrowser": "打开浏览器",
       "continue": "继续",
       "securityKey": "安全密钥",
-      "authUrl": "认证 URL",
+      "authUrl": "登录页面",
       "copied": "已复制",
       "copy": "复制",
       "urlCopied": "URL 已复制",

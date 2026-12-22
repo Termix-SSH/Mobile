@@ -497,7 +497,8 @@
         "password": "パスワード",
         "sshKey": "SSH キー",
         "pastePrivateKey": "秘密鍵を貼り付け",
-        "keyPassphraseOptional": "鍵のパスフレーズ（オプション）"
+        "keyPassphraseOptional": "鍵のパスフレーズ（オプション）",
+        "secondsLeft": "{{totpCountdown}}秒後"
       },
       "connectionError": {
         "tryAgain": "再試行",
@@ -535,6 +536,9 @@
         "warpgateAuthenticationFailed": "Warpgate 認証に失敗しました",
         "authenticationCancelled": "認証がキャンセルされました"
       }
+    },
+    "sideList": {
+      "title": "スニペットと履歴"
     }
   },
   "shortcuts": {
@@ -993,9 +997,7 @@
       "followTheTerminal": "ターミナルを追従",
       "goToTheTerminalS": "ターミナルのフォルダに移動",
       "cdTheTerminalHere": "ターミナルをここに cd",
-      "folderHistory": "フォルダ履歴",
-      "mostUsedFirstThenRecent": "よく使った順、次に最近使った順",
-      "noFoldersYet": "まだフォルダはありません"
+      "folderHistory": "フォルダ履歴"
     },
     "connection": {
       "useFileBackend": {
@@ -1012,11 +1014,7 @@
     "couldNotOpenThisFolder": "このフォルダを開けませんでした",
     "couldNotSaveToThe": "フォルダに保存できませんでした",
     "failed": "{{label}} に失敗しました",
-    "uploading": "{{name}} をアップロード中",
-    "uploadingFiles": "ファイル {{count}} 個をアップロード中",
-    "downloadingToFilesOnMy": "「ファイル」アプリの「iPhone 上のファイル」>「Termix」にダウンロード中",
-    "downloading": "{{name}} をダウンロード中",
-    "downloadingFiles": "ファイル {{count}} 個をダウンロード中",
+    "downloadingToFilesOnMy": "ダウンロードは「ファイル」アプリの「iPhoneのファイル」> Termix に保存されます",
     "openALargeFile": "大きなファイルを開きますか？",
     "isBigForAEditor": "{{name}} は {{deviceWord}} のエディタには大きすぎます。動作が遅くなる可能性があります。",
     "open": "開く",
@@ -1056,9 +1054,7 @@
     "filterByName": "名前でフィルタ",
     "closeSearch": "検索を閉じる",
     "search": "検索",
-    "changeSort": "並べ替えを変更",
     "paste": "{{count}}個を貼り付け",
-    "upload": "アップロード",
     "transfers2": "転送",
     "more": "もっと",
     "nothingMatches": "一致するものはありません",
@@ -1110,7 +1106,11 @@
     "permissionsDialog": {
       "permissions": "権限",
       "cancel": "キャンセル",
-      "apply": "適用 ({{octal}})"
+      "apply": "適用 ({{octal}})",
+      "others": "その他",
+      "read": "読み取り",
+      "write": "書き込み",
+      "run": "実行"
     },
     "previewView": {
       "couldNotOpenIt": "開くことができませんでした",
@@ -1134,7 +1134,10 @@
       "notShownForFolders": "フォルダには表示されません",
       "file": "ファイル",
       "folder": "フォルダ",
-      "link": "リンク"
+      "link": "リンク",
+      "counting": "カウント中...",
+      "unknown": "不明",
+      "sizeInBytes": "{{size}} ({{bytes}} バイト)"
     },
     "register": {
       "fileManager": "ファイルマネージャー",
@@ -1162,7 +1165,8 @@
         "paused": "一時停止中",
         "done": "完了",
         "failed": "失敗",
-        "cancelled": "キャンセル済み"
+        "cancelled": "キャンセル済み",
+        "doneOf": "{{total}} 件中 {{done}} 件完了"
       }
     },
     "trashView": {
@@ -1177,8 +1181,8 @@
       "close": "閉じる",
       "emptyTrash": "ゴミ箱を空にする",
       "trashIsEmpty": "ゴミ箱は空です",
-      "restore": "「{{name}}」を復元",
-      "deleteForGood": "「{{name}}」を完全に削除"
+      "restore2": "復元",
+      "deleteForGood2": "完全に削除"
     },
     "utils": {
       "fileUtils": {
@@ -1192,9 +1196,23 @@
     "actions": {
       "hasMoreThanFilesDownload": "「{{name}}」には {{limit}} 個を超えるファイルが含まれています。小さなフォルダをダウンロードしてください。"
     },
-    "downloadingToFilesOnMyIpad": "「ファイル」アプリの「iPad 内」>「Termix」にダウンロード中",
+    "downloadingToFilesOnMyIpad": "ダウンロードは「ファイル」アプリの「iPadのファイル」> Termix に保存されます",
     "size": "サイズ",
-    "date": "日付"
+    "date": "日付",
+    "deleting": "削除中",
+    "move": "移動",
+    "add": "追加",
+    "uploadFiles": "ファイルをアップロード",
+    "sortByName": "名前で並べ替え",
+    "sortBySize": "サイズで並べ替え",
+    "sortByDate": "日付で並べ替え",
+    "selectedCount": "{{count}} 件選択中",
+    "places": {
+      "places": "場所",
+      "home": "ホーム",
+      "root": "ルート",
+      "usedBefore": "以前使用"
+    }
   },
   "homepage": {
     "homepageCard": {
@@ -1657,7 +1675,6 @@
       "alt": "Alt",
       "shift": "Shift",
       "win": "Win",
-      "done": "完了",
       "keyboard": "キーボード",
       "esc": "Esc",
       "tab": "Tab",
@@ -1668,13 +1685,12 @@
       "enter": "Enter",
       "fn": "Fn",
       "settings": "設定",
-      "remoteSettings": "リモート設定",
+      "remoteSettings": "リモートデスクトップ設定",
       "mouseMode": "マウスモード",
       "touch": "タッチ",
       "trackpad": "トラックパッド",
       "tapWhereYouWantTo": "クリックしたい場所をタップします。長押しで右クリック、ドラッグでドラッグします。",
       "dragToMoveThePointer": "ポインターを動かすにはドラッグします。タップでクリック、2本指タップで右クリック、タップしてドラッグでドラッグします。",
-      "zoomXPinchAnywhereTo": "ズーム: {{value}}倍。どこでもピンチしてズームします",
       "reset": "リセット",
       "cancel": "キャンセル",
       "connect": "接続",
@@ -1686,12 +1702,25 @@
       "upArrow": "上矢印",
       "downArrow": "下矢印",
       "rightArrow": "右矢印",
-      "rdpSignIn": "RDPサインイン"
+      "rdpSignIn": "RDPサインイン",
+      "hideKeyboard": "キーボードを隠す",
+      "pgUp": "PgUp",
+      "pgDn": "PgDn",
+      "cad": "CAD",
+      "ctrlAltDel": "Ctrl+Alt+Del",
+      "pressWin": "Win キーを押す",
+      "leftButtonKey": "L",
+      "middleButtonKey": "M",
+      "rightButtonKey": "R",
+      "leftButton": "マウスの左ボタンを押し続ける",
+      "middleButton": "マウスの中央ボタンを押し続ける",
+      "rightButton": "マウスの右ボタンを押し続ける",
+      "zoom": "ズーム: {{value}}倍",
+      "pinchToZoom": "ピンチしてズーム"
     },
     "theRemoteDesktopDropped": "リモートデスクトップの接続が切断されました",
     "theyWillNotBeSaved": "{{errorMessage}} 保存されません。",
     "enterCredentialsForTheyWill": "{{title}} の認証情報を入力してください。保存されません。",
-    "connecting": "接続中",
     "connectionFailed": "接続に失敗しました",
     "disconnected": "切断されました",
     "reconnect": "再接続",
@@ -1706,7 +1735,8 @@
     "theRemoteRefusedTheSaved": "保存されたログインがリモート側で拒否されました。このホストの RDP ログインを確認してください。",
     "remoteSessionFailed": "リモートセッションに失敗しました",
     "remoteSessionReturnedAnInvalid": "リモートセッションが無効なメッセージを返しました",
-    "failedToLoadTheRemote": "リモートデスクトップクライアントの読み込みに失敗しました"
+    "failedToLoadTheRemote": "リモートデスクトップクライアントの読み込みに失敗しました",
+    "connectingTo": "{{protocol}} に接続中"
   },
   "services": {
     "journalView": {
@@ -1775,7 +1805,6 @@
     },
     "register": {
       "snippets": "スニペット",
-      "snippets2": "スニペット",
       "savedCommandsToRunOn": "任意のホストで実行する保存済みコマンド"
     },
     "runHosts": {
@@ -1805,7 +1834,8 @@
       "addSnippetsInSettingsSnippets": "設定 > スニペットでスニペットを追加してください",
       "run": "実行",
       "insertWithoutRunning": "実行せずに挿入",
-      "copy": "コピー"
+      "copy": "コピー",
+      "copied": "コピーしました"
     },
     "snippetsCard": {
       "snippets": "スニペット",
@@ -1878,7 +1908,8 @@
         "typeWithoutRunning": "実行せずに入力",
         "copy": "コピー",
         "delete": "削除",
-        "historyCleared": "履歴をクリアしました"
+        "historyCleared": "履歴をクリアしました",
+        "copied": "コピーしました"
       },
       "suggestionStrip": {
         "use": "{{command}} を使用"
@@ -1925,11 +1956,6 @@
       "removeVariable": "変数を削除",
       "addVariable": "変数を追加"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "キーボード"
-      }
-    },
     "keys": {
       "edit": {
         "row": "行",
@@ -1951,7 +1977,6 @@
       "keyLayoutEditor": {
         "ctrl": "Ctrl+{{value}}",
         "cancel": "キャンセル",
-        "remove": "{{what}} を削除しますか？",
         "remove2": "削除",
         "dragToReorder": "ドラッグして並べ替え",
         "rowName": "行名",
@@ -1977,7 +2002,19 @@
         "letter": "文字",
         "command": "コマンド",
         "text": "テキスト",
-        "resetToDefault": "デフォルトに戻す"
+        "resetToDefault": "デフォルトに戻す",
+        "removeRow": "{{name}} 行を削除しますか？",
+        "removeGroup": "{{name}} グループを削除しますか？",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "修飾キー",
+          "ctrl": "Ctrl",
+          "actions": "アクション",
+          "function": "ファンクション",
+          "keys": "キー",
+          "symbols": "記号",
+          "other": "その他"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "設定 > キーボードでキーを変更"
@@ -2054,7 +2091,10 @@
       "wholeWord": "単語単位",
       "regularExpression": "正規表現",
       "find": "検索",
-      "closeFind": "検索を閉じる"
+      "closeFind": "検索を閉じる",
+      "previous": "前へ",
+      "next": "次へ",
+      "hit": "{{index}} / {{total}}"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2089,7 +2129,8 @@
       "scrollToBottom": "最下部へスクロール",
       "onlyWebLinksCanOpen": "ターミナルからはWebリンクのみを開くことができます",
       "couldNotOpenLink": "リンクを開けませんでした",
-      "copiedFromTheTerminal": "ターミナルからコピーしました"
+      "copiedFromTheTerminal": "ターミナルからコピーしました",
+      "copied": "コピーしました"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2194,16 +2235,16 @@
       "keyPassphrase": "キーのパスフレーズ"
     },
     "sSHAuthDialog": {
-      "sshAuthenticationRequired": "SSH 認証が必要です",
+      "sshAuthenticationRequired": "SSH ログインが必要です",
       "cancel": "キャンセル",
       "connect": "接続",
       "password": "パスワード",
       "sshKey": "SSH キー",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\nここに秘密鍵を貼り付けてください...\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "キーのパスフレーズ（オプション）",
-      "keyboardInteractiveAuthIsNot": "キーボードインタラクティブ認証は利用できません。認証情報を直接入力してください。",
-      "authenticationFailedPleaseReEnter": "認証に失敗しました。認証情報を再入力してください。",
-      "connectionTimedOutPleaseTry": "接続がタイムアウトしました。認証情報を使って再試行してください。"
+      "keyboardInteractiveAuthIsNot": "このホストはログイン情報を直接要求できません。ここで入力してください。",
+      "authenticationFailedPleaseReEnter": "ログインに失敗しました。もう一度入力してください。",
+      "connectionTimedOutPleaseTry": "接続がタイムアウトしました。ログイン情報を入力してもう一度お試しください。"
     },
     "tailscaleCheckDialog": {
       "tailscaleSshCheck": "Tailscale SSH チェック",
@@ -2222,18 +2263,18 @@
       "password": "パスワード",
       "pasteCode": "コードを貼り付け",
       "passwordRequired": "パスワードが必要です",
-      "twoFactorAuthentication": "二段階認証",
+      "twoFactorAuthentication": "2 要素認証",
       "enterYourPasswordToContinue": "続行するにはパスワードを入力してください。",
       "enterThe6DigitCode": "認証アプリから6桁のコードを入力してください。"
     },
     "warpgateDialog": {
-      "warpgateAuthentication": "Warpgate 認証",
-      "authenticateViaTheWarpgatePortal": "Warpgate ポータルで認証し、続行をタップしてください。",
+      "warpgateAuthentication": "Warpgate ログイン",
+      "authenticateViaTheWarpgatePortal": "Warpgate のページでログインし、続行をタップしてください。",
       "cancel": "キャンセル",
       "openBrowser": "ブラウザを開く",
       "continue": "続行",
-      "securityKey": "セキュリティキー",
-      "authUrl": "認証URL",
+      "securityKey": "セキュリティ キー",
+      "authUrl": "ログイン ページ",
       "copied": "コピーしました",
       "copy": "コピー",
       "urlCopied": "URLをコピーしました",

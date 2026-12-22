@@ -497,7 +497,8 @@
         "password": "รหัสผ่าน",
         "sshKey": "คีย์ SSH",
         "pastePrivateKey": "วางคีย์ส่วนตัว",
-        "keyPassphraseOptional": "รหัสผ่านของคีย์ (ไม่บังคับ)"
+        "keyPassphraseOptional": "รหัสผ่านของคีย์ (ไม่บังคับ)",
+        "secondsLeft": "{{totpCountdown}} วินาที"
       },
       "connectionError": {
         "tryAgain": "ลองอีกครั้ง",
@@ -535,6 +536,9 @@
         "warpgateAuthenticationFailed": "การตรวจสอบสิทธิ์ผ่าน Warpgate ล้มเหลว",
         "authenticationCancelled": "ยกเลิกการตรวจสอบสิทธิ์"
       }
+    },
+    "sideList": {
+      "title": "Snippets และประวัติ"
     }
   },
   "shortcuts": {
@@ -993,9 +997,7 @@
       "followTheTerminal": "ติดตามเทอร์มินัล",
       "goToTheTerminalS": "ไปที่โฟลเดอร์ของเทอร์มินัล",
       "cdTheTerminalHere": "เปลี่ยนไดเรกทอรีของเทอร์มินัลมาที่นี่",
-      "folderHistory": "ประวัติโฟลเดอร์",
-      "mostUsedFirstThenRecent": "ใช้บ่อยที่สุดก่อน แล้วตามด้วยล่าสุด",
-      "noFoldersYet": "ยังไม่มีโฟลเดอร์"
+      "folderHistory": "ประวัติโฟลเดอร์"
     },
     "connection": {
       "useFileBackend": {
@@ -1012,11 +1014,7 @@
     "couldNotOpenThisFolder": "ไม่สามารถเปิดโฟลเดอร์นี้ได้",
     "couldNotSaveToThe": "ไม่สามารถบันทึกไปยังโฟลเดอร์ได้",
     "failed": "{{label}} ล้มเหลว",
-    "uploading": "กำลังอัปโหลด {{name}}",
-    "uploadingFiles": "กำลังอัปโหลดไฟล์ {{count}} ไฟล์",
-    "downloadingToFilesOnMy": "กำลังดาวน์โหลดไปยัง ไฟล์, บน iPhone ของฉัน, Termix",
-    "downloading": "กำลังดาวน์โหลด {{name}}",
-    "downloadingFiles": "กำลังดาวน์โหลดไฟล์ {{count}} ไฟล์",
+    "downloadingToFilesOnMy": "ดาวน์โหลดจะอยู่ใน Files, On My iPhone, Termix",
     "openALargeFile": "เปิดไฟล์ขนาดใหญ่?",
     "isBigForAEditor": "{{name}} มีขนาดใหญ่สำหรับโปรแกรมแก้ไขบน {{deviceWord}} อาจทำงานช้า",
     "open": "เปิด",
@@ -1056,9 +1054,7 @@
     "filterByName": "กรองตามชื่อ",
     "closeSearch": "ปิดการค้นหา",
     "search": "ค้นหา",
-    "changeSort": "เปลี่ยนการเรียงลำดับ",
     "paste": "วาง {{count}} รายการ",
-    "upload": "อัปโหลด",
     "transfers2": "การถ่ายโอน",
     "more": "เพิ่มเติม",
     "nothingMatches": "ไม่พบผลลัพธ์ที่ตรงกัน",
@@ -1110,7 +1106,11 @@
     "permissionsDialog": {
       "permissions": "สิทธิ์",
       "cancel": "ยกเลิก",
-      "apply": "นำไปใช้ ({{octal}})"
+      "apply": "นำไปใช้ ({{octal}})",
+      "others": "อื่นๆ",
+      "read": "อ่าน",
+      "write": "เขียน",
+      "run": "เรียกใช้"
     },
     "previewView": {
       "couldNotOpenIt": "ไม่สามารถเปิดได้",
@@ -1134,7 +1134,10 @@
       "notShownForFolders": "ไม่แสดงสำหรับโฟลเดอร์",
       "file": "ไฟล์",
       "folder": "โฟลเดอร์",
-      "link": "ลิงก์"
+      "link": "ลิงก์",
+      "counting": "กำลังนับ...",
+      "unknown": "ไม่ทราบ",
+      "sizeInBytes": "{{size}} ({{bytes}} ไบต์)"
     },
     "register": {
       "fileManager": "ตัวจัดการไฟล์",
@@ -1162,7 +1165,8 @@
         "paused": "หยุดชั่วคราว",
         "done": "เสร็จสิ้น",
         "failed": "ล้มเหลว",
-        "cancelled": "ยกเลิกแล้ว"
+        "cancelled": "ยกเลิกแล้ว",
+        "doneOf": "{{done}} จาก {{total}}"
       }
     },
     "trashView": {
@@ -1177,8 +1181,8 @@
       "close": "ปิด",
       "emptyTrash": "ล้างถังขยะ",
       "trashIsEmpty": "ถังขยะว่างเปล่า",
-      "restore": "กู้คืน {{name}}",
-      "deleteForGood": "ลบ {{name}} ถาวร"
+      "restore2": "กู้คืน",
+      "deleteForGood2": "ลบถาวร"
     },
     "utils": {
       "fileUtils": {
@@ -1192,9 +1196,23 @@
     "actions": {
       "hasMoreThanFilesDownload": "{{name}} มีไฟล์มากกว่า {{limit}} ไฟล์ โปรดดาวน์โหลดโฟลเดอร์ที่มีขนาดเล็กกว่า"
     },
-    "downloadingToFilesOnMyIpad": "กำลังดาวน์โหลดไปยัง ไฟล์, บน iPad ของฉัน, Termix",
+    "downloadingToFilesOnMyIpad": "ดาวน์โหลดจะอยู่ใน Files, On My iPad, Termix",
     "size": "ขนาด",
-    "date": "วันที่"
+    "date": "วันที่",
+    "deleting": "กำลังลบ",
+    "move": "ย้าย",
+    "add": "เพิ่ม",
+    "uploadFiles": "อัปโหลดไฟล์",
+    "sortByName": "เรียงตามชื่อ",
+    "sortBySize": "เรียงตามขนาด",
+    "sortByDate": "เรียงตามวันที่",
+    "selectedCount": "เลือก {{count}} รายการ",
+    "places": {
+      "places": "ตำแหน่ง",
+      "home": "โฮม",
+      "root": "รูท",
+      "usedBefore": "เคยใช้งาน"
+    }
   },
   "homepage": {
     "homepageCard": {
@@ -1657,7 +1675,6 @@
       "alt": "Alt",
       "shift": "Shift",
       "win": "Win",
-      "done": "เสร็จสิ้น",
       "keyboard": "คีย์บอร์ด",
       "esc": "Esc",
       "tab": "Tab",
@@ -1668,13 +1685,12 @@
       "enter": "Enter",
       "fn": "Fn",
       "settings": "การตั้งค่า",
-      "remoteSettings": "การตั้งค่าระยะไกล",
+      "remoteSettings": "การตั้งค่าเดสก์ท็อปรีโมท",
       "mouseMode": "โหมดเมาส์",
       "touch": "สัมผัส",
       "trackpad": "แทร็คแพด",
       "tapWhereYouWantTo": "แตะที่ตำแหน่งที่ต้องการคลิก กดค้างไว้เพื่อคลิกขวา ลากเพื่อลาก",
       "dragToMoveThePointer": "ลากเพื่อเลื่อนเคอร์เซอร์ แตะเพื่อคลิก แตะสองนิ้วเพื่อคลิกขวา แตะแล้วลากเพื่อลาก",
-      "zoomXPinchAnywhereTo": "ซูม: {{value}}x แตะสองนิ้วเพื่อซูม",
       "reset": "รีเซ็ต",
       "cancel": "ยกเลิก",
       "connect": "เชื่อมต่อ",
@@ -1686,12 +1702,25 @@
       "upArrow": "ลูกศรขึ้น",
       "downArrow": "ลูกศรลง",
       "rightArrow": "ลูกศรขวา",
-      "rdpSignIn": "เข้าสู่ระบบ RDP"
+      "rdpSignIn": "เข้าสู่ระบบ RDP",
+      "hideKeyboard": "ซ่อนคีย์บอร์ด",
+      "pgUp": "PgUp",
+      "pgDn": "PgDn",
+      "cad": "CAD",
+      "ctrlAltDel": "Ctrl+Alt+Del",
+      "pressWin": "กดปุ่ม Win",
+      "leftButtonKey": "L",
+      "middleButtonKey": "M",
+      "rightButtonKey": "R",
+      "leftButton": "กดปุ่มซ้ายของเมาส์ค้างไว้",
+      "middleButton": "กดปุ่มกลางของเมาส์ค้างไว้",
+      "rightButton": "กดปุ่มขวาของเมาส์ค้างไว้",
+      "zoom": "ซูม: {{value}}x",
+      "pinchToZoom": "บีบเพื่อซูมได้ทุกที่"
     },
     "theRemoteDesktopDropped": "การเชื่อมต่อเดสก์ท็อประยะไกลถูกตัดขาด",
     "theyWillNotBeSaved": "{{errorMessage}} ข้อมูลจะไม่ถูกบันทึก",
     "enterCredentialsForTheyWill": "ใส่ข้อมูลเข้าสู่ระบบสำหรับ {{title}} ข้อมูลจะไม่ถูกบันทึก",
-    "connecting": "กำลังเชื่อมต่อ",
     "connectionFailed": "การเชื่อมต่อล้มเหลว",
     "disconnected": "การเชื่อมต่อถูกตัดขาด",
     "reconnect": "เชื่อมต่อใหม่",
@@ -1706,7 +1735,8 @@
     "theRemoteRefusedTheSaved": "ฝั่งระยะไกลปฏิเสธข้อมูลเข้าสู่ระบบที่บันทึกไว้ ตรวจสอบข้อมูลเข้าสู่ระบบ RDP บนโฮสต์นี้",
     "remoteSessionFailed": "เซสชันระยะไกลล้มเหลว",
     "remoteSessionReturnedAnInvalid": "เซสชันระยะไกลส่งข้อความที่ไม่ถูกต้องกลับมา",
-    "failedToLoadTheRemote": "ไม่สามารถโหลดไคลเอนต์เดสก์ท็อประยะไกลได้"
+    "failedToLoadTheRemote": "ไม่สามารถโหลดไคลเอนต์เดสก์ท็อประยะไกลได้",
+    "connectingTo": "กำลังเชื่อมต่อ {{protocol}}"
   },
   "services": {
     "journalView": {
@@ -1775,7 +1805,6 @@
     },
     "register": {
       "snippets": "Snippets",
-      "snippets2": "SNIPPETS",
       "savedCommandsToRunOn": "คำสั่งที่บันทึกไว้เพื่อรันบนโฮสต์ใดก็ได้"
     },
     "runHosts": {
@@ -1805,7 +1834,8 @@
       "addSnippetsInSettingsSnippets": "เพิ่ม snippets ใน การตั้งค่า, Snippets",
       "run": "รัน",
       "insertWithoutRunning": "แทรกโดยไม่รัน",
-      "copy": "คัดลอก"
+      "copy": "คัดลอก",
+      "copied": "คัดลอกแล้ว"
     },
     "snippetsCard": {
       "snippets": "Snippets",
@@ -1878,7 +1908,8 @@
         "typeWithoutRunning": "พิมพ์โดยไม่รัน",
         "copy": "คัดลอก",
         "delete": "ลบ",
-        "historyCleared": "ล้างประวัติแล้ว"
+        "historyCleared": "ล้างประวัติแล้ว",
+        "copied": "คัดลอกแล้ว"
       },
       "suggestionStrip": {
         "use": "ใช้ {{command}}"
@@ -1925,11 +1956,6 @@
       "removeVariable": "ลบตัวแปร",
       "addVariable": "เพิ่มตัวแปร"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "คีย์บอร์ด"
-      }
-    },
     "keys": {
       "edit": {
         "row": "แถว",
@@ -1951,7 +1977,6 @@
       "keyLayoutEditor": {
         "ctrl": "Ctrl+{{value}}",
         "cancel": "ยกเลิก",
-        "remove": "ลบ {{what}} หรือไม่?",
         "remove2": "ลบ",
         "dragToReorder": "ลากเพื่อเรียงลำดับ",
         "rowName": "ชื่อแถว",
@@ -1977,7 +2002,19 @@
         "letter": "ตัวอักษร",
         "command": "คำสั่ง",
         "text": "ข้อความ",
-        "resetToDefault": "รีเซ็ตเป็นค่าเริ่มต้น"
+        "resetToDefault": "รีเซ็ตเป็นค่าเริ่มต้น",
+        "removeRow": "ลบแถว {{name}} หรือไม่?",
+        "removeGroup": "ลบกลุ่ม {{name}} หรือไม่?",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "ตัวปรับแก้",
+          "ctrl": "Ctrl",
+          "actions": "การกระทำ",
+          "function": "ฟังก์ชัน",
+          "keys": "ปุ่ม",
+          "symbols": "สัญลักษณ์",
+          "other": "อื่นๆ"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "เปลี่ยนปุ่มใน การตั้งค่า > คีย์บอร์ด"
@@ -2042,7 +2079,7 @@
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal และ keepalive",
-      "history": "HISTORY",
+      "history": "ประวัติ",
       "find": "ค้นหา",
       "tmuxWindows": "หน้าต่าง tmux",
       "connectionLog": "บันทึกการเชื่อมต่อ",
@@ -2054,7 +2091,10 @@
       "wholeWord": "คำทั้งหมด",
       "regularExpression": "นิพจน์ปกติ",
       "find": "ค้นหา",
-      "closeFind": "ปิดการค้นหา"
+      "closeFind": "ปิดการค้นหา",
+      "previous": "ก่อนหน้า",
+      "next": "ถัดไป",
+      "hit": "{{index}} จาก {{total}}"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2089,7 +2129,8 @@
       "scrollToBottom": "เลื่อนลงล่างสุด",
       "onlyWebLinksCanOpen": "สามารถเปิดเฉพาะลิงก์เว็บจากเทอร์มินัลได้",
       "couldNotOpenLink": "ไม่สามารถเปิดลิงก์ได้",
-      "copiedFromTheTerminal": "คัดลอกจากเทอร์มินัลแล้ว"
+      "copiedFromTheTerminal": "คัดลอกจากเทอร์มินัลแล้ว",
+      "copied": "คัดลอกแล้ว"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2187,23 +2228,23 @@
       "hostFingerprint": "ลายนิ้วมือโฮสต์"
     },
     "passphraseDialog": {
-      "passphraseRequired": "จำเป็นต้องใส่รหัสผ่านคีย์",
+      "passphraseRequired": "จำเป็นต้องใส่รหัสผ่าน",
       "enterThePassphraseForYour": "ใส่รหัสผ่านคีย์สำหรับคีย์ SSH ของคุณ",
       "cancel": "ยกเลิก",
       "connect": "เชื่อมต่อ",
       "keyPassphrase": "รหัสผ่านคีย์"
     },
     "sSHAuthDialog": {
-      "sshAuthenticationRequired": "จำเป็นต้องตรวจสอบสิทธิ์ SSH",
+      "sshAuthenticationRequired": "จำเป็นต้องเข้าสู่ระบบ SSH",
       "cancel": "ยกเลิก",
       "connect": "เชื่อมต่อ",
       "password": "รหัสผ่าน",
       "sshKey": "คีย์ SSH",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\nวางคีย์ส่วนตัวของคุณที่นี่...\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "รหัสผ่านคีย์ (ไม่บังคับ)",
-      "keyboardInteractiveAuthIsNot": "การตรวจสอบสิทธิ์แบบ Keyboard-interactive ไม่พร้อมใช้งาน กรุณาใส่ข้อมูลเข้าสู่ระบบโดยตรง",
-      "authenticationFailedPleaseReEnter": "การตรวจสอบสิทธิ์ล้มเหลว กรุณาใส่ข้อมูลเข้าสู่ระบบอีกครั้ง",
-      "connectionTimedOutPleaseTry": "การเชื่อมต่อหมดเวลา กรุณาลองอีกครั้งด้วยข้อมูลเข้าสู่ระบบของคุณ"
+      "keyboardInteractiveAuthIsNot": "โฮสต์นี้ไม่สามารถขอข้อมูลเข้าสู่ระบบได้เอง กรุณากรอกข้อมูลที่นี่",
+      "authenticationFailedPleaseReEnter": "การเข้าสู่ระบบล้มเหลว กรุณาลองกรอกอีกครั้ง",
+      "connectionTimedOutPleaseTry": "การเชื่อมต่อหมดเวลา กรุณาลองเข้าสู่ระบบอีกครั้ง"
     },
     "tailscaleCheckDialog": {
       "tailscaleSshCheck": "การตรวจสอบ Tailscale SSH",
@@ -2221,19 +2262,19 @@
       "verify": "ยืนยัน",
       "password": "รหัสผ่าน",
       "pasteCode": "วางรหัส",
-      "passwordRequired": "จำเป็นต้องใช้รหัสผ่าน",
-      "twoFactorAuthentication": "การยืนยันตัวตนแบบสองปัจจัย",
+      "passwordRequired": "จำเป็นต้องใส่รหัสผ่าน",
+      "twoFactorAuthentication": "การเข้าสู่ระบบสองขั้นตอน",
       "enterYourPasswordToContinue": "ป้อนรหัสผ่านของคุณเพื่อดำเนินการต่อ",
       "enterThe6DigitCode": "ป้อนรหัส 6 หลักจากแอปยืนยันตัวตนของคุณ"
     },
     "warpgateDialog": {
-      "warpgateAuthentication": "การยืนยันตัวตน Warpgate",
-      "authenticateViaTheWarpgatePortal": "ยืนยันตัวตนผ่านหน้าเว็บ Warpgate แล้วแตะดำเนินการต่อ",
+      "warpgateAuthentication": "การเข้าสู่ระบบ Warpgate",
+      "authenticateViaTheWarpgatePortal": "เข้าสู่ระบบที่หน้า Warpgate แล้วแตะดำเนินการต่อ",
       "cancel": "ยกเลิก",
       "openBrowser": "เปิดเบราว์เซอร์",
       "continue": "ดำเนินการต่อ",
       "securityKey": "คีย์ความปลอดภัย",
-      "authUrl": "URL ยืนยันตัวตน",
+      "authUrl": "หน้าเข้าสู่ระบบ",
       "copied": "คัดลอกแล้ว",
       "copy": "คัดลอก",
       "urlCopied": "คัดลอก URL แล้ว",

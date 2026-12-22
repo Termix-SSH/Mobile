@@ -501,7 +501,8 @@
         "password": "Parolă",
         "sshKey": "Cheie SSH",
         "pastePrivateKey": "Lipește cheia privată",
-        "keyPassphraseOptional": "Fraza de parolă a cheii (opțional)"
+        "keyPassphraseOptional": "Fraza de parolă a cheii (opțional)",
+        "secondsLeft": "{{totpCountdown}}s rămase"
       },
       "connectionError": {
         "tryAgain": "Încearcă din nou",
@@ -539,6 +540,9 @@
         "warpgateAuthenticationFailed": "Autentificarea Warpgate a eșuat",
         "authenticationCancelled": "Autentificarea a fost anulată"
       }
+    },
+    "sideList": {
+      "title": "Fragmente și istoric"
     }
   },
   "shortcuts": {
@@ -1007,9 +1011,7 @@
       "followTheTerminal": "Urmărește terminalul",
       "goToTheTerminalS": "Mergi la folderul terminalului",
       "cdTheTerminalHere": "cd terminalul aici",
-      "folderHistory": "Istoricul folderelor",
-      "mostUsedFirstThenRecent": "Cele mai folosite mai întâi, apoi recente",
-      "noFoldersYet": "Încă nu există foldere"
+      "folderHistory": "Istoricul folderelor"
     },
     "connection": {
       "useFileBackend": {
@@ -1026,11 +1028,7 @@
     "couldNotOpenThisFolder": "Nu s-a putut deschide acest folder",
     "couldNotSaveToThe": "Nu s-a putut salva în folder",
     "failed": "{{label}} a eșuat",
-    "uploading": "Se încarcă {{name}}",
-    "uploadingFiles": "Se încarcă {{count}} fișiere",
-    "downloadingToFilesOnMy": "Se descarcă în Fișiere, Pe iPhone-ul meu, Termix",
-    "downloading": "Se descarcă {{name}}",
-    "downloadingFiles": "Se descarcă {{count}} fișiere",
+    "downloadingToFilesOnMy": "Descărcările se salvează în Fișiere, Pe iPhone-ul meu, Termix",
     "openALargeFile": "Deschizi un fișier mare?",
     "isBigForAEditor": "{{name}} este mare pentru un editor {{deviceWord}}. S-ar putea să fie lent.",
     "open": "Deschide",
@@ -1070,9 +1068,7 @@
     "filterByName": "Filtrează după nume",
     "closeSearch": "Închide căutarea",
     "search": "Caută",
-    "changeSort": "Schimbă sortarea",
     "paste": "Lipește {{count}}",
-    "upload": "Încarcă",
     "transfers2": "Transferuri",
     "more": "Mai multe",
     "nothingMatches": "Nimic nu se potrivește",
@@ -1124,7 +1120,11 @@
     "permissionsDialog": {
       "permissions": "Permisiuni",
       "cancel": "Anulează",
-      "apply": "Aplică ({{octal}})"
+      "apply": "Aplică ({{octal}})",
+      "others": "Alții",
+      "read": "Citire",
+      "write": "Scriere",
+      "run": "Executare"
     },
     "previewView": {
       "couldNotOpenIt": "Nu a putut fi deschis",
@@ -1148,7 +1148,10 @@
       "notShownForFolders": "Nu se afișează pentru dosare",
       "file": "Fișier",
       "folder": "Dosar",
-      "link": "Legătură"
+      "link": "Legătură",
+      "counting": "Se numără...",
+      "unknown": "Necunoscut",
+      "sizeInBytes": "{{size}} ({{bytes}} octeți)"
     },
     "register": {
       "fileManager": "Manager de fișiere",
@@ -1176,7 +1179,8 @@
         "paused": "În pauză",
         "done": "Finalizat",
         "failed": "Eșuat",
-        "cancelled": "Anulat"
+        "cancelled": "Anulat",
+        "doneOf": "{{done}} din {{total}}"
       }
     },
     "trashView": {
@@ -1191,8 +1195,8 @@
       "close": "Închide",
       "emptyTrash": "Golește coșul de gunoi",
       "trashIsEmpty": "Coșul de gunoi este gol",
-      "restore": "Restaurează {{name}}",
-      "deleteForGood": "Șterge definitiv {{name}}"
+      "restore2": "Restaurare",
+      "deleteForGood2": "Ștergere definitivă"
     },
     "utils": {
       "fileUtils": {
@@ -1208,9 +1212,23 @@
     "actions": {
       "hasMoreThanFilesDownload": "{{name}} conține mai mult de {{limit}} fișiere. Descarcă foldere mai mici."
     },
-    "downloadingToFilesOnMyIpad": "Se descarcă în Fișiere, Pe iPad-ul meu, Termix",
+    "downloadingToFilesOnMyIpad": "Descărcările se salvează în Fișiere, Pe iPad-ul meu, Termix",
     "size": "Dimensiune",
-    "date": "Dată"
+    "date": "Dată",
+    "deleting": "Se șterge",
+    "move": "Mutare",
+    "add": "Adăugare",
+    "uploadFiles": "Încărcare fișiere",
+    "sortByName": "Sortare după nume",
+    "sortBySize": "Sortare după dimensiune",
+    "sortByDate": "Sortare după dată",
+    "selectedCount": "{{count}} selectate",
+    "places": {
+      "places": "Locații",
+      "home": "Acasă",
+      "root": "Rădăcină",
+      "usedBefore": "Folosite anterior"
+    }
   },
   "homepage": {
     "homepageCard": {
@@ -1647,7 +1665,7 @@
         "enterTheLoginForIt": "Introdu datele de autentificare pentru {{title}}. Acestea nu vor fi salvate.",
         "reconnecting": "Reconectare {{label}}",
         "connecting": "Conectare {{label}}",
-        "connectionFailed": "Conexiune eșuată",
+        "connectionFailed": "Conexiunea a eșuat",
         "disconnected": "Deconectat",
         "reconnect": "Reconectare",
         "connectThroughTheServer": "Conectează-te prin server",
@@ -1675,7 +1693,6 @@
       "alt": "Alt",
       "shift": "Shift",
       "win": "Win",
-      "done": "Gata",
       "keyboard": "Tastatură",
       "esc": "Esc",
       "tab": "Tab",
@@ -1686,13 +1703,12 @@
       "enter": "Enter",
       "fn": "Fn",
       "settings": "Setări",
-      "remoteSettings": "Setări la distanță",
+      "remoteSettings": "Setări desktop remote",
       "mouseMode": "Mod mouse",
       "touch": "Ecran tactil",
       "trackpad": "Trackpad",
       "tapWhereYouWantTo": "Atingeți unde doriți să faceți clic. Țineți apăsat pentru clic dreapta, trageți pentru a muta.",
       "dragToMoveThePointer": "Trageți pentru a muta cursorul. Atingeți pentru clic, atingere cu două degete pentru clic dreapta, atingeți apoi trageți pentru a muta.",
-      "zoomXPinchAnywhereTo": "Mărire: {{value}}x. Îndepărtați degetele oriunde pentru a mări",
       "reset": "Resetează",
       "cancel": "Anulează",
       "connect": "Conectează-te",
@@ -1704,13 +1720,26 @@
       "upArrow": "Săgeată sus",
       "downArrow": "Săgeată jos",
       "rightArrow": "Săgeată dreapta",
-      "rdpSignIn": "Autentificare RDP"
+      "rdpSignIn": "Autentificare RDP",
+      "hideKeyboard": "Ascunde tastatura",
+      "pgUp": "PgUp",
+      "pgDn": "PgDn",
+      "cad": "CAD",
+      "ctrlAltDel": "Ctrl+Alt+Del",
+      "pressWin": "Apasă tasta Win",
+      "leftButtonKey": "L",
+      "middleButtonKey": "M",
+      "rightButtonKey": "R",
+      "leftButton": "Ține apăsat butonul stâng al mouse-ului",
+      "middleButton": "Ține apăsat butonul din mijloc al mouse-ului",
+      "rightButton": "Ține apăsat butonul drept al mouse-ului",
+      "zoom": "Mărire: {{value}}x",
+      "pinchToZoom": "Folosește gestul de mărire oriunde"
     },
     "theRemoteDesktopDropped": "Sesiunea desktop la distanță s-a încheiat",
     "theyWillNotBeSaved": "{{errorMessage}} Acestea nu vor fi salvate.",
     "enterCredentialsForTheyWill": "Introduceți datele de autentificare pentru {{title}}. Acestea nu vor fi salvate.",
-    "connecting": "Se conectează",
-    "connectionFailed": "Conectarea a eșuat",
+    "connectionFailed": "Conexiunea a eșuat",
     "disconnected": "Deconectat",
     "reconnect": "Reconectează-te",
     "route": {
@@ -1724,7 +1753,8 @@
     "theRemoteRefusedTheSaved": "Gazda la distanță a refuzat datele de autentificare salvate. Verificați datele de autentificare RDP pe această gazdă.",
     "remoteSessionFailed": "Sesiunea la distanță a eșuat",
     "remoteSessionReturnedAnInvalid": "Sesiunea la distanță a returnat un mesaj nevalid",
-    "failedToLoadTheRemote": "Nu s-a putut încărca clientul desktop la distanță"
+    "failedToLoadTheRemote": "Nu s-a putut încărca clientul desktop la distanță",
+    "connectingTo": "Se conectează {{protocol}}"
   },
   "services": {
     "journalView": {
@@ -1793,7 +1823,6 @@
     },
     "register": {
       "snippets": "Fragmente",
-      "snippets2": "FRAGMENTE",
       "savedCommandsToRunOn": "Comenzi salvate pentru a fi executate pe orice gazdă"
     },
     "runHosts": {
@@ -1827,7 +1856,8 @@
       "addSnippetsInSettingsSnippets": "Adaugă fragmente în Setări, Fragmente",
       "run": "Execută",
       "insertWithoutRunning": "Inserează fără a executa",
-      "copy": "Copiază"
+      "copy": "Copiază",
+      "copied": "Copiat"
     },
     "snippetsCard": {
       "snippets": "Fragmente",
@@ -1902,7 +1932,8 @@
         "typeWithoutRunning": "Tastează fără a executa",
         "copy": "Copiază",
         "delete": "Șterge",
-        "historyCleared": "Istoricul a fost șters"
+        "historyCleared": "Istoricul a fost șters",
+        "copied": "Copiat"
       },
       "suggestionStrip": {
         "use": "Folosește {{command}}"
@@ -1949,11 +1980,6 @@
       "removeVariable": "Șterge variabila",
       "addVariable": "Adaugă variabilă"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "TASTATURĂ"
-      }
-    },
     "keys": {
       "edit": {
         "row": "Rând",
@@ -1975,7 +2001,6 @@
       "keyLayoutEditor": {
         "ctrl": "Ctrl+{{value}}",
         "cancel": "Anulează",
-        "remove": "Ștergi {{what}}?",
         "remove2": "Șterge",
         "dragToReorder": "Trage pentru a rearanja",
         "rowName": "Numele rândului",
@@ -2001,7 +2026,19 @@
         "letter": "Literă",
         "command": "Comandă",
         "text": "Text",
-        "resetToDefault": "Resetează la implicit"
+        "resetToDefault": "Resetează la implicit",
+        "removeRow": "Ștergi rândul {{name}}?",
+        "removeGroup": "Ștergi grupul {{name}}?",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "Modificatori",
+          "ctrl": "Ctrl",
+          "actions": "Acțiuni",
+          "function": "Funcție",
+          "keys": "Taste",
+          "symbols": "Simboluri",
+          "other": "Altele"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "Modifică tastele în Setări, Tastatură"
@@ -2066,7 +2103,7 @@
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal și keepalive",
-      "history": "ISTORIC",
+      "history": "Istoric",
       "find": "Caută",
       "tmuxWindows": "ferestre tmux",
       "connectionLog": "Jurnal conexiune",
@@ -2078,7 +2115,10 @@
       "wholeWord": "Cuvânt întreg",
       "regularExpression": "Expresie regulată",
       "find": "Caută",
-      "closeFind": "Închide căutarea"
+      "closeFind": "Închide căutarea",
+      "previous": "Anterior",
+      "next": "Următor",
+      "hit": "{{index}} din {{total}}"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2113,7 +2153,8 @@
       "scrollToBottom": "Derulează jos",
       "onlyWebLinksCanOpen": "Doar link-urile web pot fi deschise din terminal",
       "couldNotOpenLink": "Nu s-a putut deschide link-ul",
-      "copiedFromTheTerminal": "Copiat din terminal"
+      "copiedFromTheTerminal": "Copiat din terminal",
+      "copied": "Copiat"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2229,9 +2270,9 @@
       "sshKey": "Cheie SSH",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\nLipiți cheia privată aici...\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "Fraza de parolă a cheii (opțional)",
-      "keyboardInteractiveAuthIsNot": "Autentificarea interactivă prin tastatură nu este disponibilă. Introduceți datele de autentificare direct.",
-      "authenticationFailedPleaseReEnter": "Autentificarea a eșuat. Vă rugăm să reintroduceți datele de autentificare.",
-      "connectionTimedOutPleaseTry": "Conexiunea a expirat. Vă rugăm să încercați din nou cu datele de autentificare."
+      "keyboardInteractiveAuthIsNot": "Acest gazdă nu poate solicita datele de conectare singură. Introduceți-le aici.",
+      "authenticationFailedPleaseReEnter": "Datele de conectare nu au funcționat. Introduceți-le din nou.",
+      "connectionTimedOutPleaseTry": "Conexiunea a expirat. Încercați din nou cu datele de conectare."
     },
     "tailscaleCheckDialog": {
       "tailscaleSshCheck": "Verificare SSH Tailscale",
@@ -2249,19 +2290,19 @@
       "verify": "Verifică",
       "password": "Parolă",
       "pasteCode": "Lipește codul",
-      "passwordRequired": "Parola este obligatorie",
+      "passwordRequired": "Este necesară parola",
       "twoFactorAuthentication": "Autentificare cu doi factori",
       "enterYourPasswordToContinue": "Introdu parola pentru a continua.",
       "enterThe6DigitCode": "Introdu codul de 6 cifre din aplicația ta de autentificare."
     },
     "warpgateDialog": {
       "warpgateAuthentication": "Autentificare Warpgate",
-      "authenticateViaTheWarpgatePortal": "Autentifică-te prin portalul Warpgate, apoi apasă Continuă.",
+      "authenticateViaTheWarpgatePortal": "Conectați-vă pe pagina Warpgate, apoi apăsați Continuare.",
       "cancel": "Anulează",
       "openBrowser": "Deschide browserul",
       "continue": "Continuă",
       "securityKey": "Cheie de securitate",
-      "authUrl": "URL de autentificare",
+      "authUrl": "Pagina de conectare",
       "copied": "Copiat",
       "copy": "Copiază",
       "urlCopied": "URL copiat",

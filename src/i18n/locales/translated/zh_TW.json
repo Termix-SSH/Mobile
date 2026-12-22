@@ -497,7 +497,8 @@
         "password": "密碼",
         "sshKey": "SSH 金鑰",
         "pastePrivateKey": "貼上私密金鑰",
-        "keyPassphraseOptional": "金鑰密碼片語（選填）"
+        "keyPassphraseOptional": "金鑰密碼片語（選填）",
+        "secondsLeft": "剩餘 {{totpCountdown}} 秒"
       },
       "connectionError": {
         "tryAgain": "重試",
@@ -535,6 +536,9 @@
         "warpgateAuthenticationFailed": "Warpgate 驗證失敗",
         "authenticationCancelled": "驗證已取消"
       }
+    },
+    "sideList": {
+      "title": "程式碼片段與歷史記錄"
     }
   },
   "shortcuts": {
@@ -992,9 +996,7 @@
       "followTheTerminal": "跟隨終端機",
       "goToTheTerminalS": "前往終端機所在的資料夾",
       "cdTheTerminalHere": "將終端機切換至此處",
-      "folderHistory": "資料夾歷史記錄",
-      "mostUsedFirstThenRecent": "最常使用優先，然後是最近使用",
-      "noFoldersYet": "尚無資料夾"
+      "folderHistory": "資料夾歷史記錄"
     },
     "connection": {
       "useFileBackend": {
@@ -1011,11 +1013,7 @@
     "couldNotOpenThisFolder": "無法開啟此資料夾",
     "couldNotSaveToThe": "無法儲存至資料夾",
     "failed": "{{label}} 失敗",
-    "uploading": "正在上傳 {{name}}",
-    "uploadingFiles": "正在上傳 {{count}} 個檔案",
-    "downloadingToFilesOnMy": "下載至「檔案」App 中的「我的 iPhone」>「Termix」",
-    "downloading": "正在下載 {{name}}",
-    "downloadingFiles": "正在下載 {{count}} 個檔案",
+    "downloadingToFilesOnMy": "下載檔案將儲存至「檔案」App 中的「我的 iPhone」>「Termix」",
     "openALargeFile": "要開啟大型檔案嗎？",
     "isBigForAEditor": "{{name}} 對於 {{deviceWord}} 上的編輯器來說檔案過大，可能會變慢。",
     "open": "開啟",
@@ -1055,9 +1053,7 @@
     "filterByName": "依名稱篩選",
     "closeSearch": "關閉搜尋",
     "search": "搜尋",
-    "changeSort": "變更排序",
     "paste": "貼上 {{count}} 個項目",
-    "upload": "上傳",
     "transfers2": "傳輸",
     "more": "更多",
     "nothingMatches": "沒有符合的項目",
@@ -1109,7 +1105,11 @@
     "permissionsDialog": {
       "permissions": "權限",
       "cancel": "取消",
-      "apply": "套用 ({{octal}})"
+      "apply": "套用 ({{octal}})",
+      "others": "其他人",
+      "read": "讀取",
+      "write": "寫入",
+      "run": "執行"
     },
     "previewView": {
       "couldNotOpenIt": "無法開啟",
@@ -1133,7 +1133,10 @@
       "notShownForFolders": "資料夾不顯示",
       "file": "檔案",
       "folder": "資料夾",
-      "link": "連結"
+      "link": "連結",
+      "counting": "計算中...",
+      "unknown": "未知",
+      "sizeInBytes": "{{size}}（{{bytes}} 位元組）"
     },
     "register": {
       "fileManager": "檔案管理器",
@@ -1161,7 +1164,8 @@
         "paused": "已暫停",
         "done": "已完成",
         "failed": "失敗",
-        "cancelled": "已取消"
+        "cancelled": "已取消",
+        "doneOf": "{{done}} / {{total}}"
       }
     },
     "trashView": {
@@ -1176,8 +1180,8 @@
       "close": "關閉",
       "emptyTrash": "清空垃圾桶",
       "trashIsEmpty": "垃圾桶是空的",
-      "restore": "還原 {{name}}",
-      "deleteForGood": "永久刪除 {{name}}"
+      "restore2": "還原",
+      "deleteForGood2": "永久刪除"
     },
     "utils": {
       "fileUtils": {
@@ -1191,9 +1195,23 @@
     "actions": {
       "hasMoreThanFilesDownload": "{{name}} 包含超過 {{limit}} 個檔案。請下載較小的資料夾。"
     },
-    "downloadingToFilesOnMyIpad": "下載至「檔案」>「我的 iPad」>「Termix」",
+    "downloadingToFilesOnMyIpad": "下載檔案將儲存至「檔案」App 中的「我的 iPad」>「Termix」",
     "size": "大小",
-    "date": "日期"
+    "date": "日期",
+    "deleting": "刪除中",
+    "move": "移動",
+    "add": "新增",
+    "uploadFiles": "上傳檔案",
+    "sortByName": "依名稱排序",
+    "sortBySize": "依大小排序",
+    "sortByDate": "依日期排序",
+    "selectedCount": "已選取 {{count}} 項",
+    "places": {
+      "places": "位置",
+      "home": "主目錄",
+      "root": "根目錄",
+      "usedBefore": "曾使用過"
+    }
   },
   "homepage": {
     "homepageCard": {
@@ -1656,7 +1674,6 @@
       "alt": "Alt",
       "shift": "Shift",
       "win": "Win",
-      "done": "完成",
       "keyboard": "鍵盤",
       "esc": "Esc",
       "tab": "Tab",
@@ -1667,13 +1684,12 @@
       "enter": "Enter",
       "fn": "Fn",
       "settings": "設定",
-      "remoteSettings": "遠端設定",
+      "remoteSettings": "遠端桌面設定",
       "mouseMode": "滑鼠模式",
       "touch": "觸控",
       "trackpad": "觸控板",
       "tapWhereYouWantTo": "輕觸要點擊的位置。長按為右鍵點擊，拖曳以移動。",
       "dragToMoveThePointer": "拖曳以移動指標。輕觸為點擊，兩指輕觸為右鍵點擊，輕觸後拖曳以移動。",
-      "zoomXPinchAnywhereTo": "縮放：{{value}}x。在任意位置捏合以縮放",
       "reset": "重設",
       "cancel": "取消",
       "connect": "連線",
@@ -1685,12 +1701,25 @@
       "upArrow": "上箭頭",
       "downArrow": "下箭頭",
       "rightArrow": "右箭頭",
-      "rdpSignIn": "RDP 登入"
+      "rdpSignIn": "RDP 登入",
+      "hideKeyboard": "隱藏鍵盤",
+      "pgUp": "PgUp",
+      "pgDn": "PgDn",
+      "cad": "CAD",
+      "ctrlAltDel": "Ctrl+Alt+Del",
+      "pressWin": "按下 Win 鍵",
+      "leftButtonKey": "L",
+      "middleButtonKey": "M",
+      "rightButtonKey": "R",
+      "leftButton": "按住滑鼠左鍵",
+      "middleButton": "按住滑鼠中鍵",
+      "rightButton": "按住滑鼠右鍵",
+      "zoom": "縮放：{{value}}x",
+      "pinchToZoom": "捏合螢幕任意位置以縮放"
     },
     "theRemoteDesktopDropped": "遠端桌面已斷線",
     "theyWillNotBeSaved": "{{errorMessage}} 這些資料將不會被儲存。",
     "enterCredentialsForTheyWill": "輸入 {{title}} 的憑證。這些資料將不會被儲存。",
-    "connecting": "連線中",
     "connectionFailed": "連線失敗",
     "disconnected": "已斷線",
     "reconnect": "重新連線",
@@ -1705,7 +1734,8 @@
     "theRemoteRefusedTheSaved": "遠端拒絕了已儲存的登入資訊。請檢查此主機上的 RDP 登入設定。",
     "remoteSessionFailed": "遠端工作階段失敗",
     "remoteSessionReturnedAnInvalid": "遠端工作階段回傳無效訊息",
-    "failedToLoadTheRemote": "無法載入遠端桌面用戶端"
+    "failedToLoadTheRemote": "無法載入遠端桌面用戶端",
+    "connectingTo": "正在連線至 {{protocol}}"
   },
   "services": {
     "journalView": {
@@ -1774,7 +1804,6 @@
     },
     "register": {
       "snippets": "程式碼片段",
-      "snippets2": "程式碼片段",
       "savedCommandsToRunOn": "在任何主機上執行的已儲存命令"
     },
     "runHosts": {
@@ -1804,7 +1833,8 @@
       "addSnippetsInSettingsSnippets": "在「設定」>「程式碼片段」中新增程式碼片段",
       "run": "執行",
       "insertWithoutRunning": "插入而不執行",
-      "copy": "複製"
+      "copy": "複製",
+      "copied": "已複製"
     },
     "snippetsCard": {
       "snippets": "程式碼片段",
@@ -1877,7 +1907,8 @@
         "typeWithoutRunning": "輸入但不執行",
         "copy": "複製",
         "delete": "刪除",
-        "historyCleared": "歷史記錄已清除"
+        "historyCleared": "歷史記錄已清除",
+        "copied": "已複製"
       },
       "suggestionStrip": {
         "use": "使用 {{command}}"
@@ -1924,11 +1955,6 @@
       "removeVariable": "移除變數",
       "addVariable": "新增變數"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "鍵盤"
-      }
-    },
     "keys": {
       "edit": {
         "row": "列",
@@ -1950,7 +1976,6 @@
       "keyLayoutEditor": {
         "ctrl": "Ctrl+{{value}}",
         "cancel": "取消",
-        "remove": "移除 {{what}}？",
         "remove2": "移除",
         "dragToReorder": "拖曳以重新排序",
         "rowName": "列名稱",
@@ -1976,7 +2001,19 @@
         "letter": "字母",
         "command": "指令",
         "text": "文字",
-        "resetToDefault": "重設為預設值"
+        "resetToDefault": "重設為預設值",
+        "removeRow": "要移除「{{name}}」列嗎？",
+        "removeGroup": "要移除「{{name}}」群組嗎？",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "修飾鍵",
+          "ctrl": "Ctrl",
+          "actions": "動作",
+          "function": "功能鍵",
+          "keys": "按鍵",
+          "symbols": "符號",
+          "other": "其他"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "在「設定」>「鍵盤」中變更按鍵"
@@ -2053,7 +2090,10 @@
       "wholeWord": "全字符合配",
       "regularExpression": "正規表示式",
       "find": "尋找",
-      "closeFind": "關閉尋找"
+      "closeFind": "關閉尋找",
+      "previous": "上一個",
+      "next": "下一個",
+      "hit": "{{index}} / {{total}}"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2088,7 +2128,8 @@
       "scrollToBottom": "捲動到底部",
       "onlyWebLinksCanOpen": "終端機只能開啟網頁連結",
       "couldNotOpenLink": "無法開啟連結",
-      "copiedFromTheTerminal": "已從終端機複製"
+      "copiedFromTheTerminal": "已從終端機複製",
+      "copied": "已複製"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2186,23 +2227,23 @@
       "hostFingerprint": "主機指紋"
     },
     "passphraseDialog": {
-      "passphraseRequired": "需要密碼片語",
+      "passphraseRequired": "需要輸入密語",
       "enterThePassphraseForYour": "請輸入 SSH 金鑰的密碼片語。",
       "cancel": "取消",
       "connect": "連線",
       "keyPassphrase": "金鑰密碼片語"
     },
     "sSHAuthDialog": {
-      "sshAuthenticationRequired": "需要 SSH 驗證",
+      "sshAuthenticationRequired": "需要 SSH 登入",
       "cancel": "取消",
       "connect": "連線",
       "password": "密碼",
       "sshKey": "SSH 金鑰",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\n在此貼上您的私密金鑰…\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "金鑰密碼片語（選填）",
-      "keyboardInteractiveAuthIsNot": "鍵盤互動式驗證不可用。請直接輸入憑證。",
-      "authenticationFailedPleaseReEnter": "驗證失敗。請重新輸入您的憑證。",
-      "connectionTimedOutPleaseTry": "連線逾時。請使用您的憑證再試一次。"
+      "keyboardInteractiveAuthIsNot": "此主機無法自行要求登入。請在此輸入登入資訊。",
+      "authenticationFailedPleaseReEnter": "登入失敗。請重新輸入。",
+      "connectionTimedOutPleaseTry": "連線逾時。請使用您的登入資訊再試一次。"
     },
     "tailscaleCheckDialog": {
       "tailscaleSshCheck": "Tailscale SSH 檢查",
@@ -2220,19 +2261,19 @@
       "verify": "驗證",
       "password": "密碼",
       "pasteCode": "貼上代碼",
-      "passwordRequired": "需要密碼",
+      "passwordRequired": "需要輸入密碼",
       "twoFactorAuthentication": "雙因素驗證",
       "enterYourPasswordToContinue": "請輸入密碼以繼續。",
       "enterThe6DigitCode": "請輸入驗證器應用程式中的 6 位數代碼。"
     },
     "warpgateDialog": {
-      "warpgateAuthentication": "Warpgate 驗證",
-      "authenticateViaTheWarpgatePortal": "透過 Warpgate 入口網站進行驗證，然後輕觸繼續。",
+      "warpgateAuthentication": "Warpgate 登入",
+      "authenticateViaTheWarpgatePortal": "請在 Warpgate 頁面登入，然後按一下「繼續」。",
       "cancel": "取消",
       "openBrowser": "開啟瀏覽器",
       "continue": "繼續",
       "securityKey": "安全金鑰",
-      "authUrl": "驗證 URL",
+      "authUrl": "登入頁面",
       "copied": "已複製",
       "copy": "複製",
       "urlCopied": "URL 已複製",

@@ -499,7 +499,8 @@
         "password": "Κωδικός πρόσβασης",
         "sshKey": "Κλειδί SSH",
         "pastePrivateKey": "Επικόλληση ιδιωτικού κλειδιού",
-        "keyPassphraseOptional": "Φράση κλειδιού (προαιρετικό)"
+        "keyPassphraseOptional": "Φράση κλειδιού (προαιρετικό)",
+        "secondsLeft": "{{totpCountdown}}s left"
       },
       "connectionError": {
         "tryAgain": "Δοκιμή ξανά",
@@ -537,6 +538,9 @@
         "warpgateAuthenticationFailed": "Αποτυχία ελέγχου ταυτότητας Warpgate",
         "authenticationCancelled": "Ο έλεγχος ταυτότητας ακυρώθηκε"
       }
+    },
+    "sideList": {
+      "title": "Αποσπάσματα και ιστορικό"
     }
   },
   "shortcuts": {
@@ -1000,9 +1004,7 @@
       "followTheTerminal": "Παρακολούθηση της κονσόλας",
       "goToTheTerminalS": "Μετάβαση στον φάκελο της κονσόλας",
       "cdTheTerminalHere": "cd την κονσόλα εδώ",
-      "folderHistory": "Ιστορικό φακέλων",
-      "mostUsedFirstThenRecent": "Πρώτα τα πιο χρησιμοποιημένα, μετά τα πρόσφατα",
-      "noFoldersYet": "Δεν υπάρχουν φάκελοι ακόμα"
+      "folderHistory": "Ιστορικό φακέλων"
     },
     "connection": {
       "useFileBackend": {
@@ -1019,11 +1021,7 @@
     "couldNotOpenThisFolder": "Αδυναμία ανοίγματος αυτού του φακέλου",
     "couldNotSaveToThe": "Αδυναμία αποθήκευσης στον φάκελο",
     "failed": "Αποτυχία {{label}}",
-    "uploading": "Μεταφόρτωση {{name}}",
-    "uploadingFiles": "Μεταφόρτωση {{count}} αρχείων",
-    "downloadingToFilesOnMy": "Λήψη στα Files, On My iPhone, Termix",
-    "downloading": "Λήψη {{name}}",
-    "downloadingFiles": "Λήψη {{count}} αρχείων",
+    "downloadingToFilesOnMy": "Τα αρχεία λήψης αποθηκεύονται στο Αρχεία, Στην iPhone μου, Termix",
     "openALargeFile": "Άνοιγμα μεγάλου αρχείου;",
     "isBigForAEditor": "Το {{name}} είναι μεγάλο για έναν {{deviceWord}} editor. Μπορεί να είναι αργό.",
     "open": "Άνοιγμα",
@@ -1063,9 +1061,7 @@
     "filterByName": "Φιλτράρισμα ανά όνομα",
     "closeSearch": "Κλείσιμο αναζήτησης",
     "search": "Αναζήτηση",
-    "changeSort": "Αλλαγή ταξινόμησης",
     "paste": "Επικόλληση {{count}}",
-    "upload": "Ανέβασμα",
     "transfers2": "Μεταφορές",
     "more": "Περισσότερα",
     "nothingMatches": "Κανένα αποτέλεσμα",
@@ -1117,7 +1113,11 @@
     "permissionsDialog": {
       "permissions": "Άδειες",
       "cancel": "Ακύρωση",
-      "apply": "Εφαρμογή ({{octal}})"
+      "apply": "Εφαρμογή ({{octal}})",
+      "others": "Άλλοι",
+      "read": "Ανάγνωση",
+      "write": "Εγγραφή",
+      "run": "Εκτέλεση"
     },
     "previewView": {
       "couldNotOpenIt": "Αδυναμία ανοίγματος",
@@ -1141,7 +1141,10 @@
       "notShownForFolders": "Δεν εμφανίζεται για φακέλους",
       "file": "Αρχείο",
       "folder": "Φάκελος",
-      "link": "Σύνδεσμος"
+      "link": "Σύνδεσμος",
+      "counting": "Μετράει...",
+      "unknown": "Άγνωστο",
+      "sizeInBytes": "{{size}} ({{bytes}} bytes)"
     },
     "register": {
       "fileManager": "Διαχειριστής αρχείων",
@@ -1169,7 +1172,8 @@
         "paused": "Σε παύση",
         "done": "Ολοκληρώθηκε",
         "failed": "Απέτυχε",
-        "cancelled": "Ακυρώθηκε"
+        "cancelled": "Ακυρώθηκε",
+        "doneOf": "{{done}} από {{total}}"
       }
     },
     "trashView": {
@@ -1184,8 +1188,8 @@
       "close": "Κλείσιμο",
       "emptyTrash": "Άδειασμα κάδου",
       "trashIsEmpty": "Ο κάδος απορριμμάτων είναι άδειος",
-      "restore": "Επαναφορά του {{name}}",
-      "deleteForGood": "Οριστική διαγραφή του {{name}}"
+      "restore2": "Επαναφορά",
+      "deleteForGood2": "Οριστική διαγραφή"
     },
     "utils": {
       "fileUtils": {
@@ -1200,9 +1204,23 @@
     "actions": {
       "hasMoreThanFilesDownload": "Το {{name}} περιέχει περισσότερα από {{limit}} αρχεία. Κατεβάστε μικρότερους φακέλους."
     },
-    "downloadingToFilesOnMyIpad": "Κατεβάστε στο Files, On My iPad, Termix",
+    "downloadingToFilesOnMyIpad": "Τα αρχεία λήψης αποθηκεύονται στο Αρχεία, Στην iPad μου, Termix",
     "size": "Μέγεθος",
-    "date": "Ημερομηνία"
+    "date": "Ημερομηνία",
+    "deleting": "Διαγραφή",
+    "move": "Μετακίνηση",
+    "add": "Προσθήκη",
+    "uploadFiles": "Ανέβασμα αρχείων",
+    "sortByName": "Ταξινόμηση κατά όνομα",
+    "sortBySize": "Ταξινόμηση κατά μέγεθος",
+    "sortByDate": "Ταξινόμηση κατά ημερομηνία",
+    "selectedCount": "{{count}} επιλεγμένα",
+    "places": {
+      "places": "Θέσεις",
+      "home": "Αρχική",
+      "root": "Ρίζα",
+      "usedBefore": "Χρησιμοποιήθηκαν πριν"
+    }
   },
   "homepage": {
     "homepageCard": {
@@ -1666,7 +1684,6 @@
       "alt": "Alt",
       "shift": "Shift",
       "win": "Win",
-      "done": "Τέλος",
       "keyboard": "Πληκτρολόγιο",
       "esc": "Esc",
       "tab": "Tab",
@@ -1677,13 +1694,12 @@
       "enter": "Enter",
       "fn": "Fn",
       "settings": "Ρυθμίσεις",
-      "remoteSettings": "Απομακρυσμένες Ρυθμίσεις",
-      "mouseMode": "Λειτουργία Ποντικιού",
+      "remoteSettings": "Ρυθμίσεις απομακρυσμένης επιφάνειας εργασίας",
+      "mouseMode": "Λειτουργία ποντικιού",
       "touch": "Αφής",
       "trackpad": "Trackpad",
       "tapWhereYouWantTo": "Πατήστε όπου θέλετε να κάνετε κλικ. Κρατήστε πατημένο για δεξί κλικ, σύρετε για να μετακινήσετε.",
       "dragToMoveThePointer": "Σύρετε για να μετακινήσετε τον δείκτη. Πατήστε για κλικ, διπλό πάτημα με δύο δάχτυλα για δεξί κλικ, πατήστε και σύρετε για να μετακινήσετε.",
-      "zoomXPinchAnywhereTo": "Μεγέθυνση: {{value}}x. Κάντε pinch οπουδήποτε για μεγέθυνση",
       "reset": "Επαναφορά",
       "cancel": "Ακύρωση",
       "connect": "Σύνδεση",
@@ -1695,12 +1711,25 @@
       "upArrow": "Βέλος πάνω",
       "downArrow": "Βέλος κάτω",
       "rightArrow": "Βέλος δεξιά",
-      "rdpSignIn": "Σύνδεση RDP"
+      "rdpSignIn": "Σύνδεση RDP",
+      "hideKeyboard": "Απόκρυψη πληκτρολογίου",
+      "pgUp": "PgUp",
+      "pgDn": "PgDn",
+      "cad": "CAD",
+      "ctrlAltDel": "Ctrl+Alt+Del",
+      "pressWin": "Πατήστε το πλήκτρο Win",
+      "leftButtonKey": "L",
+      "middleButtonKey": "M",
+      "rightButtonKey": "R",
+      "leftButton": "Κρατήστε πατημένο το αριστερό κουμπί του ποντικιού",
+      "middleButton": "Κρατήστε πατημένο το μεσαίο κουμπί του ποντικιού",
+      "rightButton": "Κρατήστε πατημένο το δεξί κουμπί του ποντικιού",
+      "zoom": "Μεγέθυνση: {{value}}x",
+      "pinchToZoom": "Κάντε ζουμ με το δάχτυλο οπουδήποτε"
     },
     "theRemoteDesktopDropped": "Η απομακρυσμένη επιφάνεια εργασίας αποσυνδέθηκε",
     "theyWillNotBeSaved": "{{errorMessage}} Δεν θα αποθηκευτούν.",
     "enterCredentialsForTheyWill": "Εισάγετε τα διαπιστευτήρια για {{title}}. Δεν θα αποθηκευτούν.",
-    "connecting": "Σύνδεση σε εξέλιξη",
     "connectionFailed": "Αποτυχία σύνδεσης",
     "disconnected": "Αποσυνδεδεμένο",
     "reconnect": "Επανασύνδεση",
@@ -1715,7 +1744,8 @@
     "theRemoteRefusedTheSaved": "Το απομακρυσμένο σύστημα απέρριψε τα αποθηκευμένα στοιχεία σύνδεσης. Ελέγξτε τη σύνδεση RDP σε αυτόν τον host.",
     "remoteSessionFailed": "Αποτυχία απομακρυσμένης συνεδρίας",
     "remoteSessionReturnedAnInvalid": "Η απομακρυσμένη συνεδρία επέστρεψε μη έγκυρο μήνυμα",
-    "failedToLoadTheRemote": "Αποτυχία φόρτωσης του πελάτη απομακρυσμένης επιφάνειας εργασίας"
+    "failedToLoadTheRemote": "Αποτυχία φόρτωσης του πελάτη απομακρυσμένης επιφάνειας εργασίας",
+    "connectingTo": "Σύνδεση {{protocol}}"
   },
   "services": {
     "journalView": {
@@ -1784,7 +1814,6 @@
     },
     "register": {
       "snippets": "Αποσπάσματα",
-      "snippets2": "ΑΠΟΣΠΑΣΜΑΤΑ",
       "savedCommandsToRunOn": "Αποθηκευμένες εντολές για εκτέλεση σε οποιοδήποτε host"
     },
     "runHosts": {
@@ -1816,7 +1845,8 @@
       "addSnippetsInSettingsSnippets": "Προσθέστε αποσπάσματα στις Ρυθμίσεις, Αποσπάσματα",
       "run": "Εκτέλεση",
       "insertWithoutRunning": "Εισαγωγή χωρίς εκτέλεση",
-      "copy": "Αντιγραφή"
+      "copy": "Αντιγραφή",
+      "copied": "Αντιγράφηκε"
     },
     "snippetsCard": {
       "snippets": "Αποσπάσματα",
@@ -1890,7 +1920,8 @@
         "typeWithoutRunning": "Πληκτρολόγηση χωρίς εκτέλεση",
         "copy": "Αντιγραφή",
         "delete": "Διαγραφή",
-        "historyCleared": "Το ιστορικό εκκαθαρίστηκε"
+        "historyCleared": "Το ιστορικό εκκαθαρίστηκε",
+        "copied": "Αντιγράφηκε"
       },
       "suggestionStrip": {
         "use": "Χρήση {{command}}"
@@ -1937,11 +1968,6 @@
       "removeVariable": "Αφαίρεση μεταβλητής",
       "addVariable": "Προσθήκη μεταβλητής"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "ΠΛΗΚΤΡΟΛΟΓΙΟ"
-      }
-    },
     "keys": {
       "edit": {
         "row": "Σειρά",
@@ -1963,7 +1989,6 @@
       "keyLayoutEditor": {
         "ctrl": "Ctrl+{{value}}",
         "cancel": "Ακύρωση",
-        "remove": "Αφαίρεση {{what}};",
         "remove2": "Αφαίρεση",
         "dragToReorder": "Σύρετε για αναδιάταξη",
         "rowName": "Όνομα σειράς",
@@ -1989,7 +2014,19 @@
         "letter": "Γράμμα",
         "command": "Εντολή",
         "text": "Κείμενο",
-        "resetToDefault": "Επαναφορά στις προεπιλογές"
+        "resetToDefault": "Επαναφορά στις προεπιλογές",
+        "removeRow": "Να αφαιρεθεί η γραμμή {{name}};",
+        "removeGroup": "Να αφαιρεθεί η ομάδα {{name}};",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "Τροποποιητές",
+          "ctrl": "Ctrl",
+          "actions": "Ενέργειες",
+          "function": "Λειτουργία",
+          "keys": "Πλήκτρα",
+          "symbols": "Σύμβολα",
+          "other": "Άλλα"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "Αλλαγή πλήκτρων στις Ρυθμίσεις, Πληκτρολόγιο"
@@ -2054,7 +2091,7 @@
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal και keepalive",
-      "history": "ΙΣΤΟΡΙΚΟ",
+      "history": "Ιστορικό",
       "find": "Εύρεση",
       "tmuxWindows": "παράθυρα tmux",
       "connectionLog": "Καταγραφή σύνδεσης",
@@ -2066,7 +2103,10 @@
       "wholeWord": "Ολόκληρη λέξη",
       "regularExpression": "Κανονική έκφραση",
       "find": "Εύρεση",
-      "closeFind": "Κλείσιμο εύρεσης"
+      "closeFind": "Κλείσιμο εύρεσης",
+      "previous": "Προηγούμενο",
+      "next": "Επόμενο",
+      "hit": "{{index}} από {{total}}"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2101,7 +2141,8 @@
       "scrollToBottom": "Κύλιση στο κάτω μέρος",
       "onlyWebLinksCanOpen": "Μόνο οι συνδέσεις ιστού μπορούν να ανοίξουν από το τερματικό",
       "couldNotOpenLink": "Αδυναμία ανοίγματος συνδέσμου",
-      "copiedFromTheTerminal": "Αντιγράφηκε από το τερματικό"
+      "copiedFromTheTerminal": "Αντιγράφηκε από το τερματικό",
+      "copied": "Αντιγράφηκε"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2201,30 +2242,30 @@
       "hostFingerprint": "Fingerprint host"
     },
     "passphraseDialog": {
-      "passphraseRequired": "Απαιτείται Κωδικός Πρόσβασης",
+      "passphraseRequired": "Απαιτείται κωδικός πρόσβασης",
       "enterThePassphraseForYour": "Εισάγετε τον κωδικό πρόσβασης για το SSH κλειδί σας.",
       "cancel": "Ακύρωση",
       "connect": "Σύνδεση",
       "keyPassphrase": "Κωδικός πρόσβασης κλειδιού"
     },
     "sSHAuthDialog": {
-      "sshAuthenticationRequired": "Απαιτείται Επαλήθευση SSH",
+      "sshAuthenticationRequired": "Απαιτείται σύνδεση SSH",
       "cancel": "Ακύρωση",
       "connect": "Σύνδεση",
       "password": "Κωδικός",
-      "sshKey": "SSH Κλειδί",
+      "sshKey": "Κλειδί SSH",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\nΕπικολλήστε το ιδιωτικό σας κλειδί εδώ...\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "Κωδικός πρόσβασης κλειδιού (προαιρετικό)",
-      "keyboardInteractiveAuthIsNot": "Η διαδραστική επαλήθευση πληκτρολογίου δεν είναι διαθέσιμη. Εισάγετε τα διαπιστευτήρια απευθείας.",
-      "authenticationFailedPleaseReEnter": "Η επαλήθευση απέτυχε. Εισάγετε ξανά τα διαπιστευτήριά σας.",
-      "connectionTimedOutPleaseTry": "Λήξη χρόνου σύνδεσης. Δοκιμάστε ξανά με τα διαπιστευτήριά σας."
+      "keyboardInteractiveAuthIsNot": "Αυτός ο υπολογιστής δεν μπορεί να ζητήσει σύνδεση μόνος του. Εισάγετέ την εδώ.",
+      "authenticationFailedPleaseReEnter": "Η σύνδεση απέτυχε. Δοκιμάστε ξανά.",
+      "connectionTimedOutPleaseTry": "Λήξη χρόνου σύνδεσης. Δοκιμάστε ξανά με τα στοιχεία σας."
     },
     "tailscaleCheckDialog": {
       "tailscaleSshCheck": "Έλεγχος SSH Tailscale",
       "completeTheTailscaleSshCheck": "Ολοκληρώστε τον έλεγχο SSH Tailscale στον περιηγητή σας για να συνεχίσετε.",
       "cancel": "Ακύρωση",
       "copyUrl": "Αντιγραφή URL",
-      "openBrowser": "Άνοιγμα Περιηγητή",
+      "openBrowser": "Άνοιγμα προγράμματος περιήγησης",
       "urlCopied": "Το URL αντιγράφηκε",
       "failedToCopy": "Αποτυχία αντιγραφής",
       "couldNotOpenBrowser": "Αδυναμία ανοίγματος του περιηγητή"
@@ -2236,18 +2277,18 @@
       "password": "Κωδικός πρόσβασης",
       "pasteCode": "Επικόλληση κωδικού",
       "passwordRequired": "Απαιτείται κωδικός πρόσβασης",
-      "twoFactorAuthentication": "Επαλήθευση δύο παραγόντων",
+      "twoFactorAuthentication": "Σύνδεση δύο παραγόντων",
       "enterYourPasswordToContinue": "Εισάγετε τον κωδικό πρόσβασης για να συνεχίσετε.",
       "enterThe6DigitCode": "Εισάγετε τον 6ψήφιο κωδικό από την εφαρμογή ελέγχου ταυτότητας."
     },
     "warpgateDialog": {
-      "warpgateAuthentication": "Επαλήθευση Warpgate",
-      "authenticateViaTheWarpgatePortal": "Επαληθεύστε μέσω του portal του Warpgate και στη συνέχεια πατήστε Συνέχεια.",
+      "warpgateAuthentication": "Σύνδεση Warpgate",
+      "authenticateViaTheWarpgatePortal": "Συνδεθείτε στη σελίδα Warpgate και στη συνέχεια πατήστε Συνέχεια.",
       "cancel": "Ακύρωση",
-      "openBrowser": "Άνοιγμα περιηγητή",
+      "openBrowser": "Άνοιγμα προγράμματος περιήγησης",
       "continue": "Συνέχεια",
       "securityKey": "Κλειδί ασφαλείας",
-      "authUrl": "URL ελέγχου ταυτότητας",
+      "authUrl": "Σελίδα σύνδεσης",
       "copied": "Αντιγράφηκε",
       "copy": "Αντιγραφή",
       "urlCopied": "Το URL αντιγράφηκε",

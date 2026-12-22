@@ -499,7 +499,8 @@
         "password": "Parool",
         "sshKey": "SSH-võti",
         "pastePrivateKey": "Aseta privaatvõti",
-        "keyPassphraseOptional": "Võtme parool (valikuline)"
+        "keyPassphraseOptional": "Võtme parool (valikuline)",
+        "secondsLeft": "{{totpCountdown}}s left"
       },
       "connectionError": {
         "tryAgain": "Proovi uuesti",
@@ -537,6 +538,9 @@
         "warpgateAuthenticationFailed": "Warpgate autentimine ebaõnnestus",
         "authenticationCancelled": "Autentimine tühistati"
       }
+    },
+    "sideList": {
+      "title": "Snippets and history"
     }
   },
   "shortcuts": {
@@ -1000,9 +1004,7 @@
       "followTheTerminal": "Jälgi terminali",
       "goToTheTerminalS": "Mine terminali kausta",
       "cdTheTerminalHere": "cd terminal siia",
-      "folderHistory": "Kausta ajalugu",
-      "mostUsedFirstThenRecent": "Esmalt enim kasutatud, siis hiljutised",
-      "noFoldersYet": "Ühtegi kausta veel pole"
+      "folderHistory": "Kausta ajalugu"
     },
     "connection": {
       "useFileBackend": {
@@ -1019,11 +1021,7 @@
     "couldNotOpenThisFolder": "Seda kausta ei õnnestunud avada",
     "couldNotSaveToThe": "Kausta salvestamine ebaõnnestus",
     "failed": "{{label}} ebaõnnestus",
-    "uploading": "{{name}} üleslaadimine",
-    "uploadingFiles": "{{count}} faili üleslaadimine",
-    "downloadingToFilesOnMy": "Allalaadimine failidesse, iPhone'il, Termix",
-    "downloading": "{{name}} allalaadimine",
-    "downloadingFiles": "{{count}} faili allalaadimine",
+    "downloadingToFilesOnMy": "Downloads land in Files, On My iPhone, Termix",
     "openALargeFile": "Ava suur fail?",
     "isBigForAEditor": "{{name}} on suur {{deviceWord}} redaktori jaoks. See võib olla aeglane.",
     "open": "Ava",
@@ -1063,9 +1061,7 @@
     "filterByName": "Filtreeri nime järgi",
     "closeSearch": "Sule otsing",
     "search": "Otsi",
-    "changeSort": "Muuda sortimist",
     "paste": "Kleebi {{count}}",
-    "upload": "Laadi üles",
     "transfers2": "Ülekanded",
     "more": "Rohkem",
     "nothingMatches": "Ühtegi sobivat tulemust ei leitud",
@@ -1117,7 +1113,11 @@
     "permissionsDialog": {
       "permissions": "Õigused",
       "cancel": "Tühista",
-      "apply": "Rakenda ({{octal}})"
+      "apply": "Rakenda ({{octal}})",
+      "others": "Muu",
+      "read": "Lugemine",
+      "write": "Kirjutamine",
+      "run": "Käivitamine"
     },
     "previewView": {
       "couldNotOpenIt": "Avamine ei õnnestunud",
@@ -1141,7 +1141,10 @@
       "notShownForFolders": "Kaustade puhul ei kuvata",
       "file": "Fail",
       "folder": "Kaust",
-      "link": "Link"
+      "link": "Link",
+      "counting": "Loendamine...",
+      "unknown": "Tundmatu",
+      "sizeInBytes": "{{size}} ({{bytes}} baiti)"
     },
     "register": {
       "fileManager": "Failihaldur",
@@ -1169,7 +1172,8 @@
         "paused": "Peatatud",
         "done": "Valmis",
         "failed": "Ebaõnnestunud",
-        "cancelled": "Tühistatud"
+        "cancelled": "Tühistatud",
+        "doneOf": "{{done}} / {{total}}"
       }
     },
     "trashView": {
@@ -1184,8 +1188,8 @@
       "close": "Sulge",
       "emptyTrash": "Tühjenda prügikast",
       "trashIsEmpty": "Prügikast on tühi",
-      "restore": "Taasta {{name}}",
-      "deleteForGood": "Kustuta {{name}} igaveseks"
+      "restore2": "Taasta",
+      "deleteForGood2": "Kustuta igaveseks"
     },
     "utils": {
       "fileUtils": {
@@ -1200,9 +1204,23 @@
     "actions": {
       "hasMoreThanFilesDownload": "{{name}} sisaldab rohkem kui {{limit}} faili. Laadi alla väiksemaid kaustu."
     },
-    "downloadingToFilesOnMyIpad": "Laadin alla Failidesse, Minu iPad, Termix",
+    "downloadingToFilesOnMyIpad": "Downloads land in Files, On My iPad, Termix",
     "size": "Suurus",
-    "date": "Kuupäev"
+    "date": "Kuupäev",
+    "deleting": "Kustutamine",
+    "move": "Liiguta",
+    "add": "Lisa",
+    "uploadFiles": "Laadi failid üles",
+    "sortByName": "Sorteeri nime järgi",
+    "sortBySize": "Sorteeri suuruse järgi",
+    "sortByDate": "Sorteeri kuupäeva järgi",
+    "selectedCount": "{{count}} selected",
+    "places": {
+      "places": "Kohad",
+      "home": "Kodu",
+      "root": "Root",
+      "usedBefore": "Varasemalt kasutatud"
+    }
   },
   "homepage": {
     "homepageCard": {
@@ -1666,7 +1684,6 @@
       "alt": "Alt",
       "shift": "Shift",
       "win": "Win",
-      "done": "Valmis",
       "keyboard": "Klaviatuur",
       "esc": "Esc",
       "tab": "Tab",
@@ -1677,13 +1694,12 @@
       "enter": "Enter",
       "fn": "Fn",
       "settings": "Seaded",
-      "remoteSettings": "Kaugseaded",
+      "remoteSettings": "Kaugjuhtimise seaded",
       "mouseMode": "Hiire režiim",
       "touch": "Puuteekraan",
       "trackpad": "Puuteplaadi",
       "tapWhereYouWantTo": "Puudutage kohta, kuhu soovite klõpsata. Hoidke all parema klõpsi jaoks, lohista lohistamiseks.",
       "dragToMoveThePointer": "Lohistage kursori liigutamiseks. Puudutage klõpsamiseks, kahe sõrmega puudutage parema klõpsi jaoks, puudutage ja seejärel lohista lohistamiseks.",
-      "zoomXPinchAnywhereTo": "Suumimine: {{value}}x. Suumimiseks tõmmake sõrmi üksteise poole suvalises kohas",
       "reset": "Lähtesta",
       "cancel": "Tühista",
       "connect": "Ühendu",
@@ -1695,13 +1711,26 @@
       "upArrow": "Üles nool",
       "downArrow": "Alla nool",
       "rightArrow": "Parem nool",
-      "rdpSignIn": "RDP sisselogimine"
+      "rdpSignIn": "RDP sisselogimine",
+      "hideKeyboard": "Peida klaviatuur",
+      "pgUp": "PgUp",
+      "pgDn": "PgDn",
+      "cad": "CAD",
+      "ctrlAltDel": "Ctrl+Alt+Del",
+      "pressWin": "Vajuta Win klahvi",
+      "leftButtonKey": "L",
+      "middleButtonKey": "M",
+      "rightButtonKey": "R",
+      "leftButton": "Hoia hiire vasakut nuppu all",
+      "middleButton": "Hoia hiire keskmist nuppu all",
+      "rightButton": "Hoia hiire paremat nuppu all",
+      "zoom": "Suum: {{value}}x",
+      "pinchToZoom": "Suumimiseks tõmba sõrmed ekraanil laiali"
     },
     "theRemoteDesktopDropped": "Kaugtöölaud katkes",
     "theyWillNotBeSaved": "{{errorMessage}} Neid ei salvestata.",
     "enterCredentialsForTheyWill": "Sisestage {{title}} autentimisandmed. Neid ei salvestata.",
-    "connecting": "Ühenduse loomine",
-    "connectionFailed": "Ühendus ebaõnnestus",
+    "connectionFailed": "Ühenduse loomine ebaõnnestus",
     "disconnected": "Ühendus katkenud",
     "reconnect": "Ühenda uuesti",
     "route": {
@@ -1715,7 +1744,8 @@
     "theRemoteRefusedTheSaved": "Kaugserver keeldus salvestatud sisselogimisandmetest. Kontrollige selle hosti RDP sisselogimist.",
     "remoteSessionFailed": "Kaugseanss ebaõnnestus",
     "remoteSessionReturnedAnInvalid": "Kaugseanss tagastas kehtetu sõnumi",
-    "failedToLoadTheRemote": "Kaugtöölaua kliendi laadimine ebaõnnestus"
+    "failedToLoadTheRemote": "Kaugtöölaua kliendi laadimine ebaõnnestus",
+    "connectingTo": "Ühenduse loomine {{protocol}}"
   },
   "services": {
     "journalView": {
@@ -1784,7 +1814,6 @@
     },
     "register": {
       "snippets": "Koodilõigud",
-      "snippets2": "KOODILÕIGUD",
       "savedCommandsToRunOn": "Salvestatud käsud, mida saab käivitada mis tahes hostil"
     },
     "runHosts": {
@@ -1816,7 +1845,8 @@
       "addSnippetsInSettingsSnippets": "Lisa koodilõikeid seadistustes, Koodilõigud",
       "run": "Käivita",
       "insertWithoutRunning": "Sisesta ilma käivitamata",
-      "copy": "Kopeeri"
+      "copy": "Kopeeri",
+      "copied": "Kopeeritud"
     },
     "snippetsCard": {
       "snippets": "Koodilõigud",
@@ -1890,7 +1920,8 @@
         "typeWithoutRunning": "Trüki ilma käivitamata",
         "copy": "Kopeeri",
         "delete": "Kustuta",
-        "historyCleared": "Ajalugu kustutatud"
+        "historyCleared": "Ajalugu kustutatud",
+        "copied": "Kopeeritud"
       },
       "suggestionStrip": {
         "use": "Kasuta käsku {{command}}"
@@ -1937,11 +1968,6 @@
       "removeVariable": "Eemalda muutuja",
       "addVariable": "Lisa muutuja"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "KLAVIatuur"
-      }
-    },
     "keys": {
       "edit": {
         "row": "Rida",
@@ -1963,7 +1989,6 @@
       "keyLayoutEditor": {
         "ctrl": "Ctrl+{{value}}",
         "cancel": "Tühista",
-        "remove": "Kas eemaldada {{what}}?",
         "remove2": "Eemalda",
         "dragToReorder": "Lohe ümberjärjestamiseks",
         "rowName": "Rea nimi",
@@ -1989,7 +2014,19 @@
         "letter": "Täht",
         "command": "Käsk",
         "text": "Tekst",
-        "resetToDefault": "Lähtesta vaikeväärtusele"
+        "resetToDefault": "Lähtesta vaikeväärtusele",
+        "removeRow": "Kas eemaldada rida {{name}}?",
+        "removeGroup": "Kas eemaldada grupp {{name}}?",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "Muudajad",
+          "ctrl": "Ctrl",
+          "actions": "Tegevused",
+          "function": "Funktsioon",
+          "keys": "Klahvid",
+          "symbols": "Sümbolid",
+          "other": "Muu"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "Muuda klahve Seaded > Klaviatuur"
@@ -2054,7 +2091,7 @@
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal ja ühenduse hoidmine",
-      "history": "AJALUGU",
+      "history": "Ajalugu",
       "find": "Otsi",
       "tmuxWindows": "tmux aknad",
       "connectionLog": "Ühenduse logi",
@@ -2066,7 +2103,10 @@
       "wholeWord": "Terve sõna",
       "regularExpression": "Regulaaravaldis",
       "find": "Otsi",
-      "closeFind": "Sulge otsing"
+      "closeFind": "Sulge otsing",
+      "previous": "Eelmine",
+      "next": "Järgmine",
+      "hit": "{{index}} / {{total}}"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2101,7 +2141,8 @@
       "scrollToBottom": "Kerige lõppu",
       "onlyWebLinksCanOpen": "Terminalist saab avada ainult veebilinke",
       "couldNotOpenLink": "Linki ei õnnestunud avada",
-      "copiedFromTheTerminal": "Terminalist kopeeritud"
+      "copiedFromTheTerminal": "Terminalist kopeeritud",
+      "copied": "Kopeeritud"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2201,23 +2242,23 @@
       "hostFingerprint": "Hosti sõrmejälg"
     },
     "passphraseDialog": {
-      "passphraseRequired": "Parool on nõutud",
+      "passphraseRequired": "On vaja parooli",
       "enterThePassphraseForYour": "Sisestage oma SSH-võtme parool.",
       "cancel": "Tühista",
       "connect": "Ühendu",
       "keyPassphrase": "Võtme parool"
     },
     "sSHAuthDialog": {
-      "sshAuthenticationRequired": "SSH-autentimine on nõutud",
+      "sshAuthenticationRequired": "SSH-sisselogimine on vajalik",
       "cancel": "Tühista",
       "connect": "Ühendu",
       "password": "Parool",
-      "sshKey": "SSH-võti",
+      "sshKey": "SSH-ava",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\nKleepige oma privaatvõti siia...\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "Võtme parool (valikuline)",
-      "keyboardInteractiveAuthIsNot": "Klaviatuuripõhine interaktiivne autentimine ei ole saadaval. Sisestage andmed otse.",
-      "authenticationFailedPleaseReEnter": "Autentimine ebaõnnestus. Palun sisestage oma andmed uuesti.",
-      "connectionTimedOutPleaseTry": "Ühendus aegus. Palun proovige oma andmetega uuesti."
+      "keyboardInteractiveAuthIsNot": "See host ei saa ise sisselogimist küsida. Sisesta see siia.",
+      "authenticationFailedPleaseReEnter": "Sisselogimine ei õnnestunud. Proovi uuesti.",
+      "connectionTimedOutPleaseTry": "Ühendus aegus. Proovi uuesti oma sisselogimisandmetega."
     },
     "tailscaleCheckDialog": {
       "tailscaleSshCheck": "Tailscale SSH kontroll",
@@ -2235,19 +2276,19 @@
       "verify": "Kinnita",
       "password": "Parool",
       "pasteCode": "Kleebi kood",
-      "passwordRequired": "Parool on nõutud",
-      "twoFactorAuthentication": "Kaheastmeline autentimine",
+      "passwordRequired": "On vaja parooli",
+      "twoFactorAuthentication": "Kaheastmeline sisselogimine",
       "enterYourPasswordToContinue": "Sisestage jätkamiseks oma parool.",
       "enterThe6DigitCode": "Sisestage 6-kohaline kood oma autentimise rakendusest."
     },
     "warpgateDialog": {
-      "warpgateAuthentication": "Warpgate'i autentimine",
-      "authenticateViaTheWarpgatePortal": "Autentige Warpgate'i portaaliga ja puudutage seejärel jätkamiseks.",
+      "warpgateAuthentication": "Warpgate sisselogimine",
+      "authenticateViaTheWarpgatePortal": "Logi sisse Warpgate lehel ja vajuta seejärel Jätka.",
       "cancel": "Tühista",
       "openBrowser": "Ava brauser",
       "continue": "Jätka",
       "securityKey": "Turvavõti",
-      "authUrl": "Autentimise URL",
+      "authUrl": "Sisselogimisleht",
       "copied": "Kopeeritud",
       "copy": "Kopeeri",
       "urlCopied": "URL kopeeritud",

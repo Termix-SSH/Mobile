@@ -499,7 +499,8 @@
         "password": "পাসওয়ার্ড",
         "sshKey": "SSH কী",
         "pastePrivateKey": "প্রাইভেট কী পেস্ট করুন",
-        "keyPassphraseOptional": "কী পাসফ্রেজ (ঐচ্ছিক)"
+        "keyPassphraseOptional": "কী পাসফ্রেজ (ঐচ্ছিক)",
+        "secondsLeft": "{{totpCountdown}}s বাকি"
       },
       "connectionError": {
         "tryAgain": "আবার চেষ্টা করুন",
@@ -537,6 +538,9 @@
         "warpgateAuthenticationFailed": "Warpgate প্রমাণীকরণ ব্যর্থ হয়েছে",
         "authenticationCancelled": "প্রমাণীকরণ বাতিল করা হয়েছে"
       }
+    },
+    "sideList": {
+      "title": "স্নিপেট এবং ইতিহাস"
     }
   },
   "shortcuts": {
@@ -1000,9 +1004,7 @@
       "followTheTerminal": "টার্মিনাল অনুসরণ করুন",
       "goToTheTerminalS": "টার্মিনালের ফোল্ডারে যান",
       "cdTheTerminalHere": "টার্মিনাল এখানে cd করুন",
-      "folderHistory": "ফোল্ডার ইতিহাস",
-      "mostUsedFirstThenRecent": "সর্বাধিক ব্যবহৃত প্রথমে, তারপর সাম্প্রতিক",
-      "noFoldersYet": "এখনো কোনো ফোল্ডার নেই"
+      "folderHistory": "ফোল্ডার ইতিহাস"
     },
     "connection": {
       "useFileBackend": {
@@ -1019,11 +1021,7 @@
     "couldNotOpenThisFolder": "এই ফোল্ডারটি খোলা যায়নি",
     "couldNotSaveToThe": "ফোল্ডারে সংরক্ষণ করা যায়নি",
     "failed": "{{label}} ব্যর্থ হয়েছে",
-    "uploading": "{{name}} আপলোড হচ্ছে",
-    "uploadingFiles": "{{count}} ফাইল আপলোড হচ্ছে",
-    "downloadingToFilesOnMy": "Files, On My iPhone, Termix এ ডাউনলোড হচ্ছে",
-    "downloading": "{{name}} ডাউনলোড হচ্ছে",
-    "downloadingFiles": "{{count}} ফাইল ডাউনলোড হচ্ছে",
+    "downloadingToFilesOnMy": "ডাউনলোড ফাইলস, আমার আইফোনে, টার্মিক্সে যাবে",
     "openALargeFile": "একটি বড় ফাইল খুলবেন?",
     "isBigForAEditor": "{{name}} একটি {{deviceWord}} এডিটরের জন্য বড়। এটি ধীর হতে পারে।",
     "open": "খুলুন",
@@ -1063,9 +1061,7 @@
     "filterByName": "নাম অনুযায়ী ফিল্টার করুন",
     "closeSearch": "অনুসন্ধান বন্ধ করুন",
     "search": "অনুসন্ধান",
-    "changeSort": "সাজানোর ক্রম পরিবর্তন করুন",
     "paste": "{{count}} পেস্ট করুন",
-    "upload": "আপলোড",
     "transfers2": "ট্রান্সফার",
     "more": "আরও",
     "nothingMatches": "কিছু মিলছে না",
@@ -1117,7 +1113,11 @@
     "permissionsDialog": {
       "permissions": "অনুমতি",
       "cancel": "বাতিল",
-      "apply": "প্রয়োগ করুন ({{octal}})"
+      "apply": "প্রয়োগ করুন ({{octal}})",
+      "others": "অন্যান্য",
+      "read": "পড়ুন",
+      "write": "লিখুন",
+      "run": "চালান"
     },
     "previewView": {
       "couldNotOpenIt": "এটি খোলা যায়নি",
@@ -1141,7 +1141,10 @@
       "notShownForFolders": "ফোল্ডারের জন্য প্রদর্শিত হয় না",
       "file": "ফাইল",
       "folder": "ফোল্ডার",
-      "link": "লিংক"
+      "link": "লিংক",
+      "counting": "গণনা করা হচ্ছে...",
+      "unknown": "অজানা",
+      "sizeInBytes": "{{size}} ({{bytes}} বাইট)"
     },
     "register": {
       "fileManager": "ফাইল ম্যানেজার",
@@ -1169,7 +1172,8 @@
         "paused": "বিরতি নেওয়া হয়েছে",
         "done": "সম্পন্ন",
         "failed": "ব্যর্থ",
-        "cancelled": "বাতিল করা হয়েছে"
+        "cancelled": "বাতিল করা হয়েছে",
+        "doneOf": "{{total}} এর মধ্যে {{done}}"
       }
     },
     "trashView": {
@@ -1184,8 +1188,8 @@
       "close": "বন্ধ করুন",
       "emptyTrash": "Trash খালি করুন",
       "trashIsEmpty": "Trash খালি",
-      "restore": "{{name}} পুনরুদ্ধার করুন",
-      "deleteForGood": "{{name}} স্থায়ীভাবে মুছে ফেলুন"
+      "restore2": "পুনরুদ্ধার করুন",
+      "deleteForGood2": "চিরতরে মুছুন"
     },
     "utils": {
       "fileUtils": {
@@ -1200,9 +1204,23 @@
     "actions": {
       "hasMoreThanFilesDownload": "{{name}}-এর {{limit}}-এর বেশি ফাইল আছে। ছোট ফোল্ডার ডাউনলোড করুন।"
     },
-    "downloadingToFilesOnMyIpad": "Files-এ ডাউনলোড হচ্ছে, On My iPad, Termix",
+    "downloadingToFilesOnMyIpad": "ডাউনলোড ফাইলস, আমার আইপ্যাডে, টার্মিক্সে যাবে",
     "size": "আকার",
-    "date": "তারিখ"
+    "date": "তারিখ",
+    "deleting": "মুছে ফেলা হচ্ছে",
+    "move": "সরান",
+    "add": "যোগ করুন",
+    "uploadFiles": "ফাইল আপলোড করুন",
+    "sortByName": "নাম অনুযায়ী সাজান",
+    "sortBySize": "আকার অনুযায়ী সাজান",
+    "sortByDate": "তারিখ অনুযায়ী সাজান",
+    "selectedCount": "{{count}} নির্বাচিত",
+    "places": {
+      "places": "স্থান",
+      "home": "হোম",
+      "root": "রুট",
+      "usedBefore": "আগে ব্যবহার করা হয়েছে"
+    }
   },
   "homepage": {
     "homepageCard": {
@@ -1666,7 +1684,6 @@
       "alt": "Alt",
       "shift": "Shift",
       "win": "Win",
-      "done": "সম্পন্ন",
       "keyboard": "কীবোর্ড",
       "esc": "Esc",
       "tab": "Tab",
@@ -1677,13 +1694,12 @@
       "enter": "Enter",
       "fn": "Fn",
       "settings": "সেটিংস",
-      "remoteSettings": "রিমোট সেটিংস",
+      "remoteSettings": "রিমোট ডেস্কটপ সেটিংস",
       "mouseMode": "মাউস মোড",
       "touch": "টাচ",
       "trackpad": "ট্র্যাকপ্যাড",
       "tapWhereYouWantTo": "ক্লিক করতে যেখানে চান সেখানে ট্যাপ করুন। রাইট ক্লিক করতে ধরে রাখুন, ড্র্যাগ করতে টেনে নিন।",
       "dragToMoveThePointer": "পয়েন্টার সরানোর জন্য ড্র্যাগ করুন। ক্লিক করতে ট্যাপ করুন, রাইট ক্লিক করতে দুই আঙুলে ট্যাপ করুন, ড্র্যাগ করতে ট্যাপ করে টেনে নিন।",
-      "zoomXPinchAnywhereTo": "জুম: {{value}}x। জুম করতে যেকোনো জায়গায় পিনচ করুন",
       "reset": "রিসেট",
       "cancel": "বাতিল",
       "connect": "কানেক্ট",
@@ -1695,12 +1711,25 @@
       "upArrow": "উপরের তীর",
       "downArrow": "নিচের তীর",
       "rightArrow": "ডান তীর",
-      "rdpSignIn": "RDP সাইন-ইন"
+      "rdpSignIn": "RDP সাইন-ইন",
+      "hideKeyboard": "কীবোর্ড লুকান",
+      "pgUp": "PgUp",
+      "pgDn": "PgDn",
+      "cad": "CAD",
+      "ctrlAltDel": "Ctrl+Alt+Del",
+      "pressWin": "Win কী চাপুন",
+      "leftButtonKey": "L",
+      "middleButtonKey": "M",
+      "rightButtonKey": "R",
+      "leftButton": "মাউসের বাম বাটন ধরে রাখুন",
+      "middleButton": "মাউসের মাঝের বাটন ধরে রাখুন",
+      "rightButton": "মাউসের ডান বাটন ধরে রাখুন",
+      "zoom": "জুম: {{value}}x",
+      "pinchToZoom": "জুম করতে যেকোনো জায়গায় পিঞ্চ করুন"
     },
     "theRemoteDesktopDropped": "রিমোট ডেস্কটপ সংযোগ বিচ্ছিন্ন হয়েছে",
     "theyWillNotBeSaved": "{{errorMessage}} এগুলো সেভ করা হবে না।",
     "enterCredentialsForTheyWill": "{{title}} এর জন্য ক্রেডেনশিয়াল দিন। এগুলো সেভ করা হবে না।",
-    "connecting": "কানেক্ট হচ্ছে",
     "connectionFailed": "সংযোগ ব্যর্থ হয়েছে",
     "disconnected": "ডিসকানেক্টেড",
     "reconnect": "আবার কানেক্ট করুন",
@@ -1715,7 +1744,8 @@
     "theRemoteRefusedTheSaved": "রিমোট এন্ডপয়েন্ট সেভ করা লগইন প্রত্যাখ্যান করেছে। এই হোস্টে RDP লগইন চেক করুন।",
     "remoteSessionFailed": "রিমোট সেশন ব্যর্থ হয়েছে",
     "remoteSessionReturnedAnInvalid": "রিমোট সেশন থেকে অবৈধ মেসেজ এসেছে",
-    "failedToLoadTheRemote": "রিমোট ডেস্কটপ ক্লায়েন্ট লোড করতে ব্যর্থ হয়েছে"
+    "failedToLoadTheRemote": "রিমোট ডেস্কটপ ক্লায়েন্ট লোড করতে ব্যর্থ হয়েছে",
+    "connectingTo": "{{protocol}} সংযোগ করা হচ্ছে"
   },
   "services": {
     "journalView": {
@@ -1784,7 +1814,6 @@
     },
     "register": {
       "snippets": "স্নিপেট",
-      "snippets2": "স্নিপেট",
       "savedCommandsToRunOn": "যেকোনো হোস্টে চালানোর জন্য সংরক্ষিত কমান্ড"
     },
     "runHosts": {
@@ -1816,7 +1845,8 @@
       "addSnippetsInSettingsSnippets": "সেটিংস, স্নিপেট এ স্নিপেট যোগ করুন",
       "run": "চালাও",
       "insertWithoutRunning": "চালানো ছাড়াই ইনসার্ট করুন",
-      "copy": "কপি"
+      "copy": "কপি",
+      "copied": "কপি হয়েছে"
     },
     "snippetsCard": {
       "snippets": "স্নিপেট",
@@ -1890,7 +1920,8 @@
         "typeWithoutRunning": "চালু না করেই টাইপ করুন",
         "copy": "কপি করুন",
         "delete": "মুছুন",
-        "historyCleared": "ইতিহাস মুছে ফেলা হয়েছে"
+        "historyCleared": "ইতিহাস মুছে ফেলা হয়েছে",
+        "copied": "কপি হয়েছে"
       },
       "suggestionStrip": {
         "use": "{{command}} ব্যবহার করুন"
@@ -1937,11 +1968,6 @@
       "removeVariable": "ভেরিয়েবল মুছুন",
       "addVariable": "ভেরিয়েবল যোগ করুন"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "কিবোর্ড"
-      }
-    },
     "keys": {
       "edit": {
         "row": "সারি",
@@ -1963,7 +1989,6 @@
       "keyLayoutEditor": {
         "ctrl": "Ctrl+{{value}}",
         "cancel": "বাতিল করুন",
-        "remove": "{{what}} মুছবেন?",
         "remove2": "মুছুন",
         "dragToReorder": "পুনর্বিন্যাস করতে ড্র্যাগ করুন",
         "rowName": "সারির নাম",
@@ -1989,7 +2014,19 @@
         "letter": "অক্ষর",
         "command": "কমান্ড",
         "text": "টেক্সট",
-        "resetToDefault": "ডিফল্টে রিসেট করুন"
+        "resetToDefault": "ডিফল্টে রিসেট করুন",
+        "removeRow": "{{name}} সারিটি মুছে ফেলবেন?",
+        "removeGroup": "{{name}} গ্রুপটি মুছে ফেলবেন?",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "মডিফায়ার",
+          "ctrl": "Ctrl",
+          "actions": "অ্যাকশন",
+          "function": "ফাংশন",
+          "keys": "কী",
+          "symbols": "প্রতীক",
+          "other": "অন্যান্য"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "সেটিংস, কীবোর্ড থেকে কী পরিবর্তন করুন"
@@ -2066,7 +2103,10 @@
       "wholeWord": "পুরো শব্দ",
       "regularExpression": "নিয়মিত অভিব্যক্তি",
       "find": "খুঁজুন",
-      "closeFind": "খোঁজ বন্ধ করুন"
+      "closeFind": "খোঁজ বন্ধ করুন",
+      "previous": "পূর্ববর্তী",
+      "next": "পরবর্তী",
+      "hit": "{{index}} / {{total}}"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2101,7 +2141,8 @@
       "scrollToBottom": "নিচে স্ক্রল করুন",
       "onlyWebLinksCanOpen": "শুধুমাত্র ওয়েব লিঙ্ক টার্মিনাল থেকে খোলা যেতে পারে",
       "couldNotOpenLink": "লিঙ্ক খোলা যায়নি",
-      "copiedFromTheTerminal": "টার্মিনাল থেকে কপি করা হয়েছে"
+      "copiedFromTheTerminal": "টার্মিনাল থেকে কপি করা হয়েছে",
+      "copied": "কপি হয়েছে"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2208,16 +2249,16 @@
       "keyPassphrase": "কীর পাসফ্রেজ"
     },
     "sSHAuthDialog": {
-      "sshAuthenticationRequired": "SSH প্রমাণীকরণ প্রয়োজন",
+      "sshAuthenticationRequired": "SSH লগইন প্রয়োজন",
       "cancel": "বাতিল করুন",
       "connect": "সংযোগ করুন",
       "password": "পাসওয়ার্ড",
       "sshKey": "SSH কী",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\nআপনার প্রাইভেট কী এখানে পেস্ট করুন...\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "কীর পাসফ্রেজ (ঐচ্ছিক)",
-      "keyboardInteractiveAuthIsNot": "কীবোর্ড-ইন্টারেক্টিভ প্রমাণীকরণ উপলব্ধ নয়। সরাসরি লগইন বিবরণ লিখুন।",
-      "authenticationFailedPleaseReEnter": "প্রমাণীকরণ ব্যর্থ হয়েছে। দয়া করে আপনার লগইন বিবরণ আবার লিখুন।",
-      "connectionTimedOutPleaseTry": "সংযোগের সময় শেষ হয়ে গেছে। দয়া করে আপনার লগইন বিবরণ দিয়ে আবার চেষ্টা করুন।"
+      "keyboardInteractiveAuthIsNot": "এই হোস্ট নিজে থেকে লগইন চাইতে পারে না। এখানে লগইন বিবরণ দিন।",
+      "authenticationFailedPleaseReEnter": "লগইন ব্যর্থ হয়েছে। আবার চেষ্টা করুন।",
+      "connectionTimedOutPleaseTry": "সংযোগের সময় শেষ হয়েছে। আপনার লগইন বিবরণ দিয়ে আবার চেষ্টা করুন।"
     },
     "tailscaleCheckDialog": {
       "tailscaleSshCheck": "Tailscale SSH যাচাই",
@@ -2236,18 +2277,18 @@
       "password": "পাসওয়ার্ড",
       "pasteCode": "কোড পেস্ট করুন",
       "passwordRequired": "পাসওয়ার্ড প্রয়োজন",
-      "twoFactorAuthentication": "দুই-ফ্যাক্টর প্রমাণীকরণ",
+      "twoFactorAuthentication": "দুই-ফ্যাক্টর লগইন",
       "enterYourPasswordToContinue": "চালিয়ে যেতে আপনার পাসওয়ার্ড লিখুন।",
       "enterThe6DigitCode": "আপনার অথেন্টিকেটর অ্যাপ থেকে ৬ সংখ্যার কোডটি লিখুন।"
     },
     "warpgateDialog": {
-      "warpgateAuthentication": "Warpgate প্রমাণীকরণ",
-      "authenticateViaTheWarpgatePortal": "Warpgate পোর্টালের মাধ্যমে প্রমাণীকরণ করুন, তারপর চালিয়ে যান ট্যাপ করুন।",
+      "warpgateAuthentication": "Warpgate লগইন",
+      "authenticateViaTheWarpgatePortal": "Warpgate পৃষ্ঠায় লগইন করুন, তারপর চালিয়ে যান ট্যাপ করুন।",
       "cancel": "বাতিল",
       "openBrowser": "ব্রাউজার খুলুন",
       "continue": "চালিয়ে যান",
-      "securityKey": "সিকিউরিটি কি",
-      "authUrl": "Auth URL",
+      "securityKey": "সিকিউরিটি কী",
+      "authUrl": "লগইন পৃষ্ঠা",
       "copied": "কপি হয়েছে",
       "copy": "কপি",
       "urlCopied": "URL কপি হয়েছে",

@@ -503,7 +503,8 @@
         "password": "Heslo",
         "sshKey": "SSH klíč",
         "pastePrivateKey": "Vložit soukromý klíč",
-        "keyPassphraseOptional": "Heslo klíče (volitelné)"
+        "keyPassphraseOptional": "Heslo klíče (volitelné)",
+        "secondsLeft": "{{totpCountdown}} s zbývá"
       },
       "connectionError": {
         "tryAgain": "Zkusit znovu",
@@ -541,6 +542,9 @@
         "warpgateAuthenticationFailed": "Ověření přes Warpgate selhalo",
         "authenticationCancelled": "Ověření zrušeno"
       }
+    },
+    "sideList": {
+      "title": "Úkazy a historie"
     }
   },
   "shortcuts": {
@@ -1014,9 +1018,7 @@
       "followTheTerminal": "Sledovat terminál",
       "goToTheTerminalS": "Přejít do složky terminálu",
       "cdTheTerminalHere": "Přejít terminálem do této složky",
-      "folderHistory": "Historie složek",
-      "mostUsedFirstThenRecent": "Nejprve nejčastěji používané, pak nedávné",
-      "noFoldersYet": "Zatím žádné složky"
+      "folderHistory": "Historie složek"
     },
     "connection": {
       "useFileBackend": {
@@ -1033,11 +1035,7 @@
     "couldNotOpenThisFolder": "Nepodařilo se otevřít tuto složku",
     "couldNotSaveToThe": "Nepodařilo se uložit do složky",
     "failed": "{{label}} selhalo",
-    "uploading": "Nahrávání {{name}}",
-    "uploadingFiles": "Nahrávání {{count}} souborů",
-    "downloadingToFilesOnMy": "Stahování do Souborů, Na mém iPhonu, Termix",
-    "downloading": "Stahování {{name}}",
-    "downloadingFiles": "Stahování {{count}} souborů",
+    "downloadingToFilesOnMy": "Stažené soubory se uloží do Aplikace Soubory, Na mém iPhone, Termix",
     "openALargeFile": "Otevřít velký soubor?",
     "isBigForAEditor": "{{name}} je velký pro editor na {{deviceWord}}. Může být pomalý.",
     "open": "Otevřít",
@@ -1077,9 +1075,7 @@
     "filterByName": "Filtrovat podle názvu",
     "closeSearch": "Zavřít hledání",
     "search": "Hledat",
-    "changeSort": "Změnit řazení",
     "paste": "Vložit {{count}}",
-    "upload": "Nahrát",
     "transfers2": "Přenosy",
     "more": "Více",
     "nothingMatches": "Nic neodpovídá",
@@ -1131,7 +1127,11 @@
     "permissionsDialog": {
       "permissions": "Oprávnění",
       "cancel": "Zrušit",
-      "apply": "Použít ({{octal}})"
+      "apply": "Použít ({{octal}})",
+      "others": "Ostatní",
+      "read": "Čtení",
+      "write": "Zápis",
+      "run": "Spouštění"
     },
     "previewView": {
       "couldNotOpenIt": "Nelze otevřít",
@@ -1155,7 +1155,10 @@
       "notShownForFolders": "Nezobrazuje se pro složky",
       "file": "Soubor",
       "folder": "Složka",
-      "link": "Odkaz"
+      "link": "Odkaz",
+      "counting": "Počítání...",
+      "unknown": "Neznámé",
+      "sizeInBytes": "{{size}} ({{bytes}} bajtů)"
     },
     "register": {
       "fileManager": "Správce souborů",
@@ -1183,7 +1186,8 @@
         "paused": "Pozastaveno",
         "done": "Dokončeno",
         "failed": "Selhalo",
-        "cancelled": "Zrušeno"
+        "cancelled": "Zrušeno",
+        "doneOf": "{{done}} z {{total}}"
       }
     },
     "trashView": {
@@ -1198,8 +1202,8 @@
       "close": "Zavřít",
       "emptyTrash": "Vyprázdnit koš",
       "trashIsEmpty": "Koš je prázdný",
-      "restore": "Obnovit {{name}}",
-      "deleteForGood": "Trvale smazat {{name}}"
+      "restore2": "Obnovit",
+      "deleteForGood2": "Trvale smazat"
     },
     "utils": {
       "fileUtils": {
@@ -1216,9 +1220,23 @@
     "actions": {
       "hasMoreThanFilesDownload": "{{name}} obsahuje více než {{limit}} souborů. Stáhněte menší složky."
     },
-    "downloadingToFilesOnMyIpad": "Stahování do Soubory, Na mém iPadu, Termix",
+    "downloadingToFilesOnMyIpad": "Stažené soubory se uloží do Aplikace Soubory, Na mém iPadu, Termix",
     "size": "Velikost",
-    "date": "Datum"
+    "date": "Datum",
+    "deleting": "Mazání",
+    "move": "Přesunout",
+    "add": "Přidat",
+    "uploadFiles": "Nahrát soubory",
+    "sortByName": "Seřadit podle jména",
+    "sortBySize": "Seřadit podle velikosti",
+    "sortByDate": "Seřadit podle data",
+    "selectedCount": "{{count}} vybráno",
+    "places": {
+      "places": "Místa",
+      "home": "Domů",
+      "root": "Kořen",
+      "usedBefore": "Použito dříve"
+    }
   },
   "homepage": {
     "homepageCard": {
@@ -1684,7 +1702,6 @@
       "alt": "Alt",
       "shift": "Shift",
       "win": "Win",
-      "done": "Hotovo",
       "keyboard": "Klávesnice",
       "esc": "Esc",
       "tab": "Tab",
@@ -1695,13 +1712,12 @@
       "enter": "Enter",
       "fn": "Fn",
       "settings": "Nastavení",
-      "remoteSettings": "Vzdálené nastavení",
+      "remoteSettings": "Nastavení vzdálené plochy",
       "mouseMode": "Režim myši",
       "touch": "Dotyk",
       "trackpad": "Trackpad",
       "tapWhereYouWantTo": "Klepněte tam, kde chcete kliknout. Podržení pro kliknutí pravým tlačítkem, tažení pro přetažení.",
       "dragToMoveThePointer": "Tažením přesuňte ukazatel. Klepnutí pro kliknutí, klepnutí dvěma prsty pro kliknutí pravým tlačítkem, klepnutí a následné tažení pro přetažení.",
-      "zoomXPinchAnywhereTo": "Přiblížení: {{value}}×. Šipnutím prstů k sobě nebo od sebe přiblížte nebo oddálte.",
       "reset": "Obnovit",
       "cancel": "Zrušit",
       "connect": "Připojit",
@@ -1713,12 +1729,25 @@
       "upArrow": "Šipka nahoru",
       "downArrow": "Šipka dolů",
       "rightArrow": "Šipka doprava",
-      "rdpSignIn": "Přihlášení k RDP"
+      "rdpSignIn": "Přihlášení k RDP",
+      "hideKeyboard": "Skrýt klávesnici",
+      "pgUp": "PgUp",
+      "pgDn": "PgDn",
+      "cad": "CAD",
+      "ctrlAltDel": "Ctrl+Alt+Del",
+      "pressWin": "Stiskněte klávesu Win",
+      "leftButtonKey": "L",
+      "middleButtonKey": "M",
+      "rightButtonKey": "R",
+      "leftButton": "Podržte levé tlačítko myši",
+      "middleButton": "Podržte prostřední tlačítko myši",
+      "rightButton": "Podržte pravé tlačítko myši",
+      "zoom": "Přiblížení: {{value}}×",
+      "pinchToZoom": "Přiblížení ťuknutím dvěma prsty"
     },
     "theRemoteDesktopDropped": "Spojení s vzdálenou plochou bylo přerušeno",
     "theyWillNotBeSaved": "{{errorMessage}} Nebudou uloženy.",
     "enterCredentialsForTheyWill": "Zadejte přihlašovací údaje pro {{title}}. Nebudou uloženy.",
-    "connecting": "Připojování",
     "connectionFailed": "Připojení selhalo",
     "disconnected": "Odpojeno",
     "reconnect": "Znovu připojit",
@@ -1733,7 +1762,8 @@
     "theRemoteRefusedTheSaved": "Vzdálený systém zamítl uložené přihlašovací údaje. Zkontrolujte přihlášení RDP na tomto hostiteli.",
     "remoteSessionFailed": "Vzdálená relace selhala",
     "remoteSessionReturnedAnInvalid": "Vzdálená relace vrátila neplatnou zprávu",
-    "failedToLoadTheRemote": "Nepodařilo se načíst klienta vzdálené plochy"
+    "failedToLoadTheRemote": "Nepodařilo se načíst klienta vzdálené plochy",
+    "connectingTo": "Připojování {{protocol}}"
   },
   "services": {
     "journalView": {
@@ -1802,7 +1832,6 @@
     },
     "register": {
       "snippets": "Úkazy",
-      "snippets2": "ÚKAZY",
       "savedCommandsToRunOn": "Uložené příkazy pro spuštění na libovolném hostiteli"
     },
     "runHosts": {
@@ -1838,7 +1867,8 @@
       "addSnippetsInSettingsSnippets": "Přidejte úkazy v Nastavení, Úkazy",
       "run": "Spustit",
       "insertWithoutRunning": "Vložit bez spuštění",
-      "copy": "Kopírovat"
+      "copy": "Kopírovat",
+      "copied": "Zkopírováno"
     },
     "snippetsCard": {
       "snippets": "Úkazy",
@@ -1914,7 +1944,8 @@
         "typeWithoutRunning": "Napsat bez spuštění",
         "copy": "Kopírovat",
         "delete": "Smazat",
-        "historyCleared": "Historie vymazána"
+        "historyCleared": "Historie vymazána",
+        "copied": "Zkopírováno"
       },
       "suggestionStrip": {
         "use": "Použít {{command}}"
@@ -1961,11 +1992,6 @@
       "removeVariable": "Odstranit proměnnou",
       "addVariable": "Přidat proměnnou"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "KLÁVESNICE"
-      }
-    },
     "keys": {
       "edit": {
         "row": "Řádek",
@@ -1987,7 +2013,6 @@
       "keyLayoutEditor": {
         "ctrl": "Ctrl+{{value}}",
         "cancel": "Zrušit",
-        "remove": "Odstranit {{what}}?",
         "remove2": "Odstranit",
         "dragToReorder": "Tažením změníte pořadí",
         "rowName": "Název řádku",
@@ -2013,7 +2038,19 @@
         "letter": "Písmeno",
         "command": "Příkaz",
         "text": "Text",
-        "resetToDefault": "Obnovit výchozí"
+        "resetToDefault": "Obnovit výchozí",
+        "removeRow": "Odebrat řádek {{name}}?",
+        "removeGroup": "Odebrat skupinu {{name}}?",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "Modifikátory",
+          "ctrl": "Ctrl",
+          "actions": "Akce",
+          "function": "Funkční klávesy",
+          "keys": "Klávesy",
+          "symbols": "Symboly",
+          "other": "Ostatní"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "Změnit klávesy v Nastavení, Klávesnice"
@@ -2078,7 +2115,7 @@
     "register": {
       "terminal": "Terminál",
       "terminalAndKeepalive": "Terminál a keepalive",
-      "history": "HISTORIE",
+      "history": "Historie",
       "find": "Hledat",
       "tmuxWindows": "tmux okna",
       "connectionLog": "Protokol připojení",
@@ -2090,7 +2127,10 @@
       "wholeWord": "Celé slovo",
       "regularExpression": "Regulární výraz",
       "find": "Najít",
-      "closeFind": "Zavřít hledání"
+      "closeFind": "Zavřít hledání",
+      "previous": "Předchozí",
+      "next": "Další",
+      "hit": "{{index}} z {{total}}"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2125,7 +2165,8 @@
       "scrollToBottom": "Posunout dolů",
       "onlyWebLinksCanOpen": "Z terminálu lze otevřít pouze webové odkazy",
       "couldNotOpenLink": "Odkaz se nepodařilo otevřít",
-      "copiedFromTheTerminal": "Zkopírováno z terminálu"
+      "copiedFromTheTerminal": "Zkopírováno z terminálu",
+      "copied": "Zkopírováno"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2229,23 +2270,23 @@
       "hostFingerprint": "Otisk hostitele"
     },
     "passphraseDialog": {
-      "passphraseRequired": "Vyžadováno heslo",
+      "passphraseRequired": "Je vyžadováno heslo",
       "enterThePassphraseForYour": "Zadejte heslo pro váš SSH klíč.",
       "cancel": "Zrušit",
       "connect": "Připojit",
       "keyPassphrase": "Heslo klíče"
     },
     "sSHAuthDialog": {
-      "sshAuthenticationRequired": "Vyžadováno ověření SSH",
+      "sshAuthenticationRequired": "Je vyžadováno přihlášení přes SSH",
       "cancel": "Zrušit",
       "connect": "Připojit",
       "password": "Heslo",
       "sshKey": "SSH klíč",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\nSem vložte svůj soukromý klíč...\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "Heslo klíče (volitelné)",
-      "keyboardInteractiveAuthIsNot": "Interaktivní ověření pomocí klávesnice není k dispozici. Zadejte přihlašovací údaje přímo.",
-      "authenticationFailedPleaseReEnter": "Ověření selhalo. Zadejte prosím znovu své přihlašovací údaje.",
-      "connectionTimedOutPleaseTry": "Připojení vypršelo. Zkuste to prosím znovu se svými přihlašovacími údaji."
+      "keyboardInteractiveAuthIsNot": "Tento hostitel se nemůže sám zeptat na přihlašovací údaje. Zadejte je zde.",
+      "authenticationFailedPleaseReEnter": "Přihlášení selhalo. Zkuste to znovu.",
+      "connectionTimedOutPleaseTry": "Připojení vypršelo. Zkuste se znovu přihlásit."
     },
     "tailscaleCheckDialog": {
       "tailscaleSshCheck": "Kontrola Tailscale SSH",
@@ -2264,18 +2305,18 @@
       "password": "Heslo",
       "pasteCode": "Vložit kód",
       "passwordRequired": "Je vyžadováno heslo",
-      "twoFactorAuthentication": "Dvoufázové ověřování",
+      "twoFactorAuthentication": "Dvoufázové ověření",
       "enterYourPasswordToContinue": "Pro pokračování zadejte své heslo.",
       "enterThe6DigitCode": "Zadejte 6místný kód z aplikace pro ověřování."
     },
     "warpgateDialog": {
-      "warpgateAuthentication": "Ověření Warpgate",
-      "authenticateViaTheWarpgatePortal": "Ověřte se prostřednictvím portálu Warpgate a poté klepněte na Pokračovat.",
+      "warpgateAuthentication": "Přihlášení do Warpgate",
+      "authenticateViaTheWarpgatePortal": "Přihlaste se na stránce Warpgate a poté klepněte na Pokračovat.",
       "cancel": "Zrušit",
       "openBrowser": "Otevřít prohlížeč",
       "continue": "Pokračovat",
-      "securityKey": "Zabezpečovací klíč",
-      "authUrl": "URL pro ověření",
+      "securityKey": "Bezpečnostní klíč",
+      "authUrl": "Přihlašovací stránka",
       "copied": "Zkopírováno",
       "copy": "Kopírovat",
       "urlCopied": "URL zkopírována",

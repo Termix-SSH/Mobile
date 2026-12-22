@@ -499,7 +499,8 @@
         "password": "Jelszó",
         "sshKey": "SSH kulcs",
         "pastePrivateKey": "Szerkesztő kulcs beillesztése",
-        "keyPassphraseOptional": "Kulcs jelszava (opcionális)"
+        "keyPassphraseOptional": "Kulcs jelszava (opcionális)",
+        "secondsLeft": "{{totpCountdown}} mp van hátra"
       },
       "connectionError": {
         "tryAgain": "Újrapróbál",
@@ -537,6 +538,9 @@
         "warpgateAuthenticationFailed": "A Warpgate hitelesítés sikertelen",
         "authenticationCancelled": "A hitelesítés megszakítva"
       }
+    },
+    "sideList": {
+      "title": "Kódvázlatok és előzmények"
     }
   },
   "shortcuts": {
@@ -1000,9 +1004,7 @@
       "followTheTerminal": "Terminál követése",
       "goToTheTerminalS": "Ugrás a terminál mappájába",
       "cdTheTerminalHere": "Terminál átirányítása ide (cd)",
-      "folderHistory": "Mappa előzmények",
-      "mostUsedFirstThenRecent": "Leggyakrabban használt először, majd a legfrissebbek",
-      "noFoldersYet": "Még nincsenek mappák"
+      "folderHistory": "Mappa előzmények"
     },
     "connection": {
       "useFileBackend": {
@@ -1019,11 +1021,7 @@
     "couldNotOpenThisFolder": "Nem sikerült megnyitni ezt a mappát",
     "couldNotSaveToThe": "Nem sikerült menteni a mappába",
     "failed": "A(z) {{label}} sikertelen",
-    "uploading": "{{name}} feltöltése",
-    "uploadingFiles": "{{count}} fájl feltöltése",
-    "downloadingToFilesOnMy": "Letöltés a Fájlok alkalmazásba, Az én iPhone-omra, Termix",
-    "downloading": "{{name}} letöltése",
-    "downloadingFiles": "{{count}} fájl letöltése",
+    "downloadingToFilesOnMy": "A letöltések a Fájlok alkalmazásba kerülnek, Az én iPhone-om > Termix mappába",
     "openALargeFile": "Nagy fájl megnyitása?",
     "isBigForAEditor": "A(z) {{name}} nagy egy {{deviceWord}} szerkesztőhöz. Lassú lehet.",
     "open": "Megnyitás",
@@ -1063,9 +1061,7 @@
     "filterByName": "Szűrés név szerint",
     "closeSearch": "Keresés bezárása",
     "search": "Keresés",
-    "changeSort": "Rendezés módosítása",
     "paste": "Beillesztés ({{count}})",
-    "upload": "Feltöltés",
     "transfers2": "Átvitelek",
     "more": "Továbbiak",
     "nothingMatches": "Nincs találat",
@@ -1117,7 +1113,11 @@
     "permissionsDialog": {
       "permissions": "Jogosultságok",
       "cancel": "Mégse",
-      "apply": "Alkalmazás ({{octal}})"
+      "apply": "Alkalmazás ({{octal}})",
+      "others": "Mások",
+      "read": "Olvasás",
+      "write": "Írás",
+      "run": "Futtatás"
     },
     "previewView": {
       "couldNotOpenIt": "Nem sikerült megnyitni",
@@ -1141,7 +1141,10 @@
       "notShownForFolders": "Mappák esetén nem jelenik meg",
       "file": "Fájl",
       "folder": "Mappa",
-      "link": "Hivatkozás"
+      "link": "Hivatkozás",
+      "counting": "Számolás...",
+      "unknown": "Ismeretlen",
+      "sizeInBytes": "{{size}} ({{bytes}} bájt)"
     },
     "register": {
       "fileManager": "Fájlkezelő",
@@ -1169,7 +1172,8 @@
         "paused": "Szüneteltetve",
         "done": "Kész",
         "failed": "Sikertelen",
-        "cancelled": "Megszakítva"
+        "cancelled": "Megszakítva",
+        "doneOf": "{{done}}/{{total}}"
       }
     },
     "trashView": {
@@ -1184,8 +1188,8 @@
       "close": "Bezárás",
       "emptyTrash": "Kuka kiürítése",
       "trashIsEmpty": "A Kuka üres",
-      "restore": "{{name}} visszaállítása",
-      "deleteForGood": "{{name}} végleges törlése"
+      "restore2": "Visszaállítás",
+      "deleteForGood2": "Végleges törlés"
     },
     "utils": {
       "fileUtils": {
@@ -1200,9 +1204,23 @@
     "actions": {
       "hasMoreThanFilesDownload": "A(z) {{name}} több mint {{limit}} fájlt tartalmaz. Töltsön le kisebb mappákat."
     },
-    "downloadingToFilesOnMyIpad": "Letöltés a Fájlok alkalmazásba, Az én iPad-om, Termix",
+    "downloadingToFilesOnMyIpad": "A letöltések a Fájlok alkalmazásba kerülnek, Az én iPad-om > Termix mappába",
     "size": "Méret",
-    "date": "Dátum"
+    "date": "Dátum",
+    "deleting": "Törlés",
+    "move": "Mozgatás",
+    "add": "Hozzáadás",
+    "uploadFiles": "Fájlok feltöltése",
+    "sortByName": "Rendezés név szerint",
+    "sortBySize": "Rendezés méret szerint",
+    "sortByDate": "Rendezés dátum szerint",
+    "selectedCount": "{{count}} kiválasztva",
+    "places": {
+      "places": "Helyek",
+      "home": "Otthon",
+      "root": "Gyökér",
+      "usedBefore": "Korábban használt"
+    }
   },
   "homepage": {
     "homepageCard": {
@@ -1638,7 +1656,7 @@
         "enterTheLoginForIt": "Adja meg a(z) {{title}} bejelentkezési adatait. Nem lesz mentve.",
         "reconnecting": "{{label}} újracsatlakozás",
         "connecting": "{{label}} csatlakozás",
-        "connectionFailed": "A csatlakozás sikertelen",
+        "connectionFailed": "A kapcsolat sikertelen",
         "disconnected": "Kapcsolat bontva",
         "reconnect": "Újracsatlakozás",
         "connectThroughTheServer": "Csatlakozás a szerveren keresztül",
@@ -1666,7 +1684,6 @@
       "alt": "Alt",
       "shift": "Shift",
       "win": "Win",
-      "done": "Kész",
       "keyboard": "Billentyűzet",
       "esc": "Esc",
       "tab": "Tab",
@@ -1677,13 +1694,12 @@
       "enter": "Enter",
       "fn": "Fn",
       "settings": "Beállítások",
-      "remoteSettings": "Távoli beállítások",
+      "remoteSettings": "Távoli asztal beállításai",
       "mouseMode": "Egér mód",
       "touch": "Érintés",
       "trackpad": "Érintőpad",
       "tapWhereYouWantTo": "Érintse meg, ahol kattintani szeretne. Nyomja meg hosszan a jobb klikkhez, húzza a húzáshoz.",
       "dragToMoveThePointer": "Húzza a mutató mozgatásához. Érintse meg a kattintáshoz, két ujjal érintse a jobb klikkhez, érintse meg, majd húzza a húzáshoz.",
-      "zoomXPinchAnywhereTo": "Nagyítás: {{value}}x. Csípjen bárhova a nagyításhoz",
       "reset": "Visszaállítás",
       "cancel": "Mégse",
       "connect": "Csatlakozás",
@@ -1695,12 +1711,25 @@
       "upArrow": "Fel nyíl",
       "downArrow": "Le nyíl",
       "rightArrow": "Jobb nyíl",
-      "rdpSignIn": "RDP bejelentkezés"
+      "rdpSignIn": "RDP bejelentkezés",
+      "hideKeyboard": "Billentyűzet elrejtése",
+      "pgUp": "PgUp",
+      "pgDn": "PgDn",
+      "cad": "CAD",
+      "ctrlAltDel": "Ctrl+Alt+Del",
+      "pressWin": "Nyomja meg a Win billentyűt",
+      "leftButtonKey": "L",
+      "middleButtonKey": "M",
+      "rightButtonKey": "R",
+      "leftButton": "Tartsa lenyomva az egér bal gombját",
+      "middleButton": "Tartsa lenyomva az egér középső gombját",
+      "rightButton": "Tartsa lenyomva az egér jobb gombját",
+      "zoom": "Nagyítás: {{value}}x",
+      "pinchToZoom": "Csípjen össze bárhol a nagyításhoz"
     },
     "theRemoteDesktopDropped": "A távoli asztal kapcsolat megszakadt",
     "theyWillNotBeSaved": "{{errorMessage}} Nem lesznek mentve.",
     "enterCredentialsForTheyWill": "Adja meg a {{title}} hitelesítő adatait. Nem lesznek mentve.",
-    "connecting": "Csatlakozás",
     "connectionFailed": "A kapcsolat sikertelen",
     "disconnected": "Kapcsolat megszakítva",
     "reconnect": "Újracsatlakozás",
@@ -1715,7 +1744,8 @@
     "theRemoteRefusedTheSaved": "A távoli gép elutasította a mentett bejelentkezést. Ellenőrizze az RDP bejelentkezést ezen a gazdagépen.",
     "remoteSessionFailed": "A távoli munkamenet sikertelen",
     "remoteSessionReturnedAnInvalid": "A távoli munkamenet érvénytelen üzenetet adott vissza",
-    "failedToLoadTheRemote": "A távoli asztal kliens betöltése sikertelen"
+    "failedToLoadTheRemote": "A távoli asztal kliens betöltése sikertelen",
+    "connectingTo": "Csatlakozás: {{protocol}}"
   },
   "services": {
     "journalView": {
@@ -1784,7 +1814,6 @@
     },
     "register": {
       "snippets": "Kódvázlatok",
-      "snippets2": "KÓDVÁZLATOK",
       "savedCommandsToRunOn": "Mentett parancsok bármely gazdagépen való futtatásához"
     },
     "runHosts": {
@@ -1816,7 +1845,8 @@
       "addSnippetsInSettingsSnippets": "Kódvázlatok hozzáadása a Beállítások, Kódvázlatok menüpontban",
       "run": "Futtatás",
       "insertWithoutRunning": "Beillesztés futtatás nélkül",
-      "copy": "Másolás"
+      "copy": "Másolás",
+      "copied": "Másolva"
     },
     "snippetsCard": {
       "snippets": "Kódvázlatok",
@@ -1890,7 +1920,8 @@
         "typeWithoutRunning": "Begépelés futtatás nélkül",
         "copy": "Másolás",
         "delete": "Törlés",
-        "historyCleared": "Előzmények törölve"
+        "historyCleared": "Előzmények törölve",
+        "copied": "Másolva"
       },
       "suggestionStrip": {
         "use": "{{command}} használata"
@@ -1937,11 +1968,6 @@
       "removeVariable": "Változó eltávolítása",
       "addVariable": "Változó hozzáadása"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "BILLentyűZET"
-      }
-    },
     "keys": {
       "edit": {
         "row": "Sor",
@@ -1963,7 +1989,6 @@
       "keyLayoutEditor": {
         "ctrl": "Ctrl+{{value}}",
         "cancel": "Mégse",
-        "remove": "{{what}} eltávolítása?",
         "remove2": "Eltávolítás",
         "dragToReorder": "Húzza az átrendezéshez",
         "rowName": "Sor neve",
@@ -1989,7 +2014,19 @@
         "letter": "Betű",
         "command": "Parancs",
         "text": "Szöveg",
-        "resetToDefault": "Alapértelmezettre visszaállítás"
+        "resetToDefault": "Alapértelmezettre visszaállítás",
+        "removeRow": "Törli a(z) {{name}} sort?",
+        "removeGroup": "Törli a(z) {{name}} csoportot?",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "Módosítók",
+          "ctrl": "Ctrl",
+          "actions": "Műveletek",
+          "function": "Funkció",
+          "keys": "Billentyűk",
+          "symbols": "Szimbólumok",
+          "other": "Egyéb"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "Billentyűk módosítása a Beállítások, Billentyűzet menüpontban"
@@ -2054,7 +2091,7 @@
     "register": {
       "terminal": "Terminál",
       "terminalAndKeepalive": "Terminál és keepalive",
-      "history": "ELŐZMÉNYEK",
+      "history": "Előzmények",
       "find": "Keresés",
       "tmuxWindows": "tmux ablakok",
       "connectionLog": "Csatlakozási napló",
@@ -2066,7 +2103,10 @@
       "wholeWord": "Teljes szó",
       "regularExpression": "Reguláris kifejezés",
       "find": "Keresés",
-      "closeFind": "Keresés bezárása"
+      "closeFind": "Keresés bezárása",
+      "previous": "Előző",
+      "next": "Következő",
+      "hit": "{{index}} / {{total}}"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2101,7 +2141,8 @@
       "scrollToBottom": "Görgés az aljára",
       "onlyWebLinksCanOpen": "Csak webes linkek nyithatók meg a terminálból",
       "couldNotOpenLink": "A link nem nyitható meg",
-      "copiedFromTheTerminal": "A terminálból másolva"
+      "copiedFromTheTerminal": "A terminálból másolva",
+      "copied": "Másolva"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2208,16 +2249,16 @@
       "keyPassphrase": "Kulcs jelszava"
     },
     "sSHAuthDialog": {
-      "sshAuthenticationRequired": "SSH-hitelesítés szükséges",
+      "sshAuthenticationRequired": "SSH-bejelentkezés szükséges",
       "cancel": "Mégse",
       "connect": "Csatlakozás",
       "password": "Jelszó",
       "sshKey": "SSH-kulcs",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\nIllessze ide a privát kulcsát...\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "Kulcs jelszava (opcionális)",
-      "keyboardInteractiveAuthIsNot": "A billentyűzetes interaktív hitelesítés nem elérhető. Adja meg közvetlenül a hitelesítő adatokat.",
-      "authenticationFailedPleaseReEnter": "A hitelesítés sikertelen. Kérjük, adja meg újra a hitelesítő adatait.",
-      "connectionTimedOutPleaseTry": "A kapcsolat időtúllépése. Kérjük, próbálja újra a hitelesítő adataival."
+      "keyboardInteractiveAuthIsNot": "Ez a host nem kérhet bejelentkezést automatikusan. Írd be ide.",
+      "authenticationFailedPleaseReEnter": "A bejelentkezés sikertelen volt. Próbáld újra.",
+      "connectionTimedOutPleaseTry": "A kapcsolat időtúllépést produkált. Próbáld újra a bejelentkezési adataiddal."
     },
     "tailscaleCheckDialog": {
       "tailscaleSshCheck": "Tailscale SSH-ellenőrzés",
@@ -2236,18 +2277,18 @@
       "password": "Jelszó",
       "pasteCode": "Kód beillesztése",
       "passwordRequired": "Jelszó szükséges",
-      "twoFactorAuthentication": "Kétfaktoros hitelesítés",
+      "twoFactorAuthentication": "Kétfaktoros bejelentkezés",
       "enterYourPasswordToContinue": "Írd be a jelszavad a folytatáshoz.",
       "enterThe6DigitCode": "Írd be a 6 jegyű kódot a hitelesítő alkalmazásodból."
     },
     "warpgateDialog": {
-      "warpgateAuthentication": "Warpgate hitelesítés",
-      "authenticateViaTheWarpgatePortal": "Hitelesítsd magad a Warpgate portálon, majd koppints a Folytatás gombra.",
+      "warpgateAuthentication": "Warpgate-bejelentkezés",
+      "authenticateViaTheWarpgatePortal": "Jelentkezz be a Warpgate-oldalon, majd koppints a Folytatás gombra.",
       "cancel": "Mégse",
       "openBrowser": "Böngésző megnyitása",
       "continue": "Folytatás",
       "securityKey": "Biztonsági kulcs",
-      "authUrl": "Hitelesítési URL",
+      "authUrl": "Bejelentkezési oldal",
       "copied": "Másolva",
       "copy": "Másolás",
       "urlCopied": "URL másolva",

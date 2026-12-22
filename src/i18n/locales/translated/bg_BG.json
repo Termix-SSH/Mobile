@@ -499,7 +499,8 @@
         "password": "Парола",
         "sshKey": "SSH ключ",
         "pastePrivateKey": "Поставяне на частен ключ",
-        "keyPassphraseOptional": "Парола за ключа (по избор)"
+        "keyPassphraseOptional": "Парола за ключа (по избор)",
+        "secondsLeft": "{{totpCountdown}}с остават"
       },
       "connectionError": {
         "tryAgain": "Опитайте отново",
@@ -537,6 +538,9 @@
         "warpgateAuthenticationFailed": "Неуспешна автентикация чрез Warpgate",
         "authenticationCancelled": "Автентикацията е отменена"
       }
+    },
+    "sideList": {
+      "title": "Снипети и история"
     }
   },
   "shortcuts": {
@@ -1000,9 +1004,7 @@
       "followTheTerminal": "Следи терминала",
       "goToTheTerminalS": "Отиди в папката на терминала",
       "cdTheTerminalHere": "Премести терминала тук",
-      "folderHistory": "История на папките",
-      "mostUsedFirstThenRecent": "Първо най-често използваните, после последните",
-      "noFoldersYet": "Все още няма папки"
+      "folderHistory": "История на папките"
     },
     "connection": {
       "useFileBackend": {
@@ -1019,11 +1021,7 @@
     "couldNotOpenThisFolder": "Не може да се отвори тази папка",
     "couldNotSaveToThe": "Не може да се запази в папката",
     "failed": "{{label}} се провали",
-    "uploading": "Качване на {{name}}",
-    "uploadingFiles": "Качване на {{count}} файла",
-    "downloadingToFilesOnMy": "Изтегляне в Файлове, На моя iPhone, Termix",
-    "downloading": "Изтегляне на {{name}}",
-    "downloadingFiles": "Изтегляне на {{count}} файла",
+    "downloadingToFilesOnMy": "Изтеглянията се запазват в Files, On My iPhone, Termix",
     "openALargeFile": "Да отворите голям файл?",
     "isBigForAEditor": "{{name}} е голям за редактор на {{deviceWord}}. Може да е бавен.",
     "open": "Отвори",
@@ -1063,9 +1061,7 @@
     "filterByName": "Филтрирай по име",
     "closeSearch": "Затвори търсенето",
     "search": "Търсене",
-    "changeSort": "Промени подреждането",
     "paste": "Постави {{count}}",
-    "upload": "Качи",
     "transfers2": "Прехвърляния",
     "more": "Още",
     "nothingMatches": "Няма съвпадения",
@@ -1117,7 +1113,11 @@
     "permissionsDialog": {
       "permissions": "Права",
       "cancel": "Отказ",
-      "apply": "Приложи ({{octal}})"
+      "apply": "Приложи ({{octal}})",
+      "others": "Други",
+      "read": "Четене",
+      "write": "Запис",
+      "run": "Изпълнение"
     },
     "previewView": {
       "couldNotOpenIt": "Не може да се отвори",
@@ -1141,7 +1141,10 @@
       "notShownForFolders": "Не се показва за папки",
       "file": "Файл",
       "folder": "Папка",
-      "link": "Връзка"
+      "link": "Връзка",
+      "counting": "Преброяване...",
+      "unknown": "Неизвестно",
+      "sizeInBytes": "{{size}} ({{bytes}} байта)"
     },
     "register": {
       "fileManager": "Файлов мениджър",
@@ -1169,7 +1172,8 @@
         "paused": "На пауза",
         "done": "Завършен",
         "failed": "Неуспешен",
-        "cancelled": "Отменен"
+        "cancelled": "Отменен",
+        "doneOf": "{{done}} от {{total}}"
       }
     },
     "trashView": {
@@ -1184,8 +1188,8 @@
       "close": "Затвори",
       "emptyTrash": "Изчисти кофата",
       "trashIsEmpty": "Кофата за боклук е празна",
-      "restore": "Възстанови {{name}}",
-      "deleteForGood": "Изтрий {{name}} завинаги"
+      "restore2": "Възстановяване",
+      "deleteForGood2": "Изтриване завинаги"
     },
     "utils": {
       "fileUtils": {
@@ -1200,9 +1204,23 @@
     "actions": {
       "hasMoreThanFilesDownload": "{{name}} съдържа повече от {{limit}} файла. Изтеглете по-малки папки."
     },
-    "downloadingToFilesOnMyIpad": "Изтегляне в Files, На моя iPad, Termix",
+    "downloadingToFilesOnMyIpad": "Изтеглянията се запазват в Files, On My iPad, Termix",
     "size": "Размер",
-    "date": "Дата"
+    "date": "Дата",
+    "deleting": "Изтриване",
+    "move": "Преместване",
+    "add": "Добавяне",
+    "uploadFiles": "Качване на файлове",
+    "sortByName": "Подредба по име",
+    "sortBySize": "Подредба по размер",
+    "sortByDate": "Подредба по дата",
+    "selectedCount": "{{count}} избрани",
+    "places": {
+      "places": "Места",
+      "home": "Домашна папка",
+      "root": "Корен",
+      "usedBefore": "Използвани преди"
+    }
   },
   "homepage": {
     "homepageCard": {
@@ -1638,7 +1656,7 @@
         "enterTheLoginForIt": "Въведете данните за вход за {{title}}. Те няма да се запазят.",
         "reconnecting": "Повторно свързване на {{label}}",
         "connecting": "Свързване на {{label}}",
-        "connectionFailed": "Връзката неуспешна",
+        "connectionFailed": "Свързването не бе успешно",
         "disconnected": "Прекъснато",
         "reconnect": "Повторно свързване",
         "connectThroughTheServer": "Свържи през сървъра",
@@ -1666,7 +1684,6 @@
       "alt": "Alt",
       "shift": "Shift",
       "win": "Win",
-      "done": "Готово",
       "keyboard": "Клавиатура",
       "esc": "Esc",
       "tab": "Tab",
@@ -1677,13 +1694,12 @@
       "enter": "Enter",
       "fn": "Fn",
       "settings": "Настройки",
-      "remoteSettings": "Отдалени настройки",
+      "remoteSettings": "Настройки за отдалечен плот",
       "mouseMode": "Режим на мишката",
       "touch": "Докосване",
       "trackpad": "Тачпад",
       "tapWhereYouWantTo": "Докоснете там, където искате да кликнете. Задръжте за десен клик, плъзнете за влачене.",
       "dragToMoveThePointer": "Плъзнете, за да преместите курсора. Докоснете за клик, докоснете с два пръста за десен клик, докоснете и плъзнете за влачене.",
-      "zoomXPinchAnywhereTo": "Мащабиране: {{value}}x. Щипнете навсякъде за мащабиране",
       "reset": "Нулиране",
       "cancel": "Отказ",
       "connect": "Свързване",
@@ -1695,13 +1711,26 @@
       "upArrow": "Стрелка нагоре",
       "downArrow": "Стрелка надолу",
       "rightArrow": "Стрелка надясно",
-      "rdpSignIn": "Вписване в RDP"
+      "rdpSignIn": "Вписване в RDP",
+      "hideKeyboard": "Скриване на клавиатурата",
+      "pgUp": "PgUp",
+      "pgDn": "PgDn",
+      "cad": "CAD",
+      "ctrlAltDel": "Ctrl+Alt+Del",
+      "pressWin": "Натиснете клавиша Win",
+      "leftButtonKey": "Л",
+      "middleButtonKey": "С",
+      "rightButtonKey": "Д",
+      "leftButton": "Задръжте левия бутон на мишката",
+      "middleButton": "Задръжте средния бутон на мишката",
+      "rightButton": "Задръжте десния бутон на мишката",
+      "zoom": "Мащабиране: {{value}}x",
+      "pinchToZoom": "Щипнете навсякъде за мащабиране"
     },
     "theRemoteDesktopDropped": "Отдалеченият работен плот е прекъснат",
     "theyWillNotBeSaved": "{{errorMessage}} Те няма да бъдат запазени.",
     "enterCredentialsForTheyWill": "Въведете данни за вход за {{title}}. Те няма да бъдат запазени.",
-    "connecting": "Свързване",
-    "connectionFailed": "Връзката е неуспешна",
+    "connectionFailed": "Свързването не бе успешно",
     "disconnected": "Прекъсната връзка",
     "reconnect": "Повторно свързване",
     "route": {
@@ -1715,7 +1744,8 @@
     "theRemoteRefusedTheSaved": "Отдалеченият сървър отказа запазените данни за вход. Проверете RDP входа на този хост.",
     "remoteSessionFailed": "Отдалечената сесия е неуспешна",
     "remoteSessionReturnedAnInvalid": "Отдалечената сесия върна невалидно съобщение",
-    "failedToLoadTheRemote": "Неуспешно зареждане на клиента за отдалечен работен плот"
+    "failedToLoadTheRemote": "Неуспешно зареждане на клиента за отдалечен работен плот",
+    "connectingTo": "Свързване {{protocol}}"
   },
   "services": {
     "journalView": {
@@ -1784,7 +1814,6 @@
     },
     "register": {
       "snippets": "Снипети",
-      "snippets2": "СНИПЕТИ",
       "savedCommandsToRunOn": "Запазени команди за изпълнение на всеки хост"
     },
     "runHosts": {
@@ -1816,7 +1845,8 @@
       "addSnippetsInSettingsSnippets": "Добавете снипети в Настройки, Снипети",
       "run": "Изпълни",
       "insertWithoutRunning": "Вмъкни без изпълнение",
-      "copy": "Копирай"
+      "copy": "Копирай",
+      "copied": "Копирано"
     },
     "snippetsCard": {
       "snippets": "Снипети",
@@ -1890,7 +1920,8 @@
         "typeWithoutRunning": "Въвеждане без изпълнение",
         "copy": "Копиране",
         "delete": "Изтриване",
-        "historyCleared": "Историята е изчистена"
+        "historyCleared": "Историята е изчистена",
+        "copied": "Копирано"
       },
       "suggestionStrip": {
         "use": "Използване на {{command}}"
@@ -1937,11 +1968,6 @@
       "removeVariable": "Премахване на променлива",
       "addVariable": "Добавяне на променлива"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "КЛАВИАТУРА"
-      }
-    },
     "keys": {
       "edit": {
         "row": "Ред",
@@ -1963,7 +1989,6 @@
       "keyLayoutEditor": {
         "ctrl": "Ctrl+{{value}}",
         "cancel": "Отказ",
-        "remove": "Премахване на {{what}}?",
         "remove2": "Премахване",
         "dragToReorder": "Плъзнете за преподреждане",
         "rowName": "Име на реда",
@@ -1989,7 +2014,19 @@
         "letter": "Буква",
         "command": "Команда",
         "text": "Текст",
-        "resetToDefault": "Възстановяване на стойностите по подразбиране"
+        "resetToDefault": "Възстановяване на стойностите по подразбиране",
+        "removeRow": "Да се премахне реда {{name}}?",
+        "removeGroup": "Да се премахне групата {{name}}?",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "Модификатори",
+          "ctrl": "Ctrl",
+          "actions": "Действия",
+          "function": "Функционални",
+          "keys": "Клавиши",
+          "symbols": "Символи",
+          "other": "Други"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "Променете клавишите в Настройки, Клавиатура"
@@ -2054,7 +2091,7 @@
     "register": {
       "terminal": "Терминал",
       "terminalAndKeepalive": "Терминал и keepalive",
-      "history": "ИСТОРИЯ",
+      "history": "История",
       "find": "Търсене",
       "tmuxWindows": "tmux прозорци",
       "connectionLog": "Журнал на връзката",
@@ -2066,7 +2103,10 @@
       "wholeWord": "Цяла дума",
       "regularExpression": "Регулярен израз",
       "find": "Търсене",
-      "closeFind": "Затвори търсенето"
+      "closeFind": "Затвори търсенето",
+      "previous": "Предишен",
+      "next": "Следващ",
+      "hit": "{{index}} от {{total}}"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2101,7 +2141,8 @@
       "scrollToBottom": "Превъртане до края",
       "onlyWebLinksCanOpen": "Само уеб връзки могат да се отварят от терминала",
       "couldNotOpenLink": "Връзката не може да бъде отворена",
-      "copiedFromTheTerminal": "Копирано от терминала"
+      "copiedFromTheTerminal": "Копирано от терминала",
+      "copied": "Копирано"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2208,16 +2249,16 @@
       "keyPassphrase": "Парола за ключа"
     },
     "sSHAuthDialog": {
-      "sshAuthenticationRequired": "Изисква се SSH автентикация",
+      "sshAuthenticationRequired": "Изисква се SSH вход",
       "cancel": "Отказ",
       "connect": "Свържи",
       "password": "Парола",
       "sshKey": "SSH ключ",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\nПоставете вашия частен ключ тук...\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "Парола за ключа (по избор)",
-      "keyboardInteractiveAuthIsNot": "Интерактивната автентикация чрез клавиатура не е налична. Въведете данните за вход директно.",
-      "authenticationFailedPleaseReEnter": "Автентикацията неуспешна. Моля, въведете отново данните си за вход.",
-      "connectionTimedOutPleaseTry": "Връзката изтече. Моля, опитайте отново с вашите данни за вход."
+      "keyboardInteractiveAuthIsNot": "Този хост не може да поиска вход самостоятелно. Въведете го тук.",
+      "authenticationFailedPleaseReEnter": "Входът не успя. Опитайте отново.",
+      "connectionTimedOutPleaseTry": "Свързването изтече. Опитайте отново с вашите данни за вход."
     },
     "tailscaleCheckDialog": {
       "tailscaleSshCheck": "Проверка на Tailscale SSH",
@@ -2235,19 +2276,19 @@
       "verify": "Провери",
       "password": "Парола",
       "pasteCode": "Постави код",
-      "passwordRequired": "Задължителна е парола",
+      "passwordRequired": "Изисква се парола",
       "twoFactorAuthentication": "Двустепенна автентикация",
       "enterYourPasswordToContinue": "Въведете паролата си, за да продължите.",
       "enterThe6DigitCode": "Въведете 6-цифрения код от приложението за автентикация."
     },
     "warpgateDialog": {
-      "warpgateAuthentication": "Автентикация чрез Warpgate",
-      "authenticateViaTheWarpgatePortal": "Автентикирайте се през портала на Warpgate, след което натиснете Продължи.",
+      "warpgateAuthentication": "Вход в Warpgate",
+      "authenticateViaTheWarpgatePortal": "Влезте в страницата на Warpgate, след което натиснете Продължи.",
       "cancel": "Отказ",
       "openBrowser": "Отвори браузър",
       "continue": "Продължи",
       "securityKey": "Сигурностен ключ",
-      "authUrl": "URL за автентикация",
+      "authUrl": "Страница за вход",
       "copied": "Копирано",
       "copy": "Копирай",
       "urlCopied": "URL адресът е копиран",

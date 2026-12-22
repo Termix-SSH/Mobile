@@ -499,7 +499,8 @@
         "password": "Passord",
         "sshKey": "SSH-nøkkel",
         "pastePrivateKey": "Lim inn privat nøkkel",
-        "keyPassphraseOptional": "Nøkkelsetning (valgfritt)"
+        "keyPassphraseOptional": "Nøkkelsetning (valgfritt)",
+        "secondsLeft": "{{totpCountdown}}s igjen"
       },
       "connectionError": {
         "tryAgain": "Prøv igjen",
@@ -537,6 +538,9 @@
         "warpgateAuthenticationFailed": "Warpgate-autentisering mislyktes",
         "authenticationCancelled": "Autentisering avbrutt"
       }
+    },
+    "sideList": {
+      "title": "Snippets og historikk"
     }
   },
   "shortcuts": {
@@ -1000,9 +1004,7 @@
       "followTheTerminal": "Følg terminalen",
       "goToTheTerminalS": "Gå til terminalens mappe",
       "cdTheTerminalHere": "cd terminalen hit",
-      "folderHistory": "Mapphistorikk",
-      "mostUsedFirstThenRecent": "Mest brukte først, deretter nylige",
-      "noFoldersYet": "Ingen mapper ennå"
+      "folderHistory": "Mapphistorikk"
     },
     "connection": {
       "useFileBackend": {
@@ -1019,11 +1021,7 @@
     "couldNotOpenThisFolder": "Kunne ikke åpne denne mappen",
     "couldNotSaveToThe": "Kunne ikke lagre i mappen",
     "failed": "{{label}} feilet",
-    "uploading": "Laster opp {{name}}",
-    "uploadingFiles": "Laster opp {{count}} filer",
-    "downloadingToFilesOnMy": "Laster ned til Filer, På min iPhone, Termix",
-    "downloading": "Laster ned {{name}}",
-    "downloadingFiles": "Laster ned {{count}} filer",
+    "downloadingToFilesOnMy": "Nedlastinger lagres i Filer, På min iPhone, Termix",
     "openALargeFile": "Åpne en stor fil?",
     "isBigForAEditor": "{{name}} er stor for en {{deviceWord}}-redigerer. Den kan være treg.",
     "open": "Åpne",
@@ -1063,9 +1061,7 @@
     "filterByName": "Filtrer etter navn",
     "closeSearch": "Lukk søk",
     "search": "Søk",
-    "changeSort": "Endre sortering",
     "paste": "Lim inn {{count}}",
-    "upload": "Last opp",
     "transfers2": "Overføringer",
     "more": "Mer",
     "nothingMatches": "Ingen treff",
@@ -1117,7 +1113,11 @@
     "permissionsDialog": {
       "permissions": "Tillatelser",
       "cancel": "Avbryt",
-      "apply": "Bruk ({{octal}})"
+      "apply": "Bruk ({{octal}})",
+      "others": "Andre",
+      "read": "Les",
+      "write": "Skriv",
+      "run": "Kjør"
     },
     "previewView": {
       "couldNotOpenIt": "Kunne ikke åpne den",
@@ -1141,7 +1141,10 @@
       "notShownForFolders": "Vises ikke for mapper",
       "file": "Fil",
       "folder": "Mappe",
-      "link": "Lenke"
+      "link": "Lenke",
+      "counting": "Teller...",
+      "unknown": "Ukjent",
+      "sizeInBytes": "{{size}} ({{bytes}} bytes)"
     },
     "register": {
       "fileManager": "Filbehandler",
@@ -1169,7 +1172,8 @@
         "paused": "Pauset",
         "done": "Fullført",
         "failed": "Mislyktes",
-        "cancelled": "Avbrutt"
+        "cancelled": "Avbrutt",
+        "doneOf": "{{done}} av {{total}}"
       }
     },
     "trashView": {
@@ -1184,8 +1188,8 @@
       "close": "Lukk",
       "emptyTrash": "Tøm papirkurven",
       "trashIsEmpty": "Papirkurven er tom",
-      "restore": "Gjenopprett {{name}}",
-      "deleteForGood": "Slett {{name}} permanent"
+      "restore2": "Gjenopprett",
+      "deleteForGood2": "Slett permanent"
     },
     "utils": {
       "fileUtils": {
@@ -1200,9 +1204,23 @@
     "actions": {
       "hasMoreThanFilesDownload": "{{name}} har mer enn {{limit}} filer. Last ned mindre mapper."
     },
-    "downloadingToFilesOnMyIpad": "Laster ned til Filer, På min iPad, Termix",
+    "downloadingToFilesOnMyIpad": "Nedlastinger lagres i Filer, På min iPad, Termix",
     "size": "Størrelse",
-    "date": "Dato"
+    "date": "Dato",
+    "deleting": "Sletter",
+    "move": "Flytt",
+    "add": "Legg til",
+    "uploadFiles": "Last opp filer",
+    "sortByName": "Sorter etter navn",
+    "sortBySize": "Sorter etter størrelse",
+    "sortByDate": "Sorter etter dato",
+    "selectedCount": "{{count}} valgt",
+    "places": {
+      "places": "Steder",
+      "home": "Hjem",
+      "root": "Rot",
+      "usedBefore": "Brukt tidligere"
+    }
   },
   "homepage": {
     "homepageCard": {
@@ -1666,7 +1684,6 @@
       "alt": "Alt",
       "shift": "Shift",
       "win": "Win",
-      "done": "Ferdig",
       "keyboard": "Tastatur",
       "esc": "Esc",
       "tab": "Tab",
@@ -1677,13 +1694,12 @@
       "enter": "Enter",
       "fn": "Fn",
       "settings": "Innstillinger",
-      "remoteSettings": "Fjerninnstillinger",
+      "remoteSettings": "Innstillinger for fjernskrivebord",
       "mouseMode": "Musemodus",
       "touch": "Berøring",
       "trackpad": "Pekeplate",
       "tapWhereYouWantTo": "Trykk der du vil klikke. Hold nede for høyreklikk, dra for å dra.",
       "dragToMoveThePointer": "Dra for å flytte pekeren. Trykk for å klikke, trykk med to fingre for høyreklikk, trykk og dra for å dra.",
-      "zoomXPinchAnywhereTo": "Zoom: {{value}}x. Klyp hvor som helst for å zoome",
       "reset": "Tilbakestill",
       "cancel": "Avbryt",
       "connect": "Koble til",
@@ -1695,12 +1711,25 @@
       "upArrow": "Opp-pil",
       "downArrow": "Ned-pil",
       "rightArrow": "Høyre pil",
-      "rdpSignIn": "RDP-innlogging"
+      "rdpSignIn": "RDP-innlogging",
+      "hideKeyboard": "Skjul tastatur",
+      "pgUp": "PgUp",
+      "pgDn": "PgDn",
+      "cad": "CAD",
+      "ctrlAltDel": "Ctrl+Alt+Del",
+      "pressWin": "Trykk på Win-tasten",
+      "leftButtonKey": "L",
+      "middleButtonKey": "M",
+      "rightButtonKey": "R",
+      "leftButton": "Hold venstre museknapp",
+      "middleButton": "Hold midtre museknapp",
+      "rightButton": "Hold høyre museknapp",
+      "zoom": "Zoom: {{value}}x",
+      "pinchToZoom": "Klyp hvor som helst for å zoome"
     },
     "theRemoteDesktopDropped": "Fjernskjermen ble koblet fra",
     "theyWillNotBeSaved": "{{errorMessage}} De blir ikke lagret.",
     "enterCredentialsForTheyWill": "Skriv inn påloggingsdetaljer for {{title}}. De blir ikke lagret.",
-    "connecting": "Kobler til",
     "connectionFailed": "Tilkobling mislyktes",
     "disconnected": "Frakoblet",
     "reconnect": "Koble til igjen",
@@ -1715,7 +1744,8 @@
     "theRemoteRefusedTheSaved": "Fjerverten avslå den lagrede innloggingen. Sjekk RDP-innloggingen på denne verten.",
     "remoteSessionFailed": "Fjernsesjonen mislyktes",
     "remoteSessionReturnedAnInvalid": "Fjernsesjonen returnerte en ugyldig melding",
-    "failedToLoadTheRemote": "Kunne ikke laste klienten for fjernskjerm"
+    "failedToLoadTheRemote": "Kunne ikke laste klienten for fjernskjerm",
+    "connectingTo": "Kobler til {{protocol}}"
   },
   "services": {
     "journalView": {
@@ -1784,7 +1814,6 @@
     },
     "register": {
       "snippets": "Snippets",
-      "snippets2": "SNIPPETS",
       "savedCommandsToRunOn": "Lagrede kommandoer som kan kjøres på enhver vert"
     },
     "runHosts": {
@@ -1816,7 +1845,8 @@
       "addSnippetsInSettingsSnippets": "Legg til snippets i Innstillinger, Snippets",
       "run": "Kjør",
       "insertWithoutRunning": "Sett inn uten å kjøre",
-      "copy": "Kopier"
+      "copy": "Kopier",
+      "copied": "Kopiert"
     },
     "snippetsCard": {
       "snippets": "Snippets",
@@ -1890,7 +1920,8 @@
         "typeWithoutRunning": "Skriv uten å kjøre",
         "copy": "Kopier",
         "delete": "Slett",
-        "historyCleared": "Historikk tømt"
+        "historyCleared": "Historikk tømt",
+        "copied": "Kopiert"
       },
       "suggestionStrip": {
         "use": "Bruk {{command}}"
@@ -1937,11 +1968,6 @@
       "removeVariable": "Fjern variabel",
       "addVariable": "Legg til variabel"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "TASTATUR"
-      }
-    },
     "keys": {
       "edit": {
         "row": "Rad",
@@ -1963,7 +1989,6 @@
       "keyLayoutEditor": {
         "ctrl": "Ctrl+{{value}}",
         "cancel": "Avbryt",
-        "remove": "Fjerne {{what}}?",
         "remove2": "Fjern",
         "dragToReorder": "Dra for å endre rekkefølge",
         "rowName": "Radnavn",
@@ -1989,7 +2014,19 @@
         "letter": "Bokstav",
         "command": "Kommando",
         "text": "Tekst",
-        "resetToDefault": "Tilbakestill til standard"
+        "resetToDefault": "Tilbakestill til standard",
+        "removeRow": "Fjerne raden {{name}}?",
+        "removeGroup": "Fjerne gruppen {{name}}?",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "Modifikatorer",
+          "ctrl": "Ctrl",
+          "actions": "Handlinger",
+          "function": "Funksjon",
+          "keys": "Taster",
+          "symbols": "Symboler",
+          "other": "Annet"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "Endre taster i Innstillinger, Tastatur"
@@ -2054,7 +2091,7 @@
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal og keepalive",
-      "history": "HISTORIKK",
+      "history": "Historikk",
       "find": "Søk",
       "tmuxWindows": "tmux-vinduer",
       "connectionLog": "Tilkoblingslogg",
@@ -2066,7 +2103,10 @@
       "wholeWord": "Hele ord",
       "regularExpression": "Regulært uttrykk",
       "find": "Søk",
-      "closeFind": "Lukk søk"
+      "closeFind": "Lukk søk",
+      "previous": "Forrige",
+      "next": "Neste",
+      "hit": "{{index}} av {{total}}"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2101,7 +2141,8 @@
       "scrollToBottom": "Rull til bunnen",
       "onlyWebLinksCanOpen": "Kun web-lenker kan åpnes fra terminalen",
       "couldNotOpenLink": "Kunne ikke åpne lenke",
-      "copiedFromTheTerminal": "Kopiert fra terminalen"
+      "copiedFromTheTerminal": "Kopiert fra terminalen",
+      "copied": "Kopiert"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2201,23 +2242,23 @@
       "hostFingerprint": "Vertsfingeravtrykk"
     },
     "passphraseDialog": {
-      "passphraseRequired": "Passfrase påkrevd",
+      "passphraseRequired": "Passfrase kreves",
       "enterThePassphraseForYour": "Skriv inn passfrasen for SSH-nøkkelen din.",
       "cancel": "Avbryt",
       "connect": "Koble til",
       "keyPassphrase": "Nøkkelpassfrase"
     },
     "sSHAuthDialog": {
-      "sshAuthenticationRequired": "SSH-autentisering påkrevd",
+      "sshAuthenticationRequired": "SSH-innlogging kreves",
       "cancel": "Avbryt",
       "connect": "Koble til",
       "password": "Passord",
       "sshKey": "SSH-nøkkel",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\nLim inn din private nøkkel her...\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "Nøkkelpassfrase (valgfritt)",
-      "keyboardInteractiveAuthIsNot": "Tastaturinteraktiv autentisering er ikke tilgjengelig. Skriv inn legitimasjonen direkte.",
-      "authenticationFailedPleaseReEnter": "Autentisering mislyktes. Vennligst skriv inn legitimasjonen på nytt.",
-      "connectionTimedOutPleaseTry": "Tilkoblingen ble tidsavbrutt. Vennligst prøv igjen med legitimasjonen din."
+      "keyboardInteractiveAuthIsNot": "Denne verten kan ikke be om innlogging selv. Skriv den inn her.",
+      "authenticationFailedPleaseReEnter": "Innloggingen mislyktes. Prøv igjen.",
+      "connectionTimedOutPleaseTry": "Tilkoblingen ble tidsavbrutt. Prøv igjen med dine innloggingsdetaljer."
     },
     "tailscaleCheckDialog": {
       "tailscaleSshCheck": "Tailscale SSH-sjekk",
@@ -2235,19 +2276,19 @@
       "verify": "Bekreft",
       "password": "Passord",
       "pasteCode": "Lim inn kode",
-      "passwordRequired": "Passord påkrevd",
-      "twoFactorAuthentication": "To-faktor-autentisering",
+      "passwordRequired": "Passord kreves",
+      "twoFactorAuthentication": "To-faktor-innlogging",
       "enterYourPasswordToContinue": "Skriv inn passordet ditt for å fortsette.",
       "enterThe6DigitCode": "Skriv inn 6-sifret kode fra autentiseringsappen din."
     },
     "warpgateDialog": {
-      "warpgateAuthentication": "Warpgate-autentisering",
-      "authenticateViaTheWarpgatePortal": "Autentiser via Warpgate-portalen, og trykk deretter på Fortsett.",
+      "warpgateAuthentication": "Warpgate-innlogging",
+      "authenticateViaTheWarpgatePortal": "Logg inn på Warpgate-siden, og trykk deretter på Fortsett.",
       "cancel": "Avbryt",
       "openBrowser": "Åpne nettleser",
       "continue": "Fortsett",
       "securityKey": "Sikkerhetsnøkkel",
-      "authUrl": "Autentiserings-URL",
+      "authUrl": "Innloggingsside",
       "copied": "Kopiert",
       "copy": "Kopier",
       "urlCopied": "URL kopiert",
