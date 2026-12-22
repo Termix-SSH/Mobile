@@ -10,7 +10,7 @@
     "lockScreen": {
       "cancel": "Cancel",
       "tooManyTriesWaitSeconds": "Too many tries. Wait {{value}} seconds",
-      "termixLocked": "Termix Locked",
+      "termixLocked": "Termix is locked",
       "enterYourPinToContinue": "Enter your PIN to continue"
     }
   },
@@ -483,21 +483,21 @@
     "connections": "Connections",
     "shared": {
       "authDialogs": {
-        "twoFactorAuthentication": "Two-Factor Authentication",
+        "twoFactorAuthentication": "Two-factor authentication",
         "enterThe6DigitCode": "Enter the 6-digit code from your authenticator app.",
         "cancel": "Cancel",
         "verify": "Verify",
         "codeExpiresInSGet": "Code expires in {{totpCountdown}}s, get a fresh code",
-        "warpgateAuthentication": "Warpgate Authentication",
+        "warpgateAuthentication": "Warpgate login",
         "confirmTheWarpgateAuthenticationUrl": "Confirm the Warpgate authentication URL and security key.",
         "authenticate": "Authenticate",
         "warpgateUrl": "Warpgate URL",
         "securityKeyOptional": "Security key (optional)",
-        "authenticationRequired": "Authentication Required",
+        "authenticationRequired": "Login needed",
         "thisHostNeedsCredentialsTo": "This host needs credentials to connect.",
         "connect": "Connect",
         "password": "Password",
-        "sshKey": "SSH Key",
+        "sshKey": "SSH key",
         "pastePrivateKey": "Paste private key",
         "keyPassphraseOptional": "Key passphrase (optional)",
         "secondsLeft": "{{totpCountdown}}s left"
@@ -521,7 +521,7 @@
       },
       "useConnectionLog": {
         "logsCopied": "Logs copied",
-        "connectionLog": "Connection Log ({{count}})",
+        "connectionLog": "Connection log ({{count}})",
         "copyLog": "Copy log",
         "waitingForConnection": "Waiting for connection…",
         "noLogEntries": "No log entries"
@@ -841,7 +841,7 @@
     "tunnelCard": {
       "localEndpointCopied": "Local endpoint copied",
       "tunnel": "Tunnel | {{sourcePort}}",
-      "portMapping": "Port Mapping",
+      "portMapping": "Port mapping",
       "connect": "Connect",
       "disconnect": "Disconnect",
       "cancel": "Cancel",
@@ -1154,7 +1154,7 @@
       "sizeInBytes": "{{size}} ({{bytes}} bytes)"
     },
     "register": {
-      "fileManager": "File Manager",
+      "fileManager": "File manager",
       "files": "Files",
       "browseEditAndMoveFiles": "Browse, edit and move files",
       "files2": "FILES",
@@ -1193,7 +1193,7 @@
       "trash": "Trash",
       "itemsAreRemovedAfterDays": "Items are removed after {{retentionDays}} days",
       "close": "Close",
-      "emptyTrash": "Empty Trash",
+      "emptyTrash": "Empty trash",
       "trashIsEmpty": "Trash is empty",
       "restore2": "Restore",
       "deleteForGood2": "Delete for good"
@@ -1373,15 +1373,15 @@
     "register": {
       "enableMetrics": "Enable metrics",
       "cpuMemoryDiskAndNetwork": "CPU, memory, disk and network over SSH",
-      "hostMetrics": "Host Metrics",
+      "hostMetrics": "Host metrics",
       "cpu": "CPU",
       "ram": "RAM",
       "metrics": "Metrics",
       "cpuMemoryDiskAndNetwork2": "CPU, memory, disk and network"
     },
     "serverStats": {
-      "hostMetricsThis": "Host Metrics | this {{deviceWord}}",
-      "hostMetrics": "Host Metrics",
+      "hostMetricsThis": "Host metrics | this {{deviceWord}}",
+      "hostMetrics": "Host metrics",
       "ran": "Ran {{name}}",
       "loadingMetrics": "Loading metrics...",
       "couldNotReadMetricsFrom": "Could not read metrics from this host",
@@ -1444,7 +1444,7 @@
         "down": "Down"
       },
       "portsWidget": {
-        "listeningPorts": "Listening Ports",
+        "listeningPorts": "Listening ports",
         "noListeningPorts": "No listening ports",
         "port": "Port",
         "process": "Process"
@@ -1696,7 +1696,7 @@
       }
     },
     "register": {
-      "remoteDesktop": "Remote Desktop",
+      "remoteDesktop": "Remote desktop",
       "telnet": "Telnet"
     },
     "remoteChrome": {
@@ -2217,7 +2217,7 @@
   },
   "totp": {
     "register": {
-      "twoFactorAuthentication": "Two-Factor Authentication",
+      "twoFactorAuthentication": "Two-factor authentication",
       "codesFromAnAuthenticatorApp": "Codes from an authenticator app for your server account"
     }
   },
@@ -2250,13 +2250,13 @@
   "authentication": {
     "updateRequired": {
       "loadingVersionInformation": "Loading version information…",
-      "updateAvailable": "Update Available",
+      "updateAvailable": "Update available",
       "aNewerVersionOfThe": "A newer version of the mobile app is available. Some features may not work correctly until you update.",
       "installed": "Installed",
       "latest": "Latest",
       "unknown": "Unknown",
       "tag": "Tag",
-      "continueAnyway": "Continue Anyway"
+      "continueAnyway": "Continue anyway"
     }
   },
   "dialogs": {
@@ -3043,7 +3043,7 @@
       "expires": "Expires {{expiresAt}}",
       "delete": "Delete {{name}}",
       "keyCreatedCopyItNow": "Key created. Copy it now",
-      "newApiKey2": "New API Key",
+      "newApiKey2": "New API key",
       "thisTokenWonTBe": "This token won't be shown again.",
       "apiKeyCopied": "API key copied",
       "copy": "Copy",
@@ -3051,10 +3051,10 @@
       "cancel": "Cancel",
       "create": "Create",
       "name": "Name *",
-      "eGCiPipeline": "e.g. CI Pipeline",
+      "eGCiPipeline": "e.g. CI pipeline",
       "user": "User *",
       "noUsersAvailable": "No users available.",
-      "expiresAtOptional": "Expires At (optional)",
+      "expiresAtOptional": "Expires at (optional)",
       "yyyyMmDd": "YYYY/MM/DD",
       "yearMonthDay": "Year / Month / Day"
     },
@@ -3155,11 +3155,11 @@
       },
       "securityControls": {
         "thePinsDoNotMatch": "The PINs do not match",
-        "appLockIsOn": "App Lock is on",
-        "turnOffAppLock": "Turn off App Lock",
+        "appLockIsOn": "App lock is on",
+        "turnOffAppLock": "Turn off app lock",
         "enterYourPinToConfirm": "Enter your PIN to confirm.",
-        "appLockIsOff": "App Lock is off",
-        "appLock": "App Lock",
+        "appLockIsOff": "App lock is off",
+        "appLock": "App lock",
         "askForFaceIdTouch": "Ask for Face ID, Touch ID or a PIN to open the app",
         "askForAPinTo": "Ask for a PIN to open the app",
         "pinChanged": "PIN changed",
@@ -3343,7 +3343,7 @@
         "fontThemeCursorScrollback": "Font, theme, cursor, scrollback",
         "keyboard": "Keyboard",
         "layoutKeysPresets": "Layout, keys, presets",
-        "appLock": "App Lock",
+        "appLock": "App lock",
         "askForFaceIdTouch": "Ask for Face ID, Touch ID or a PIN to open the app",
         "lockAfter": "Lock after",
         "howLongTheAppCan": "How long the app can be out of sight before it locks",
@@ -3386,7 +3386,7 @@
         "keyboard": "Keyboard",
         "keyRowsAndShortcuts": "Key rows and shortcuts",
         "security": "Security",
-        "appLockFaceIdAnd": "App Lock, Face ID and PIN",
+        "appLockFaceIdAnd": "App lock, Face ID and PIN",
         "notifications": "Notifications",
         "alertsFromYourServer": "Alerts from your server",
         "privacyAndUsageStatistics": "Privacy and usage statistics",
@@ -3450,8 +3450,8 @@
       "createSnippet": "Create snippet",
       "askBeforeRunning": "Ask before running",
       "confirmBeforeASnippetRuns": "Confirm before a snippet runs in the terminal",
-      "editSnippet": "Edit Snippet",
-      "newSnippet": "New Snippet",
+      "editSnippet": "Edit snippet",
+      "newSnippet": "New snippet",
       "cancel": "Cancel",
       "save": "Save",
       "create": "Create",
@@ -3472,14 +3472,14 @@
       "edit": "Edit",
       "runOnHosts2": "Run on hosts",
       "delete2": "Delete",
-      "deleteSnippet": "Delete Snippet",
+      "deleteSnippet": "Delete snippet",
       "deleteThisCannotBeUndone": "Delete \"{{name}}\"? This cannot be undone.",
-      "renameFolder2": "Rename Folder",
+      "renameFolder2": "Rename folder",
       "rename": "Rename",
       "folderName": "Folder name",
       "eGSystem": "e.g. System",
-      "newFolder": "New Folder",
-      "deleteFolder2": "Delete Folder",
+      "newFolder": "New folder",
+      "deleteFolder2": "Delete folder",
       "deleteSnippetsInThisFolder": "Delete \"{{name}}\"? Snippets in this folder will become uncategorized.",
       "details": "Details",
       "description": "Description",
@@ -3620,7 +3620,7 @@
       "viewBackupCodes": "View backup codes",
       "disable2fa": "Disable 2FA",
       "enable2fa": "Enable 2FA",
-      "disableTwoFactorAuthentication": "Disable Two-Factor Authentication",
+      "disableTwoFactorAuthentication": "Disable Two-factor authentication",
       "enterACodeFromYour": "Enter a code from your authenticator app to confirm. You can re-enable 2FA at any time.",
       "enterYourPasswordToConfirm": "Enter your password to confirm. You can re-enable 2FA at any time.",
       "disable": "Disable",

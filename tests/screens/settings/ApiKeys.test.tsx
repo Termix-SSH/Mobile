@@ -46,7 +46,7 @@ test("a new key's token is shown once in the same sheet", async () => {
   );
   await fireEvent.press(screen.getByLabelText("New API key"));
   await fireEvent.changeText(
-    screen.getByPlaceholderText("e.g. CI Pipeline"),
+    screen.getByPlaceholderText("e.g. CI pipeline"),
     "CI",
   );
   await fireEvent.press(screen.getByText("Create"));
