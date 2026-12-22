@@ -1,7 +1,11 @@
-import { libraryDatabaseDirectory, moveDatabase } from "@/core/db/location";
+import {
+  fileUrl,
+  libraryDatabaseDirectory,
+  moveDatabase,
+} from "@/core/db/location";
 
 const OLD = "/app/Documents/SQLite";
-const NEW = "/app/Library/Application Support/SQLite";
+const NEW = "/app/Library/SQLite";
 
 function fakeFs(files: string[], failOn?: string) {
   const set = new Set(files);
@@ -20,8 +24,21 @@ function fakeFs(files: string[], failOn?: string) {
 
 test("the Library folder sits next to Documents", () => {
   expect(libraryDatabaseDirectory("/var/x/Documents/SQLite")).toBe(
-    "/var/x/Library/Application Support/SQLite",
+    "/var/x/Library/SQLite",
   );
+});
+
+test("the folder reads the same as a path and as a URL", () => {
+  // expo-sqlite reads it as a URL on iOS and used "Application%20Support".
+  const dir = libraryDatabaseDirectory(OLD);
+  expect(encodeURI(dir)).toBe(dir);
+});
+
+test("a file URL keeps spaces and percent signs of the path", () => {
+  const path = "/app/Library/Application%20Support/my file.db";
+  const url = fileUrl(path);
+  expect(url).toBe("file:///app/Library/Application%2520Support/my%20file.db");
+  expect(decodeURIComponent(new URL(url).pathname)).toBe(path);
 });
 
 test("the database and its WAL files move together", async () => {

@@ -3,12 +3,36 @@
 
 const DB_SUFFIXES = ["", "-wal", "-shm"];
 
-/** The database folder in Library for expo-sqlite's default Documents/SQLite. */
+const library = (defaultDirectory: string, folder: string) =>
+  defaultDirectory.replace(/\/Documents\/SQLite\/?$/, `/Library/${folder}`);
+
+/**
+ * The database folder in Library for expo-sqlite's default Documents/SQLite.
+ * No spaces or percent signs: expo-sqlite reads the path as a URL on iOS.
+ */
 export function libraryDatabaseDirectory(defaultDirectory: string): string {
-  return defaultDirectory.replace(
-    /\/Documents\/SQLite\/?$/,
-    "/Library/Application Support/SQLite",
-  );
+  return library(defaultDirectory, "SQLite");
+}
+
+/**
+ * Folders older versions used, the newest first. 2.0 and 2.1 asked for
+ * "Application Support" and expo-sqlite made a folder with "%20" in its name.
+ */
+export function oldDatabaseDirectories(defaultDirectory: string): string[] {
+  return [
+    library(defaultDirectory, "Application%20Support/SQLite"),
+    defaultDirectory,
+  ];
+}
+
+/** A path as the file URL expo-file-system wants. */
+export function fileUrl(path: string): string {
+  return `file://${path.split("/").map(encodeURIComponent).join("/")}`;
+}
+
+/** The files SQLite keeps for one database. */
+export function databaseFiles(name: string): string[] {
+  return DB_SUFFIXES.map((suffix) => `${name}${suffix}`);
 }
 
 export interface FileOps {
@@ -31,8 +55,7 @@ export async function moveDatabase(
   if (!ops.exists(`${from}/${name}`)) return "none";
   const moved: string[] = [];
   try {
-    for (const suffix of DB_SUFFIXES) {
-      const file = `${name}${suffix}`;
+    for (const file of databaseFiles(name)) {
       if (!ops.exists(`${from}/${file}`)) continue;
       await ops.move(`${from}/${file}`, `${to}/${file}`);
       moved.push(file);

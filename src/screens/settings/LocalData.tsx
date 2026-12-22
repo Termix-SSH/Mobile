@@ -6,6 +6,7 @@ import { File } from "expo-file-system";
 import { accountLabel, useActiveAccount } from "@/core/accounts";
 import { useLocalStoreState, useRepositories } from "@/core/data/hooks";
 import { BACKUP_EXTENSION, SCHEMA_VERSION, localStores } from "@/core/db";
+import { fileUrl } from "@/core/db/location";
 import { toUserMessage } from "@/core/errors";
 import {
   Button,
@@ -27,7 +28,7 @@ import { t } from "@/i18n";
 type Step = { kind: "export" } | { kind: "export-again"; passphrase: string };
 
 function formatSize(bytes: number | null): string {
-  if (bytes == null) return "Unknown";
+  if (bytes == null) return t("settings.localData.unknown");
   if (bytes < 1024) return `${bytes} B`;
   if (bytes < 1024 * 1024) return `${(bytes / 1024).toFixed(1)} KB`;
   return `${(bytes / 1024 / 1024).toFixed(1)} MB`;
@@ -65,7 +66,7 @@ export default function LocalData() {
             }
           : { hosts: 0, logins: 0, snippets: 0 },
       );
-      setSize(path ? new File(`file://${path}`).size : null);
+      setSize(path ? new File(fileUrl(path)).size : null);
     } catch {
       setSize(null);
     }

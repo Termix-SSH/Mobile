@@ -3254,6 +3254,7 @@
       "credentials": "Credentials",
       "snippets": "Snippets",
       "size": "Size",
+      "unknown": "Unknown",
       "dataVersion": "Data version",
       "backup": "Backup",
       "aBackupFileHoldsYour": "A backup file holds your passwords and keys, locked with a passphrase you choose. Nobody can open it without that passphrase.",
