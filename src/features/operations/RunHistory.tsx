@@ -186,7 +186,11 @@ export default function RunHistory() {
               {
                 id: "result",
                 label: t("operations.runHistory.result"),
-                render: (run) => run.summary ?? run.error ?? "",
+                render: (run) => (
+                  <Text numberOfLines={3}>
+                    {run.summary ?? run.error ?? ""}
+                  </Text>
+                ),
               },
               {
                 id: "when",
@@ -215,6 +219,7 @@ export default function RunHistory() {
             {runs.map((run) => (
               <ListRow
                 key={run.id}
+                className="pr-3"
                 title={run.actionId}
                 meta={[run.hostName, run.summary ?? run.error, when(run)]
                   .filter(Boolean)

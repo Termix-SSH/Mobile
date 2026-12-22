@@ -12,6 +12,18 @@ export function run(cmd: string, args: string[], quiet = false): string {
   return res.stdout;
 }
 
+/** Tries again when it throws, with a pause between tries. */
+export function retry<T>(tries: number, action: () => T, pause = 3): T {
+  for (let left = tries - 1; ; left--) {
+    try {
+      return action();
+    } catch (error) {
+      if (left <= 0) throw error;
+      spawnSync("sleep", [String(pause)]);
+    }
+  }
+}
+
 export const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 /** What the app logs when a scenario can't open. */

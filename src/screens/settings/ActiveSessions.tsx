@@ -16,6 +16,7 @@ import {
   ListRow,
   LoadingState,
   Sheet,
+  Text,
   useConfirm,
 } from "@/ui";
 import { useBottomInset } from "@/ui/bottom-inset";
@@ -176,14 +177,21 @@ export default function ActiveSessions() {
                       session.deviceType ||
                       t("settings.activeSessions.unknownDevice")
                     }
-                    meta={[
-                      t("settings.activeSessions.lastActive", {
-                        lastActiveAt: formatDate(session.lastActiveAt),
-                      }),
-                      t("settings.activeSessions.created", {
-                        createdAt: formatDate(session.createdAt),
-                      }),
-                    ].join(" | ")}
+                    meta={
+                      <Text
+                        numberOfLines={2}
+                        className="text-small text-fg-dim"
+                      >
+                        {[
+                          t("settings.activeSessions.lastActive", {
+                            lastActiveAt: formatDate(session.lastActiveAt),
+                          }),
+                          t("settings.activeSessions.created", {
+                            createdAt: formatDate(session.createdAt),
+                          }),
+                        ].join(" | ")}
+                      </Text>
+                    }
                     end={
                       <IconButton
                         icon={TrashIcon}

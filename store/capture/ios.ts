@@ -1,6 +1,6 @@
 import { spawn } from "node:child_process";
 import type { Source } from "../devices";
-import { LogWatch, run, showcaseUrl, sleep } from "./proc";
+import { LogWatch, retry, run, showcaseUrl, sleep } from "./proc";
 import { cropFrom, type CaptureTarget, type TourResult } from "./types";
 
 const BUNDLE_ID = "com.karmaa.termix";
@@ -132,7 +132,8 @@ function boot(device: Source): string {
   );
   if (device.foldable) {
     // simctl can't fold a simulator; hinge (brew) drives the hinge like Device Hub.
-    run("hinge", ["-d", udid, "open"]);
+    // It gives up after 2 seconds, which a busy runner often needs more of.
+    retry(5, () => run("hinge", ["-d", udid, "open"]));
     run("sleep", ["3"]);
   }
   return udid;

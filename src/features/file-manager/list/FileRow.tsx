@@ -38,9 +38,9 @@ export function fileRowHeight(
 
 /** Widths of the columns after the name, on a tablet. */
 export const FILE_COLUMNS = {
-  size: "14%",
-  modified: "18%",
-  mode: "15%",
+  size: "13%",
+  modified: "17%",
+  mode: "18%",
   owner: "13%",
 } as const;
 

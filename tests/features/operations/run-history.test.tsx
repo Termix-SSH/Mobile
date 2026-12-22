@@ -28,3 +28,9 @@ test("lists what ran with its result", async () => {
   await render(<RunHistory />);
   expect((await screen.findAllByText(/web-01/)).length).toBeGreaterThan(0);
 });
+
+test("a long result wraps instead of being cut", async () => {
+  await render(<RunHistory />);
+  const [result] = await screen.findAllByText("Waiting for a person");
+  expect(result.props.numberOfLines).toBeGreaterThan(1);
+});
