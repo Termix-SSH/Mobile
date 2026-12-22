@@ -1,33 +1,40 @@
-import { ScrollView, Share, View } from "react-native";
+import { ScrollView, Share } from "react-native";
 import { useRouter } from "expo-router";
 import * as Clipboard from "expo-clipboard";
-import { Screen } from "@/components/Screen";
+import { SettingsScreen } from "./SettingsScreen";
 import { clearLogs, formatLogs, useLogs } from "@/core/log/buffer";
-import { Button, EmptyState, Text } from "@/ui";
+import { ActionRow, Button, EmptyState, Text } from "@/ui";
+import { useBottomInset } from "@/ui/bottom-inset";
 import { toast } from "@/utils/toast";
 import { t } from "@/i18n";
 
 const LEVEL_COLOR: Record<string, string> = {
-  error: "text-destructive-text",
-  warn: "text-warning-text",
-  success: "text-accent-text",
+  error: "text-error",
+  warn: "text-warn",
+  success: "text-ok",
 };
 
 /** The latest log lines from this run of the app, for bug reports. */
 export default function Logs() {
   const router = useRouter();
+  const bottom = useBottomInset();
   const lines = useLogs();
 
   return (
-    <Screen
+    <SettingsScreen
       title={t("settings.logs.logs")}
       subtitle={t("settings.logs.latestLinesFromThisRun")}
       onBack={() => router.back()}
     >
-      <View className="flex-row gap-2 border-b border-border px-3 py-2">
+      <ActionRow
+        end={
+          <Button variant="ghost" disabled={!lines.length} onPress={clearLogs}>
+            {t("settings.logs.clear")}
+          </Button>
+        }
+      >
         <Button
-          variant="muted"
-          size="sm"
+          variant="normal"
           disabled={!lines.length}
           onPress={async () => {
             await Clipboard.setStringAsync(formatLogs(lines));
@@ -37,29 +44,23 @@ export default function Logs() {
           {t("settings.logs.copy")}
         </Button>
         <Button
-          variant="muted"
-          size="sm"
+          variant="normal"
           disabled={!lines.length}
           onPress={() => void Share.share({ message: formatLogs(lines) })}
         >
           {t("settings.logs.share")}
         </Button>
-        <Button
-          variant="ghost"
-          size="sm"
-          disabled={!lines.length}
-          onPress={clearLogs}
-        >
-          {t("settings.logs.clear")}
-        </Button>
-      </View>
+      </ActionRow>
       {lines.length ? (
-        <ScrollView contentContainerStyle={{ padding: 12, paddingBottom: 40 }}>
+        <ScrollView
+          contentContainerStyle={{ paddingBottom: bottom }}
+          contentContainerClassName="p-3"
+        >
           {[...lines].reverse().map((l, i) => (
             <Text
               key={`${l.at}-${i}`}
               selectable
-              className={`mb-1 text-2xs ${LEVEL_COLOR[l.level] ?? "text-muted-foreground"}`}
+              className={`mb-1 text-small ${LEVEL_COLOR[l.level] ?? "text-fg-dim"}`}
             >
               {l.text}
             </Text>
@@ -71,6 +72,6 @@ export default function Logs() {
           hint={t("settings.logs.nothingHasBeenLogged")}
         />
       )}
-    </Screen>
+    </SettingsScreen>
   );
 }

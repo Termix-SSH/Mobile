@@ -1,28 +1,30 @@
 import { useState } from "react";
-import { Platform, View } from "react-native";
+import { Platform } from "react-native";
 import Constants from "expo-constants";
 import { useAccounts } from "@/core/accounts";
 import { clearRecent } from "@/core/hosts/recent";
 import { getLatestGitHubRelease, isNewerVersion } from "@/core/updates";
-import { Button, SettingRow, Text } from "@/ui";
+import { Button, SectionCard, SettingBlock, SettingRow, Text } from "@/ui";
 import { toast } from "@/utils/toast";
 import { BackgroundSessionsSection } from "../BackgroundSessionsSection";
 import { deviceWord } from "@/utils/device-word";
 import { t } from "@/i18n";
 
 export function BackgroundSessionsControl() {
-  return <BackgroundSessionsSection />;
+  return (
+    <SectionCard title={t("settings.schema.items.backgroundSessions")}>
+      <BackgroundSessionsSection />
+    </SectionCard>
+  );
 }
 
 export function PrivacyNoteControl() {
   return (
-    <View className="py-3">
-      <Text className="text-meta text-muted-foreground">
-        {t("settings.controls.miscControls.hostsCredentialsAndSnippetsAre", {
-          deviceWord,
-        })}
-      </Text>
-    </View>
+    <SettingBlock
+      hint={t("settings.controls.miscControls.hostsCredentialsAndSnippetsAre", {
+        deviceWord,
+      })}
+    />
   );
 }
 
@@ -33,10 +35,9 @@ export function ClearRecentControl() {
     <SettingRow
       label={t("settings.controls.miscControls.recentHosts")}
       description={t("settings.controls.miscControls.forgetTheHostsYouOpened")}
-      last
     >
       <Button
-        variant="muted"
+        variant="normal"
         size="sm"
         loading={busy}
         onPress={async () => {
@@ -88,13 +89,13 @@ export function VersionControl() {
         label={t("settings.controls.miscControls.termixMobile")}
         description={`${Platform.OS}`}
       >
-        <Text className="text-row text-muted-foreground">
+        <Text className="text-normal text-fg-dim">
           {version ? `v${version}` : "-"}
         </Text>
       </SettingRow>
-      <SettingRow label={t("settings.controls.miscControls.updates")} last>
+      <SettingRow label={t("settings.controls.miscControls.updates")}>
         <Button
-          variant="muted"
+          variant="normal"
           size="sm"
           loading={state === "busy"}
           onPress={check}

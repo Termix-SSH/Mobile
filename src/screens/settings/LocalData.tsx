@@ -7,10 +7,20 @@ import { accountLabel, useActiveAccount } from "@/core/accounts";
 import { useLocalStoreState, useRepositories } from "@/core/data/hooks";
 import { BACKUP_EXTENSION, SCHEMA_VERSION, localStores } from "@/core/db";
 import { toUserMessage } from "@/core/errors";
-import { Button, PromptSheet, SettingRow, Text, useConfirm } from "@/ui";
+import {
+  Button,
+  EmptyState,
+  PromptSheet,
+  SectionCard,
+  SettingBlock,
+  SettingRow,
+  Text,
+  useConfirm,
+} from "@/ui";
+import { useBottomInset } from "@/ui/bottom-inset";
 import { toast } from "@/utils/toast";
 import { useRestoreBackup } from "./RestoreBackup";
-import { Screen } from "@/components/Screen";
+import { SettingsScreen } from "./SettingsScreen";
 import { deviceWord } from "@/utils/device-word";
 import { t } from "@/i18n";
 
@@ -25,6 +35,7 @@ function formatSize(bytes: number | null): string {
 
 export default function LocalData() {
   const router = useRouter();
+  const bottom = useBottomInset();
   const confirm = useConfirm();
   const account = useActiveAccount();
   const repos = useRepositories();
@@ -111,79 +122,73 @@ export default function LocalData() {
   };
 
   return (
-    <Screen
+    <SettingsScreen
       title={t("settings.localData.localData")}
       onBack={() => router.back()}
     >
       {!available ? (
-        <View className="flex-1 items-center justify-center p-6">
-          <Text className="text-center text-sm text-muted-foreground">
-            {t("settings.localData.localDataIsOnlySaved", { deviceWord })}
-          </Text>
-        </View>
+        <EmptyState
+          title={t("settings.localData.localDataIsOnlySaved", { deviceWord })}
+        />
       ) : (
-        <ScrollView contentContainerStyle={{ padding: 12, paddingBottom: 40 }}>
-          <Text className="mb-3 text-[11px] text-muted-foreground">
-            {t("settings.localData.savedOnThisForThe", {
+        <ScrollView
+          contentContainerStyle={{ paddingBottom: bottom }}
+          contentContainerClassName="gap-3 p-3"
+        >
+          <SectionCard
+            title={t("settings.localData.localData")}
+            hint={t("settings.localData.savedOnThisForThe", {
               deviceWord,
               account: accountLabel(account),
             })}
-          </Text>
+          >
+            {(
+              [
+                [t("settings.localData.hosts"), counts.hosts],
+                [t("settings.localData.credentials"), counts.logins],
+                [t("settings.localData.snippets"), counts.snippets],
+                [t("settings.localData.size"), formatSize(size)],
+                [t("settings.localData.dataVersion"), SCHEMA_VERSION],
+              ] as const
+            ).map(([label, value]) => (
+              <SettingRow key={label} label={label}>
+                <Text className="text-normal text-fg-dim">{value}</Text>
+              </SettingRow>
+            ))}
+          </SectionCard>
 
-          <View className="border border-border bg-card px-3">
-            <SettingRow label={t("settings.localData.hosts")}>
-              <Text className="text-sm text-muted-foreground">
-                {counts.hosts}
-              </Text>
-            </SettingRow>
-            <SettingRow label={t("settings.localData.credentials")}>
-              <Text className="text-sm text-muted-foreground">
-                {counts.logins}
-              </Text>
-            </SettingRow>
-            <SettingRow label={t("settings.localData.snippets")}>
-              <Text className="text-sm text-muted-foreground">
-                {counts.snippets}
-              </Text>
-            </SettingRow>
-            <SettingRow label={t("settings.localData.size")}>
-              <Text className="text-sm text-muted-foreground">
-                {formatSize(size)}
-              </Text>
-            </SettingRow>
-            <SettingRow label={t("settings.localData.dataVersion")} last>
-              <Text className="text-sm text-muted-foreground">
-                {SCHEMA_VERSION}
-              </Text>
-            </SettingRow>
-          </View>
+          <SectionCard
+            title={t("settings.localData.backup")}
+            hint={t("settings.localData.aBackupFileHoldsYour")}
+          >
+            <SettingBlock>
+              <View className="flex-row flex-wrap gap-2">
+                <Button onPress={() => setStep({ kind: "export" })}>
+                  {t("settings.localData.exportBackup")}
+                </Button>
+                <Button variant="normal" onPress={() => void restore.start()}>
+                  {t("settings.localData.importBackup")}
+                </Button>
+              </View>
+            </SettingBlock>
+          </SectionCard>
 
-          <Text weight="medium" className="mb-1 mt-6 text-sm text-foreground">
-            {t("settings.localData.backup")}
-          </Text>
-          <Text className="mb-3 text-[11px] text-muted-foreground">
-            {t("settings.localData.aBackupFileHoldsYour")}
-          </Text>
-          <View className="gap-2">
-            <Button onPress={() => setStep({ kind: "export" })}>
-              {t("settings.localData.exportBackup")}
-            </Button>
-            <Button variant="muted" onPress={() => void restore.start()}>
-              {t("settings.localData.importBackup")}
-            </Button>
-          </View>
-
-          <Text weight="medium" className="mb-1 mt-6 text-sm text-foreground">
-            {t("settings.localData.delete")}
-          </Text>
-          <Text className="mb-3 text-[11px] text-muted-foreground">
-            {t("settings.localData.removesEverythingThisAccountSaved", {
+          <SectionCard
+            title={t("settings.localData.delete")}
+            hint={t("settings.localData.removesEverythingThisAccountSaved", {
               deviceWord,
             })}
-          </Text>
-          <Button variant="destructive" onPress={deleteAll}>
-            {t("settings.localData.deleteLocalData2")}
-          </Button>
+          >
+            <SettingBlock>
+              <Button
+                variant="danger"
+                className="self-start"
+                onPress={deleteAll}
+              >
+                {t("settings.localData.deleteLocalData2")}
+              </Button>
+            </SettingBlock>
+          </SectionCard>
         </ScrollView>
       )}
 
@@ -212,6 +217,6 @@ export default function LocalData() {
         onCancel={() => setStep(null)}
       />
       {restore.sheet}
-    </Screen>
+    </SettingsScreen>
   );
 }

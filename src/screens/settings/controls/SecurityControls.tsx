@@ -1,5 +1,4 @@
 import { useState } from "react";
-import { View } from "react-native";
 import { useAppLock } from "@/contexts/AppLockContext";
 import { LOCK_DELAYS } from "@/core/lock";
 import { ChoiceRow, FakeSwitch, SettingRow, SettingsLinkRow } from "@/ui";
@@ -108,7 +107,6 @@ export function AppLockControl() {
             ? t("settings.controls.securityControls.askForFaceIdTouch")
             : t("settings.controls.securityControls.askForAPinTo")
         }
-        last
       >
         <FakeSwitch
           checked={lock.enabled}
@@ -189,7 +187,6 @@ export function ChangePinControl() {
         onPress={() =>
           setFlow({ kind: "change", step: "old", old: "", first: "" })
         }
-        last
       />
       {sheet}
     </>
@@ -200,19 +197,16 @@ export function LockDelayControl() {
   const lock = useAppLock();
   if (!lock.enabled) return null;
   return (
-    <View>
-      <ChoiceRow
-        label={t("settings.controls.securityControls.lockAfter")}
-        description={t("settings.controls.securityControls.howLongTheAppCan")}
-        value={String(lock.delayMs)}
-        options={LOCK_DELAYS.map((d) => ({
-          value: String(d.ms),
-          label: d.label,
-        }))}
-        onChange={(v) => void lock.setDelayMs(Number(v))}
-        last
-      />
-    </View>
+    <ChoiceRow
+      label={t("settings.controls.securityControls.lockAfter")}
+      description={t("settings.controls.securityControls.howLongTheAppCan")}
+      value={String(lock.delayMs)}
+      options={LOCK_DELAYS.map((d) => ({
+        value: String(d.ms),
+        label: d.label,
+      }))}
+      onChange={(v) => void lock.setDelayMs(Number(v))}
+    />
   );
 }
 
@@ -222,7 +216,6 @@ export function HideSwitcherControl() {
     <SettingRow
       label={t("settings.controls.securityControls.hideInAppSwitcher")}
       description={t("settings.controls.securityControls.showABlankScreenIn")}
-      last
     >
       <FakeSwitch
         checked={lock.hideInSwitcher}

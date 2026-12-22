@@ -19,6 +19,9 @@ export interface ShowcaseControl {
   wait(ms: number): Promise<void>;
   /** The sign in that links a server, on its first step. */
   linkServer(): void;
+  /** Links the fake server of showcase/server and makes it active. */
+  server(): Promise<string>;
+  accountSwitcher(): void;
   /** A point in the video a caption starts at. */
   mark(name: string): void;
 }
@@ -233,6 +236,40 @@ export const SCENARIOS: Scenario[] = [
     id: "snippets",
     setup: async () => {
       router.push("/tabs/settings/Snippets" as never);
+    },
+  },
+  // Settings and the pages that need a look of their own.
+  {
+    id: "settings",
+    setup: async () => openTab("/(tabs)/settings"),
+  },
+  ...[
+    ["look", "Section?id=appearance"],
+    ["terminal", "TerminalCustomization"],
+  ].map(([name, path]) => ({
+    id: `settings-${name}`,
+    setup: async () => {
+      router.push(`/tabs/settings/${path}` as never);
+    },
+  })),
+  ...[
+    ["sync", "Sync"],
+    ["plugins", "Plugins"],
+    ["api-keys", "ApiKeys"],
+  ].map(([id, path]) => ({
+    id,
+    setup: async (ctl: ShowcaseControl) => {
+      await ctl.server();
+      router.push(`/tabs/settings/${path}` as never);
+    },
+  })),
+  {
+    id: "account-switcher",
+    setup: async (ctl) => {
+      await ctl.server();
+      openTab("/(tabs)/settings");
+      await ctl.wait(800);
+      ctl.accountSwitcher();
     },
   },
   {

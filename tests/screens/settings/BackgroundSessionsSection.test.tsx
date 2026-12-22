@@ -25,9 +25,7 @@ jest.mock("@/core/sessions/lifecycle", () => ({
 }));
 
 test("Android shows the switch, battery help and notification help", async () => {
-  await render(
-    <BackgroundSessionsSection open onToggle={() => {}} os="android" />,
-  );
+  await render(<BackgroundSessionsSection os="android" />);
   expect(screen.getByText("Keep sessions running")).toBeTruthy();
   await fireEvent.press(screen.getByText("Open battery settings"));
   expect(mockService.openBatteryOptimizationSettings).toHaveBeenCalled();
@@ -37,9 +35,7 @@ test("Android shows the switch, battery help and notification help", async () =>
 });
 
 test("iOS says plainly that sessions pause, with no switch", async () => {
-  const view = await render(
-    <BackgroundSessionsSection open onToggle={() => {}} os="ios" />,
-  );
+  const view = await render(<BackgroundSessionsSection os="ios" />);
   expect(
     view.getByText(/iOS stops apps soon after you leave them/),
   ).toBeTruthy();
@@ -48,6 +44,6 @@ test("iOS says plainly that sessions pause, with no switch", async () => {
 });
 
 test("web shows nothing", async () => {
-  await render(<BackgroundSessionsSection open onToggle={() => {}} os="web" />);
+  await render(<BackgroundSessionsSection os="web" />);
   expect(screen.toJSON()).toBeNull();
 });

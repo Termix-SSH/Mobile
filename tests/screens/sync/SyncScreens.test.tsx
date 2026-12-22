@@ -6,6 +6,7 @@ import SyncSettings from "@/screens/settings/Sync";
 import { ConfirmProvider } from "@/ui";
 import { resetStorage } from "../../helpers/http";
 import { testDriver } from "../../helpers/db";
+import { phoneWindow } from "../../helpers/window";
 
 const mockOpenAuthFlow = jest.fn();
 
@@ -25,6 +26,7 @@ jest.mock("expo-router", () => ({
   usePathname: () => "/",
 }));
 
+beforeEach(phoneWindow);
 beforeEach(async () => {
   await resetStorage();
   mockOpenAuthFlow.mockClear();

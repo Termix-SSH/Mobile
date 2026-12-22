@@ -9,6 +9,7 @@ import { registerBuiltInFeatures } from "@/features";
 import Plugins from "@/screens/settings/Plugins";
 import { fakeServer, resetStorage } from "../../helpers/http";
 import { asAdmin, LIST_26_12, LIST_27_1 } from "../../helpers/plugin-lists";
+import { phoneWindow } from "../../helpers/window";
 
 const mockPush = jest.fn();
 
@@ -31,6 +32,7 @@ const MANAGED = /turned on or off in the web app/;
 
 beforeAll(() => registerBuiltInFeatures());
 
+beforeEach(phoneWindow);
 beforeEach(async () => {
   mockPush.mockClear();
   await resetStorage();

@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { Pressable, View } from "react-native";
+import { View } from "react-native";
 import * as DocumentPicker from "expo-document-picker";
-import { PlusIcon, XIcon } from "@/ui/icons";
+import { XIcon } from "@/ui/icons";
 import type {
   AccountClient,
   BasicAuth,
@@ -9,8 +9,18 @@ import type {
 } from "@/core/api/AccountClient";
 import { toUserMessage } from "@/core/errors";
 import { isNetAvailable } from "@/modules/termix-net";
-import { Button, Input, PromptSheet, SettingRow, Text } from "@/ui";
-import { useThemeColor } from "@/contexts/ThemeContext";
+import {
+  AddButton,
+  Button,
+  Field,
+  IconButton,
+  Input,
+  PasswordInput,
+  PromptSheet,
+  SectionCard,
+  SettingBlock,
+  SettingRow,
+} from "@/ui";
 import { readLocalBase64 } from "@/utils/localFile";
 import { toast } from "@/utils/toast";
 import { CertPinSettings } from "./CertPinSettings";
@@ -33,7 +43,6 @@ export function ProxySettings({
   client: AccountClient;
   onSaved?: () => void;
 }) {
-  const color = useThemeColor();
   const [headers, setHeaders] = useState<ProxyHeader[]>(
     () => client.getProxy().customHeaders,
   );
@@ -119,96 +128,86 @@ export function ProxySettings({
   };
 
   return (
-    <View>
-      <Text weight="medium" className="mb-1 text-sm text-foreground">
-        {t("accounts.proxySettings.headers")}
-      </Text>
-      <Text className="mb-2 text-[11px] text-muted-foreground">
-        {t("accounts.proxySettings.sentWithEveryRequestTo")}
-      </Text>
-      {headers.map((header, index) => (
-        <View key={index} className="mb-2 flex-row items-center gap-2">
-          <Input
-            containerClassName="flex-1"
-            placeholder={t("accounts.proxySettings.name")}
-            autoCapitalize="none"
-            autoCorrect={false}
-            value={header.name}
-            onChangeText={(name) => setHeader(index, { name })}
-          />
-          <Input
-            containerClassName="flex-1"
-            placeholder={t("accounts.proxySettings.value")}
-            autoCapitalize="none"
-            autoCorrect={false}
-            secureTextEntry={/secret|token|key|auth/i.test(header.name)}
-            value={header.value}
-            onChangeText={(value) => setHeader(index, { value })}
-          />
-          <Pressable
-            hitSlop={8}
-            accessibilityLabel={t("accounts.proxySettings.removeHeader")}
+    <View className="gap-3">
+      <SectionCard
+        title={t("accounts.proxySettings.headers")}
+        hint={t("accounts.proxySettings.sentWithEveryRequestTo")}
+        bodyClassName="gap-3 p-3"
+        footer={
+          <Button onPress={save} loading={saving}>
+            {t("accounts.proxySettings.saveHeadersAndBasicAuth")}
+          </Button>
+        }
+      >
+        {headers.map((header, index) => (
+          <View key={index} className="flex-row items-center gap-2">
+            <Input
+              containerClassName="flex-1"
+              placeholder={t("accounts.proxySettings.name")}
+              autoCapitalize="none"
+              autoCorrect={false}
+              value={header.name}
+              onChangeText={(name) => setHeader(index, { name })}
+            />
+            <Input
+              containerClassName="flex-1"
+              placeholder={t("accounts.proxySettings.value")}
+              autoCapitalize="none"
+              autoCorrect={false}
+              secureTextEntry={/secret|token|key|auth/i.test(header.name)}
+              value={header.value}
+              onChangeText={(value) => setHeader(index, { value })}
+            />
+            <IconButton
+              small
+              icon={XIcon}
+              label={t("accounts.proxySettings.removeHeader")}
+              onPress={() =>
+                setHeaders((list) => list.filter((_, i) => i !== index))
+              }
+            />
+          </View>
+        ))}
+        <View className="flex-row flex-wrap gap-2">
+          <AddButton
+            variant="normal"
             onPress={() =>
-              setHeaders((list) => list.filter((_, i) => i !== index))
+              setHeaders((list) => [...list, { name: "", value: "" }])
             }
           >
-            <XIcon size={16} color={color("muted-foreground")} />
-          </Pressable>
+            {t("accounts.proxySettings.addHeader")}
+          </AddButton>
+          <Button variant="normal" onPress={addCloudflare}>
+            {t("accounts.proxySettings.cloudflareServiceToken")}
+          </Button>
         </View>
-      ))}
-      <View className="mb-5 flex-row gap-2">
-        <Button
-          variant="muted"
-          size="sm"
-          icon={<PlusIcon size={14} color={color("foreground")} />}
-          onPress={() =>
-            setHeaders((list) => [...list, { name: "", value: "" }])
-          }
+        <Field
+          label={t("accounts.proxySettings.basicAuth")}
+          hint={t("accounts.proxySettings.forAProxyThatAsks")}
         >
-          {t("accounts.proxySettings.addHeader")}
-        </Button>
-        <Button variant="muted" size="sm" onPress={addCloudflare}>
-          {t("accounts.proxySettings.cloudflareServiceToken")}
-        </Button>
-      </View>
+          <Input
+            placeholder={t("accounts.proxySettings.userName")}
+            autoCapitalize="none"
+            autoCorrect={false}
+            value={basic.username}
+            onChangeText={(username) => setBasic((b) => ({ ...b, username }))}
+          />
+          <PasswordInput
+            placeholder={t("accounts.proxySettings.password")}
+            value={basic.password}
+            onChangeText={(password) => setBasic((b) => ({ ...b, password }))}
+          />
+        </Field>
+      </SectionCard>
 
-      <Text weight="medium" className="mb-1 text-sm text-foreground">
-        {t("accounts.proxySettings.basicAuth")}
-      </Text>
-      <Text className="mb-2 text-[11px] text-muted-foreground">
-        {t("accounts.proxySettings.forAProxyThatAsks")}
-      </Text>
-      <View className="mb-2 gap-2">
-        <Input
-          placeholder={t("accounts.proxySettings.userName")}
-          autoCapitalize="none"
-          autoCorrect={false}
-          value={basic.username}
-          onChangeText={(username) => setBasic((b) => ({ ...b, username }))}
-        />
-        <Input
-          placeholder={t("accounts.proxySettings.password")}
-          secureTextEntry
-          value={basic.password}
-          onChangeText={(password) => setBasic((b) => ({ ...b, password }))}
-        />
-      </View>
-      <Button onPress={save} loading={saving} className="mb-6">
-        {t("accounts.proxySettings.saveHeadersAndBasicAuth")}
-      </Button>
-
-      <Text weight="medium" className="mb-1 text-sm text-foreground">
-        {t("accounts.proxySettings.clientCertificate")}
-      </Text>
-      <Text className="mb-2 text-[11px] text-muted-foreground">
-        {t("accounts.proxySettings.forServersThatAskFor", { deviceWord })}
-      </Text>
-      {cert ? (
-        <View className="mb-2 border border-border bg-card px-3">
+      <SectionCard
+        title={t("accounts.proxySettings.clientCertificate")}
+        hint={t("accounts.proxySettings.forServersThatAskFor", { deviceWord })}
+      >
+        {cert ? (
           <SettingRow
             label={cert.name ?? t("accounts.proxySettings.certificate")}
             description={cert.subject ?? undefined}
-            last
           >
             <Button
               variant="ghost"
@@ -218,49 +217,51 @@ export function ProxySettings({
               {t("accounts.proxySettings.remove")}
             </Button>
           </SettingRow>
-        </View>
-      ) : null}
-      <Button
-        variant="muted"
-        onPress={pickCert}
-        disabled={!isNetAvailable()}
-        className="mb-6"
-      >
-        {cert
-          ? t("accounts.proxySettings.replaceCertificate")
-          : t("accounts.proxySettings.pickAP12OrPfx")}
-      </Button>
+        ) : null}
+        <SettingBlock>
+          <Button
+            variant="normal"
+            className="self-start"
+            onPress={pickCert}
+            disabled={!isNetAvailable()}
+          >
+            {cert
+              ? t("accounts.proxySettings.replaceCertificate")
+              : t("accounts.proxySettings.pickAP12OrPfx")}
+          </Button>
+        </SettingBlock>
+      </SectionCard>
 
       <CertPinSettings client={client} onSaved={onSaved} />
 
-      <Text weight="medium" className="mb-1 text-sm text-foreground">
-        {t("accounts.proxySettings.proxySignIn")}
-      </Text>
-      <Text className="mb-2 text-[11px] text-muted-foreground">
-        {t("accounts.proxySettings.forCloudflareAccessAutheliaAuthentik", {
+      <SectionCard
+        title={t("accounts.proxySettings.proxySignIn")}
+        hint={t("accounts.proxySettings.forCloudflareAccessAutheliaAuthentik", {
           value: cookies.length
             ? t("accounts.proxySettings.thisIsSignedInTo", { deviceWord })
             : "",
         })}
-      </Text>
-      <View className="flex-row gap-2">
-        <Button
-          variant="muted"
-          onPress={() => setProxyOpen(true)}
-          disabled={!isNetAvailable()}
-          className="flex-1"
-        >
-          {t("accounts.proxySettings.signInToTheProxy")}
-        </Button>
-        {cookies.length ? (
-          <Button
-            variant="ghost"
-            onPress={() => void client.setProxyCookies([]).then(onSaved)}
-          >
-            {t("accounts.proxySettings.forget")}
-          </Button>
-        ) : null}
-      </View>
+      >
+        <SettingBlock>
+          <View className="flex-row flex-wrap gap-2">
+            <Button
+              variant="normal"
+              onPress={() => setProxyOpen(true)}
+              disabled={!isNetAvailable()}
+            >
+              {t("accounts.proxySettings.signInToTheProxy")}
+            </Button>
+            {cookies.length ? (
+              <Button
+                variant="ghost"
+                onPress={() => void client.setProxyCookies([]).then(onSaved)}
+              >
+                {t("accounts.proxySettings.forget")}
+              </Button>
+            ) : null}
+          </View>
+        </SettingBlock>
+      </SectionCard>
 
       <PromptSheet
         visible={!!certFile}

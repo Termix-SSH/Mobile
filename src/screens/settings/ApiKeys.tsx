@@ -1,24 +1,31 @@
 import { useState, useEffect, useCallback } from "react";
-import { View, ScrollView, Pressable, RefreshControl } from "react-native";
+import { View, ScrollView, RefreshControl } from "react-native";
 import { useRouter } from "expo-router";
-import { PlusIcon, CopyIcon, TrashIcon, KeyIcon } from "@/ui/icons";
+import { CopyIcon, TrashIcon, KeyIcon } from "@/ui/icons";
 import * as Clipboard from "expo-clipboard";
 import { UserInfo } from "@/types";
 import {
-  Text,
+  AddButton,
+  Badge,
   Button,
+  EmptyState,
+  Field,
+  IconButton,
   Input,
+  List,
+  ListRow,
+  LoadingState,
   Sheet,
   SheetBody,
-  Label,
-  EmptyState,
+  Text,
   useConfirm,
 } from "@/ui";
+import { useBottomInset } from "@/ui/bottom-inset";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { toast } from "@/utils/toast";
 import { apiOf, useActiveClient } from "@/core/accounts";
 import type { ApiKey } from "@/core/api/types";
-import { Screen } from "@/components/Screen";
+import { SettingsScreen } from "./SettingsScreen";
 import { t } from "@/i18n";
 
 function formatDate(iso: string | null): string {
@@ -42,6 +49,7 @@ function getUserId(u: UserInfo): string {
 export default function ApiKeys() {
   const client = useActiveClient();
   const router = useRouter();
+  const bottom = useBottomInset();
   const confirm = useConfirm();
   const color = useThemeColor();
 
@@ -165,30 +173,21 @@ export default function ApiKeys() {
   };
 
   return (
-    <Screen
+    <SettingsScreen
       title={t("settings.apiKeys.apiKeys")}
       onBack={() => router.back()}
       headerRight={
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t("settings.apiKeys.newApiKey")}
-          onPress={openCreate}
-          hitSlop={8}
-          className="h-9 w-9 items-center justify-center"
-        >
-          <PlusIcon size={20} color={color("accent-brand")} />
-        </Pressable>
+        <AddButton iconOnly onPress={openCreate}>
+          {t("settings.apiKeys.newApiKey")}
+        </AddButton>
       }
     >
       {loading ? (
-        <View className="flex-1 items-center justify-center">
-          <Text className="text-sm text-muted-foreground">
-            {t("settings.apiKeys.loading")}
-          </Text>
-        </View>
+        <LoadingState />
       ) : (
         <ScrollView
-          contentContainerStyle={{ padding: 12, gap: 10, paddingBottom: 40 }}
+          contentContainerStyle={{ paddingBottom: bottom }}
+          contentContainerClassName="gap-3 p-3"
           refreshControl={
             <RefreshControl
               refreshing={refreshing}
@@ -197,12 +196,12 @@ export default function ApiKeys() {
                 await load();
                 setRefreshing(false);
               }}
-              tintColor={color("muted-foreground")}
-              colors={[color("muted-foreground")]}
+              tintColor={color("fg-dim")}
+              colors={[color("fg-dim")]}
             />
           }
         >
-          <Text className="text-xs text-muted-foreground">
+          <Text className="text-small text-fg-dim">
             {t("settings.apiKeys.apiKeysAllowProgrammaticAccess")}
           </Text>
 
@@ -212,56 +211,43 @@ export default function ApiKeys() {
               title={t("settings.apiKeys.noApiKeysYet")}
             />
           ) : (
-            keys.map((k) => (
-              <View
-                key={k.id}
-                className="flex-row items-start gap-3 border border-border bg-card p-3"
-              >
-                <KeyIcon
-                  size={16}
-                  color={color("muted-foreground")}
-                  style={{ marginTop: 2 }}
+            <List>
+              {keys.map((k) => (
+                <ListRow
+                  key={k.id}
+                  icon={<KeyIcon color={color("fg-dim")} />}
+                  title={k.name}
+                  meta={
+                    <Text className="text-small text-fg-dim">
+                      {[
+                        (k as any).username,
+                        t("settings.apiKeys.created", {
+                          createdAt: formatDate(k.createdAt),
+                        }),
+                        t("settings.apiKeys.lastUsed", {
+                          lastUsedAt: formatDate(k.lastUsedAt),
+                        }),
+                        k.expiresAt
+                          ? t("settings.apiKeys.expires", {
+                              expiresAt: formatDate(k.expiresAt),
+                            })
+                          : null,
+                      ]
+                        .filter(Boolean)
+                        .join(" | ")}
+                    </Text>
+                  }
+                  end={
+                    <IconButton
+                      icon={TrashIcon}
+                      variant="danger"
+                      label={t("settings.apiKeys.delete", { name: k.name })}
+                      onPress={() => void handleDelete(k.id, k.name)}
+                    />
+                  }
                 />
-                <View className="flex-1 gap-0.5">
-                  <Text weight="medium" className="text-sm text-foreground">
-                    {k.name}
-                  </Text>
-                  {(k as any).username ? (
-                    <Text className="text-[11px] text-muted-foreground">
-                      {(k as any).username}
-                    </Text>
-                  ) : null}
-                  <Text className="text-[11px] text-muted-foreground">
-                    {t("settings.apiKeys.created", {
-                      createdAt: formatDate(k.createdAt),
-                    })}
-                  </Text>
-                  <Text className="text-[11px] text-muted-foreground">
-                    {t("settings.apiKeys.lastUsed", {
-                      lastUsedAt: formatDate(k.lastUsedAt),
-                    })}
-                  </Text>
-                  {k.expiresAt ? (
-                    <Text className="text-[11px] text-muted-foreground">
-                      {t("settings.apiKeys.expires", {
-                        expiresAt: formatDate(k.expiresAt),
-                      })}
-                    </Text>
-                  ) : null}
-                </View>
-                <Pressable
-                  accessibilityRole="button"
-                  accessibilityLabel={t("settings.apiKeys.delete", {
-                    name: k.name,
-                  })}
-                  onPress={() => handleDelete(k.id, k.name)}
-                  hitSlop={8}
-                  className="mt-0.5"
-                >
-                  <TrashIcon size={16} color={color("destructive")} />
-                </Pressable>
-              </View>
-            ))
+              ))}
+            </List>
           )}
         </ScrollView>
       )}
@@ -271,7 +257,7 @@ export default function ApiKeys() {
         scroll
         visible={createDialog || !!newKeySecret}
         onClose={closeCreate}
-        icon={<KeyIcon size={20} color={color("accent-brand")} />}
+        icon={<KeyIcon color={color("accent")} />}
         title={
           newKeySecret
             ? t("settings.apiKeys.keyCreatedCopyItNow")
@@ -282,56 +268,40 @@ export default function ApiKeys() {
         }
         footer={
           newKeySecret ? (
-            <View className="flex-row gap-2">
+            <>
               <Button
-                variant="muted"
-                className="flex-1"
+                variant="normal"
                 onPress={async () => {
                   await Clipboard.setStringAsync(newKeySecret);
                   toast.success(t("settings.apiKeys.apiKeyCopied"));
                 }}
-                icon={<CopyIcon size={14} color={color("foreground")} />}
+                icon={<CopyIcon />}
               >
                 {t("settings.apiKeys.copy")}
               </Button>
-              <Button
-                variant="default"
-                className="flex-1"
-                onPress={closeCreate}
-              >
+              <Button onPress={closeCreate}>
                 {t("settings.apiKeys.done")}
               </Button>
-            </View>
+            </>
           ) : (
-            <View className="flex-row gap-2">
-              <Button variant="muted" className="flex-1" onPress={closeCreate}>
-                {t("settings.apiKeys.cancel")}
-              </Button>
-              <Button
-                variant="default"
-                className="flex-1"
-                onPress={handleCreate}
-                loading={createBusy}
-                disabled={!keyName.trim() || !keyUserId}
-              >
-                {t("settings.apiKeys.create")}
-              </Button>
-            </View>
+            <Button
+              onPress={handleCreate}
+              loading={createBusy}
+              disabled={!keyName.trim() || !keyUserId}
+            >
+              {t("settings.apiKeys.create")}
+            </Button>
           )
         }
       >
         <SheetBody>
           {newKeySecret ? (
-            <View className="border border-border bg-muted/30 p-3">
-              <Text className="font-mono text-xs text-foreground" selectable>
-                {newKeySecret}
-              </Text>
-            </View>
+            <Text className="font-mono text-small text-fg" selectable>
+              {newKeySecret}
+            </Text>
           ) : (
-            <View className="gap-4">
-              {/* Name */}
-              <View className="gap-1.5">
-                <Label>{t("settings.apiKeys.name")}</Label>
+            <View className="gap-3">
+              <Field label={t("settings.apiKeys.name")}>
                 <Input
                   value={keyName}
                   onChangeText={setKeyName}
@@ -339,48 +309,39 @@ export default function ApiKeys() {
                   autoCapitalize="none"
                   autoFocus
                 />
-              </View>
+              </Field>
 
-              {/* User */}
-              <View className="gap-1.5">
-                <Label>{t("settings.apiKeys.user")}</Label>
+              <Field label={t("settings.apiKeys.user")}>
                 {users.length === 0 ? (
-                  <Text className="text-xs text-muted-foreground">
+                  <Text className="text-small text-fg-dim">
                     {t("settings.apiKeys.noUsersAvailable")}
                   </Text>
                 ) : (
-                  <View className="overflow-hidden border border-border bg-card">
-                    {users.map((u, i) => {
+                  <List>
+                    {users.map((u) => {
                       const uid = getUserId(u);
-                      const selected = keyUserId === uid;
                       return (
-                        <Pressable
+                        <ListRow
                           key={uid || u.username}
+                          title={u.username}
+                          selected={keyUserId === uid}
+                          trailing={
+                            u.is_admin ? (
+                              <Badge variant="neutral">admin</Badge>
+                            ) : null
+                          }
                           onPress={() => setKeyUserId(uid)}
-                          className={`flex-row items-center justify-between px-3 py-2.5 ${
-                            i > 0 ? "border-t border-border/50" : ""
-                          } ${selected ? "bg-accent-brand/10" : "active:bg-muted/40"}`}
-                        >
-                          <Text
-                            className={`text-sm ${selected ? "text-accent-text" : "text-foreground"}`}
-                          >
-                            {u.username}
-                          </Text>
-                          {u.is_admin ? (
-                            <Text className="text-[10px] text-muted-foreground">
-                              admin
-                            </Text>
-                          ) : null}
-                        </Pressable>
+                        />
                       );
                     })}
-                  </View>
+                  </List>
                 )}
-              </View>
+              </Field>
 
-              {/* Expires At */}
-              <View className="gap-1.5">
-                <Label>{t("settings.apiKeys.expiresAtOptional")}</Label>
+              <Field
+                label={t("settings.apiKeys.expiresAtOptional")}
+                hint={t("settings.apiKeys.yearMonthDay")}
+              >
                 <Input
                   value={expiresAt}
                   onChangeText={handleExpiresChange}
@@ -388,14 +349,11 @@ export default function ApiKeys() {
                   keyboardType="number-pad"
                   maxLength={10}
                 />
-                <Text className="text-[11px] text-muted-foreground">
-                  {t("settings.apiKeys.yearMonthDay")}
-                </Text>
-              </View>
+              </Field>
             </View>
           )}
         </SheetBody>
       </Sheet>
-    </Screen>
+    </SettingsScreen>
   );
 }

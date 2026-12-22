@@ -150,8 +150,8 @@ describe("searchSettings", () => {
   });
 
   it("matches the section name last", () => {
-    const hits = searchSettings(groups(), "appearance");
-    expect(hits.length).toBeGreaterThan(0);
-    expect(hits.every((h) => h.sectionTitle === "Appearance")).toBe(true);
+    const hits = searchSettings(groups(), "look");
+    // Density says nothing about looks itself, only its section does.
+    expect(hits.map((h) => h.item.id)).toContain("density");
   });
 });

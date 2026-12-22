@@ -1,7 +1,6 @@
 import { useState } from "react";
-import { View } from "react-native";
 import { useRouter } from "expo-router";
-import { PlusIcon, ServerIcon, DeviceMobileIcon } from "@/ui/icons";
+import { DeviceMobileIcon, ServerIcon, TrashIcon } from "@/ui/icons";
 import { useAppContext } from "@/contexts/AppContext";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import {
@@ -20,14 +19,20 @@ import {
 import { toUserMessage } from "@/core/errors";
 import { useAccountSync, useSyncIssues } from "@/core/sync";
 import {
+  AddButton,
   Badge,
   Button,
-  Input,
+  FormActions,
+  FormRow,
   ListRow,
+  PasswordInput,
+  SectionCard,
+  SettingBlock,
+  SettingRow,
+  SettingsLinkRow,
   Sheet,
   SheetBody,
   Text,
-  SettingRow,
 } from "@/ui";
 import { toast } from "@/utils/toast";
 import { useServerUser } from "../useServerUser";
@@ -46,11 +51,9 @@ const STATE_TEXT = {
 function AccountRow({
   account,
   active,
-  index,
 }: {
   account: Account;
   active: boolean;
-  index: number;
 }) {
   const router = useRouter();
   const color = useThemeColor();
@@ -76,27 +79,25 @@ function AccountRow({
 
   return (
     <ListRow
-      index={index}
-      selected={active}
       tone={
         !server
-          ? "muted"
+          ? "off"
           : status.state === "error" || status.state === "signed_out"
-            ? "destructive"
+            ? "error"
             : conflicts.length
-              ? "warning"
-              : "success"
+              ? "warn"
+              : "ok"
       }
-      icon={<Icon size={14} color={color("muted-foreground")} />}
+      icon={<Icon color={color("fg-dim")} />}
       title={accountLabel(account)}
       badges={
         active ? (
-          <Badge variant="success">
+          <Badge variant="accent">
             {t("settings.controls.accountControls.active")}
           </Badge>
         ) : null
       }
-      meta={<Text className="text-meta text-muted-foreground">{meta}</Text>}
+      meta={meta}
       onPress={() => {
         if (server) {
           router.push(`/tabs/settings/Sync?account=${account.id}` as never);
@@ -113,34 +114,30 @@ export function AccountsControl() {
   const { accounts: list, active } = useAccounts();
   const { openAuthFlow } = useAppContext();
   return (
-    <View className="py-2">
-      <View className="border border-border">
-        {list.map((account, i) => (
-          <AccountRow
-            key={account.id}
-            account={account}
-            active={account.id === active.id}
-            index={i}
-          />
-        ))}
-      </View>
-      <View className="flex-row gap-2 pt-2">
-        <Button
-          variant="muted"
-          size="sm"
-          onPress={() => openAuthFlow("server")}
-          icon={<PlusIcon size={14} />}
-        >
+    <SectionCard
+      title={t("settings.schema.items.accounts")}
+      hint={t("settings.controls.accountControls.eachServerKeepsItsOwn", {
+        deviceWord,
+      })}
+      footer={
+        <AddButton onPress={() => openAuthFlow("server")}>
           {t("settings.controls.accountControls.linkAServer")}
-        </Button>
-      </View>
-      <Text className="pt-2 text-meta text-muted-foreground">
-        {t("settings.controls.accountControls.eachServerKeepsItsOwn", {
-          deviceWord,
-        })}
-      </Text>
-    </View>
+        </AddButton>
+      }
+    >
+      {list.map((account) => (
+        <AccountRow
+          key={account.id}
+          account={account}
+          active={account.id === active.id}
+        />
+      ))}
+    </SectionCard>
   );
+}
+
+function Value({ children }: { children: React.ReactNode }) {
+  return <Text className="text-normal text-fg-dim">{children}</Text>;
 }
 
 /** Signed in user and sign in or out for the active server. */
@@ -161,68 +158,62 @@ export function ServerSessionControl() {
     }
   };
 
+  if (!isAuthenticated)
+    return (
+      <SettingBlock
+        hint={t("settings.controls.accountControls.youAreSignedOutOf")}
+      >
+        <Button className="self-start" onPress={() => openAuthFlow("login")}>
+          {t("settings.controls.accountControls.signIn")}
+        </Button>
+      </SettingBlock>
+    );
+
   return (
-    <View>
-      {isAuthenticated ? (
-        <>
-          <SettingRow label={t("settings.controls.accountControls.signedInAs")}>
-            <Text weight="medium" className="text-row text-foreground">
-              {user.username || "-"}
-            </Text>
-          </SettingRow>
-          <SettingRow label={t("settings.controls.accountControls.role")}>
-            <Text className="text-row text-muted-foreground">
-              {user.isAdmin
-                ? t("settings.controls.accountControls.administrator")
-                : t("settings.controls.accountControls.user")}
-            </Text>
-          </SettingRow>
-          {user.version ? (
-            <SettingRow
-              label={t("settings.controls.accountControls.serverVersion")}
-            >
-              <Text className="text-row text-muted-foreground">
-                v{user.version}
-              </Text>
-            </SettingRow>
-          ) : null}
-          <View className="py-3">
-            <Button variant="destructive" loading={busy} onPress={signOut}>
-              {t("settings.controls.accountControls.signOut")}
-            </Button>
-          </View>
-        </>
-      ) : (
-        <View className="gap-2 py-3">
-          <Text className="text-meta text-muted-foreground">
-            {t("settings.controls.accountControls.youAreSignedOutOf")}
-          </Text>
-          <Button onPress={() => openAuthFlow("login")}>
-            {t("settings.controls.accountControls.signIn")}
-          </Button>
-        </View>
-      )}
-    </View>
+    <>
+      <SettingRow label={t("settings.controls.accountControls.signedInAs")}>
+        <Value>{user.username || "-"}</Value>
+      </SettingRow>
+      <SettingRow label={t("settings.controls.accountControls.role")}>
+        <Value>
+          {user.isAdmin
+            ? t("settings.controls.accountControls.administrator")
+            : t("settings.controls.accountControls.user")}
+        </Value>
+      </SettingRow>
+      {user.version ? (
+        <SettingRow
+          label={t("settings.controls.accountControls.serverVersion")}
+        >
+          <Value>v{user.version}</Value>
+        </SettingRow>
+      ) : null}
+      <SettingBlock>
+        <Button
+          variant="normal"
+          className="self-start"
+          loading={busy}
+          onPress={signOut}
+        >
+          {t("settings.controls.accountControls.signOut")}
+        </Button>
+      </SettingBlock>
+    </>
   );
 }
 
 export function ChangePasswordControl() {
   const client = useActiveClient();
-  const [open, setOpen] = useState(false);
   const [current, setCurrent] = useState("");
   const [next, setNext] = useState("");
   const [busy, setBusy] = useState(false);
-  const close = () => {
-    setOpen(false);
-    setCurrent("");
-    setNext("");
-  };
   const submit = async () => {
     setBusy(true);
     try {
       await changeServerPassword(client, current, next);
       toast.success(t("settings.controls.accountControls.passwordChanged"));
-      close();
+      setCurrent("");
+      setNext("");
     } catch (e) {
       toast.error(
         toUserMessage(
@@ -235,57 +226,36 @@ export function ChangePasswordControl() {
     }
   };
   return (
-    <>
-      <View className="py-3">
-        <Button variant="muted" onPress={() => setOpen(true)}>
+    <SectionCard
+      title={t("settings.controls.accountControls.changePassword")}
+      bodyClassName="gap-3 p-3"
+    >
+      <FormRow label={t("settings.controls.accountControls.currentPassword")}>
+        <PasswordInput
+          value={current}
+          onChangeText={setCurrent}
+          accessibilityLabel={t(
+            "settings.controls.accountControls.currentPassword",
+          )}
+          autoCapitalize="none"
+        />
+      </FormRow>
+      <FormRow label={t("settings.controls.accountControls.newPassword")}>
+        <PasswordInput
+          value={next}
+          onChangeText={setNext}
+          accessibilityLabel={t(
+            "settings.controls.accountControls.newPassword",
+          )}
+          autoCapitalize="none"
+        />
+      </FormRow>
+      <FormActions>
+        <Button disabled={busy || !current || !next} onPress={submit}>
           {t("settings.controls.accountControls.changePassword")}
         </Button>
-      </View>
-      <Sheet
-        scroll
-        visible={open}
-        onClose={close}
-        title={t("settings.controls.accountControls.changePassword")}
-        description={t(
-          "settings.controls.accountControls.enterYourCurrentPasswordThen",
-        )}
-        footer={
-          <>
-            <Button variant="ghost" size="sm" onPress={close}>
-              {t("settings.controls.accountControls.cancel")}
-            </Button>
-            <Button
-              size="sm"
-              disabled={busy || !current || !next}
-              onPress={submit}
-            >
-              {t("settings.controls.accountControls.change")}
-            </Button>
-          </>
-        }
-      >
-        <SheetBody>
-          <View className="gap-2">
-            <Input
-              value={current}
-              onChangeText={setCurrent}
-              secureTextEntry
-              placeholder={t(
-                "settings.controls.accountControls.currentPassword",
-              )}
-              autoCapitalize="none"
-            />
-            <Input
-              value={next}
-              onChangeText={setNext}
-              secureTextEntry
-              placeholder={t("settings.controls.accountControls.newPassword")}
-              autoCapitalize="none"
-            />
-          </View>
-        </SheetBody>
-      </Sheet>
-    </>
+      </FormActions>
+    </SectionCard>
   );
 }
 
@@ -319,11 +289,12 @@ export function DeleteAccountControl() {
   };
   return (
     <>
-      <View className="py-3">
-        <Button variant="destructive" onPress={() => setOpen(true)}>
-          {t("settings.controls.accountControls.deleteServerAccount")}
-        </Button>
-      </View>
+      <SettingsLinkRow
+        label={t("settings.controls.accountControls.deleteServerAccount")}
+        icon={TrashIcon}
+        destructive
+        onPress={() => setOpen(true)}
+      />
       <Sheet
         scroll
         visible={open}
@@ -333,26 +304,19 @@ export function DeleteAccountControl() {
           "settings.controls.accountControls.thisPermanentlyDeletesYourAccount",
         )}
         footer={
-          <>
-            <Button variant="ghost" size="sm" onPress={close}>
-              {t("settings.controls.accountControls.cancel")}
-            </Button>
-            <Button
-              variant="destructive"
-              size="sm"
-              disabled={busy || !password}
-              onPress={submit}
-            >
-              {t("settings.controls.accountControls.delete")}
-            </Button>
-          </>
+          <Button
+            variant="danger"
+            disabled={busy || !password}
+            onPress={submit}
+          >
+            {t("settings.controls.accountControls.delete")}
+          </Button>
         }
       >
         <SheetBody>
-          <Input
+          <PasswordInput
             value={password}
             onChangeText={setPassword}
-            secureTextEntry
             placeholder={t(
               "settings.controls.accountControls.confirmYourPassword",
             )}

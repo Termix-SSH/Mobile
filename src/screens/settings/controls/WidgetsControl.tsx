@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
-import { View } from "react-native";
 import { useCapability } from "@/core/features";
-import { FakeSwitch, SettingRow } from "@/ui";
+import { Switch, SettingRow } from "@/ui";
 import {
   DEFAULT_WIDGET_PREFERENCES,
   loadWidgetPreferences,
@@ -37,15 +36,17 @@ export function WidgetsControl() {
   };
 
   return (
-    <View>
+    <>
       <SettingRow
         label={t("settings.controls.widgetsControl.homeScreenWidgets")}
         description={t(
           "settings.controls.widgetsControl.showYourHostsSnippetsAnd",
         )}
-        last={!prefs.enabled}
       >
-        <FakeSwitch
+        <Switch
+          accessibilityLabel={t(
+            "settings.controls.widgetsControl.homeScreenWidgets",
+          )}
           checked={prefs.enabled}
           onChange={(value) => update({ enabled: value })}
         />
@@ -58,7 +59,10 @@ export function WidgetsControl() {
               "settings.controls.widgetsControl.showUserHostUnderEach",
             )}
           >
-            <FakeSwitch
+            <Switch
+              accessibilityLabel={t(
+                "settings.controls.widgetsControl.showAddresses",
+              )}
               checked={prefs.showAddresses}
               onChange={(value) => update({ showAddresses: value })}
             />
@@ -69,7 +73,10 @@ export function WidgetsControl() {
               "settings.controls.widgetsControl.offShowsOnlyServersThat",
             )}
           >
-            <FakeSwitch
+            <Switch
+              accessibilityLabel={t(
+                "settings.controls.widgetsControl.includeOfflineHosts",
+              )}
               checked={prefs.includeOffline}
               onChange={(value) => update({ includeOffline: value })}
             />
@@ -79,9 +86,11 @@ export function WidgetsControl() {
             description={t(
               "settings.controls.widgetsControl.showOnlyTheHostsYou",
             )}
-            last={!hasSnippetWidget}
           >
-            <FakeSwitch
+            <Switch
+              accessibilityLabel={t(
+                "settings.controls.widgetsControl.pinnedHostsOnly",
+              )}
               checked={prefs.pinnedOnly}
               onChange={(value) => update({ pinnedOnly: value })}
             />
@@ -92,9 +101,11 @@ export function WidgetsControl() {
               description={t(
                 "settings.controls.widgetsControl.showSavedCommandsOnThe",
               )}
-              last={!prefs.includeSnippets}
             >
-              <FakeSwitch
+              <Switch
+                accessibilityLabel={t(
+                  "settings.controls.widgetsControl.snippetsWidget",
+                )}
                 checked={prefs.includeSnippets}
                 onChange={(value) => update({ includeSnippets: value })}
               />
@@ -106,9 +117,11 @@ export function WidgetsControl() {
               description={t(
                 "settings.controls.widgetsControl.showTheFirstLineOf",
               )}
-              last
             >
-              <FakeSwitch
+              <Switch
+                accessibilityLabel={t(
+                  "settings.controls.widgetsControl.showCommandPreview",
+                )}
                 checked={prefs.showSnippetPreview}
                 onChange={(value) => update({ showSnippetPreview: value })}
               />
@@ -116,6 +129,6 @@ export function WidgetsControl() {
           ) : null}
         </>
       ) : null}
-    </View>
+    </>
   );
 }

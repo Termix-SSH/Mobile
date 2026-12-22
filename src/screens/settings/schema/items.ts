@@ -56,6 +56,7 @@ export const SETTINGS_ITEMS: SettingsItemDef[] = [
   // Accounts and sync
   {
     id: "accounts",
+    ownCard: true,
     section: "accounts",
     label: t("settings.schema.items.accounts"),
     description: t("settings.schema.items.thisDeviceAndLinkedServers"),
@@ -66,6 +67,7 @@ export const SETTINGS_ITEMS: SettingsItemDef[] = [
   },
   {
     id: "sync",
+    card: "server",
     section: "accounts",
     label: t("settings.schema.items.syncAndProxy"),
     description: t("settings.schema.items.whatSyncsConflictsProxyAnd"),
@@ -77,6 +79,7 @@ export const SETTINGS_ITEMS: SettingsItemDef[] = [
   },
   {
     id: "server-session",
+    card: "server",
     section: "accounts",
     label: t("settings.schema.items.serverAccount"),
     description: t("settings.schema.items.whoIsSignedInOn"),
@@ -88,6 +91,7 @@ export const SETTINGS_ITEMS: SettingsItemDef[] = [
   },
   {
     id: "active-sessions",
+    card: "server",
     section: "accounts",
     label: t("settings.schema.items.activeSessions"),
     description: t("settings.schema.items.devicesSignedInToThe"),
@@ -99,6 +103,7 @@ export const SETTINGS_ITEMS: SettingsItemDef[] = [
   },
   {
     id: "api-keys",
+    card: "server",
     section: "accounts",
     label: t("settings.schema.items.apiKeys"),
     description: t("settings.schema.items.keysForScriptsAndTools"),
@@ -110,6 +115,7 @@ export const SETTINGS_ITEMS: SettingsItemDef[] = [
   },
   {
     id: "change-password",
+    ownCard: true,
     section: "accounts",
     label: t("settings.schema.items.changePassword"),
     description: t("settings.schema.items.passwordOfYourServerAccount"),
@@ -121,6 +127,7 @@ export const SETTINGS_ITEMS: SettingsItemDef[] = [
   },
   {
     id: "delete-account",
+    card: "server",
     section: "accounts",
     label: t("settings.schema.items.deleteServerAccount"),
     description: t("settings.schema.items.removeYourAccountFromThe"),
@@ -135,6 +142,7 @@ export const SETTINGS_ITEMS: SettingsItemDef[] = [
   // Appearance
   {
     id: "language",
+    card: "text",
     section: "appearance",
     label: t("settings.language.label"),
     description: t("settings.language.description"),
@@ -145,6 +153,7 @@ export const SETTINGS_ITEMS: SettingsItemDef[] = [
   },
   {
     id: "theme",
+    card: "theme",
     section: "appearance",
     label: t("settings.schema.items.theme"),
     description: t("settings.schema.items.systemDarkLightPresets"),
@@ -155,6 +164,7 @@ export const SETTINGS_ITEMS: SettingsItemDef[] = [
   },
   {
     id: "accent",
+    card: "theme",
     section: "appearance",
     label: t("settings.schema.items.accentColor"),
     keywords: ["color", "hex", "highlight"],
@@ -164,6 +174,7 @@ export const SETTINGS_ITEMS: SettingsItemDef[] = [
   },
   {
     id: "text-size",
+    card: "text",
     section: "appearance",
     label: t("settings.schema.items.textSize"),
     description: t("settings.schema.items.sizeOfTextAcrossThe"),
@@ -174,6 +185,7 @@ export const SETTINGS_ITEMS: SettingsItemDef[] = [
   },
   {
     id: "density",
+    card: "text",
     section: "appearance",
     label: t("settings.schema.items.density"),
     description: t("settings.schema.items.howTallListRowsAnd"),
@@ -184,6 +196,7 @@ export const SETTINGS_ITEMS: SettingsItemDef[] = [
   },
   {
     id: "widgets",
+    card: "widgets",
     section: "appearance",
     label: t("settings.schema.items.homeScreenWidgets"),
     description: t("settings.schema.items.hostsAndSnippetsOnThe"),
@@ -262,6 +275,7 @@ export const SETTINGS_ITEMS: SettingsItemDef[] = [
   // Notifications
   {
     id: "background-sessions",
+    ownCard: true,
     section: "terminal",
     label: t("settings.schema.items.backgroundSessions"),
     description: t("settings.schema.items.whatHappensToOpenSessions"),
@@ -315,6 +329,7 @@ export const SETTINGS_ITEMS: SettingsItemDef[] = [
   },
   {
     id: "usage-stats",
+    card: "usage",
     section: "privacy",
     label: t("settings.schema.items.shareAnonymousUsageStatistics"),
     description: t("settings.schema.items.aShortReportOnceA"),
@@ -325,6 +340,7 @@ export const SETTINGS_ITEMS: SettingsItemDef[] = [
   },
   {
     id: "usage-preview",
+    card: "usage",
     section: "privacy",
     label: t("settings.schema.items.nextReport"),
     description: t("settings.schema.items.seeExactlyWhatWouldBe"),
@@ -335,6 +351,7 @@ export const SETTINGS_ITEMS: SettingsItemDef[] = [
   },
   {
     id: "usage-reset-id",
+    card: "usage",
     section: "privacy",
     label: t("settings.schema.items.resetInstallId"),
     description: t("settings.schema.items.futureReportsWillLookLike"),
@@ -345,6 +362,7 @@ export const SETTINGS_ITEMS: SettingsItemDef[] = [
   },
   {
     id: "usage-statistics",
+    card: "usage",
     section: "privacy",
     label: t("settings.schema.items.serverUsageStatistics"),
     description: t("settings.schema.items.telemetrySettingsOnYourServer"),

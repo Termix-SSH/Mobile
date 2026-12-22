@@ -1,5 +1,5 @@
 import { View } from "react-native";
-import { Text } from "@/ui";
+import { Text } from "./Text";
 import type { TerminalThemeColors } from "@/constants/terminal-themes";
 
 /** A few lines of fake shell output in the chosen colors and font. */
@@ -27,12 +27,8 @@ export function TerminalPreview({
   );
   return (
     <View
-      style={{
-        backgroundColor: colors.background,
-        borderWidth: 1,
-        borderColor: colors.brightBlack,
-        padding: 10,
-      }}
+      className="rounded-control border border-line p-2"
+      style={{ backgroundColor: colors.background }}
     >
       {line([
         { text: "user@box", color: colors.green },
@@ -52,7 +48,7 @@ export function TerminalPreview({
         { text: "info ", color: colors.cyan },
         { text: "debug", color: colors.magenta },
       ])}
-      <View style={{ flexDirection: "row", marginTop: 6 }}>
+      <View className="mt-2 flex-row">
         {[
           colors.black,
           colors.red,
@@ -63,7 +59,7 @@ export function TerminalPreview({
           colors.cyan,
           colors.white,
         ].map((c, i) => (
-          <View key={i} style={{ flex: 1, height: 6, backgroundColor: c }} />
+          <View key={i} className="h-2 flex-1" style={{ backgroundColor: c }} />
         ))}
       </View>
     </View>

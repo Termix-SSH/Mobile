@@ -1,5 +1,5 @@
-import React, { useState } from "react";
-import { Platform, Pressable, ScrollView, View } from "react-native";
+import { useState } from "react";
+import { Platform, ScrollView, View } from "react-native";
 import { useRouter } from "expo-router";
 import {
   UnfoldIcon,
@@ -26,23 +26,28 @@ import {
 import { toast } from "@/utils/toast";
 import {
   Button,
-  FakeSwitch,
+  ChoiceChip,
   Input,
+  ListRow,
+  SectionCard,
+  SettingBlock,
   SettingRow,
   Sheet,
   SheetBody,
+  Switch,
+  TerminalPreview,
+  TerminalThemeTile,
   Text,
-  Section as UiSection,
 } from "@/ui";
-import { useTheme, useThemeColor } from "@/contexts/ThemeContext";
+import { useBottomInset } from "@/ui/bottom-inset";
+import { useTheme } from "@/contexts/ThemeContext";
 import type { TerminalConfig } from "@/types";
-import { TerminalPreview } from "./terminal/TerminalPreview";
 import { CustomThemeSheet } from "./terminal/CustomThemeSheet";
-import { Screen } from "@/components/Screen";
+import { SettingsScreen } from "./SettingsScreen";
 import { deviceWord } from "@/utils/device-word";
 import { t } from "@/i18n";
 
-const FONT_SIZES = [12, 14, 16, 18, 20, 24];
+const TEXT_STEPS = [12, 14, 16, 18, 20, 24];
 const LINE_HEIGHTS = [
   { label: t("settings.terminalCustomization.compact"), value: 1 },
   { label: t("settings.terminalCustomization.default"), value: 1.1 },
@@ -59,63 +64,38 @@ const SCROLLBACKS = [1000, 5000, 10000, 50000];
 // Termix Default first, then the named themes. Custom has its own tile.
 const THEME_IDS = Object.keys(TERMINAL_THEMES).filter((id) => id !== "custom");
 
-function Section({
-  icon: Icon,
-  title,
-  children,
-}: {
-  icon: React.ComponentType<{ size?: number; color?: string }>;
-  title: string;
-  children: React.ReactNode;
-}) {
-  const color = useThemeColor();
-  return (
-    <UiSection
-      title={title}
-      icon={<Icon size={12} color={color("muted-foreground")} />}
-      bodyClassName="px-3 pb-3 pt-2"
-    >
-      {children}
-    </UiSection>
-  );
-}
-
 function Choices<T extends string | number>({
+  label,
+  hint,
   options,
   value,
   onPick,
 }: {
+  label?: string;
+  hint?: string;
   options: readonly { label: string; value: T }[];
   value: T | undefined;
   onPick: (value: T) => void;
 }) {
   return (
-    <View className="flex-row flex-wrap gap-1.5">
-      {options.map((option) => {
-        const active = option.value === value;
-        return (
-          <Pressable
+    <SettingBlock label={label} hint={hint}>
+      <View className="flex-row flex-wrap gap-2">
+        {options.map((option) => (
+          <ChoiceChip
             key={String(option.value)}
-            accessibilityRole="button"
-            accessibilityState={{ selected: active }}
+            label={option.label}
+            selected={option.value === value}
             onPress={() => onPick(option.value)}
-            className={`border px-3 py-2 ${active ? "border-accent-brand bg-accent-brand/10" : "border-border bg-background"}`}
-          >
-            <Text
-              weight="medium"
-              className={`text-row ${active ? "text-accent-text" : "text-foreground"}`}
-            >
-              {option.label}
-            </Text>
-          </Pressable>
-        );
-      })}
-    </View>
+          />
+        ))}
+      </View>
+    </SettingBlock>
   );
 }
 
 export default function TerminalCustomization() {
   const router = useRouter();
+  const bottom = useBottomInset();
   const { appTheme } = useTheme();
   const { config, updateConfig, updateFontSize, resetToDefault } =
     useTerminalCustomization();
@@ -166,145 +146,99 @@ export default function TerminalCustomization() {
   };
 
   return (
-    <Screen
+    <SettingsScreen
       title={t("settings.terminalCustomization.terminal")}
       onBack={() => router.back()}
     >
       <ScrollView
         className="flex-1"
-        contentContainerStyle={{ padding: 12, gap: 16, paddingBottom: 40 }}
+        contentContainerStyle={{ paddingBottom: bottom }}
+        contentContainerClassName="gap-3 p-3"
       >
         <TerminalPreview
           colors={colors}
           fontFamily={fontFamily}
           fontSize={current.fontSize ?? 14}
         />
-        <Text className="-mt-2 text-meta text-muted-foreground">
+        <Text className="text-small text-fg-dim">
           {t("settings.terminalCustomization.aHostCanSetIts")}
         </Text>
 
-        <Section
-          icon={PaintbrushIcon}
+        <SectionCard
           title={t("settings.terminalCustomization.theme")}
+          icon={PaintbrushIcon}
+          bodyClassName="p-3"
         >
           <View className="flex-row flex-wrap gap-2">
             {[...THEME_IDS, "custom"].map((id) => {
-              const c = resolveTerminalColors(
-                id,
-                appTheme,
-                current.customThemeColors,
-              );
-              const active = id === theme;
               const name =
                 id === "termix"
                   ? t("settings.terminalCustomization.followsAppTheme")
                   : (TERMINAL_THEMES[id]?.name ?? id);
               return (
-                <Pressable
+                <TerminalThemeTile
                   key={id}
-                  accessibilityRole="button"
-                  accessibilityLabel={name}
-                  accessibilityState={{ selected: active }}
+                  colors={resolveTerminalColors(
+                    id,
+                    appTheme,
+                    current.customThemeColors,
+                  )}
+                  label={name}
+                  caption={
+                    id === "custom"
+                      ? t("settings.terminalCustomization.custom")
+                      : name
+                  }
+                  selected={id === theme}
                   onPress={() =>
                     id === "custom"
                       ? setShowThemeEditor(true)
                       : save({ theme: id })
                   }
-                  style={{ width: "31%" }}
-                  className={`border ${active ? "border-accent-brand" : "border-border"}`}
-                >
-                  <View style={{ backgroundColor: c.background, padding: 6 }}>
-                    <View className="flex-row gap-0.5">
-                      {[c.red, c.green, c.yellow, c.blue, c.magenta].map(
-                        (dot, i) => (
-                          <View
-                            key={i}
-                            style={{
-                              width: 8,
-                              height: 8,
-                              backgroundColor: dot,
-                            }}
-                          />
-                        ),
-                      )}
-                    </View>
-                    <Text
-                      numberOfLines={1}
-                      style={{
-                        color: c.foreground,
-                        fontSize: 11,
-                        marginTop: 6,
-                      }}
-                    >
-                      {id === "custom"
-                        ? t("settings.terminalCustomization.custom")
-                        : name}
-                    </Text>
-                  </View>
-                </Pressable>
+                />
               );
             })}
           </View>
-        </Section>
+        </SectionCard>
 
-        <Section
-          icon={TypographyIcon}
+        <SectionCard
           title={t("settings.terminalCustomization.font")}
+          icon={TypographyIcon}
         >
-          {TERMINAL_FONTS.map((option, i) => {
-            const active = fontFamily === option.value;
-            return (
-              <Pressable
-                key={option.value}
-                onPress={() => save({ fontFamily: option.value })}
-                className={`flex-row items-center justify-between py-2.5 ${i < TERMINAL_FONTS.length - 1 ? "border-b border-border" : ""}`}
-              >
-                <View className="min-w-0 flex-1">
-                  <Text
-                    weight="medium"
-                    className={`text-sm ${active ? "text-accent-text" : "text-foreground"}`}
-                  >
-                    {option.label}
-                  </Text>
-                  <Text
-                    className="mt-0.5 text-[12px] text-muted-foreground"
-                    style={{
-                      fontFamily:
-                        option.value === "monospace" ? undefined : option.value,
-                    }}
-                  >
-                    {"ls -la -> != >= 0O 1lI"}
-                  </Text>
-                </View>
-                {active ? (
-                  <View className="shrink-0 border border-accent-brand/40 bg-accent-brand/10 px-1.5 py-0.5">
-                    <Text
-                      weight="bold"
-                      className="text-[8px] uppercase tracking-wider text-accent-text"
-                    >
-                      {t("settings.terminalCustomization.active")}
-                    </Text>
-                  </View>
-                ) : null}
-              </Pressable>
-            );
-          })}
-        </Section>
+          {TERMINAL_FONTS.map((option) => (
+            <ListRow
+              key={option.value}
+              title={option.label}
+              selected={fontFamily === option.value}
+              meta={
+                <Text
+                  className="text-small text-fg-dim"
+                  style={{
+                    fontFamily:
+                      option.value === "monospace" ? undefined : option.value,
+                  }}
+                >
+                  {"ls -la -> != >= 0O 1lI"}
+                </Text>
+              }
+              onPress={() => save({ fontFamily: option.value })}
+            />
+          ))}
+        </SectionCard>
 
-        <Section
-          icon={UnfoldIcon}
+        <SectionCard
           title={t("settings.terminalCustomization.sizeAndSpacing")}
+          icon={UnfoldIcon}
+          hint={t("settings.terminalCustomization.pinchTheTerminalToChange", {
+            deviceWord,
+          })}
         >
-          <Text className="mb-2 text-meta text-muted-foreground">
-            {t("settings.terminalCustomization.pinchTheTerminalToChange", {
-              deviceWord,
-            })}
-          </Text>
           <Choices
+            label={t("settings.terminalCustomization.fontSize")}
             options={[
-              ...FONT_SIZES.map((s) => ({ label: String(s), value: s })),
+              ...TEXT_STEPS.map((s) => ({ label: String(s), value: s })),
               {
-                label: FONT_SIZES.includes(current.fontSize ?? 14)
+                label: TEXT_STEPS.includes(current.fontSize ?? 14)
                   ? t("settings.terminalCustomization.custom")
                   : t("settings.terminalCustomization.custom2", {
                       fontSize: current.fontSize,
@@ -313,7 +247,7 @@ export default function TerminalCustomization() {
               },
             ]}
             value={
-              FONT_SIZES.includes(current.fontSize ?? 14)
+              TEXT_STEPS.includes(current.fontSize ?? 14)
                 ? current.fontSize
                 : -1
             }
@@ -321,90 +255,72 @@ export default function TerminalCustomization() {
               value === -1 ? setShowCustomInput(true) : updateFontSize(value)
             }
           />
-          <Text className="mb-2 mt-4 text-meta text-muted-foreground">
-            {t("settings.terminalCustomization.lineHeight")}
-          </Text>
           <Choices
+            label={t("settings.terminalCustomization.lineHeight")}
             options={LINE_HEIGHTS}
             value={current.lineHeight}
             onPick={(value) => save({ lineHeight: value })}
           />
-          <Text className="mb-2 mt-4 text-meta text-muted-foreground">
-            {t("settings.terminalCustomization.letterSpacing")}
-          </Text>
           <Choices
+            label={t("settings.terminalCustomization.letterSpacing")}
             options={LETTER_SPACINGS}
             value={current.letterSpacing}
             onPick={(value) => save({ letterSpacing: value })}
           />
-          <View className="mt-2">
-            <SettingRow
-              label={t("settings.terminalCustomization.ligatures")}
-              last
-            >
-              <FakeSwitch
-                checked={current.ligatures ?? true}
-                onChange={(v) => save({ ligatures: v })}
-                accessibilityLabel={t(
-                  "settings.terminalCustomization.ligatures",
-                )}
-              />
-            </SettingRow>
-          </View>
-        </Section>
+          <SettingRow label={t("settings.terminalCustomization.ligatures")}>
+            <Switch
+              checked={current.ligatures ?? true}
+              onChange={(v) => save({ ligatures: v })}
+              accessibilityLabel={t("settings.terminalCustomization.ligatures")}
+            />
+          </SettingRow>
+        </SectionCard>
 
-        <Section
-          icon={CursorIcon}
+        <SectionCard
           title={t("settings.terminalCustomization.cursor")}
+          icon={CursorIcon}
         >
           <Choices
             options={CURSOR_STYLES}
             value={current.cursorStyle}
             onPick={(value) => save({ cursorStyle: value })}
           />
-          <View className="mt-2">
-            <SettingRow label={t("settings.terminalCustomization.blink")} last>
-              <FakeSwitch
-                checked={current.cursorBlink ?? true}
-                onChange={(v) => save({ cursorBlink: v })}
-                accessibilityLabel={t("settings.terminalCustomization.blink")}
-              />
-            </SettingRow>
-          </View>
-        </Section>
+          <SettingRow label={t("settings.terminalCustomization.blink")}>
+            <Switch
+              checked={current.cursorBlink ?? true}
+              onChange={(v) => save({ cursorBlink: v })}
+              accessibilityLabel={t("settings.terminalCustomization.blink")}
+            />
+          </SettingRow>
+        </SectionCard>
 
-        <Section
-          icon={BellIcon}
+        <SectionCard
           title={t("settings.terminalCustomization.bell")}
+          icon={BellIcon}
         >
           <Choices
             options={BELL_STYLES}
             value={current.bellStyle}
             onPick={(value) => save({ bellStyle: value })}
           />
-          <View className="mt-2">
-            <SettingRow
-              label={t("settings.terminalCustomization.vibrate")}
-              description={t("settings.terminalCustomization.onTheBellAndWhen")}
-              last
-            >
-              <FakeSwitch
-                checked={current.haptics ?? true}
-                onChange={(v) => save({ haptics: v })}
-                accessibilityLabel={t("settings.terminalCustomization.vibrate")}
-              />
-            </SettingRow>
-          </View>
-        </Section>
+          <SettingRow
+            label={t("settings.terminalCustomization.vibrate")}
+            description={t("settings.terminalCustomization.onTheBellAndWhen")}
+          >
+            <Switch
+              checked={current.haptics ?? true}
+              onChange={(v) => save({ haptics: v })}
+              accessibilityLabel={t("settings.terminalCustomization.vibrate")}
+            />
+          </SettingRow>
+        </SectionCard>
 
-        <Section
-          icon={RowsIcon}
+        <SectionCard
           title={t("settings.terminalCustomization.scrollback")}
+          icon={RowsIcon}
         >
-          <Text className="mb-2 text-meta text-muted-foreground">
-            {t("settings.terminalCustomization.linesKeptAboveTheScreen")}
-          </Text>
           <Choices
+            hint={t("settings.terminalCustomization.linesKeptAboveTheScreen")}
             options={SCROLLBACKS.map((n) => ({
               label: n.toLocaleString(),
               value: n,
@@ -412,16 +328,16 @@ export default function TerminalCustomization() {
             value={current.scrollback}
             onPick={(value) => save({ scrollback: value })}
           />
-        </Section>
+        </SectionCard>
 
-        <Section
+        <SectionCard
           icon={LinkIcon}
           title={t("settings.terminalCustomization.linksAndKeys")}
         >
           <SettingRow
             label={t("settings.terminalCustomization.askBeforeOpeningLinks")}
           >
-            <FakeSwitch
+            <Switch
               checked={current.linkClickBehavior !== "direct"}
               onChange={(v) =>
                 save({ linkClickBehavior: v ? "confirm" : "direct" })
@@ -436,9 +352,8 @@ export default function TerminalCustomization() {
             description={t(
               "settings.terminalCustomization.longPressStillSelectsText",
             )}
-            last={Platform.OS !== "ios"}
           >
-            <FakeSwitch
+            <Switch
               checked={current.doubleTapTab ?? false}
               onChange={(v) => save({ doubleTapTab: v })}
               accessibilityLabel={t(
@@ -452,9 +367,8 @@ export default function TerminalCustomization() {
               description={t(
                 "settings.terminalCustomization.onAHardwareKeyboardOff",
               )}
-              last
             >
-              <FakeSwitch
+              <Switch
                 checked={current.optionAsMeta ?? false}
                 onChange={(v) => save({ optionAsMeta: v })}
                 accessibilityLabel={t(
@@ -463,9 +377,9 @@ export default function TerminalCustomization() {
               />
             </SettingRow>
           ) : null}
-        </Section>
+        </SectionCard>
 
-        <Section
+        <SectionCard
           icon={HistoryIcon}
           title={t("settings.terminalCustomization.history")}
         >
@@ -474,9 +388,8 @@ export default function TerminalCustomization() {
             description={t(
               "settings.terminalCustomization.showsPastCommandsThatStart",
             )}
-            last
           >
-            <FakeSwitch
+            <Switch
               checked={current.commandSuggestions ?? false}
               onChange={(v) => save({ commandSuggestions: v })}
               accessibilityLabel={t(
@@ -484,9 +397,9 @@ export default function TerminalCustomization() {
               )}
             />
           </SettingRow>
-        </Section>
+        </SectionCard>
 
-        <Button variant="destructive" onPress={() => setShowResetConfirm(true)}>
+        <Button variant="danger" onPress={() => setShowResetConfirm(true)}>
           {t("settings.terminalCustomization.resetToDefault")}
         </Button>
       </ScrollView>
@@ -515,21 +428,9 @@ export default function TerminalCustomization() {
           MAX_FONT_SIZE,
         })}
         footer={
-          <>
-            <Button
-              variant="ghost"
-              size="sm"
-              onPress={() => {
-                setShowCustomInput(false);
-                setCustomFontSize("");
-              }}
-            >
-              {t("settings.terminalCustomization.cancel")}
-            </Button>
-            <Button variant="default" size="sm" onPress={handleCustomFontSize}>
-              {t("settings.terminalCustomization.apply")}
-            </Button>
-          </>
+          <Button onPress={handleCustomFontSize}>
+            {t("settings.terminalCustomization.apply")}
+          </Button>
         }
       >
         <SheetBody>
@@ -544,7 +445,6 @@ export default function TerminalCustomization() {
       </Sheet>
 
       <Sheet
-        scroll
         visible={showResetConfirm}
         onClose={() => setShowResetConfirm(false)}
         title={t("settings.terminalCustomization.resetTerminalSettings")}
@@ -552,20 +452,11 @@ export default function TerminalCustomization() {
           "settings.terminalCustomization.themeFontSizeCursorBell",
         )}
         footer={
-          <>
-            <Button
-              variant="ghost"
-              size="sm"
-              onPress={() => setShowResetConfirm(false)}
-            >
-              {t("settings.terminalCustomization.cancel")}
-            </Button>
-            <Button variant="destructive" size="sm" onPress={handleReset}>
-              {t("settings.terminalCustomization.reset")}
-            </Button>
-          </>
+          <Button variant="danger" onPress={handleReset}>
+            {t("settings.terminalCustomization.reset")}
+          </Button>
         }
       />
-    </Screen>
+    </SettingsScreen>
   );
 }

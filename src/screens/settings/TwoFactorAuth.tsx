@@ -16,10 +16,9 @@ import {
   Text,
   useBottomInset,
 } from "@/ui";
-import { SPACE } from "@/constants/tokens";
 import { toast } from "@/utils/toast";
 import { apiOf, useActiveClient } from "@/core/accounts";
-import { Screen } from "@/components/Screen";
+import { SettingsScreen } from "@/screens/settings/SettingsScreen";
 import { t as tr } from "@/i18n";
 
 const QR_SIZE = 200;
@@ -138,18 +137,15 @@ export default function TwoFactorAuth() {
   };
 
   return (
-    <Screen
+    <SettingsScreen
       title={tr("settings.twoFactorAuth.twoFactorAuthentication")}
       onBack={() => router.back()}
       keyboardAvoiding
     >
       <ScrollView
         keyboardShouldPersistTaps="handled"
-        contentContainerStyle={{
-          padding: SPACE[3],
-          gap: SPACE[3],
-          paddingBottom: bottom + SPACE[3],
-        }}
+        contentContainerStyle={{ paddingBottom: bottom }}
+        contentContainerClassName="gap-3 p-3"
       >
         {loading ? (
           <LoadingState />
@@ -333,6 +329,6 @@ export default function TwoFactorAuth() {
           />
         </SheetBody>
       </Sheet>
-    </Screen>
+    </SettingsScreen>
   );
 }

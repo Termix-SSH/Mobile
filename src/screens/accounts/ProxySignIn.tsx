@@ -8,7 +8,7 @@ import {
 } from "@/core/api/pin-preflight";
 import type { AccountClient } from "@/core/api/AccountClient";
 import { isNetAvailable, readWebCookies } from "@/modules/termix-net";
-import { InlineView, Text } from "@/ui";
+import { Cover, InlineView, Text } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { toast } from "@/utils/toast";
 import { sameOrigin } from "@/utils/origin";
@@ -103,16 +103,16 @@ export function ProxySignIn({
     >
       {!isNetAvailable() ? (
         <View className="flex-1 items-center justify-center p-6">
-          <Text className="text-center text-sm text-muted-foreground">
+          <Text className="text-center text-normal text-fg-dim">
             {t("accounts.proxySignIn.thisBuildOfTheApp")}
           </Text>
         </View>
       ) : client && pinCheck !== "ok" ? (
         <View className="flex-1 items-center justify-center p-6">
           {pinCheck === "checking" ? (
-            <Spinner color={color("accent-brand")} />
+            <Spinner color={color("accent")} />
           ) : (
-            <Text className="text-center text-sm text-muted-foreground">
+            <Text className="text-center text-normal text-fg-dim">
               {PIN_REFUSED_TEXT}
             </Text>
           )}
@@ -128,12 +128,12 @@ export function ProxySignIn({
             javaScriptEnabled
             domStorageEnabled
             sharedCookiesEnabled
-            style={{ flex: 1, backgroundColor: color("background") }}
+            style={{ flex: 1 }}
           />
           {saving ? (
-            <View className="absolute inset-0 items-center justify-center bg-background/80">
-              <Spinner color={color("accent-brand")} />
-            </View>
+            <Cover>
+              <Spinner color={color("accent")} />
+            </Cover>
           ) : null}
         </View>
       ) : null}

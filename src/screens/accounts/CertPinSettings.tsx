@@ -4,7 +4,14 @@ import type { AccountClient } from "@/core/api/AccountClient";
 import { keyTarget, parsePins } from "@/core/api/pins";
 import { toUserMessage } from "@/core/errors";
 import { isNetAvailable, peekServerKey } from "@/modules/termix-net";
-import { Button, Input, SettingRow, Text, useConfirm } from "@/ui";
+import {
+  Button,
+  Input,
+  SectionCard,
+  SettingBlock,
+  SettingRow,
+  useConfirm,
+} from "@/ui";
 import { toast } from "@/utils/toast";
 import { t } from "@/i18n";
 
@@ -118,62 +125,53 @@ export function CertPinSettings({
   };
 
   return (
-    <View>
-      <Text weight="medium" className="mb-1 text-sm text-foreground">
-        {t("accounts.certPinSettings.certificatePin")}
-      </Text>
-      <Text className="mb-2 text-[11px] text-muted-foreground">
-        {t("accounts.certPinSettings.trustThisServerOnlyBy")}
-      </Text>
-      {pins.length ? (
-        <View className="mb-2 border border-border bg-card px-3">
-          {pins.map((pin, i) => (
-            <SettingRow
-              key={pin}
-              label={short(pin)}
-              last={i === pins.length - 1}
-            >
-              <Button
-                variant="ghost"
-                size="sm"
-                accessibilityLabel={t("accounts.certPinSettings.removePin", {
-                  pin: short(pin),
-                })}
-                onPress={() => void save(pins.filter((p) => p !== pin))}
-              >
-                {t("accounts.certPinSettings.remove")}
-              </Button>
-            </SettingRow>
-          ))}
-        </View>
-      ) : null}
-      <Button
-        variant="muted"
-        onPress={() => void readFromServer()}
-        loading={busy}
-        disabled={!isNetAvailable()}
-        className="mb-2"
-      >
-        {t("accounts.certPinSettings.readTheKeyFromThe")}
-      </Button>
-      <View className="mb-6 flex-row items-center gap-2">
-        <Input
-          containerClassName="flex-1"
-          placeholder={t("accounts.certPinSettings.orPasteAPin")}
-          autoCapitalize="none"
-          autoCorrect={false}
-          value={text}
-          onChangeText={setText}
-          accessibilityLabel={t("accounts.certPinSettings.pin")}
-        />
+    <SectionCard
+      title={t("accounts.certPinSettings.certificatePin")}
+      hint={t("accounts.certPinSettings.trustThisServerOnlyBy")}
+    >
+      {pins.map((pin) => (
+        <SettingRow key={pin} label={short(pin)}>
+          <Button
+            variant="ghost"
+            size="sm"
+            accessibilityLabel={t("accounts.certPinSettings.removePin", {
+              pin: short(pin),
+            })}
+            onPress={() => void save(pins.filter((p) => p !== pin))}
+          >
+            {t("accounts.certPinSettings.remove")}
+          </Button>
+        </SettingRow>
+      ))}
+      <SettingBlock>
         <Button
-          variant="muted"
-          onPress={() => void addTyped()}
-          disabled={!text.trim() || !isNetAvailable()}
+          variant="normal"
+          className="self-start"
+          onPress={() => void readFromServer()}
+          loading={busy}
+          disabled={!isNetAvailable()}
         >
-          {t("accounts.certPinSettings.add")}
+          {t("accounts.certPinSettings.readTheKeyFromThe")}
         </Button>
-      </View>
-    </View>
+        <View className="flex-row items-center gap-2">
+          <Input
+            containerClassName="flex-1"
+            placeholder={t("accounts.certPinSettings.orPasteAPin")}
+            autoCapitalize="none"
+            autoCorrect={false}
+            value={text}
+            onChangeText={setText}
+            accessibilityLabel={t("accounts.certPinSettings.pin")}
+          />
+          <Button
+            variant="normal"
+            onPress={() => void addTyped()}
+            disabled={!text.trim() || !isNetAvailable()}
+          >
+            {t("accounts.certPinSettings.add")}
+          </Button>
+        </View>
+      </SettingBlock>
+    </SectionCard>
   );
 }

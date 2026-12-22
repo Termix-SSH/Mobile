@@ -18,6 +18,7 @@ export { buildSettingsGroups, linkToItem } from "./build";
 export { searchSettings, type SettingsHit } from "./search";
 export { SETTINGS_ITEMS } from "./items";
 export { SETTINGS_SECTIONS } from "./sections";
+export { directHref, sectionCards, type SettingsCard } from "./cards";
 
 /** The settings to show right now, grouped by section. */
 export function useSettingsGroups(): SettingsGroup[] {

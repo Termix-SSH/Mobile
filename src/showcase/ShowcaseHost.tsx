@@ -20,6 +20,7 @@ import { SHOWCASE } from "./enabled";
 import { onShowcaseRequest, type ShowcaseRequests } from "./requests";
 import { findScenario, tour, type ShowcaseControl } from "./scenarios";
 import { seedShowcase } from "./seed";
+import { linkShowcaseServer, removeShowcaseServer } from "./server";
 import { setFirstCommand } from "./shell";
 import { parseShowcaseUrl } from "./url";
 
@@ -74,6 +75,8 @@ export function ShowcaseHost() {
     };
     const run = async () => {
       const t0 = Date.now();
+      // Left by the screenshot before this one.
+      await removeShowcaseServer();
       await setConsent("off");
       await markOnboardingDone();
       latest.current.theme.setTheme(launch.theme);
@@ -111,6 +114,8 @@ export function ShowcaseHost() {
         sessionIds: () => latest.current.tabs.sessions.map((s) => s.id),
         activate: (id) => latest.current.tabs.setActiveSession(id),
         wait,
+        server: linkShowcaseServer,
+        accountSwitcher: () => latest.current.app.openAccountSwitcher(),
         linkServer: () => latest.current.app.openAuthFlow("server"),
         mark: (name) => log(`MARK ${name} ${Date.now() - t0}`),
       };

@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
-import { RefreshControl, ScrollView, View } from "react-native";
+import { RefreshControl, ScrollView } from "react-native";
 import { useRouter } from "expo-router";
 import { PackageIcon, AlertIcon } from "@/ui/icons";
 import {
@@ -21,18 +21,20 @@ import {
   EmptyState,
   InlineView,
   ListRow,
-  Section,
+  SectionCard,
+  SettingRow,
   Tabs,
   Text,
 } from "@/ui";
 import type { ListRowTone } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
-import { Screen } from "@/components/Screen";
+import { useBottomInset } from "@/ui/bottom-inset";
+import { SettingsScreen } from "./SettingsScreen";
 import { t } from "@/i18n";
 
 function tone(row: PluginRow): ListRowTone {
-  if (row.problem) return "warning";
-  return row.state === "on" ? "brand" : "muted";
+  if (row.problem) return "warn";
+  return row.state === "on" ? "ok" : "off";
 }
 
 function newMaintainer(note: PluginNote | undefined): string | null {
@@ -56,41 +58,45 @@ function PluginSection({
 }) {
   if (rows.length === 0) return null;
   return (
-    <Section title={title} hint={hint} bodyClassName="" className="mb-5">
-      {rows.map((row, index) => {
-        const parts = [row.stateLabel];
-        if (row.problem && row.problem !== row.stateLabel) {
-          parts.push(row.problem);
-        }
+    <SectionCard title={title} hint={hint}>
+      {rows.map((row) => {
         const maintainer = newMaintainer(notes[row.plugin.id]);
-        if (maintainer) parts.push(maintainer);
+        const meta = [
+          row.problem !== row.stateLabel ? row.problem : null,
+          maintainer,
+        ]
+          .filter(Boolean)
+          .join(" | ");
         return (
           <ListRow
             key={row.plugin.id}
-            index={index}
             tone={tone(row)}
             dimmed={row.state === "off"}
             title={row.name}
             badges={
-              row.plugin.version ? (
-                <Badge variant="muted">{row.plugin.version}</Badge>
-              ) : null
+              <>
+                {row.plugin.version ? (
+                  <Badge variant="neutral">{row.plugin.version}</Badge>
+                ) : null}
+                <Badge
+                  variant={
+                    tone(row) === "off"
+                      ? "neutral"
+                      : tone(row) === "ok"
+                        ? "ok"
+                        : "warn"
+                  }
+                >
+                  {row.stateLabel}
+                </Badge>
+              </>
             }
-            meta={parts.join(" | ")}
+            meta={meta || undefined}
             onPress={() => onOpen(row)}
           />
         );
       })}
-    </Section>
-  );
-}
-
-function Fact({ label, value }: { label: string; value: string }) {
-  return (
-    <View className="flex-row gap-3 border-b border-border/40 py-2">
-      <Text className="w-28 text-meta text-muted-foreground">{label}</Text>
-      <Text className="flex-1 text-meta text-foreground">{value}</Text>
-    </View>
+    </SectionCard>
   );
 }
 
@@ -124,38 +130,34 @@ function Detail({
   return (
     <>
       {row.problem ? (
-        <View className="flex-row gap-2 border border-warning/40 bg-warning/10 p-3">
-          <AlertIcon size={16} color={color("warning")} />
-          <View className="flex-1 gap-1">
-            <Text weight="bold" className="text-sm text-foreground">
-              {misfit?.title ?? row.problem}
-            </Text>
-            {misfit?.hint || plugin.lastError ? (
-              <Text className="text-meta text-muted-foreground">
-                {misfit?.hint ?? plugin.lastError}
-              </Text>
-            ) : null}
-          </View>
-        </View>
+        <SectionCard
+          title={misfit?.title ?? row.problem}
+          hint={misfit?.hint ?? plugin.lastError ?? undefined}
+          icon={<AlertIcon color={color("warn")} />}
+        />
       ) : null}
-      <View>
-        <Fact label={t("settings.plugins.state")} value={row.stateLabel} />
+      <SectionCard title={row.name}>
+        <SettingRow label={t("settings.plugins.state")}>
+          <Text className="text-normal text-fg-dim">{row.stateLabel}</Text>
+        </SettingRow>
         {plugin.version ? (
-          <Fact label={t("settings.plugins.version")} value={plugin.version} />
+          <SettingRow label={t("settings.plugins.version")}>
+            <Text className="text-normal text-fg-dim">{plugin.version}</Text>
+          </SettingRow>
         ) : null}
-      </View>
+      </SectionCard>
       {about.map((line) => (
-        <Text key={line} className="text-meta text-muted-foreground">
+        <Text key={line} className="text-small text-fg-dim">
           {line}
         </Text>
       ))}
       {onHosts ? (
-        <Text className="text-meta text-muted-foreground">
+        <Text className="text-small text-fg-dim">
           {t("settings.plugins.openFromAHostS")}
         </Text>
       ) : null}
       {row.state === "on" && !frame && !settings ? (
-        <Text className="text-meta text-muted-foreground">
+        <Text className="text-small text-fg-dim">
           {t("settings.plugins.noPageInTheApp")}
         </Text>
       ) : null}
@@ -167,7 +169,7 @@ function Detail({
         </Button>
       ))}
       {settings ? (
-        <Button variant="muted" onPress={onSettings}>
+        <Button variant="normal" onPress={onSettings}>
           {t("settings.plugins.settings")}
         </Button>
       ) : null}
@@ -192,6 +194,7 @@ async function refreshPlugins(
 export default function Plugins() {
   const router = useRouter();
   const color = useThemeColor();
+  const bottom = useBottomInset();
   const { accounts, active } = useAccounts();
   const servers = accounts.filter((a) => a.kind === "server");
   const [accountId, setAccountId] = useState(active.id);
@@ -243,7 +246,7 @@ export default function Plugins() {
 
   if (!account) {
     return (
-      <Screen
+      <SettingsScreen
         title={t("settings.plugins.plugins")}
         onBack={() => router.back()}
       >
@@ -253,12 +256,15 @@ export default function Plugins() {
           title={t("settings.plugins.noServerLinked")}
           hint={t("settings.plugins.pluginsComeFromAServer")}
         />
-      </Screen>
+      </SettingsScreen>
     );
   }
 
   return (
-    <Screen title={t("settings.plugins.plugins")} onBack={() => router.back()}>
+    <SettingsScreen
+      title={t("settings.plugins.plugins")}
+      onBack={() => router.back()}
+    >
       {servers.length > 1 ? (
         <Tabs
           fill={false}
@@ -273,17 +279,18 @@ export default function Plugins() {
       ) : null}
 
       <ScrollView
-        contentContainerStyle={{ padding: 12, paddingBottom: 40 }}
+        contentContainerStyle={{ paddingBottom: bottom }}
+        contentContainerClassName="gap-3 p-3"
         refreshControl={
           <RefreshControl
             refreshing={refreshing}
             onRefresh={refresh}
-            tintColor={color("muted-foreground")}
-            colors={[color("muted-foreground")]}
+            tintColor={color("fg-dim")}
+            colors={[color("fg-dim")]}
           />
         }
       >
-        <Text className="mb-4 text-meta text-muted-foreground">
+        <Text className="text-small text-fg-dim">
           {t("settings.plugins.managedOnTheWeb")}
         </Text>
         {none ? (
@@ -343,6 +350,6 @@ export default function Plugins() {
           />
         ) : null}
       </InlineView>
-    </Screen>
+    </SettingsScreen>
   );
 }

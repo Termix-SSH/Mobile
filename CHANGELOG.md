@@ -51,6 +51,9 @@
 - Key rows: rename and remove are in the menu of a row or group
 - Docker, tunnels, services, stats, host actions, run history, import and export and two factor sign in have the new look, with each row's actions in its menu
 - Snippets: tap one to read it, hold it to edit. On tablets the snippet shows beside the list
+- Settings is a list of pages, each with its own screen. Tablets show the list beside the page
+- The Appearance settings are now called Look
+- Settings, linked servers, proxy and certificate settings, the account switcher, sharing and shortcuts have the new look
 
 ### Removed
 

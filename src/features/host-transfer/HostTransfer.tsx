@@ -3,7 +3,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import { ScrollView, View } from "react-native";
 import * as Clipboard from "expo-clipboard";
 import { useRouter } from "expo-router";
-import { Screen } from "@/components/Screen";
+import { SettingsScreen } from "@/screens/settings/SettingsScreen";
 import { useRepositories } from "@/core/data/hooks";
 import { buildExport, withJumpHosts } from "@/core/hosts/transfer/termix-json";
 import type { SSHHost } from "@/types";
@@ -107,7 +107,7 @@ export default function HostTransfer() {
   };
 
   return (
-    <Screen
+    <SettingsScreen
       title={t("hostTransfer.importAndExport")}
       subtitle={t("hostTransfer.moveHostsInAndOut")}
       onBack={() => router.back()}
@@ -195,6 +195,6 @@ export default function HostTransfer() {
           />
         ))}
       </Sheet>
-    </Screen>
+    </SettingsScreen>
   );
 }

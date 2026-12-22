@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { BackHandler, Pressable, View } from "react-native";
+import { BackHandler, View } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useBottomInset } from "@/ui/bottom-inset";
 import { PackageIcon, SyncIcon } from "@/ui/icons";
@@ -17,7 +17,8 @@ import {
   type PluginWebViewHandle,
 } from "@/features/plugin-webview/PluginWebView";
 import { handleShellCall } from "@/features/plugin-webview/shell";
-import { EmptyState, Text } from "@/ui";
+import { SPACE } from "@/constants/tokens";
+import { EmptyState, IconButton, Text } from "@/ui";
 import { hasPluginSettings, PluginSettingsView } from "./PluginSettingsView";
 import { Screen } from "@/components/Screen";
 import { openTab } from "@/screens/shell/navigate";
@@ -104,7 +105,7 @@ export default function PluginScreen() {
     [client, plugin, navigateToSessions, close],
   );
 
-  const muted = color("muted-foreground");
+  const muted = color("fg-dim");
 
   return (
     <Screen
@@ -113,12 +114,12 @@ export default function PluginScreen() {
         <View className="flex-row items-center gap-2">
           <PluginIcon
             name={shown?.icon ?? plugin?.icon}
-            size={16}
+            size={SPACE[4]}
             color={muted}
           />
           <Text
-            weight="bold"
-            className="min-w-0 flex-1 text-screen-title text-foreground"
+            weight="strong"
+            className="min-w-0 flex-1 text-large"
             numberOfLines={1}
           >
             {plugin && shown && !params.settings
@@ -129,15 +130,11 @@ export default function PluginScreen() {
       }
       headerRight={
         plugin && !params.settings ? (
-          <Pressable
+          <IconButton
+            icon={SyncIcon}
+            label={t("plugins.pluginScreen.reload")}
             onPress={() => web.current?.reload()}
-            hitSlop={8}
-            accessibilityRole="button"
-            accessibilityLabel={t("plugins.pluginScreen.reload")}
-            className="h-9 w-9 items-center justify-center"
-          >
-            <SyncIcon size={18} color={muted} />
-          </Pressable>
+          />
         ) : undefined
       }
     >

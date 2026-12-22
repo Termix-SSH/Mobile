@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Linking, View } from "react-native";
+import { Linking } from "react-native";
 import { useAccounts } from "@/core/accounts";
 import { isServerAccount, type ServerAccount } from "@/core/accounts/types";
 import type { AlertSeverity } from "@/core/api/modules/alerts";
@@ -11,7 +11,7 @@ import {
   syncPushAccount,
   type PushState,
 } from "@/core/push/register";
-import { Button, ChoiceRow, FakeSwitch, SettingRow, Text } from "@/ui";
+import { Button, ChoiceRow, SettingBlock, SettingRow, Switch } from "@/ui";
 import { t } from "@/i18n";
 
 const SEVERITIES: AlertSeverity[] = ["info", "warning", "critical"];
@@ -36,13 +36,7 @@ function stateText(state: PushState | null): string | null {
   }
 }
 
-function ServerPush({
-  account,
-  last,
-}: {
-  account: ServerAccount;
-  last: boolean;
-}) {
+function ServerPush({ account }: { account: ServerAccount }) {
   const [pref, setPref] = useState<PushPref | null>(null);
   const [state, setState] = useState<PushState | null>(null);
   const [busy, setBusy] = useState(false);
@@ -85,15 +79,14 @@ function ServerPush({
   if (!pref) return null;
   const note = stateText(state);
   return (
-    <View>
+    <>
       <SettingRow
         label={serverAddress(account)}
         description={
           pref.enabled ? t("push.settings.on") : t("push.settings.off")
         }
-        last={last && !pref.enabled && !note}
       >
-        <FakeSwitch
+        <Switch
           checked={pref.enabled}
           disabled={busy}
           accessibilityLabel={t("push.settings.toggle", {
@@ -111,25 +104,22 @@ function ServerPush({
             label: t(`push.severity.${value}`),
           }))}
           onChange={(value) => void change({ minSeverity: value })}
-          last={last && !note}
         />
       ) : null}
       {note ? (
-        <View className="gap-2 py-2">
-          <Text className="text-[11px] text-muted-foreground">{note}</Text>
+        <SettingBlock hint={note}>
           {state === "denied" ? (
             <Button
-              size="sm"
-              variant="outline"
+              variant="normal"
               className="self-start"
               onPress={() => void Linking.openSettings()}
             >
               {t("push.settings.openSettings")}
             </Button>
           ) : null}
-        </View>
+        </SettingBlock>
       ) : null}
-    </View>
+    </>
   );
 }
 
@@ -140,33 +130,23 @@ export function PushNotificationsControl() {
   const mode = pushMode();
 
   if (mode === "none") {
-    return (
-      <Text className="py-3 text-meta text-muted-foreground">
-        {t("push.settings.notInThisBuild")}
-      </Text>
-    );
+    return <SettingBlock hint={t("push.settings.notInThisBuild")} />;
   }
   if (servers.length === 0) {
-    return (
-      <Text className="py-3 text-meta text-muted-foreground">
-        {t("push.settings.noServers")}
-      </Text>
-    );
+    return <SettingBlock hint={t("push.settings.noServers")} />;
   }
   return (
-    <View>
-      <Text className="pb-1 pt-2 text-[11px] text-muted-foreground">
-        {mode === "poll"
-          ? t("push.settings.pollHint")
-          : t("push.settings.pushHint")}
-      </Text>
-      {servers.map((account, i) => (
-        <ServerPush
-          key={account.id}
-          account={account}
-          last={i === servers.length - 1}
-        />
+    <>
+      <SettingBlock
+        hint={
+          mode === "poll"
+            ? t("push.settings.pollHint")
+            : t("push.settings.pushHint")
+        }
+      />
+      {servers.map((account) => (
+        <ServerPush key={account.id} account={account} />
       ))}
-    </View>
+    </>
   );
 }

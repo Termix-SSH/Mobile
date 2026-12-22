@@ -80,3 +80,8 @@ export { Touchable } from "./Touchable";
 export { Tile } from "./Tile";
 export { ShortForm } from "./ShortForm";
 export { FindHeading, FindPanel } from "./FindPanel";
+export { SettingBlock } from "./SettingBlock";
+export { ChoiceChip } from "./ChoiceChip";
+export { ThemePreview, type PreviewColors } from "./ThemePreview";
+export { TerminalPreview } from "./TerminalPreview";
+export { ColorSquare, TerminalThemeTile } from "./TerminalThemeTile";

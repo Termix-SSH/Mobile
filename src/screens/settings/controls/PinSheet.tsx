@@ -72,10 +72,10 @@ export function PinSheet({
             })
           : description
       }
-      icon={<LockIcon size={15} color={color("accent-brand")} />}
+      icon={<LockIcon color={color("accent")} />}
     >
       <SheetBody>
-        <View className="items-center py-4">
+        <View className="items-center gap-4 py-4">
           <PinPad
             value={pin}
             onChange={setPin}
@@ -83,7 +83,7 @@ export function PinSheet({
             disabled={waitMs > 0}
             onBiometric={onBiometric}
           />
-          <Text className="mt-4 text-meta text-muted-foreground">
+          <Text className="text-small text-fg-dim">
             {t("settings.controls.pinSheet.digits", { PIN_LENGTH })}
           </Text>
         </View>

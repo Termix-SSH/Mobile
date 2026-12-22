@@ -1,6 +1,6 @@
 import { ScrollView } from "react-native";
 import { useRouter } from "expo-router";
-import { Screen } from "@/components/Screen";
+import { SettingsScreen } from "@/screens/settings/SettingsScreen";
 import {
   updateFileSettings,
   useFileSettings,
@@ -43,12 +43,12 @@ export default function FileSettings() {
   );
 
   return (
-    <Screen
+    <SettingsScreen
       title={t("settings.fileSettings.files")}
       subtitle={t("settings.fileSettings.fileManagerOnThis", { deviceWord })}
       onBack={() => router.back()}
     >
-      <ScrollView contentContainerStyle={{ padding: 12, gap: 12 }}>
+      <ScrollView contentContainerClassName="gap-3 p-3">
         <Section title={t("settings.fileSettings.browsing")}>
           {toggle(
             "showHidden",
@@ -120,6 +120,6 @@ export default function FileSettings() {
           />
         </Section>
       </ScrollView>
-    </Screen>
+    </SettingsScreen>
   );
 }

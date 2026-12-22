@@ -1,6 +1,7 @@
 import { fireEvent, render, screen } from "@testing-library/react-native";
 import ApiKeys from "@/screens/settings/ApiKeys";
 import { ConfirmProvider } from "@/ui/Confirm";
+import { phoneWindow } from "../../helpers/window";
 
 const mockApi = {
   apiKeys: {
@@ -32,6 +33,7 @@ jest.mock("@/utils/toast", () => ({
   toast: { success: jest.fn(), error: jest.fn() },
 }));
 
+beforeEach(phoneWindow);
 test("a new key's token is shown once in the same sheet", async () => {
   mockApi.apiKeys.createApiKey.mockResolvedValue({
     id: "k1",

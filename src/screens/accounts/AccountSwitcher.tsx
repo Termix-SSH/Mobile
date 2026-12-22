@@ -46,7 +46,7 @@ export function AccountSwitcher() {
   const { accounts: list, active } = useAccounts();
   const { accountSwitcherVisible, closeAccountSwitcher, openAuthFlow } =
     useAppContext();
-  const iconColor = color("foreground");
+  const iconColor = color("fg");
 
   const switchTo = async (account: Account) => {
     closeAccountSwitcher();
@@ -89,7 +89,7 @@ export function AccountSwitcher() {
           return (
             <SheetRow
               key={account.id}
-              icon={<Icon size={18} color={iconColor} />}
+              icon={<Icon color={iconColor} />}
               label={accountLabel(account)}
               description={details(account)}
               selected={isActive}
@@ -103,9 +103,7 @@ export function AccountSwitcher() {
                       account: accountLabel(account),
                     })}
                     onPress={() => unlink(account)}
-                    icon={
-                      <UnlinkIcon size={16} color={color("muted-foreground")} />
-                    }
+                    icon={<UnlinkIcon color={color("fg-dim")} />}
                   />
                 ) : null
               }
@@ -113,12 +111,12 @@ export function AccountSwitcher() {
           );
         })}
         <SheetRow
-          icon={<PlusIcon size={18} color={iconColor} />}
+          icon={<PlusIcon color={iconColor} />}
           label={t("accounts.accountSwitcher.linkAServer")}
           onPress={linkServer}
         />
         <View className="px-4 py-3">
-          <Text className="text-[11px] text-muted-foreground">
+          <Text className="text-small text-fg-dim">
             {t("accounts.accountSwitcher.eachServerKeepsItsOwn", {
               deviceWord,
             })}

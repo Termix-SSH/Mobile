@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ScrollView, View } from "react-native";
 import { useRouter } from "expo-router";
-import { Screen } from "@/components/Screen";
+import { SettingsScreen } from "@/screens/settings/SettingsScreen";
 import { useRepositories } from "@/core/data/hooks";
 import { emptyIndex, type DefaultsIndex } from "@/core/hosts/defaults/resolve";
 import type { DefaultsTarget } from "@/core/hosts/defaults/store";
@@ -94,7 +94,7 @@ export default function HostDefaults() {
 
   if (!store) {
     return (
-      <Screen
+      <SettingsScreen
         title={t("hostDefaults.hostDefaults")}
         subtitle={t("hostDefaults.newHostsStartFromThese")}
         onBack={() => router.back()}
@@ -103,12 +103,12 @@ export default function HostDefaults() {
           title={t("hostDefaults.managedOnTheServer")}
           hint={t("hostDefaults.defaultsForThisServerAre")}
         />
-      </Screen>
+      </SettingsScreen>
     );
   }
 
   return (
-    <Screen
+    <SettingsScreen
       title={t("hostDefaults.hostDefaults")}
       subtitle={t("hostDefaults.newHostsStartFromThese")}
       onBack={() => router.back()}
@@ -241,7 +241,7 @@ export default function HostDefaults() {
           />
         ))}
       </Sheet>
-    </Screen>
+    </SettingsScreen>
   );
 }
 

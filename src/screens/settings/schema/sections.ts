@@ -24,7 +24,7 @@ export const SETTINGS_SECTIONS: SettingsSectionDef[] = [
   },
   {
     id: "appearance",
-    title: t("settings.schema.sections.appearance"),
+    title: t("settings.schema.sections.look"),
     description: t("settings.schema.sections.themeAccentTextSizeAnd"),
     icon: PaintbrushIcon,
     order: 20,

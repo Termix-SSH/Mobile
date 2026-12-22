@@ -1,8 +1,18 @@
 import { useState } from "react";
-import { Pressable, ScrollView, View } from "react-native";
+import { ScrollView, View } from "react-native";
 import { useRouter } from "expo-router";
-import { Screen } from "@/components/Screen";
-import { ChoiceRow, FakeSwitch, Label, SettingRow, Tabs, Text } from "@/ui";
+import { SettingsScreen } from "./SettingsScreen";
+import {
+  ChoiceRow,
+  Pane,
+  SectionCard,
+  SettingRow,
+  SettingsLinkRow,
+  Switch,
+  Tabs,
+  Text,
+} from "@/ui";
+import { useBottomInset } from "@/ui/bottom-inset";
 import { shortcutSections, shortcutSheet } from "@/core/shortcuts";
 import { KeyLayoutEditor } from "@/features/terminal/keys/KeyLayoutEditor";
 import {
@@ -28,12 +38,13 @@ const INTERVALS = [50, 75, 100, 150].map((v) => ({
 /** The key rows every terminal uses, unless a host has its own. */
 export default function KeyboardCustomization() {
   const router = useRouter();
+  const bottom = useBottomInset();
   const { layout, setLayout, resetLayout, settings, updateSettings } =
     useKeyPrefs();
   const [tab, setTab] = useState<"layout" | "settings">("layout");
 
   return (
-    <Screen
+    <SettingsScreen
       title={t("settings.keyboardCustomization.keyboard")}
       subtitle={t("settings.keyboardCustomization.keyRowsAboveTheKeyboard")}
       onBack={() => router.back()}
@@ -48,9 +59,11 @@ export default function KeyboardCustomization() {
       />
       {tab === "layout" ? (
         <View className="flex-1">
-          <Text className="border-b border-border px-3 py-2 text-meta text-muted-foreground">
-            {t("settings.keyboardCustomization.aHostCanHaveIts")}
-          </Text>
+          <Pane edge="bottom" className="px-3 py-2">
+            <Text className="text-small text-fg-dim">
+              {t("settings.keyboardCustomization.aHostCanHaveIts")}
+            </Text>
+          </Pane>
           <KeyLayoutEditor
             layout={layout}
             onChange={(next) => void setLayout(next).catch(() => {})}
@@ -58,71 +71,66 @@ export default function KeyboardCustomization() {
           />
         </View>
       ) : (
-        <ScrollView contentContainerStyle={{ paddingHorizontal: 12 }}>
-          <ChoiceRow
-            label={t("settings.keyboardCustomization.keySize")}
-            value={settings.keySize}
-            options={SIZES}
-            onChange={(keySize) => void updateSettings({ keySize })}
-          />
-          <SettingRow
-            label={t("settings.keyboardCustomization.vibrateOnKeyPress")}
-          >
-            <FakeSwitch
-              checked={settings.hapticFeedback}
-              onChange={(hapticFeedback) =>
-                void updateSettings({ hapticFeedback })
+        <ScrollView
+          contentContainerStyle={{ paddingBottom: bottom }}
+          contentContainerClassName="gap-3 p-3"
+        >
+          <SectionCard title={t("settings.keyboardCustomization.keys")}>
+            <ChoiceRow
+              label={t("settings.keyboardCustomization.keySize")}
+              value={settings.keySize}
+              options={SIZES}
+              onChange={(keySize) => void updateSettings({ keySize })}
+            />
+            <SettingRow
+              label={t("settings.keyboardCustomization.vibrateOnKeyPress")}
+            >
+              <Switch
+                checked={settings.hapticFeedback}
+                onChange={(hapticFeedback) =>
+                  void updateSettings({ hapticFeedback })
+                }
+                accessibilityLabel={t(
+                  "settings.keyboardCustomization.vibrateOnKeyPress",
+                )}
+              />
+            </SettingRow>
+            <ChoiceRow
+              label={t("settings.keyboardCustomization.repeatAfter")}
+              description={t("settings.keyboardCustomization.howLongToHoldAn")}
+              value={String(settings.keyRepeatInitialDelay)}
+              options={DELAYS}
+              onChange={(v) =>
+                void updateSettings({ keyRepeatInitialDelay: Number(v) })
               }
             />
-          </SettingRow>
-          <ChoiceRow
-            label={t("settings.keyboardCustomization.repeatAfter")}
-            description={t("settings.keyboardCustomization.howLongToHoldAn")}
-            value={String(settings.keyRepeatInitialDelay)}
-            options={DELAYS}
-            onChange={(v) =>
-              void updateSettings({ keyRepeatInitialDelay: Number(v) })
-            }
-          />
-          <ChoiceRow
-            label={t("settings.keyboardCustomization.repeatEvery")}
-            value={String(settings.keyRepeatInterval)}
-            options={INTERVALS}
-            onChange={(v) =>
-              void updateSettings({ keyRepeatInterval: Number(v) })
-            }
-            last
-          />
-          <View className="mt-6 gap-1 pb-6">
-            <Label>
-              {t("settings.keyboardCustomization.hardwareKeyboard")}
-            </Label>
-            <Pressable onPress={shortcutSheet.open} accessibilityRole="button">
-              <SettingRow
-                label={t("settings.keyboardCustomization.allShortcuts")}
-                last
-              >
-                <Text className="text-meta text-muted-foreground">
-                  {t("settings.keyboardCustomization.show")}
-                </Text>
-              </SettingRow>
-            </Pressable>
+            <ChoiceRow
+              label={t("settings.keyboardCustomization.repeatEvery")}
+              value={String(settings.keyRepeatInterval)}
+              options={INTERVALS}
+              onChange={(v) =>
+                void updateSettings({ keyRepeatInterval: Number(v) })
+              }
+            />
+          </SectionCard>
+          <SectionCard
+            title={t("settings.keyboardCustomization.hardwareKeyboard")}
+          >
+            <SettingsLinkRow
+              label={t("settings.keyboardCustomization.allShortcuts")}
+              value={t("settings.keyboardCustomization.show")}
+              onPress={shortcutSheet.open}
+            />
             {shortcutSections()
               .flatMap((section) => section.rows)
-              .map((row, i, all) => (
-                <SettingRow
-                  key={row.label}
-                  label={row.label}
-                  last={i === all.length - 1}
-                >
-                  <Text className="text-meta text-muted-foreground">
-                    {row.keys}
-                  </Text>
+              .map((row) => (
+                <SettingRow key={row.label} label={row.label}>
+                  <Text className="text-small text-fg-dim">{row.keys}</Text>
                 </SettingRow>
               ))}
-          </View>
+          </SectionCard>
         </ScrollView>
       )}
-    </Screen>
+    </SettingsScreen>
   );
 }

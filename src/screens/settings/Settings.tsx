@@ -1,116 +1,56 @@
-import { useMemo, useState } from "react";
-import { ScrollView, View } from "react-native";
+import { useState } from "react";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import Constants from "expo-constants";
-import { SearchIcon } from "@/ui/icons";
-import { useThemeColor } from "@/contexts/ThemeContext";
 import { MainScreen } from "@/screens/shell/MainScreen";
-import { Input, SettingsLinkRow, Text } from "@/ui";
-import {
-  searchSettings,
-  useSettingsGroups,
-  type SettingsItemDef,
-} from "./schema";
-import { t } from "@/i18n";
+import { useWindowInfo } from "@/utils/window-class";
+import { SectionPage } from "./SectionPage";
+import { SettingsList } from "./SettingsList";
+import { sectionHref, SettingsSplit } from "./SettingsSplit";
+import { directHref, useSettingsGroups } from "./schema";
 
-function ItemRow({ item }: { item: SettingsItemDef }) {
-  const router = useRouter();
-  if (item.Control) return <item.Control />;
-  return (
-    <SettingsLinkRow
-      label={item.label}
-      description={item.description}
-      icon={item.icon}
-      destructive={item.destructive}
-      onPress={() => router.push(item.href as never)}
-      last
-    />
-  );
-}
-
-/** Settings, built from the schema in `./schema` and the feature registry. */
+/**
+ * Settings, built from the schema in `./schema` and the feature registry: the
+ * list of pages, with the picked one beside it on tablets.
+ */
 export default function Settings() {
-  const color = useThemeColor();
+  const router = useRouter();
   const params = useLocalSearchParams<{ q?: string }>();
   const groups = useSettingsGroups();
-  const [query, setQuery] = useState(params.q ?? "");
-  const appVersion = Constants.expoConfig?.version ?? "";
+  const tablet = useWindowInfo().canSplit;
+  const [picked, setPicked] = useState<string | null>(null);
 
-  const hits = useMemo(() => searchSettings(groups, query), [groups, query]);
-  const searching = query.trim().length > 0;
+  if (tablet) {
+    // A page that is only a link has nothing to show here.
+    const group =
+      groups.find((g) => g.section.id === picked) ??
+      groups.find((g) => !directHref(g))!;
+    return (
+      <SettingsSplit
+        groups={groups}
+        selected={group.section.id}
+        initialQuery={params.q}
+        onSelect={setPicked}
+        title={group.section.title}
+        keyboardAvoiding
+      >
+        <SectionPage group={group} />
+      </SettingsSplit>
+    );
+  }
 
   return (
     <MainScreen>
-      <ScrollView
-        keyboardShouldPersistTaps="handled"
-        contentContainerStyle={{ padding: 12, gap: 16, paddingBottom: 40 }}
-      >
-        <Input
-          value={query}
-          onChangeText={setQuery}
-          placeholder={t("settings.searchSettings")}
-          autoCapitalize="none"
-          autoCorrect={false}
-          returnKeyType="search"
-          leading={<SearchIcon size={15} color={color("muted-foreground")} />}
-          accessibilityLabel={t("settings.searchSettings")}
-        />
-
-        {searching ? (
-          hits.length ? (
-            <View className="border border-border bg-card px-3">
-              {hits.map((hit, i) => (
-                <View
-                  key={hit.item.id}
-                  className={i > 0 ? "border-t border-border/40" : ""}
-                >
-                  <Text className="pt-2 text-2xs uppercase text-muted-foreground">
-                    {hit.sectionTitle}
-                  </Text>
-                  <ItemRow item={hit.item} />
-                </View>
-              ))}
-            </View>
-          ) : (
-            <Text className="py-6 text-center text-xs text-muted-foreground">
-              {t("settings.noSettingsMatch")}
-            </Text>
+      <SettingsList
+        groups={groups}
+        initialQuery={params.q}
+        onSection={(group) =>
+          router.push(
+            (directHref(group) ?? sectionHref(group.section.id)) as never,
           )
-        ) : (
-          groups.map(({ section, items }) => {
-            const Icon = section.icon;
-            return (
-              <View key={section.id} className="gap-2">
-                <View className="flex-row items-center gap-2">
-                  <Icon size={14} color={color("muted-foreground")} />
-                  <Text
-                    weight="bold"
-                    className="text-meta uppercase text-muted-foreground"
-                  >
-                    {section.title}
-                  </Text>
-                </View>
-                <View className="border border-border bg-card px-3">
-                  {items.map((item, i) => (
-                    <View
-                      key={item.id}
-                      className={i > 0 ? "border-t border-border/40" : ""}
-                    >
-                      <ItemRow item={item} />
-                    </View>
-                  ))}
-                </View>
-              </View>
-            );
-          })
-        )}
-
-        <Text className="text-center text-meta text-muted-foreground">
-          {appVersion
-            ? t("settings.termixMobileV", { appVersion })
-            : t("settings.termixMobile")}
-        </Text>
-      </ScrollView>
+        }
+        onItem={(item) =>
+          router.push((item.href ?? sectionHref(item.section)) as never)
+        }
+      />
     </MainScreen>
   );
 }
