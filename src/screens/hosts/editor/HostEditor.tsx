@@ -286,7 +286,7 @@ export default function HostEditor({
       destructive: true,
     }));
 
-  const errors = formErrors(form, toggles);
+  const errors = formErrors(form, toggles, host);
   const sectionErrors = Object.fromEntries(
     shown.flatMap((section) => {
       const message = section.editor.validate?.(

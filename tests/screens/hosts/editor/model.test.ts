@@ -205,6 +205,29 @@ test("save problems are said plainly", () => {
   ).toMatch(/Pick a credential/);
 });
 
+test("a protocol only the web app edits still counts", () => {
+  const form = { ...formFromHost(null, toggles), ip: "h", enableSsh: false };
+  const saved = (pluginSettings: SSHHost["pluginSettings"]) =>
+    host({ pluginSettings });
+  expect(
+    formError(
+      form,
+      toggles,
+      saved({ "remote-desktop": { enableRustdesk: true } }),
+    ),
+  ).toBeNull();
+  expect(
+    formError(form, toggles, saved({ "web-endpoint": { enableWebUi: true } })),
+  ).toBeNull();
+  expect(
+    formError(
+      form,
+      toggles,
+      saved({ "remote-desktop": { enableRustdesk: false } }),
+    ),
+  ).toMatch(/protocol/);
+});
+
 test("jump hosts can't loop back to the host", () => {
   const a = host({ id: 1, jumpHosts: [] });
   const b = host({ id: 2, jumpHosts: [{ hostId: 5 }] });

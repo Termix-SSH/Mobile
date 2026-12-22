@@ -179,9 +179,27 @@ export interface FormErrors {
   credential?: string;
 }
 
+/** Protocols set up on the web that the phone doesn't show. */
+const WEB_ONLY_PROTOCOLS: [feature: string, key: string][] = [
+  ["remote-desktop", "enableArd"],
+  ["remote-desktop", "enableRustdesk"],
+  ["remote-desktop", "enableMoonlight"],
+  ["web-endpoint", "enableWebUi"],
+];
+
+/** True when a saved host uses a protocol only the web app can edit. */
+export function hasWebOnlyProtocol(
+  host: Pick<SSHHost, "pluginSettings"> | null | undefined,
+): boolean {
+  return WEB_ONLY_PROTOCOLS.some(
+    ([feature, key]) => host?.pluginSettings?.[feature]?.[key] === true,
+  );
+}
+
 export function formErrors(
   form: HostEditorForm,
   toggles: HostToggleDef[],
+  host?: Pick<SSHHost, "pluginSettings"> | null,
 ): FormErrors {
   const errors: FormErrors = {};
   if (!form.ip.trim())
@@ -192,7 +210,8 @@ export function formErrors(
     errors.port = tr("hosts.editor.model.portMustBeFrom1");
   const protocolOn =
     form.enableSsh ||
-    toggles.some((t) => t.group === "protocol" && form.toggles[t.key]);
+    toggles.some((t) => t.group === "protocol" && form.toggles[t.key]) ||
+    hasWebOnlyProtocol(host);
   if (!protocolOn) errors.protocol = tr("hosts.editor.model.turnOnAtLeastOne");
   if (form.enableSsh) {
     if (
@@ -211,8 +230,9 @@ export function formErrors(
 export function formError(
   form: HostEditorForm,
   toggles: HostToggleDef[],
+  host?: Pick<SSHHost, "pluginSettings"> | null,
 ): string | null {
-  return Object.values(formErrors(form, toggles))[0] ?? null;
+  return Object.values(formErrors(form, toggles, host))[0] ?? null;
 }
 
 /** Whether a host can be a jump host for this one without a loop. */
