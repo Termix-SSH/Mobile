@@ -441,8 +441,6 @@
     "navigation": {
       "tabBar": {
         "connections": "연결",
-        "hideHostList": "호스트 목록 숨기기",
-        "showHostList": "호스트 목록 표시",
         "backToHosts": "호스트 목록으로 돌아가기",
         "showKeyboard": "키보드 표시",
         "hideKeyboard": "키보드 숨기기",
@@ -479,7 +477,6 @@
       "renameTab": "탭 이름 바꾸기",
       "leaveItEmptyToUse": "호스트 이름을 사용하려면 비워 두세요."
     },
-    "resizeHostList": "호스트 목록 크기 조정",
     "resizeSplitView": "분할 뷰 크기 조정",
     "connections": "연결",
     "shared": {
@@ -2301,7 +2298,6 @@
     "resetHome": "홈을 초기화하시겠습니까?",
     "cardsGoBackToThe": "카드가 기본 순서로 돌아가며 표시된 카드가 복원됩니다.",
     "reset": "초기화",
-    "doneEditingHome": "홈 편집 완료",
     "editHome": "홈 편집",
     "dragToReorder": "{{title}}을(를) 드래그하여 순서 변경",
     "show": "{{title}} 표시",
@@ -3537,15 +3533,9 @@
   },
   "shell": {
     "appHeader": {
-      "error": "오류",
-      "worksWithoutAServer": "서버 없이 사용 가능",
       "accountSwitch": "계정 {{account}}, 전환",
-      "search": "검색",
       "notificationsUnread": "알림, {{unread}}개 안 읽음",
-      "notifications": "알림",
-      "signedIn": "로그인됨",
-      "signedOut": "로그아웃됨",
-      "copyOnThis": "이 {{deviceWord}}에서 복사"
+      "notifications": "알림"
     },
     "bottomBar": {
       "home": "홈",
@@ -3555,8 +3545,41 @@
       "settings": "설정",
       "open": "{{label}}, {{count}}개 열림"
     },
-    "sideBar": {
-      "open": "{{label}}, {{count}}개 열림"
+    "search": "무엇이든 검색",
+    "sidebar": {
+      "pages": "페이지",
+      "pinnedPages": "고정된 페이지",
+      "allHosts": "모든 호스트",
+      "addHost": "호스트 추가",
+      "noFolder": "폴더 없음",
+      "hide": "사이드바 숨기기",
+      "show": "사이드바 표시",
+      "close": "{{title}} 닫기",
+      "hideUnder": "{{host}} 아래의 호스트 숨기기",
+      "showUnder": "{{host}} 아래의 호스트 표시",
+      "online": "온라인",
+      "offline": "오프라인",
+      "unknown": "확인 안 함"
+    },
+    "status": {
+      "idle": "아직 연결되지 않음",
+      "connecting": "연결 중",
+      "connected": "연결됨",
+      "connectedDelay": "연결됨, {{ms}}ms",
+      "reconnecting": "재연결 중",
+      "offline": "오프라인",
+      "failed": "실패",
+      "closed": "닫힘",
+      "files_other": "{{count}}개 파일",
+      "transfersFailed_other": "{{count}}개 전송 실패",
+      "connections_other": "{{count}}개 연결됨",
+      "tunnels_other": "{{count}}개 터널 활성화",
+      "disconnect": "{{name}} 연결 끊기",
+      "stopTunnel": "{{name}}의 터널 중지",
+      "stopTransfers": "{{name}}의 전송 중지",
+      "clearFailed": "실패한 전송 지우기",
+      "copyAddress": "주소 복사",
+      "disconnectHost": "연결 끊기"
     }
   },
   "tools": {

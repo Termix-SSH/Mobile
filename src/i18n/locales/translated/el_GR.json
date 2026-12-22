@@ -443,8 +443,6 @@
     "navigation": {
       "tabBar": {
         "connections": "Συνδέσεις",
-        "hideHostList": "Απόκρυψη λίστας υπολογιστών",
-        "showHostList": "Εμφάνιση λίστας υπολογιστών",
         "backToHosts": "Επιστροφή στους υπολογιστές",
         "showKeyboard": "Εμφάνιση πληκτρολογίου",
         "hideKeyboard": "Απόκρυψη πληκτρολογίου",
@@ -481,7 +479,6 @@
       "renameTab": "Μετονομασία καρτέλας",
       "leaveItEmptyToUse": "Αφήστε το κενό για να χρησιμοποιηθεί το όνομα του υπολογιστή."
     },
-    "resizeHostList": "Αλλαγή μεγέθους λίστας υπολογιστών",
     "resizeSplitView": "Αλλαγή μεγέθους διαιρεμένης προβολής",
     "connections": "Συνδέσεις",
     "shared": {
@@ -2316,7 +2313,6 @@
     "resetHome": "Επαναφορά Αρχικής Σελίδας;",
     "cardsGoBackToThe": "Οι κάρτες επιστρέφουν στην προεπιλεγμένη σειρά και στις κάρτες που εμφανίζονται.",
     "reset": "Επαναφορά",
-    "doneEditingHome": "Ολοκληρώθηκε η επεξεργασία της Αρχικής Σελίδας",
     "editHome": "Επεξεργασία Αρχικής Σελίδας",
     "dragToReorder": "Σύρετε το {{title}} για αναδιάταξη",
     "show": "Εμφάνιση {{title}}",
@@ -3559,15 +3555,9 @@
   },
   "shell": {
     "appHeader": {
-      "error": "Σφάλμα",
-      "worksWithoutAServer": "Λειτουργεί χωρίς διακομιστή",
       "accountSwitch": "Λογαριασμός {{account}}, εναλλαγή",
-      "search": "Αναζήτηση",
       "notificationsUnread": "Ειδοποιήσεις, {{unread}} μη αναγνωσμένες",
-      "notifications": "Ειδοποιήσεις",
-      "signedIn": "Συνδεδεμένος",
-      "signedOut": "Αποσυνδεδεμένος",
-      "copyOnThis": "Αντιγραφή σε αυτή τη {{deviceWord}}"
+      "notifications": "Ειδοποιήσεις"
     },
     "bottomBar": {
       "home": "Αρχική",
@@ -3577,8 +3567,45 @@
       "settings": "Ρυθμίσεις",
       "open": "{{label}}, {{count}} ανοιχτά"
     },
-    "sideBar": {
-      "open": "{{label}}, {{count}} ανοιχτά"
+    "search": "Βρείτε οτιδήποτε",
+    "sidebar": {
+      "pages": "Σελίδες",
+      "pinnedPages": "Στερεωμένες σελίδες",
+      "allHosts": "Όλοι οι hosts",
+      "addHost": "Προσθήκη host",
+      "noFolder": "Χωρίς φάκελο",
+      "hide": "Απόκρυψη της πλευρικής γραμμής",
+      "show": "Εμφάνιση της πλευρικής γραμμής",
+      "close": "Κλείσιμο {{title}}",
+      "hideUnder": "Απόκρυψη των hosts κάτω από το {{host}}",
+      "showUnder": "Εμφάνιση των hosts κάτω από το {{host}}",
+      "online": "σε σύνδεση",
+      "offline": "εκτός σύνδεσης",
+      "unknown": "δεν έχει ελεγχθεί"
+    },
+    "status": {
+      "idle": "Δεν έχει συνδεθεί ακόμη",
+      "connecting": "Σύνδεση",
+      "connected": "Συνδεδεμένο",
+      "connectedDelay": "Συνδεδεμένο, {{ms}} ms",
+      "reconnecting": "Επανασύνδεση",
+      "offline": "Εκτός σύνδεσης",
+      "failed": "Αποτυχία",
+      "closed": "Κλειστό",
+      "files_one": "{{count}} αρχείο",
+      "files_other": "{{count}} αρχεία",
+      "transfersFailed_one": "{{count}} μεταφορά απέτυχε",
+      "transfersFailed_other": "{{count}} μεταφορές απέτυχαν",
+      "connections_one": "{{count}} συνδεδεμένο",
+      "connections_other": "{{count}} συνδεδεμένα",
+      "tunnels_one": "{{count}} tunnel ενεργό",
+      "tunnels_other": "{{count}} tunnels ενεργά",
+      "disconnect": "Αποσύνδεση {{name}}",
+      "stopTunnel": "Διακοπή του tunnel στο {{name}}",
+      "stopTransfers": "Διακοπή των μεταφορών στο {{name}}",
+      "clearFailed": "Εκκαθάριση αποτυχημένων μεταφορών",
+      "copyAddress": "Αντιγραφή διεύθυνσης",
+      "disconnectHost": "Αποσύνδεση"
     }
   },
   "tools": {

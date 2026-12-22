@@ -441,8 +441,6 @@
     "navigation": {
       "tabBar": {
         "connections": "Sambungan",
-        "hideHostList": "Sembunyikan senarai hos",
-        "showHostList": "Paparkan senarai hos",
         "backToHosts": "Kembali ke hos",
         "showKeyboard": "Paparkan papan kekunci",
         "hideKeyboard": "Sembunyikan papan kekunci",
@@ -479,7 +477,6 @@
       "renameTab": "Namakan semula tab",
       "leaveItEmptyToUse": "Biarkan kosong untuk menggunakan nama hos."
     },
-    "resizeHostList": "Ubah saiz senarai hos",
     "resizeSplitView": "Ubah saiz pandangan bahagi",
     "connections": "Sambungan",
     "shared": {
@@ -2302,7 +2299,6 @@
     "resetHome": "Set Semula Laman Utama?",
     "cardsGoBackToThe": "Kad akan kembali ke susunan dan paparan asal.",
     "reset": "Set Semula",
-    "doneEditingHome": "Selesai menyunting Laman Utama",
     "editHome": "Sunting Laman Utama",
     "dragToReorder": "Seret {{title}} untuk menyusun semula",
     "show": "Paparkan {{title}}",
@@ -3538,15 +3534,9 @@
   },
   "shell": {
     "appHeader": {
-      "error": "Ralat",
-      "worksWithoutAServer": "Berfungsi tanpa pelayan",
       "accountSwitch": "Akaun {{account}}, tukar",
-      "search": "Cari",
       "notificationsUnread": "Pemberitahuan, {{unread}} belum dibaca",
-      "notifications": "Pemberitahuan",
-      "signedIn": "Telah log masuk",
-      "signedOut": "Telah log keluar",
-      "copyOnThis": "Salin pada {{deviceWord}} ini"
+      "notifications": "Pemberitahuan"
     },
     "bottomBar": {
       "home": "Laman Utama",
@@ -3556,8 +3546,41 @@
       "settings": "Tetapan",
       "open": "{{label}}, {{count}} dibuka"
     },
-    "sideBar": {
-      "open": "{{label}}, {{count}} dibuka"
+    "search": "Cari apa sahaja",
+    "sidebar": {
+      "pages": "Halaman",
+      "pinnedPages": "Halaman disemat",
+      "allHosts": "Semua hos",
+      "addHost": "Tambah hos",
+      "noFolder": "Tiada folder",
+      "hide": "Sembunyikan bar sisi",
+      "show": "Paparkan bar sisi",
+      "close": "Tutup {{title}}",
+      "hideUnder": "Sembunyikan hos di bawah {{host}}",
+      "showUnder": "Paparkan hos di bawah {{host}}",
+      "online": "dalam talian",
+      "offline": "luar talian",
+      "unknown": "belum disemak"
+    },
+    "status": {
+      "idle": "Belum disambungkan",
+      "connecting": "Menyambung",
+      "connected": "Disambungkan",
+      "connectedDelay": "Disambungkan, {{ms}} ms",
+      "reconnecting": "Menyambung semula",
+      "offline": "Luar talian",
+      "failed": "Gagal",
+      "closed": "Ditutup",
+      "files_other": "{{count}} fail",
+      "transfersFailed_other": "{{count}} pemindahan gagal",
+      "connections_other": "{{count}} disambungkan",
+      "tunnels_other": "{{count}} terowong aktif",
+      "disconnect": "Putuskan sambungan {{name}}",
+      "stopTunnel": "Hentikan terowong pada {{name}}",
+      "stopTransfers": "Hentikan pemindahan pada {{name}}",
+      "clearFailed": "Kosongkan pemindahan yang gagal",
+      "copyAddress": "Salin alamat",
+      "disconnectHost": "Putuskan sambungan"
     }
   },
   "tools": {

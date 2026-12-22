@@ -443,8 +443,6 @@
     "navigation": {
       "tabBar": {
         "connections": "Verbindings",
-        "hideHostList": "Versteek gasheerlys",
-        "showHostList": "Wys gasheerlys",
         "backToHosts": "Terug na gasheer",
         "showKeyboard": "Wys toetsbord",
         "hideKeyboard": "Versteek toetsbord",
@@ -481,7 +479,6 @@
       "renameTab": "Hernoem tab",
       "leaveItEmptyToUse": "Laat dit leeg om die gasheer se naam te gebruik."
     },
-    "resizeHostList": "Verander grootte van gasheerlys",
     "resizeSplitView": "Verander grootte van gesplete aansig",
     "connections": "Verbindings",
     "shared": {
@@ -2316,7 +2313,6 @@
     "resetHome": "Herstel Tuis?",
     "cardsGoBackToThe": "Kaarte gaan terug na die standaardvolgorde en vertoonde kaarte.",
     "reset": "Herstel",
-    "doneEditingHome": "Klaar met redigeer Tuis",
     "editHome": "Redigeer Tuis",
     "dragToReorder": "Sleep {{title}} om te herskik",
     "show": "Wys {{title}}",
@@ -3559,15 +3555,9 @@
   },
   "shell": {
     "appHeader": {
-      "error": "Fout",
-      "worksWithoutAServer": "Werk sonder 'n bediener",
       "accountSwitch": "Rekening {{account}}, skakel oor",
-      "search": "Soek",
       "notificationsUnread": "Kennisgewings, {{unread}} ongelees",
-      "notifications": "Kennisgewings",
-      "signedIn": "Aangemeld",
-      "signedOut": "Afgemeld",
-      "copyOnThis": "Kopieer op hierdie {{deviceWord}}"
+      "notifications": "Kennisgewings"
     },
     "bottomBar": {
       "home": "Tuis",
@@ -3577,8 +3567,45 @@
       "settings": "Instellings",
       "open": "{{label}}, {{count}} oop"
     },
-    "sideBar": {
-      "open": "{{label}}, {{count}} oop"
+    "search": "Vind enigiets",
+    "sidebar": {
+      "pages": "Bladsye",
+      "pinnedPages": "Vastgemaakte bladsye",
+      "allHosts": "Alle gasheërs",
+      "addHost": "Voeg gasheer by",
+      "noFolder": "Geen gids nie",
+      "hide": "Versteek die sybalk",
+      "show": "Wys die sybalk",
+      "close": "Maak {{title}} toe",
+      "hideUnder": "Versteek die gasheërs onder {{host}}",
+      "showUnder": "Wys die gasheërs onder {{host}}",
+      "online": "aanlyn",
+      "offline": "aflyn",
+      "unknown": "nie gecontroleer nie"
+    },
+    "status": {
+      "idle": "Nog nie gekoppel nie",
+      "connecting": "Koppel tans",
+      "connected": "Gekoppel",
+      "connectedDelay": "Gekoppel, {{ms}} ms",
+      "reconnecting": "Herkoppel tans",
+      "offline": "Aflyn",
+      "failed": "Misluk",
+      "closed": "Gesluit",
+      "files_one": "{{count}} lêer",
+      "files_other": "{{count}} lêers",
+      "transfersFailed_one": "{{count}} oordrag misluk",
+      "transfersFailed_other": "{{count}} oordragte misluk",
+      "connections_one": "{{count}} gekoppel",
+      "connections_other": "{{count}} gekoppel",
+      "tunnels_one": "{{count}} tunnel aan",
+      "tunnels_other": "{{count}} tunnels aan",
+      "disconnect": "Ontkoppel {{name}}",
+      "stopTunnel": "Stop die tunnel op {{name}}",
+      "stopTransfers": "Stop die oordragte op {{name}}",
+      "clearFailed": "Vee mislukte oordragte uit",
+      "copyAddress": "Kopieer adres",
+      "disconnectHost": "Ontkoppel"
     }
   },
   "tools": {

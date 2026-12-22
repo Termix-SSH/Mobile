@@ -443,8 +443,6 @@
     "navigation": {
       "tabBar": {
         "connections": "সংযোগ",
-        "hideHostList": "হোস্ট তালিকা লুকান",
-        "showHostList": "হোস্ট তালিকা দেখান",
         "backToHosts": "হোস্টে ফিরে যান",
         "showKeyboard": "কীবোর্ড দেখান",
         "hideKeyboard": "কীবোর্ড লুকান",
@@ -481,7 +479,6 @@
       "renameTab": "ট্যাবের নাম পরিবর্তন করুন",
       "leaveItEmptyToUse": "হোস্টের নাম ব্যবহার করতে এটি খালি রাখুন।"
     },
-    "resizeHostList": "হোস্ট তালিকার আকার পরিবর্তন করুন",
     "resizeSplitView": "স্প্লিট ভিউয়ের আকার পরিবর্তন করুন",
     "connections": "সংযোগ",
     "shared": {
@@ -2316,7 +2313,6 @@
     "resetHome": "হোম রিসেট করবেন?",
     "cardsGoBackToThe": "কার্ডগুলো ডিফল্ট ক্রম এবং প্রদর্শিত কার্ডে ফিরে যাবে।",
     "reset": "রিসেট",
-    "doneEditingHome": "হোম সম্পাদনা সম্পন্ন",
     "editHome": "হোম সম্পাদনা",
     "dragToReorder": "ক্রম পরিবর্তন করতে {{title}} টেনে আনুন",
     "show": "{{title}} দেখান",
@@ -3559,15 +3555,9 @@
   },
   "shell": {
     "appHeader": {
-      "error": "ত্রুটি",
-      "worksWithoutAServer": "সার্ভার ছাড়াই কাজ করে",
       "accountSwitch": "অ্যাকাউন্ট {{account}}, পরিবর্তন করুন",
-      "search": "অনুসন্ধান",
       "notificationsUnread": "বিজ্ঞপ্তি, {{unread}}টি পড়া হয়নি",
-      "notifications": "বিজ্ঞপ্তি",
-      "signedIn": "সাইন ইন করা হয়েছে",
-      "signedOut": "সাইন আউট করা হয়েছে",
-      "copyOnThis": "এই {{deviceWord}}-এ কপি করুন"
+      "notifications": "বিজ্ঞপ্তি"
     },
     "bottomBar": {
       "home": "হোম",
@@ -3577,8 +3567,45 @@
       "settings": "সেটিংস",
       "open": "{{label}}, {{count}}টি খোলা আছে"
     },
-    "sideBar": {
-      "open": "{{label}}, {{count}}টি খোলা আছে"
+    "search": "কিছুই খুঁজুন",
+    "sidebar": {
+      "pages": "পেজ",
+      "pinnedPages": "পিন করা পেজ",
+      "allHosts": "সব হোস্ট",
+      "addHost": "হোস্ট যোগ করুন",
+      "noFolder": "কোনো ফোল্ডার নেই",
+      "hide": "সাইডবার লুকান",
+      "show": "সাইডবার দেখান",
+      "close": "{{title}} বন্ধ করুন",
+      "hideUnder": "{{host}} এর নিচের হোস্টগুলো লুকান",
+      "showUnder": "{{host}} এর নিচের হোস্টগুলো দেখান",
+      "online": "অনলাইন",
+      "offline": "অফলাইন",
+      "unknown": "চেক করা হয়নি"
+    },
+    "status": {
+      "idle": "এখনো সংযুক্ত নয়",
+      "connecting": "সংযুক্ত হচ্ছে",
+      "connected": "সংযুক্ত",
+      "connectedDelay": "সংযুক্ত, {{ms}} মি.সে.",
+      "reconnecting": "আবার সংযুক্ত হচ্ছে",
+      "offline": "অফলাইন",
+      "failed": "ব্যর্থ",
+      "closed": "বন্ধ",
+      "files_one": "{{count}} ফাইল",
+      "files_other": "{{count}} ফাইল",
+      "transfersFailed_one": "{{count}} ট্রান্সফার ব্যর্থ হয়েছে",
+      "transfersFailed_other": "{{count}} ট্রান্সফার ব্যর্থ হয়েছে",
+      "connections_one": "{{count}} সংযুক্ত",
+      "connections_other": "{{count}} সংযুক্ত",
+      "tunnels_one": "{{count}} টানেল চালু",
+      "tunnels_other": "{{count}} টানেল চালু",
+      "disconnect": "{{name}} ডিসকানেক্ট করুন",
+      "stopTunnel": "{{name}} এ টানেল বন্ধ করুন",
+      "stopTransfers": "{{name}} এ ট্রান্সফার বন্ধ করুন",
+      "clearFailed": "ব্যর্থ ট্রান্সফার মুছুন",
+      "copyAddress": "ঠিকানা কপি করুন",
+      "disconnectHost": "ডিসকানেক্ট করুন"
     }
   },
   "tools": {

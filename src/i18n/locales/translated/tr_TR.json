@@ -443,8 +443,6 @@
     "navigation": {
       "tabBar": {
         "connections": "Bağlantılar",
-        "hideHostList": "Ana bilgisayar listesini gizle",
-        "showHostList": "Ana bilgisayar listesini göster",
         "backToHosts": "Ana bilgisayarlara geri dön",
         "showKeyboard": "Klavyeyi göster",
         "hideKeyboard": "Klavyeyi gizle",
@@ -481,7 +479,6 @@
       "renameTab": "Sekmeyi yeniden adlandır",
       "leaveItEmptyToUse": "Ana bilgisayarın adını kullanmak için boş bırakın."
     },
-    "resizeHostList": "Ana bilgisayar listesini yeniden boyutlandır",
     "resizeSplitView": "Bölünmüş görünümü yeniden boyutlandır",
     "connections": "Bağlantılar",
     "shared": {
@@ -2316,7 +2313,6 @@
     "resetHome": "Ana Sayfa Sıfırlansın mı?",
     "cardsGoBackToThe": "Kartlar varsayılan sıraya ve görünen kartlara döner.",
     "reset": "Sıfırla",
-    "doneEditingHome": "Ana Sayfa düzenlemesi tamamlandı",
     "editHome": "Ana Sayfayı Düzenle",
     "dragToReorder": "Sıralamayı değiştirmek için {{title}} sürükleyin",
     "show": "{{title}} göster",
@@ -3559,15 +3555,9 @@
   },
   "shell": {
     "appHeader": {
-      "error": "Hata",
-      "worksWithoutAServer": "Sunucu olmadan çalışır",
       "accountSwitch": "{{account}} hesabı, değiştir",
-      "search": "Ara",
       "notificationsUnread": "Bildirimler, {{unread}} okunmamış",
-      "notifications": "Bildirimler",
-      "signedIn": "Giriş yapıldı",
-      "signedOut": "Çıkış yapıldı",
-      "copyOnThis": "Bu {{deviceWord}}'da kopyala"
+      "notifications": "Bildirimler"
     },
     "bottomBar": {
       "home": "Ana Sayfa",
@@ -3577,8 +3567,45 @@
       "settings": "Ayarlar",
       "open": "{{label}}, {{count}} açık"
     },
-    "sideBar": {
-      "open": "{{label}}, {{count}} açık"
+    "search": "Herhangi bir şeyi bul",
+    "sidebar": {
+      "pages": "Sayfalar",
+      "pinnedPages": "Sabitlenmiş sayfalar",
+      "allHosts": "Tüm sunucular",
+      "addHost": "Sunucu ekle",
+      "noFolder": "Klasör yok",
+      "hide": "Kenar çubuğunu gizle",
+      "show": "Kenar çubuğunu göster",
+      "close": "{{title}} kapat",
+      "hideUnder": "{{host}} altındaki sunucuları gizle",
+      "showUnder": "{{host}} altındaki sunucuları göster",
+      "online": "çevrimiçi",
+      "offline": "çevrimdışı",
+      "unknown": "kontrol edilmedi"
+    },
+    "status": {
+      "idle": "Henüz bağlanılmadı",
+      "connecting": "Bağlanıyor",
+      "connected": "Bağlandı",
+      "connectedDelay": "Bağlandı, {{ms}} ms",
+      "reconnecting": "Yeniden bağlanıyor",
+      "offline": "Çevrimdışı",
+      "failed": "Başarısız",
+      "closed": "Kapatıldı",
+      "files_one": "{{count}} dosya",
+      "files_other": "{{count}} dosya",
+      "transfersFailed_one": "{{count}} aktarım başarısız",
+      "transfersFailed_other": "{{count}} aktarım başarısız",
+      "connections_one": "{{count}} bağlı",
+      "connections_other": "{{count}} bağlı",
+      "tunnels_one": "{{count}} tünel aktif",
+      "tunnels_other": "{{count}} tünel aktif",
+      "disconnect": "{{name}} bağlantısını kes",
+      "stopTunnel": "{{name}} üzerindeki tüneli durdur",
+      "stopTransfers": "{{name}} üzerindeki aktarımları durdur",
+      "clearFailed": "Başarısız aktarımları temizle",
+      "copyAddress": "Adresi kopyala",
+      "disconnectHost": "Bağlantıyı kes"
     }
   },
   "tools": {

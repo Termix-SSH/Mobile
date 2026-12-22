@@ -447,8 +447,6 @@
     "navigation": {
       "tabBar": {
         "connections": "Připojení",
-        "hideHostList": "Skrýt seznam hostitelů",
-        "showHostList": "Zobrazit seznam hostitelů",
         "backToHosts": "Zpět na hostitele",
         "showKeyboard": "Zobrazit klávesnici",
         "hideKeyboard": "Skrýt klávesnici",
@@ -485,7 +483,6 @@
       "renameTab": "Přejmenovat kartu",
       "leaveItEmptyToUse": "Pokud chcete použít název hostitele, nechte prázdné."
     },
-    "resizeHostList": "Změnit velikost seznamu hostitelů",
     "resizeSplitView": "Změnit velikost rozděleného zobrazení",
     "connections": "Připojení",
     "shared": {
@@ -2344,7 +2341,6 @@
     "resetHome": "Obnovit domovskou stránku?",
     "cardsGoBackToThe": "Karty se vrátí do výchozího pořadí a zobrazených karet.",
     "reset": "Obnovit",
-    "doneEditingHome": "Úprava domovské stránky dokončena",
     "editHome": "Upravit domovskou stránku",
     "dragToReorder": "Přetáhněte {{title}} pro změnu pořadí",
     "show": "Zobrazit {{title}}",
@@ -3601,15 +3597,9 @@
   },
   "shell": {
     "appHeader": {
-      "error": "Chyba",
-      "worksWithoutAServer": "Funguje bez serveru",
       "accountSwitch": "Účet {{account}}, přepnout",
-      "search": "Hledat",
       "notificationsUnread": "Oznámení, {{unread}} nepřečtených",
-      "notifications": "Oznámení",
-      "signedIn": "Přihlášen",
-      "signedOut": "Odhlášen",
-      "copyOnThis": "Kopírovat na toto {{deviceWord}}"
+      "notifications": "Oznámení"
     },
     "bottomBar": {
       "home": "Domů",
@@ -3619,8 +3609,53 @@
       "settings": "Nastavení",
       "open": "{{label}}, {{count}} otevřených"
     },
-    "sideBar": {
-      "open": "{{label}}, {{count}} otevřených"
+    "search": "Najít cokoliv",
+    "sidebar": {
+      "pages": "Stránky",
+      "pinnedPages": "Připnuté stránky",
+      "allHosts": "Všechny hosty",
+      "addHost": "Přidat hosta",
+      "noFolder": "Žádná složka",
+      "hide": "Skrýt postranní panel",
+      "show": "Zobrazit postranní panel",
+      "close": "Zavřít {{title}}",
+      "hideUnder": "Skrýt hosty pod {{host}}",
+      "showUnder": "Zobrazit hosty pod {{host}}",
+      "online": "online",
+      "offline": "offline",
+      "unknown": "neověřeno"
+    },
+    "status": {
+      "idle": "Zatím nepřipojeno",
+      "connecting": "Připojování",
+      "connected": "Připojeno",
+      "connectedDelay": "Připojeno, {{ms}} ms",
+      "reconnecting": "Obnovování připojení",
+      "offline": "Offline",
+      "failed": "Selhalo",
+      "closed": "Uzavřeno",
+      "files_one": "{{count}} soubor",
+      "files_few": "{{count}} soubory",
+      "files_many": "{{count}} souborů",
+      "files_other": "{{count}} souborů",
+      "transfersFailed_one": "{{count}} přenos selhal",
+      "transfersFailed_few": "{{count}} přenosy selhaly",
+      "transfersFailed_many": "{{count}} přenosů selhalo",
+      "transfersFailed_other": "{{count}} přenosů selhalo",
+      "connections_one": "{{count}} připojeno",
+      "connections_few": "{{count}} připojeno",
+      "connections_many": "{{count}} připojeno",
+      "connections_other": "{{count}} připojeno",
+      "tunnels_one": "{{count}} tunel aktivní",
+      "tunnels_few": "{{count}} tunely aktivní",
+      "tunnels_many": "{{count}} tunelů aktivních",
+      "tunnels_other": "{{count}} tunelů aktivních",
+      "disconnect": "Odpojit {{name}}",
+      "stopTunnel": "Zastavit tunel na {{name}}",
+      "stopTransfers": "Zastavit přenosy na {{name}}",
+      "clearFailed": "Vymazat selhalé přenosy",
+      "copyAddress": "Kopírovat adresu",
+      "disconnectHost": "Odpojit"
     }
   },
   "tools": {

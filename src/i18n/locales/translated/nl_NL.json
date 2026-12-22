@@ -443,8 +443,6 @@
     "navigation": {
       "tabBar": {
         "connections": "Verbindingen",
-        "hideHostList": "Hostlijst verbergen",
-        "showHostList": "Hostlijst tonen",
         "backToHosts": "Terug naar hosts",
         "showKeyboard": "Toetsenbord tonen",
         "hideKeyboard": "Toetsenbord verbergen",
@@ -481,7 +479,6 @@
       "renameTab": "Tabblad hernoemen",
       "leaveItEmptyToUse": "Laat het leeg om de naam van de host te gebruiken."
     },
-    "resizeHostList": "Grootte hostlijst aanpassen",
     "resizeSplitView": "Grootte gesplitst weergave aanpassen",
     "connections": "Verbindingen",
     "shared": {
@@ -2316,7 +2313,6 @@
     "resetHome": "Startpagina resetten?",
     "cardsGoBackToThe": "Kaarten keren terug naar de standaardvolgorde en de standaardweergave.",
     "reset": "Resetten",
-    "doneEditingHome": "Startpagina bewerken voltooid",
     "editHome": "Startpagina bewerken",
     "dragToReorder": "Sleep {{title}} om de volgorde te wijzigen",
     "show": "{{title}} tonen",
@@ -3559,15 +3555,9 @@
   },
   "shell": {
     "appHeader": {
-      "error": "Fout",
-      "worksWithoutAServer": "Werkt zonder server",
       "accountSwitch": "Account {{account}}, wisselen",
-      "search": "Zoeken",
       "notificationsUnread": "Meldingen, {{unread}} ongelezen",
-      "notifications": "Meldingen",
-      "signedIn": "Aangemeld",
-      "signedOut": "Afmeld",
-      "copyOnThis": "Kopiëren op dit {{deviceWord}}"
+      "notifications": "Meldingen"
     },
     "bottomBar": {
       "home": "Home",
@@ -3577,8 +3567,45 @@
       "settings": "Instellingen",
       "open": "{{label}}, {{count}} open"
     },
-    "sideBar": {
-      "open": "{{label}}, {{count}} open"
+    "search": "Zoek alles",
+    "sidebar": {
+      "pages": "Pagina's",
+      "pinnedPages": "Vastgemaakte pagina's",
+      "allHosts": "Alle hosts",
+      "addHost": "Host toevoegen",
+      "noFolder": "Geen map",
+      "hide": "Zijbalk verbergen",
+      "show": "Zijbalk tonen",
+      "close": "Sluit {{title}}",
+      "hideUnder": "Verberg de hosts onder {{host}}",
+      "showUnder": "Toon de hosts onder {{host}}",
+      "online": "online",
+      "offline": "offline",
+      "unknown": "niet gecontroleerd"
+    },
+    "status": {
+      "idle": "Nog niet verbonden",
+      "connecting": "Verbinden",
+      "connected": "Verbonden",
+      "connectedDelay": "Verbonden, {{ms}} ms",
+      "reconnecting": "Opnieuw verbinden",
+      "offline": "Offline",
+      "failed": "Mislukt",
+      "closed": "Gesloten",
+      "files_one": "{{count}} bestand",
+      "files_other": "{{count}} bestanden",
+      "transfersFailed_one": "{{count}} overdracht mislukt",
+      "transfersFailed_other": "{{count}} overdrachten mislukt",
+      "connections_one": "{{count}} verbonden",
+      "connections_other": "{{count}} verbonden",
+      "tunnels_one": "{{count}} tunnel actief",
+      "tunnels_other": "{{count}} tunnels actief",
+      "disconnect": "Verbinding verbreken met {{name}}",
+      "stopTunnel": "Stop de tunnel op {{name}}",
+      "stopTransfers": "Stop de overdrachten op {{name}}",
+      "clearFailed": "Wis mislukte overdrachten",
+      "copyAddress": "Adres kopiëren",
+      "disconnectHost": "Verbinding verbreken"
     }
   },
   "tools": {

@@ -441,8 +441,6 @@
     "navigation": {
       "tabBar": {
         "connections": "การเชื่อมต่อ",
-        "hideHostList": "ซ่อนรายการโฮสต์",
-        "showHostList": "แสดงรายการโฮสต์",
         "backToHosts": "กลับไปยังโฮสต์",
         "showKeyboard": "แสดงแป้นพิมพ์",
         "hideKeyboard": "ซ่อนแป้นพิมพ์",
@@ -479,7 +477,6 @@
       "renameTab": "เปลี่ยนชื่อแท็บ",
       "leaveItEmptyToUse": "เว้นว่างไว้เพื่อใช้ชื่อโฮสต์"
     },
-    "resizeHostList": "ปรับขนาดรายการโฮสต์",
     "resizeSplitView": "ปรับขนาดมุมมองแยก",
     "connections": "การเชื่อมต่อ",
     "shared": {
@@ -2302,7 +2299,6 @@
     "resetHome": "รีเซ็ตหน้าหลักหรือไม่",
     "cardsGoBackToThe": "การ์ดจะกลับไปยังลำดับเริ่มต้นและการ์ดที่แสดง",
     "reset": "รีเซ็ต",
-    "doneEditingHome": "เสร็จสิ้นการแก้ไขหน้าหลัก",
     "editHome": "แก้ไขหน้าหลัก",
     "dragToReorder": "ลาก {{title}} เพื่อเรียงลำดับใหม่",
     "show": "แสดง {{title}}",
@@ -3538,15 +3534,9 @@
   },
   "shell": {
     "appHeader": {
-      "error": "ข้อผิดพลาด",
-      "worksWithoutAServer": "ใช้งานได้โดยไม่ต้องใช้เซิร์ฟเวอร์",
       "accountSwitch": "บัญชี {{account}} เปลี่ยนบัญชี",
-      "search": "ค้นหา",
       "notificationsUnread": "การแจ้งเตือน, มี {{unread}} รายการที่ยังไม่ได้อ่าน",
-      "notifications": "การแจ้งเตือน",
-      "signedIn": "เข้าสู่ระบบแล้ว",
-      "signedOut": "ออกจากระบบแล้ว",
-      "copyOnThis": "คัดลอกบน {{deviceWord}} นี้"
+      "notifications": "การแจ้งเตือน"
     },
     "bottomBar": {
       "home": "หน้าแรก",
@@ -3556,8 +3546,41 @@
       "settings": "การตั้งค่า",
       "open": "{{label}}, เปิดอยู่ {{count}} รายการ"
     },
-    "sideBar": {
-      "open": "{{label}}, เปิดอยู่ {{count}} รายการ"
+    "search": "ค้นหาสิ่งใดก็ได้",
+    "sidebar": {
+      "pages": "หน้า",
+      "pinnedPages": "หน้าที่ถูกปักหมุด",
+      "allHosts": "โฮสต์ทั้งหมด",
+      "addHost": "เพิ่มโฮสต์",
+      "noFolder": "ไม่มีโฟลเดอร์",
+      "hide": "ซ่อนแถบด้านข้าง",
+      "show": "แสดงแถบด้านข้าง",
+      "close": "ปิด {{title}}",
+      "hideUnder": "ซ่อนโฮสต์ภายใต้ {{host}}",
+      "showUnder": "แสดงโฮสต์ภายใต้ {{host}}",
+      "online": "ออนไลน์",
+      "offline": "ออฟไลน์",
+      "unknown": "ยังไม่ตรวจสอบ"
+    },
+    "status": {
+      "idle": "ยังไม่ได้เชื่อมต่อ",
+      "connecting": "กำลังเชื่อมต่อ",
+      "connected": "เชื่อมต่อแล้ว",
+      "connectedDelay": "เชื่อมต่อแล้ว, {{ms}} ms",
+      "reconnecting": "กำลังเชื่อมต่อใหม่",
+      "offline": "ออฟไลน์",
+      "failed": "ล้มเหลว",
+      "closed": "ปิดแล้ว",
+      "files_other": "{{count}} ไฟล์",
+      "transfersFailed_other": "การถ่ายโอนล้มเหลว {{count}} รายการ",
+      "connections_other": "เชื่อมต่อแล้ว {{count}} รายการ",
+      "tunnels_other": "เปิดอุโมงค์อยู่ {{count}} รายการ",
+      "disconnect": "ตัดการเชื่อมต่อ {{name}}",
+      "stopTunnel": "หยุดอุโมงค์บน {{name}}",
+      "stopTransfers": "หยุดการถ่ายโอนบน {{name}}",
+      "clearFailed": "ล้างการถ่ายโอนที่ล้มเหลว",
+      "copyAddress": "คัดลอกที่อยู่",
+      "disconnectHost": "ตัดการเชื่อมต่อ"
     }
   },
   "tools": {

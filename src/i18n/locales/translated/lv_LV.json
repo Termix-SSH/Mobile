@@ -445,8 +445,6 @@
     "navigation": {
       "tabBar": {
         "connections": "Savienojumi",
-        "hideHostList": "Paslēpt serveru sarakstu",
-        "showHostList": "Rādīt serveru sarakstu",
         "backToHosts": "Atpakaļ pie serveriem",
         "showKeyboard": "Rādīt tastatūru",
         "hideKeyboard": "Paslēpt tastatūru",
@@ -483,7 +481,6 @@
       "renameTab": "Pārdēvēt cilni",
       "leaveItEmptyToUse": "Atstājiet tukšu, lai izmantotu servera nosaukumu."
     },
-    "resizeHostList": "Mainīt serveru saraksta izmēru",
     "resizeSplitView": "Mainīt sadalītā skata izmēru",
     "connections": "Savienojumi",
     "shared": {
@@ -2330,7 +2327,6 @@
     "resetHome": "Atiestatīt sākumlapu?",
     "cardsGoBackToThe": "Kartiņas tiek atgrieztas noklusējuma secībā un rādāmajās kartiņās.",
     "reset": "Atiestatīt",
-    "doneEditingHome": "Sākumlapas rediģēšana pabeigta",
     "editHome": "Rediģēt sākumlapu",
     "dragToReorder": "Velciet {{title}}, lai pārkārtotu",
     "show": "Rādīt {{title}}",
@@ -3580,15 +3576,9 @@
   },
   "shell": {
     "appHeader": {
-      "error": "Kļūda",
-      "worksWithoutAServer": "Strādā bez servera",
       "accountSwitch": "Konts {{account}}, pārslēgt",
-      "search": "Meklēt",
       "notificationsUnread": "Paziņojumi, {{unread}} nolasīti",
-      "notifications": "Paziņojumi",
-      "signedIn": "Pieslēdzies",
-      "signedOut": "Atslēdzies",
-      "copyOnThis": "Kopēt uz šo {{deviceWord}}"
+      "notifications": "Paziņojumi"
     },
     "bottomBar": {
       "home": "Sākums",
@@ -3598,8 +3588,49 @@
       "settings": "Iestatījumi",
       "open": "{{label}}, {{count}} atvērts"
     },
-    "sideBar": {
-      "open": "{{label}}, {{count}} atvērts"
+    "search": "Atrast jebko",
+    "sidebar": {
+      "pages": "Lapas",
+      "pinnedPages": "Piespraustās lapas",
+      "allHosts": "Visi mezgli",
+      "addHost": "Pievienot mezglu",
+      "noFolder": "Nav mapes",
+      "hide": "Paslēpt sānjoslu",
+      "show": "Rādīt sānjoslu",
+      "close": "Aizvērt {{title}}",
+      "hideUnder": "Paslēpt mezglus zem {{host}}",
+      "showUnder": "Rādīt mezglus zem {{host}}",
+      "online": "tiešsaistē",
+      "offline": "bezsaistē",
+      "unknown": "nav pārbaudīts"
+    },
+    "status": {
+      "idle": "Vēl nav savienots",
+      "connecting": "Savieno",
+      "connected": "Savienots",
+      "connectedDelay": "Savienots, {{ms}} ms",
+      "reconnecting": "Atkārtoti savieno",
+      "offline": "Bezsaistē",
+      "failed": "Neizdevās",
+      "closed": "Aizvērts",
+      "files_zero": "0 faili",
+      "files_one": "{{count}} fails",
+      "files_other": "{{count}} faili",
+      "transfersFailed_zero": "0 pārraides neizdevās",
+      "transfersFailed_one": "{{count}} pārraide neizdevās",
+      "transfersFailed_other": "{{count}} pārraides neizdevās",
+      "connections_zero": "0 savienoti",
+      "connections_one": "{{count}} savienots",
+      "connections_other": "{{count}} savienoti",
+      "tunnels_zero": "0 tuneļi ieslēgti",
+      "tunnels_one": "{{count}} tuneļis ieslēgts",
+      "tunnels_other": "{{count}} tuneļi ieslēgti",
+      "disconnect": "Atvienot {{name}}",
+      "stopTunnel": "Apturēt tuneļi uz {{name}}",
+      "stopTransfers": "Apturēt pārraides uz {{name}}",
+      "clearFailed": "Notīrīt neizdevušās pārraides",
+      "copyAddress": "Kopēt adresi",
+      "disconnectHost": "Atvienot"
     }
   },
   "tools": {

@@ -445,8 +445,6 @@
     "navigation": {
       "tabBar": {
         "connections": "Conexiuni",
-        "hideHostList": "Ascunde lista de gazde",
-        "showHostList": "Afișează lista de gazde",
         "backToHosts": "Înapoi la gazde",
         "showKeyboard": "Afișează tastatura",
         "hideKeyboard": "Ascunde tastatura",
@@ -483,7 +481,6 @@
       "renameTab": "Redenumește fila",
       "leaveItEmptyToUse": "Lasă gol pentru a folosi numele gazdei."
     },
-    "resizeHostList": "Redimensionează lista de gazde",
     "resizeSplitView": "Redimensionează vizualizarea împărțită",
     "connections": "Conexiuni",
     "shared": {
@@ -2330,7 +2327,6 @@
     "resetHome": "Resetezi pagina principală?",
     "cardsGoBackToThe": "Cardurile revin la ordinea implicită și la setarea vizibilității inițiale.",
     "reset": "Resetează",
-    "doneEditingHome": "Finalizare editare pagină principală",
     "editHome": "Editează pagina principală",
     "dragToReorder": "Trage {{title}} pentru a rearanja",
     "show": "Afișează {{title}}",
@@ -3580,15 +3576,9 @@
   },
   "shell": {
     "appHeader": {
-      "error": "Eroare",
-      "worksWithoutAServer": "Funcționează fără un server",
       "accountSwitch": "Contul {{account}}, comută",
-      "search": "Caută",
       "notificationsUnread": "Notificări, {{unread}} necitite",
-      "notifications": "Notificări",
-      "signedIn": "Autentificat",
-      "signedOut": "Deconectat",
-      "copyOnThis": "Copiază pe acest {{deviceWord}}"
+      "notifications": "Notificări"
     },
     "bottomBar": {
       "home": "Acasă",
@@ -3598,8 +3588,49 @@
       "settings": "Setări",
       "open": "{{label}}, {{count}} deschise"
     },
-    "sideBar": {
-      "open": "{{label}}, {{count}} deschise"
+    "search": "Caută orice",
+    "sidebar": {
+      "pages": "Pagini",
+      "pinnedPages": "Pagini fixate",
+      "allHosts": "Toate gazdele",
+      "addHost": "Adaugă gazdă",
+      "noFolder": "Fără dosar",
+      "hide": "Ascunde bara laterală",
+      "show": "Afișează bara laterală",
+      "close": "Închide {{title}}",
+      "hideUnder": "Ascunde gazdele din {{host}}",
+      "showUnder": "Afișează gazdele din {{host}}",
+      "online": "online",
+      "offline": "offline",
+      "unknown": "neverificat"
+    },
+    "status": {
+      "idle": "Nu este conectat încă",
+      "connecting": "Se conectează",
+      "connected": "Conectat",
+      "connectedDelay": "Conectat, {{ms}} ms",
+      "reconnecting": "Se reconectează",
+      "offline": "Deconectat",
+      "failed": "Eșuat",
+      "closed": "Închis",
+      "files_one": "{{count}} fișier",
+      "files_few": "{{count}} fișiere",
+      "files_other": "{{count}} fișiere",
+      "transfersFailed_one": "{{count}} transfer eșuat",
+      "transfersFailed_few": "{{count}} transferuri eșuate",
+      "transfersFailed_other": "{{count}} transferuri eșuate",
+      "connections_one": "{{count}} conectat",
+      "connections_few": "{{count}} conectate",
+      "connections_other": "{{count}} conectate",
+      "tunnels_one": "{{count}} tunel activ",
+      "tunnels_few": "{{count}} tuneluri active",
+      "tunnels_other": "{{count}} tuneluri active",
+      "disconnect": "Deconectează {{name}}",
+      "stopTunnel": "Oprește tunelul pe {{name}}",
+      "stopTransfers": "Oprește transferurile pe {{name}}",
+      "clearFailed": "Șterge transferurile eșuate",
+      "copyAddress": "Copiază adresa",
+      "disconnectHost": "Deconectează"
     }
   },
   "tools": {

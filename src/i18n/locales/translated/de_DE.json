@@ -443,8 +443,6 @@
     "navigation": {
       "tabBar": {
         "connections": "Verbindungen",
-        "hideHostList": "Host-Liste ausblenden",
-        "showHostList": "Host-Liste anzeigen",
         "backToHosts": "Zurück zu den Hosts",
         "showKeyboard": "Tastatur anzeigen",
         "hideKeyboard": "Tastatur ausblenden",
@@ -481,7 +479,6 @@
       "renameTab": "Tab umbenennen",
       "leaveItEmptyToUse": "Lasse es leer, um den Namen des Hosts zu verwenden."
     },
-    "resizeHostList": "Host-Liste anpassen",
     "resizeSplitView": "Geteilte Ansicht anpassen",
     "connections": "Verbindungen",
     "shared": {
@@ -2316,7 +2313,6 @@
     "resetHome": "Startseite zurücksetzen?",
     "cardsGoBackToThe": "Die Karten werden auf die Standardreihenfolge und die standardmäßig angezeigten Karten zurückgesetzt.",
     "reset": "Zurücksetzen",
-    "doneEditingHome": "Bearbeitung der Startseite abgeschlossen",
     "editHome": "Startseite bearbeiten",
     "dragToReorder": "{{title}} ziehen, um die Reihenfolge zu ändern",
     "show": "{{title}} anzeigen",
@@ -3559,15 +3555,9 @@
   },
   "shell": {
     "appHeader": {
-      "error": "Fehler",
-      "worksWithoutAServer": "Funktioniert ohne Server",
       "accountSwitch": "Konto {{account}}, wechseln",
-      "search": "Suche",
       "notificationsUnread": "Benachrichtigungen, {{unread}} ungelesen",
-      "notifications": "Benachrichtigungen",
-      "signedIn": "Angemeldet",
-      "signedOut": "Abgemeldet",
-      "copyOnThis": "Auf diesem {{deviceWord}} kopieren"
+      "notifications": "Benachrichtigungen"
     },
     "bottomBar": {
       "home": "Startseite",
@@ -3577,8 +3567,45 @@
       "settings": "Einstellungen",
       "open": "{{label}}, {{count}} offen"
     },
-    "sideBar": {
-      "open": "{{label}}, {{count}} offen"
+    "search": "Finde alles",
+    "sidebar": {
+      "pages": "Seiten",
+      "pinnedPages": "Angeheftete Seiten",
+      "allHosts": "Alle Hosts",
+      "addHost": "Host hinzufügen",
+      "noFolder": "Kein Ordner",
+      "hide": "Seitenleiste ausblenden",
+      "show": "Seitenleiste anzeigen",
+      "close": "{{title}} schließen",
+      "hideUnder": "Hosts unter {{host}} ausblenden",
+      "showUnder": "Hosts unter {{host}} anzeigen",
+      "online": "online",
+      "offline": "offline",
+      "unknown": "nicht geprüft"
+    },
+    "status": {
+      "idle": "Noch nicht verbunden",
+      "connecting": "Verbindung wird hergestellt",
+      "connected": "Verbunden",
+      "connectedDelay": "Verbunden, {{ms}} ms",
+      "reconnecting": "Verbindung wird wiederhergestellt",
+      "offline": "Offline",
+      "failed": "Fehlgeschlagen",
+      "closed": "Geschlossen",
+      "files_one": "{{count}} Datei",
+      "files_other": "{{count}} Dateien",
+      "transfersFailed_one": "{{count}} Übertragung fehlgeschlagen",
+      "transfersFailed_other": "{{count}} Übertragungen fehlgeschlagen",
+      "connections_one": "{{count}} verbunden",
+      "connections_other": "{{count}} verbunden",
+      "tunnels_one": "{{count}} Tunnel aktiv",
+      "tunnels_other": "{{count}} Tunnel aktiv",
+      "disconnect": "{{name}} trennen",
+      "stopTunnel": "Tunnel auf {{name}} stoppen",
+      "stopTransfers": "Übertragungen auf {{name}} stoppen",
+      "clearFailed": "Fehlgeschlagene Übertragungen löschen",
+      "copyAddress": "Adresse kopieren",
+      "disconnectHost": "Verbindung trennen"
     }
   },
   "tools": {

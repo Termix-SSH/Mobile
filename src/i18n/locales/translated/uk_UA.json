@@ -447,8 +447,6 @@
     "navigation": {
       "tabBar": {
         "connections": "З'єднання",
-        "hideHostList": "Сховати список хостів",
-        "showHostList": "Показати список хостів",
         "backToHosts": "Назад до хостів",
         "showKeyboard": "Показати клавіатуру",
         "hideKeyboard": "Сховати клавіатуру",
@@ -485,7 +483,6 @@
       "renameTab": "Перейменувати вкладку",
       "leaveItEmptyToUse": "Залиште порожнім, щоб використовувати назву хоста."
     },
-    "resizeHostList": "Змінити розмір списку хостів",
     "resizeSplitView": "Змінити розмір розділеного перегляду",
     "connections": "З'єднання",
     "shared": {
@@ -2344,7 +2341,6 @@
     "resetHome": "Скинути головну сторінку?",
     "cardsGoBackToThe": "Картки повернуться до початкового порядку та набору.",
     "reset": "Скинути",
-    "doneEditingHome": "Редагування головної сторінки завершено",
     "editHome": "Редагувати головну сторінку",
     "dragToReorder": "Перетягніть {{title}}, щоб змінити порядок",
     "show": "Показати {{title}}",
@@ -3601,15 +3597,9 @@
   },
   "shell": {
     "appHeader": {
-      "error": "Помилка",
-      "worksWithoutAServer": "Працює без сервера",
       "accountSwitch": "Обліковий запис {{account}}, перемкнути",
-      "search": "Пошук",
       "notificationsUnread": "Сповіщення, {{unread}} непрочитаних",
-      "notifications": "Сповіщення",
-      "signedIn": "Увійдено",
-      "signedOut": "Вийдено",
-      "copyOnThis": "Копіювати на цей {{deviceWord}}"
+      "notifications": "Сповіщення"
     },
     "bottomBar": {
       "home": "Головна",
@@ -3619,8 +3609,53 @@
       "settings": "Налаштування",
       "open": "{{label}}, {{count}} відкрито"
     },
-    "sideBar": {
-      "open": "{{label}}, {{count}} відкрито"
+    "search": "Знайти будь-що",
+    "sidebar": {
+      "pages": "Сторінки",
+      "pinnedPages": "Закріплені сторінки",
+      "allHosts": "Усі хости",
+      "addHost": "Додати хост",
+      "noFolder": "Без папки",
+      "hide": "Сховати бічну панель",
+      "show": "Показати бічну панель",
+      "close": "Закрити {{title}}",
+      "hideUnder": "Сховати хости під {{host}}",
+      "showUnder": "Показати хости під {{host}}",
+      "online": "онлайн",
+      "offline": "офлайн",
+      "unknown": "не перевірено"
+    },
+    "status": {
+      "idle": "Ще не підключено",
+      "connecting": "Підключення",
+      "connected": "Підключено",
+      "connectedDelay": "Підключено, {{ms}} мс",
+      "reconnecting": "Перепідключення",
+      "offline": "Офлайн",
+      "failed": "Не вдалося",
+      "closed": "Закрито",
+      "files_one": "{{count}} файл",
+      "files_few": "{{count}} файли",
+      "files_many": "{{count}} файлів",
+      "files_other": "{{count}} файлів",
+      "transfersFailed_one": "{{count}} передача не вдалася",
+      "transfersFailed_few": "{{count}} передачі не вдалися",
+      "transfersFailed_many": "{{count}} передач не вдалося",
+      "transfersFailed_other": "{{count}} передач не вдалося",
+      "connections_one": "{{count}} підключено",
+      "connections_few": "{{count}} підключено",
+      "connections_many": "{{count}} підключено",
+      "connections_other": "{{count}} підключено",
+      "tunnels_one": "{{count}} тунель активний",
+      "tunnels_few": "{{count}} тунелі активні",
+      "tunnels_many": "{{count}} тунелів активних",
+      "tunnels_other": "{{count}} тунелів активних",
+      "disconnect": "Від'єднати {{name}}",
+      "stopTunnel": "Зупинити тунель на {{name}}",
+      "stopTransfers": "Зупинити передачі на {{name}}",
+      "clearFailed": "Очистити невдалі передачі",
+      "copyAddress": "Копіювати адресу",
+      "disconnectHost": "Від'єднатися"
     }
   },
   "tools": {

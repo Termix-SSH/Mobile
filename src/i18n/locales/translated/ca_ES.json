@@ -445,8 +445,6 @@
     "navigation": {
       "tabBar": {
         "connections": "Connexions",
-        "hideHostList": "Amaga la llista d'amfitrions",
-        "showHostList": "Mostra la llista d'amfitrions",
         "backToHosts": "Torna als amfitrions",
         "showKeyboard": "Mostra el teclat",
         "hideKeyboard": "Amaga el teclat",
@@ -483,7 +481,6 @@
       "renameTab": "Canvia el nom de la pestanya",
       "leaveItEmptyToUse": "Deixa-ho buit per utilitzar el nom de l'amfitrió."
     },
-    "resizeHostList": "Redimensiona la llista d'amfitrions",
     "resizeSplitView": "Redimensiona la vista dividida",
     "connections": "Connexions",
     "shared": {
@@ -2330,7 +2327,6 @@
     "resetHome": "Vols restablir l'inici?",
     "cardsGoBackToThe": "Les targetes tornen a l'ordre predeterminat i a les targetes mostrades.",
     "reset": "Restablir",
-    "doneEditingHome": "S'ha finalitzat l'edició de l'inici",
     "editHome": "Edita l'inici",
     "dragToReorder": "Arrossega {{title}} per reordenar",
     "show": "Mostra {{title}}",
@@ -3580,15 +3576,9 @@
   },
   "shell": {
     "appHeader": {
-      "error": "Error",
-      "worksWithoutAServer": "Funciona sense servidor",
       "accountSwitch": "Compte {{account}}, canvia",
-      "search": "Cerca",
       "notificationsUnread": "Notificacions, {{unread}} no llegides",
-      "notifications": "Notificacions",
-      "signedIn": "Sessió iniciada",
-      "signedOut": "Sessió tancada",
-      "copyOnThis": "Copia en aquest {{deviceWord}}"
+      "notifications": "Notificacions"
     },
     "bottomBar": {
       "home": "Inici",
@@ -3598,8 +3588,49 @@
       "settings": "Configuració",
       "open": "{{label}}, {{count}} obertes"
     },
-    "sideBar": {
-      "open": "{{label}}, {{count}} obertes"
+    "search": "Cerca qualsevol cosa",
+    "sidebar": {
+      "pages": "Pàgines",
+      "pinnedPages": "Pàgines fixades",
+      "allHosts": "Tots els hosts",
+      "addHost": "Afegeix un host",
+      "noFolder": "Sense carpeta",
+      "hide": "Amaga la barra lateral",
+      "show": "Mostra la barra lateral",
+      "close": "Tanca {{title}}",
+      "hideUnder": "Amaga els hosts sota {{host}}",
+      "showUnder": "Mostra els hosts sota {{host}}",
+      "online": "en línia",
+      "offline": "fora de línia",
+      "unknown": "no verificat"
+    },
+    "status": {
+      "idle": "Encara no connectat",
+      "connecting": "Connectant",
+      "connected": "Connectat",
+      "connectedDelay": "Connectat, {{ms}} ms",
+      "reconnecting": "Reconnectant",
+      "offline": "Fora de línia",
+      "failed": "Ha fallat",
+      "closed": "Tancat",
+      "files_one": "{{count}} fitxer",
+      "files_many": "{{count}} fitxers",
+      "files_other": "{{count}} fitxers",
+      "transfersFailed_one": "{{count}} transferència ha fallat",
+      "transfersFailed_many": "{{count}} transferències han fallat",
+      "transfersFailed_other": "{{count}} transferències han fallat",
+      "connections_one": "{{count}} connectat",
+      "connections_many": "{{count}} connectats",
+      "connections_other": "{{count}} connectats",
+      "tunnels_one": "{{count}} túnel actiu",
+      "tunnels_many": "{{count}} túnels actius",
+      "tunnels_other": "{{count}} túnels actius",
+      "disconnect": "Desconnecta {{name}}",
+      "stopTunnel": "Atura el túnel a {{name}}",
+      "stopTransfers": "Atura les transferències a {{name}}",
+      "clearFailed": "Esborra les transferències fallides",
+      "copyAddress": "Copia l'adreça",
+      "disconnectHost": "Desconnecta"
     }
   },
   "tools": {

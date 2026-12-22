@@ -447,8 +447,6 @@
     "navigation": {
       "tabBar": {
         "connections": "Подключения",
-        "hideHostList": "Скрыть список хостов",
-        "showHostList": "Показать список хостов",
         "backToHosts": "Назад к хостам",
         "showKeyboard": "Показать клавиатуру",
         "hideKeyboard": "Скрыть клавиатуру",
@@ -485,7 +483,6 @@
       "renameTab": "Переименовать вкладку",
       "leaveItEmptyToUse": "Оставьте пустым, чтобы использовать имя хоста."
     },
-    "resizeHostList": "Изменить размер списка хостов",
     "resizeSplitView": "Изменить размер разделения экрана",
     "connections": "Подключения",
     "shared": {
@@ -2344,7 +2341,6 @@
     "resetHome": "Сбросить главную страницу?",
     "cardsGoBackToThe": "Карточки вернутся к исходному порядку и набору отображаемых элементов.",
     "reset": "Сбросить",
-    "doneEditingHome": "Готово, редактирование главной страницы завершено",
     "editHome": "Редактировать главную страницу",
     "dragToReorder": "Перетащите {{title}}, чтобы изменить порядок",
     "show": "Показать {{title}}",
@@ -3601,15 +3597,9 @@
   },
   "shell": {
     "appHeader": {
-      "error": "Ошибка",
-      "worksWithoutAServer": "Работает без сервера",
       "accountSwitch": "Аккаунт {{account}}, переключить",
-      "search": "Поиск",
       "notificationsUnread": "Уведомления, {{unread}} непрочитанных",
-      "notifications": "Уведомления",
-      "signedIn": "Вы вошли в систему",
-      "signedOut": "Вы вышли из системы",
-      "copyOnThis": "Копировать на это {{deviceWord}}"
+      "notifications": "Уведомления"
     },
     "bottomBar": {
       "home": "Главная",
@@ -3619,8 +3609,53 @@
       "settings": "Настройки",
       "open": "{{label}}, {{count}} открыто"
     },
-    "sideBar": {
-      "open": "{{label}}, {{count}} открыто"
+    "search": "Найти что-либо",
+    "sidebar": {
+      "pages": "Страницы",
+      "pinnedPages": "Закреплённые страницы",
+      "allHosts": "Все хосты",
+      "addHost": "Добавить хост",
+      "noFolder": "Без папки",
+      "hide": "Скрыть боковую панель",
+      "show": "Показать боковую панель",
+      "close": "Закрыть {{title}}",
+      "hideUnder": "Скрыть хосты в группе {{host}}",
+      "showUnder": "Показать хосты в группе {{host}}",
+      "online": "в сети",
+      "offline": "не в сети",
+      "unknown": "не проверено"
+    },
+    "status": {
+      "idle": "Подключение не установлено",
+      "connecting": "Подключение",
+      "connected": "Подключено",
+      "connectedDelay": "Подключено, {{ms}} мс",
+      "reconnecting": "Повторное подключение",
+      "offline": "Не в сети",
+      "failed": "Ошибка",
+      "closed": "Закрыто",
+      "files_one": "{{count}} файл",
+      "files_few": "{{count}} файла",
+      "files_many": "{{count}} файлов",
+      "files_other": "{{count}} файлов",
+      "transfersFailed_one": "{{count}} передача не удалась",
+      "transfersFailed_few": "{{count}} передачи не удалось",
+      "transfersFailed_many": "{{count}} передач не удалось",
+      "transfersFailed_other": "{{count}} передач не удалось",
+      "connections_one": "{{count}} подключено",
+      "connections_few": "{{count}} подключено",
+      "connections_many": "{{count}} подключено",
+      "connections_other": "{{count}} подключено",
+      "tunnels_one": "{{count}} туннель активен",
+      "tunnels_few": "{{count}} туннеля активны",
+      "tunnels_many": "{{count}} туннелей активно",
+      "tunnels_other": "{{count}} туннелей активно",
+      "disconnect": "Отключить {{name}}",
+      "stopTunnel": "Остановить туннель на {{name}}",
+      "stopTransfers": "Остановить передачи на {{name}}",
+      "clearFailed": "Очистить неудачные передачи",
+      "copyAddress": "Копировать адрес",
+      "disconnectHost": "Отключиться"
     }
   },
   "tools": {

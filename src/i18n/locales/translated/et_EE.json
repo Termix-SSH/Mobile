@@ -443,8 +443,6 @@
     "navigation": {
       "tabBar": {
         "connections": "Ühendused",
-        "hideHostList": "Peida hostide nimekiri",
-        "showHostList": "Kuva hostide nimekiri",
         "backToHosts": "Tagasi hostide juurde",
         "showKeyboard": "Kuva klaviatuur",
         "hideKeyboard": "Peida klaviatuur",
@@ -481,7 +479,6 @@
       "renameTab": "Nimeta vahekaart ümber",
       "leaveItEmptyToUse": "Jäta tühjaks, et kasutada hosti nime."
     },
-    "resizeHostList": "Muuda hostide nimekirja suurust",
     "resizeSplitView": "Muuda jagatud vaate suurust",
     "connections": "Ühendused",
     "shared": {
@@ -2316,7 +2313,6 @@
     "resetHome": "Taasta avaleht?",
     "cardsGoBackToThe": "Kaardid taastavad vaikimisi järjekorra ja kuvatud kaardid.",
     "reset": "Taasta",
-    "doneEditingHome": "Avalehe muutmine lõpetatud",
     "editHome": "Muuda avalehte",
     "dragToReorder": "Lohista {{title}} järjekorda muutmiseks",
     "show": "Kuva {{title}}",
@@ -3559,15 +3555,9 @@
   },
   "shell": {
     "appHeader": {
-      "error": "Viga",
-      "worksWithoutAServer": "Töötab ilma serverita",
       "accountSwitch": "Konto {{account}}, vaheta",
-      "search": "Otsi",
       "notificationsUnread": "Teavitused, {{unread}} lugemata",
-      "notifications": "Teavitused",
-      "signedIn": "Sisselogitud",
-      "signedOut": "Välja logitud",
-      "copyOnThis": "Kopeeri sellele {{deviceWord}}"
+      "notifications": "Teavitused"
     },
     "bottomBar": {
       "home": "Avaleht",
@@ -3577,8 +3567,45 @@
       "settings": "Seaded",
       "open": "{{label}}, {{count}} avatud"
     },
-    "sideBar": {
-      "open": "{{label}}, {{count}} avatud"
+    "search": "Otsi midagi",
+    "sidebar": {
+      "pages": "Leheküljed",
+      "pinnedPages": "Kinnitatud leheküljed",
+      "allHosts": "Kõik hostid",
+      "addHost": "Lisa host",
+      "noFolder": "Ilma kaustata",
+      "hide": "Peida külgriba",
+      "show": "Näita külgriba",
+      "close": "Sulge {{title}}",
+      "hideUnder": "Peida hostid all {{host}}",
+      "showUnder": "Näita hoste all {{host}}",
+      "online": "võrgus",
+      "offline": "väljaspool võrgu",
+      "unknown": "pole kontrollitud"
+    },
+    "status": {
+      "idle": "Pole veel ühendatud",
+      "connecting": "Ühenduse loomine",
+      "connected": "Ühendatud",
+      "connectedDelay": "Ühendatud, {{ms}} ms",
+      "reconnecting": "Ühenduse taastamine",
+      "offline": "Väljaspool võrgu",
+      "failed": "Ebaõnnestus",
+      "closed": "Sulgetud",
+      "files_one": "{{count}} fail",
+      "files_other": "{{count}} faili",
+      "transfersFailed_one": "{{count}} ülekandmine ebaõnnestus",
+      "transfersFailed_other": "{{count}} ülekannet ebaõnnestus",
+      "connections_one": "{{count}} ühendatud",
+      "connections_other": "{{count}} ühendatud",
+      "tunnels_one": "{{count}} tunnel sisse lülitatud",
+      "tunnels_other": "{{count}} tunnelit sisse lülitatud",
+      "disconnect": "Katkesta ühendus {{name}}",
+      "stopTunnel": "Peata tunnel hostil {{name}}",
+      "stopTransfers": "Peata ülekanded hostil {{name}}",
+      "clearFailed": "Kustuta ebaõnnestunud ülekanded",
+      "copyAddress": "Kopeeri aadress",
+      "disconnectHost": "Katkesta ühendus"
     }
   },
   "tools": {

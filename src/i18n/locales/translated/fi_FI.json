@@ -443,8 +443,6 @@
     "navigation": {
       "tabBar": {
         "connections": "Yhteydet",
-        "hideHostList": "Piilota isäntälista",
-        "showHostList": "Näytä isäntälista",
         "backToHosts": "Takaisin isäntiin",
         "showKeyboard": "Näytä näppäimistö",
         "hideKeyboard": "Piilota näppäimistö",
@@ -481,7 +479,6 @@
       "renameTab": "Nimeä välilehti uudelleen",
       "leaveItEmptyToUse": "Jätä tyhjäksi käyttääksesi isännän nimeä."
     },
-    "resizeHostList": "Muuta isäntälistan kokoa",
     "resizeSplitView": "Muuta jaetun näkymän kokoa",
     "connections": "Yhteydet",
     "shared": {
@@ -2316,7 +2313,6 @@
     "resetHome": "Palautetaanko kotinäyttö?",
     "cardsGoBackToThe": "Kortit palautuvat oletusjärjestykseen ja näkyviin.",
     "reset": "Palauta",
-    "doneEditingHome": "Kotinäytön muokkaus valmis",
     "editHome": "Muokkaa kotinäyttöä",
     "dragToReorder": "Vedä {{title}} uudelleenjärjestämistä varten",
     "show": "Näytä {{title}}",
@@ -3559,15 +3555,9 @@
   },
   "shell": {
     "appHeader": {
-      "error": "Virhe",
-      "worksWithoutAServer": "Toimii ilman palvelinta",
       "accountSwitch": "Tili {{account}}, vaihda",
-      "search": "Hae",
       "notificationsUnread": "Ilmoitukset, {{unread}} lukematon",
-      "notifications": "Ilmoitukset",
-      "signedIn": "Kirjautunut sisään",
-      "signedOut": "Kirjautunut ulos",
-      "copyOnThis": "Kopioi tähän {{deviceWord}}"
+      "notifications": "Ilmoitukset"
     },
     "bottomBar": {
       "home": "Koti",
@@ -3577,8 +3567,45 @@
       "settings": "Asetukset",
       "open": "{{label}}, {{count}} auki"
     },
-    "sideBar": {
-      "open": "{{label}}, {{count}} auki"
+    "search": "Etsi mitä tahansa",
+    "sidebar": {
+      "pages": "Sivut",
+      "pinnedPages": "Kiinnitetyt sivut",
+      "allHosts": "Kaikki isäntäpalvelimet",
+      "addHost": "Lisää isäntäpalvelin",
+      "noFolder": "Ei kansiota",
+      "hide": "Piilota sivupalkki",
+      "show": "Näytä sivupalkki",
+      "close": "Sulje {{title}}",
+      "hideUnder": "Piilota isäntäpalvelimet kohteen {{host}} alla",
+      "showUnder": "Näytä isäntäpalvelimet kohteen {{host}} alla",
+      "online": "yhteydessä",
+      "offline": "poissa päältä",
+      "unknown": "ei tarkistettu"
+    },
+    "status": {
+      "idle": "Ei vielä yhdistetty",
+      "connecting": "Yhdistetään",
+      "connected": "Yhdistetty",
+      "connectedDelay": "Yhdistetty, {{ms}} ms",
+      "reconnecting": "Yhdistetään uudelleen",
+      "offline": "Poissa päältä",
+      "failed": "Epäonnistui",
+      "closed": "Suljettu",
+      "files_one": "{{count}} tiedosto",
+      "files_other": "{{count}} tiedostoa",
+      "transfersFailed_one": "{{count}} siirto epäonnistui",
+      "transfersFailed_other": "{{count}} siirtoa epäonnistui",
+      "connections_one": "{{count}} yhdistetty",
+      "connections_other": "{{count}} yhdistettyä",
+      "tunnels_one": "{{count}} tunneli päällä",
+      "tunnels_other": "{{count}} tunnelia päällä",
+      "disconnect": "Katkaise yhteys kohteeseen {{name}}",
+      "stopTunnel": "Pysäytä tunneli kohteessa {{name}}",
+      "stopTransfers": "Pysäytä siirrot kohteessa {{name}}",
+      "clearFailed": "Tyhjennä epäonnistuneet siirrot",
+      "copyAddress": "Kopioi osoite",
+      "disconnectHost": "Katkaise yhteys"
     }
   },
   "tools": {

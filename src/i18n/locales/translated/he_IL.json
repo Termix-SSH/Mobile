@@ -445,8 +445,6 @@
     "navigation": {
       "tabBar": {
         "connections": "חיבורים",
-        "hideHostList": "הסתר רשימת מארחים",
-        "showHostList": "הצג רשימת מארחים",
         "backToHosts": "חזרה למארחים",
         "showKeyboard": "הצג מקלדת",
         "hideKeyboard": "הסתר מקלדת",
@@ -483,7 +481,6 @@
       "renameTab": "שנה שם לשונית",
       "leaveItEmptyToUse": "השאר ריק כדי להשתמש בשם המארח."
     },
-    "resizeHostList": "שנה גודל רשימת מארחים",
     "resizeSplitView": "שנה גודל תצוגה מפוצלת",
     "connections": "חיבורים",
     "shared": {
@@ -2330,7 +2327,6 @@
     "resetHome": "לאפס את הבית?",
     "cardsGoBackToThe": "הכרטיסים יחזרו לסדר המוגדר כברירת מחדל ולכרטיסים המוצגים.",
     "reset": "איפוס",
-    "doneEditingHome": "סיום עריכת הבית",
     "editHome": "עריכת הבית",
     "dragToReorder": "גרור את {{title}} כדי לסדר מחדש",
     "show": "הצג את {{title}}",
@@ -3580,15 +3576,9 @@
   },
   "shell": {
     "appHeader": {
-      "error": "שגיאה",
-      "worksWithoutAServer": "עובד ללא שרת",
       "accountSwitch": "חשבון {{account}}, החלף",
-      "search": "חיפוש",
       "notificationsUnread": "התראות, {{unread}} לא נקראו",
-      "notifications": "התראות",
-      "signedIn": "מחובר",
-      "signedOut": "מנותק",
-      "copyOnThis": "העתק ל-{{deviceWord}} הזה"
+      "notifications": "התראות"
     },
     "bottomBar": {
       "home": "בית",
@@ -3598,8 +3588,49 @@
       "settings": "הגדרות",
       "open": "{{label}}, {{count}} פתוחים"
     },
-    "sideBar": {
-      "open": "{{label}}, {{count}} פתוחים"
+    "search": "חפש כל דבר",
+    "sidebar": {
+      "pages": "עמודים",
+      "pinnedPages": "עמודים מוצמדים",
+      "allHosts": "כל המארחים",
+      "addHost": "הוסף מארח",
+      "noFolder": "ללא תיקייה",
+      "hide": "הסתר את סרגל הצד",
+      "show": "הצג את סרגל הצד",
+      "close": "סגור את {{title}}",
+      "hideUnder": "הסתר את המארחים תחת {{host}}",
+      "showUnder": "הצג את המארחים תחת {{host}}",
+      "online": "מחובר",
+      "offline": "מנותק",
+      "unknown": "לא נבדק"
+    },
+    "status": {
+      "idle": "טרם התחברת",
+      "connecting": "מתחבר",
+      "connected": "מחובר",
+      "connectedDelay": "מחובר, {{ms}} מילישניות",
+      "reconnecting": "מתחבר מחדש",
+      "offline": "מנותק",
+      "failed": "נכשל",
+      "closed": "נסגר",
+      "files_one": "{{count}} קובץ",
+      "files_two": "{{count}} קבצים",
+      "files_other": "{{count}} קבצים",
+      "transfersFailed_one": "{{count}} העברה נכשלה",
+      "transfersFailed_two": "{{count}} העברות נכשלו",
+      "transfersFailed_other": "{{count}} העברות נכשלו",
+      "connections_one": "{{count}} מחובר",
+      "connections_two": "{{count}} מחוברים",
+      "connections_other": "{{count}} מחוברים",
+      "tunnels_one": "{{count}} מנהל פעיל",
+      "tunnels_two": "{{count}} מנהלים פעילים",
+      "tunnels_other": "{{count}} מנהלים פעילים",
+      "disconnect": "נתק את {{name}}",
+      "stopTunnel": "עצור את המנהל ב-{{name}}",
+      "stopTransfers": "עצור את ההעברות ב-{{name}}",
+      "clearFailed": "נקה העברות שנכשלו",
+      "copyAddress": "העתק כתובת",
+      "disconnectHost": "נתק"
     }
   },
   "tools": {

@@ -443,8 +443,6 @@
     "navigation": {
       "tabBar": {
         "connections": "Връзки",
-        "hideHostList": "Скрий списъка с хостове",
-        "showHostList": "Покажи списъка с хостове",
         "backToHosts": "Назад към хостовете",
         "showKeyboard": "Покажи клавиатурата",
         "hideKeyboard": "Скрий клавиатурата",
@@ -481,7 +479,6 @@
       "renameTab": "Преименувай раздела",
       "leaveItEmptyToUse": "Оставете празно, за да използвате името на хоста."
     },
-    "resizeHostList": "Промяна на размера на списъка с хостове",
     "resizeSplitView": "Промяна на размера на разделен изглед",
     "connections": "Връзки",
     "shared": {
@@ -2316,7 +2313,6 @@
     "resetHome": "Нулиране на началния екран?",
     "cardsGoBackToThe": "Картите се връщат към стандартния ред и показаните карти.",
     "reset": "Нулиране",
-    "doneEditingHome": "Завършено редактиране на началния екран",
     "editHome": "Редактиране на началния екран",
     "dragToReorder": "Плъзнете {{title}}, за да промените реда",
     "show": "Показване на {{title}}",
@@ -3559,15 +3555,9 @@
   },
   "shell": {
     "appHeader": {
-      "error": "Грешка",
-      "worksWithoutAServer": "Работи без сървър",
       "accountSwitch": "Акаунт {{account}}, превключване",
-      "search": "Търсене",
       "notificationsUnread": "Известия, {{unread}} непрочетени",
-      "notifications": "Известия",
-      "signedIn": "Вписан",
-      "signedOut": "Изписан",
-      "copyOnThis": "Копиране на това {{deviceWord}}"
+      "notifications": "Известия"
     },
     "bottomBar": {
       "home": "Начало",
@@ -3577,8 +3567,45 @@
       "settings": "Настройки",
       "open": "{{label}}, {{count}} отворени"
     },
-    "sideBar": {
-      "open": "{{label}}, {{count}} отворени"
+    "search": "Намери всичко",
+    "sidebar": {
+      "pages": "Страници",
+      "pinnedPages": "Закачени страници",
+      "allHosts": "Всички хостове",
+      "addHost": "Добави хост",
+      "noFolder": "Без папка",
+      "hide": "Скрий страничната лента",
+      "show": "Покажи страничната лента",
+      "close": "Затвори {{title}}",
+      "hideUnder": "Скрий хостовете под {{host}}",
+      "showUnder": "Покажи хостовете под {{host}}",
+      "online": "онлайн",
+      "offline": "офлайн",
+      "unknown": "не е проверен"
+    },
+    "status": {
+      "idle": "Все още не е свързан",
+      "connecting": "Свързване",
+      "connected": "Свързан",
+      "connectedDelay": "Свързан, {{ms}} ms",
+      "reconnecting": "Повторно свързване",
+      "offline": "Офлайн",
+      "failed": "Неуспешно",
+      "closed": "Затворен",
+      "files_one": "{{count}} файл",
+      "files_other": "{{count}} файла",
+      "transfersFailed_one": "{{count}} прехвърляне неуспешно",
+      "transfersFailed_other": "{{count}} прехвърляния неуспешни",
+      "connections_one": "{{count}} свързан",
+      "connections_other": "{{count}} свързани",
+      "tunnels_one": "{{count}} тунел активен",
+      "tunnels_other": "{{count}} тунела активни",
+      "disconnect": "Прекъсни връзката с {{name}}",
+      "stopTunnel": "Спри тунела на {{name}}",
+      "stopTransfers": "Спри прехвърлянията на {{name}}",
+      "clearFailed": "Изчисти неуспешните прехвърляния",
+      "copyAddress": "Копирай адреса",
+      "disconnectHost": "Прекъсни връзката"
     }
   },
   "tools": {

@@ -445,8 +445,6 @@
     "navigation": {
       "tabBar": {
         "connections": "Connexions",
-        "hideHostList": "Masquer la liste des hôtes",
-        "showHostList": "Afficher la liste des hôtes",
         "backToHosts": "Retour aux hôtes",
         "showKeyboard": "Afficher le clavier",
         "hideKeyboard": "Masquer le clavier",
@@ -483,7 +481,6 @@
       "renameTab": "Renommer l'onglet",
       "leaveItEmptyToUse": "Laissez vide pour utiliser le nom de l'hôte."
     },
-    "resizeHostList": "Redimensionner la liste des hôtes",
     "resizeSplitView": "Redimensionner la vue divisée",
     "connections": "Connexions",
     "shared": {
@@ -2330,7 +2327,6 @@
     "resetHome": "Réinitialiser l’accueil ?",
     "cardsGoBackToThe": "Les cartes reprennent l’ordre par défaut et les cartes affichées.",
     "reset": "Réinitialiser",
-    "doneEditingHome": "Modification de l’accueil terminée",
     "editHome": "Modifier l’accueil",
     "dragToReorder": "Glissez {{title}} pour réorganiser",
     "show": "Afficher {{title}}",
@@ -3580,15 +3576,9 @@
   },
   "shell": {
     "appHeader": {
-      "error": "Erreur",
-      "worksWithoutAServer": "Fonctionne sans serveur",
       "accountSwitch": "Compte {{account}}, changer",
-      "search": "Rechercher",
       "notificationsUnread": "Notifications, {{unread}} non lues",
-      "notifications": "Notifications",
-      "signedIn": "Connecté",
-      "signedOut": "Déconnecté",
-      "copyOnThis": "Copier sur cet appareil {{deviceWord}}"
+      "notifications": "Notifications"
     },
     "bottomBar": {
       "home": "Accueil",
@@ -3598,8 +3588,49 @@
       "settings": "Paramètres",
       "open": "{{label}}, {{count}} ouvert(s)"
     },
-    "sideBar": {
-      "open": "{{label}}, {{count}} ouvert(s)"
+    "search": "Trouver n'importe quoi",
+    "sidebar": {
+      "pages": "Pages",
+      "pinnedPages": "Pages épinglées",
+      "allHosts": "Tous les hôtes",
+      "addHost": "Ajouter un hôte",
+      "noFolder": "Aucun dossier",
+      "hide": "Masquer la barre latérale",
+      "show": "Afficher la barre latérale",
+      "close": "Fermer {{title}}",
+      "hideUnder": "Masquer les hôtes sous {{host}}",
+      "showUnder": "Afficher les hôtes sous {{host}}",
+      "online": "en ligne",
+      "offline": "hors ligne",
+      "unknown": "non vérifié"
+    },
+    "status": {
+      "idle": "Pas encore connecté",
+      "connecting": "Connexion en cours",
+      "connected": "Connecté",
+      "connectedDelay": "Connecté, {{ms}} ms",
+      "reconnecting": "Reconnexion en cours",
+      "offline": "Hors ligne",
+      "failed": "Échoué",
+      "closed": "Fermé",
+      "files_one": "{{count}} fichier",
+      "files_many": "{{count}} fichiers",
+      "files_other": "{{count}} fichiers",
+      "transfersFailed_one": "{{count}} transfert échoué",
+      "transfersFailed_many": "{{count}} transferts échoués",
+      "transfersFailed_other": "{{count}} transferts échoués",
+      "connections_one": "{{count}} connecté",
+      "connections_many": "{{count}} connectés",
+      "connections_other": "{{count}} connectés",
+      "tunnels_one": "{{count}} tunnel actif",
+      "tunnels_many": "{{count}} tunnels actifs",
+      "tunnels_other": "{{count}} tunnels actifs",
+      "disconnect": "Déconnecter {{name}}",
+      "stopTunnel": "Arrêter le tunnel sur {{name}}",
+      "stopTransfers": "Arrêter les transferts sur {{name}}",
+      "clearFailed": "Effacer les transferts échoués",
+      "copyAddress": "Copier l'adresse",
+      "disconnectHost": "Déconnecter"
     }
   },
   "tools": {

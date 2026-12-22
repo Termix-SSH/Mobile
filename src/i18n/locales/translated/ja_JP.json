@@ -441,8 +441,6 @@
     "navigation": {
       "tabBar": {
         "connections": "接続",
-        "hideHostList": "ホストリストを非表示",
-        "showHostList": "ホストリストを表示",
         "backToHosts": "ホストに戻る",
         "showKeyboard": "キーボードを表示",
         "hideKeyboard": "キーボードを非表示",
@@ -479,7 +477,6 @@
       "renameTab": "タブの名前を変更",
       "leaveItEmptyToUse": "空のままにすると、ホスト名が使用されます。"
     },
-    "resizeHostList": "ホストリストのサイズを変更",
     "resizeSplitView": "分割ビューのサイズを変更",
     "connections": "接続",
     "shared": {
@@ -1279,6 +1276,7 @@
     "level": "レベル",
     "yourDefaultsOrOneFolder": "あなたのデフォルト、またはフォルダのデフォルト",
     "myDefaults": "私のデフォルト",
+    "theServerSets": " サーバーが {{adminCount}} を設定します。",
     "aFolderWinsOverYour": "フォルダの設定はデフォルト設定より優先され、デフォルト設定はサーバーの設定より優先されます。ホストに直接設定した値は保持されます。{{value}}",
     "save": "保存",
     "authentication": "認証",
@@ -2301,7 +2299,6 @@
     "resetHome": "ホームをリセットしますか？",
     "cardsGoBackToThe": "カードはデフォルトの順序と表示状態に戻ります。",
     "reset": "リセット",
-    "doneEditingHome": "ホームの編集を完了",
     "editHome": "ホームを編集",
     "dragToReorder": "{{title}} をドラッグして順序を変更",
     "show": "{{title}} を表示",
@@ -3537,15 +3534,9 @@
   },
   "shell": {
     "appHeader": {
-      "error": "エラー",
-      "worksWithoutAServer": "サーバーなしでも動作します",
       "accountSwitch": "アカウント {{account}}、切り替え",
-      "search": "検索",
       "notificationsUnread": "通知、{{unread}} 件の未読",
-      "notifications": "通知",
-      "signedIn": "サインイン済み",
-      "signedOut": "サインアウト済み",
-      "copyOnThis": "この {{deviceWord}} でコピー"
+      "notifications": "通知"
     },
     "bottomBar": {
       "home": "ホーム",
@@ -3555,8 +3546,41 @@
       "settings": "設定",
       "open": "{{label}}、{{count}} 件開いている"
     },
-    "sideBar": {
-      "open": "{{label}}、{{count}} 件開いている"
+    "search": "検索",
+    "sidebar": {
+      "pages": "ページ",
+      "pinnedPages": "ピン留めされたページ",
+      "allHosts": "すべてのホスト",
+      "addHost": "ホストを追加",
+      "noFolder": "フォルダなし",
+      "hide": "サイドバーを隠す",
+      "show": "サイドバーを表示",
+      "close": "{{title}} を閉じる",
+      "hideUnder": "{{host}} 以下のホストを隠す",
+      "showUnder": "{{host}} 以下のホストを表示",
+      "online": "オンライン",
+      "offline": "オフライン",
+      "unknown": "未確認"
+    },
+    "status": {
+      "idle": "接続されていません",
+      "connecting": "接続中",
+      "connected": "接続済み",
+      "connectedDelay": "接続済み、{{ms}} ms",
+      "reconnecting": "再接続中",
+      "offline": "オフライン",
+      "failed": "失敗",
+      "closed": "閉じた",
+      "files_other": "{{count}} ファイル",
+      "transfersFailed_other": "{{count}} 件の転送に失敗",
+      "connections_other": "{{count}} 接続済み",
+      "tunnels_other": "{{count}} トンネル有効",
+      "disconnect": "{{name}} と切断",
+      "stopTunnel": "{{name}} のトンネルを停止",
+      "stopTransfers": "{{name}} の転送を停止",
+      "clearFailed": "失敗した転送をクリア",
+      "copyAddress": "アドレスをコピー",
+      "disconnectHost": "切断"
     }
   },
   "tools": {

@@ -445,8 +445,6 @@
     "navigation": {
       "tabBar": {
         "connections": "Veze",
-        "hideHostList": "Sakrij popis hostova",
-        "showHostList": "Prikaži popis hostova",
         "backToHosts": "Natrag na hostove",
         "showKeyboard": "Prikaži tipkovnicu",
         "hideKeyboard": "Sakrij tipkovnicu",
@@ -483,7 +481,6 @@
       "renameTab": "Preimenuj karticu",
       "leaveItEmptyToUse": "Ostavite prazno za korištenje imena hosta."
     },
-    "resizeHostList": "Promijeni veličinu popisa hostova",
     "resizeSplitView": "Promijeni veličinu podijeljenog prikaza",
     "connections": "Veze",
     "shared": {
@@ -2330,7 +2327,6 @@
     "resetHome": "Vratiti početnu na zadano?",
     "cardsGoBackToThe": "Kartice se vraćaju na zadani redoslijed i prikazane kartice.",
     "reset": "Vrati na zadano",
-    "doneEditingHome": "Završeno uređivanje početne stranice",
     "editHome": "Uredi početnu stranicu",
     "dragToReorder": "Povucite {{title}} za promjenu redoslijeda",
     "show": "Prikaži {{title}}",
@@ -3580,15 +3576,9 @@
   },
   "shell": {
     "appHeader": {
-      "error": "Greška",
-      "worksWithoutAServer": "Radi bez poslužitelja",
       "accountSwitch": "Račun {{account}}, prebaci",
-      "search": "Pretraživanje",
       "notificationsUnread": "Obavijesti, {{unread}} nepročitanih",
-      "notifications": "Obavijesti",
-      "signedIn": "Prijavljen",
-      "signedOut": "Odjavljen",
-      "copyOnThis": "Kopiraj na ovaj {{deviceWord}}"
+      "notifications": "Obavijesti"
     },
     "bottomBar": {
       "home": "Početna",
@@ -3598,8 +3588,49 @@
       "settings": "Postavke",
       "open": "{{label}}, {{count}} otvorenih"
     },
-    "sideBar": {
-      "open": "{{label}}, {{count}} otvorenih"
+    "search": "Pronađi bilo što",
+    "sidebar": {
+      "pages": "Stranice",
+      "pinnedPages": "Prikvačene stranice",
+      "allHosts": "Svi hostovi",
+      "addHost": "Dodaj host",
+      "noFolder": "Bez mape",
+      "hide": "Sakrij bočnu traku",
+      "show": "Prikaži bočnu traku",
+      "close": "Zatvori {{title}}",
+      "hideUnder": "Sakrij hostove pod {{host}}",
+      "showUnder": "Prikaži hostove pod {{host}}",
+      "online": "online",
+      "offline": "offline",
+      "unknown": "nije provjereno"
+    },
+    "status": {
+      "idle": "Još nije povezano",
+      "connecting": "Povezivanje",
+      "connected": "Povezano",
+      "connectedDelay": "Povezano, {{ms}} ms",
+      "reconnecting": "Ponovno povezivanje",
+      "offline": "Offline",
+      "failed": "Neuspješno",
+      "closed": "Zatvoreno",
+      "files_one": "{{count}} datoteka",
+      "files_few": "{{count}} datoteke",
+      "files_other": "{{count}} datoteka",
+      "transfersFailed_one": "{{count}} prijenos neuspješan",
+      "transfersFailed_few": "{{count}} prijenosa neuspješna",
+      "transfersFailed_other": "{{count}} prijenosa neuspješno",
+      "connections_one": "{{count}} povezano",
+      "connections_few": "{{count}} povezana",
+      "connections_other": "{{count}} povezanih",
+      "tunnels_one": "{{count}} tunel aktivan",
+      "tunnels_few": "{{count}} tunela aktivna",
+      "tunnels_other": "{{count}} tunela aktivno",
+      "disconnect": "Isključi {{name}}",
+      "stopTunnel": "Zaustavi tunel na {{name}}",
+      "stopTransfers": "Zaustavi prijenose na {{name}}",
+      "clearFailed": "Očisti neuspjele prijenose",
+      "copyAddress": "Kopiraj adresu",
+      "disconnectHost": "Isključi"
     }
   },
   "tools": {

@@ -441,8 +441,6 @@
     "navigation": {
       "tabBar": {
         "connections": "Koneksi",
-        "hideHostList": "Sembunyikan daftar host",
-        "showHostList": "Tampilkan daftar host",
         "backToHosts": "Kembali ke host",
         "showKeyboard": "Tampilkan keyboard",
         "hideKeyboard": "Sembunyikan keyboard",
@@ -479,7 +477,6 @@
       "renameTab": "Ubah nama tab",
       "leaveItEmptyToUse": "Biarkan kosong untuk menggunakan nama host."
     },
-    "resizeHostList": "Ubah ukuran daftar host",
     "resizeSplitView": "Ubah ukuran tampilan terbagi",
     "connections": "Koneksi",
     "shared": {
@@ -2302,7 +2299,6 @@
     "resetHome": "Setel Ulang Beranda?",
     "cardsGoBackToThe": "Kartu akan kembali ke urutan dan tampilan default.",
     "reset": "Setel Ulang",
-    "doneEditingHome": "Selesai mengedit Beranda",
     "editHome": "Edit Beranda",
     "dragToReorder": "Seret {{title}} untuk mengubah urutan",
     "show": "Tampilkan {{title}}",
@@ -3538,15 +3534,9 @@
   },
   "shell": {
     "appHeader": {
-      "error": "Kesalahan",
-      "worksWithoutAServer": "Berfungsi tanpa server",
       "accountSwitch": "Akun {{account}}, beralih",
-      "search": "Cari",
       "notificationsUnread": "Notifikasi, {{unread}} belum dibaca",
-      "notifications": "Notifikasi",
-      "signedIn": "Sudah masuk",
-      "signedOut": "Sudah keluar",
-      "copyOnThis": "Salin di {{deviceWord}} ini"
+      "notifications": "Notifikasi"
     },
     "bottomBar": {
       "home": "Beranda",
@@ -3556,8 +3546,41 @@
       "settings": "Pengaturan",
       "open": "{{label}}, {{count}} terbuka"
     },
-    "sideBar": {
-      "open": "{{label}}, {{count}} terbuka"
+    "search": "Temukan apa saja",
+    "sidebar": {
+      "pages": "Halaman",
+      "pinnedPages": "Halaman yang disematkan",
+      "allHosts": "Semua host",
+      "addHost": "Tambah host",
+      "noFolder": "Tanpa folder",
+      "hide": "Sembunyikan bilah sisi",
+      "show": "Tampilkan bilah sisi",
+      "close": "Tutup {{title}}",
+      "hideUnder": "Sembunyikan host di bawah {{host}}",
+      "showUnder": "Tampilkan host di bawah {{host}}",
+      "online": "online",
+      "offline": "offline",
+      "unknown": "belum diperiksa"
+    },
+    "status": {
+      "idle": "Belum terhubung",
+      "connecting": "Menghubungkan",
+      "connected": "Terhubung",
+      "connectedDelay": "Terhubung, {{ms}} ms",
+      "reconnecting": "Menghubungkan ulang",
+      "offline": "Offline",
+      "failed": "Gagal",
+      "closed": "Ditutup",
+      "files_other": "{{count}} file",
+      "transfersFailed_other": "{{count}} transfer gagal",
+      "connections_other": "{{count}} terhubung",
+      "tunnels_other": "{{count}} tunnel aktif",
+      "disconnect": "Putuskan koneksi {{name}}",
+      "stopTunnel": "Hentikan tunnel pada {{name}}",
+      "stopTransfers": "Hentikan transfer pada {{name}}",
+      "clearFailed": "Bersihkan transfer yang gagal",
+      "copyAddress": "Salin alamat",
+      "disconnectHost": "Putuskan koneksi"
     }
   },
   "tools": {

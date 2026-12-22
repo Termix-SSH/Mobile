@@ -447,8 +447,6 @@
     "navigation": {
       "tabBar": {
         "connections": "Ryšiai",
-        "hideHostList": "Slėpti serverių sąrašą",
-        "showHostList": "Rodyti serverių sąrašą",
         "backToHosts": "Atgal į serverius",
         "showKeyboard": "Rodyti klaviatūrą",
         "hideKeyboard": "Slėpti klaviatūrą",
@@ -485,7 +483,6 @@
       "renameTab": "Pervadinti kortelę",
       "leaveItEmptyToUse": "Palikite tuščią, kad būtų naudojamas serverio pavadinimas."
     },
-    "resizeHostList": "Keisti serverių sąrašo dydį",
     "resizeSplitView": "Keisti padalinto vaizdo dydį",
     "connections": "Ryšiai",
     "shared": {
@@ -2344,7 +2341,6 @@
     "resetHome": "Atstat pagrindinį puslapį?",
     "cardsGoBackToThe": "Kortelės grįžta į numatytąją tvarką ir rodomas kortelės.",
     "reset": "Atstatyti",
-    "doneEditingHome": "Pagrindinio puslapio redagavimas baigtas",
     "editHome": "Redaguoti pagrindinį puslapį",
     "dragToReorder": "Vilkite {{title}}, kad pakeistumėte tvarką",
     "show": "Rodyti {{title}}",
@@ -3601,15 +3597,9 @@
   },
   "shell": {
     "appHeader": {
-      "error": "Klaida",
-      "worksWithoutAServer": "Veikia be serverio",
       "accountSwitch": "Paskyra {{account}}, perjungti",
-      "search": "Paieška",
       "notificationsUnread": "Pranešimai, {{unread}} neperskaitytų",
-      "notifications": "Pranešimai",
-      "signedIn": "Prisijungta",
-      "signedOut": "Atsijungta",
-      "copyOnThis": "Kopijuoti į šį {{deviceWord}}"
+      "notifications": "Pranešimai"
     },
     "bottomBar": {
       "home": "Pradžia",
@@ -3619,8 +3609,53 @@
       "settings": "Nustatymai",
       "open": "{{label}}, {{count}} atidarytų"
     },
-    "sideBar": {
-      "open": "{{label}}, {{count}} atidarytų"
+    "search": "Ieškoti visko",
+    "sidebar": {
+      "pages": "Puslapiai",
+      "pinnedPages": "Pritvirtinti puslapiai",
+      "allHosts": "Visi serveriai",
+      "addHost": "Pridėti serverį",
+      "noFolder": "Be aplanko",
+      "hide": "Slėpti šoninę juostą",
+      "show": "Rodyti šoninę juostą",
+      "close": "Uždaryti „{{title}}“",
+      "hideUnder": "Slėpti serverius po „{{host}}“",
+      "showUnder": "Rodyti serverius po „{{host}}“",
+      "online": "prisijungęs",
+      "offline": "neprisijungęs",
+      "unknown": "nepatikrinta"
+    },
+    "status": {
+      "idle": "Dar neprisijungta",
+      "connecting": "Jungiamasi",
+      "connected": "Prisijungta",
+      "connectedDelay": "Prisijungta, {{ms}} ms",
+      "reconnecting": "Vėl jungiamasi",
+      "offline": "Neprisijungęs",
+      "failed": "Nepavyko",
+      "closed": "Uždaryta",
+      "files_one": "{{count}} failas",
+      "files_few": "{{count}} failai",
+      "files_many": "{{count}} failų",
+      "files_other": "{{count}} failų",
+      "transfersFailed_one": "{{count}} perdavimas nepavyko",
+      "transfersFailed_few": "{{count}} perdavimai nepavyko",
+      "transfersFailed_many": "{{count}} perdavimų nepavyko",
+      "transfersFailed_other": "{{count}} perdavimų nepavyko",
+      "connections_one": "{{count}} prisijungimas",
+      "connections_few": "{{count}} prisijungimai",
+      "connections_many": "{{count}} prisijungimų",
+      "connections_other": "{{count}} prisijungimų",
+      "tunnels_one": "{{count}} tunelis aktyvus",
+      "tunnels_few": "{{count}} tuneliai aktyvūs",
+      "tunnels_many": "{{count}} tunelių aktyvu",
+      "tunnels_other": "{{count}} tunelių aktyvu",
+      "disconnect": "Atsijungti nuo „{{name}}“",
+      "stopTunnel": "Sustabdyti tunelį „{{name}}“",
+      "stopTransfers": "Sustabdyti perdavimus „{{name}}“",
+      "clearFailed": "Išvalyti nepavykusius perdavimus",
+      "copyAddress": "Kopijuoti adresą",
+      "disconnectHost": "Atsijungti"
     }
   },
   "tools": {

@@ -447,8 +447,6 @@
     "navigation": {
       "tabBar": {
         "connections": "Povezave",
-        "hideHostList": "Skrij seznam gostiteljev",
-        "showHostList": "Prikaži seznam gostiteljev",
         "backToHosts": "Nazaj na gostitelje",
         "showKeyboard": "Prikaži tipkovnico",
         "hideKeyboard": "Skrij tipkovnico",
@@ -485,7 +483,6 @@
       "renameTab": "Preimenuj zavihek",
       "leaveItEmptyToUse": "Pustite prazno za uporabo imena gostitelja."
     },
-    "resizeHostList": "Spremeni velikost seznama gostiteljev",
     "resizeSplitView": "Spremeni velikost razdeljenega pogleda",
     "connections": "Povezave",
     "shared": {
@@ -2344,7 +2341,6 @@
     "resetHome": "Ponastavi domačo stran?",
     "cardsGoBackToThe": "Kartice se vrnejo na privzeti vrstni red in prikazane kartice.",
     "reset": "Ponastavi",
-    "doneEditingHome": "Urejanje domače strani zaključeno",
     "editHome": "Uredi domačo stran",
     "dragToReorder": "Povlecite {{title}} za spremembo vrstnega reda",
     "show": "Prikaži {{title}}",
@@ -3601,15 +3597,9 @@
   },
   "shell": {
     "appHeader": {
-      "error": "Napaka",
-      "worksWithoutAServer": "Deluje brez strežnika",
       "accountSwitch": "Račun {{account}}, preklopi",
-      "search": "Iskanje",
       "notificationsUnread": "Obvestila, {{unread}} neprebranih",
-      "notifications": "Obvestila",
-      "signedIn": "Prijavljen",
-      "signedOut": "Odjavljen",
-      "copyOnThis": "Kopiraj na ta {{deviceWord}}"
+      "notifications": "Obvestila"
     },
     "bottomBar": {
       "home": "Domov",
@@ -3619,8 +3609,53 @@
       "settings": "Nastavitve",
       "open": "{{label}}, {{count}} odprtih"
     },
-    "sideBar": {
-      "open": "{{label}}, {{count}} odprtih"
+    "search": "Poišči karkoli",
+    "sidebar": {
+      "pages": "Strani",
+      "pinnedPages": "Pripete strani",
+      "allHosts": "Vsi gostitelji",
+      "addHost": "Dodaj gostitelja",
+      "noFolder": "Brez mape",
+      "hide": "Skrij stransko vrstico",
+      "show": "Prikaži stransko vrstico",
+      "close": "Zapri {{title}}",
+      "hideUnder": "Skrij gostitelje pod {{host}}",
+      "showUnder": "Prikaži gostitelje pod {{host}}",
+      "online": "na voljo",
+      "offline": "ni na voljo",
+      "unknown": "ni preverjeno"
+    },
+    "status": {
+      "idle": "Še ni povezave",
+      "connecting": "Povezovanje",
+      "connected": "Povezano",
+      "connectedDelay": "Povezano, {{ms}} ms",
+      "reconnecting": "Ponovno povezovanje",
+      "offline": "Ni povezave",
+      "failed": "Napaka",
+      "closed": "Zaprto",
+      "files_one": "{{count}} datoteka",
+      "files_two": "{{count}} datoteki",
+      "files_few": "{{count}} datoteke",
+      "files_other": "{{count}} datotek",
+      "transfersFailed_one": "{{count}} prenos ni uspel",
+      "transfersFailed_two": "{{count}} prenosa ni uspela",
+      "transfersFailed_few": "{{count}} prenosov ni uspelo",
+      "transfersFailed_other": "{{count}} prenosov ni uspelo",
+      "connections_one": "{{count}} povezava",
+      "connections_two": "{{count}} povezavi",
+      "connections_few": "{{count}} povezave",
+      "connections_other": "{{count}} povezav",
+      "tunnels_one": "{{count}} tunel vklopljen",
+      "tunnels_two": "{{count}} tunela vklopljena",
+      "tunnels_few": "{{count}} tuneli vklopljeni",
+      "tunnels_other": "{{count}} tunelov vklopljenih",
+      "disconnect": "Prekini povezavo z {{name}}",
+      "stopTunnel": "Ustavi tunel na {{name}}",
+      "stopTransfers": "Ustavi prenose na {{name}}",
+      "clearFailed": "Počisti neuspešne prenose",
+      "copyAddress": "Kopiraj naslov",
+      "disconnectHost": "Prekini povezavo"
     }
   },
   "tools": {

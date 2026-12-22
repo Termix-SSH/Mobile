@@ -441,8 +441,6 @@
     "navigation": {
       "tabBar": {
         "connections": "连接",
-        "hideHostList": "隐藏主机列表",
-        "showHostList": "显示主机列表",
         "backToHosts": "返回主机列表",
         "showKeyboard": "显示键盘",
         "hideKeyboard": "隐藏键盘",
@@ -479,7 +477,6 @@
       "renameTab": "重命名标签页",
       "leaveItEmptyToUse": "留空则使用主机名称。"
     },
-    "resizeHostList": "调整主机列表大小",
     "resizeSplitView": "调整分屏视图大小",
     "connections": "连接",
     "shared": {
@@ -2301,7 +2298,6 @@
     "resetHome": "重置主页？",
     "cardsGoBackToThe": "卡片将恢复为默认顺序和显示状态。",
     "reset": "重置",
-    "doneEditingHome": "主页编辑完成",
     "editHome": "编辑主页",
     "dragToReorder": "拖动 {{title}} 以重新排序",
     "show": "显示 {{title}}",
@@ -3537,15 +3533,9 @@
   },
   "shell": {
     "appHeader": {
-      "error": "错误",
-      "worksWithoutAServer": "无需服务器即可使用",
       "accountSwitch": "账户 {{account}}，切换",
-      "search": "搜索",
       "notificationsUnread": "通知，{{unread}} 条未读",
-      "notifications": "通知",
-      "signedIn": "已登录",
-      "signedOut": "已退出登录",
-      "copyOnThis": "在此 {{deviceWord}} 上复制"
+      "notifications": "通知"
     },
     "bottomBar": {
       "home": "首页",
@@ -3555,8 +3545,41 @@
       "settings": "设置",
       "open": "{{label}}，{{count}} 个已打开"
     },
-    "sideBar": {
-      "open": "{{label}}，{{count}} 个已打开"
+    "search": "搜索任何内容",
+    "sidebar": {
+      "pages": "页面",
+      "pinnedPages": "已固定的页面",
+      "allHosts": "所有主机",
+      "addHost": "添加主机",
+      "noFolder": "无文件夹",
+      "hide": "隐藏侧边栏",
+      "show": "显示侧边栏",
+      "close": "关闭 {{title}}",
+      "hideUnder": "隐藏 {{host}} 下的主机",
+      "showUnder": "显示 {{host}} 下的主机",
+      "online": "在线",
+      "offline": "离线",
+      "unknown": "未检查"
+    },
+    "status": {
+      "idle": "尚未连接",
+      "connecting": "正在连接",
+      "connected": "已连接",
+      "connectedDelay": "已连接，{{ms}} 毫秒",
+      "reconnecting": "正在重新连接",
+      "offline": "离线",
+      "failed": "失败",
+      "closed": "已关闭",
+      "files_other": "{{count}} 个文件",
+      "transfersFailed_other": "{{count}} 次传输失败",
+      "connections_other": "{{count}} 个已连接",
+      "tunnels_other": "{{count}} 个隧道已开启",
+      "disconnect": "断开 {{name}} 的连接",
+      "stopTunnel": "停止 {{name}} 上的隧道",
+      "stopTransfers": "停止 {{name}} 上的传输",
+      "clearFailed": "清除失败的传输",
+      "copyAddress": "复制地址",
+      "disconnectHost": "断开连接"
     }
   },
   "tools": {

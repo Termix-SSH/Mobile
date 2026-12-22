@@ -443,8 +443,6 @@
     "navigation": {
       "tabBar": {
         "connections": "Tilkoblinger",
-        "hideHostList": "Skjul vertsliste",
-        "showHostList": "Vis vertsliste",
         "backToHosts": "Tilbake til verter",
         "showKeyboard": "Vis tastatur",
         "hideKeyboard": "Skjul tastatur",
@@ -481,7 +479,6 @@
       "renameTab": "Gi nytt navn til fane",
       "leaveItEmptyToUse": "La det stå tomt for å bruke vertens navn."
     },
-    "resizeHostList": "Endre størrelse på vertsliste",
     "resizeSplitView": "Endre størrelse på delt visning",
     "connections": "Tilkoblinger",
     "shared": {
@@ -2316,7 +2313,6 @@
     "resetHome": "Tilbakestill startside?",
     "cardsGoBackToThe": "Kortene tilbakestilles til standard rekkefølge og visningsinnstillinger.",
     "reset": "Tilbakestill",
-    "doneEditingHome": "Ferdig med redigering av startside",
     "editHome": "Rediger startside",
     "dragToReorder": "Dra {{title}} for å endre rekkefølge",
     "show": "Vis {{title}}",
@@ -3559,15 +3555,9 @@
   },
   "shell": {
     "appHeader": {
-      "error": "Feil",
-      "worksWithoutAServer": "Fungerer uten en server",
       "accountSwitch": "Konto {{account}}, bytt",
-      "search": "Søk",
       "notificationsUnread": "Varsler, {{unread}} uläste",
-      "notifications": "Varsler",
-      "signedIn": "Logget inn",
-      "signedOut": "Logget ut",
-      "copyOnThis": "Kopier til denne {{deviceWord}}"
+      "notifications": "Varsler"
     },
     "bottomBar": {
       "home": "Hjem",
@@ -3577,8 +3567,45 @@
       "settings": "Innstillinger",
       "open": "{{label}}, {{count}} åpne"
     },
-    "sideBar": {
-      "open": "{{label}}, {{count}} åpne"
+    "search": "Find noe som helst",
+    "sidebar": {
+      "pages": "Sider",
+      "pinnedPages": "Festede sider",
+      "allHosts": "Alle vertstjenester",
+      "addHost": "Legg til vertstjeneste",
+      "noFolder": "Ingen mappe",
+      "hide": "Skjul sidefeltet",
+      "show": "Vis sidefeltet",
+      "close": "Lukk {{title}}",
+      "hideUnder": "Skjul vertstjenestene under {{host}}",
+      "showUnder": "Vis vertstjenestene under {{host}}",
+      "online": "online",
+      "offline": "frakoblet",
+      "unknown": "ikke sjekket"
+    },
+    "status": {
+      "idle": "Ikke koblet til ennå",
+      "connecting": "Kobler til",
+      "connected": "Koblet til",
+      "connectedDelay": "Koblet til, {{ms}} ms",
+      "reconnecting": "Kobler til på nytt",
+      "offline": "Frakoblet",
+      "failed": "Mislyktes",
+      "closed": "Lukket",
+      "files_one": "{{count}} fil",
+      "files_other": "{{count}} filer",
+      "transfersFailed_one": "{{count}} overføring mislyktes",
+      "transfersFailed_other": "{{count}} overføringer mislyktes",
+      "connections_one": "{{count}} koblet til",
+      "connections_other": "{{count}} koblet til",
+      "tunnels_one": "{{count}} tunnel aktiv",
+      "tunnels_other": "{{count}} tunneler aktive",
+      "disconnect": "Koble fra {{name}}",
+      "stopTunnel": "Stopp tunnelen på {{name}}",
+      "stopTransfers": "Stopp overføringene på {{name}}",
+      "clearFailed": "Fjern mislykkede overføringer",
+      "copyAddress": "Kopier adresse",
+      "disconnectHost": "Koble fra"
     }
   },
   "tools": {

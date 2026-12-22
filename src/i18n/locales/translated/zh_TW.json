@@ -441,8 +441,6 @@
     "navigation": {
       "tabBar": {
         "connections": "連線",
-        "hideHostList": "隱藏主機清單",
-        "showHostList": "顯示主機清單",
         "backToHosts": "返回主機",
         "showKeyboard": "顯示鍵盤",
         "hideKeyboard": "隱藏鍵盤",
@@ -479,7 +477,6 @@
       "renameTab": "重新命名分頁",
       "leaveItEmptyToUse": "留空則使用主機名稱。"
     },
-    "resizeHostList": "調整主機清單大小",
     "resizeSplitView": "調整分割檢視大小",
     "connections": "連線",
     "shared": {
@@ -2301,7 +2298,6 @@
     "resetHome": "重設首頁？",
     "cardsGoBackToThe": "卡片將恢復預設順序與顯示項目。",
     "reset": "重設",
-    "doneEditingHome": "完成編輯首頁",
     "editHome": "編輯首頁",
     "dragToReorder": "拖曳 {{title}} 以重新排序",
     "show": "顯示 {{title}}",
@@ -3537,15 +3533,9 @@
   },
   "shell": {
     "appHeader": {
-      "error": "錯誤",
-      "worksWithoutAServer": "無需伺服器即可運作",
       "accountSwitch": "帳戶 {{account}}，切換",
-      "search": "搜尋",
       "notificationsUnread": "通知，{{unread}} 則未讀",
-      "notifications": "通知",
-      "signedIn": "已登入",
-      "signedOut": "已登出",
-      "copyOnThis": "在此 {{deviceWord}} 上複製"
+      "notifications": "通知"
     },
     "bottomBar": {
       "home": "首頁",
@@ -3555,8 +3545,41 @@
       "settings": "設定",
       "open": "{{label}}，{{count}} 個開啟"
     },
-    "sideBar": {
-      "open": "{{label}}，{{count}} 個開啟"
+    "search": "搜尋任何項目",
+    "sidebar": {
+      "pages": "頁面",
+      "pinnedPages": "已釘選的頁面",
+      "allHosts": "所有主機",
+      "addHost": "新增主機",
+      "noFolder": "未歸類",
+      "hide": "隱藏側邊欄",
+      "show": "顯示側邊欄",
+      "close": "關閉 {{title}}",
+      "hideUnder": "隱藏 {{host}} 下的主機",
+      "showUnder": "顯示 {{host}} 下的主機",
+      "online": "線上",
+      "offline": "離線",
+      "unknown": "未檢查"
+    },
+    "status": {
+      "idle": "尚未連線",
+      "connecting": "連線中",
+      "connected": "已連線",
+      "connectedDelay": "已連線，{{ms}} ms",
+      "reconnecting": "重新連線中",
+      "offline": "離線",
+      "failed": "失敗",
+      "closed": "已關閉",
+      "files_other": "{{count}} 個檔案",
+      "transfersFailed_other": "{{count}} 個傳輸失敗",
+      "connections_other": "{{count}} 個已連線",
+      "tunnels_other": "{{count}} 個隧道開啟中",
+      "disconnect": "中斷 {{name}} 的連線",
+      "stopTunnel": "停止 {{name}} 上的隧道",
+      "stopTransfers": "停止 {{name}} 上的傳輸",
+      "clearFailed": "清除失敗的傳輸",
+      "copyAddress": "複製位址",
+      "disconnectHost": "中斷連線"
     }
   },
   "tools": {

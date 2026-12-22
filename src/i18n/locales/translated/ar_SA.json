@@ -451,8 +451,6 @@
     "navigation": {
       "tabBar": {
         "connections": "الاتصالات",
-        "hideHostList": "إخفاء قائمة المضيفين",
-        "showHostList": "إظهار قائمة المضيفين",
         "backToHosts": "العودة إلى المضيفين",
         "showKeyboard": "إظهار لوحة المفاتيح",
         "hideKeyboard": "إخفاء لوحة المفاتيح",
@@ -489,7 +487,6 @@
       "renameTab": "إعادة تسمية علامة التبويب",
       "leaveItEmptyToUse": "اتركه فارغاً لاستخدام اسم المضيف."
     },
-    "resizeHostList": "تغيير حجم قائمة المضيفين",
     "resizeSplitView": "تغيير حجم العرض المنقسم",
     "connections": "الاتصالات",
     "shared": {
@@ -2372,7 +2369,6 @@
     "resetHome": "إعادة تعيين الصفحة الرئيسية؟",
     "cardsGoBackToThe": "ستعود البطاقات إلى الترتيب الافتراضي والبطاقات المعروضة.",
     "reset": "إعادة تعيين",
-    "doneEditingHome": "تم تعديل الصفحة الرئيسية",
     "editHome": "تعديل الصفحة الرئيسية",
     "dragToReorder": "اسحب {{title}} لإعادة الترتيب",
     "show": "إظهار {{title}}",
@@ -3643,15 +3639,9 @@
   },
   "shell": {
     "appHeader": {
-      "error": "خطأ",
-      "worksWithoutAServer": "يعمل بدون خادم",
       "accountSwitch": "الحساب {{account}}، التبديل",
-      "search": "بحث",
       "notificationsUnread": "الإشعارات، {{unread}} غير مقروءة",
-      "notifications": "الإشعارات",
-      "signedIn": "تم تسجيل الدخول",
-      "signedOut": "تم تسجيل الخروج",
-      "copyOnThis": "النسخ على هذا {{deviceWord}}"
+      "notifications": "الإشعارات"
     },
     "bottomBar": {
       "home": "الرئيسية",
@@ -3661,8 +3651,61 @@
       "settings": "الإعدادات",
       "open": "{{label}}، {{count}} مفتوح"
     },
-    "sideBar": {
-      "open": "{{label}}، {{count}} مفتوح"
+    "search": "ابحث عن أي شيء",
+    "sidebar": {
+      "pages": "الصفحات",
+      "pinnedPages": "الصفحات المثبتة",
+      "allHosts": "جميع الأجهزة",
+      "addHost": "إضافة جهاز",
+      "noFolder": "بدون مجلد",
+      "hide": "إخفاء الشريط الجانبي",
+      "show": "إظهار الشريط الجانبي",
+      "close": "إغلاق {{title}}",
+      "hideUnder": "إخفاء الأجهزة الموجودة تحت {{host}}",
+      "showUnder": "إظهار الأجهزة الموجودة تحت {{host}}",
+      "online": "متصل",
+      "offline": "غير متصل",
+      "unknown": "لم يتم التحقق"
+    },
+    "status": {
+      "idle": "لم يتم الاتصال بعد",
+      "connecting": "جارٍ الاتصال",
+      "connected": "متصل",
+      "connectedDelay": "متصل، {{ms}} مللي ثانية",
+      "reconnecting": "جارٍ إعادة الاتصال",
+      "offline": "غير متصل",
+      "failed": "فشل",
+      "closed": "مغلق",
+      "files_zero": "لا توجد ملفات",
+      "files_one": "ملف واحد",
+      "files_two": "ملفان",
+      "files_few": "{{count}} ملفات",
+      "files_many": "{{count}} ملفًا",
+      "files_other": "{{count}} ملف",
+      "transfersFailed_zero": "لا توجد عمليات نقل فاشلة",
+      "transfersFailed_one": "فشلت عملية نقل واحدة",
+      "transfersFailed_two": "فشلت عمليتا نقل",
+      "transfersFailed_few": "فشلت {{count}} عمليات نقل",
+      "transfersFailed_many": "فشلت {{count}} عملية نقل",
+      "transfersFailed_other": "{{count}} عملية نقل فشلت",
+      "connections_zero": "لا يوجد متصل",
+      "connections_one": "متصل واحد",
+      "connections_two": "متصلان",
+      "connections_few": "{{count}} متصلين",
+      "connections_many": "{{count}} متصلًا",
+      "connections_other": "{{count}} متصل",
+      "tunnels_zero": "لا توجد أنفاق نشطة",
+      "tunnels_one": "نفق واحد نشط",
+      "tunnels_two": "نفاق نشطان",
+      "tunnels_few": "{{count}} أنفاق نشطة",
+      "tunnels_many": "{{count}} نفقًا نشطًا",
+      "tunnels_other": "{{count}} نفق نشط",
+      "disconnect": "قطع الاتصال بـ {{name}}",
+      "stopTunnel": "إيقاف النفق على {{name}}",
+      "stopTransfers": "إيقاف عمليات النقل على {{name}}",
+      "clearFailed": "مسح عمليات النقل الفاشلة",
+      "copyAddress": "نسخ العنوان",
+      "disconnectHost": "قطع الاتصال"
     }
   },
   "tools": {

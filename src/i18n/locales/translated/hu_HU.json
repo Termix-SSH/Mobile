@@ -443,8 +443,6 @@
     "navigation": {
       "tabBar": {
         "connections": "Kapcsolatok",
-        "hideHostList": "Gazdagéplista elrejtése",
-        "showHostList": "Gazdagéplista megjelenítése",
         "backToHosts": "Vissza a gazdagépekhez",
         "showKeyboard": "Billentyűzet megjelenítése",
         "hideKeyboard": "Billentyűzet elrejtése",
@@ -481,7 +479,6 @@
       "renameTab": "Lap átnevezése",
       "leaveItEmptyToUse": "Hagyja üresen a gazdagép nevének használatához."
     },
-    "resizeHostList": "Gazdagéplista átméretezése",
     "resizeSplitView": "Osztott nézet átméretezése",
     "connections": "Kapcsolatok",
     "shared": {
@@ -2316,7 +2313,6 @@
     "resetHome": "Kezdőlap visszaállítása?",
     "cardsGoBackToThe": "A kártyák visszaállnak az alapértelmezett sorrendbe és megjelenítésre.",
     "reset": "Visszaállítás",
-    "doneEditingHome": "A kezdőlap szerkesztése kész",
     "editHome": "Kezdőlap szerkesztése",
     "dragToReorder": "Húzza a(z) {{title}} elemet a sorrend módosításához",
     "show": "{{title}} megjelenítése",
@@ -3559,15 +3555,9 @@
   },
   "shell": {
     "appHeader": {
-      "error": "Hiba",
-      "worksWithoutAServer": "Szerver nélkül is működik",
       "accountSwitch": "{{account}} fiók, váltás",
-      "search": "Keresés",
       "notificationsUnread": "Értesítések, {{unread}} olvasatlan",
-      "notifications": "Értesítések",
-      "signedIn": "Bejelentkezve",
-      "signedOut": "Kijelentkezve",
-      "copyOnThis": "Másolás erre a {{deviceWord}} eszközre"
+      "notifications": "Értesítések"
     },
     "bottomBar": {
       "home": "Kezdőlap",
@@ -3577,8 +3567,45 @@
       "settings": "Beállítások",
       "open": "{{label}}, {{count}} nyitva"
     },
-    "sideBar": {
-      "open": "{{label}}, {{count}} nyitva"
+    "search": "Keresés bármi",
+    "sidebar": {
+      "pages": "Oldalak",
+      "pinnedPages": "Kitűzött oldalak",
+      "allHosts": "Összes host",
+      "addHost": "Host hozzáadása",
+      "noFolder": "Nincs mappa",
+      "hide": "Oldalsáv elrejtése",
+      "show": "Oldalsáv megjelenítése",
+      "close": "{{title}} bezárása",
+      "hideUnder": "{{host}} alatt lévő hostok elrejtése",
+      "showUnder": "{{host}} alatt lévő hostok megjelenítése",
+      "online": "online",
+      "offline": "offline",
+      "unknown": "nem ellenőrizve"
+    },
+    "status": {
+      "idle": "Még nincs csatlakozva",
+      "connecting": "Csatlakozás",
+      "connected": "Csatlakozva",
+      "connectedDelay": "Csatlakozva, {{ms}} ms",
+      "reconnecting": "Újracsatlakozás",
+      "offline": "Offline",
+      "failed": "Sikertelen",
+      "closed": "Zárva",
+      "files_one": "{{count}} fájl",
+      "files_other": "{{count}} fájl",
+      "transfersFailed_one": "{{count}} átvitel sikertelen",
+      "transfersFailed_other": "{{count}} átvitel sikertelen",
+      "connections_one": "{{count}} csatlakozva",
+      "connections_other": "{{count}} csatlakozva",
+      "tunnels_one": "{{count}} alagút aktív",
+      "tunnels_other": "{{count}} alagút aktív",
+      "disconnect": "{{name}} leválasztása",
+      "stopTunnel": "Alagút leállítása a(z) {{name}} hoston",
+      "stopTransfers": "Átvitelek leállítása a(z) {{name}} hoston",
+      "clearFailed": "Sikertelen átvitelek törlése",
+      "copyAddress": "Cím másolása",
+      "disconnectHost": "Leválasztás"
     }
   },
   "tools": {

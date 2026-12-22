@@ -443,8 +443,6 @@
     "navigation": {
       "tabBar": {
         "connections": "Anslutningar",
-        "hideHostList": "Dölj värdlista",
-        "showHostList": "Visa värdlista",
         "backToHosts": "Tillbaka till värdar",
         "showKeyboard": "Visa tangentbord",
         "hideKeyboard": "Dölj tangentbord",
@@ -481,7 +479,6 @@
       "renameTab": "Byt namn på flik",
       "leaveItEmptyToUse": "Lämna tomt för att använda värdens namn."
     },
-    "resizeHostList": "Ändra storlek på värdlista",
     "resizeSplitView": "Ändra storlek på delad vy",
     "connections": "Anslutningar",
     "shared": {
@@ -2316,7 +2313,6 @@
     "resetHome": "Återställ startsidan?",
     "cardsGoBackToThe": "Kort återgår till standardordning och vilka kort som visas.",
     "reset": "Återställ",
-    "doneEditingHome": "Klar med redigering av startsidan",
     "editHome": "Redigera startsidan",
     "dragToReorder": "Dra {{title}} för att ändra ordning",
     "show": "Visa {{title}}",
@@ -3559,15 +3555,9 @@
   },
   "shell": {
     "appHeader": {
-      "error": "Fel",
-      "worksWithoutAServer": "Fungerar utan en server",
       "accountSwitch": "Konto {{account}}, byt",
-      "search": "Sök",
       "notificationsUnread": "Aviseringar, {{unread}} olästa",
-      "notifications": "Aviseringar",
-      "signedIn": "Inloggad",
-      "signedOut": "Utloggad",
-      "copyOnThis": "Kopiera till denna {{deviceWord}}"
+      "notifications": "Aviseringar"
     },
     "bottomBar": {
       "home": "Hem",
@@ -3577,8 +3567,45 @@
       "settings": "Inställningar",
       "open": "{{label}}, {{count}} öppna"
     },
-    "sideBar": {
-      "open": "{{label}}, {{count}} öppna"
+    "search": "Hitta något",
+    "sidebar": {
+      "pages": "Sidor",
+      "pinnedPages": "Fästade sidor",
+      "allHosts": "Alla värdar",
+      "addHost": "Lägg till värd",
+      "noFolder": "Ingen mapp",
+      "hide": "Dölj sidopanelen",
+      "show": "Visa sidopanelen",
+      "close": "Stäng {{title}}",
+      "hideUnder": "Dölj värdarna under {{host}}",
+      "showUnder": "Visa värdarna under {{host}}",
+      "online": "online",
+      "offline": "offline",
+      "unknown": "inte kontrollerad"
+    },
+    "status": {
+      "idle": "Inte ansluten än",
+      "connecting": "Ansluter",
+      "connected": "Ansluten",
+      "connectedDelay": "Ansluten, {{ms}} ms",
+      "reconnecting": "Återansluter",
+      "offline": "Offline",
+      "failed": "Misslyckades",
+      "closed": "Stängd",
+      "files_one": "{{count}} fil",
+      "files_other": "{{count}} filer",
+      "transfersFailed_one": "{{count}} överföring misslyckades",
+      "transfersFailed_other": "{{count}} överföringar misslyckades",
+      "connections_one": "{{count}} ansluten",
+      "connections_other": "{{count}} anslutna",
+      "tunnels_one": "{{count}} tunnel aktiv",
+      "tunnels_other": "{{count}} tunnlar aktiva",
+      "disconnect": "Koppla från {{name}}",
+      "stopTunnel": "Stoppa tunneln på {{name}}",
+      "stopTransfers": "Stoppa överföringarna på {{name}}",
+      "clearFailed": "Rensa misslyckade överföringar",
+      "copyAddress": "Kopiera adress",
+      "disconnectHost": "Koppla från"
     }
   },
   "tools": {

@@ -441,8 +441,6 @@
     "navigation": {
       "tabBar": {
         "connections": "Kết nối",
-        "hideHostList": "Ẩn danh sách host",
-        "showHostList": "Hiện danh sách host",
         "backToHosts": "Quay lại danh sách host",
         "showKeyboard": "Hiện bàn phím",
         "hideKeyboard": "Ẩn bàn phím",
@@ -479,7 +477,6 @@
       "renameTab": "Đổi tên tab",
       "leaveItEmptyToUse": "Để trống để sử dụng tên của host."
     },
-    "resizeHostList": "Điều chỉnh kích thước danh sách host",
     "resizeSplitView": "Điều chỉnh kích thước chế độ chia màn hình",
     "connections": "Kết nối",
     "shared": {
@@ -2302,7 +2299,6 @@
     "resetHome": "Đặt lại Trang chủ?",
     "cardsGoBackToThe": "Các thẻ sẽ quay lại thứ tự mặc định và các thẻ được hiển thị.",
     "reset": "Đặt lại",
-    "doneEditingHome": "Hoàn tất chỉnh sửa Trang chủ",
     "editHome": "Chỉnh sửa Trang chủ",
     "dragToReorder": "Kéo {{title}} để sắp xếp lại",
     "show": "Hiển thị {{title}}",
@@ -3538,15 +3534,9 @@
   },
   "shell": {
     "appHeader": {
-      "error": "Lỗi",
-      "worksWithoutAServer": "Hoạt động mà không cần máy chủ",
       "accountSwitch": "Tài khoản {{account}}, chuyển đổi",
-      "search": "Tìm kiếm",
       "notificationsUnread": "Thông báo, {{unread}} chưa đọc",
-      "notifications": "Thông báo",
-      "signedIn": "Đã đăng nhập",
-      "signedOut": "Đã đăng xuất",
-      "copyOnThis": "Sao chép trên {{deviceWord}} này"
+      "notifications": "Thông báo"
     },
     "bottomBar": {
       "home": "Trang chủ",
@@ -3556,8 +3546,41 @@
       "settings": "Cài đặt",
       "open": "{{label}}, {{count}} đang mở"
     },
-    "sideBar": {
-      "open": "{{label}}, {{count}} đang mở"
+    "search": "Tìm kiếm bất kỳ điều gì",
+    "sidebar": {
+      "pages": "Trang",
+      "pinnedPages": "Trang đã ghim",
+      "allHosts": "Tất cả máy chủ",
+      "addHost": "Thêm máy chủ",
+      "noFolder": "Không có thư mục",
+      "hide": "Ẩn thanh bên",
+      "show": "Hiển thị thanh bên",
+      "close": "Đóng {{title}}",
+      "hideUnder": "Ẩn các máy chủ trong {{host}}",
+      "showUnder": "Hiển thị các máy chủ trong {{host}}",
+      "online": "trực tuyến",
+      "offline": "ngoại tuyến",
+      "unknown": "chưa kiểm tra"
+    },
+    "status": {
+      "idle": "Chưa kết nối",
+      "connecting": "Đang kết nối",
+      "connected": "Đã kết nối",
+      "connectedDelay": "Đã kết nối, {{ms}} ms",
+      "reconnecting": "Đang kết nối lại",
+      "offline": "Ngoại tuyến",
+      "failed": "Thất bại",
+      "closed": "Đã đóng",
+      "files_other": "{{count}} tệp",
+      "transfersFailed_other": "{{count}} chuyển tệp thất bại",
+      "connections_other": "{{count}} kết nối",
+      "tunnels_other": "{{count}} đường hầm đang hoạt động",
+      "disconnect": "Ngắt kết nối {{name}}",
+      "stopTunnel": "Dừng đường hầm trên {{name}}",
+      "stopTransfers": "Dừng chuyển tệp trên {{name}}",
+      "clearFailed": "Xóa các chuyển tệp thất bại",
+      "copyAddress": "Sao chép địa chỉ",
+      "disconnectHost": "Ngắt kết nối"
     }
   },
   "tools": {

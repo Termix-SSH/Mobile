@@ -445,8 +445,6 @@
     "navigation": {
       "tabBar": {
         "connections": "Ligações",
-        "hideHostList": "Ocultar lista de hosts",
-        "showHostList": "Mostrar lista de hosts",
         "backToHosts": "Voltar aos hosts",
         "showKeyboard": "Mostrar teclado",
         "hideKeyboard": "Ocultar teclado",
@@ -483,7 +481,6 @@
       "renameTab": "Renomear separador",
       "leaveItEmptyToUse": "Deixe vazio para usar o nome do host."
     },
-    "resizeHostList": "Redimensionar lista de hosts",
     "resizeSplitView": "Redimensionar vista dividida",
     "connections": "Ligações",
     "shared": {
@@ -2330,7 +2327,6 @@
     "resetHome": "Repor a página inicial?",
     "cardsGoBackToThe": "Os cartões voltam à ordem padrão e aos cartões visíveis.",
     "reset": "Repor",
-    "doneEditingHome": "Concluída a edição da página inicial",
     "editHome": "Editar página inicial",
     "dragToReorder": "Arraste {{title}} para reordenar",
     "show": "Mostrar {{title}}",
@@ -3580,15 +3576,9 @@
   },
   "shell": {
     "appHeader": {
-      "error": "Erro",
-      "worksWithoutAServer": "Funciona sem servidor",
       "accountSwitch": "Conta {{account}}, alternar",
-      "search": "Pesquisar",
       "notificationsUnread": "Notificações, {{unread}} não lidas",
-      "notifications": "Notificações",
-      "signedIn": "Sessão iniciada",
-      "signedOut": "Sessão terminada",
-      "copyOnThis": "Copiar neste {{deviceWord}}"
+      "notifications": "Notificações"
     },
     "bottomBar": {
       "home": "Início",
@@ -3598,8 +3588,49 @@
       "settings": "Definições",
       "open": "{{label}}, {{count}} abertos"
     },
-    "sideBar": {
-      "open": "{{label}}, {{count}} abertos"
+    "search": "Pesquisar qualquer coisa",
+    "sidebar": {
+      "pages": "Páginas",
+      "pinnedPages": "Páginas fixadas",
+      "allHosts": "Todos os hosts",
+      "addHost": "Adicionar host",
+      "noFolder": "Sem pasta",
+      "hide": "Ocultar a barra lateral",
+      "show": "Mostrar a barra lateral",
+      "close": "Fechar {{title}}",
+      "hideUnder": "Ocultar os hosts sob {{host}}",
+      "showUnder": "Mostrar os hosts sob {{host}}",
+      "online": "online",
+      "offline": "offline",
+      "unknown": "não verificado"
+    },
+    "status": {
+      "idle": "Ainda não conectado",
+      "connecting": "A conectar",
+      "connected": "Conectado",
+      "connectedDelay": "Conectado, {{ms}} ms",
+      "reconnecting": "A reconectar",
+      "offline": "Offline",
+      "failed": "Falhou",
+      "closed": "Fechado",
+      "files_one": "{{count}} ficheiro",
+      "files_many": "{{count}} ficheiros",
+      "files_other": "{{count}} ficheiros",
+      "transfersFailed_one": "{{count}} transferência falhou",
+      "transfersFailed_many": "{{count}} transferências falharam",
+      "transfersFailed_other": "{{count}} transferências falharam",
+      "connections_one": "{{count}} conectado",
+      "connections_many": "{{count}} conectados",
+      "connections_other": "{{count}} conectados",
+      "tunnels_one": "{{count}} túnel ativo",
+      "tunnels_many": "{{count}} túneis ativos",
+      "tunnels_other": "{{count}} túneis ativos",
+      "disconnect": "Desconectar {{name}}",
+      "stopTunnel": "Parar o túnel em {{name}}",
+      "stopTransfers": "Parar as transferências em {{name}}",
+      "clearFailed": "Limpar transferências com falha",
+      "copyAddress": "Copiar endereço",
+      "disconnectHost": "Desconectar"
     }
   },
   "tools": {
