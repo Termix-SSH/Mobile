@@ -1,4 +1,7 @@
 import type { AccountClient } from "@/core/api/AccountClient";
+import { useActiveClient } from "@/core/accounts";
+import { showcaseOperationsClient } from "@/showcase/operations";
+import { SHOWCASE } from "@/showcase/enabled";
 import { t } from "@/i18n";
 
 /** One input of an action, as the server's catalog describes it. */
@@ -70,6 +73,12 @@ export interface Approval {
   requestedBy: string | null;
   expiresAt: string;
   run: Run & { risk: string };
+}
+
+/** The server these screens talk to. */
+export function useOperationsClient(): AccountClient | null {
+  const client = useActiveClient();
+  return client ?? (SHOWCASE ? showcaseOperationsClient : null);
 }
 
 export async function getCatalog(client: AccountClient): Promise<Catalog> {

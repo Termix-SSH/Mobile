@@ -1,9 +1,21 @@
 import { useCallback, useEffect, useState } from "react";
-import { RefreshControl, ScrollView } from "react-native";
+import { RefreshControl, ScrollView, View } from "react-native";
 import { useRouter } from "expo-router";
 import { Screen } from "@/components/Screen";
-import { useActiveClient } from "@/core/accounts";
-import { Badge, Button, EmptyState, ListRow, useConfirm } from "@/ui";
+import {
+  Badge,
+  Button,
+  EmptyState,
+  List,
+  ListRow,
+  LoadingState,
+  Table,
+  Text,
+  useConfirm,
+  type BadgeVariant,
+} from "@/ui";
+import { useThemeColor } from "@/contexts/ThemeContext";
+import { useWindowInfo } from "@/utils/window-class";
 import { toast } from "@/utils/toast";
 import {
   cancelRun,
@@ -12,28 +24,42 @@ import {
   runControl,
   STATE_LABELS,
   undoRun,
+  useOperationsClient,
   type Run,
 } from "./api";
 import { t } from "@/i18n";
 
-const VARIANT: Record<string, "success" | "destructive" | "warning" | "muted"> =
-  {
-    success: "success",
-    failed: "destructive",
-    pending_approval: "warning",
-    needs_interaction: "warning",
-    interrupted: "warning",
-  };
+const VARIANT: Record<string, BadgeVariant> = {
+  success: "ok",
+  failed: "error",
+  pending_approval: "warn",
+  needs_interaction: "warn",
+  interrupted: "warn",
+};
+
+const when = (run: Run) => new Date(run.createdAt).toLocaleString();
+
+function StatusBadge({ run }: { run: Run }) {
+  return (
+    <Badge variant={VARIANT[run.status] ?? "neutral"}>
+      {run.dryRun
+        ? t("operations.runHistory.dryRun")
+        : (STATE_LABELS[run.status] ?? run.status)}
+    </Badge>
+  );
+}
 
 /** Recent actions, from any device or surface, newest first. */
 export default function RunHistory() {
   const router = useRouter();
-  const client = useActiveClient();
+  const client = useOperationsClient();
   const [runs, setRuns] = useState<Run[] | null>(null);
   const [error, setError] = useState("");
   const [refreshing, setRefreshing] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
   const confirm = useConfirm();
+  const color = useThemeColor();
+  const { isWide } = useWindowInfo();
 
   const load = useCallback(async () => {
     if (!client) return;
@@ -95,15 +121,34 @@ export default function RunHistory() {
     }
   };
 
+  const action = (run: Run) => {
+    const kind = runControl(run);
+    if (!kind) return null;
+    return (
+      <Button
+        variant="normal"
+        loading={busy === run.id}
+        onPress={() => void control(run, kind)}
+      >
+        {kind === "cancel"
+          ? t("operations.runHistory.cancel")
+          : t("operations.runHistory.undo")}
+      </Button>
+    );
+  };
+
   return (
     <Screen
       title={t("operations.runHistory.runHistory")}
       onBack={() => router.back()}
     >
       <ScrollView
+        contentContainerClassName="p-3"
         refreshControl={
           <RefreshControl
             refreshing={refreshing}
+            tintColor={color("fg-dim")}
+            colors={[color("fg-dim")]}
             onRefresh={async () => {
               setRefreshing(true);
               await load();
@@ -114,47 +159,66 @@ export default function RunHistory() {
       >
         {error ? (
           <EmptyState title={error} />
-        ) : runs && runs.length === 0 ? (
+        ) : !runs ? (
+          <LoadingState />
+        ) : runs.length === 0 ? (
           <EmptyState title={t("operations.runHistory.nothingHasRunYet")} />
+        ) : isWide ? (
+          <Table<Run>
+            label={t("operations.runHistory.runHistory")}
+            rows={runs}
+            rowKey={(run) => run.id}
+            columns={[
+              {
+                id: "action",
+                label: t("operations.runHistory.action"),
+                render: (run) => run.actionId,
+              },
+              {
+                id: "host",
+                label: t("operations.runHistory.host"),
+                render: (run) => run.hostName ?? "",
+              },
+              {
+                id: "result",
+                label: t("operations.runHistory.result"),
+                render: (run) => run.summary ?? run.error ?? "",
+              },
+              {
+                id: "when",
+                label: t("operations.runHistory.when"),
+                render: (run) => (
+                  <Text numberOfLines={1} className="text-small text-fg-dim">
+                    {when(run)}
+                  </Text>
+                ),
+              },
+              {
+                id: "state",
+                label: t("operations.runHistory.state"),
+                render: (run) => (
+                  <View className="flex-row items-center gap-2">
+                    <StatusBadge run={run} />
+                    {action(run)}
+                  </View>
+                ),
+              },
+            ]}
+          />
         ) : (
-          (runs ?? []).map((run, index) => {
-            const kind = runControl(run);
-            return (
+          <List>
+            {runs.map((run) => (
               <ListRow
                 key={run.id}
-                index={index}
                 title={run.actionId}
-                meta={[
-                  run.hostName,
-                  run.summary ?? run.error,
-                  new Date(run.createdAt).toLocaleString(),
-                ]
+                meta={[run.hostName, run.summary ?? run.error, when(run)]
                   .filter(Boolean)
                   .join(" | ")}
-                badges={
-                  <Badge variant={VARIANT[run.status] ?? "muted"}>
-                    {run.dryRun
-                      ? t("operations.runHistory.dryRun")
-                      : (STATE_LABELS[run.status] ?? run.status)}
-                  </Badge>
-                }
-                trailing={
-                  kind ? (
-                    <Button
-                      size="sm"
-                      variant="muted"
-                      disabled={busy === run.id}
-                      onPress={() => void control(run, kind)}
-                    >
-                      {kind === "cancel"
-                        ? t("operations.runHistory.cancel")
-                        : t("operations.runHistory.undo")}
-                    </Button>
-                  ) : undefined
-                }
+                badges={<StatusBadge run={run} />}
+                end={action(run)}
               />
-            );
-          })
+            ))}
+          </List>
         )}
       </ScrollView>
     </Screen>

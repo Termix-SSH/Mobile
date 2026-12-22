@@ -2,14 +2,17 @@ import { useCallback, useEffect, useState } from "react";
 import { RefreshControl, ScrollView, View } from "react-native";
 import { useRouter } from "expo-router";
 import { Screen } from "@/components/Screen";
-import { useActiveClient } from "@/core/accounts";
 import { toast } from "@/utils/toast";
-import { Button, EmptyState, Text } from "@/ui";
+import { Button, Card, EmptyState, LoadingState, Text } from "@/ui";
+import { ShieldCheckIcon } from "@/ui/icons";
+import { MONO_FONT } from "@/constants/fonts";
+import { useThemeColor } from "@/contexts/ThemeContext";
 import {
   decide,
   errorText,
   listApprovals,
   STATE_LABELS,
+  useOperationsClient,
   type Approval,
 } from "./api";
 import { t } from "@/i18n";
@@ -20,9 +23,13 @@ import { t } from "@/i18n";
  */
 export default function Approvals() {
   const router = useRouter();
-  const client = useActiveClient();
+  const client = useOperationsClient();
+  const color = useThemeColor();
   const [items, setItems] = useState<Approval[] | null>(null);
-  const [busy, setBusy] = useState<string | null>(null);
+  const [busy, setBusy] = useState<{
+    id: string;
+    approve: boolean;
+  } | null>(null);
   const [refreshing, setRefreshing] = useState(false);
 
   const load = useCallback(async () => {
@@ -43,7 +50,7 @@ export default function Approvals() {
 
   const answer = async (item: Approval, approve: boolean) => {
     if (!client) return;
-    setBusy(item.id);
+    setBusy({ id: item.id, approve });
     try {
       const outcome = await decide(client, item.id, approve);
       toast.success(
@@ -67,9 +74,12 @@ export default function Approvals() {
       onBack={() => router.back()}
     >
       <ScrollView
+        contentContainerClassName="gap-3 p-3"
         refreshControl={
           <RefreshControl
             refreshing={refreshing}
+            tintColor={color("fg-dim")}
+            colors={[color("fg-dim")]}
             onRefresh={async () => {
               setRefreshing(true);
               await load();
@@ -77,43 +87,53 @@ export default function Approvals() {
             }}
           />
         }
-        contentContainerStyle={{ padding: 12, gap: 12 }}
       >
-        {items && items.length === 0 ? (
+        {!items ? (
+          <LoadingState />
+        ) : items.length === 0 ? (
           <EmptyState
             title={t("operations.approvals.nothingIsWaiting")}
             hint={t("operations.approvals.actionsARuleHoldsFor")}
           />
         ) : (
-          (items ?? []).map((item) => (
-            <View key={item.id} className="gap-2 border border-border p-3">
-              <Text className="text-body font-medium">{item.run.actionId}</Text>
-              <Text className="text-meta text-muted-foreground">
+          items.map((item) => (
+            <Card
+              key={item.id}
+              title={item.run.actionId}
+              icon={ShieldCheckIcon}
+              footer={
+                <View className="flex-row flex-wrap gap-2">
+                  <Button
+                    loading={busy?.id === item.id && busy.approve}
+                    disabled={busy?.id === item.id}
+                    onPress={() => void answer(item, true)}
+                  >
+                    {t("operations.approvals.approveAndRun")}
+                  </Button>
+                  <Button
+                    variant="normal"
+                    loading={busy?.id === item.id && !busy.approve}
+                    disabled={busy?.id === item.id}
+                    onPress={() => void answer(item, false)}
+                  >
+                    {t("operations.approvals.reject")}
+                  </Button>
+                </View>
+              }
+            >
+              <Text className="text-small text-fg-dim">
                 {[item.run.hostName, item.run.username, item.reason]
                   .filter(Boolean)
                   .join(" | ")}
               </Text>
-              <Text className="font-mono text-meta">
+              <Text
+                selectable
+                className="text-small"
+                style={{ fontFamily: MONO_FONT }}
+              >
                 {JSON.stringify(item.run.input ?? {}, null, 2)}
               </Text>
-              <View className="flex-row gap-2">
-                <Button
-                  size="sm"
-                  disabled={busy === item.id}
-                  onPress={() => void answer(item, true)}
-                >
-                  {t("operations.approvals.approveAndRun")}
-                </Button>
-                <Button
-                  size="sm"
-                  variant="muted"
-                  disabled={busy === item.id}
-                  onPress={() => void answer(item, false)}
-                >
-                  {t("operations.approvals.reject")}
-                </Button>
-              </View>
-            </View>
+            </Card>
           ))
         )}
       </ScrollView>

@@ -1,23 +1,27 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ScrollView, View } from "react-native";
+import { ScrollView } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { ZapIcon } from "@/ui/icons";
 import { Screen } from "@/components/Screen";
-import { useActiveClient } from "@/core/accounts";
 import { useRepositories } from "@/core/data/hooks";
 import { serverHostId } from "@/core/sync";
 import type { SSHHost } from "@/types";
 import { toast } from "@/utils/toast";
 import {
+  ActionRow,
   Badge,
   Button,
   ChoiceRow,
   EmptyState,
-  FakeSwitch,
   Field,
   Input,
+  List,
   ListRow,
+  LoadingState,
+  SectionCard,
   SettingRow,
+  Surface,
+  Switch,
   Text,
   useConfirm,
 } from "@/ui";
@@ -28,6 +32,7 @@ import {
   getTargets,
   runAction,
   STATE_LABELS,
+  useOperationsClient,
   type Action,
   type Outcome,
 } from "./api";
@@ -59,12 +64,12 @@ function ActionForm({
   hostId: number;
   onDone: () => void;
 }) {
-  const client = useActiveClient();
+  const client = useOperationsClient();
   const confirm = useConfirm();
   const [values, setValues] = useState<Values>(() => initial(action));
   const [target, setTarget] = useState("");
   const [targets, setTargets] = useState<{ key: string; name: string }[]>([]);
-  const [busy, setBusy] = useState(false);
+  const [busy, setBusy] = useState<"dry" | "run" | null>(null);
   const [outcome, setOutcome] = useState<Outcome | null>(null);
 
   useEffect(() => {
@@ -97,7 +102,7 @@ function ActionForm({
       });
       if (!ok) return;
     }
-    setBusy(true);
+    setBusy(dryRun ? "dry" : "run");
     try {
       const result = await runAction(client, action.id, {
         hostId,
@@ -115,7 +120,7 @@ function ActionForm({
         errorText(error, t("operations.hostActions.theActionCouldNotRun")),
       );
     } finally {
-      setBusy(false);
+      setBusy(null);
     }
   };
 
@@ -125,117 +130,127 @@ function ActionForm({
   const ready = action.scope !== "resource" || !!target;
 
   return (
-    <View className="gap-3 p-3">
-      <View className="gap-1">
-        <Text className="text-body font-medium">{action.title}</Text>
-        <Text className="text-meta text-muted-foreground">
-          {action.description ?? action.pluginName}
-        </Text>
-      </View>
-      {action.scope === "resource" &&
-        (targets.length > 0 ? (
-          <ChoiceRow
-            label={t("operations.hostActions.target")}
-            value={target}
-            options={targets.map((row) => ({
-              value: row.key,
-              label: row.name,
-            }))}
-            onChange={setTarget}
-          />
-        ) : (
-          <Field
-            label={t("operations.hostActions.target")}
-            hint={t("operations.hostActions.theItemOnTheHost")}
-          >
-            <Input
-              value={target}
-              onChangeText={setTarget}
-              autoCapitalize="none"
-            />
-          </Field>
-        ))}
-      {shown.map((field) =>
-        field.type === "boolean" ? (
-          <SettingRow
-            key={field.key}
-            label={field.label}
-            description={field.description}
-          >
-            <FakeSwitch
-              checked={values[field.key] === true}
-              onChange={(value) => setValues({ ...values, [field.key]: value })}
-            />
-          </SettingRow>
-        ) : field.type === "select" && field.options ? (
-          <ChoiceRow
-            key={field.key}
-            label={field.label}
-            value={String(values[field.key] ?? "")}
-            options={field.options.map((option) => ({
-              value: option.value,
-              label: field.optionLabels?.[option.value] ?? option.value,
-            }))}
-            onChange={(value) => setValues({ ...values, [field.key]: value })}
-          />
-        ) : (
-          <Field
-            key={field.key}
-            label={field.required ? `${field.label} *` : field.label}
-            hint={field.description}
-          >
-            <Input
-              value={
-                values[field.key] === undefined ? "" : String(values[field.key])
-              }
-              onChangeText={(text) =>
-                setValues({ ...values, [field.key]: text })
-              }
-              secureTextEntry={field.type === "secret"}
-              multiline={field.type === "textarea" || field.type === "json"}
-              keyboardType={field.type === "number" ? "numeric" : "default"}
-              autoCapitalize="none"
-            />
-          </Field>
-        ),
-      )}
-      <View className="flex-row flex-wrap gap-2">
+    <Surface className="flex-1">
+      <ActionRow>
         <Button
-          variant="muted"
-          disabled={!ready || busy}
-          onPress={() => void run(true)}
-        >
-          {t("operations.hostActions.dryRun")}
-        </Button>
-        <Button
-          variant={action.risk === "destructive" ? "destructive" : "default"}
-          disabled={!ready || busy}
+          variant={action.risk === "destructive" ? "danger" : "primary"}
+          loading={busy === "run"}
+          disabled={!ready || !!busy}
           onPress={() => void run(false)}
         >
           {t("operations.hostActions.run")}
         </Button>
+        <Button
+          variant="normal"
+          loading={busy === "dry"}
+          disabled={!ready || !!busy}
+          onPress={() => void run(true)}
+        >
+          {t("operations.hostActions.dryRun")}
+        </Button>
         <Button variant="ghost" onPress={onDone}>
           {t("operations.hostActions.back")}
         </Button>
-      </View>
-      {outcome ? (
-        <View className="gap-1 border border-border p-3">
-          <Text className="text-meta font-medium">
-            {STATE_LABELS[outcome.status] ?? outcome.status}
-          </Text>
-          <Text className="text-meta text-muted-foreground">
-            {outcome.summary ?? outcome.error ?? ""}
-          </Text>
-        </View>
-      ) : null}
-    </View>
+      </ActionRow>
+      <ScrollView className="flex-1" contentContainerClassName="gap-3 p-3">
+        <SectionCard
+          title={action.title}
+          hint={action.description ?? action.pluginName}
+          bodyClassName="gap-3 p-3"
+        >
+          {action.scope === "resource" &&
+            (targets.length > 0 ? (
+              <ChoiceRow
+                label={t("operations.hostActions.target")}
+                value={target}
+                options={targets.map((row) => ({
+                  value: row.key,
+                  label: row.name,
+                }))}
+                onChange={setTarget}
+              />
+            ) : (
+              <Field
+                label={t("operations.hostActions.target")}
+                hint={t("operations.hostActions.theItemOnTheHost")}
+              >
+                <Input
+                  value={target}
+                  onChangeText={setTarget}
+                  autoCapitalize="none"
+                />
+              </Field>
+            ))}
+          {shown.map((field) =>
+            field.type === "boolean" ? (
+              <SettingRow
+                key={field.key}
+                label={field.label}
+                description={field.description}
+              >
+                <Switch
+                  checked={values[field.key] === true}
+                  onChange={(value) =>
+                    setValues({ ...values, [field.key]: value })
+                  }
+                />
+              </SettingRow>
+            ) : field.type === "select" && field.options ? (
+              <ChoiceRow
+                key={field.key}
+                label={field.label}
+                value={String(values[field.key] ?? "")}
+                options={field.options.map((option) => ({
+                  value: option.value,
+                  label: field.optionLabels?.[option.value] ?? option.value,
+                }))}
+                onChange={(value) =>
+                  setValues({ ...values, [field.key]: value })
+                }
+              />
+            ) : (
+              <Field
+                key={field.key}
+                label={field.required ? `${field.label} *` : field.label}
+                hint={field.description}
+              >
+                <Input
+                  value={
+                    values[field.key] === undefined
+                      ? ""
+                      : String(values[field.key])
+                  }
+                  onChangeText={(text) =>
+                    setValues({ ...values, [field.key]: text })
+                  }
+                  secureTextEntry={field.type === "secret"}
+                  multiline={field.type === "textarea" || field.type === "json"}
+                  keyboardType={field.type === "number" ? "numeric" : "default"}
+                  autoCapitalize="none"
+                />
+              </Field>
+            ),
+          )}
+        </SectionCard>
+        {outcome ? (
+          <SectionCard
+            title={STATE_LABELS[outcome.status] ?? outcome.status}
+            bodyClassName="p-3"
+          >
+            <Text selectable className="text-normal text-fg-dim">
+              {outcome.summary ?? outcome.error ?? ""}
+            </Text>
+          </SectionCard>
+        ) : null}
+      </ScrollView>
+    </Surface>
   );
 }
 
 /** Every action any plugin offers for one host, in one list. */
 export default function HostActions() {
   const router = useRouter();
-  const client = useActiveClient();
+  const client = useOperationsClient();
   const repos = useRepositories();
   const { id } = useLocalSearchParams<{ id?: string }>();
   const [host, setHost] = useState<SSHHost | null | undefined>(undefined);
@@ -280,46 +295,50 @@ export default function HostActions() {
       subtitle={host?.name || host?.ip}
       onBack={() => (picked ? setPicked(null) : router.back())}
     >
-      <ScrollView>
-        {picked && serverId !== null ? (
-          <ActionForm
-            action={picked}
-            hostId={serverId}
-            onDone={() => setPicked(null)}
-          />
-        ) : error ? (
-          <EmptyState title={error} />
-        ) : actions && usable.length === 0 ? (
-          <EmptyState
-            title={t("operations.hostActions.noActionsForThisHost")}
-            hint={t("operations.hostActions.turnOnAPluginLike")}
-          />
-        ) : (
-          usable.map((action, index) => (
-            <ListRow
-              key={action.id}
-              index={index}
-              title={action.title}
-              icon={<ZapIcon size={16} />}
-              meta={action.pluginName}
-              badges={
-                action.risk === "read" ? undefined : (
-                  <Badge
-                    variant={
-                      action.risk === "destructive" ? "destructive" : "muted"
-                    }
-                  >
-                    {action.risk === "destructive"
-                      ? t("operations.hostActions.destructive")
-                      : t("operations.hostActions.changes")}
-                  </Badge>
-                )
-              }
-              onPress={() => setPicked(action)}
-            />
-          ))
-        )}
-      </ScrollView>
+      {picked && serverId !== null ? (
+        <ActionForm
+          action={picked}
+          hostId={serverId}
+          onDone={() => setPicked(null)}
+        />
+      ) : error ? (
+        <EmptyState className="flex-1" title={error} />
+      ) : !actions ? (
+        <LoadingState className="flex-1" />
+      ) : usable.length === 0 ? (
+        <EmptyState
+          className="flex-1"
+          title={t("operations.hostActions.noActionsForThisHost")}
+          hint={t("operations.hostActions.turnOnAPluginLike")}
+        />
+      ) : (
+        <ScrollView contentContainerClassName="p-3">
+          <List>
+            {usable.map((action) => (
+              <ListRow
+                key={action.id}
+                title={action.title}
+                icon={<ZapIcon />}
+                meta={action.pluginName}
+                badges={
+                  action.risk === "read" ? undefined : (
+                    <Badge
+                      variant={
+                        action.risk === "destructive" ? "error" : "neutral"
+                      }
+                    >
+                      {action.risk === "destructive"
+                        ? t("operations.hostActions.destructive")
+                        : t("operations.hostActions.changes")}
+                    </Badge>
+                  )
+                }
+                onPress={() => setPicked(action)}
+              />
+            ))}
+          </List>
+        </ScrollView>
+      )}
     </Screen>
   );
 }

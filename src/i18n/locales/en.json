@@ -1602,7 +1602,12 @@
       "cancel": "Cancel",
       "couldNotLoadHistory": "Could not load history",
       "couldNotCancel": "Could not cancel",
-      "couldNotUndo": "Could not undo"
+      "couldNotUndo": "Could not undo",
+      "action": "Action",
+      "host": "Host",
+      "result": "Result",
+      "when": "When",
+      "state": "State"
     },
     "api": {
       "needsApproval": "Needs approval",
