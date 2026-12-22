@@ -33,6 +33,9 @@
 - RSA keys can be made on Termix 27.1 with no plugin
 - A plugin's page for a host shows only on hosts that have the plugin turned on
 - Plugin pages use the 27.1 colors, lines and corners of the app's theme
+- New host list: add, quick connect, search and filters on one row on top, one line between hosts, the OS logo of hosts that reported one and a menu button on every row
+- New host editor: Save and connect, Save, Test and Delete on top, sections as cards, and errors under their fields after the first try to save. Tablets get a list of sections at the left
+- Credentials, host defaults and host sharing use the same rows, cards and forms
 
 ### Removed
 

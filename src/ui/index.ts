@@ -5,7 +5,7 @@ export type { ButtonVariant, ButtonSize } from "./Button";
 export { Input, PasswordInput, SearchBox, SearchOpener } from "./Input";
 export { Select, type SelectOption } from "./Select";
 export { Segmented } from "./Segmented";
-export { Card, CardGrid, Label } from "./Card";
+export { Card, CardGrid, Label, Rows } from "./Card";
 export { Checkbox, FakeSwitch, Switch } from "./Switch";
 export { SettingRow } from "./SettingRow";
 export { AccordionSection, AdvancedBlock } from "./Accordion";
@@ -62,6 +62,8 @@ export {
   isLookColor,
   lookIcon,
 } from "./LookIcon";
+export * from "./OsLogo";
+export * from "./Swatch";
 export { PinPad, PIN_LENGTH } from "./PinPad";
 export { SettingsLinkRow } from "./SettingsLinkRow";
 export { Spinner, useDelayedBusy } from "./Spinner";

@@ -4,7 +4,6 @@ import { PasteIcon, UploadIcon } from "@/ui/icons";
 import * as Clipboard from "expo-clipboard";
 import * as DocumentPicker from "expo-document-picker";
 import { Button, Field, Input, Text } from "@/ui";
-import { useThemeColor } from "@/contexts/ThemeContext";
 import { readLocalText } from "@/utils/localFile";
 import {
   importMessage,
@@ -32,7 +31,6 @@ export function KeyInput({
   onPublicKey?: (publicKey: string) => void;
   isEdit?: boolean;
 }) {
-  const color = useThemeColor();
   const [busy, setBusy] = useState(false);
   const status = useMemo(
     () => keyStatus(value, passphrase),
@@ -84,7 +82,6 @@ export function KeyInput({
     if (imported.publicKey) onPublicKey?.(imported.publicKey);
   };
 
-  const icon = color("foreground");
   return (
     <View className="gap-3">
       <Field
@@ -94,19 +91,19 @@ export function KeyInput({
       >
         <View className="flex-row gap-2">
           <Button
-            variant="muted"
+            variant="normal"
             className="flex-1"
             loading={busy}
             onPress={pickFile}
-            icon={<UploadIcon size={14} color={icon} />}
+            icon={<UploadIcon />}
           >
             {t("hosts.keys.keyInput.chooseFile")}
           </Button>
           <Button
-            variant="muted"
+            variant="normal"
             className="flex-1"
             onPress={paste}
-            icon={<PasteIcon size={14} color={icon} />}
+            icon={<PasteIcon />}
           >
             {t("hosts.keys.keyInput.paste")}
           </Button>
@@ -124,7 +121,7 @@ export function KeyInput({
           autoCapitalize="none"
           autoCorrect={false}
           spellCheck={false}
-          style={{ minHeight: 110, fontSize: 11 }}
+          className="min-h-tab-bar font-mono text-small"
         />
       </Field>
       <Field
@@ -147,7 +144,7 @@ export function KeyInput({
         />
       </Field>
       {status.kind === "unchecked" ? (
-        <Text className="text-meta text-muted-foreground">
+        <Text className="text-small text-fg-dim">
           {t("hosts.keys.keyInput.theKeyIsCheckedWhen")}
         </Text>
       ) : null}

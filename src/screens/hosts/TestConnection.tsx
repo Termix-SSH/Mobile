@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { View } from "react-native";
-import { CheckCircleIcon, PlugIcon, XCircleIcon } from "@/ui/icons";
-import { Button, Text, useConfirm } from "@/ui";
+import { CheckCircleIcon, XCircleIcon } from "@/ui/icons";
+import { Card, Text, useConfirm } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useRepositories } from "@/core/data/hooks";
 import { failureTitle } from "@/core/transport/errors";
@@ -12,25 +12,19 @@ import {
 } from "@/core/transport/test";
 import { t } from "@/i18n";
 
+type Outcome = TestResult | { ok: false; text: string };
+
 /**
- * A Test connection button and its result. `getTarget` builds the login from
- * the form, or returns a message when the form isn't ready.
+ * Runs a test login. `getTarget` builds it from the form, or returns a message
+ * when the form isn't ready. Running it again while it runs stops it.
  */
-export function TestConnection({
-  getTarget,
-  note,
-}: {
-  getTarget: () => Promise<TestTarget | string>;
-  /** A line under the button, like where the test runs from. */
-  note?: string;
-}) {
-  const color = useThemeColor();
+export function useConnectionTest(
+  getTarget: () => Promise<TestTarget | string>,
+) {
   const confirm = useConfirm();
   const repos = useRepositories();
   const [running, setRunning] = useState(false);
-  const [result, setResult] = useState<
-    TestResult | { ok: false; text: string }
-  >();
+  const [result, setResult] = useState<Outcome>();
   const abort = useRef<AbortController | null>(null);
 
   useEffect(() => () => abort.current?.abort(), []);
@@ -70,64 +64,67 @@ export function TestConnection({
     }
   }, [running, getTarget, repos.connect, confirm]);
 
-  const ok = result?.ok === true;
+  return { running, result, run };
+}
+
+export type ConnectionTest = ReturnType<typeof useConnectionTest>;
+
+/** The Test button's words. */
+export function testLabel(test: ConnectionTest): string {
+  return test.running
+    ? t("hosts.testConnection.stopTest")
+    : t("hosts.testConnection.testConnection");
+}
+
+/** One line for a form's header, or null when nothing was tested yet. */
+export function testStatus(test: ConnectionTest): string | null {
+  if (test.running) return t("hosts.testConnection.connecting");
+  const result = test.result;
+  if (!result) return null;
+  if ("text" in result) return result.text;
+  return result.ok ? result.message : failureTitle(result.failure.stage);
+}
+
+/** What the last test found, with the hint for a failure. */
+export function TestResultView({ test }: { test: ConnectionTest }) {
+  const color = useThemeColor();
+  const result = test.result;
+  if (!result) return null;
   return (
-    <View className="gap-2">
-      <Button
-        variant="outline"
-        onPress={run}
-        icon={<PlugIcon size={14} color={color("foreground")} />}
-      >
-        {running
-          ? t("hosts.testConnection.stopTest")
-          : t("hosts.testConnection.testConnection")}
-      </Button>
-      {running ? (
-        <Text className="text-meta text-muted-foreground">
-          {t("hosts.testConnection.connecting")}
-        </Text>
-      ) : null}
-      {result ? (
-        <View
-          className={`flex-row gap-2 border p-2.5 ${ok ? "border-green-500/40 bg-green-500/10" : "border-destructive/40 bg-destructive/10"}`}
-          accessibilityLiveRegion="polite"
-        >
-          {ok ? (
-            <CheckCircleIcon size={16} color={color("success")} />
+    <Card>
+      <View className="flex-row gap-2 p-3" accessibilityLiveRegion="polite">
+        {result.ok ? (
+          <CheckCircleIcon color={color("ok")} />
+        ) : (
+          <XCircleIcon color={color("error")} />
+        )}
+        <View className="min-w-0 flex-1 gap-1">
+          {"text" in result ? (
+            <Text className="text-small">{result.text}</Text>
+          ) : result.ok ? (
+            <>
+              <Text weight="strong" className="text-small">
+                {result.message}
+              </Text>
+              <Text className="font-mono text-small text-fg-dim">
+                {result.fingerprint}
+              </Text>
+            </>
           ) : (
-            <XCircleIcon size={16} color={color("destructive")} />
+            <>
+              <Text weight="strong" className="text-small">
+                {failureTitle(result.failure.stage)}
+              </Text>
+              <Text className="text-small text-fg-dim">
+                {result.failure.message}
+              </Text>
+              <Text className="text-small text-fg-dim">
+                {result.failure.hint}
+              </Text>
+            </>
           )}
-          <View className="min-w-0 flex-1 gap-0.5">
-            {"text" in result ? (
-              <Text className="text-meta text-foreground">{result.text}</Text>
-            ) : result.ok ? (
-              <>
-                <Text weight="medium" className="text-meta text-foreground">
-                  {result.message}
-                </Text>
-                <Text className="text-[10px] text-muted-foreground">
-                  {result.fingerprint}
-                </Text>
-              </>
-            ) : (
-              <>
-                <Text weight="medium" className="text-meta text-foreground">
-                  {failureTitle(result.failure.stage)}
-                </Text>
-                <Text className="text-meta text-muted-foreground">
-                  {result.failure.message}
-                </Text>
-                <Text className="text-meta text-muted-foreground">
-                  {result.failure.hint}
-                </Text>
-              </>
-            )}
-          </View>
         </View>
-      ) : null}
-      {note ? (
-        <Text className="text-meta text-muted-foreground">{note}</Text>
-      ) : null}
-    </View>
+      </View>
+    </Card>
   );
 }

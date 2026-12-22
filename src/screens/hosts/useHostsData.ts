@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { useFocusEffect } from "expo-router";
 import { accounts, activeClient } from "@/core/accounts";
 import { useRepositories } from "@/core/data/hooks";
+import { rememberHostOs } from "@/core/hosts/host-os";
 import { useLocalStatuses } from "@/core/status";
 import { hostStatusesByLocalId, isSynced } from "@/core/sync";
 import type { HostMetrics } from "@/screens/hosts/navigation/Host";
@@ -70,6 +71,12 @@ export function useHostsData() {
           synced ? h.serverId! : h.id,
         ),
       );
+      const accountId = accounts.active().id;
+      results.forEach((res, i) => {
+        if (res.status === "fulfilled") {
+          void rememberHostOs(accountId, onlineIds[i], res.value?.system?.os);
+        }
+      });
       setMetrics((previous) => {
         const next: Record<number, HostMetrics> = {};
         results.forEach((res, i) => {

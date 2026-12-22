@@ -7,6 +7,7 @@ import {
   canJumpThrough,
   folderUnder,
   formError,
+  formErrors,
   formFromHost,
   parentChoices,
   payloadFromForm,
@@ -261,4 +262,21 @@ describe("parent hosts", () => {
     } as any);
     expect(payload).toMatchObject({ parentHostId: 1, folder: "" });
   });
+});
+
+test("each problem sits under its own field", () => {
+  const form = formFromHost(null, toggles);
+  expect(
+    formErrors({ ...form, ip: "", port: "70000", authType: "password" }, []),
+  ).toMatchObject({
+    ip: expect.any(String),
+    port: expect.any(String),
+    username: expect.any(String),
+  });
+  expect(
+    formErrors(
+      { ...form, ip: "h", authType: "credential", credentialId: undefined },
+      [],
+    ),
+  ).toEqual({ credential: expect.any(String) });
 });

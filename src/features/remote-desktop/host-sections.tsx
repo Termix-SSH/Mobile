@@ -157,7 +157,7 @@ function editorFor(protocol: Protocol): HostFormEditor {
           </Field>
         ) : null}
         {protocol !== "telnet" ? (
-          <Text className="text-meta text-muted-foreground">
+          <Text className="text-small text-fg-dim">
             {t("remoteDesktop.hostSections.displaySoundAndClipboardSettings")}
           </Text>
         ) : null}

@@ -151,17 +151,6 @@
     "uppercase": 1,
     "line": 1
   },
-  "src/features/host-access/HostAccess.tsx": {
-    "raw-color": 7,
-    "scale": 5,
-    "line": 3
-  },
-  "src/features/host-defaults/HostDefaults.tsx": {
-    "raw-color": 11,
-    "raw-length": 3,
-    "scale": 5,
-    "line": 9
-  },
   "src/features/host-metrics/HistoryCard.tsx": {
     "raw-color": 2,
     "arbitrary": 2
@@ -280,11 +269,6 @@
     "scale": 5,
     "line": 2
   },
-  "src/features/plugin-host-fields/register.tsx": {
-    "raw-color": 1,
-    "raw-length": 1,
-    "scale": 1
-  },
   "src/features/plugin-webview/ForeignParts.tsx": {
     "raw-length": 2
   },
@@ -303,10 +287,6 @@
     "raw-color": 6,
     "raw-length": 8,
     "line": 4
-  },
-  "src/features/remote-desktop/host-sections.tsx": {
-    "raw-color": 1,
-    "scale": 1
   },
   "src/features/remote-desktop/native/NativeRemoteDesktop.tsx": {
     "raw-color": 2,
@@ -598,103 +578,6 @@
   "src/screens/home/cards/SessionsCard.tsx": {
     "raw-color": 1,
     "scale": 1
-  },
-  "src/screens/hosts/BrowserSignIn.tsx": {
-    "raw-color": 1,
-    "scale": 1
-  },
-  "src/screens/hosts/CredentialListModal.tsx": {
-    "raw-color": 9,
-    "scale": 6,
-    "arbitrary": 2,
-    "line": 8
-  },
-  "src/screens/hosts/HostActionSheet.tsx": {
-    "raw-color": 11,
-    "raw-length": 1,
-    "scale": 13,
-    "arbitrary": 1,
-    "uppercase": 1,
-    "line": 8
-  },
-  "src/screens/hosts/Hosts.tsx": {
-    "raw-color": 16,
-    "raw-length": 1,
-    "scale": 8,
-    "arbitrary": 3,
-    "uppercase": 1,
-    "line": 13
-  },
-  "src/screens/hosts/QuickConnect.tsx": {
-    "raw-length": 3,
-    "scale": 6
-  },
-  "src/screens/hosts/SyncBanner.tsx": {
-    "raw-color": 7,
-    "raw-length": 1,
-    "scale": 4,
-    "line": 6
-  },
-  "src/screens/hosts/TestConnection.tsx": {
-    "raw-color": 12,
-    "scale": 9,
-    "arbitrary": 1,
-    "line": 5
-  },
-  "src/screens/hosts/credentials/CredentialEditor.tsx": {
-    "raw-color": 9,
-    "raw-length": 7,
-    "scale": 8,
-    "line": 2
-  },
-  "src/screens/hosts/editor/AuthFields.tsx": {
-    "raw-color": 4,
-    "scale": 3,
-    "line": 2
-  },
-  "src/screens/hosts/editor/ColorIconField.tsx": {
-    "raw-color": 11,
-    "scale": 10,
-    "arbitrary": 1,
-    "line": 15
-  },
-  "src/screens/hosts/editor/HostEditor.tsx": {
-    "raw-color": 3,
-    "raw-length": 4,
-    "scale": 1
-  },
-  "src/screens/hosts/editor/JumpHostsField.tsx": {
-    "raw-color": 8,
-    "scale": 11,
-    "line": 6
-  },
-  "src/screens/hosts/editor/ParentHostField.tsx": {
-    "raw-color": 7,
-    "scale": 6,
-    "line": 5
-  },
-  "src/screens/hosts/editor/TagsField.tsx": {
-    "raw-color": 4,
-    "scale": 5,
-    "line": 4
-  },
-  "src/screens/hosts/keys/KeyInput.tsx": {
-    "raw-color": 1,
-    "raw-length": 2,
-    "scale": 1
-  },
-  "src/screens/hosts/navigation/Host.tsx": {
-    "raw-color": 16,
-    "scale": 11,
-    "arbitrary": 7,
-    "uppercase": 1,
-    "line": 13
-  },
-  "src/screens/hosts/navigation/HostList.tsx": {
-    "raw-color": 6,
-    "raw-length": 4,
-    "arbitrary": 4,
-    "line": 3
   },
   "src/screens/link/AccountSteps.tsx": {
     "raw-color": 9,

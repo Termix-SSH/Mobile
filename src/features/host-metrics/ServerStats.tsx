@@ -36,6 +36,7 @@ import { useClient } from "@/core/accounts";
 import { useSessionAccountId } from "@/core/accounts/session";
 import type { AccountClient } from "@/core/api/AccountClient";
 import { useSessionRepositories } from "@/core/data/hooks";
+import { rememberHostOs } from "@/core/hosts/host-os";
 import type { MetricPoint } from "@/core/data/types";
 import { useExecTarget, usePoll, type ExecRunner } from "@/core/exec";
 import { createLocalMetrics } from "./backend/local";
@@ -117,7 +118,11 @@ export const ServerStats = forwardRef<ServerStatsHandle, ServerStatsProps>(
           <LocalStats host={host} runner={runner} refreshRef={refreshRef} />
         )}
         relay={(serverHost) => (
-          <RelayStats host={serverHost} refreshRef={refreshRef} />
+          <RelayStats
+            host={serverHost}
+            listId={host.id}
+            refreshRef={refreshRef}
+          />
         )}
       />
     );
@@ -169,6 +174,7 @@ function LocalStats({
     [source, repos, host],
   );
   refreshRef.current = () => void sample();
+  useRememberOs(host.id, metrics?.system?.os);
 
   const interval = Math.max(3, Number(config.metricsInterval) || 5) * 1000;
   usePoll(sample, { intervalMs: interval });
@@ -192,16 +198,28 @@ function LocalStats({
   );
 }
 
+/** Saves the reported OS for the logo on the host's row. */
+function useRememberOs(hostId: number, os: string | null | undefined) {
+  const accountId = useSessionAccountId();
+  useEffect(() => {
+    if (accountId) void rememberHostOs(accountId, hostId, os);
+  }, [accountId, hostId, os]);
+}
+
 function RelayStats({
   host,
+  listId,
   refreshRef,
 }: {
   host: SSHHost;
+  /** The host's id in this app's list, which the server may not share. */
+  listId: number;
   refreshRef: React.MutableRefObject<() => void>;
 }) {
   const client = useClient(useSessionAccountId());
   const config = parseConfig(host.statsConfig);
   const feed = useRelayMetrics(client, host.id);
+  useRememberOs(listId, feed.metrics?.system?.os);
   refreshRef.current = () => void feed.refresh();
   return (
     <MetricsView

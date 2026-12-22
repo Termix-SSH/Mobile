@@ -1,8 +1,19 @@
 import { useMemo, useState } from "react";
-import { Pressable, View } from "react-native";
+import { View } from "react-native";
 import { ArrowDownIcon, ArrowUpIcon, PlusIcon, XIcon } from "@/ui/icons";
-import { Button, Field, Input, Sheet, SheetBody, SheetRow, Text } from "@/ui";
-import { useThemeColor } from "@/contexts/ThemeContext";
+import {
+  Button,
+  Card,
+  Field,
+  IconButton,
+  Input,
+  ListRow,
+  Rows,
+  Sheet,
+  SheetBody,
+  SheetRow,
+  Text,
+} from "@/ui";
 import type { SSHHost } from "@/types";
 import { canJumpThrough } from "./model";
 import { t } from "@/i18n";
@@ -31,7 +42,6 @@ export function JumpHostsField({
   selfId?: number;
   hosts: SSHHost[];
 }) {
-  const color = useThemeColor();
   const [picking, setPicking] = useState(false);
   const [query, setQuery] = useState("");
   const byId = useMemo(() => new Map(hosts.map((h) => [h.id, h])), [hosts]);
@@ -47,7 +57,6 @@ export function JumpHostsField({
           h.ip.toLowerCase().includes(q),
       );
   }, [hosts, value, selfId, byId, query]);
-  const icon = color("foreground");
 
   return (
     <Field
@@ -58,49 +67,47 @@ export function JumpHostsField({
           : t("hosts.editor.jumpHostsField.reachThisHostThroughOther")
       }
     >
-      {value.map((id, index) => (
-        <View
-          key={id}
-          className="min-h-11 flex-row items-center gap-1 border border-border bg-card pl-3"
-        >
-          <Text className="w-5 text-meta text-muted-foreground">
-            {index + 1}
-          </Text>
-          <Text className="flex-1 text-sm text-foreground" numberOfLines={1}>
-            {label(byId.get(id), id)}
-          </Text>
-          <Pressable
-            onPress={() => onChange(moveItem(value, index, index - 1))}
-            disabled={index === 0}
-            accessibilityRole="button"
-            accessibilityLabel={t("hosts.editor.jumpHostsField.moveUp")}
-            className={`h-11 w-11 items-center justify-center ${index === 0 ? "opacity-30" : "active:bg-muted"}`}
-          >
-            <ArrowUpIcon size={15} color={icon} />
-          </Pressable>
-          <Pressable
-            onPress={() => onChange(moveItem(value, index, index + 1))}
-            disabled={index === value.length - 1}
-            accessibilityRole="button"
-            accessibilityLabel={t("hosts.editor.jumpHostsField.moveDown")}
-            className={`h-11 w-11 items-center justify-center ${index === value.length - 1 ? "opacity-30" : "active:bg-muted"}`}
-          >
-            <ArrowDownIcon size={15} color={icon} />
-          </Pressable>
-          <Pressable
-            onPress={() => onChange(value.filter((v) => v !== id))}
-            accessibilityRole="button"
-            accessibilityLabel={t("hosts.editor.jumpHostsField.removeJumpHost")}
-            className="h-11 w-11 items-center justify-center active:bg-muted"
-          >
-            <XIcon size={15} color={color("destructive")} />
-          </Pressable>
-        </View>
-      ))}
+      {value.length > 0 ? (
+        <Card>
+          <Rows>
+            {value.map((id, index) => (
+              <ListRow
+                key={id}
+                title={`${index + 1}. ${label(byId.get(id), id)}`}
+                trailing={
+                  <View className="flex-row items-center">
+                    <IconButton
+                      icon={ArrowUpIcon}
+                      label={t("hosts.editor.jumpHostsField.moveUp")}
+                      disabled={index === 0}
+                      onPress={() =>
+                        onChange(moveItem(value, index, index - 1))
+                      }
+                    />
+                    <IconButton
+                      icon={ArrowDownIcon}
+                      label={t("hosts.editor.jumpHostsField.moveDown")}
+                      disabled={index === value.length - 1}
+                      onPress={() =>
+                        onChange(moveItem(value, index, index + 1))
+                      }
+                    />
+                    <IconButton
+                      icon={XIcon}
+                      label={t("hosts.editor.jumpHostsField.removeJumpHost")}
+                      onPress={() => onChange(value.filter((v) => v !== id))}
+                    />
+                  </View>
+                }
+              />
+            ))}
+          </Rows>
+        </Card>
+      ) : null}
       <Button
-        variant="muted"
+        variant="normal"
         onPress={() => setPicking(true)}
-        icon={<PlusIcon size={14} color={icon} />}
+        icon={<PlusIcon />}
       >
         {t("hosts.editor.jumpHostsField.addJumpHost")}
       </Button>
@@ -124,7 +131,7 @@ export function JumpHostsField({
             autoCorrect={false}
           />
           {choices.length === 0 ? (
-            <Text className="py-3 text-meta text-muted-foreground">
+            <Text className="py-3 text-small text-fg-dim">
               {t("hosts.editor.jumpHostsField.noOtherHostsToPick")}
             </Text>
           ) : (

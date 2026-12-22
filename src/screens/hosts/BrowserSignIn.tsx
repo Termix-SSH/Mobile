@@ -84,7 +84,7 @@ export function BrowserSignInFields({
 
   return (
     <View className="gap-2">
-      <Text className="text-xs text-muted-foreground">{note}</Text>
+      <Text className="text-small text-fg-dim">{note}</Text>
       {authType === "vault" && on ? (
         <ChoiceRow<string>
           label={t("hosts.browserSignIn.vaultProfile")}

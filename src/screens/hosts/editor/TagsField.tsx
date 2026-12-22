@@ -1,8 +1,7 @@
 import { useState } from "react";
-import { Pressable, View } from "react-native";
+import { View } from "react-native";
 import { XIcon } from "@/ui/icons";
-import { Field, Input, Text } from "@/ui";
-import { useThemeColor } from "@/contexts/ThemeContext";
+import { Button, Field, Input } from "@/ui";
 import { t as tr } from "@/i18n";
 
 /** Splits typed text on commas and spaces into new tags. */
@@ -22,7 +21,6 @@ export function TagsField({
   tags: string[];
   onChange: (tags: string[]) => void;
 }) {
-  const color = useThemeColor();
   const [draft, setDraft] = useState("");
   const commit = () => {
     if (!draft.trim()) return;
@@ -35,20 +33,20 @@ export function TagsField({
       hint={tr("hosts.editor.tagsField.typeATagAndPress")}
     >
       {tags.length > 0 ? (
-        <View className="flex-row flex-wrap gap-1.5">
+        <View className="flex-row flex-wrap gap-2">
           {tags.map((tag) => (
-            <Pressable
+            <Button
               key={tag}
+              variant="normal"
+              size="sm"
+              icon={<XIcon />}
               onPress={() => onChange(tags.filter((t) => t !== tag))}
-              accessibilityRole="button"
               accessibilityLabel={tr("hosts.editor.tagsField.removeTag", {
                 tag,
               })}
-              className="min-h-9 flex-row items-center gap-1.5 border border-border bg-muted/30 px-2.5 active:bg-muted"
             >
-              <Text className="text-xs text-foreground">{tag}</Text>
-              <XIcon size={12} color={color("muted-foreground")} />
-            </Pressable>
+              {tag}
+            </Button>
           ))}
         </View>
       ) : null}

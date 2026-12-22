@@ -34,33 +34,41 @@ export function Pane({
 }
 
 /**
- * The row of buttons on top of a list or a form: the main button first, and
- * what belongs at the right in `end`. The buttons scroll when they don't fit.
+ * The row of buttons on top of a list or a form, on the content color: the
+ * main button first, and what belongs at the right in `end`. The buttons
+ * scroll when they don't fit, unless `fit` lets one of them shrink instead.
  */
 export function ActionRow({
   children,
   end,
+  fit,
   className,
 }: {
   children?: React.ReactNode;
   end?: React.ReactNode;
+  fit?: boolean;
   className?: string;
 }) {
   return (
     <Pane
-      tone="frame"
       edge="bottom"
       className={`flex-row items-center gap-2 px-3 py-1 ${className ?? ""}`}
     >
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        keyboardShouldPersistTaps="handled"
-        className="flex-1"
-        contentContainerStyle={{ alignItems: "center", flexGrow: 1 }}
-      >
-        <View className="flex-1 flex-row items-center gap-2">{children}</View>
-      </ScrollView>
+      {fit ? (
+        <View className="min-w-0 flex-1 flex-row items-center gap-2">
+          {children}
+        </View>
+      ) : (
+        <ScrollView
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          keyboardShouldPersistTaps="handled"
+          className="flex-1"
+          contentContainerStyle={{ alignItems: "center", flexGrow: 1 }}
+        >
+          <View className="flex-1 flex-row items-center gap-2">{children}</View>
+        </ScrollView>
+      )}
       {end ? (
         <View className="shrink-0 flex-row items-center gap-2">{end}</View>
       ) : null}

@@ -1,6 +1,5 @@
-import { Pressable, View } from "react-native";
-import { CheckIcon, CircleSlashIcon } from "@/ui/icons";
-import { Field, LOOK_COLORS, LOOK_ICONS, Text } from "@/ui";
+import { View } from "react-native";
+import { Field, LOOK_COLORS, LOOK_ICONS, Swatch } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { t } from "@/i18n";
 
@@ -47,71 +46,49 @@ export function ColorIconField({
   onChange: (patch: { color?: string | null; icon?: string | null }) => void;
 }) {
   const color = useThemeColor();
-  const muted = color("muted-foreground");
-  const tint = value ?? color("foreground");
+  const muted = color("fg-dim");
+  const tint = value ?? color("fg");
   return (
     <View className="gap-3">
       <Field label={t("hosts.editor.colorIconField.color")}>
         <View className="flex-row flex-wrap gap-2">
-          <Pressable
+          <Swatch
+            label={t("hosts.editor.colorIconField.noColor")}
+            selected={value === null}
             onPress={() => onChange({ color: null })}
-            accessibilityRole="button"
-            accessibilityLabel={t("hosts.editor.colorIconField.noColor")}
-            accessibilityState={{ selected: value === null }}
-            className={`h-11 w-11 items-center justify-center border ${value === null ? "border-foreground" : "border-border"}`}
-          >
-            <CircleSlashIcon size={16} color={muted} />
-          </Pressable>
+          />
           {LOOK_COLORS.map((c) => (
-            <Pressable
+            <Swatch
               key={c}
+              color={c}
+              label={t("hosts.editor.colorIconField.color2", { c })}
+              selected={value === c}
               onPress={() => onChange({ color: c })}
-              accessibilityRole="button"
-              accessibilityLabel={t("hosts.editor.colorIconField.color2", {
-                c,
-              })}
-              accessibilityState={{ selected: value === c }}
-              className={`h-11 w-11 items-center justify-center border ${value === c ? "border-foreground" : "border-transparent"}`}
-            >
-              <View
-                style={{ backgroundColor: c }}
-                className="h-8 w-8 items-center justify-center"
-              >
-                {value === c ? <CheckIcon size={16} color="#ffffff" /> : null}
-              </View>
-            </Pressable>
+            />
           ))}
         </View>
       </Field>
       <Field label={t("hosts.editor.colorIconField.icon")}>
         <View className="flex-row flex-wrap gap-2">
-          <Pressable
+          <Swatch
+            label={t("hosts.editor.colorIconField.noIcon")}
+            selected={icon === null}
             onPress={() => onChange({ icon: null })}
-            accessibilityRole="button"
-            accessibilityLabel={t("hosts.editor.colorIconField.noIcon")}
-            accessibilityState={{ selected: icon === null }}
-            className={`h-11 w-11 items-center justify-center border ${icon === null ? "border-foreground bg-muted/40" : "border-border"}`}
           >
-            <Text className="text-[10px] text-muted-foreground">
-              {t("hosts.editor.colorIconField.none")}
-            </Text>
-          </Pressable>
+            {t("hosts.editor.colorIconField.none")}
+          </Swatch>
           {SHOWN_ICONS.map((name) => {
             const Icon = LOOK_ICONS[name];
             const selected = !!icon && LOOK_ICONS[icon] === Icon;
             return (
-              <Pressable
+              <Swatch
                 key={name}
+                label={t("hosts.editor.colorIconField.icon2", { name })}
+                selected={selected}
                 onPress={() => onChange({ icon: name })}
-                accessibilityRole="button"
-                accessibilityLabel={t("hosts.editor.colorIconField.icon2", {
-                  name,
-                })}
-                accessibilityState={{ selected }}
-                className={`h-11 w-11 items-center justify-center border ${selected ? "border-foreground bg-muted/40" : "border-border"}`}
               >
-                <Icon size={18} color={selected ? tint : muted} />
-              </Pressable>
+                <Icon color={selected ? tint : muted} />
+              </Swatch>
             );
           })}
         </View>

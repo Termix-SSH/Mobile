@@ -32,8 +32,8 @@ export function FormActions({
 
 /**
  * The row on top of a form page: the main button first, then the others, a
- * status line, and Delete and Cancel at the right. On a phone the title and
- * the status get lines of their own.
+ * status line, and Delete and Cancel at the right. On a phone the title, with
+ * Delete and Cancel beside it, and the status get lines of their own.
  */
 export function FormHeader({
   title,
@@ -70,22 +70,23 @@ export function FormHeader({
   ) : null;
   return (
     <View>
-      {name && !wide ? (
-        <Pane tone="frame" className="min-h-touch justify-center px-3">
-          {name}
+      {!wide && (name || end) ? (
+        <Pane
+          tone="frame"
+          edge="bottom"
+          className="min-h-touch flex-row items-center gap-2 px-3 py-1"
+        >
+          <View className="min-w-0 flex-1">{name}</View>
+          {end}
         </Pane>
       ) : null}
-      <ActionRow end={end}>
+      <ActionRow end={wide ? end : undefined}>
         {wide ? name : null}
         {actions}
         {wide ? line : null}
       </ActionRow>
       {line && !wide ? (
-        <Pane
-          tone="frame"
-          edge="bottom"
-          className="flex-row items-center gap-2 px-3 py-2"
-        >
+        <Pane edge="bottom" className="flex-row items-center gap-2 px-3 py-2">
           {line}
         </Pane>
       ) : null}

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { View } from "react-native";
 import { PackageIcon } from "@/ui/icons";
-import { ChoiceRow, FakeSwitch, Field, Input, SettingRow, Text } from "@/ui";
+import { ChoiceRow, Switch, Field, Input, SettingRow, Text } from "@/ui";
 import { useClient } from "@/core/accounts";
 import { features, type FeatureRegistry } from "@/core/features/registry";
 import type {
@@ -73,7 +73,7 @@ function sectionComponent(plan: PluginFieldsPlan, accountId: string) {
             description={text(plan.settings.enableDescriptionKey)}
             last={!on || shown.length === 0}
           >
-            <FakeSwitch
+            <Switch
               checked={on}
               onChange={(v) => onChange({ [plan.enableKey!]: v })}
             />
@@ -92,7 +92,7 @@ function sectionComponent(plan: PluginFieldsPlan, accountId: string) {
                     description={description}
                     last={i === shown.length - 1}
                   >
-                    <FakeSwitch
+                    <Switch
                       checked={current === true}
                       onChange={(v) => onChange({ [field.key]: v })}
                     />
@@ -130,9 +130,6 @@ function sectionComponent(plan: PluginFieldsPlan, accountId: string) {
                       field.type === "number" ? "numeric" : "default"
                     }
                     multiline={field.type === "textarea"}
-                    style={
-                      field.type === "textarea" ? { minHeight: 80 } : undefined
-                    }
                     autoCapitalize="none"
                     autoCorrect={false}
                   />
@@ -141,7 +138,7 @@ function sectionComponent(plan: PluginFieldsPlan, accountId: string) {
             })
           : null}
         {on && plan.webOnly ? (
-          <Text className="text-meta text-muted-foreground">
+          <Text className="text-small text-fg-dim">
             {t("pluginHostFields.register.moreSettingsForThisAre")}
           </Text>
         ) : null}

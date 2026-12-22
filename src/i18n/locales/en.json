@@ -311,7 +311,7 @@
       "port": "Port",
       "thePortAfterTheAddress": "The port after the address",
       "hostIcon": "Host icon",
-      "theIconSetOnThe": "The icon set on the host",
+      "theIconSetOnThe": "The icon set on the host, or its OS logo",
       "pinIcon": "Pin icon",
       "marksPinnedHosts": "Marks pinned hosts",
       "sharedBadge": "Shared badge",
@@ -323,7 +323,7 @@
       "cpuAndRam": "CPU and RAM",
       "liveUsageBarsOnOnline": "Live usage bars on online hosts",
       "statusColors": "Status colors",
-      "greenBarWhenOnlineRed": "Green bar when online, red when offline"
+      "greenBarWhenOnlineRed": "Green dot when online, red when offline"
     },
     "uiPrefs": {
       "small": "Small",
@@ -1318,7 +1318,9 @@
     "register": {
       "hostDefaults": "Host defaults",
       "portUserAndOptionsFor": "Port, user and options for new hosts"
-    }
+    },
+    "defaults": "Defaults",
+    "pluginSettings": "Plugin settings"
   },
   "hostMetrics": {
     "historyCard": {
@@ -2357,7 +2359,8 @@
       "cancel": "Cancel",
       "hostCount_one": "{{count}} host",
       "hostCount_other": "{{count}} hosts",
-      "sshKey": "SSH key"
+      "sshKey": "SSH key",
+      "password": "Password"
     },
     "credentials": {
       "credentialEditor": {
@@ -2446,7 +2449,7 @@
         "connectsWithTailscaleSshNo": "Connects with Tailscale SSH. No password or key is kept.",
         "tailscaleIsNotOnFor": "Tailscale is not on for {{value}}. This host keeps its Tailscale sign in.",
         "unchangedIfBlank": "Unchanged if blank",
-        "noCredentialsYetTapThe": "No credentials yet. Tap the key icon in Hosts to add one.",
+        "noCredentialsYetTapThe": "No credentials yet. Add one under More, then Credentials.",
         "useCredential": "Use credential {{name}}",
         "sudoPassword": "Sudo password",
         "typedIntoSudoPromptsWhen": "Typed into sudo prompts when the Terminal section turns that on",
@@ -2497,7 +2500,15 @@
         "features": "Features",
         "otherProtocols": "Other protocols",
         "more": "More",
-        "theTestRunsFromThis": "The test runs from this {{deviceWord}}. This host connects through the server, so it can still work when the {{deviceWord}} can't reach it."
+        "theTestRunsFromThis": "The test runs from this {{deviceWord}}. This host connects through the server, so it can still work when the {{deviceWord}} can't reach it.",
+        "saveAndConnect": "Save and connect",
+        "delete": "Delete",
+        "fixProblems_one": "Fix {{count}} problem",
+        "fixProblems_other": "Fix {{count}} problems",
+        "test": "Test",
+        "stopTest": "Stop test",
+        "authentication": "Authentication",
+        "sections": "Editor sections"
       },
       "jumpHostsField": {
         "jumpHosts": "Jump hosts",
@@ -2548,11 +2559,11 @@
       "unpin": "Unpin",
       "pinToHome": "Pin to Home",
       "select": "Select",
-      "editHost": "Edit Host",
-      "copyAddress": "Copy Address",
-      "addSubHost": "Add Sub-host",
-      "cloneHost": "Clone Host",
-      "deleteHost": "Delete Host",
+      "editHost": "Edit host",
+      "copyAddress": "Copy address",
+      "addSubHost": "Add sub-host",
+      "cloneHost": "Clone host",
+      "deleteHost": "Delete host",
       "connectThroughTheServer": "Connect through the server",
       "connectFromThis": "Connect from this {{deviceWord}}"
     },
@@ -2640,7 +2651,8 @@
         "showSubHosts_one": "Show {{count}} sub-host of {{name}}",
         "showSubHosts_other": "Show {{count}} sub-hosts of {{name}}",
         "hideSubHosts_one": "Hide {{count}} sub-host of {{name}}",
-        "hideSubHosts_other": "Hide {{count}} sub-hosts of {{name}}"
+        "hideSubHosts_other": "Hide {{count}} sub-hosts of {{name}}",
+        "menu": "More actions for {{name}}"
       },
       "hostList": {
         "folderHosts": "Folder {{name}}, {{total}} hosts"
@@ -2657,7 +2669,7 @@
       "username": "Username",
       "password": "Password",
       "key": "Key",
-      "privateKey": "Private Key",
+      "privateKey": "Private key",
       "saveToMyHosts": "Save to my hosts",
       "keepThisHostAfterConnecting": "Keep this host after connecting",
       "cancel": "Cancel",
@@ -2711,7 +2723,13 @@
     "movedOutOfFolders": "Moved out of folders",
     "movedUnder": "Moved under {{value}}",
     "openTerminals": "Open terminals",
-    "theHost": "the host"
+    "theHost": "the host",
+    "pin": "Pin",
+    "unpin": "Unpin",
+    "pinnedDone": "Pinned",
+    "unpinnedDone": "Unpinned",
+    "deletedDone": "Deleted",
+    "filters": "Filters and tags"
   },
   "link": {
     "accountSteps": {

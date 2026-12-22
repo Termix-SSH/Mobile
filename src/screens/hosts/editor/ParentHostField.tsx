@@ -1,8 +1,16 @@
 import { useMemo, useState } from "react";
-import { Pressable, View } from "react-native";
+import { View } from "react-native";
 import { ChevronDownIcon, XIcon } from "@/ui/icons";
-import { Field, Input, Sheet, SheetBody, SheetRow, Text } from "@/ui";
-import { useThemeColor } from "@/contexts/ThemeContext";
+import {
+  Button,
+  Field,
+  IconButton,
+  Input,
+  Sheet,
+  SheetBody,
+  SheetRow,
+  Text,
+} from "@/ui";
 import type { SSHHost } from "@/types";
 import { parentChoices } from "./model";
 import { t } from "@/i18n";
@@ -61,7 +69,7 @@ export function ParentHostSheet({
           autoCorrect={false}
         />
         {choices.length === 0 ? (
-          <Text className="py-3 text-meta text-muted-foreground">
+          <Text className="py-3 text-small text-fg-dim">
             {t("hosts.editor.parentHostField.noHostsToPickA")}
           </Text>
         ) : (
@@ -95,7 +103,6 @@ export function ParentHostField({
   selfId?: number;
   hosts: SSHHost[];
 }) {
-  const color = useThemeColor();
   const [picking, setPicking] = useState(false);
   const parent = value != null ? hosts.find((h) => h.id === value) : undefined;
 
@@ -104,36 +111,26 @@ export function ParentHostField({
       label={t("hosts.editor.parentHostField.parentHost")}
       hint={t("hosts.editor.parentHostField.subHostsFollowTheFolder")}
     >
-      <View className="min-h-11 flex-row items-center border border-border bg-card">
-        <Pressable
+      <View className="flex-row items-center gap-1">
+        <Button
+          variant="normal"
+          className="min-w-0 flex-1"
           onPress={() => setPicking(true)}
-          accessibilityRole="button"
           accessibilityLabel={t("hosts.editor.parentHostField.pickParentHost")}
-          className="min-h-11 flex-1 flex-row items-center gap-2 px-3 active:bg-muted"
+          icon={<ChevronDownIcon />}
         >
-          <Text
-            className={`flex-1 text-sm ${parent ? "text-foreground" : "text-muted-foreground"}`}
-            numberOfLines={1}
-          >
-            {parent
-              ? hostLabel(parent)
-              : value != null
-                ? t("hosts.editor.parentHostField.missingHost", { value })
-                : t("hosts.editor.parentHostField.pickAHost")}
-          </Text>
-          <ChevronDownIcon size={15} color={color("muted-foreground")} />
-        </Pressable>
+          {parent
+            ? hostLabel(parent)
+            : value != null
+              ? t("hosts.editor.parentHostField.missingHost", { value })
+              : t("hosts.editor.parentHostField.pickAHost")}
+        </Button>
         {value != null ? (
-          <Pressable
+          <IconButton
+            icon={XIcon}
+            label={t("hosts.editor.parentHostField.clearParentHost")}
             onPress={() => onChange(null)}
-            accessibilityRole="button"
-            accessibilityLabel={t(
-              "hosts.editor.parentHostField.clearParentHost",
-            )}
-            className="h-11 w-11 items-center justify-center active:bg-muted"
-          >
-            <XIcon size={15} color={color("muted-foreground")} />
-          </Pressable>
+          />
         ) : null}
       </View>
       <ParentHostSheet

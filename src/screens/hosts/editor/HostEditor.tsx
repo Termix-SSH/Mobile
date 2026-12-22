@@ -1,20 +1,30 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { ScrollView, View } from "react-native";
 import {
-  AccordionSection,
+  AdvancedBlock,
   Button,
-  FakeSwitch,
+  ErrorLine,
   Field,
   FieldRow,
+  FormHeader,
   InlineView,
   Input,
   Label,
+  NavRow,
+  Pane,
+  SectionCard,
+  Segmented,
   SettingRow,
-  Tabs,
+  Switch,
   Text,
   digits,
+  useBottomInset,
   useConfirm,
 } from "@/ui";
+import { SIZES } from "@/constants/tokens";
+import { useOpenHost } from "@/screens/hosts/useOpenHost";
+import { useHostWrites } from "@/screens/hosts/useHostWrites";
+import { useWindowInfo } from "@/utils/window-class";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import {
   useHostEditorSections,
@@ -22,6 +32,7 @@ import {
   type HostEditorContext,
   type HostEditorSectionDef,
   type HostFormValues,
+  type HostToggleDef,
 } from "@/core/features";
 import { useRepositories } from "@/core/data/hooks";
 import { useActiveAccount } from "@/core/accounts";
@@ -40,7 +51,11 @@ import {
 import type { TestTarget } from "@/core/transport/test";
 import { toast } from "@/utils/toast";
 import type { Credential, SSHHost } from "@/types";
-import { TestConnection } from "@/screens/hosts/TestConnection";
+import {
+  TestResultView,
+  testStatus,
+  useConnectionTest,
+} from "@/screens/hosts/TestConnection";
 import { AuthFields } from "./AuthFields";
 import { ColorIconField } from "./ColorIconField";
 import { JumpHostsField } from "./JumpHostsField";
@@ -50,7 +65,7 @@ import {
   applyFormDefaults,
   EMPTY_FORM,
   folderUnder,
-  formError,
+  formErrors,
   formFromHost,
   payloadFromForm,
   sortSections,
@@ -59,21 +74,6 @@ import {
 } from "./model";
 import { deviceWord } from "@/utils/device-word";
 import { t as tr } from "@/i18n";
-
-function Band({
-  title,
-  children,
-}: {
-  title: string;
-  children: React.ReactNode;
-}) {
-  return (
-    <View className="gap-3">
-      <Label className="text-muted-foreground">{title}</Label>
-      {children}
-    </View>
-  );
-}
 
 export default function HostEditor({
   visible,
@@ -89,10 +89,14 @@ export default function HostEditor({
   onSaved: () => void;
 }) {
   const color = useThemeColor();
+  const bottom = useBottomInset();
   const confirm = useConfirm();
   const repos = useRepositories();
   const account = useActiveAccount();
   const toggles = useHostToggles();
+  const openHost = useOpenHost();
+  const writes = useHostWrites(repos);
+  const wide = useWindowInfo().isWide;
   const allSections = useHostEditorSections();
   const isEdit = !!host;
   const picksOrigin = account.kind === "server";
@@ -105,7 +109,11 @@ export default function HostEditor({
   const [allHosts, setAllHosts] = useState<SSHHost[]>([]);
   // Shows the parent host picker in place of the folder.
   const [underHost, setUnderHost] = useState(false);
-  const [saving, setSaving] = useState(false);
+  const [saving, setSaving] = useState<"save" | "connect" | null>(null);
+  // Errors show under their fields once a save was tried.
+  const [tried, setTried] = useState(false);
+  // On a tablet one section shows, picked in the list at the left.
+  const [picked, setPicked] = useState("host");
   const [loading, setLoading] = useState(false);
   const [connectFrom, setConnectFrom] = useState<ConnectionOrigin>("auto");
   const savedOrigin = useRef<ConnectionOrigin>("auto");
@@ -141,6 +149,8 @@ export default function HostEditor({
     savedSudo.current = "";
     setFilled({});
     setFull(null);
+    setTried(false);
+    setPicked("host");
 
     const fill = (source: Partial<SSHHost> | null) => {
       const next = formFromHost(source, toggles);
@@ -270,20 +280,33 @@ export default function HostEditor({
       destructive: true,
     }));
 
-  const sectionError = (): string | null => {
-    for (const section of shown) {
+  const errors = formErrors(form, toggles);
+  const sectionErrors = Object.fromEntries(
+    shown.flatMap((section) => {
       const message = section.editor.validate?.(
         sectionValues[section.id] ?? {},
       );
-      if (message) return message;
-    }
-    return null;
+      return message ? [[section.id, message]] : [];
+    }),
+  ) as Record<string, string>;
+  const problems =
+    Object.keys(errors).length + Object.keys(sectionErrors).length;
+
+  /** The tablet list entry a problem is under. */
+  const firstProblem = () => {
+    if (errors.ip || errors.port) return "host";
+    if (errors.protocol) return "protocols";
+    if (errors.username || errors.credential) return "auth";
+    const section = shown.find((s) => sectionErrors[s.id]);
+    if (!section) return "host";
+    if (section.group === "protocol") return section.id;
+    return section.group === "feature" ? "more" : section.group;
   };
 
-  const handleSave = async () => {
-    const problem = formError(form, toggles) ?? sectionError();
-    if (problem) {
-      toast.error(problem);
+  const handleSave = async (connect: boolean) => {
+    if (problems > 0) {
+      setTried(true);
+      setPicked(firstProblem());
       return;
     }
     const payload = payloadFromForm({
@@ -295,7 +318,7 @@ export default function HostEditor({
       filledDefaults: filled,
       savedSudo: savedSudo.current,
     });
-    setSaving(true);
+    setSaving(connect ? "connect" : "save");
     try {
       const saved =
         isEdit && host
@@ -315,13 +338,18 @@ export default function HostEditor({
           : tr("hosts.editor.hostEditor.hostAdded"),
       );
       onSaved();
+      if (connect) await openHost(saved);
     } catch (e: any) {
       toast.error(
         e?.message || tr("hosts.editor.hostEditor.couldNotSaveTheHost"),
       );
     } finally {
-      setSaving(false);
+      setSaving(null);
     }
+  };
+
+  const handleDelete = async () => {
+    if (host && (await writes.remove(host))) onClose();
   };
 
   const testTarget = async (): Promise<TestTarget | string> => {
@@ -359,275 +387,372 @@ export default function HostEditor({
     };
   };
 
-  const renderSection = (section: HostEditorSectionDef, open: boolean) => {
+  const test = useConnectionTest(testTarget);
+
+  const editorOf = (section: HostEditorSectionDef) => {
     const Editor = section.editor.component;
-    const Icon = section.icon;
     return (
-      <AccordionSection
-        key={section.id}
-        label={section.label}
-        defaultOpen={open}
-        icon={
-          Icon ? (
-            <Icon size={14} color={color("muted-foreground")} />
-          ) : undefined
-        }
-      >
-        <View className="pt-3">
-          <Editor
-            host={full ?? host}
-            value={sectionValues[section.id] ?? {}}
-            context={context}
-            onChange={(patch) =>
-              setSectionValues((all) => ({
-                ...all,
-                [section.id]: { ...(all[section.id] ?? {}), ...patch },
-              }))
-            }
-          />
-        </View>
-      </AccordionSection>
+      <>
+        <Editor
+          host={full ?? host}
+          value={sectionValues[section.id] ?? {}}
+          context={context}
+          onChange={(patch) =>
+            setSectionValues((all) => ({
+              ...all,
+              [section.id]: { ...(all[section.id] ?? {}), ...patch },
+            }))
+          }
+        />
+        {tried && sectionErrors[section.id] ? (
+          <ErrorLine>{sectionErrors[section.id]}</ErrorLine>
+        ) : null}
+      </>
     );
   };
 
+  const renderExtra = (section: HostEditorSectionDef) => {
+    const Icon = section.icon;
+    const failed = tried && !!sectionErrors[section.id];
+    return (
+      <AdvancedBlock
+        // Remounts open when a save finds something wrong inside.
+        key={`${section.id}:${failed}`}
+        label={section.label}
+        defaultOpen={failed}
+        icon={Icon ? <Icon color={color("fg-dim")} /> : undefined}
+      >
+        <View className="pt-3">{editorOf(section)}</View>
+      </AdvancedBlock>
+    );
+  };
+
+  const toggleRows = (list: HostToggleDef[], last: boolean) =>
+    list.map((t, i) => (
+      <SettingRow
+        key={t.key}
+        label={t.label}
+        description={t.description}
+        last={last && i === list.length - 1}
+      >
+        <Switch
+          checked={!!form.toggles[t.key]}
+          accessibilityLabel={t.label}
+          onChange={(v) => set({ toggles: { ...form.toggles, [t.key]: v } })}
+        />
+      </SettingRow>
+    ));
+
+  const shownErrors = tried ? errors : {};
+  const cards: { id: string; label: string; card: React.ReactNode }[] = [];
+  const addCard = (
+    id: string,
+    label: string,
+    body: React.ReactNode,
+    Icon?: HostEditorSectionDef["icon"],
+  ) =>
+    cards.push({
+      id,
+      label,
+      card: (
+        <SectionCard
+          key={id}
+          title={label}
+          icon={Icon ? <Icon color={color("fg-dim")} /> : undefined}
+          bodyClassName="gap-3 p-3"
+        >
+          {body}
+        </SectionCard>
+      ),
+    });
+
+  addCard(
+    "host",
+    tr("hosts.editor.hostEditor.host"),
+    <>
+      <Field label={tr("hosts.editor.hostEditor.name")}>
+        <Input
+          value={form.name}
+          onChangeText={(name) => set({ name })}
+          placeholder={tr("hosts.editor.hostEditor.myServer")}
+        />
+      </Field>
+      <FieldRow>
+        <View className="flex-1">
+          <Field
+            label={tr("hosts.editor.hostEditor.address")}
+            error={shownErrors.ip}
+          >
+            <Input
+              value={form.ip}
+              onChangeText={(ip) => set({ ip })}
+              placeholder="192.168.1.10"
+              autoCapitalize="none"
+              autoCorrect={false}
+              keyboardType="url"
+            />
+          </Field>
+        </View>
+        <View className="w-short-field">
+          <Field
+            label={tr("hosts.editor.hostEditor.port")}
+            error={shownErrors.port}
+          >
+            <Input
+              value={form.port}
+              onChangeText={(v) => set({ port: digits(v) })}
+              keyboardType="number-pad"
+              placeholder="22"
+            />
+          </Field>
+        </View>
+      </FieldRow>
+      {!isEdit &&
+      filled.port !== undefined &&
+      form.port === String(filled.port) ? (
+        <Text className="text-small text-fg-dim">
+          {tr("hosts.editor.hostEditor.portAndUsernameComeFrom")}
+        </Text>
+      ) : null}
+      {underHost ? (
+        <ParentHostField
+          value={form.parentHostId}
+          onChange={(parentHostId) => changePlace({ parentHostId })}
+          selfId={host?.id}
+          hosts={otherHosts}
+        />
+      ) : (
+        <Field label={tr("hosts.editor.hostEditor.folder")}>
+          <Input
+            value={form.folder}
+            onChangeText={changeFolder}
+            placeholder={tr("hosts.editor.hostEditor.production")}
+          />
+        </Field>
+      )}
+      <Button variant="link" className="self-start" onPress={switchPlace}>
+        {underHost
+          ? tr("hosts.editor.hostEditor.useAFolderInstead")
+          : tr("hosts.editor.hostEditor.putItUnderAHost")}
+      </Button>
+      <TagsField tags={form.tags} onChange={(tags) => set({ tags })} />
+      <SettingRow label={tr("hosts.editor.hostEditor.pinToTop")} last>
+        <Switch
+          checked={form.pin}
+          accessibilityLabel={tr("hosts.editor.hostEditor.pinToTop")}
+          onChange={(pin) => set({ pin })}
+        />
+      </SettingRow>
+      <Field label={tr("hosts.editor.hostEditor.notes")}>
+        <Input
+          value={form.notes}
+          onChangeText={(notes) => set({ notes })}
+          multiline
+          placeholder={tr(
+            "hosts.editor.hostEditor.anythingWorthRememberingAboutThis",
+          )}
+        />
+      </Field>
+      <AdvancedBlock label={tr("hosts.editor.hostEditor.colorAndIcon")}>
+        <ColorIconField
+          color={form.color}
+          icon={form.icon}
+          onChange={(patch) => set(patch)}
+        />
+      </AdvancedBlock>
+      {byGroup("host").map(renderExtra)}
+    </>,
+  );
+
+  addCard(
+    "protocols",
+    tr("hosts.editor.hostEditor.protocols"),
+    <>
+      <View>
+        <SettingRow
+          label="SSH"
+          description={tr("hosts.editor.hostEditor.terminalFilesAndMore")}
+          last={protocolToggles.length === 0}
+        >
+          <Switch
+            checked={form.enableSsh}
+            accessibilityLabel="SSH"
+            onChange={(enableSsh) => set({ enableSsh })}
+          />
+        </SettingRow>
+        {toggleRows(protocolToggles, true)}
+      </View>
+      {shownErrors.protocol ? (
+        <ErrorLine>{shownErrors.protocol}</ErrorLine>
+      ) : null}
+      {picksOrigin && anyProtocol ? (
+        <Field
+          label={tr("hosts.editor.hostEditor.connectFrom")}
+          hint={
+            planConnection(connectFrom, originInputs(account.id, true)).blocked
+              ?.reason ?? ORIGIN_HELP[connectFrom]
+          }
+        >
+          <Segmented<ConnectionOrigin>
+            value={connectFrom}
+            onChange={setConnectFrom}
+            options={ORIGINS.map((id) => ({
+              value: id,
+              label: ORIGIN_LABELS[id],
+            }))}
+          />
+        </Field>
+      ) : null}
+    </>,
+  );
+
+  if (form.enableSsh) {
+    addCard(
+      "auth",
+      tr("hosts.editor.hostEditor.authentication"),
+      <AuthFields
+        form={form}
+        set={set}
+        credentials={credentials}
+        isEdit={isEdit}
+        errors={shownErrors}
+      />,
+    );
+    addCard(
+      "ssh",
+      "SSH",
+      <>
+        <JumpHostsField
+          value={form.jumpHosts}
+          onChange={(jumpHosts) => set({ jumpHosts })}
+          selfId={host?.id}
+          hosts={otherHosts}
+        />
+        {featureToggles.length > 0 ? (
+          <View>
+            <Label>{tr("hosts.editor.hostEditor.features")}</Label>
+            {toggleRows(featureToggles, true)}
+          </View>
+        ) : null}
+        {byGroup("ssh").map(renderExtra)}
+      </>,
+    );
+  }
+  for (const section of byGroup("protocol")) {
+    addCard(section.id, section.label, editorOf(section), section.icon);
+  }
+  if (byGroup("feature").length > 0) {
+    addCard(
+      "more",
+      tr("hosts.editor.hostEditor.more"),
+      byGroup("feature").map(renderExtra),
+    );
+  }
+
+  const current = cards.find((c) => c.id === picked) ?? cards[0];
   const originNote =
-    picksOrigin && connectFrom === "server"
+    picksOrigin && connectFrom === "server" && test.result
       ? tr("hosts.editor.hostEditor.theTestRunsFromThis", { deviceWord })
-      : undefined;
+      : null;
+  const status =
+    tried && problems > 0 ? (
+      <ErrorLine>
+        {tr("hosts.editor.hostEditor.fixProblems", { count: problems })}
+      </ErrorLine>
+    ) : (
+      testStatus(test)
+    );
+
+  const cancel = async () => (await onBeforeClose()) && onClose();
 
   return (
     <InlineView
       open={visible}
       onClose={onClose}
       onBeforeClose={onBeforeClose}
-      title={
-        isEdit
-          ? tr("hosts.editor.hostEditor.editHost")
-          : tr("hosts.editor.hostEditor.newHost")
-      }
-      subtitle={isEdit ? host?.name : undefined}
       scroll={false}
       bare
-      footer={
-        <View className="flex-row gap-2">
-          <Button
-            variant="muted"
-            className="flex-1"
-            onPress={async () => (await onBeforeClose()) && onClose()}
-          >
-            {tr("hosts.editor.hostEditor.cancel")}
-          </Button>
-          <Button
-            className="flex-1"
-            loading={saving}
-            disabled={loading}
-            onPress={handleSave}
-          >
-            {tr("hosts.editor.hostEditor.save")}
-          </Button>
-        </View>
+      header={
+        <FormHeader
+          title={
+            isEdit
+              ? tr("hosts.editor.hostEditor.editHost")
+              : tr("hosts.editor.hostEditor.newHost")
+          }
+          actions={
+            <>
+              <Button
+                loading={saving === "connect"}
+                disabled={loading || !!saving}
+                onPress={() => void handleSave(true)}
+              >
+                {tr("hosts.editor.hostEditor.saveAndConnect")}
+              </Button>
+              <Button
+                variant="normal"
+                loading={saving === "save"}
+                disabled={loading || !!saving}
+                onPress={() => void handleSave(false)}
+              >
+                {tr("hosts.editor.hostEditor.save")}
+              </Button>
+              {form.enableSsh ? (
+                <Button variant="normal" onPress={() => void test.run()}>
+                  {test.running
+                    ? tr("hosts.editor.hostEditor.stopTest")
+                    : tr("hosts.editor.hostEditor.test")}
+                </Button>
+              ) : null}
+            </>
+          }
+          status={status}
+          end={
+            <>
+              {isEdit && !host?.shared ? (
+                <Button variant="danger" onPress={() => void handleDelete()}>
+                  {tr("hosts.editor.hostEditor.delete")}
+                </Button>
+              ) : null}
+              <Button variant="normal" onPress={() => void cancel()}>
+                {tr("hosts.editor.hostEditor.cancel")}
+              </Button>
+            </>
+          }
+        />
       }
     >
-      <ScrollView
-        contentContainerStyle={{ padding: 16, gap: 22, paddingBottom: 32 }}
-        keyboardShouldPersistTaps="handled"
-        keyboardDismissMode="interactive"
-      >
-        <Band title={tr("hosts.editor.hostEditor.host")}>
-          <Field label={tr("hosts.editor.hostEditor.name")}>
-            <Input
-              value={form.name}
-              onChangeText={(name) => set({ name })}
-              placeholder={tr("hosts.editor.hostEditor.myServer")}
-            />
-          </Field>
-          <FieldRow>
-            <Field
-              label={tr("hosts.editor.hostEditor.address")}
-              className="flex-[3]"
+      <View className="flex-1 flex-row">
+        {wide ? (
+          <Pane tone="frame" edge="right" style={{ width: SIZES.sideList }}>
+            <ScrollView
+              accessibilityLabel={tr("hosts.editor.hostEditor.sections")}
             >
-              <Input
-                value={form.ip}
-                onChangeText={(ip) => set({ ip })}
-                placeholder="192.168.1.10"
-                autoCapitalize="none"
-                autoCorrect={false}
-                keyboardType="url"
-              />
-            </Field>
-            <Field
-              label={tr("hosts.editor.hostEditor.port")}
-              className="flex-1"
-            >
-              <Input
-                value={form.port}
-                onChangeText={(v) => set({ port: digits(v) })}
-                keyboardType="number-pad"
-                placeholder="22"
-              />
-            </Field>
-          </FieldRow>
-          {!isEdit &&
-          filled.port !== undefined &&
-          form.port === String(filled.port) ? (
-            <Text className="-mt-2 text-meta text-muted-foreground">
-              {tr("hosts.editor.hostEditor.portAndUsernameComeFrom")}
-            </Text>
-          ) : null}
-          {underHost ? (
-            <ParentHostField
-              value={form.parentHostId}
-              onChange={(parentHostId) => changePlace({ parentHostId })}
-              selfId={host?.id}
-              hosts={otherHosts}
-            />
-          ) : (
-            <Field label={tr("hosts.editor.hostEditor.folder")}>
-              <Input
-                value={form.folder}
-                onChangeText={changeFolder}
-                placeholder={tr("hosts.editor.hostEditor.production")}
-              />
-            </Field>
-          )}
-          <Button
-            variant="link"
-            size="xs"
-            className="-mt-2 self-start"
-            onPress={switchPlace}
-          >
-            {underHost
-              ? tr("hosts.editor.hostEditor.useAFolderInstead")
-              : tr("hosts.editor.hostEditor.putItUnderAHost")}
-          </Button>
-          <TagsField tags={form.tags} onChange={(tags) => set({ tags })} />
-          <SettingRow label={tr("hosts.editor.hostEditor.pinToTop")} last>
-            <FakeSwitch checked={form.pin} onChange={(pin) => set({ pin })} />
-          </SettingRow>
-          <AccordionSection label={tr("hosts.editor.hostEditor.colorAndIcon")}>
-            <View className="pt-3">
-              <ColorIconField
-                color={form.color}
-                icon={form.icon}
-                onChange={(patch) => set(patch)}
-              />
-            </View>
-          </AccordionSection>
-          {byGroup("host").map((s) => renderSection(s, true))}
-          <Field label={tr("hosts.editor.hostEditor.notes")}>
-            <Input
-              value={form.notes}
-              onChangeText={(notes) => set({ notes })}
-              multiline
-              placeholder={tr(
-                "hosts.editor.hostEditor.anythingWorthRememberingAboutThis",
-              )}
-              style={{ minHeight: 80 }}
-            />
-          </Field>
-        </Band>
-
-        <Band title={tr("hosts.editor.hostEditor.protocols")}>
-          <View>
-            <SettingRow
-              label="SSH"
-              description={tr("hosts.editor.hostEditor.terminalFilesAndMore")}
-              last={protocolToggles.length === 0}
-            >
-              <FakeSwitch
-                checked={form.enableSsh}
-                onChange={(enableSsh) => set({ enableSsh })}
-              />
-            </SettingRow>
-            {protocolToggles.map((t, i) => (
-              <SettingRow
-                key={t.key}
-                label={t.label}
-                description={t.description}
-                last={i === protocolToggles.length - 1}
-              >
-                <FakeSwitch
-                  checked={!!form.toggles[t.key]}
-                  onChange={(v) =>
-                    set({ toggles: { ...form.toggles, [t.key]: v } })
-                  }
+              {cards.map((c) => (
+                <NavRow
+                  key={c.id}
+                  label={c.label}
+                  selected={c.id === current.id}
+                  onPress={() => setPicked(c.id)}
                 />
-              </SettingRow>
-            ))}
-          </View>
-          {picksOrigin && anyProtocol ? (
-            <Field
-              label={tr("hosts.editor.hostEditor.connectFrom")}
-              hint={
-                planConnection(connectFrom, originInputs(account.id, true))
-                  .blocked?.reason ?? ORIGIN_HELP[connectFrom]
-              }
-            >
-              <Tabs<ConnectionOrigin>
-                value={connectFrom}
-                onChange={setConnectFrom}
-                options={ORIGINS.map((id) => ({
-                  id,
-                  label: ORIGIN_LABELS[id],
-                }))}
-              />
-            </Field>
-          ) : null}
-        </Band>
-
-        {form.enableSsh ? (
-          <Band title="SSH">
-            <AuthFields
-              form={form}
-              set={set}
-              credentials={credentials}
-              isEdit={isEdit}
-            />
-            <JumpHostsField
-              value={form.jumpHosts}
-              onChange={(jumpHosts) => set({ jumpHosts })}
-              selfId={host?.id}
-              hosts={otherHosts}
-            />
-            <TestConnection getTarget={testTarget} note={originNote} />
-            {featureToggles.length > 0 ? (
-              <View>
-                <Label className="mb-1 text-muted-foreground">
-                  {tr("hosts.editor.hostEditor.features")}
-                </Label>
-                {featureToggles.map((t, i) => (
-                  <SettingRow
-                    key={t.key}
-                    label={t.label}
-                    description={t.description}
-                    last={i === featureToggles.length - 1}
-                  >
-                    <FakeSwitch
-                      checked={!!form.toggles[t.key]}
-                      onChange={(v) =>
-                        set({ toggles: { ...form.toggles, [t.key]: v } })
-                      }
-                    />
-                  </SettingRow>
-                ))}
-              </View>
+              ))}
+            </ScrollView>
+          </Pane>
+        ) : null}
+        <ScrollView
+          className="flex-1"
+          contentContainerStyle={{ paddingBottom: bottom }}
+          keyboardShouldPersistTaps="handled"
+          keyboardDismissMode="interactive"
+        >
+          <View className="gap-3 p-3">
+            {wide ? current.card : cards.map((c) => c.card)}
+            <TestResultView test={test} />
+            {originNote ? (
+              <Text className="text-small text-fg-dim">{originNote}</Text>
             ) : null}
-            {byGroup("ssh").map((s) => renderSection(s, false))}
-          </Band>
-        ) : null}
-
-        {byGroup("protocol").length > 0 ? (
-          <Band title={tr("hosts.editor.hostEditor.otherProtocols")}>
-            {byGroup("protocol").map((s) => renderSection(s, true))}
-          </Band>
-        ) : null}
-
-        {byGroup("feature").length > 0 ? (
-          <Band title={tr("hosts.editor.hostEditor.more")}>
-            {byGroup("feature").map((s) => renderSection(s, false))}
-          </Band>
-        ) : null}
-      </ScrollView>
+          </View>
+        </ScrollView>
+      </View>
     </InlineView>
   );
 }

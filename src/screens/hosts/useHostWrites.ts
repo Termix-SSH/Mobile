@@ -15,18 +15,21 @@ export function useHostWrites(repos: DataRepositories) {
     }
   };
 
-  const remove = async (host: SSHHost) => {
+  /** Asks first. True when the host is gone. */
+  const remove = async (host: SSHHost): Promise<boolean> => {
     const ok = await confirm({
       title: tr("hosts.deleteHosts", { count: 1 }),
       description: host.name || host.ip,
       confirmLabel: tr("hosts.delete2"),
     });
-    if (!ok) return;
+    if (!ok) return false;
     try {
       await repos.hosts.remove(host.id);
       toast.success(tr("hosts.deleted", { name: host.name }));
+      return true;
     } catch (e: any) {
       toast.error(e?.message || tr("hosts.failedToDeleteHost"));
+      return false;
     }
   };
 

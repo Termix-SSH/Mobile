@@ -4,20 +4,24 @@ import { CopyIcon, KeyIcon, ServerIcon, UploadIcon } from "@/ui/icons";
 import * as Clipboard from "expo-clipboard";
 import * as DocumentPicker from "expo-document-picker";
 import {
-  AccordionSection,
+  AdvancedBlock,
   Button,
+  ErrorLine,
   Field,
+  FormHeader,
   InlineView,
   Input,
-  Label,
+  PasswordInput,
+  SectionCard,
+  Segmented,
+  Select,
   Sheet,
-  SheetBody,
   SheetRow,
-  Tabs,
   Text,
+  useBottomInset,
   useConfirm,
 } from "@/ui";
-import { useThemeColor } from "@/contexts/ThemeContext";
+import { useDeleteCredential } from "@/screens/hosts/useDeleteCredential";
 import { useFeatureContext } from "@/core/features";
 import { useRepositories } from "@/core/data/hooks";
 import {
@@ -31,11 +35,15 @@ import { keyStatus } from "@/utils/keyImport";
 import { toast } from "@/utils/toast";
 import type { Credential, CredentialData, SSHHost } from "@/types";
 import { KeyInput } from "@/screens/hosts/keys/KeyInput";
-import { TestConnection } from "@/screens/hosts/TestConnection";
+import {
+  TestResultView,
+  testStatus,
+  useConnectionTest,
+} from "@/screens/hosts/TestConnection";
 import { TagsField } from "@/screens/hosts/editor/TagsField";
 import { checkCertificate } from "./cert";
 import {
-  credentialError,
+  credentialErrors,
   credentialPayload,
   EMPTY_CREDENTIAL,
   formFromCredential,
@@ -59,9 +67,10 @@ export default function CredentialEditor({
   onClose: () => void;
   onSaved: () => void;
 }) {
-  const color = useThemeColor();
+  const bottom = useBottomInset();
   const confirm = useConfirm();
   const repos = useRepositories();
+  const remove = useDeleteCredential();
   const { client } = useFeatureContext();
   const serverKeyTools = !!client?.api.keys.canMakeRsa();
   const isEdit = !!credential;
@@ -73,6 +82,8 @@ export default function CredentialEditor({
   const [genType, setGenType] = useState<GenType>("ed25519");
   const [generating, setGenerating] = useState(false);
   const [saving, setSaving] = useState(false);
+  // Errors show under their fields once a save was tried.
+  const [tried, setTried] = useState(false);
   const [testAddress, setTestAddress] = useState("");
   const [testHostId, setTestHostId] = useState<number>();
   const [pickHost, setPickHost] = useState(false);
@@ -93,6 +104,7 @@ export default function CredentialEditor({
     setSource("load");
     setTestAddress("");
     setTestHostId(undefined);
+    setTried(false);
     start.current = JSON.stringify(first);
     repos.hosts.list().then(
       (list) => !cancelled && setHosts(list),
@@ -217,10 +229,12 @@ export default function CredentialEditor({
       destructive: true,
     }));
 
+  const errors = credentialErrors(form, isEdit, !!savedKey);
+  const problems = Object.keys(errors).length;
+
   const handleSave = async () => {
-    const problem = credentialError(form, isEdit, !!savedKey);
-    if (problem) {
-      toast.error(problem);
+    if (problems > 0) {
+      setTried(true);
       return;
     }
     const payload: CredentialData = credentialPayload(form);
@@ -266,227 +280,262 @@ export default function CredentialEditor({
     };
   };
 
-  const icon = color("foreground");
+  const test = useConnectionTest(testTarget);
+  const shownErrors = tried ? errors : {};
+  const cancel = async () => (await onBeforeClose()) && onClose();
+  const handleDelete = async () => {
+    if (credential && (await remove(credential))) onClose();
+  };
+  const statusLine =
+    tried && problems > 0 ? (
+      <ErrorLine>
+        {t("hosts.editor.hostEditor.fixProblems", { count: problems })}
+      </ErrorLine>
+    ) : (
+      testStatus(test)
+    );
+
   return (
     <InlineView
       open={visible}
       onClose={onClose}
       onBeforeClose={onBeforeClose}
-      title={
-        isEdit
-          ? t("hosts.credentials.credentialEditor.editCredential")
-          : t("hosts.credentials.credentialEditor.newCredential")
-      }
-      subtitle={isEdit ? credential?.name : undefined}
       scroll={false}
       bare
-      footer={
-        <View className="flex-row gap-2">
-          <Button
-            variant="muted"
-            className="flex-1"
-            onPress={async () => (await onBeforeClose()) && onClose()}
-          >
-            {t("hosts.credentials.credentialEditor.cancel")}
-          </Button>
-          <Button className="flex-1" loading={saving} onPress={handleSave}>
-            {t("hosts.credentials.credentialEditor.save")}
-          </Button>
-        </View>
+      header={
+        <FormHeader
+          title={
+            isEdit
+              ? t("hosts.credentials.credentialEditor.editCredential")
+              : t("hosts.credentials.credentialEditor.newCredential")
+          }
+          actions={
+            <>
+              <Button loading={saving} onPress={() => void handleSave()}>
+                {t("hosts.credentials.credentialEditor.save")}
+              </Button>
+              <Button variant="normal" onPress={() => void test.run()}>
+                {test.running
+                  ? t("hosts.editor.hostEditor.stopTest")
+                  : t("hosts.credentials.credentialEditor.test")}
+              </Button>
+            </>
+          }
+          status={statusLine}
+          end={
+            <>
+              {isEdit ? (
+                <Button variant="danger" onPress={() => void handleDelete()}>
+                  {t("hosts.editor.hostEditor.delete")}
+                </Button>
+              ) : null}
+              <Button variant="normal" onPress={() => void cancel()}>
+                {t("hosts.credentials.credentialEditor.cancel")}
+              </Button>
+            </>
+          }
+        />
       }
     >
       <ScrollView
-        contentContainerStyle={{ padding: 16, gap: 22, paddingBottom: 32 }}
+        contentContainerStyle={{ paddingBottom: bottom }}
         keyboardShouldPersistTaps="handled"
         keyboardDismissMode="interactive"
       >
-        <View className="gap-3">
-          <Label className="text-muted-foreground">
-            {t("hosts.credentials.credentialEditor.credential")}
-          </Label>
-          <Field label={t("hosts.credentials.credentialEditor.name")}>
-            <Input
-              value={form.name}
-              onChangeText={(name) => set({ name })}
-              placeholder={t(
-                "hosts.credentials.credentialEditor.productionKey",
-              )}
-            />
-          </Field>
-          <Field label={t("hosts.credentials.credentialEditor.username")}>
-            <Input
-              value={form.username}
-              onChangeText={(username) => set({ username })}
-              placeholder="root"
-              autoCapitalize="none"
-              autoCorrect={false}
-              textContentType="username"
-            />
-          </Field>
-          <Field label={t("hosts.credentials.credentialEditor.signInWith")}>
-            <Tabs<"password" | "key">
-              value={form.authType}
-              onChange={(authType) => set({ authType })}
-              options={[
-                {
-                  id: "password",
-                  label: t("hosts.credentials.credentialEditor.password"),
-                },
-                {
-                  id: "key",
-                  label: t("hosts.credentials.credentialEditor.sshKey"),
-                },
-              ]}
-            />
-          </Field>
-          {form.authType === "password" ? (
-            <Field label={t("hosts.credentials.credentialEditor.password")}>
-              <Input
-                value={form.password}
-                onChangeText={(password) => set({ password })}
-                secureTextEntry
-                placeholder={
-                  isEdit
-                    ? t("hosts.credentials.credentialEditor.unchangedIfBlank")
-                    : t("hosts.credentials.credentialEditor.password")
-                }
-                autoCapitalize="none"
-                autoCorrect={false}
-                textContentType="password"
-              />
-            </Field>
-          ) : null}
-        </View>
-
-        {form.authType === "key" ? (
-          <View className="gap-3">
-            <Label className="text-muted-foreground">
-              {t("hosts.credentials.credentialEditor.key")}
-            </Label>
-            <Tabs<KeySource>
-              value={source}
-              onChange={setSource}
-              options={[
-                {
-                  id: "load",
-                  label: t("hosts.credentials.credentialEditor.fileOrPaste"),
-                },
-                {
-                  id: "generate",
-                  label: t("hosts.credentials.credentialEditor.makeANewKey"),
-                },
-              ]}
-            />
-            {source === "load" ? (
-              <>
-                {isEdit && savedKey && !form.key ? (
-                  <Text className="text-meta text-muted-foreground">
-                    {t("hosts.credentials.credentialEditor.aKeyIsSavedChoose")}
-                  </Text>
-                ) : null}
-                <KeyInput
-                  value={form.key}
-                  passphrase={form.keyPassword}
-                  onChange={(patch) => set(patch)}
-                  onPublicKey={(publicKey) => set({ publicKey })}
-                  isEdit={isEdit && !!savedKey}
-                />
-              </>
-            ) : (
-              <View className="gap-3">
-                <Field
-                  label={t("hosts.credentials.credentialEditor.type")}
-                  hint={
-                    serverKeyTools
-                      ? t(
-                          "hosts.credentials.credentialEditor.ed25519AndEcdsaAreMade",
-                          { deviceWord },
-                        )
-                      : t(
-                          "hosts.credentials.credentialEditor.madeOnThisEd25519Works",
-                          { deviceWord },
-                        )
-                  }
-                >
-                  <Tabs<GenType>
-                    value={genType}
-                    onChange={setGenType}
-                    options={genOptions}
-                    fill={false}
-                  />
-                </Field>
-                <Field
-                  label={t("hosts.credentials.credentialEditor.passphrase")}
-                  hint={t(
-                    "hosts.credentials.credentialEditor.optionalLocksTheNewKey",
-                    { deviceWord },
-                  )}
-                >
-                  <Input
-                    value={form.keyPassword}
-                    onChangeText={(keyPassword) => set({ keyPassword })}
-                    secureTextEntry
-                    placeholder={t(
-                      "hosts.credentials.credentialEditor.passphrase",
-                    )}
-                    autoCapitalize="none"
-                    autoCorrect={false}
-                  />
-                </Field>
-                <Button
-                  loading={generating}
-                  onPress={generate}
-                  icon={
-                    <KeyIcon size={14} color={color("primary-foreground")} />
-                  }
-                >
-                  {t("hosts.credentials.credentialEditor.makeKey")}
-                </Button>
-              </View>
-            )}
-
+        <View className="gap-3 p-3">
+          <SectionCard
+            title={t("hosts.credentials.credentialEditor.credential")}
+            bodyClassName="gap-3 p-3"
+          >
             <Field
-              label={t("hosts.credentials.credentialEditor.publicKey")}
-              hint={t("hosts.credentials.credentialEditor.addThisLineToSsh")}
+              label={t("hosts.credentials.credentialEditor.name")}
+              error={shownErrors.name}
             >
               <Input
-                value={form.publicKey}
-                onChangeText={(publicKey) => set({ publicKey })}
-                multiline
-                placeholder="ssh-ed25519 AAAA..."
+                value={form.name}
+                onChangeText={(name) => set({ name })}
+                placeholder={t(
+                  "hosts.credentials.credentialEditor.productionKey",
+                )}
+              />
+            </Field>
+            <Field label={t("hosts.credentials.credentialEditor.username")}>
+              <Input
+                value={form.username}
+                onChangeText={(username) => set({ username })}
+                placeholder="root"
                 autoCapitalize="none"
                 autoCorrect={false}
-                style={{ minHeight: 60, fontSize: 11 }}
+                textContentType="username"
               />
-              <Button
-                variant="muted"
-                disabled={!form.publicKey}
-                onPress={() => {
-                  Clipboard.setStringAsync(form.publicKey);
-                  toast.success(
-                    t("hosts.credentials.credentialEditor.publicKeyCopied"),
-                  );
-                }}
-                icon={<CopyIcon size={14} color={icon} />}
-              >
-                {t("hosts.credentials.credentialEditor.copyPublicKey")}
-              </Button>
             </Field>
+            <Field label={t("hosts.credentials.credentialEditor.signInWith")}>
+              <Segmented<"password" | "key">
+                value={form.authType}
+                onChange={(authType) => set({ authType })}
+                options={[
+                  {
+                    value: "password",
+                    label: t("hosts.credentials.credentialEditor.password"),
+                  },
+                  {
+                    value: "key",
+                    label: t("hosts.credentials.credentialEditor.sshKey"),
+                  },
+                ]}
+              />
+            </Field>
+            {form.authType === "password" ? (
+              <Field label={t("hosts.credentials.credentialEditor.password")}>
+                <PasswordInput
+                  value={form.password}
+                  onChangeText={(password) => set({ password })}
+                  placeholder={
+                    isEdit
+                      ? t("hosts.credentials.credentialEditor.unchangedIfBlank")
+                      : t("hosts.credentials.credentialEditor.password")
+                  }
+                  autoCapitalize="none"
+                  autoCorrect={false}
+                  textContentType="password"
+                />
+              </Field>
+            ) : null}
+          </SectionCard>
 
-            <AccordionSection
-              label={t("hosts.credentials.credentialEditor.certificate")}
-              defaultOpen={!!form.certPublicKey}
+          {form.authType === "key" ? (
+            <SectionCard
+              title={t("hosts.credentials.credentialEditor.key")}
+              bodyClassName="gap-3 p-3"
             >
-              <View className="gap-2.5 pt-3">
-                <Text className="text-meta text-muted-foreground">
+              <Segmented<KeySource>
+                value={source}
+                onChange={setSource}
+                options={[
+                  {
+                    value: "load",
+                    label: t("hosts.credentials.credentialEditor.fileOrPaste"),
+                  },
+                  {
+                    value: "generate",
+                    label: t("hosts.credentials.credentialEditor.makeANewKey"),
+                  },
+                ]}
+              />
+              {source === "load" ? (
+                <>
+                  {isEdit && savedKey && !form.key ? (
+                    <Text className="text-small text-fg-dim">
+                      {t(
+                        "hosts.credentials.credentialEditor.aKeyIsSavedChoose",
+                      )}
+                    </Text>
+                  ) : null}
+                  <KeyInput
+                    value={form.key}
+                    passphrase={form.keyPassword}
+                    onChange={(patch) => set(patch)}
+                    onPublicKey={(publicKey) => set({ publicKey })}
+                    isEdit={isEdit && !!savedKey}
+                  />
+                </>
+              ) : (
+                <View className="gap-3">
+                  <Field
+                    label={t("hosts.credentials.credentialEditor.type")}
+                    hint={
+                      serverKeyTools
+                        ? t(
+                            "hosts.credentials.credentialEditor.ed25519AndEcdsaAreMade",
+                            { deviceWord },
+                          )
+                        : t(
+                            "hosts.credentials.credentialEditor.madeOnThisEd25519Works",
+                            { deviceWord },
+                          )
+                    }
+                  >
+                    <Select<GenType>
+                      value={genType}
+                      onChange={setGenType}
+                      options={genOptions.map((o) => ({
+                        value: o.id,
+                        label: o.label,
+                      }))}
+                    />
+                  </Field>
+                  <Field
+                    label={t("hosts.credentials.credentialEditor.passphrase")}
+                    hint={t(
+                      "hosts.credentials.credentialEditor.optionalLocksTheNewKey",
+                      { deviceWord },
+                    )}
+                  >
+                    <PasswordInput
+                      value={form.keyPassword}
+                      onChangeText={(keyPassword) => set({ keyPassword })}
+                      placeholder={t(
+                        "hosts.credentials.credentialEditor.passphrase",
+                      )}
+                      autoCapitalize="none"
+                      autoCorrect={false}
+                    />
+                  </Field>
+                  <Button
+                    variant="normal"
+                    loading={generating}
+                    onPress={generate}
+                    icon={<KeyIcon />}
+                  >
+                    {t("hosts.credentials.credentialEditor.makeKey")}
+                  </Button>
+                </View>
+              )}
+              {shownErrors.key ? (
+                <ErrorLine>{shownErrors.key}</ErrorLine>
+              ) : null}
+
+              <Field
+                label={t("hosts.credentials.credentialEditor.publicKey")}
+                hint={t("hosts.credentials.credentialEditor.addThisLineToSsh")}
+              >
+                <Input
+                  value={form.publicKey}
+                  onChangeText={(publicKey) => set({ publicKey })}
+                  multiline
+                  placeholder="ssh-ed25519 AAAA..."
+                  autoCapitalize="none"
+                  autoCorrect={false}
+                  className="font-mono text-small"
+                />
+                <Button
+                  variant="normal"
+                  disabled={!form.publicKey}
+                  onPress={() => {
+                    Clipboard.setStringAsync(form.publicKey);
+                    toast.success(
+                      t("hosts.credentials.credentialEditor.publicKeyCopied"),
+                    );
+                  }}
+                  icon={<CopyIcon />}
+                >
+                  {t("hosts.credentials.credentialEditor.copyPublicKey")}
+                </Button>
+              </Field>
+
+              <AdvancedBlock
+                label={t("hosts.credentials.credentialEditor.certificate")}
+                defaultOpen={!!form.certPublicKey}
+              >
+                <Text className="text-small text-fg-dim">
                   {t(
                     "hosts.credentials.credentialEditor.aCertificateYourCaSigned",
                   )}
                 </Text>
                 <Button
-                  variant="muted"
+                  variant="normal"
                   onPress={pickCert}
-                  icon={<UploadIcon size={14} color={icon} />}
+                  icon={<UploadIcon />}
                 >
                   {t(
                     "hosts.credentials.credentialEditor.chooseCertificateFile",
@@ -499,73 +548,63 @@ export default function CredentialEditor({
                   placeholder="ssh-ed25519-cert-v01@openssh.com AAAA..."
                   autoCapitalize="none"
                   autoCorrect={false}
-                  style={{ minHeight: 60, fontSize: 11 }}
+                  className="font-mono text-small"
                 />
                 {cert.kind === "invalid" ? (
-                  <Text className="text-meta text-destructive-text">
+                  <ErrorLine>
                     {t(
                       "hosts.credentials.credentialEditor.thisDoesNotLookLike",
                     )}
-                  </Text>
+                  </ErrorLine>
                 ) : null}
                 {cert.kind === "ok" ? (
-                  <View className="gap-0.5 border border-border p-2.5">
+                  <View className="gap-1">
                     {cert.lines.map((line) => (
-                      <Text
-                        key={line}
-                        className="text-meta text-muted-foreground"
-                      >
+                      <Text key={line} className="text-small text-fg-dim">
                         {line}
                       </Text>
                     ))}
                     {cert.problems.map((line) => (
-                      <Text
-                        key={line}
-                        className="text-meta text-destructive-text"
-                      >
-                        {line}
-                      </Text>
+                      <ErrorLine key={line}>{line}</ErrorLine>
                     ))}
                   </View>
                 ) : null}
-              </View>
-            </AccordionSection>
-          </View>
-        ) : null}
-
-        <View className="gap-3">
-          <Label className="text-muted-foreground">
-            {t("hosts.credentials.credentialEditor.test")}
-          </Label>
-          <Field label={t("hosts.credentials.credentialEditor.hostToTestOn")}>
-            <Input
-              value={testAddress}
-              onChangeText={(v) => {
-                setTestAddress(v);
-                setTestHostId(undefined);
-              }}
-              placeholder={t("hosts.credentials.credentialEditor.n10005Or")}
-              autoCapitalize="none"
-              autoCorrect={false}
-              keyboardType="url"
-            />
-          </Field>
-          {hosts.length > 0 ? (
-            <Button
-              variant="muted"
-              onPress={() => setPickHost(true)}
-              icon={<ServerIcon size={14} color={icon} />}
-            >
-              {t("hosts.credentials.credentialEditor.pickASavedHost")}
-            </Button>
+              </AdvancedBlock>
+            </SectionCard>
           ) : null}
-          <TestConnection getTarget={testTarget} />
-        </View>
 
-        <AccordionSection
-          label={t("hosts.credentials.credentialEditor.details")}
-        >
-          <View className="gap-3 pt-3">
+          <SectionCard
+            title={t("hosts.credentials.credentialEditor.testOnAHost")}
+            bodyClassName="gap-3 p-3"
+          >
+            <Field label={t("hosts.credentials.credentialEditor.hostToTestOn")}>
+              <Input
+                value={testAddress}
+                onChangeText={(v) => {
+                  setTestAddress(v);
+                  setTestHostId(undefined);
+                }}
+                placeholder={t("hosts.credentials.credentialEditor.n10005Or")}
+                autoCapitalize="none"
+                autoCorrect={false}
+                keyboardType="url"
+              />
+            </Field>
+            {hosts.length > 0 ? (
+              <Button
+                variant="normal"
+                onPress={() => setPickHost(true)}
+                icon={<ServerIcon />}
+              >
+                {t("hosts.credentials.credentialEditor.pickASavedHost")}
+              </Button>
+            ) : null}
+            <TestResultView test={test} />
+          </SectionCard>
+
+          <AdvancedBlock
+            label={t("hosts.credentials.credentialEditor.details")}
+          >
             <Field label={t("hosts.credentials.credentialEditor.description")}>
               <Input
                 value={form.description}
@@ -583,8 +622,8 @@ export default function CredentialEditor({
               />
             </Field>
             <TagsField tags={form.tags} onChange={(tags) => set({ tags })} />
-          </View>
-        </AccordionSection>
+          </AdvancedBlock>
+        </View>
       </ScrollView>
 
       <Sheet
@@ -593,20 +632,18 @@ export default function CredentialEditor({
         title={t("hosts.credentials.credentialEditor.testOnAHost")}
         scroll
       >
-        <SheetBody>
-          {hosts.map((h) => (
-            <SheetRow
-              key={h.id}
-              label={h.name || h.ip}
-              description={`${h.ip}:${h.port}`}
-              onPress={() => {
-                setTestAddress(`${h.ip}:${h.port}`);
-                setTestHostId(h.id);
-                setPickHost(false);
-              }}
-            />
-          ))}
-        </SheetBody>
+        {hosts.map((h) => (
+          <SheetRow
+            key={h.id}
+            label={h.name || h.ip}
+            description={`${h.ip}:${h.port}`}
+            onPress={() => {
+              setTestAddress(`${h.ip}:${h.port}`);
+              setTestHostId(h.id);
+              setPickHost(false);
+            }}
+          />
+        ))}
       </Sheet>
     </InlineView>
   );

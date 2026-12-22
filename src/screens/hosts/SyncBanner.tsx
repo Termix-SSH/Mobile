@@ -6,7 +6,7 @@ import { describeReason, useAccountSync } from "@/core/sync";
 import { useAppContext } from "@/contexts/AppContext";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useSyncFix } from "@/screens/accounts/useSyncFix";
-import { Button, Text } from "@/ui";
+import { Button, Pane, Text } from "@/ui";
 import { deviceWord } from "@/utils/device-word";
 import { t } from "@/i18n";
 
@@ -38,30 +38,30 @@ export function SyncBanner() {
   const reason = status.reason ?? account.lastError;
   if (status.state === "syncing" && !status.lastSyncAt && !account.lastSyncAt) {
     return (
-      <View className="mt-2 flex-row items-center gap-2 border border-border bg-card p-3">
-        <Spinner size="small" color={color("accent-brand")} />
-        <Text className="flex-1 text-xs text-muted-foreground">
+      <Pane
+        tone="frame"
+        edge="bottom"
+        className="flex-row items-center gap-2 px-3 py-3"
+      >
+        <Spinner />
+        <Text className="flex-1 text-small text-fg-dim">
           {t("hosts.syncBanner.gettingYourHostsFromThe")}
         </Text>
-      </View>
+      </Pane>
     );
   }
   if (!reason || !SHOWN.has(reason)) return null;
 
   const text = describeReason(reason);
   return (
-    <View className="mt-2 border border-border bg-card p-3">
+    <Pane tone="frame" edge="bottom" className="gap-2 px-3 py-3">
       <View className="flex-row items-start gap-2">
-        <AlertIcon
-          size={15}
-          color={color("destructive")}
-          style={{ marginTop: 1 }}
-        />
+        <AlertIcon color={color("error")} />
         <View className="flex-1">
-          <Text weight="medium" className="text-sm text-foreground">
+          <Text weight="strong" className="text-normal">
             {text.title}
           </Text>
-          <Text className="mt-0.5 text-xs text-muted-foreground">
+          <Text className="text-small text-fg-dim">
             {t("hosts.syncBanner.yourHostsStayOnThis", {
               message: text.message,
               deviceWord,
@@ -71,14 +71,14 @@ export function SyncBanner() {
       </View>
       {text.fix && text.fixLabel ? (
         <Button
-          size="sm"
-          className="mt-3 self-start"
+          variant="normal"
+          className="self-start"
           onPress={() => fix(text.fix!)}
         >
           {text.fixLabel}
         </Button>
       ) : null}
       {overlay}
-    </View>
+    </Pane>
   );
 }

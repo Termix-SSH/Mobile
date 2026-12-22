@@ -47,17 +47,26 @@ export function formFromCredential(c: Credential | null): CredentialForm {
   };
 }
 
+export function credentialErrors(
+  form: CredentialForm,
+  isEdit: boolean,
+  hasSavedKey: boolean,
+): { name?: string; key?: string } {
+  const errors: { name?: string; key?: string } = {};
+  if (!form.name.trim())
+    errors.name = t("hosts.credentials.model.giveThisCredentialAName");
+  if (form.authType === "key" && !form.key.trim() && !(isEdit && hasSavedKey))
+    errors.key = t("hosts.credentials.model.addAPrivateKeyOr");
+  return errors;
+}
+
+/** The first thing stopping a save. */
 export function credentialError(
   form: CredentialForm,
   isEdit: boolean,
   hasSavedKey: boolean,
 ): string | null {
-  if (!form.name.trim())
-    return t("hosts.credentials.model.giveThisCredentialAName");
-  if (form.authType === "key" && !form.key.trim() && !(isEdit && hasSavedKey)) {
-    return t("hosts.credentials.model.addAPrivateKeyOr");
-  }
-  return null;
+  return Object.values(credentialErrors(form, isEdit, hasSavedKey))[0] ?? null;
 }
 
 /** What to save. Blank secrets are left out, so saved ones are kept. */

@@ -1,5 +1,15 @@
 import { View } from "react-native";
-import { Field, Input, ListRow, Tabs, Text } from "@/ui";
+import {
+  AdvancedBlock,
+  Card,
+  Field,
+  Input,
+  ListRow,
+  PasswordInput,
+  Rows,
+  Select,
+  Text,
+} from "@/ui";
 import { useActiveAccount } from "@/core/accounts";
 import { useFeatureContext } from "@/core/features";
 import {
@@ -21,11 +31,14 @@ export function AuthFields({
   set,
   credentials,
   isEdit,
+  errors = {},
 }: {
   form: HostEditorForm;
   set: (patch: Patch) => void;
   credentials: Credential[];
   isEdit: boolean;
+  /** Shown under their fields. */
+  errors?: { username?: string; credential?: string };
 }) {
   const account = useActiveAccount();
   const { client } = useFeatureContext();
@@ -43,6 +56,7 @@ export function AuthFields({
     <View className="gap-3">
       <Field
         label={t("hosts.editor.authFields.username")}
+        error={errors.username}
         hint={
           form.authType === "credential" && credentialUser && !form.username
             ? t("hosts.editor.authFields.fromTheCredential", { credentialUser })
@@ -64,27 +78,29 @@ export function AuthFields({
       </Field>
 
       <Field label={t("hosts.editor.authFields.signInWith")}>
-        <Tabs<AuthType>
+        <Select<AuthType>
           value={form.authType}
           onChange={(authType) => set({ authType })}
-          fill={false}
           options={[
-            { id: "password", label: t("hosts.editor.authFields.password") },
-            { id: "key", label: t("hosts.editor.authFields.key") },
             {
-              id: "credential",
+              value: "password",
+              label: t("hosts.editor.authFields.password"),
+            },
+            { value: "key", label: t("hosts.editor.authFields.key") },
+            {
+              value: "credential",
               label: t("hosts.editor.authFields.credential"),
             },
-            { id: "none", label: t("hosts.editor.authFields.none") },
+            { value: "none", label: t("hosts.editor.authFields.none") },
             ...(tailscaleOn || form.authType === "tailscale"
               ? [
                   {
-                    id: "tailscale" as const,
+                    value: "tailscale" as const,
                     label: t("hosts.editor.authFields.tailscale"),
                   },
                 ]
               : []),
-            ...signInTabs,
+            ...signInTabs.map((tab) => ({ value: tab.id, label: tab.label })),
           ]}
         />
       </Field>
@@ -99,11 +115,11 @@ export function AuthFields({
 
       {form.authType === "tailscale" ? (
         <View className="gap-2">
-          <Text className="text-meta text-muted-foreground">
+          <Text className="text-small text-fg-dim">
             {t("hosts.editor.authFields.connectsWithTailscaleSshNo")}
           </Text>
           {tailscaleOn ? null : (
-            <Text className="text-meta text-muted-foreground">
+            <Text className="text-small text-fg-dim">
               {t("hosts.editor.authFields.tailscaleIsNotOnFor", {
                 value:
                   account.kind === "local"
@@ -117,10 +133,9 @@ export function AuthFields({
 
       {form.authType === "password" ? (
         <Field label={t("hosts.editor.authFields.password")}>
-          <Input
+          <PasswordInput
             value={form.password}
             onChangeText={(password) => set({ password })}
-            secureTextEntry
             placeholder={
               isEdit
                 ? t("hosts.editor.authFields.unchangedIfBlank")
@@ -143,47 +158,57 @@ export function AuthFields({
       ) : null}
 
       {form.authType === "credential" ? (
-        <Field label={t("hosts.editor.authFields.credential")}>
+        <Field
+          label={t("hosts.editor.authFields.credential")}
+          error={errors.credential}
+        >
           {credentials.length === 0 ? (
-            <Text className="py-2 text-meta text-muted-foreground">
+            <Text className="py-2 text-small text-fg-dim">
               {t("hosts.editor.authFields.noCredentialsYetTapThe")}
             </Text>
           ) : (
-            <View className="border-t border-border/40">
-              {credentials.map((c, i) => (
-                <ListRow
-                  key={c.id}
-                  index={i}
-                  title={c.name}
-                  meta={[c.username, c.authType === "key" ? "Key" : "Password"]
-                    .filter(Boolean)
-                    .join(" | ")}
-                  selected={form.credentialId === c.id}
-                  onPress={() => set({ credentialId: c.id })}
-                  accessibilityLabel={t(
-                    "hosts.editor.authFields.useCredential",
-                    { name: c.name },
-                  )}
-                />
-              ))}
-            </View>
+            <Card>
+              <Rows>
+                {credentials.map((c) => (
+                  <ListRow
+                    key={c.id}
+                    title={c.name}
+                    meta={[
+                      c.username,
+                      c.authType === "key"
+                        ? t("hosts.editor.authFields.key")
+                        : t("hosts.editor.authFields.password"),
+                    ]
+                      .filter(Boolean)
+                      .join(" | ")}
+                    selected={form.credentialId === c.id}
+                    onPress={() => set({ credentialId: c.id })}
+                    accessibilityLabel={t(
+                      "hosts.editor.authFields.useCredential",
+                      { name: c.name },
+                    )}
+                  />
+                ))}
+              </Rows>
+            </Card>
           )}
         </Field>
       ) : null}
 
-      <Field
-        label={t("hosts.editor.authFields.sudoPassword")}
-        hint={t("hosts.editor.authFields.typedIntoSudoPromptsWhen")}
-      >
-        <Input
-          value={form.sudoPassword}
-          onChangeText={(sudoPassword) => set({ sudoPassword })}
-          secureTextEntry
-          placeholder={t("hosts.editor.authFields.notSet")}
-          autoCapitalize="none"
-          autoCorrect={false}
-        />
-      </Field>
+      <AdvancedBlock defaultOpen={!!form.sudoPassword}>
+        <Field
+          label={t("hosts.editor.authFields.sudoPassword")}
+          hint={t("hosts.editor.authFields.typedIntoSudoPromptsWhen")}
+        >
+          <PasswordInput
+            value={form.sudoPassword}
+            onChangeText={(sudoPassword) => set({ sudoPassword })}
+            placeholder={t("hosts.editor.authFields.notSet")}
+            autoCapitalize="none"
+            autoCorrect={false}
+          />
+        </Field>
+      </AdvancedBlock>
     </View>
   );
 }

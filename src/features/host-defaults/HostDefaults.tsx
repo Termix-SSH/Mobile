@@ -1,9 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { Pressable, ScrollView, View } from "react-native";
+import { ScrollView, View } from "react-native";
 import { useRouter } from "expo-router";
-import { ArrowLeftIcon, ChevronRightIcon } from "@/ui/icons";
 import { Screen } from "@/components/Screen";
-import { useThemeColor } from "@/contexts/ThemeContext";
 import { useRepositories } from "@/core/data/hooks";
 import { emptyIndex, type DefaultsIndex } from "@/core/hosts/defaults/resolve";
 import type { DefaultsTarget } from "@/core/hosts/defaults/store";
@@ -16,6 +14,7 @@ import {
   FakeSwitch,
   Input,
   PromptSheet,
+  SectionCard,
   SettingRow,
   Sheet,
   SheetBody,
@@ -41,7 +40,6 @@ const targetOf = (choice: string): DefaultsTarget =>
 
 export default function HostDefaults() {
   const router = useRouter();
-  const color = useThemeColor();
   const repos = useRepositories();
   const store = repos.hostDefaults;
   const [index, setIndex] = useState<DefaultsIndex>(emptyIndex());
@@ -94,23 +92,12 @@ export default function HostDefaults() {
 
   const adminCount = index.admin.size;
 
-  const header = (
-    <Pressable
-      onPress={() => router.back()}
-      accessibilityRole="button"
-      accessibilityLabel={t("hostDefaults.back")}
-      hitSlop={8}
-    >
-      <ArrowLeftIcon size={20} color={color("foreground")} />
-    </Pressable>
-  );
-
   if (!store) {
     return (
       <Screen
         title={t("hostDefaults.hostDefaults")}
         subtitle={t("hostDefaults.newHostsStartFromThese")}
-        headerLeft={header}
+        onBack={() => router.back()}
       >
         <EmptyState
           title={t("hostDefaults.managedOnTheServer")}
@@ -124,10 +111,10 @@ export default function HostDefaults() {
     <Screen
       title={t("hostDefaults.hostDefaults")}
       subtitle={t("hostDefaults.newHostsStartFromThese")}
-      headerLeft={header}
+      onBack={() => router.back()}
     >
-      <ScrollView contentContainerStyle={{ padding: 12, gap: 12 }}>
-        <View className="border border-border bg-card px-3">
+      <ScrollView contentContainerClassName="gap-3 p-3">
+        <SectionCard title={t("hostDefaults.level")}>
           <ChoiceRow
             label={t("hostDefaults.level")}
             description={t("hostDefaults.yourDefaultsOrOneFolder")}
@@ -139,8 +126,8 @@ export default function HostDefaults() {
             onChange={setChoice}
             last
           />
-        </View>
-        <Text className="text-meta text-muted-foreground">
+        </SectionCard>
+        <Text className="text-small text-fg-dim">
           {t("hostDefaults.aFolderWinsOverYour", {
             value:
               adminCount > 0
@@ -148,7 +135,7 @@ export default function HostDefaults() {
                 : "",
           })}
         </Text>
-        <View className="border border-border bg-card px-3">
+        <SectionCard title={t("hostDefaults.defaults")}>
           {rows.map((row, i) => (
             <Row
               key={row.fullKey}
@@ -160,24 +147,21 @@ export default function HostDefaults() {
               onReset={() => void reset(row)}
             />
           ))}
-        </View>
+        </SectionCard>
         {extra.length > 0 ? (
-          <View className="border border-border bg-card px-3">
+          <SectionCard title={t("hostDefaults.pluginSettings")}>
             {extra.map((entry, i) => (
               <SettingRow
                 key={entry.fullKey}
                 label={entry.fullKey}
                 last={i === extra.length - 1}
               >
-                <Text
-                  className="text-row text-muted-foreground"
-                  numberOfLines={1}
-                >
+                <Text className="text-normal text-fg-dim" numberOfLines={1}>
                   {entry.text}
                 </Text>
               </SettingRow>
             ))}
-          </View>
+          </SectionCard>
         ) : null}
       </ScrollView>
 
@@ -221,7 +205,7 @@ export default function HostDefaults() {
             autoCapitalize="none"
             autoCorrect={false}
             placeholder="LANG=en_US.UTF-8"
-            style={{ minHeight: 120 }}
+            numberOfLines={5}
           />
         </SheetBody>
       </Sheet>
@@ -276,7 +260,6 @@ function Row({
   onSwitch: (value: boolean) => void;
   onReset: () => void;
 }) {
-  const color = useThemeColor();
   const note = row.own
     ? row.hint
     : [sourceLabel(row.source), row.hint].filter(Boolean).join(" | ");
@@ -290,25 +273,19 @@ function Row({
             accessibilityLabel={row.label}
           />
         ) : row.kind === "readonly" ? (
-          <Text className="text-row text-muted-foreground">
+          <Text className="text-normal text-fg-dim">
             {describeRow(row, loginName)}
           </Text>
         ) : (
-          <Pressable
+          <Button
+            variant="outline"
+            size="sm"
             onPress={onOpen}
-            accessibilityRole="button"
             accessibilityLabel={`${row.label}: ${describeRow(row, loginName)}`}
-            className="min-h-11 flex-row items-center gap-1"
+            textClassName={row.own ? undefined : "text-fg-dim"}
           >
-            <Text
-              weight={row.own ? "medium" : "regular"}
-              className={`text-row ${row.own ? "text-foreground" : "text-muted-foreground"}`}
-              numberOfLines={1}
-            >
-              {describeRow(row, loginName)}
-            </Text>
-            <ChevronRightIcon size={14} color={color("muted-foreground")} />
-          </Pressable>
+            {describeRow(row, loginName)}
+          </Button>
         )}
         {row.own && row.kind !== "readonly" ? (
           <Button variant="ghost" size="sm" onPress={onReset}>

@@ -170,30 +170,49 @@ const PORT = (value: string) => {
   return Number.isInteger(n) && n > 0 && n <= 65535;
 };
 
-/** The first thing stopping a save, in plain words. */
+/** What stops a save, in plain words, by the field it belongs under. */
+export interface FormErrors {
+  ip?: string;
+  port?: string;
+  protocol?: string;
+  username?: string;
+  credential?: string;
+}
+
+export function formErrors(
+  form: HostEditorForm,
+  toggles: HostToggleDef[],
+): FormErrors {
+  const errors: FormErrors = {};
+  if (!form.ip.trim())
+    errors.ip = tr("hosts.editor.model.enterTheHostSAddress");
+  else if (/\s/.test(form.ip.trim()))
+    errors.ip = tr("hosts.editor.model.theAddressCanTHave");
+  if (form.port && !PORT(form.port))
+    errors.port = tr("hosts.editor.model.portMustBeFrom1");
+  const protocolOn =
+    form.enableSsh ||
+    toggles.some((t) => t.group === "protocol" && form.toggles[t.key]);
+  if (!protocolOn) errors.protocol = tr("hosts.editor.model.turnOnAtLeastOne");
+  if (form.enableSsh) {
+    if (
+      form.authType !== "none" &&
+      form.authType !== "credential" &&
+      !form.username.trim()
+    )
+      errors.username = tr("hosts.editor.model.enterTheSshUsername");
+    if (form.authType === "credential" && !form.credentialId)
+      errors.credential = tr("hosts.editor.model.pickACredential");
+  }
+  return errors;
+}
+
+/** The first thing stopping a save. */
 export function formError(
   form: HostEditorForm,
   toggles: HostToggleDef[],
 ): string | null {
-  if (!form.ip.trim()) return tr("hosts.editor.model.enterTheHostSAddress");
-  if (/\s/.test(form.ip.trim()))
-    return tr("hosts.editor.model.theAddressCanTHave");
-  if (form.port && !PORT(form.port))
-    return tr("hosts.editor.model.portMustBeFrom1");
-  const protocolOn =
-    form.enableSsh ||
-    toggles.some((t) => t.group === "protocol" && form.toggles[t.key]);
-  if (!protocolOn) return tr("hosts.editor.model.turnOnAtLeastOne");
-  if (form.enableSsh) {
-    if (form.authType !== "none" && form.authType !== "credential") {
-      if (!form.username.trim())
-        return tr("hosts.editor.model.enterTheSshUsername");
-    }
-    if (form.authType === "credential" && !form.credentialId) {
-      return tr("hosts.editor.model.pickACredential");
-    }
-  }
-  return null;
+  return Object.values(formErrors(form, toggles))[0] ?? null;
 }
 
 /** Whether a host can be a jump host for this one without a loop. */
