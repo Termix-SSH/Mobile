@@ -9,6 +9,9 @@
 
 ### Changed
 
+- Home screen widgets use the app's theme and accent with the 27.1 colors, lines and card corners, in the phone's font
+- New app icon colors: a blue mark on the dark gray of the web app
+- The start screen is light on a light phone and dark on a dark one
 - Home has Add host and an Edit Home pencil in a row on top, and its cards match the rest of the app
 - Notifications, Tools, Find anything, the first run, signing in and the lock screen have the new look. Mark read and delete are in each notification's menu
 - Find anything is a small panel like on the web, and lists pages too, your server's plugin pages with them

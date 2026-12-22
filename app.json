@@ -7,7 +7,7 @@
     "icon": "./assets/images/icon.png",
     "scheme": "termix-mobile",
     "githubUrl": "https://github.com/Termix-SSH/Mobile",
-    "backgroundColor": "#141513",
+    "backgroundColor": "#2b2d30",
     "userInterfaceStyle": "automatic",
     "ios": {
       "appleTeamId": "2CPC5YZYFN",
@@ -37,7 +37,7 @@
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "monochromeImage": "./assets/images/adaptive-monochrome.png",
-        "backgroundColor": "#141513"
+        "backgroundColor": "#2b2d30"
       },
       "allowBackup": false,
       "blockedPermissions": ["android.permission.READ_MEDIA_IMAGES"]
@@ -71,12 +71,12 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#141513",
-          "image": "./assets/images/splash-icon.png",
+          "backgroundColor": "#f7f8fa",
+          "image": "./assets/images/splash-icon-light.png",
           "imageWidth": 200,
           "dark": {
             "image": "./assets/images/splash-icon.png",
-            "backgroundColor": "#141513"
+            "backgroundColor": "#2b2d30"
           }
         }
       ],

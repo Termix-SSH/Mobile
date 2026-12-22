@@ -1,11 +1,21 @@
 // Shared by generate-icons.mjs and verify-app-icons.cjs so the two agree.
 
+const core = require("../src/constants/core-tokens.json");
+
+function token(name, base) {
+  return core.tokens.find((t) => t.name === name)[base];
+}
+
 const BRAND = {
-  tile: "#141513",
+  // The dark frame color, behind the mark on every icon.
+  tile: token("frame", "dark"),
   white: "#ffffff",
-  accent: "#f59145",
+  accent: token("accent", "dark"),
   // Accent as gray for the tinted iOS icon.
   tintedAccent: "#a6a6a6",
+  // The light splash: light frame, with the white parts drawn in the text color.
+  lightTile: token("frame", "light"),
+  ink: token("fg", "light"),
 };
 
 // Visual bounds of the glyph inside assets/brand/logo.svg (1024 units).
@@ -34,6 +44,7 @@ const OUT = {
   adaptive: "assets/images/adaptive-icon.png",
   monochrome: "assets/images/adaptive-monochrome.png",
   splash: "assets/images/splash-icon.png",
+  splashLight: "assets/images/splash-icon-light.png",
   notificationDir: "assets/images/notification",
 };
 
