@@ -86,7 +86,7 @@ import {
 } from "@/features/terminal/keyboard/terminalInputMapping";
 import { XTERM_FALLBACK } from "@/features/terminal/fallback";
 import { SHOWCASE } from "@/showcase/enabled";
-import { onShowcaseSplit } from "@/showcase/split";
+import { onShowcaseRequest } from "@/showcase/requests";
 import { t } from "@/i18n";
 
 // The native terminal reads the keyboard itself; the hidden input is for the xterm fallback.
@@ -491,7 +491,10 @@ export default function Sessions() {
   const [dragRatio, setDragRatio] = useState<number | null>(null);
   const splitRatio = dragRatio ?? clampRatio(savedRatio ?? 0.5);
   const splitOnFoldWanted = dragRatio == null && savedRatio == null;
-  useEffect(() => (SHOWCASE ? onShowcaseSplit(setSplitWith) : undefined), []);
+  useEffect(
+    () => (SHOWCASE ? onShowcaseRequest("split", setSplitWith) : undefined),
+    [],
+  );
   const [stageWidth, setStageWidth] = useState(0);
   const stageRef = useRef<View>(null);
   const [stageX, setStageX] = useState<number | null>(null);
@@ -799,6 +802,15 @@ export default function Sessions() {
     sideListTookKeyboard.current = false;
     setTimeout(() => keyboard("focus"), 100);
   }, [keyboard, setSideList]);
+
+  useEffect(() => {
+    if (!SHOWCASE) return;
+    const off = [
+      onShowcaseRequest("menu", setMenuFor),
+      onShowcaseRequest("sideList", (id) => openSideList(id)),
+    ];
+    return () => off.forEach((f) => f());
+  }, [openSideList]);
 
   // Key row commands: "panel.<id>" opens a side list, the rest go to the tab.
   const handleKeyCommand = useCallback(

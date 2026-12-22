@@ -1,8 +1,6 @@
 import { useEffect, useState } from "react";
 import { View } from "react-native";
-import { SyncIcon, CloudOfflineIcon } from "@/ui/icons";
-import { Button, Text } from "@/ui";
-import { useThemeColor } from "@/contexts/ThemeContext";
+import { Button, Notice, Text } from "@/ui";
 import type { ConnectionStatus } from "@/core/transport";
 import { t } from "@/i18n";
 
@@ -48,7 +46,7 @@ export function pendingText(count: number, held: boolean): string {
 }
 
 /**
- * Square strip at the top of a terminal while it reconnects, plus the typed
+ * A line or two at the top of a terminal while it reconnects, plus the typed
  * input waiting to be sent. The terminal stays readable under it.
  */
 export function ConnectionBanner({
@@ -66,7 +64,6 @@ export function ConnectionBanner({
   onSend: () => void;
   onDiscard: () => void;
 }) {
-  const color = useThemeColor();
   const [now, setNow] = useState(() => Date.now());
   const counting = state.status === "reconnecting" && state.nextAt !== null;
   useEffect(() => {
@@ -77,55 +74,47 @@ export function ConnectionBanner({
 
   const text = bannerText(state, now);
   if (!text && pending === 0) return null;
-  const offline = state.status === "offline";
 
   return (
     <View
-      className="border-b border-border bg-background"
-      style={{ position: "absolute", top: 0, left: 0, right: 0, zIndex: 125 }}
+      className="absolute inset-x-0 top-0"
+      style={{ zIndex: 125 }}
       accessibilityLiveRegion="polite"
     >
       {text ? (
-        <View className="flex-row items-center gap-2 px-3 py-2">
-          {offline ? (
-            <CloudOfflineIcon size={14} color={color("muted-foreground")} />
-          ) : (
-            <SyncIcon size={14} color={color("accent-brand")} />
-          )}
-          <View className="flex-1">
-            <Text weight="medium" className="text-xs text-foreground">
-              {text.title}
+        <Notice
+          tone={state.status === "offline" ? "off" : "warn"}
+          actions={
+            <Button size="xs" variant="normal" onPress={onReconnectNow}>
+              {t("terminal.connectionBanner.reconnectNow")}
+            </Button>
+          }
+        >
+          <Text className="text-small text-fg">{text.title}</Text>
+          {text.detail ? (
+            <Text className="text-small text-fg-dim" numberOfLines={1}>
+              {text.detail}
             </Text>
-            {text.detail ? (
-              <Text
-                className="text-[11px] text-muted-foreground"
-                numberOfLines={1}
-              >
-                {text.detail}
-              </Text>
-            ) : null}
-          </View>
-          <Button size="xs" variant="outline" onPress={onReconnectNow}>
-            {t("terminal.connectionBanner.reconnectNow")}
-          </Button>
-        </View>
+          ) : null}
+        </Notice>
       ) : null}
       {pending > 0 ? (
-        <View
-          className={`flex-row items-center gap-2 px-3 py-2 ${text ? "border-t border-border" : ""}`}
+        <Notice
+          actions={
+            <>
+              {pendingHeld ? (
+                <Button size="xs" variant="normal" onPress={onSend}>
+                  {t("terminal.connectionBanner.send")}
+                </Button>
+              ) : null}
+              <Button size="xs" variant="ghost" onPress={onDiscard}>
+                {t("terminal.connectionBanner.discard")}
+              </Button>
+            </>
+          }
         >
-          <Text className="flex-1 text-xs text-muted-foreground">
-            {pendingText(pending, pendingHeld)}
-          </Text>
-          {pendingHeld ? (
-            <Button size="xs" variant="outline" onPress={onSend}>
-              {t("terminal.connectionBanner.send")}
-            </Button>
-          ) : null}
-          <Button size="xs" variant="muted" onPress={onDiscard}>
-            {t("terminal.connectionBanner.discard")}
-          </Button>
-        </View>
+          {pendingText(pending, pendingHeld)}
+        </Notice>
       ) : null}
     </View>
   );

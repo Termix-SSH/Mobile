@@ -113,6 +113,8 @@ import {
 } from "./utils/fileUtils";
 import { useDebouncedValue, useStableCallback } from "@/utils/hooks";
 import { deviceWord } from "@/utils/device-word";
+import { SHOWCASE } from "@/showcase/enabled";
+import { onShowcaseRequest } from "@/showcase/requests";
 import { t as tr } from "@/i18n";
 
 export interface FileManagerHandle {
@@ -520,6 +522,14 @@ export const FileManager = forwardRef<
         return openWithEntry(target);
     }
   };
+
+  useEffect(() => {
+    if (!SHOWCASE) return;
+    return onShowcaseRequest("openFile", (name) => {
+      const entry = files.find((f) => f.name === name);
+      if (entry) void open(entry);
+    });
+  });
 
   // Changes
 

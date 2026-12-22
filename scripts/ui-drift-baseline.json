@@ -257,84 +257,6 @@
     "arbitrary": 2,
     "line": 4
   },
-  "src/features/terminal/ConnectionBanner.tsx": {
-    "raw-color": 6,
-    "scale": 2,
-    "arbitrary": 1,
-    "line": 5
-  },
-  "src/features/terminal/ConnectionLogSheet.tsx": {
-    "raw-color": 2,
-    "raw-length": 2,
-    "arbitrary": 1,
-    "line": 2
-  },
-  "src/features/terminal/HostTerminalTab.tsx": {
-    "raw-color": 2,
-    "scale": 8,
-    "line": 3
-  },
-  "src/features/terminal/SearchBar.tsx": {
-    "raw-color": 1,
-    "raw-length": 11,
-    "scale": 1,
-    "arbitrary": 1,
-    "line": 6
-  },
-  "src/features/terminal/Terminal.tsx": {
-    "raw-length": 5,
-    "line": 4
-  },
-  "src/features/terminal/TerminalView.tsx": {
-    "raw-length": 5,
-    "line": 5
-  },
-  "src/features/terminal/history/SuggestionStrip.tsx": {
-    "raw-color": 2,
-    "raw-length": 5,
-    "scale": 2,
-    "line": 5
-  },
-  "src/features/terminal/keys/KeyButton.tsx": {
-    "raw-length": 4,
-    "scale": 7,
-    "arbitrary": 7,
-    "line": 2
-  },
-  "src/features/terminal/keys/KeyLayoutEditor.tsx": {
-    "raw-color": 26,
-    "scale": 24,
-    "line": 26
-  },
-  "src/features/terminal/keys/KeyPanel.tsx": {
-    "raw-color": 2,
-    "raw-length": 5,
-    "scale": 1,
-    "arbitrary": 2,
-    "uppercase": 1,
-    "line": 1
-  },
-  "src/features/terminal/keys/KeyRowBar.tsx": {
-    "raw-color": 2,
-    "raw-length": 7,
-    "scale": 1,
-    "uppercase": 1,
-    "line": 7
-  },
-  "src/features/terminal/keys/KeyView.tsx": {
-    "raw-color": 1,
-    "raw-length": 7,
-    "scale": 1,
-    "line": 1
-  },
-  "src/features/terminal/settings.ts": {
-    "raw-color": 1
-  },
-  "src/features/terminal/xterm/XtermTerminalView.tsx": {
-    "raw-color": 4,
-    "raw-length": 10,
-    "line": 11
-  },
   "src/features/tunnels/HostTunnelsSection.tsx": {
     "raw-color": 5,
     "scale": 6,
@@ -393,36 +315,6 @@
     "raw-length": 1,
     "scale": 16,
     "line": 8
-  },
-  "src/screens/dialogs/HostKeyVerificationDialog.tsx": {
-    "raw-color": 10,
-    "raw-length": 1,
-    "scale": 6,
-    "line": 8
-  },
-  "src/screens/dialogs/PassphraseDialog.tsx": {
-    "raw-color": 1,
-    "scale": 1
-  },
-  "src/screens/dialogs/SSHAuthDialog.tsx": {
-    "raw-color": 6,
-    "raw-length": 2,
-    "scale": 2,
-    "line": 5
-  },
-  "src/screens/dialogs/TOTPDialog.tsx": {
-    "scale": 2
-  },
-  "src/screens/dialogs/TailscaleCheckDialog.tsx": {
-    "raw-color": 2,
-    "scale": 1
-  },
-  "src/screens/dialogs/WarpgateDialog.tsx": {
-    "raw-color": 7,
-    "raw-length": 2,
-    "scale": 9,
-    "uppercase": 2,
-    "line": 4
   },
   "src/screens/home/CardFrame.tsx": {
     "raw-color": 6,

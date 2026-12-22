@@ -43,6 +43,8 @@
 - Session tabs are rounded pills in one row, and the split view has a thin line to drag
 - Snippets and command history open in a list from the bottom, from the session menu or a key, and close once you picked one
 - Remote desktop has its keys, keyboard button and settings in one row on top
+- The terminal's search bar, reconnect line, key row and login questions look like the rest of the app
+- Key rows: rename and remove are in the menu of a row or group
 
 ### Removed
 

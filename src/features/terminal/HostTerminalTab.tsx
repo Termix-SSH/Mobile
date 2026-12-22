@@ -1,9 +1,17 @@
 import { useEffect, useState } from "react";
-import { Pressable, View } from "react-native";
-import { PlusIcon, TrashIcon } from "@/ui/icons";
-import { ChoiceRow, FakeSwitch, Input, Label, SettingRow, Text } from "@/ui";
+import { View } from "react-native";
+import { TrashIcon } from "@/ui/icons";
+import { SIZES } from "@/constants/tokens";
+import {
+  AddButton,
+  ChoiceRow,
+  IconButton,
+  Input,
+  SectionLabel,
+  SettingRow,
+  Switch,
+} from "@/ui";
 import { TERMINAL_THEMES } from "@/constants/terminal-themes";
-import { useThemeColor } from "@/contexts/ThemeContext";
 import { useRepositories } from "@/core/data/hooks";
 import type {
   HostFormEditor,
@@ -96,7 +104,6 @@ export function envOf(options: Record<string, unknown> | undefined): EnvVar[] {
 }
 
 function TerminalTab({ host, value, onChange }: HostFormTabProps) {
-  const color = useThemeColor();
   const repos = useRepositories();
   const [snippets, setSnippets] = useState<Snippet[]>([]);
   // A phone choice, saved right away and never synced.
@@ -140,8 +147,8 @@ function TerminalTab({ host, value, onChange }: HostFormTabProps) {
   const keepaliveCount = options.keepaliveCountMax;
 
   return (
-    <View className="gap-5">
-      <View className="gap-1">
+    <View className="gap-6">
+      <View className="gap-3">
         <Heading>{tr("terminal.hostTerminalTab.look")}</Heading>
         <ChoiceRow
           label={tr("terminal.hostTerminalTab.theme")}
@@ -168,10 +175,7 @@ function TerminalTab({ host, value, onChange }: HostFormTabProps) {
           onChange={pick("bellStyle")}
         />
         <SettingRow label={tr("terminal.hostTerminalTab.scrollbackLines")} last>
-          <Input
-            size="sm"
-            containerClassName="w-24"
-            className="text-right"
+          <ShortInput
             keyboardType="number-pad"
             placeholder={tr("terminal.hostTerminalTab.app")}
             value={config.scrollback ? String(config.scrollback) : ""}
@@ -183,7 +187,7 @@ function TerminalTab({ host, value, onChange }: HostFormTabProps) {
         </SettingRow>
       </View>
 
-      <View className="gap-1">
+      <View className="gap-3">
         <Heading>{tr("terminal.hostTerminalTab.behavior")}</Heading>
         {SWITCHES.map((row) => (
           <SettingRow
@@ -191,7 +195,7 @@ function TerminalTab({ host, value, onChange }: HostFormTabProps) {
             label={row.label}
             description={row.description}
           >
-            <FakeSwitch
+            <Switch
               checked={(config[row.key] as boolean | undefined) ?? row.fallback}
               onChange={(v) => setConfig({ [row.key]: v } as Config)}
             />
@@ -224,7 +228,7 @@ function TerminalTab({ host, value, onChange }: HostFormTabProps) {
             })}
             last
           >
-            <FakeSwitch
+            <Switch
               checked={alwaysFill}
               onChange={(v) => {
                 setAlwaysFill(v);
@@ -237,16 +241,13 @@ function TerminalTab({ host, value, onChange }: HostFormTabProps) {
         ) : null}
       </View>
 
-      <View className="gap-1">
+      <View className="gap-3">
         <Heading>{tr("terminal.hostTerminalTab.connection")}</Heading>
         <SettingRow
           label={tr("terminal.hostTerminalTab.keepalive")}
           description={tr("terminal.hostTerminalTab.secondsBetweenPings0Turns")}
         >
-          <Input
-            size="sm"
-            containerClassName="w-24"
-            className="text-right"
+          <ShortInput
             keyboardType="number-pad"
             placeholder={tr("terminal.hostTerminalTab.default")}
             accessibilityLabel={tr("terminal.hostTerminalTab.keepaliveSeconds")}
@@ -266,10 +267,7 @@ function TerminalTab({ host, value, onChange }: HostFormTabProps) {
           )}
           last
         >
-          <Input
-            size="sm"
-            containerClassName="w-24"
-            className="text-right"
+          <ShortInput
             keyboardType="number-pad"
             placeholder={tr("terminal.hostTerminalTab.default")}
             accessibilityLabel={tr(
@@ -286,12 +284,11 @@ function TerminalTab({ host, value, onChange }: HostFormTabProps) {
         </SettingRow>
       </View>
 
-      <View className="gap-2">
+      <View className="gap-3">
         <Heading>{tr("terminal.hostTerminalTab.environment")}</Heading>
         {env.map((item, i) => (
           <View key={i} className="flex-row items-center gap-2">
             <Input
-              size="sm"
               containerClassName="flex-1"
               placeholder="NAME"
               autoCapitalize="characters"
@@ -302,7 +299,6 @@ function TerminalTab({ host, value, onChange }: HostFormTabProps) {
               }
             />
             <Input
-              size="sm"
               containerClassName="flex-1"
               placeholder="value"
               autoCapitalize="none"
@@ -312,34 +308,36 @@ function TerminalTab({ host, value, onChange }: HostFormTabProps) {
                 setEnv(env.map((e, j) => (j === i ? { ...e, value: t } : e)))
               }
             />
-            <Pressable
-              hitSlop={8}
-              accessibilityRole="button"
-              accessibilityLabel={tr("terminal.hostTerminalTab.removeVariable")}
+            <IconButton
+              icon={TrashIcon}
+              label={tr("terminal.hostTerminalTab.removeVariable")}
               onPress={() => setEnv(env.filter((_, j) => j !== i))}
-              className="h-8 w-8 items-center justify-center"
-            >
-              <TrashIcon size={14} color={color("muted-foreground")} />
-            </Pressable>
+            />
           </View>
         ))}
-        <Pressable
-          accessibilityRole="button"
+        <AddButton
+          variant="normal"
+          className="self-start"
           onPress={() => setEnv([...env, { key: "", value: "" }])}
-          className="min-h-11 flex-row items-center gap-2 border border-dashed border-border px-3"
         >
-          <PlusIcon size={14} color={color("muted-foreground")} />
-          <Text className="text-row text-muted-foreground">
-            {tr("terminal.hostTerminalTab.addVariable")}
-          </Text>
-        </Pressable>
+          {tr("terminal.hostTerminalTab.addVariable")}
+        </AddButton>
       </View>
     </View>
   );
 }
 
 function Heading({ children }: { children: string }) {
-  return <Label>{children}</Label>;
+  return <SectionLabel className="mb-0">{children}</SectionLabel>;
+}
+
+/** A number field no wider than the number. */
+function ShortInput(props: React.ComponentProps<typeof Input>) {
+  return (
+    <View style={{ width: SIZES.shortField }}>
+      <Input className="text-right" {...props} />
+    </View>
+  );
 }
 
 export function readHostTerminal(host: SSHHost | null): HostFormValues {

@@ -1990,7 +1990,6 @@
       "keyLayoutEditor": {
         "ctrl": "Ctrl+{{value}}",
         "cancel": "Cancel",
-        "remove": "Remove {{what}}?",
         "remove2": "Remove",
         "dragToReorder": "Drag to reorder",
         "rowName": "Row name",
@@ -2016,7 +2015,19 @@
         "letter": "Letter",
         "command": "Command",
         "text": "Text",
-        "resetToDefault": "Reset to default"
+        "resetToDefault": "Reset to default",
+        "removeRow": "Remove the {{name}} row?",
+        "removeGroup": "Remove the {{name}} group?",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "Modifiers",
+          "ctrl": "Ctrl",
+          "actions": "Actions",
+          "function": "Function",
+          "keys": "Keys",
+          "symbols": "Symbols",
+          "other": "Other"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "Change keys in Settings, Keyboard"
@@ -2093,7 +2104,10 @@
       "wholeWord": "Whole word",
       "regularExpression": "Regular expression",
       "find": "Find",
-      "closeFind": "Close find"
+      "closeFind": "Close find",
+      "previous": "Previous",
+      "next": "Next",
+      "hit": "{{index}} of {{total}}"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2128,7 +2142,8 @@
       "scrollToBottom": "Scroll to bottom",
       "onlyWebLinksCanOpen": "Only web links can open from the terminal",
       "couldNotOpenLink": "Could not open link",
-      "copiedFromTheTerminal": "Copied from the terminal"
+      "copiedFromTheTerminal": "Copied from the terminal",
+      "copied": "Copied"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2228,30 +2243,30 @@
       "hostFingerprint": "Host fingerprint"
     },
     "passphraseDialog": {
-      "passphraseRequired": "Passphrase Required",
+      "passphraseRequired": "Passphrase required",
       "enterThePassphraseForYour": "Enter the passphrase for your SSH key.",
       "cancel": "Cancel",
       "connect": "Connect",
       "keyPassphrase": "Key passphrase"
     },
     "sSHAuthDialog": {
-      "sshAuthenticationRequired": "SSH Authentication Required",
+      "sshAuthenticationRequired": "SSH login needed",
       "cancel": "Cancel",
       "connect": "Connect",
       "password": "Password",
-      "sshKey": "SSH Key",
+      "sshKey": "SSH key",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\nPaste your private key here...\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "Key passphrase (optional)",
-      "keyboardInteractiveAuthIsNot": "Keyboard-interactive auth is not available. Enter credentials directly.",
-      "authenticationFailedPleaseReEnter": "Authentication failed. Please re-enter your credentials.",
-      "connectionTimedOutPleaseTry": "Connection timed out. Please try again with your credentials."
+      "keyboardInteractiveAuthIsNot": "This host can't ask for a login by itself. Enter one here.",
+      "authenticationFailedPleaseReEnter": "The login did not work. Enter it again.",
+      "connectionTimedOutPleaseTry": "The connection timed out. Try again with your login."
     },
     "tailscaleCheckDialog": {
       "tailscaleSshCheck": "Tailscale SSH check",
       "completeTheTailscaleSshCheck": "Complete the Tailscale SSH check in your browser to continue.",
       "cancel": "Cancel",
       "copyUrl": "Copy URL",
-      "openBrowser": "Open Browser",
+      "openBrowser": "Open browser",
       "urlCopied": "URL copied",
       "failedToCopy": "Failed to copy",
       "couldNotOpenBrowser": "Could not open browser"
@@ -2262,19 +2277,19 @@
       "verify": "Verify",
       "password": "Password",
       "pasteCode": "Paste code",
-      "passwordRequired": "Password Required",
-      "twoFactorAuthentication": "Two-Factor Authentication",
+      "passwordRequired": "Password required",
+      "twoFactorAuthentication": "Two-factor login",
       "enterYourPasswordToContinue": "Enter your password to continue.",
       "enterThe6DigitCode": "Enter the 6-digit code from your authenticator app."
     },
     "warpgateDialog": {
-      "warpgateAuthentication": "Warpgate Authentication",
-      "authenticateViaTheWarpgatePortal": "Authenticate via the Warpgate portal, then tap Continue.",
+      "warpgateAuthentication": "Warpgate login",
+      "authenticateViaTheWarpgatePortal": "Log in on the Warpgate page, then tap Continue.",
       "cancel": "Cancel",
-      "openBrowser": "Open Browser",
+      "openBrowser": "Open browser",
       "continue": "Continue",
-      "securityKey": "Security Key",
-      "authUrl": "Auth URL",
+      "securityKey": "Security key",
+      "authUrl": "Login page",
       "copied": "Copied",
       "copy": "Copy",
       "urlCopied": "URL copied",

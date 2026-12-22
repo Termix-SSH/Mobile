@@ -6,16 +6,16 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { Dimensions, Text, View, type LayoutChangeEvent } from "react-native";
+import { Dimensions, View, type LayoutChangeEvent } from "react-native";
 import { reduceMotionOn, useReduceMotion } from "@/ui/motion";
-import { Touchable } from "@/ui/Touchable";
-import { WebView, type WebViewHandle } from "@/ui/web-view";
+import { Button, FloatBox, IconButton } from "@/ui";
+import { WebView, webFill, type WebViewHandle } from "@/ui/web-view";
 import { LOCAL_PAGE_ORIGINS, stayOnLocalPage } from "@/utils/webview";
 import { ChevronDownIcon } from "@/ui/icons";
 import * as Clipboard from "expo-clipboard";
 import * as Haptics from "expo-haptics";
 import { showToast } from "@/utils/toast";
-import { useUiColors } from "@/contexts/ThemeContext";
+import { useThemeColor } from "@/contexts/ThemeContext";
 import type { TerminalConfig } from "@/types";
 import type { TerminalThemeColors } from "@/constants/terminal-themes";
 import { cursorKeysScript } from "./cursorKeys";
@@ -73,7 +73,7 @@ export const XtermTerminalView = forwardRef<XtermTerminalApi, Props>(
     },
     ref,
   ) {
-    const ui = useUiColors();
+    const accent = useThemeColor()("accent");
     const webViewRef = useRef<WebViewHandle>(null);
     const [htmlContent, setHtmlContent] = useState("");
     const [isSelecting, setIsSelecting] = useState(false);
@@ -191,15 +191,15 @@ export const XtermTerminalView = forwardRef<XtermTerminalApi, Props>(
       background: transparent;
     }
     .xterm .xterm-viewport::-webkit-scrollbar-thumb {
-      background: rgba(180,180,180,0.7);
+      background: ${themeColors.brightBlack};
       border-radius: 4px;
     }
     .xterm .xterm-viewport::-webkit-scrollbar-thumb:hover {
-      background: rgba(120,120,120,0.9);
+      background: ${themeColors.white};
     }
     .xterm .xterm-viewport {
       scrollbar-width: thin;
-      scrollbar-color: rgba(180,180,180,0.7) transparent;
+      scrollbar-color: ${themeColors.brightBlack} transparent;
     }
     * {
       -webkit-tap-highlight-color: transparent;
@@ -253,7 +253,7 @@ export const XtermTerminalView = forwardRef<XtermTerminalApi, Props>(
         foreground: '${themeColors.foreground}',
         cursor: '${themeColors.cursor || themeColors.foreground}',
         cursorAccent: '${themeColors.cursorAccent || themeColors.background}',
-        selectionBackground: '${themeColors.selectionBackground || "rgba(255, 255, 255, 0.3)"}',
+        selectionBackground: '${themeColors.selectionBackground || themeColors.brightBlack}',
         selectionForeground: '${themeColors.selectionForeground || ""}',
         black: '${themeColors.black}',
         red: '${themeColors.red}',
@@ -471,7 +471,7 @@ export const XtermTerminalView = forwardRef<XtermTerminalApi, Props>(
     const handleStyle = document.createElement('style');
     handleStyle.textContent =
       '.sel-handle{position:fixed;width:' + HANDLE_SIZE + 'px;height:' + HANDLE_SIZE + 'px;display:none;z-index:50;touch-action:none;}' +
-      '.sel-handle .knob{position:absolute;top:2px;width:18px;height:18px;background:${ui.brand};}' +
+      '.sel-handle .knob{position:absolute;top:2px;width:18px;height:18px;background:${accent};}' +
       '.sel-handle.start .knob{right:' + (HANDLE_SIZE / 2 - 1) + 'px;border-radius:50% 0 50% 50%;}' +
       '.sel-handle.end .knob{left:' + (HANDLE_SIZE / 2 - 1) + 'px;border-radius:0 50% 50% 50%;}';
     document.head.appendChild(handleStyle);
@@ -1064,7 +1064,7 @@ export const XtermTerminalView = forwardRef<XtermTerminalApi, Props>(
 </html>
     `;
       },
-      [terminalConfig, themeColors, family, fontSize, ui.brand],
+      [terminalConfig, themeColors, family, fontSize, accent],
     );
 
     // Reduce motion can change under an open terminal.
@@ -1152,7 +1152,7 @@ export const XtermTerminalView = forwardRef<XtermTerminalApi, Props>(
       if (!selectedText) return;
       try {
         await Clipboard.setStringAsync(selectedText);
-        showToast.success("Copied");
+        showToast.success(tr("terminal.terminalView.copied"));
       } catch {
         showToast.error(tr("terminal.xterm.xtermTerminalView.couldNotCopy"));
       }
@@ -1205,10 +1205,9 @@ export const XtermTerminalView = forwardRef<XtermTerminalApi, Props>(
           originWhitelist={LOCAL_PAGE_ORIGINS}
           onShouldStartLoadWithRequest={stayOnLocalPage}
           style={{
-            flex: 1,
+            ...webFill(themeColors.background),
             width: "100%",
             height: "100%",
-            backgroundColor: themeColors.background,
             opacity: hasData ? 1 : 0,
           }}
           javaScriptEnabled={true}
@@ -1248,18 +1247,9 @@ export const XtermTerminalView = forwardRef<XtermTerminalApi, Props>(
         />
 
         {isSelecting && (
-          <View
-            style={{
-              position: "absolute",
-              top: 8,
-              alignSelf: "center",
-              flexDirection: "row",
-              backgroundColor: ui.card,
-              borderWidth: 1,
-              borderColor: ui.brand,
-              zIndex: 30,
-              elevation: 6,
-            }}
+          <FloatBox
+            className="absolute top-2 self-center"
+            style={{ zIndex: 30 }}
           >
             {[
               {
@@ -1275,49 +1265,33 @@ export const XtermTerminalView = forwardRef<XtermTerminalApi, Props>(
                 onPress: clearSelection,
               },
             ].map((action) => (
-              <Touchable
+              <Button
                 key={action.label}
-                accessibilityRole="button"
+                variant="ghost"
+                focusable={false}
                 onPress={action.onPress}
-                style={{ paddingVertical: 8, paddingHorizontal: 14 }}
               >
-                <Text
-                  style={{ color: ui.text, fontSize: 14, fontWeight: "600" }}
-                >
-                  {action.label}
-                </Text>
-              </Touchable>
+                {action.label}
+              </Button>
             ))}
-          </View>
+          </FloatBox>
         )}
 
         {showScrollToBottomButton && hasData && (
-          <Touchable
-            accessibilityRole="button"
-            accessibilityLabel={tr(
-              "terminal.xterm.xtermTerminalView.scrollToBottom",
-            )}
-            onPress={() => {
-              setShowScrollToBottomButton(false);
-              inject("window.resetScroll && window.resetScroll()");
-            }}
-            style={{
-              position: "absolute",
-              right: 14,
-              bottom: 16,
-              width: 40,
-              height: 40,
-              backgroundColor: ui.card,
-              borderWidth: 1,
-              borderColor: ui.brand,
-              alignItems: "center",
-              justifyContent: "center",
-              zIndex: 20,
-              elevation: 6,
-            }}
+          <FloatBox
+            className="absolute bottom-4 right-4"
+            style={{ zIndex: 20 }}
           >
-            <ChevronDownIcon size={20} color={ui.brand} />
-          </Touchable>
+            <IconButton
+              icon={ChevronDownIcon}
+              label={tr("terminal.xterm.xtermTerminalView.scrollToBottom")}
+              focusable={false}
+              onPress={() => {
+                setShowScrollToBottomButton(false);
+                inject("window.resetScroll && window.resetScroll()");
+              }}
+            />
+          </FloatBox>
         )}
       </View>
     );

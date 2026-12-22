@@ -6,7 +6,7 @@ import { updateSidebar } from "@/screens/shell/store";
 import type { SSHHost } from "@/types";
 import { DOCKER_HOST, MAIN_HOST, SECOND_HOST } from "./seed";
 import { setFirstCommand, waitForShell } from "./shell";
-import { requestSplit } from "./split";
+import { requestShowcase } from "./requests";
 
 /** What a scenario can do with the app. */
 export interface ShowcaseControl {
@@ -29,7 +29,7 @@ export interface Scenario {
 const FILES = "filemanager";
 
 /** As many as src/showcase/Gallery.tsx has pages (a test checks). */
-export const GALLERY_COUNT = 10;
+export const GALLERY_COUNT = 13;
 
 async function terminal(ctl: ShowcaseControl, name = MAIN_HOST) {
   await ctl.open(ctl.host(name), "terminal");
@@ -110,12 +110,44 @@ export const SCENARIOS: Scenario[] = [
       await terminal(ctl);
       const [first] = ctl.sessionIds();
       await ctl.wait(400);
-      requestSplit(first ?? null);
+      requestShowcase("split", first ?? null);
+    },
+  },
+  {
+    id: "session-menu",
+    async setup(ctl) {
+      setFirstCommand("fastfetch");
+      await terminal(ctl);
+      await ctl.wait(600);
+      requestShowcase("menu", ctl.sessionIds()[0]);
+    },
+  },
+  ...["snippets", "history"].map((list) => ({
+    id: `side-list-${list}`,
+    async setup(ctl: ShowcaseControl) {
+      setFirstCommand("fastfetch");
+      await terminal(ctl);
+      await ctl.wait(600);
+      requestShowcase("sideList", list);
+    },
+  })),
+  {
+    id: "key-rows",
+    setup: async () => {
+      router.push("/tabs/settings/KeyboardCustomization" as never);
     },
   },
   {
     id: "files",
     setup: async (ctl) => ctl.open(ctl.host(DOCKER_HOST), FILES),
+  },
+  {
+    id: "editor",
+    async setup(ctl) {
+      await ctl.open(ctl.host(DOCKER_HOST), FILES);
+      await ctl.wait(1500);
+      requestShowcase("openFile", "compose.yml");
+    },
   },
   {
     id: "metrics",

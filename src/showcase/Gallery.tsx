@@ -4,12 +4,14 @@ import { router } from "expo-router";
 import { toast as sonnerToast } from "sonner-native";
 import {
   BellIcon,
+  ChevronDownIcon,
   CopyIcon,
   DatabaseIcon,
   GearIcon,
   KeyIcon,
   PencilIcon,
   PlayIcon,
+  PlusIcon,
   ServerIcon,
   SyncIcon,
   TerminalIcon,
@@ -28,18 +30,22 @@ import {
   Checkbox,
   ChoiceRow,
   DocsLink,
+  DragHandle,
   EmptyState,
+  FloatBox,
   FormActions,
   FormPage,
   FormRow,
   IconButton,
   Input,
+  KeyCap,
   List,
   ListGroup,
   ListRow,
   LoadingState,
   MenuPanel,
   Meter,
+  Notice,
   Pane,
   PasswordInput,
   PinPad,
@@ -56,15 +62,26 @@ import {
   StatusDot,
   Switch,
   Table,
+  TableHead,
   Tabs,
   Text,
   Toaster,
+  ToolDivider,
+  ToolRow,
+  ToolTab,
+  TOOL_ROW_HEIGHT,
   useConfirm,
   useFloatShadow,
   useTopInset,
   type MenuItem,
 } from "@/ui";
 import { DataValues } from "@/ui/DataValues";
+import {
+  RemoteCover,
+  RemoteKeyStrip,
+} from "@/features/remote-desktop/RemoteChrome";
+import { HostKeyVerificationDialog } from "@/screens/dialogs/HostKeyVerificationDialog";
+import { SSHAuthDialog } from "@/screens/dialogs/SSHAuthDialog";
 
 /*
  * Every shared part in every state, a screen at a time, for the preview shots
@@ -612,6 +629,114 @@ function Floats() {
   );
 }
 
+/** The rows of tools and keys around a terminal, an editor and a desktop. */
+function SessionTools() {
+  const [tab, setTab] = useState("web-1");
+  return (
+    <Screen title="Session tools" onBack={() => router.back()}>
+      <View style={{ height: TOOL_ROW_HEIGHT }}>
+        <RemoteKeyStrip
+          keyboardOpen={false}
+          onKeyboard={none}
+          send={none}
+          onSettings={none}
+        />
+      </View>
+      <Pane edge="bottom" className="flex-1">
+        <RemoteCover title="Connection failed" detail="web-1 did not answer">
+          <Button onPress={none}>Retry</Button>
+        </RemoteCover>
+      </Pane>
+      <Notice tone="warn" actions={<Button size="xs">Reconnect now</Button>}>
+        Reconnecting in 4s | try 2
+      </Notice>
+      <View className="flex-1 flex-row">
+        <Pane className="flex-1">
+          <TableHead
+            columns={[
+              { id: "name", label: "Name" },
+              { id: "size", label: "Size", width: 90 },
+            ]}
+            sort={{ by: "name", order: "asc" }}
+            onSort={none}
+          />
+          <FloatBox className="absolute bottom-4 right-4">
+            <IconButton icon={ChevronDownIcon} label="Scroll to bottom" />
+          </FloatBox>
+        </Pane>
+        <DragHandle />
+        <Pane className="flex-1 flex-row flex-wrap content-start gap-1 p-3">
+          <KeyCap label="Esc" size="small" />
+          <KeyCap label="Tab" />
+          <KeyCap label="Ctrl" active />
+          <KeyCap label="Alt" active locked />
+          <KeyCap label="Home" size="large" more />
+        </Pane>
+      </View>
+      <ToolRow
+        edge="top"
+        end={<IconButton icon={ServerIcon} label="Connections" />}
+      >
+        {["web-1", "docker", "db-main"].map((name) => (
+          <ToolTab
+            key={name}
+            label={name}
+            icon={TerminalIcon}
+            active={name === tab}
+            onPress={() => setTab(name)}
+            onClose={none}
+            closeLabel="Close"
+          />
+        ))}
+        <ToolDivider />
+        <IconButton icon={PlusIcon} label="New" />
+      </ToolRow>
+    </Screen>
+  );
+}
+
+function HostKeyPrompt() {
+  const key = {
+    ip: "10.0.0.11",
+    port: 22,
+    hostname: "web-1",
+    keyType: "ssh-ed25519",
+    algorithm: "sha256",
+    fingerprint: "SHA256:Zk3nWq0uV1c2x8Yt5Rr7mJ4bL6hD9fG0sA2eP1iKoTg",
+    oldFingerprint: "SHA256:p7QvE1mXc4Jt9Lw2Nf6Rb0Hs3Yd8Ua5Gk1Zi4Vo7TnM",
+  };
+  return (
+    <Page title="Host key">
+      <HostKeyVerificationDialog
+        visible
+        scenario="changed"
+        data={key}
+        onAccept={none}
+        onReject={() => router.back()}
+      />
+    </Page>
+  );
+}
+
+function LoginPrompt() {
+  return (
+    <Page title="Login">
+      <SSHAuthDialog
+        visible
+        reason="auth_failed"
+        hostInfo={{
+          name: "web-1",
+          ip: "10.0.0.11",
+          port: 22,
+          username: "admin",
+        }}
+        onSubmit={none}
+        onCancel={() => router.back()}
+      />
+    </Page>
+  );
+}
+
 function Page({
   title,
   children,
@@ -659,6 +784,9 @@ const PAGES: (() => React.ReactElement)[] = [
   OpenSheet,
   OpenConfirm,
   Floats,
+  SessionTools,
+  HostKeyPrompt,
+  LoginPrompt,
 ];
 
 export const GALLERY_PAGES = PAGES.length;

@@ -104,7 +104,7 @@ export function nativeTheme(c: TerminalThemeColors): TerminalTheme {
     foreground: c.foreground,
     cursor: c.cursor ?? c.foreground,
     cursorAccent: c.cursorAccent ?? c.background,
-    selectionBackground: c.selectionBackground ?? "#3a3a3d",
+    selectionBackground: c.selectionBackground ?? c.brightBlack,
     selectionForeground: c.selectionForeground,
     palette: paletteOf(c),
   };

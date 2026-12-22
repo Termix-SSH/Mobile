@@ -111,6 +111,9 @@ const LINE_OK = new Set([
   "ring-0",
   "shadow-none",
   "bg-transparent",
+  // The box size in the CSS of a web view, not a line.
+  "border-box",
+  "border-box;",
 ]);
 const MOTION_CLASS =
   /^(?:transition(?:-.+)?|animate-.+|duration-.+|ease-.+|delay-.+)$/;

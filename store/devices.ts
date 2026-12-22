@@ -228,6 +228,14 @@ export const PREVIEW = [
   "sidebar",
   "rail",
   "transfers",
+  "terminal",
+  "split",
+  "session-menu",
+  "side-list-snippets",
+  "side-list-history",
+  "key-rows",
+  "files",
+  "editor",
   "gallery-1",
   "gallery-2",
   "gallery-3",
@@ -238,6 +246,9 @@ export const PREVIEW = [
   "gallery-8",
   "gallery-9",
   "gallery-10",
+  "gallery-11",
+  "gallery-12",
+  "gallery-13",
 ];
 
 export const PREVIEW_THEMES = ["dark", "light"];

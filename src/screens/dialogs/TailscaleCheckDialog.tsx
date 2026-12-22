@@ -1,9 +1,8 @@
 import { useCallback } from "react";
 import { View, Linking } from "react-native";
 import * as Clipboard from "expo-clipboard";
-import { ShieldIcon, CopyIcon, LinkExternalIcon } from "@/ui/icons";
+import { CopyIcon, LinkExternalIcon } from "@/ui/icons";
 import { Sheet, SheetBody, Button, Text } from "@/ui";
-import { useThemeColor } from "@/contexts/ThemeContext";
 import { showToast } from "@/utils/toast";
 import { t } from "@/i18n";
 
@@ -22,8 +21,6 @@ export function TailscaleCheckDialog({
   title,
   onCancel,
 }: TailscaleCheckDialogProps) {
-  const color = useThemeColor();
-
   const handleCopy = useCallback(async () => {
     try {
       await Clipboard.setStringAsync(url);
@@ -46,33 +43,29 @@ export function TailscaleCheckDialog({
       scroll
       visible={visible}
       onClose={onCancel}
-      icon={<ShieldIcon size={18} color={color("accent-brand")} />}
       title={title || t("dialogs.tailscaleCheckDialog.tailscaleSshCheck")}
       description={
         message ||
         t("dialogs.tailscaleCheckDialog.completeTheTailscaleSshCheck")
       }
       footer={
-        <View className="flex-1 flex-row flex-wrap gap-2">
-          <Button variant="muted" onPress={onCancel} className="flex-1">
+        <View className="flex-row flex-wrap gap-2">
+          <Button variant="normal" onPress={onCancel} className="flex-1">
             {t("dialogs.tailscaleCheckDialog.cancel")}
           </Button>
           <Button
-            variant="muted"
+            variant="normal"
             onPress={handleCopy}
             disabled={!url}
-            icon={<CopyIcon size={13} color={color("accent-brand")} />}
+            icon={<CopyIcon />}
             className="flex-1"
           >
             {t("dialogs.tailscaleCheckDialog.copyUrl")}
           </Button>
           <Button
-            variant="default"
             onPress={handleOpenBrowser}
             disabled={!url}
-            icon={
-              <LinkExternalIcon size={13} color={color("accent-foreground")} />
-            }
+            icon={<LinkExternalIcon />}
             className="flex-1"
           >
             {t("dialogs.tailscaleCheckDialog.openBrowser")}
@@ -81,7 +74,7 @@ export function TailscaleCheckDialog({
       }
     >
       <SheetBody>
-        <Text selectable className="text-xs text-muted-foreground">
+        <Text selectable className="font-mono text-small text-fg-dim">
           {url}
         </Text>
       </SheetBody>

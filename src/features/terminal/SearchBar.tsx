@@ -1,8 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { Platform, Pressable, View } from "react-native";
+import { Platform, View } from "react-native";
 import { ChevronDownIcon, ChevronUpIcon, SearchIcon, XIcon } from "@/ui/icons";
-import { Input, Text } from "@/ui";
-import { useUiColors } from "@/contexts/ThemeContext";
+import { Button, IconButton, Input, Pane, Text } from "@/ui";
+import { useThemeColor } from "@/contexts/ThemeContext";
 import type {
   TerminalSearchOptions,
   TerminalSearchResult,
@@ -16,7 +16,10 @@ export function searchLabel(result: TerminalSearchResult, query: string) {
   if (!query) return "";
   if (result.total === 0) return t("terminal.searchBar.noResults");
   return result.index >= 0
-    ? `${result.index + 1} of ${result.total}`
+    ? t("terminal.searchBar.hit", {
+        index: result.index + 1,
+        total: result.total,
+      })
     : `${result.total}`;
 }
 
@@ -32,7 +35,7 @@ export function SearchBar({
   onStep: (forward: boolean) => void;
   onClose: () => void;
 }) {
-  const ui = useUiColors();
+  const color = useThemeColor();
   const [query, setQuery] = useState("");
   const [options, setOptions] = useState<TerminalSearchOptions>({});
   const timer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -47,81 +50,35 @@ export function SearchBar({
     };
   }, [query, options]);
 
-  const toggle = (key: keyof TerminalSearchOptions, label: string) => {
-    const on = !!options[key];
-    return (
-      <Pressable
-        onPress={() => setOptions((o) => ({ ...o, [key]: !on }))}
-        accessibilityRole="switch"
-        accessibilityState={{ checked: on }}
-        accessibilityLabel={
-          key === "caseSensitive"
-            ? t("terminal.searchBar.matchCase")
-            : key === "wholeWord"
-              ? t("terminal.searchBar.wholeWord")
-              : t("terminal.searchBar.regularExpression")
-        }
-        style={{
-          minWidth: 32,
-          height: 32,
-          alignItems: "center",
-          justifyContent: "center",
-          borderWidth: 1,
-          borderColor: on ? ui.brand : ui.border,
-          backgroundColor: on ? `${ui.brand}26` : "transparent",
-        }}
-      >
-        <Text
-          className="text-[11px]"
-          style={{ color: on ? ui.brand : ui.textMuted }}
-        >
-          {label}
-        </Text>
-      </Pressable>
-    );
-  };
-
-  const iconButton = (
+  const toggle = (
+    key: keyof TerminalSearchOptions,
+    text: string,
     label: string,
-    icon: React.ReactNode,
-    onPress: () => void,
   ) => (
-    <Pressable
-      onPress={onPress}
-      accessibilityRole="button"
+    <Button
+      size="sm"
+      variant="ghost"
+      active={!!options[key]}
+      onPress={() => setOptions((o) => ({ ...o, [key]: !o[key] }))}
+      accessibilityRole="switch"
+      accessibilityState={{ checked: !!options[key] }}
       accessibilityLabel={label}
-      hitSlop={6}
-      style={{
-        width: 36,
-        height: 36,
-        alignItems: "center",
-        justifyContent: "center",
-      }}
     >
-      {icon}
-    </Pressable>
+      {text}
+    </Button>
   );
 
   return (
-    <View
-      style={{
-        position: "absolute",
-        top: 0,
-        left: 0,
-        right: 0,
-        zIndex: 30,
-        borderBottomWidth: 1,
-        borderColor: ui.border,
-        backgroundColor: ui.card,
-        paddingHorizontal: 8,
-        paddingVertical: 6,
-        gap: 6,
-      }}
+    <Pane
+      edge="bottom"
+      tone="frame"
+      className="absolute inset-x-0 top-0 px-2"
+      style={{ zIndex: 30 }}
     >
-      <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
+      <View className="min-h-touch flex-row items-center">
         <Input
           size="sm"
-          containerClassName="flex-1"
+          containerClassName="mr-1 flex-1"
           autoFocus
           value={query}
           onChangeText={setQuery}
@@ -130,34 +87,36 @@ export function SearchBar({
           autoCorrect={false}
           returnKeyType="search"
           onSubmitEditing={() => onStep(true)}
-          leading={<SearchIcon size={13} color={ui.textMuted} />}
+          leading={<SearchIcon color={color("fg-dim")} />}
           trailing={
-            <Text className="text-meta text-muted-foreground">
+            <Text className="text-small text-fg-dim">
               {searchLabel(result, query)}
             </Text>
           }
         />
-        {iconButton(
-          "Previous",
-          <ChevronUpIcon size={18} color={ui.text} />,
-          () => onStep(false),
-        )}
-        {iconButton("Next", <ChevronDownIcon size={18} color={ui.text} />, () =>
-          onStep(true),
-        )}
-        {iconButton(
-          t("terminal.searchBar.closeFind"),
-          <XIcon size={18} color={ui.text} />,
-          onClose,
-        )}
+        <IconButton
+          icon={ChevronUpIcon}
+          label={t("terminal.searchBar.previous")}
+          onPress={() => onStep(false)}
+        />
+        <IconButton
+          icon={ChevronDownIcon}
+          label={t("terminal.searchBar.next")}
+          onPress={() => onStep(true)}
+        />
+        <IconButton
+          icon={XIcon}
+          label={t("terminal.searchBar.closeFind")}
+          onPress={onClose}
+        />
       </View>
       {HAS_OPTIONS ? (
-        <View style={{ flexDirection: "row", gap: 6 }}>
-          {toggle("caseSensitive", "Aa")}
-          {toggle("wholeWord", "W")}
-          {toggle("regex", ".*")}
+        <View className="flex-row gap-1 pb-2">
+          {toggle("caseSensitive", "Aa", t("terminal.searchBar.matchCase"))}
+          {toggle("wholeWord", "W", t("terminal.searchBar.wholeWord"))}
+          {toggle("regex", ".*", t("terminal.searchBar.regularExpression"))}
         </View>
       ) : null}
-    </View>
+    </Pane>
   );
 }

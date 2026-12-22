@@ -1,8 +1,9 @@
 import { Fragment, useEffect, useState } from "react";
-import { Pressable, ScrollView, StyleSheet, View } from "react-native";
+import { Pressable, ScrollView } from "react-native";
 import { UnfoldIcon } from "@/ui/icons";
-import { Sheet, SheetRow, Text } from "@/ui";
-import { useUiColors } from "@/contexts/ThemeContext";
+import { Pane, Sheet, SheetRow, Text, ToolDivider } from "@/ui";
+import { SIZES, SPACE } from "@/constants/tokens";
+import { useThemeColor } from "@/contexts/ThemeContext";
 import { useWindowInfo } from "@/utils/window-class";
 import type { TerminalInputHandle } from "@/core/features/types";
 import type { SSHHost } from "@/types";
@@ -32,8 +33,8 @@ export default function KeyRowBar({
   bottomInset?: number;
   onCommand?: (id: string) => void;
 }) {
-  const ui = useUiColors();
-  const { isLandscape, isShort } = useWindowInfo();
+  const color = useThemeColor();
+  const { isShort } = useWindowInfo();
   const { settings } = useKeyPrefs();
   const { layout } = useKeyLayout(host);
   const [rowIndex, setRowIndex] = useState(0);
@@ -53,45 +54,32 @@ export default function KeyRowBar({
   const multi = layout.rows.length > 1;
 
   return (
-    <View
+    <Pane
+      edge="top"
+      className="flex-1 flex-row items-stretch overflow-hidden"
       style={{
-        flex: 1,
-        backgroundColor: ui.background,
         paddingBottom: isKeyboardIntentionallyHidden ? bottomInset : 0,
-        borderTopWidth: StyleSheet.hairlineWidth,
-        borderTopColor: ui.border,
-        flexDirection: "row",
-        alignItems: "stretch",
-        overflow: "hidden",
       }}
     >
       {multi ? (
-        <Pressable
-          onPress={() => setRowIndex((i) => (i + 1) % layout.rows.length)}
-          onLongPress={() => setPicking(true)}
-          accessibilityRole="button"
-          accessibilityLabel={t("terminal.keys.keyRowBar.keyRow", {
-            label: row.label,
-          })}
-          accessibilityHint={t("terminal.keys.keyRowBar.tapForTheNextRow")}
-          className="active:bg-muted"
-          style={{
-            width: 48,
-            gap: 2,
-            alignItems: "center",
-            justifyContent: "center",
-            borderRightWidth: StyleSheet.hairlineWidth,
-            borderRightColor: ui.border,
-          }}
-        >
-          <UnfoldIcon size={12} color={ui.textMuted} />
-          <Text
-            className="text-2xs uppercase text-muted-foreground"
-            numberOfLines={1}
+        <Pane edge="right" style={{ width: SIZES.touch + SPACE[1] }}>
+          <Pressable
+            onPress={() => setRowIndex((i) => (i + 1) % layout.rows.length)}
+            onLongPress={() => setPicking(true)}
+            focusable={false}
+            accessibilityRole="button"
+            accessibilityLabel={t("terminal.keys.keyRowBar.keyRow", {
+              label: row.label,
+            })}
+            accessibilityHint={t("terminal.keys.keyRowBar.tapForTheNextRow")}
+            className="flex-1 items-center justify-center"
           >
-            {row.label}
-          </Text>
-        </Pressable>
+            <UnfoldIcon size={14} color={color("fg-dim")} />
+            <Text className="text-small text-fg-dim" numberOfLines={1}>
+              {row.label}
+            </Text>
+          </Pressable>
+        </Pane>
       ) : null}
       {/* Only sideways: a fixed height and no vertical bounce. */}
       <ScrollView
@@ -102,24 +90,15 @@ export default function KeyRowBar({
         directionalLockEnabled
         overScrollMode="never"
         contentContainerStyle={{
-          paddingHorizontal: 6,
+          paddingHorizontal: SPACE[2],
           alignItems: "center",
-          gap: isLandscape ? 3 : 4,
+          gap: SPACE[1],
         }}
         keyboardShouldPersistTaps="handled"
       >
         {row.groups.map((group, gi) => (
           <Fragment key={group.id}>
-            {gi > 0 ? (
-              <View
-                style={{
-                  width: StyleSheet.hairlineWidth,
-                  height: 18,
-                  backgroundColor: ui.border,
-                  marginHorizontal: 4,
-                }}
-              />
-            ) : null}
+            {gi > 0 ? <ToolDivider /> : null}
             {group.keys.map((key, ki) => (
               <KeyView
                 key={`${key.id}-${ki}`}
@@ -156,6 +135,6 @@ export default function KeyRowBar({
           />
         ))}
       </Sheet>
-    </View>
+    </Pane>
   );
 }

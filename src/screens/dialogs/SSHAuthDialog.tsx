@@ -1,8 +1,16 @@
 import { useState, useEffect, useCallback } from "react";
-import { View, Platform } from "react-native";
-import { LockIcon } from "@/ui/icons";
-import { Sheet, SheetBody, Input, Button, Text, Tabs } from "@/ui";
-import { useThemeColor } from "@/contexts/ThemeContext";
+import { View } from "react-native";
+import {
+  Button,
+  Field,
+  Input,
+  Notice,
+  PasswordInput,
+  Segmented,
+  Sheet,
+  SheetBody,
+} from "@/ui";
+import { SIZES } from "@/constants/tokens";
 import { t } from "@/i18n";
 
 interface SSHAuthDialogProps {
@@ -29,7 +37,6 @@ export function SSHAuthDialog({
   hostInfo,
   reason,
 }: SSHAuthDialogProps) {
-  const color = useThemeColor();
   const [authMethod, setAuthMethod] = useState<"password" | "key">("password");
   const [password, setPassword] = useState("");
   const [sshKey, setSshKey] = useState("");
@@ -66,97 +73,75 @@ export function SSHAuthDialog({
         ? t("dialogs.sSHAuthDialog.authenticationFailedPleaseReEnter")
         : t("dialogs.sSHAuthDialog.connectionTimedOutPleaseTry");
 
-  const bannerBg =
-    reason === "auth_failed" || reason === "timeout"
-      ? "bg-destructive/10 border-destructive/40"
-      : "bg-yellow-500/10 border-yellow-500/40";
-  const bannerText =
-    reason === "auth_failed" || reason === "timeout"
-      ? "text-destructive-text"
-      : "text-yellow-400";
-
   return (
     <Sheet
       scroll
       visible={visible}
       onClose={onCancel}
-      icon={<LockIcon size={18} color={color("accent-brand")} />}
       title={t("dialogs.sSHAuthDialog.sshAuthenticationRequired")}
       description={hostLabel}
       footer={
-        <View className="flex-1 flex-row gap-2">
-          <Button variant="muted" className="flex-1" onPress={onCancel}>
+        <View className="flex-row gap-2">
+          <Button variant="normal" className="flex-1" onPress={onCancel}>
             {t("dialogs.sSHAuthDialog.cancel")}
           </Button>
-          <Button
-            variant="default"
-            className="flex-1"
-            onPress={handleSubmit}
-            disabled={!isValid}
-          >
+          <Button className="flex-1" onPress={handleSubmit} disabled={!isValid}>
             {t("dialogs.sSHAuthDialog.connect")}
           </Button>
         </View>
       }
     >
+      <Notice tone={reason === "no_keyboard" ? "warn" : "error"} lines={0}>
+        {reasonText}
+      </Notice>
       <SheetBody>
-        <View className={`mb-3 border px-3 py-2.5 ${bannerBg}`}>
-          <Text className={`text-xs ${bannerText}`}>{reasonText}</Text>
-        </View>
-
-        <Tabs<"password" | "key">
+        <Segmented<"password" | "key">
           options={[
-            { id: "password", label: t("dialogs.sSHAuthDialog.password") },
-            { id: "key", label: t("dialogs.sSHAuthDialog.sshKey") },
+            { value: "password", label: t("dialogs.sSHAuthDialog.password") },
+            { value: "key", label: t("dialogs.sSHAuthDialog.sshKey") },
           ]}
           value={authMethod}
           onChange={setAuthMethod}
-          className="mb-3"
         />
 
         {authMethod === "password" ? (
-          <Input
-            value={password}
-            onChangeText={setPassword}
-            placeholder={t("dialogs.sSHAuthDialog.password")}
-            secureTextEntry
-            autoCapitalize="none"
-            autoCorrect={false}
-            autoComplete="off"
-            autoFocus
-            onSubmitEditing={handleSubmit}
-          />
-        ) : (
-          <View className="gap-2">
-            <Input
-              value={sshKey}
-              onChangeText={setSshKey}
-              placeholder={t(
-                "dialogs.sSHAuthDialog.beginOpensshPrivateKeyPaste",
-              )}
-              multiline
-              numberOfLines={5}
-              autoCapitalize="none"
-              autoCorrect={false}
+          <Field label={t("dialogs.sSHAuthDialog.password")}>
+            <PasswordInput
+              value={password}
+              onChangeText={setPassword}
               autoComplete="off"
               autoFocus
-              style={{
-                minHeight: 110,
-                fontFamily: Platform.OS === "ios" ? "Menlo" : "monospace",
-                fontSize: 12,
-              }}
-            />
-            <Input
-              value={keyPassword}
-              onChangeText={setKeyPassword}
-              placeholder={t("dialogs.sSHAuthDialog.keyPassphraseOptional")}
-              secureTextEntry
-              autoCapitalize="none"
-              autoCorrect={false}
-              autoComplete="off"
               onSubmitEditing={handleSubmit}
             />
-          </View>
+          </Field>
+        ) : (
+          <>
+            <Field label={t("dialogs.sSHAuthDialog.sshKey")}>
+              <Input
+                value={sshKey}
+                onChangeText={setSshKey}
+                placeholder={t(
+                  "dialogs.sSHAuthDialog.beginOpensshPrivateKeyPaste",
+                )}
+                multiline
+                numberOfLines={5}
+                autoCapitalize="none"
+                autoCorrect={false}
+                autoComplete="off"
+                autoFocus
+                className="font-mono"
+                style={{ minHeight: 2 * SIZES.touch }}
+              />
+            </Field>
+            <Field label={t("dialogs.sSHAuthDialog.keyPassphraseOptional")}>
+              <PasswordInput
+                value={keyPassword}
+                onChangeText={setKeyPassword}
+                autoComplete="off"
+                onSubmitEditing={handleSubmit}
+              />
+            </Field>
+          </>
         )}
       </SheetBody>
     </Sheet>

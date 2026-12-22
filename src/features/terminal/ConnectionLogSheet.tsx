@@ -1,8 +1,6 @@
-import { ScrollView } from "react-native";
 import * as Clipboard from "expo-clipboard";
-import { CopyIcon, LogIcon } from "@/ui/icons";
+import { CopyIcon } from "@/ui/icons";
 import { Button, Sheet, SheetBody, Text } from "@/ui";
-import { useThemeColor } from "@/contexts/ThemeContext";
 import { toast } from "@/utils/toast";
 import { t } from "@/i18n";
 
@@ -15,7 +13,6 @@ export function ConnectionLogSheet({
   text: string | null;
   onClose: () => void;
 }) {
-  const color = useThemeColor();
   const copy = async () => {
     if (!text) return;
     await Clipboard.setStringAsync(text);
@@ -27,27 +24,17 @@ export function ConnectionLogSheet({
       onClose={onClose}
       title={t("terminal.connectionLogSheet.connectionLog")}
       description={t("terminal.connectionLogSheet.copyItIntoABug")}
-      icon={<LogIcon size={16} color={color("accent-brand")} />}
+      scroll
       footer={
-        <Button
-          variant="default"
-          icon={<CopyIcon size={14} color={color("accent-brand")} />}
-          onPress={copy}
-        >
+        <Button icon={<CopyIcon />} onPress={copy}>
           {t("terminal.connectionLogSheet.copy")}
         </Button>
       }
     >
       <SheetBody>
-        <ScrollView
-          style={{ maxHeight: 360 }}
-          className="border border-border"
-          contentContainerStyle={{ padding: 8 }}
-        >
-          <Text selectable className="font-mono text-[11px] text-foreground">
-            {text ?? ""}
-          </Text>
-        </ScrollView>
+        <Text selectable className="font-mono text-small text-fg">
+          {text ?? ""}
+        </Text>
       </SheetBody>
     </Sheet>
   );

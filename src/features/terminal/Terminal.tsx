@@ -7,8 +7,8 @@ import React, {
   forwardRef,
   useImperativeHandle,
 } from "react";
-import { View, Text, Platform, useWindowDimensions } from "react-native";
-import { Spinner } from "@/ui/Spinner";
+import { View, Platform, useWindowDimensions } from "react-native";
+import { Cover, Spinner, Surface, Text } from "@/ui";
 import Constants from "expo-constants";
 import { showToast } from "@/utils/toast";
 import { useTerminalCustomization } from "@/contexts/TerminalCustomizationContext";
@@ -31,7 +31,7 @@ import { ConnectionLog } from "@/screens/sessions/shared/useConnectionLog";
 import { useHostConnection } from "@/screens/sessions/shared/useHostConnection";
 import { ConnectionPrompts } from "@/screens/sessions/shared/ConnectionPrompts";
 import { ConnectionError } from "@/screens/sessions/shared/ConnectionError";
-import { useTheme, useUiColors } from "@/contexts/ThemeContext";
+import { useTheme } from "@/contexts/ThemeContext";
 import { useClient } from "@/core/accounts";
 import { useSessionAccountId } from "@/core/accounts/session";
 import { useSessionRepositories } from "@/core/data/hooks";
@@ -165,7 +165,6 @@ const TerminalComponent = forwardRef<TerminalHandle, TerminalProps>(
     // Null on This device, where the phone connects on its own.
     const client = useClient(useSessionAccountId());
     const repos = useSessionRepositories();
-    const ui = useUiColors();
     const { appTheme } = useTheme();
     const { fontScale } = useWindowDimensions();
     const { config, updateFontSize } = useTerminalCustomization();
@@ -842,24 +841,19 @@ const TerminalComponent = forwardRef<TerminalHandle, TerminalProps>(
       [isDialogOpen, sendInput, keyTarget, runCommand],
     );
 
-    const background = settings.colors.background;
+    const { background, foreground: ink } = settings.colors;
 
     // Every wrapper around the native terminal stays a real view. If Fabric flattens one
     // (a plain view turning opacity back to 1), the terminal is moved to another parent:
     // iOS drops its keyboard and the view can come back blank. Sessions places and hides
     // the tab, so nothing here changes with isVisible.
     return (
-      <View
-        collapsable={false}
-        style={{ flex: 1, backgroundColor: background }}
-      >
-        <View
-          collapsable={false}
-          style={{ flex: 1, backgroundColor: background }}
-        >
-          <View
+      <Surface collapsable={false} color={background} className="flex-1">
+        <Surface collapsable={false} color={background} className="flex-1">
+          <Surface
             collapsable={false}
-            style={{ flex: 1, backgroundColor: background }}
+            color={background}
+            className="flex-1"
             pointerEvents={isDialogOpen ? "none" : "auto"}
           >
             {XTERM_FALLBACK ? (
@@ -933,56 +927,37 @@ const TerminalComponent = forwardRef<TerminalHandle, TerminalProps>(
                 ) : null}
               </View>
             )}
-          </View>
+          </Surface>
 
           {/* Spinner shown until terminal has rendered its first output */}
           {!showView && !failed && (
-            <View
-              style={{
-                position: "absolute",
-                top: 0,
-                left: 0,
-                right: 0,
-                bottom: 0,
-                justifyContent: "center",
-                alignItems: "center",
-                backgroundColor: background,
-                zIndex: 120,
-              }}
-            >
-              <Spinner captioned size="large" color={ui.brand} />
-              <Text
-                style={{
-                  color: ui.text,
-                  fontSize: 16,
-                  fontWeight: "600",
-                  marginTop: 20,
-                  textAlign: "center",
-                  letterSpacing: 0.3,
-                }}
-              >
-                {(state.status === "connecting" && state.retry > 0) ||
-                state.status === "reconnecting"
-                  ? t("terminal.reconnecting")
-                  : state.status === "offline"
-                    ? t("terminal.waitingForNetwork")
-                    : state.status === "prompt"
-                      ? t("terminal.waitingForYou")
-                      : t("terminal.connecting")}
-              </Text>
-              <Text
-                style={{
-                  color: ui.textMuted,
-                  fontSize: 13,
-                  marginTop: 6,
-                  textAlign: "center",
-                }}
-              >
-                {hostConfig.name}
-                {"  |  "}
-                {hostConfig.ip}
-              </Text>
-            </View>
+            <Cover color={background} style={{ zIndex: 120 }}>
+              <Spinner captioned size="large" color={ink} />
+              <View className="gap-1">
+                <Text
+                  weight="strong"
+                  className="text-center text-medium"
+                  style={{ color: ink }}
+                >
+                  {(state.status === "connecting" && state.retry > 0) ||
+                  state.status === "reconnecting"
+                    ? t("terminal.reconnecting")
+                    : state.status === "offline"
+                      ? t("terminal.waitingForNetwork")
+                      : state.status === "prompt"
+                        ? t("terminal.waitingForYou")
+                        : t("terminal.connecting")}
+                </Text>
+                <Text
+                  className="text-center text-small"
+                  style={{ color: ink, opacity: 0.7 }}
+                >
+                  {hostConfig.name}
+                  {"  |  "}
+                  {hostConfig.ip}
+                </Text>
+              </View>
+            </Cover>
           )}
 
           {failed ? (
@@ -1022,7 +997,7 @@ const TerminalComponent = forwardRef<TerminalHandle, TerminalProps>(
               hasConnectionError={false}
             />
           )}
-        </View>
+        </Surface>
 
         <TmuxPickerSheet
           sessions={tmuxPick?.sessions ?? null}
@@ -1061,7 +1036,7 @@ const TerminalComponent = forwardRef<TerminalHandle, TerminalProps>(
             username: hostConfig.username,
           }}
         />
-      </View>
+      </Surface>
     );
   },
 );

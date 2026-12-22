@@ -1,10 +1,8 @@
 import { useState, useCallback } from "react";
 import { View } from "react-native";
 import * as Clipboard from "expo-clipboard";
-import { ShieldIcon, AlertIcon, CopyIcon, CheckIcon } from "@/ui/icons";
-import { Button, Label, Sheet, SheetBody, Text } from "@/ui";
-import { MONO_FONT } from "@/constants/fonts";
-import { useThemeColor } from "@/contexts/ThemeContext";
+import { CopyIcon, CheckIcon } from "@/ui/icons";
+import { Button, Card, Label, Notice, Sheet, SheetBody, Text } from "@/ui";
 import type { HostKeyData } from "@/core/transport/types";
 import { t } from "@/i18n";
 
@@ -31,7 +29,6 @@ function FingerprintRow({
   fingerprint: string;
   keyType: string;
 }) {
-  const color = useThemeColor();
   const [copied, setCopied] = useState(false);
 
   const handleCopy = useCallback(async () => {
@@ -43,38 +40,28 @@ function FingerprintRow({
   }, [fingerprint]);
 
   return (
-    <View>
-      <Label className="mb-1.5">{label}</Label>
-      <View className="border border-border bg-card p-3">
-        <Text className="mb-1.5 text-xs text-muted-foreground">
-          {algorithm.toUpperCase()} ({keyType})
-        </Text>
-        <View className="flex-row items-start gap-2">
-          <Text
-            className="flex-1 text-xs text-foreground"
-            style={{ fontFamily: MONO_FONT, lineHeight: 18 }}
-            selectable
-          >
-            {formatFingerprint(fingerprint)}
+    <View className="gap-1">
+      <Label>{label}</Label>
+      <Card className="gap-2 p-3">
+        <View className="flex-row items-center gap-2">
+          <Text className="min-w-0 flex-1 text-small text-fg-dim">
+            {algorithm.toUpperCase()} ({keyType})
           </Text>
           <Button
-            variant={copied ? "default" : "muted"}
+            variant="normal"
             size="sm"
             onPress={handleCopy}
-            icon={
-              copied ? (
-                <CheckIcon size={12} color={color("accent-brand")} />
-              ) : (
-                <CopyIcon size={12} color={color("muted-foreground")} />
-              )
-            }
+            icon={copied ? <CheckIcon /> : <CopyIcon />}
           >
             {copied
               ? t("dialogs.hostKeyVerificationDialog.copied")
               : t("dialogs.hostKeyVerificationDialog.copy")}
           </Button>
         </View>
-      </View>
+        <Text className="font-mono text-normal text-fg" selectable>
+          {formatFingerprint(fingerprint)}
+        </Text>
+      </Card>
     </View>
   );
 }
@@ -86,7 +73,6 @@ export function HostKeyVerificationDialog({
   onAccept,
   onReject,
 }: HostKeyVerificationDialogProps) {
-  const color = useThemeColor();
   const isChanged = scenario === "changed";
   const hostLabel = data ? `${data.hostname ?? data.ip}:${data.port}` : "";
 
@@ -102,20 +88,13 @@ export function HostKeyVerificationDialog({
           : t("dialogs.hostKeyVerificationDialog.verifyHostKey")
       }
       description={hostLabel}
-      icon={
-        isChanged ? (
-          <AlertIcon size={16} color={color("destructive")} />
-        ) : (
-          <ShieldIcon size={16} color={color("accent-brand")} />
-        )
-      }
       footer={
         <View className="flex-row gap-2">
-          <Button variant="muted" className="flex-1" onPress={onReject}>
+          <Button variant="normal" className="flex-1" onPress={onReject}>
             {t("dialogs.hostKeyVerificationDialog.cancel")}
           </Button>
           <Button
-            variant={isChanged ? "destructive" : "default"}
+            variant={isChanged ? "danger" : "primary"}
             className="flex-1"
             onPress={onAccept}
           >
@@ -126,19 +105,12 @@ export function HostKeyVerificationDialog({
         </View>
       }
     >
+      <Notice tone={isChanged ? "error" : "warn"} lines={0}>
+        {isChanged
+          ? t("dialogs.hostKeyVerificationDialog.theHostSSshKey")
+          : t("dialogs.hostKeyVerificationDialog.youAreConnectingToThis")}
+      </Notice>
       <SheetBody>
-        <View
-          className={`border px-3 py-2.5 ${isChanged ? "border-destructive/40 bg-destructive/10" : "border-accent-brand/30 bg-accent-brand/5"}`}
-        >
-          <Text
-            className={`text-xs ${isChanged ? "text-destructive-text" : "text-accent-text"}`}
-          >
-            {isChanged
-              ? t("dialogs.hostKeyVerificationDialog.theHostSSshKey")
-              : t("dialogs.hostKeyVerificationDialog.youAreConnectingToThis")}
-          </Text>
-        </View>
-
         {data && isChanged && data.oldFingerprint ? (
           <>
             <FingerprintRow

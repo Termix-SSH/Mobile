@@ -1,9 +1,18 @@
 import { useState, useEffect, useCallback } from "react";
 import { View, Linking } from "react-native";
 import * as Clipboard from "expo-clipboard";
-import { ShieldIcon, CopyIcon, CheckIcon, LinkExternalIcon } from "@/ui/icons";
-import { Sheet, SheetBody, Button, Text, Input } from "@/ui";
-import { useThemeColor } from "@/contexts/ThemeContext";
+import { CopyIcon, CheckIcon, LinkExternalIcon } from "@/ui/icons";
+import {
+  Button,
+  Card,
+  Field,
+  IconButton,
+  Input,
+  Label,
+  Sheet,
+  SheetBody,
+  Text,
+} from "@/ui";
 import { showToast } from "@/utils/toast";
 import { t } from "@/i18n";
 
@@ -22,7 +31,6 @@ export function WarpgateDialog({
   onContinue,
   onCancel,
 }: WarpgateDialogProps) {
-  const color = useThemeColor();
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -52,77 +60,56 @@ export function WarpgateDialog({
       scroll
       visible={visible}
       onClose={onCancel}
-      icon={<ShieldIcon size={18} color={color("accent-brand")} />}
       title={t("dialogs.warpgateDialog.warpgateAuthentication")}
       description={t("dialogs.warpgateDialog.authenticateViaTheWarpgatePortal")}
       footer={
-        <View className="flex-1 flex-row flex-wrap gap-2">
-          <Button variant="muted" onPress={onCancel} className="flex-1">
+        <View className="flex-row flex-wrap gap-2">
+          <Button variant="normal" onPress={onCancel} className="flex-1">
             {t("dialogs.warpgateDialog.cancel")}
           </Button>
           <Button
-            variant="muted"
+            variant="normal"
             onPress={handleOpenBrowser}
-            icon={<LinkExternalIcon size={13} color={color("accent-brand")} />}
-            className="flex-1 border-accent-brand/40"
-            textClassName="text-accent-text"
+            icon={<LinkExternalIcon />}
+            className="flex-1"
           >
             {t("dialogs.warpgateDialog.openBrowser")}
           </Button>
-          <Button variant="default" onPress={onContinue} className="flex-1">
+          <Button onPress={onContinue} className="flex-1">
             {t("dialogs.warpgateDialog.continue")}
           </Button>
         </View>
       }
     >
       <SheetBody>
-        {/* Security key - displayed prominently */}
-        <View className="mb-4">
-          <Text className="mb-1.5 text-xs uppercase tracking-wider text-muted-foreground">
-            {t("dialogs.warpgateDialog.securityKey")}
-          </Text>
-          <View className="items-center border border-accent-brand/30 bg-accent-brand/5 px-4 py-3">
-            <Text
-              className="text-2xl text-accent-text"
-              weight="bold"
-              style={{ letterSpacing: 4, fontFamily: "monospace" }}
-            >
+        <View className="gap-1">
+          <Label>{t("dialogs.warpgateDialog.securityKey")}</Label>
+          <Card className="items-center p-3">
+            <Text selectable weight="strong" className="font-mono text-title">
               {securityKey}
             </Text>
-          </View>
+          </Card>
         </View>
-
-        {/* Auth URL */}
-        <View>
-          <Text className="mb-1.5 text-xs uppercase tracking-wider text-muted-foreground">
-            {t("dialogs.warpgateDialog.authUrl")}
-          </Text>
+        <Field label={t("dialogs.warpgateDialog.authUrl")}>
           <Input
             value={url}
             editable={false}
             autoCapitalize="none"
+            className="font-mono"
             trailing={
-              <Button
-                variant={copied ? "default" : "ghost"}
-                size="icon"
-                accessibilityLabel={
+              <IconButton
+                small
+                icon={copied ? CheckIcon : CopyIcon}
+                label={
                   copied
                     ? t("dialogs.warpgateDialog.copied")
                     : t("dialogs.warpgateDialog.copy")
                 }
                 onPress={handleCopy}
-                className="h-8 w-8"
-              >
-                {copied ? (
-                  <CheckIcon size={14} color={color("accent-brand")} />
-                ) : (
-                  <CopyIcon size={14} color={color("muted-foreground")} />
-                )}
-              </Button>
+              />
             }
-            style={{ fontSize: 11 }}
           />
-        </View>
+        </Field>
       </SheetBody>
     </Sheet>
   );

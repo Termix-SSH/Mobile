@@ -1,8 +1,8 @@
-import { useMemo, useSyncExternalStore } from "react";
+import { Fragment, useMemo, useSyncExternalStore } from "react";
 import { Pressable, ScrollView, View } from "react-native";
 import { HistoryIcon } from "@/ui/icons";
-import { Text } from "@/ui";
-import { useUiColors } from "@/contexts/ThemeContext";
+import { Pane, Text, ToolDivider } from "@/ui";
+import { useThemeColor } from "@/contexts/ThemeContext";
 import { suggestCommands, type CommandLineTracker } from "./capture";
 import { t } from "@/i18n";
 
@@ -16,7 +16,7 @@ export function SuggestionStrip({
   history: string[];
   onPick: (rest: string) => void;
 }) {
-  const ui = useUiColors();
+  const color = useThemeColor();
   const line = useSyncExternalStore(
     (l) => tracker.subscribe(l),
     () => tracker.current(),
@@ -25,17 +25,11 @@ export function SuggestionStrip({
   if (items.length === 0) return null;
   const typed = line.trimStart();
   return (
-    <View
-      style={{
-        position: "absolute",
-        left: 0,
-        right: 0,
-        bottom: 0,
-        zIndex: 20,
-        borderTopWidth: 1,
-        borderColor: ui.border,
-        backgroundColor: ui.card,
-      }}
+    <Pane
+      edge="top"
+      tone="frame"
+      className="absolute inset-x-0 bottom-0"
+      style={{ zIndex: 20 }}
     >
       <ScrollView
         horizontal
@@ -43,32 +37,30 @@ export function SuggestionStrip({
         showsHorizontalScrollIndicator={false}
         contentContainerStyle={{ alignItems: "center" }}
       >
-        <View style={{ paddingHorizontal: 8 }}>
-          <HistoryIcon size={13} color={ui.textMuted} />
+        <View className="pl-3 pr-1">
+          <HistoryIcon size={14} color={color("fg-dim")} />
         </View>
-        {items.map((command) => (
-          <Pressable
-            key={command}
-            onPress={() => onPick(command.slice(typed.length))}
-            accessibilityRole="button"
-            accessibilityLabel={t("terminal.history.suggestionStrip.use", {
-              command,
-            })}
-            style={{
-              minHeight: 36,
-              justifyContent: "center",
-              paddingHorizontal: 10,
-              borderLeftWidth: 1,
-              borderColor: ui.border,
-            }}
-          >
-            <Text className="text-xs text-foreground" numberOfLines={1}>
-              <Text className="text-xs text-muted-foreground">{typed}</Text>
-              {command.slice(typed.length)}
-            </Text>
-          </Pressable>
+        {items.map((command, i) => (
+          <Fragment key={command}>
+            {i > 0 ? <ToolDivider /> : null}
+            <Pressable
+              onPress={() => onPick(command.slice(typed.length))}
+              accessibilityRole="button"
+              accessibilityLabel={t("terminal.history.suggestionStrip.use", {
+                command,
+              })}
+              className="min-h-tool-row justify-center px-2"
+            >
+              <Text className="font-mono text-small text-fg" numberOfLines={1}>
+                <Text className="font-mono text-small text-fg-dim">
+                  {typed}
+                </Text>
+                {command.slice(typed.length)}
+              </Text>
+            </Pressable>
+          </Fragment>
         ))}
       </ScrollView>
-    </View>
+    </Pane>
   );
 }

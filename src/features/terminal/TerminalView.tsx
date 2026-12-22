@@ -7,9 +7,9 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { Linking, View } from "react-native";
+import { Linking } from "react-native";
 import { useReduceMotion } from "@/ui/motion";
-import { Touchable } from "@/ui/Touchable";
+import { FloatBox, IconButton, Surface } from "@/ui";
 import { ChevronDownIcon } from "@/ui/icons";
 import {
   TerminalView as NativeTerminalView,
@@ -22,7 +22,7 @@ import {
 } from "@/modules/termix-terminal";
 import { fromBase64 } from "@/modules/termix-ssh/src/base64";
 import { utf8Decode } from "@/core/db/bytes";
-import { useUiColors } from "@/contexts/ThemeContext";
+import { useThemeColor } from "@/contexts/ThemeContext";
 import { useConfirm } from "@/ui/Confirm";
 import { showToast } from "@/utils/toast";
 import type { TerminalSettings } from "./settings";
@@ -102,7 +102,7 @@ export const TerminalView = forwardRef<TerminalViewApi, Props>(
     },
     ref,
   ) {
-    const ui = useUiColors();
+    const color = useThemeColor();
     const still = useReduceMotion();
     const confirm = useConfirm();
     const native = useRef<TerminalViewHandle>(null);
@@ -169,7 +169,7 @@ export const TerminalView = forwardRef<TerminalViewApi, Props>(
       showToast.success(
         fromProgram
           ? t("terminal.terminalView.copiedFromTheTerminal")
-          : "Copied",
+          : t("terminal.terminalView.copied"),
       );
     }, []);
 
@@ -191,7 +191,7 @@ export const TerminalView = forwardRef<TerminalViewApi, Props>(
     );
 
     return (
-      <View style={{ flex: 1, backgroundColor: settings.colors.background }}>
+      <Surface color={settings.colors.background} className="flex-1">
         <NativeTerminalView
           ref={native}
           style={{ flex: 1 }}
@@ -209,7 +209,7 @@ export const TerminalView = forwardRef<TerminalViewApi, Props>(
           bell={settings.bell}
           optionAsMeta={settings.optionAsMeta}
           doubleTapTab={settings.doubleTapTab}
-          accentColor={ui.brand}
+          accentColor={color("accent")}
           onInput={handleInput}
           onResize={onResize}
           onScrollState={setAtBottom}
@@ -227,32 +227,22 @@ export const TerminalView = forwardRef<TerminalViewApi, Props>(
           onShortcut={onShortcut}
         />
         {showScrollButton && !atBottom ? (
-          <Touchable
-            accessibilityRole="button"
-            accessibilityLabel={t("terminal.terminalView.scrollToBottom")}
-            onPress={() => {
-              setAtBottom(true);
-              native.current?.scrollToBottom();
-            }}
-            style={{
-              position: "absolute",
-              right: 14,
-              bottom: 16,
-              width: 40,
-              height: 40,
-              backgroundColor: ui.card,
-              borderWidth: 1,
-              borderColor: ui.brand,
-              alignItems: "center",
-              justifyContent: "center",
-              zIndex: 20,
-              elevation: 6,
-            }}
+          <FloatBox
+            className="absolute bottom-4 right-4"
+            style={{ zIndex: 20 }}
           >
-            <ChevronDownIcon size={20} color={ui.brand} />
-          </Touchable>
+            <IconButton
+              icon={ChevronDownIcon}
+              label={t("terminal.terminalView.scrollToBottom")}
+              focusable={false}
+              onPress={() => {
+                setAtBottom(true);
+                native.current?.scrollToBottom();
+              }}
+            />
+          </FloatBox>
         ) : null}
-      </View>
+      </Surface>
     );
   },
 );

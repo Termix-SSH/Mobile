@@ -64,20 +64,20 @@ export function TmuxPickerSheet({
       {(sessions ?? []).map((s) => (
         <SheetRow
           key={s.name}
-          icon={<StackIcon size={16} color={color("foreground")} />}
+          icon={<StackIcon color={color("fg-dim")} />}
           label={s.name}
           description={sessionDetail(s)}
           onPress={() => onPick(s.name)}
         />
       ))}
       <SheetRow
-        icon={<PlusIcon size={16} color={color("foreground")} />}
+        icon={<PlusIcon color={color("fg-dim")} />}
         label={t("terminal.tmux.tmuxSheets.newSession")}
         onPress={() => onPick("")}
       />
       {allowPlain ? (
         <SheetRow
-          icon={<TerminalIcon size={16} color={color("foreground")} />}
+          icon={<TerminalIcon color={color("fg-dim")} />}
           label={t("terminal.tmux.tmuxSheets.plainShell")}
           onPress={() => onPick(null)}
         />
@@ -116,7 +116,7 @@ export function TmuxWindowsSheet({
         />
       ))}
       <SheetRow
-        icon={<PlusIcon size={16} color={color("foreground")} />}
+        icon={<PlusIcon color={color("fg-dim")} />}
         label={t("terminal.tmux.tmuxSheets.newWindow")}
         onPress={onNew}
       />
