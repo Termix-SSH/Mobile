@@ -7,142 +7,6 @@
   "src/core/api/compat/terminal-settings.ts": {
     "raw-length": 2
   },
-  "src/features/docker/ContainerDetail.tsx": {
-    "raw-color": 19,
-    "raw-length": 3,
-    "scale": 12,
-    "arbitrary": 6,
-    "uppercase": 1,
-    "line": 13
-  },
-  "src/features/docker/Docker.tsx": {
-    "raw-color": 6,
-    "raw-length": 4,
-    "scale": 7,
-    "arbitrary": 1,
-    "line": 6
-  },
-  "src/features/docker/DockerConsole.tsx": {
-    "raw-color": 11,
-    "scale": 5,
-    "line": 6
-  },
-  "src/features/docker/StacksView.tsx": {
-    "raw-color": 15,
-    "raw-length": 6,
-    "scale": 7,
-    "arbitrary": 7,
-    "uppercase": 2,
-    "line": 10
-  },
-  "src/features/host-metrics/HistoryCard.tsx": {
-    "raw-color": 2,
-    "arbitrary": 2
-  },
-  "src/features/host-metrics/ServerStats.tsx": {
-    "raw-color": 3,
-    "raw-length": 3,
-    "scale": 3,
-    "arbitrary": 1,
-    "line": 3
-  },
-  "src/features/host-metrics/widgets/CpuWidget.tsx": {
-    "raw-color": 2,
-    "raw-length": 1,
-    "scale": 1,
-    "arbitrary": 1,
-    "line": 2
-  },
-  "src/features/host-metrics/widgets/DiskWidget.tsx": {
-    "raw-color": 4,
-    "scale": 5,
-    "line": 2
-  },
-  "src/features/host-metrics/widgets/FirewallWidget.tsx": {
-    "raw-color": 2,
-    "scale": 3
-  },
-  "src/features/host-metrics/widgets/GpuWidget.tsx": {
-    "raw-color": 3,
-    "scale": 3,
-    "line": 2
-  },
-  "src/features/host-metrics/widgets/LoginStatsWidget.tsx": {
-    "raw-color": 6,
-    "scale": 7,
-    "uppercase": 1
-  },
-  "src/features/host-metrics/widgets/MemoryWidget.tsx": {
-    "raw-color": 1,
-    "scale": 1
-  },
-  "src/features/host-metrics/widgets/NetworkWidget.tsx": {
-    "raw-color": 4,
-    "scale": 5,
-    "line": 1
-  },
-  "src/features/host-metrics/widgets/PortsWidget.tsx": {
-    "raw-color": 4,
-    "scale": 5
-  },
-  "src/features/host-metrics/widgets/ProcessesWidget.tsx": {
-    "raw-color": 8,
-    "scale": 10
-  },
-  "src/features/host-metrics/widgets/SystemWidget.tsx": {
-    "raw-color": 3,
-    "scale": 4
-  },
-  "src/features/host-metrics/widgets/TemperatureWidget.tsx": {
-    "raw-color": 3,
-    "scale": 3
-  },
-  "src/features/host-metrics/widgets/UptimeWidget.tsx": {
-    "raw-color": 1,
-    "scale": 1
-  },
-  "src/features/host-metrics/widgets/WidgetCard.tsx": {
-    "raw-color": 6,
-    "scale": 4,
-    "arbitrary": 1,
-    "uppercase": 1,
-    "line": 6
-  },
-  "src/features/host-transfer/HostShare.tsx": {
-    "raw-color": 1,
-    "raw-length": 2,
-    "scale": 1
-  },
-  "src/features/host-transfer/HostTransfer.tsx": {
-    "raw-color": 4,
-    "raw-length": 2,
-    "scale": 4,
-    "line": 2
-  },
-  "src/features/host-transfer/ImportPanel.tsx": {
-    "raw-color": 8,
-    "scale": 5,
-    "line": 5
-  },
-  "src/features/host-transfer/QrCode.tsx": {
-    "line": 1
-  },
-  "src/features/host-transfer/ScanSheet.tsx": {
-    "raw-color": 2,
-    "scale": 1,
-    "line": 2
-  },
-  "src/features/operations/Approvals.tsx": {
-    "raw-color": 2,
-    "raw-length": 2,
-    "scale": 3,
-    "line": 2
-  },
-  "src/features/operations/HostActions.tsx": {
-    "raw-color": 3,
-    "scale": 5,
-    "line": 2
-  },
   "src/features/plugin-webview/ForeignParts.tsx": {
     "raw-length": 2
   },
@@ -150,61 +14,6 @@
     "raw-color": 3,
     "scale": 1,
     "line": 3
-  },
-  "src/features/services/JournalView.tsx": {
-    "raw-color": 3,
-    "raw-length": 3,
-    "arbitrary": 3,
-    "line": 2
-  },
-  "src/features/services/Services.tsx": {
-    "raw-color": 5,
-    "raw-length": 3,
-    "scale": 5,
-    "arbitrary": 1,
-    "line": 4
-  },
-  "src/features/services/UnitDetailView.tsx": {
-    "raw-color": 11,
-    "raw-length": 3,
-    "scale": 6,
-    "arbitrary": 4,
-    "line": 10
-  },
-  "src/features/snippets/HostPicker.tsx": {
-    "raw-color": 3,
-    "scale": 3,
-    "line": 2
-  },
-  "src/features/snippets/RunOnHostsSheet.tsx": {
-    "raw-color": 6,
-    "raw-length": 1,
-    "scale": 4,
-    "line": 2
-  },
-  "src/features/snippets/SnippetTransferSheet.tsx": {
-    "raw-color": 5,
-    "scale": 4,
-    "line": 2
-  },
-  "src/features/tunnels/HostTunnelsSection.tsx": {
-    "raw-color": 5,
-    "scale": 6,
-    "line": 5
-  },
-  "src/features/tunnels/TunnelCard.tsx": {
-    "raw-color": 17,
-    "scale": 12,
-    "arbitrary": 6,
-    "uppercase": 2,
-    "line": 14
-  },
-  "src/features/tunnels/TunnelManager.tsx": {
-    "raw-color": 2,
-    "raw-length": 3,
-    "scale": 2,
-    "arbitrary": 3,
-    "uppercase": 1
   },
   "src/screens/accounts/AccountSwitcher.tsx": {
     "raw-color": 1,
@@ -296,12 +105,6 @@
     "uppercase": 2,
     "line": 10
   },
-  "src/screens/settings/Snippets.tsx": {
-    "raw-color": 28,
-    "scale": 16,
-    "arbitrary": 1,
-    "line": 25
-  },
   "src/screens/settings/Sync.tsx": {
     "raw-color": 15,
     "raw-length": 2,
@@ -316,12 +119,6 @@
     "arbitrary": 2,
     "uppercase": 1,
     "line": 15
-  },
-  "src/screens/settings/TwoFactorAuth.tsx": {
-    "raw-color": 14,
-    "raw-length": 5,
-    "scale": 9,
-    "line": 9
   },
   "src/screens/settings/controls/AccountControls.tsx": {
     "raw-color": 7,

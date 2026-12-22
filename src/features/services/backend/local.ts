@@ -24,6 +24,8 @@ import {
 } from "@termix-ssh/plugin-sdk/host-scripts";
 import type { ExecRunner } from "@/core/exec";
 import { Utf8Stream } from "@/core/transport/local/LocalShell";
+import { showcaseServices } from "@/showcase/backends";
+import { SHOWCASE } from "@/showcase/enabled";
 import type { HostServices, JournalFilter, ServicesBackend } from "./types";
 
 /** Splits a stream into lines, keeping a cut line for the next chunk. */
@@ -50,6 +52,7 @@ const VERB: Record<string, string> = {
 export function createLocalServicesBackend(
   runner: ExecRunner,
 ): ServicesBackend {
+  if (SHOWCASE) return showcaseServices();
   let init: InitSystem | null = null;
 
   async function detect(signal?: AbortSignal): Promise<HostServices> {

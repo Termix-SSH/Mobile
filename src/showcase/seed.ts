@@ -30,6 +30,23 @@ const ssh = (
   ...extra,
 });
 
+const tunnel = (
+  sourcePort: number,
+  endpointPort: number,
+  targetHost: string,
+  autoStart: boolean,
+  mode: "local" | "dynamic" = "local",
+) => ({
+  scope: "c2s" as const,
+  mode,
+  sourcePort,
+  endpointPort,
+  targetHost,
+  maxRetries: 3,
+  retryInterval: 10,
+  autoStart,
+});
+
 /** A small homelab plus a few production boxes. */
 export const SEED_HOSTS: SeedHost[] = [
   ssh("web-01", "10.20.1.11", "Prod / Web", {
@@ -37,6 +54,13 @@ export const SEED_HOSTS: SeedHost[] = [
     icon: "globe",
     pin: true,
     enableDocker: true,
+    enableServices: true,
+    enableTunnel: true,
+    tunnelConnections: [
+      tunnel(5432, 5432, "localhost", true),
+      tunnel(8080, 80, "localhost", false),
+      tunnel(1080, 0, "", false, "dynamic"),
+    ],
     tags: ["nginx", "prod"],
   }),
   ssh("web-02", "10.20.1.12", "Prod / Web", {

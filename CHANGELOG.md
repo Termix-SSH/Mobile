@@ -49,6 +49,8 @@
 - Remote desktop has its keys, keyboard button and settings in one row on top
 - The terminal's search bar, reconnect line, key row and login questions look like the rest of the app
 - Key rows: rename and remove are in the menu of a row or group
+- Docker, tunnels, services, stats, host actions, run history, import and export and two factor sign in have the new look, with each row's actions in its menu
+- Snippets: tap one to read it, hold it to edit. On tablets the snippet shows beside the list
 
 ### Removed
 

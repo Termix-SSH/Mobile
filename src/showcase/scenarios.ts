@@ -195,6 +195,41 @@ export const SCENARIOS: Scenario[] = [
     setup: async (ctl) => ctl.open(ctl.host(DOCKER_HOST), "docker"),
   },
   {
+    id: "tunnels",
+    setup: async (ctl) => ctl.open(ctl.host(MAIN_HOST), "tunnel"),
+  },
+  {
+    id: "services",
+    setup: async (ctl) => ctl.open(ctl.host(MAIN_HOST), "services"),
+  },
+  {
+    id: "host-actions",
+    setup: async (ctl) => {
+      router.push({
+        pathname: "/tabs/settings/HostActions" as never,
+        params: { id: String(ctl.host(MAIN_HOST).id) },
+      });
+    },
+  },
+  {
+    id: "approvals",
+    setup: async () => {
+      router.push("/tabs/settings/Approvals" as never);
+    },
+  },
+  {
+    id: "run-history",
+    setup: async () => {
+      router.push("/tabs/settings/RunHistory" as never);
+    },
+  },
+  {
+    id: "host-transfer",
+    setup: async () => {
+      router.push("/tabs/settings/HostTransfer" as never);
+    },
+  },
+  {
     id: "snippets",
     setup: async () => {
       router.push("/tabs/settings/Snippets" as never);

@@ -2,6 +2,10 @@ import type { ContainerCounts } from "@termix-ssh/plugin-sdk/host-scripts";
 import type { MetricPoint } from "@/core/data/types";
 import type { ExecRunner } from "@/core/exec";
 import type { DockerContainer, ServerMetrics } from "@/types";
+import type {
+  ServicesBackend,
+  UnitSummary,
+} from "@/features/services/backend/types";
 import type { DockerBackend } from "@/features/docker/backend/types";
 import type {
   FileBackend,
@@ -295,5 +299,68 @@ export function showcaseFiles(): FileBackend {
     uploadedBytes: async () => 0,
     trash: null,
     close: () => {},
+  };
+}
+
+const UNITS: UnitSummary[] = [
+  ["nginx.service", "A high performance web server", "active", "running"],
+  ["postgresql.service", "PostgreSQL RDBMS", "active", "running"],
+  ["ssh.service", "OpenBSD Secure Shell server", "active", "running"],
+  [
+    "docker.service",
+    "Docker Application Container Engine",
+    "active",
+    "running",
+  ],
+  ["certbot.service", "Certbot renewal", "inactive", "dead"],
+  ["backup.service", "Nightly restic backup", "failed", "failed"],
+  ["fail2ban.service", "Fail2Ban Service", "active", "running"],
+].map(([name, description, active, sub]) => ({
+  name,
+  description,
+  load: "loaded",
+  active,
+  sub,
+  type: "service",
+  fileState: "enabled",
+  preset: "enabled",
+}));
+
+export function showcaseServices(): ServicesBackend {
+  const entries = [
+    "Started A high performance web server.",
+    "Reloading configuration files.",
+    "Accepted publickey for admin from 10.20.0.5",
+  ].map((message, i) => ({
+    time: (NOW_S - (3 - i) * 60) * 1000,
+    priority: 6,
+    unit: "nginx.service",
+    ident: "nginx",
+    pid: "988",
+    message,
+  }));
+  return {
+    status: async () => ({
+      init: "systemd",
+      version: "257",
+      os: "Debian GNU/Linux 13",
+      hostname: "web-01",
+      root: true,
+      journal: true,
+      failed: 1,
+    }),
+    units: async () => UNITS,
+    unit: async (name) => ({
+      name,
+      props: {
+        Description: UNITS.find((u) => u.name === name)?.description ?? name,
+        ActiveState: "active",
+        SubState: "running",
+      },
+      status: `${name}: active (running)`,
+    }),
+    action: async () => "active",
+    journal: async () => entries,
+    follow: () => ({ stop: () => {} }),
   };
 }
