@@ -54,6 +54,9 @@ jest.mock("expo-router", () => ({
   },
 }));
 jest.mock("@/screens/shell/navigate", () => ({ openTab: jest.fn() }));
+jest.mock("react-native-safe-area-context", () => ({
+  useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
+}));
 jest.mock("@/screens/shell/MainScreen", () => ({
   MainScreen: ({ children, overlay }: any) => (
     <>
@@ -216,8 +219,8 @@ test("a book fold puts the gap between the columns on the crease", async () => {
   }
   // A phone too small for two flat columns still gets one per half.
   expect(texts()).toEqual(["sessions", "wake on", "snippets on"]);
-  expect(screen.getByTestId("home-column-0")).toHaveStyle({ width: 332 });
-  expect(screen.getByTestId("home-column-1")).toHaveStyle({ flex: 1 });
+  expect(screen.getByTestId("home-columns-0")).toHaveStyle({ width: 332 });
+  expect(screen.getByTestId("home-columns-1")).toHaveStyle({ flex: 1 });
   expect(row).toHaveStyle({ gap: 24 });
 });
 
@@ -225,7 +228,7 @@ test("edit mode reorders and hides, and the layout is saved", async () => {
   mockFeatureCards = [card("snippets", 70), card("wake", 85)];
   await render(<Home />);
   await screen.findByText("wake on");
-  await fireEvent.press(screen.getByText("Edit Home"));
+  await fireEvent.press(screen.getByLabelText("Edit Home"));
 
   await fireEvent.press(screen.getByLabelText("Show snippets card"));
   await act(async () => {
@@ -261,7 +264,7 @@ test("reset asks first, then brings back the default", async () => {
   await screen.findByText("sessions");
   expect(texts()).toEqual(["sessions"]);
 
-  await fireEvent.press(screen.getByText("Edit Home"));
+  await fireEvent.press(screen.getByLabelText("Edit Home"));
   await fireEvent.press(screen.getByText("Reset to default"));
   expect(mockConfirm).toHaveBeenCalled();
   await screen.findByText("snippets on");

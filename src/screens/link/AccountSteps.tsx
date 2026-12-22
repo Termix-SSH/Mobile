@@ -1,8 +1,6 @@
 import { useState } from "react";
-import { Pressable, View } from "react-native";
-import { EyeIcon, EyeClosedIcon } from "@/ui/icons";
-import { Button, Field, Input, Text } from "@/ui";
-import { useThemeColor } from "@/contexts/ThemeContext";
+import { View } from "react-native";
+import { Button, Field, Input, PasswordInput, Text } from "@/ui";
 import type { AccountClient } from "@/core/api/AccountClient";
 import { toast } from "@/utils/toast";
 import { t } from "@/i18n";
@@ -11,12 +9,22 @@ export function errorText(e: any, fallback: string): string {
   return e?.response?.data?.error || e?.message || fallback;
 }
 
-export function StepCard({ children }: { children: React.ReactNode }) {
-  return (
-    <View className="w-full max-w-md gap-4 border border-border bg-card p-5">
-      {children}
-    </View>
-  );
+export const PASSWORD = {
+  placeholder: "Password",
+  importantForAutofill: "yes",
+  returnKeyType: "go",
+  autoComplete: "current-password",
+  textContentType: "password",
+} as const;
+
+const NEW_PASSWORD = {
+  ...PASSWORD,
+  autoComplete: "new-password",
+  textContentType: "newPassword",
+} as const;
+
+export function StepBody({ children }: { children: React.ReactNode }) {
+  return <View className="w-full gap-3">{children}</View>;
 }
 
 export function TextLink({
@@ -29,70 +37,9 @@ export function TextLink({
   tone?: "muted" | "brand";
 }) {
   return (
-    <Pressable
-      onPress={onPress}
-      accessibilityRole="button"
-      className="min-h-11 justify-center px-1"
-    >
-      <Text
-        className={`text-xs ${tone === "brand" ? "text-accent-text" : "text-muted-foreground"}`}
-      >
-        {label}
-      </Text>
-    </Pressable>
-  );
-}
-
-export function PasswordInput({
-  value,
-  onChangeText,
-  placeholder = "Password",
-  editable = true,
-  onSubmitEditing,
-  newPassword,
-}: {
-  value: string;
-  onChangeText: (v: string) => void;
-  placeholder?: string;
-  editable?: boolean;
-  onSubmitEditing?: () => void;
-  newPassword?: boolean;
-}) {
-  const color = useThemeColor();
-  const [show, setShow] = useState(false);
-  return (
-    <Input
-      placeholder={placeholder}
-      value={value}
-      onChangeText={onChangeText}
-      secureTextEntry={!show}
-      autoCapitalize="none"
-      autoCorrect={false}
-      autoComplete={newPassword ? "new-password" : "current-password"}
-      textContentType={newPassword ? "newPassword" : "password"}
-      importantForAutofill="yes"
-      editable={editable}
-      onSubmitEditing={onSubmitEditing}
-      returnKeyType="go"
-      trailing={
-        <Pressable
-          onPress={() => setShow((s) => !s)}
-          hitSlop={10}
-          accessibilityRole="button"
-          accessibilityLabel={
-            show
-              ? t("link.accountSteps.hidePassword")
-              : t("link.accountSteps.showPassword")
-          }
-        >
-          {show ? (
-            <EyeClosedIcon size={16} color={color("muted-foreground")} />
-          ) : (
-            <EyeIcon size={16} color={color("muted-foreground")} />
-          )}
-        </Pressable>
-      }
-    />
+    <Button variant={tone === "brand" ? "link" : "ghost"} onPress={onPress}>
+      {label}
+    </Button>
   );
 }
 
@@ -138,14 +85,14 @@ export function SignupStep({
   };
 
   return (
-    <StepCard>
-      <View className="gap-1">
-        <Text weight="medium" className="text-sm text-foreground">
+    <StepBody>
+      <View>
+        <Text weight="strong" className="text-large">
           {firstUser
             ? t("link.accountSteps.makeTheAdminAccount")
             : t("link.accountSteps.makeAnAccount")}
         </Text>
-        <Text className="text-meta text-muted-foreground">
+        <Text className="text-normal text-fg-dim">
           {firstUser
             ? t("link.accountSteps.thisIsTheFirstAccount")
             : t("link.accountSteps.pickAUsernameAndPassword")}
@@ -169,7 +116,7 @@ export function SignupStep({
           value={password}
           onChangeText={setPassword}
           editable={!busy}
-          newPassword
+          {...NEW_PASSWORD}
         />
       </Field>
       <Field label={t("link.accountSteps.passwordAgain")}>
@@ -178,10 +125,10 @@ export function SignupStep({
           onChangeText={setConfirm}
           editable={!busy}
           onSubmitEditing={submit}
-          newPassword
+          {...NEW_PASSWORD}
         />
       </Field>
-      <Button size="lg" loading={busy} onPress={submit}>
+      <Button loading={busy} onPress={submit}>
         {t("link.accountSteps.makeAccount")}
       </Button>
       <TextLink
@@ -192,7 +139,7 @@ export function SignupStep({
         }
         onPress={onBack}
       />
-    </StepCard>
+    </StepBody>
   );
 }
 
@@ -258,13 +205,13 @@ export function ResetStep({
       : toast.error(t("link.accountSteps.useAtLeast6Characters"));
 
   return (
-    <StepCard>
-      <Text weight="medium" className="text-sm text-foreground">
+    <StepBody>
+      <Text weight="strong" className="text-large">
         {t("link.accountSteps.resetPassword")}
       </Text>
       {phase === "request" ? (
         <>
-          <Text className="text-meta text-muted-foreground">
+          <Text className="text-normal text-fg-dim">
             {t("link.accountSteps.enterYourUsernameTheServer")}
           </Text>
           <Field label={t("link.accountSteps.username")}>
@@ -278,13 +225,13 @@ export function ResetStep({
               onSubmitEditing={request}
             />
           </Field>
-          <Button size="lg" loading={busy} onPress={request}>
+          <Button loading={busy} onPress={request}>
             {t("link.accountSteps.sendResetCode")}
           </Button>
         </>
       ) : phase === "code" ? (
         <>
-          <Text className="text-meta text-muted-foreground">
+          <Text className="text-normal text-fg-dim">
             {t("link.accountSteps.enterThe6DigitCode")}
           </Text>
           <Field label={t("link.accountSteps.resetCode")}>
@@ -297,7 +244,7 @@ export function ResetStep({
               onSubmitEditing={verify}
             />
           </Field>
-          <Button size="lg" loading={busy} onPress={verify}>
+          <Button loading={busy} onPress={verify}>
             {t("link.accountSteps.checkCode")}
           </Button>
         </>
@@ -309,15 +256,15 @@ export function ResetStep({
               onChangeText={setPassword}
               editable={!busy}
               onSubmitEditing={save}
-              newPassword
+              {...NEW_PASSWORD}
             />
           </Field>
-          <Button size="lg" loading={busy} onPress={save}>
+          <Button loading={busy} onPress={save}>
             {t("link.accountSteps.saveNewPassword")}
           </Button>
         </>
       )}
       <TextLink label={t("link.accountSteps.backToSignIn")} onPress={onDone} />
-    </StepCard>
+    </StepBody>
   );
 }

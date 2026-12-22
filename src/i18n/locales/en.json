@@ -936,7 +936,10 @@
     "dockerCard": {
       "dockerDidNotAnswer": "Docker did not answer",
       "docker": "Docker",
-      "noContainers": "No containers"
+      "noContainers": "No containers",
+      "running": "running",
+      "stopped": "stopped",
+      "unhealthy": "unhealthy"
     },
     "dockerConsole": {
       "attachingTo": "Attaching to {{name}}...",
@@ -1226,7 +1229,8 @@
     "homepageCard": {
       "serviceLinks": "Service links",
       "openInHomepage": "Open in Homepage",
-      "thisWidgetOnlyShowsOn": "This widget only shows on the full page."
+      "thisWidgetOnlyShowsOn": "This widget only shows on the full page.",
+      "open": "Open"
     },
     "register": {
       "serviceLinks": "Service links",
@@ -1242,7 +1246,8 @@
         "noUrlSet": "No URL set.",
         "couldNotLoadTheData": "Could not load the data.",
         "noPictureSet": "No picture set.",
-        "badResponse": "bad response"
+        "badResponse": "bad response",
+        "feelsLike": "feels {{feels}}°"
       },
       "services": "Services",
       "service": "Service",
@@ -1287,7 +1292,11 @@
       },
       "time": {
         "noDateSet": "No date set.",
-        "timeIsUp": "Time is up"
+        "timeIsUp": "Time is up",
+        "days": "days",
+        "hours": "hours",
+        "min": "min",
+        "sec": "sec"
       }
     }
   },
@@ -1850,7 +1859,8 @@
     },
     "snippetsCard": {
       "snippets": "Snippets",
-      "run": "Run {{name}}"
+      "run": "Run {{name}}",
+      "all": "All"
     },
     "snippetTransferSheet": {
       "thereAreNoSnippetsTo": "There are no snippets to export",
@@ -2217,9 +2227,7 @@
     "updateRequired": {
       "loadingVersionInformation": "Loading version information…",
       "updateAvailable": "Update Available",
-      "newVersionAvailable": "New version available",
       "aNewerVersionOfThe": "A newer version of the mobile app is available. Some features may not work correctly until you update.",
-      "versionInformation": "Version Information",
       "installed": "Installed",
       "latest": "Latest",
       "unknown": "Unknown",
@@ -2309,7 +2317,8 @@
       },
       "alertsCard": {
         "notifications": "Notifications",
-        "seeAll": "See all"
+        "seeAll": "See all",
+        "unread": "{{count}} unread"
       },
       "server": "Server",
       "openSessions": "Open sessions",
@@ -2347,11 +2356,15 @@
         "hosts": "Hosts",
         "online": "Online",
         "offline": "Offline",
-        "logins": "Logins"
+        "logins": "Logins",
+        "updateAvailable": "Update available",
+        "healthy": "Healthy",
+        "error": "Error"
       },
       "sessionsCard": {
         "openSessions": "Open sessions",
-        "connected": "Connected"
+        "connected": "Connected",
+        "all": "All"
       }
     },
     "resetHome": "Reset Home?",
@@ -2775,8 +2788,6 @@
   },
   "link": {
     "accountSteps": {
-      "hidePassword": "Hide password",
-      "showPassword": "Show password",
       "enterAUsernameAndPassword": "Enter a username and password",
       "useAtLeast6Characters": "Use at least 6 characters for the password",
       "thePasswordsDonTMatch": "The passwords don't match",
@@ -2945,12 +2956,8 @@
   },
   "palette": {
     "commandPalette": {
-      "searchHostsSnippetsActions": "Search hosts, snippets, actions",
-      "clearSearch": "Clear search",
       "nothingMatches": "Nothing matches",
-      "typeToSearch": "Type to search",
-      "findAHostToConnect": "Find a host to connect, a snippet, a setting or an action.",
-      "suggested": "Suggested | {{value}}"
+      "typeToSearch": "Type to search"
     },
     "usePaletteItems": {
       "runIn": "Run in {{title}}",
@@ -2968,7 +2975,8 @@
       "hosts": "Hosts",
       "snippets": "Snippets",
       "actions": "Actions",
-      "settings": "Settings"
+      "settings": "Settings",
+      "pages": "Pages"
     }
   },
   "settings": {
@@ -3672,7 +3680,6 @@
     "hostPicker": {
       "pickAHost": "Pick a host",
       "searchHosts": "Search hosts",
-      "clearSearch": "Clear search",
       "noHostsMatch": "No hosts match",
       "noHostsCanUseThis": "No hosts can use this",
       "turnItOnForA": "Turn it on for a host in the host editor."
@@ -3680,7 +3687,9 @@
     "noToolsHereYet": "No tools here yet",
     "onAHost": "On a host",
     "saved": "Saved",
-    "fromYourServer": "From your server"
+    "fromYourServer": "From your server",
+    "pinToSidebar": "Pin to sidebar",
+    "unpinFromSidebar": "Unpin from sidebar"
   },
   "ui": {
     "spinner": {

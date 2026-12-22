@@ -7,7 +7,7 @@ import { t } from "@/i18n";
 export const PIN_LENGTH = 4;
 
 const KEY =
-  "items-center justify-center rounded-pane border border-line bg-frame active:bg-hover";
+  "items-center justify-center rounded-control border border-line bg-hover active:bg-selected";
 const KEY_SIZE = { width: 64, height: 64 };
 
 /**

@@ -1,5 +1,4 @@
 import { useCallback, useState } from "react";
-import { View } from "react-native";
 import { PulseIcon, TerminalIcon } from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useClient } from "@/core/accounts";
@@ -7,7 +6,7 @@ import { features } from "@/core/features";
 import { usePoll } from "@/core/exec";
 import type { HomeCardProps } from "@/core/features/types";
 import type { RecentActivityItem } from "@/types";
-import { ListRow, Text } from "@/ui";
+import { ListRow } from "@/ui";
 import { ago } from "@/utils/ago";
 import { HomeCard } from "../HomeCard";
 import { useHomeData } from "../HomeData";
@@ -73,40 +72,32 @@ export function ActivityCard({ accountId, active, refreshKey }: HomeCardProps) {
     restartKey: refreshKey,
   });
 
-  if (!client || !items || items.length === 0) return null;
-  const muted = color("muted-foreground");
+  if (!client || items?.length === 0) return null;
+  const muted = color("fg-dim");
 
   return (
     <HomeCard
       title={t("home.cards.activityCard.recentActivity")}
       icon={PulseIcon}
+      loading={!items}
     >
-      <View>
-        {items.map((item, index) => {
-          const host = hosts.find(
-            (h) => (h.serverId ?? h.id) === item.hostId || h.id === item.hostId,
-          );
-          const { icon: Icon, label } = describe(item.type);
-          return (
-            <ListRow
-              key={`${item.id}`}
-              index={index}
-              title={item.hostName}
-              icon={<Icon size={16} color={muted} />}
-              meta={
-                <Text className="text-meta text-muted-foreground">
-                  {label}
-                  {" | "}
-                  {ago(item.timestamp)}
-                </Text>
-              }
-              onPress={
-                host ? () => openHostAs(host, tabTypeOf(item.type)) : undefined
-              }
-            />
-          );
-        })}
-      </View>
+      {items?.map((item) => {
+        const host = hosts.find(
+          (h) => (h.serverId ?? h.id) === item.hostId || h.id === item.hostId,
+        );
+        const { icon: Icon, label } = describe(item.type);
+        return (
+          <ListRow
+            key={`${item.id}`}
+            title={item.hostName}
+            icon={<Icon size={16} color={muted} />}
+            meta={`${label} | ${ago(item.timestamp)}`}
+            onPress={
+              host ? () => openHostAs(host, tabTypeOf(item.type)) : undefined
+            }
+          />
+        );
+      })}
     </HomeCard>
   );
 }

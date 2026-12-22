@@ -8,6 +8,10 @@ export interface ShowcaseRequests {
   sideList: string;
   /** Opens a file of the folder on show, by name. */
   openFile: string;
+  /** Puts Home in its edit mode. */
+  editHome: null;
+  /** Draws a first run or lock screen over the app. */
+  cover: "welcome" | "lock";
 }
 
 type Listener = (value: never) => void;

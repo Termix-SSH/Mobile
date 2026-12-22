@@ -51,15 +51,15 @@ export function ServicesCard({ host, accountId, active }: DashboardCardProps) {
     >
       {status ? (
         status.init === "none" ? (
-          <Text className="text-[11px] text-muted-foreground">
+          <Text className="text-small text-fg-dim">
             {t("services.servicesCard.noSystemdOrOpenrc")}
           </Text>
         ) : status.failed > 0 ? (
-          <Text weight="bold" className="text-sm text-destructive-text">
+          <Text weight="strong" className="text-normal text-error">
             {t("services.servicesCard.failed", { failed: status.failed })}
           </Text>
         ) : (
-          <Text className="text-sm text-foreground">
+          <Text className="text-normal">
             {t("services.servicesCard.allRunning")}
           </Text>
         )

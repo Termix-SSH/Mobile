@@ -48,14 +48,14 @@ test("shows suggestions, filters as you type and runs a result", async () => {
   expect(screen.queryByText("Add host")).toBeNull();
 
   await fireEvent.changeText(
-    screen.getByPlaceholderText("Search hosts, snippets, actions"),
+    screen.getByPlaceholderText("Find anything"),
     "add",
   );
   expect(screen.queryByText("web-prod")).toBeNull();
   expect(screen.getByText("Add host")).toBeTruthy();
 
   await fireEvent.changeText(
-    screen.getByPlaceholderText("Search hosts, snippets, actions"),
+    screen.getByPlaceholderText("Find anything"),
     "10.0",
   );
   await fireEvent.press(screen.getByText("web-prod"));

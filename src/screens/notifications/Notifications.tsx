@@ -1,30 +1,34 @@
 import { useCallback, useEffect, useState } from "react";
 import { RefreshControl, ScrollView, View } from "react-native";
-import { Spinner } from "@/ui/Spinner";
 import { useRouter } from "expo-router";
 import { BellIcon, CheckIcon, ChecklistIcon, TrashIcon } from "@/ui/icons";
 import { Screen } from "@/components/Screen";
-import { useThemeColor } from "@/contexts/ThemeContext";
 import { useActiveClient } from "@/core/accounts";
 import type { AlertItem } from "@/core/api/modules/alerts";
 import { setUnread } from "@/screens/notifications/unread";
+import { showcaseInbox } from "@/showcase/alerts";
 import { toast } from "@/utils/toast";
 import {
+  ActionRow,
   Button,
   EmptyState,
+  IconButton,
   ListRow,
-  ListRowAction,
-  Tabs,
+  LoadingState,
+  Segmented,
+  Text,
   type ListRowTone,
+  type MenuItem,
 } from "@/ui";
+import { useBottomInset } from "@/ui/bottom-inset";
 import { t } from "@/i18n";
 
 const TONE: Record<string, ListRowTone> = {
-  critical: "destructive",
-  error: "destructive",
-  warning: "warning",
-  success: "success",
-  info: "brand",
+  critical: "error",
+  error: "error",
+  warning: "warn",
+  success: "ok",
+  info: "accent",
 };
 
 type Filter = "unread" | "all";
@@ -32,9 +36,9 @@ type Filter = "unread" | "all";
 /** The server's alerts for this user, newest first. */
 export default function Notifications() {
   const router = useRouter();
-  const color = useThemeColor();
-  const muted = color("muted-foreground");
-  const client = useActiveClient();
+  const bottom = useBottomInset();
+  const active = useActiveClient();
+  const client = active ?? showcaseInbox;
   const [view, setView] = useState<Filter>("unread");
   const [items, setItems] = useState<AlertItem[] | null>(null);
   const [error, setError] = useState("");
@@ -96,30 +100,39 @@ export default function Notifications() {
 
   const hasUnread = (items ?? []).some((a) => !a.read);
 
+  const menu = (item: AlertItem): MenuItem[] => [
+    ...(item.read
+      ? []
+      : [
+          {
+            id: "read",
+            label: t("notifications.markRead"),
+            icon: CheckIcon,
+            onPress: () => markRead(item),
+          },
+        ]),
+    ...(canDelete
+      ? [
+          {
+            id: "delete",
+            label: t("notifications.delete"),
+            icon: TrashIcon,
+            destructive: true,
+            onPress: () => remove(item),
+          },
+        ]
+      : []),
+  ];
+
   return (
-    <Screen
-      title={t("notifications.notifications")}
-      onBack={() => router.back()}
-      headerRight={
-        <View className="flex-row items-center gap-1">
-          <Button
-            variant="ghost"
-            size="icon"
-            accessibilityLabel={t("notifications.markAllRead")}
-            disabled={busy || !hasUnread}
-            onPress={() =>
-              void run(
-                () => client!.api.alerts.markRead("all"),
-                t("notifications.couldNotMarkRead"),
-              )
-            }
-            icon={<ChecklistIcon size={18} color={muted} />}
-          />
-          {canDelete ? (
-            <Button
-              variant="ghost"
-              size="icon"
-              accessibilityLabel={t("notifications.clearReadNotifications")}
+    <Screen title={t("notifications.notifications")} onBack={router.back}>
+      <ActionRow
+        fit
+        end={
+          canDelete ? (
+            <IconButton
+              icon={TrashIcon}
+              label={t("notifications.clearReadNotifications")}
               disabled={busy}
               onPress={() =>
                 void run(
@@ -127,34 +140,44 @@ export default function Notifications() {
                   t("notifications.couldNotClear"),
                 )
               }
-              icon={<TrashIcon size={18} color={muted} />}
             />
-          ) : null}
-        </View>
-      }
-    >
-      {canDelete ? (
-        <View className="px-3 pt-3">
-          <Tabs
-            value={view}
-            onChange={(next) => {
-              if (next === view) return;
-              setItems(null);
-              setView(next);
-            }}
-            options={[
-              { id: "unread", label: t("notifications.unread2") },
-              { id: "all", label: t("notifications.all") },
-            ]}
-          />
-        </View>
-      ) : null}
+          ) : null
+        }
+      >
+        <Button
+          disabled={busy || !hasUnread}
+          icon={<ChecklistIcon />}
+          onPress={() =>
+            void run(
+              () => client!.api.alerts.markRead("all"),
+              t("notifications.couldNotMarkRead"),
+            )
+          }
+        >
+          {t("notifications.markAllRead")}
+        </Button>
+        {canDelete ? (
+          <View className="min-w-0 max-w-form-label flex-1">
+            <Segmented
+              value={view}
+              onChange={(next) => {
+                if (next === view) return;
+                setItems(null);
+                setView(next);
+              }}
+              options={[
+                { value: "unread", label: t("notifications.unread2") },
+                { value: "all", label: t("notifications.all") },
+              ]}
+            />
+          </View>
+        ) : null}
+      </ActionRow>
       {items === null ? (
-        <View className="flex-1 items-center justify-center">
-          <Spinner size="large" color={color("accent-brand")} />
-        </View>
+        <LoadingState />
       ) : (
         <ScrollView
+          contentContainerStyle={{ paddingBottom: bottom }}
           refreshControl={
             <RefreshControl
               refreshing={refreshing}
@@ -165,7 +188,6 @@ export default function Notifications() {
               }}
             />
           }
-          contentContainerStyle={{ paddingTop: 12 }}
         >
           {error ? (
             <EmptyState title={error} />
@@ -179,42 +201,25 @@ export default function Notifications() {
               }
             />
           ) : (
-            items.map((item, index) => (
+            items.map((item) => (
               <ListRow
                 key={item.id}
-                index={index}
-                tone={TONE[item.severity] ?? "muted"}
+                tone={TONE[item.severity] ?? "off"}
                 dimmed={item.read}
                 title={item.title}
-                meta={[
-                  item.message,
-                  item.createdAt
-                    ? new Date(item.createdAt).toLocaleString()
-                    : null,
-                ]
-                  .filter(Boolean)
-                  .join(" | ")}
-                trailing={
-                  <View className="flex-row items-center">
-                    {!item.read ? (
-                      <ListRowAction
-                        label={t("notifications.markRead")}
-                        onPress={() => markRead(item)}
-                      >
-                        <CheckIcon size={15} color={muted} />
-                      </ListRowAction>
-                    ) : null}
-                    {canDelete ? (
-                      <ListRowAction
-                        label={t("notifications.delete")}
-                        tone="destructive"
-                        onPress={() => remove(item)}
-                      >
-                        <TrashIcon size={15} color={muted} />
-                      </ListRowAction>
-                    ) : null}
-                  </View>
+                meta={
+                  <Text numberOfLines={2} className="text-small text-fg-dim">
+                    {[
+                      item.message,
+                      item.createdAt
+                        ? new Date(item.createdAt).toLocaleString()
+                        : null,
+                    ]
+                      .filter(Boolean)
+                      .join(" | ")}
+                  </Text>
                 }
+                menu={menu(item)}
               />
             ))
           )}

@@ -5,7 +5,7 @@ import { useThemeColor } from "@/contexts/ThemeContext";
 import { useClient } from "@/core/accounts";
 import type { HomeCardProps } from "@/core/features/types";
 import { HomeCard } from "@/screens/home/HomeCard";
-import { ListRow, Text } from "@/ui";
+import { ListRow } from "@/ui";
 import { cachedItems, type HomepageItem } from "./api";
 import { widgetType } from "./widgets";
 import { t } from "@/i18n";
@@ -65,7 +65,7 @@ export function HomepageCard({
     <HomeCard
       title={item.title || type.label}
       icon={type.icon}
-      action={Widget ? undefined : "Open"}
+      action={Widget ? undefined : t("homepage.homepageCard.open")}
       onAction={Widget ? undefined : () => openHomepage(accountId)}
     >
       {Widget ? (
@@ -78,14 +78,8 @@ export function HomepageCard({
       ) : (
         <ListRow
           title={t("homepage.homepageCard.openInHomepage")}
-          meta={
-            <Text className="text-meta text-muted-foreground">
-              {t("homepage.homepageCard.thisWidgetOnlyShowsOn")}
-            </Text>
-          }
-          icon={
-            <LinkExternalIcon size={16} color={color("muted-foreground")} />
-          }
+          meta={t("homepage.homepageCard.thisWidgetOnlyShowsOn")}
+          icon={<LinkExternalIcon size={16} color={color("fg-dim")} />}
           onPress={() => openHomepage(accountId)}
         />
       )}

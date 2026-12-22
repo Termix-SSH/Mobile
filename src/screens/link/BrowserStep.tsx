@@ -1,14 +1,16 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Linking, Platform, Pressable, View } from "react-native";
+import { Linking, Platform, View } from "react-native";
 import { Spinner } from "@/ui/Spinner";
 import * as WebBrowser from "expo-web-browser";
-import { ArrowLeftIcon, GlobeIcon, SyncIcon } from "@/ui/icons";
+import { GlobeIcon, SyncIcon } from "@/ui/icons";
 import {
   WebView,
   type WebViewHandle,
   type WebViewNavigation,
 } from "@/ui/web-view";
-import { Button, Text } from "@/ui";
+import { Button, IconButton, Pane, Text } from "@/ui";
+import { useWebTint } from "@/ui/web-tint";
+import { ScreenHeader } from "@/components/Screen";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { toast } from "@/utils/toast";
 import { PIN_REFUSED_TEXT, pinnedServerOk } from "@/core/api/pin-preflight";
@@ -54,6 +56,8 @@ export type BrowserMode =
  * in the system browser's sign in sheet, which shares the phone's browser
  * login so SSO doesn't ask again. A login proxy opens the web app in place.
  */
+const FILL = { flex: 1 } as const;
+
 export function BrowserStep({
   client,
   mode,
@@ -67,9 +71,8 @@ export function BrowserStep({
   onSignedIn: () => void;
   onSecondFactor: (step: SecondFactorStep) => void;
 }) {
-  const color = useThemeColor();
-  const bg = color("background");
-  const accent = color("accent-brand");
+  const muted = useThemeColor()("fg-dim");
+  const tint = useWebTint();
   const webViewRef = useRef<WebViewHandle>(null);
   const [source, setSource] = useState<{ uri: string } | null>(null);
   const [url, setUrl] = useState("");
@@ -346,65 +349,47 @@ export function BrowserStep({
   };
 
   return (
-    <View className="flex-1 bg-background">
-      <View className="flex-row items-center justify-between border-b border-border px-1.5">
-        <Pressable
-          onPress={onBack}
-          hitSlop={6}
-          accessibilityRole="button"
-          accessibilityLabel={t("link.browserStep.back")}
-          className="h-11 flex-row items-center gap-1.5 px-2 active:bg-muted"
-        >
-          <ArrowLeftIcon size={20} color={color("foreground")} />
-          <Text weight="medium" className="text-sm text-foreground">
-            {t("link.browserStep.signIn")}
-          </Text>
-        </Pressable>
-        <Text
-          className="mx-2 flex-1 text-center text-meta text-muted-foreground"
-          numberOfLines={1}
-        >
-          {url.replace(/^https?:\/\//, "")}
-        </Text>
-        {source ? (
-          <Pressable
-            onPress={() => {
-              setWebViewKey(String(Date.now()));
-              webViewRef.current?.reload();
-            }}
-            hitSlop={6}
-            accessibilityRole="button"
-            accessibilityLabel={t("link.browserStep.reload")}
-            className="h-11 w-11 items-center justify-center active:bg-muted"
-          >
-            <SyncIcon size={17} color={color("foreground")} />
-          </Pressable>
-        ) : (
-          <View className="w-11" />
-        )}
-      </View>
+    <Pane className="flex-1">
+      <ScreenHeader
+        title={t("link.browserStep.signIn")}
+        subtitle={url.replace(/^https?:\/\//, "")}
+        onBack={onBack}
+        headerRight={
+          source ? (
+            <IconButton
+              icon={SyncIcon}
+              label={t("link.browserStep.reload")}
+              onPress={() => {
+                setWebViewKey(String(Date.now()));
+                webViewRef.current?.reload();
+              }}
+            />
+          ) : null
+        }
+      />
 
       {authUrl ? (
-        <View className="flex-1 items-center justify-center px-6">
-          <GlobeIcon size={38} color={accent} />
-          <Text weight="medium" className="mt-4 text-lg text-foreground">
-            {t("link.browserStep.finishSigningInInYour")}
-          </Text>
-          <Text className="mt-2 text-center text-sm leading-5 text-muted-foreground">
-            {mode.kind === "browser"
-              ? t("link.browserStep.useAnySignInYour")
-              : t("link.browserStep.theAppPicksUpOnce")}
-          </Text>
-          <Button
-            size="lg"
-            className="mt-6 w-full max-w-xs"
-            loading={opening || finishing}
-            onPress={() => openBrowser(authUrl)}
-          >
-            {finishing
-              ? t("link.browserStep.signingIn")
-              : t("link.browserStep.openBrowserAgain")}
-          </Button>
+        <View className="flex-1 items-center justify-center p-4">
+          <View className="w-full max-w-form-width items-center gap-3">
+            <GlobeIcon color={muted} />
+            <Text weight="strong" className="text-center text-large">
+              {t("link.browserStep.finishSigningInInYour")}
+            </Text>
+            <Text className="text-center text-normal text-fg-dim">
+              {mode.kind === "browser"
+                ? t("link.browserStep.useAnySignInYour")
+                : t("link.browserStep.theAppPicksUpOnce")}
+            </Text>
+            <Button
+              className="self-stretch"
+              loading={opening || finishing}
+              onPress={() => openBrowser(authUrl)}
+            >
+              {finishing
+                ? t("link.browserStep.signingIn")
+                : t("link.browserStep.openBrowserAgain")}
+            </Button>
+          </View>
         </View>
       ) : source ? (
         <WebView
@@ -416,15 +401,15 @@ export function BrowserStep({
               ? "Termix-Mobile/Android"
               : "Termix-Mobile/iOS"
           }
-          style={{ flex: 1, backgroundColor: bg }}
-          containerStyle={{ backgroundColor: bg }}
+          style={[FILL, tint.style]}
+          containerStyle={tint.style}
           onNavigationStateChange={onNav}
           onShouldStartLoadWithRequest={onRequest}
           onMessage={onMessage}
           onError={onError}
           injectedJavaScript={TOKEN_HANDOFF_SCRIPT}
           injectedJavaScriptBeforeContentLoaded={`
-            document.documentElement.style.backgroundColor = '${bg}';
+            document.documentElement.style.backgroundColor = '${tint.color}';
             true;
           `}
           incognito={incognito}
@@ -446,16 +431,16 @@ export function BrowserStep({
           })}
           renderLoading={() => (
             <View
-              style={{ backgroundColor: bg }}
+              style={tint.style}
               className="absolute inset-0 items-center justify-center"
             >
-              <Spinner size="large" color={accent} />
+              <Spinner />
             </View>
           )}
         />
       ) : (
         <View className="flex-1 items-center justify-center">
-          <Spinner size="large" color={accent} />
+          <Spinner />
         </View>
       )}
       <ProxySignIn
@@ -468,6 +453,6 @@ export function BrowserStep({
           if (token) void finish(token);
         }}
       />
-    </View>
+    </Pane>
   );
 }

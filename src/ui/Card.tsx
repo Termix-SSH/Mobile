@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { View, type ViewProps } from "react-native";
 import { type IconComponent } from "@/ui/icons";
+import type { ComponentType } from "react";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { LINE_WIDTH, SPACE } from "@/constants/tokens";
 import { LoadingState } from "./EmptyState";
@@ -44,7 +45,7 @@ export function Card({
   ...props
 }: ViewProps & {
   title?: string;
-  icon?: IconComponent;
+  icon?: IconComponent | ComponentType<{ size?: number; color?: string }>;
   actions?: React.ReactNode;
   /** A row under the body. */
   footer?: React.ReactNode;
@@ -93,15 +94,30 @@ export function Card({
   );
 }
 
-/** Cards side by side, as many columns as fit. */
+/**
+ * Cards side by side, as many columns as fit. With `columns` they stack in that
+ * many columns in turn instead, so cards of any height leave no holes and one
+ * that draws nothing takes no room.
+ */
 export function CardGrid({
   minWidth = 300,
+  columns: stacks,
+  first,
+  columnGap,
   children,
   className,
+  testID,
 }: {
   minWidth?: number;
+  /** Stack in this many columns. */
+  columns?: number;
+  /** A set width for the first stack, like up to a fold. */
+  first?: number;
+  /** Between stacks, like the width of a crease. */
+  columnGap?: number;
   children: React.ReactNode;
   className?: string;
+  testID?: string;
 }) {
   const [width, setWidth] = useState(0);
   const gap = SPACE[3];
@@ -109,8 +125,33 @@ export function CardGrid({
   const items = (Array.isArray(children) ? children.flat() : [children]).filter(
     (child) => child != null && child !== false,
   );
+  if (stacks) {
+    return (
+      <View
+        testID={testID}
+        className={`flex-row ${className ?? ""}`}
+        style={{ gap: columnGap ?? gap }}
+      >
+        {Array.from({ length: stacks }, (_, column) => (
+          <View
+            key={column}
+            testID={testID ? `${testID}-${column}` : undefined}
+            className="min-w-0 gap-3"
+            style={
+              column === 0 && stacks > 1 && first
+                ? { width: first }
+                : { flex: 1 }
+            }
+          >
+            {items.filter((_, i) => i % stacks === column)}
+          </View>
+        ))}
+      </View>
+    );
+  }
   return (
     <View
+      testID={testID}
       onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
       className={`flex-row flex-wrap gap-3 ${className ?? ""}`}
     >

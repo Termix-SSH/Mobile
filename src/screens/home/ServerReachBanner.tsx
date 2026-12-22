@@ -9,7 +9,7 @@ import {
   type Account,
 } from "@/core/accounts";
 import { sync, useAccountSync, type AccountSync } from "@/core/sync";
-import { Button, Text } from "@/ui";
+import { Button, Card, Text } from "@/ui";
 import { toast } from "@/utils/toast";
 import { deviceWord } from "@/utils/device-word";
 import { t } from "@/i18n";
@@ -52,27 +52,29 @@ export function ServerReachBanner() {
   };
 
   return (
-    <View className="flex-row items-start gap-2 border border-border bg-card p-3">
-      <CloudOfflineIcon
-        size={15}
-        color={color("muted-foreground")}
-        style={{ marginTop: 1 }}
-      />
-      <View className="flex-1">
-        <Text weight="medium" className="text-sm text-foreground">
-          {t("home.serverReachBanner.canTReach", {
-            account: accountLabel(account),
-          })}
-        </Text>
-        <Text className="mt-0.5 text-xs text-muted-foreground">
-          {synced
-            ? t("home.serverReachBanner.youCanKeepWorkingWith", { deviceWord })
-            : t("home.serverReachBanner.hostsSetToConnectFrom", { deviceWord })}
-        </Text>
+    <Card>
+      <View className="flex-row flex-wrap items-center gap-2 p-3">
+        <CloudOfflineIcon color={color("fg-dim")} />
+        <View className="min-w-0 flex-1">
+          <Text weight="strong" className="text-normal">
+            {t("home.serverReachBanner.canTReach", {
+              account: accountLabel(account),
+            })}
+          </Text>
+          <Text className="text-small text-fg-dim">
+            {synced
+              ? t("home.serverReachBanner.youCanKeepWorkingWith", {
+                  deviceWord,
+                })
+              : t("home.serverReachBanner.hostsSetToConnectFrom", {
+                  deviceWord,
+                })}
+          </Text>
+        </View>
+        <Button size="sm" variant="normal" loading={trying} onPress={retry}>
+          {t("home.serverReachBanner.tryAgain")}
+        </Button>
       </View>
-      <Button size="sm" variant="muted" loading={trying} onPress={retry}>
-        {t("home.serverReachBanner.tryAgain")}
-      </Button>
-    </View>
+    </Card>
   );
 }

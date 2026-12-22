@@ -49,11 +49,11 @@ export function ClockWidget({ item, active }: WidgetProps) {
     zone,
   );
   return (
-    <View className="items-center gap-0.5 px-3 py-3">
-      <Text weight="bold" className="text-3xl text-foreground">
+    <View className="items-center p-3">
+      <Text weight="strong" className="text-title">
         {time}
       </Text>
-      <Text className="text-[11px] text-muted-foreground">
+      <Text className="text-small text-fg-dim">
         {zone ? `${date} | ${zone}` : date}
       </Text>
     </View>
@@ -82,31 +82,35 @@ export function CountdownWidget({ item, active }: WidgetProps) {
   const showDays = bool(item.config.showDays, true);
   const showHours = bool(item.config.showHours, true);
   const parts: [string, number][] = [];
-  if (showDays) parts.push(["days", left.days]);
+  if (showDays) parts.push([t("homepage.widgets.time.days"), left.days]);
   if (showHours)
-    parts.push(["hours", showDays ? left.hours : left.days * 24 + left.hours]);
-  parts.push(["min", left.minutes], ["sec", left.seconds]);
+    parts.push([
+      t("homepage.widgets.time.hours"),
+      showDays ? left.hours : left.days * 24 + left.hours,
+    ]);
+  parts.push(
+    [t("homepage.widgets.time.min"), left.minutes],
+    [t("homepage.widgets.time.sec"), left.seconds],
+  );
   return (
-    <View className="gap-2 px-3 py-3">
+    <View className="gap-2 p-3">
       {str(item.config.label) ? (
-        <Text className="text-center text-[12px] text-muted-foreground">
+        <Text className="text-center text-small text-fg-dim">
           {str(item.config.label)}
         </Text>
       ) : null}
       {left.done ? (
-        <Text weight="bold" className="text-center text-xl text-foreground">
+        <Text weight="strong" className="text-center text-large">
           {t("homepage.widgets.time.timeIsUp")}
         </Text>
       ) : (
         <View className="flex-row justify-center gap-4">
           {parts.map(([label, value]) => (
             <View key={label} className="items-center">
-              <Text weight="bold" className="text-2xl text-foreground">
+              <Text weight="strong" className="text-title">
                 {String(value).padStart(2, "0")}
               </Text>
-              <Text className="text-[10px] uppercase text-muted-foreground">
-                {label}
-              </Text>
+              <Text className="text-small text-fg-dim">{label}</Text>
             </View>
           ))}
         </View>
@@ -128,6 +132,8 @@ export function monthGrid(
   };
 }
 
+const DAY = { width: `${100 / 7}%` } as const;
+
 export function CalendarWidget({ item, active }: WidgetProps) {
   const now = new Date(useNow(active, 60_000));
   const monday = bool(item.config.startOnMonday, false);
@@ -140,15 +146,16 @@ export function CalendarWidget({ item, active }: WidgetProps) {
     ...Array.from({ length: days }, (_, i) => i + 1),
   ];
   return (
-    <View className="gap-2 px-3 py-2.5">
-      <Text weight="bold" className="text-sm text-foreground">
+    <View className="gap-2 p-3">
+      <Text weight="strong" className="text-normal">
         {now.toLocaleDateString(undefined, { month: "long", year: "numeric" })}
       </Text>
       <View className="flex-row flex-wrap">
         {names.map((n) => (
           <Text
             key={n}
-            className="w-[14.28%] text-center text-[10px] text-muted-foreground"
+            style={DAY}
+            className="text-center text-small text-fg-dim"
           >
             {n}
           </Text>
@@ -156,17 +163,14 @@ export function CalendarWidget({ item, active }: WidgetProps) {
         {cells.map((day, index) => {
           const today = day === now.getDate();
           return (
-            <View key={index} className="w-[14.28%] items-center py-1">
+            <View key={index} style={DAY} className="items-center py-1">
               {day ? (
-                <View
-                  className={`h-6 w-6 items-center justify-center ${today ? "bg-accent-brand" : ""}`}
+                <Text
+                  weight={today ? "strong" : "normal"}
+                  className={`text-small ${today ? "text-link" : "text-fg"}`}
                 >
-                  <Text
-                    className={`text-[12px] ${today ? "text-background" : "text-foreground"}`}
-                  >
-                    {day}
-                  </Text>
-                </View>
+                  {day}
+                </Text>
               ) : null}
             </View>
           );

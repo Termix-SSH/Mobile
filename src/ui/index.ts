@@ -76,3 +76,6 @@ export { Meter, meterTone, ProgressBar } from "./Meter";
 export { DocsLink } from "./DocsLink";
 export { FLOAT, useFloatShadow } from "./float";
 export { Touchable } from "./Touchable";
+export { Tile } from "./Tile";
+export { ShortForm } from "./ShortForm";
+export { FindHeading, FindPanel } from "./FindPanel";

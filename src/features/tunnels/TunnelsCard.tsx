@@ -1,5 +1,4 @@
 import { useCallback, useState } from "react";
-import { View } from "react-native";
 import { ChevronRightIcon, ArrowSwitchIcon } from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useTerminalSessions } from "@/contexts/TerminalSessionsContext";
@@ -10,7 +9,7 @@ import { Dot, HomeCard } from "@/screens/home/HomeCard";
 import { useHomeData } from "@/screens/home/HomeData";
 import type { SSHHost, TunnelStatus } from "@/types";
 import { isSshHost } from "@/utils/hosts";
-import { ListRow, Text } from "@/ui";
+import { ListRow } from "@/ui";
 import { t } from "@/i18n";
 
 const SHOWN = 5;
@@ -51,7 +50,7 @@ export function TunnelsCard({ accountId, active, refreshKey }: HomeCardProps) {
   const connected = server
     ? Object.values(server).filter((s) => s.connected).length
     : null;
-  const muted = color("muted-foreground");
+  const muted = color("fg-dim");
 
   return (
     <HomeCard
@@ -63,26 +62,19 @@ export function TunnelsCard({ accountId, active, refreshKey }: HomeCardProps) {
           : undefined
       }
     >
-      <View>
-        {withTunnels.map((host, index) => {
-          const count = host.tunnelConnections?.length ?? 0;
-          return (
-            <ListRow
-              key={host.id}
-              index={index}
-              title={host.name || host.ip}
-              icon={<Dot state={statuses[host.id] ?? "unknown"} />}
-              meta={
-                <Text className="text-meta text-muted-foreground">
-                  {t("tunnels.tunnelsCard.tunnelCount", { count })}
-                </Text>
-              }
-              trailing={<ChevronRightIcon size={16} color={muted} />}
-              onPress={() => void navigateToSessions(host, "tunnel")}
-            />
-          );
-        })}
-      </View>
+      {withTunnels.map((host) => {
+        const count = host.tunnelConnections?.length ?? 0;
+        return (
+          <ListRow
+            key={host.id}
+            title={host.name || host.ip}
+            icon={<Dot state={statuses[host.id] ?? "unknown"} />}
+            meta={t("tunnels.tunnelsCard.tunnelCount", { count })}
+            trailing={<ChevronRightIcon size={16} color={muted} />}
+            onPress={() => void navigateToSessions(host, "tunnel")}
+          />
+        );
+      })}
     </HomeCard>
   );
 }

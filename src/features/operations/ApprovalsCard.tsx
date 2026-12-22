@@ -6,7 +6,7 @@ import { useClient } from "@/core/accounts";
 import { usePoll } from "@/core/exec";
 import type { HomeCardProps } from "@/core/features/types";
 import { HomeCard } from "@/screens/home/HomeCard";
-import { Button, Text } from "@/ui";
+import { Button, Pane, Text } from "@/ui";
 import { toast } from "@/utils/toast";
 import { decide, errorText, listApprovals, type Approval } from "./api";
 import { t } from "@/i18n";
@@ -68,42 +68,43 @@ export function ApprovalsCard({
       meta={String(items.length)}
       action={t("operations.approvalsCard.seeAll")}
       onAction={() => router.push("/tabs/settings/Approvals" as never)}
-      padded
     >
-      <View className="gap-3">
-        {items.slice(0, SHOWN).map((item) => (
-          <View key={item.id} className="gap-1.5">
-            <Text className="text-sm text-foreground" numberOfLines={1}>
+      {items.slice(0, SHOWN).map((item, index) => (
+        <Pane
+          key={item.id}
+          tone="frame"
+          edge={index ? "top" : undefined}
+          className="gap-2 p-3"
+        >
+          <View>
+            <Text className="text-normal" numberOfLines={1}>
               {item.run.actionId}
             </Text>
-            <Text
-              className="text-[11px] text-muted-foreground"
-              numberOfLines={2}
-            >
+            <Text className="text-small text-fg-dim" numberOfLines={2}>
               {[item.run.hostName, item.run.username, item.reason]
                 .filter(Boolean)
                 .join(" | ")}
             </Text>
-            <View className="flex-row gap-2">
-              <Button
-                size="sm"
-                disabled={busy === item.id}
-                onPress={() => void answer(item, true)}
-              >
-                {t("operations.approvalsCard.approve")}
-              </Button>
-              <Button
-                size="sm"
-                variant="muted"
-                disabled={busy === item.id}
-                onPress={() => void answer(item, false)}
-              >
-                {t("operations.approvalsCard.reject")}
-              </Button>
-            </View>
           </View>
-        ))}
-      </View>
+          <View className="flex-row gap-2">
+            <Button
+              size="sm"
+              disabled={busy === item.id}
+              onPress={() => void answer(item, true)}
+            >
+              {t("operations.approvalsCard.approve")}
+            </Button>
+            <Button
+              size="sm"
+              variant="normal"
+              disabled={busy === item.id}
+              onPress={() => void answer(item, false)}
+            >
+              {t("operations.approvalsCard.reject")}
+            </Button>
+          </View>
+        </Pane>
+      ))}
     </HomeCard>
   );
 }

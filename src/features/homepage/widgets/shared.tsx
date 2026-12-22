@@ -3,7 +3,7 @@ import { Linking, View } from "react-native";
 import { Image } from "expo-image";
 import type { AccountClient } from "@/core/api/AccountClient";
 import { usePoll } from "@/core/exec";
-import { Text } from "@/ui";
+import { StatusDot, Text } from "@/ui";
 import { toast } from "@/utils/toast";
 import { ping, type HomepageItem, type PingResult } from "../api";
 import { t } from "@/i18n";
@@ -76,9 +76,9 @@ export function ServiceIcon({
   return (
     <View
       style={{ width: size, height: size }}
-      className="items-center justify-center bg-muted"
+      className="items-center justify-center"
     >
-      <Text weight="bold" className="text-xs text-muted-foreground">
+      <Text weight="strong" className="text-normal text-fg-dim">
         {(label.trim()[0] ?? "?").toUpperCase()}
       </Text>
     </View>
@@ -118,19 +118,11 @@ export function usePings(
 
 /** Green, red, or gray while it hasn't answered. */
 export function PingDot({ result }: { result: PingResult | null | undefined }) {
-  const cls =
-    result == null
-      ? "bg-muted-foreground/40"
-      : result.ok
-        ? "bg-success"
-        : "bg-destructive";
-  return <View className={`h-2 w-2 rounded-full ${cls}`} />;
+  return (
+    <StatusDot tone={result == null ? "off" : result.ok ? "ok" : "error"} />
+  );
 }
 
 export function Empty({ children }: { children: string }) {
-  return (
-    <Text className="px-3 py-2.5 text-[11px] text-muted-foreground">
-      {children}
-    </Text>
-  );
+  return <Text className="p-3 text-small text-fg-dim">{children}</Text>;
 }

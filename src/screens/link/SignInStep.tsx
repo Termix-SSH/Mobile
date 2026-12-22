@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { View } from "react-native";
 import { PasskeyFillIcon, GlobeIcon } from "@/ui/icons";
-import { Button, Field, Input, Tabs, Text } from "@/ui";
-import { useThemeColor } from "@/contexts/ThemeContext";
+import { Button, Field, Input, PasswordInput, Tabs, Text } from "@/ui";
 import type { AccountClient } from "@/core/api/AccountClient";
 import {
   signInWithForm,
@@ -18,7 +17,7 @@ import {
   type SavedLogin,
 } from "@/core/accounts/saved-login";
 import { toast } from "@/utils/toast";
-import { PasswordInput, StepCard, TextLink, errorText } from "./AccountSteps";
+import { PASSWORD, StepBody, TextLink, errorText } from "./AccountSteps";
 import { t } from "@/i18n";
 
 type FormOption = Extract<SignInOption, { kind: "password" | "form" }>;
@@ -59,7 +58,6 @@ export function SignInStep({
   onSignup: () => void;
   onReset: () => void;
 }) {
-  const color = useThemeColor();
   const { forms, redirects, browser, passkey } = useMemo(
     () => splitOptions(signIn.options),
     [signIn.options],
@@ -162,21 +160,18 @@ export function SignInStep({
 
   const nothing = forms.length === 0 && redirects.length === 0;
   return (
-    <View className="w-full max-w-md gap-4">
+    <View className="w-full gap-4">
       {saved ? (
         <Button
-          size="lg"
           loading={busy}
           onPress={() => void signInSaved()}
-          icon={
-            <PasskeyFillIcon size={16} color={color("primary-foreground")} />
-          }
+          icon={<PasskeyFillIcon />}
         >
           {t("link.signInStep.signInWith", { saved })}
         </Button>
       ) : null}
       {form ? (
-        <StepCard>
+        <StepBody>
           {forms.length > 1 ? (
             <Field label={t("link.signInStep.signInWith2")}>
               <Tabs<string>
@@ -212,9 +207,10 @@ export function SignInStep({
               onChangeText={setPassword}
               editable={!busy}
               onSubmitEditing={submit}
+              {...PASSWORD}
             />
           </Field>
-          <Button size="lg" loading={busy} onPress={submit}>
+          <Button loading={busy} onPress={submit}>
             {t("link.signInStep.signIn")}
           </Button>
           <View className="flex-row justify-between">
@@ -234,27 +230,23 @@ export function SignInStep({
               />
             ) : null}
           </View>
-        </StepCard>
+        </StepBody>
       ) : null}
 
       {redirects.length > 0 ? (
         <View className="gap-2">
           {form ? (
-            <View className="flex-row items-center gap-3">
-              <View className="h-px flex-1 bg-border" />
-              <Text className="text-[10px] tracking-[2px] text-muted-foreground">
-                {t("link.signInStep.or")}
-              </Text>
-              <View className="h-px flex-1 bg-border" />
-            </View>
+            <Text className="text-center text-small text-fg-dim">
+              {t("link.signInStep.or")}
+            </Text>
           ) : null}
           {redirects.map((r) => (
             <Button
               key={`${r.methodId}:${r.instanceId ?? ""}`}
-              variant="muted"
-              size="lg"
+              variant="normal"
+
               onPress={() => onRedirect(r)}
-              icon={<GlobeIcon size={16} color={color("foreground")} />}
+              icon={<GlobeIcon />}
             >
               {t("link.signInStep.continueWith", { label: r.label })}
             </Button>
@@ -265,14 +257,14 @@ export function SignInStep({
       {passkey ? (
         <View className="gap-1">
           <Button
-            variant="muted"
-            size="lg"
+            variant="normal"
+
             onPress={onBrowser}
-            icon={<PasskeyFillIcon size={16} color={color("foreground")} />}
+            icon={<PasskeyFillIcon />}
           >
             {t("link.signInStep.signInWithAPasskey")}
           </Button>
-          <Text className="text-center text-[10px] text-muted-foreground">
+          <Text className="text-center text-small text-fg-dim">
             {t("link.signInStep.opensYourServerAposS")}
           </Text>
         </View>
@@ -280,24 +272,24 @@ export function SignInStep({
         <View className="gap-1">
           <Button
             variant="ghost"
-            size="lg"
+
             onPress={onBrowser}
-            icon={<GlobeIcon size={16} color={color("foreground")} />}
+            icon={<GlobeIcon />}
           >
             {t("link.signInStep.signInInTheBrowser")}
           </Button>
-          <Text className="text-center text-[10px] text-muted-foreground">
+          <Text className="text-center text-small text-fg-dim">
             {t("link.signInStep.opensYourServerAposS2")}
           </Text>
         </View>
       ) : null}
 
       {nothing ? (
-        <StepCard>
-          <Text className="text-xs leading-5 text-destructive-text">
+        <StepBody>
+          <Text className="text-normal text-error">
             {t("link.signInStep.thisServerHasNoSign")}
           </Text>
-        </StepCard>
+        </StepBody>
       ) : null}
     </View>
   );

@@ -34,7 +34,7 @@ const SHEET_MAX_WIDTH = 640;
  * (the iOS keyboard has rounded corners, and lifting the whole sheet showed
  * the screen behind them). Android edge to edge dialogs don't resize either.
  */
-function useKeyboardHeight(active: boolean): number {
+export function useKeyboardHeight(active: boolean): number {
   const [height, setHeight] = useState(0);
   useEffect(() => {
     if (!active) return;

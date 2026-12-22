@@ -41,7 +41,7 @@ export function AnalyticsHost({ hold }: { hold: boolean }) {
       description={t("analytics.consentPrompt.termixWouldSendAShort")}
       footer={
         <>
-          <Button variant="muted" onPress={() => void answerConsent(false)}>
+          <Button variant="normal" onPress={() => void answerConsent(false)}>
             {t("analytics.consentPrompt.noThanks")}
           </Button>
           <Button onPress={() => void answerConsent(true)}>
@@ -51,15 +51,16 @@ export function AnalyticsHost({ hold }: { hold: boolean }) {
       }
     >
       <SheetBody>
-        <Text className="text-meta leading-4 text-muted-foreground">
+        <Text className="text-small text-fg-dim">
           {t("analytics.consentPrompt.theReportHasTheApp", { deviceWord })}
         </Text>
-        <Text
-          className="mt-2 text-meta text-accent-text"
+        <Button
+          variant="link"
+          className="self-start"
           onPress={() => void Linking.openURL(USAGE_DOCS_URL)}
         >
           {t("analytics.consentPrompt.seeExactlyWhatIsSent")}
-        </Text>
+        </Button>
       </SheetBody>
     </Sheet>
   );

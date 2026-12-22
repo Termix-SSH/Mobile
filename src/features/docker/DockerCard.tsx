@@ -6,6 +6,7 @@ import { useClient } from "@/core/accounts";
 import { useCardTarget, usePoll } from "@/core/exec";
 import type { DashboardCardProps } from "@/core/features/types";
 import { CardFrame } from "@/screens/home/CardFrame";
+import { Stat } from "@/screens/home/HomeCard";
 import { Text } from "@/ui";
 import { createLocalDockerBackend } from "./backend/local";
 import { t } from "@/i18n";
@@ -67,40 +68,28 @@ export function DockerCard({ host, accountId, active }: DashboardCardProps) {
       loading={!counts && !error}
     >
       {counts ? (
-        <View className="flex-row gap-4">
-          <Count value={counts.running} label="running" />
-          <Count value={counts.stopped} label="stopped" />
+        <View className="flex-row gap-3">
+          <Stat
+            label={t("docker.dockerCard.running")}
+            value={String(counts.running)}
+          />
+          <Stat
+            label={t("docker.dockerCard.stopped")}
+            value={String(counts.stopped)}
+          />
           {counts.unhealthy ? (
-            <Count value={counts.unhealthy} label="unhealthy" warn />
+            <Stat
+              label={t("docker.dockerCard.unhealthy")}
+              value={String(counts.unhealthy)}
+              tone="bad"
+            />
           ) : null}
         </View>
       ) : (
-        <Text className="text-[11px] text-muted-foreground">
+        <Text className="text-small text-fg-dim">
           {t("docker.dockerCard.noContainers")}
         </Text>
       )}
     </CardFrame>
-  );
-}
-
-function Count({
-  value,
-  label,
-  warn,
-}: {
-  value: number;
-  label: string;
-  warn?: boolean;
-}) {
-  return (
-    <View>
-      <Text
-        weight="bold"
-        className={`text-lg ${warn ? "text-destructive-text" : "text-foreground"}`}
-      >
-        {value}
-      </Text>
-      <Text className="text-[10px] text-muted-foreground">{label}</Text>
-    </View>
   );
 }

@@ -36,10 +36,11 @@ import type { Snippet } from "@/types";
 import { toast } from "@/utils/toast";
 import type { PaletteItem } from "./search";
 import { openTab } from "@/screens/shell/navigate";
+import { TABS, tabHref } from "@/screens/shell/tabs";
 import { t } from "@/i18n";
 
 /**
- * Everything the palette can find: hosts, snippets, actions and settings.
+ * Everything the palette can find: hosts, snippets, pages, actions and settings.
  * `pickHost` asks for a host for tools that run on one.
  */
 export function usePaletteItems({
@@ -128,6 +129,18 @@ export function usePaletteItems({
       });
     }
 
+    // Settings has a group of its own below.
+    for (const tab of TABS) {
+      if (tab.name === "settings") continue;
+      items.push({
+        id: `page:${tab.name}`,
+        section: "pages",
+        label: tab.label,
+        icon: tab.icon,
+        run: go(tabHref(tab.name)),
+      });
+    }
+
     items.push({
       id: "action:add-host",
       section: "actions",
@@ -178,7 +191,7 @@ export function usePaletteItems({
     for (const tool of tools) {
       items.push({
         id: `tool:${tool.id}`,
-        section: "actions",
+        section: "pages",
         label: tool.label,
         detail: tool.description,
         icon: tool.icon,
@@ -190,7 +203,7 @@ export function usePaletteItems({
     for (const action of quick.actions) {
       items.push({
         id: `quick:${action.id}`,
-        section: "actions",
+        section: "pages",
         label: action.label,
         detail: t("palette.usePaletteItems.fromYourServer"),
         icon: action.icon,

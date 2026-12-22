@@ -2,7 +2,7 @@ import { useCallback, useState } from "react";
 import { Pressable, View } from "react-native";
 import { Image } from "expo-image";
 import { usePoll } from "@/core/exec";
-import { ListRow, Text } from "@/ui";
+import { ListRow, Pane, Text } from "@/ui";
 import { ago } from "@/utils/ago";
 import { fetchProxy, fetchRss, type RssItem } from "../api";
 import {
@@ -49,10 +49,9 @@ export function RssFeedWidget(props: WidgetProps) {
       {items.slice(0, max).map((entry, index) => (
         <ListRow
           key={`${entry.link}:${index}`}
-          index={index}
           title={entry.title}
           meta={
-            <Text className="text-meta text-muted-foreground" numberOfLines={2}>
+            <Text className="text-small text-fg-dim" numberOfLines={2}>
               {[describe ? entry.description : null, ago(entry.pubDate)]
                 .filter(Boolean)
                 .join(" | ")}
@@ -122,25 +121,25 @@ export function WeatherWidget({ item, active, refreshKey }: WidgetProps) {
   const unit = fahrenheit ? "F" : "C";
   const place = data?.nearest_area?.[0]?.areaName?.[0]?.value || location;
   return (
-    <View className="gap-2 px-3 py-2.5">
+    <View className="gap-2 p-3">
       <View className="flex-row items-end gap-3">
-        <Text weight="bold" className="text-3xl text-foreground">
+        <Text weight="strong" className="text-title">
           {`${temp}°${unit}`}
         </Text>
-        <View className="min-w-0 flex-1 pb-1">
-          <Text className="text-[13px] text-foreground" numberOfLines={1}>
+        <View className="min-w-0 flex-1">
+          <Text className="text-normal" numberOfLines={1}>
             {now.weatherDesc?.[0]?.value ?? ""}
           </Text>
-          <Text className="text-[11px] text-muted-foreground" numberOfLines={1}>
-            {`${place} | feels ${feels}°`}
+          <Text className="text-small text-fg-dim" numberOfLines={1}>
+            {`${place} | ${t("homepage.widgets.feeds.feelsLike", { feels })}`}
           </Text>
         </View>
       </View>
       {bool(item.config.showForecast, true) && data?.weather?.length ? (
-        <View className="flex-row border-t border-border pt-2">
+        <Pane tone="frame" edge="top" className="flex-row pt-2">
           {data.weather.slice(0, 3).map((day) => (
             <View key={day.date} className="flex-1 items-center">
-              <Text className="text-[10px] uppercase text-muted-foreground">
+              <Text className="text-small text-fg-dim">
                 {new Date(`${day.date}T12:00:00`).toLocaleDateString(
                   undefined,
                   {
@@ -148,14 +147,14 @@ export function WeatherWidget({ item, active, refreshKey }: WidgetProps) {
                   },
                 )}
               </Text>
-              <Text className="text-[12px] text-foreground">
+              <Text className="text-small">
                 {fahrenheit
                   ? `${day.mintempF}° / ${day.maxtempF}°`
                   : `${day.mintempC}° / ${day.maxtempC}°`}
               </Text>
             </View>
           ))}
-        </View>
+        </Pane>
       ) : null}
     </View>
   );
@@ -213,16 +212,12 @@ export function CustomApiWidget({
   if (mode === "value") {
     const value = field ? resolvePath(data, field) : data;
     return (
-      <View className="items-center px-3 py-3">
-        <Text
-          weight="bold"
-          className="text-2xl text-foreground"
-          numberOfLines={1}
-        >
+      <View className="items-center p-3">
+        <Text weight="strong" className="text-title" numberOfLines={1}>
           {`${show(value)}${str(item.config.unit) ? ` ${str(item.config.unit)}` : ""}`}
         </Text>
         {str(item.config.label) ? (
-          <Text className="text-[11px] text-muted-foreground">
+          <Text className="text-small text-fg-dim">
             {str(item.config.label)}
           </Text>
         ) : null}
@@ -236,10 +231,7 @@ export function CustomApiWidget({
       ? rows.slice(0, 8).map(show).join("\n")
       : JSON.stringify(rows, null, 2);
   return (
-    <Text
-      className="px-3 py-2.5 font-mono text-[11px] text-foreground"
-      numberOfLines={12}
-    >
+    <Text className="p-3 font-mono text-small" numberOfLines={12}>
       {text}
     </Text>
   );
@@ -251,14 +243,16 @@ export function ImageWidget({ item }: WidgetProps) {
   const link = str(item.config.linkUrl);
   const fit = str(item.config.fit, "cover");
   const image = (
-    <Image
-      source={{ uri: src }}
-      style={{ width: "100%", height: 160 }}
-      contentFit={
-        fit === "contain" ? "contain" : fit === "fill" ? "fill" : "cover"
-      }
-      accessibilityLabel={str(item.config.alt) || undefined}
-    />
+    <View className="aspect-video w-full">
+      <Image
+        source={{ uri: src }}
+        style={{ width: "100%", height: "100%" }}
+        contentFit={
+          fit === "contain" ? "contain" : fit === "fill" ? "fill" : "cover"
+        }
+        accessibilityLabel={str(item.config.alt) || undefined}
+      />
+    </View>
   );
   return link ? (
     <Pressable onPress={() => openUrl(link)} accessibilityRole="link">

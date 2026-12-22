@@ -1,18 +1,17 @@
 import { useCallback, useMemo, useState } from "react";
-import { Pressable, View } from "react-native";
-import { SearchIcon, XIcon } from "@/ui/icons";
+import { View } from "react-native";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useTerminalSessions } from "@/contexts/TerminalSessionsContext";
 import { useLiveList, useRepositories } from "@/core/data/hooks";
 import type { ToolDef } from "@/core/features";
 import { HostPicker } from "@/screens/tools/HostPicker";
-import { EmptyState, InlineView, Input, ListRow, Text } from "@/ui";
+import { FindHeading, FindPanel, ListRow, SearchBox, Text } from "@/ui";
 import { rankPalette, SECTION_TITLES } from "./search";
 import { palette, usePaletteOpen } from "./store";
 import { usePaletteItems } from "./usePaletteItems";
 import { t } from "@/i18n";
 
-/** Search hosts, snippets, actions and settings from any screen. */
+/** Find anything: hosts, pages, actions and settings from any screen. */
 export function CommandPalette() {
   const open = usePaletteOpen();
   if (!open) return null;
@@ -29,94 +28,49 @@ function PaletteView() {
 
   return (
     <>
-      <InlineView
-        open
+      <FindPanel
         onClose={close}
-        bare
-        title={
-          <Input
+        search={
+          <SearchBox
             autoFocus
-            placeholder={t("palette.commandPalette.searchHostsSnippetsActions")}
+            placeholder={t("shell.search")}
             value={query}
             onChangeText={setQuery}
-            autoCapitalize="none"
-            autoCorrect={false}
             returnKeyType="go"
             onSubmitEditing={() => groups[0]?.items[0]?.run()}
-            leading={<SearchIcon size={15} color={color("muted-foreground")} />}
-            trailing={
-              query ? (
-                <Pressable
-                  onPress={() => setQuery("")}
-                  hitSlop={8}
-                  accessibilityLabel={t("palette.commandPalette.clearSearch")}
-                >
-                  <XIcon size={15} color={color("muted-foreground")} />
-                </Pressable>
-              ) : undefined
-            }
           />
         }
       >
         {groups.length === 0 ? (
-          <EmptyState
-            icon={SearchIcon}
-            title={
-              query
-                ? t("palette.commandPalette.nothingMatches")
-                : t("palette.commandPalette.typeToSearch")
-            }
-            hint={
-              query ? undefined : t("palette.commandPalette.findAHostToConnect")
-            }
-          />
+          <Text className="p-3 text-normal text-fg-dim">
+            {query
+              ? t("palette.commandPalette.nothingMatches")
+              : t("palette.commandPalette.typeToSearch")}
+          </Text>
         ) : (
-          <View className="gap-4 p-3">
-            {groups.map((group) => (
-              <View key={group.section} className="gap-1.5">
-                <Text
-                  weight="medium"
-                  className="px-1 text-[11px] uppercase tracking-wider text-muted-foreground"
-                >
-                  {query
-                    ? SECTION_TITLES[group.section]
-                    : t("palette.commandPalette.suggested", {
-                        value: SECTION_TITLES[group.section],
-                      })}
-                </Text>
-                <View className="border border-border">
-                  {group.items.map((item, index) => {
-                    const Icon = item.icon;
-                    return (
-                      <ListRow
-                        key={item.id}
-                        index={index}
-                        title={item.label}
-                        icon={
-                          Icon ? (
-                            <Icon size={16} color={color("muted-foreground")} />
-                          ) : undefined
-                        }
-                        meta={
-                          item.detail ? (
-                            <Text
-                              className="text-meta text-muted-foreground"
-                              numberOfLines={1}
-                            >
-                              {item.detail}
-                            </Text>
-                          ) : undefined
-                        }
-                        onPress={item.run}
-                      />
-                    );
-                  })}
-                </View>
-              </View>
-            ))}
-          </View>
+          groups.map((group) => (
+            <View key={group.section}>
+              <FindHeading>{SECTION_TITLES[group.section]}</FindHeading>
+              {group.items.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <ListRow
+                    key={item.id}
+                    title={item.label}
+                    icon={
+                      Icon ? (
+                        <Icon size={16} color={color("fg-dim")} />
+                      ) : undefined
+                    }
+                    meta={item.detail || undefined}
+                    onPress={item.run}
+                  />
+                );
+              })}
+            </View>
+          ))
         )}
-      </InlineView>
+      </FindPanel>
       <ToolHostPicker tool={tool} onDone={() => setTool(null)} close={close} />
     </>
   );

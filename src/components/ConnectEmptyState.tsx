@@ -30,8 +30,7 @@ export function ConnectEmptyState({
         action={
           <View className="items-center gap-2">
             <Button
-              size="lg"
-              className="min-w-48"
+              className="min-w-form-label"
               onPress={() =>
                 openAuthFlow(hasServerConfigured ? "login" : "server")
               }
@@ -43,7 +42,7 @@ export function ConnectEmptyState({
             {accounts.length > 1 ? (
               <Button
                 variant="ghost"
-                className="min-w-48"
+                className="min-w-form-label"
                 onPress={openAccountSwitcher}
               >
                 {t("components.connectEmptyState.switchAccount")}

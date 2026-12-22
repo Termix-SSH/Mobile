@@ -1,9 +1,9 @@
 import { useCallback, useState } from "react";
-import { Pressable, TextInput, View } from "react-native";
-import { LinkExternalIcon, SearchIcon } from "@/ui/icons";
+import { View } from "react-native";
+import { LinkExternalIcon } from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { usePoll } from "@/core/exec";
-import { ListRow, Text } from "@/ui";
+import { Button, ListRow, SearchBox, Text, Tile } from "@/ui";
 import { fetchServiceLinks, type ServiceLink } from "../api";
 import {
   bool,
@@ -19,7 +19,7 @@ import {
 } from "./shared";
 import { t as tr } from "@/i18n";
 
-interface Tile {
+interface Service {
   label: string;
   url: string;
   imageUrl?: string;
@@ -40,7 +40,7 @@ export function TileGrid({
   showLabels = true,
   props,
 }: {
-  tiles: Tile[];
+  tiles: Service[];
   columns: number;
   showLabels?: boolean;
   props: WidgetProps;
@@ -56,31 +56,24 @@ export function TileGrid({
   const cols = Math.min(Math.max(columns, 2), 4);
   const width = `${100 / cols}%` as const;
   return (
-    <View className="flex-row flex-wrap">
+    <View className="flex-row flex-wrap p-1">
       {tiles.map((tile, index) => (
-        <Pressable
-          key={`${tile.url}:${index}`}
-          onPress={() => openUrl(tile.url)}
-          accessibilityRole="link"
-          accessibilityLabel={tile.label}
-          style={{ width }}
-          className="items-center gap-1.5 px-1 py-3 active:bg-muted/40"
-        >
-          <View>
-            <ServiceIcon label={tile.label} imageUrl={tile.imageUrl} />
-            <View className="absolute -right-1 -top-1">
-              <PingDot result={pings[tile.url]} />
-            </View>
-          </View>
-          {showLabels ? (
-            <Text
-              className="text-center text-[11px] text-foreground"
-              numberOfLines={1}
-            >
-              {tile.label}
-            </Text>
-          ) : null}
-        </Pressable>
+        <View key={`${tile.url}:${index}`} style={{ width }}>
+          <Tile
+            label={tile.label}
+            hideLabel={!showLabels}
+            accessibilityRole="link"
+            onPress={() => openUrl(tile.url)}
+            icon={
+              <View>
+                <ServiceIcon label={tile.label} imageUrl={tile.imageUrl} />
+                <View className="absolute -right-1 -top-1">
+                  <PingDot result={pings[tile.url]} />
+                </View>
+              </View>
+            }
+          />
+        </View>
       ))}
     </View>
   );
@@ -88,7 +81,7 @@ export function TileGrid({
 
 export function ServiceGridWidget(props: WidgetProps) {
   const { config } = props.item;
-  const tiles = list<Tile>(config.services).filter(
+  const tiles = list<Service>(config.services).filter(
     (s) => typeof s.url === "string",
   );
   return (
@@ -123,11 +116,7 @@ export function ServiceLinkWidget(props: WidgetProps) {
           />
         ) : undefined
       }
-      meta={
-        <Text className="text-meta text-muted-foreground" numberOfLines={1}>
-          {str(item.config.description) || hostOf(url)}
-        </Text>
-      }
+      meta={str(item.config.description) || hostOf(url)}
       trailing={<PingDot result={pings[url]} />}
       onPress={() => openUrl(url)}
     />
@@ -147,16 +136,9 @@ function LinkRows({
       {links.map((link, index) => (
         <ListRow
           key={`${link.url}:${index}`}
-          index={index}
           title={link.label || hostOf(link.url)}
-          meta={
-            <Text className="text-meta text-muted-foreground" numberOfLines={1}>
-              {link.description || hostOf(link.url)}
-            </Text>
-          }
-          trailing={
-            <LinkExternalIcon size={14} color={color("muted-foreground")} />
-          }
+          meta={link.description || hostOf(link.url)}
+          trailing={<LinkExternalIcon size={16} color={color("fg-dim")} />}
           onPress={() => openUrl(link.url)}
         />
       ))}
@@ -188,7 +170,7 @@ export function LinkTreeWidget({ item }: WidgetProps) {
       {sections.map((section, index) => (
         <View key={index}>
           {str(section.heading) ? (
-            <Text className="px-3 pb-1 pt-2.5 text-[10px] uppercase tracking-[1px] text-muted-foreground">
+            <Text className="px-3 pb-1 pt-2 text-small text-fg-dim">
               {str(section.heading)}
             </Text>
           ) : null}
@@ -231,14 +213,13 @@ const ENGINES: Record<string, string> = {
   bing: "https://www.bing.com/search?q={q}",
 };
 
-function SearchBox({
+function WebSearch({
   placeholder,
   onSubmit,
 }: {
   placeholder: string;
   onSubmit: (query: string) => void;
 }) {
-  const color = useThemeColor();
   const [query, setQuery] = useState("");
   const submit = () => {
     if (!query.trim()) return;
@@ -246,20 +227,12 @@ function SearchBox({
     setQuery("");
   };
   return (
-    <View className="flex-row items-center gap-2 border border-border bg-background px-2.5">
-      <SearchIcon size={14} color={color("muted-foreground")} />
-      <TextInput
-        value={query}
-        onChangeText={setQuery}
-        onSubmitEditing={submit}
-        placeholder={placeholder}
-        placeholderTextColor={color("muted-foreground")}
-        returnKeyType="search"
-        autoCapitalize="none"
-        autoCorrect={false}
-        style={{ flex: 1, color: color("foreground"), paddingVertical: 8 }}
-      />
-    </View>
+    <SearchBox
+      value={query}
+      onChangeText={setQuery}
+      onSubmitEditing={submit}
+      placeholder={placeholder}
+    />
   );
 }
 
@@ -270,8 +243,8 @@ export function SearchBarWidget({ item }: WidgetProps) {
   if (!template)
     return <Empty>{tr("homepage.widgets.links.noSearchEngineSet")}</Empty>;
   return (
-    <View className="px-3 py-2.5">
-      <SearchBox
+    <View className="p-3">
+      <WebSearch
         placeholder={
           str(item.config.placeholder) || tr("homepage.widgets.links.search")
         }
@@ -292,23 +265,21 @@ export function SearchLinksWidget({ item }: WidgetProps) {
     return <Empty>{tr("homepage.widgets.links.noShortcutsYet")}</Empty>;
   const current = shortcuts[Math.min(picked, shortcuts.length - 1)];
   return (
-    <View className="gap-2 px-3 py-2.5">
-      <View className="flex-row flex-wrap gap-1.5">
+    <View className="gap-2 p-3">
+      <View className="flex-row flex-wrap gap-2">
         {shortcuts.map((s, index) => (
-          <Pressable
+          <Button
             key={index}
+            size="sm"
+            variant="normal"
+            active={index === picked}
             onPress={() => setPicked(index)}
-            accessibilityRole="button"
-            accessibilityState={{ selected: index === picked }}
-            className={`border px-2 py-1 ${index === picked ? "border-accent-brand bg-accent-brand/10" : "border-border"}`}
           >
-            <Text className="text-[11px] text-foreground">
-              {str(s.label, "Search")}
-            </Text>
-          </Pressable>
+            {str(s.label, tr("homepage.widgets.links.search"))}
+          </Button>
         ))}
       </View>
-      <SearchBox
+      <WebSearch
         placeholder={tr("homepage.widgets.links.search2", {
           label: str(current.label),
         }).trim()}

@@ -1,4 +1,3 @@
-import { View } from "react-native";
 import { TerminalIcon } from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useTerminalSessions } from "@/contexts/TerminalSessionsContext";
@@ -10,7 +9,7 @@ import {
   TabStatusMark,
 } from "@/screens/sessions/navigation/TabStatusMark";
 import { openTab } from "@/screens/shell/navigate";
-import { ListRow, Text } from "@/ui";
+import { ListRow } from "@/ui";
 import { HomeCard } from "../HomeCard";
 import { t } from "@/i18n";
 
@@ -20,44 +19,39 @@ export function SessionsCard() {
   const { sessions, activeSessionId, setActiveSession } = useTerminalSessions();
   const statuses = useSessionStatuses();
   if (sessions.length === 0) return null;
-  const muted = color("muted-foreground");
+  const muted = color("fg-dim");
 
   return (
     <HomeCard
       title={t("home.cards.sessionsCard.openSessions")}
       icon={TerminalIcon}
       meta={String(sessions.length)}
-      action="All"
+      action={t("home.cards.sessionsCard.all")}
       onAction={() => openTab("/(tabs)/sessions")}
     >
-      <View>
-        {sessions.map((session, index) => {
-          const Icon = features.sessionTab(session.type)?.icon ?? TerminalIcon;
-          const state = statuses[session.id]?.state;
-          return (
-            <ListRow
-              key={session.id}
-              index={index}
-              selected={session.id === activeSessionId}
-              title={displayTitle(session)}
-              icon={<Icon size={16} color={muted} />}
-              meta={
-                <Text className="text-meta text-muted-foreground">
-                  {statusLabel(state) ??
-                    (state === "connected"
-                      ? t("home.cards.sessionsCard.connected")
-                      : session.host.ip)}
-                </Text>
-              }
-              trailing={<TabStatusMark state={state} />}
-              onPress={() => {
-                setActiveSession(session.id);
-                openTab("/(tabs)/sessions");
-              }}
-            />
-          );
-        })}
-      </View>
+      {sessions.map((session) => {
+        const Icon = features.sessionTab(session.type)?.icon ?? TerminalIcon;
+        const state = statuses[session.id]?.state;
+        return (
+          <ListRow
+            key={session.id}
+            selected={session.id === activeSessionId}
+            title={displayTitle(session)}
+            icon={<Icon size={16} color={muted} />}
+            meta={
+              statusLabel(state) ??
+              (state === "connected"
+                ? t("home.cards.sessionsCard.connected")
+                : session.host.ip)
+            }
+            trailing={<TabStatusMark state={state} />}
+            onPress={() => {
+              setActiveSession(session.id);
+              openTab("/(tabs)/sessions");
+            }}
+          />
+        );
+      })}
     </HomeCard>
   );
 }

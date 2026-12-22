@@ -6,6 +6,7 @@ import DraggableFlatList, {
   type RenderItemParams,
 } from "react-native-draggable-flatlist";
 import { GrabberIcon, PencilIcon } from "@/ui/icons";
+import { SPACE } from "@/constants/tokens";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useAccounts } from "@/core/accounts";
 import { useLiveList, useRepositories } from "@/core/data/hooks";
@@ -20,8 +21,21 @@ import { HostActionSheet } from "@/screens/hosts/HostActionSheet";
 import { useOpenHost, useOpenHostAs } from "@/screens/hosts/useOpenHost";
 import { MainScreen } from "@/screens/shell/MainScreen";
 import { openTab } from "@/screens/shell/navigate";
+import { onShowcaseRequest } from "@/showcase/requests";
 import type { SSHHost } from "@/types";
-import { Button, FakeSwitch, Text, useConfirm } from "@/ui";
+import {
+  ActionRow,
+  AddButton,
+  Button,
+  CardGrid,
+  FakeSwitch,
+  IconButton,
+  ListRow,
+  Pane,
+  Text,
+  useConfirm,
+} from "@/ui";
+import { useBottomInset } from "@/ui/bottom-inset";
 import { useWindowInfo } from "@/utils/window-class";
 import { CORE_HOME_CARDS } from "./cards";
 import { COLUMN_GAP, homeColumns, type Row } from "./columns";
@@ -112,6 +126,7 @@ export default function Home() {
   const openHostRaw = useOpenHost();
   const openHostAsRaw = useOpenHostAs();
   const win = useWindowInfo();
+  const bottom = useBottomInset();
   // Where the card row sits in the window, to line the columns up with a fold.
   const rowRef = useRef<View>(null);
   const [row, setRow] = useState<Row | null>(null);
@@ -219,6 +234,15 @@ export default function Home() {
     setEditing(null);
   };
 
+  // Preview shots open edit mode without a tap.
+  useEffect(
+    () =>
+      onShowcaseRequest("editHome", () =>
+        setEditing(placed.map((p) => ({ key: p.entry.key, hidden: p.hidden }))),
+      ),
+    [placed],
+  );
+
   const visible = placed.filter((p) => !p.hidden);
   const renderCard = ({ entry }: { entry: CardEntry }) => {
     const Card = entry.def.component;
@@ -232,13 +256,6 @@ export default function Home() {
       />
     );
   };
-  const columns = columnLayout.two
-    ? [
-        visible.filter((_, i) => i % 2 === 0),
-        visible.filter((_, i) => i % 2 === 1),
-      ]
-    : [visible];
-
   return (
     <MainScreen>
       <HomeDataContext.Provider value={data}>
@@ -251,50 +268,48 @@ export default function Home() {
             onReset={() => void resetLayout()}
           />
         ) : (
-          <ScrollView
-            contentContainerStyle={{ padding: 12, gap: 12, paddingBottom: 48 }}
-            refreshControl={
-              <RefreshControl refreshing={refreshing} onRefresh={refresh} />
-            }
-          >
-            <ServerReachBanner />
-            {loaded ? (
-              <View
-                ref={rowRef}
-                testID="home-columns"
-                onLayout={measureRow}
-                className="flex-row"
-                style={{ gap: columnGap }}
-              >
-                {columns.map((column, index) => (
-                  <View
-                    key={index}
-                    testID={`home-column-${index}`}
-                    className="min-w-0 gap-3"
-                    // Two measured columns: the first has a set width (on a fold it ends
-                    // at the crease) and the second takes the rest.
-                    style={
-                      index === 0 && columns.length > 1 && row
-                        ? { width: firstWidth }
-                        : { flex: 1 }
-                    }
+          <View className="flex-1">
+            <ActionRow
+              end={
+                loaded ? (
+                  <IconButton
+                    icon={PencilIcon}
+                    label={t("home.editHome")}
+                    onPress={startEditing}
+                  />
+                ) : null
+              }
+            >
+              <AddButton onPress={() => openTab("/(tabs)/hosts?action=new")}>
+                {t("home.cards.pinnedCard.addHost")}
+              </AddButton>
+            </ActionRow>
+            <ScrollView
+              contentContainerStyle={{
+                padding: SPACE[3],
+                gap: SPACE[3],
+                paddingBottom: bottom + SPACE[6],
+              }}
+              refreshControl={
+                <RefreshControl refreshing={refreshing} onRefresh={refresh} />
+              }
+            >
+              <ServerReachBanner />
+              {loaded ? (
+                <View ref={rowRef} onLayout={measureRow}>
+                  {/* On a fold the first column ends at the crease. */}
+                  <CardGrid
+                    testID="home-columns"
+                    columns={columnLayout.two ? 2 : 1}
+                    first={row ? firstWidth : undefined}
+                    columnGap={columnGap}
                   >
-                    {column.map(renderCard)}
-                  </View>
-                ))}
-              </View>
-            ) : null}
-            {loaded ? (
-              <Button
-                variant="ghost"
-                className="self-center"
-                icon={<PencilIcon />}
-                onPress={startEditing}
-              >
-                {t("home.editHome")}
-              </Button>
-            ) : null}
-          </ScrollView>
+                    {visible.map(renderCard)}
+                  </CardGrid>
+                </View>
+              ) : null}
+            </ScrollView>
+          </View>
         )}
       </HomeDataContext.Provider>
       <HostActionSheet
@@ -325,7 +340,7 @@ function EditHome({
   onReset: () => void;
 }) {
   const color = useThemeColor();
-  const muted = color("muted-foreground");
+  const muted = color("fg-dim");
 
   const row = ({ item, drag, isActive }: RenderItemParams<HomeSlot>) => {
     const entry = entries.get(item.key);
@@ -337,43 +352,52 @@ function EditHome({
       );
     return (
       <ScaleDecorator>
-        <View
-          className={`flex-row items-center gap-2 border-b border-border pr-3 ${isActive ? "bg-muted" : "bg-card"}`}
-        >
-          <Pressable
-            onPressIn={drag}
-            accessibilityLabel={t("home.dragToReorder", { title: entry.title })}
-            className="h-12 w-10 items-center justify-center"
-          >
-            <GrabberIcon size={16} color={muted} />
-          </Pressable>
-          <Icon size={16} color={muted} />
-          <View className="min-w-0 flex-1">
-            <Text className="text-sm text-foreground" numberOfLines={1}>
-              {entry.title}
-            </Text>
-            {entry.instance ? (
-              <Text className="text-[11px] text-muted-foreground">
-                {entry.def.title}
-              </Text>
-            ) : null}
-          </View>
-          <FakeSwitch
-            checked={!item.hidden}
-            onChange={toggle}
-            accessibilityLabel={t("home.show", { title: entry.title })}
-          />
-        </View>
+        <ListRow
+          accessible={false}
+          selected={isActive}
+          leading={
+            <Pressable
+              onPressIn={drag}
+              accessibilityLabel={t("home.dragToReorder", {
+                title: entry.title,
+              })}
+              className="min-h-touch min-w-touch items-center justify-center"
+            >
+              <GrabberIcon color={muted} />
+            </Pressable>
+          }
+          icon={<Icon size={16} color={muted} />}
+          title={entry.title}
+          meta={entry.instance ? entry.def.title : undefined}
+          trailing={
+            <FakeSwitch
+              checked={!item.hidden}
+              onChange={toggle}
+              accessibilityLabel={t("home.show", { title: entry.title })}
+            />
+          }
+        />
       </ScaleDecorator>
     );
   };
 
   return (
     <View className="flex-1">
-      <Text className="px-4 py-3 text-[11px] text-muted-foreground">
-        {t("home.dragCardsToReorderThem")}
-      </Text>
-      <View className="flex-1 border-t border-border">
+      <ActionRow
+        end={
+          <Button variant="normal" onPress={onReset}>
+            {t("home.resetToDefault")}
+          </Button>
+        }
+      >
+        <Button onPress={onDone}>{t("home.done")}</Button>
+      </ActionRow>
+      <Pane edge="bottom" className="px-3 py-2">
+        <Text className="text-small text-fg-dim">
+          {t("home.dragCardsToReorderThem")}
+        </Text>
+      </Pane>
+      <View className="flex-1">
         <DraggableFlatList
           data={slots.filter((s) => entries.has(s.key))}
           keyExtractor={(s) => s.key}
@@ -383,16 +407,6 @@ function EditHome({
             onChange([...moved, ...hiddenAway]);
           }}
         />
-      </View>
-      <View className="flex-row gap-2 border-t border-border bg-background px-3 py-3">
-        <View className="flex-1">
-          <Button variant="ghost" onPress={onReset}>
-            {t("home.resetToDefault")}
-          </Button>
-        </View>
-        <View className="flex-1">
-          <Button onPress={onDone}>{t("home.done")}</Button>
-        </View>
       </View>
     </View>
   );

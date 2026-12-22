@@ -1,5 +1,4 @@
 import { useCallback, useState } from "react";
-import { View } from "react-native";
 import { router } from "expo-router";
 import { BellIcon } from "@/ui/icons";
 import { useClient } from "@/core/accounts";
@@ -7,7 +6,7 @@ import type { AlertItem } from "@/core/api/modules/alerts";
 import { usePoll } from "@/core/exec";
 import type { HomeCardProps } from "@/core/features/types";
 import { setUnread } from "@/screens/notifications/unread";
-import { ListRow, type ListRowTone, Text } from "@/ui";
+import { ListRow, type ListRowTone } from "@/ui";
 import { ago } from "@/utils/ago";
 import { HomeCard } from "../HomeCard";
 import { t } from "@/i18n";
@@ -16,11 +15,11 @@ const SHOWN = 5;
 const POLL_MS = 60_000;
 
 const TONE: Record<string, ListRowTone> = {
-  critical: "destructive",
-  error: "destructive",
-  warning: "warning",
-  success: "success",
-  info: "brand",
+  critical: "error",
+  error: "error",
+  warning: "warn",
+  success: "ok",
+  info: "accent",
 };
 
 const openInbox = () => router.push("/tabs/settings/Notifications" as never);
@@ -54,31 +53,21 @@ export function AlertsCard({ accountId, active, refreshKey }: HomeCardProps) {
     <HomeCard
       title={t("home.cards.alertsCard.notifications")}
       icon={BellIcon}
-      meta={`${page?.unread ?? unread.length} unread`}
+      meta={t("home.cards.alertsCard.unread", {
+        count: page?.unread ?? unread.length,
+      })}
       action={t("home.cards.alertsCard.seeAll")}
       onAction={openInbox}
     >
-      <View>
-        {unread.slice(0, SHOWN).map((item, index) => (
-          <ListRow
-            key={item.id}
-            index={index}
-            tone={TONE[item.severity] ?? "muted"}
-            title={item.title}
-            meta={
-              <Text
-                className="text-meta text-muted-foreground"
-                numberOfLines={2}
-              >
-                {[item.message, ago(item.createdAt)]
-                  .filter(Boolean)
-                  .join(" | ")}
-              </Text>
-            }
-            onPress={openInbox}
-          />
-        ))}
-      </View>
+      {unread.slice(0, SHOWN).map((item) => (
+        <ListRow
+          key={item.id}
+          tone={TONE[item.severity] ?? "off"}
+          title={item.title}
+          meta={[item.message, ago(item.createdAt)].filter(Boolean).join(" | ")}
+          onPress={openInbox}
+        />
+      ))}
     </HomeCard>
   );
 }

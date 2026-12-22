@@ -1,5 +1,5 @@
-import { useEffect, useRef } from "react";
-import { PixelRatio } from "react-native";
+import { useEffect, useRef, useState } from "react";
+import { PixelRatio, StyleSheet, View } from "react-native";
 import { useRootNavigationState } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useAppContext } from "@/contexts/AppContext";
@@ -12,9 +12,12 @@ import { repositoriesFor } from "@/core/data/repositories";
 import { localStores } from "@/core/db/stores";
 import { markOnboardingDone } from "@/core/onboarding";
 import { FrameMonitor } from "@/modules/termix-frame-monitor";
+import { LockScreen } from "@/components/LockScreen";
+import Welcome from "@/screens/onboarding/Welcome";
 import type { SSHHost } from "@/types";
 import { DEFAULT_SIDEBAR, updateSidebar } from "@/screens/shell/store";
 import { SHOWCASE } from "./enabled";
+import { onShowcaseRequest, type ShowcaseRequests } from "./requests";
 import { findScenario, tour, type ShowcaseControl } from "./scenarios";
 import { seedShowcase } from "./seed";
 import { setFirstCommand } from "./shell";
@@ -53,6 +56,8 @@ export function ShowcaseHost() {
   const latest = useRef({ app, theme, tabs, insets });
   latest.current = { app, theme, tabs, insets };
   const started = useRef(false);
+  const [cover, setCover] = useState<ShowcaseRequests["cover"] | null>(null);
+  useEffect(() => onShowcaseRequest("cover", setCover), []);
 
   useEffect(() => {
     if (!SHOWCASE || started.current || !nav?.key || app.isLoading) return;
@@ -106,6 +111,7 @@ export function ShowcaseHost() {
         sessionIds: () => latest.current.tabs.sessions.map((s) => s.id),
         activate: (id) => latest.current.tabs.setActiveSession(id),
         wait,
+        linkServer: () => latest.current.app.openAuthFlow("server"),
         mark: (name) => log(`MARK ${name} ${Date.now() - t0}`),
       };
 
@@ -127,5 +133,15 @@ export function ShowcaseHost() {
     run().catch((e) => log(`FAILED ${e instanceof Error ? e.message : e}`));
   }, [nav?.key, app.isLoading]);
 
-  return null;
+  if (!cover) return null;
+  return (
+    // The same layer the app draws these on, but with nothing to sign in to.
+    <View style={StyleSheet.absoluteFill} className="z-50">
+      {cover === "welcome" ? (
+        <Welcome onDone={() => setCover(null)} />
+      ) : (
+        <LockScreen onVerifyPin={async () => false} />
+      )}
+    </View>
+  );
 }

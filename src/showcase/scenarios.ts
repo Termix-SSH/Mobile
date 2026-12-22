@@ -1,6 +1,7 @@
 import { router } from "expo-router";
 import type { SessionType } from "@/contexts/TerminalSessionsContext";
 import { transferActivity } from "@/core/transfers";
+import { palette } from "@/screens/palette/store";
 import { openTab } from "@/screens/shell/navigate";
 import { updateSidebar } from "@/screens/shell/store";
 import type { SSHHost } from "@/types";
@@ -16,6 +17,8 @@ export interface ShowcaseControl {
   sessionIds(): string[];
   activate(sessionId: string): void;
   wait(ms: number): Promise<void>;
+  /** The sign in that links a server, on its first step. */
+  linkServer(): void;
   /** A point in the video a caption starts at. */
   mark(name: string): void;
 }
@@ -57,6 +60,40 @@ export const SCENARIOS: Scenario[] = [
   {
     id: "home",
     setup: async () => openTab("/(tabs)/home"),
+  },
+  {
+    id: "home-edit",
+    async setup(ctl) {
+      openTab("/(tabs)/home");
+      await ctl.wait(1500);
+      requestShowcase("editHome", null);
+    },
+  },
+  {
+    id: "notifications",
+    setup: async () => {
+      router.push("/tabs/settings/Notifications" as never);
+    },
+  },
+  {
+    id: "find",
+    async setup(ctl) {
+      openTab("/(tabs)/home");
+      await ctl.wait(500);
+      palette.open();
+    },
+  },
+  {
+    id: "welcome",
+    setup: async () => requestShowcase("cover", "welcome"),
+  },
+  {
+    id: "link",
+    setup: async (ctl) => ctl.linkServer(),
+  },
+  {
+    id: "lock",
+    setup: async () => requestShowcase("cover", "lock"),
   },
   {
     id: "sessions",

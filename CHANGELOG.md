@@ -9,13 +9,17 @@
 
 ### Changed
 
+- Home has Add host and an Edit Home pencil in a row on top, and its cards match the rest of the app
+- Notifications, Tools, Find anything, the first run, signing in and the lock screen have the new look. Mark read and delete are in each notification's menu
+- Find anything is a small panel like on the web, and lists pages too, your server's plugin pages with them
+- Tablets: pin a tool to the sidebar from its menu on the Tools page
 - Nothing in the app animates any more: views, toasts, switches, tabs and panels appear and go at once. The system's screen and sheet slides stay
 - With Reduce motion on, spinners are plain words and the terminal cursor stops blinking
 - New icons: GitHub's Octicons, the same ones the web app uses
 - Buttons, fields, switches, lists, cards, menus and sheets look like the web app's, with thin lines, small corners and labels beside the fields on tablets
 - The app's text uses the phone's own font. The terminal, code and keys stay in the monospace one
 - Messages show at the bottom, one at a time
-- Phones: one strip on top of the main tabs with search, notifications and the account. The page titles are gone, and Edit Home is under the cards
+- Phones: one strip on top of the main tabs with search, notifications and the account. The page titles are gone
 - Tablets and an open iPhone Duo: a sidebar with search, your pinned pages and every host, with its open sessions under it. Hiding it leaves the tabs in a narrow column. It replaces the host list beside sessions
 - Tablets: a status bar with the host in front, its state and delay, and the connections, tunnels and file transfers that keep running. Tap one to go there or stop it
 - Phones: a line above the tabs shows file transfers while they run, and the ones that failed

@@ -7,7 +7,7 @@ import { repositoriesFor } from "@/core/data/repositories";
 import { useCardTarget, usePoll } from "@/core/exec";
 import type { DashboardCardProps } from "@/core/features/types";
 import { CardFrame } from "@/screens/home/CardFrame";
-import { Text } from "@/ui";
+import { Stat } from "@/screens/home/HomeCard";
 import { createLocalMetrics } from "./backend/local";
 import { Sparkline } from "./widgets/WidgetCard";
 import { t } from "@/i18n";
@@ -86,7 +86,7 @@ export function MetricsCard({ host, accountId, active }: DashboardCardProps) {
     >
       {reading ? (
         <View className="gap-2">
-          <View className="flex-row gap-4">
+          <View className="flex-row gap-3">
             <Value
               label={t("hostMetrics.metricsCard.cpu")}
               value={reading.cpu}
@@ -103,7 +103,7 @@ export function MetricsCard({ host, accountId, active }: DashboardCardProps) {
           {cpuHour.length > 1 ? (
             <Sparkline
               data={cpuHour.slice(-60)}
-              stroke={color("accent-brand")}
+              stroke={color("accent")}
               max={100}
               height={20}
             />
@@ -115,18 +115,11 @@ export function MetricsCard({ host, accountId, active }: DashboardCardProps) {
 }
 
 function Value({ label, value }: { label: string; value: number | null }) {
-  const tone =
-    value === null
-      ? "text-muted-foreground"
-      : value >= 90
-        ? "text-destructive-text"
-        : "text-foreground";
   return (
-    <View>
-      <Text weight="bold" className={`text-lg ${tone}`}>
-        {value === null ? "-" : `${Math.round(value)}%`}
-      </Text>
-      <Text className="text-[10px] text-muted-foreground">{label}</Text>
-    </View>
+    <Stat
+      label={label}
+      value={value === null ? "-" : `${Math.round(value)}%`}
+      tone={value !== null && value >= 90 ? "bad" : undefined}
+    />
   );
 }

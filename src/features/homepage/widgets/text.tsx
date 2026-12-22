@@ -25,18 +25,14 @@ export function NotesWidget({ item }: WidgetProps) {
   if (!content) return <Empty>{t("homepage.widgets.text.noNotesYet")}</Empty>;
   const text =
     item.typeId === "markdown_notes" ? plainMarkdown(content) : content;
-  return (
-    <Text className="px-3 py-2.5 text-[13px] leading-5 text-foreground">
-      {text}
-    </Text>
-  );
+  return <Text className="p-3 text-normal">{text}</Text>;
 }
 
 const SIZES: Record<string, string> = {
-  sm: "text-sm",
-  md: "text-base",
-  lg: "text-xl",
-  xl: "text-2xl",
+  sm: "text-small",
+  md: "text-normal",
+  lg: "text-large",
+  xl: "text-title",
 };
 const ALIGN: Record<string, string> = {
   left: "text-left",
@@ -49,16 +45,10 @@ export function TextBannerWidget({ item }: WidgetProps) {
   if (!text) return <Empty>{t("homepage.widgets.text.noTextYet")}</Empty>;
   const weight = str(item.config.fontWeight, "semibold");
   return (
-    <View className="px-3 py-3">
+    <View className="p-3">
       <Text
-        weight={
-          weight === "normal"
-            ? "regular"
-            : weight === "bold"
-              ? "bold"
-              : "medium"
-        }
-        className={`${SIZES[str(item.config.fontSize, "md")] ?? "text-base"} ${ALIGN[str(item.config.textAlign, "center")] ?? "text-center"} text-foreground`}
+        weight={weight === "normal" ? "normal" : "strong"}
+        className={`${SIZES[str(item.config.fontSize, "md")] ?? "text-normal"} ${ALIGN[str(item.config.textAlign, "center")] ?? "text-center"}`}
       >
         {text}
       </Text>
