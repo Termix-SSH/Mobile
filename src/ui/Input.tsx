@@ -14,7 +14,7 @@ import {
   View,
 } from "react-native";
 import { FONT_SIZES, hitSlopFor, SIZES, SPACE } from "@/constants/tokens";
-import { useThemeColor } from "@/contexts/ThemeContext";
+import { useTheme, useThemeColor } from "@/contexts/ThemeContext";
 import { EyeClosedIcon, EyeIcon, SearchIcon, XIcon } from "@/ui/icons";
 import { t } from "@/i18n";
 import { IconButton } from "./Button";
@@ -94,6 +94,7 @@ export const Input = forwardRef<TextInput, InputProps>(function Input(
   const fieldLabel = useFieldLabel();
   const fieldError = useFieldError();
   const placeholderColor = useThemeColor()("fg-dim");
+  const { isDark } = useTheme();
   const ownFamily = StyleSheet.flatten(style)?.fontFamily;
 
   // Padding sits on the container so leading/trailing icons are inset from the
@@ -122,6 +123,7 @@ export const Input = forwardRef<TextInput, InputProps>(function Input(
           onBlur?.(e);
         }}
         placeholderTextColor={placeholderColor}
+        keyboardAppearance={isDark ? "dark" : "light"}
         accessibilityLabel={fieldLabel ?? undefined}
         maxFontSizeMultiplier={MAX_FONT_SCALE}
         className={`flex-1 ${editable === false ? "text-fg-dim" : "text-fg"} ${className ?? ""}`}

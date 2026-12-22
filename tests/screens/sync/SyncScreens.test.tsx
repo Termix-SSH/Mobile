@@ -14,6 +14,7 @@ jest.mock("@/contexts/AppContext", () => ({
   useAppContext: () => ({ openAuthFlow: mockOpenAuthFlow }),
 }));
 jest.mock("@/contexts/ThemeContext", () => ({
+  useTheme: () => ({ isDark: true }),
   useThemeColor: () => () => "#000000",
 }));
 jest.mock("react-native-safe-area-context", () => ({

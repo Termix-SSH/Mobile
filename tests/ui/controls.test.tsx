@@ -23,8 +23,10 @@ import { hasTextColor } from "@/ui/text-scale";
 import { BUSY_DELAY_MS } from "@/ui/Spinner";
 
 let mockStill = false;
+let mockDark = true;
 jest.mock("@/ui/motion", () => ({ useReduceMotion: () => mockStill }));
 jest.mock("@/contexts/ThemeContext", () => ({
+  useTheme: () => ({ isDark: mockDark }),
   useThemeColor: () => (token: string) => `token:${token}`,
 }));
 jest.mock("react-native-safe-area-context", () => ({
@@ -195,6 +197,16 @@ describe("fields", () => {
     expect(screen.getByTestId("bad").parent!.props.className).toContain(
       "border-error",
     );
+  });
+
+  it("bring up a keyboard in the app theme's tone", async () => {
+    await render(<Input testID="in" />);
+    const tone = () => screen.getByTestId("in").props.keyboardAppearance;
+    expect(tone()).toBe("dark");
+    mockDark = false;
+    await render(<Input testID="in" />);
+    expect(tone()).toBe("light");
+    mockDark = true;
   });
 
   it("a password stays hidden until the eye is pressed", async () => {

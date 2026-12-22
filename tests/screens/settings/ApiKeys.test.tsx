@@ -20,6 +20,7 @@ jest.mock("@/core/accounts", () => ({
   apiOf: () => mockApi,
 }));
 jest.mock("@/contexts/ThemeContext", () => ({
+  useTheme: () => ({ isDark: true }),
   useThemeColor: () => () => "#000000",
 }));
 jest.mock("react-native-safe-area-context", () => ({

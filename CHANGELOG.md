@@ -75,6 +75,9 @@
 - A file uploaded from the file manager no longer gets deleted from the server again a moment later
 - The Ctrl+Space tmux prefix in the key row stays after the app restarts, thanks to sswensen
 - On Android the keyboard no longer covers the lower edge of the buttons in a sheet, like Connect when a login is asked for
+- On iPhone and iPad the terminal uses the font you picked in Settings. Caskaydia Cove, the default, showed as JetBrains Mono
+- On iPhone and iPad the keyboard is dark in a dark app theme and light in a light one
+- On iPhone and iPad local data sits in a folder that phone backups leave out, and its size shows in Settings
 
 ## 2.1.0
 

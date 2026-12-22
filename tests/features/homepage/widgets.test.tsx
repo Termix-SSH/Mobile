@@ -41,6 +41,7 @@ jest.mock("expo-router", () => ({
 }));
 jest.mock("expo-image", () => ({ Image: () => null }));
 jest.mock("@/contexts/ThemeContext", () => ({
+  useTheme: () => ({ isDark: true }),
   useThemeColor: () => () => "#888",
 }));
 jest.mock("@/core/exec", () => ({

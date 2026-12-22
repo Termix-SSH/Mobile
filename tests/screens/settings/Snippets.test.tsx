@@ -22,6 +22,7 @@ jest.mock("@/core/accounts", () => ({
   useActiveAccount: () => ({ kind: "local" }),
 }));
 jest.mock("@/contexts/ThemeContext", () => ({
+  useTheme: () => ({ isDark: true }),
   useThemeColor: () => () => "#000000",
 }));
 jest.mock("@/contexts/TerminalCustomizationContext", () => ({

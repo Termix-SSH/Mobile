@@ -29,6 +29,7 @@ import {
   SshError,
   type DisplayProtocol,
 } from "@/modules/termix-ssh";
+import { useTheme } from "@/contexts/ThemeContext";
 import type { SSHHost } from "@/types";
 import {
   Button,
@@ -103,6 +104,7 @@ export function NativeRemoteDesktop({
 }) {
   const repos = useSessionRepositories();
   const confirm = useConfirm();
+  const { isDark } = useTheme();
   const { bottom: safeBottom } = useSafeAreaInsets();
   const label = protocol.toUpperCase();
 
@@ -617,6 +619,7 @@ export function NativeRemoteDesktop({
         autoCapitalize="none"
         autoCorrect={false}
         spellCheck={false}
+        keyboardAppearance={isDark ? "dark" : "light"}
         style={hiddenInput}
       />
 

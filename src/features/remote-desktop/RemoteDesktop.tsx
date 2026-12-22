@@ -32,7 +32,7 @@ import { loadGuacamoleAssets } from "./loadGuacamoleAssets";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { SyncIcon } from "@/ui/icons";
 import type { SSHHost } from "@/types";
-import { useThemeColor } from "@/contexts/ThemeContext";
+import { useTheme, useThemeColor } from "@/contexts/ThemeContext";
 import { Button, Surface, TOOL_ROW_HEIGHT } from "@/ui";
 import { useSessionClient } from "@/core/accounts/session";
 import type { SessionTabStatus } from "@/core/features/types";
@@ -81,6 +81,7 @@ export function RemoteDesktop({
 }: RemoteDesktopProps) {
   const client = useSessionClient();
   const color = useThemeColor();
+  const { isDark } = useTheme();
   const { bottom: safeBottom } = useSafeAreaInsets();
 
   // Only the first color: the page would start over with a new one.
@@ -920,6 +921,7 @@ ${VIEWPORT_SCRIPT}
         autoCapitalize="none"
         autoCorrect={false}
         spellCheck={false}
+        keyboardAppearance={isDark ? "dark" : "light"}
         style={hiddenInput}
       />
 

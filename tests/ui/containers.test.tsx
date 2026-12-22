@@ -45,6 +45,7 @@ import { TrashIcon } from "@/ui/icons";
 let mockWidth = 390;
 jest.mock("@/ui/motion", () => ({ useReduceMotion: () => false }));
 jest.mock("@/contexts/ThemeContext", () => ({
+  useTheme: () => ({ isDark: true }),
   useThemeColor: () => (token: string) => `token:${token}`,
 }));
 jest.mock("react-native-safe-area-context", () => ({
