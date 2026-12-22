@@ -1462,9 +1462,9 @@
         "processes": "Procesi",
         "running": "{{value}} aktivnih | {{total}}",
         "noProcessData": "Nema podataka o procesima",
-        "cpu": "CPU%",
-        "mem": "MEM%",
-        "command": "NAREDBA"
+        "cpu": "CPU %",
+        "mem": "Mem %",
+        "command": "Naredba"
       },
       "systemWidget": {
         "system": "Sustav",
@@ -2919,7 +2919,7 @@
       "signIn": "Prijava",
       "forgotPassword": "Zaboravili ste lozinku?",
       "makeAnAccount": "Napravi račun",
-      "or": "ILI",
+      "or": "ili",
       "continueWith": "Nastavi s {{label}}",
       "signInWithAPasskey": "Prijava s passkeyem ili sigurnosnim ključem",
       "opensYourServerAposS": "Otvara stranicu za prijavu vašeg poslužitelja u pregledniku. Face ID, otisak prsta, NFC i USB ključevi rade tamo. Potrebna je Termix verzija 26.11.3 ili novija.",

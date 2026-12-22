@@ -1471,8 +1471,8 @@
         "running": "{{value}} běží | {{total}}",
         "noProcessData": "Žádná data o procesech",
         "cpu": "CPU %",
-        "mem": "MEM %",
-        "command": "POKYN"
+        "mem": "Paměť %",
+        "command": "Příkaz"
       },
       "systemWidget": {
         "system": "Systém",
@@ -2939,7 +2939,7 @@
       "signIn": "Přihlásit se",
       "forgotPassword": "Zapomněli jste heslo?",
       "makeAnAccount": "Vytvořit účet",
-      "or": "NEBO",
+      "or": "nebo",
       "continueWith": "Pokračovat pomocí {{label}}",
       "signInWithAPasskey": "Přihlásit se pomocí passkey nebo bezpečnostního klíče",
       "opensYourServerAposS": "Otevře stránku pro přihlášení na vašem serveru v prohlížeči. Face ID, otisk prstu, NFC a USB klíče tam fungují. Vyžaduje Termix 26.11.3 nebo novější.",

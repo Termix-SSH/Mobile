@@ -1454,9 +1454,9 @@
         "processes": "Folyamatok",
         "running": "{{value}} fut | {{total}}",
         "noProcessData": "Nincs folyamatadat",
-        "cpu": "CPU%",
-        "mem": "MEM%",
-        "command": "PARANCS"
+        "cpu": "CPU %",
+        "mem": "Mem %",
+        "command": "Parancs"
       },
       "systemWidget": {
         "system": "Rendszer",
@@ -2899,7 +2899,7 @@
       "signIn": "Bejelentkezés",
       "forgotPassword": "Elfelejtett jelszó?",
       "makeAnAccount": "Fiók létrehozása",
-      "or": "VAGY",
+      "or": "vagy",
       "continueWith": "Folytatás {{label}} használatával",
       "signInWithAPasskey": "Bejelentkezés passkey vagy biztonsági kulccsal",
       "opensYourServerAposS": "Megnyitja a szerver bejelentkezési oldalát a böngészőben. Face ID, ujjlenyomat, NFC és USB-kulcsok is működnek ott. Termix 26.11.3 vagy újabb verzió szükséges.",

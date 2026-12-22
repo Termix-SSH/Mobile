@@ -1454,8 +1454,8 @@
         "processes": "प्रक्रियाएं",
         "running": "{{value}} चल रही | {{total}}",
         "noProcessData": "कोई प्रक्रिया डेटा नहीं",
-        "cpu": "CPU%",
-        "mem": "MEM%",
+        "cpu": "CPU %",
+        "mem": "Mem %",
         "command": "कमांड"
       },
       "systemWidget": {

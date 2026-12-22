@@ -1462,9 +1462,9 @@
         "processes": "Processos",
         "running": "{{value}} en execució | {{total}}",
         "noProcessData": "Sense dades de processos",
-        "cpu": "CPU%",
-        "mem": "MEM%",
-        "command": "COMANDA"
+        "cpu": "CPU %",
+        "mem": "Mem %",
+        "command": "Comanda"
       },
       "systemWidget": {
         "system": "Sistema",
@@ -2919,7 +2919,7 @@
       "signIn": "Inicia sessió",
       "forgotPassword": "Has oblidat la contrasenya?",
       "makeAnAccount": "Crea un compte",
-      "or": "O",
+      "or": "o",
       "continueWith": "Continua amb {{label}}",
       "signInWithAPasskey": "Inicia sessió amb una passkey o clau de seguretat",
       "opensYourServerAposS": "Obre la pàgina d'inici de sessió del teu servidor al navegador. Face ID, empremta digital, NFC i claus USB funcionen allà. Requereix Termix 26.11.3 o superior.",

@@ -1462,9 +1462,9 @@
         "processes": "Processos",
         "running": "{{value}} em execução | {{total}}",
         "noProcessData": "Sem dados de processos",
-        "cpu": "CPU%",
-        "mem": "MEM%",
-        "command": "COMANDO"
+        "cpu": "CPU %",
+        "mem": "Mem %",
+        "command": "Comando"
       },
       "systemWidget": {
         "system": "Sistema",
@@ -2919,7 +2919,7 @@
       "signIn": "Entrar",
       "forgotPassword": "Esqueceu a senha?",
       "makeAnAccount": "Criar uma conta",
-      "or": "OU",
+      "or": "ou",
       "continueWith": "Continuar com {{label}}",
       "signInWithAPasskey": "Entrar com uma passkey ou chave de segurança",
       "opensYourServerAposS": "Abre a página de login do seu servidor no navegador. Face ID, impressão digital, NFC e chaves USB funcionam lá. Requer Termix 26.11.3 ou mais recente.",

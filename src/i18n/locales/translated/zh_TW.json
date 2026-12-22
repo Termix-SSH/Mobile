@@ -1445,8 +1445,8 @@
         "processes": "程序",
         "running": "{{value}} 個執行中 | {{total}}",
         "noProcessData": "沒有程序資料",
-        "cpu": "CPU%",
-        "mem": "記憶體%",
+        "cpu": "CPU %",
+        "mem": "記憶體 %",
         "command": "指令"
       },
       "systemWidget": {

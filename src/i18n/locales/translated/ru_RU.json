@@ -1470,9 +1470,9 @@
         "processes": "Процессы",
         "running": "{{value}} запущен | {{total}}",
         "noProcessData": "Нет данных о процессах",
-        "cpu": "CPU%",
-        "mem": "MEM%",
-        "command": "КОМАНДА"
+        "cpu": "CPU %",
+        "mem": "Память %",
+        "command": "Команда"
       },
       "systemWidget": {
         "system": "Система",
@@ -2939,7 +2939,7 @@
       "signIn": "Войти",
       "forgotPassword": "Забыли пароль?",
       "makeAnAccount": "Создать аккаунт",
-      "or": "ИЛИ",
+      "or": "или",
       "continueWith": "Продолжить через {{label}}",
       "signInWithAPasskey": "Войти с помощью ключа доступа или аппаратного ключа",
       "opensYourServerAposS": "Открывает страницу входа на вашем сервере в браузере. Там работают Face ID, отпечаток пальца, NFC и USB-ключи. Требуется Termix 26.11.3 или новее.",

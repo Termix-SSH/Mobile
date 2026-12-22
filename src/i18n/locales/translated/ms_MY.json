@@ -1446,9 +1446,9 @@
         "processes": "Proses",
         "running": "{{value}} berjalan | {{total}}",
         "noProcessData": "Tiada data proses",
-        "cpu": "CPU%",
-        "mem": "MEM%",
-        "command": "PERINTAH"
+        "cpu": "CPU %",
+        "mem": "Mem %",
+        "command": "Arahan"
       },
       "systemWidget": {
         "system": "Sistem",
@@ -2879,7 +2879,7 @@
       "signIn": "Log masuk",
       "forgotPassword": "Lupa kata laluan?",
       "makeAnAccount": "Buat akaun",
-      "or": "ATAU",
+      "or": "atau",
       "continueWith": "Teruskan dengan {{label}}",
       "signInWithAPasskey": "Log masuk dengan passkey atau kunci keselamatan",
       "opensYourServerAposS": "Membuka halaman log masuk pelayan anda dalam pelayar web. Face ID, cap jari, NFC dan kunci USB semuanya berfungsi di sana. Memerlukan Termix 26.11.3 atau lebih baru.",

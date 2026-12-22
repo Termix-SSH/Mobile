@@ -1446,9 +1446,9 @@
         "processes": "Quá trình",
         "running": "{{value}} đang chạy | {{total}}",
         "noProcessData": "Không có dữ liệu quá trình",
-        "cpu": "CPU%",
-        "mem": "MEM%",
-        "command": "LỆNH"
+        "cpu": "CPU %",
+        "mem": "Bộ nhớ %",
+        "command": "Lệnh"
       },
       "systemWidget": {
         "system": "Hệ thống",
@@ -2879,7 +2879,7 @@
       "signIn": "Đăng nhập",
       "forgotPassword": "Quên mật khẩu?",
       "makeAnAccount": "Tạo tài khoản",
-      "or": "HOẶC",
+      "or": "hoặc",
       "continueWith": "Tiếp tục với {{label}}",
       "signInWithAPasskey": "Đăng nhập bằng passkey hoặc khóa bảo mật",
       "opensYourServerAposS": "Mở trang đăng nhập của máy chủ trong trình duyệt. Face ID, vân tay, NFC và khóa USB đều hoạt động ở đó. Cần Termix 26.11.3 hoặc mới hơn.",

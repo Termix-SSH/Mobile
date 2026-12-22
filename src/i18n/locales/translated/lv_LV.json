@@ -1462,9 +1462,9 @@
         "processes": "Procesi",
         "running": "{{value}} darbojas | {{total}}",
         "noProcessData": "Nav procesu datu",
-        "cpu": "CPU%",
-        "mem": "MEM%",
-        "command": "KOMANDA"
+        "cpu": "CPU %",
+        "mem": "Atmiņa %",
+        "command": "Komanda"
       },
       "systemWidget": {
         "system": "Sistēma",
@@ -2919,7 +2919,7 @@
       "signIn": "Pieteikties",
       "forgotPassword": "Aizmirsāt paroli?",
       "makeAnAccount": "Izveidot kontu",
-      "or": "VAI",
+      "or": "vai",
       "continueWith": "Turpināt ar {{label}}",
       "signInWithAPasskey": "Pieslēgties, izmantojot piekļuves atslēgu vai drošības atslēgu",
       "opensYourServerAposS": "Atver servera pieteikšanās lapu pārlūkprogrammā. Tur darbojas Face ID, pirkstu nospiedumi, NFC un USB atslēgas. Nepieciešams Termix 26.11.3 vai jaunāka versija.",

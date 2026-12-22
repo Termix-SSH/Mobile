@@ -1454,9 +1454,9 @@
         "processes": "Processen",
         "running": "{{value}} actief | {{total}}",
         "noProcessData": "Geen procesgegevens",
-        "cpu": "CPU%",
-        "mem": "GEHEUGEN%",
-        "command": "OPDRACHT"
+        "cpu": "CPU %",
+        "mem": "Geheugen %",
+        "command": "Opdracht"
       },
       "systemWidget": {
         "system": "Systeem",
@@ -2899,7 +2899,7 @@
       "signIn": "Inloggen",
       "forgotPassword": "Wachtwoord vergeten?",
       "makeAnAccount": "Account aanmaken",
-      "or": "OF",
+      "or": "of",
       "continueWith": "Doorgaan met {{label}}",
       "signInWithAPasskey": "Inloggen met een passkey of beveiligingssleutel",
       "opensYourServerAposS": "Opent de inlogpagina van je server in de browser. Face ID, vingerafdruk, NFC en USB-sleutels werken daar. Vereist Termix 26.11.3 of nieuwer.",

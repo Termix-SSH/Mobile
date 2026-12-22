@@ -1470,9 +1470,9 @@
         "processes": "Procesy",
         "running": "{{value}} uruchomionych | {{total}}",
         "noProcessData": "Brak danych o procesach",
-        "cpu": "CPU%",
-        "mem": "MEM%",
-        "command": "KOMENDA"
+        "cpu": "CPU %",
+        "mem": "Pamięć %",
+        "command": "Polecenie"
       },
       "systemWidget": {
         "system": "System",
@@ -2939,7 +2939,7 @@
       "signIn": "Zaloguj się",
       "forgotPassword": "Nie pamiętasz hasła?",
       "makeAnAccount": "Utwórz konto",
-      "or": "LUB",
+      "or": "lub",
       "continueWith": "Kontynuuj z {{label}}",
       "signInWithAPasskey": "Zaloguj się za pomocą klucza dostępu lub klucza bezpieczeństwa",
       "opensYourServerAposS": "Otwiera stronę logowania serwera w przeglądarce. Face ID, odcisk palca, NFC i klucze USB działają tam bez problemu. Wymaga Termix 26.11.3 lub nowszego.",

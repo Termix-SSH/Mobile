@@ -1446,9 +1446,9 @@
         "processes": "Proses",
         "running": "{{value}} berjalan | {{total}}",
         "noProcessData": "Tidak ada data proses",
-        "cpu": "CPU%",
-        "mem": "MEM%",
-        "command": "PERINTAH"
+        "cpu": "CPU %",
+        "mem": "Mem %",
+        "command": "Perintah"
       },
       "systemWidget": {
         "system": "Sistem",
@@ -2879,7 +2879,7 @@
       "signIn": "Masuk",
       "forgotPassword": "Lupa kata sandi?",
       "makeAnAccount": "Buat akun",
-      "or": "ATAU",
+      "or": "atau",
       "continueWith": "Lanjutkan dengan {{label}}",
       "signInWithAPasskey": "Masuk dengan passkey atau kunci keamanan",
       "opensYourServerAposS": "Membuka halaman masuk server Anda di browser. Face ID, sidik jari, NFC, dan kunci USB semuanya berfungsi di sana. Memerlukan Termix 26.11.3 atau lebih baru.",

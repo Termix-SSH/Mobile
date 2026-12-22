@@ -1445,8 +1445,8 @@
         "processes": "进程",
         "running": "{{value}} 个运行中 | {{total}}",
         "noProcessData": "无进程数据",
-        "cpu": "CPU%",
-        "mem": "内存%",
+        "cpu": "CPU %",
+        "mem": "内存 %",
         "command": "命令"
       },
       "systemWidget": {

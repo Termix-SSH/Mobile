@@ -1445,8 +1445,8 @@
         "processes": "프로세스",
         "running": "{{value}} 실행 중 | {{total}}",
         "noProcessData": "프로세스 데이터 없음",
-        "cpu": "CPU%",
-        "mem": "메모리%",
+        "cpu": "CPU %",
+        "mem": "메모리 %",
         "command": "명령어"
       },
       "systemWidget": {

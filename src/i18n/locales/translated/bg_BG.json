@@ -1454,9 +1454,9 @@
         "processes": "Процеси",
         "running": "{{value}} работещ | {{total}}",
         "noProcessData": "Няма данни за процесите",
-        "cpu": "CPU%",
-        "mem": "MEM%",
-        "command": "КОМАНДА"
+        "cpu": "CPU %",
+        "mem": "Памет %",
+        "command": "Команда"
       },
       "systemWidget": {
         "system": "Система",
@@ -2899,7 +2899,7 @@
       "signIn": "Влизане",
       "forgotPassword": "Забравена парола?",
       "makeAnAccount": "Създаване на акаунт",
-      "or": "ИЛИ",
+      "or": "или",
       "continueWith": "Продължи с {{label}}",
       "signInWithAPasskey": "Влез с passkey или сигурностен ключ",
       "opensYourServerAposS": "Отваря страницата за влизане на вашия сървър в браузъра. Face ID, пръстов отпечатък, NFC и USB ключове работят там. Изисква Termix 26.11.3 или по-нова версия.",

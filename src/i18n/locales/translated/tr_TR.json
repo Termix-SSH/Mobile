@@ -1454,9 +1454,9 @@
         "processes": "İşlemler",
         "running": "{{value}} çalışıyor | {{total}}",
         "noProcessData": "İşlem verisi yok",
-        "cpu": "İşlemci%",
-        "mem": "Bellek%",
-        "command": "KOMUT"
+        "cpu": "CPU %",
+        "mem": "Bellek %",
+        "command": "Komut"
       },
       "systemWidget": {
         "system": "Sistem",
@@ -2899,7 +2899,7 @@
       "signIn": "Giriş yap",
       "forgotPassword": "Şifremi unuttum?",
       "makeAnAccount": "Hesap oluştur",
-      "or": "VEYA",
+      "or": "veya",
       "continueWith": "{{label}} ile devam et",
       "signInWithAPasskey": "Geçit anahtarı veya güvenlik anahtarı ile oturum aç",
       "opensYourServerAposS": "Tarayıcıda sunucunuzun giriş sayfasını açar. Face ID, parmak izi, NFC ve USB anahtarları burada çalışır. Termix 26.11.3 veya daha yeni bir sürüm gerektirir.",

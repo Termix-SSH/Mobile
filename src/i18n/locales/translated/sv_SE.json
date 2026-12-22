@@ -1455,8 +1455,8 @@
         "running": "{{value}} körs | {{total}}",
         "noProcessData": "Ingen processdata",
         "cpu": "CPU %",
-        "mem": "MEM %",
-        "command": "KOMMANDO"
+        "mem": "Minne %",
+        "command": "Kommando"
       },
       "systemWidget": {
         "system": "System",
@@ -2899,7 +2899,7 @@
       "signIn": "Logga in",
       "forgotPassword": "Glömt lösenord?",
       "makeAnAccount": "Skapa ett konto",
-      "or": "ELLER",
+      "or": "eller",
       "continueWith": "Fortsätt med {{label}}",
       "signInWithAPasskey": "Logga in med en passkey eller säkerhetsnyckel",
       "opensYourServerAposS": "Öppnar serverns inloggningssida i webbläsaren. Face ID, fingeravtryck, NFC och USB-nycklar fungerar där. Kräver Termix 26.11.3 eller senare.",

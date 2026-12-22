@@ -1463,8 +1463,8 @@
         "running": "{{value}} en cours | {{total}}",
         "noProcessData": "Aucune donnée de processus",
         "cpu": "CPU %",
-        "mem": "MÉMOIRE %",
-        "command": "COMMANDE"
+        "mem": "Mém. %",
+        "command": "Commande"
       },
       "systemWidget": {
         "system": "Système",
@@ -2919,7 +2919,7 @@
       "signIn": "Se connecter",
       "forgotPassword": "Mot de passe oublié ?",
       "makeAnAccount": "Créer un compte",
-      "or": "OU",
+      "or": "ou",
       "continueWith": "Continuer avec {{label}}",
       "signInWithAPasskey": "Se connecter avec une clé d'identification ou une clé de sécurité",
       "opensYourServerAposS": "Ouvre la page de connexion de votre serveur dans le navigateur. Face ID, empreinte digitale, NFC et clés USB fonctionnent tous là-bas. Nécessite Termix 26.11.3 ou une version ultérieure.",

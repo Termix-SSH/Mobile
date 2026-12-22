@@ -1446,8 +1446,8 @@
         "processes": "プロセス",
         "running": "{{value}} 実行中 | {{total}}",
         "noProcessData": "プロセスデータがありません",
-        "cpu": "CPU%",
-        "mem": "MEM%",
+        "cpu": "CPU %",
+        "mem": "メモリ %",
         "command": "コマンド"
       },
       "systemWidget": {

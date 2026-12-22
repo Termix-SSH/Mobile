@@ -1454,9 +1454,9 @@
         "processes": "Διαδικασίες",
         "running": "{{value}} σε εκτέλεση | {{total}}",
         "noProcessData": "Δεν υπάρχουν δεδομένα διαδικασιών",
-        "cpu": "CPU%",
-        "mem": "Μνήμη%",
-        "command": "ΕΝΤΟΛΗ"
+        "cpu": "CPU %",
+        "mem": "Μνήμη %",
+        "command": "Εντολή"
       },
       "systemWidget": {
         "system": "Σύστημα",
@@ -2899,7 +2899,7 @@
       "signIn": "Είσοδος",
       "forgotPassword": "Ξεχάσατε τον κωδικό;",
       "makeAnAccount": "Δημιουργία λογαριασμού",
-      "or": "Ή",
+      "or": "ή",
       "continueWith": "Συνέχεια με {{label}}",
       "signInWithAPasskey": "Σύνδεση με passkey ή κλειδί ασφαλείας",
       "opensYourServerAposS": "Ανοίγει τη σελίδα σύνδεσης του διακομιστή σας στον browser. Το Face ID, το αποτύπωμα δακτύλου, το NFC και τα USB κλειδιά λειτουργούν όλα εκεί. Απαιτείται Termix 26.11.3 ή νεότερη έκδοση.",

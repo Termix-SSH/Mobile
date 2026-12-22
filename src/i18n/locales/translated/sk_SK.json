@@ -1471,8 +1471,8 @@
         "running": "{{value}} bežiacich | {{total}}",
         "noProcessData": "Žiadne údaje o procesoch",
         "cpu": "CPU %",
-        "mem": "MEM %",
-        "command": "PRÍKAZ"
+        "mem": "Pamäť %",
+        "command": "Príkaz"
       },
       "systemWidget": {
         "system": "Systém",
@@ -2939,7 +2939,7 @@
       "signIn": "Prihlásiť sa",
       "forgotPassword": "Zabudnuté heslo?",
       "makeAnAccount": "Vytvoriť účet",
-      "or": "ALEBO",
+      "or": "alebo",
       "continueWith": "Pokračovať s {{label}}",
       "signInWithAPasskey": "Prihlásiť sa pomocou passkey alebo bezpečnostného kľúča",
       "opensYourServerAposS": "Otvorí prihlasovaciu stránku vášho servera v prehliadači. Tam funguje Face ID, odtlačok prsta, NFC a USB kľúče. Vyžaduje Termix 26.11.3 alebo novší.",

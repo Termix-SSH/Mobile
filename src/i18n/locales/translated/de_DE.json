@@ -1455,8 +1455,8 @@
         "running": "{{value}} aktiv | {{total}}",
         "noProcessData": "Keine Prozessdaten",
         "cpu": "CPU %",
-        "mem": "RAM %",
-        "command": "BEFEHL"
+        "mem": "Speicher %",
+        "command": "Befehl"
       },
       "systemWidget": {
         "system": "System",
@@ -2899,7 +2899,7 @@
       "signIn": "Anmelden",
       "forgotPassword": "Passwort vergessen?",
       "makeAnAccount": "Konto erstellen",
-      "or": "ODER",
+      "or": "oder",
       "continueWith": "Weiter mit {{label}}",
       "signInWithAPasskey": "Mit Passkey oder Sicherheitsschlüssel anmelden",
       "opensYourServerAposS": "Öffnet die Anmeldeseite deines Servers im Browser. Face ID, Fingerabdruck, NFC und USB-Schlüssel funktionieren dort. Erfordert Termix 26.11.3 oder neuer.",

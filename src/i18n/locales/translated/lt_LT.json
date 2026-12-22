@@ -1470,9 +1470,9 @@
         "processes": "Procesai",
         "running": "{{value}} veikia | {{total}}",
         "noProcessData": "Nėra procesų duomenų",
-        "cpu": "CPU%",
-        "mem": "MEM%",
-        "command": "KOMANDA"
+        "cpu": "CPU %",
+        "mem": "Atminties %",
+        "command": "Komanda"
       },
       "systemWidget": {
         "system": "Sistema",
@@ -2939,7 +2939,7 @@
       "signIn": "Prisijungti",
       "forgotPassword": "Pamiršėte slaptažodį?",
       "makeAnAccount": "Sukurti paskyrą",
-      "or": "ARBA",
+      "or": "arba",
       "continueWith": "Tęsti su {{label}}",
       "signInWithAPasskey": "Prisijungti naudojant prisijungimo raktą arba saugumo raktą",
       "opensYourServerAposS": "Atidaro jūsų serverio prisijungimo puslapį naršyklėje. Ten veikia „Face ID“, pirštų atspaudai, NFC ir USB raktai. Reikalinga Termix 26.11.3 arba naujesnė versija.",

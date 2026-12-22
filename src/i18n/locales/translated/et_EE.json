@@ -1454,9 +1454,9 @@
         "processes": "Protsessid",
         "running": "{{value}} töötab | {{total}}",
         "noProcessData": "Protsesside andmed puuduvad",
-        "cpu": "CPU%",
-        "mem": "MÄLU%",
-        "command": "KÄSK"
+        "cpu": "CPU %",
+        "mem": "Mälu %",
+        "command": "Käsk"
       },
       "systemWidget": {
         "system": "Süsteem",
@@ -2899,7 +2899,7 @@
       "signIn": "Logi sisse",
       "forgotPassword": "Unustasid parooli?",
       "makeAnAccount": "Loo konto",
-      "or": "VÕI",
+      "or": "või",
       "continueWith": "Jätka {{label}} abil",
       "signInWithAPasskey": "Logi sisse Passkey või turvavõtmega",
       "opensYourServerAposS": "Avaserveri sisselogimislehe brauseris. Seal toimivad Face ID, sõrmejäljelugeja, NFC ja USB-võtmed. Vajalik Termix versioon 26.11.3 või uuem.",

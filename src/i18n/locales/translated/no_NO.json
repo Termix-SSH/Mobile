@@ -1454,9 +1454,9 @@
         "processes": "Prosesser",
         "running": "{{value}} kjører | {{total}}",
         "noProcessData": "Ingen prosessdata",
-        "cpu": "CPU%",
-        "mem": "MEM%",
-        "command": "KOMMANDO"
+        "cpu": "CPU %",
+        "mem": "Minne %",
+        "command": "Kommando"
       },
       "systemWidget": {
         "system": "System",
@@ -2899,7 +2899,7 @@
       "signIn": "Logg inn",
       "forgotPassword": "Glemt passord?",
       "makeAnAccount": "Opprett en konto",
-      "or": "ELLER",
+      "or": "eller",
       "continueWith": "Fortsett med {{label}}",
       "signInWithAPasskey": "Logg inn med en passnøkkel eller sikkerhetsnøkkel",
       "opensYourServerAposS": "Åpner serverens påloggingside i nettleseren. Face ID, fingeravtrykk, NFC og USB-nøkler fungerer der. Krever Termix 26.11.3 eller nyere.",

@@ -1454,9 +1454,9 @@
         "processes": "Prosesse",
         "running": "{{value}} loop | {{total}}",
         "noProcessData": "Geen prosesdata nie",
-        "cpu": "CPU%",
-        "mem": "GEH%",
-        "command": "OPDRAG"
+        "cpu": "CPU %",
+        "mem": "Ged. %",
+        "command": "Opdrag"
       },
       "systemWidget": {
         "system": "Stelsel",
@@ -2899,7 +2899,7 @@
       "signIn": "Teken aan",
       "forgotPassword": "Het jy jou wagwoord vergeet?",
       "makeAnAccount": "Maak 'n rekening",
-      "or": "OF",
+      "or": "of",
       "continueWith": "Gaan voort met {{label}}",
       "signInWithAPasskey": "Teken aan met 'n passkey of sekuriteitsleutel",
       "opensYourServerAposS": "Maak jou bediener se aanmeldbladsy oop in die blaaier. Face ID, vingerafdruk, NFC en USB-sleutels werk almal daar. Vereis Termix 26.11.3 of nuwer.",

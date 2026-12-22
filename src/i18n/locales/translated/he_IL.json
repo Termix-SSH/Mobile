@@ -1462,8 +1462,8 @@
         "processes": "תהליכים",
         "running": "{{value}} פעילים | {{total}}",
         "noProcessData": "אין נתוני תהליכים",
-        "cpu": "CPU%",
-        "mem": "MEM%",
+        "cpu": "CPU %",
+        "mem": "זיכרון %",
         "command": "פקודה"
       },
       "systemWidget": {

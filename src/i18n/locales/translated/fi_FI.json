@@ -1454,9 +1454,9 @@
         "processes": "Prosessit",
         "running": "{{value}} käynnissä | {{total}}",
         "noProcessData": "Ei prosessitietoja",
-        "cpu": "CPU%",
-        "mem": "MEM%",
-        "command": "KOMENNO"
+        "cpu": "CPU %",
+        "mem": "Muisti %",
+        "command": "Komento"
       },
       "systemWidget": {
         "system": "Järjestelmä",
@@ -2899,7 +2899,7 @@
       "signIn": "Kirjaudu sisään",
       "forgotPassword": "Unohditko salasanasi?",
       "makeAnAccount": "Luo tili",
-      "or": "TAI",
+      "or": "tai",
       "continueWith": "Jatka palvelulla {{label}}",
       "signInWithAPasskey": "Kirjaudu sisään passkeyllä tai turvallaiteavaimella",
       "opensYourServerAposS": "Avaa palvelimesi kirjautumissivun selaimessa. Face ID, sormenjälki, NFC ja USB-avaimet toimivat siellä. Vaatii Termix 26.11.3 tai uudemman.",

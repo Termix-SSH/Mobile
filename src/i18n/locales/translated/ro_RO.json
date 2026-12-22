@@ -1462,9 +1462,9 @@
         "processes": "Procese",
         "running": "{{value}} în execuție | {{total}}",
         "noProcessData": "Nicio date despre procese",
-        "cpu": "CPU%",
-        "mem": "MEM%",
-        "command": "COMANDĂ"
+        "cpu": "CPU %",
+        "mem": "Mem %",
+        "command": "Comandă"
       },
       "systemWidget": {
         "system": "Sistem",
@@ -2919,7 +2919,7 @@
       "signIn": "Autentificare",
       "forgotPassword": "Ai uitat parola?",
       "makeAnAccount": "Creează un cont",
-      "or": "SAU",
+      "or": "sau",
       "continueWith": "Continuă cu {{label}}",
       "signInWithAPasskey": "Autentifică-te cu o cheie de acces sau o cheie de securitate",
       "opensYourServerAposS": "Deschide pagina de autentificare a serverului în browser. Face ID, amprenta, NFC și cheile USB funcționează acolo. Necesită Termix 26.11.3 sau o versiune mai nouă.",

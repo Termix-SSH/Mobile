@@ -1471,8 +1471,8 @@
         "running": "{{value}} deluje | {{total}}",
         "noProcessData": "Ni podatkov o procesih",
         "cpu": "CPU %",
-        "mem": "MEM %",
-        "command": "UKAZ"
+        "mem": "Pomnil. %",
+        "command": "Ukaz"
       },
       "systemWidget": {
         "system": "Sistem",
@@ -2939,7 +2939,7 @@
       "signIn": "Prijava",
       "forgotPassword": "Pozabljeno geslo?",
       "makeAnAccount": "Ustvari račun",
-      "or": "ALI",
+      "or": "ali",
       "continueWith": "Nadaljuj z {{label}}",
       "signInWithAPasskey": "Prijava s ključem za dostop ali varnostnim ključem",
       "opensYourServerAposS": "Odpre stran za prijavo vašega strežnika v brskalniku. Tam delujejo Face ID, odtis prsta, NFC in USB ključi. Zahteva Termix 26.11.3 ali novejšo različico.",

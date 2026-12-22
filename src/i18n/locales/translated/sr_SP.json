@@ -1462,9 +1462,9 @@
         "processes": "Процеси",
         "running": "{{value}} активан | {{total}}",
         "noProcessData": "Нема података о процесима",
-        "cpu": "CPU%",
-        "mem": "MEM%",
-        "command": "НАРЕДБА"
+        "cpu": "CPU %",
+        "mem": "Mem %",
+        "command": "Команда"
       },
       "systemWidget": {
         "system": "Систем",
@@ -2919,7 +2919,7 @@
       "signIn": "Пријава",
       "forgotPassword": "Заборавили сте лозинку?",
       "makeAnAccount": "Направи налог",
-      "or": "ИЛИ",
+      "or": "или",
       "continueWith": "Настави са {{label}}",
       "signInWithAPasskey": "Пријави се помоћу пролазнице или безбедносног кључа",
       "opensYourServerAposS": "Отвара страницу за пријаву твог сервера у прегледачу. Face ID, отисак прста, NFC и USB кључеви раде тамо. Потребан је Termix 26.11.3 или новији.",
