@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState } from "react";
 import { View, ScrollView, RefreshControl } from "react-native";
 import * as Clipboard from "expo-clipboard";
 import {
@@ -13,8 +13,7 @@ import {
   TrashIcon,
 } from "@/ui/icons";
 import { useRouter } from "expo-router";
-import { Snippet, SnippetFolder } from "@/types";
-import { publishSnippetSnapshot } from "@/widgets";
+import type { Snippet } from "@/types";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { Screen } from "@/components/Screen";
 import {
@@ -33,23 +32,20 @@ import {
   PromptSheet,
   SettingRow,
   Switch,
-  useConfirm,
   type MenuItem,
 } from "@/ui";
 import { useBottomInset } from "@/ui/bottom-inset";
 import { useTerminalCustomization } from "@/contexts/TerminalCustomizationContext";
 import { toast } from "@/utils/toast";
-import { useRepositories } from "@/core/data/hooks";
 import { RunOnHostsSheet } from "@/features/snippets/RunOnHostsSheet";
 import { SnippetTransferSheet } from "@/features/snippets/SnippetTransferSheet";
 import { SnippetDetail } from "@/features/snippets/SnippetDetail";
 import { SnippetEditor } from "@/features/snippets/SnippetEditor";
 import { parseHostFilter } from "@/features/snippets/targets";
-import { isSshActive } from "@/utils/hosts";
-import { groupSnippets } from "@/features/snippets/group";
+import { listSections } from "@/features/snippets/group";
+import { useSnippetLibrary } from "@/features/snippets/useSnippetLibrary";
 import { useWindowInfo } from "@/utils/window-class";
 import { SPACE } from "@/constants/tokens";
-import type { SSHHost } from "@/types";
 import { t } from "@/i18n";
 
 /** The list beside the open snippet on wide windows. */
@@ -59,11 +55,8 @@ export default function Snippets() {
   const color = useThemeColor();
   const bottom = useBottomInset();
   const { isWide } = useWindowInfo();
-  const confirm = useConfirm();
-  const repos = useRepositories();
   const router = useRouter();
   const { config, updateConfig } = useTerminalCustomization();
-  const [hostList, setHostList] = useState<SSHHost[]>([]);
   const [runTarget, setRunTarget] = useState<Snippet | null>(null);
   const [transferOpen, setTransferOpen] = useState(false);
   const [openId, setOpenId] = useState<number | null>(null);
@@ -73,64 +66,26 @@ export default function Snippets() {
   );
   const [newFolder, setNewFolder] = useState(false);
   const [renaming, setRenaming] = useState<string | null>(null);
-  const [folderBusy, setFolderBusy] = useState(false);
+  const {
+    snippets,
+    folders,
+    hostList,
+    loading,
+    loadFailed,
+    refreshing,
+    folderBusy,
+    load,
+    onRefresh,
+    deleteSnippet,
+    createFolder,
+    deleteFolder,
+    renameFolder,
+    moveSnippet,
+  } = useSnippetLibrary();
 
-  const [snippets, setSnippets] = useState<Snippet[]>([]);
-  const [folders, setFolders] = useState<SnippetFolder[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [loadFailed, setLoadFailed] = useState(false);
-  const [refreshing, setRefreshing] = useState(false);
   const [collapsedFolders, setCollapsedFolders] = useState<Set<string | null>>(
     new Set(),
   );
-
-  const load = useCallback(async () => {
-    try {
-      const [s, f] = await Promise.all([
-        repos.snippets.list(),
-        repos.snippetFolders.list().catch(() => []),
-      ]);
-      setLoadFailed(false);
-      const ordered = Array.isArray(s)
-        ? s.sort((a: Snippet, b: Snippet) => (a.order ?? 0) - (b.order ?? 0))
-        : [];
-      setSnippets(ordered);
-      setFolders(Array.isArray(f) ? f : []);
-      // Mirror the list onto the home-screen Snippets widget.
-      void publishSnippetSnapshot(ordered);
-    } catch {
-      setLoadFailed(true);
-      toast.error(t("settings.snippets.failedToLoadSnippets"));
-    }
-  }, [repos]);
-
-  useEffect(() => {
-    const loadHosts = () =>
-      repos.hosts
-        .list()
-        .then((list) =>
-          setHostList(list.filter((h) => isSshActive(h) && !h.shared)),
-        )
-        .catch(() => {});
-    void loadHosts();
-    const stopHosts = repos.hosts.subscribe(() => void loadHosts());
-    load().finally(() => setLoading(false));
-    const reload = () => void load();
-    const stops = [
-      repos.snippets.subscribe(reload),
-      repos.snippetFolders.subscribe(reload),
-    ];
-    return () => {
-      stopHosts();
-      stops.forEach((stop) => stop());
-    };
-  }, [load, repos]);
-
-  const onRefresh = async () => {
-    setRefreshing(true);
-    await load();
-    setRefreshing(false);
-  };
 
   const toggleFolder = (key: string | null) => {
     setCollapsedFolders((prev) => {
@@ -149,123 +104,12 @@ export default function Snippets() {
     toast.success(t("settings.snippets.copied", { name: snippet.name }));
   };
 
-  const handleDelete = async (snippet: Snippet) => {
-    const ok = await confirm({
-      title: t("settings.snippets.deleteSnippet"),
-      description: t("settings.snippets.deleteThisCannotBeUndone", {
-        name: snippet.name,
-      }),
-      confirmLabel: t("settings.snippets.delete2"),
-    });
-    if (!ok) return;
-    try {
-      await repos.snippets.remove(snippet.id);
-      toast.success(t("settings.snippets.snippetDeleted"));
-      setOpenId((id) => (id === snippet.id ? null : id));
-      await load();
-    } catch {
-      toast.error(t("settings.snippets.failedToDeleteSnippet"));
-    }
-  };
-
-  const createFolder = async (value: string) => {
-    setFolderBusy(true);
-    try {
-      await repos.snippetFolders.create({ name: value.trim() });
-      toast.success(t("settings.snippets.folderCreated"));
-      setNewFolder(false);
-      await load();
-    } catch {
-      toast.error(t("settings.snippets.failedToCreateFolder"));
-    } finally {
-      setFolderBusy(false);
-    }
-  };
-
-  const deleteFolder = async (name: string) => {
-    const ok = await confirm({
-      title: t("settings.snippets.deleteFolder2"),
-      description: t("settings.snippets.deleteSnippetsInThisFolder", { name }),
-      confirmLabel: t("settings.snippets.delete2"),
-    });
-    if (!ok) return;
-    try {
-      await repos.snippetFolders.remove(name);
-      toast.success(t("settings.snippets.folderDeleted"));
-      await load();
-    } catch {
-      toast.error(t("settings.snippets.failedToDeleteFolder"));
-    }
-  };
-
-  const renameFolder = async (value: string) => {
-    const oldName = renaming;
-    const newName = value.trim();
-    if (!oldName || !newName || newName === oldName) {
-      setRenaming(null);
-      return;
-    }
-    setFolderBusy(true);
-    try {
-      await repos.snippetFolders.rename(oldName, newName);
-      setRenaming(null);
-      await load();
-      toast.success(t("settings.snippets.folderRenamed"));
-    } catch (e: any) {
-      toast.error(e?.message || t("settings.snippets.failedToRenameFolder"));
-    } finally {
-      setFolderBusy(false);
-    }
-  };
-
-  // Saved folders show even when empty, so a new folder can be filled.
-  const filled = groupSnippets(snippets, folders);
-  const unfoldered = filled.find((g) => g.key === "")?.items ?? [];
-  const groups = [
-    ...filled.filter((g) => g.key !== ""),
-    ...folders
-      .filter((f) => !filled.some((g) => g.key === f.name))
-      .map((f) => ({
-        key: f.name,
-        label: f.name,
-        color: f.color ?? undefined,
-        items: [] as Snippet[],
-      })),
-  ].sort((a, b) => a.key.localeCompare(b.key));
-
-  // Reordering is persisted per folder, matching how the backend stores order.
-  const moveSnippet = async (list: Snippet[], index: number, delta: number) => {
-    const target = index + delta;
-    if (target < 0 || target >= list.length) return;
-
-    const reordered = [...list];
-    const [moved] = reordered.splice(index, 1);
-    reordered.splice(target, 0, moved);
-
-    const orderById = new Map(reordered.map((sn, i) => [sn.id, i]));
-    setSnippets((prev) =>
-      [...prev]
-        .map((sn) =>
-          orderById.has(sn.id)
-            ? { ...sn, order: orderById.get(sn.id) as number }
-            : sn,
-        )
-        .sort((a, b) => (a.order ?? 0) - (b.order ?? 0)),
+  const handleDelete = (snippet: Snippet) =>
+    deleteSnippet(snippet, () =>
+      setOpenId((id) => (id === snippet.id ? null : id)),
     );
 
-    try {
-      await repos.snippets.reorder(
-        reordered.map((sn, i) => ({
-          id: sn.id,
-          order: i,
-          folder: sn.folder ?? undefined,
-        })),
-      );
-    } catch {
-      toast.error(t("settings.snippets.failedToSaveOrder"));
-      load();
-    }
-  };
+  const { unfoldered, groups } = listSections(snippets, folders);
 
   const canRun = (snippet: Snippet) => !snippet.isNote && hostList.length > 0;
 
@@ -567,7 +411,9 @@ export default function Snippets() {
         }
         loading={folderBusy}
         onSubmit={(value) =>
-          void (renaming !== null ? renameFolder(value) : createFolder(value))
+          void (renaming !== null
+            ? renameFolder(renaming, value, () => setRenaming(null))
+            : createFolder(value, () => setNewFolder(false)))
         }
         onCancel={() => {
           setNewFolder(false);

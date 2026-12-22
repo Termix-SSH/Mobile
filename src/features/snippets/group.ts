@@ -50,3 +50,25 @@ export function groupSnippets(
     ),
   }));
 }
+
+/** The groups of the list screen. Saved folders show even when empty. */
+export function listSections(
+  snippets: Snippet[],
+  folders: SnippetFolder[],
+): { unfoldered: Snippet[]; groups: SnippetGroup[] } {
+  const filled = groupSnippets(snippets, folders);
+  return {
+    unfoldered: filled.find((g) => g.key === "")?.items ?? [],
+    groups: [
+      ...filled.filter((g) => g.key !== ""),
+      ...folders
+        .filter((f) => !filled.some((g) => g.key === f.name))
+        .map((f) => ({
+          key: f.name,
+          label: f.name,
+          color: f.color ?? undefined,
+          items: [] as Snippet[],
+        })),
+    ].sort((a, b) => a.key.localeCompare(b.key)),
+  };
+}
