@@ -122,7 +122,7 @@ export const SEED_HOSTS: SeedHost[] = [
     icon: "cloud",
     tags: ["vps"],
   }),
-  ssh("backup-old", OFFLINE_IP, "Edge", { icon: "archive" }),
+  ssh("backup-old", OFFLINE_IP, "Edge", { icon: "hard-drive" }),
   ssh("raspberry-pi", "10.20.3.80", "", {
     username: "pi",
     os: "Raspbian GNU/Linux 12",

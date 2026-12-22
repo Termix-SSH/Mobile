@@ -20,7 +20,6 @@ import {
   isLookColor,
   isSecondaryClick,
   lookIcon,
-  type StatusTone,
 } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { SIZES, SPACE } from "@/constants/tokens";
@@ -30,7 +29,7 @@ import { useActiveAccount } from "@/core/accounts";
 import { useWindowInfo } from "@/utils/window-class";
 import { osLogoId, useHostOs } from "@/core/hosts/host-os";
 import { DataValues } from "@/ui/DataValues";
-import type { HostListPrefs } from "@/core/host-list-prefs";
+import { hostTone, type HostListPrefs } from "@/core/host-list-prefs";
 import { isSshActive } from "@/utils/hosts";
 import type { HostStatus } from "@/screens/hosts/navigation/hostTree";
 import { t } from "@/i18n";
@@ -107,13 +106,7 @@ function Host({
   // On a phone the badges would cut the name short, so they sit under it.
   const wide = useWindowInfo().isWide;
   const online = status === "online";
-  const tone: StatusTone = online
-    ? prefs.statusColors
-      ? "ok"
-      : "accent"
-    : prefs.statusColors && status === "offline"
-      ? "error"
-      : "off";
+  const tone = hostTone(status, prefs.statusColors);
 
   const sshActive = isSshActive(host);
   const protocols: string[] = [];

@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 import { View } from "react-native";
 import type { FeatureIcon } from "@/core/features/types";
+import { hostTone, useHostListPrefs } from "@/core/host-list-prefs";
 import { Button, Card, Rows, StatusDot, Text } from "@/ui";
 
 /** The card every Home dashboard card draws in. */
@@ -84,9 +85,6 @@ export function Stat({
 
 /** A small round status mark. */
 export function Dot({ state }: { state: "online" | "offline" | "unknown" }) {
-  return (
-    <StatusDot
-      tone={state === "online" ? "ok" : state === "offline" ? "error" : "off"}
-    />
-  );
+  const { statusColors } = useHostListPrefs();
+  return <StatusDot tone={hostTone(state, statusColors)} />;
 }

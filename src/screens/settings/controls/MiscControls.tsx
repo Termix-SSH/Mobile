@@ -87,7 +87,7 @@ export function VersionControl() {
     <>
       <SettingRow
         label={t("settings.controls.miscControls.termixMobile")}
-        description={`${Platform.OS}`}
+        description={Platform.OS === "ios" ? "iOS" : "Android"}
       >
         <Text className="text-normal text-fg-dim">
           {version ? `v${version}` : "-"}

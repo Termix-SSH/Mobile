@@ -30,6 +30,7 @@ import {
   type HostActionContext,
   type HostActionDef,
 } from "@/core/features";
+import { hostTone, useHostListPrefs } from "@/core/host-list-prefs";
 import {
   ORIGINS,
   ORIGIN_LABELS,
@@ -80,6 +81,7 @@ export function HostActionSheet({
   const { navigateToSessions } = useTerminalSessions();
   const { ctx, actions } = useHostActions();
   const color = useThemeColor();
+  const { statusColors } = useHostListPrefs();
   const iconColor = color("fg-dim");
   const accountId = ctx.account.id;
   const [origin, setOrigin] = useState<ConnectionOrigin | null>(null);
@@ -153,8 +155,7 @@ export function HostActionSheet({
     onClose();
   };
 
-  const tone =
-    status === "online" ? "ok" : status === "offline" ? "error" : "off";
+  const tone = hostTone(status, statusColors);
   const facts = [
     `${host.username ? `${host.username}@` : ""}${host.ip}${host.port ? `:${host.port}` : ""}`,
     status === "online" && metrics?.cpu != null

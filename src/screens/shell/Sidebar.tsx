@@ -11,6 +11,7 @@ import { useThemeColor } from "@/contexts/ThemeContext";
 import { SIZES, SPACE } from "@/constants/tokens";
 import { useActiveAccount } from "@/core/accounts";
 import { useLiveList, useRepositories } from "@/core/data/hooks";
+import { hostTone, useHostListPrefs } from "@/core/host-list-prefs";
 import { features } from "@/core/features";
 import { useSessionStatuses } from "@/core/sessions/status";
 import { useHostStatuses } from "@/core/status";
@@ -60,7 +61,6 @@ import { toggleClosed, togglePin, updateSidebar, useSidebar } from "./store";
 import { tabHref } from "./tabs";
 
 const HOSTS = tabHref("hosts");
-const HOST_TONE = { online: "ok", offline: "error", unknown: "off" } as const;
 
 const IN_VIEW = { itemVisiblePercentThreshold: 90 };
 
@@ -73,6 +73,7 @@ type Row = { kind: "page"; key: string; page: ShellPage } | SidebarRow;
 export const Sidebar = memo(function Sidebar() {
   const insets = useSafeAreaInsets();
   const win = useWindowInfo();
+  const { statusColors } = useHostListPrefs();
   const { bookFold } = shellLayout(win);
   const { onLayout, pad } = useCornerPad();
   const color = useThemeColor();
@@ -197,7 +198,7 @@ export const Sidebar = memo(function Sidebar() {
           label={host.name || host.ip}
           accessibilityLabel={`${host.name || host.ip}, ${t(`shell.sidebar.${state}`)}`}
           dimmed={state === "offline"}
-          icon={<StatusDot tone={HOST_TONE[state]} />}
+          icon={<StatusDot tone={hostTone(state, statusColors)} />}
           onPress={() => tapHost(host)}
           onMenu={() => setSheetHost(host)}
           trailing={
