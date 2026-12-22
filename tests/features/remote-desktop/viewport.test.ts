@@ -15,10 +15,7 @@ import {
 } from "@/features/remote-desktop/viewport";
 
 const source = fs.readFileSync(
-  path.join(
-    __dirname,
-    "../../../src/features/remote-desktop/RemoteDesktop.tsx",
-  ),
+  path.join(__dirname, "../../../src/features/remote-desktop/remote-page.ts"),
   "utf8",
 );
 
