@@ -3585,7 +3585,7 @@
       "font": "גופן",
       "active": "פעיל",
       "sizeAndSpacing": "גודל ורווחים",
-      "pinchTheTerminalToChange": "השתמש בפעולת פיצול אצבעות על המסוף כדי לשנות גם את הגודל. טקסט גדול בהגדרות ה-{{deviceWord}} שלך יגדיל אותו.",
+      "pinchTheTerminalToChange": "גם ניתן לשנות את גודל המסוף באמצעות התקרבות והתרחקות (pinch). טקסט גדול בהגדרות ה-{{deviceWord}} שלך יגדיל אותו.",
       "custom2": "מותאם אישית {{fontSize}}",
       "lineHeight": "גובה שורה",
       "letterSpacing": "רווח בין אותיות",

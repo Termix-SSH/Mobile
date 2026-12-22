@@ -3605,7 +3605,7 @@
       "font": "Písmo",
       "active": "Aktivní",
       "sizeAndSpacing": "Velikost a rozestupy",
-      "pinchTheTerminalToChange": "Velikost můžete změnit i tažením terminálu. Velké písmo v nastavení vašeho {{deviceWord}} ho zvětší.",
+      "pinchTheTerminalToChange": "Chytemi terminál pro změnu velikosti. Velké písmo v nastavení {{deviceWord}} jej zvětší.",
       "custom2": "Vlastní {{fontSize}}",
       "lineHeight": "Výška řádku",
       "letterSpacing": "Mezery mezi znaky",

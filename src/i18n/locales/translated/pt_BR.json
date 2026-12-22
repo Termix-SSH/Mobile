@@ -3585,7 +3585,7 @@
       "font": "Fonte",
       "active": "Ativo",
       "sizeAndSpacing": "Tamanho e espaçamento",
-      "pinchTheTerminalToChange": "Pincele o terminal para alterar o tamanho também. Texto grande nas configurações do seu {{deviceWord}} o tornará maior.",
+      "pinchTheTerminalToChange": "Faça um gesto de pinça no terminal para alterar o tamanho também. Texto grande nas configurações do seu {{deviceWord}} aumenta o tamanho.",
       "custom2": "Personalizado {{fontSize}}",
       "lineHeight": "Altura da linha",
       "letterSpacing": "Espaçamento entre letras",

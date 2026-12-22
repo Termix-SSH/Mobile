@@ -3544,7 +3544,7 @@
       "font": "글꼴",
       "active": "활성",
       "sizeAndSpacing": "크기 및 간격",
-      "pinchTheTerminalToChange": "터미널을 핀치하여 크기도 변경할 수 있습니다. {{deviceWord}} 설정에서 큰 텍스트를 사용하면 더 커집니다.",
+      "pinchTheTerminalToChange": "터미널의 크기를 변경하려면 터미널을 핀치하세요. {{deviceWord}} 설정에서 글자 크기를 크게 하면 더 커집니다.",
       "custom2": "사용자 정의 {{fontSize}}",
       "lineHeight": "줄 높이",
       "letterSpacing": "글자 간격",

@@ -3565,7 +3565,7 @@
       "font": "Fontti",
       "active": "Aktiivinen",
       "sizeAndSpacing": "Koko ja väli",
-      "pinchTheTerminalToChange": "Voit muuttaa kokoa myös puristamalla päätettä. Suuri teksti {{deviceWord}}asetuksissa tekee siitä suurempaa.",
+      "pinchTheTerminalToChange": "Muuta myös terminaalin kokoa nipistämällä. Suuri tekstikoko {{deviceWord}}-asetuksissasi tekee siitä suuremman.",
       "custom2": "Mukautettu {{fontSize}}",
       "lineHeight": "Riviväli",
       "letterSpacing": "Kirjainväli",

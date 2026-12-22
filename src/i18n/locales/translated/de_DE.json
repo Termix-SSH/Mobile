@@ -3565,7 +3565,7 @@
       "font": "Schriftart",
       "active": "Aktiv",
       "sizeAndSpacing": "Größe und Abstand",
-      "pinchTheTerminalToChange": "Ziehe am Terminal, um auch die Größe zu ändern. Große Schrift in deinen {{deviceWord}}Einstellungen macht sie größer.",
+      "pinchTheTerminalToChange": "Ziehen Sie die Terminal-Ecken, um auch die Größe zu ändern. Große Schrift in Ihren {{deviceWord}}-Einstellungen macht sie größer.",
       "custom2": "Benutzerdefiniert {{fontSize}}",
       "lineHeight": "Zeilenhöhe",
       "letterSpacing": "Buchstabenabstand",

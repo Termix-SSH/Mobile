@@ -3605,7 +3605,7 @@
       "font": "Pisava",
       "active": "Aktivno",
       "sizeAndSpacing": "Velikost in razmik",
-      "pinchTheTerminalToChange": "Velikost lahko spremenite tudi s ščipanjem terminala. Veliko besedilo v nastavitvah vašega {{deviceWord}} poveča velikost.",
+      "pinchTheTerminalToChange": "Za spremembo velikosti uporabite tudi gestu ščipanja na terminalu. Če v nastavitvah {{deviceWord}} uporabljate velik besedilni prikaz, bo terminal večji.",
       "custom2": "Prilagojeno {{fontSize}}",
       "lineHeight": "Višina vrstice",
       "letterSpacing": "Razmik med črkami",

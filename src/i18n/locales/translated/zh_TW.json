@@ -3544,7 +3544,7 @@
       "font": "字型",
       "active": "啟用",
       "sizeAndSpacing": "大小與間距",
-      "pinchTheTerminalToChange": "捏合終端機也可調整大小。在您的 {{deviceWord}}設定中啟用大字型也會使其變大。",
+      "pinchTheTerminalToChange": "捏合終端機也可調整大小。若 {{deviceWord}} 設定中的文字較大，終端機字體也會隨之放大。",
       "custom2": "自訂 {{fontSize}}",
       "lineHeight": "行高",
       "letterSpacing": "字距",

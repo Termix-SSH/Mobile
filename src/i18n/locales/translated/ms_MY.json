@@ -3545,7 +3545,7 @@
       "font": "Fon",
       "active": "Aktif",
       "sizeAndSpacing": "Saiz dan jarak",
-      "pinchTheTerminalToChange": "Cubit terminal untuk mengubah saiz juga. Teks besar dalam tetapan {{deviceWord}} anda akan membuatnya lebih besar.",
+      "pinchTheTerminalToChange": "Cubit terminal untuk mengubah saiznya juga. Teks besar dalam tetapan {{deviceWord}} anda akan membuatnya lebih besar.",
       "custom2": "Tersuai {{fontSize}}",
       "lineHeight": "Ketinggian baris",
       "letterSpacing": "Jarak huruf",

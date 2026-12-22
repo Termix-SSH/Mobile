@@ -3545,7 +3545,7 @@
       "font": "Phông chữ",
       "active": "Hoạt động",
       "sizeAndSpacing": "Kích thước và khoảng cách",
-      "pinchTheTerminalToChange": "Cũng có thể thu phóng terminal bằng cử chỉ. Văn bản lớn trong {{deviceWord}}cài đặt sẽ làm nó to hơn.",
+      "pinchTheTerminalToChange": "Kéo hai ngón tay trên terminal để thay đổi kích thước. Nếu văn bản trong cài đặt {{deviceWord}} của bạn lớn, terminal cũng sẽ hiển thị lớn hơn.",
       "custom2": "Tùy chỉnh {{fontSize}}",
       "lineHeight": "Chiều cao dòng",
       "letterSpacing": "Khoảng cách chữ",

@@ -3565,7 +3565,7 @@
       "font": "Typsnitt",
       "active": "Aktiv",
       "sizeAndSpacing": "Storlek och avstånd",
-      "pinchTheTerminalToChange": "Använd pinch-gesten på terminalen för att ändra storleken också. Stor text i dina {{deviceWord}}inställningar gör den större.",
+      "pinchTheTerminalToChange": "Använd pinch-geste på terminalen för att ändra storleken också. Stor text i dina {{deviceWord}}-inställningar gör den större.",
       "custom2": "Anpassad {{fontSize}}",
       "lineHeight": "Radavstånd",
       "letterSpacing": "Teckenavstånd",

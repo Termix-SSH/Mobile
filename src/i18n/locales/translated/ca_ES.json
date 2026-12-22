@@ -3585,7 +3585,7 @@
       "font": "Tipus de lletra",
       "active": "Actiu",
       "sizeAndSpacing": "Mida i espaiat",
-      "pinchTheTerminalToChange": "Fes pinça al terminal per canviar també la mida. El text gran a la configuració del teu {{deviceWord}} el fa més gran.",
+      "pinchTheTerminalToChange": "Fes un gest de pinça al terminal per canviar-ne també la mida. Si tens el text gran a la configuració del teu {{deviceWord}}, es veurà més gran.",
       "custom2": "Personalitzat {{fontSize}}",
       "lineHeight": "Alçada de línia",
       "letterSpacing": "Espaiat de lletres",

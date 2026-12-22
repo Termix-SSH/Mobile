@@ -3565,7 +3565,7 @@
       "font": "Lettertipe",
       "active": "Aktief",
       "sizeAndSpacing": "Grootte en spasie",
-      "pinchTheTerminalToChange": "Pinch die terminaal om die grootte ook te verander. Groot teks in jou {{deviceWord}}instellings maak dit groter.",
+      "pinchTheTerminalToChange": "Knyp die terminaal om die grootte ook te verander. Groot teks in jou {{deviceWord}}-instellings maak dit groter.",
       "custom2": "Aangepas {{fontSize}}",
       "lineHeight": "Reëlhoogte",
       "letterSpacing": "Letterspasiëring",

@@ -3605,7 +3605,7 @@
       "font": "Šriftas",
       "active": "Aktyvus",
       "sizeAndSpacing": "Dydis ir tarpai",
-      "pinchTheTerminalToChange": "Norėdami pakeisti dydį, taip pat galite naudoti terminalo tempimą. Didelis tekstas jūsų {{deviceWord}}nustatymuose jį padidins.",
+      "pinchTheTerminalToChange": "Norėdami pakeisti ir terminalo dydį, naudokite suspaudimo gestą. Jei „{{deviceWord}}“ nustatymuose pasirinkote didelį šrifto dydį, terminalas taip pat bus didesnis.",
       "custom2": "Nepriklausomas {{fontSize}}",
       "lineHeight": "Eilutės aukštis",
       "letterSpacing": "Rašmenų tarpai",

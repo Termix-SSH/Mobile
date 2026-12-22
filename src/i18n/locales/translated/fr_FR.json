@@ -3585,7 +3585,7 @@
       "font": "Police",
       "active": "Actif",
       "sizeAndSpacing": "Taille et espacement",
-      "pinchTheTerminalToChange": "Pincez le terminal pour modifier la taille également. Un texte plus grand dans les paramètres de votre {{deviceWord}} l'agrandira.",
+      "pinchTheTerminalToChange": "Pincez également le terminal pour modifier sa taille. Un texte plus grand dans les paramètres de votre {{deviceWord}} l’agrandira.",
       "custom2": "Personnalisé {{fontSize}}",
       "lineHeight": "Hauteur de ligne",
       "letterSpacing": "Espacement des lettres",

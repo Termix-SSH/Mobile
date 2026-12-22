@@ -3585,7 +3585,7 @@
       "font": "Font",
       "active": "Activ",
       "sizeAndSpacing": "Dimensiune și spațiere",
-      "pinchTheTerminalToChange": "Folosește gestul de pinch pe terminal pentru a modifica și dimensiunea. Textul mare din setările {{deviceWord}} îl va face mai mare.",
+      "pinchTheTerminalToChange": "Folosește gestul de pinch pe terminal pentru a modifica și dimensiunea acestuia. Dacă ai text mare în setările {{deviceWord}}, acesta va fi și mai mare.",
       "custom2": "Personalizat {{fontSize}}",
       "lineHeight": "Înălțimea liniei",
       "letterSpacing": "Spațierea literelor",

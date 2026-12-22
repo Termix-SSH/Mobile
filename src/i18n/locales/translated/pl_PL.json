@@ -3605,7 +3605,7 @@
       "font": "Czcionka",
       "active": "Aktywny",
       "sizeAndSpacing": "Rozmiar i odstępy",
-      "pinchTheTerminalToChange": "Możesz też zmieniać rozmiar, przyciskając terminal dwoma palcami. Duża czcionka w ustawieniach {{deviceWord}} powoduje jej powiększenie.",
+      "pinchTheTerminalToChange": "Przesuń palce w terminalu, aby zmienić jego rozmiar. Duża czcionka w ustawieniach {{deviceWord}} sprawia, że tekst jest większy.",
       "custom2": "Niestandardowy {{fontSize}}",
       "lineHeight": "Wysokość wiersza",
       "letterSpacing": "Odstępy między literami",

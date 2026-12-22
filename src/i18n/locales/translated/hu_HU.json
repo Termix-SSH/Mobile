@@ -3565,7 +3565,7 @@
       "font": "Betűtípus",
       "active": "Aktív",
       "sizeAndSpacing": "Méret és távolság",
-      "pinchTheTerminalToChange": "A méretet a terminál csípésével is módosíthatod. A(z) {{deviceWord}}beállításaiban a nagy szöveg nagyobbá teszi azt.",
+      "pinchTheTerminalToChange": "A terminál méretét is megváltoztathatja csipkedéssel. A {{deviceWord}} beállításaiban a nagy szövegméret nagyobbá teszi azt.",
       "custom2": "Egyéni {{fontSize}}",
       "lineHeight": "Sormagasság",
       "letterSpacing": "Karaktertávolság",

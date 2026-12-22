@@ -3585,7 +3585,7 @@
       "font": "Fonts",
       "active": "Aktīvs",
       "sizeAndSpacing": "Izmērs un atstarpes",
-      "pinchTheTerminalToChange": "Lai mainītu izmēru, izmantojiet pirkstu žestu terminālī. Lielais teksts jūsu {{deviceWord}}iestatījumos to padara lielāku.",
+      "pinchTheTerminalToChange": "Lai mainītu arī termināļa izmēru, izmantojiet tā sašaurināšanu. Ja {{deviceWord}} iestatījumos ir liels teksts, tas kļūs lielāks.",
       "custom2": "Pielāgots {{fontSize}}",
       "lineHeight": "Rindas augstums",
       "letterSpacing": "Burtu atstarpe",

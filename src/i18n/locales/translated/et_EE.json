@@ -3565,7 +3565,7 @@
       "font": "Font",
       "active": "Aktiivne",
       "sizeAndSpacing": "Suurus ja vahe",
-      "pinchTheTerminalToChange": "Suuruse muutmiseks saad terminali ka nipsutada. Suur tekst sinu {{deviceWord}}seadetes muudab selle suuremaks.",
+      "pinchTheTerminalToChange": "Võite terminali suurust muuta ka pihuga. Kui {{deviceWord}} seadetes on suur tekst, muutub ka terminal suuremaks.",
       "custom2": "Kohandatud {{fontSize}}",
       "lineHeight": "Rea kõrgus",
       "letterSpacing": "Tähede vahe",

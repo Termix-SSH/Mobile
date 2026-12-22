@@ -3565,7 +3565,7 @@
       "font": "फ़ॉन्ट",
       "active": "सक्रिय",
       "sizeAndSpacing": "आकार और स्पेसिंग",
-      "pinchTheTerminalToChange": "आकार बदलने के लिए टर्मिनल को पिंच करें। आपके {{deviceWord}} सेटिंग्स में बड़ा टेक्स्ट इसे और बड़ा कर देता है।",
+      "pinchTheTerminalToChange": "आकार बदलने के लिए टर्मिनल को पिंच करें। आपके {{deviceWord}} सेटिंग्स में बड़ा टेक्स्ट इसे और बड़ा बना देता है।",
       "custom2": "कस्टम {{fontSize}}",
       "lineHeight": "लाइन हाइट",
       "letterSpacing": "अक्षरों के बीच की दूरी",

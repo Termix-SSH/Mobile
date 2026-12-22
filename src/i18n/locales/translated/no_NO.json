@@ -3565,7 +3565,7 @@
       "font": "Skrifttype",
       "active": "Aktiv",
       "sizeAndSpacing": "Størrelse og avstand",
-      "pinchTheTerminalToChange": "Bruk klypebevegelse på terminalen for å endre størrelsen også. Stor tekst i {{deviceWord}}innstillingene gjør den større.",
+      "pinchTheTerminalToChange": "Brett terminalvinduet for å endre størrelsen også. Stor tekst i innstillingene for {{deviceWord}} gjør den større.",
       "custom2": "Egendefinert {{fontSize}}",
       "lineHeight": "Linjehøyde",
       "letterSpacing": "Bokstavavstand",

@@ -3545,7 +3545,7 @@
       "font": "フォント",
       "active": "アクティブ",
       "sizeAndSpacing": "サイズと間隔",
-      "pinchTheTerminalToChange": "ターミナルをピンチしてサイズも変更できます。{{deviceWord}}の設定で大きなテキストにすると、さらに大きくなります。",
+      "pinchTheTerminalToChange": "端末のサイズもピンチ操作で変更できます。{{deviceWord}}の設定で文字を大きくすると、表示も大きくなります。",
       "custom2": "カスタム {{fontSize}}",
       "lineHeight": "行の高さ",
       "letterSpacing": "文字間隔",

@@ -3544,7 +3544,7 @@
       "font": "字体",
       "active": "活动状态",
       "sizeAndSpacing": "尺寸与间距",
-      "pinchTheTerminalToChange": "捏合终端也可调整尺寸。{{deviceWord}}设置中的大文本也会使其变大。",
+      "pinchTheTerminalToChange": "捏合终端也可调整大小。在 {{deviceWord}} 设置中使用大字体也会使其变大。",
       "custom2": "自定义 {{fontSize}}",
       "lineHeight": "行高",
       "letterSpacing": "字间距",

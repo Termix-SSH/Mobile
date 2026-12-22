@@ -3585,7 +3585,7 @@
       "font": "Font",
       "active": "Aktivno",
       "sizeAndSpacing": "Veličina i razmak",
-      "pinchTheTerminalToChange": "Povucite prste na terminalu za promjenu veličine. Veliki tekst u postavkama vašeg {{deviceWord}}a također povećava veličinu.",
+      "pinchTheTerminalToChange": "Povucite terminal prstima da promijenite i njegovu veličinu. Ako je tekst u postavkama vašeg uređaja {{deviceWord}} velik, terminal će biti veći.",
       "custom2": "Prilagođeno {{fontSize}}",
       "lineHeight": "Visina retka",
       "letterSpacing": "Razmak između slova",

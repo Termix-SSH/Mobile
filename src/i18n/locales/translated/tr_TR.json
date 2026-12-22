@@ -3565,7 +3565,7 @@
       "font": "Yazı tipi",
       "active": "Etkin",
       "sizeAndSpacing": "Boyut ve boşluk",
-      "pinchTheTerminalToChange": "Boyutu değiştirmek için terminali sıkıştırın. {{deviceWord}}ayarlarınızdaki büyük metin boyutu da onu büyütür.",
+      "pinchTheTerminalToChange": "Terminal boyutunu da değiştirmek için terminali sıkıştırın. {{deviceWord}} ayarlarınızdaki büyük metin, boyutu daha da büyütür.",
       "custom2": "Özel {{fontSize}}",
       "lineHeight": "Satır yüksekliği",
       "letterSpacing": "Harf aralığı",
