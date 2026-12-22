@@ -45,7 +45,7 @@ test("a running tunnel disconnects", async () => {
 
 test("a failed tunnel says why", async () => {
   await show("error");
-  expect(screen.getByText("refused")).toBeTruthy();
+  expect(screen.getByText("Error | refused")).toBeTruthy();
 });
 
 test("a tunnel with no end host shows where it ends up", async () => {

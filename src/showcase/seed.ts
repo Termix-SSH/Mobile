@@ -57,7 +57,7 @@ export const SEED_HOSTS: SeedHost[] = [
     enableServices: true,
     enableTunnel: true,
     tunnelConnections: [
-      tunnel(5432, 5432, "localhost", true),
+      tunnel(5432, 5432, "localhost", false),
       tunnel(8080, 80, "localhost", false),
       tunnel(1080, 0, "", false, "dynamic"),
     ],

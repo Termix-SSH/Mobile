@@ -5,13 +5,13 @@ import { Badge, Button, ListRow, Text, type StatusTone } from "@/ui";
 import { toast } from "@/utils/toast";
 import { t } from "@/i18n";
 
-const BADGE = {
-  ok: "ok",
-  warn: "warn",
-  error: "error",
-  accent: "accent",
-  off: "neutral",
-} as const;
+const STATUS_TEXT: Record<StatusTone, string> = {
+  ok: "text-ok",
+  warn: "text-warn",
+  error: "text-error",
+  accent: "text-link",
+  off: "text-fg-dim",
+};
 
 /**
  * One configured tunnel as a row: source:port to endpoint:port, its live state,
@@ -74,7 +74,6 @@ export default function TunnelCard({
           : `localhost:${tunnel.sourcePort} → ${tunnel.endpointHost || tunnel.targetHost || "127.0.0.1"}:${tunnel.endpointPort}`
       }
       tone={info.tone}
-      trailing={<Badge variant={BADGE[info.tone]}>{info.label}</Badge>}
       end={
         action ? (
           <Button
@@ -107,12 +106,14 @@ export default function TunnelCard({
         },
       ]}
     >
-      {(statusValue === "ERROR" || statusValue === "FAILED") &&
-      status?.reason ? (
-        <Text className="text-small text-error" numberOfLines={3}>
-          {status.reason}
-        </Text>
-      ) : null}
+      <Text
+        className={`text-small ${STATUS_TEXT[info.tone]}`}
+        numberOfLines={3}
+      >
+        {(statusValue === "ERROR" || statusValue === "FAILED") && status?.reason
+          ? `${info.label} | ${status.reason}`
+          : info.label}
+      </Text>
     </ListRow>
   );
 }

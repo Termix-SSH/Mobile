@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { RefreshControl, ScrollView, View } from "react-native";
+import { RefreshControl, ScrollView } from "react-native";
 import { useRouter } from "expo-router";
 import { Screen } from "@/components/Screen";
 import { toast } from "@/utils/toast";
@@ -102,7 +102,7 @@ export default function Approvals() {
               title={item.run.actionId}
               icon={ShieldCheckIcon}
               footer={
-                <View className="flex-row flex-wrap gap-2">
+                <>
                   <Button
                     loading={busy?.id === item.id && busy.approve}
                     disabled={busy?.id === item.id}
@@ -118,7 +118,7 @@ export default function Approvals() {
                   >
                     {t("operations.approvals.reject")}
                   </Button>
-                </View>
+                </>
               }
             >
               <Text className="text-small text-fg-dim">

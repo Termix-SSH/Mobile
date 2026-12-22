@@ -37,6 +37,9 @@ const VARIANT: Record<string, BadgeVariant> = {
   interrupted: "warn",
 };
 
+/** Room for the badge and its button. */
+const STATE_WIDTH = 220;
+
 const when = (run: Run) => new Date(run.createdAt).toLocaleString();
 
 function StatusBadge({ run }: { run: Run }) {
@@ -196,6 +199,7 @@ export default function RunHistory() {
               {
                 id: "state",
                 label: t("operations.runHistory.state"),
+                width: STATE_WIDTH,
                 render: (run) => (
                   <View className="flex-row items-center gap-2">
                     <StatusBadge run={run} />
