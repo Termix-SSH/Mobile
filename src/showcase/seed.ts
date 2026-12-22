@@ -1,4 +1,6 @@
+import { LOCAL_ACCOUNT_ID } from "@/core/accounts/types";
 import type { DataRepositories } from "@/core/data/types";
+import { rememberHostOs } from "@/core/hosts/host-os";
 import type { SSHHost, SSHHostData } from "@/types";
 
 /** Hosts on this address show as offline. */
@@ -6,13 +8,15 @@ export const OFFLINE_IP = "10.20.0.99";
 
 export interface SeedHost extends SSHHostData {
   name: string;
+  /** What its stats would report, for the OS logo. */
+  os?: string;
 }
 
 const ssh = (
   name: string,
   ip: string,
   folder: string,
-  extra: Partial<SSHHostData> = {},
+  extra: Partial<SeedHost> = {},
 ): SeedHost => ({
   name,
   ip,
@@ -37,7 +41,7 @@ export const SEED_HOSTS: SeedHost[] = [
   }),
   ssh("web-02", "10.20.1.12", "Prod / Web", {
     color: "#22c55e",
-    icon: "globe",
+    os: "Ubuntu 24.04",
     enableDocker: true,
     tags: ["nginx", "prod"],
   }),
@@ -49,7 +53,7 @@ export const SEED_HOSTS: SeedHost[] = [
   }),
   ssh("db-replica", "10.20.2.11", "Prod / Databases", {
     color: "#3b82f6",
-    icon: "database",
+    os: "Debian 13",
     tags: ["postgres"],
   }),
   ssh("pve-node1", "10.20.3.2", "Homelab / Proxmox", {
@@ -60,7 +64,7 @@ export const SEED_HOSTS: SeedHost[] = [
   }),
   ssh("pve-node2", "10.20.3.3", "Homelab / Proxmox", {
     color: "#f59145",
-    icon: "server",
+    os: "Proxmox VE 9",
     tags: ["proxmox"],
   }),
   ssh("nas", "10.20.3.20", "Homelab", {
@@ -92,7 +96,7 @@ export const SEED_HOSTS: SeedHost[] = [
   ssh("backup-old", OFFLINE_IP, "Edge", { icon: "archive" }),
   ssh("raspberry-pi", "10.20.3.80", "", {
     username: "pi",
-    icon: "cpu",
+    os: "Raspbian GNU/Linux 12",
   }),
 ];
 
@@ -182,8 +186,9 @@ export async function seedShowcase(
   });
 
   const byName = new Map<string, SSHHost>();
-  for (const draft of SEED_HOSTS) {
+  for (const { os, ...draft } of SEED_HOSTS) {
     const host = await repos.hosts.create(draft);
+    if (os) await rememberHostOs(LOCAL_ACCOUNT_ID, host.id, os);
     byName.set(draft.name, host);
   }
 

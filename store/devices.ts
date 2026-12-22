@@ -221,6 +221,9 @@ export function capturesFor(source: Source): Capture[] {
 export const PREVIEW = [
   "home",
   "hosts",
+  "host-menu",
+  "host-editor",
+  "credentials",
   "sessions",
   "sidebar",
   "rail",

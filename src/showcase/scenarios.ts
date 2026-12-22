@@ -41,6 +41,20 @@ export const SCENARIOS: Scenario[] = [
     setup: async () => openTab("/(tabs)/hosts"),
   },
   {
+    id: "host-menu",
+    setup: async (ctl) =>
+      openTab(`/(tabs)/hosts?action=menu&id=${ctl.host(MAIN_HOST).id}`),
+  },
+  {
+    id: "host-editor",
+    setup: async (ctl) =>
+      openTab(`/(tabs)/hosts?action=edit&id=${ctl.host(MAIN_HOST).id}`),
+  },
+  {
+    id: "credentials",
+    setup: async () => openTab("/(tabs)/hosts?action=credentials"),
+  },
+  {
     id: "home",
     setup: async () => openTab("/(tabs)/home"),
   },
