@@ -6,6 +6,7 @@ import type { ServerPlugin } from "@/core/api/compat/server-features";
  */
 export const CORE_FEATURES: readonly string[] = [
   "alerts",
+  "audit-tools",
   "classic-layout",
   "classic-themes",
   "docker",
@@ -16,6 +17,7 @@ export const CORE_FEATURES: readonly string[] = [
   "host-status",
   "import-export",
   "ldap",
+  "login-security",
   "opkssh",
   "original-layout",
   "remote-desktop",
