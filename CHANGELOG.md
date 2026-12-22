@@ -6,64 +6,54 @@
 
 - New app themes: high contrast, colorblind and the original Termix look, each in dark and light
 - The app uses the theme and accent color you picked on the active account's server, your own theme file included. Picking one on the phone still wins, and "Same as" your server goes back
+- Tablets and an open iPhone Duo: a sidebar with search, your pinned pages and every host, with its open sessions under it. Hiding it leaves the tabs in a narrow column. It replaces the host list beside sessions
+- Tablets: a status bar with the host in front, its state and delay, and the connections, tunnels and file transfers that keep running. Tap one to go there or stop it
+- Tablets: pin a tool to the sidebar from its menu on the Tools page
+- Phones: a line above the tabs shows file transfers while they run, and the ones that failed
 
 ### Changed
 
-- Home screen widgets use the app's theme and accent with the 27.1 colors, lines and card corners, in the phone's font
-- New app icon colors: a blue mark on the dark gray of the web app
-- The start screen is light on a light phone and dark on a dark one
-- Home has Add host and an Edit Home pencil in a row on top, and its cards match the rest of the app
-- Notifications, Tools, Find anything, the first run, signing in and the lock screen have the new look. Mark read and delete are in each notification's menu
-- Find anything is a small panel like on the web, and lists pages too, your server's plugin pages with them
-- Tablets: pin a tool to the sidebar from its menu on the Tools page
+- A new design that matches the Termix 27.1 web app: its colors, thin lines, small corners, rows, cards, forms, menus and sheets
+- New icons: GitHub's Octicons, the same ones the web app uses
+- The app's text uses the phone's own font. The terminal, code and keys stay in the monospace one
 - Nothing in the app animates any more: views, toasts, switches, tabs and panels appear and go at once. The system's screen and sheet slides stay
 - With Reduce motion on, spinners are plain words and the terminal cursor stops blinking
-- New icons: GitHub's Octicons, the same ones the web app uses
-- Buttons, fields, switches, lists, cards, menus and sheets look like the web app's, with thin lines, small corners and labels beside the fields on tablets
-- The app's text uses the phone's own font. The terminal, code and keys stay in the monospace one
 - Messages show at the bottom, one at a time
-- Phones: one strip on top of the main tabs with search, notifications and the account. The page titles are gone
-- Tablets and an open iPhone Duo: a sidebar with search, your pinned pages and every host, with its open sessions under it. Hiding it leaves the tabs in a narrow column. It replaces the host list beside sessions
-- Tablets: a status bar with the host in front, its state and delay, and the connections, tunnels and file transfers that keep running. Tap one to go there or stop it
-- Phones: a line above the tabs shows file transfers while they run, and the ones that failed
-- The app has the colors of Termix 27.1. The themes you already use keep their names, and your accent color stays
 - A new install follows the phone between dark and light
-- An accent color is optional now, each theme has its own
-- The terminal and plugin pages follow every app theme, with the terminal colors that belong to it
-- Works with Termix 27.1, where the file manager, Docker, tunnels, stats, alerts, snippets and the other main features are part of the server instead of plugins. Older servers keep working as before
-- Sync and alerts messages say to turn the feature on, not a plugin, since newer servers have no plugin for them
-- New tagline in the store description: connect to and manage your servers from web, desktop and phone
-- The Plugins page lists the plugins on each linked server as Community or No longer maintained, with their version, state and problems. What is built into Termix is not listed. Plugins are installed, updated and turned on or off in the web app
-- Tailscale, Session Sharing, Services and Wake-on-LAN pages now open the plugin's own page from the server
-- Pages of the plugins the Termix team no longer maintains open in the app without the plugin asking for it, like Workspaces, Termix Identity and Tmux Monitor
-- Actions, Approvals and Run history work on Termix 27.1 with no plugin
-- RSA keys can be made on Termix 27.1 with no plugin
-- A plugin's page for a host shows only on hosts that have the plugin turned on
-- Plugin pages use the 27.1 colors, lines and corners of the app's theme
-- New host list: add, quick connect, search and filters on one row on top, one line between hosts, the OS logo of hosts that reported one and a menu button on every row
-- New host editor: Save and connect, Save, Test and Delete on top, sections as cards, and errors under their fields after the first try to save. Tablets get a list of sections at the left
-- Credentials, host defaults and host sharing use the same rows, cards and forms
-- Files: the path and its buttons share one row, and a long press on a file opens the same menu as its button. Select is in that menu
-- Files on a tablet: places at the left, and size, date, permissions and owner in columns that sort
-- Files: home and the folders you used before are under Places in the menu
-- File transfers show in one line under the files and no longer as a message
-- Session tabs are rounded pills in one row, and the split view has a thin line to drag
-- Snippets and command history open in a list from the bottom, from the session menu or a key, and close once you picked one
+- The themes you already use keep their names and take the 27.1 colors, and your accent color stays. The accent is now optional, each theme has its own
+- The terminal and plugin pages follow every app theme
+- New app icon colors: a blue mark on the dark gray of the web app
+- The start screen is light on a light phone and dark on a dark one
+- Home screen widgets use the app's theme and accent with the 27.1 look and the phone's font
+- Phones: one strip on top of the main tabs with search, notifications and the account. The page titles are gone
+- Home has Add host and an Edit Home pencil in a row on top
+- Find anything is a small panel like on the web, and lists pages too, your server's plugin pages with them
+- Host list: add, quick connect, search and filters in one row, the OS logo of hosts that reported one and a menu button on every row
+- Host editor: Save and connect, Save, Test and Delete on top, sections as cards, and errors under their fields after the first try to save. Tablets get a list of sections at the left
+- Files: the path and its buttons share one row, a long press opens a file's menu (Select is in it), and home and recent folders are under Places
+- Files: tablets show places at the left and columns that sort, and transfers show in one line under the files instead of a message
+- Session tabs are pills in one row, and the split view has a thin line to drag
+- Snippets and command history open in a list from the bottom, from the session menu or a key
 - Remote desktop has its keys, keyboard button and settings in one row on top
-- The terminal's search bar, reconnect line, key row and login questions look like the rest of the app
-- Key rows: rename and remove are in the menu of a row or group
-- Docker, tunnels, services, stats, host actions, run history, import and export and two factor sign in have the new look, with each row's actions in its menu
-- Snippets: tap one to read it, hold it to edit. On tablets the snippet shows beside the list
+- Docker, tunnels, services, stats, host actions and run history keep each row's actions in its menu
+- Snippets: tap one to read it, hold it to edit. Tablets show it beside the list
 - Settings is a list of pages, each with its own screen. Tablets show the list beside the page
 - The Appearance settings are now called Look
-- Settings, linked servers, proxy and certificate settings, the account switcher, sharing and shortcuts have the new look
+- Mark read and delete are in each notification's menu
+- Works with Termix 27.1, where the file manager, Docker, tunnels, stats, alerts, snippets and the other main features are part of the server instead of plugins. Older servers keep working as before
+- The Plugins page lists the plugins on each linked server as Community or No longer maintained, with their version, state and problems. What is built into Termix is not listed. Plugins are installed, updated and turned on or off in the web app
+- Plugins the Termix team no longer maintains open their own page from the server, without the plugin asking for it, like Session Sharing, Workspaces, Termix Identity and Tmux Monitor
+- A plugin's page for a host shows only on hosts that have the plugin turned on
+- Actions, Approvals, Run history and making RSA keys work on Termix 27.1 with no plugin
+- Messages about sync and alerts say to turn the feature on, not a plugin, since newer servers have no plugin for them
+- New tagline in the store description: connect to and manage your servers from web, desktop and phone
 
 ### Removed
 
 - WireGuard gateways in Tunnels. Termix 27.1 no longer has them
-- The app's own screens for the Tailscale device list and session share links. Tailscale SSH logins stay
+- The app's own screens for the Tailscale device list and session share links. Tailscale SSH logins stay, and older servers still open the plugin's device page
 - The Wake-on-LAN card on Home. Waking a host from its menu and the Power widget stay
-- Services through the server's Service Manager plugin in the app's own Services tab. The tab runs over the phone's SSH, and the plugin has its own page
+- Running services through the server's Service Manager plugin from the Services tab. The tab runs over the phone's SSH, and the plugin has its own page
 - The list of what every plugin does in the app
 
 ### Fixed

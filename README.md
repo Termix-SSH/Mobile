@@ -65,7 +65,7 @@ Get it for [Android](https://docs.termix.site/install/apps/android) or [iOS](htt
 - Folders, drag to reorder, multi select, colors and icons, jump hosts, host defaults, import and export (Termix files and SSH config), QR sharing, sharing with people and roles, Wake-on-LAN, host status and Tailscale SSH logins
 - Make Ed25519 and ECDSA keys, check keys and certificates as you type, and convert PuTTY keys. OPKSSH, Step CA and Vault work through a linked server
 - Every login your server has, including SSO, TOTP and passkeys, and servers behind a reverse proxy (extra headers, Cloudflare tokens, basic auth, client certificates and proxy sign in pages)
-- Plugins on your server, like Proxmox or Tailscale, open inside the app with the same screens as the web app
+- Plugins on your server, listed as Community or No longer maintained. Their pages open inside the app when they support it, and you manage them in the web app
 - One search for hosts, snippets, actions and settings
 - Sidebar with your hosts and open sessions, split view and a status bar on tablets, foldable support, keyboard shortcuts and mouse or trackpad support
 - Home screen widgets on iOS and Android to open a host, run a snippet, check metrics or wake a machine

@@ -1,1 +1,6 @@
-Termix 2.2.0 works with Termix 27.1 servers and keeps working with older ones. The file manager no longer deletes a file it just uploaded, and a Ctrl+Space tmux prefix stays after a restart.
+A new design to match Termix 27.1:
+- New colors, icons and layout, with more themes and the look you picked on your server
+- Tablets get a sidebar with your hosts and a status bar
+- The Plugins page shows Community and No longer maintained plugins
+- Works with Termix 27.1 and older servers
+- The file manager no longer deletes a file it just uploaded, and a Ctrl+Space tmux prefix stays after a restart
