@@ -1,9 +1,8 @@
 import { View } from "react-native";
 import { DatabaseIcon } from "@/ui/icons";
 import { ServerMetrics } from "@/types";
-import { Text } from "@/ui";
-import { useThemeColor } from "@/contexts/ThemeContext";
-import { WidgetCard, Meter, Stats } from "./WidgetCard";
+import { Meter, Sparkline, Text } from "@/ui";
+import { WidgetCard, Stats } from "./WidgetCard";
 import { t } from "@/i18n";
 
 export function DiskWidget({
@@ -13,7 +12,6 @@ export function DiskWidget({
   metrics: ServerMetrics;
   history?: number[];
 }) {
-  const color = useThemeColor();
   const disk = metrics.disk;
   const percent = Number(disk?.percent ?? 0);
   // The main mount is already the meter above.
@@ -23,19 +21,23 @@ export function DiskWidget({
 
   return (
     <WidgetCard
-      icon={<DatabaseIcon size={15} color={color("accent-brand")} />}
+      icon={DatabaseIcon}
       title={
         disk?.mount
           ? t("hostMetrics.widgets.diskWidget.disk", { mount: disk.mount })
           : t("hostMetrics.widgets.diskWidget.disk2")
       }
       trailing={
-        <Text className="text-xs text-muted-foreground">
-          {percent.toFixed(0)}%
-        </Text>
+        <Text className="text-small text-fg-dim">{percent.toFixed(0)}%</Text>
       }
     >
-      <Meter percent={percent} history={history} />
+      {history && history.length > 1 ? (
+        <Sparkline data={history} max={100} byState />
+      ) : null}
+      <Meter
+        percent={percent}
+        name={t("hostMetrics.widgets.diskWidget.disk2")}
+      />
       <Stats
         items={[
           {
@@ -53,23 +55,14 @@ export function DiskWidget({
         ]}
       />
       {others.length ? (
-        <View className="mt-3 gap-2.5 border-t border-border pt-2.5">
+        <View className="gap-3">
           {others.map((fs) => (
-            <View key={`${fs.filesystem}-${fs.mount}`} className="gap-1">
-              <View className="flex-row items-center gap-2">
-                <Text
-                  weight="medium"
-                  className="min-w-0 flex-1 text-xs text-foreground"
-                  numberOfLines={1}
-                >
-                  {fs.label || fs.mount}
-                </Text>
-                <Text className="text-meta text-muted-foreground">
-                  {fs.usedHuman ?? "-"} / {fs.totalHuman ?? "-"}
-                </Text>
-              </View>
-              <Meter percent={Number(fs.percent ?? 0)} thin />
-            </View>
+            <Meter
+              key={`${fs.filesystem}-${fs.mount}`}
+              percent={Number(fs.percent ?? 0)}
+              label={fs.label || fs.mount}
+              value={`${fs.usedHuman ?? "-"} / ${fs.totalHuman ?? "-"}`}
+            />
           ))}
         </View>
       ) : null}

@@ -1,11 +1,10 @@
 import { useCallback, useEffect, useState } from "react";
 import { View } from "react-native";
 import { HistoryIcon } from "@/ui/icons";
-import { useThemeColor } from "@/contexts/ThemeContext";
 import type { MetricPoint } from "@/core/data/types";
 import { usePoll } from "@/core/exec";
-import { Tabs, Text } from "@/ui";
-import { Sparkline, WidgetCard } from "./widgets/WidgetCard";
+import { Segmented, Sparkline, Text } from "@/ui";
+import { WidgetCard } from "./widgets/WidgetCard";
 import { t } from "@/i18n";
 
 export type HistoryRange = "1h" | "6h" | "24h" | "7d";
@@ -55,7 +54,6 @@ export function HistoryCard({
 }: {
   load: (range: HistoryRange) => Promise<MetricPoint[]>;
 }) {
-  const color = useThemeColor();
   const [range, setRange] = useState<HistoryRange>("1h");
   const [points, setPoints] = useState<MetricPoint[] | null>(null);
 
@@ -69,40 +67,35 @@ export function HistoryCard({
 
   useEffect(() => setPoints(null), [range]);
 
-  const stroke = color("accent-brand");
   return (
-    <WidgetCard
-      icon={<HistoryIcon size={14} color={color("muted-foreground")} />}
-      title={t("hostMetrics.historyCard.history")}
-    >
+    <WidgetCard icon={HistoryIcon} title={t("hostMetrics.historyCard.history")}>
       {/* Keyed by range so a new range loads at once and polls from there. */}
       <Poller key={range} run={refresh} />
-      <Tabs<HistoryRange>
+      <Segmented<HistoryRange>
         value={range}
         onChange={setRange}
+        accessibilityLabel={t("hostMetrics.historyCard.history")}
         options={[
-          { id: "1h", label: "1h" },
-          { id: "6h", label: "6h" },
-          { id: "24h", label: "24h" },
-          { id: "7d", label: "7d" },
+          { value: "1h", label: "1h" },
+          { value: "6h", label: "6h" },
+          { value: "24h", label: "24h" },
+          { value: "7d", label: "7d" },
         ]}
       />
-      <View className="mt-2 gap-3">
+      <View className="gap-3">
         {SERIES.map((s) => {
           const values = points ? bucket(points, s.key) : [];
           return (
             <View key={s.key} className="gap-1">
               <View className="flex-row justify-between">
-                <Text className="text-[11px] text-muted-foreground">
-                  {s.label}
-                </Text>
-                <Text className="text-[11px] text-muted-foreground">
+                <Text className="text-small text-fg-dim">{s.label}</Text>
+                <Text className="text-small text-fg-dim">
                   {points
                     ? summary(values)
                     : t("hostMetrics.historyCard.loading")}
                 </Text>
               </View>
-              <Sparkline data={values} stroke={stroke} max={100} height={32} />
+              <Sparkline data={values} max={100} height={32} />
             </View>
           );
         })}

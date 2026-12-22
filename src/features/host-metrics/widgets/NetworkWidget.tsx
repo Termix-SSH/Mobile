@@ -1,8 +1,7 @@
 import { View } from "react-native";
 import { ArrowSwitchIcon } from "@/ui/icons";
 import { ServerMetrics } from "@/types";
-import { Text } from "@/ui";
-import { useThemeColor } from "@/contexts/ThemeContext";
+import { StatusDot, Text } from "@/ui";
 import { WidgetCard } from "./WidgetCard";
 import { t } from "@/i18n";
 
@@ -19,16 +18,15 @@ export function formatRate(bps: number): string {
 }
 
 export function NetworkWidget({ metrics }: { metrics: ServerMetrics }) {
-  const color = useThemeColor();
   const interfaces = metrics.network?.interfaces ?? [];
 
   return (
     <WidgetCard
-      icon={<ArrowSwitchIcon size={15} color={color("accent-brand")} />}
+      icon={ArrowSwitchIcon}
       title={t("hostMetrics.widgets.networkWidget.network")}
     >
       {interfaces.length === 0 ? (
-        <Text className="text-meta text-muted-foreground">
+        <Text className="text-normal text-fg-dim">
           {t("hostMetrics.widgets.networkWidget.noInterfaces")}
         </Text>
       ) : (
@@ -44,38 +42,26 @@ export function NetworkWidget({ metrics }: { metrics: ServerMetrics }) {
               : (iface.tx ?? iface.txBytes);
             return (
               <View key={iface.name} className="flex-row items-center gap-2">
-                <View
-                  style={{
-                    backgroundColor: up
-                      ? color("success")
-                      : color("destructive"),
-                  }}
-                  className="h-2 w-2 rounded-full"
-                  accessibilityLabel={
+                <StatusDot
+                  tone={up ? "ok" : "error"}
+                  label={
                     up
                       ? t("hostMetrics.widgets.networkWidget.up")
                       : t("hostMetrics.widgets.networkWidget.down")
                   }
                 />
                 <View className="min-w-0 flex-1">
-                  <Text
-                    weight="medium"
-                    className="text-xs text-foreground"
-                    numberOfLines={1}
-                  >
+                  <Text className="text-normal" numberOfLines={1}>
                     {iface.name}
                   </Text>
                   {iface.ip ? (
-                    <Text
-                      className="text-meta text-muted-foreground"
-                      numberOfLines={1}
-                    >
+                    <Text className="text-small text-fg-dim" numberOfLines={1}>
                       {iface.ip}
                     </Text>
                   ) : null}
                 </View>
                 {rx != null || tx != null ? (
-                  <Text className="text-meta text-muted-foreground">
+                  <Text className="text-small text-fg-dim">
                     ↓ {rx ?? "-"} | ↑ {tx ?? "-"}
                   </Text>
                 ) : null}

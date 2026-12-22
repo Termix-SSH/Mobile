@@ -1,9 +1,7 @@
-import { View } from "react-native";
 import { CpuIcon } from "@/ui/icons";
 import { ServerMetrics } from "@/types";
-import { Text } from "@/ui";
-import { useThemeColor } from "@/contexts/ThemeContext";
-import { WidgetCard, Meter, Stats, useLevelColor } from "./WidgetCard";
+import { Meter, Sparkline, Text } from "@/ui";
+import { WidgetCard, Stats } from "./WidgetCard";
 import { t } from "@/i18n";
 
 const pct = (n: number) => `${n.toFixed(0)}%`;
@@ -15,40 +13,30 @@ export function CpuWidget({
   metrics: ServerMetrics;
   history?: number[];
 }) {
-  const color = useThemeColor();
-  const level = useLevelColor();
   const cpu = metrics.cpu;
   const percent = Number(cpu?.percent ?? 0);
   const perCore = (cpu?.perCore ?? []).map((n) => Number(n ?? 0));
 
   return (
     <WidgetCard
-      icon={<CpuIcon size={15} color={color("accent-brand")} />}
+      icon={CpuIcon}
       title={t("hostMetrics.widgets.cpuWidget.cpu")}
-      trailing={
-        <Text className="text-xs text-muted-foreground">{pct(percent)}</Text>
-      }
+      trailing={<Text className="text-small text-fg-dim">{pct(percent)}</Text>}
     >
-      <Meter percent={percent} history={history} />
+      {history && history.length > 1 ? (
+        <Sparkline data={history} max={100} byState />
+      ) : null}
+      <Meter percent={percent} name={t("hostMetrics.widgets.cpuWidget.cpu")} />
       {perCore.length > 1 ? (
-        <View
-          className="mt-2 flex-row items-end gap-[2px]"
-          style={{ height: 24 }}
-          accessibilityLabel={t("hostMetrics.widgets.cpuWidget.perCore", {
+        <Sparkline
+          data={perCore}
+          max={100}
+          height={24}
+          byState
+          label={t("hostMetrics.widgets.cpuWidget.perCore", {
             value: perCore.map(pct).join(", "),
           })}
-        >
-          {perCore.map((v, i) => (
-            <View key={i} className="h-full flex-1 justify-end bg-muted">
-              <View
-                style={{
-                  height: `${Math.max(2, Math.min(100, v))}%`,
-                  backgroundColor: level(v),
-                }}
-              />
-            </View>
-          ))}
-        </View>
+        />
       ) : null}
       <Stats
         items={[

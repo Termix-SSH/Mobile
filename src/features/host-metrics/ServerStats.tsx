@@ -6,10 +6,13 @@ import {
   useRef,
   useCallback,
 } from "react";
-import { View, ScrollView, RefreshControl, Pressable } from "react-native";
+import { ScrollView, RefreshControl } from "react-native";
 import { ZapIcon } from "@/ui/icons";
 import { ServerMetrics, SSHHost } from "@/types";
-import { Text } from "@/ui";
+import { ActionRow, Button, CardGrid } from "@/ui";
+import { useBottomInset } from "@/ui/bottom-inset";
+import { SPACE } from "@/constants/tokens";
+import { useWindowInfo } from "@/utils/window-class";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { toast } from "@/utils/toast";
 import { SessionFrame, ExecGate } from "@/screens/sessions/shared";
@@ -410,6 +413,8 @@ function MetricsView({
   client?: AccountClient | null;
 }) {
   const color = useThemeColor();
+  const bottom = useBottomInset();
+  const { isWide } = useWindowInfo();
   const [refreshing, setRefreshing] = useState(false);
   // Sparkline history for cpu, memory and disk.
   const historyRef = useRef({
@@ -458,20 +463,32 @@ function MetricsView({
       loadingLabel={t("hostMetrics.serverStats.loadingMetrics")}
       errorMessage={feed.error}
       onRetry={feed.status === "error" ? feed.retry : undefined}
+      toolbar={
+        feed.status === "ready" && quickActions?.length ? (
+          <ActionRow>
+            {quickActions.map((qa, i) => (
+              <Button
+                key={qa.snippetId}
+                variant={i === 0 ? "primary" : "normal"}
+                icon={<ZapIcon />}
+                onPress={() => void runQuickAction(qa.snippetId, qa.name)}
+              >
+                {qa.name}
+              </Button>
+            ))}
+          </ActionRow>
+        ) : undefined
+      }
     >
       <ScrollView
         className="flex-1"
-        contentContainerStyle={{
-          flexGrow: 1,
-          padding: 12,
-          gap: 10,
-          paddingBottom: 24,
-        }}
+        contentContainerClassName="p-3"
+        contentContainerStyle={{ paddingBottom: bottom + SPACE[3] }}
         refreshControl={
           <RefreshControl
             refreshing={refreshing}
-            tintColor={color("muted-foreground")}
-            colors={[color("muted-foreground")]}
+            tintColor={color("fg-dim")}
+            colors={[color("fg-dim")]}
             onRefresh={async () => {
               setRefreshing(true);
               await feed.refresh();
@@ -480,23 +497,8 @@ function MetricsView({
           />
         }
       >
-        {quickActions && quickActions.length > 0 ? (
-          <View className="flex-row flex-wrap gap-2">
-            {quickActions.map((qa) => (
-              <Pressable
-                key={qa.snippetId}
-                onPress={() => runQuickAction(qa.snippetId, qa.name)}
-                className="flex-row items-center gap-1.5 border border-accent-brand/40 bg-accent-brand/10 px-2.5 py-1.5 active:opacity-80"
-              >
-                <ZapIcon size={12} color={color("accent-brand")} />
-                <Text className="text-[11px] text-accent-text">{qa.name}</Text>
-              </Pressable>
-            ))}
-          </View>
-        ) : null}
-
         {metrics ? (
-          <>
+          <CardGrid columns={isWide ? 2 : 1}>
             {has("cpu") ? (
               <CpuWidget metrics={metrics} history={h.cpu} />
             ) : null}
@@ -518,7 +520,7 @@ function MetricsView({
             {has("login_stats") ? <LoginStatsWidget metrics={metrics} /> : null}
             {has("firewall") ? <FirewallWidget metrics={metrics} /> : null}
             {has("system") ? <SystemWidget metrics={metrics} /> : null}
-          </>
+          </CardGrid>
         ) : null}
       </ScrollView>
     </SessionFrame>

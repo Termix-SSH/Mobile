@@ -1,45 +1,61 @@
 import { View } from "react-native";
 import { PlugIcon } from "@/ui/icons";
 import { ServerMetrics } from "@/types";
-import { Text } from "@/ui";
-import { useThemeColor } from "@/contexts/ThemeContext";
+import { TableHead, Text } from "@/ui";
 import { MONO_FONT } from "@/constants/fonts";
 import { WidgetCard } from "./WidgetCard";
 import { t } from "@/i18n";
 
+const PORT_WIDTH = 88;
+
 export function PortsWidget({ metrics }: { metrics: ServerMetrics }) {
-  const color = useThemeColor();
   const ports = metrics.ports?.ports ?? [];
 
   return (
     <WidgetCard
-      icon={<PlugIcon size={15} color={color("accent-brand")} />}
+      icon={PlugIcon}
+      bodyClassName=""
       title={t("hostMetrics.widgets.portsWidget.listeningPorts")}
       trailing={
         ports.length ? (
-          <Text className="text-xs text-muted-foreground">{ports.length}</Text>
+          <Text className="text-small text-fg-dim">{ports.length}</Text>
         ) : undefined
       }
     >
       {ports.length === 0 ? (
-        <Text className="text-meta text-muted-foreground">
+        <Text className="p-3 text-normal text-fg-dim">
           {t("hostMetrics.widgets.portsWidget.noListeningPorts")}
         </Text>
       ) : (
-        <View className="gap-1">
+        <View className="pb-2">
+          <TableHead
+            columns={[
+              {
+                id: "port",
+                label: t("hostMetrics.widgets.portsWidget.port"),
+                width: PORT_WIDTH,
+                sorts: false,
+              },
+              {
+                id: "process",
+                label: t("hostMetrics.widgets.portsWidget.process"),
+                sorts: false,
+              },
+            ]}
+          />
           {ports.slice(0, 20).map((p, i) => (
             <View
               key={`${p.localPort}-${p.protocol}-${i}`}
-              className="flex-row gap-2"
+              className="flex-row gap-3 px-3 py-1"
             >
               <Text
-                className="w-16 text-2xs text-foreground"
-                style={{ fontFamily: MONO_FONT }}
+                className="text-small"
+                style={{ fontFamily: MONO_FONT, width: PORT_WIDTH }}
               >
                 {p.protocol}/{p.localPort}
               </Text>
               <Text
-                className="flex-1 text-2xs text-muted-foreground"
+                className="flex-1 text-small text-fg-dim"
                 numberOfLines={1}
                 style={{ fontFamily: MONO_FONT }}
               >

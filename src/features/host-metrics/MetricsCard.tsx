@@ -1,15 +1,14 @@
 import { useCallback, useMemo, useState } from "react";
 import { View } from "react-native";
 import { PulseIcon } from "@/ui/icons";
-import { useThemeColor } from "@/contexts/ThemeContext";
 import { accounts, useClient } from "@/core/accounts";
 import { repositoriesFor } from "@/core/data/repositories";
 import { useCardTarget, usePoll } from "@/core/exec";
 import type { DashboardCardProps } from "@/core/features/types";
 import { CardFrame } from "@/screens/home/CardFrame";
 import { Stat } from "@/screens/home/HomeCard";
+import { Sparkline } from "@/ui";
 import { createLocalMetrics } from "./backend/local";
-import { Sparkline } from "./widgets/WidgetCard";
 import { t } from "@/i18n";
 
 interface Reading {
@@ -27,7 +26,6 @@ const errorText = (e: unknown) =>
 export function MetricsCard({ host, accountId, active }: DashboardCardProps) {
   const target = useCardTarget(host, accountId, "stats", active);
   const client = useClient(accountId);
-  const color = useThemeColor();
   const [reading, setReading] = useState<Reading | null>(null);
   const [cpuHour, setCpuHour] = useState<number[]>([]);
   const [error, setError] = useState("");
@@ -101,12 +99,7 @@ export function MetricsCard({ host, accountId, active }: DashboardCardProps) {
             />
           </View>
           {cpuHour.length > 1 ? (
-            <Sparkline
-              data={cpuHour.slice(-60)}
-              stroke={color("accent")}
-              max={100}
-              height={20}
-            />
+            <Sparkline data={cpuHour.slice(-60)} max={100} height={20} />
           ) : null}
         </View>
       ) : null}

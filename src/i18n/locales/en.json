@@ -852,7 +852,8 @@
       "retrying": "Retrying ({{value}}/{{value2}})",
       "waitingS": "Waiting {{value}}s",
       "waiting": "Waiting",
-      "disconnected": "Disconnected"
+      "disconnected": "Disconnected",
+      "copyLocalEndpoint": "Copy local address"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "Starting tunnel on port {{sourcePort}}",
@@ -870,7 +871,8 @@
       "failedToFetchTunnelStatuses": "Failed to fetch tunnel statuses",
       "thisBuildCanTOpen": "This build can't open tunnels on the {{deviceWord}}.",
       "sourceHostNotFound": "Source host not found",
-      "endpointHostNotFound": "Endpoint host not found: {{endpointHost}}"
+      "endpointHostNotFound": "Endpoint host not found: {{endpointHost}}",
+      "refresh": "Refresh"
     },
     "tunnelsCard": {
       "tunnels": "Tunnels",
@@ -1443,7 +1445,9 @@
       },
       "portsWidget": {
         "listeningPorts": "Listening Ports",
-        "noListeningPorts": "No listening ports"
+        "noListeningPorts": "No listening ports",
+        "port": "Port",
+        "process": "Process"
       },
       "processesWidget": {
         "sortBy": "Sort by {{label}}",

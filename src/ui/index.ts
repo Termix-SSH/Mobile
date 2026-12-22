@@ -8,6 +8,7 @@ export { Segmented } from "./Segmented";
 export { Card, CardGrid, Label, Rows } from "./Card";
 export { Checkbox, FakeSwitch, Switch } from "./Switch";
 export { SettingRow } from "./SettingRow";
+export { Sparkline } from "./Sparkline";
 export { AccordionSection, AdvancedBlock } from "./Accordion";
 export { Sheet, SheetBody, SheetRow } from "./Sheet";
 export { Popover } from "./Popover";

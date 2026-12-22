@@ -1,7 +1,6 @@
 import { ClockIcon } from "@/ui/icons";
 import { ServerMetrics } from "@/types";
 import { Text } from "@/ui";
-import { useThemeColor } from "@/contexts/ThemeContext";
 import { WidgetCard } from "./WidgetCard";
 import { t } from "@/i18n";
 
@@ -17,7 +16,6 @@ function formatUptime(seconds: number): string {
 }
 
 export function UptimeWidget({ metrics }: { metrics: ServerMetrics }) {
-  const color = useThemeColor();
   const uptime = metrics.uptime;
   const text =
     uptime?.formatted ||
@@ -25,10 +23,10 @@ export function UptimeWidget({ metrics }: { metrics: ServerMetrics }) {
 
   return (
     <WidgetCard
-      icon={<ClockIcon size={15} color={color("accent-brand")} />}
+      icon={ClockIcon}
       title={t("hostMetrics.widgets.uptimeWidget.uptime")}
     >
-      <Text weight="bold" className="text-lg text-foreground">
+      <Text weight="strong" className="text-large">
         {text}
       </Text>
     </WidgetCard>

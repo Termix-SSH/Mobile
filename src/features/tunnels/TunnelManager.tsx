@@ -5,15 +5,17 @@ import {
   useCallback,
   useEffect,
 } from "react";
-import { ScrollView, RefreshControl, View } from "react-native";
-import { ArrowSwitchIcon } from "@/ui/icons";
+import { ScrollView, RefreshControl } from "react-native";
+import { ArrowSwitchIcon, SyncIcon } from "@/ui/icons";
 import { pluginTunnelName } from "@/core/api/compat/api-compat";
 import type { TunnelStatus, SSHHost, TunnelSessionProps } from "@/types";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { toast } from "@/utils/toast";
 import { toTerminalHostConfig } from "@/utils/hosts";
 import { SessionFrame, usePolling } from "@/screens/sessions/shared";
-import { Tabs, Text } from "@/ui";
+import { ActionRow, Button, List, Notice, Segmented } from "@/ui";
+import { useBottomInset } from "@/ui/bottom-inset";
+import { SPACE } from "@/constants/tokens";
 import { useClient } from "@/core/accounts";
 import { useSessionAccountId } from "@/core/accounts/session";
 import { useSessionRepositories } from "@/core/data/hooks";
@@ -57,6 +59,7 @@ export const TunnelManager = forwardRef<
   const client = useClient(accountId);
   const repos = useSessionRepositories();
   const color = useThemeColor();
+  const bottom = useBottomInset();
   const localStatuses = useLocalTunnelStatuses();
   const [serverStatuses, setServerStatuses] = useState<
     Record<string, TunnelStatus>
@@ -332,6 +335,12 @@ export const TunnelManager = forwardRef<
     ],
   );
 
+  const refreshAll = async () => {
+    setRefreshing(true);
+    await Promise.all([load(), fetchStatuses(), fetchHosts()]);
+    setRefreshing(false);
+  };
+
   if (!isVisible) return null;
 
   const frameStatus =
@@ -358,64 +367,75 @@ export const TunnelManager = forwardRef<
       emptyMessage={tr("tunnels.tunnelManager.noSshTunnelsConfiguredFor")}
       emptyIcon={ArrowSwitchIcon}
       onRetry={status === "error" ? fetchStatuses : undefined}
+      toolbar={
+        frameStatus === "ready" ? (
+          <>
+            <ActionRow fit>
+              <Button
+                icon={<SyncIcon />}
+                loading={refreshing}
+                onPress={() => void refreshAll()}
+              >
+                {tr("tunnels.tunnelManager.refresh")}
+              </Button>
+              {client ? (
+                <Segmented<RunOn>
+                  value={runOn}
+                  onChange={chooseRunOn}
+                  accessibilityLabel={tr("tunnels.tunnelManager.runOn")}
+                  className="flex-1"
+                  options={[
+                    {
+                      value: "server",
+                      label: tr("tunnels.tunnelManager.server"),
+                    },
+                    {
+                      value: "phone",
+                      label: tr("tunnels.tunnelManager.this", { deviceWord }),
+                    },
+                  ]}
+                />
+              ) : null}
+            </ActionRow>
+            {onPhone ? (
+              <Notice lines={3}>
+                {tr("tunnels.tunnelManager.tunnelsOnThisStopWhen", {
+                  deviceWord,
+                })}
+              </Notice>
+            ) : null}
+          </>
+        ) : undefined
+      }
     >
       <ScrollView
         className="flex-1"
-        contentContainerStyle={{
-          flexGrow: 1,
-          padding: 12,
-          gap: 10,
-          paddingBottom: 24,
-        }}
+        contentContainerClassName="p-3"
+        contentContainerStyle={{ paddingBottom: bottom + SPACE[3] }}
         refreshControl={
           <RefreshControl
             refreshing={refreshing}
-            tintColor={color("muted-foreground")}
-            colors={[color("muted-foreground")]}
-            onRefresh={async () => {
-              setRefreshing(true);
-              await Promise.all([load(), fetchStatuses(), fetchHosts()]);
-              setRefreshing(false);
-            }}
+            tintColor={color("fg-dim")}
+            colors={[color("fg-dim")]}
+            onRefresh={refreshAll}
           />
         }
       >
-        {client ? (
-          <View className="gap-1.5">
-            <Text className="text-[10px] uppercase tracking-[1px] text-muted-foreground">
-              {tr("tunnels.tunnelManager.runOn")}
-            </Text>
-            <Tabs<RunOn>
-              value={runOn}
-              onChange={chooseRunOn}
-              options={[
-                { id: "server", label: tr("tunnels.tunnelManager.server") },
-                {
-                  id: "phone",
-                  label: tr("tunnels.tunnelManager.this", { deviceWord }),
-                },
-              ]}
-            />
-          </View>
-        ) : null}
-        {onPhone ? (
-          <Text className="text-[11px] text-muted-foreground">
-            {tr("tunnels.tunnelManager.tunnelsOnThisStopWhen", { deviceWord })}
-          </Text>
-        ) : null}
-        {tunnels.map((tunnel, idx) => {
-          const key = tunnelKey(hostConfig, idx, tunnel, pluginApi);
-          return (
-            <TunnelCard
-              key={`${key}-${idx}`}
-              tunnel={tunnel}
-              tunnelName={key}
-              status={statuses[key] || null}
-              isLoading={loadingKeys.has(key)}
-              onAction={(action) => handleAction(action, tunnel, idx)}
-            />
-          );
-        })}
+        <List>
+          {tunnels.map((tunnel, idx) => {
+            const key = tunnelKey(hostConfig, idx, tunnel, pluginApi);
+            return (
+              <TunnelCard
+                key={`${key}-${idx}`}
+                tunnel={tunnel}
+                tunnelName={key}
+                status={statuses[key] || null}
+                isLoading={loadingKeys.has(key)}
+                onAction={(action) => handleAction(action, tunnel, idx)}
+              />
+            );
+          })}
+        </List>
       </ScrollView>
     </SessionFrame>
   );

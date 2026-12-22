@@ -1,16 +1,13 @@
-import { View } from "react-native";
 import { FlameIcon } from "@/ui/icons";
 import { ServerMetrics } from "@/types";
-import { Text } from "@/ui";
-import { useThemeColor } from "@/contexts/ThemeContext";
-import { WidgetCard, Meter } from "./WidgetCard";
+import { Meter, Text } from "@/ui";
+import { WidgetCard } from "./WidgetCard";
 import { t } from "@/i18n";
 
 // Most CPUs throttle near 100 C, so the bar fills toward that.
 const HOT = 100;
 
 export function TemperatureWidget({ metrics }: { metrics: ServerMetrics }) {
-  const color = useThemeColor();
   const temp = metrics.temperature;
   const sensors = [...(temp?.sensors ?? [])].sort(
     (a, b) => b.celsius - a.celsius,
@@ -20,32 +17,20 @@ export function TemperatureWidget({ metrics }: { metrics: ServerMetrics }) {
 
   return (
     <WidgetCard
-      icon={<FlameIcon size={15} color={color("accent-brand")} />}
+      icon={FlameIcon}
       title={t("hostMetrics.widgets.temperatureWidget.temperature")}
       trailing={
-        <Text className="text-xs text-muted-foreground">
-          {highest.toFixed(0)} °C
-        </Text>
+        <Text className="text-small text-fg-dim">{highest.toFixed(0)} °C</Text>
       }
     >
-      <View className="gap-2">
-        {sensors.slice(0, 8).map((s) => (
-          <View key={s.label} className="gap-1">
-            <View className="flex-row items-center gap-2">
-              <Text
-                className="min-w-0 flex-1 text-xs text-foreground"
-                numberOfLines={1}
-              >
-                {s.label}
-              </Text>
-              <Text className="text-meta text-muted-foreground">
-                {s.celsius.toFixed(0)} °C
-              </Text>
-            </View>
-            <Meter percent={(s.celsius / HOT) * 100} thin />
-          </View>
-        ))}
-      </View>
+      {sensors.slice(0, 8).map((s) => (
+        <Meter
+          key={s.label}
+          percent={(s.celsius / HOT) * 100}
+          label={s.label}
+          value={`${s.celsius.toFixed(0)} °C`}
+        />
+      ))}
     </WidgetCard>
   );
 }

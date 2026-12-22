@@ -1,18 +1,20 @@
 import { useMemo } from "react";
-import { Pressable, View } from "react-native";
-import { TrashIcon } from "@/ui/icons";
+import { View } from "react-native";
+import { PlusIcon, TrashIcon } from "@/ui/icons";
 import {
   Button,
-  FakeSwitch,
   Field,
   FieldRow,
+  IconButton,
   Input,
+  SectionCard,
+  Segmented,
+  Select,
   SettingRow,
-  Tabs,
+  Switch,
   Text,
   digits,
 } from "@/ui";
-import { useThemeColor } from "@/contexts/ThemeContext";
 import type {
   HostFormEditor,
   HostFormTabProps,
@@ -52,7 +54,6 @@ export function newTunnel(endpointHost: string): TunnelConnection {
 }
 
 function HostTunnels({ value, onChange, context }: HostFormTabProps) {
-  const color = useThemeColor();
   const tunnels = tunnelsOf(value);
   const options = useMemo(
     () => endpointOptions(context.otherHosts),
@@ -66,33 +67,29 @@ function HostTunnels({ value, onChange, context }: HostFormTabProps) {
   return (
     <View className="gap-3">
       {tunnels.length === 0 ? (
-        <Text className="text-meta text-muted-foreground">
+        <Text className="text-normal text-fg-dim">
           {tr("tunnels.hostTunnelsSection.noTunnelsYetAddOne")}
         </Text>
       ) : null}
 
       {tunnels.map((tunnel, idx) => (
-        <View key={idx} className="gap-2.5 border border-border p-3">
-          <View className="flex-row items-center justify-between">
-            <Text weight="bold" className="text-xs">
-              {tr("tunnels.hostTunnelsSection.tunnel", { value: idx + 1 })}
-            </Text>
-            <Pressable
+        <SectionCard
+          key={idx}
+          title={tr("tunnels.hostTunnelsSection.tunnel", { value: idx + 1 })}
+          bodyClassName="gap-3 p-3"
+          actions={
+            <IconButton
+              icon={TrashIcon}
+              label={tr("tunnels.hostTunnelsSection.removeTunnel", {
+                value: idx + 1,
+              })}
+              variant="danger"
               onPress={() => setAll(tunnels.filter((_, i) => i !== idx))}
-              hitSlop={8}
-              accessibilityRole="button"
-              accessibilityLabel={tr(
-                "tunnels.hostTunnelsSection.removeTunnel",
-                { value: idx + 1 },
-              )}
-              className="h-11 w-11 items-center justify-center border border-destructive/40 active:bg-destructive/10"
-            >
-              <TrashIcon size={15} color={color("destructive")} />
-            </Pressable>
-          </View>
-
+            />
+          }
+        >
           <Field label={tr("tunnels.hostTunnelsSection.mode")}>
-            <Tabs<Mode>
+            <Segmented<Mode>
               value={(tunnel.mode ?? tunnel.tunnelType ?? "local") as Mode}
               onChange={(v) =>
                 patch(idx, {
@@ -101,17 +98,19 @@ function HostTunnels({ value, onChange, context }: HostFormTabProps) {
                 })
               }
               options={[
-                { id: "local", label: tr("tunnels.hostTunnelsSection.local") },
                 {
-                  id: "remote",
+                  value: "local",
+                  label: tr("tunnels.hostTunnelsSection.local"),
+                },
+                {
+                  value: "remote",
                   label: tr("tunnels.hostTunnelsSection.remote"),
                 },
                 {
-                  id: "dynamic",
+                  value: "dynamic",
                   label: tr("tunnels.hostTunnelsSection.dynamic"),
                 },
               ]}
-              fill={false}
             />
           </Field>
           <Field
@@ -139,14 +138,14 @@ function HostTunnels({ value, onChange, context }: HostFormTabProps) {
           </Field>
           <Field label={tr("tunnels.hostTunnelsSection.endpointHost")}>
             {options.length > 0 ? (
-              <Tabs<string>
+              <Select<string>
                 value={tunnel.endpointHost ?? ""}
                 onChange={(v) => patch(idx, { endpointHost: v })}
-                options={options}
-                fill={false}
+                title={tr("tunnels.hostTunnelsSection.endpointHost")}
+                options={options.map((o) => ({ value: o.id, label: o.label }))}
               />
             ) : (
-              <Text className="text-meta text-muted-foreground">
+              <Text className="text-normal text-fg-dim">
                 {tr("tunnels.hostTunnelsSection.addAnotherHostFirstTunnels")}
               </Text>
             )}
@@ -203,16 +202,17 @@ function HostTunnels({ value, onChange, context }: HostFormTabProps) {
             label={tr("tunnels.hostTunnelsSection.startOnItsOwn")}
             last
           >
-            <FakeSwitch
+            <Switch
               checked={!!tunnel.autoStart}
               onChange={(v) => patch(idx, { autoStart: v })}
             />
           </SettingRow>
-        </View>
+        </SectionCard>
       ))}
 
       <Button
-        variant="muted"
+        variant="normal"
+        icon={<PlusIcon />}
         onPress={() => setAll([...tunnels, newTunnel(options[0]?.id ?? "")])}
       >
         {tr("tunnels.hostTunnelsSection.addTunnel")}

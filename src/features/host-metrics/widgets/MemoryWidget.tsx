@@ -1,8 +1,7 @@
 import { MeterIcon } from "@/ui/icons";
 import { ServerMetrics } from "@/types";
-import { Text } from "@/ui";
-import { useThemeColor } from "@/contexts/ThemeContext";
-import { WidgetCard, Meter, Stats } from "./WidgetCard";
+import { Meter, Sparkline, Text } from "@/ui";
+import { WidgetCard, Stats } from "./WidgetCard";
 import { t } from "@/i18n";
 
 const gib = (n: number | null | undefined) =>
@@ -15,21 +14,24 @@ export function MemoryWidget({
   metrics: ServerMetrics;
   history?: number[];
 }) {
-  const color = useThemeColor();
   const mem = metrics.memory;
   const percent = Number(mem?.percent ?? 0);
 
   return (
     <WidgetCard
-      icon={<MeterIcon size={15} color={color("accent-brand")} />}
+      icon={MeterIcon}
       title={t("hostMetrics.widgets.memoryWidget.memory")}
       trailing={
-        <Text className="text-xs text-muted-foreground">
-          {percent.toFixed(0)}%
-        </Text>
+        <Text className="text-small text-fg-dim">{percent.toFixed(0)}%</Text>
       }
     >
-      <Meter percent={percent} history={history} />
+      {history && history.length > 1 ? (
+        <Sparkline data={history} max={100} byState />
+      ) : null}
+      <Meter
+        percent={percent}
+        name={t("hostMetrics.widgets.memoryWidget.memory")}
+      />
       <Stats
         items={[
           {

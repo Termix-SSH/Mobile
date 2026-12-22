@@ -2,19 +2,15 @@ import { View } from "react-native";
 import { ServerIcon } from "@/ui/icons";
 import { ServerMetrics } from "@/types";
 import { Text } from "@/ui";
-import { useThemeColor } from "@/contexts/ThemeContext";
 import { WidgetCard } from "./WidgetCard";
 import { t } from "@/i18n";
 
 function Row({ label, value }: { label: string; value?: string | null }) {
   if (!value) return null;
   return (
-    <View className="flex-row justify-between gap-3 py-0.5">
-      <Text className="text-meta text-muted-foreground">{label}</Text>
-      <Text
-        className="flex-1 text-right text-meta text-foreground"
-        numberOfLines={1}
-      >
+    <View className="flex-row justify-between gap-3">
+      <Text className="text-normal text-fg-dim">{label}</Text>
+      <Text selectable className="flex-1 text-right text-normal">
         {value}
       </Text>
     </View>
@@ -22,12 +18,11 @@ function Row({ label, value }: { label: string; value?: string | null }) {
 }
 
 export function SystemWidget({ metrics }: { metrics: ServerMetrics }) {
-  const color = useThemeColor();
   const sys = metrics.system;
 
   return (
     <WidgetCard
-      icon={<ServerIcon size={15} color={color("accent-brand")} />}
+      icon={ServerIcon}
       title={t("hostMetrics.widgets.systemWidget.system")}
     >
       <Row
@@ -44,7 +39,7 @@ export function SystemWidget({ metrics }: { metrics: ServerMetrics }) {
         value={sys?.arch}
       />
       {!sys?.hostname && !sys?.os && !sys?.kernel ? (
-        <Text className="text-meta text-muted-foreground">
+        <Text className="text-normal text-fg-dim">
           {t("hostMetrics.widgets.systemWidget.noSystemInfo")}
         </Text>
       ) : null}
