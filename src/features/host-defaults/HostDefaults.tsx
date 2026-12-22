@@ -11,7 +11,7 @@ import {
   Button,
   ChoiceRow,
   EmptyState,
-  FakeSwitch,
+  Switch,
   Input,
   PromptSheet,
   SectionCard,
@@ -267,7 +267,7 @@ function Row({
     <SettingRow label={row.label} description={note || undefined} last={last}>
       <View className="flex-row items-center gap-2">
         {row.kind === "switch" ? (
-          <FakeSwitch
+          <Switch
             checked={Boolean(row.value)}
             onChange={onSwitch}
             accessibilityLabel={row.label}
@@ -278,7 +278,7 @@ function Row({
           </Text>
         ) : (
           <Button
-            variant="outline"
+            variant="normal"
             size="sm"
             onPress={onOpen}
             accessibilityLabel={`${row.label}: ${describeRow(row, loginName)}`}

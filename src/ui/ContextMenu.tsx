@@ -26,9 +26,6 @@ export type MenuItem = {
   separated?: boolean;
 };
 
-/** The old name of MenuItem. */
-export type ContextMenuItem = MenuItem;
-
 export const MENU_WIDTH = SIZES.menu + SPACE[6];
 const MARGIN = SPACE[2];
 

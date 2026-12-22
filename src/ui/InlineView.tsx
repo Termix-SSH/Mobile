@@ -134,6 +134,3 @@ export function InlineView({
     </PaddedBox.Provider>
   );
 }
-
-/** A page inside a screen, with Back, a title and its actions on top. */
-export const SubPage = InlineView;

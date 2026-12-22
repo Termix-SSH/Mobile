@@ -70,7 +70,7 @@ function Icon({ color }: { color?: string }) {
 
 test("an icon with no color follows the button text color", async () => {
   await render(
-    <Button variant="muted" icon={<Icon />}>
+    <Button variant="normal" icon={<Icon />}>
       Link a server
     </Button>,
   );

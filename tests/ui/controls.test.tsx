@@ -43,12 +43,12 @@ const styleOf = (text: string) =>
 
 describe("Text", () => {
   it("is the system font with two weights", async () => {
-    await render(<Text weight="bold">strong</Text>);
+    await render(<Text weight="strong">strong</Text>);
     expect(styleOf("strong")).toMatchObject({
       fontFamily: UI_FONT,
       fontWeight: "600",
     });
-    await render(<Text weight="medium">plain</Text>);
+    await render(<Text weight="normal">plain</Text>);
     expect(styleOf("plain").fontWeight).toBe("400");
   });
 
@@ -78,16 +78,6 @@ describe("Text", () => {
 
 describe("Button", () => {
   const button = () => screen.getByRole("button");
-
-  it("maps the old variant names to the new looks", async () => {
-    const box = async (variant: any) => {
-      await render(<Button variant={variant}>Go</Button>);
-      return button().props.className as string;
-    };
-    expect(await box("default")).toBe(await box("primary"));
-    expect(await box("muted")).toBe(await box("normal"));
-    expect(await box("destructive")).toBe(await box("danger"));
-  });
 
   it("changes its box and its text while held", async () => {
     await render(<Button variant="danger">Delete</Button>);

@@ -7,19 +7,8 @@ import { useReduceMotion } from "./motion";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { hitSlopFor, SIZES as TOKENS } from "@/constants/tokens";
 
-type Look = "primary" | "normal" | "danger" | "ghost" | "link";
-
-/** One look for the main button, normal for the rest. The others are old names. */
-export type ButtonVariant =
-  Look | "default" | "outline" | "secondary" | "muted" | "destructive";
-
-const OLD_NAMES: Record<string, Look> = {
-  default: "primary",
-  outline: "normal",
-  secondary: "normal",
-  muted: "normal",
-  destructive: "danger",
-};
+/** One look for the main button, normal for the rest. */
+export type ButtonVariant = "primary" | "normal" | "danger" | "ghost" | "link";
 
 type IconSize = "icon" | "icon-field" | "icon-sm";
 export type ButtonSize = "xs" | "sm" | "default" | "lg" | IconSize;
@@ -59,7 +48,7 @@ export const FADED = 0.6;
 
 type State = { box: string; text: string; icon: string };
 
-const LOOKS: Record<Look, { rest: State; held: State }> = {
+const LOOKS: Record<ButtonVariant, { rest: State; held: State }> = {
   primary: {
     rest: {
       box: "border-line bg-primary",
@@ -120,11 +109,11 @@ export function Button({
   const still = useReduceMotion();
   const spins = useDelayedBusy(loading) && !still;
   const isDisabled = !!disabled || loading;
-  const look = OLD_NAMES[variant] ?? (variant as Look);
-  const state = LOOKS[look][(held || active) && !isDisabled ? "held" : "rest"];
+  const state =
+    LOOKS[variant][(held || active) && !isDisabled ? "held" : "rest"];
   const { box, height } = SIZES[size];
   // Dim text can vanish on the solid main button, so its own text fades.
-  const fades = isDisabled && look === "primary";
+  const fades = isDisabled && variant === "primary";
   const iconColor = color(isDisabled && !fades ? "fg-dim" : state.icon);
   // Icons with no color of their own follow the button text, never black.
   const iconNode =
@@ -175,7 +164,7 @@ export function Button({
       ) : null}
       {typeof children === "string" ? (
         <Text
-          weight={look === "primary" ? "strong" : "normal"}
+          weight={variant === "primary" ? "strong" : "normal"}
           className={`shrink text-center text-normal ${isDisabled && !fades ? "text-fg-dim" : state.text} ${textClassName ?? ""}`}
           style={content}
         >

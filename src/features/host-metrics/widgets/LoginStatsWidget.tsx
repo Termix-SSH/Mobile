@@ -26,7 +26,7 @@ function LoginRows({
       {rows.map((e, i) => (
         <View key={i} className="flex-row gap-2">
           <Text
-            weight="medium"
+            weight="normal"
             className={`text-small ${failed ? "text-error" : "text-fg"}`}
             numberOfLines={1}
             style={{ fontFamily: MONO_FONT, width: USER_WIDTH }}

@@ -525,32 +525,6 @@ export interface SnippetFolder {
 }
 
 // ============================================================================
-// UTILITY TYPES
-// ============================================================================
-
-export type Optional<T, K extends keyof T> = Omit<T, K> & Partial<Pick<T, K>>;
-
-// ============================================================================
-// DATABASE EXPORT/IMPORT TYPES
-// ============================================================================
-
-export interface ExportSummary {
-  sshHostsImported: number;
-  sshCredentialsImported: number;
-  fileManagerItemsImported: number;
-  dismissedAlertsImported: number;
-  credentialUsageImported: number;
-  settingsImported: number;
-  skippedItems: number;
-  errors: string[];
-}
-
-export interface ImportResult {
-  success: boolean;
-  summary: ExportSummary;
-}
-
-// ============================================================================
 // SERVER METRICS TYPES
 // ============================================================================
 

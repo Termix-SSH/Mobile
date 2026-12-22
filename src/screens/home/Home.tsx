@@ -28,7 +28,7 @@ import {
   AddButton,
   Button,
   CardGrid,
-  FakeSwitch,
+  Switch,
   IconButton,
   ListRow,
   Pane,
@@ -370,7 +370,7 @@ function EditHome({
           title={entry.title}
           meta={entry.instance ? entry.def.title : undefined}
           trailing={
-            <FakeSwitch
+            <Switch
               checked={!item.hidden}
               onChange={toggle}
               accessibilityLabel={t("home.show", { title: entry.title })}

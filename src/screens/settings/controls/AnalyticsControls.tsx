@@ -8,7 +8,7 @@ import {
 } from "@/core/analytics";
 import {
   Button,
-  FakeSwitch,
+  Switch,
   SettingRow,
   Sheet,
   SheetBody,
@@ -27,7 +27,7 @@ export function UsageStatsControl() {
       )}
       description={t("settings.controls.analyticsControls.aShortReportOnceA")}
     >
-      <FakeSwitch
+      <Switch
         checked={consent === "on"}
         onChange={(on) => void answerConsent(on)}
         accessibilityLabel={t(

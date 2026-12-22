@@ -4,18 +4,12 @@ import {
   Text as RNText,
   type TextProps as RNTextProps,
 } from "react-native";
-import {
-  MONO_FONT,
-  MONO_FONT_BOLD,
-  MONO_FONT_MEDIUM,
-  UI_FONT,
-} from "@/constants/fonts";
+import { MONO_FONT, MONO_FONT_BOLD, UI_FONT } from "@/constants/fonts";
 import { FONT_WEIGHTS } from "@/constants/tokens";
 import { textScale, useUiPrefs } from "@/core/ui-prefs";
 import { hasTextColor, scaledTextStyle } from "./text-scale";
 
-/** Normal and strong are the two weights. The others are their old names. */
-export type TextWeight = "normal" | "strong" | "regular" | "medium" | "bold";
+export type TextWeight = "normal" | "strong";
 
 export interface ThemedTextProps extends RNTextProps {
   weight?: TextWeight;
@@ -35,18 +29,15 @@ const FONT_PADDING = Platform.select({
  */
 export const MAX_FONT_SCALE = 2;
 
-const strong = (weight: TextWeight) => weight === "strong" || weight === "bold";
-
 /** The system font, or JetBrains Mono for className font-mono. */
 export function fontStyle(mono: boolean, weight: TextWeight = "normal") {
   if (!mono)
     return {
       fontFamily: UI_FONT,
-      fontWeight: strong(weight) ? FONT_WEIGHTS.strong : FONT_WEIGHTS.normal,
+      fontWeight: FONT_WEIGHTS[weight],
     };
   // Custom fonts have a family per weight, RN can't make one bold.
-  if (strong(weight)) return { fontFamily: MONO_FONT_BOLD };
-  return { fontFamily: weight === "medium" ? MONO_FONT_MEDIUM : MONO_FONT };
+  return { fontFamily: weight === "strong" ? MONO_FONT_BOLD : MONO_FONT };
 }
 
 export function wantsMono(className?: string): boolean {

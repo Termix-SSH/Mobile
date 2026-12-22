@@ -6,19 +6,9 @@ import {
   useFileSettings,
   type FileSettings as Settings,
 } from "@/features/file-manager/settings";
-import { ChoiceRow, FakeSwitch, SettingRow, Section as UiSection } from "@/ui";
+import { ChoiceRow, Switch, SettingRow, SectionCard } from "@/ui";
 import { deviceWord } from "@/utils/device-word";
 import { t } from "@/i18n";
-
-function Section({
-  title,
-  children,
-}: {
-  title: string;
-  children: React.ReactNode;
-}) {
-  return <UiSection title={title}>{children}</UiSection>;
-}
 
 const num = (values: number[], unit = "") =>
   values.map((v) => ({ value: String(v), label: `${v}${unit}` }));
@@ -34,7 +24,7 @@ export default function FileSettings() {
     last?: boolean,
   ) => (
     <SettingRow label={label} description={description} last={last}>
-      <FakeSwitch
+      <Switch
         checked={s[key] as boolean}
         onChange={(v) => set({ [key]: v } as Partial<Settings>)}
         accessibilityLabel={label}
@@ -49,7 +39,7 @@ export default function FileSettings() {
       onBack={() => router.back()}
     >
       <ScrollView contentContainerClassName="gap-3 p-3">
-        <Section title={t("settings.fileSettings.browsing")}>
+        <SectionCard title={t("settings.fileSettings.browsing")}>
           {toggle(
             "showHidden",
             t("settings.fileSettings.showHiddenFiles"),
@@ -68,8 +58,8 @@ export default function FileSettings() {
             onChange={(v) => set({ transferConcurrency: Number(v) })}
             last
           />
-        </Section>
-        <Section title={t("settings.fileSettings.editor")}>
+        </SectionCard>
+        <SectionCard title={t("settings.fileSettings.editor")}>
           <ChoiceRow
             label={t("settings.fileSettings.textSize")}
             value={String(s.editorFontSize)}
@@ -82,8 +72,8 @@ export default function FileSettings() {
             undefined,
             true,
           )}
-        </Section>
-        <Section title={t("settings.fileSettings.filesBesideTheTerminal")}>
+        </SectionCard>
+        <SectionCard title={t("settings.fileSettings.filesBesideTheTerminal")}>
           {toggle(
             "companionAutoOpen",
             t("settings.fileSettings.openWithNewTerminals"),
@@ -118,7 +108,7 @@ export default function FileSettings() {
             onChange={(v) => set({ companionHistorySize: Number(v) })}
             last
           />
-        </Section>
+        </SectionCard>
       </ScrollView>
     </SettingsScreen>
   );

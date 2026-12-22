@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useAppLock } from "@/contexts/AppLockContext";
 import { LOCK_DELAYS } from "@/core/lock";
-import { ChoiceRow, FakeSwitch, SettingRow, SettingsLinkRow } from "@/ui";
+import { ChoiceRow, Switch, SettingRow, SettingsLinkRow } from "@/ui";
 import { KeyIcon } from "@/ui/icons";
 import { toast } from "@/utils/toast";
 import { PinSheet } from "./PinSheet";
@@ -108,7 +108,7 @@ export function AppLockControl() {
             : t("settings.controls.securityControls.askForAPinTo")
         }
       >
-        <FakeSwitch
+        <Switch
           checked={lock.enabled}
           onChange={onToggle}
           accessibilityLabel={t("settings.controls.securityControls.appLock")}
@@ -217,7 +217,7 @@ export function HideSwitcherControl() {
       label={t("settings.controls.securityControls.hideInAppSwitcher")}
       description={t("settings.controls.securityControls.showABlankScreenIn")}
     >
-      <FakeSwitch
+      <Switch
         checked={lock.hideInSwitcher}
         onChange={(on) => void lock.setHideInSwitcher(on)}
         accessibilityLabel={t(

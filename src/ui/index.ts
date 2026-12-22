@@ -6,7 +6,7 @@ export { Input, PasswordInput, SearchBox, SearchOpener } from "./Input";
 export { PickField, Select, type SelectOption } from "./Select";
 export { Segmented } from "./Segmented";
 export { Card, CardGrid, Label, Rows } from "./Card";
-export { Checkbox, FakeSwitch, Switch } from "./Switch";
+export { Checkbox, Switch } from "./Switch";
 export { DetailRow, SettingRow } from "./SettingRow";
 export { Sparkline } from "./Sparkline";
 export { AccordionSection, AdvancedBlock } from "./Accordion";
@@ -22,13 +22,12 @@ export {
   MenuButton,
   MenuPanel,
   useContextMenu,
-  type ContextMenuItem,
   type MenuItem,
 } from "./ContextMenu";
-export { InlineView, SubPage } from "./InlineView";
+export { InlineView } from "./InlineView";
 export { BackButton, ViewHeader } from "./ViewHeader";
 export { FormActions, FormHeader, FormPage } from "./Form";
-export { Section, SectionCard, SectionLabel } from "./Section";
+export { SectionCard, SectionLabel } from "./Section";
 export {
   BottomBarShown,
   SideBarShown,
@@ -44,7 +43,7 @@ export { DragHandle } from "./DragHandle";
 export { Notice } from "./Notice";
 export { KeyCap, KEY_CAP, type KeyCapSize } from "./KeyCap";
 export { List, ListGroup, Table, TableHead, type TableColumn } from "./List";
-export { ListRow, ListRowAction } from "./ListRow";
+export { ListRow } from "./ListRow";
 export type { ListRowTone } from "./ListRow";
 export {
   CountBadge,

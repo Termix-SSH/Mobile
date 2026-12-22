@@ -69,13 +69,6 @@ export function useConnectionTest(
 
 export type ConnectionTest = ReturnType<typeof useConnectionTest>;
 
-/** The Test button's words. */
-export function testLabel(test: ConnectionTest): string {
-  return test.running
-    ? t("hosts.testConnection.stopTest")
-    : t("hosts.testConnection.testConnection");
-}
-
 /** One line for a form's header, or null when nothing was tested yet. */
 export function testStatus(test: ConnectionTest): string | null {
   if (test.running) return t("hosts.testConnection.connecting");

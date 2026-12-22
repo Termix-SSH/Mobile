@@ -374,7 +374,6 @@
       "reload": "Reload"
     },
     "pluginSettings": {
-      "loading": "Loading settings",
       "forEveryone": "For everyone on the server",
       "justForYou": "Just for you",
       "couldNotSave": "Could not save the setting",
@@ -841,7 +840,6 @@
     "tunnelCard": {
       "localEndpointCopied": "Local endpoint copied",
       "tunnel": "Tunnel | {{sourcePort}}",
-      "portMapping": "Port mapping",
       "connect": "Connect",
       "disconnect": "Disconnect",
       "cancel": "Cancel",
@@ -1113,7 +1111,6 @@
         "goTo": "Go to {{path}}"
       },
       "fileRow": {
-        "moreActions": "More actions",
         "moreFor": "More for {{name}}"
       }
     },
@@ -1307,7 +1304,6 @@
   "hostDefaults": {
     "couldNotSaveTheDefault": "Could not save the default",
     "couldNotResetTheDefault": "Could not reset the default",
-    "back": "Back",
     "hostDefaults": "Host defaults",
     "newHostsStartFromThese": "New hosts start from these",
     "managedOnTheServer": "Managed on the server",
@@ -1450,7 +1446,6 @@
         "process": "Process"
       },
       "processesWidget": {
-        "sortBy": "Sort by {{label}}",
         "processes": "Processes",
         "running": "{{value}} running | {{total}}",
         "noProcessData": "No process data",
@@ -2424,9 +2419,7 @@
       "deleted": "Deleted \"{{name}}\"",
       "couldNotDeleteTheCredential": "Could not delete the credential",
       "credentials": "Credentials",
-      "add": "Add",
       "searchCredentials": "Search credentials",
-      "clearSearch": "Clear search",
       "loadingCredentials": "Loading credentials...",
       "noCredentialsMatchYourSearch": "No credentials match your search",
       "noCredentialsYet": "No credentials yet",
@@ -2435,7 +2428,6 @@
       "delete": "Delete",
       "deleteCredential": "Delete credential",
       "willBePermanentlyDeletedHosts": "\"{{name}}\" will be permanently deleted. Hosts using it will lose their saved credentials.",
-      "cancel": "Cancel",
       "hostCount_one": "{{count}} host",
       "hostCount_other": "{{count}} hosts",
       "sshKey": "SSH key",
@@ -2577,7 +2569,6 @@
         "terminalFilesAndMore": "Terminal, files and more",
         "connectFrom": "Connect from",
         "features": "Features",
-        "otherProtocols": "Other protocols",
         "more": "More",
         "theTestRunsFromThis": "The test runs from this {{deviceWord}}. This host connects through the server, so it can still work when the {{deviceWord}} can't reach it.",
         "saveAndConnect": "Save and connect",
@@ -2683,7 +2674,6 @@
     "dragAHostByIts": "Drag a host by its grip to move it inside its folder.",
     "done": "Done",
     "filterHosts": "Filter hosts",
-    "clearFilterText": "Clear filter text",
     "sortHosts": "Sort hosts",
     "removeFilter": "Remove filter {{value}}",
     "loadingHosts": "Loading hosts…",
@@ -2692,13 +2682,11 @@
     "leaveItEmptyToTake": "Leave it empty to take the hosts out of folders.",
     "folderLikeProdWeb": "Folder, like Prod / Web",
     "move": "Move",
-    "hosts": "Hosts",
     "selectHosts": "Select hosts",
     "reorderHosts": "Reorder hosts",
     "customizeList": "Customize list",
     "chooseWhatEachHostRow": "Choose what each host row shows",
     "credentials2": "Credentials",
-    "savedPasswordsAndKeys": "Saved passwords and keys",
     "refresh": "Refresh",
     "rowDensityFollowsSettingsAppearance": "Row density follows Settings, Look.",
     "clearAllFilters": "Clear all filters",
@@ -2722,8 +2710,6 @@
     },
     "navigation": {
       "host": {
-        "open": "Open",
-        "moreActions": "More actions",
         "opensTheTerminalHoldFor": "Opens the terminal. Hold for more.",
         "shared": "Shared",
         "drag": "Drag {{name}}",
@@ -2762,8 +2748,6 @@
       "thisHostSKeyChanged": "This host's key changed",
       "trustThisHost": "Trust this host?",
       "trust": "Trust",
-      "stopTest": "Stop test",
-      "testConnection": "Test connection",
       "connecting": "Connecting..."
     },
     "useHostsData": {
@@ -2849,7 +2833,6 @@
       "couldNotOpenTheSign": "Could not open the sign in browser",
       "couldNotOpenTheSign2": "Could not open the sign in page",
       "certificateProblem": "Certificate problem",
-      "back": "Back",
       "signIn": "Sign in",
       "reload": "Reload",
       "finishSigningInInYour": "Finish signing in in your browser",
@@ -3012,7 +2995,6 @@
       "failedToRevokeAllSessions": "Failed to revoke all sessions",
       "activeSessions": "Active sessions",
       "signOutAllOtherSessions": "Sign out all other sessions",
-      "loading": "Loading…",
       "noActiveSessionsFound": "No active sessions found.",
       "unknownDevice": "Unknown device",
       "lastActive": "Last active {{lastActiveAt}}",
@@ -3023,7 +3005,6 @@
       "revoke": "Revoke",
       "revokeAllSessions": "Revoke all sessions?",
       "thisWillSignOutEvery": "This will sign out every device. You will remain signed in on this device.",
-      "cancel": "Cancel",
       "revokeAll": "Revoke all"
     },
     "apiKeys": {
@@ -3035,7 +3016,6 @@
       "failedToDeleteApiKey": "Failed to delete API key",
       "apiKeys": "API keys",
       "newApiKey": "New API key",
-      "loading": "Loading…",
       "apiKeysAllowProgrammaticAccess": "API keys allow programmatic access to Termix. The secret is only shown once so store it safely.",
       "noApiKeysYet": "No API keys yet",
       "created": "Created {{createdAt}}",
@@ -3048,7 +3028,6 @@
       "apiKeyCopied": "API key copied",
       "copy": "Copy",
       "done": "Done",
-      "cancel": "Cancel",
       "create": "Create",
       "name": "Name *",
       "eGCiPipeline": "e.g. CI pipeline",
@@ -3074,7 +3053,6 @@
       "lowPowerMode": "Low Power Mode",
       "batterySaver": "Battery saver",
       "isOnTermixChecksConnections": "{{value}} is on. Termix checks connections less often and waits longer between reconnect tries.",
-      "backgroundSessions": "Background sessions",
       "iosStopsAppsSoonAfter": "iOS stops apps soon after you leave them, so sessions can't run in the background. They reconnect when you come back, and tmux or screen picks up where you were."
     },
     "controls": {
@@ -3094,9 +3072,6 @@
         "passwordChanged": "Password changed",
         "couldNotChangeThePassword": "Could not change the password",
         "changePassword": "Change password",
-        "enterYourCurrentPasswordThen": "Enter your current password, then choose a new one.",
-        "cancel": "Cancel",
-        "change": "Change",
         "currentPassword": "Current password",
         "newPassword": "New password",
         "accountDeleted": "Account deleted",
@@ -3408,7 +3383,6 @@
         "usage": "Usage statistics"
       }
     },
-    "settings": "Settings",
     "searchSettings": "Search settings",
     "noSettingsMatch": "No settings match.",
     "termixMobileV": "Termix Mobile v{{appVersion}}",
@@ -3423,7 +3397,6 @@
       "failedToSaveSnippet": "Failed to save snippet",
       "snippetDeleted": "Snippet deleted",
       "failedToDeleteSnippet": "Failed to delete snippet",
-      "folderNameIsRequired": "Folder name is required",
       "folderCreated": "Folder created",
       "failedToCreateFolder": "Failed to create folder",
       "folderDeleted": "Folder deleted",
@@ -3433,9 +3406,7 @@
       "failedToSaveOrder": "Failed to save order",
       "moveUp": "Move up",
       "moveDown": "Move down",
-      "runOnHosts": "Run {{name}} on hosts",
       "copy": "Copy {{name}}",
-      "delete": "Delete {{name}}",
       "renameFolder": "Rename folder",
       "deleteFolder": "Delete folder",
       "noSnippetsInThisFolder": "No snippets in this folder",
@@ -3443,7 +3414,6 @@
       "importAndExport": "Import and export",
       "folder": "Folder",
       "new": "New",
-      "loading": "Loading…",
       "couldNotLoadSnippets": "Could not load snippets",
       "checkTheConnectionToYour": "Check the connection to your server and try again.",
       "tryAgain": "Try again",
@@ -3463,7 +3433,6 @@
       "descriptionOptional": "Description (optional)",
       "shortDescription": "Short description",
       "folderOptional": "Folder (optional)",
-      "selectFolder": "Select folder",
       "noFolder": "No folder",
       "targetHostsOptional": "Target hosts (optional)",
       "none": "None",
@@ -3478,7 +3447,6 @@
       "deleteThisCannotBeUndone": "Delete \"{{name}}\"? This cannot be undone.",
       "renameFolder2": "Rename folder",
       "rename": "Rename",
-      "folderName": "Folder name",
       "eGSystem": "e.g. System",
       "newFolder": "New folder",
       "deleteFolder2": "Delete folder",
@@ -3511,9 +3479,6 @@
       "notSavedOnTheServer": "Not saved on the server",
       "theServerRefusedTheseChanges": "The server refused these changes. They stay on this {{deviceWord}}.",
       "tryAgain": "Try again",
-      "proxy": "Proxy",
-      "onlyNeededWhenAReverse": "Only needed when a reverse proxy sits in front of the server.",
-      "unlink": "Unlink",
       "unlinkThisServer": "Unlink this server",
       "minAgo": "{{value}} min ago",
       "signedOut": "Signed out",
@@ -3547,7 +3512,6 @@
         "brightWhite": "Bright white",
         "customTheme": "Custom theme",
         "colorsAsHexLike1e1e2e": "Colors as hex, like #1e1e2e.",
-        "cancel": "Cancel",
         "save": "Save",
         "isNotAHexColor": "{{label}} is not a hex color"
       }
@@ -3566,7 +3530,6 @@
       "theme": "Theme",
       "custom": "Custom",
       "font": "Font",
-      "active": "Active",
       "sizeAndSpacing": "Size and spacing",
       "pinchTheTerminalToChange": "Pinch the terminal to change the size too. Large text in your {{deviceWord}} settings makes it bigger.",
       "custom2": "Custom {{fontSize}}",
@@ -3592,7 +3555,6 @@
       "resetToDefault": "Reset to default",
       "fontSize": "Font size",
       "aSizeFromTo": "A size from {{MIN_FONT_SIZE}} to {{MAX_FONT_SIZE}}.",
-      "cancel": "Cancel",
       "apply": "Apply",
       "resetTerminalSettings": "Reset terminal settings?",
       "themeFontSizeCursorBell": "Theme, font, size, cursor, bell and the rest go back to the defaults.",
@@ -3609,7 +3571,6 @@
       "secretCopied": "Secret copied",
       "backupCodesCopied": "Backup codes copied",
       "twoFactorAuthentication": "Two-factor authentication",
-      "loading": "Loading…",
       "scanThisQrCodeWith": "Scan this QR code with your authenticator app (Google Authenticator, Authy, etc.), then enter the 6-digit code to confirm.",
       "verifyAmpEnable": "Verify and enable",
       "cancel": "Cancel",

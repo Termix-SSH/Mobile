@@ -47,9 +47,6 @@ export function Switch({
   );
 }
 
-/** The old name of Switch. */
-export const FakeSwitch = Switch;
-
 export function Checkbox({
   checked,
   onChange,

@@ -31,7 +31,6 @@ import {
   SettingsLinkRow,
   Sheet,
   StatusDot,
-  SubPage,
   Switch,
   Table,
   Tabs,
@@ -260,7 +259,7 @@ describe("rows", () => {
       <>
         <SettingsLinkRow label="Sync" value="On" onPress={onPress} />
         <ListGroup count={3}>Production</ListGroup>
-        <Badge variant="destructive">Failed</Badge>
+        <Badge variant="error">Failed</Badge>
         <StatusDot tone="ok" label="Online" />
       </>,
     );
@@ -317,9 +316,9 @@ describe("areas", () => {
     expect(back).toHaveBeenCalledTimes(1);
     expect(screen.getByRole("header", { name: "Snippets" })).toBeTruthy();
     await render(
-      <SubPage open onClose={back} title="Stack">
+      <InlineView open onClose={back} title="Stack">
         <Text>page</Text>
-      </SubPage>,
+      </InlineView>,
     );
     await fireEvent.press(screen.getByLabelText("Back"));
     expect(back).toHaveBeenCalledTimes(2);

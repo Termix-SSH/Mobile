@@ -3,7 +3,7 @@ import { Pressable, View, type PressableProps } from "react-native";
 import { KebabHorizontalIcon } from "@/ui/icons";
 import { t } from "@/i18n";
 import { StatusDot, type StatusTone } from "./Badge";
-import { Button, IconButton } from "./Button";
+import { IconButton } from "./Button";
 import {
   ContextMenu,
   isSecondaryClick,
@@ -13,28 +13,8 @@ import {
 import { PaddedBox, useRowHeight } from "./row";
 import { Text } from "./Text";
 
-/** The state dot of a row. The first five are old names. */
-export type ListRowTone =
-  | "brand"
-  | "muted"
-  | "success"
-  | "warning"
-  | "destructive"
-  | "none"
-  | StatusTone;
-
-const DOT: Record<Exclude<ListRowTone, "none">, StatusTone> = {
-  brand: "accent",
-  muted: "off",
-  success: "ok",
-  warning: "warn",
-  destructive: "error",
-  ok: "ok",
-  warn: "warn",
-  error: "error",
-  accent: "accent",
-  off: "off",
-};
+/** The state dot of a row. */
+export type ListRowTone = "none" | StatusTone;
 
 /**
  * One square row: icon and title, a quiet line under it, what it can do at the
@@ -46,7 +26,6 @@ export function ListRow({
   icon,
   badges,
   meta,
-  index: _index,
   tone = "none",
   color,
   selected,
@@ -69,8 +48,6 @@ export function ListRow({
   icon?: React.ReactNode;
   badges?: React.ReactNode;
   meta?: React.ReactNode;
-  /** Not used any more, rows have no stripes. */
-  index?: number;
   tone?: ListRowTone;
   /** A color of its own for the dot, like a folder's. */
   color?: string;
@@ -154,7 +131,7 @@ export function ListRow({
       >
         {leading ? <View className="shrink-0">{leading}</View> : null}
         {tone !== "none" || color ? (
-          <StatusDot tone={tone === "none" ? "off" : DOT[tone]} color={color} />
+          <StatusDot tone={tone === "none" ? "off" : tone} color={color} />
         ) : null}
         <View className="min-w-0 flex-1 justify-center py-2">
           <View className="min-w-0 flex-row items-center gap-2">
@@ -204,31 +181,5 @@ export function ListRow({
       ) : null}
       {rightClick.menu}
     </>
-  );
-}
-
-/** An icon button for a ListRow's actions. */
-export function ListRowAction({
-  label,
-  tone = "default",
-  onPress,
-  disabled,
-  children,
-}: {
-  label: string;
-  tone?: "default" | "brand" | "destructive";
-  onPress: () => void;
-  disabled?: boolean;
-  children: React.ReactNode;
-}) {
-  return (
-    <Button
-      size="icon-sm"
-      variant={tone === "destructive" ? "danger" : "ghost"}
-      accessibilityLabel={label}
-      onPress={onPress}
-      disabled={disabled}
-      icon={children}
-    />
   );
 }

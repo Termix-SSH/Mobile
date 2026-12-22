@@ -113,6 +113,3 @@ export function SectionCard({
     </View>
   );
 }
-
-/** The old name of SectionCard. */
-export const Section = SectionCard;

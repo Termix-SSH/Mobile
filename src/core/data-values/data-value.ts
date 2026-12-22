@@ -9,14 +9,6 @@ export type DataTone = "default" | "good" | "warn" | "bad" | "muted";
 
 export type DataShape = "bars" | "stat" | "badge" | "dot" | "text";
 
-export const DATA_SHAPES: readonly DataShape[] = [
-  "bars",
-  "stat",
-  "badge",
-  "dot",
-  "text",
-];
-
 export interface DataBar {
   label: string;
   /** 0 to 1, or null when not known. */

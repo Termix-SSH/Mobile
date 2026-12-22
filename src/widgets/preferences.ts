@@ -3,8 +3,8 @@
  * Settings screen (which edits them) and the Hosts screen (which publishes
  * snapshots shaped by them).
  *
- * Kept deliberately tiny: a cached value, a load, a save, and a subscription so
- * a change in Settings takes effect on the next publish without a remount.
+ * Kept deliberately tiny: a cached value, a load and a save, so a change in
+ * Settings takes effect on the next publish.
  */
 
 import AsyncStorage from "@react-native-async-storage/async-storage";
@@ -12,12 +12,9 @@ import { DEFAULT_WIDGET_PREFERENCES, type WidgetPreferences } from "./types";
 
 const STORAGE_KEY = "widgetPreferences";
 
-type Listener = (preferences: WidgetPreferences) => void;
-
 let cached: WidgetPreferences = DEFAULT_WIDGET_PREFERENCES;
 let loaded = false;
 let inFlight: Promise<WidgetPreferences> | null = null;
-const listeners = new Set<Listener>();
 
 /** Coerces unknown persisted JSON into a complete, valid preferences object. */
 function normalize(value: unknown): WidgetPreferences {
@@ -35,11 +32,6 @@ function normalize(value: unknown): WidgetPreferences {
     includeSnippets: pick("includeSnippets"),
     showSnippetPreview: pick("showSnippetPreview"),
   };
-}
-
-/** Last known preferences without touching storage. Safe on the render path. */
-export function getCachedWidgetPreferences(): WidgetPreferences {
-  return cached;
 }
 
 /** Loads preferences once and memoizes them. Falls back to defaults on error. */
@@ -78,20 +70,5 @@ export async function saveWidgetPreferences(
   } catch {
     // Persisting is best-effort; the in-memory value still applies this session.
   }
-  listeners.forEach((listener) => {
-    try {
-      listener(next);
-    } catch {
-      // A misbehaving subscriber must not break the others.
-    }
-  });
   return next;
-}
-
-/** Subscribes to preference changes. Returns an unsubscribe function. */
-export function subscribeToWidgetPreferences(listener: Listener): () => void {
-  listeners.add(listener);
-  return () => {
-    listeners.delete(listener);
-  };
 }

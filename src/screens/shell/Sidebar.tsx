@@ -26,7 +26,7 @@ import {
   AddButton,
   BrandMark,
   ContextMenu,
-  FakeSwitch,
+  Switch,
   IconButton,
   NavRow,
   Pane,
@@ -398,7 +398,7 @@ export const Sidebar = memo(function Sidebar() {
         <View className="px-3">
           {pages.map((page) => (
             <SettingRow key={page.id} label={page.label}>
-              <FakeSwitch
+              <Switch
                 checked={prefs.pinned.includes(page.id)}
                 accessibilityLabel={page.label}
                 onChange={() => togglePin(page.id)}

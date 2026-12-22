@@ -220,10 +220,9 @@ export default function HostAccess() {
                   {t("hostAccess.nobodyYet")}
                 </Text>
               ) : null}
-              {(access ?? []).map((record, index) => (
+              {(access ?? []).map((record) => (
                 <ListRow
                   key={record.id}
-                  index={index}
                   icon={
                     record.targetType === "user" ? (
                       <PersonIcon size={16} color={muted} />
@@ -283,10 +282,9 @@ export default function HostAccess() {
                     {t("hostAccess.noUsers")}
                   </Text>
                 ) : (
-                  shownUsers.map((u, index) => (
+                  shownUsers.map((u) => (
                     <ListRow
                       key={u.id}
-                      index={index}
                       title={u.username}
                       selected={pickedUsers.has(u.id)}
                       onPress={() =>
@@ -309,10 +307,9 @@ export default function HostAccess() {
                   {t("hostAccess.noRoles")}
                 </Text>
               ) : (
-                shownRoles.map((r, index) => (
+                shownRoles.map((r) => (
                   <ListRow
                     key={r.id}
-                    index={index}
                     title={r.name}
                     selected={pickedRoles.has(r.id)}
                     onPress={() =>

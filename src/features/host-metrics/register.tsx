@@ -13,7 +13,7 @@ import {
 import type { SSHHost } from "@/types";
 import type { DataResult } from "@/core/data-values/data-value";
 import { isSshHost } from "@/utils/hosts";
-import { FakeSwitch, SettingRow } from "@/ui";
+import { Switch, SettingRow } from "@/ui";
 import { MetricsCard } from "./MetricsCard";
 import { ServerStats, type ServerStatsHandle } from "./ServerStats";
 import { t } from "@/i18n";
@@ -62,7 +62,7 @@ function MetricsSettings({ value, onChange }: HostFormTabProps) {
       description={t("hostMetrics.register.cpuMemoryDiskAndNetwork")}
       last
     >
-      <FakeSwitch
+      <Switch
         accessibilityLabel={t("hostMetrics.register.enableMetrics")}
         checked={value.metricsEnabled !== false}
         onChange={(metricsEnabled) => onChange({ metricsEnabled })}

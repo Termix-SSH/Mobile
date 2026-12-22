@@ -75,7 +75,7 @@ jest.mock("@/contexts/ThemeContext", () => ({
 jest.mock("@/ui", () => ({
   ...jest.requireActual("@/ui"),
   useConfirm: () => mockConfirm,
-  FakeSwitch: ({ checked, onChange, accessibilityLabel }: any) => {
+  Switch: ({ checked, onChange, accessibilityLabel }: any) => {
     const { Pressable, Text: T } = jest.requireActual("react-native");
     return (
       <Pressable

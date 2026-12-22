@@ -1,17 +1,7 @@
 import { View } from "react-native";
 import { Text } from "./Text";
 
-/** The states. The last five are old names. */
-export type BadgeVariant =
-  | "neutral"
-  | "accent"
-  | "ok"
-  | "warn"
-  | "error"
-  | "muted"
-  | "destructive"
-  | "success"
-  | "warning";
+export type BadgeVariant = "neutral" | "accent" | "ok" | "warn" | "error";
 
 const TEXT: Record<BadgeVariant, string> = {
   neutral: "text-fg-dim",
@@ -19,10 +9,6 @@ const TEXT: Record<BadgeVariant, string> = {
   ok: "text-ok",
   warn: "text-warn",
   error: "text-error",
-  muted: "text-fg-dim",
-  success: "text-ok",
-  warning: "text-warn",
-  destructive: "text-error",
 };
 
 /** A small pill. The state shows in the text color, never as a filled box. */

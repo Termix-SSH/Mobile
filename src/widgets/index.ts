@@ -26,12 +26,7 @@ export {
   resetWidgets,
   type HostSnapshotInput,
 } from "./publish";
-export {
-  getCachedWidgetPreferences,
-  loadWidgetPreferences,
-  saveWidgetPreferences,
-  subscribeToWidgetPreferences,
-} from "./preferences";
+export { loadWidgetPreferences, saveWidgetPreferences } from "./preferences";
 export { useWidgetSync, usePowerWidgetSync } from "./useWidgetSync";
 export { publishPowerWidget, resetPowerWidget } from "./power";
 export { useWidgetDeepLink, parseWidgetLink } from "./useWidgetDeepLink";
