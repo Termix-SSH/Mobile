@@ -20,6 +20,7 @@ export const CORE_FEATURES: readonly string[] = [
   "login-security",
   "opkssh",
   "original-layout",
+  "proxmox",
   "remote-desktop",
   "secret-sources",
   "serial",

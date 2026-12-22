@@ -63,6 +63,7 @@ const FRAMED_CORE = new Set([
   "audit-tools",
   "homepage",
   "login-security",
+  "proxmox",
   "tailscale",
 ]);
 

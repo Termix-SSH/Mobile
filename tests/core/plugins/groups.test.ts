@@ -66,11 +66,11 @@ test("a 26.12 server lists core features as plugins, and they count as built in"
 test("a frozen plugin somebody took over is a community plugin", () => {
   const [adopted, manual] = parseServerPlugins([
     {
-      id: "proxmox",
+      id: "wake-on-lan",
       tier: "community",
-      repository: "https://github.com/Termix-SSH/Plugin-Proxmox",
+      repository: "https://github.com/Termix-SSH/Plugin-Wake-On-LAN",
     },
-    { id: "proxmox", repository: "https://github.com/someone/proxmox" },
+    { id: "wake-on-lan", repository: "https://github.com/someone/wake-on-lan" },
   ])!;
   expect(pluginGroup(adopted)).toBe("community");
   expect(pluginGroup(manual)).toBe("community");
