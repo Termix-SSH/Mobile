@@ -14,12 +14,10 @@ import {
   Keyboard,
   PixelRatio,
   StyleSheet,
-  Text,
   TextInput,
   View,
 } from "react-native";
-import { Spinner } from "@/ui/Spinner";
-import { WebView, type WebViewHandle } from "@/ui/web-view";
+import { webFill, WebView, type WebViewHandle } from "@/ui/web-view";
 import {
   inlineJson,
   LOCAL_PAGE_ORIGINS,
@@ -37,7 +35,7 @@ import { useWindowInfo } from "@/utils/window-class";
 import { SyncIcon } from "@/ui/icons";
 import type { SSHHost } from "@/types";
 import { useThemeColor } from "@/contexts/ThemeContext";
-import { Button } from "@/ui";
+import { Button, Surface, TOOL_ROW_HEIGHT } from "@/ui";
 import { useSessionClient } from "@/core/accounts/session";
 import type { SessionTabStatus } from "@/core/features/types";
 import { sessionLifecycle } from "@/core/sessions/lifecycle";
@@ -48,8 +46,9 @@ import {
   SocketBridge,
 } from "./tunnel-bridge";
 import {
-  KEY_STRIP_HEIGHT,
+  hiddenInput,
   RdpSignInSheet,
+  RemoteCover,
   RemoteKeyStrip,
   RemoteSettingsSheet,
   type MouseMode,
@@ -87,10 +86,8 @@ export function RemoteDesktop({
   const { bottom: safeBottom } = useSafeAreaInsets();
   const win = useWindowInfo();
 
-  const themeBg = color("background") ?? "rgb(12,13,11)";
-  const themeFg = color("foreground") ?? "rgb(250,250,250)";
-  const themeMuted = color("muted-foreground") ?? "rgb(164,164,164)";
-  const themeAccent = color("accent-brand");
+  // Only the first color: the page would start over with a new one.
+  const [pageColor] = useState(() => color("content"));
 
   // True available size measured from onLayout - avoids using full window
   // height which includes areas already consumed by the tab bar and insets.
@@ -188,7 +185,7 @@ export function RemoteDesktop({
         const size = resolveRemoteDesktopSize(
           host.guacamoleConfig,
           measured?.w ?? 1280,
-          measured ? Math.max(1, measured.h - KEY_STRIP_HEIGHT) : 720,
+          measured ? Math.max(1, measured.h - TOOL_ROW_HEIGHT) : 720,
           resolvedProtocol === "rdp" ? PixelRatio.get() : 1,
         );
         initialSizeRef.current = size;
@@ -331,12 +328,11 @@ export function RemoteDesktop({
 <head>
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <style>
-    * { box-sizing: border-box; }
     html, body {
       width: 100%; height: 100%;
       margin: 0; padding: 0;
       overflow: hidden;
-      background: #000;
+      background: ${pageColor};
       touch-action: none;
       /* A held trackpad click must not select or drag the page on iPadOS. */
       -webkit-user-select: none;
@@ -806,7 +802,7 @@ ${VIEWPORT_SCRIPT}
     const size = resolveRemoteDesktopSize(
       host.guacamoleConfig,
       availableSize.w,
-      Math.max(1, availableSize.h - KEY_STRIP_HEIGHT),
+      Math.max(1, availableSize.h - TOOL_ROW_HEIGHT),
       resolvedProtocol === "rdp" ? PixelRatio.get() : 1,
     );
     inject(
@@ -820,67 +816,15 @@ ${VIEWPORT_SCRIPT}
     resolvedProtocol,
   ]);
 
-  // ── Styles ────────────────────────────────────────────────────────────────
-
-  const styles = useMemo(
-    () =>
-      StyleSheet.create({
-        // Outer wrapper: absolute-fills the parent session area.
-        container: {
-          ...StyleSheet.absoluteFill,
-          backgroundColor: "#000",
-        },
-        // WebView fills everything except the key strip at the bottom.
-        webView: {
-          position: "absolute",
-          top: 0,
-          left: 0,
-          right: 0,
-          bottom: KEY_STRIP_HEIGHT,
-          backgroundColor: "#000",
-        },
-        // Connecting/error overlay: fills the full area (strip not visible yet).
-        overlay: {
-          ...StyleSheet.absoluteFill,
-          alignItems: "center",
-          justifyContent: "center",
-          paddingHorizontal: 24,
-          backgroundColor: themeBg,
-        },
-        overlayTitle: {
-          marginTop: 12,
-          color: themeFg,
-          fontSize: 16,
-          fontWeight: "600",
-          textAlign: "center",
-        },
-        overlayText: {
-          marginTop: 8,
-          color: themeMuted,
-          fontSize: 13,
-          lineHeight: 18,
-          textAlign: "center",
-        },
-        hiddenInput: {
-          position: "absolute",
-          width: 1,
-          height: 1,
-          opacity: 0,
-          color: "transparent",
-        },
-      }),
-    [themeBg, themeFg, themeMuted],
-  );
-
   // ── Render ────────────────────────────────────────────────────────────────
 
   return (
-    <View
+    <Surface
       collapsable={false}
       ref={containerRef}
       pointerEvents={isVisible ? "auto" : "none"}
       style={[
-        styles.container,
+        StyleSheet.absoluteFill,
         // No zIndex change: Fabric would re-insert this view for it.
         { opacity: isVisible ? 1 : 0 },
       ]}
@@ -907,7 +851,14 @@ ${VIEWPORT_SCRIPT}
           source={{ html: htmlContent }}
           originWhitelist={LOCAL_PAGE_ORIGINS}
           onShouldStartLoadWithRequest={stayOnLocalPage}
-          style={[styles.webView, { bottom: KEY_STRIP_HEIGHT + kbOverlap }]}
+          style={webFill(pageColor)}
+          containerStyle={{
+            position: "absolute",
+            top: TOOL_ROW_HEIGHT,
+            left: 0,
+            right: 0,
+            bottom: kbOverlap,
+          }}
           javaScriptEnabled
           domStorageEnabled
           scalesPageToFit={false}
@@ -934,37 +885,27 @@ ${VIEWPORT_SCRIPT}
         />
       ) : null}
 
-      {/* Connecting overlay */}
       {(connectionState === "connecting" || connectionState === "idle") && (
-        <View style={styles.overlay}>
-          <Spinner captioned size="large" color={themeAccent} />
-          <Text style={styles.overlayTitle}>
-            {tr("remoteDesktop.connecting")} {protocolLabel}
-          </Text>
-          <Text style={styles.overlayText}>{title}</Text>
-        </View>
+        <RemoteCover
+          busy
+          title={tr("remoteDesktop.connectingTo", { protocol: protocolLabel })}
+          detail={title}
+        />
       )}
 
-      {/* Failed / disconnected overlay */}
       {(connectionState === "failed" || connectionState === "disconnected") && (
-        <View style={styles.overlay}>
-          <Text style={styles.overlayTitle}>
-            {connectionState === "failed"
+        <RemoteCover
+          title={
+            connectionState === "failed"
               ? tr("remoteDesktop.connectionFailed")
-              : tr("remoteDesktop.disconnected")}
-          </Text>
-          {errorMessage ? (
-            <Text style={styles.overlayText}>{errorMessage}</Text>
-          ) : null}
-          <Button
-            variant="muted"
-            onPress={reconnect}
-            className="mt-4"
-            icon={<SyncIcon size={14} color={themeFg} />}
-          >
+              : tr("remoteDesktop.disconnected")
+          }
+          detail={errorMessage}
+        >
+          <Button onPress={reconnect} icon={<SyncIcon />}>
             {tr("remoteDesktop.reconnect")}
           </Button>
-        </View>
+        </RemoteCover>
       )}
 
       {/* Hidden text input for keyboard */}
@@ -987,12 +928,11 @@ ${VIEWPORT_SCRIPT}
         autoCapitalize="none"
         autoCorrect={false}
         spellCheck={false}
-        style={styles.hiddenInput}
+        style={hiddenInput}
       />
 
       {canSendInput && (
         <RemoteKeyStrip
-          bottom={kbOverlap}
           keyboardOpen={isKeyboardOpen}
           onKeyboard={() => inputRef.current?.focus()}
           send={sendKeysyms}
@@ -1013,6 +953,6 @@ ${VIEWPORT_SCRIPT}
         zoom={zoomLevel}
         onResetZoom={resetZoom}
       />
-    </View>
+    </Surface>
   );
 }

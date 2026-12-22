@@ -210,22 +210,6 @@
     "scale": 1,
     "line": 3
   },
-  "src/features/remote-desktop/RemoteChrome.tsx": {
-    "raw-color": 8,
-    "raw-length": 25,
-    "uppercase": 1,
-    "line": 16
-  },
-  "src/features/remote-desktop/RemoteDesktop.tsx": {
-    "raw-color": 6,
-    "raw-length": 8,
-    "line": 4
-  },
-  "src/features/remote-desktop/native/NativeRemoteDesktop.tsx": {
-    "raw-color": 2,
-    "raw-length": 11,
-    "line": 3
-  },
   "src/features/services/JournalView.tsx": {
     "raw-color": 3,
     "raw-length": 3,

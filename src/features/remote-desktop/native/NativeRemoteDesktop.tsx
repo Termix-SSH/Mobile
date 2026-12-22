@@ -11,13 +11,11 @@ import {
   Keyboard,
   PixelRatio,
   StyleSheet,
-  Text,
   TextInput,
   View,
   type GestureResponderEvent,
   type LayoutChangeEvent,
 } from "react-native";
-import { Spinner } from "@/ui/Spinner";
 import * as Clipboard from "expo-clipboard";
 import { SyncIcon } from "@/ui/icons";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -32,17 +30,22 @@ import {
   type DisplayProtocol,
 } from "@/modules/termix-ssh";
 import type { SSHHost } from "@/types";
-import { Button, useConfirm } from "@/ui";
+import {
+  Button,
+  KeyCap,
+  Surface,
+  TOOL_ROW_HEIGHT,
+  ToolDivider,
+  useConfirm,
+} from "@/ui";
 import { toTerminalHostConfig } from "@/utils/hosts";
 import type { RdpCredentials } from "../rdp-login";
 import {
-  KEY_STRIP_HEIGHT,
+  hiddenInput,
   RdpSignInSheet,
+  RemoteCover,
   RemoteKeyStrip,
   RemoteSettingsSheet,
-  StripDivider,
-  StripKey,
-  useRemoteColors,
   type MouseMode,
 } from "../RemoteChrome";
 import { shouldAutoReconnect } from "../resume";
@@ -102,7 +105,6 @@ export function NativeRemoteDesktop({
 }) {
   const repos = useSessionRepositories();
   const confirm = useConfirm();
-  const c = useRemoteColors();
   const { bottom: safeBottom } = useSafeAreaInsets();
   const label = protocol.toUpperCase();
 
@@ -229,7 +231,7 @@ export function NativeRemoteDesktop({
         protocol,
         login,
         w || 390,
-        Math.max(1, (h || 760) - KEY_STRIP_HEIGHT),
+        Math.max(1, (h || 760) - TOOL_ROW_HEIGHT),
         PixelRatio.get(),
       );
       lastSize.current = `${target.width}x${target.height}`;
@@ -371,7 +373,7 @@ export function NativeRemoteDesktop({
       protocol,
       { prompt: false },
       container.w,
-      Math.max(1, container.h - KEY_STRIP_HEIGHT),
+      Math.max(1, container.h - TOOL_ROW_HEIGHT),
       PixelRatio.get(),
     );
     const size = `${target.width}x${target.height}`;
@@ -457,68 +459,18 @@ export function NativeRemoteDesktop({
     setArea({ w: Math.round(width), h: Math.round(height) });
   };
 
-  const styles = useMemo(
-    () =>
-      StyleSheet.create({
-        container: { ...StyleSheet.absoluteFill, backgroundColor: "#000" },
-        area: {
-          position: "absolute",
-          top: 0,
-          left: 0,
-          right: 0,
-          backgroundColor: "#000",
-        },
-        overlay: {
-          ...StyleSheet.absoluteFill,
-          alignItems: "center",
-          justifyContent: "center",
-          paddingHorizontal: 24,
-          backgroundColor: c.bg,
-        },
-        title: {
-          marginTop: 12,
-          color: c.fg,
-          fontSize: 16,
-          fontWeight: "600",
-          textAlign: "center",
-        },
-        text: {
-          marginTop: 8,
-          color: c.muted,
-          fontSize: 13,
-          lineHeight: 18,
-          textAlign: "center",
-        },
-        hiddenInput: {
-          position: "absolute",
-          width: 1,
-          height: 1,
-          opacity: 0,
-          color: "transparent",
-        },
-        clipRow: {
-          flexDirection: "row",
-          flexWrap: "wrap",
-          gap: 8,
-          paddingHorizontal: 16,
-          paddingVertical: 12,
-        },
-      }),
-    [c.bg, c.fg, c.muted],
-  );
-
   const placement: [number, number, number] = view
     ? [fitScale(view) * view.zoom, view.panX, view.panY]
     : [1, 0, 0];
   const connected = phase === "connected" && !!frameId;
 
   return (
-    <View
+    <Surface
       collapsable={false}
       testID="native-remote-desktop"
       pointerEvents={isVisible ? "auto" : "none"}
       style={[
-        styles.container,
+        StyleSheet.absoluteFill,
         // No zIndex change: Fabric would re-insert this view for it.
         { opacity: isVisible ? 1 : 0 },
       ]}
@@ -548,7 +500,8 @@ export function NativeRemoteDesktop({
       />
 
       <View
-        style={[styles.area, { bottom: KEY_STRIP_HEIGHT + kbOverlap }]}
+        className="absolute inset-x-0"
+        style={{ top: TOOL_ROW_HEIGHT, bottom: kbOverlap }}
         onLayout={onAreaLayout}
       >
         {frameId ? (
@@ -613,45 +566,41 @@ export function NativeRemoteDesktop({
       </View>
 
       {(phase === "connecting" || reconnecting) && (
-        <View style={styles.overlay}>
-          <Spinner captioned size="large" color={c.accent} />
-          <Text style={styles.title}>
-            {reconnecting
+        <RemoteCover
+          busy
+          title={
+            reconnecting
               ? tr("remoteDesktop.native.nativeRemoteDesktop.reconnecting", {
                   label,
                 })
               : tr("remoteDesktop.native.nativeRemoteDesktop.connecting", {
                   label,
-                })}
-          </Text>
-          <Text style={styles.text}>{title}</Text>
-        </View>
+                })
+          }
+          detail={title}
+        />
       )}
 
       {(phase === "failed" || phase === "disconnected") && !reconnecting && (
-        <View style={styles.overlay}>
-          <Text style={styles.title}>
-            {phase === "failed"
+        <RemoteCover
+          title={
+            phase === "failed"
               ? tr("remoteDesktop.native.nativeRemoteDesktop.connectionFailed")
-              : tr("remoteDesktop.native.nativeRemoteDesktop.disconnected")}
-          </Text>
-          {error ? <Text style={styles.text}>{error}</Text> : null}
-          <Button
-            variant="muted"
-            onPress={() => void connect()}
-            className="mt-4"
-            icon={<SyncIcon size={14} color={c.fg} />}
-          >
+              : tr("remoteDesktop.native.nativeRemoteDesktop.disconnected")
+          }
+          detail={error}
+        >
+          <Button onPress={() => void connect()} icon={<SyncIcon />}>
             {tr("remoteDesktop.native.nativeRemoteDesktop.reconnect")}
           </Button>
           {canUseServer && onUseServer ? (
-            <Button variant="muted" onPress={onUseServer} className="mt-2">
+            <Button variant="normal" onPress={onUseServer}>
               {tr(
                 "remoteDesktop.native.nativeRemoteDesktop.connectThroughTheServer",
               )}
             </Button>
           ) : null}
-        </View>
+        </RemoteCover>
       )}
 
       <TextInput
@@ -672,30 +621,32 @@ export function NativeRemoteDesktop({
         autoCapitalize="none"
         autoCorrect={false}
         spellCheck={false}
-        style={styles.hiddenInput}
+        style={hiddenInput}
       />
 
       {connected && (
         <RemoteKeyStrip
-          bottom={kbOverlap}
           keyboardOpen={keyboardOpen}
           onKeyboard={() => inputRef.current?.focus()}
           send={send}
           onSettings={() => setShowSettings(true)}
         >
-          <StripDivider />
-          <StripKey
-            label="L"
+          <ToolDivider />
+          <KeyCap
+            label={tr("remoteDesktop.remoteChrome.leftButtonKey")}
+            spoken={tr("remoteDesktop.remoteChrome.leftButton")}
             active={!!(held & LEFT)}
             onPress={() => toggleHeld(LEFT)}
           />
-          <StripKey
-            label="M"
+          <KeyCap
+            label={tr("remoteDesktop.remoteChrome.middleButtonKey")}
+            spoken={tr("remoteDesktop.remoteChrome.middleButton")}
             active={!!(held & MIDDLE)}
             onPress={() => toggleHeld(MIDDLE)}
           />
-          <StripKey
-            label="R"
+          <KeyCap
+            label={tr("remoteDesktop.remoteChrome.rightButtonKey")}
+            spoken={tr("remoteDesktop.remoteChrome.rightButton")}
             active={!!(held & RIGHT)}
             onPress={() => toggleHeld(RIGHT)}
           />
@@ -721,9 +672,9 @@ export function NativeRemoteDesktop({
         zoom={view?.zoom ?? 1}
         onResetZoom={() => setZoomPan({ zoom: 1, panX: 0, panY: 0 })}
       >
-        <View style={styles.clipRow}>
+        <View className="flex-row flex-wrap gap-2">
           <Button
-            variant="muted"
+            variant="normal"
             size="sm"
             onPress={() =>
               Clipboard.getStringAsync().then((t) => display()?.clipboard(t))
@@ -732,7 +683,7 @@ export function NativeRemoteDesktop({
             {tr("remoteDesktop.native.nativeRemoteDesktop.pasteToRemote")}
           </Button>
           <Button
-            variant="muted"
+            variant="normal"
             size="sm"
             onPress={() =>
               Clipboard.getStringAsync().then((t) => display()?.type(t))
@@ -742,7 +693,7 @@ export function NativeRemoteDesktop({
           </Button>
           {remoteClip != null ? (
             <Button
-              variant="muted"
+              variant="normal"
               size="sm"
               onPress={() => void Clipboard.setStringAsync(remoteClip)}
             >
@@ -753,6 +704,6 @@ export function NativeRemoteDesktop({
           ) : null}
         </View>
       </RemoteSettingsSheet>
-    </View>
+    </Surface>
   );
 }

@@ -6,7 +6,7 @@ import {
   type GestureResponderEvent,
 } from "react-native";
 import { useThemeColor } from "@/contexts/ThemeContext";
-import { hitSlopFor, SIZES, SPACE } from "@/constants/tokens";
+import { hitSlopFor, LINE_WIDTH, SIZES, SPACE } from "@/constants/tokens";
 import { XIcon, type IconComponent } from "@/ui/icons";
 import { isSecondaryClick } from "./ContextMenu";
 import { Pane } from "./Pane";
@@ -14,6 +14,9 @@ import { Text } from "./Text";
 
 /** Core's pills are 28 tall for a mouse; a finger gets a little more to see. */
 export const PILL_HEIGHT = SIZES.row + SPACE[1];
+
+/** How tall a tool row is with its line, for a view that makes room for one. */
+export const TOOL_ROW_HEIGHT = SIZES.touch + LINE_WIDTH;
 
 /**
  * The row of tools above a full view, on the content color with one line under

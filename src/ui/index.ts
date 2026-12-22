@@ -37,7 +37,7 @@ export {
   useTopInset,
 } from "./bottom-inset";
 export { ActionRow, Pane } from "./Pane";
-export { ToolDivider, ToolRow, ToolTab } from "./ToolRow";
+export { ToolDivider, ToolRow, ToolTab, TOOL_ROW_HEIGHT } from "./ToolRow";
 export { Cover, FloatBox, Surface } from "./Surface";
 export { DragHandle } from "./DragHandle";
 export { Notice } from "./Notice";

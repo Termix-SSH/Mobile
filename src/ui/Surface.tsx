@@ -1,3 +1,4 @@
+import type { Ref } from "react";
 import { StyleSheet, View, type ViewProps } from "react-native";
 import { FLOAT, useFloatShadow } from "./float";
 
@@ -10,7 +11,7 @@ export function Surface({
   className,
   style,
   ...props
-}: ViewProps & { color?: string; className?: string }) {
+}: ViewProps & { color?: string; className?: string; ref?: Ref<View> }) {
   return (
     <View
       {...props}
