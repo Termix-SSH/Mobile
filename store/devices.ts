@@ -310,11 +310,9 @@ export const PREVIEW = [
   "home-server",
   "tool-host",
   "settings-accounts",
-  "settings-keyboard",
   "settings-security",
   "settings-notifications",
   "settings-privacy",
-  "settings-plugins",
   "settings-backup",
   "settings-about",
   "settings-accounts-server",
@@ -362,7 +360,11 @@ export const PREVIEW = [
 ];
 
 /** Preview scenarios that need the sidebar or the status bar of a tablet. */
-export const PREVIEW_WIDE = ["sidebar-pages", "status-connections"];
+export const PREVIEW_WIDE = [
+  "sidebar-pages",
+  "status-connections",
+  "terminal-files",
+];
 
 /** Both default themes, and two presets with an accent someone picked. */
 export const PREVIEW_LOOKS = [

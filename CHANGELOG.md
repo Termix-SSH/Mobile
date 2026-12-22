@@ -68,6 +68,8 @@
 
 ### Fixed
 
+- Home shows no database error to people who are not an admin on the server
+- The page for files shared from another app says so when nothing was shared, instead of loading forever
 - A missing space in the hint about large text on the terminal settings page
 - A tunnel with no end host no longer says undefined in the tunnel list
 - A file uploaded from the file manager no longer gets deleted from the server again a moment later

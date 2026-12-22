@@ -42,9 +42,9 @@ function says(node: Drawn, label: string): boolean {
 export function findDrawn(
   top: Drawn | null,
   label: string,
-  handler: "onPress" | "onLongPress" | "onChangeText",
-): ((value: unknown) => void) | null {
-  let found: ((value: unknown) => void) | null = null;
+  handler: "onPress" | "onChangeText",
+): { run: (value: unknown) => void; node: Drawn } | null {
+  let found: ReturnType<typeof findDrawn> = null;
   for (const node of walk(top)) {
     const p = props(node);
     if (typeof p[handler] !== "function" || p.disabled) continue;
@@ -52,19 +52,21 @@ export function findDrawn(
       handler === "onChangeText"
         ? p.accessibilityLabel === label || p.placeholder === label
         : says(node, label);
-    if (match) found = p[handler] as (value: unknown) => void;
+    if (match) found = { run: p[handler] as (value: unknown) => void, node };
   }
   return found;
 }
 
-/** The scroll view in front. */
+/** The scroll view in front. Rows that scroll sideways do not count. */
 export function findScroller(
   top: Drawn | null,
 ): { scrollToEnd(o: { animated: boolean }): void } | null {
   let found = null;
   for (const node of walk(top)) {
     const at = node.stateNode as { scrollToEnd?: unknown } | null;
-    if (typeof at?.scrollToEnd === "function") found = at;
+    if (typeof at?.scrollToEnd === "function" && !props(node).horizontal) {
+      found = at;
+    }
   }
   return found as ReturnType<typeof findScroller>;
 }
@@ -93,11 +95,36 @@ function top(): Drawn | null {
 }
 
 const pause = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
-const EVENT = {
-  nativeEvent: { pageX: 0, pageY: 0 },
-  stopPropagation() {},
-  preventDefault() {},
-};
+type Measure = (
+  node: unknown,
+  done: (...frame: [number, number, number, number, number, number]) => void,
+) => void;
+
+/** The middle of what was found, so a menu opens where a finger would be. */
+async function middleOf(found: Drawn): Promise<{ x: number; y: number }> {
+  const measure = (
+    globalThis as { nativeFabricUIManager?: { measure?: Measure } }
+  ).nativeFabricUIManager?.measure;
+  for (const node of walk(found.child)) {
+    const native = (node.stateNode as { node?: unknown } | null)?.node;
+    if (!native || !measure) continue;
+    return new Promise((resolve) =>
+      measure(native, (_x, _y, width, height, pageX, pageY) =>
+        resolve({ x: pageX + width / 2, y: pageY + height / 2 }),
+      ),
+    );
+  }
+  return { x: 0, y: 0 };
+}
+
+async function pressEvent(found: Drawn) {
+  const { x, y } = await middleOf(found);
+  return {
+    nativeEvent: { pageX: x, pageY: y },
+    stopPropagation() {},
+    preventDefault() {},
+  };
+}
 
 async function until<T>(find: () => T | null, what: string): Promise<T> {
   for (let waited = 0; waited < 10_000; waited += 200) {
@@ -110,18 +137,17 @@ async function until<T>(find: () => T | null, what: string): Promise<T> {
 
 /** Taps the button with this label, once it is there. */
 export async function tap(label: string): Promise<void> {
-  (await until(() => findDrawn(top(), label, "onPress"), label))(EVENT);
-  await pause(600);
-}
-
-export async function hold(label: string): Promise<void> {
-  (await until(() => findDrawn(top(), label, "onLongPress"), label))(EVENT);
+  const { run, node } = await until(
+    () => findDrawn(top(), label, "onPress"),
+    label,
+  );
+  run(await pressEvent(node));
   await pause(600);
 }
 
 /** Types into the field with this label or placeholder. */
 export async function fill(label: string, text: string): Promise<void> {
-  (await until(() => findDrawn(top(), label, "onChangeText"), label))(text);
+  (await until(() => findDrawn(top(), label, "onChangeText"), label)).run(text);
   await pause(200);
 }
 

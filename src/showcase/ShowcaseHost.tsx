@@ -15,6 +15,7 @@ import { setUiPrefs } from "@/core/ui-prefs";
 import { FrameMonitor } from "@/modules/termix-frame-monitor";
 import { LockScreen } from "@/components/LockScreen";
 import Welcome from "@/screens/onboarding/Welcome";
+import ShareTarget from "@/screens/share/ShareTarget";
 import type { SSHHost } from "@/types";
 import UpdateRequired from "@/screens/authentication/UpdateRequired";
 import { DEFAULT_SIDEBAR, updateSidebar } from "@/screens/shell/store";
@@ -35,6 +36,12 @@ import { parseShowcaseUrl } from "./url";
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 /** Time for lists, charts and the terminal to draw before the shot. */
 const SETTLE_MS = 3000;
+
+/** What another app shares in the shot of the page for it. */
+const SHARED = [
+  { path: "file:///backup.tar.gz", name: "backup.tar.gz", size: 48_234_496 },
+  { path: "file:///notes.txt", name: "notes.txt", size: 2_140 },
+];
 
 /** The capture scripts wait for these lines in the device log. */
 function log(line: string) {
@@ -158,6 +165,8 @@ export function ShowcaseHost() {
         <Welcome onDone={() => setCover(null)} />
       ) : cover === "update" ? (
         <UpdateRequired />
+      ) : cover === "share" ? (
+        <ShareTarget shared={SHARED} />
       ) : (
         <LockScreen onVerifyPin={async () => false} />
       )}

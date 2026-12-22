@@ -128,7 +128,7 @@ export function showcaseReply(path: string): unknown {
   switch (path) {
     case "/users/sessions":
       return sessions();
-    case "/users/totp/setup":
+    case "/plugin-api/totp/setup":
       return { secret: "JBSW Y3DP EHPK 3PXP", qr_code: QR };
     case "/rbac/roles":
       return {
@@ -150,6 +150,25 @@ export function showcaseReply(path: string): unknown {
       };
     case "/users/api-keys":
       return apiKeys();
+    case "/users/db-health":
+      return { status: "ok" };
+    case "/dashboard/uptime":
+      return { uptimeMs: 1_058_400_000, formatted: "12d 6h" };
+    case "/users/auth/methods":
+      return {
+        methods: [
+          { id: "password", kind: "password" },
+          {
+            id: "sso",
+            kind: "redirect",
+            instances: [{ id: "1", label: "Authentik" }],
+          },
+        ],
+      };
+    case "/users/setup-required":
+      return { setup_required: false };
+    case "/users/registration-allowed":
+      return { allowed: true };
     case "/version":
       return { localVersion: "27.1.0", status: "up_to_date" };
     case "/sync/v2/info":
@@ -202,6 +221,17 @@ function install(): void {
   };
   // Has to be in place before the account makes its client.
   axios.defaults.adapter = fake;
+  // Signing in asks with fetch.
+  const realFetch = globalThis.fetch;
+  globalThis.fetch = async (input, init) => {
+    const url = String(input instanceof Request ? input.url : input);
+    if (!url.startsWith(SHOWCASE_SERVER)) return realFetch(input, init);
+    const data = showcaseReply(url.slice(SHOWCASE_SERVER.length).split("?")[0]);
+    return new Response(JSON.stringify(data), {
+      status: data === null ? 404 : 200,
+      headers: { "content-type": "application/json" },
+    });
+  };
 }
 
 /** A host on the server, for the pages that only a server host has. */

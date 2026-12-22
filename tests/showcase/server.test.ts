@@ -1,4 +1,5 @@
 import { accounts } from "@/core/accounts";
+import { readSignIn } from "@/core/accounts/link/methods";
 import {
   linkShowcaseServer,
   removeShowcaseServer,
@@ -14,6 +15,15 @@ test("links a fake server with a community and a frozen plugin", async () => {
   );
   const keys = await client.api.apiKeys.getApiKeys();
   expect(keys.apiKeys).toHaveLength(2);
+  expect((await client.api.totp.setupTOTP()).secret).toBeTruthy();
+  expect(await client.api.server.getDatabaseHealth()).toEqual({ status: "ok" });
+  const signIn = await readSignIn(client);
+  expect(signIn.reachable).toBe(true);
+  expect(signIn.options.map((o) => o.kind)).toEqual([
+    "password",
+    "redirect",
+    "browser",
+  ]);
 
   await removeShowcaseServer();
   expect(

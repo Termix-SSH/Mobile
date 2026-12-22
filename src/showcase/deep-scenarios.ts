@@ -10,7 +10,7 @@ import type { Scenario, ShowcaseControl } from "./scenarios";
 import { DOCKER_HOST, MAIN_HOST } from "./seed";
 import { SHOWCASE_SERVER } from "./server";
 import { setFirstCommand } from "./shell";
-import { fill, hold, scrollDown, tap } from "./tap";
+import { fill, scrollDown, tap } from "./tap";
 
 // The screens behind a tap: forms, sheets, menus and sub pages. They are only
 // for preview shots, so everyone changing the UI can look at all of it.
@@ -91,7 +91,7 @@ export const DEEP_SCENARIOS: Scenario[] = [
   ),
   scene("host-share", hostPage("HostShare")),
   scene("host-scan", go("HostTransfer"), press("Scan a code")),
-  scene("host-export", go("HostTransfer"), press("Export")),
+  scene("host-export", go("HostTransfer"), scrollDown),
   scene("host-defaults", server, go("HostDefaults")),
   scene("host-access", async (ctl) => {
     const id = await ctl.serverHost(await ctl.server());
@@ -126,7 +126,7 @@ export const DEEP_SCENARIOS: Scenario[] = [
     files,
     press("More for compose.yml", "Permissions"),
   ),
-  scene("files-select", files, () => hold("compose.yml")),
+  scene("files-select", files, press("More for compose.yml", "Select")),
   scene("files-copy", files, press("More for compose.yml", "Copy to")),
   scene("files-transfers", files, press("More", "Transfers")),
   scene("tab-rename", session("terminal"), async (ctl) => {
@@ -162,16 +162,22 @@ export const DEEP_SCENARIOS: Scenario[] = [
   ),
   scene("sidebar-pages", go("/(tabs)/home"), press("Pages", "Pinned pages")),
   scene("home-end", go("/(tabs)/home"), scrollDown),
-  scene("home-server", server, go("/(tabs)/home")),
+  scene(
+    "home-server",
+    async (ctl) => ctl.serverHost(await ctl.server()),
+    go("/(tabs)/home"),
+  ),
   scene("tool-host", go("/(tabs)/tools"), press("Docker")),
 
   // Settings pages.
-  ...["accounts", "keyboard", "security", "notifications", "privacy"].map(
-    (id) => scene(`settings-${id}`, go(`Section?id=${id}`)),
-  ),
-  ...["plugins", "backup", "about"].map((id) =>
-    scene(`settings-${id}`, go(`Section?id=${id}`)),
-  ),
+  ...[
+    "accounts",
+    "security",
+    "notifications",
+    "privacy",
+    "backup",
+    "about",
+  ].map((id) => scene(`settings-${id}`, go(`Section?id=${id}`))),
   onServer("settings-accounts-server", "Section?id=accounts"),
   scene("settings-look-large", largeText, go("Section?id=appearance")),
   scene("settings-terminal-end", go("TerminalCustomization"), scrollDown),
@@ -189,10 +195,11 @@ export const DEEP_SCENARIOS: Scenario[] = [
   onServer("api-key-new", "ApiKeys", press("New API key")),
   onServer("sync-end", "Sync", scrollDown),
   onServer("sync-unlink", "Sync", press("Unlink this server")),
-  onServer("plugin-settings", "Plugins", press("Settings")),
+  onServer("plugin-settings", "Plugins", press("Hello World", "Settings")),
   scene(
     "link-proxy",
     (ctl) => ctl.linkServer(),
+    () => fill("Server address", SHOWCASE_SERVER),
     press("Proxy and client certificate"),
   ),
   scene(
@@ -205,7 +212,7 @@ export const DEEP_SCENARIOS: Scenario[] = [
     () => fill("Server address", SHOWCASE_SERVER),
     press("Continue"),
   ),
-  scene("share-target", () => router.push("/expo-sharing" as never)),
+  scene("share-target", () => requestShowcase("cover", "share")),
   scene("update-required", () => requestShowcase("cover", "update")),
 
   // Large text on the busiest screens.

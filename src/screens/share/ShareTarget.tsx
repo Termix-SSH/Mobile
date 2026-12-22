@@ -62,19 +62,25 @@ function HostPicker({ onPick }: { onPick: (host: SSHHost) => void }) {
   );
 }
 
+const NOTHING: SharedFile[] = [];
+
 /** Where files other apps share with Termix land: pick a host and a folder, then upload. */
-export default function ShareTarget() {
+export default function ShareTarget({ shared }: { shared?: SharedFile[] }) {
   const { accounts, active } = useAccounts();
   const share = useIncomingShare();
-  const [files, setFiles] = useState<SharedFile[] | null>(null);
+  const [read, setFiles] = useState<SharedFile[] | null>(shared ?? null);
   const [accountId, setAccountId] = useState(active.id);
   const [host, setHost] = useState<SSHHost | null>(null);
   const [sent, setSent] = useState(false);
   const manager = useRef<FileManagerHandle>(null);
   const confirm = useConfirm();
 
+  // Opened with nothing shared, like after going back to it.
+  const none = !share.isResolving && !share.sharedPayloads.length;
+  const files = read ?? (none ? NOTHING : null);
+
   useEffect(() => {
-    if (share.isResolving || files) return;
+    if (share.isResolving || read) return;
     if (!share.resolvedSharedPayloads.length) return;
     toSharedFiles(share.resolvedSharedPayloads)
       .then(setFiles)
@@ -84,7 +90,7 @@ export default function ShareTarget() {
         );
         setFiles([]);
       });
-  }, [share.isResolving, share.resolvedSharedPayloads, files]);
+  }, [share.isResolving, share.resolvedSharedPayloads, read]);
 
   const total = useMemo(
     () => (files ?? []).reduce((n, f) => n + (f.size ?? 0), 0),

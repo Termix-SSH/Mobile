@@ -10,8 +10,8 @@ export interface ShowcaseRequests {
   openFile: string;
   /** Puts Home in its edit mode. */
   editHome: null;
-  /** Draws a first run or lock screen over the app. */
-  cover: "welcome" | "lock" | "update";
+  /** Draws a screen over the app that something outside it opens. */
+  cover: "welcome" | "lock" | "update" | "share";
 }
 
 type Listener = (value: never) => void;
