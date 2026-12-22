@@ -42,7 +42,10 @@ export function ServerCard({ accountId, active, refreshKey }: HomeCardProps) {
       uptime: uptime.status === "fulfilled" ? uptime.value.formatted : null,
       database:
         health.status === "rejected"
-          ? "error"
+          ? // Only an admin may ask, for others it is not a fault.
+            health.reason?.status === 403
+            ? null
+            : "error"
           : db?.status === "ok" || db?.status === "healthy"
             ? "healthy"
             : db

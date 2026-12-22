@@ -5,6 +5,7 @@ import { AlertsCard } from "@/screens/home/cards/AlertsCard";
 import { PinnedCard, pinnedHosts } from "@/screens/home/cards/PinnedCard";
 import { QuickCard } from "@/screens/home/cards/QuickCard";
 import { RecentCard } from "@/screens/home/cards/RecentCard";
+import { AppError } from "@/core/errors";
 import { ServerCard } from "@/screens/home/cards/ServerCard";
 import { SessionsCard } from "@/screens/home/cards/SessionsCard";
 import { HomeDataContext, type HomeData } from "@/screens/home/HomeData";
@@ -266,6 +267,20 @@ test("the server card shows version, health and host counts", async () => {
   expect(screen.getAllByText("2")).toHaveLength(2);
   expect(screen.getByText("3")).toBeTruthy();
   expect(screen.getByText("1")).toBeTruthy();
+});
+
+test("someone who may not check the database sees no fault", async () => {
+  mockClient.api.server.getDatabaseHealth.mockRejectedValueOnce(
+    new AppError("No", "ACCESS_DENIED", 403),
+  );
+  await render(<ServerCard {...props} />);
+  expect(await screen.findByText("26.11.2")).toBeTruthy();
+  expect(screen.queryByText("Error")).toBeNull();
+  mockClient.api.server.getDatabaseHealth.mockRejectedValueOnce(
+    new AppError("Down", "SERVER_ERROR", 500),
+  );
+  await render(<ServerCard {...props} />);
+  expect(await screen.findByText("Error")).toBeTruthy();
 });
 
 test("activity rows open the host they name, on the tab they name", async () => {
