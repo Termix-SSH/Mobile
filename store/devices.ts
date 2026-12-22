@@ -223,6 +223,7 @@ export const PREVIEW = [
   "hosts",
   "sessions",
   "sidebar",
+  "rail",
   "transfers",
   "gallery-1",
   "gallery-2",

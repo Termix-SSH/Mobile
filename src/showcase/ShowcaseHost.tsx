@@ -13,6 +13,7 @@ import { localStores } from "@/core/db/stores";
 import { markOnboardingDone } from "@/core/onboarding";
 import { FrameMonitor } from "@/modules/termix-frame-monitor";
 import type { SSHHost } from "@/types";
+import { DEFAULT_SIDEBAR, updateSidebar } from "@/screens/shell/store";
 import { SHOWCASE } from "./enabled";
 import { findScenario, tour, type ShowcaseControl } from "./scenarios";
 import { seedShowcase } from "./seed";
@@ -85,6 +86,8 @@ export function ShowcaseHost() {
       );
       const hosts = await seedShowcase(repos);
       latest.current.tabs.closeAllSessions();
+      // Kept from the scenario before this one.
+      updateSidebar(DEFAULT_SIDEBAR);
       setFirstCommand("fastfetch");
       await wait(500);
 

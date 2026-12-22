@@ -2,6 +2,7 @@ import { router } from "expo-router";
 import type { SessionType } from "@/contexts/TerminalSessionsContext";
 import { transferActivity } from "@/core/transfers";
 import { openTab } from "@/screens/shell/navigate";
+import { updateSidebar } from "@/screens/shell/store";
 import type { SSHHost } from "@/types";
 import { DOCKER_HOST, MAIN_HOST, SECOND_HOST } from "./seed";
 import { setFirstCommand, waitForShell } from "./shell";
@@ -55,6 +56,14 @@ export const SCENARIOS: Scenario[] = [
       await ctl.open(ctl.host(DOCKER_HOST), FILES);
       setFirstCommand("docker ps");
       await terminal(ctl, DOCKER_HOST);
+    },
+  },
+  // The tabs in a column, with the sidebar hidden. Phones have their bar.
+  {
+    id: "rail",
+    async setup() {
+      updateSidebar({ hidden: true });
+      openTab("/(tabs)/tools");
     },
   },
   // The transfer line of a phone, over the tabs.
