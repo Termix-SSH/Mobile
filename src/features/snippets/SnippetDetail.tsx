@@ -1,7 +1,7 @@
 import { ScrollView } from "react-native";
 import { CopyIcon, PencilIcon, PlayIcon, TrashIcon } from "@/ui/icons";
 import type { Snippet } from "@/types";
-import { ActionRow, Button, FormRow, SectionCard, Surface, Text } from "@/ui";
+import { ActionRow, Button, DetailRow, SectionCard, Surface, Text } from "@/ui";
 import { useBottomInset } from "@/ui/bottom-inset";
 import { MONO_FONT } from "@/constants/fonts";
 import { SPACE } from "@/constants/tokens";
@@ -65,28 +65,28 @@ export function SnippetDetail({
         </SectionCard>
         <SectionCard title={t("settings.snippets.details")}>
           {snippet.description ? (
-            <FormRow label={t("settings.snippets.description")}>
-              <Text className="text-normal">{snippet.description}</Text>
-            </FormRow>
+            <DetailRow
+              label={t("settings.snippets.description")}
+              value={snippet.description}
+            />
           ) : null}
-          <FormRow label={t("settings.snippets.folder")}>
-            <Text className="text-normal">
-              {snippet.folder || t("settings.snippets.noFolder")}
-            </Text>
-          </FormRow>
-          <FormRow label={t("settings.snippets.targetHosts")}>
-            <Text className="text-normal">
-              {targets
+          <DetailRow
+            label={t("settings.snippets.folder")}
+            value={snippet.folder || t("settings.snippets.noFolder")}
+          />
+          <DetailRow
+            label={t("settings.snippets.targetHosts")}
+            value={
+              targets
                 ? t("common.hostCount", { count: targets })
-                : t("settings.snippets.none")}
-            </Text>
-          </FormRow>
+                : t("settings.snippets.none")
+            }
+          />
           {snippet.isNote ? (
-            <FormRow label={t("settings.snippets.note")}>
-              <Text className="text-normal">
-                {t("settings.snippets.pastedIntoTheTerminalWithout")}
-              </Text>
-            </FormRow>
+            <DetailRow
+              label={t("settings.snippets.note")}
+              value={t("settings.snippets.pastedIntoTheTerminalWithout")}
+            />
           ) : null}
         </SectionCard>
       </ScrollView>

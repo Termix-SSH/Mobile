@@ -10,6 +10,7 @@ import {
   Field,
   Input,
   ListRow,
+  PickField,
   Sheet,
   SheetBody,
   Text,
@@ -130,13 +131,17 @@ export function RunOnHostsSheet({
       >
         <SheetBody>
           <Field label={tr("snippets.runOnHostsSheet.hosts")}>
-            <Button variant="normal" onPress={() => setPicking(true)}>
-              {chosen.length === 0
-                ? tr("snippets.runOnHostsSheet.pickHosts")
-                : tr("snippets.runOnHostsSheet.hostsPicked", {
-                    count: chosen.length,
-                  })}
-            </Button>
+            <PickField
+              value={
+                chosen.length
+                  ? tr("snippets.runOnHostsSheet.hostsPicked", {
+                      count: chosen.length,
+                    })
+                  : undefined
+              }
+              placeholder={tr("snippets.runOnHostsSheet.pickHosts")}
+              onPress={() => setPicking(true)}
+            />
           </Field>
           {inputs.map((input) => (
             <Field key={input.key} label={input.label}>

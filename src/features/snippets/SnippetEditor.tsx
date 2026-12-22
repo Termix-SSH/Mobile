@@ -3,11 +3,12 @@ import { View } from "react-native";
 import { CheckIcon, FileDirectoryOpenFillIcon } from "@/ui/icons";
 import type { Snippet, SnippetFolder, SSHHost } from "@/types";
 import {
-  AccordionSection,
   Button,
   Field,
   Input,
+  List,
   ListRow,
+  PickField,
   SettingRow,
   Sheet,
   SheetBody,
@@ -106,7 +107,7 @@ export function SnippetEditor({
       title={label}
       icon={<FileDirectoryOpenFillIcon color={tint ?? color("fg-dim")} />}
       trailing={
-        form.folder === name ? <CheckIcon color={color("fg")} /> : undefined
+        form.folder === name ? <CheckIcon color={color("accent")} /> : undefined
       }
       onPress={() => {
         setForm((f) => ({ ...f, folder: name }));
@@ -173,25 +174,32 @@ export function SnippetEditor({
             />
           </Field>
           <Field label={t("settings.snippets.folderOptional")}>
-            <AccordionSection
-              label={form.folder || t("settings.snippets.noFolder")}
+            {/* Open under its field, since a sheet over this one can get lost. */}
+            <PickField
+              value={form.folder || t("settings.snippets.noFolder")}
               open={folderOpen}
-              onToggle={() => setFolderOpen((open) => !open)}
-              bodyClassName="px-3"
-            >
-              {folderRow("", t("settings.snippets.noFolder"))}
-              {folders.map((f) =>
-                folderRow(f.name, f.name, f.color ?? undefined),
-              )}
-            </AccordionSection>
+              onPress={() => setFolderOpen((open) => !open)}
+            />
+            {folderOpen ? (
+              <List>
+                {folderRow("", t("settings.snippets.noFolder"))}
+                {folders.map((f) =>
+                  folderRow(f.name, f.name, f.color ?? undefined),
+                )}
+              </List>
+            ) : null}
           </Field>
           {!form.isNote ? (
             <Field label={t("settings.snippets.targetHostsOptional")}>
-              <Button variant="normal" onPress={() => setTargetsOpen(true)}>
-                {targets.size
-                  ? t("common.hostCount", { count: targets.size })
-                  : t("settings.snippets.none")}
-              </Button>
+              <PickField
+                value={
+                  targets.size
+                    ? t("common.hostCount", { count: targets.size })
+                    : undefined
+                }
+                placeholder={t("settings.snippets.none")}
+                onPress={() => setTargetsOpen(true)}
+              />
             </Field>
           ) : null}
           <SettingRow

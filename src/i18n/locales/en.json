@@ -940,9 +940,9 @@
       "dockerDidNotAnswer": "Docker did not answer",
       "docker": "Docker",
       "noContainers": "No containers",
-      "running": "running",
-      "stopped": "stopped",
-      "unhealthy": "unhealthy"
+      "running": "Running",
+      "stopped": "Stopped",
+      "unhealthy": "Unhealthy"
     },
     "dockerConsole": {
       "attachingTo": "Attaching to {{name}}...",
@@ -2700,7 +2700,7 @@
     "credentials2": "Credentials",
     "savedPasswordsAndKeys": "Saved passwords and keys",
     "refresh": "Refresh",
-    "rowDensityFollowsSettingsAppearance": "Row density follows Settings, Appearance.",
+    "rowDensityFollowsSettingsAppearance": "Row density follows Settings, Look.",
     "clearAllFilters": "Clear all filters",
     "tags": "Tags",
     "stopSelecting": "Stop selecting",
@@ -3056,7 +3056,9 @@
       "noUsersAvailable": "No users available.",
       "expiresAtOptional": "Expires at (optional)",
       "yyyyMmDd": "YYYY/MM/DD",
-      "yearMonthDay": "Year / Month / Day"
+      "yearMonthDay": "Year / Month / Day",
+      "admin": "Admin",
+      "never": "never"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Keep sessions running",
@@ -3127,7 +3129,6 @@
         "installIdReset": "Install id reset"
       },
       "appearanceControls": {
-        "theme": "Theme",
         "accentColor": "Accent color",
         "sameAsServer": "Same as {{server}}",
         "accentOfTheme": "The theme's own",
@@ -3595,7 +3596,7 @@
       "resetTerminalSettings": "Reset terminal settings?",
       "themeFontSizeCursorBell": "Theme, font, size, cursor, bell and the rest go back to the defaults.",
       "reset": "Reset",
-      "followsAppTheme": "Follows app theme"
+      "followsAppTheme": "App theme"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "Failed to start 2FA setup",

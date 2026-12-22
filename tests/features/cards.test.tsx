@@ -58,7 +58,7 @@ beforeEach(() => {
 
 test("the docker card reads the server's cached counts for its host", async () => {
   await render(<DockerCard {...props} />);
-  await waitFor(() => expect(screen.getByText("unhealthy")).toBeTruthy());
+  await waitFor(() => expect(screen.getByText("Unhealthy")).toBeTruthy());
   expect(screen.getByText("3")).toBeTruthy();
 });
 

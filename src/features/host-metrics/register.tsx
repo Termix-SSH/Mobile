@@ -1,5 +1,5 @@
 import { forwardRef } from "react";
-import { PulseIcon, ServerIcon } from "@/ui/icons";
+import { PulseIcon } from "@/ui/icons";
 import type {
   FeatureDef,
   HostEditorSectionDef,
@@ -145,7 +145,7 @@ export const hostMetricsFeature: FeatureDef = {
     {
       id: "host-metrics.open",
       label: t("hostMetrics.register.hostMetrics"),
-      icon: ServerIcon,
+      icon: PulseIcon,
       group: "connect",
       order: 50,
       isAvailable: metricsOn,
@@ -157,7 +157,7 @@ export const hostMetricsFeature: FeatureDef = {
       id: "host-metrics",
       label: t("hostMetrics.register.hostMetrics"),
       description: t("hostMetrics.register.cpuMemoryDiskAndNetwork2"),
-      icon: ServerIcon,
+      icon: PulseIcon,
       order: 50,
       tabType: "stats",
       isAvailable: metricsOn,

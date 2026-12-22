@@ -51,8 +51,11 @@ beforeEach(() => {
 });
 
 /** The folder field of the editor, not the list's group of loose snippets. */
-const folderField = (name: RegExp) =>
-  screen.getByRole("button", { name, expanded: false });
+const folderField = (name: string) =>
+  screen.getByRole("combobox", {
+    name: `Folder (optional): ${name}`,
+    expanded: false,
+  });
 
 function expectSingleModal() {
   expect(
@@ -73,7 +76,7 @@ test("creating a snippet selects a folder within the editor's modal", async () =
     screen.getByPlaceholderText("e.g. sudo apt update && sudo apt upgrade -y"),
     "uptime",
   );
-  await fireEvent.press(folderField(/^No folder$/));
+  await fireEvent.press(folderField("No folder"));
   expectSingleModal();
   await fireEvent.press(screen.getAllByText("Operations").at(-1)!);
   await fireEvent.press(screen.getByText("Create"));
@@ -89,7 +92,7 @@ test("creating a snippet selects a folder within the editor's modal", async () =
 test("editing can assign a folder without opening another modal", async () => {
   await render(<Snippets />);
   await fireEvent(screen.getByText("Status"), "longPress");
-  await fireEvent.press(folderField(/^No folder$/));
+  await fireEvent.press(folderField("No folder"));
   expectSingleModal();
   await fireEvent.press(screen.getAllByText("Operations").at(-1)!);
   await fireEvent.press(screen.getByText("Save"));
@@ -105,7 +108,7 @@ test("No folder clears an existing assignment", async () => {
   ]);
   await render(<Snippets />);
   await fireEvent(screen.getByText("Status"), "longPress");
-  await fireEvent.press(folderField(/^Operations$/));
+  await fireEvent.press(folderField("Operations"));
   await fireEvent.press(screen.getAllByText("No folder").at(-1)!);
   await fireEvent.press(screen.getByText("Save"));
   expect(mockRepos.snippets.update).toHaveBeenCalledWith(
@@ -117,12 +120,12 @@ test("No folder clears an existing assignment", async () => {
 test("cancel discards an unsaved folder selection and reopening collapses the picker", async () => {
   await render(<Snippets />);
   await fireEvent(screen.getByText("Status"), "longPress");
-  await fireEvent.press(folderField(/^No folder$/));
+  await fireEvent.press(folderField("No folder"));
   await fireEvent.press(screen.getAllByText("Operations").at(-1)!);
   await fireEvent.press(screen.getByText("Cancel"));
   expect(mockRepos.snippets.update).not.toHaveBeenCalled();
   await fireEvent(screen.getByText("Status"), "longPress");
-  expect(folderField(/^No folder$/)).toBeTruthy();
+  expect(folderField("No folder")).toBeTruthy();
 });
 
 test("pressing a snippet opens it with its command and actions", async () => {

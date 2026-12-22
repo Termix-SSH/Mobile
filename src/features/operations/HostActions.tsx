@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ScrollView } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { ZapIcon } from "@/ui/icons";
+import { ChevronRightIcon, ZapIcon } from "@/ui/icons";
 import { Screen } from "@/components/Screen";
+import { useThemeColor } from "@/contexts/ThemeContext";
 import { useRepositories } from "@/core/data/hooks";
 import { serverHostId } from "@/core/sync";
 import type { SSHHost } from "@/types";
@@ -252,6 +253,7 @@ export default function HostActions() {
   const router = useRouter();
   const client = useOperationsClient();
   const repos = useRepositories();
+  const color = useThemeColor();
   const { id } = useLocalSearchParams<{ id?: string }>();
   const [host, setHost] = useState<SSHHost | null | undefined>(undefined);
   const [serverId, setServerId] = useState<number | null>(null);
@@ -318,7 +320,7 @@ export default function HostActions() {
               <ListRow
                 key={action.id}
                 title={action.title}
-                icon={<ZapIcon />}
+                icon={<ZapIcon color={color("fg-dim")} />}
                 meta={action.pluginName}
                 badges={
                   action.risk === "read" ? undefined : (
@@ -333,6 +335,7 @@ export default function HostActions() {
                     </Badge>
                   )
                 }
+                trailing={<ChevronRightIcon color={color("fg-dim")} />}
                 onPress={() => setPicked(action)}
               />
             ))}

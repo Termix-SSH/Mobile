@@ -41,6 +41,8 @@ import {
   type ShareTarget,
   type ShareUser,
 } from "./api";
+import { useBottomInset } from "@/ui/bottom-inset";
+import { SPACE } from "@/constants/tokens";
 import { t } from "@/i18n";
 
 const EXPIRY = [
@@ -66,6 +68,7 @@ export default function HostAccess() {
   const repos = useRepositories();
   const confirm = useConfirm();
   const color = useThemeColor();
+  const bottom = useBottomInset();
   const { id } = useLocalSearchParams<{ id?: string }>();
   const [host, setHost] = useState<SSHHost | null>(null);
   const [serverId, setServerId] = useState<number | null>(null);
@@ -353,7 +356,11 @@ export default function HostAccess() {
               />
             </SectionCard>
           </ScrollView>
-          <Pane edge="top" className="px-3 py-2">
+          <Pane
+            edge="top"
+            className="px-3 pt-2"
+            style={{ paddingBottom: bottom + SPACE[2] }}
+          >
             <Button
               onPress={() => void share()}
               loading={busy}

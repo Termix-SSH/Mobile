@@ -44,7 +44,7 @@ const when = (run: Run) => new Date(run.createdAt).toLocaleString();
 
 function StatusBadge({ run }: { run: Run }) {
   return (
-    <Badge variant={VARIANT[run.status] ?? "neutral"}>
+    <Badge variant={VARIANT[run.status] ?? "neutral"} className="self-center">
       {run.dryRun
         ? t("operations.runHistory.dryRun")
         : (STATE_LABELS[run.status] ?? run.status)}
@@ -129,6 +129,7 @@ export default function RunHistory() {
     if (!kind) return null;
     return (
       <Button
+        size="sm"
         variant="normal"
         loading={busy === run.id}
         onPress={() => void control(run, kind)}

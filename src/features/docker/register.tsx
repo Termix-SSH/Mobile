@@ -1,4 +1,4 @@
-import { PackageIcon, ContainerIcon } from "@/ui/icons";
+import { ContainerIcon } from "@/ui/icons";
 import type { FeatureDef, SessionTabProps } from "@/core/features/types";
 import { isSshHost } from "@/utils/hosts";
 import { Docker } from "./Docker";
@@ -37,7 +37,7 @@ export const dockerFeature: FeatureDef = {
     {
       id: "docker.open",
       label: t("docker.register.docker"),
-      icon: PackageIcon,
+      icon: ContainerIcon,
       group: "connect",
       order: 30,
       isAvailable: dockerOn,
@@ -49,7 +49,7 @@ export const dockerFeature: FeatureDef = {
       id: "docker",
       label: t("docker.register.docker"),
       description: t("docker.register.containersLogsAndStats"),
-      icon: PackageIcon,
+      icon: ContainerIcon,
       order: 30,
       tabType: "docker",
       isAvailable: dockerOn,

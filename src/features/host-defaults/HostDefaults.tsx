@@ -114,7 +114,7 @@ export default function HostDefaults() {
       onBack={() => router.back()}
     >
       <ScrollView contentContainerClassName="gap-3 p-3">
-        <SectionCard title={t("hostDefaults.level")}>
+        <SectionCard>
           <ChoiceRow
             label={t("hostDefaults.level")}
             description={t("hostDefaults.yourDefaultsOrOneFolder")}

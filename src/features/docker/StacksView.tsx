@@ -24,6 +24,12 @@ const STATE_LABEL: Record<StackSummary["state"], string> = {
   "not-deployed": t("docker.stacksView.notDeployed"),
 };
 
+const STATE_TONE: Partial<Record<StackSummary["state"], "ok" | "warn">> = {
+  running: "ok",
+  partial: "warn",
+  paused: "warn",
+};
+
 const errorText = (e: unknown) => {
   const message = e instanceof Error ? e.message : "";
   if (/403|forbidden|turned off|disabled/i.test(message)) {
@@ -90,9 +96,9 @@ export function StacksView({ backend }: { backend: DockerBackend }) {
               running: s.running,
               total: s.total,
             })}
-            tone={s.state === "running" ? "ok" : "off"}
+            tone={STATE_TONE[s.state] ?? "off"}
             trailing={
-              <Badge variant={s.state === "running" ? "ok" : "neutral"}>
+              <Badge variant={STATE_TONE[s.state] ?? "neutral"}>
                 {STATE_LABEL[s.state] ?? s.state}
               </Badge>
             }

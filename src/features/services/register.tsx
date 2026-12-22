@@ -1,4 +1,4 @@
-import { GearIcon, ServerIcon } from "@/ui/icons";
+import { GearIcon } from "@/ui/icons";
 import type { FeatureDef, SessionTabProps } from "@/core/features/types";
 import { isSshHost } from "@/utils/hosts";
 import { Services } from "./Services";
@@ -21,7 +21,7 @@ export const servicesFeature: FeatureDef = {
   sessionTabs: [
     {
       type: "services",
-      icon: ServerIcon,
+      icon: GearIcon,
       titleSuffix: () => "Services",
       shortLabel: () => "Services",
       needs: ["exec"],

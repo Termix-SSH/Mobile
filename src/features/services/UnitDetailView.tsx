@@ -8,8 +8,8 @@ import {
   ActionRow,
   Badge,
   Button,
+  DetailRow,
   EmptyState,
-  FormRow,
   LoadingState,
   SectionCard,
   Surface,
@@ -89,7 +89,7 @@ export function UnitDetailView({
       <ScreenHeader
         title={name}
         onBack={onBack}
-        headerRight={
+        status={
           active ? (
             <Badge variant={stateTone(active)}>
               {active === "active" ? detail?.props.SubState || active : active}
@@ -99,23 +99,26 @@ export function UnitDetailView({
       />
 
       <ActionRow>
-        <Button
-          icon={<PlayIcon />}
-          loading={busy?.action === "start"}
-          disabled={!!busy}
-          onPress={() => void run(name, "start")}
-        >
-          {t("services.unitDetailView.start")}
-        </Button>
-        <Button
-          variant="normal"
-          icon={<SquareIcon />}
-          loading={busy?.action === "stop"}
-          disabled={!!busy}
-          onPress={() => void run(name, "stop")}
-        >
-          {t("services.unitDetailView.stop")}
-        </Button>
+        {active === "active" ? (
+          <Button
+            variant="normal"
+            icon={<SquareIcon />}
+            loading={busy?.action === "stop"}
+            disabled={!!busy}
+            onPress={() => void run(name, "stop")}
+          >
+            {t("services.unitDetailView.stop")}
+          </Button>
+        ) : (
+          <Button
+            icon={<PlayIcon />}
+            loading={busy?.action === "start"}
+            disabled={!!busy}
+            onPress={() => void run(name, "start")}
+          >
+            {t("services.unitDetailView.start")}
+          </Button>
+        )}
         <Button
           variant="normal"
           icon={<SyncIcon />}
@@ -147,13 +150,7 @@ export function UnitDetailView({
             {SHOWN_PROPS.map(([key, label]) => {
               const value = propValue(key, detail.props[key]);
               if (!value) return null;
-              return (
-                <FormRow key={key} label={label}>
-                  <Text selectable className="text-normal">
-                    {value}
-                  </Text>
-                </FormRow>
-              );
+              return <DetailRow key={key} label={label} value={value} />;
             })}
           </SectionCard>
           {detail.status ? (

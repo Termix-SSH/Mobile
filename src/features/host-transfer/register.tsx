@@ -1,5 +1,5 @@
 import { router } from "expo-router";
-import { ArrowSwitchIcon, DeviceCameraIcon } from "@/ui/icons";
+import { ArrowSwitchIcon, ShareAndroidIcon } from "@/ui/icons";
 import type { FeatureDef } from "@/core/features/types";
 import { isSshActive } from "@/utils/hosts";
 import { t } from "@/i18n";
@@ -28,7 +28,7 @@ export const hostTransferFeature: FeatureDef = {
     {
       id: "share-host",
       label: t("hostTransfer.register.shareHost"),
-      icon: DeviceCameraIcon,
+      icon: ShareAndroidIcon,
       group: "manage",
       order: 60,
       isAvailable: (host) => isSshActive(host) && !host.shared,

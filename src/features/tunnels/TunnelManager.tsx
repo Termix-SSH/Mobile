@@ -372,6 +372,7 @@ export const TunnelManager = forwardRef<
           <>
             <ActionRow fit>
               <Button
+                variant="normal"
                 icon={<SyncIcon />}
                 loading={refreshing}
                 onPress={() => void refreshAll()}

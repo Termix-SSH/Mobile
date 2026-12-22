@@ -1,7 +1,7 @@
 import * as Clipboard from "expo-clipboard";
 import { CopyIcon, PlayIcon, SquareIcon, XIcon } from "@/ui/icons";
 import type { TunnelCardProps } from "@/types";
-import { Badge, Button, ListRow, Text, type StatusTone } from "@/ui";
+import { Badge, IconButton, ListRow, Text, type StatusTone } from "@/ui";
 import { toast } from "@/utils/toast";
 import { t } from "@/i18n";
 
@@ -76,12 +76,10 @@ export default function TunnelCard({
       tone={info.tone}
       end={
         action ? (
-          <Button
-            size="icon"
-            variant={action.id === "connect" ? "primary" : "normal"}
-            accessibilityLabel={action.label}
+          <IconButton
+            icon={action.icon}
+            label={action.label}
             loading={isLoading}
-            icon={<action.icon />}
             onPress={() => void onAction(action.id)}
           />
         ) : null

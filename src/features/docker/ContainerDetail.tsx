@@ -14,11 +14,11 @@ import {
   ActionRow,
   Badge,
   Button,
+  DetailRow,
   EmptyState,
   LoadingState,
   Meter,
   SectionCard,
-  SettingRow,
   Surface,
   Tabs,
   Text,
@@ -77,7 +77,7 @@ export function ContainerDetail({
         title={cleanName(container.name)}
         subtitle={container.image}
         onBack={onBack}
-        headerRight={
+        status={
           <Badge variant={running ? "ok" : "neutral"}>
             {stateLabel(container)}
           </Badge>
@@ -259,16 +259,20 @@ function StatsTab({
           value={`${stats.memoryUsed} / ${stats.memoryLimit}`}
         />
       </SectionCard>
-      <SectionCard title={t("docker.containerDetail.io")} bodyClassName="px-3">
-        <SettingRow label={t("docker.containerDetail.networkIO")}>
-          <Text className="text-normal">{`↓ ${stats.netInput}   ↑ ${stats.netOutput}`}</Text>
-        </SettingRow>
-        <SettingRow label={t("docker.containerDetail.blockIO")}>
-          <Text className="text-normal">{`R ${stats.blockRead}   W ${stats.blockWrite}`}</Text>
-        </SettingRow>
-        <SettingRow label={t("docker.containerDetail.pids")} last>
-          <Text className="text-normal">{stats.pids}</Text>
-        </SettingRow>
+      <SectionCard title={t("docker.containerDetail.io")}>
+        <DetailRow
+          label={t("docker.containerDetail.networkIO")}
+          value={`↓ ${stats.netInput}   ↑ ${stats.netOutput}`}
+        />
+        <DetailRow
+          label={t("docker.containerDetail.blockIO")}
+          value={`R ${stats.blockRead}   W ${stats.blockWrite}`}
+        />
+        <DetailRow
+          label={t("docker.containerDetail.pids")}
+          value={String(stats.pids)}
+          last
+        />
       </SectionCard>
     </ScrollView>
   );

@@ -381,6 +381,7 @@ export function DockerView({
               <>
                 <ActionRow fit>
                   <Button
+                    variant="normal"
                     icon={<SyncIcon />}
                     loading={refreshing}
                     onPress={() => void refresh()}
