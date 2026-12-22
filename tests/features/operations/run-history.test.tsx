@@ -1,6 +1,7 @@
 import { render, screen } from "@testing-library/react-native";
 import RunHistory from "@/features/operations/RunHistory";
 import { showcaseOperationsClient } from "@/showcase/operations";
+import { phoneWindow } from "../../helpers/window";
 
 jest.mock("@/contexts/ThemeContext", () => ({
   useThemeColor: () => (token: string) => token,
@@ -33,4 +34,11 @@ test("a long result wraps instead of being cut", async () => {
   await render(<RunHistory />);
   const [result] = await screen.findAllByText("Waiting for a person");
   expect(result.props.numberOfLines).toBeGreaterThan(1);
+});
+
+test("on a phone the host, result and time wrap instead of being cut", async () => {
+  await phoneWindow();
+  await render(<RunHistory />);
+  const line = await screen.findByText(/nas \| Waiting for a person \| /);
+  expect(line.props.numberOfLines).toBe(2);
 });

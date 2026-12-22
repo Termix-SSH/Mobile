@@ -21,6 +21,7 @@ import {
 } from "@/ui";
 import { useBottomInset } from "@/ui/bottom-inset";
 import { useThemeColor } from "@/contexts/ThemeContext";
+import { dateTime } from "@/utils/date-time";
 import { toast } from "@/utils/toast";
 import { apiOf, useActiveClient } from "@/core/accounts";
 import { SettingsScreen } from "./SettingsScreen";
@@ -45,21 +46,6 @@ function deviceIcon(deviceType: string) {
   if (type.includes("desktop") || type.includes("electron"))
     return DeviceDesktopIcon;
   return GlobeIcon;
-}
-
-function formatDate(iso: string): string {
-  try {
-    const d = new Date(iso);
-    return d.toLocaleDateString(undefined, {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-      hour: "2-digit",
-      minute: "2-digit",
-    });
-  } catch {
-    return iso;
-  }
 }
 
 export default function ActiveSessions() {
@@ -184,10 +170,10 @@ export default function ActiveSessions() {
                       >
                         {[
                           t("settings.activeSessions.lastActive", {
-                            lastActiveAt: formatDate(session.lastActiveAt),
+                            lastActiveAt: dateTime(session.lastActiveAt),
                           }),
                           t("settings.activeSessions.created", {
-                            createdAt: formatDate(session.createdAt),
+                            createdAt: dateTime(session.createdAt),
                           }),
                         ].join(" | ")}
                       </Text>

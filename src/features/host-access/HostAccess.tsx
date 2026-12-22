@@ -8,6 +8,7 @@ import { useRepositories } from "@/core/data/hooks";
 import { serverHostId } from "@/core/sync";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import type { SSHHost } from "@/types";
+import { dateTime } from "@/utils/date-time";
 import { toast } from "@/utils/toast";
 import {
   Button,
@@ -56,9 +57,8 @@ type Expiry = (typeof EXPIRY)[number]["value"];
 
 function untilText(expiresAt: string | null): string {
   if (!expiresAt) return "";
-  const date = new Date(expiresAt);
-  if (Number.isNaN(date.getTime())) return "";
-  return t("hostAccess.until", { date: date.toLocaleString() });
+  const date = dateTime(expiresAt);
+  return date && t("hostAccess.until", { date });
 }
 
 /** Who can use a server host, and sharing it with more people or roles. */

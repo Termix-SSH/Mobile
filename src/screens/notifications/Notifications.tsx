@@ -7,6 +7,7 @@ import { useActiveClient } from "@/core/accounts";
 import type { AlertItem } from "@/core/api/modules/alerts";
 import { setUnread } from "@/screens/notifications/unread";
 import { showcaseInbox } from "@/showcase/alerts";
+import { dateTime } from "@/utils/date-time";
 import { toast } from "@/utils/toast";
 import {
   ActionRow,
@@ -211,9 +212,7 @@ export default function Notifications() {
                   <Text numberOfLines={2} className="text-small text-fg-dim">
                     {[
                       item.message,
-                      item.createdAt
-                        ? new Date(item.createdAt).toLocaleString()
-                        : null,
+                      item.createdAt ? dateTime(item.createdAt) : null,
                     ]
                       .filter(Boolean)
                       .join(" | ")}

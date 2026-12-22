@@ -16,6 +16,7 @@ import {
 } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useWindowInfo } from "@/utils/window-class";
+import { dateTime } from "@/utils/date-time";
 import { toast } from "@/utils/toast";
 import {
   cancelRun,
@@ -40,7 +41,7 @@ const VARIANT: Record<string, BadgeVariant> = {
 /** Room for the badge and its button. */
 const STATE_WIDTH = 220;
 
-const when = (run: Run) => new Date(run.createdAt).toLocaleString();
+const when = (run: Run) => dateTime(run.createdAt);
 
 function StatusBadge({ run }: { run: Run }) {
   return (
@@ -221,9 +222,13 @@ export default function RunHistory() {
                 key={run.id}
                 className="pr-3"
                 title={run.actionId}
-                meta={[run.hostName, run.summary ?? run.error, when(run)]
-                  .filter(Boolean)
-                  .join(" | ")}
+                meta={
+                  <Text numberOfLines={2} className="text-small text-fg-dim">
+                    {[run.hostName, run.summary ?? run.error, when(run)]
+                      .filter(Boolean)
+                      .join(" | ")}
+                  </Text>
+                }
                 badges={<StatusBadge run={run} />}
                 end={action(run)}
               />

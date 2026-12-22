@@ -358,7 +358,7 @@ export const TunnelManager = forwardRef<
       subtitle={tr("tunnels.tunnelManager.tunnels", {
         count: tunnels.length,
         value: onPhone
-          ? tr("transport.origin.thisDevice", { deviceWord })
+          ? tr("common.thisDeviceLower", { deviceWord })
           : tr("tunnels.tunnelManager.server"),
       })}
       status={frameStatus}
