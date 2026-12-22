@@ -11,7 +11,7 @@ const TITLES: Record<SettingsCardId, string> = {
 
 export interface SettingsCard {
   key: string;
-  /** Left out for a control that draws its own card. */
+  /** Left out for items with no card name, and controls with their own. */
   title?: string;
   items: SettingsItemDef[];
 }
@@ -21,16 +21,16 @@ export function sectionCards(group: SettingsGroup): SettingsCard[] {
   const cards: SettingsCard[] = [];
   for (const item of group.items) {
     if (item.ownCard) {
-      cards.push({ key: item.id, items: [item] });
+      cards.push({ key: `own-${item.id}`, items: [item] });
       continue;
     }
     const key = item.card ?? group.section.id;
-    const found = cards.find((c) => c.key === key && c.title);
+    const found = cards.find((c) => c.key === key);
     if (found) found.items.push(item);
     else
       cards.push({
         key,
-        title: item.card ? TITLES[item.card] : group.section.title,
+        title: item.card ? TITLES[item.card] : undefined,
         items: [item],
       });
   }

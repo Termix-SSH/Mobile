@@ -50,7 +50,8 @@ export function SectionCard({
   bodyClassName = "px-3",
   className,
 }: {
-  title: string;
+  /** Left out when the page title already says it. */
+  title?: string;
   hint?: string;
   icon?: IconComponent | React.ReactNode;
   /** Buttons at the right of the header. */
@@ -71,27 +72,33 @@ export function SectionCard({
   return (
     <View className={`${CARD_BOX} ${className ?? ""}`}>
       <Rows>
-        <View className="min-h-touch flex-row items-center gap-2 border-b border-line px-3 py-2">
-          {Icon ? <Icon color={color("fg-dim")} /> : (icon as React.ReactNode)}
-          <View className="min-w-0 flex-1">
-            <Text
-              weight="strong"
-              accessibilityRole="header"
-              className="text-normal"
-            >
-              {title}
-            </Text>
-            {hint ? (
-              <Text className="text-small text-fg-dim">{hint}</Text>
+        {title ? (
+          <View className="min-h-touch flex-row items-center gap-2 border-b border-line px-3 py-2">
+            {Icon ? (
+              <Icon color={color("fg-dim")} />
+            ) : (
+              (icon as React.ReactNode)
+            )}
+            <View className="min-w-0 flex-1">
+              <Text
+                weight="strong"
+                accessibilityRole="header"
+                className="text-normal"
+              >
+                {title}
+              </Text>
+              {hint ? (
+                <Text className="text-small text-fg-dim">{hint}</Text>
+              ) : null}
+            </View>
+            {actions || docs ? (
+              <View className="-my-2 -mr-2 shrink-0 flex-row items-center gap-1">
+                {actions}
+                {docs ? <DocsLink page={docs} /> : null}
+              </View>
             ) : null}
           </View>
-          {actions || docs ? (
-            <View className="-my-2 -mr-2 shrink-0 flex-row items-center gap-1">
-              {actions}
-              {docs ? <DocsLink page={docs} /> : null}
-            </View>
-          ) : null}
-        </View>
+        ) : null}
         {children ? (
           <View className={bodyClassName}>
             <PaddedBox.Provider value={padded}>{children}</PaddedBox.Provider>

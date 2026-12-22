@@ -30,12 +30,13 @@ export function SectionPage({ group }: { group: SettingsGroup }) {
             />
           ),
         );
-        return title ? (
+        // An item with its own card draws it.
+        return items[0].ownCard ? (
+          rows
+        ) : (
           <SectionCard key={key} title={title}>
             {rows}
           </SectionCard>
-        ) : (
-          rows
         );
       })}
     </ScrollView>
