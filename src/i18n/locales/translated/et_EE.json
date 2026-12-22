@@ -905,7 +905,8 @@
       "pids": "PIDs",
       "failedToLoadLogs": "Logide laadimine ebaõnnestus",
       "failedToLoadStats": "Statistika laadimine ebaõnnestus",
-      "noOutput": "(väljundit pole)"
+      "noOutput": "(väljundit pole)",
+      "io": "Liiklus"
     },
     "docker": "Docker",
     "connectingToDocker": "Ühenduse loomine Dockeriga...",
@@ -977,7 +978,8 @@
     },
     "dockerDidNotAnswer": "Docker ei vastanud",
     "failedToLoadContainers": "Konteinerite laadimine ebaõnnestus",
-    "failedTo": "{{action}} ebaõnnestus"
+    "failedTo": "{{action}} ebaõnnestus",
+    "filter": "Filter"
   },
   "fileManager": {
     "backend": {
@@ -1767,7 +1769,9 @@
       "follow": "Jälgi",
       "nothingLogged": "Midagi pole logitud",
       "tryAnotherLevel": "Proovige teist taset.",
-      "couldNotReadTheJournal": "Päeviku lugemine ebaõnnestus"
+      "couldNotReadTheJournal": "Päeviku lugemine ebaõnnestus",
+      "level": "Tase",
+      "following": "Süsteemipäeviku jälgimine"
     },
     "register": {
       "services": "Teenused",
@@ -1805,12 +1809,21 @@
       "mainPid": "Põhiprotsessi ID",
       "activeSince": "Aktiivne alates",
       "unitFile": "Ühiku fail",
-      "notSet": "[määramata]"
+      "notSet": "[määramata]",
+      "description": "Kirjeldus",
+      "memory": "Mälu",
+      "restarts": "Taaskäivitused",
+      "details": "Üksikasjad",
+      "status": "Olek",
+      "stopName": "Kas peatada {{name}}?",
+      "restartName": "Kas taaskäivitada {{name}}?"
     },
     "couldNotReadServices": "Teenusi ei õnnestunud lugeda",
     "services2": "Teenused{{where}}",
     "title": "Teenused",
-    "failedCount": "{{count}} ebaõnnestunud"
+    "failedCount": "{{count}} ebaõnnestunud",
+    "refresh": "Värskenda",
+    "filter": "Filter"
   },
   "snippets": {
     "group": {

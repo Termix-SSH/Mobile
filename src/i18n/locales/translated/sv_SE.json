@@ -905,7 +905,8 @@
       "pids": "PIDs",
       "failedToLoadLogs": "Kunde inte ladda loggar",
       "failedToLoadStats": "Kunde inte ladda statistik",
-      "noOutput": "(ingen utdata)"
+      "noOutput": "(ingen utdata)",
+      "io": "Trafik"
     },
     "docker": "Docker",
     "connectingToDocker": "Ansluter till Docker...",
@@ -977,7 +978,8 @@
     },
     "dockerDidNotAnswer": "Docker svarade inte",
     "failedToLoadContainers": "Misslyckades att läsa in behållare",
-    "failedTo": "Misslyckades att {{action}}"
+    "failedTo": "Misslyckades att {{action}}",
+    "filter": "Filter"
   },
   "fileManager": {
     "backend": {
@@ -1767,7 +1769,9 @@
       "follow": "Följ",
       "nothingLogged": "Inget loggat",
       "tryAnotherLevel": "Prova en annan nivå.",
-      "couldNotReadTheJournal": "Kunde inte läsa loggen"
+      "couldNotReadTheJournal": "Kunde inte läsa loggen",
+      "level": "Nivå",
+      "following": "Följer loggen"
     },
     "register": {
       "services": "Tjänster",
@@ -1805,12 +1809,21 @@
       "mainPid": "Huvud-PID",
       "activeSince": "Aktiv sedan",
       "unitFile": "Enhetsfil",
-      "notSet": "[inte inställt]"
+      "notSet": "[inte inställt]",
+      "description": "Beskrivning",
+      "memory": "Minne",
+      "restarts": "Omgstarter",
+      "details": "Detaljer",
+      "status": "Status",
+      "stopName": "Stoppa {{name}}?",
+      "restartName": "Starta om {{name}}?"
     },
     "couldNotReadServices": "Kunde inte läsa tjänster",
     "services2": "Tjänster{{where}}",
     "title": "Tjänster",
-    "failedCount": "{{count}} misslyckade"
+    "failedCount": "{{count}} misslyckade",
+    "refresh": "Uppdatera",
+    "filter": "Filter"
   },
   "snippets": {
     "group": {

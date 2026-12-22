@@ -905,7 +905,8 @@
       "pids": "PIDs",
       "failedToLoadLogs": "Αποτυχία φόρτωσης καταγραφών",
       "failedToLoadStats": "Αποτυχία φόρτωσης στατιστικών",
-      "noOutput": "(καμία έξοδος)"
+      "noOutput": "(καμία έξοδος)",
+      "io": "Κίνηση"
     },
     "docker": "Docker",
     "connectingToDocker": "Σύνδεση με το Docker...",
@@ -977,7 +978,8 @@
     },
     "dockerDidNotAnswer": "Το Docker δεν απάντησε",
     "failedToLoadContainers": "Αποτυχία φόρτωσης containers",
-    "failedTo": "Αποτυχία {{action}}"
+    "failedTo": "Αποτυχία {{action}}",
+    "filter": "Φίλτρο"
   },
   "fileManager": {
     "backend": {
@@ -1767,7 +1769,9 @@
       "follow": "Ακολούθησε",
       "nothingLogged": "Κανένα καταγεγραμμένο",
       "tryAnotherLevel": "Δοκιμάστε άλλο επίπεδο.",
-      "couldNotReadTheJournal": "Αδυναμία ανάγνωσης του journal"
+      "couldNotReadTheJournal": "Αδυναμία ανάγνωσης του journal",
+      "level": "Επίπεδο",
+      "following": "Ακολούθηση ημερολογίου"
     },
     "register": {
       "services": "Υπηρεσίες",
@@ -1805,12 +1809,21 @@
       "mainPid": "Κύριο PID",
       "activeSince": "Ενεργό από",
       "unitFile": "Αρχείο μονάδας",
-      "notSet": "[δεν έχει οριστεί]"
+      "notSet": "[δεν έχει οριστεί]",
+      "description": "Περιγραφή",
+      "memory": "Μνήμη",
+      "restarts": "Επανεκκινήσεις",
+      "details": "Λεπτομέρειες",
+      "status": "Κατάσταση",
+      "stopName": "Διακοπή του {{name}};",
+      "restartName": "Επανεκκίνηση του {{name}};"
     },
     "couldNotReadServices": "Αδυναμία ανάγνωσης υπηρεσιών",
     "services2": "Υπηρεσίες{{where}}",
     "title": "Υπηρεσίες",
-    "failedCount": "{{count}} αποτυχίες"
+    "failedCount": "{{count}} αποτυχίες",
+    "refresh": "Ανανέωση",
+    "filter": "Φίλτρο"
   },
   "snippets": {
     "group": {

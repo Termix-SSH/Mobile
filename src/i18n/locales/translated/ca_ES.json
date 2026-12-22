@@ -912,7 +912,8 @@
       "pids": "PIDs",
       "failedToLoadLogs": "No s'han pogut carregar els registres",
       "failedToLoadStats": "No s'han pogut carregar les estadístiques",
-      "noOutput": "(sense sortida)"
+      "noOutput": "(sense sortida)",
+      "io": "Tràfic"
     },
     "docker": "Docker",
     "connectingToDocker": "Connectant amb Docker...",
@@ -984,7 +985,8 @@
     },
     "dockerDidNotAnswer": "Docker no ha respost",
     "failedToLoadContainers": "No s'han pogut carregar els contenidors",
-    "failedTo": "Ha fallat {{action}}"
+    "failedTo": "Ha fallat {{action}}",
+    "filter": "Filtre"
   },
   "fileManager": {
     "backend": {
@@ -1776,7 +1778,9 @@
       "follow": "Segueix",
       "nothingLogged": "Res registrat",
       "tryAnotherLevel": "Prova un altre nivell.",
-      "couldNotReadTheJournal": "No s'ha pogut llegir el registre"
+      "couldNotReadTheJournal": "No s'ha pogut llegir el registre",
+      "level": "Nivell",
+      "following": "Seguint el registre"
     },
     "register": {
       "services": "Serveis",
@@ -1814,12 +1818,21 @@
       "mainPid": "PID principal",
       "activeSince": "Actiu des de",
       "unitFile": "Fitxer d'unitat",
-      "notSet": "[no configurat]"
+      "notSet": "[no configurat]",
+      "description": "Descripció",
+      "memory": "Memòria",
+      "restarts": "Reinicis",
+      "details": "Detalls",
+      "status": "Estat",
+      "stopName": "Aturar {{name}}?",
+      "restartName": "Reiniciar {{name}}?"
     },
     "couldNotReadServices": "No s'han pogut llegir els serveis",
     "services2": "Serveis{{where}}",
     "title": "Serveis",
-    "failedCount": "{{count}} fallits"
+    "failedCount": "{{count}} fallits",
+    "refresh": "Actualitza",
+    "filter": "Filtre"
   },
   "snippets": {
     "group": {

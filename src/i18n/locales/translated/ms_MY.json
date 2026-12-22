@@ -898,7 +898,8 @@
       "pids": "PID",
       "failedToLoadLogs": "Gagal memuatkan log",
       "failedToLoadStats": "Gagal memuatkan statistik",
-      "noOutput": "(tiada output)"
+      "noOutput": "(tiada output)",
+      "io": "Lalu Lintas"
     },
     "docker": "Docker",
     "connectingToDocker": "Menyambung ke Docker...",
@@ -970,7 +971,8 @@
     },
     "dockerDidNotAnswer": "Docker tidak menjawab",
     "failedToLoadContainers": "Gagal memuatkan bekas",
-    "failedTo": "Gagal untuk {{action}}"
+    "failedTo": "Gagal untuk {{action}}",
+    "filter": "Tapis"
   },
   "fileManager": {
     "backend": {
@@ -1758,7 +1760,9 @@
       "follow": "Ikut",
       "nothingLogged": "Tiada log",
       "tryAnotherLevel": "Cuba tahap lain.",
-      "couldNotReadTheJournal": "Tidak dapat membaca jurnal"
+      "couldNotReadTheJournal": "Tidak dapat membaca jurnal",
+      "level": "Tahap",
+      "following": "Mengikuti jurnal"
     },
     "register": {
       "services": "Perkhidmatan",
@@ -1796,12 +1800,21 @@
       "mainPid": "PID Utama",
       "activeSince": "Aktif sejak",
       "unitFile": "Fail unit",
-      "notSet": "[tidak ditetapkan]"
+      "notSet": "[tidak ditetapkan]",
+      "description": "Keterangan",
+      "memory": "Memori",
+      "restarts": "Mula Semula",
+      "details": "Butiran",
+      "status": "Status",
+      "stopName": "Hentikan {{name}}?",
+      "restartName": "Mula semula {{name}}?"
     },
     "couldNotReadServices": "Tidak dapat membaca perkhidmatan",
     "services2": "Perkhidmatan{{where}}",
     "title": "Perkhidmatan",
-    "failedCount": "{{count}} gagal"
+    "failedCount": "{{count}} gagal",
+    "refresh": "Muat Semula",
+    "filter": "Tapis"
   },
   "snippets": {
     "group": {

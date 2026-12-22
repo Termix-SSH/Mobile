@@ -912,7 +912,8 @@
       "pids": "מזהי תהליכים",
       "failedToLoadLogs": "טעינת היומנים נכשלה",
       "failedToLoadStats": "טעינת הסטטיסטיקות נכשלה",
-      "noOutput": "(ללא פלט)"
+      "noOutput": "(ללא פלט)",
+      "io": "תעבורה"
     },
     "docker": "Docker",
     "connectingToDocker": "מתחבר ל-Docker...",
@@ -984,7 +985,8 @@
     },
     "dockerDidNotAnswer": "Docker לא ענה",
     "failedToLoadContainers": "טעינת המיכלים נכשלה",
-    "failedTo": "{{action}} נכשל"
+    "failedTo": "{{action}} נכשל",
+    "filter": "סינון"
   },
   "fileManager": {
     "backend": {
@@ -1776,7 +1778,9 @@
       "follow": "עקוב",
       "nothingLogged": "לא נרשם כלום",
       "tryAnotherLevel": "נסה רמה אחרת.",
-      "couldNotReadTheJournal": "לא ניתן לקרוא את היומן"
+      "couldNotReadTheJournal": "לא ניתן לקרוא את היומן",
+      "level": "רמה",
+      "following": "מעקב אחר היומן"
     },
     "register": {
       "services": "שירותים",
@@ -1814,12 +1818,21 @@
       "mainPid": "PID ראשי",
       "activeSince": "פעיל מאז",
       "unitFile": "קובץ יחידה",
-      "notSet": "[לא הוגדר]"
+      "notSet": "[לא הוגדר]",
+      "description": "תיאור",
+      "memory": "זיכרון",
+      "restarts": "הפעלות מחדש",
+      "details": "פרטים",
+      "status": "מצב",
+      "stopName": "לעצור את {{name}}?",
+      "restartName": "להפעיל מחדש את {{name}}?"
     },
     "couldNotReadServices": "לא ניתן לקרוא שירותים",
     "services2": "שירותים{{where}}",
     "title": "שירותים",
-    "failedCount": "{{count}} נכשלו"
+    "failedCount": "{{count}} נכשלו",
+    "refresh": "רענון",
+    "filter": "סינון"
   },
   "snippets": {
     "group": {

@@ -905,7 +905,8 @@
       "pids": "PIDs",
       "failedToLoadLogs": "Kunne ikke indlæse logfiler",
       "failedToLoadStats": "Kunne ikke indlæse statistik",
-      "noOutput": "(ingen output)"
+      "noOutput": "(ingen output)",
+      "io": "Trafik"
     },
     "docker": "Docker",
     "connectingToDocker": "Forbinder til Docker...",
@@ -977,7 +978,8 @@
     },
     "dockerDidNotAnswer": "Docker svarede ikke",
     "failedToLoadContainers": "Kunne ikke indlæse containere",
-    "failedTo": "Kunne ikke {{action}}"
+    "failedTo": "Kunne ikke {{action}}",
+    "filter": "Filtrer"
   },
   "fileManager": {
     "backend": {
@@ -1767,7 +1769,9 @@
       "follow": "Følg",
       "nothingLogged": "Intet logget",
       "tryAnotherLevel": "Prøv et andet niveau.",
-      "couldNotReadTheJournal": "Kunne ikke læse logbogen"
+      "couldNotReadTheJournal": "Kunne ikke læse logbogen",
+      "level": "Niveau",
+      "following": "Følger loggen"
     },
     "register": {
       "services": "Tjenester",
@@ -1805,12 +1809,21 @@
       "mainPid": "Hoved-PID",
       "activeSince": "Aktiv siden",
       "unitFile": "Enhedsfil",
-      "notSet": "[ikke indstillet]"
+      "notSet": "[ikke indstillet]",
+      "description": "Beskrivelse",
+      "memory": "Hukommelse",
+      "restarts": "Genstarte",
+      "details": "Detaljer",
+      "status": "Status",
+      "stopName": "Stop {{name}}?",
+      "restartName": "Genstart {{name}}?"
     },
     "couldNotReadServices": "Kunne ikke læse tjenester",
     "services2": "Tjenester{{where}}",
     "title": "Tjenester",
-    "failedCount": "{{count}} mislykket"
+    "failedCount": "{{count}} mislykket",
+    "refresh": "Opdater",
+    "filter": "Filtrer"
   },
   "snippets": {
     "group": {

@@ -898,7 +898,8 @@
       "pids": "PIDs",
       "failedToLoadLogs": "Không thể tải nhật ký",
       "failedToLoadStats": "Không thể tải thống kê",
-      "noOutput": "(không có đầu ra)"
+      "noOutput": "(không có đầu ra)",
+      "io": "Lưu lượng"
     },
     "docker": "Docker",
     "connectingToDocker": "Đang kết nối với Docker...",
@@ -970,7 +971,8 @@
     },
     "dockerDidNotAnswer": "Docker không phản hồi",
     "failedToLoadContainers": "Không thể tải các container",
-    "failedTo": "Không thể {{action}}"
+    "failedTo": "Không thể {{action}}",
+    "filter": "Bộ lọc"
   },
   "fileManager": {
     "backend": {
@@ -1758,7 +1760,9 @@
       "follow": "Theo dõi",
       "nothingLogged": "Không có gì được ghi lại",
       "tryAnotherLevel": "Hãy thử mức độ khác.",
-      "couldNotReadTheJournal": "Không thể đọc nhật ký"
+      "couldNotReadTheJournal": "Không thể đọc nhật ký",
+      "level": "Mức độ",
+      "following": "Đang theo dõi nhật ký"
     },
     "register": {
       "services": "Dịch vụ",
@@ -1796,12 +1800,21 @@
       "mainPid": "PID chính",
       "activeSince": "Hoạt động từ",
       "unitFile": "Tệp đơn vị",
-      "notSet": "[chưa đặt]"
+      "notSet": "[chưa đặt]",
+      "description": "Mô tả",
+      "memory": "Bộ nhớ",
+      "restarts": "Số lần khởi động lại",
+      "details": "Chi tiết",
+      "status": "Trạng thái",
+      "stopName": "Dừng {{name}}?",
+      "restartName": "Khởi động lại {{name}}?"
     },
     "couldNotReadServices": "Không thể đọc dịch vụ",
     "services2": "Dịch vụ{{where}}",
     "title": "Dịch vụ",
-    "failedCount": "{{count}} thất bại"
+    "failedCount": "{{count}} thất bại",
+    "refresh": "Làm mới",
+    "filter": "Bộ lọc"
   },
   "snippets": {
     "group": {

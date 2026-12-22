@@ -919,7 +919,8 @@
       "pids": "PIDs",
       "failedToLoadLogs": "Nepodarilo sa načítať logy",
       "failedToLoadStats": "Nepodarilo sa načítať štatistiky",
-      "noOutput": "(žiadny výstup)"
+      "noOutput": "(žiadny výstup)",
+      "io": "Premietanie"
     },
     "docker": "Docker",
     "connectingToDocker": "Pripájanie k Dockeru...",
@@ -991,7 +992,8 @@
     },
     "dockerDidNotAnswer": "Docker neodpovedal",
     "failedToLoadContainers": "Nepodarilo sa načítať kontajnery",
-    "failedTo": "Nepodarilo sa {{action}}"
+    "failedTo": "Nepodarilo sa {{action}}",
+    "filter": "Filter"
   },
   "fileManager": {
     "backend": {
@@ -1785,7 +1787,9 @@
       "follow": "Sledovať",
       "nothingLogged": "Nič nie je zaznamenané",
       "tryAnotherLevel": "Skúste inú úroveň.",
-      "couldNotReadTheJournal": "Nepodarilo sa prečítať denník"
+      "couldNotReadTheJournal": "Nepodarilo sa prečítať denník",
+      "level": "Úroveň",
+      "following": "Sledovanie denníka"
     },
     "register": {
       "services": "Služby",
@@ -1823,12 +1827,21 @@
       "mainPid": "Hlavné PID",
       "activeSince": "Aktívne od",
       "unitFile": "Súbor jednotky",
-      "notSet": "[nenastavené]"
+      "notSet": "[nenastavené]",
+      "description": "Popis",
+      "memory": "Pamäť",
+      "restarts": "Reštarty",
+      "details": "Podrobnosti",
+      "status": "Stav",
+      "stopName": "Zastaviť {{name}}?",
+      "restartName": "Reštartovať {{name}}?"
     },
     "couldNotReadServices": "Nepodarilo sa prečítať služby",
     "services2": "Služby{{where}}",
     "title": "Služby",
-    "failedCount": "{{count}} zlyhaných"
+    "failedCount": "{{count}} zlyhaných",
+    "refresh": "Obnoviť",
+    "filter": "Filter"
   },
   "snippets": {
     "group": {

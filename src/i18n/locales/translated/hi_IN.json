@@ -905,7 +905,8 @@
       "pids": "PIDs",
       "failedToLoadLogs": "लॉग लोड करने में विफल",
       "failedToLoadStats": "सांख्यिकी लोड करने में विफल",
-      "noOutput": "(कोई आउटपुट नहीं)"
+      "noOutput": "(कोई आउटपुट नहीं)",
+      "io": "ट्राफ़िक"
     },
     "docker": "Docker",
     "connectingToDocker": "Docker से कनेक्ट हो रहा है...",
@@ -977,7 +978,8 @@
     },
     "dockerDidNotAnswer": "Docker ने जवाब नहीं दिया",
     "failedToLoadContainers": "कंटेनर लोड करने में विफल",
-    "failedTo": "{{action}} करने में विफल"
+    "failedTo": "{{action}} करने में विफल",
+    "filter": "फ़िल्टर"
   },
   "fileManager": {
     "backend": {
@@ -1767,7 +1769,9 @@
       "follow": "फॉलो",
       "nothingLogged": "कुछ भी लॉग नहीं हुआ",
       "tryAnotherLevel": "कोई और लेवल आज़माएं।",
-      "couldNotReadTheJournal": "जर्नल पढ़ नहीं पाए"
+      "couldNotReadTheJournal": "जर्नल पढ़ नहीं पाए",
+      "level": "स्तर",
+      "following": "जर्नल का अनुसरण कर रहे हैं"
     },
     "register": {
       "services": "सेवाएँ",
@@ -1805,12 +1809,21 @@
       "mainPid": "मुख्य PID",
       "activeSince": "सक्रिय तब से",
       "unitFile": "यूनिट फ़ाइल",
-      "notSet": "[सेट नहीं]"
+      "notSet": "[सेट नहीं]",
+      "description": "विवरण",
+      "memory": "मेमोरी",
+      "restarts": "रीस्टार्ट",
+      "details": "विस्तार",
+      "status": "स्थिति",
+      "stopName": "{{name}} रोकें?",
+      "restartName": "{{name}} रीस्टार्ट करें?"
     },
     "couldNotReadServices": "सर्विसेज नहीं पढ़ी जा सकीं",
     "services2": "सर्विसेज{{where}}",
     "title": "सर्विसेज",
-    "failedCount": "{{count}} विफल"
+    "failedCount": "{{count}} विफल",
+    "refresh": "रिफ़्रेश करें",
+    "filter": "फ़िल्टर"
   },
   "snippets": {
     "group": {

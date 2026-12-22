@@ -898,7 +898,8 @@
       "pids": "PIDs",
       "failedToLoadLogs": "โหลดบันทึกเหตุการณ์ไม่สำเร็จ",
       "failedToLoadStats": "โหลดสถิติไม่สำเร็จ",
-      "noOutput": "(ไม่มีผลลัพธ์)"
+      "noOutput": "(ไม่มีผลลัพธ์)",
+      "io": "ปริมาณการรับ-ส่งข้อมูล"
     },
     "docker": "Docker",
     "connectingToDocker": "กำลังเชื่อมต่อกับ Docker...",
@@ -970,7 +971,8 @@
     },
     "dockerDidNotAnswer": "Docker ไม่มีการตอบกลับ",
     "failedToLoadContainers": "ไม่สามารถโหลดคอนเทนเนอร์ได้",
-    "failedTo": "ไม่สามารถ {{action}} ได้"
+    "failedTo": "ไม่สามารถ {{action}} ได้",
+    "filter": "ตัวกรอง"
   },
   "fileManager": {
     "backend": {
@@ -1758,7 +1760,9 @@
       "follow": "ติดตาม",
       "nothingLogged": "ไม่มีบันทึก",
       "tryAnotherLevel": "ลองระดับอื่น",
-      "couldNotReadTheJournal": "ไม่สามารถอ่านบันทึกได้"
+      "couldNotReadTheJournal": "ไม่สามารถอ่านบันทึกได้",
+      "level": "ระดับ",
+      "following": "กำลังติดตามบันทึก"
     },
     "register": {
       "services": "บริการ",
@@ -1796,12 +1800,21 @@
       "mainPid": "PID หลัก",
       "activeSince": "ใช้งานตั้งแต่",
       "unitFile": "ไฟล์ Unit",
-      "notSet": "[ไม่ได้ตั้งค่า]"
+      "notSet": "[ไม่ได้ตั้งค่า]",
+      "description": "คำอธิบาย",
+      "memory": "หน่วยความจำ",
+      "restarts": "จำนวนการรีสตาร์ท",
+      "details": "รายละเอียด",
+      "status": "สถานะ",
+      "stopName": "หยุด {{name}} หรือไม่",
+      "restartName": "รีสตาร์ท {{name}} หรือไม่"
     },
     "couldNotReadServices": "ไม่สามารถอ่านบริการได้",
     "services2": "บริการ{{where}}",
     "title": "บริการ",
-    "failedCount": "{{count}} ล้มเหลว"
+    "failedCount": "{{count}} ล้มเหลว",
+    "refresh": "รีเฟรช",
+    "filter": "ตัวกรอง"
   },
   "snippets": {
     "group": {

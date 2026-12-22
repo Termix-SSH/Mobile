@@ -933,7 +933,8 @@
       "pids": "معرفات العمليات",
       "failedToLoadLogs": "فشل في تحميل السجلات",
       "failedToLoadStats": "فشل في تحميل الإحصائيات",
-      "noOutput": "(لا يوجد إخراج)"
+      "noOutput": "(لا يوجد إخراج)",
+      "io": "حركة المرور"
     },
     "docker": "Docker",
     "connectingToDocker": "جارٍ الاتصال بـ Docker...",
@@ -1005,7 +1006,8 @@
     },
     "dockerDidNotAnswer": "لم يستجب Docker",
     "failedToLoadContainers": "فشل في تحميل الحاويات",
-    "failedTo": "فشل في {{action}}"
+    "failedTo": "فشل في {{action}}",
+    "filter": "تصفية"
   },
   "fileManager": {
     "backend": {
@@ -1803,7 +1805,9 @@
       "follow": "متابعة",
       "nothingLogged": "لم يتم تسجيل أي شيء",
       "tryAnotherLevel": "جرب مستوى آخر.",
-      "couldNotReadTheJournal": "تعذر قراءة السجل"
+      "couldNotReadTheJournal": "تعذر قراءة السجل",
+      "level": "المستوى",
+      "following": "متابعة السجل"
     },
     "register": {
       "services": "الخدمات",
@@ -1841,12 +1845,21 @@
       "mainPid": "معرف العملية الرئيسي",
       "activeSince": "نشط منذ",
       "unitFile": "ملف الوحدة",
-      "notSet": "[غير مضبوط]"
+      "notSet": "[غير مضبوط]",
+      "description": "الوصف",
+      "memory": "الذاكرة",
+      "restarts": "إعادة التشغيل",
+      "details": "التفاصيل",
+      "status": "الحالة",
+      "stopName": "إيقاف {{name}}؟",
+      "restartName": "إعادة تشغيل {{name}}؟"
     },
     "couldNotReadServices": "تعذر قراءة الخدمات",
     "services2": "الخدمات{{where}}",
     "title": "الخدمات",
-    "failedCount": "{{count}} فشلت"
+    "failedCount": "{{count}} فشلت",
+    "refresh": "تحديث",
+    "filter": "تصفية"
   },
   "snippets": {
     "group": {

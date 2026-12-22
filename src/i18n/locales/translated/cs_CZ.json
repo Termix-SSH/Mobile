@@ -919,7 +919,8 @@
       "pids": "PIDs",
       "failedToLoadLogs": "Nepodařilo se načíst protokoly",
       "failedToLoadStats": "Nepodařilo se načíst statistiky",
-      "noOutput": "(žádný výstup)"
+      "noOutput": "(žádný výstup)",
+      "io": "Provoz"
     },
     "docker": "Docker",
     "connectingToDocker": "Připojování k Dockeru...",
@@ -991,7 +992,8 @@
     },
     "dockerDidNotAnswer": "Docker neodpověděl",
     "failedToLoadContainers": "Nepodařilo se načíst kontejnery",
-    "failedTo": "Akce {{action}} selhala"
+    "failedTo": "Akce {{action}} selhala",
+    "filter": "Filtr"
   },
   "fileManager": {
     "backend": {
@@ -1785,7 +1787,9 @@
       "follow": "Sledovat",
       "nothingLogged": "Nic nezaznamenáno",
       "tryAnotherLevel": "Zkuste jinou úroveň.",
-      "couldNotReadTheJournal": "Nelze číst záznam"
+      "couldNotReadTheJournal": "Nelze číst záznam",
+      "level": "Úroveň",
+      "following": "Sledování protokolu"
     },
     "register": {
       "services": "Služby",
@@ -1823,12 +1827,21 @@
       "mainPid": "Hlavní PID",
       "activeSince": "Aktivní od",
       "unitFile": "Soubor jednotky",
-      "notSet": "[není nastaveno]"
+      "notSet": "[není nastaveno]",
+      "description": "Popis",
+      "memory": "Paměť",
+      "restarts": "Restarty",
+      "details": "Podrobnosti",
+      "status": "Stav",
+      "stopName": "Zastavit {{name}}?",
+      "restartName": "Restartovat {{name}}?"
     },
     "couldNotReadServices": "Nelze načíst služby",
     "services2": "Služby{{where}}",
     "title": "Služby",
-    "failedCount": "{{count}} selhalo"
+    "failedCount": "{{count}} selhalo",
+    "refresh": "Obnovit",
+    "filter": "Filtr"
   },
   "snippets": {
     "group": {

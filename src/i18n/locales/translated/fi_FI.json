@@ -905,7 +905,8 @@
       "pids": "PIDs",
       "failedToLoadLogs": "Lokien lataaminen epäonnistui",
       "failedToLoadStats": "Tilastojen lataaminen epäonnistui",
-      "noOutput": "(ei tulostetta)"
+      "noOutput": "(ei tulostetta)",
+      "io": "Liikenne"
     },
     "docker": "Docker",
     "connectingToDocker": "Yhdistetään Dockeriin...",
@@ -977,7 +978,8 @@
     },
     "dockerDidNotAnswer": "Docker ei vastannut",
     "failedToLoadContainers": "Konttien lataaminen epäonnistui",
-    "failedTo": "{{action}} epäonnistui"
+    "failedTo": "{{action}} epäonnistui",
+    "filter": "Suodata"
   },
   "fileManager": {
     "backend": {
@@ -1767,7 +1769,9 @@
       "follow": "Seuraa",
       "nothingLogged": "Ei lokitetua sisältöä",
       "tryAnotherLevel": "Kokeile toista tasoa.",
-      "couldNotReadTheJournal": "Lokin lukeminen epäonnistui"
+      "couldNotReadTheJournal": "Lokin lukeminen epäonnistui",
+      "level": "Taso",
+      "following": "Lokin seuraaminen"
     },
     "register": {
       "services": "Palvelut",
@@ -1805,12 +1809,21 @@
       "mainPid": "Pää-PID",
       "activeSince": "Aktiivinen alkaen",
       "unitFile": "Yksikkötiedosto",
-      "notSet": "[ei asetettu]"
+      "notSet": "[ei asetettu]",
+      "description": "Kuvaus",
+      "memory": "Muisti",
+      "restarts": "Uudelleenkäynnistykset",
+      "details": "Yksityiskohdat",
+      "status": "Tila",
+      "stopName": "Pysäytetäänkö {{name}}?",
+      "restartName": "Käynnistetäänkö {{name}} uudelleen?"
     },
     "couldNotReadServices": "Palveluita ei voitu lukea",
     "services2": "Palvelut{{where}}",
     "title": "Palvelut",
-    "failedCount": "{{count}} epäonnistunut"
+    "failedCount": "{{count}} epäonnistunut",
+    "refresh": "Päivitä",
+    "filter": "Suodata"
   },
   "snippets": {
     "group": {

@@ -912,7 +912,8 @@
       "pids": "PIDs",
       "failedToLoadLogs": "Неуспешно учитавање лога",
       "failedToLoadStats": "Неуспешно учитавање статистике",
-      "noOutput": "(нема излаза)"
+      "noOutput": "(нема излаза)",
+      "io": "Саобраћај"
     },
     "docker": "Docker",
     "connectingToDocker": "Повезивање са Docker-ом...",
@@ -984,7 +985,8 @@
     },
     "dockerDidNotAnswer": "Docker није одговорио",
     "failedToLoadContainers": "Учитавање контејнера није успело",
-    "failedTo": "Није успело {{action}}"
+    "failedTo": "Није успело {{action}}",
+    "filter": "Филтер"
   },
   "fileManager": {
     "backend": {
@@ -1776,7 +1778,9 @@
       "follow": "Прати",
       "nothingLogged": "Ништа није забележено",
       "tryAnotherLevel": "Покушајте са другим нивоом.",
-      "couldNotReadTheJournal": "Не могу да прочитам журнал"
+      "couldNotReadTheJournal": "Не могу да прочитам журнал",
+      "level": "Ниво",
+      "following": "Праћење журнала"
     },
     "register": {
       "services": "Услуге",
@@ -1814,12 +1818,21 @@
       "mainPid": "Главни PID",
       "activeSince": "Активно од",
       "unitFile": "Јединична датотека",
-      "notSet": "[није постављено]"
+      "notSet": "[није постављено]",
+      "description": "Опис",
+      "memory": "Меморија",
+      "restarts": "Рестартовања",
+      "details": "Детаљи",
+      "status": "Статус",
+      "stopName": "Зауставити {{name}}?",
+      "restartName": "Рестартовати {{name}}?"
     },
     "couldNotReadServices": "Није могуће прочитати услуге",
     "services2": "Услуге{{where}}",
     "title": "Услуге",
-    "failedCount": "{{count}} неуспешно"
+    "failedCount": "{{count}} неуспешно",
+    "refresh": "Освежи",
+    "filter": "Филтер"
   },
   "snippets": {
     "group": {

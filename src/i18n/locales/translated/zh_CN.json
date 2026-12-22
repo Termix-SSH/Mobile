@@ -897,7 +897,8 @@
       "pids": "进程 ID",
       "failedToLoadLogs": "加载日志失败",
       "failedToLoadStats": "加载统计信息失败",
-      "noOutput": "（无输出）"
+      "noOutput": "（无输出）",
+      "io": "流量"
     },
     "docker": "Docker",
     "connectingToDocker": "正在连接 Docker...",
@@ -969,7 +970,8 @@
     },
     "dockerDidNotAnswer": "Docker 无响应",
     "failedToLoadContainers": "加载容器失败",
-    "failedTo": "{{action}} 失败"
+    "failedTo": "{{action}} 失败",
+    "filter": "筛选"
   },
   "fileManager": {
     "backend": {
@@ -1757,7 +1759,9 @@
       "follow": "跟随",
       "nothingLogged": "无日志记录",
       "tryAnotherLevel": "尝试其他级别。",
-      "couldNotReadTheJournal": "无法读取日志"
+      "couldNotReadTheJournal": "无法读取日志",
+      "level": "级别",
+      "following": "正在跟踪日志"
     },
     "register": {
       "services": "服务",
@@ -1795,12 +1799,21 @@
       "mainPid": "主进程 ID",
       "activeSince": "活跃于",
       "unitFile": "单元文件",
-      "notSet": "[未设置]"
+      "notSet": "[未设置]",
+      "description": "描述",
+      "memory": "内存",
+      "restarts": "重启次数",
+      "details": "详细信息",
+      "status": "状态",
+      "stopName": "停止 {{name}}？",
+      "restartName": "重启 {{name}}？"
     },
     "couldNotReadServices": "无法读取服务",
     "services2": "服务{{where}}",
     "title": "服务",
-    "failedCount": "{{count}} 个失败"
+    "failedCount": "{{count}} 个失败",
+    "refresh": "刷新",
+    "filter": "筛选"
   },
   "snippets": {
     "group": {

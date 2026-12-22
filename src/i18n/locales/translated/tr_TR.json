@@ -905,7 +905,8 @@
       "pids": "İşlem Kimlikleri",
       "failedToLoadLogs": "Günlükler yüklenemedi",
       "failedToLoadStats": "İstatistikler yüklenemedi",
-      "noOutput": "(çıktı yok)"
+      "noOutput": "(çıktı yok)",
+      "io": "Trafik"
     },
     "docker": "Docker",
     "connectingToDocker": "Docker'a bağlanılıyor...",
@@ -977,7 +978,8 @@
     },
     "dockerDidNotAnswer": "Docker yanıt vermedi",
     "failedToLoadContainers": "Konteynerler yüklenemedi",
-    "failedTo": "{{action}} işlemi başarısız oldu"
+    "failedTo": "{{action}} işlemi başarısız oldu",
+    "filter": "Filtrele"
   },
   "fileManager": {
     "backend": {
@@ -1767,7 +1769,9 @@
       "follow": "Takip Et",
       "nothingLogged": "Hiçbir şey kaydedilmedi",
       "tryAnotherLevel": "Başka bir seviye deneyin.",
-      "couldNotReadTheJournal": "Günlük okunamadı"
+      "couldNotReadTheJournal": "Günlük okunamadı",
+      "level": "Seviye",
+      "following": "Günlük izleniyor"
     },
     "register": {
       "services": "Hizmetler",
@@ -1805,12 +1809,21 @@
       "mainPid": "Ana PID",
       "activeSince": "Aktif başlangıç",
       "unitFile": "Birim dosyası",
-      "notSet": "[ayarlanmamış]"
+      "notSet": "[ayarlanmamış]",
+      "description": "Açıklama",
+      "memory": "Bellek",
+      "restarts": "Yeniden Başlatmalar",
+      "details": "Ayrıntılar",
+      "status": "Durum",
+      "stopName": "{{name}} durdurulsun mu?",
+      "restartName": "{{name}} yeniden başlatılsın mı?"
     },
     "couldNotReadServices": "Hizmetler okunamadı",
     "services2": "Hizmetler{{where}}",
     "title": "Hizmetler",
-    "failedCount": "{{count}} başarısız"
+    "failedCount": "{{count}} başarısız",
+    "refresh": "Yenile",
+    "filter": "Filtrele"
   },
   "snippets": {
     "group": {

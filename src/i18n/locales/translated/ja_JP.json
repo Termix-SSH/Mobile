@@ -898,7 +898,8 @@
       "pids": "PID",
       "failedToLoadLogs": "ログの読み込みに失敗しました",
       "failedToLoadStats": "統計情報の読み込みに失敗しました",
-      "noOutput": "(出力なし)"
+      "noOutput": "(出力なし)",
+      "io": "トラフィック"
     },
     "docker": "Docker",
     "connectingToDocker": "Docker に接続しています...",
@@ -970,7 +971,8 @@
     },
     "dockerDidNotAnswer": "Docker から応答がありません",
     "failedToLoadContainers": "コンテナの読み込みに失敗しました",
-    "failedTo": "{{action}} に失敗しました"
+    "failedTo": "{{action}} に失敗しました",
+    "filter": "フィルター"
   },
   "fileManager": {
     "backend": {
@@ -1758,7 +1760,9 @@
       "follow": "追従",
       "nothingLogged": "ログなし",
       "tryAnotherLevel": "別のレベルをお試しください。",
-      "couldNotReadTheJournal": "ジャーナルを読み取れませんでした"
+      "couldNotReadTheJournal": "ジャーナルを読み取れませんでした",
+      "level": "レベル",
+      "following": "ジャーナルを追跡中"
     },
     "register": {
       "services": "サービス",
@@ -1796,12 +1800,21 @@
       "mainPid": "メイン PID",
       "activeSince": "アクティブ開始時刻",
       "unitFile": "ユニットファイル",
-      "notSet": "[未設定]"
+      "notSet": "[未設定]",
+      "description": "説明",
+      "memory": "メモリ",
+      "restarts": "再起動回数",
+      "details": "詳細",
+      "status": "ステータス",
+      "stopName": "{{name}} を停止しますか？",
+      "restartName": "{{name}} を再起動しますか？"
     },
     "couldNotReadServices": "サービスを読み込めませんでした",
     "services2": "サービス{{where}}",
     "title": "サービス",
-    "failedCount": "{{count}} 件失敗"
+    "failedCount": "{{count}} 件失敗",
+    "refresh": "更新",
+    "filter": "フィルター"
   },
   "snippets": {
     "group": {

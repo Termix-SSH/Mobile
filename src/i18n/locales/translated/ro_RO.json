@@ -912,7 +912,8 @@
       "pids": "PIDs",
       "failedToLoadLogs": "Nu s-au putut încărca jurnalele",
       "failedToLoadStats": "Nu s-au putut încărca statisticile",
-      "noOutput": "(fără ieșire)"
+      "noOutput": "(fără ieșire)",
+      "io": "Trafic"
     },
     "docker": "Docker",
     "connectingToDocker": "Se conectează la Docker...",
@@ -984,7 +985,8 @@
     },
     "dockerDidNotAnswer": "Docker nu a răspuns",
     "failedToLoadContainers": "Încărcarea containerelor a eșuat",
-    "failedTo": "Acțiunea {{action}} a eșuat"
+    "failedTo": "Acțiunea {{action}} a eșuat",
+    "filter": "Filtru"
   },
   "fileManager": {
     "backend": {
@@ -1776,7 +1778,9 @@
       "follow": "Urmărește",
       "nothingLogged": "Nimic înregistrat",
       "tryAnotherLevel": "Încercați un alt nivel.",
-      "couldNotReadTheJournal": "Nu s-a putut citi jurnalul"
+      "couldNotReadTheJournal": "Nu s-a putut citi jurnalul",
+      "level": "Nivel",
+      "following": "Urmăresc jurnalul"
     },
     "register": {
       "services": "Servicii",
@@ -1814,12 +1818,21 @@
       "mainPid": "PID principal",
       "activeSince": "Activ din",
       "unitFile": "Fișier unitate",
-      "notSet": "[nesetat]"
+      "notSet": "[nesetat]",
+      "description": "Descriere",
+      "memory": "Memorie",
+      "restarts": "Reporniri",
+      "details": "Detalii",
+      "status": "Stare",
+      "stopName": "Oprești {{name}}?",
+      "restartName": "Reporniți {{name}}?"
     },
     "couldNotReadServices": "Nu s-au putut citi serviciile",
     "services2": "Servicii{{where}}",
     "title": "Servicii",
-    "failedCount": "{{count}} eșuate"
+    "failedCount": "{{count}} eșuate",
+    "refresh": "Reîmprospătare",
+    "filter": "Filtru"
   },
   "snippets": {
     "group": {

@@ -912,7 +912,8 @@
       "pids": "PIDs",
       "failedToLoadLogs": "Impossibile caricare i log",
       "failedToLoadStats": "Impossibile caricare le statistiche",
-      "noOutput": "(nessun output)"
+      "noOutput": "(nessun output)",
+      "io": "Traffico"
     },
     "docker": "Docker",
     "connectingToDocker": "Connessione a Docker...",
@@ -984,7 +985,8 @@
     },
     "dockerDidNotAnswer": "Docker non ha risposto",
     "failedToLoadContainers": "Impossibile caricare i contenitori",
-    "failedTo": "Impossibile {{action}}"
+    "failedTo": "Impossibile {{action}}",
+    "filter": "Filtra"
   },
   "fileManager": {
     "backend": {
@@ -1776,7 +1778,9 @@
       "follow": "Segui",
       "nothingLogged": "Nessun evento registrato",
       "tryAnotherLevel": "Prova un altro livello.",
-      "couldNotReadTheJournal": "Impossibile leggere il journal"
+      "couldNotReadTheJournal": "Impossibile leggere il journal",
+      "level": "Livello",
+      "following": "Lettura in tempo reale del journal"
     },
     "register": {
       "services": "Servizi",
@@ -1814,12 +1818,21 @@
       "mainPid": "PID principale",
       "activeSince": "Attivo dal",
       "unitFile": "File unit",
-      "notSet": "[non impostato]"
+      "notSet": "[non impostato]",
+      "description": "Descrizione",
+      "memory": "Memoria",
+      "restarts": "Riavvii",
+      "details": "Dettagli",
+      "status": "Stato",
+      "stopName": "Fermare {{name}}?",
+      "restartName": "Riavviare {{name}}?"
     },
     "couldNotReadServices": "Impossibile leggere i servizi",
     "services2": "Servizi{{where}}",
     "title": "Servizi",
-    "failedCount": "{{count}} falliti"
+    "failedCount": "{{count}} falliti",
+    "refresh": "Aggiorna",
+    "filter": "Filtra"
   },
   "snippets": {
     "group": {

@@ -919,7 +919,8 @@
       "pids": "PIDs",
       "failedToLoadLogs": "Nalaganje dnevnikov ni uspelo",
       "failedToLoadStats": "Nalaganje statistike ni uspelo",
-      "noOutput": "(brez izpisa)"
+      "noOutput": "(brez izpisa)",
+      "io": "Promet"
     },
     "docker": "Docker",
     "connectingToDocker": "Povezovanje z Dockerjem...",
@@ -991,7 +992,8 @@
     },
     "dockerDidNotAnswer": "Docker ni odgovoril",
     "failedToLoadContainers": "Nalaganje kontejnerjev ni uspelo",
-    "failedTo": "Ni uspelo {{action}}"
+    "failedTo": "Ni uspelo {{action}}",
+    "filter": "Filter"
   },
   "fileManager": {
     "backend": {
@@ -1785,7 +1787,9 @@
       "follow": "Sledi",
       "nothingLogged": "Ni zapisov",
       "tryAnotherLevel": "Poskusite drugo raven.",
-      "couldNotReadTheJournal": "Dnevnika ni bilo mogoče prebrati"
+      "couldNotReadTheJournal": "Dnevnika ni bilo mogoče prebrati",
+      "level": "Raven",
+      "following": "Sledenje dnevniku"
     },
     "register": {
       "services": "Storitve",
@@ -1823,12 +1827,21 @@
       "mainPid": "Glavni PID",
       "activeSince": "Aktiven od",
       "unitFile": "Datoteka enote",
-      "notSet": "[ni nastavljeno]"
+      "notSet": "[ni nastavljeno]",
+      "description": "Opis",
+      "memory": "Pomnilnik",
+      "restarts": "Ponovni zagoni",
+      "details": "Podrobnosti",
+      "status": "Stanje",
+      "stopName": "Ustaviti {{name}}?",
+      "restartName": "Ponovno zagnati {{name}}?"
     },
     "couldNotReadServices": "Storitev ni bilo mogoče prebrati",
     "services2": "Storitve{{where}}",
     "title": "Storitve",
-    "failedCount": "{{count}} neuspešno"
+    "failedCount": "{{count}} neuspešno",
+    "refresh": "Osveži",
+    "filter": "Filter"
   },
   "snippets": {
     "group": {

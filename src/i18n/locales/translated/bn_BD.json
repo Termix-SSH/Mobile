@@ -905,7 +905,8 @@
       "pids": "PIDs",
       "failedToLoadLogs": "লগ লোড করা ব্যর্থ হয়েছে",
       "failedToLoadStats": "পরিসংখ্যান লোড করা ব্যর্থ হয়েছে",
-      "noOutput": "(কোনো আউটপুট নেই)"
+      "noOutput": "(কোনো আউটপুট নেই)",
+      "io": "ট্রাফিক"
     },
     "docker": "Docker",
     "connectingToDocker": "Docker-এ সংযুক্ত হচ্ছে...",
@@ -977,7 +978,8 @@
     },
     "dockerDidNotAnswer": "Docker কোনো উত্তর দেয়নি",
     "failedToLoadContainers": "কন্টেইনার লোড করা যায়নি",
-    "failedTo": "{{action}} করা যায়নি"
+    "failedTo": "{{action}} করা যায়নি",
+    "filter": "ফিল্টার"
   },
   "fileManager": {
     "backend": {
@@ -1767,7 +1769,9 @@
       "follow": "ফলো",
       "nothingLogged": "কিছু লগ করা হয়নি",
       "tryAnotherLevel": "অন্য লেভেল চেষ্টা করুন।",
-      "couldNotReadTheJournal": "জার্নাল পড়া যায়নি"
+      "couldNotReadTheJournal": "জার্নাল পড়া যায়নি",
+      "level": "লেভেল",
+      "following": "জার্নাল অনুসরণ করা হচ্ছে"
     },
     "register": {
       "services": "সার্ভিস",
@@ -1805,12 +1809,21 @@
       "mainPid": "প্রধান PID",
       "activeSince": "সক্রিয় থেকে",
       "unitFile": "ইউনিট ফাইল",
-      "notSet": "[সেট করা হয়নি]"
+      "notSet": "[সেট করা হয়নি]",
+      "description": "বিবরণ",
+      "memory": "মেমোরি",
+      "restarts": "রিস্টার্ট",
+      "details": "বিস্তারিত",
+      "status": "স্ট্যাটাস",
+      "stopName": "{{name}} বন্ধ করবেন?",
+      "restartName": "{{name}} রিস্টার্ট করবেন?"
     },
     "couldNotReadServices": "সার্ভিস পড়া যায়নি",
     "services2": "সার্ভিস{{where}}",
     "title": "সার্ভিস",
-    "failedCount": "{{count}} ব্যর্থ"
+    "failedCount": "{{count}} ব্যর্থ",
+    "refresh": "রিফ্রেশ",
+    "filter": "ফিল্টার"
   },
   "snippets": {
     "group": {

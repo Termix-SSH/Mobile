@@ -912,7 +912,8 @@
       "pids": "PIDs",
       "failedToLoadLogs": "Neizdevās ielādēt žurnālus",
       "failedToLoadStats": "Neizdevās ielādēt statistiku",
-      "noOutput": "(nav izvades)"
+      "noOutput": "(nav izvades)",
+      "io": "Datplūsma"
     },
     "docker": "Docker",
     "connectingToDocker": "Notiek savienojums ar Docker...",
@@ -984,7 +985,8 @@
     },
     "dockerDidNotAnswer": "Docker neatbildēja",
     "failedToLoadContainers": "Neizdevās ielādēt konteinerus",
-    "failedTo": "Neizdevās {{action}}"
+    "failedTo": "Neizdevās {{action}}",
+    "filter": "Filtrs"
   },
   "fileManager": {
     "backend": {
@@ -1776,7 +1778,9 @@
       "follow": "Sekot",
       "nothingLogged": "Nekas nav reģistrēts",
       "tryAnotherLevel": "Mēģiniet citu līmeni.",
-      "couldNotReadTheJournal": "Neizdevās izlasīt žurnālu"
+      "couldNotReadTheJournal": "Neizdevās izlasīt žurnālu",
+      "level": "Līmenis",
+      "following": "Žurnāla sekošana"
     },
     "register": {
       "services": "Pakalpojumi",
@@ -1814,12 +1818,21 @@
       "mainPid": "Galvenais PID",
       "activeSince": "Aktīvs kopš",
       "unitFile": "Vienības fails",
-      "notSet": "[nav iestatīts]"
+      "notSet": "[nav iestatīts]",
+      "description": "Apraksts",
+      "memory": "Atmiņa",
+      "restarts": "Pārlāpīšanas",
+      "details": "Detalizēti",
+      "status": "Statuss",
+      "stopName": "Apturēt {{name}}?",
+      "restartName": "Pārlādēt {{name}}?"
     },
     "couldNotReadServices": "Neizdevās izlasīt pakalpojumus",
     "services2": "Pakalpojumi{{where}}",
     "title": "Pakalpojumi",
-    "failedCount": "{{count}} neizdevās"
+    "failedCount": "{{count}} neizdevās",
+    "refresh": "Atsvaidzināt",
+    "filter": "Filtrs"
   },
   "snippets": {
     "group": {

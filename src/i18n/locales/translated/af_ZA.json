@@ -905,7 +905,8 @@
       "pids": "PIDs",
       "failedToLoadLogs": "Kon nie logboeke laai nie",
       "failedToLoadStats": "Kon nie statistieke laai nie",
-      "noOutput": "(geen uitset nie)"
+      "noOutput": "(geen uitset nie)",
+      "io": "Verkeer"
     },
     "docker": "Docker",
     "connectingToDocker": "Maak verbinding met Docker...",
@@ -977,7 +978,8 @@
     },
     "dockerDidNotAnswer": "Docker het nie geantwoord nie",
     "failedToLoadContainers": "Kon houers nie laai nie",
-    "failedTo": "Het misluk om {{action}}"
+    "failedTo": "Het misluk om {{action}}",
+    "filter": "Filter"
   },
   "fileManager": {
     "backend": {
@@ -1767,7 +1769,9 @@
       "follow": "Volg",
       "nothingLogged": "Niks gelog nie",
       "tryAnotherLevel": "Probeer 'n ander vlak.",
-      "couldNotReadTheJournal": "Kon nie die joernaal lees nie"
+      "couldNotReadTheJournal": "Kon nie die joernaal lees nie",
+      "level": "Vlak",
+      "following": "Volg die joernaal"
     },
     "register": {
       "services": "Dienste",
@@ -1805,12 +1809,21 @@
       "mainPid": "Hoof-PID",
       "activeSince": "Aktief sedert",
       "unitFile": "Eenheidslêer",
-      "notSet": "[nie gestel nie]"
+      "notSet": "[nie gestel nie]",
+      "description": "Beskrywing",
+      "memory": "Geheue",
+      "restarts": "Herstarts",
+      "details": "Besonderhede",
+      "status": "Status",
+      "stopName": "Stop {{name}}?",
+      "restartName": "Herbegin {{name}}?"
     },
     "couldNotReadServices": "Kon nie dienste lees nie",
     "services2": "Dienste{{where}}",
     "title": "Dienste",
-    "failedCount": "{{count}} misluk"
+    "failedCount": "{{count}} misluk",
+    "refresh": "Verfris",
+    "filter": "Filter"
   },
   "snippets": {
     "group": {

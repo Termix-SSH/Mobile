@@ -919,7 +919,8 @@
       "pids": "PIDs",
       "failedToLoadLogs": "Nie udało się załadować dzienników",
       "failedToLoadStats": "Nie udało się załadować statystyk",
-      "noOutput": "(brak wyjścia)"
+      "noOutput": "(brak wyjścia)",
+      "io": "Ruch sieciowy"
     },
     "docker": "Docker",
     "connectingToDocker": "Łączenie z Dockerem...",
@@ -991,7 +992,8 @@
     },
     "dockerDidNotAnswer": "Docker nie odpowiedział",
     "failedToLoadContainers": "Nie udało się załadować kontenerów",
-    "failedTo": "Nie udało się {{action}}"
+    "failedTo": "Nie udało się {{action}}",
+    "filter": "Filtruj"
   },
   "fileManager": {
     "backend": {
@@ -1785,7 +1787,9 @@
       "follow": "Śledź",
       "nothingLogged": "Brak wpisów w dzienniku",
       "tryAnotherLevel": "Spróbuj innego poziomu.",
-      "couldNotReadTheJournal": "Nie udało się odczytać dziennika"
+      "couldNotReadTheJournal": "Nie udało się odczytać dziennika",
+      "level": "Poziom",
+      "following": "Śledzenie dziennika"
     },
     "register": {
       "services": "Usługi",
@@ -1823,12 +1827,21 @@
       "mainPid": "Główny PID",
       "activeSince": "Aktywny od",
       "unitFile": "Plik jednostki",
-      "notSet": "[nie ustawiono]"
+      "notSet": "[nie ustawiono]",
+      "description": "Opis",
+      "memory": "Pamięć",
+      "restarts": "Restarty",
+      "details": "Szczegóły",
+      "status": "Status",
+      "stopName": "Zatrzymać {{name}}?",
+      "restartName": "Uruchomić ponownie {{name}}?"
     },
     "couldNotReadServices": "Nie udało się odczytać usług",
     "services2": "Usługi{{where}}",
     "title": "Usługi",
-    "failedCount": "{{count}} nieudanych"
+    "failedCount": "{{count}} nieudanych",
+    "refresh": "Odśwież",
+    "filter": "Filtruj"
   },
   "snippets": {
     "group": {

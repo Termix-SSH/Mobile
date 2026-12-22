@@ -905,7 +905,8 @@
       "pids": "PIDs",
       "failedToLoadLogs": "A naplók betöltése sikertelen",
       "failedToLoadStats": "A statisztikák betöltése sikertelen",
-      "noOutput": "(nincs kimenet)"
+      "noOutput": "(nincs kimenet)",
+      "io": "Forgalom"
     },
     "docker": "Docker",
     "connectingToDocker": "Csatlakozás a Dockerhez...",
@@ -977,7 +978,8 @@
     },
     "dockerDidNotAnswer": "A Docker nem válaszolt",
     "failedToLoadContainers": "A konténerek betöltése sikertelen",
-    "failedTo": "A(z) {{action}} sikertelen"
+    "failedTo": "A(z) {{action}} sikertelen",
+    "filter": "Szűrés"
   },
   "fileManager": {
     "backend": {
@@ -1767,7 +1769,9 @@
       "follow": "Követés",
       "nothingLogged": "Nincs naplózott esemény",
       "tryAnotherLevel": "Próbáljon meg egy másik szintet.",
-      "couldNotReadTheJournal": "Nem sikerült olvasni a naplót"
+      "couldNotReadTheJournal": "Nem sikerült olvasni a naplót",
+      "level": "Szint",
+      "following": "Napló követése"
     },
     "register": {
       "services": "Szolgáltatások",
@@ -1805,12 +1809,21 @@
       "mainPid": "Fő PID",
       "activeSince": "Aktív óta",
       "unitFile": "Unit fájl",
-      "notSet": "[nincs beállítva]"
+      "notSet": "[nincs beállítva]",
+      "description": "Leírás",
+      "memory": "Memória",
+      "restarts": "Újraindítások",
+      "details": "Részletek",
+      "status": "Állapot",
+      "stopName": "Megállítja a(z) {{name}} szolgáltatást?",
+      "restartName": "Újraindítja a(z) {{name}} szolgáltatást?"
     },
     "couldNotReadServices": "Nem sikerült beolvasni a szolgáltatásokat",
     "services2": "Szolgáltatások{{where}}",
     "title": "Szolgáltatások",
-    "failedCount": "{{count}} sikertelen"
+    "failedCount": "{{count}} sikertelen",
+    "refresh": "Frissítés",
+    "filter": "Szűrés"
   },
   "snippets": {
     "group": {

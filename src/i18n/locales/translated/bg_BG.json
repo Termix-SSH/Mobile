@@ -905,7 +905,8 @@
       "pids": "PIDs",
       "failedToLoadLogs": "Грешка при зареждане на логовете",
       "failedToLoadStats": "Грешка при зареждане на статистиката",
-      "noOutput": "(няма изход)"
+      "noOutput": "(няма изход)",
+      "io": "Трафик"
     },
     "docker": "Docker",
     "connectingToDocker": "Свързване с Docker...",
@@ -977,7 +978,8 @@
     },
     "dockerDidNotAnswer": "Docker не отговаря",
     "failedToLoadContainers": "Неуспешно зареждане на контейнерите",
-    "failedTo": "Неуспешно извършване на {{action}}"
+    "failedTo": "Неуспешно извършване на {{action}}",
+    "filter": "Филтър"
   },
   "fileManager": {
     "backend": {
@@ -1767,7 +1769,9 @@
       "follow": "Следване",
       "nothingLogged": "Нищо не е записано",
       "tryAnotherLevel": "Опитайте друго ниво.",
-      "couldNotReadTheJournal": "Не може да се прочете журналът"
+      "couldNotReadTheJournal": "Не може да се прочете журналът",
+      "level": "Ниво",
+      "following": "Следене на журнала"
     },
     "register": {
       "services": "Услуги",
@@ -1805,12 +1809,21 @@
       "mainPid": "Основен PID",
       "activeSince": "Активна от",
       "unitFile": "Файл на единицата",
-      "notSet": "[не е зададено]"
+      "notSet": "[не е зададено]",
+      "description": "Описание",
+      "memory": "Памет",
+      "restarts": "Рестартирания",
+      "details": "Детайли",
+      "status": "Статус",
+      "stopName": "Спиране на {{name}}?",
+      "restartName": "Рестартиране на {{name}}?"
     },
     "couldNotReadServices": "Не може да се заредят услугите",
     "services2": "Услуги{{where}}",
     "title": "Услуги",
-    "failedCount": "{{count}} провалени"
+    "failedCount": "{{count}} провалени",
+    "refresh": "Опресняване",
+    "filter": "Филтър"
   },
   "snippets": {
     "group": {

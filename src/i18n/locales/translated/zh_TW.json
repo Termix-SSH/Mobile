@@ -897,7 +897,8 @@
       "pids": "程序 ID",
       "failedToLoadLogs": "載入日誌失敗",
       "failedToLoadStats": "載入統計資料失敗",
-      "noOutput": "（無輸出）"
+      "noOutput": "（無輸出）",
+      "io": "流量"
     },
     "docker": "Docker",
     "connectingToDocker": "正在連線至 Docker...",
@@ -969,7 +970,8 @@
     },
     "dockerDidNotAnswer": "Docker 沒有回應",
     "failedToLoadContainers": "無法載入容器",
-    "failedTo": "{{action}} 失敗"
+    "failedTo": "{{action}} 失敗",
+    "filter": "篩選"
   },
   "fileManager": {
     "backend": {
@@ -1757,7 +1759,9 @@
       "follow": "追蹤",
       "nothingLogged": "沒有記錄",
       "tryAnotherLevel": "請嘗試其他層級。",
-      "couldNotReadTheJournal": "無法讀取日誌"
+      "couldNotReadTheJournal": "無法讀取日誌",
+      "level": "層級",
+      "following": "正在追蹤日誌"
     },
     "register": {
       "services": "服務",
@@ -1795,12 +1799,21 @@
       "mainPid": "主要 PID",
       "activeSince": "啟用時間",
       "unitFile": "單元檔案",
-      "notSet": "[未設定]"
+      "notSet": "[未設定]",
+      "description": "說明",
+      "memory": "記憶體",
+      "restarts": "重新啟動次數",
+      "details": "詳細資訊",
+      "status": "狀態",
+      "stopName": "停止 {{name}}？",
+      "restartName": "重新啟動 {{name}}？"
     },
     "couldNotReadServices": "無法讀取服務",
     "services2": "服務{{where}}",
     "title": "服務",
-    "failedCount": "{{count}} 個失敗"
+    "failedCount": "{{count}} 個失敗",
+    "refresh": "重新整理",
+    "filter": "篩選"
   },
   "snippets": {
     "group": {

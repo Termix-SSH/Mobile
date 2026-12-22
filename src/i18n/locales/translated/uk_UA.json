@@ -919,7 +919,8 @@
       "pids": "PIDs",
       "failedToLoadLogs": "Не вдалося завантажити журнали",
       "failedToLoadStats": "Не вдалося завантажити статистику",
-      "noOutput": "(немає виводу)"
+      "noOutput": "(немає виводу)",
+      "io": "Трафік"
     },
     "docker": "Docker",
     "connectingToDocker": "Підключення до Docker...",
@@ -991,7 +992,8 @@
     },
     "dockerDidNotAnswer": "Docker не відповідає",
     "failedToLoadContainers": "Не вдалося завантажити контейнери",
-    "failedTo": "Не вдалося {{action}}"
+    "failedTo": "Не вдалося {{action}}",
+    "filter": "Фільтр"
   },
   "fileManager": {
     "backend": {
@@ -1785,7 +1787,9 @@
       "follow": "Слідкувати",
       "nothingLogged": "Нічого не записано",
       "tryAnotherLevel": "Спробуйте інший рівень.",
-      "couldNotReadTheJournal": "Не вдалося прочитати журнал"
+      "couldNotReadTheJournal": "Не вдалося прочитати журнал",
+      "level": "Рівень",
+      "following": "Перегляд журналу в реальному часі"
     },
     "register": {
       "services": "Служби",
@@ -1823,12 +1827,21 @@
       "mainPid": "Основний PID",
       "activeSince": "Активна з",
       "unitFile": "Файл одиниці",
-      "notSet": "[не встановлено]"
+      "notSet": "[не встановлено]",
+      "description": "Опис",
+      "memory": "Пам'ять",
+      "restarts": "Перезапуски",
+      "details": "Деталі",
+      "status": "Статус",
+      "stopName": "Зупинити {{name}}?",
+      "restartName": "Перезапустити {{name}}?"
     },
     "couldNotReadServices": "Не вдалося зчитати служби",
     "services2": "Служби{{where}}",
     "title": "Служби",
-    "failedCount": "{{count}} невдалих"
+    "failedCount": "{{count}} невдалих",
+    "refresh": "Оновити",
+    "filter": "Фільтр"
   },
   "snippets": {
     "group": {

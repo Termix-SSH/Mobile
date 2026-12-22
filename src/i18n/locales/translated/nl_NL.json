@@ -905,7 +905,8 @@
       "pids": "PIDs",
       "failedToLoadLogs": "Logboeken konden niet worden geladen",
       "failedToLoadStats": "Statistieken konden niet worden geladen",
-      "noOutput": "(geen uitvoer)"
+      "noOutput": "(geen uitvoer)",
+      "io": "Verkeer"
     },
     "docker": "Docker",
     "connectingToDocker": "Verbinding maken met Docker...",
@@ -977,7 +978,8 @@
     },
     "dockerDidNotAnswer": "Docker reageerde niet",
     "failedToLoadContainers": "Het laden van containers is mislukt",
-    "failedTo": "{{action}} is mislukt"
+    "failedTo": "{{action}} is mislukt",
+    "filter": "Filter"
   },
   "fileManager": {
     "backend": {
@@ -1767,7 +1769,9 @@
       "follow": "Volgen",
       "nothingLogged": "Niets gelogd",
       "tryAnotherLevel": "Probeer een ander niveau.",
-      "couldNotReadTheJournal": "Kan het logboek niet lezen"
+      "couldNotReadTheJournal": "Kan het logboek niet lezen",
+      "level": "Niveau",
+      "following": "Logboek volgen"
     },
     "register": {
       "services": "Diensten",
@@ -1805,12 +1809,21 @@
       "mainPid": "Hoofd-PID",
       "activeSince": "Actief sinds",
       "unitFile": "Unit-bestand",
-      "notSet": "[niet ingesteld]"
+      "notSet": "[niet ingesteld]",
+      "description": "Beschrijving",
+      "memory": "Geheugen",
+      "restarts": "Herstarts",
+      "details": "Details",
+      "status": "Status",
+      "stopName": "{{name}} stoppen?",
+      "restartName": "{{name}} herstarten?"
     },
     "couldNotReadServices": "Kon diensten niet lezen",
     "services2": "Diensten{{where}}",
     "title": "Diensten",
-    "failedCount": "{{count}} mislukt"
+    "failedCount": "{{count}} mislukt",
+    "refresh": "Vernieuwen",
+    "filter": "Filter"
   },
   "snippets": {
     "group": {

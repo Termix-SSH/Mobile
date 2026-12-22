@@ -919,7 +919,8 @@
       "pids": "PID",
       "failedToLoadLogs": "Nepavyko įkelti žurnalų",
       "failedToLoadStats": "Nepavyko įkelti statistikos",
-      "noOutput": "(išvesties nėra)"
+      "noOutput": "(išvesties nėra)",
+      "io": "Srautas"
     },
     "docker": "Docker",
     "connectingToDocker": "Jungiamasi prie Docker...",
@@ -991,7 +992,8 @@
     },
     "dockerDidNotAnswer": "Docker neatsakė",
     "failedToLoadContainers": "Nepavyko įkelti konteinerių",
-    "failedTo": "Nepavyko atlikti veiksmo {{action}}"
+    "failedTo": "Nepavyko atlikti veiksmo {{action}}",
+    "filter": "Filtruoti"
   },
   "fileManager": {
     "backend": {
@@ -1785,7 +1787,9 @@
       "follow": "Sekti",
       "nothingLogged": "Nėra įrašų",
       "tryAnotherLevel": "Pabandykite kitą lygį.",
-      "couldNotReadTheJournal": "Nepavyko perskaityti žurnalo"
+      "couldNotReadTheJournal": "Nepavyko perskaityti žurnalo",
+      "level": "Lygis",
+      "following": "Sekamas žurnalas"
     },
     "register": {
       "services": "Paslaugos",
@@ -1823,12 +1827,21 @@
       "mainPid": "Pagrindinis PID",
       "activeSince": "Aktyvi nuo",
       "unitFile": "Vieneto failas",
-      "notSet": "[nenurodyta]"
+      "notSet": "[nenurodyta]",
+      "description": "Aprašymas",
+      "memory": "Atmintis",
+      "restarts": "Paleidimai iš naujo",
+      "details": "Išsami informacija",
+      "status": "Būsena",
+      "stopName": "Sustabdyti „{{name}}“?",
+      "restartName": "Paleisti iš naujo „{{name}}“?"
     },
     "couldNotReadServices": "Nepavyko nuskaityti paslaugų",
     "services2": "Paslaugos{{where}}",
     "title": "Paslaugos",
-    "failedCount": "{{count}} nesėkmingos"
+    "failedCount": "{{count}} nesėkmingos",
+    "refresh": "Atnaujinti",
+    "filter": "Filtruoti"
   },
   "snippets": {
     "group": {
