@@ -10,7 +10,7 @@
     "lockScreen": {
       "cancel": "Annuleren",
       "tooManyTriesWaitSeconds": "Te veel pogingen. Wacht {{value}} seconden",
-      "termixLocked": "Termix vergrendeld",
+      "termixLocked": "Termix is vergrendeld",
       "enterYourPinToContinue": "Voer je PIN in om door te gaan"
     }
   },
@@ -488,12 +488,12 @@
         "cancel": "Annuleren",
         "verify": "Verifiëren",
         "codeExpiresInSGet": "Code verloopt over {{totpCountdown}}s, vraag een nieuwe code aan",
-        "warpgateAuthentication": "Warpgate-authenticatie",
+        "warpgateAuthentication": "Warpgate-aanmelding",
         "confirmTheWarpgateAuthenticationUrl": "Bevestig de Warpgate-authenticatie-URL en de beveiligingssleutel.",
         "authenticate": "Authenticeren",
         "warpgateUrl": "Warpgate-URL",
         "securityKeyOptional": "Beveiligingssleutel (optioneel)",
-        "authenticationRequired": "Authenticatie vereist",
+        "authenticationRequired": "Aanmelden vereist",
         "thisHostNeedsCredentialsTo": "Voor deze host zijn inloggegevens nodig om verbinding te maken.",
         "connect": "Verbinden",
         "password": "Wachtwoord",
@@ -1154,7 +1154,7 @@
       "sizeInBytes": "{{size}} ({{bytes}} bytes)"
     },
     "register": {
-      "fileManager": "Bestandsbeheerder",
+      "fileManager": "Bestandsbeheer",
       "files": "Bestanden",
       "browseEditAndMoveFiles": "Bladeren, bewerken en verplaatsen van bestanden",
       "files2": "BESTANDEN",
@@ -1373,15 +1373,15 @@
     "register": {
       "enableMetrics": "Metingen inschakelen",
       "cpuMemoryDiskAndNetwork": "CPU, geheugen, schijf en netwerk via SSH",
-      "hostMetrics": "Hostmetingen",
+      "hostMetrics": "Hoststatistieken",
       "cpu": "CPU",
       "ram": "RAM",
       "metrics": "Metingen",
       "cpuMemoryDiskAndNetwork2": "CPU, geheugen, schijf en netwerk"
     },
     "serverStats": {
-      "hostMetricsThis": "Hostmetingen | deze {{deviceWord}}",
-      "hostMetrics": "Hostmetingen",
+      "hostMetricsThis": "Hoststatistieken | deze {{deviceWord}}",
+      "hostMetrics": "Hoststatistieken",
       "ran": "{{name}} uitgevoerd",
       "loadingMetrics": "Metingen laden...",
       "couldNotReadMetricsFrom": "Kon metingen van deze host niet lezen",
@@ -1696,7 +1696,7 @@
       }
     },
     "register": {
-      "remoteDesktop": "Remote Desktop",
+      "remoteDesktop": "Bureaublad op afstand",
       "telnet": "Telnet"
     },
     "remoteChrome": {
@@ -3154,11 +3154,11 @@
       },
       "securityControls": {
         "thePinsDoNotMatch": "De PIN-codes komen niet overeen",
-        "appLockIsOn": "App-lock is ingeschakeld",
-        "turnOffAppLock": "App-lock uitschakelen",
+        "appLockIsOn": "App-vergrendeling is ingeschakeld",
+        "turnOffAppLock": "App-vergrendeling uitschakelen",
         "enterYourPinToConfirm": "Voer je PIN in om te bevestigen.",
-        "appLockIsOff": "App-lock is uitgeschakeld",
-        "appLock": "App-lock",
+        "appLockIsOff": "App-vergrendeling is uitgeschakeld",
+        "appLock": "App-vergrendeling",
         "askForFaceIdTouch": "Vraag om Face ID, Touch ID of een PIN om de app te openen",
         "askForAPinTo": "Vraag om een PIN om de app te openen",
         "pinChanged": "PIN gewijzigd",

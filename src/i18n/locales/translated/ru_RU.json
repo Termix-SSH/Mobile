@@ -492,12 +492,12 @@
         "cancel": "Отмена",
         "verify": "Подтвердить",
         "codeExpiresInSGet": "Код истекает через {{totpCountdown}} с, получить новый код",
-        "warpgateAuthentication": "Аутентификация Warpgate",
+        "warpgateAuthentication": "Вход в Warpgate",
         "confirmTheWarpgateAuthenticationUrl": "Подтвердите URL-адрес аутентификации Warpgate и ключ безопасности.",
         "authenticate": "Аутентифицироваться",
         "warpgateUrl": "URL-адрес Warpgate",
         "securityKeyOptional": "Ключ безопасности (необязательно)",
-        "authenticationRequired": "Требуется аутентификация",
+        "authenticationRequired": "Требуется вход",
         "thisHostNeedsCredentialsTo": "Для подключения к этому хосту требуются учетные данные.",
         "connect": "Подключиться",
         "password": "Пароль",
@@ -525,7 +525,7 @@
       },
       "useConnectionLog": {
         "logsCopied": "Журнал скопирован",
-        "connectionLog": "Журнал подключения ({{count}})",
+        "connectionLog": "Журнал подключений ({{count}})",
         "copyLog": "Копировать журнал",
         "waitingForConnection": "Ожидание подключения…",
         "noLogEntries": "Записей в журнале нет"
@@ -1714,7 +1714,7 @@
       }
     },
     "register": {
-      "remoteDesktop": "Удаленный рабочий стол",
+      "remoteDesktop": "Удалённый рабочий стол",
       "telnet": "Telnet"
     },
     "remoteChrome": {
@@ -2283,7 +2283,7 @@
       "latest": "Последняя",
       "unknown": "Неизвестно",
       "tag": "Тег",
-      "continueAnyway": "Продолжить в любом случае"
+      "continueAnyway": "Продолжить anyway"
     }
   },
   "dialogs": {
@@ -3082,7 +3082,7 @@
       "expires": "Истекает: {{expiresAt}}",
       "delete": "Удалить {{name}}",
       "keyCreatedCopyItNow": "Ключ создан. Скопируйте его сейчас",
-      "newApiKey2": "Новый ключ API",
+      "newApiKey2": "Новый API-ключ",
       "thisTokenWonTBe": "Этот токен больше не будет показан.",
       "apiKeyCopied": "Ключ API скопирован",
       "copy": "Копировать",
@@ -3090,10 +3090,10 @@
       "cancel": "Отмена",
       "create": "Создать",
       "name": "Имя *",
-      "eGCiPipeline": "напр. CI Pipeline",
+      "eGCiPipeline": "напр. CI-конвейер",
       "user": "Пользователь *",
       "noUsersAvailable": "Нет доступных пользователей.",
-      "expiresAtOptional": "Срок действия (необязательно)",
+      "expiresAtOptional": "Истекает (необязательно)",
       "yyyyMmDd": "ГГГГ/ММ/ДД",
       "yearMonthDay": "Год / Месяц / День"
     },
@@ -3425,7 +3425,7 @@
         "keyboard": "Клавиатура",
         "keyRowsAndShortcuts": "Ряды клавиш и сочетания",
         "security": "Безопасность",
-        "appLockFaceIdAnd": "Блокировка приложения, Face ID и PIN-код",
+        "appLockFaceIdAnd": "Блокировка приложения, Face ID и PIN",
         "notifications": "Уведомления",
         "alertsFromYourServer": "Оповещения с вашего сервера",
         "privacyAndUsageStatistics": "Конфиденциальность и статистика использования",

@@ -488,12 +488,12 @@
         "cancel": "Отказ",
         "verify": "Провери",
         "codeExpiresInSGet": "Кодът изтича след {{totpCountdown}} сек., вземете нов код",
-        "warpgateAuthentication": "Автентикация чрез Warpgate",
+        "warpgateAuthentication": "Вход в Warpgate",
         "confirmTheWarpgateAuthenticationUrl": "Потвърдете URL адреса за автентикация на Warpgate и сигурния ключ.",
         "authenticate": "Автентикация",
         "warpgateUrl": "Warpgate URL",
         "securityKeyOptional": "Сигурен ключ (по избор)",
-        "authenticationRequired": "Изисква се автентикация",
+        "authenticationRequired": "Изисква се вход",
         "thisHostNeedsCredentialsTo": "Този хост изисква данни за вход за свързване.",
         "connect": "Свържи",
         "password": "Парола",
@@ -521,7 +521,7 @@
       },
       "useConnectionLog": {
         "logsCopied": "Логовете са копирани",
-        "connectionLog": "Дневник на връзката ({{count}})",
+        "connectionLog": "Журнал на връзката ({{count}})",
         "copyLog": "Копиране на дневника",
         "waitingForConnection": "Изчакване на връзка…",
         "noLogEntries": "Няма записи в дневника"
@@ -1193,7 +1193,7 @@
       "trash": "Кофа за боклук",
       "itemsAreRemovedAfterDays": "Елементите се премахват след {{retentionDays}} дни",
       "close": "Затвори",
-      "emptyTrash": "Изчисти кофата",
+      "emptyTrash": "Изпразни кошчето",
       "trashIsEmpty": "Кофата за боклук е празна",
       "restore2": "Възстановяване",
       "deleteForGood2": "Изтриване завинаги"
@@ -1444,7 +1444,7 @@
         "down": "Надолу"
       },
       "portsWidget": {
-        "listeningPorts": "Порти в изчакване",
+        "listeningPorts": "Порти в режим на слушане",
         "noListeningPorts": "Няма портове в изчакване",
         "port": "Порт",
         "process": "Процес"
@@ -1696,7 +1696,7 @@
       }
     },
     "register": {
-      "remoteDesktop": "Отдалечен десктоп",
+      "remoteDesktop": "Отдалечен работен плот",
       "telnet": "Telnet"
     },
     "remoteChrome": {
@@ -2216,7 +2216,7 @@
   },
   "totp": {
     "register": {
-      "twoFactorAuthentication": "Двуфакторна автентикация",
+      "twoFactorAuthentication": "Двустепенна автентикация",
       "codesFromAnAuthenticatorApp": "Кодове от приложение за автентикация за акаунта ви на сървъра"
     }
   },
@@ -2249,7 +2249,7 @@
   "authentication": {
     "updateRequired": {
       "loadingVersionInformation": "Зареждане на информация за версията…",
-      "updateAvailable": "Налична актуализация",
+      "updateAvailable": "Налично е обновяване",
       "aNewerVersionOfThe": "Налична е по-нова версия на мобилното приложение. Някои функции може да не работят правилно, докато не актуализирате.",
       "installed": "Инсталирана",
       "latest": "Последна",
@@ -3050,7 +3050,7 @@
       "cancel": "Отказ",
       "create": "Създаване",
       "name": "Име *",
-      "eGCiPipeline": "напр. CI Pipeline",
+      "eGCiPipeline": "напр. CI pipeline",
       "user": "Потребител *",
       "noUsersAvailable": "Няма налични потребители.",
       "expiresAtOptional": "Изтича на (по избор)",
@@ -3154,11 +3154,11 @@
       },
       "securityControls": {
         "thePinsDoNotMatch": "PIN кодовете не съвпадат",
-        "appLockIsOn": "Блокирането на приложението е включено",
-        "turnOffAppLock": "Изключване на блокирането на приложението",
+        "appLockIsOn": "Заключването на приложението е включено",
+        "turnOffAppLock": "Изключи заключването на приложението",
         "enterYourPinToConfirm": "Въведете вашия PIN код за потвърждение.",
-        "appLockIsOff": "Блокирането на приложението е изключено",
-        "appLock": "Блокиране на приложението",
+        "appLockIsOff": "Заключването на приложението е изключено",
+        "appLock": "Заключване на приложението",
         "askForFaceIdTouch": "Заявяване на Face ID, Touch ID или PIN код за отваряне на приложението",
         "askForAPinTo": "Заявяване на PIN код за отваряне на приложението",
         "pinChanged": "PIN кодът е променен",

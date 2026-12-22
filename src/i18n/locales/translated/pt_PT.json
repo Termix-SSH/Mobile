@@ -10,7 +10,7 @@
     "lockScreen": {
       "cancel": "Cancelar",
       "tooManyTriesWaitSeconds": "Muitas tentativas. Aguarde {{value}} segundos",
-      "termixLocked": "Termix Bloqueado",
+      "termixLocked": "Termix está bloqueado",
       "enterYourPinToContinue": "Introduza o seu PIN para continuar"
     }
   },
@@ -485,17 +485,17 @@
     "connections": "Ligações",
     "shared": {
       "authDialogs": {
-        "twoFactorAuthentication": "Autenticação de Dois Fatores",
+        "twoFactorAuthentication": "Autenticação de dois fatores",
         "enterThe6DigitCode": "Introduza o código de 6 dígitos da sua aplicação de autenticação.",
         "cancel": "Cancelar",
         "verify": "Verificar",
         "codeExpiresInSGet": "O código expira em {{totpCountdown}}s, obter um código novo",
-        "warpgateAuthentication": "Autenticação Warpgate",
+        "warpgateAuthentication": "Login no Warpgate",
         "confirmTheWarpgateAuthenticationUrl": "Confirme a URL de autenticação do Warpgate e a chave de segurança.",
         "authenticate": "Autenticar",
         "warpgateUrl": "URL do Warpgate",
         "securityKeyOptional": "Chave de segurança (opcional)",
-        "authenticationRequired": "Autenticação Necessária",
+        "authenticationRequired": "Login necessário",
         "thisHostNeedsCredentialsTo": "Este host necessita de credenciais para ligar.",
         "connect": "Ligar",
         "password": "Palavra-passe",
@@ -847,7 +847,7 @@
     "tunnelCard": {
       "localEndpointCopied": "Ponto final local copiado",
       "tunnel": "Túnel | {{sourcePort}}",
-      "portMapping": "Mapeamento de Portas",
+      "portMapping": "Mapeamento de portas",
       "connect": "Ligar",
       "disconnect": "Desligar",
       "cancel": "Cancelar",
@@ -1161,7 +1161,7 @@
       "sizeInBytes": "{{size}} ({{bytes}} bytes)"
     },
     "register": {
-      "fileManager": "Gestor de Ficheiros",
+      "fileManager": "Gestor de ficheiros",
       "files": "Ficheiros",
       "browseEditAndMoveFiles": "Navegar, editar e mover ficheiros",
       "files2": "FICHEIROS",
@@ -1200,7 +1200,7 @@
       "trash": "Lixo",
       "itemsAreRemovedAfterDays": "Os itens são removidos após {{retentionDays}} dias",
       "close": "Fechar",
-      "emptyTrash": "Esvaziar Lixo",
+      "emptyTrash": "Esvaziar lixo",
       "trashIsEmpty": "O lixo está vazio",
       "restore2": "Restaurar",
       "deleteForGood2": "Eliminar permanentemente"
@@ -1381,15 +1381,15 @@
     "register": {
       "enableMetrics": "Ativar métricas",
       "cpuMemoryDiskAndNetwork": "CPU, memória, disco e rede via SSH",
-      "hostMetrics": "Métricas do Host",
+      "hostMetrics": "Métricas do servidor",
       "cpu": "CPU",
       "ram": "RAM",
       "metrics": "Métricas",
       "cpuMemoryDiskAndNetwork2": "CPU, memória, disco e rede"
     },
     "serverStats": {
-      "hostMetricsThis": "Métricas do Host | este {{deviceWord}}",
-      "hostMetrics": "Métricas do Host",
+      "hostMetricsThis": "Métricas do servidor | este {{deviceWord}}",
+      "hostMetrics": "Métricas do servidor",
       "ran": "Executou {{name}}",
       "loadingMetrics": "A carregar métricas...",
       "couldNotReadMetricsFrom": "Não foi possível ler as métricas deste host",
@@ -1705,7 +1705,7 @@
       }
     },
     "register": {
-      "remoteDesktop": "Ambiente de Trabalho Remoto",
+      "remoteDesktop": "Ambiente de trabalho remoto",
       "telnet": "Telnet"
     },
     "remoteChrome": {
@@ -2263,13 +2263,13 @@
   "authentication": {
     "updateRequired": {
       "loadingVersionInformation": "A carregar informações da versão…",
-      "updateAvailable": "Atualização Disponível",
+      "updateAvailable": "Atualização disponível",
       "aNewerVersionOfThe": "Está disponível uma versão mais recente da aplicação móvel. Alguns recursos podem não funcionar corretamente até atualizar.",
       "installed": "Instalada",
       "latest": "Mais recente",
       "unknown": "Desconhecida",
       "tag": "Etiqueta",
-      "continueAnyway": "Continuar Mesmo Assim"
+      "continueAnyway": "Continuar mesmo assim"
     }
   },
   "dialogs": {
@@ -3070,7 +3070,7 @@
       "cancel": "Cancelar",
       "create": "Criar",
       "name": "Nome *",
-      "eGCiPipeline": "ex. Pipeline CI",
+      "eGCiPipeline": "ex. pipeline CI",
       "user": "Utilizador *",
       "noUsersAvailable": "Nenhum utilizador disponível.",
       "expiresAtOptional": "Expira em (opcional)",
@@ -3174,11 +3174,11 @@
       },
       "securityControls": {
         "thePinsDoNotMatch": "Os PINs não coincidem",
-        "appLockIsOn": "O Bloqueio da App está ativado",
-        "turnOffAppLock": "Desativar Bloqueio da App",
+        "appLockIsOn": "Bloqueio da app está ativo",
+        "turnOffAppLock": "Desativar bloqueio da app",
         "enterYourPinToConfirm": "Introduza o seu PIN para confirmar.",
-        "appLockIsOff": "O Bloqueio da App está desativado",
-        "appLock": "Bloqueio da App",
+        "appLockIsOff": "Bloqueio da app está desativado",
+        "appLock": "Bloqueio da app",
         "askForFaceIdTouch": "Pedir Face ID, Touch ID ou PIN para abrir a app",
         "askForAPinTo": "Pedir PIN para abrir a app",
         "pinChanged": "PIN alterado",
@@ -3362,7 +3362,7 @@
         "fontThemeCursorScrollback": "Tipo de letra, tema, cursor, histórico de scroll",
         "keyboard": "Teclado",
         "layoutKeysPresets": "Layout, teclas, predefinições",
-        "appLock": "Bloqueio da aplicação",
+        "appLock": "Bloqueio da app",
         "askForFaceIdTouch": "Pedir Face ID, Touch ID ou PIN para abrir a aplicação",
         "lockAfter": "Bloquear após",
         "howLongTheAppCan": "Tempo que a aplicação pode ficar fora de vista antes de bloquear",
@@ -3469,8 +3469,8 @@
       "createSnippet": "Criar snippet",
       "askBeforeRunning": "Perguntar antes de executar",
       "confirmBeforeASnippetRuns": "Confirmar antes de executar um snippet no terminal",
-      "editSnippet": "Editar Snippet",
-      "newSnippet": "Novo Snippet",
+      "editSnippet": "Editar snippet",
+      "newSnippet": "Novo snippet",
       "cancel": "Cancelar",
       "save": "Guardar",
       "create": "Criar",
@@ -3491,14 +3491,14 @@
       "edit": "Editar",
       "runOnHosts2": "Executar nos hosts",
       "delete2": "Eliminar",
-      "deleteSnippet": "Eliminar Snippet",
+      "deleteSnippet": "Eliminar snippet",
       "deleteThisCannotBeUndone": "Eliminar \"{{name}}\"? Esta ação não pode ser desfeita.",
-      "renameFolder2": "Renomear Pasta",
+      "renameFolder2": "Renomear pasta",
       "rename": "Renomear",
       "folderName": "Nome da pasta",
       "eGSystem": "ex. Sistema",
-      "newFolder": "Nova Pasta",
-      "deleteFolder2": "Eliminar Pasta",
+      "newFolder": "Nova pasta",
+      "deleteFolder2": "Eliminar pasta",
       "deleteSnippetsInThisFolder": "Eliminar \"{{name}}\"? Os snippets nesta pasta ficarão sem categoria.",
       "details": "Detalhes",
       "description": "Descrição",

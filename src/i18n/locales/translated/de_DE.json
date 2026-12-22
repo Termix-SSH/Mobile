@@ -488,12 +488,12 @@
         "cancel": "Abbrechen",
         "verify": "Überprüfen",
         "codeExpiresInSGet": "Code läuft in {{totpCountdown}}s ab, neuen Code abrufen",
-        "warpgateAuthentication": "Warpgate-Authentifizierung",
+        "warpgateAuthentication": "Warpgate-Anmeldung",
         "confirmTheWarpgateAuthenticationUrl": "Bestätige die Warpgate-Authentifizierungs-URL und den Sicherheitsschlüssel.",
         "authenticate": "Authentifizieren",
         "warpgateUrl": "Warpgate-URL",
         "securityKeyOptional": "Sicherheitsschlüssel (optional)",
-        "authenticationRequired": "Authentifizierung erforderlich",
+        "authenticationRequired": "Anmeldung erforderlich",
         "thisHostNeedsCredentialsTo": "Für diesen Host sind Anmeldeinformationen erforderlich.",
         "connect": "Verbinden",
         "password": "Passwort",
@@ -1696,7 +1696,7 @@
       }
     },
     "register": {
-      "remoteDesktop": "Remote Desktop",
+      "remoteDesktop": "Remotedesktop",
       "telnet": "Telnet"
     },
     "remoteChrome": {
@@ -3053,7 +3053,7 @@
       "eGCiPipeline": "z. B. CI-Pipeline",
       "user": "Benutzer *",
       "noUsersAvailable": "Keine Benutzer verfügbar.",
-      "expiresAtOptional": "Ablaufdatum (optional)",
+      "expiresAtOptional": "Läuft ab am (optional)",
       "yyyyMmDd": "JJJJ/MM/TT",
       "yearMonthDay": "Jahr / Monat / Tag"
     },

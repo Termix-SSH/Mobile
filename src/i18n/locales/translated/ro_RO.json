@@ -495,7 +495,7 @@
         "authenticate": "Autentifică",
         "warpgateUrl": "URL Warpgate",
         "securityKeyOptional": "Cheie de securitate (opțional)",
-        "authenticationRequired": "Autentificare necesară",
+        "authenticationRequired": "Este necesară autentificarea",
         "thisHostNeedsCredentialsTo": "Această gazdă necesită date de autentificare pentru conectare.",
         "connect": "Conectează",
         "password": "Parolă",
@@ -523,7 +523,7 @@
       },
       "useConnectionLog": {
         "logsCopied": "Jurnale copiate",
-        "connectionLog": "Jurnal conexiune ({{count}})",
+        "connectionLog": "Jurnal conexiuni ({{count}})",
         "copyLog": "Copiază jurnalul",
         "waitingForConnection": "Se așteaptă conexiunea…",
         "noLogEntries": "Nu există intrări în jurnal"
@@ -1705,7 +1705,7 @@
       }
     },
     "register": {
-      "remoteDesktop": "Desktop Remote",
+      "remoteDesktop": "Desktop la distanță",
       "telnet": "Telnet"
     },
     "remoteChrome": {
@@ -3070,7 +3070,7 @@
       "cancel": "Anulează",
       "create": "Creează",
       "name": "Nume *",
-      "eGCiPipeline": "ex. Pipeline CI",
+      "eGCiPipeline": "ex. pipeline CI",
       "user": "Utilizator *",
       "noUsersAvailable": "Niciun utilizator disponibil.",
       "expiresAtOptional": "Expiră la (opțional)",
@@ -3405,7 +3405,7 @@
         "keyboard": "Tastatură",
         "keyRowsAndShortcuts": "Rânduri de taste și combinații rapide",
         "security": "Securitate",
-        "appLockFaceIdAnd": "Blocarea aplicației, Face ID și PIN",
+        "appLockFaceIdAnd": "Blocare aplicație, Face ID și PIN",
         "notifications": "Notificări",
         "alertsFromYourServer": "Alerte de la serverul tău",
         "privacyAndUsageStatistics": "Confidențialitate și statistici de utilizare",

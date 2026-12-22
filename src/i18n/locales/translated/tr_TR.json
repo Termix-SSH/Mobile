@@ -10,7 +10,7 @@
     "lockScreen": {
       "cancel": "İptal",
       "tooManyTriesWaitSeconds": "Çok fazla deneme. {{value}} saniye bekleyin",
-      "termixLocked": "Termix Kilitli",
+      "termixLocked": "Termix kilitli",
       "enterYourPinToContinue": "Devam etmek için PIN kodunuzu girin"
     }
   },
@@ -483,21 +483,21 @@
     "connections": "Bağlantılar",
     "shared": {
       "authDialogs": {
-        "twoFactorAuthentication": "İki Faktörlü Kimlik Doğrulama",
+        "twoFactorAuthentication": "İki faktörlü kimlik doğrulama",
         "enterThe6DigitCode": "Kimlik doğrulayıcı uygulamanızdan gelen 6 haneli kodu girin.",
         "cancel": "İptal",
         "verify": "Doğrula",
         "codeExpiresInSGet": "Kod {{totpCountdown}} saniye içinde süresi doluyor, yeni bir kod alın",
-        "warpgateAuthentication": "Warpgate Kimlik Doğrulaması",
+        "warpgateAuthentication": "Warpgate girişi",
         "confirmTheWarpgateAuthenticationUrl": "Warpgate kimlik doğrulama URL'sini ve güvenlik anahtarını onaylayın.",
         "authenticate": "Kimlik doğrula",
         "warpgateUrl": "Warpgate URL'si",
         "securityKeyOptional": "Güvenlik anahtarı (isteğe bağlı)",
-        "authenticationRequired": "Kimlik Doğrulama Gerekli",
+        "authenticationRequired": "Giriş gerekli",
         "thisHostNeedsCredentialsTo": "Bu ana bilgisayara bağlanmak için kimlik bilgileri gerekiyor.",
         "connect": "Bağlan",
         "password": "Şifre",
-        "sshKey": "SSH Anahtarı",
+        "sshKey": "SSH anahtarı",
         "pastePrivateKey": "Özel anahtarı yapıştır",
         "keyPassphraseOptional": "Anahtar parolası (isteğe bağlı)",
         "secondsLeft": "{{totpCountdown}}s kaldı"
@@ -521,7 +521,7 @@
       },
       "useConnectionLog": {
         "logsCopied": "Günlükler kopyalandı",
-        "connectionLog": "Bağlantı Günlüğü ({{count}})",
+        "connectionLog": "Bağlantı günlüğü ({{count}})",
         "copyLog": "Günlüğü kopyala",
         "waitingForConnection": "Bağlantı bekleniyor…",
         "noLogEntries": "Günlük girişi yok"
@@ -841,7 +841,7 @@
     "tunnelCard": {
       "localEndpointCopied": "Yerel uç nokta kopyalandı",
       "tunnel": "Tünel | {{sourcePort}}",
-      "portMapping": "Bağlantı Noktası Eşlemesi",
+      "portMapping": "Bağlantı noktası eşlemesi",
       "connect": "Bağlan",
       "disconnect": "Bağlantıyı Kes",
       "cancel": "İptal",
@@ -1154,7 +1154,7 @@
       "sizeInBytes": "{{size}} ({{bytes}} bayt)"
     },
     "register": {
-      "fileManager": "Dosya Yöneticisi",
+      "fileManager": "Dosya yöneticisi",
       "files": "Dosyalar",
       "browseEditAndMoveFiles": "Dosyalara göz atın, düzenleyin ve taşıyın",
       "files2": "DOSYALAR",
@@ -1193,7 +1193,7 @@
       "trash": "Çöp Kutusu",
       "itemsAreRemovedAfterDays": "Öğeler {{retentionDays}} gün sonra kaldırılır",
       "close": "Kapat",
-      "emptyTrash": "Çöp Kutusunu Boşalt",
+      "emptyTrash": "Çöpü boşalt",
       "trashIsEmpty": "Çöp kutusu boş",
       "restore2": "Geri yükle",
       "deleteForGood2": "Kalıcı olarak sil"
@@ -1373,15 +1373,15 @@
     "register": {
       "enableMetrics": "Metrikleri etkinleştir",
       "cpuMemoryDiskAndNetwork": "SSH üzerinden CPU, bellek, disk ve ağ",
-      "hostMetrics": "Sunucu Metrikleri",
+      "hostMetrics": "Sunucu metrikleri",
       "cpu": "CPU",
       "ram": "RAM",
       "metrics": "Metrikler",
       "cpuMemoryDiskAndNetwork2": "CPU, bellek, disk ve ağ"
     },
     "serverStats": {
-      "hostMetricsThis": "Sunucu Metrikleri | bu {{deviceWord}}",
-      "hostMetrics": "Sunucu Metrikleri",
+      "hostMetricsThis": "Sunucu metrikleri | bu {{deviceWord}}",
+      "hostMetrics": "Sunucu metrikleri",
       "ran": "{{name}} çalıştırıldı",
       "loadingMetrics": "Metrikler yükleniyor...",
       "couldNotReadMetricsFrom": "Bu sunucudan metrikler okunamadı",
@@ -1444,7 +1444,7 @@
         "down": "Aşağı"
       },
       "portsWidget": {
-        "listeningPorts": "Dinleyen Portlar",
+        "listeningPorts": "Dinleyen bağlantı noktaları",
         "noListeningPorts": "Dinleyen port yok",
         "port": "Port",
         "process": "İşlem"
@@ -1696,7 +1696,7 @@
       }
     },
     "register": {
-      "remoteDesktop": "Uzaktan Masaüstü",
+      "remoteDesktop": "Uzak masaüstü",
       "telnet": "Telnet"
     },
     "remoteChrome": {
@@ -2216,7 +2216,7 @@
   },
   "totp": {
     "register": {
-      "twoFactorAuthentication": "İki Faktörlü Kimlik Doğrulama",
+      "twoFactorAuthentication": "İki faktörlü kimlik doğrulama",
       "codesFromAnAuthenticatorApp": "Sunucu hesabınız için kimlik doğrulayıcı uygulamasından kodlar"
     }
   },
@@ -2249,13 +2249,13 @@
   "authentication": {
     "updateRequired": {
       "loadingVersionInformation": "Sürüm bilgileri yükleniyor…",
-      "updateAvailable": "Güncelleme Mevcut",
+      "updateAvailable": "Güncelleme mevcut",
       "aNewerVersionOfThe": "Mobil uygulamanın daha yeni bir sürümü mevcut. Güncelleme yapana kadar bazı özellikler düzgün çalışmayabilir.",
       "installed": "Yüklü",
       "latest": "En Yeni",
       "unknown": "Bilinmiyor",
       "tag": "Etiket",
-      "continueAnyway": "Yine de Devam Et"
+      "continueAnyway": "Yine de devam et"
     }
   },
   "dialogs": {
@@ -3042,7 +3042,7 @@
       "expires": "Bitiş {{expiresAt}}",
       "delete": "Sil {{name}}",
       "keyCreatedCopyItNow": "Anahtar oluşturuldu. Şimdi kopyalayın",
-      "newApiKey2": "Yeni API Anahtarı",
+      "newApiKey2": "Yeni API anahtarı",
       "thisTokenWonTBe": "Bu jeton bir daha gösterilmeyecek.",
       "apiKeyCopied": "API anahtarı kopyalandı",
       "copy": "Kopyala",
@@ -3050,10 +3050,10 @@
       "cancel": "İptal",
       "create": "Oluştur",
       "name": "Ad *",
-      "eGCiPipeline": "örn. CI Pipeline'ı",
+      "eGCiPipeline": "örn. CI hattı",
       "user": "Kullanıcı *",
       "noUsersAvailable": "Kullanılabilir kullanıcı yok.",
-      "expiresAtOptional": "Son Kullanma Tarihi (isteğe bağlı)",
+      "expiresAtOptional": "Bitiş tarihi (isteğe bağlı)",
       "yyyyMmDd": "YYYY/AA/GG",
       "yearMonthDay": "Yıl / Ay / Gün"
     },
@@ -3154,11 +3154,11 @@
       },
       "securityControls": {
         "thePinsDoNotMatch": "PIN kodları eşleşmiyor",
-        "appLockIsOn": "Uygulama Kilidi açık",
-        "turnOffAppLock": "Uygulama Kilidini kapat",
+        "appLockIsOn": "Uygulama kilidi açık",
+        "turnOffAppLock": "Uygulama kilidini kapat",
         "enterYourPinToConfirm": "Onaylamak için PIN kodunuzu girin.",
-        "appLockIsOff": "Uygulama Kilidi kapalı",
-        "appLock": "Uygulama Kilidi",
+        "appLockIsOff": "Uygulama kilidi kapalı",
+        "appLock": "Uygulama kilidi",
         "askForFaceIdTouch": "Uygulamayı açmak için Face ID, Touch ID veya PIN kodu iste",
         "askForAPinTo": "Uygulamayı açmak için PIN kodu iste",
         "pinChanged": "PIN kodu değiştirildi",
@@ -3342,7 +3342,7 @@
         "fontThemeCursorScrollback": "Yazı tipi, tema, imleç, kaydırma geçmişi",
         "keyboard": "Klavye",
         "layoutKeysPresets": "Düzen, tuşlar, hazır ayarlar",
-        "appLock": "Uygulama Kilidi",
+        "appLock": "Uygulama kilidi",
         "askForFaceIdTouch": "Uygulamayı açmak için Face ID, Touch ID veya PIN isteyin",
         "lockAfter": "Kilitleme süresi",
         "howLongTheAppCan": "Uygulamanın kilitlenmeden önce ne kadar süre görünmez kalabileceği",
@@ -3385,7 +3385,7 @@
         "keyboard": "Klavye",
         "keyRowsAndShortcuts": "Tuş sıraları ve kısayollar",
         "security": "Güvenlik",
-        "appLockFaceIdAnd": "Uygulama Kilidi, Face ID ve PIN",
+        "appLockFaceIdAnd": "Uygulama kilidi, Face ID ve PIN",
         "notifications": "Bildirimler",
         "alertsFromYourServer": "Sunucunuzdan gelen uyarılar",
         "privacyAndUsageStatistics": "Gizlilik ve kullanım istatistikleri",
@@ -3449,8 +3449,8 @@
       "createSnippet": "Kod parçası oluştur",
       "askBeforeRunning": "Çalıştırmadan önce sor",
       "confirmBeforeASnippetRuns": "Bir snippet terminalde çalışmadan önce onayla",
-      "editSnippet": "Snippet Düzenle",
-      "newSnippet": "Yeni Snippet",
+      "editSnippet": "Komut parçasını düzenle",
+      "newSnippet": "Yeni komut parçası",
       "cancel": "İptal",
       "save": "Kaydet",
       "create": "Oluştur",
@@ -3471,14 +3471,14 @@
       "edit": "Düzenle",
       "runOnHosts2": "Sunucularda çalıştır",
       "delete2": "Sil",
-      "deleteSnippet": "Snippet Sil",
+      "deleteSnippet": "Komut parçasını sil",
       "deleteThisCannotBeUndone": "\"{{name}}\" silinsin mi? Bu işlem geri alınamaz.",
-      "renameFolder2": "Klasör Adını Değiştir",
+      "renameFolder2": "Klasörü yeniden adlandır",
       "rename": "Yeniden Adlandır",
       "folderName": "Klasör adı",
       "eGSystem": "örn. Sistem",
-      "newFolder": "Yeni Klasör",
-      "deleteFolder2": "Klasörü Sil",
+      "newFolder": "Yeni klasör",
+      "deleteFolder2": "Klasörü sil",
       "deleteSnippetsInThisFolder": "\"{{name}}\" silinsin mi? Bu klasördeki snippetler kategorisiz hale gelecektir.",
       "details": "Ayrıntılar",
       "description": "Açıklama",
@@ -3619,7 +3619,7 @@
       "viewBackupCodes": "Yedek kodları görüntüle",
       "disable2fa": "2FA'yı devre dışı bırak",
       "enable2fa": "2FA'yı etkinleştir",
-      "disableTwoFactorAuthentication": "İki Faktörlü Kimlik Doğrulamayı Devre Dışı Bırak",
+      "disableTwoFactorAuthentication": "İki faktörlü kimlik doğrulamayı devre dışı bırak",
       "enterACodeFromYour": "Onaylamak için doğrulayıcı uygulamanızdan bir kod girin. 2FA'yı istediğiniz zaman tekrar etkinleştirebilirsiniz.",
       "enterYourPasswordToConfirm": "Onaylamak için şifrenizi girin. 2FA'yı istediğiniz zaman tekrar etkinleştirebilirsiniz.",
       "disable": "Devre Dışı Bırak",

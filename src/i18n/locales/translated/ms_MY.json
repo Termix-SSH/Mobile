@@ -10,7 +10,7 @@
     "lockScreen": {
       "cancel": "Batal",
       "tooManyTriesWaitSeconds": "Terlalu banyak percubaan. Tunggu {{value}} saat",
-      "termixLocked": "Termix Dikunci",
+      "termixLocked": "Termix dikunci",
       "enterYourPinToContinue": "Masukkan PIN anda untuk meneruskan"
     }
   },
@@ -481,17 +481,17 @@
     "connections": "Sambungan",
     "shared": {
       "authDialogs": {
-        "twoFactorAuthentication": "Pengesahan Dua Faktor",
+        "twoFactorAuthentication": "Pengesahan dua faktor",
         "enterThe6DigitCode": "Masukkan kod 6 digit dari aplikasi pengesah anda.",
         "cancel": "Batal",
         "verify": "Pengesahan",
         "codeExpiresInSGet": "Kod tamat dalam {{totpCountdown}}s, dapatkan kod baru",
-        "warpgateAuthentication": "Pengesahan Warpgate",
+        "warpgateAuthentication": "Log masuk Warpgate",
         "confirmTheWarpgateAuthenticationUrl": "Sahkan URL pengesahan Warpgate dan kunci keselamatan.",
         "authenticate": "Pengesahan",
         "warpgateUrl": "URL Warpgate",
         "securityKeyOptional": "Kunci keselamatan (pilihan)",
-        "authenticationRequired": "Pengesahan Diperlukan",
+        "authenticationRequired": "Log masuk diperlukan",
         "thisHostNeedsCredentialsTo": "Hos ini memerlukan kelayakan untuk menyambung.",
         "connect": "Sambung",
         "password": "Kata laluan",
@@ -519,7 +519,7 @@
       },
       "useConnectionLog": {
         "logsCopied": "Log ditampal",
-        "connectionLog": "Log Sambungan ({{count}})",
+        "connectionLog": "Log sambungan ({{count}})",
         "copyLog": "Salin log",
         "waitingForConnection": "Menunggu sambungan…",
         "noLogEntries": "Tiada entri log"
@@ -835,7 +835,7 @@
     "tunnelCard": {
       "localEndpointCopied": "Hujung tempatan disalin",
       "tunnel": "Terowong | {{sourcePort}}",
-      "portMapping": "Pemetaan Port",
+      "portMapping": "Pemetaan port",
       "connect": "Sambung",
       "disconnect": "Putuskan sambungan",
       "cancel": "Batal",
@@ -1147,7 +1147,7 @@
       "sizeInBytes": "{{size}} ({{bytes}} bait)"
     },
     "register": {
-      "fileManager": "Pengurus Fail",
+      "fileManager": "Pengurus fail",
       "files": "Fail",
       "browseEditAndMoveFiles": "Layari, sunting dan alihkan fail",
       "files2": "FAIL",
@@ -1186,7 +1186,7 @@
       "trash": "Tong Sampah",
       "itemsAreRemovedAfterDays": "Item akan dipadam selepas {{retentionDays}} hari",
       "close": "Tutup",
-      "emptyTrash": "Kosongkan Tong Sampah",
+      "emptyTrash": "Kosongkan tong sampah",
       "trashIsEmpty": "Tong sampah kosong",
       "restore2": "Pulihkan",
       "deleteForGood2": "Padam sepenuhnya"
@@ -1365,15 +1365,15 @@
     "register": {
       "enableMetrics": "Dayakan metrik",
       "cpuMemoryDiskAndNetwork": "CPU, memori, cakera dan rangkaian melalui SSH",
-      "hostMetrics": "Metrik Hos",
+      "hostMetrics": "Metrik hos",
       "cpu": "CPU",
       "ram": "RAM",
       "metrics": "Metrik",
       "cpuMemoryDiskAndNetwork2": "CPU, memori, cakera dan rangkaian"
     },
     "serverStats": {
-      "hostMetricsThis": "Metrik Hos | {{deviceWord}} ini",
-      "hostMetrics": "Metrik Hos",
+      "hostMetricsThis": "Metrik hos | {{deviceWord}} ini",
+      "hostMetrics": "Metrik hos",
       "ran": "Menjalankan {{name}}",
       "loadingMetrics": "Memuatkan metrik...",
       "couldNotReadMetricsFrom": "Tidak dapat membaca metrik dari hos ini",
@@ -1436,7 +1436,7 @@
         "down": "Turun"
       },
       "portsWidget": {
-        "listeningPorts": "Port Pendengar",
+        "listeningPorts": "Port yang mendengar",
         "noListeningPorts": "Tiada port pendengar",
         "port": "Port",
         "process": "Proses"
@@ -1687,7 +1687,7 @@
       }
     },
     "register": {
-      "remoteDesktop": "Meja Jauh",
+      "remoteDesktop": "Meja jauh",
       "telnet": "Telnet"
     },
     "remoteChrome": {
@@ -2202,7 +2202,7 @@
   },
   "totp": {
     "register": {
-      "twoFactorAuthentication": "Pengesahan Dua Faktor",
+      "twoFactorAuthentication": "Pengesahan dua faktor",
       "codesFromAnAuthenticatorApp": "Kod daripada aplikasi pengesah untuk akaun pelayan anda"
     }
   },
@@ -2235,13 +2235,13 @@
   "authentication": {
     "updateRequired": {
       "loadingVersionInformation": "Memuatkan maklumat versi…",
-      "updateAvailable": "Kemas Kini Tersedia",
+      "updateAvailable": "Kemas kini tersedia",
       "aNewerVersionOfThe": "Versi baharu aplikasi mudah alih tersedia. Sesetengah ciri mungkin tidak berfungsi dengan betul sehingga anda mengemas kini.",
       "installed": "Dipasang",
       "latest": "Terkini",
       "unknown": "Tidak diketahui",
       "tag": "Tag",
-      "continueAnyway": "Teruskan Anyway"
+      "continueAnyway": "Teruskan juga"
     }
   },
   "dialogs": {
@@ -3022,7 +3022,7 @@
       "expires": "Tamat tempoh {{expiresAt}}",
       "delete": "Padam {{name}}",
       "keyCreatedCopyItNow": "Kunci dicipta. Salin sekarang",
-      "newApiKey2": "Kunci API Baharu",
+      "newApiKey2": "Kunci API baharu",
       "thisTokenWonTBe": "Token ini tidak akan dipaparkan lagi.",
       "apiKeyCopied": "Kunci API disalin",
       "copy": "Salin",
@@ -3030,10 +3030,10 @@
       "cancel": "Batal",
       "create": "Cipta",
       "name": "Nama *",
-      "eGCiPipeline": "cth. Saluran CI",
+      "eGCiPipeline": "cth. paip CI",
       "user": "Pengguna *",
       "noUsersAvailable": "Tiada pengguna tersedia.",
-      "expiresAtOptional": "Tamat Tempoh (pilihan)",
+      "expiresAtOptional": "Tamat tempoh pada (pilihan)",
       "yyyyMmDd": "TTTT/BB/HH",
       "yearMonthDay": "Tahun / Bulan / Hari"
     },
@@ -3134,11 +3134,11 @@
       },
       "securityControls": {
         "thePinsDoNotMatch": "PIN tidak sepadan",
-        "appLockIsOn": "Kunci Aplikasi dihidupkan",
-        "turnOffAppLock": "Matikan Kunci Aplikasi",
+        "appLockIsOn": "Kunci aplikasi dihidupkan",
+        "turnOffAppLock": "Matikan kunci aplikasi",
         "enterYourPinToConfirm": "Masukkan PIN anda untuk mengesahkan.",
-        "appLockIsOff": "Kunci Aplikasi dimatikan",
-        "appLock": "Kunci Aplikasi",
+        "appLockIsOff": "Kunci aplikasi dimatikan",
+        "appLock": "Kunci aplikasi",
         "askForFaceIdTouch": "Minta Face ID, Touch ID atau PIN untuk membuka aplikasi",
         "askForAPinTo": "Minta PIN untuk membuka aplikasi",
         "pinChanged": "PIN ditukar",
@@ -3322,7 +3322,7 @@
         "fontThemeCursorScrollback": "Fon, tema, kursor, tatal balik",
         "keyboard": "Papan kekunci",
         "layoutKeysPresets": "Susun atur, kekunci, pratetap",
-        "appLock": "Kunci Aplikasi",
+        "appLock": "Kunci aplikasi",
         "askForFaceIdTouch": "Minta Face ID, Touch ID atau PIN untuk membuka aplikasi",
         "lockAfter": "Kunci selepas",
         "howLongTheAppCan": "Lama aplikasi boleh berada di luar pandangan sebelum dikunci",
@@ -3365,7 +3365,7 @@
         "keyboard": "Papan kekunci",
         "keyRowsAndShortcuts": "Baris kekunci dan pintasan",
         "security": "Keselamatan",
-        "appLockFaceIdAnd": "Kunci Aplikasi, Face ID dan PIN",
+        "appLockFaceIdAnd": "Kunci aplikasi, Face ID dan PIN",
         "notifications": "Pemberitahuan",
         "alertsFromYourServer": "Amaran daripada pelayan anda",
         "privacyAndUsageStatistics": "Privasi dan statistik penggunaan",
@@ -3429,8 +3429,8 @@
       "createSnippet": "Cipta snippet",
       "askBeforeRunning": "Tanya sebelum menjalankan",
       "confirmBeforeASnippetRuns": "Sahkan sebelum snippet dijalankan dalam terminal",
-      "editSnippet": "Sunting Snippet",
-      "newSnippet": "Snippet Baharu",
+      "editSnippet": "Sunting petikan",
+      "newSnippet": "Petikan baharu",
       "cancel": "Batal",
       "save": "Simpan",
       "create": "Cipta",
@@ -3451,14 +3451,14 @@
       "edit": "Sunting",
       "runOnHosts2": "Jalankan pada hos",
       "delete2": "Padam",
-      "deleteSnippet": "Padam Snippet",
+      "deleteSnippet": "Padam petikan",
       "deleteThisCannotBeUndone": "Padam \"{{name}}\"? Tindakan ini tidak boleh dibatalkan.",
-      "renameFolder2": "Tukar Nama Folder",
+      "renameFolder2": "Tukar nama folder",
       "rename": "Tukar Nama",
       "folderName": "Nama folder",
       "eGSystem": "cth. Sistem",
-      "newFolder": "Folder Baharu",
-      "deleteFolder2": "Padam Folder",
+      "newFolder": "Folder baharu",
+      "deleteFolder2": "Padam folder",
       "deleteSnippetsInThisFolder": "Padam \"{{name}}\"? Snippet dalam folder ini akan menjadi tidak dikategorikan.",
       "details": "Butiran",
       "description": "Keterangan",
@@ -3599,7 +3599,7 @@
       "viewBackupCodes": "Lihat kod sandaran",
       "disable2fa": "Lumpuhkan 2FA",
       "enable2fa": "Aktifkan 2FA",
-      "disableTwoFactorAuthentication": "Lumpuhkan Pengesahan Dua Faktor",
+      "disableTwoFactorAuthentication": "Lumpuhkan pengesahan dua faktor",
       "enterACodeFromYour": "Masukkan kod dari aplikasi pengesah anda untuk mengesahkan. Anda boleh mengaktifkan semula 2FA pada bila-bila masa.",
       "enterYourPasswordToConfirm": "Masukkan kata laluan anda untuk mengesahkan. Anda boleh mengaktifkan semula 2FA pada bila-bila masa.",
       "disable": "Lumpuhkan",

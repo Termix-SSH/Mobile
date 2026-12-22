@@ -485,17 +485,17 @@
     "connections": "Везе",
     "shared": {
       "authDialogs": {
-        "twoFactorAuthentication": "Двофакторска аутентификација",
+        "twoFactorAuthentication": "Двостепена аутентификација",
         "enterThe6DigitCode": "Унесите 6-цифрени код из ваше апликације за аутентификацију.",
         "cancel": "Откажи",
         "verify": "Верификуј",
         "codeExpiresInSGet": "Код истиче за {{totpCountdown}}с, добијте нови код",
-        "warpgateAuthentication": "Warpgate аутентификација",
+        "warpgateAuthentication": "Пријава на Warpgate",
         "confirmTheWarpgateAuthenticationUrl": "Потврдите Warpgate URL за аутентификацију и сигурносни кључ.",
         "authenticate": "Аутентификуј",
         "warpgateUrl": "Warpgate URL",
         "securityKeyOptional": "Сигурносни кључ (опционо)",
-        "authenticationRequired": "Потребна је аутентификација",
+        "authenticationRequired": "Потребна је пријава",
         "thisHostNeedsCredentialsTo": "Овом хосту су потребне акредитиве за повезивање.",
         "connect": "Повези",
         "password": "Лозинка",
@@ -523,7 +523,7 @@
       },
       "useConnectionLog": {
         "logsCopied": "Логи су копиране",
-        "connectionLog": "Дневник везе ({{count}})",
+        "connectionLog": "Лог везе ({{count}})",
         "copyLog": "Копирај дневник",
         "waitingForConnection": "Чека се веза…",
         "noLogEntries": "Нема уноса у дневнику"
@@ -1161,7 +1161,7 @@
       "sizeInBytes": "{{size}} ({{bytes}} бајтова)"
     },
     "register": {
-      "fileManager": "Управник датотека",
+      "fileManager": "Менаџер фајлова",
       "files": "Датотеке",
       "browseEditAndMoveFiles": "Прегледај, уређуј и крећите датотеке",
       "files2": "ДАТОТЕКЕ",
@@ -1200,7 +1200,7 @@
       "trash": "Канта за смеће",
       "itemsAreRemovedAfterDays": "Ставке се бришу након {{retentionDays}} дана",
       "close": "Затвори",
-      "emptyTrash": "Испразни канту за смеће",
+      "emptyTrash": "Испразни корпу",
       "trashIsEmpty": "Канта за смеће је празна",
       "restore2": "Врати",
       "deleteForGood2": "Обриши трајно"
@@ -1452,7 +1452,7 @@
         "down": "На доле"
       },
       "portsWidget": {
-        "listeningPorts": "Порти које слушају",
+        "listeningPorts": "Портови који слушају",
         "noListeningPorts": "Нема портова који слушају",
         "port": "Порт",
         "process": "Процес"
@@ -1705,7 +1705,7 @@
       }
     },
     "register": {
-      "remoteDesktop": "Удаљени радни сто",
+      "remoteDesktop": "Далечинска радна површ",
       "telnet": "Telnet"
     },
     "remoteChrome": {
@@ -2230,7 +2230,7 @@
   },
   "totp": {
     "register": {
-      "twoFactorAuthentication": "Двострука аутентификација",
+      "twoFactorAuthentication": "Двостепена аутентификација",
       "codesFromAnAuthenticatorApp": "Кодови из аутентикатор апликације за ваш серверски налог"
     }
   },
@@ -3070,7 +3070,7 @@
       "cancel": "Откажи",
       "create": "Креирај",
       "name": "Назив *",
-      "eGCiPipeline": "нпр. CI Pipeline",
+      "eGCiPipeline": "нпр. CI цевовод",
       "user": "Корисник *",
       "noUsersAvailable": "Нема доступних корисника.",
       "expiresAtOptional": "Истиче (опционо)",
@@ -3362,7 +3362,7 @@
         "fontThemeCursorScrollback": "Фонт, тема, курсор, историја скроловања",
         "keyboard": "Тастатура",
         "layoutKeysPresets": "Распоред, тастери, предлози",
-        "appLock": "Бравица апликације",
+        "appLock": "Закључавање апликације",
         "askForFaceIdTouch": "Затражи Face ID, Touch ID или PIN за отварање апликације",
         "lockAfter": "Закључај после",
         "howLongTheAppCan": "Колко дуго апликација може бити невидљива пре него што се закључа",
@@ -3405,7 +3405,7 @@
         "keyboard": "Тастатура",
         "keyRowsAndShortcuts": "Редови тастера и пречице",
         "security": "Безбедност",
-        "appLockFaceIdAnd": "Блокада апликације, Face ID и PIN",
+        "appLockFaceIdAnd": "Закључавање апликације, Face ID и PIN",
         "notifications": "Обавештења",
         "alertsFromYourServer": "Аларми са вашег сервера",
         "privacyAndUsageStatistics": "Приватност и статистика коришћења",
@@ -3493,12 +3493,12 @@
       "delete2": "Обриши",
       "deleteSnippet": "Обриши фрагмент",
       "deleteThisCannotBeUndone": "Обрисати „{{name}}“? Ово се не може поништити.",
-      "renameFolder2": "Преименуј фасциклу",
+      "renameFolder2": "Преименуј фолдер",
       "rename": "Преименуј",
       "folderName": "Назив фасцикле",
       "eGSystem": "нпр. Систем",
-      "newFolder": "Нова фасцикла",
-      "deleteFolder2": "Обриши фасциклу",
+      "newFolder": "Нови фолдер",
+      "deleteFolder2": "Обриши фолдер",
       "deleteSnippetsInThisFolder": "Обрисати „{{name}}“? Фрагменти у овој фасцикли постаће некатегорисани.",
       "details": "Детаљи",
       "description": "Опис",
@@ -3639,7 +3639,7 @@
       "viewBackupCodes": "Прикажи резервне кодове",
       "disable2fa": "Искључи 2FA",
       "enable2fa": "Укључи 2FA",
-      "disableTwoFactorAuthentication": "Искључи двофакторску аутентификацију",
+      "disableTwoFactorAuthentication": "Онемогући двостепену аутентификацију",
       "enterACodeFromYour": "Унеси код из своје апликације за аутентификацију за потврду. Можеш поново укључити 2FA у било ком тренутку.",
       "enterYourPasswordToConfirm": "Унеси своју лозинку за потврду. Можеш поново укључити 2FA у било ком тренутку.",
       "disable": "Искључи",

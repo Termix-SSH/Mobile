@@ -488,12 +488,12 @@
         "cancel": "Peruuta",
         "verify": "Vahvista",
         "codeExpiresInSGet": "Koodi vanhenee {{totpCountdown}} sekunnissa, hae uusi koodi",
-        "warpgateAuthentication": "Warpgate-tunnistautuminen",
+        "warpgateAuthentication": "Warpgate- kirjautuminen",
         "confirmTheWarpgateAuthenticationUrl": "Vahvista Warpgate-tunnistautumis-URL ja turvaväline.",
         "authenticate": "Tunnista",
         "warpgateUrl": "Warpgate-URL",
         "securityKeyOptional": "Turvaväline (valinnainen)",
-        "authenticationRequired": "Tunnistautuminen vaaditaan",
+        "authenticationRequired": "Kirjautuminen vaaditaan",
         "thisHostNeedsCredentialsTo": "Tähän isäntään yhdistäminen vaatii kirjautumistiedot.",
         "connect": "Yhdistä",
         "password": "Salasana",
@@ -1373,15 +1373,15 @@
     "register": {
       "enableMetrics": "Ota mittaristot käyttöön",
       "cpuMemoryDiskAndNetwork": "Suoritin, muisti, levy ja verkko SSH:n kautta",
-      "hostMetrics": "Isäntälaitteen mittaristot",
+      "hostMetrics": "Isäntämetriikat",
       "cpu": "Suoritin",
       "ram": "RAM",
       "metrics": "Mittaristot",
       "cpuMemoryDiskAndNetwork2": "Suoritin, muisti, levy ja verkko"
     },
     "serverStats": {
-      "hostMetricsThis": "Isäntälaitteen mittaristot | tämä {{deviceWord}}",
-      "hostMetrics": "Isäntälaitteen mittaristot",
+      "hostMetricsThis": "Isäntämetriikat | tämä {{deviceWord}}",
+      "hostMetrics": "Isäntämetriikat",
       "ran": "Suoritettu {{name}}",
       "loadingMetrics": "Ladataan mittaristoja...",
       "couldNotReadMetricsFrom": "Mittaristoja ei voitu lukea tästä isäntälaitteesta",
@@ -1696,7 +1696,7 @@
       }
     },
     "register": {
-      "remoteDesktop": "Kaukokatselu",
+      "remoteDesktop": "Etätyöpöytä",
       "telnet": "Telnet"
     },
     "remoteChrome": {
@@ -3155,7 +3155,7 @@
       "securityControls": {
         "thePinsDoNotMatch": "PIN-koodit eivät täsmää",
         "appLockIsOn": "Sovelluksen lukitus on päällä",
-        "turnOffAppLock": "Ota sovelluksen lukitus pois päältä",
+        "turnOffAppLock": "Poista sovelluksen lukitus käytöstä",
         "enterYourPinToConfirm": "Syötä PIN-koodisi vahvistaaksesi.",
         "appLockIsOff": "Sovelluksen lukitus on pois päältä",
         "appLock": "Sovelluksen lukitus",
@@ -3619,7 +3619,7 @@
       "viewBackupCodes": "Näytä varmuuskoodit",
       "disable2fa": "Poista 2FA käytöstä",
       "enable2fa": "Ota 2FA käyttöön",
-      "disableTwoFactorAuthentication": "Poista kaksivaiheinen todennus käytöstä",
+      "disableTwoFactorAuthentication": "Poista kaksivaiheinen tunnistautuminen käytöstä",
       "enterACodeFromYour": "Syötä koodi todennussovelluksestasi vahvistaaksesi. Voit ottaa 2FA:n uudelleen käyttöön milloin tahansa.",
       "enterYourPasswordToConfirm": "Syötä salasanasi vahvistaaksesi. Voit ottaa 2FA:n uudelleen käyttöön milloin tahansa.",
       "disable": "Poista käytöstä",

@@ -10,7 +10,7 @@
     "lockScreen": {
       "cancel": "Anuluj",
       "tooManyTriesWaitSeconds": "Zbyt wiele prób. Poczekaj {{value}} sekund",
-      "termixLocked": "Termix zablokowany",
+      "termixLocked": "Termix jest zablokowany",
       "enterYourPinToContinue": "Wprowadź PIN, aby kontynuować"
     }
   },
@@ -492,12 +492,12 @@
         "cancel": "Anuluj",
         "verify": "Zweryfikuj",
         "codeExpiresInSGet": "Kod wygasa za {{totpCountdown}} s, pobierz nowy kod",
-        "warpgateAuthentication": "Uwierzytelnianie Warpgate",
+        "warpgateAuthentication": "Logowanie do Warpgate",
         "confirmTheWarpgateAuthenticationUrl": "Potwierdź adres URL uwierzytelniania Warpgate i klucz bezpieczeństwa.",
         "authenticate": "Uwierzytelnij",
         "warpgateUrl": "Adres URL Warpgate",
         "securityKeyOptional": "Klucz bezpieczeństwa (opcjonalnie)",
-        "authenticationRequired": "Wymagane uwierzytelnienie",
+        "authenticationRequired": "Wymagane logowanie",
         "thisHostNeedsCredentialsTo": "Ten host wymaga danych logowania do połączenia.",
         "connect": "Połącz",
         "password": "Hasło",
@@ -1714,7 +1714,7 @@
       }
     },
     "register": {
-      "remoteDesktop": "Pulpit zdalny",
+      "remoteDesktop": "Zdalny pulpit",
       "telnet": "Telnet"
     },
     "remoteChrome": {

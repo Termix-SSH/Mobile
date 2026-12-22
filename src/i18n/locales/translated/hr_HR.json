@@ -490,12 +490,12 @@
         "cancel": "Otkaži",
         "verify": "Provjeri",
         "codeExpiresInSGet": "Kod istječe za {{totpCountdown}} s, zatražite novi kod",
-        "warpgateAuthentication": "Warpgate autentifikacija",
+        "warpgateAuthentication": "Prijava putem Warpgatea",
         "confirmTheWarpgateAuthenticationUrl": "Potvrdite Warpgate URL za autentifikaciju i sigurnosni ključ.",
         "authenticate": "Autentificiraj",
         "warpgateUrl": "Warpgate URL",
         "securityKeyOptional": "Sigurnosni ključ (opcionalno)",
-        "authenticationRequired": "Potrebna je autentifikacija",
+        "authenticationRequired": "Potrebna je prijava",
         "thisHostNeedsCredentialsTo": "Ovaj host zahtijeva vjerodajnice za povezivanje.",
         "connect": "Poveži",
         "password": "Lozinka",
@@ -1200,7 +1200,7 @@
       "trash": "Smeće",
       "itemsAreRemovedAfterDays": "Stavke se brišu nakon {{retentionDays}} dana",
       "close": "Zatvori",
-      "emptyTrash": "Očisti smeće",
+      "emptyTrash": "Isprazni smeće",
       "trashIsEmpty": "Smeće je prazno",
       "restore2": "Vrati",
       "deleteForGood2": "Trajno obriši"
@@ -1452,7 +1452,7 @@
         "down": "Dolje"
       },
       "portsWidget": {
-        "listeningPorts": "Portovi za slušanje",
+        "listeningPorts": "Portovi koji slušaju",
         "noListeningPorts": "Nema portova za slušanje",
         "port": "Port",
         "process": "Proces"
@@ -1705,7 +1705,7 @@
       }
     },
     "register": {
-      "remoteDesktop": "Udaljeni zaslon",
+      "remoteDesktop": "Udaljena radna površina",
       "telnet": "Telnet"
     },
     "remoteChrome": {
@@ -3070,10 +3070,10 @@
       "cancel": "Otkaži",
       "create": "Stvori",
       "name": "Naziv *",
-      "eGCiPipeline": "npr. CI Pipeline",
+      "eGCiPipeline": "npr. CI pipeline",
       "user": "Korisnik *",
       "noUsersAvailable": "Nema dostupnih korisnika.",
-      "expiresAtOptional": "Ističe (opcionalno)",
+      "expiresAtOptional": "Ističe se (opcionalno)",
       "yyyyMmDd": "GGGG/MM/DD",
       "yearMonthDay": "Godina / Mjesec / Dan"
     },
@@ -3491,14 +3491,14 @@
       "edit": "Uredi",
       "runOnHosts2": "Izvrši na hostovima",
       "delete2": "Obriši",
-      "deleteSnippet": "Obriši isječak",
+      "deleteSnippet": "Izbriši isječak",
       "deleteThisCannotBeUndone": "Obriši „{{name}}“? Ovo se ne može poništiti.",
       "renameFolder2": "Preimenuj mapu",
       "rename": "Preimenuj",
       "folderName": "Naziv mape",
       "eGSystem": "npr. Sustav",
       "newFolder": "Nova mapa",
-      "deleteFolder2": "Obriši mapu",
+      "deleteFolder2": "Izbriši mapu",
       "deleteSnippetsInThisFolder": "Obriši „{{name}}“? Isječci u ovoj mapi postat će nekategorizirani.",
       "details": "Detalji",
       "description": "Opis",

@@ -487,17 +487,17 @@
     "connections": "Připojení",
     "shared": {
       "authDialogs": {
-        "twoFactorAuthentication": "Dvoufázové ověřování",
+        "twoFactorAuthentication": "Dvoufázové ověření",
         "enterThe6DigitCode": "Zadejte 6místný kód z vaší aplikace pro ověřování.",
         "cancel": "Zrušit",
         "verify": "Ověřit",
         "codeExpiresInSGet": "Kód vyprší za {{totpCountdown}} s, získat nový kód",
-        "warpgateAuthentication": "Ověřování Warpgate",
+        "warpgateAuthentication": "Přihlášení do Warpgate",
         "confirmTheWarpgateAuthenticationUrl": "Potvrďte URL adresu pro ověřování Warpgate a bezpečnostní klíč.",
         "authenticate": "Ověřit",
         "warpgateUrl": "URL adresa Warpgate",
         "securityKeyOptional": "Bezpečnostní klíč (volitelné)",
-        "authenticationRequired": "Požadováno ověření",
+        "authenticationRequired": "Je vyžadováno přihlášení",
         "thisHostNeedsCredentialsTo": "Tento hostitel vyžaduje přihlašovací údaje pro připojení.",
         "connect": "Připojit",
         "password": "Heslo",
@@ -1207,7 +1207,7 @@
       "trash": "Koš",
       "itemsAreRemovedAfterDays": "Položky jsou odstraněny po {{retentionDays}} dnech",
       "close": "Zavřít",
-      "emptyTrash": "Vyprázdnit koš",
+      "emptyTrash": "Vymazat koš",
       "trashIsEmpty": "Koš je prázdný",
       "restore2": "Obnovit",
       "deleteForGood2": "Trvale smazat"
@@ -2244,7 +2244,7 @@
   },
   "totp": {
     "register": {
-      "twoFactorAuthentication": "Dvoufázové ověřování",
+      "twoFactorAuthentication": "Dvoufázové ověření",
       "codesFromAnAuthenticatorApp": "Kódy z autentizační aplikace pro váš serverový účet"
     }
   },
@@ -2277,7 +2277,7 @@
   "authentication": {
     "updateRequired": {
       "loadingVersionInformation": "Načítání informací o verzi…",
-      "updateAvailable": "Dostupná aktualizace",
+      "updateAvailable": "Je k dispozici aktualizace",
       "aNewerVersionOfThe": "Je dostupná novější verze mobilní aplikace. Některé funkce mohou fungovat nesprávně, dokud neaktualizujete.",
       "installed": "Nainstalováno",
       "latest": "Nejnovější",
@@ -3090,10 +3090,10 @@
       "cancel": "Zrušit",
       "create": "Vytvořit",
       "name": "Název *",
-      "eGCiPipeline": "např. CI Pipeline",
+      "eGCiPipeline": "např. CI pipeline",
       "user": "Uživatel *",
       "noUsersAvailable": "Žádní uživatelé nejsou k dispozici.",
-      "expiresAtOptional": "Platnost do (volitelné)",
+      "expiresAtOptional": "Vyprší (volitelné)",
       "yyyyMmDd": "RRRR/MM/DD",
       "yearMonthDay": "Rok / Měsíc / Den"
     },
@@ -3194,11 +3194,11 @@
       },
       "securityControls": {
         "thePinsDoNotMatch": "PINy se neshodují",
-        "appLockIsOn": "Odemknutí aplikace je zapnuto",
-        "turnOffAppLock": "Vypnout odemknutí aplikace",
+        "appLockIsOn": "Zámek aplikace je zapnutý",
+        "turnOffAppLock": "Vypnout zámek aplikace",
         "enterYourPinToConfirm": "Pro potvrzení zadejte svůj PIN.",
-        "appLockIsOff": "Odemknutí aplikace je vypnuto",
-        "appLock": "Odemknutí aplikace",
+        "appLockIsOff": "Zámek aplikace je vypnutý",
+        "appLock": "Zámek aplikace",
         "askForFaceIdTouch": "Požádat o Face ID, Touch ID nebo PIN pro otevření aplikace",
         "askForAPinTo": "Požádat o PIN pro otevření aplikace",
         "pinChanged": "PIN změněn",
@@ -3659,7 +3659,7 @@
       "viewBackupCodes": "Zobrazit záložní kódy",
       "disable2fa": "Zakázat 2FA",
       "enable2fa": "Povolit 2FA",
-      "disableTwoFactorAuthentication": "Zakázat dvoufázové ověřování",
+      "disableTwoFactorAuthentication": "Zakázat dvoufázové ověření",
       "enterACodeFromYour": "Zadejte kód z vaší ověřovací aplikace pro potvrzení. 2FA můžete kdykoli znovu povolit.",
       "enterYourPasswordToConfirm": "Zadejte své heslo pro potvrzení. 2FA můžete kdykoli znovu povolit.",
       "disable": "Zakázat",

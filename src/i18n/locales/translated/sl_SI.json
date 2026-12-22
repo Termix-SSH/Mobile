@@ -492,12 +492,12 @@
         "cancel": "Prekliči",
         "verify": "Preveri",
         "codeExpiresInSGet": "Koda poteče čez {{totpCountdown}} s, pridobite svežo kodo",
-        "warpgateAuthentication": "Preverjanje identitete Warpgate",
+        "warpgateAuthentication": "Prijava v Warpgate",
         "confirmTheWarpgateAuthenticationUrl": "Potrdite URL za preverjanje identitete Warpgate in varnostni ključ.",
         "authenticate": "Preveri identiteto",
         "warpgateUrl": "URL Warpgate",
         "securityKeyOptional": "Varnostni ključ (izbirno)",
-        "authenticationRequired": "Zahtevano preverjanje identitete",
+        "authenticationRequired": "Potrebna je prijava",
         "thisHostNeedsCredentialsTo": "Ta gostitelj zahteva poverilnice za povezavo.",
         "connect": "Poveži",
         "password": "Geslo",
@@ -1207,7 +1207,7 @@
       "trash": "Smetnjak",
       "itemsAreRemovedAfterDays": "Predmeti se odstranijo po {{retentionDays}} dneh",
       "close": "Zapri",
-      "emptyTrash": "Izprazni smetnjak",
+      "emptyTrash": "Izprazni smeti",
       "trashIsEmpty": "Smetnjak je prazen",
       "restore2": "Obnovi",
       "deleteForGood2": "Trajno izbriši"
@@ -1460,7 +1460,7 @@
         "down": "Spuščanje"
       },
       "portsWidget": {
-        "listeningPorts": "Poslušajoči porti",
+        "listeningPorts": "Poslušajoča vrata",
         "noListeningPorts": "Ni poslušajočih portov",
         "port": "Vrata",
         "process": "Postopek"
@@ -1714,7 +1714,7 @@
       }
     },
     "register": {
-      "remoteDesktop": "Oddaljeno namizje",
+      "remoteDesktop": "Oddaljena namizna površina",
       "telnet": "Telnet"
     },
     "remoteChrome": {
@@ -2244,7 +2244,7 @@
   },
   "totp": {
     "register": {
-      "twoFactorAuthentication": "Dvofaktorska preverjanje",
+      "twoFactorAuthentication": "Dvofaktorska preverjanje identitete",
       "codesFromAnAuthenticatorApp": "Kode iz aplikacije za preverjanje pristnosti za vaš račun na strežniku"
     }
   },
@@ -2283,7 +2283,7 @@
       "latest": "Najnovejše",
       "unknown": "Neznano",
       "tag": "Oznaka",
-      "continueAnyway": "Vendar nadaljuj"
+      "continueAnyway": "Nadaljuj kljub temu"
     }
   },
   "dialogs": {
@@ -3093,7 +3093,7 @@
       "eGCiPipeline": "npr. CI cevovod",
       "user": "Uporabnik *",
       "noUsersAvailable": "Ni na voljo uporabnikov.",
-      "expiresAtOptional": "Potek veljavnosti (izbirno)",
+      "expiresAtOptional": "Poteče (izbirno)",
       "yyyyMmDd": "LLLL/MM/DD",
       "yearMonthDay": "Leto / Mesec / Dan"
     },
@@ -3382,7 +3382,7 @@
         "fontThemeCursorScrollback": "Pisava, tema, kazalec, pomikanje nazaj",
         "keyboard": "Tipkovnica",
         "layoutKeysPresets": "Razporeditev, tipke, prednastavitve",
-        "appLock": "Zaklep aplikacije",
+        "appLock": "Zaklepanje aplikacije",
         "askForFaceIdTouch": "Zahtevaj Face ID, Touch ID ali PIN za odpiranje aplikacije",
         "lockAfter": "Zakleni po",
         "howLongTheAppCan": "Kako dolgo lahko aplikacija ostane izven vidnega polja, preden se zaklene",
@@ -3489,8 +3489,8 @@
       "createSnippet": "Ustvari odlomek",
       "askBeforeRunning": "Vprašaj pred zagonom",
       "confirmBeforeASnippetRuns": "Potrdi preden se odloček izvede v terminalu",
-      "editSnippet": "Uredi odloček",
-      "newSnippet": "Nov odloček",
+      "editSnippet": "Uredi odlomek",
+      "newSnippet": "Nov odlomek",
       "cancel": "Prekliči",
       "save": "Shrani",
       "create": "Ustvari",
@@ -3511,7 +3511,7 @@
       "edit": "Uredi",
       "runOnHosts2": "Izvedi na gostiteljih",
       "delete2": "Izbriši",
-      "deleteSnippet": "Izbriši odloček",
+      "deleteSnippet": "Izbriši odlomek",
       "deleteThisCannotBeUndone": "Izbriši \"{{name}}\"? Tega ni mogoče razveljaviti.",
       "renameFolder2": "Preimenuj mapo",
       "rename": "Preimenuj",
@@ -3659,7 +3659,7 @@
       "viewBackupCodes": "Prikaži rezervne kode",
       "disable2fa": "Onemogoči 2FA",
       "enable2fa": "Omogoči 2FA",
-      "disableTwoFactorAuthentication": "Onemogoči dvofaktorsko preverjanje",
+      "disableTwoFactorAuthentication": "Onemogoči dvofaktorsko preverjanje identitete",
       "enterACodeFromYour": "Vnesite kodo iz svoje aplikacije za preverjanje za potrditev. 2FA lahko kadarkoli znova omogočite.",
       "enterYourPasswordToConfirm": "Vnesite svoje geslo za potrditev. 2FA lahko kadarkoli znova omogočite.",
       "disable": "Onemogoči",

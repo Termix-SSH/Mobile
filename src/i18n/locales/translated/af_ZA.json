@@ -10,7 +10,7 @@
     "lockScreen": {
       "cancel": "Kanselleer",
       "tooManyTriesWaitSeconds": "Te veel pogings. Wag {{value}} sekondes",
-      "termixLocked": "Termix Gesluit",
+      "termixLocked": "Termix is vasgekeer",
       "enterYourPinToContinue": "Voer jou PIN in om voort te gaan"
     }
   },
@@ -483,17 +483,17 @@
     "connections": "Verbindings",
     "shared": {
       "authDialogs": {
-        "twoFactorAuthentication": "Twee-faktor-verifikasie",
+        "twoFactorAuthentication": "Tweefaktor-verifikasie",
         "enterThe6DigitCode": "Voer die 6-syfer kode in van jou verifikasie-toepassing.",
         "cancel": "Kanselleer",
         "verify": "Verifieer",
         "codeExpiresInSGet": "Kode verval in {{totpCountdown}}s, kry 'n nuwe kode",
-        "warpgateAuthentication": "Warpgate-verifikasie",
+        "warpgateAuthentication": "Warpgate-aanmelding",
         "confirmTheWarpgateAuthenticationUrl": "Bevestig die Warpgate-verifikasie-URL en sekuriteitsleutel.",
         "authenticate": "Verifieer",
         "warpgateUrl": "Warpgate-URL",
         "securityKeyOptional": "Sekuriteitsleutel (opsioneel)",
-        "authenticationRequired": "Verifikasie Vereis",
+        "authenticationRequired": "Aanmelding vereis",
         "thisHostNeedsCredentialsTo": "Hierdie gasheer vereis geloofsbriewe om te verbind.",
         "connect": "Verbind",
         "password": "Wagwoord",
@@ -1193,7 +1193,7 @@
       "trash": "Prulbak",
       "itemsAreRemovedAfterDays": "Items word na {{retentionDays}} dae verwyder",
       "close": "Maak toe",
-      "emptyTrash": "Maak Prulbak Leeg",
+      "emptyTrash": "Maak rommelkas leeg",
       "trashIsEmpty": "Prulbak is leeg",
       "restore2": "Herstel",
       "deleteForGood2": "Verwyder permanent"
@@ -1373,15 +1373,15 @@
     "register": {
       "enableMetrics": "Aktiveer metrieke",
       "cpuMemoryDiskAndNetwork": "CPU, geheue, skyf en netwerk oor SSH",
-      "hostMetrics": "Gasheer Metrieke",
+      "hostMetrics": "Gasheer-metriek",
       "cpu": "CPU",
       "ram": "RAM",
       "metrics": "Metrieke",
       "cpuMemoryDiskAndNetwork2": "CPU, geheue, skyf en netwerk"
     },
     "serverStats": {
-      "hostMetricsThis": "Gasheer Metrieke | hierdie {{deviceWord}}",
-      "hostMetrics": "Gasheer Metrieke",
+      "hostMetricsThis": "Gasheer-metriek | hierdie {{deviceWord}}",
+      "hostMetrics": "Gasheer-metriek",
       "ran": "Het {{name}} uitgevoer",
       "loadingMetrics": "Laai metrieke...",
       "couldNotReadMetricsFrom": "Kon nie metrieke van hierdie gasheer lees nie",
@@ -1444,7 +1444,7 @@
         "down": "Af"
       },
       "portsWidget": {
-        "listeningPorts": "Luisterende Poorte",
+        "listeningPorts": "Luisterende poorte",
         "noListeningPorts": "Geen luisterende poorte nie",
         "port": "Poort",
         "process": "Proses"
@@ -1696,7 +1696,7 @@
       }
     },
     "register": {
-      "remoteDesktop": "Afgeleë Bureblad",
+      "remoteDesktop": "Afstandsbureaublad",
       "telnet": "Telnet"
     },
     "remoteChrome": {
@@ -2249,13 +2249,13 @@
   "authentication": {
     "updateRequired": {
       "loadingVersionInformation": "Laai weergaweinligting…",
-      "updateAvailable": "Opdatering Beskikbaar",
+      "updateAvailable": "Opdatering beskikbaar",
       "aNewerVersionOfThe": "Daar is 'n nuwer weergawe van die mobiele toepassing beskikbaar. Sommige kenmerke mag nie korrek werk nie totdat jy opdateer.",
       "installed": "Geïnstalleer",
       "latest": "Nuutste",
       "unknown": "Onbekend",
       "tag": "Etiket",
-      "continueAnyway": "Gaan Tog voort"
+      "continueAnyway": "Gaan tog voort"
     }
   },
   "dialogs": {
@@ -3154,11 +3154,11 @@
       },
       "securityControls": {
         "thePinsDoNotMatch": "Die PINs stem nie ooreen nie",
-        "appLockIsOn": "App Slot is aan",
-        "turnOffAppLock": "Skakel App Slot af",
+        "appLockIsOn": "App-vasker is aan",
+        "turnOffAppLock": "Skakel app-vasker af",
         "enterYourPinToConfirm": "Voer jou PIN in om te bevestig.",
-        "appLockIsOff": "App Slot is af",
-        "appLock": "App Slot",
+        "appLockIsOff": "App-vasker is af",
+        "appLock": "App-vasker",
         "askForFaceIdTouch": "Vra vir Face ID, Touch ID of 'n PIN om die app oop te maak",
         "askForAPinTo": "Vra vir 'n PIN om die app oop te maak",
         "pinChanged": "PIN verander",
@@ -3342,7 +3342,7 @@
         "fontThemeCursorScrollback": "Lettertipe, tema, cursor, terugrol",
         "keyboard": "Toetsbord",
         "layoutKeysPresets": "Uitleg, sleutels, voorinstellings",
-        "appLock": "App Slot",
+        "appLock": "App-vasker",
         "askForFaceIdTouch": "Vra vir Face ID, Touch ID of 'n PIN om die app oop te maak",
         "lockAfter": "Slot na",
         "howLongTheAppCan": "Hoe lank die app uit sig kan wees voordat dit sluit",
@@ -3385,7 +3385,7 @@
         "keyboard": "Toetsbord",
         "keyRowsAndShortcuts": "Sleutel rye en kortpaaie",
         "security": "Veiligheid",
-        "appLockFaceIdAnd": "App Sluiting, Face ID en PIN",
+        "appLockFaceIdAnd": "App-vasker, Face ID en PIN",
         "notifications": "Kennisgewings",
         "alertsFromYourServer": "Waarskuwings van jou bediener",
         "privacyAndUsageStatistics": "Privaatheid en gebruik statistieke",
@@ -3449,8 +3449,8 @@
       "createSnippet": "Skep snit",
       "askBeforeRunning": "Vra voor uitvoering",
       "confirmBeforeASnippetRuns": "Bevestig voordat 'n snit in die terminaal uitvoer",
-      "editSnippet": "Wysig snit",
-      "newSnippet": "Nuwe snit",
+      "editSnippet": "Redigeer fragment",
+      "newSnippet": "Nuwe fragment",
       "cancel": "Kanselleer",
       "save": "Stoor",
       "create": "Skep",
@@ -3471,14 +3471,14 @@
       "edit": "Wysig",
       "runOnHosts2": "Voer uit op hoste",
       "delete2": "Vee uit",
-      "deleteSnippet": "Vee snit uit",
+      "deleteSnippet": "Verwyder fragment",
       "deleteThisCannotBeUndone": "Vee \"{{name}}\" uit? Dit kan nie ongedaan gemaak word nie.",
       "renameFolder2": "Hernoem gids",
       "rename": "Hernoem",
       "folderName": "Gidsnaam",
       "eGSystem": "bv. Stelsel",
       "newFolder": "Nuwe gids",
-      "deleteFolder2": "Vee gids uit",
+      "deleteFolder2": "Verwyder gids",
       "deleteSnippetsInThisFolder": "Vee \"{{name}}\" uit? Snite in hierdie gids sal ongekategoriseerd word.",
       "details": "Besonderhede",
       "description": "Beskrywing",
@@ -3619,7 +3619,7 @@
       "viewBackupCodes": "Besigtig rugsteunkodes",
       "disable2fa": "Deaktiveer 2FA",
       "enable2fa": "Aktiveer 2FA",
-      "disableTwoFactorAuthentication": "Deaktiveer Twee-Faktor-Verifikasie",
+      "disableTwoFactorAuthentication": "Deaktiveer tweefaktor-verifikasie",
       "enterACodeFromYour": "Voer 'n kode in van jou verifikasie-app om te bevestig. Jy kan 2FA te eniger tyd weer aktiveer.",
       "enterYourPasswordToConfirm": "Voer jou wagwoord in om te bevestig. Jy kan 2FA te eniger tyd weer aktiveer.",
       "disable": "Deaktiveer",

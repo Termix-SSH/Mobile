@@ -492,12 +492,12 @@
         "cancel": "Zrušiť",
         "verify": "Overiť",
         "codeExpiresInSGet": "Kód vyprší za {{totpCountdown}} s, získať nový kód",
-        "warpgateAuthentication": "Overenie Warpgate",
+        "warpgateAuthentication": "Prihlásenie do Warpgate",
         "confirmTheWarpgateAuthenticationUrl": "Potvrďte URL adresu overenia Warpgate a bezpečnostný kľúč.",
         "authenticate": "Overiť",
         "warpgateUrl": "URL adresa Warpgate",
         "securityKeyOptional": "Bezpečnostný kľúč (voliteľné)",
-        "authenticationRequired": "Vyžaduje sa overenie",
+        "authenticationRequired": "Vyžaduje sa prihlásenie",
         "thisHostNeedsCredentialsTo": "Tento hostiteľ vyžaduje prihlasovacie údaje na pripojenie.",
         "connect": "Pripojiť",
         "password": "Heslo",
@@ -525,7 +525,7 @@
       },
       "useConnectionLog": {
         "logsCopied": "Protokóly skopírované",
-        "connectionLog": "Protokol pripojenia ({{count}})",
+        "connectionLog": "Protokol pripojení ({{count}})",
         "copyLog": "Kopírovať protokol",
         "waitingForConnection": "Čaká sa na pripojenie…",
         "noLogEntries": "Žiadne záznamy v protokole"
@@ -2244,7 +2244,7 @@
   },
   "totp": {
     "register": {
-      "twoFactorAuthentication": "Dvojfaktorové overovanie",
+      "twoFactorAuthentication": "Dvojfaktorové overenie",
       "codesFromAnAuthenticatorApp": "Kódy z aplikácie na overovanie pre váš serverový účet"
     }
   },
@@ -3090,7 +3090,7 @@
       "cancel": "Zrušiť",
       "create": "Vytvoriť",
       "name": "Názov *",
-      "eGCiPipeline": "napr. CI Pipeline",
+      "eGCiPipeline": "napr. CI pipeline",
       "user": "Používateľ *",
       "noUsersAvailable": "Žiadny používateľ nie je k dispozícii.",
       "expiresAtOptional": "Platnosť do (voliteľné)",
@@ -3489,8 +3489,8 @@
       "createSnippet": "Vytvoriť útržok",
       "askBeforeRunning": "Opýtať sa pred spustením",
       "confirmBeforeASnippetRuns": "Potvrdiť pred spustením útržku v termináli",
-      "editSnippet": "Upraviť útržok",
-      "newSnippet": "Nový útržok",
+      "editSnippet": "Upraviť úryvok",
+      "newSnippet": "Nový úryvok",
       "cancel": "Zrušiť",
       "save": "Uložiť",
       "create": "Vytvoriť",
@@ -3511,7 +3511,7 @@
       "edit": "Upraviť",
       "runOnHosts2": "Spustiť na hostiteľských serveroch",
       "delete2": "Odstrániť",
-      "deleteSnippet": "Odstrániť útržok",
+      "deleteSnippet": "Odstrániť úryvok",
       "deleteThisCannotBeUndone": "Odstrániť „{{name}}“? Túto akciu nie je možné vrátiť späť.",
       "renameFolder2": "Premenovať priečinok",
       "rename": "Premenovať",

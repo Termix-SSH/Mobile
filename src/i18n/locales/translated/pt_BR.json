@@ -10,7 +10,7 @@
     "lockScreen": {
       "cancel": "Cancelar",
       "tooManyTriesWaitSeconds": "Muitas tentativas. Aguarde {{value}} segundos",
-      "termixLocked": "Termix Bloqueado",
+      "termixLocked": "Termix está bloqueado",
       "enterYourPinToContinue": "Digite seu PIN para continuar"
     }
   },
@@ -485,17 +485,17 @@
     "connections": "Conexões",
     "shared": {
       "authDialogs": {
-        "twoFactorAuthentication": "Autenticação de Dois Fatores",
+        "twoFactorAuthentication": "Autenticação de dois fatores",
         "enterThe6DigitCode": "Insira o código de 6 dígitos do seu aplicativo autenticador.",
         "cancel": "Cancelar",
         "verify": "Verificar",
         "codeExpiresInSGet": "O código expira em {{totpCountdown}}s, obter um novo código",
-        "warpgateAuthentication": "Autenticação Warpgate",
+        "warpgateAuthentication": "Login no Warpgate",
         "confirmTheWarpgateAuthenticationUrl": "Confirme a URL de autenticação do Warpgate e a chave de segurança.",
         "authenticate": "Autenticar",
         "warpgateUrl": "URL do Warpgate",
         "securityKeyOptional": "Chave de segurança (opcional)",
-        "authenticationRequired": "Autenticação Necessária",
+        "authenticationRequired": "Login necessário",
         "thisHostNeedsCredentialsTo": "Este host precisa de credenciais para conectar.",
         "connect": "Conectar",
         "password": "Senha",
@@ -523,7 +523,7 @@
       },
       "useConnectionLog": {
         "logsCopied": "Logs copiados",
-        "connectionLog": "Log de conexão ({{count}})",
+        "connectionLog": "Registro de conexão ({{count}})",
         "copyLog": "Copiar log",
         "waitingForConnection": "Aguardando conexão…",
         "noLogEntries": "Nenhuma entrada no log"
@@ -847,7 +847,7 @@
     "tunnelCard": {
       "localEndpointCopied": "Endpoint local copiado",
       "tunnel": "Túnel | {{sourcePort}}",
-      "portMapping": "Mapeamento de Porta",
+      "portMapping": "Mapeamento de portas",
       "connect": "Conectar",
       "disconnect": "Desconectar",
       "cancel": "Cancelar",
@@ -1200,7 +1200,7 @@
       "trash": "Lixeira",
       "itemsAreRemovedAfterDays": "Os itens são removidos após {{retentionDays}} dias",
       "close": "Fechar",
-      "emptyTrash": "Esvaziar Lixeira",
+      "emptyTrash": "Esvaziar lixeira",
       "trashIsEmpty": "A lixeira está vazia",
       "restore2": "Restaurar",
       "deleteForGood2": "Excluir permanentemente"
@@ -1381,15 +1381,15 @@
     "register": {
       "enableMetrics": "Ativar métricas",
       "cpuMemoryDiskAndNetwork": "CPU, memória, disco e rede via SSH",
-      "hostMetrics": "Métricas do Host",
+      "hostMetrics": "Métricas do host",
       "cpu": "CPU",
       "ram": "RAM",
       "metrics": "Métricas",
       "cpuMemoryDiskAndNetwork2": "CPU, memória, disco e rede"
     },
     "serverStats": {
-      "hostMetricsThis": "Métricas do Host | este {{deviceWord}}",
-      "hostMetrics": "Métricas do Host",
+      "hostMetricsThis": "Métricas do host | este {{deviceWord}}",
+      "hostMetrics": "Métricas do host",
       "ran": "Executou {{name}}",
       "loadingMetrics": "Carregando métricas...",
       "couldNotReadMetricsFrom": "Não foi possível ler as métricas deste host",
@@ -1452,7 +1452,7 @@
         "down": "Download"
       },
       "portsWidget": {
-        "listeningPorts": "Portas de Escuta",
+        "listeningPorts": "Portas em escuta",
         "noListeningPorts": "Nenhuma porta de escuta",
         "port": "Porta",
         "process": "Processo"
@@ -1705,7 +1705,7 @@
       }
     },
     "register": {
-      "remoteDesktop": "Desktop Remoto",
+      "remoteDesktop": "Área de trabalho remota",
       "telnet": "Telnet"
     },
     "remoteChrome": {
@@ -2263,13 +2263,13 @@
   "authentication": {
     "updateRequired": {
       "loadingVersionInformation": "Carregando informações da versão…",
-      "updateAvailable": "Atualização Disponível",
+      "updateAvailable": "Atualização disponível",
       "aNewerVersionOfThe": "Uma versão mais recente do aplicativo móvel está disponível. Alguns recursos podem não funcionar corretamente até que você atualize.",
       "installed": "Instalado",
       "latest": "Mais recente",
       "unknown": "Desconhecido",
       "tag": "Tag",
-      "continueAnyway": "Continuar Mesmo Assim"
+      "continueAnyway": "Continuar mesmo assim"
     }
   },
   "dialogs": {
@@ -3070,7 +3070,7 @@
       "cancel": "Cancelar",
       "create": "Criar",
       "name": "Nome *",
-      "eGCiPipeline": "ex.: Pipeline de CI",
+      "eGCiPipeline": "ex. pipeline de CI",
       "user": "Usuário *",
       "noUsersAvailable": "Nenhum usuário disponível.",
       "expiresAtOptional": "Expira em (opcional)",
@@ -3175,7 +3175,7 @@
       "securityControls": {
         "thePinsDoNotMatch": "Os PINs não coincidem",
         "appLockIsOn": "Bloqueio do app está ativado",
-        "turnOffAppLock": "Desativar Bloqueio do app",
+        "turnOffAppLock": "Desativar bloqueio do app",
         "enterYourPinToConfirm": "Digite seu PIN para confirmar.",
         "appLockIsOff": "Bloqueio do app está desativado",
         "appLock": "Bloqueio do app",
@@ -3469,8 +3469,8 @@
       "createSnippet": "Criar snippet",
       "askBeforeRunning": "Perguntar antes de executar",
       "confirmBeforeASnippetRuns": "Confirmar antes de executar um snippet no terminal",
-      "editSnippet": "Editar Snippet",
-      "newSnippet": "Novo Snippet",
+      "editSnippet": "Editar trecho",
+      "newSnippet": "Novo trecho",
       "cancel": "Cancelar",
       "save": "Salvar",
       "create": "Criar",
@@ -3491,14 +3491,14 @@
       "edit": "Editar",
       "runOnHosts2": "Executar nos hosts",
       "delete2": "Excluir",
-      "deleteSnippet": "Excluir Snippet",
+      "deleteSnippet": "Excluir trecho",
       "deleteThisCannotBeUndone": "Excluir \"{{name}}\"? Essa ação não pode ser desfeita.",
-      "renameFolder2": "Renomear Pasta",
+      "renameFolder2": "Renomear pasta",
       "rename": "Renomear",
       "folderName": "Nome da pasta",
       "eGSystem": "ex. Sistema",
-      "newFolder": "Nova Pasta",
-      "deleteFolder2": "Excluir Pasta",
+      "newFolder": "Nova pasta",
+      "deleteFolder2": "Excluir pasta",
       "deleteSnippetsInThisFolder": "Excluir \"{{name}}\"? Os snippets nesta pasta ficarão sem categoria.",
       "details": "Detalhes",
       "description": "Descrição",

@@ -10,7 +10,7 @@
     "lockScreen": {
       "cancel": "취소",
       "tooManyTriesWaitSeconds": "시도 횟수가 너무 많습니다. {{value}}초 기다려 주세요",
-      "termixLocked": "Termix 잠금",
+      "termixLocked": "Termix이(가) 잠겨 있습니다",
       "enterYourPinToContinue": "계속하려면 PIN을 입력하세요"
     }
   },
@@ -486,12 +486,12 @@
         "cancel": "취소",
         "verify": "확인",
         "codeExpiresInSGet": "코드는 {{totpCountdown}}초 후 만료됩니다. 새 코드를 받으세요.",
-        "warpgateAuthentication": "Warpgate 인증",
+        "warpgateAuthentication": "Warpgate 로그인",
         "confirmTheWarpgateAuthenticationUrl": "Warpgate 인증 URL과 보안 키를 확인하세요.",
         "authenticate": "인증",
         "warpgateUrl": "Warpgate URL",
         "securityKeyOptional": "보안 키(선택 사항)",
-        "authenticationRequired": "인증 필요",
+        "authenticationRequired": "로그인 필요",
         "thisHostNeedsCredentialsTo": "이 호스트에 연결하려면 자격 증명이 필요합니다.",
         "connect": "연결",
         "password": "비밀번호",
@@ -1186,7 +1186,7 @@
       "trash": "Trash",
       "itemsAreRemovedAfterDays": "Items are removed after {{retentionDays}} days",
       "close": "Close",
-      "emptyTrash": "Empty Trash",
+      "emptyTrash": "휴지통 비우기",
       "trashIsEmpty": "Trash is empty",
       "restore2": "복원",
       "deleteForGood2": "영구 삭제"
@@ -2240,7 +2240,7 @@
       "latest": "최신",
       "unknown": "알 수 없음",
       "tag": "태그",
-      "continueAnyway": "계속하기"
+      "continueAnyway": "계속 진행"
     }
   },
   "dialogs": {

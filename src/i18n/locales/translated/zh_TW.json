@@ -481,17 +481,17 @@
     "connections": "連線",
     "shared": {
       "authDialogs": {
-        "twoFactorAuthentication": "雙重驗證",
+        "twoFactorAuthentication": "雙因素驗證",
         "enterThe6DigitCode": "輸入驗證器應用程式中的 6 位數代碼。",
         "cancel": "取消",
         "verify": "驗證",
         "codeExpiresInSGet": "代碼將在 {{totpCountdown}} 秒後過期，取得新代碼",
-        "warpgateAuthentication": "Warpgate 驗證",
+        "warpgateAuthentication": "Warpgate 登入",
         "confirmTheWarpgateAuthenticationUrl": "確認 Warpgate 驗證 URL 與安全金鑰。",
         "authenticate": "驗證",
         "warpgateUrl": "Warpgate URL",
         "securityKeyOptional": "安全金鑰（選填）",
-        "authenticationRequired": "需要驗證",
+        "authenticationRequired": "需要登入",
         "thisHostNeedsCredentialsTo": "此主機需要憑證才能連線。",
         "connect": "連線",
         "password": "密碼",
@@ -519,7 +519,7 @@
       },
       "useConnectionLog": {
         "logsCopied": "日誌已複製",
-        "connectionLog": "連線日誌（{{count}}）",
+        "connectionLog": "連線記錄 ({{count}})",
         "copyLog": "複製日誌",
         "waitingForConnection": "等待連線中…",
         "noLogEntries": "無日誌項目"
@@ -834,7 +834,7 @@
     "tunnelCard": {
       "localEndpointCopied": "已複製本地端點",
       "tunnel": "隧道 | {{sourcePort}}",
-      "portMapping": "埠號對應",
+      "portMapping": "埠對應",
       "connect": "連線",
       "disconnect": "斷開連線",
       "cancel": "取消",
@@ -1146,7 +1146,7 @@
       "sizeInBytes": "{{size}}（{{bytes}} 位元組）"
     },
     "register": {
-      "fileManager": "檔案管理器",
+      "fileManager": "檔案管理員",
       "files": "檔案",
       "browseEditAndMoveFiles": "瀏覽、編輯與移動檔案",
       "files2": "檔案",
@@ -1364,15 +1364,15 @@
     "register": {
       "enableMetrics": "啟用效能指標",
       "cpuMemoryDiskAndNetwork": "透過 SSH 監控 CPU、記憶體、磁碟與網路",
-      "hostMetrics": "主機效能指標",
+      "hostMetrics": "主機指標",
       "cpu": "CPU",
       "ram": "RAM",
       "metrics": "效能指標",
       "cpuMemoryDiskAndNetwork2": "CPU、記憶體、磁碟與網路"
     },
     "serverStats": {
-      "hostMetricsThis": "主機效能指標 | 此 {{deviceWord}}",
-      "hostMetrics": "主機效能指標",
+      "hostMetricsThis": "主機指標 | 此 {{deviceWord}}",
+      "hostMetrics": "主機指標",
       "ran": "已執行 {{name}}",
       "loadingMetrics": "正在載入效能指標...",
       "couldNotReadMetricsFrom": "無法從此主機讀取效能指標",
@@ -2201,7 +2201,7 @@
   },
   "totp": {
     "register": {
-      "twoFactorAuthentication": "雙重驗證",
+      "twoFactorAuthentication": "雙因素驗證",
       "codesFromAnAuthenticatorApp": "來自驗證器應用程式的伺服器帳戶代碼"
     }
   },
@@ -3029,7 +3029,7 @@
       "cancel": "取消",
       "create": "建立",
       "name": "名稱 *",
-      "eGCiPipeline": "例如：CI Pipeline",
+      "eGCiPipeline": "例如 CI 管線",
       "user": "使用者 *",
       "noUsersAvailable": "沒有可用的使用者。",
       "expiresAtOptional": "過期時間（選填）",
@@ -3598,7 +3598,7 @@
       "viewBackupCodes": "查看備用碼",
       "disable2fa": "停用 2FA",
       "enable2fa": "啟用 2FA",
-      "disableTwoFactorAuthentication": "停用雙重驗證",
+      "disableTwoFactorAuthentication": "停用雙因素驗證",
       "enterACodeFromYour": "請輸入驗證器應用程式中的驗證碼以確認。您可以隨時重新啟用 2FA。",
       "enterYourPasswordToConfirm": "請輸入您的密碼以確認。您可以隨時重新啟用 2FA。",
       "disable": "停用",
