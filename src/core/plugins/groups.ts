@@ -36,6 +36,7 @@ export const CORE_FEATURES: readonly string[] = [
   "vault",
   "wall-display",
   "warpgate",
+  "web-endpoint",
   "webauthn",
 ];
 
