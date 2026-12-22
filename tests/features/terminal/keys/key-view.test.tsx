@@ -46,7 +46,7 @@ test("a modifier says when it is held and when it is locked", async () => {
   const state = () =>
     screen.getByRole("button", { name: "Ctrl" }).props.accessibilityState;
   expect(state()).toMatchObject({ selected: false });
-  await rerender(view("active"));
+  await rerender(view("armed"));
   expect(state()).toMatchObject({ selected: true });
   expect(screen.queryByTestId("key-locked")).toBeNull();
   await rerender(view("locked"));

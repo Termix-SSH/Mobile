@@ -1,5 +1,5 @@
 import { forwardRef, useCallback } from "react";
-import { FileDirectoryIcon, SearchIcon } from "@/ui/icons";
+import { FileDirectoryIcon } from "@/ui/icons";
 import type { FeatureDef, SessionTabProps } from "@/core/features/types";
 import { useSessionAccountId } from "@/core/accounts/session";
 import { sessionHandles } from "@/core/sessions/handles";
@@ -71,7 +71,7 @@ export const fileManagerFeature: FeatureDef = {
     {
       id: "files",
       title: t("fileManager.register.files"),
-      icon: SearchIcon,
+      icon: FileDirectoryIcon,
       order: 10,
       forTabTypes: ["terminal"],
       isAvailable: (host) => filesOn(host) && host.showFilesPanel !== false,
@@ -92,7 +92,7 @@ export const fileManagerFeature: FeatureDef = {
     {
       id: "file-manager.open",
       label: t("fileManager.register.fileManager"),
-      icon: SearchIcon,
+      icon: FileDirectoryIcon,
       group: "connect",
       order: 20,
       isAvailable: (host) => filesOn(host),
@@ -104,7 +104,7 @@ export const fileManagerFeature: FeatureDef = {
       id: "files",
       label: t("fileManager.register.files"),
       description: t("fileManager.register.browseEditAndMoveFiles"),
-      icon: SearchIcon,
+      icon: FileDirectoryIcon,
       order: 10,
       tabType: FILES_TAB_TYPE,
       isAvailable: (host) => filesOn(host),
