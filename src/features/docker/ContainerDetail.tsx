@@ -1,7 +1,5 @@
 import { useCallback, useState } from "react";
-import { ScreenHeader } from "@/components/Screen";
-import { View, ScrollView, Pressable } from "react-native";
-import { Spinner } from "@/ui/Spinner";
+import { ScrollView, View } from "react-native";
 import * as Clipboard from "expo-clipboard";
 import {
   CopyIcon,
@@ -10,9 +8,21 @@ import {
   SyncIcon,
   TrashIcon,
 } from "@/ui/icons";
+import { ScreenHeader } from "@/components/Screen";
 import { DockerContainer, DockerContainerAction } from "@/types";
-import { Text, Badge, Tabs } from "@/ui";
-import { useThemeColor } from "@/contexts/ThemeContext";
+import {
+  ActionRow,
+  Badge,
+  Button,
+  EmptyState,
+  LoadingState,
+  Meter,
+  SectionCard,
+  SettingRow,
+  Surface,
+  Tabs,
+  Text,
+} from "@/ui";
 import { MONO_FONT } from "@/constants/fonts";
 import { toast } from "@/utils/toast";
 import { usePoll } from "@/core/exec";
@@ -31,11 +41,15 @@ function cleanName(name: string): string {
 }
 const errorText = (e: unknown, fallback: string) =>
   e instanceof Error && e.message ? e.message : fallback;
+/** "12.5%" as 12.5, or null. */
+const percentOf = (text: string | undefined): number | null => {
+  const n = parseFloat(text ?? "");
+  return Number.isFinite(n) ? n : null;
+};
 
 /**
- * Full-frame container detail: header with quick actions + a Logs / Stats /
- * Console tab strip. Logs poll; Stats poll (every 2s while running); Console is
- * an interactive shell in the container.
+ * One container: what can be done with it, then its logs, stats and console.
+ * Logs poll, stats poll every 2s while it runs, the console is a shell in it.
  */
 export function ContainerDetail({
   backend,
@@ -49,53 +63,72 @@ export function ContainerDetail({
   /** Resolves true when the action ran. */
   onAction: (c: DockerContainer, a: DockerContainerAction) => Promise<boolean>;
 }) {
-  const color = useThemeColor();
   const [tab, setTab] = useState<DetailTab>("logs");
+  const [busy, setBusy] = useState<DockerContainerAction | null>(null);
   const running = isRunning(container);
 
+  const act = async (action: DockerContainerAction) => {
+    setBusy(action);
+    try {
+      return await onAction(container, action);
+    } finally {
+      setBusy(null);
+    }
+  };
+
   return (
-    <View className="flex-1 bg-background">
+    <Surface className="flex-1">
       <ScreenHeader
         title={cleanName(container.name)}
         subtitle={container.image}
         onBack={onBack}
         headerRight={
-          <Badge variant={running ? "success" : "muted"}>
+          <Badge variant={running ? "ok" : "neutral"}>
             {running ? "running" : container.state || "stopped"}
           </Badge>
         }
       />
 
-      {/* Quick actions */}
-      <View className="flex-row gap-1.5 border-b border-border px-3 py-2">
+      <ActionRow>
         {running ? (
-          <ActionChip
-            icon={<SquareIcon size={13} color={color("foreground")} />}
-            label={t("docker.containerDetail.stop")}
-            onPress={() => onAction(container, "stop")}
-          />
+          <Button
+            variant="normal"
+            icon={<SquareIcon />}
+            loading={busy === "stop"}
+            disabled={!!busy}
+            onPress={() => void act("stop")}
+          >
+            {t("docker.containerDetail.stop")}
+          </Button>
         ) : (
-          <ActionChip
-            icon={<PlayIcon size={13} color={color("accent-brand")} />}
-            label={t("docker.containerDetail.start")}
-            accent
-            onPress={() => onAction(container, "start")}
-          />
+          <Button
+            icon={<PlayIcon />}
+            loading={busy === "start"}
+            disabled={!!busy}
+            onPress={() => void act("start")}
+          >
+            {t("docker.containerDetail.start")}
+          </Button>
         )}
-        <ActionChip
-          icon={<SyncIcon size={13} color={color("foreground")} />}
-          label={t("docker.containerDetail.restart")}
-          onPress={() => onAction(container, "restart")}
-        />
-        <ActionChip
-          icon={<TrashIcon size={13} color={color("destructive")} />}
-          label={t("docker.containerDetail.remove")}
-          destructive
-          onPress={() => {
-            void onAction(container, "remove").then((ok) => ok && onBack());
-          }}
-        />
-      </View>
+        <Button
+          variant="normal"
+          icon={<SyncIcon />}
+          loading={busy === "restart"}
+          disabled={!!busy}
+          onPress={() => void act("restart")}
+        >
+          {t("docker.containerDetail.restart")}
+        </Button>
+        <Button
+          variant="danger"
+          icon={<TrashIcon />}
+          loading={busy === "remove"}
+          disabled={!!busy}
+          onPress={() => void act("remove").then((ok) => ok && onBack())}
+        >
+          {t("docker.containerDetail.remove")}
+        </Button>
+      </ActionRow>
 
       <Tabs<DetailTab>
         value={tab}
@@ -107,7 +140,6 @@ export function ContainerDetail({
         ]}
       />
 
-      {/* Tab content */}
       <View className="flex-1">
         {tab === "logs" ? (
           <LogsTab backend={backend} container={container} />
@@ -121,41 +153,7 @@ export function ContainerDetail({
           />
         )}
       </View>
-    </View>
-  );
-}
-
-function ActionChip({
-  icon,
-  label,
-  onPress,
-  accent,
-  destructive,
-}: {
-  icon: React.ReactNode;
-  label: string;
-  onPress: () => void;
-  accent?: boolean;
-  destructive?: boolean;
-}) {
-  return (
-    <Pressable
-      onPress={onPress}
-      className={`flex-row items-center gap-1 border px-2.5 py-1.5 active:opacity-80 ${
-        accent
-          ? "border-accent-brand/40 bg-accent-brand/10"
-          : destructive
-            ? "border-destructive/40"
-            : "border-border"
-      }`}
-    >
-      {icon}
-      <Text
-        className={`text-[11px] ${accent ? "text-accent-text" : destructive ? "text-destructive-text" : "text-muted-foreground"}`}
-      >
-        {label}
-      </Text>
-    </Pressable>
+    </Surface>
   );
 }
 
@@ -166,7 +164,6 @@ function LogsTab({
   backend: DockerBackend;
   container: DockerContainer;
 }) {
-  const color = useThemeColor();
   const [logs, setLogs] = useState<string>("");
   const [loading, setLoading] = useState(true);
 
@@ -192,31 +189,19 @@ function LogsTab({
     toast.success(t("docker.containerDetail.logsCopied"));
   };
 
-  if (loading) {
-    return (
-      <View className="flex-1 items-center justify-center">
-        <Spinner color={color("accent-brand")} />
-      </View>
-    );
-  }
+  if (loading) return <LoadingState className="flex-1" />;
 
   return (
     <View className="flex-1">
-      <View className="flex-row justify-end border-b border-border px-3 py-1.5">
-        <Pressable
-          onPress={copy}
-          hitSlop={6}
-          className="flex-row items-center gap-1"
-        >
-          <CopyIcon size={13} color={color("muted-foreground")} />
-          <Text className="text-[11px] text-muted-foreground">
-            {t("docker.containerDetail.copy")}
-          </Text>
-        </Pressable>
-      </View>
-      <ScrollView contentContainerStyle={{ padding: 12 }}>
+      <ActionRow>
+        <Button variant="ghost" icon={<CopyIcon />} onPress={() => void copy()}>
+          {t("docker.containerDetail.copy")}
+        </Button>
+      </ActionRow>
+      <ScrollView contentContainerClassName="p-3">
         <Text
-          className="text-[11px] text-muted-foreground"
+          selectable
+          className="text-small text-fg-dim"
           style={{ fontFamily: MONO_FONT }}
         >
           {logs}
@@ -235,7 +220,6 @@ function StatsTab({
   container: DockerContainer;
   running: boolean;
 }) {
-  const color = useThemeColor();
   const [stats, setStats] = useState<DockerContainerStats | null>(null);
   const [error, setError] = useState<string>("");
 
@@ -257,73 +241,40 @@ function StatsTab({
 
   if (!running) {
     return (
-      <View className="flex-1 items-center justify-center px-8">
-        <Text className="text-center text-sm text-muted-foreground">
-          {t("docker.containerDetail.containerIsNotRunningNo")}
-        </Text>
-      </View>
+      <EmptyState
+        className="flex-1"
+        title={t("docker.containerDetail.containerIsNotRunningNo")}
+      />
     );
   }
-
-  if (error) {
-    return (
-      <View className="flex-1 items-center justify-center px-8">
-        <Text className="text-center text-sm text-destructive-text">
-          {error}
-        </Text>
-      </View>
-    );
-  }
-
-  if (!stats) {
-    return (
-      <View className="flex-1 items-center justify-center">
-        <Spinner color={color("accent-brand")} />
-      </View>
-    );
-  }
+  if (error) return <EmptyState className="flex-1" title={error} />;
+  if (!stats) return <LoadingState className="flex-1" />;
 
   return (
-    <ScrollView contentContainerStyle={{ padding: 12, gap: 10 }}>
-      <StatCard label={t("docker.containerDetail.cpu")} value={stats.cpu} />
-      <StatCard
-        label={t("docker.containerDetail.memory")}
-        value={`${stats.memoryUsed} / ${stats.memoryLimit}`}
-        sub={stats.memoryPercent}
-      />
-      <StatCard
-        label={t("docker.containerDetail.networkIO")}
-        value={`↓ ${stats.netInput}   ↑ ${stats.netOutput}`}
-      />
-      <StatCard
-        label={t("docker.containerDetail.blockIO")}
-        value={`R ${stats.blockRead}   W ${stats.blockWrite}`}
-      />
-      <StatCard label={t("docker.containerDetail.pids")} value={stats.pids} />
+    <ScrollView contentContainerClassName="gap-3 p-3">
+      <SectionCard title={container.name} bodyClassName="gap-3 p-3">
+        <Meter
+          label={t("docker.containerDetail.cpu")}
+          percent={percentOf(stats.cpu)}
+          value={stats.cpu}
+        />
+        <Meter
+          label={t("docker.containerDetail.memory")}
+          percent={percentOf(stats.memoryPercent)}
+          value={`${stats.memoryUsed} / ${stats.memoryLimit}`}
+        />
+      </SectionCard>
+      <SectionCard title={t("docker.containerDetail.io")} bodyClassName="px-3">
+        <SettingRow label={t("docker.containerDetail.networkIO")}>
+          <Text className="text-normal">{`↓ ${stats.netInput}   ↑ ${stats.netOutput}`}</Text>
+        </SettingRow>
+        <SettingRow label={t("docker.containerDetail.blockIO")}>
+          <Text className="text-normal">{`R ${stats.blockRead}   W ${stats.blockWrite}`}</Text>
+        </SettingRow>
+        <SettingRow label={t("docker.containerDetail.pids")} last>
+          <Text className="text-normal">{stats.pids}</Text>
+        </SettingRow>
+      </SectionCard>
     </ScrollView>
-  );
-}
-
-function StatCard({
-  label,
-  value,
-  sub,
-}: {
-  label: string;
-  value: string;
-  sub?: string;
-}) {
-  return (
-    <View className="border border-border bg-card px-3 py-3">
-      <Text className="text-[10px] uppercase tracking-[1px] text-muted-foreground">
-        {label}
-      </Text>
-      <Text weight="bold" className="mt-0.5 text-base text-foreground">
-        {value}
-      </Text>
-      {sub ? (
-        <Text className="mt-0.5 text-[11px] text-muted-foreground">{sub}</Text>
-      ) : null}
-    </View>
   );
 }

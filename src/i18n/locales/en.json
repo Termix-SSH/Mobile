@@ -905,7 +905,8 @@
       "pids": "PIDs",
       "failedToLoadLogs": "Failed to load logs",
       "failedToLoadStats": "Failed to load stats",
-      "noOutput": "(no output)"
+      "noOutput": "(no output)",
+      "io": "Traffic"
     },
     "docker": "Docker",
     "connectingToDocker": "Connecting to Docker...",
@@ -977,7 +978,8 @@
     },
     "dockerDidNotAnswer": "Docker did not answer",
     "failedToLoadContainers": "Failed to load containers",
-    "failedTo": "Failed to {{action}}"
+    "failedTo": "Failed to {{action}}",
+    "filter": "Filter"
   },
   "fileManager": {
     "backend": {
@@ -1767,7 +1769,9 @@
       "follow": "Follow",
       "nothingLogged": "Nothing logged",
       "tryAnotherLevel": "Try another level.",
-      "couldNotReadTheJournal": "Could not read the journal"
+      "couldNotReadTheJournal": "Could not read the journal",
+      "level": "Level",
+      "following": "Following the journal"
     },
     "register": {
       "services": "Services",
@@ -1805,12 +1809,21 @@
       "mainPid": "Main PID",
       "activeSince": "Active since",
       "unitFile": "Unit file",
-      "notSet": "[not set]"
+      "notSet": "[not set]",
+      "description": "Description",
+      "memory": "Memory",
+      "restarts": "Restarts",
+      "details": "Details",
+      "status": "Status",
+      "stopName": "Stop {{name}}?",
+      "restartName": "Restart {{name}}?"
     },
     "couldNotReadServices": "Could not read services",
     "services2": "Services{{where}}",
     "title": "Services",
-    "failedCount": "{{count}} failed"
+    "failedCount": "{{count}} failed",
+    "refresh": "Refresh",
+    "filter": "Filter"
   },
   "snippets": {
     "group": {

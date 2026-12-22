@@ -1,6 +1,6 @@
 import { View, ScrollView } from "react-native";
 import { AlertIcon, SyncIcon, type IconComponent } from "@/ui/icons";
-import { Button, EmptyState, LoadingState, Pane, Surface } from "@/ui";
+import { Button, EmptyState, LoadingState, Surface } from "@/ui";
 import { ScreenHeader } from "@/components/Screen";
 import { ConnectionLog } from "./useConnectionLog";
 import { ConnectionError } from "./ConnectionError";
@@ -77,7 +77,7 @@ export function SessionFrame({
         />
       ) : null}
 
-      {toolbar ? <Pane edge="bottom">{toolbar}</Pane> : null}
+      {toolbar}
 
       {/* Connection log overlay - covers the frame while connecting/errored */}
       {logEntries !== undefined && onLogClear !== undefined ? (

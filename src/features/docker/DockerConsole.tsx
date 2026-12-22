@@ -1,19 +1,13 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { loadXtermAssets } from "@/features/terminal/loadXtermAssets";
-import {
-  View,
-  Keyboard,
-  Platform,
-  Pressable,
-  useWindowDimensions,
-} from "react-native";
+import { View, Keyboard, Platform, useWindowDimensions } from "react-native";
 import { reduceMotionOn } from "@/ui/motion";
 import { Spinner } from "@/ui/Spinner";
 import { WebView, type WebViewHandle } from "@/ui/web-view";
 import { LOCAL_PAGE_ORIGINS, stayOnLocalPage } from "@/utils/webview";
 import { SyncIcon } from "@/ui/icons";
-import { Text } from "@/ui";
-import { useTheme, useThemeColor } from "@/contexts/ThemeContext";
+import { Button, Cover, Surface, Text } from "@/ui";
+import { useTheme } from "@/contexts/ThemeContext";
 import { useTerminalCustomization } from "@/contexts/TerminalCustomizationContext";
 import { MOBILE_DEFAULT_TERMINAL_CONFIG } from "@/constants/terminal-config";
 import { XTERM_FALLBACK } from "@/features/terminal/fallback";
@@ -49,7 +43,6 @@ export function DockerConsole({
   container: DockerContainer;
   isVisible: boolean;
 }) {
-  const color = useThemeColor();
   const webViewRef = useRef<WebViewHandle>(null);
   const terminalRef = useRef<TerminalViewApi>(null);
   const sizeRef = useRef({ cols: 80, rows: 24 });
@@ -73,7 +66,15 @@ export function DockerConsole({
   >("connecting");
   const [errorMessage, setErrorMessage] = useState("");
   const [webViewKey, setWebViewKey] = useState(0);
-  const [consoleHtml, setConsoleHtml] = useState<string | null>(null);
+  const [assets, setAssets] = useState<
+    Parameters<typeof buildConsoleHtml>[0] | null
+  >(null);
+  const { background, foreground } = settings.colors;
+  const consoleHtml = useMemo(
+    () =>
+      assets ? buildConsoleHtml(assets, background, foreground ?? "") : null,
+    [assets, background, foreground],
+  );
 
   const write = useCallback((text: string) => {
     if (XTERM_FALLBACK) {
@@ -90,7 +91,7 @@ export function DockerConsole({
     let cancelled = false;
     loadXtermAssets(false)
       .then((assets) => {
-        if (!cancelled) setConsoleHtml(buildConsoleHtml(assets));
+        if (!cancelled) setAssets(assets);
       })
       .catch(() => {
         if (!cancelled) {
@@ -162,15 +163,13 @@ export function DockerConsole({
   if (!isVisible || (XTERM_FALLBACK && !consoleHtml)) return null;
 
   return (
-    <View
+    <Surface
       ref={boxRef}
       onLayout={measure}
+      // Matches the terminal, so the strip behind the keyboard blends in.
+      color={settings.colors.background}
       className="flex-1"
-      style={{
-        paddingBottom: overlap,
-        // Match the terminal so the strip behind the keyboard blends in.
-        backgroundColor: XTERM_FALLBACK ? "#000" : settings.colors.background,
-      }}
+      style={{ paddingBottom: overlap }}
     >
       {XTERM_FALLBACK ? (
         <WebView
@@ -184,7 +183,7 @@ export function DockerConsole({
           domStorageEnabled
           keyboardDisplayRequiresUserAction={false}
           hideKeyboardAccessoryView
-          style={{ flex: 1, backgroundColor: "#000" }}
+          style={{ flex: 1, backgroundColor: "transparent" }}
         />
       ) : (
         <TerminalView
@@ -196,11 +195,11 @@ export function DockerConsole({
         />
       )}
       {status !== "connected" ? (
-        <View className="absolute inset-0 items-center justify-center gap-3 bg-black/80">
+        <Cover>
           {status === "connecting" ? (
             <>
-              <Spinner captioned size="large" color={color("accent-brand")} />
-              <Text className="text-sm text-muted-foreground">
+              <Spinner captioned size="large" />
+              <Text className="text-normal text-fg-dim">
                 {t("docker.dockerConsole.attachingTo", {
                   name: container.name,
                 })}
@@ -208,23 +207,17 @@ export function DockerConsole({
             </>
           ) : (
             <>
-              <Text className="px-8 text-center text-sm text-destructive-text">
+              <Text className="text-center text-normal text-error">
                 {errorMessage || t("docker.dockerConsole.consoleDisconnected")}
               </Text>
-              <Pressable
-                onPress={reconnect}
-                className="flex-row items-center gap-1.5 border border-border px-3 py-2 active:bg-muted/40"
-              >
-                <SyncIcon size={14} color={color("foreground")} />
-                <Text className="text-xs text-foreground">
-                  {t("docker.dockerConsole.reconnect")}
-                </Text>
-              </Pressable>
+              <Button variant="normal" icon={<SyncIcon />} onPress={reconnect}>
+                {t("docker.dockerConsole.reconnect")}
+              </Button>
             </>
           )}
-        </View>
+        </Cover>
       ) : null}
-    </View>
+    </Surface>
   );
 }
 
@@ -274,11 +267,11 @@ function useKeyboardOverlap() {
   return { ref, measure, overlap };
 }
 
-const buildConsoleHtml = (assets: {
-  xtermJs: string;
-  xtermCss: string;
-  fitAddonJs: string;
-}) => `<!DOCTYPE html>
+const buildConsoleHtml = (
+  assets: { xtermJs: string; xtermCss: string; fitAddonJs: string },
+  background: string,
+  foreground: string,
+) => `<!DOCTYPE html>
 <html>
 <head>
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
@@ -286,7 +279,7 @@ const buildConsoleHtml = (assets: {
 <script>${assets.fitAddonJs}</script>
 <style>${assets.xtermCss}</style>
 <style>
-  html, body, #term { margin:0; padding:0; height:100%; width:100%; background:#000; overflow:hidden; }
+  html, body, #term { margin:0; padding:0; height:100%; width:100%; background:${background}; overflow:hidden; }
   .xterm { padding:6px; }
 </style>
 </head>
@@ -297,7 +290,7 @@ const buildConsoleHtml = (assets: {
     cursorBlink: ${!reduceMotionOn()},
     fontFamily: 'monospace',
     fontSize: 13,
-    theme: { background: '#000000', foreground: '#e4e4e7' },
+    theme: { background: '${background}', foreground: '${foreground}' },
     scrollback: 2000,
   });
   var fit = new FitAddon.FitAddon();
