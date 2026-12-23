@@ -77,6 +77,9 @@ test("host actions keep the old order", () => {
   expect(ids("connect")).toEqual([
     "terminal.open",
     "file-manager.open",
+    "file-manager.ftp.open",
+    "file-manager.webdav.open",
+    "file-manager.smb.open",
     "docker.open",
     "services.open",
     "tunnels.open",
