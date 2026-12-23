@@ -5,10 +5,12 @@ import type { ServerPlugin } from "@/core/api/compat/server-features";
  * plugins, and there the app treats them as part of Termix too.
  */
 export const CORE_FEATURES: readonly string[] = [
+  "acme-ssl",
   "alerts",
   "audit-tools",
   "classic-layout",
   "classic-themes",
+  "cloud-providers",
   "docker",
   "file-manager",
   "homepage",
@@ -25,6 +27,7 @@ export const CORE_FEATURES: readonly string[] = [
   "secret-sources",
   "serial",
   "session-recording",
+  "session-sharing",
   "simple-layout",
   "snippets",
   "ssh-terminal",
@@ -37,6 +40,7 @@ export const CORE_FEATURES: readonly string[] = [
   "totp",
   "tunnels",
   "vault",
+  "wake-on-lan",
   "wall-display",
   "warpgate",
   "web-endpoint",

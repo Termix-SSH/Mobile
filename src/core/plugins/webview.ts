@@ -59,13 +59,17 @@ function asList(value: unknown): TabEntry[] {
 
 /** Core pages an older server serves from its plugins, that a phone can show. */
 const FRAMED_CORE = new Set([
+  "acme-ssl",
   "alerts",
   "audit-tools",
+  "cloud-providers",
   "homepage",
   "login-security",
   "proxmox",
   "session-recording",
+  "session-sharing",
   "tailscale",
+  "wake-on-lan",
 ]);
 
 /** Team plugins that need a USB port or a second desktop window. */
