@@ -226,6 +226,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "This server did not show the key it is pinned to, so the page was not opened."
+    },
+    "sendFile": {
+      "tooBigForThisServer": "Files over {{size}} MB can't be sent to a server with a client certificate or a pinned key from this {{deviceWord}}."
     }
   },
   "data": {
@@ -1026,7 +1029,9 @@
       "useFileBackend": {
         "canTConnect": "Can't connect.",
         "couldNotSaveHowThis": "Could not save how this host connects",
-        "thisWayCanTOpen": "This way can't open files"
+        "thisWayCanTOpen": "This way can't open files",
+        "remoteRefused": "Could not open {{name}} over {{protocol}}.",
+        "remoteRefusedHint": "Check the address, port and login of the host. The Termix server connects to it, not this {{deviceWord}}."
       }
     },
     "destinationPicker": {
@@ -1166,7 +1171,10 @@
       "files": "Files",
       "browseEditAndMoveFiles": "Browse, edit and move files",
       "files2": "FILES",
-      "fileManagerAndTransfers": "File manager and transfers"
+      "fileManagerAndTransfers": "File manager and transfers",
+      "filesOver": "Files over {{protocol}}",
+      "filesThroughTheServer": "Files, through the Termix server",
+      "needsAServer": "FTP, WebDAV and SMB work through a Termix server. Link a server to open these files."
     },
     "transfers": {
       "manager": {
@@ -1235,6 +1243,27 @@
       "home": "Home",
       "root": "Root",
       "usedBefore": "Used before"
+    },
+    "remoteSection": {
+      "security": "Encryption",
+      "securityNone": "None",
+      "securityExplicit": "Explicit TLS (FTPS)",
+      "securityImplicit": "Implicit TLS (FTPS)",
+      "useHttps": "Use HTTPS",
+      "path": "Path",
+      "pathHint": "Where WebDAV lives on the server. Leave empty for the root.",
+      "share": "Share",
+      "shareHint": "Leave empty to list every share.",
+      "domain": "Domain",
+      "selfSigned": "Allow a self signed certificate",
+      "selfSignedHint": "Skips the certificate check for this host",
+      "port": "Port",
+      "savedLogin": "Signs in with a saved login picked in the web app.",
+      "noLogin": "No login needed",
+      "username": "Username",
+      "password": "Password",
+      "unchangedIfBlank": "Unchanged if blank",
+      "throughServer": "The Termix server opens these files, not this {{deviceWord}}."
     }
   },
   "homepage": {

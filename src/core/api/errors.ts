@@ -129,7 +129,9 @@ export function handleApiError(
         errorContext,
       );
       throw new ApiError(
-        t("api.errors.validationErrorPleaseCheckYour"),
+        // The server's own words, like a size limit, when it sent some.
+        error.response?.data?.error ||
+          t("api.errors.validationErrorPleaseCheckYour"),
         422,
         "VALIDATION_ERROR",
       );

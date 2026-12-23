@@ -30,16 +30,21 @@ export async function checkOpen(
   type: string,
   origin?: ConnectionOrigin,
 ): Promise<OpenCheck> {
-  const direct = !!features.sessionTab(type)?.dialsDirectly;
+  const tab = features.sessionTab(type);
+  const direct = !!tab?.dialsDirectly;
+  const only = tab?.throughServer;
   const { inputs, ...plan } = await planFor(
     accountId,
     host,
-    isSsh || direct,
-    origin,
-    !direct,
+    !only && (isSsh || direct),
+    only ? "server" : origin,
+    !direct && !only,
   );
+  if (only && inputs.accountKind === "local") {
+    return { attempts: [], blocked: { reason: only }, plan };
+  }
   const title = features.sessionFeature(type)?.title ?? "This";
-  const relayRequires = features.sessionTab(type)?.relayRequires;
+  const relayRequires = tab?.relayRequires;
   const client =
     relayRequires && inputs.accountKind === "server"
       ? accounts.client(accountId ?? accounts.active().id)

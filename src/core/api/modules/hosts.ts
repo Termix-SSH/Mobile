@@ -307,7 +307,20 @@ export function createHostsApi(c: AccountClient) {
         ? (hostData.telnetPassword ?? null)
         : null,
       telnetPort: hostData.enableTelnet ? (hostData.telnetPort ?? null) : null,
+      ...fileLoginFields(hostData),
     };
+  }
+
+  /** The logins as the flat fields the server takes, like RDP and VNC above. */
+  function fileLoginFields(hostData: SSHHostData): Record<string, unknown> {
+    const out: Record<string, unknown> = {};
+    for (const [id, login] of Object.entries(hostData.fileLogins ?? {})) {
+      out[`${id}AuthType`] = login.authType;
+      out[`${id}User`] = login.username;
+      // The server keeps the saved password when this is null.
+      out[`${id}Password`] = login.password || null;
+    }
+    return out;
   }
 
   async function updateSSHHost(

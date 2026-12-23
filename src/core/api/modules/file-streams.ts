@@ -1,16 +1,22 @@
 import type { AccountClient } from "../AccountClient";
 import { toPluginPath } from "../compat/api-compat";
 import { ApiError } from "../errors";
+import { sendFile } from "../send-file";
 import { nativeStreamResponse, toFetchResponse } from "../native-adapter";
 import { toBase64 } from "@/core/db/bytes";
 import { nativeRequest } from "@/modules/termix-net";
 import { t } from "@/i18n";
 
+type Answer = { error?: string };
+
 /** The file manager routes that move raw bytes, for transfers that can resume. */
-export function createFileStreams(c: AccountClient) {
+export function createFileStreams(
+  c: AccountClient,
+  protocol?: "ftp" | "webdav" | "smb",
+) {
   /** Full URL of a file manager route that streams a body. */
   function streamUrl(route: string): string {
-    const path = `/ssh/file_manager/ssh/${route}`;
+    const path = `/ssh/file_manager/ssh/${protocol ? `${protocol}/` : ""}${route}`;
     return c.apiGeneration === "plugin"
       ? `${c.rootBase()}${toPluginPath(path)}`
       : c.apiUrl(path);
@@ -104,13 +110,11 @@ export function createFileStreams(c: AccountClient) {
     response: Response,
     operation: string,
   ): Promise<never> {
-    let data: { error?: string } | null = null;
-    try {
-      data = (await response.json()) as { error?: string };
-    } catch {
-      // Not JSON, keep the status alone.
-    }
-    const status = response.status;
+    const data = (await response.json().catch(() => null)) as Answer | null;
+    fail(response.status, data, operation);
+  }
+
+  function fail(status: number, data: Answer | null, operation: string): never {
     throw new ApiError(
       data?.error ?? t("api.modules.files.couldNot", { operation, status }),
       status,
@@ -118,5 +122,35 @@ export function createFileStreams(c: AccountClient) {
     );
   }
 
-  return { streamUrl, downloadStream, uploadChunk };
+  /** Sends a whole file in one form, for protocols that take no chunks. */
+  async function uploadWhole(
+    sessionId: string,
+    dir: string,
+    fileName: string,
+    localPath: string,
+    options: {
+      onProgress?: (done: number, total: number) => void;
+      signal?: AbortSignal;
+    } = {},
+  ): Promise<void> {
+    const response = await sendFile({
+      url: streamUrl("uploadFileStream"),
+      headers: { ...c.requestHeaders() },
+      // The server reads the fields before the file, so they go first.
+      fields: { sessionId, path: dir, fileName },
+      localPath,
+      native: c.usesNativeNetwork(),
+      ...options,
+    });
+    if (response.status >= 200 && response.status < 300) return;
+    let data: Answer | null = null;
+    try {
+      data = JSON.parse(response.body) as Answer;
+    } catch {
+      // Not JSON, keep the status alone.
+    }
+    fail(response.status, data, "upload file");
+  }
+
+  return { streamUrl, downloadStream, uploadChunk, uploadWhole };
 }

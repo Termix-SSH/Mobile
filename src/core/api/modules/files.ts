@@ -4,7 +4,34 @@ import type { TrashItem } from "../types";
 import { t } from "@/i18n";
 import { createFileStreams } from "./file-streams";
 
+/** Ways to reach files other than SFTP. Only a 27.1+ server speaks them. */
+export type RemoteFilesProtocol = "ftp" | "webdav" | "smb";
+
 export function createFilesApi(c: AccountClient) {
+  return {
+    ...filesApi(c),
+    /** The same calls over FTP, WebDAV or SMB. */
+    remote: (protocol: RemoteFilesProtocol) => ({
+      ...filesApi(c, protocol),
+      /** Opens a session. The server reads the address and login of the host. */
+      async connectRemote(sessionId: string, hostId: number): Promise<void> {
+        try {
+          await c.http.files.post(`/ssh/${protocol}/connect`, {
+            sessionId,
+            hostId,
+          });
+        } catch (error) {
+          c.fail(error, "connect to files");
+        }
+      },
+    }),
+  };
+}
+
+function filesApi(c: AccountClient, protocol?: RemoteFilesProtocol) {
+  const at = (path: string) =>
+    protocol ? `/ssh/${protocol}${path}` : `/ssh${path}`;
+
   async function connectSSH(
     sessionId: string,
     config: {
@@ -25,7 +52,7 @@ export function createFilesApi(c: AccountClient) {
     },
   ): Promise<any> {
     try {
-      const response = await c.http.files.post("/ssh/connect", {
+      const response = await c.http.files.post(at("/connect"), {
         sessionId,
         ...config,
       });
@@ -41,7 +68,7 @@ export function createFilesApi(c: AccountClient) {
     securityKey?: string,
   ): Promise<any> {
     try {
-      const response = await c.http.files.post("/ssh/connect-warpgate", {
+      const response = await c.http.files.post(at("/connect-warpgate"), {
         sessionId,
         warpgateUrl,
         securityKey,
@@ -54,7 +81,7 @@ export function createFilesApi(c: AccountClient) {
 
   async function disconnectSSH(sessionId: string): Promise<any> {
     try {
-      const response = await c.http.files.post("/ssh/disconnect", {
+      const response = await c.http.files.post(at("/disconnect"), {
         sessionId,
       });
       return response.data;
@@ -68,7 +95,7 @@ export function createFilesApi(c: AccountClient) {
     totpCode: string,
   ): Promise<any> {
     try {
-      const response = await c.http.files.post("/ssh/connect-totp", {
+      const response = await c.http.files.post(at("/connect-totp"), {
         sessionId,
         totpCode,
       });
@@ -80,7 +107,7 @@ export function createFilesApi(c: AccountClient) {
 
   async function keepSSHAlive(sessionId: string): Promise<any> {
     try {
-      const response = await c.http.files.post("/ssh/keepalive", {
+      const response = await c.http.files.post(at("/keepalive"), {
         sessionId,
       });
       return response.data;
@@ -94,7 +121,7 @@ export function createFilesApi(c: AccountClient) {
     path: string,
   ): Promise<{ files: any[]; path: string }> {
     try {
-      const response = await c.http.files.get("/ssh/listFiles", {
+      const response = await c.http.files.get(at("/listFiles"), {
         params: { sessionId, path },
       });
       return response.data || { files: [], path };
@@ -109,7 +136,7 @@ export function createFilesApi(c: AccountClient) {
     path: string,
   ): Promise<{ path: string; target: string; type: "directory" | "file" }> {
     try {
-      const response = await c.http.files.get("/ssh/identifySymlink", {
+      const response = await c.http.files.get(at("/identifySymlink"), {
         params: { sessionId, path },
       });
       return response.data;
@@ -123,7 +150,7 @@ export function createFilesApi(c: AccountClient) {
     path: string,
   ): Promise<{ content: string; path: string; encoding?: "utf8" | "base64" }> {
     try {
-      const response = await c.http.files.get("/ssh/readFile", {
+      const response = await c.http.files.get(at("/readFile"), {
         params: { sessionId, path },
       });
       return response.data;
@@ -146,7 +173,7 @@ export function createFilesApi(c: AccountClient) {
     userId?: string,
   ): Promise<any> {
     try {
-      const response = await c.http.files.post("/ssh/writeFile", {
+      const response = await c.http.files.post(at("/writeFile"), {
         sessionId,
         path,
         content,
@@ -177,7 +204,7 @@ export function createFilesApi(c: AccountClient) {
     userId?: string,
   ): Promise<any> {
     try {
-      const response = await c.http.files.post("/ssh/createFile", {
+      const response = await c.http.files.post(at("/createFile"), {
         sessionId,
         path,
         fileName,
@@ -199,7 +226,7 @@ export function createFilesApi(c: AccountClient) {
     userId?: string,
   ): Promise<any> {
     try {
-      const response = await c.http.files.post("/ssh/createFolder", {
+      const response = await c.http.files.post(at("/createFolder"), {
         sessionId,
         path,
         folderName,
@@ -221,7 +248,7 @@ export function createFilesApi(c: AccountClient) {
     permanent?: boolean,
   ): Promise<any> {
     try {
-      const response = await c.http.files.delete("/ssh/deleteItem", {
+      const response = await c.http.files.delete(at("/deleteItem"), {
         data: {
           sessionId,
           path,
@@ -241,7 +268,7 @@ export function createFilesApi(c: AccountClient) {
     sessionId: string,
   ): Promise<{ items: TrashItem[]; retentionDays: number }> {
     try {
-      const response = await c.http.files.get("/ssh/trash", {
+      const response = await c.http.files.get(at("/trash"), {
         params: { sessionId },
       });
       return {
@@ -259,7 +286,7 @@ export function createFilesApi(c: AccountClient) {
     id: string,
   ): Promise<any> {
     try {
-      const response = await c.http.files.post(`/ssh/trash/${id}/restore`, {
+      const response = await c.http.files.post(at(`/trash/${id}/restore`), {
         sessionId,
       });
       return response.data;
@@ -274,7 +301,7 @@ export function createFilesApi(c: AccountClient) {
     id: string,
   ): Promise<any> {
     try {
-      const response = await c.http.files.delete(`/ssh/trash/${id}`, {
+      const response = await c.http.files.delete(at(`/trash/${id}`), {
         data: { sessionId },
       });
       return response.data;
@@ -286,7 +313,7 @@ export function createFilesApi(c: AccountClient) {
 
   async function emptySSHTrash(sessionId: string): Promise<any> {
     try {
-      const response = await c.http.files.delete("/ssh/trash", {
+      const response = await c.http.files.delete(at("/trash"), {
         data: { sessionId },
       });
       return response.data;
@@ -304,7 +331,7 @@ export function createFilesApi(c: AccountClient) {
     userId?: string,
   ): Promise<any> {
     try {
-      const response = await c.http.files.put("/ssh/renameItem", {
+      const response = await c.http.files.put(at("/renameItem"), {
         sessionId,
         oldPath,
         newName,
@@ -327,7 +354,7 @@ export function createFilesApi(c: AccountClient) {
   ): Promise<any> {
     try {
       const response = await c.http.files.post(
-        "/ssh/copyItem",
+        at("/copyItem"),
         {
           sessionId,
           sourcePath,
@@ -355,7 +382,7 @@ export function createFilesApi(c: AccountClient) {
   ): Promise<any> {
     try {
       const response = await c.http.files.put(
-        "/ssh/moveItem",
+        at("/moveItem"),
         {
           sessionId,
           oldPath,
@@ -391,7 +418,7 @@ export function createFilesApi(c: AccountClient) {
         userId,
       });
 
-      const response = await c.http.files.post("/ssh/changePermissions", {
+      const response = await c.http.files.post(at("/changePermissions"), {
         sessionId,
         path,
         permissions,
@@ -420,7 +447,7 @@ export function createFilesApi(c: AccountClient) {
   }
 
   return {
-    ...createFileStreams(c),
+    ...createFileStreams(c, protocol),
     connectSSH,
     verifySSHWarpgate,
     disconnectSSH,
@@ -445,3 +472,4 @@ export function createFilesApi(c: AccountClient) {
 }
 
 export type FilesApi = ReturnType<typeof createFilesApi>;
+export type RemoteFilesApi = ReturnType<FilesApi["remote"]>;

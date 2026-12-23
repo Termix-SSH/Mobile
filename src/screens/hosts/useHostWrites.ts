@@ -1,6 +1,7 @@
 import type { DataRepositories } from "@/core/data/types";
 import type { SSHHost } from "@/types";
 import { useConfirm } from "@/ui";
+import { remoteFileFields } from "@/utils/hosts";
 import { toast } from "@/utils/toast";
 import { t as tr } from "@/i18n";
 
@@ -55,6 +56,7 @@ export function useHostWrites(repos: DataRepositories) {
         enableRdp: host.enableRdp,
         enableVnc: host.enableVnc,
         enableTelnet: host.enableTelnet,
+        ...remoteFileFields(host),
         enableTerminal: host.enableTerminal,
         enableTunnel: host.enableTunnel,
         enableFileManager: host.enableFileManager,

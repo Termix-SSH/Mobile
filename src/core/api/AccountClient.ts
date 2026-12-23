@@ -719,9 +719,13 @@ export class AccountClient implements HttpOwner {
     protocol?: string;
     pluginApiOnly?: boolean;
     inCore?: boolean;
+    builtInOnly?: boolean;
   }): boolean {
-    if (this.apiGeneration !== "plugin") return !req.pluginApiOnly;
+    if (this.apiGeneration !== "plugin") {
+      return !req.pluginApiOnly && !req.builtInOnly;
+    }
     if (!this.enabledPlugins) return true;
+    if (req.builtInOnly && !this.hasBuiltInFeatures()) return false;
     if (req.inCore && this.hasBuiltInFeatures()) return true;
     const plugin = this.enabledPlugins.find((p) => p.id === req.plugin);
     if (!plugin) return false;

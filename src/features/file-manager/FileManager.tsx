@@ -14,6 +14,7 @@ import {
 import { SIZES } from "@/constants/tokens";
 import type { ConnectionOrigin } from "@/core/transport";
 import { TransferLine } from "@/screens/shell/TransferLine";
+import type { RemoteFilesProtocol } from "@/core/api/modules/files";
 import type { SSHHost } from "@/types";
 import { toast } from "@/utils/toast";
 import { visibleFiles } from "./actions";
@@ -75,6 +76,8 @@ export const FileManager = forwardRef<
     onClose?: () => void;
     /** The tab it is in, so the shell can point at its transfers. */
     sessionId?: string;
+    /** Files over FTP, WebDAV or SMB, through the server. */
+    protocol?: RemoteFilesProtocol;
   }
 >(function FileManager(
   {
@@ -87,12 +90,13 @@ export const FileManager = forwardRef<
     tools,
     onClose,
     sessionId,
+    protocol,
   },
   ref,
 ) {
   const confirm = useConfirm();
   const settings = useFileSettings();
-  const conn = useFileBackend(host, type, isVisible, origin);
+  const conn = useFileBackend(host, type, isVisible, origin, protocol);
   const backend = conn.state.phase === "ready" ? conn.state.backend : null;
 
   const [query, setQuery] = useState("");
@@ -131,7 +135,8 @@ export const FileManager = forwardRef<
     refresh,
   } = useDirectory({
     backend,
-    defaultPath: host.defaultPath,
+    // The start folder is an SFTP setting, other protocols have their own root.
+    defaultPath: protocol ? undefined : host.defaultPath,
     followPath,
     historyKey,
     onListed: endSelect,
@@ -229,10 +234,14 @@ export const FileManager = forwardRef<
         setSelected(new Set([e.path]));
       },
       rename: (e) => setDialog({ kind: "rename", entry: e }),
-      copyTo: (e) => setPick({ mode: "copy", entries: [e] }),
+      copyTo: b.copy
+        ? (e) => setPick({ mode: "copy", entries: [e] })
+        : undefined,
       moveTo: (e) => setPick({ mode: "move", entries: [e] }),
       cut: (e) => setClipboard({ mode: "move", entries: [e] }),
-      copy: (e) => setClipboard({ mode: "copy", entries: [e] }),
+      copy: b.copy
+        ? (e) => setClipboard({ mode: "copy", entries: [e] })
+        : undefined,
       copyPath: (e) => {
         void Clipboard.setStringAsync(e.path);
         toast.success(tr("fileManager.pathCopied"));
@@ -240,7 +249,7 @@ export const FileManager = forwardRef<
       makeLink: b.symlink
         ? (e) => setDialog({ kind: "link", entry: e })
         : undefined,
-      permissions: setPerms,
+      permissions: b.chmod ? setPerms : undefined,
       properties: setProps,
       remove: (e) => void removeEntries([e]),
     });
@@ -254,7 +263,11 @@ export const FileManager = forwardRef<
         void download(selectedEntries());
         endSelect();
       }}
-      onCopyTo={() => setPick({ mode: "copy", entries: selectedEntries() })}
+      onCopyTo={
+        b.copy
+          ? () => setPick({ mode: "copy", entries: selectedEntries() })
+          : undefined
+      }
       onMoveTo={() => setPick({ mode: "move", entries: selectedEntries() })}
       onDelete={() => {
         const entries = selectedEntries();
@@ -315,7 +328,7 @@ export const FileManager = forwardRef<
     <PlacesList
       path={path}
       home={home}
-      start={host.defaultPath}
+      start={protocol ? undefined : host.defaultPath}
       history={history}
       onOpen={(p) => {
         close?.();
@@ -418,9 +431,10 @@ export const FileManager = forwardRef<
         onApplyPerms={(octal) => {
           const entry = perms;
           setPerms(null);
-          if (!entry) return;
+          const chmod = b.chmod;
+          if (!entry || !chmod) return;
           void run(tr("fileManager.permissions"), () =>
-            b.chmod(entry.path, parseInt(octal, 8)),
+            chmod(entry.path, parseInt(octal, 8)),
           ).then(refresh);
         }}
         props={props}

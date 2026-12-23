@@ -79,6 +79,10 @@ export interface SSHHost {
   enableRdp?: boolean;
   enableVnc?: boolean;
   enableTelnet?: boolean;
+  /** Files through the server, 27.1+. */
+  enableFtp?: boolean;
+  enableWebdav?: boolean;
+  enableSmb?: boolean;
   enableDocker?: boolean;
   enableServices?: boolean;
   sshPort?: number;
@@ -160,6 +164,10 @@ export interface SSHHostData {
   enableRdp?: boolean;
   enableVnc?: boolean;
   enableTelnet?: boolean;
+  /** Files through the server, 27.1+. */
+  enableFtp?: boolean;
+  enableWebdav?: boolean;
+  enableSmb?: boolean;
   enableDocker?: boolean;
   enableServices?: boolean;
   notes?: string;
@@ -168,6 +176,11 @@ export interface SSHHostData {
   macAddress?: string;
   /** Plugin host settings the editor changed directly, by plugin id. */
   pluginSettingsPatch?: Record<string, Record<string, unknown>>;
+  /** FTP, WebDAV and SMB logins the editor changed, by protocol. */
+  fileLogins?: Record<
+    string,
+    { authType: string; username: string; password: string }
+  >;
   /** Vault plugin profile for hosts that sign in with Vault. */
   vaultProfileId?: number | null;
   rdpUser?: string;

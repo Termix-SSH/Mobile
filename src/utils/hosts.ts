@@ -1,4 +1,4 @@
-import type { SSHHost } from "@/types";
+import type { SSHHost, SSHHostData } from "@/types";
 
 /**
  * Whether the host speaks SSH. The multi-protocol backend sets `enableSsh`;
@@ -40,5 +40,32 @@ export function toTerminalHostConfig(host: SSHHost) {
     forceKeyboardInteractive: host.forceKeyboardInteractive,
     overrideCredentialUsername: host.overrideCredentialUsername,
     terminalConfig: host.terminalConfig,
+  };
+}
+
+/** The FTP, WebDAV and SMB setup of a host, for a copy of it. */
+export function remoteFileFields(host: SSHHost): Partial<SSHHostData> {
+  const saved = host.pluginSettings?.["file-manager"] ?? {};
+  const settings = Object.fromEntries(
+    Object.entries(saved).filter(([key]) => /^(ftp|webdav|smb)/.test(key)),
+  );
+  if (!Object.keys(settings).length) return {};
+  const fileLogins: NonNullable<SSHHostData["fileLogins"]> = {};
+  for (const id of ["ftp", "webdav", "smb"]) {
+    const login = host.protocolAuth?.[id] as
+      { authType?: string; username?: string; password?: string } | undefined;
+    if (!login || login.authType === "credential") continue;
+    fileLogins[id] = {
+      authType: login.authType ?? "direct",
+      username: login.username ?? "",
+      password: login.password ?? "",
+    };
+  }
+  return {
+    enableFtp: host.enableFtp,
+    enableWebdav: host.enableWebdav,
+    enableSmb: host.enableSmb,
+    pluginSettingsPatch: { "file-manager": settings },
+    fileLogins,
   };
 }

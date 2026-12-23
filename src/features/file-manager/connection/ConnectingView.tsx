@@ -28,7 +28,8 @@ export function ConnectingView({
     <Surface className="flex-1 items-center justify-center">
       <LoadingState
         label={
-          conn.state.phase === "relay"
+          conn.state.phase === "relay" ||
+          (conn.state.phase === "connecting" && conn.state.via === "relay")
             ? tr("fileManager.connectingThroughTheServer")
             : conn.state.phase === "connecting" && conn.state.via === "local"
               ? tr("fileManager.connectingFromThis", { deviceWord })

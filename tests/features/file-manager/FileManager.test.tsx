@@ -62,6 +62,8 @@ function fakeBackend(tree: Record<string, FileEntry[]>) {
     readText: jest.fn(async () => ({ text: "echo hi", size: 7 })),
     remove: jest.fn(async () => {}),
     mkdir: jest.fn(async () => {}),
+    copy: jest.fn(async () => {}),
+    chmod: jest.fn(async () => {}),
     trash: null,
     symlink: null,
     close: jest.fn(),
@@ -227,4 +229,21 @@ test("a wide view shows the places and columns that sort", async () => {
   await fireEvent.press(screen.getByLabelText("Root"));
   await act(async () => {});
   expect(screen.getByText("etc")).toBeTruthy();
+});
+
+test("what a protocol can't do is not offered", async () => {
+  mockBackend = {
+    ...fakeBackend({ "/home/u": [entry("/home/u", "old.log")] }),
+    copy: null,
+    chmod: null,
+  };
+  await show();
+  await fireEvent.press(screen.getByLabelText("More for old.log"));
+  const labels = screen
+    .getAllByRole("menuitem")
+    .map((m) => m.props.accessibilityLabel);
+  expect(labels).toEqual(expect.arrayContaining(["Rename", "Move to"]));
+  for (const gone of ["Copy to", "Copy", "Permissions"]) {
+    expect(labels).not.toContain(gone);
+  }
 });

@@ -190,6 +190,10 @@ const WEB_ONLY_PROTOCOLS: [feature: string, key: string][] = [
   ["remote-desktop", "enableRustdesk"],
   ["remote-desktop", "enableMoonlight"],
   ["web-endpoint", "enableWebUi"],
+  // The phone edits these only with a server that has them.
+  ["file-manager", "enableFtp"],
+  ["file-manager", "enableWebdav"],
+  ["file-manager", "enableSmb"],
 ];
 
 /** True when a saved host uses a protocol only the web app can edit. */

@@ -108,3 +108,12 @@ test("telnet in the terminal keeps only the phone's way", () => {
   const blocked = { reason: "signed out" };
   expect(deviceDialOnly({ plan, attempts: [], blocked }).blocked).toBe(blocked);
 });
+
+test("FTP, WebDAV and SMB say they need a server on This device", async () => {
+  for (const isSsh of [true, false]) {
+    const check = await checkOpen("local", { id: 1 }, isSsh, "remotefiles");
+    expect(check.attempts).toEqual([]);
+    expect(check.blocked?.reason).toMatch(/through a Termix server/);
+    expect(check.blocked?.fix).toBeUndefined();
+  }
+});

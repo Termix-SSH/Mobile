@@ -84,13 +84,12 @@ export function useFileChanges({
     dir: string,
   ) => {
     if (!backend) return;
+    const place = mode === "copy" ? backend.copy : backend.move;
+    if (!place) return;
     const ok = await run(
       tr(mode === "copy" ? "fileManager.copy" : "fileManager.move"),
       async () => {
-        for (const entry of entries) {
-          if (mode === "copy") await backend.copy(entry.path, dir);
-          else await backend.move(entry.path, dir);
-        }
+        for (const entry of entries) await place(entry.path, dir);
       },
     );
     if (ok) {

@@ -12,7 +12,13 @@ import {
 } from "@/core/transport";
 import type { SSHHost } from "@/types";
 import { toTerminalHostConfig } from "@/utils/hosts";
+import { deviceWord } from "@/utils/device-word";
 import { toast } from "@/utils/toast";
+import { AppError, toUserMessage } from "@/core/errors";
+import { accounts } from "@/core/accounts";
+import type { RemoteFilesProtocol } from "@/core/api/modules/files";
+import { openRemoteBackend } from "../backend/relay";
+import { REMOTE_FILES } from "../remote";
 import { createSftpBackend } from "../backend/sftp";
 import type { FileBackend } from "../backend/types";
 import { t as tr } from "@/i18n";
@@ -27,6 +33,31 @@ export type FileConnection =
 /** Failures where the next way to connect might still work. */
 const FALL_THROUGH = new Set(["network", "proxy", "unavailable"]);
 
+/** The server keeps the reason to itself unless a limit in Termix stopped it. */
+function remoteFailure(
+  error: unknown,
+  protocol: RemoteFilesProtocol,
+  host: SSHHost,
+): ConnectFailure {
+  const refused =
+    error instanceof AppError && (error.status === 502 || error.status === 500);
+  return {
+    stage: refused ? "network" : "unavailable",
+    message: refused
+      ? tr("fileManager.connection.useFileBackend.remoteRefused", {
+          name: host.name || host.ip,
+          protocol: REMOTE_FILES[protocol].label,
+        })
+      : toUserMessage(error),
+    hint: refused
+      ? tr("fileManager.connection.useFileBackend.remoteRefusedHint", {
+          deviceWord,
+        })
+      : "",
+    origin: "relay",
+  };
+}
+
 /** Same as the terminal: a try with another way to go gives up sooner. */
 const FALLBACK_TIMEOUT_SECS = 8;
 
@@ -39,8 +70,11 @@ export function useFileBackend(
   type: string,
   active: boolean,
   origin?: ConnectionOrigin,
+  protocol?: RemoteFilesProtocol,
 ) {
   const accountId = useSessionAccountId();
+  const protocolRef = useRef(protocol);
+  protocolRef.current = protocol;
   const [state, setState] = useState<FileConnection>({
     phase: "connecting",
     via: null,
@@ -92,7 +126,35 @@ export function useFileBackend(
             ? await asServerHost(accountId, host).catch(() => host)
             : host;
         if (!live()) return;
-        setState({ phase: "relay", host: serverHost });
+        const remote = protocolRef.current;
+        if (!remote) {
+          setState({ phase: "relay", host: serverHost });
+          return;
+        }
+        setState({ phase: "connecting", via: "relay" });
+        const client = accounts.client(accountId ?? "");
+        try {
+          if (!client)
+            throw new Error(tr("transport.origin.canTReachTheServer"));
+          const backend = await openRemoteBackend(
+            client,
+            remote,
+            serverHost.id,
+          );
+          if (!live()) {
+            backend.close();
+            return;
+          }
+          backendRef.current = backend;
+          setState({ phase: "ready", backend });
+        } catch (error) {
+          if (live()) {
+            setState({
+              phase: "failed",
+              failure: remoteFailure(error, remote, host),
+            });
+          }
+        }
         return;
       }
       setState({ phase: "connecting", via: "local" });

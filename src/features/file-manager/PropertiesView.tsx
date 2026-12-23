@@ -70,6 +70,7 @@ export function PropertiesView({
   if (!info) return null;
   const mode = modeText(info.mode);
   const folder = isFolderLike(info);
+  const chmod = !!backend.chmod;
 
   const countSize = async () => {
     setFolderSize("loading");
@@ -129,45 +130,49 @@ export function PropertiesView({
             )
           }
         />
-        <Row
-          label={t("fileManager.propertiesView.permissions")}
-          value={
-            mode.octal ? (
-              <View className="flex-row flex-wrap items-center gap-3">
-                <Text selectable className="text-normal">
-                  {`${mode.octal} | ${mode.symbolic}`}
-                </Text>
-                <Button
-                  size="sm"
-                  variant="normal"
-                  onPress={() => onPermissions(info)}
-                >
-                  {t("fileManager.propertiesView.change")}
-                </Button>
-              </View>
-            ) : (
-              t("fileManager.propertiesView.unknown")
-            )
-          }
-        />
-        <Row
-          label={t("fileManager.propertiesView.owner")}
-          value={
-            info.owner ??
-            (info.uid != null
-              ? String(info.uid)
-              : t("fileManager.propertiesView.unknown"))
-          }
-        />
-        <Row
-          label={t("fileManager.propertiesView.group")}
-          value={
-            info.group ??
-            (info.gid != null
-              ? String(info.gid)
-              : t("fileManager.propertiesView.unknown"))
-          }
-        />
+        {chmod ? (
+          <>
+            <Row
+              label={t("fileManager.propertiesView.permissions")}
+              value={
+                mode.octal ? (
+                  <View className="flex-row flex-wrap items-center gap-3">
+                    <Text selectable className="text-normal">
+                      {`${mode.octal} | ${mode.symbolic}`}
+                    </Text>
+                    <Button
+                      size="sm"
+                      variant="normal"
+                      onPress={() => onPermissions(info)}
+                    >
+                      {t("fileManager.propertiesView.change")}
+                    </Button>
+                  </View>
+                ) : (
+                  t("fileManager.propertiesView.unknown")
+                )
+              }
+            />
+            <Row
+              label={t("fileManager.propertiesView.owner")}
+              value={
+                info.owner ??
+                (info.uid != null
+                  ? String(info.uid)
+                  : t("fileManager.propertiesView.unknown"))
+              }
+            />
+            <Row
+              label={t("fileManager.propertiesView.group")}
+              value={
+                info.group ??
+                (info.gid != null
+                  ? String(info.gid)
+                  : t("fileManager.propertiesView.unknown"))
+              }
+            />
+          </>
+        ) : null}
         <Row
           label={t("fileManager.propertiesView.modified")}
           value={formatDateTime(info.mtime)}

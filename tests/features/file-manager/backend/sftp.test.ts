@@ -74,7 +74,7 @@ test("owner names are looked up once per id", async () => {
 test("copy picks a free name and runs cp on the host", async () => {
   const { fs, exec, backend } = setup();
   fs.put("/home/u/a.txt", "1");
-  await backend.copy("/home/u/a.txt", "/home/u");
+  await backend.copy!("/home/u/a.txt", "/home/u");
   const cp = exec.mock.calls.map(([c]) => c).find((c) => c.startsWith("cp -a"));
   expect(cp).toMatch(
     /^cp -a '\/home\/u\/a\.txt' '\/home\/u\/a_copy_\d+\.txt'$/,
@@ -189,7 +189,7 @@ test("a dropped connection opens a new session once", async () => {
 test("chmod, symlink and folder size", async () => {
   const { fs, backend } = setup();
   fs.put("/home/u/a", "1");
-  await backend.chmod("/home/u/a", 0o100755);
+  await backend.chmod!("/home/u/a", 0o100755);
   expect(fs.sftp.chmod).toHaveBeenCalledWith("/home/u/a", 0o755);
   await backend.symlink!("/home/u/l", "/home/u/a");
   expect(fs.links.get("/home/u/l")).toBe("/home/u/a");

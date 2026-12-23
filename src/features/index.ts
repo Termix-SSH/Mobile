@@ -1,6 +1,7 @@
 import { features, type FeatureRegistry } from "@/core/features";
 import { dockerFeature } from "./docker/register";
 import { fileManagerFeature } from "./file-manager/register";
+import { remoteFilesFeatures } from "./file-manager/remote-features";
 import { homepageFeature } from "./homepage/register";
 import { hostAccessFeature } from "./host-access/register";
 import { hostDefaultsFeature } from "./host-defaults/register";
@@ -24,6 +25,7 @@ import { wakeOnLanFeature } from "./wake-on-lan/register";
 export const BUILT_IN_FEATURES = [
   terminalFeature,
   fileManagerFeature,
+  ...remoteFilesFeatures,
   dockerFeature,
   servicesFeature,
   tunnelsFeature,
