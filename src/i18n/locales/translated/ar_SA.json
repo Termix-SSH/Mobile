@@ -2876,7 +2876,7 @@
   "link": {
     "accountSteps": {
       "enterAUsernameAndPassword": "أدخل اسم المستخدم وكلمة المرور",
-      "useAtLeast6Characters": "استخدم 6 أحرف على الأقل لكلمة المرور",
+      "passwordTooShort": "استخدم {{min}} حرفًا على الأقل لكلمة المرور",
       "thePasswordsDonTMatch": "كلمات المرور غير متطابقة",
       "makeTheAdminAccount": "إنشاء حساب المسؤول",
       "makeAnAccount": "إنشاء حساب",
@@ -2893,9 +2893,10 @@
       "enterTheResetCode": "أدخل رمز إعادة التعيين",
       "passwordChangedSignInWith": "تم تغيير كلمة المرور. قم بتسجيل الدخول بها الآن",
       "resetPassword": "إعادة تعيين كلمة المرور",
-      "enterYourUsernameTheServer": "أدخل اسم المستخدم الخاص بك. يكتب الخادم رمز إعادة التعيين إلى سجلاته.",
+      "enterYourUsernameTheServer": "أدخل اسم المستخدم الخاص بك. سيقوم الخادم بإرسال رمز إعادة التعيين عبر البريد الإلكتروني، أو كتابته في سجلاته إذا تعذر إرسال البريد.",
       "sendResetCode": "إرسال رمز إعادة التعيين",
       "enterThe6DigitCode": "أدخل الرمز المكوّن من 6 أرقام من سجلات الخادم.",
+      "enterTheMailedCode": "إذا كان للحساب عنوان بريد إلكتروني، فسيتم إرسال رمز مكون من 6 أرقام إليه. وإلا، يمكن للمسؤول العثور عليه في سجلات الخادم.",
       "resetCode": "إعادة تعيين الرمز",
       "checkCode": "تحقق من الرمز",
       "newPassword": "كلمة المرور الجديدة",

@@ -2796,7 +2796,7 @@
   "link": {
     "accountSteps": {
       "enterAUsernameAndPassword": "Sisesta kasutajanimi ja salasõna",
-      "useAtLeast6Characters": "Kasuta salasõnaks vähemalt 6 tähemärki",
+      "passwordTooShort": "Parool peab sisaldama vähemalt {{min}} tähemärki",
       "thePasswordsDonTMatch": "Salasõnad ei kattu",
       "makeTheAdminAccount": "Loo administraatori konto",
       "makeAnAccount": "Loo konto",
@@ -2813,9 +2813,10 @@
       "enterTheResetCode": "Sisesta lähtestuskood",
       "passwordChangedSignInWith": "Salasõna on muudetud. Logi nüüd sellega sisse",
       "resetPassword": "Lähtesta salasõna",
-      "enterYourUsernameTheServer": "Sisesta oma kasutajanimi. Server kirjutab lähtestuskoodi oma logidesse.",
+      "enterYourUsernameTheServer": "Sisesta oma kasutajanimi. Server saadab taastekoodi sinu e-posti aadressile või kirjutab selle logidesse, kui e-posti saatmine ei õnnestu.",
       "sendResetCode": "Saada lähtestuskood",
       "enterThe6DigitCode": "Sisestage 6-kohaline kood serveri logidest.",
+      "enterTheMailedCode": "Kui kontol on e-posti aadress, saadetakse sinna 6-kohaline kood. Kui aadressi pole, saab administraator koodi leida serveri logidest.",
       "resetCode": "Lähtesta kood",
       "checkCode": "Kontrolli koodi",
       "newPassword": "Uus parool",

@@ -2776,7 +2776,7 @@
   "link": {
     "accountSteps": {
       "enterAUsernameAndPassword": "Nhập tên người dùng và mật khẩu",
-      "useAtLeast6Characters": "Sử dụng ít nhất 6 ký tự cho mật khẩu",
+      "passwordTooShort": "Sử dụng ít nhất {{min}} ký tự cho mật khẩu",
       "thePasswordsDonTMatch": "Mật khẩu không khớp",
       "makeTheAdminAccount": "Tạo tài khoản quản trị viên",
       "makeAnAccount": "Tạo tài khoản",
@@ -2793,9 +2793,10 @@
       "enterTheResetCode": "Nhập mã đặt lại",
       "passwordChangedSignInWith": "Mật khẩu đã thay đổi. Đăng nhập bằng mật khẩu mới ngay bây giờ",
       "resetPassword": "Đặt lại mật khẩu",
-      "enterYourUsernameTheServer": "Nhập tên người dùng của bạn. Máy chủ sẽ ghi mã đặt lại vào nhật ký của nó.",
+      "enterYourUsernameTheServer": "Nhập tên người dùng của bạn. Máy chủ sẽ gửi mã đặt lại qua email, hoặc ghi nó vào nhật ký nếu không thể gửi email.",
       "sendResetCode": "Gửi mã đặt lại",
       "enterThe6DigitCode": "Nhập mã 6 chữ số từ nhật ký máy chủ.",
+      "enterTheMailedCode": "Nếu tài khoản có địa chỉ email, một mã gồm 6 chữ số sẽ được gửi đến đó. Nếu không, quản trị viên có thể tìm thấy mã này trong nhật ký máy chủ.",
       "resetCode": "Đặt lại mã",
       "checkCode": "Kiểm tra mã",
       "newPassword": "Mật khẩu mới",

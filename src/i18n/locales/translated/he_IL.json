@@ -2816,7 +2816,7 @@
   "link": {
     "accountSteps": {
       "enterAUsernameAndPassword": "הזן שם משתמש וסיסמה",
-      "useAtLeast6Characters": "השתמש ב-6 תווים לפחות לסיסמה",
+      "passwordTooShort": "השתמש ב-{{min}} תווים לפחות עבור הסיסמה",
       "thePasswordsDonTMatch": "הסיסמאות לא תואמות",
       "makeTheAdminAccount": "צור חשבון מנהל",
       "makeAnAccount": "צור חשבון",
@@ -2833,9 +2833,10 @@
       "enterTheResetCode": "הזן את קוד האיפוס",
       "passwordChangedSignInWith": "הסיסמה שונתה. התחבר איתה עכשיו",
       "resetPassword": "אפס סיסמה",
-      "enterYourUsernameTheServer": "הזן את שם המשתמש שלך. השרת יכתוב קוד איפוס ליומן שלו.",
+      "enterYourUsernameTheServer": "הזן את שם המשתמש שלך. השרת ישלח לך קוד איפוס בדוא״ל, או יכתוב אותו ליומן אם לא ניתן לשלוח דוא״ל.",
       "sendResetCode": "שלח קוד איפוס",
       "enterThe6DigitCode": "הזן את הקוד בן 6 הספרות מיומני השרת.",
+      "enterTheMailedCode": "אם לחשבון יש כתובת דוא״ל, קוד בן 6 ספרות נשלח אליה. אם לא, מנהל מערכת יוכל למצוא אותו ביומן השרת.",
       "resetCode": "אפס קוד",
       "checkCode": "בדוק קוד",
       "newPassword": "סיסמה חדשה",

@@ -2816,7 +2816,7 @@
   "link": {
     "accountSteps": {
       "enterAUsernameAndPassword": "Introduza um nome de utilizador e palavra-passe",
-      "useAtLeast6Characters": "Utilize pelo menos 6 caracteres para a palavra-passe",
+      "passwordTooShort": "Use pelo menos {{min}} caracteres para a palavra-passe",
       "thePasswordsDonTMatch": "As palavras-passe não coincidem",
       "makeTheAdminAccount": "Criar conta de administrador",
       "makeAnAccount": "Criar uma conta",
@@ -2833,9 +2833,10 @@
       "enterTheResetCode": "Introduza o código de redefinição",
       "passwordChangedSignInWith": "Palavra-passe alterada. Inicie sessão com ela agora",
       "resetPassword": "Redefinir palavra-passe",
-      "enterYourUsernameTheServer": "Introduza o seu nome de utilizador. O servidor escreve um código de redefinição nos seus registos.",
+      "enterYourUsernameTheServer": "Introduza o seu nome de utilizador. O servidor envia-lhe um código de redefinição por e-mail ou regista-o nos registos do sistema quando não consegue enviar e-mail.",
       "sendResetCode": "Enviar código de redefinição",
       "enterThe6DigitCode": "Introduza o código de 6 dígitos dos registos do servidor.",
+      "enterTheMailedCode": "Se a conta tiver um endereço de e-mail, um código de 6 dígitos está a caminho. Caso contrário, um administrador pode encontrá-lo nos registos do servidor.",
       "resetCode": "Repor código",
       "checkCode": "Verificar código",
       "newPassword": "Nova palavra-passe",

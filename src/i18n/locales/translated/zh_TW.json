@@ -2775,7 +2775,7 @@
   "link": {
     "accountSteps": {
       "enterAUsernameAndPassword": "輸入使用者名稱與密碼",
-      "useAtLeast6Characters": "密碼至少需 6 個字元",
+      "passwordTooShort": "密碼至少需要 {{min}} 個字元",
       "thePasswordsDonTMatch": "密碼不符",
       "makeTheAdminAccount": "建立管理員帳號",
       "makeAnAccount": "建立帳號",
@@ -2792,9 +2792,10 @@
       "enterTheResetCode": "輸入重設碼",
       "passwordChangedSignInWith": "密碼已變更。請立即使用新密碼登入",
       "resetPassword": "重設密碼",
-      "enterYourUsernameTheServer": "輸入您的使用者名稱。伺服器會將重設碼寫入日誌。",
+      "enterYourUsernameTheServer": "請輸入您的使用者名稱。伺服器會將重設碼傳送至您的電子郵件，若無法寄送郵件，則會記錄於伺服器日誌中。",
       "sendResetCode": "發送重設碼",
       "enterThe6DigitCode": "輸入伺服器記錄中的 6 位數代碼。",
+      "enterTheMailedCode": "若該帳戶已設定電子郵件，6 位數的驗證碼將寄送至該信箱。若未設定，管理員可於伺服器日誌中查閱。",
       "resetCode": "重設代碼",
       "checkCode": "檢查代碼",
       "newPassword": "新密碼",

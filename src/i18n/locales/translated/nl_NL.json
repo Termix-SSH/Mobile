@@ -2796,7 +2796,7 @@
   "link": {
     "accountSteps": {
       "enterAUsernameAndPassword": "Voer een gebruikersnaam en wachtwoord in",
-      "useAtLeast6Characters": "Gebruik minimaal 6 tekens voor het wachtwoord",
+      "passwordTooShort": "Gebruik minimaal {{min}} tekens voor het wachtwoord",
       "thePasswordsDonTMatch": "De wachtwoorden komen niet overeen",
       "makeTheAdminAccount": "Admin-account aanmaken",
       "makeAnAccount": "Account aanmaken",
@@ -2813,9 +2813,10 @@
       "enterTheResetCode": "Voer de resetcode in",
       "passwordChangedSignInWith": "Wachtwoord gewijzigd. Log nu in met het nieuwe wachtwoord",
       "resetPassword": "Wachtwoord resetten",
-      "enterYourUsernameTheServer": "Voer je gebruikersnaam in. De server schrijft een resetcode naar de logs.",
+      "enterYourUsernameTheServer": "Voer je gebruikersnaam in. De server stuurt je een resetcode per e-mail, of schrijft deze naar de logs als het versturen van e-mail niet mogelijk is.",
       "sendResetCode": "Resetcode verzenden",
       "enterThe6DigitCode": "Voer de 6-cijferige code in uit de serverlogs.",
+      "enterTheMailedCode": "Als het account een e-mailadres heeft, wordt er een code van 6 cijfers naar dat adres gestuurd. Zo niet, kan een beheerder de code vinden in de serverlogs.",
       "resetCode": "Code opnieuw instellen",
       "checkCode": "Code controleren",
       "newPassword": "Nieuw wachtwoord",

@@ -2816,7 +2816,7 @@
   "link": {
     "accountSteps": {
       "enterAUsernameAndPassword": "Introdueix un nom d'usuari i una contrasenya",
-      "useAtLeast6Characters": "Utilitza com a mínim 6 caràcters per a la contrasenya",
+      "passwordTooShort": "Utilitza almenys {{min}} caràcters per a la contrasenya",
       "thePasswordsDonTMatch": "Les contrasenyes no coincideixen",
       "makeTheAdminAccount": "Crea el compte d'administrador",
       "makeAnAccount": "Crea un compte",
@@ -2833,9 +2833,10 @@
       "enterTheResetCode": "Introdueix el codi de restabliment",
       "passwordChangedSignInWith": "S'ha canviat la contrasenya. Inicia sessió amb ella ara",
       "resetPassword": "Restableix la contrasenya",
-      "enterYourUsernameTheServer": "Introdueix el teu nom d'usuari. El servidor escriu un codi de restabliment als seus registres.",
+      "enterYourUsernameTheServer": "Introdueix el teu nom d'usuari. El servidor t'enviarà un codi de restabliment per correu electrònic o l'escriurà als registres si no pot enviar el correu.",
       "sendResetCode": "Envia el codi de restabliment",
       "enterThe6DigitCode": "Introduïu el codi de 6 xifres dels registres del servidor.",
+      "enterTheMailedCode": "Si el compte té una adreça de correu electrònic, s'hi està enviant un codi de 6 xifres. Si no, un administrador pot trobar-lo als registres del servidor.",
       "resetCode": "Restablir codi",
       "checkCode": "Comprovar codi",
       "newPassword": "Nova contrasenya",

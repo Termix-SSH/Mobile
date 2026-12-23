@@ -2776,7 +2776,7 @@
   "link": {
     "accountSteps": {
       "enterAUsernameAndPassword": "Masukkan nama pengguna dan kata laluan",
-      "useAtLeast6Characters": "Gunakan sekurang-kurangnya 6 aksara untuk kata laluan",
+      "passwordTooShort": "Gunakan sekurang-kurangnya {{min}} aksara untuk kata laluan",
       "thePasswordsDonTMatch": "Kata laluan tidak sepadan",
       "makeTheAdminAccount": "Buat akaun pentadbir",
       "makeAnAccount": "Buat akaun",
@@ -2793,9 +2793,10 @@
       "enterTheResetCode": "Masukkan kod reset",
       "passwordChangedSignInWith": "Kata laluan telah diubah. Log masuk dengannya sekarang",
       "resetPassword": "Set semula kata laluan",
-      "enterYourUsernameTheServer": "Masukkan nama pengguna anda. Pelayan menulis kod reset ke lognya.",
+      "enterYourUsernameTheServer": "Masukkan nama pengguna anda. Pelayan akan menghantar kod reset melalui e-mel, atau menuliskannya ke dalam log jika e-mel tidak dapat dihantar.",
       "sendResetCode": "Hantar kod reset",
       "enterThe6DigitCode": "Masukkan kod 6 digit daripada log pelayan.",
+      "enterTheMailedCode": "Jika akaun mempunyai alamat e-mel, kod 6 digit sedang dalam perjalanan ke sana. Jika tidak, pentadbir boleh menemukannya dalam log pelayan.",
       "resetCode": "Tetapkan semula kod",
       "checkCode": "Semak kod",
       "newPassword": "Kata laluan baharu",

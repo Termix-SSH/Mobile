@@ -2816,7 +2816,7 @@
   "link": {
     "accountSteps": {
       "enterAUsernameAndPassword": "Digite um nome de usuário e senha",
-      "useAtLeast6Characters": "Use pelo menos 6 caracteres para a senha",
+      "passwordTooShort": "Use pelo menos {{min}} caracteres para a senha",
       "thePasswordsDonTMatch": "As senhas não coincidem",
       "makeTheAdminAccount": "Criar conta de administrador",
       "makeAnAccount": "Criar uma conta",
@@ -2833,9 +2833,10 @@
       "enterTheResetCode": "Digite o código de redefinição",
       "passwordChangedSignInWith": "Senha alterada. Faça login com ela agora",
       "resetPassword": "Redefinir senha",
-      "enterYourUsernameTheServer": "Digite seu nome de usuário. O servidor escreve um código de redefinição em seus logs.",
+      "enterYourUsernameTheServer": "Digite seu nome de usuário. O servidor enviará um código de redefinição por e-mail ou o registrará nos logs caso não consiga enviar o e-mail.",
       "sendResetCode": "Enviar código de redefinição",
       "enterThe6DigitCode": "Digite o código de 6 dígitos dos logs do servidor.",
+      "enterTheMailedCode": "Se a conta tiver um endereço de e-mail, um código de 6 dígitos está a caminho. Caso contrário, um administrador poderá encontrá-lo nos logs do servidor.",
       "resetCode": "Redefinir código",
       "checkCode": "Verificar código",
       "newPassword": "Nova senha",

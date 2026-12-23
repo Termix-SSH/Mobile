@@ -2796,7 +2796,7 @@
   "link": {
     "accountSteps": {
       "enterAUsernameAndPassword": "Kullanıcı adı ve şifre girin",
-      "useAtLeast6Characters": "Şifre için en az 6 karakter kullanın",
+      "passwordTooShort": "Şifre için en az {{min}} karakter kullanın",
       "thePasswordsDonTMatch": "Şifreler eşleşmiyor",
       "makeTheAdminAccount": "Yönetici hesabını oluştur",
       "makeAnAccount": "Hesap oluştur",
@@ -2813,9 +2813,10 @@
       "enterTheResetCode": "Sıfırlama kodunu girin",
       "passwordChangedSignInWith": "Şifre değiştirildi. Şimdi bununla giriş yapın",
       "resetPassword": "Şifreyi sıfırla",
-      "enterYourUsernameTheServer": "Kullanıcı adınızı girin. Sunucu sıfırlama kodunu günlüğüne yazar.",
+      "enterYourUsernameTheServer": "Kullanıcı adınızı girin. Sunucu size sıfırlama kodunu e-posta ile gönderir veya e-posta gönderemediğinde kodu günlüklerine yazar.",
       "sendResetCode": "Sıfırlama kodu gönder",
       "enterThe6DigitCode": "Sunucu günlüklerinden 6 haneli kodu girin.",
+      "enterTheMailedCode": "Hesaba bir e-posta adresi atanmışsa, 6 haneli bir kod oraya gönderiliyor. Değilse, bir yönetici bunu sunucu günlüklerinde bulabilir.",
       "resetCode": "Kodu sıfırla",
       "checkCode": "Kodu kontrol et",
       "newPassword": "Yeni şifre",

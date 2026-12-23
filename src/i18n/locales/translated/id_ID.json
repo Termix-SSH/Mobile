@@ -2776,7 +2776,7 @@
   "link": {
     "accountSteps": {
       "enterAUsernameAndPassword": "Masukkan nama pengguna dan kata sandi",
-      "useAtLeast6Characters": "Gunakan minimal 6 karakter untuk kata sandi",
+      "passwordTooShort": "Gunakan minimal {{min}} karakter untuk kata sandi",
       "thePasswordsDonTMatch": "Kata sandi tidak cocok",
       "makeTheAdminAccount": "Buat akun admin",
       "makeAnAccount": "Buat akun",
@@ -2793,9 +2793,10 @@
       "enterTheResetCode": "Masukkan kode reset",
       "passwordChangedSignInWith": "Kata sandi telah diubah. Masuk sekarang dengan kata sandi baru",
       "resetPassword": "Atur ulang kata sandi",
-      "enterYourUsernameTheServer": "Masukkan nama pengguna Anda. Server akan menulis kode reset ke log-nya.",
+      "enterYourUsernameTheServer": "Masukkan nama pengguna Anda. Server akan mengirimkan kode reset melalui email, atau menuliskannya ke log jika email tidak dapat dikirim.",
       "sendResetCode": "Kirim kode reset",
       "enterThe6DigitCode": "Masukkan kode 6 digit dari log server.",
+      "enterTheMailedCode": "Jika akun memiliki alamat email, kode 6 digit sedang dikirim ke sana. Jika tidak, administrator dapat menemukannya di log server.",
       "resetCode": "Atur ulang kode",
       "checkCode": "Periksa kode",
       "newPassword": "Kata sandi baru",

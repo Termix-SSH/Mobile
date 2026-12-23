@@ -2796,7 +2796,7 @@
   "link": {
     "accountSteps": {
       "enterAUsernameAndPassword": "Add meg a felhasználónevet és a jelszót",
-      "useAtLeast6Characters": "A jelszó legalább 6 karakter hosszú legyen",
+      "passwordTooShort": "A jelszó legalább {{min}} karakter hosszú legyen",
       "thePasswordsDonTMatch": "A jelszavak nem egyeznek",
       "makeTheAdminAccount": "Adminisztrátori fiók létrehozása",
       "makeAnAccount": "Fiók létrehozása",
@@ -2813,9 +2813,10 @@
       "enterTheResetCode": "Add meg a visszaállítási kódot",
       "passwordChangedSignInWith": "Jelszó megváltoztatva. Jelentkezz be vele most",
       "resetPassword": "Jelszó visszaállítása",
-      "enterYourUsernameTheServer": "Add meg a felhasználóneved. A szerver egy visszaállítási kódot ír a naplófájljaiba.",
+      "enterYourUsernameTheServer": "Add meg a felhasználóneved. A szerver e-mailben küld egy visszaállítási kódot, vagy ha nem tud e-mailt küldeni, a naplófájlokba írja.",
       "sendResetCode": "Visszaállítási kód küldése",
       "enterThe6DigitCode": "Adja meg a 6 jegyű kódot a szerver naplóiból.",
+      "enterTheMailedCode": "Ha a fiókhoz tartozik e-mail cím, oda érkezik egy 6 jegyű kód. Ha nincs, egy rendszergazda a szerver naplófájlaiban találja meg.",
       "resetCode": "Kód visszaállítása",
       "checkCode": "Kód ellenőrzése",
       "newPassword": "Új jelszó",

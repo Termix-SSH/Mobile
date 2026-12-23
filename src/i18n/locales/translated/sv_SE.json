@@ -2796,7 +2796,7 @@
   "link": {
     "accountSteps": {
       "enterAUsernameAndPassword": "Ange ett användarnamn och lösenord",
-      "useAtLeast6Characters": "Använd minst 6 tecken för lösenordet",
+      "passwordTooShort": "Använd minst {{min}} tecken för lösenordet",
       "thePasswordsDonTMatch": "Lösenorden matchar inte",
       "makeTheAdminAccount": "Skapa administratörskontot",
       "makeAnAccount": "Skapa ett konto",
@@ -2813,9 +2813,10 @@
       "enterTheResetCode": "Ange återställningskoden",
       "passwordChangedSignInWith": "Lösenordet har ändrats. Logga in med det nu",
       "resetPassword": "Återställ lösenord",
-      "enterYourUsernameTheServer": "Ange ditt användarnamn. Servern skriver en återställningskod till sina loggar.",
+      "enterYourUsernameTheServer": "Ange ditt användarnamn. Servern skickar en återställningskod till din e-postadress, eller skriver den till sina loggar om den inte kan skicka e-post.",
       "sendResetCode": "Skicka återställningskod",
       "enterThe6DigitCode": "Ange 6-siffriga koden från serverloggen.",
+      "enterTheMailedCode": "Om kontot har en e-postadress skickas en sexsiffrig kod dit. Annars kan en administratör hitta den i serverloggen.",
       "resetCode": "Återställ kod",
       "checkCode": "Kontrollera kod",
       "newPassword": "Nytt lösenord",

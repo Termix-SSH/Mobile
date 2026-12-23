@@ -2796,7 +2796,7 @@
   "link": {
     "accountSteps": {
       "enterAUsernameAndPassword": "Benutzernamen und Passwort eingeben",
-      "useAtLeast6Characters": "Verwende mindestens 6 Zeichen für das Passwort",
+      "passwordTooShort": "Verwenden Sie mindestens {{min}} Zeichen für das Passwort",
       "thePasswordsDonTMatch": "Die Passwörter stimmen nicht überein",
       "makeTheAdminAccount": "Admin-Konto erstellen",
       "makeAnAccount": "Konto erstellen",
@@ -2813,9 +2813,10 @@
       "enterTheResetCode": "Reset-Code eingeben",
       "passwordChangedSignInWith": "Passwort geändert. Melde dich jetzt damit an.",
       "resetPassword": "Passwort zurücksetzen",
-      "enterYourUsernameTheServer": "Gib deinen Benutzernamen ein. Der Server schreibt einen Reset-Code in seine Logs.",
+      "enterYourUsernameTheServer": "Geben Sie Ihren Benutzernamen ein. Der Server sendet Ihnen einen Reset-Code per E-Mail oder schreibt ihn in die Protokolle, wenn keine E-Mail gesendet werden kann.",
       "sendResetCode": "Reset-Code senden",
       "enterThe6DigitCode": "Geben Sie den 6-stelligen Code aus den Server-Logs ein.",
+      "enterTheMailedCode": "Wenn das Konto eine E-Mail-Adresse hat, wird ein 6-stelliger Code dorthin gesendet. Andernfalls kann ein Administrator den Code in den Serverprotokollen finden.",
       "resetCode": "Code zurücksetzen",
       "checkCode": "Code prüfen",
       "newPassword": "Neues Passwort",

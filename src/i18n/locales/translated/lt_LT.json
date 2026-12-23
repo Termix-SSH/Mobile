@@ -2836,7 +2836,7 @@
   "link": {
     "accountSteps": {
       "enterAUsernameAndPassword": "Įveskite vartotojo vardą ir slaptažodį",
-      "useAtLeast6Characters": "Slaptažodžiui naudokite bent 6 simbolius",
+      "passwordTooShort": "Slaptažodyje naudokite bent {{min}} simbolius",
       "thePasswordsDonTMatch": "Slaptažodžiai nesutampa",
       "makeTheAdminAccount": "Sukurti administratoriaus paskyrą",
       "makeAnAccount": "Sukurti paskyrą",
@@ -2853,9 +2853,10 @@
       "enterTheResetCode": "Įveskite atstatymo kodą",
       "passwordChangedSignInWith": "Slaptažodis pakeistas. Dabar prisijunkite su juo",
       "resetPassword": "Atstatyti slaptažodį",
-      "enterYourUsernameTheServer": "Įveskite savo vartotojo vardą. Serveris į savo žurnalus įrašo atstatymo kodą.",
+      "enterYourUsernameTheServer": "Įveskite savo vartotojo vardą. Serveris atsiųs atstatymo kodą el. paštu arba, jei to padaryti nepavyko, įrašys jį į savo žurnalus.",
       "sendResetCode": "Siųsti atstatymo kodą",
       "enterThe6DigitCode": "Įveskite 6 skaitmenų kodą iš serverio žurnalų.",
+      "enterTheMailedCode": "Jei paskyra turi el. pašto adresą, 6 skaitmenų kodas jau kelionėn į jį. Jei neturi, administratorius gali jį rasti serverio žurnaluose.",
       "resetCode": "Atstatyti kodą",
       "checkCode": "Patikrinti kodą",
       "newPassword": "Naujas slaptažodis",

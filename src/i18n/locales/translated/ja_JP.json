@@ -2776,7 +2776,7 @@
   "link": {
     "accountSteps": {
       "enterAUsernameAndPassword": "ユーザー名とパスワードを入力してください",
-      "useAtLeast6Characters": "パスワードは6文字以上を使用してください",
+      "passwordTooShort": "パスワードは {{min}} 文字以上を使用してください",
       "thePasswordsDonTMatch": "パスワードが一致しません",
       "makeTheAdminAccount": "管理者アカウントを作成",
       "makeAnAccount": "アカウントを作成",
@@ -2793,9 +2793,10 @@
       "enterTheResetCode": "リセットコードを入力してください",
       "passwordChangedSignInWith": "パスワードが変更されました。これでサインインしてください",
       "resetPassword": "パスワードをリセット",
-      "enterYourUsernameTheServer": "ユーザー名を入力してください。サーバーはリセットコードをログに記録します。",
+      "enterYourUsernameTheServer": "ユーザー名を入力してください。サーバーはリセットコードをメールで送信するか、メール送信ができない場合はログに記録します。",
       "sendResetCode": "リセットコードを送信",
       "enterThe6DigitCode": "サーバーログから6桁のコードを入力してください。",
+      "enterTheMailedCode": "アカウントにメールアドレスが設定されている場合、6桁のコードが送信されます。設定されていない場合は、管理者がサーバーログから確認できます。",
       "resetCode": "コードをリセット",
       "checkCode": "コードを確認",
       "newPassword": "新しいパスワード",

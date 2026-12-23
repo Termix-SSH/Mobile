@@ -2816,7 +2816,7 @@
   "link": {
     "accountSteps": {
       "enterAUsernameAndPassword": "Introduce un nombre de usuario y una contraseña",
-      "useAtLeast6Characters": "Usa al menos 6 caracteres para la contraseña",
+      "passwordTooShort": "Usa al menos {{min}} caracteres para la contraseña",
       "thePasswordsDonTMatch": "Las contraseñas no coinciden",
       "makeTheAdminAccount": "Crear la cuenta de administrador",
       "makeAnAccount": "Crear una cuenta",
@@ -2833,9 +2833,10 @@
       "enterTheResetCode": "Introduce el código de restablecimiento",
       "passwordChangedSignInWith": "Contraseña cambiada. Inicia sesión con ella ahora",
       "resetPassword": "Restablecer contraseña",
-      "enterYourUsernameTheServer": "Introduce tu nombre de usuario. El servidor escribirá un código de restablecimiento en sus registros.",
+      "enterYourUsernameTheServer": "Introduce tu nombre de usuario. El servidor te enviará un código de restablecimiento por correo electrónico, o lo escribirá en sus registros si no puede enviar el correo.",
       "sendResetCode": "Enviar código de restablecimiento",
       "enterThe6DigitCode": "Introduce el código de 6 dígitos de los registros del servidor.",
+      "enterTheMailedCode": "Si la cuenta tiene una dirección de correo electrónico, se le está enviando un código de 6 dígitos. Si no, un administrador puede encontrarlo en los registros del servidor.",
       "resetCode": "Restablecer código",
       "checkCode": "Comprobar código",
       "newPassword": "Nueva contraseña",

@@ -2796,7 +2796,7 @@
   "link": {
     "accountSteps": {
       "enterAUsernameAndPassword": "यूज़रनेम और पासवर्ड दर्ज करें",
-      "useAtLeast6Characters": "पासवर्ड के लिए कम से कम 6 अक्षरों का उपयोग करें",
+      "passwordTooShort": "पासवर्ड के लिए कम से कम {{min}} अक्षरों का उपयोग करें",
       "thePasswordsDonTMatch": "पासवर्ड मेल नहीं खाते",
       "makeTheAdminAccount": "एडमिन अकाउंट बनाएं",
       "makeAnAccount": "अकाउंट बनाएं",
@@ -2813,9 +2813,10 @@
       "enterTheResetCode": "रीसेट कोड दर्ज करें",
       "passwordChangedSignInWith": "पासवर्ड बदल दिया गया। अब इससे साइन इन करें",
       "resetPassword": "पासवर्ड रीसेट करें",
-      "enterYourUsernameTheServer": "अपना यूज़रनेम दर्ज करें। सर्वर अपने लॉग्स में एक रीसेट कोड लिखता है।",
+      "enterYourUsernameTheServer": "अपना उपयोगकर्ता नाम दर्ज करें। सर्वर आपको रीसेट कोड ईमेल करेगा, या यदि ईमेल भेज नहीं पाता है तो इसे अपने लॉग में लिखेगा।",
       "sendResetCode": "रीसेट कोड भेजें",
       "enterThe6DigitCode": "सर्वर लॉग से 6 अंकों का कोड दर्ज करें।",
+      "enterTheMailedCode": "यदि खाते का ईमेल पता है, तो 6 अंकों का कोड वहां भेजा जा रहा है। यदि नहीं, तो एक प्रशासक इसे सर्वर लॉग में खोज सकता है।",
       "resetCode": "कोड रीसेट करें",
       "checkCode": "कोड जांचें",
       "newPassword": "नया पासवर्ड",

@@ -2776,7 +2776,7 @@
   "link": {
     "accountSteps": {
       "enterAUsernameAndPassword": "输入用户名和密码",
-      "useAtLeast6Characters": "密码至少使用 6 个字符",
+      "passwordTooShort": "ใช้รหัสผ่านอย่างน้อย {{min}} ตัวอักษร",
       "thePasswordsDonTMatch": "密码不匹配",
       "makeTheAdminAccount": "创建管理员账户",
       "makeAnAccount": "创建账户",
@@ -2793,9 +2793,10 @@
       "enterTheResetCode": "输入重置代码",
       "passwordChangedSignInWith": "密码已更改。现在使用它登录",
       "resetPassword": "重置密码",
-      "enterYourUsernameTheServer": "输入您的用户名。服务器会将重置代码写入其日志。",
+      "enterYourUsernameTheServer": "กรอกชื่อผู้ใช้ของคุณ เซิร์ฟเวอร์จะส่งรหัสรีเซ็ตไปยังอีเมลของคุณ หรือบันทึกลงในล็อกหากไม่สามารถส่งอีเมลได้",
       "sendResetCode": "发送重置代码",
       "enterThe6DigitCode": "ป้อนรหัส 6 หลักจากบันทึกของเซิร์ฟเวอร์",
+      "enterTheMailedCode": "หากบัญชีมีที่อยู่อีเมล รหัส 6 หลักจะถูกส่งไปยังที่นั่น หากไม่มี ผู้ดูแลระบบสามารถค้นหาคำตอบในล็อกของเซิร์ฟเวอร์ได้",
       "resetCode": "รีเซ็ตรหัส",
       "checkCode": "ตรวจสอบรหัส",
       "newPassword": "รหัสผ่านใหม่",

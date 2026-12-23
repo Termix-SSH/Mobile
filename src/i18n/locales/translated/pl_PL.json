@@ -2836,7 +2836,7 @@
   "link": {
     "accountSteps": {
       "enterAUsernameAndPassword": "Wprowadź nazwę użytkownika i hasło",
-      "useAtLeast6Characters": "Użyj co najmniej 6 znaków dla hasła",
+      "passwordTooShort": "Hasło musi mieć co najmniej {{min}} znaków",
       "thePasswordsDonTMatch": "Hasła nie są zgodne",
       "makeTheAdminAccount": "Utwórz konto administratora",
       "makeAnAccount": "Utwórz konto",
@@ -2853,9 +2853,10 @@
       "enterTheResetCode": "Wprowadź kod resetowania",
       "passwordChangedSignInWith": "Hasło zostało zmienione. Zaloguj się teraz za jego pomocą",
       "resetPassword": "Resetuj hasło",
-      "enterYourUsernameTheServer": "Wprowadź swoją nazwę użytkownika. Serwer zapisze kod resetowania w swoich logach.",
+      "enterYourUsernameTheServer": "Wpisz swoją nazwę użytkownika. Serwer wyśle kod resetujący na Twój adres e-mail lub zapisze go w logach, jeśli nie może wysłać wiadomości.",
       "sendResetCode": "Wyślij kod resetowania",
       "enterThe6DigitCode": "Wpisz 6-cyfrowy kod z logów serwera.",
+      "enterTheMailedCode": "Jeśli konto ma powiązany adres e-mail, 6-cyfrowy kod jest już w drodze. W przeciwnym razie administrator może go znaleźć w logach serwera.",
       "resetCode": "Resetuj kod",
       "checkCode": "Sprawdź kod",
       "newPassword": "Nowe hasło",

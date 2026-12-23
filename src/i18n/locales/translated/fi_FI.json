@@ -2796,7 +2796,7 @@
   "link": {
     "accountSteps": {
       "enterAUsernameAndPassword": "Syötä käyttäjätunnus ja salasana",
-      "useAtLeast6Characters": "Salasanan tulee olla vähintään 6 merkkiä",
+      "passwordTooShort": "Käytä salasanan pituudeksi vähintään {{min}} merkkiä",
       "thePasswordsDonTMatch": "Salasanat eivät täsmää",
       "makeTheAdminAccount": "Luo ylläpitäjätili",
       "makeAnAccount": "Luo tili",
@@ -2813,9 +2813,10 @@
       "enterTheResetCode": "Syötä palautuskoodi",
       "passwordChangedSignInWith": "Salasana muutettu. Kirjaudu sisään sillä nyt",
       "resetPassword": "Nollaa salasana",
-      "enterYourUsernameTheServer": "Syötä käyttäjätunnuksesi. Palvelin kirjoittaa palautuskoodin lokihistoriaansa.",
+      "enterYourUsernameTheServer": "Syötä käyttäjänimesi. Palvelin lähettää palautuskoodin sähköpostitse tai kirjoittaa sen lokitiedostoihin, jos sähköpostin lähetys ei onnistu.",
       "sendResetCode": "Lähetä palautuskoodi",
       "enterThe6DigitCode": "Syötä palvelimen lokista löytyvä 6-numeroinen koodi.",
+      "enterTheMailedCode": "Jos tilillä on sähköpostiosoite, 6-numeroinen koodi on matkalla sinne. Jos ei, ylläpitäjä voi löytää sen palvelimen lokitiedostoista.",
       "resetCode": "Nollaa koodi",
       "checkCode": "Tarkista koodi",
       "newPassword": "Uusi salasana",

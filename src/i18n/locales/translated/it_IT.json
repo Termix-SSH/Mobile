@@ -2816,7 +2816,7 @@
   "link": {
     "accountSteps": {
       "enterAUsernameAndPassword": "Inserisci nome utente e password",
-      "useAtLeast6Characters": "Usa almeno 6 caratteri per la password",
+      "passwordTooShort": "Usa almeno {{min}} caratteri per la password",
       "thePasswordsDonTMatch": "Le password non corrispondono",
       "makeTheAdminAccount": "Crea l'account amministratore",
       "makeAnAccount": "Crea un account",
@@ -2833,9 +2833,10 @@
       "enterTheResetCode": "Inserisci il codice di reset",
       "passwordChangedSignInWith": "Password modificata. Accedi ora con essa",
       "resetPassword": "Reimposta password",
-      "enterYourUsernameTheServer": "Inserisci il tuo nome utente. Il server scrive un codice di reset nei suoi log.",
+      "enterYourUsernameTheServer": "Inserisci il tuo nome utente. Il server ti invierà un codice di reset via email, oppure lo scriverà nei log se non può inviare email.",
       "sendResetCode": "Invia codice di reset",
       "enterThe6DigitCode": "Inserisci il codice a 6 cifre dai log del server.",
+      "enterTheMailedCode": "Se l'account ha un indirizzo email, un codice a 6 cifre è in arrivo. In caso contrario, un amministratore può trovarlo nei log del server.",
       "resetCode": "Reimposta codice",
       "checkCode": "Verifica codice",
       "newPassword": "Nuova password",

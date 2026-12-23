@@ -2836,7 +2836,7 @@
   "link": {
     "accountSteps": {
       "enterAUsernameAndPassword": "Zadejte uživatelské jméno a heslo",
-      "useAtLeast6Characters": "Použijte pro heslo alespoň 6 znaků",
+      "passwordTooShort": "Heslo musí mít alespoň {{min}} znaků",
       "thePasswordsDonTMatch": "Hesla se neshodují",
       "makeTheAdminAccount": "Vytvořit účet správce",
       "makeAnAccount": "Vytvořit účet",
@@ -2853,9 +2853,10 @@
       "enterTheResetCode": "Zadejte resetovací kód",
       "passwordChangedSignInWith": "Heslo bylo změněno. Přihlaste se pomocí něj nyní.",
       "resetPassword": "Obnovit heslo",
-      "enterYourUsernameTheServer": "Zadejte své uživatelské jméno. Server zapíše resetovací kód do svých logů.",
+      "enterYourUsernameTheServer": "Zadejte své uživatelské jméno. Server vám odešle resetovací kód e-mailem nebo ho zapíše do logů, pokud nelze e-mail odeslat.",
       "sendResetCode": "Odeslat resetovací kód",
       "enterThe6DigitCode": "Zadejte 6místný kód z logů serveru.",
+      "enterTheMailedCode": "Pokud k účtu patří e-mailová adresa, bude tam odeslán 6místný kód. Pokud ne, může ho správce najít v logech serveru.",
       "resetCode": "Obnovit kód",
       "checkCode": "Ověřit kód",
       "newPassword": "Nové heslo",

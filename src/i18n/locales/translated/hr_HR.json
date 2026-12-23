@@ -2816,7 +2816,7 @@
   "link": {
     "accountSteps": {
       "enterAUsernameAndPassword": "Unesite korisničko ime i lozinku",
-      "useAtLeast6Characters": "Koristite najmanje 6 znakova za lozinku",
+      "passwordTooShort": "Lozinka mora imati najmanje {{min}} znakova",
       "thePasswordsDonTMatch": "Lozinke se ne podudaraju",
       "makeTheAdminAccount": "Izradi administratorski račun",
       "makeAnAccount": "Izradi račun",
@@ -2833,9 +2833,10 @@
       "enterTheResetCode": "Unesite kod za resetiranje",
       "passwordChangedSignInWith": "Lozinka je promijenjena. Prijavite se s njom sada",
       "resetPassword": "Resetiraj lozinku",
-      "enterYourUsernameTheServer": "Unesite svoje korisničko ime. Poslužitelj zapisuje kod za resetiranje u svoje zapise.",
+      "enterYourUsernameTheServer": "Unesite svoje korisničko ime. Poslužitelj će vam poslati kod za resetiranje putem e-pošte ili ga zapisati u dnevnike ako ne može poslati e-poštu.",
       "sendResetCode": "Pošalji kod za resetiranje",
       "enterThe6DigitCode": "Unesite 6-znamenkasti kod iz dnevnika poslužitelja.",
+      "enterTheMailedCode": "Ako račun ima adresu e-pošte, šestiznamenkasti kod je na putu tamo. Ako nema, administrator ga može pronaći u dnevnicima poslužitelja.",
       "resetCode": "Poništi kod",
       "checkCode": "Provjeri kod",
       "newPassword": "Nova lozinka",

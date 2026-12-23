@@ -2796,7 +2796,7 @@
   "link": {
     "accountSteps": {
       "enterAUsernameAndPassword": "Indtast et brugernavn og en adgangskode",
-      "useAtLeast6Characters": "Brug mindst 6 tegn til adgangskoden",
+      "passwordTooShort": "Brug mindst {{min}} tegn til adgangskoden",
       "thePasswordsDonTMatch": "Adgangskoderne matcher ikke",
       "makeTheAdminAccount": "Opret administrator-kontoen",
       "makeAnAccount": "Opret en konto",
@@ -2813,9 +2813,10 @@
       "enterTheResetCode": "Indtast nulstillingskoden",
       "passwordChangedSignInWith": "Adgangskode ændret. Log ind med den nu",
       "resetPassword": "Nulstil adgangskode",
-      "enterYourUsernameTheServer": "Indtast dit brugernavn. Serveren skriver en nulstillingskode til sine logs.",
+      "enterYourUsernameTheServer": "Indtast dit brugernavn. Serveren sender en nulstillingskode til din e-mail, eller skriver den til logfilerne, hvis den ikke kan sende e-mail.",
       "sendResetCode": "Send nulstillingskode",
       "enterThe6DigitCode": "Indtast den 6-cifrede kode fra serverloggen.",
+      "enterTheMailedCode": "Hvis kontoen har en e-mailadresse, er en 6-cifret kode på vej dertil. Hvis ikke, kan en administrator finde den i serverlogfilerne.",
       "resetCode": "Nulstil kode",
       "checkCode": "Tjek kode",
       "newPassword": "Nyt adgangskode",

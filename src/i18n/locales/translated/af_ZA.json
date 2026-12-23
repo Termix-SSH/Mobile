@@ -2796,7 +2796,7 @@
   "link": {
     "accountSteps": {
       "enterAUsernameAndPassword": "Voer 'n gebruikersnaam en wagwoord in",
-      "useAtLeast6Characters": "Gebruik ten minste 6 karakters vir die wagwoord",
+      "passwordTooShort": "Gebruik ten minste {{min}} karakters vir die wagwoord",
       "thePasswordsDonTMatch": "Die wagwoorde stem nie ooreen nie",
       "makeTheAdminAccount": "Maak die administrateur-rekening",
       "makeAnAccount": "Maak 'n rekening",
@@ -2813,9 +2813,10 @@
       "enterTheResetCode": "Voer die herstelkode in",
       "passwordChangedSignInWith": "Wagwoord verander. Meld nou daarmee aan",
       "resetPassword": "Stel wagwoord terug",
-      "enterYourUsernameTheServer": "Voer jou gebruikersnaam in. Die bediener skryf 'n herstelkode na sy logboeke.",
+      "enterYourUsernameTheServer": "Voer jou gebruikersnaam in. Die bediener stuur jou 'n herstelkode per e-pos, of skryf dit na sy logboeke as dit nie e-pos kan stuur nie.",
       "sendResetCode": "Stuur herstelkode",
       "enterThe6DigitCode": "Voer die 6-syfer kode in van die bediener se logboeke.",
+      "enterTheMailedCode": "As die rekening 'n e-posadres het, is 'n 6-syfer kode onderweg. As nie, kan 'n administrator dit in die bediener se logboeke vind.",
       "resetCode": "Herstelkode",
       "checkCode": "Kontroleer kode",
       "newPassword": "Nuwe wagwoord",

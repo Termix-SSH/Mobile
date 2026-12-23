@@ -2836,7 +2836,7 @@
   "link": {
     "accountSteps": {
       "enterAUsernameAndPassword": "Vnesite uporabniško ime in geslo",
-      "useAtLeast6Characters": "Za geslo uporabite vsaj 6 znakov",
+      "passwordTooShort": "Uporabite vsaj {{min}} znakov za geslo",
       "thePasswordsDonTMatch": "Gesli se ne ujemata",
       "makeTheAdminAccount": "Ustvari administratorski račun",
       "makeAnAccount": "Ustvari račun",
@@ -2853,9 +2853,10 @@
       "enterTheResetCode": "Vnesite kodo za ponastavitev",
       "passwordChangedSignInWith": "Geslo je spremenjeno. Prijavite se z njim zdaj",
       "resetPassword": "Ponastavi geslo",
-      "enterYourUsernameTheServer": "Vnesite svoje uporabniško ime. Strežnik bo v svoje dnevnike zapisal kodo za ponastavitev.",
+      "enterYourUsernameTheServer": "Vnesite svoje uporabniško ime. Strežnik vam bo na e-pošto poslal kodo za ponastavitev ali pa jo zapisal v dnevnike, če e-pošte ne more poslati.",
       "sendResetCode": "Pošlji kodo za ponastavitev",
       "enterThe6DigitCode": "Vnesite 6-mestno kodo iz dnevnika strežnika.",
+      "enterTheMailedCode": "Če ima račun e-poštni naslov, bo tja poslana 6-mestna koda. Če ne, jo lahko upravitelj najde v dnevnikih strežnika.",
       "resetCode": "Ponastavi kodo",
       "checkCode": "Preveri kodo",
       "newPassword": "Novo geslo",

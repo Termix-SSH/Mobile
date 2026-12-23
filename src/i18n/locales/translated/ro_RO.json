@@ -2816,7 +2816,7 @@
   "link": {
     "accountSteps": {
       "enterAUsernameAndPassword": "Introdu un nume de utilizator și o parolă",
-      "useAtLeast6Characters": "Folosește cel puțin 6 caractere pentru parolă",
+      "passwordTooShort": "Folosește cel puțin {{min}} caractere pentru parolă",
       "thePasswordsDonTMatch": "Parolele nu coincid",
       "makeTheAdminAccount": "Creează contul de administrator",
       "makeAnAccount": "Creează un cont",
@@ -2833,9 +2833,10 @@
       "enterTheResetCode": "Introdu codul de resetare",
       "passwordChangedSignInWith": "Parola a fost schimbată. Autentifică-te acum cu ea",
       "resetPassword": "Resetează parola",
-      "enterYourUsernameTheServer": "Introdu numele tău de utilizator. Serverul va scrie un cod de resetare în jurnalele sale.",
+      "enterYourUsernameTheServer": "Introdu numele tău de utilizator. Serverul îți va trimite un cod de resetare pe email sau îl va scrie în jurnale dacă nu poate trimite emailuri.",
       "sendResetCode": "Trimite codul de resetare",
       "enterThe6DigitCode": "Introduceți codul de 6 cifre din jurnalele serverului.",
+      "enterTheMailedCode": "Dacă contul are o adresă de email, un cod de 6 cifre este pe drum spre ea. Dacă nu, un administrator îl poate găsi în jurnalele serverului.",
       "resetCode": "Resetează codul",
       "checkCode": "Verifică codul",
       "newPassword": "Parolă nouă",

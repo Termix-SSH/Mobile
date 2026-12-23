@@ -2816,7 +2816,7 @@
   "link": {
     "accountSteps": {
       "enterAUsernameAndPassword": "Ievadiet lietotājvārdu un paroli",
-      "useAtLeast6Characters": "Parolei izmantojiet vismaz 6 rakstzīmes",
+      "passwordTooShort": "Izvēlieties vismaz {{min}} rakstzīmes parolei",
       "thePasswordsDonTMatch": "Paroles nesakrīt",
       "makeTheAdminAccount": "Izveidot administratora kontu",
       "makeAnAccount": "Izveidot kontu",
@@ -2833,9 +2833,10 @@
       "enterTheResetCode": "Ievadiet atiestatīšanas kodu",
       "passwordChangedSignInWith": "Parole mainīta. Tagad pierakstīties ar to",
       "resetPassword": "Atiestatīt paroli",
-      "enterYourUsernameTheServer": "Ievadiet savu lietotājvārdu. Serveris raksta atiestatīšanas kodu savos žurnālos.",
+      "enterYourUsernameTheServer": "Ievadiet savu lietotājvārdu. Serveris nosūtīs jums atiestatīšanas kodu pa e-pastu vai, ja e-pastu nosūtīt nevarēs, ierakstīs to žurnālos.",
       "sendResetCode": "Sūtīt atiestatīšanas kodu",
       "enterThe6DigitCode": "Ievadiet 6 ciparu kodu no servera žurnāliem.",
+      "enterTheMailedCode": "Ja kontam ir norādīta e-pasta adrese, tur tiek nosūtīts 6 ciparu kods. Pretējā gadījumā administrators to var atrast servera žurnālos.",
       "resetCode": "Atiestatīt kodu",
       "checkCode": "Pārbaudīt kodu",
       "newPassword": "Jaunais parole",

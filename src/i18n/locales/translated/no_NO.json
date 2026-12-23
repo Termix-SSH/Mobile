@@ -2796,7 +2796,7 @@
   "link": {
     "accountSteps": {
       "enterAUsernameAndPassword": "Skriv inn et brukernavn og passord",
-      "useAtLeast6Characters": "Bruk minst 6 tegn i passordet",
+      "passwordTooShort": "Bruk minst {{min}} tegn i passordet",
       "thePasswordsDonTMatch": "Passordene stemmer ikke overens",
       "makeTheAdminAccount": "Opprett administratorkontoen",
       "makeAnAccount": "Opprett en konto",
@@ -2813,9 +2813,10 @@
       "enterTheResetCode": "Skriv inn tilbakestillingskoden",
       "passwordChangedSignInWith": "Passordet er endret. Logg inn med det nå",
       "resetPassword": "Tilbakestill passord",
-      "enterYourUsernameTheServer": "Skriv inn brukernavnet ditt. Serveren skriver en tilbakestillingskode til loggene sine.",
+      "enterYourUsernameTheServer": "Skriv inn brukernavnet ditt. Serveren sender en gjenopprettingskode til e-posten din, eller skriver den til loggene hvis den ikke kan sende e-post.",
       "sendResetCode": "Send tilbakestillingskode",
       "enterThe6DigitCode": "Skriv inn 6-sifret koden fra serverloggene.",
+      "enterTheMailedCode": "Hvis kontoen har en e-postadresse, sendes en 6-sifret kode dit. Hvis ikke, kan en administrator finne den i serverloggene.",
       "resetCode": "Tilbakestill kode",
       "checkCode": "Sjekk kode",
       "newPassword": "Nytt passord",

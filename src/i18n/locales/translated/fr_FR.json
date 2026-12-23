@@ -2816,7 +2816,7 @@
   "link": {
     "accountSteps": {
       "enterAUsernameAndPassword": "Entrez un nom d'utilisateur et un mot de passe",
-      "useAtLeast6Characters": "Utilisez au moins 6 caractères pour le mot de passe",
+      "passwordTooShort": "Utilisez au moins {{min}} caractères pour le mot de passe",
       "thePasswordsDonTMatch": "Les mots de passe ne correspondent pas",
       "makeTheAdminAccount": "Créer le compte administrateur",
       "makeAnAccount": "Créer un compte",
@@ -2833,9 +2833,10 @@
       "enterTheResetCode": "Entrez le code de réinitialisation",
       "passwordChangedSignInWith": "Mot de passe modifié. Connectez-vous maintenant avec celui-ci",
       "resetPassword": "Réinitialiser le mot de passe",
-      "enterYourUsernameTheServer": "Entrez votre nom d'utilisateur. Le serveur écrit un code de réinitialisation dans ses journaux.",
+      "enterYourUsernameTheServer": "Entrez votre nom d'utilisateur. Le serveur vous envoie un code de réinitialisation par e-mail, ou l'écrit dans ses journaux s'il ne peut pas envoyer d'e-mail.",
       "sendResetCode": "Envoyer le code de réinitialisation",
       "enterThe6DigitCode": "Entrez le code à 6 chiffres issu des journaux du serveur.",
+      "enterTheMailedCode": "Si le compte possède une adresse e-mail, un code à 6 chiffres est en cours d'envoi. Sinon, un administrateur peut le trouver dans les journaux du serveur.",
       "resetCode": "Réinitialiser le code",
       "checkCode": "Vérifier le code",
       "newPassword": "Nouveau mot de passe",
