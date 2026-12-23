@@ -56,7 +56,8 @@ Get it for [Android](https://docs.termix.site/install/apps/android) or [iOS](htt
 - A fast native terminal with smooth scrolling, selection, links and mouse support. Themes, fonts (ligatures optional) and pinch to zoom, globally or per host
 - Key rows in groups (Main, Nav, Symbols, Ctrl, tmux) with custom keys per host, plus find, tmux attach, password and sudo fill and history search
 - Tabs you can rename, drag, swipe and split. Sessions keep running in the background on Android, tabs come back after the app closes, and a dropped connection retries without losing what you typed
-- File manager over SFTP from the phone or through your server, with pause and resume, sharing files in from other apps, a code editor, previews and a files panel next to the terminal
+- File manager over SFTP from the phone or through your server (FTP, WebDAV and SMB through a server), with pause and resume, sharing files in from other apps, a code editor, previews and a files panel next to the terminal
+- Watch session recordings from your server
 - A Home dashboard with cards you can reorder and hide: open sessions, quick connect, recent and pinned hosts, server health, Homepage widgets, approvals, snippets and tunnels
 - Push alerts from your servers, picked per server by how bad they are, and an inbox. Needs Termix 27.1, or the Alerts plugin on older servers
 - Run actions a server offers for a host, like restarting a container or service, with a dry run, approvals and a history you can cancel or undo from

@@ -157,4 +157,20 @@ live("a real server", () => {
       }
     },
   );
+
+  test("recordings", async () => {
+    const { recordings } = (await client()).api;
+    const { recordings: all } = await recordings.list({});
+    const one = all.find((each) => each.endedAt && each.sizeBytes);
+    if (!one) return;
+    expect((await recordings.get(one.id)).id).toBe(one.id);
+    const index = await recordings.index(one.id);
+    expect(index.durationMs).toBeGreaterThan(0);
+    const end = Math.min(1000, index.sizeBytes);
+    expect(await recordings.read(one.id, 0, end)).toHaveLength(end);
+    const some = await recordings.list({ protocol: one.protocol });
+    expect(new Set(some.recordings.map((each) => each.protocol))).toEqual(
+      new Set([one.protocol]),
+    );
+  });
 });

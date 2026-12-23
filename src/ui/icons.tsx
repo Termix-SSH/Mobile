@@ -95,6 +95,7 @@ export const DatabaseIcon = octicon("database");
 export const DeviceDesktopIcon = octicon("device-desktop");
 export const DeviceMobileIcon = octicon("device-mobile");
 export const DiffIcon = octicon("diff");
+export const DeviceCameraVideoIcon = octicon("device-camera-video");
 export const DownloadIcon = octicon("download");
 export const DuplicateIcon = octicon("duplicate");
 export const EyeIcon = octicon("eye");

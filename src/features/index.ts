@@ -16,6 +16,7 @@ import {
   vncFeature,
 } from "./remote-desktop/register";
 import { servicesFeature } from "./services/register";
+import { sessionRecordingFeature } from "./session-recording/register";
 import { snippetsFeature } from "./snippets/register";
 import { terminalFeature } from "./terminal/register";
 import { totpFeature } from "./totp/register";
@@ -36,6 +37,7 @@ export const BUILT_IN_FEATURES = [
   telnetFeature,
   wakeOnLanFeature,
   operationsFeature,
+  sessionRecordingFeature,
   snippetsFeature,
   hostDefaultsFeature,
   hostTransferFeature,

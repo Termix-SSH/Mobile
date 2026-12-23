@@ -259,6 +259,8 @@ export const PREVIEW = [
   "snippets",
   "host-actions",
   "approvals",
+  "recordings",
+  "recording",
   "run-history",
   "host-transfer",
   "host-new",

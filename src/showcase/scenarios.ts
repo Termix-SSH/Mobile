@@ -224,6 +224,19 @@ export const SCENARIOS: Scenario[] = [
     },
   },
   {
+    id: "recordings",
+    setup: async () => {
+      router.push("/tabs/settings/Recordings" as never);
+    },
+  },
+  {
+    id: "recording",
+    async setup(ctl) {
+      router.push("/tabs/settings/Recording?id=1" as never);
+      await ctl.wait(4000);
+    },
+  },
+  {
     id: "run-history",
     setup: async () => {
       router.push("/tabs/settings/RunHistory" as never);

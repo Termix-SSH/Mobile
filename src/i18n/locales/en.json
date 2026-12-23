@@ -3926,5 +3926,44 @@
       "pushHint": "Alerts are sent through Expo and Apple or Google, with their title and text. Pick which ones in the Alerts rules on the server.",
       "pollHint": "This build has no Google services, so Termix checks for new alerts in the background, about every 15 minutes."
     }
+  },
+  "sessionRecording": {
+    "title": "Recordings",
+    "description": "Watch recorded sessions from your server",
+    "types": {
+      "local": "Local terminal",
+      "serial": "Serial"
+    },
+    "list": {
+      "noHost": "No host",
+      "live": "Live",
+      "onHold": "On hold",
+      "hostNotOnServer": "This host is not on the server",
+      "retry": "Try again",
+      "noMatches": "No recordings match",
+      "empty": "No recordings yet",
+      "emptyHint": "Turn on recording for a host in its settings in the web app",
+      "search": "Search host, person or type",
+      "type": "Type",
+      "anyType": "Any type",
+      "started": "Started",
+      "anyTime": "Any time",
+      "lastDays_one": "Last day",
+      "lastDays_other": "Last {{count}} days",
+      "person": "Person",
+      "everyone": "Everyone",
+      "mine": "Only mine",
+      "more": "Show more",
+      "loadFailed": "Could not load the recordings"
+    },
+    "player": {
+      "loadFailed": "Could not load this recording",
+      "rustdesk": "RustDesk recordings can't play on the phone. Watch it in the web app",
+      "position": "Position",
+      "play": "Play",
+      "pause": "Pause",
+      "speed": "Speed {{value}}x",
+      "skipIdle": "Skip idle"
+    }
   }
 }
