@@ -23,6 +23,17 @@ const NEW_PASSWORD = {
   textContentType: "newPassword",
 } as const;
 
+/** Checks a new password against the server's own minimum. */
+async function isTooShort(
+  client: AccountClient,
+  password: string,
+): Promise<boolean> {
+  const min = await client.api.auth.getMinPasswordLength();
+  if (password.length >= min) return false;
+  toast.error(t("link.accountSteps.passwordTooShort", { min }));
+  return true;
+}
+
 export function StepBody({ children }: { children: React.ReactNode }) {
   return <View className="w-full gap-3">{children}</View>;
 }
@@ -64,16 +75,13 @@ export function SignupStep({
       toast.error(t("link.accountSteps.enterAUsernameAndPassword"));
       return;
     }
-    if (password.length < 6) {
-      toast.error(t("link.accountSteps.useAtLeast6Characters"));
-      return;
-    }
     if (password !== confirm) {
       toast.error(t("link.accountSteps.thePasswordsDonTMatch"));
       return;
     }
     setBusy(true);
     try {
+      if (await isTooShort(client, password)) return;
       await client.api.auth.registerUser(username.trim(), password);
       await client.api.auth.loginUser(username.trim(), password);
       onSignedIn();
@@ -156,6 +164,7 @@ export function ResetStep({
   const [username, setUsername] = useState("");
   const [code, setCode] = useState("");
   const [tempToken, setTempToken] = useState("");
+  const [byEmail, setByEmail] = useState(false);
   const [password, setPassword] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -173,8 +182,13 @@ export function ResetStep({
   const request = () =>
     username.trim()
       ? run(async () => {
-          await client.api.auth.initiatePasswordReset(username.trim());
-          toast.success(t("link.accountSteps.resetCodeMadeItIs"));
+          const res = await client.api.auth.initiatePasswordReset(
+            username.trim(),
+          );
+          setByEmail(!!res?.byEmail);
+          if (!res?.byEmail) {
+            toast.success(t("link.accountSteps.resetCodeMadeItIs"));
+          }
           setPhase("code");
         }, t("link.accountSteps.couldNotStartTheReset"))
       : toast.error(t("link.accountSteps.enterYourUsername"));
@@ -192,17 +206,16 @@ export function ResetStep({
       : toast.error(t("link.accountSteps.enterTheResetCode"));
 
   const save = () =>
-    password.length >= 6
-      ? run(async () => {
-          await client.api.auth.completePasswordReset(
-            username.trim(),
-            tempToken,
-            password,
-          );
-          toast.success(t("link.accountSteps.passwordChangedSignInWith"));
-          onDone();
-        }, t("link.accountSteps.couldNotChangeThePassword"))
-      : toast.error(t("link.accountSteps.useAtLeast6Characters"));
+    run(async () => {
+      if (await isTooShort(client, password)) return;
+      await client.api.auth.completePasswordReset(
+        username.trim(),
+        tempToken,
+        password,
+      );
+      toast.success(t("link.accountSteps.passwordChangedSignInWith"));
+      onDone();
+    }, t("link.accountSteps.couldNotChangeThePassword"));
 
   return (
     <StepBody>
@@ -232,7 +245,9 @@ export function ResetStep({
       ) : phase === "code" ? (
         <>
           <Text className="text-normal text-fg-dim">
-            {t("link.accountSteps.enterThe6DigitCode")}
+            {byEmail
+              ? t("link.accountSteps.enterTheMailedCode")
+              : t("link.accountSteps.enterThe6DigitCode")}
           </Text>
           <Field label={t("link.accountSteps.resetCode")}>
             <Input

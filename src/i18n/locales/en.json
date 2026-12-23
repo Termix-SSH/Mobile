@@ -2797,7 +2797,7 @@
   "link": {
     "accountSteps": {
       "enterAUsernameAndPassword": "Enter a username and password",
-      "useAtLeast6Characters": "Use at least 6 characters for the password",
+      "passwordTooShort": "Use at least {{min}} characters for the password",
       "thePasswordsDonTMatch": "The passwords don't match",
       "makeTheAdminAccount": "Make the admin account",
       "makeAnAccount": "Make an account",
@@ -2814,9 +2814,10 @@
       "enterTheResetCode": "Enter the reset code",
       "passwordChangedSignInWith": "Password changed. Sign in with it now",
       "resetPassword": "Reset password",
-      "enterYourUsernameTheServer": "Enter your username. The server writes a reset code to its logs.",
+      "enterYourUsernameTheServer": "Enter your username. The server emails you a reset code, or writes it to its logs when it can't send email.",
       "sendResetCode": "Send reset code",
       "enterThe6DigitCode": "Enter the 6 digit code from the server logs.",
+      "enterTheMailedCode": "If the account has an email address, a 6 digit code is on its way there. If not, an admin can find it in the server logs.",
       "resetCode": "Reset code",
       "checkCode": "Check code",
       "newPassword": "New password",

@@ -42,6 +42,17 @@ export function createAuthApi(c: AccountClient) {
     }
   }
 
+  /** The shortest new password. Servers before 27.1 don't say, theirs is 6. */
+  async function getMinPasswordLength(): Promise<number> {
+    try {
+      const response = await c.http.auth.get("/users/password-rules");
+      const minLength = response.data?.minLength;
+      return typeof minLength === "number" ? minLength : 6;
+    } catch {
+      return 6;
+    }
+  }
+
   function extractJwtFromSetCookie(headers: any): string | null {
     const cookieHeader = headers["set-cookie"];
     if (cookieHeader) {
@@ -485,6 +496,7 @@ export function createAuthApi(c: AccountClient) {
 
   return {
     registerUser,
+    getMinPasswordLength,
     isReverseProxyAuthGate,
     loginUser,
     logoutUser,

@@ -55,6 +55,7 @@
 - The Wake-on-LAN card on Home. Waking a host from its menu and the Power widget stay
 - Running services through the server's Service Manager plugin from the Services tab. The tab runs over the phone's SSH, and the plugin has its own page
 - The list of what every plugin does in the app
+- The shortest password allowed when you make an account or reset a password comes from the server, and the reset says when the code was sent by email
 
 ### Fixed
 
