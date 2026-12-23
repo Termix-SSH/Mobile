@@ -15,6 +15,8 @@ import {
   EmptyState,
   IconButton,
   LoadingState,
+  Pane,
+  SeekBar,
   Text,
   ToolDivider,
   ToolRow,
@@ -40,7 +42,6 @@ import type {
 import { useRecordingsClient } from "./client";
 import { clock, typeName } from "./format";
 import { loadPlayerPage } from "./player-page";
-import { SeekBar } from "./SeekBar";
 
 const SPEEDS = [0.5, 1, 2, 4, 8];
 
@@ -238,14 +239,16 @@ export default function RecordingPlayer() {
             )}
           />
           {isText ? null : (
-            <View className="bg-content" style={{ paddingBottom: bottom }}>
-              <View className="flex-row items-center gap-3 border-t border-line px-3">
+            <Pane edge="top" style={{ paddingBottom: bottom }}>
+              <View className="flex-row items-center gap-3 px-3">
                 <Text className="text-small text-fg-dim">
                   {clock(state.position)}
                 </Text>
                 <SeekBar
                   position={state.position}
                   duration={opened.index.durationMs}
+                  label={t("sessionRecording.player.position")}
+                  format={clock}
                   onSeek={seek}
                 />
                 <Text className="text-small text-fg-dim">
@@ -290,7 +293,7 @@ export default function RecordingPlayer() {
                   }}
                 />
               </ToolRow>
-            </View>
+            </Pane>
           )}
         </>
       )}

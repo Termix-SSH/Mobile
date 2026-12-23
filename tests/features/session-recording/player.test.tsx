@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from "@testing-library/react-native";
 import { ApiError } from "@/core/api/errors";
 import RecordingPlayer from "@/features/session-recording/RecordingPlayer";
-import { SeekBar } from "@/features/session-recording/SeekBar";
+import { SeekBar } from "@/ui";
 
 const mockSent: any[] = [];
 let mockWeb: any;
@@ -149,13 +149,21 @@ test("a RustDesk recording points at the web app", async () => {
 
 test("the bar seeks to where it was let go", async () => {
   const onSeek = jest.fn();
-  await render(<SeekBar position={0} duration={10_000} onSeek={onSeek} />);
+  await render(
+    <SeekBar
+      position={0}
+      duration={10_000}
+      label="Position"
+      format={(ms) => `${ms} ms`}
+      onSeek={onSeek}
+    />,
+  );
   const bar = screen.getByTestId("seek-bar");
   await fireEvent(bar, "layout", { nativeEvent: { layout: { width: 200 } } });
   const at = (locationX: number) => ({ nativeEvent: { locationX } });
   await fireEvent(bar, "responderGrant", at(20));
   await fireEvent(bar, "responderMove", at(100));
-  expect(bar.props.accessibilityValue.text).toBe("0:05 / 0:10");
+  expect(bar.props.accessibilityValue.text).toBe("5000 ms / 10000 ms");
   expect(onSeek).not.toHaveBeenCalled();
   await fireEvent(bar, "responderRelease", at(500));
   expect(onSeek).toHaveBeenCalledWith(10_000);

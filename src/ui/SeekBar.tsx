@@ -1,19 +1,21 @@
 import { useState } from "react";
 import { View, type GestureResponderEvent } from "react-native";
 import { SIZES, SPACE } from "@/constants/tokens";
-import { t } from "@/i18n";
-import { clock } from "./format";
-
 const STEP_MS = 5000;
 
-/** Where the recording is. Tap or drag to go to another time. */
+/** Where something that plays is, in ms. Tap or drag to go somewhere else. */
 export function SeekBar({
   position,
   duration,
+  label,
+  format,
   onSeek,
 }: {
   position: number;
   duration: number;
+  /** What a screen reader hears. */
+  label: string;
+  format: (ms: number) => string;
   onSeek: (position: number) => void;
 }) {
   const [width, setWidth] = useState(0);
@@ -31,8 +33,8 @@ export function SeekBar({
       testID="seek-bar"
       accessible
       accessibilityRole="adjustable"
-      accessibilityLabel={t("sessionRecording.player.position")}
-      accessibilityValue={{ text: `${clock(shown)} / ${clock(duration)}` }}
+      accessibilityLabel={label}
+      accessibilityValue={{ text: `${format(shown)} / ${format(duration)}` }}
       accessibilityActions={[{ name: "increment" }, { name: "decrement" }]}
       onAccessibilityAction={({ nativeEvent }) =>
         onSeek(

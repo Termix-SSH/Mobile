@@ -12,6 +12,7 @@ import {
   EmptyState,
   ListRow,
   LoadingState,
+  Pane,
   SearchBox,
   Select,
   useBottomInset,
@@ -155,7 +156,7 @@ export default function Recordings() {
       subtitle={host?.name}
       onBack={() => router.back()}
     >
-      <View className="gap-2 border-b border-line p-3">
+      <Pane edge="bottom" className="gap-2 p-3">
         <SearchBox
           value={text}
           onChangeText={setText}
@@ -203,7 +204,7 @@ export default function Recordings() {
             ]}
           />
         ) : null}
-      </View>
+      </Pane>
       <FlatList
         data={hostMissing || error ? [] : (recordings ?? [])}
         keyExtractor={(recording) => String(recording.id)}

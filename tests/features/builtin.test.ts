@@ -35,6 +35,7 @@ test("every session type is owned by exactly one feature", () => {
       "docker",
       "filemanager",
       "remoteDesktop",
+      "remotefiles",
       "services",
       "stats",
       "telnet",
@@ -70,6 +71,7 @@ test("host actions keep the old order", () => {
   expect(ids("manage")).toEqual([
     "wake-on-lan.wake",
     "host-access",
+    "session-recording.host",
     "share-host",
   ]);
   expect(ids("connect")).toEqual([
@@ -89,7 +91,14 @@ test("host editor switches keep the old order and features add sections", () => 
   const toggles = registry().hostToggles(legacyServer);
   expect(
     toggles.filter((t) => t.group === "protocol").map((t) => t.key),
-  ).toEqual(["enableRdp", "enableVnc", "enableTelnet"]);
+  ).toEqual([
+    "enableRdp",
+    "enableVnc",
+    "enableTelnet",
+    "enableFtp",
+    "enableWebdav",
+    "enableSmb",
+  ]);
   expect(
     toggles.filter((t) => t.group === "feature").map((t) => t.key),
   ).toEqual([
@@ -149,6 +158,9 @@ test("This device gets the features that run on the phone, and no server only on
   expect(r.available(ctx).map((f) => f.id)).toEqual([
     "terminal",
     "file-manager",
+    "file-manager.ftp",
+    "file-manager.webdav",
+    "file-manager.smb",
     "docker",
     "service-manager",
     "tunnels",
