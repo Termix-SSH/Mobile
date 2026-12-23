@@ -111,6 +111,8 @@ jobs:
     # Drafts, uploads and publishes this repo's GitHub release.
     permissions:
       contents: write
+      id-token: write
+      attestations: write
     outputs:
       tag: ${{ steps.create.outputs.tag }}
     steps:
@@ -119,6 +121,18 @@ jobs:
         with:
           ref: ${{ needs.translate.outputs.sha }}
           persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: ".nvmrc"
+
+      - name: Lockfile lint and osv-scanner
+        uses: Termix-SSH/Termix-Registry/.github/actions/supply-chain@main
+        with:
+          aliases: >-
+            @jest/react-is-18:react-is
+            @jest/react-is-19:react-is
 
       - name: Create or update the draft release from CHANGELOG.md
         id: create
@@ -147,6 +161,23 @@ jobs:
               --title "v$VERSION" --target "$TARGET_SHA" --notes-file RELEASE_BODY.md
           fi
           echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+      # What the app is built from: npm packages (dev ones too) and the Rust crates.
+      - name: Create the SBOM
+        run: |
+          npm sbom --sbom-format cyclonedx --omit dev --package-lock-only --legacy-peer-deps > termix_sbom.cdx.json
+          node scripts/sbom-add-locks.cjs termix_sbom.cdx.json package-lock.json modules/termix-ssh/rust/Cargo.lock
+
+      - name: Attest the SBOM
+        uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
+        with:
+          subject-path: termix_sbom.cdx.json
+
+      - name: Upload the SBOM
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.create.outputs.tag }}
+        run: gh release upload "$TAG" termix_sbom.cdx.json --repo "$GITHUB_REPOSITORY" --clobber
 
   build:
     name: build-${{ matrix.platform }}
@@ -445,7 +476,7 @@ jobs:
             apple) EXPECTED="termix_ios.ipa" ;;
             *) EXPECTED="termix_android.apk termix_ios.ipa" ;;
           esac
-          for NAME in $EXPECTED; do
+          for NAME in $EXPECTED termix_sbom.cdx.json; do
             if ! printf '%s\n' "$ASSETS" | grep -qx "$NAME"; then
               echo "The draft is missing $NAME. Not publishing."
               exit 1

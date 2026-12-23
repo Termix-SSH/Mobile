@@ -10,6 +10,7 @@
 - Tablets: a status bar with the host in front, its state and delay, and the connections, tunnels and file transfers that keep running. Tap one to go there or stop it
 - Tablets: pin a tool to the sidebar from its menu on the Tools page
 - Phones: a line above the tabs shows file transfers while they run, and the ones that failed
+- Releases include a software bill of materials, termix_sbom.cdx.json
 
 ### Changed
 
