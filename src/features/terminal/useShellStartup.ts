@@ -201,7 +201,10 @@ export function useShellStartup({
         showToast.info("tmux is not installed on this host");
       } else if (found) {
         const sessions = parseSessions(found.stdout);
-        const plan = planTmuxAttach(sessions.length);
+        const plan = planTmuxAttach(
+          sessions,
+          terminalConfig.autoTmuxAskWhenOne,
+        );
         if (plan === "pick") {
           setTmuxPick({ sessions, relay: false });
           return;

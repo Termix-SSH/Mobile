@@ -15,6 +15,7 @@ const BEHAVIOR_KEYS = [
   "autoReconnect",
   "keepOpenOnExit",
   "autoTmux",
+  "autoTmuxAskWhenOne",
   "autoMosh",
   "moshCommand",
   "passwordPromptAutoFill",

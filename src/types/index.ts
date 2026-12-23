@@ -418,6 +418,7 @@ export interface TerminalConfig {
   autoReconnect?: boolean;
   keepOpenOnExit?: boolean;
   autoTmux?: boolean;
+  autoTmuxAskWhenOne?: boolean;
   passwordPromptAutoFill?: boolean;
   enableCommandHistory?: boolean;
 }
