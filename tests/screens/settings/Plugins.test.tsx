@@ -91,7 +91,7 @@ test("27.1 lists community and frozen plugins and hides what is built in", async
   expect(screen.getByText("Hello World")).toBeTruthy();
   expect(screen.getByText("0.3.0")).toBeTruthy();
   expect(screen.getByText("No longer maintained")).toBeTruthy();
-  expect(screen.getByText("Session Sharing")).toBeTruthy();
+  expect(screen.getByText("Services")).toBeTruthy();
   expect(screen.queryByText("Docker")).toBeNull();
   expect(screen.queryByText("SSH Terminal")).toBeNull();
   for (const action of ["Install", "Update", "Remove", "Turn off", "Turn on"]) {
@@ -104,7 +104,7 @@ test("26.12 hides the plugins that are now part of Termix", async () => {
   await render(<Plugins />);
   expect(screen.getByText("Hello World")).toBeTruthy();
   expect(screen.getByText("Tailscale")).toBeTruthy();
-  expect(screen.getByText("Session Sharing")).toBeTruthy();
+  expect(screen.getByText("Services")).toBeTruthy();
   expect(screen.queryByText("Docker")).toBeNull();
   expect(screen.queryByText("SSH Terminal")).toBeNull();
 });
@@ -153,7 +153,7 @@ test("admins see the notice and who took a plugin over", async () => {
     {
       plugins: [
         {
-          id: "session-sharing",
+          id: "service-manager",
           notice: "Use tmux instead",
           adoption: { developer: "Sam", version: "2.0.0" },
         },
@@ -162,7 +162,7 @@ test("admins see the notice and who took a plugin over", async () => {
   );
   await render(<Plugins />);
   expect(await screen.findByText(/Sam/)).toBeTruthy();
-  await fireEvent.press(screen.getByText("Session Sharing"));
+  await fireEvent.press(screen.getByText("Services"));
   expect(screen.getByText("Use tmux instead")).toBeTruthy();
 });
 
