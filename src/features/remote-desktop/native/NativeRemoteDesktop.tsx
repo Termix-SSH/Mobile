@@ -60,6 +60,8 @@ import {
   type Point,
 } from "./gestures";
 import { keysymFor } from "./keys";
+import { hasSecretRef } from "@/core/secret-refs";
+import { secretRefMessage } from "@/core/transport/local/auth-support";
 import {
   certPrompt,
   displayCredentialId,
@@ -217,6 +219,12 @@ export function NativeRemoteDesktop({
           return;
         }
         login = typed.current ?? saved;
+        if (hasSecretRef(login.username, login.password)) {
+          setError(secretRefMessage());
+          setCanUseServer(!!onUseServer);
+          setPhase("failed");
+          return;
+        }
       } catch (err) {
         if (!current()) return;
         setError(err instanceof Error ? err.message : String(err));

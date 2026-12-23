@@ -120,7 +120,8 @@ export function HostActionSheet({
 
   const originNote =
     picksOrigin && origin
-      ? planConnection(origin, originInputs(accountId, true)).blocked?.reason
+      ? planConnection(origin, originInputs(accountId, true, host)).blocked
+          ?.reason
       : undefined;
 
   const runAction = async (action: HostActionDef) => {

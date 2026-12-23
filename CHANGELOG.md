@@ -11,6 +11,9 @@
 - Tablets: pin a tool to the sidebar from its menu on the Tools page
 - Phones: a line above the tabs shows file transfers while they run, and the ones that failed
 - Releases include a software bill of materials, termix_sbom.cdx.json
+- SSH certificate logins from Vault, OpenBao and step-ca, through a server on Termix 27.1
+- Warpgate hosts connect straight from the phone: the sign in page opens in the browser and the terminal goes on after it
+- A host only the server can sign in to, like OPKSSH, an SSH certificate or a login kept in a secret manager, goes through the server on its own and says so once. Without a server it says what is missing
 
 ### Changed
 
@@ -60,6 +63,8 @@
 
 ### Fixed
 
+- The Power widget works with Termix 27.1. It wakes hosts there, since 27.1 no longer turns them off
+- A password that points to a secret manager entry is no longer typed into a prompt or used as the password itself
 - Home shows no database error to people who are not an admin on the server
 - The page for files shared from another app says so when nothing was shared, instead of loading forever
 - A missing space in the hint about large text on the terminal settings page

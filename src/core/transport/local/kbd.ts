@@ -41,6 +41,31 @@ export function responsesWithAnswer(
   });
 }
 
+const WARPGATE_PATTERN = /warpgate\s+authentication/i;
+const WARPGATE_URL_PATTERN = /https?:\/\/\S+/i;
+const SECURITY_KEY_PATTERN =
+  /security key[:\s]+([a-z0-9](?:\s+[a-z0-9]){3}|[a-z0-9]{4})/i;
+
+/**
+ * The browser sign in a Warpgate bastion asks for in a round, read the way
+ * core does (src/backend/features/warpgate/detect.ts).
+ */
+export function detectWarpgate(
+  request: SshKbdRequest,
+): { url: string; securityKey: string } | null {
+  const text = [
+    request.name,
+    request.instructions,
+    ...request.prompts.map((p) => p.prompt),
+  ].join("\n");
+  if (!WARPGATE_PATTERN.test(text)) return null;
+  const url = text
+    .match(WARPGATE_URL_PATTERN)?.[0]
+    .replace(/[.,;:!?)\]]+$/, "");
+  if (!url) return null;
+  return { url, securityKey: text.match(SECURITY_KEY_PATTERN)?.[1] ?? "" };
+}
+
 export function classifyKeyboardInteractive(
   prompts: Prompt[],
   login: { password?: string; authType: string },

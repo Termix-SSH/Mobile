@@ -9,6 +9,7 @@ import {
   unavailable,
   type ConnectFailure,
 } from "./errors";
+import type { ServerOnly } from "./local/auth-support";
 import type { Blocked } from "./origin";
 import { isRetryable, MAX_RECONNECT_TRIES, reconnectDelay } from "./reconnect";
 import type {
@@ -158,6 +159,8 @@ export function reduceConnection(
 export interface PlannedAttempts {
   attempts: Transport[];
   blocked?: Blocked;
+  /** Why the server makes this connection whatever the origin says. */
+  serverOnly?: ServerOnly;
 }
 
 export interface ConnectedInfo {
@@ -367,6 +370,15 @@ export class HostConnection {
       };
       this.failWith(unavailable(blocked.reason), blocked.fix);
       return;
+    }
+    if (planned.serverOnly) {
+      this.log({
+        level: "info",
+        stage: "connection",
+        message: tr("transport.connection.theServerSignsIn", {
+          title: planned.serverOnly.title,
+        }),
+      });
     }
     this.open(0);
   }

@@ -5,6 +5,11 @@ import { repositoriesFor } from "@/core/data/repositories";
 import { isSshEngineAvailable } from "@/modules/termix-ssh";
 import { SHOWCASE } from "@/showcase/enabled";
 import { showcaseTransport } from "@/showcase/transport";
+import {
+  hostServerOnly,
+  loginServerOnly,
+  type LoginHost,
+} from "./local/server-only";
 import { createLocalTransport, localTransport, NO_SERVER_COPY } from "./local";
 import {
   planConnection,
@@ -20,6 +25,8 @@ export * from "./types";
 export * from "./origin";
 export * from "./errors";
 export * from "./reconnect";
+export type { ServerOnly } from "./local/auth-support";
+export type { LoginHost } from "./local/server-only";
 export { HostConnection } from "./connection";
 export type {
   ConnectedInfo,
@@ -79,9 +86,16 @@ export function transportsFor(accountId: string | null): {
 export function originInputs(
   accountId: string | null,
   isSsh: boolean,
+  host?: LoginHost,
 ): OriginInputs {
   const { account, local, relay } = transportsFor(accountId);
-  return { accountKind: account.kind, local, relay, isSsh };
+  return {
+    accountKind: account.kind,
+    local,
+    relay,
+    isSsh,
+    serverOnly: host ? hostServerOnly(host) : null,
+  };
 }
 
 /** The host's saved origin, from its account's store. */
@@ -95,15 +109,25 @@ export async function originOf(
   return readOrigin(saved, host.connectFrom);
 }
 
-/** How a host would connect right now, from its saved origin or `override`. */
+/**
+ * How a host would connect right now, from its saved origin or `override`.
+ * `signsIn` is false for what opens no SSH login, like Telnet.
+ */
 export async function planFor(
   accountId: string | null,
-  host: { id: number; connectFrom?: string },
+  host: LoginHost & { connectFrom?: string },
   isSsh: boolean,
   override?: ConnectionOrigin,
-): Promise<ConnectionPlan> {
+  signsIn = true,
+): Promise<ConnectionPlan & { inputs: OriginInputs }> {
   const origin = override ?? (await originOf(accountId, host));
-  return planConnection(origin, originInputs(accountId, isSsh));
+  const inputs = originInputs(accountId, isSsh);
+  if (isSsh && signsIn && !SHOWCASE) {
+    const { account } = transportsFor(accountId);
+    const repo = repositoriesFor(account, accounts.client(account.id)).connect;
+    inputs.serverOnly = await loginServerOnly(repo, host);
+  }
+  return { ...planConnection(origin, inputs), inputs };
 }
 
 /** Saves a host's origin in its account's store (and on the server when it can). */

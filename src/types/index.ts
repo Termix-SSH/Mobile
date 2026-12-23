@@ -488,6 +488,8 @@ export type AuthType =
   | "tailscale"
   // Sign ins the linked server runs in a browser.
   | "opkssh"
+  | "ssh-cert"
+  // Before 27.1, now both part of ssh-cert.
   | "stepca"
   | "vault";
 

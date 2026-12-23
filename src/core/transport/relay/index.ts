@@ -1,4 +1,5 @@
 import type { AccountClient } from "@/core/api/AccountClient";
+import { withoutSecretRefs } from "@/core/secret-refs";
 import { serverHostConfig } from "@/core/sync/host-ids";
 import type { Transport } from "../types";
 import { RelayShell } from "./RelayShell";
@@ -23,7 +24,7 @@ export function createRelayTransport(client: AccountClient): Transport {
         ...options,
         client,
         prepareHostConfig: (config) =>
-          serverHostConfig(client.accountId, config),
+          serverHostConfig(client.accountId, withoutSecretRefs(config)),
       }),
   };
 }

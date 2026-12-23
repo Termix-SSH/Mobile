@@ -3,6 +3,7 @@
  * server plugin. Local mode reads this to say what is missing.
  */
 import { AppError } from "@/core/errors";
+import { hasSecretRef } from "@/core/secret-refs";
 import { deviceWord } from "@/utils/device-word";
 import { t } from "@/i18n";
 
@@ -21,6 +22,13 @@ interface ServerAuth {
 }
 
 const SERVER_AUTH: Record<string, ServerAuth> = {
+  // One type for Vault, OpenBao and step-ca since 27.1. Older servers keep
+  // the two types below.
+  "ssh-cert": {
+    plugin: "vault",
+    title: t("transport.local.authSupport.sshCertificate"),
+    why: t("transport.local.authSupport.theSignInAndThe"),
+  },
   opkssh: {
     plugin: "opkssh",
     title: "OPKSSH",
@@ -54,18 +62,23 @@ export function isDeviceAuth(authType: string): boolean {
   return DEVICE_AUTH_TYPES.includes(authType);
 }
 
-const SECRET_REF = /^op:\/\//;
+/** Why only the server can sign in to a host. */
+export interface ServerOnly {
+  /** What it needs the server for, like "OPKSSH". */
+  title: string;
+  message: string;
+}
 
-/** A password or key that is a 1Password reference; only the server can read it. */
-export function hasSecretRef(...values: (string | undefined | null)[]) {
-  return values.some((v) => typeof v === "string" && SECRET_REF.test(v.trim()));
+/** The phone can't sign in to this host, but a server can. */
+export class NeedsServerError extends AppError {
+  constructor(readonly reason: ServerOnly) {
+    super(reason.message, "AUTH_NEEDS_SERVER");
+  }
 }
 
 export function needsServerMessage(authType: string): string {
   const info = SERVER_AUTH[authType];
-  if (!info) {
-    return t("transport.local.authSupport.thisHostSignsInWith", { authType });
-  }
+  if (!info) return t("transport.local.authSupport.thisHostSignsInWith");
   return t("transport.local.authSupport.needsATermixServerBecause", {
     title: info.title,
     why: info.why,
@@ -73,25 +86,44 @@ export function needsServerMessage(authType: string): string {
 }
 
 export function secretRefMessage(): string {
-  return t("transport.local.authSupport.thisHostUsesA1password");
+  return t("transport.local.authSupport.thisHostUsesASecret");
+}
+
+/** Null when the phone can sign in with this type and these secrets. */
+export function serverOnly(
+  authType: string,
+  ...secrets: unknown[]
+): ServerOnly | null {
+  if (!isDeviceAuth(authType)) {
+    return {
+      title:
+        SERVER_AUTH[authType]?.title ??
+        t("transport.local.authSupport.thisSignIn"),
+      message: needsServerMessage(authType),
+    };
+  }
+  if (hasSecretRef(...secrets)) {
+    return {
+      title: t("transport.local.authSupport.aSecretManager"),
+      message: secretRefMessage(),
+    };
+  }
+  return null;
 }
 
 /** Throws when the phone cannot sign in with this type or these secrets. */
 export function assertDeviceAuth(
   authType: string,
-  ...secrets: (string | undefined | null)[]
+  ...secrets: unknown[]
 ): void {
-  if (!isDeviceAuth(authType)) {
-    throw new AppError(needsServerMessage(authType), "AUTH_NEEDS_SERVER");
-  }
-  if (hasSecretRef(...secrets)) {
-    throw new AppError(secretRefMessage(), "AUTH_NEEDS_SERVER");
-  }
+  const reason = serverOnly(authType, ...secrets);
+  if (reason) throw new NeedsServerError(reason);
 }
 
 /** Sign ins the server runs in a browser, by interaction id. */
 export const BROWSER_SIGN_IN_TITLES: Record<string, string> = {
   opkssh: "OPKSSH",
+  "ssh-cert": t("transport.local.authSupport.sshCertificate"),
   vault: "Vault",
   stepca: t("transport.local.authSupport.stepCa"),
 };

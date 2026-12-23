@@ -24,7 +24,11 @@ import {
   type HopInfo,
   type LoginOverrides,
 } from "./chain";
-import { classifyKeyboardInteractive, responsesWithAnswer } from "./kbd";
+import {
+  classifyKeyboardInteractive,
+  detectWarpgate,
+  responsesWithAnswer,
+} from "./kbd";
 import type { ResolvedLogin } from "./resolve";
 import { t } from "@/i18n";
 
@@ -73,6 +77,7 @@ export class LocalShell implements ShellChannel {
   private pending: {
     hostKey?: (ok: boolean) => void;
     prompt?: (answer: string | null) => void;
+    warpgate?: (done: boolean) => void;
   } = {};
   private unsubDrop: (() => void) | null = null;
 
@@ -129,12 +134,29 @@ export class LocalShell implements ShellChannel {
     });
   }
 
+  /** Resolves once the user is done in the browser. */
+  private askWarpgate(url: string, securityKey: string): Promise<boolean> {
+    return new Promise((resolve) => {
+      if (this.destroyed) {
+        resolve(false);
+        return;
+      }
+      this.pending.warpgate = resolve;
+      this.options.onWarpgateAuthRequired?.(url, securityKey);
+    });
+  }
+
   private askKbd = async (
     request: SshKbdRequest,
     login: ResolvedLogin,
     hop: HopInfo | null,
   ): Promise<string[] | null> => {
     const { prompts } = request;
+    const warpgate = detectWarpgate(request);
+    if (warpgate && this.options.onWarpgateAuthRequired) {
+      const done = await this.askWarpgate(warpgate.url, warpgate.securityKey);
+      return done ? prompts.map(() => "") : null;
+    }
     const decision = classifyKeyboardInteractive(prompts, login);
     if (decision.kind === "auto") return decision.responses;
     const prefix = hop
@@ -356,6 +378,7 @@ export class LocalShell implements ShellChannel {
   private settlePrompts() {
     this.pending.hostKey?.(false);
     this.pending.prompt?.(null);
+    this.pending.warpgate?.(false);
     this.pending = {};
   }
 
@@ -408,8 +431,11 @@ export class LocalShell implements ShellChannel {
     this.open();
   }
 
-  // Browser sign-ins only exist through a server.
-  sendWarpgateContinue(): void {}
+  sendWarpgateContinue(): void {
+    const resolve = this.pending.warpgate;
+    this.pending.warpgate = undefined;
+    resolve?.(true);
+  }
 
   // The engine keeps its keepalives going on its own threads.
   notifyBackgrounded(): void {}

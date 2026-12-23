@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { useSessionAccountId } from "@/core/accounts/session";
 import { checkOpen } from "@/core/features/open-check";
+import { noticeServerOnly } from "@/core/features/server-notice";
 import { asServerHost, isSynced } from "@/core/sync";
 import {
   fromError,
@@ -81,6 +82,7 @@ export function useFileBackend(
       });
       return;
     }
+    noticeServerOnly(accountId, host, check.serverOnly);
     let last: ConnectFailure | null = null;
     for (const [i, transport] of check.attempts.entries()) {
       const hasNext = i < check.attempts.length - 1;

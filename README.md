@@ -63,7 +63,7 @@ Get it for [Android](https://docs.termix.site/install/apps/android) or [iOS](htt
 - Host metrics with history, Docker containers, logs and compose stacks, systemd and OpenRC services with the journal, tunnels and snippets that run on many hosts at once
 - Remote desktop over RDP, VNC and Telnet, straight from the phone or through your server
 - Folders, drag to reorder, multi select, colors and icons, jump hosts, host defaults, import and export (Termix files and SSH config), QR sharing, sharing with people and roles, Wake-on-LAN, host status and Tailscale SSH logins
-- Make Ed25519 and ECDSA keys, check keys and certificates as you type, and convert PuTTY keys. OPKSSH, Step CA and Vault work through a linked server
+- Make Ed25519 and ECDSA keys, check keys and certificates as you type, and convert PuTTY keys. Warpgate works straight from the phone; OPKSSH, SSH certificates (Vault, OpenBao, step-ca) and secret manager logins work through a linked server
 - Every login your server has, including SSO, TOTP and passkeys, and servers behind a reverse proxy (extra headers, Cloudflare tokens, basic auth, client certificates and proxy sign in pages)
 - Plugins on your server, listed as Community or No longer maintained. Their pages open inside the app when they support it, and you manage them in the web app
 - One search for hosts, snippets, actions and settings

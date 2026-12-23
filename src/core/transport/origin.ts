@@ -1,3 +1,4 @@
+import type { ServerOnly } from "./local/auth-support";
 import type { Transport, TransportCapability } from "./types";
 import { deviceWord } from "@/utils/device-word";
 import { t as tr } from "@/i18n";
@@ -46,6 +47,8 @@ export interface OriginInputs {
    * phone opens itself like Telnet. RDP and VNC still go through the server.
    */
   isSsh: boolean;
+  /** Set when only the server can sign in to the host. */
+  serverOnly?: ServerOnly | null;
 }
 
 export interface Blocked {
@@ -59,6 +62,8 @@ export interface ConnectionPlan {
   /** Ways to try, in order. A later one is only used when an earlier can't reach the host. */
   attempts: Transport[];
   blocked?: Blocked;
+  /** The server was picked because the phone can't sign in to this host. */
+  serverOnly?: ServerOnly;
 }
 
 const usable = (t: Transport | null | undefined): boolean => !!t && t.available;
@@ -73,6 +78,8 @@ export function planConnection(
   const localReason = isSsh
     ? local.unavailableReason
     : tr("transport.origin.theOnlyConnectsToSsh", { deviceWord });
+
+  if (isSsh && inputs.serverOnly) return planServerOnly(origin, inputs);
 
   // This device has nothing to relay through.
   if (inputs.accountKind === "local" || !relay) {
@@ -133,6 +140,33 @@ export function planConnection(
           };
     }
   }
+}
+
+/** The phone can't sign in, so the server is used whatever the origin says. */
+function planServerOnly(
+  origin: ConnectionOrigin,
+  { relay, serverOnly }: OriginInputs,
+): ConnectionPlan {
+  const { title, message } = serverOnly!;
+  if (!relay) {
+    return { origin, attempts: [], blocked: { reason: message } };
+  }
+  if (usable(relay)) {
+    return {
+      origin,
+      attempts: [relay],
+      serverOnly: origin === "server" ? undefined : serverOnly!,
+    };
+  }
+  const why =
+    relay.unavailableReason ?? tr("transport.origin.canTReachTheServer");
+  return {
+    origin,
+    attempts: [],
+    blocked: {
+      reason: tr("transport.origin.onlyWorksThroughTheServer", { title, why }),
+    },
+  };
 }
 
 export interface NeedsResult {

@@ -58,6 +58,11 @@ export const EMPTY_FORM: HostEditorForm = {
   toggles: {},
 };
 
+/** Sign ins that pick one of the server's certificate profiles. */
+export function usesCertProfile(authType: string): boolean {
+  return authType === "ssh-cert" || authType === "vault";
+}
+
 function vaultProfileOf(source: Partial<SSHHost>): number | null {
   const id = Number(source.pluginSettings?.vault?.profileId);
   return Number.isFinite(id) && id > 0 ? id : null;
@@ -334,7 +339,7 @@ export function payloadFromForm({
     color: form.color,
     icon: form.icon,
     authType: auth,
-    vaultProfileId: auth === "vault" ? form.vaultProfileId : undefined,
+    vaultProfileId: usesCertProfile(auth) ? form.vaultProfileId : undefined,
     password: auth === "password" ? form.password : undefined,
     key: auth === "key" ? (form.key as never) : undefined,
     keyPassword: auth === "key" ? form.keyPassword : undefined,

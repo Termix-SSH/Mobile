@@ -595,8 +595,13 @@ export default function HostEditor({
         <Field
           label={tr("hosts.editor.hostEditor.connectFrom")}
           hint={
-            planConnection(connectFrom, originInputs(account.id, true)).blocked
-              ?.reason ?? ORIGIN_HELP[connectFrom]
+            planConnection(
+              connectFrom,
+              originInputs(account.id, true, {
+                id: host?.id ?? 0,
+                authType: form.enableSsh ? form.authType : "none",
+              }),
+            ).blocked?.reason ?? ORIGIN_HELP[connectFrom]
           }
         >
           <Segmented<ConnectionOrigin>

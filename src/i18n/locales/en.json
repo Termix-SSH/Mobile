@@ -300,6 +300,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "Feature {{id}} is already registered"
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "Connecting through the server",
+      "theCanTDoIt": "{{title}} only works from there, not from the {{deviceWord}}."
     }
   },
   "core": {
@@ -675,7 +679,8 @@
       "typedInputIsOver64": "Typed input is over 64 KB, the oldest part was dropped",
       "appInTheBackground": "App in the background",
       "appInTheForeground": "App in the foreground",
-      "thisConnectionCanTRun": "This connection can't run commands"
+      "thisConnectionCanTRun": "This connection can't run commands",
+      "theServerSignsIn": "{{title}} only works through the Termix server, so it makes this connection"
     },
     "errors": {
       "checkTheAddressAndPort": "Check the address and port, and that the server can reach the host.",
@@ -707,12 +712,15 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "SSH agent",
-        "thisHostSignsInWith": "This host signs in with \"{{authType}}\", which needs a Termix server. Link one to connect.",
-        "thisHostUsesA1password": "This host uses a 1Password reference, which needs a Termix server with Secret Sources. Link one and connect this host through it.",
+        "thisHostSignsInWith": "This host uses a sign in only a Termix server can do. Link one and connect this host through it.",
         "signInWithFirstOpen": "Sign in with {{title}} first. Open a terminal to this host once, then try again.",
         "theSignInAndThe": "the sign in and the certificate live on the server",
         "theHasNoSshAgent": "the {{deviceWord}} has no SSH agent",
-        "needsATermixServerBecause": "{{title}} needs a Termix server because {{why}}. Link one and connect this host through it."
+        "needsATermixServerBecause": "{{title}} needs a Termix server because {{why}}. Link one and connect this host through it.",
+        "sshCertificate": "SSH certificate",
+        "thisSignIn": "This sign in",
+        "aSecretManager": "A secret manager login",
+        "thisHostUsesASecret": "The login for this host is kept in a secret manager, which only a Termix server can read. Link one and connect this host through it."
       },
       "chain": {
         "aJumpHostOfThis": "A jump host of this host no longer exists."
@@ -738,8 +746,10 @@
       "theHostsOnThisAre": "The hosts on this {{deviceWord}} are not open yet.",
       "thisServerSHostsAre": "This server's hosts are not on this {{deviceWord}}. Turn on sync on the server to connect from the {{deviceWord}}.",
       "resolve": {
-        "theSavedLoginIsNot": "The saved login for this host is not on this {{deviceWord}}, so only the server can sign in"
-      }
+        "theSavedLoginIsNot": "The saved login for this host is not on this {{deviceWord}}, so only the server can sign in",
+        "theSavedLogin": "The saved login"
+      },
+      "warpgateNeedsABrowser": "Warpgate asks for a browser sign in, which the {{deviceWord}} only does in a terminal. Connect this host through a Termix server for this."
     },
     "origin": {
       "canTConnect": "Can't connect.",
@@ -761,7 +771,8 @@
       "needsToUseIt": "{{title}} needs {{what}}. {{how}} to use it.",
       "needsWhichThisHostCan": "{{title}} needs {{what}}, which this host can't use right now.",
       "thisDevice": "This {{deviceWord}}",
-      "automatic": "Automatic"
+      "automatic": "Automatic",
+      "onlyWorksThroughTheServer": "{{title}} only works through the Termix server. {{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "You are signed out of this server. Sign in to connect through it.",
@@ -2412,7 +2423,9 @@
       "none": "None",
       "signsInWithInYour": "Signs in with {{title}} in your browser through your Termix server. Connect this host through the server.",
       "needsATermixServerLink": "{{title}} needs a Termix server. Link one to use this sign in.",
-      "isOffOnThisServer": "{{title}} is off on this server. This host keeps its sign in setting."
+      "isOffOnThisServer": "{{title}} is off on this server. This host keeps its sign in setting.",
+      "sshCertificate": "SSH certificate",
+      "certificateProfile": "Certificate profile"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "Could not load credentials",
@@ -2525,7 +2538,8 @@
         "sudoPassword": "Sudo password",
         "typedIntoSudoPromptsWhen": "Typed into sudo prompts when the Terminal section turns that on",
         "notSet": "Not set",
-        "thisServer": "this server"
+        "thisServer": "this server",
+        "lookedUpByTheServer": "The server looks this up in a secret manager"
       },
       "colorIconField": {
         "color": "Color",

@@ -1,6 +1,7 @@
 import {
   autoAnswer,
   classifyKeyboardInteractive,
+  detectWarpgate,
   responsesWithAnswer,
 } from "@/core/transport/local/kbd";
 
@@ -69,4 +70,29 @@ test("answers fill the rest with the saved password or empty", () => {
   ]);
   expect(autoAnswer(prompts, "secret")).toEqual(["secret", "", ""]);
   expect(autoAnswer(prompts)).toEqual(["", "", ""]);
+});
+
+describe("Warpgate", () => {
+  const round = (over: object = {}) =>
+    ({
+      name: "Warpgate authentication",
+      instructions:
+        "Please open the following URL in your browser:\nhttps://wg.example/#/login/abc.\n\nMake sure you see this security key: A B 1 2",
+      prompts: [{ prompt: "Press Enter when done: ", echo: true }],
+      ...over,
+    }) as any;
+
+  test("reads the link and the security key", () => {
+    expect(detectWarpgate(round())).toEqual({
+      url: "https://wg.example/#/login/abc",
+      securityKey: "A B 1 2",
+    });
+  });
+
+  test("leaves other rounds and rounds without a web link alone", () => {
+    expect(detectWarpgate(round({ name: "PAM" }))).toBeNull();
+    expect(
+      detectWarpgate(round({ instructions: "javascript:alert(1)" })),
+    ).toBeNull();
+  });
 });

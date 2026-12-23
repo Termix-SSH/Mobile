@@ -4,8 +4,9 @@ import type { HostConnectRepository } from "@/core/data/types";
 import { AppError } from "@/core/errors";
 import { isSshEngineAvailable, openDisplay } from "@/modules/termix-ssh";
 import type { HostSession, Transport } from "../types";
-import { closeAll, openChain, openJumps } from "./chain";
-import { autoAnswer } from "./kbd";
+import { NeedsServerError } from "./auth-support";
+import { closeAll, openChain, openJumps, type ChainHandlers } from "./chain";
+import { autoAnswer, detectWarpgate } from "./kbd";
 import { LocalShell } from "./LocalShell";
 import { LocalTelnetShell } from "./LocalTelnetShell";
 import { proxiesOf } from "./resolve";
@@ -22,6 +23,31 @@ export const NO_SERVER_COPY = t("transport.local.thisServerSHostsAre", {
 
 const deviceRepo = (): HostConnectRepository | undefined =>
   repositoriesFor({ id: LOCAL_ACCOUNT_ID, kind: "local" }, null).connect;
+
+/**
+ * Runs a login with nobody to ask, from saved logins only. Warpgate wants a
+ * browser visit, so there the server has to do it.
+ */
+async function unattended<T>(
+  run: (askKbd: ChainHandlers["askKbd"]) => Promise<T>,
+): Promise<T> {
+  let warpgate = false;
+  try {
+    return await run(async (req, login) => {
+      if (detectWarpgate(req)) {
+        warpgate = true;
+        return null;
+      }
+      return autoAnswer(req.prompts, login.password);
+    });
+  } catch (err) {
+    if (!warpgate) throw err;
+    throw new NeedsServerError({
+      title: "Warpgate",
+      message: t("transport.local.warpgateNeedsABrowser", { deviceWord }),
+    });
+  }
+}
 
 /**
  * The phone opening SSH itself, through modules/termix-ssh. `repo` is the
@@ -53,12 +79,14 @@ export function createLocalTransport(
     async openSession(host, options = {}): Promise<HostSession> {
       if (reason()) throw refuse();
       // Nobody to ask: only saved logins and a trusted (or first seen) host key.
-      const chain = await openChain(repo(), host, null, {
-        askHostKey: null,
-        askKbd: async (req, login) => autoAnswer(req.prompts, login.password),
-        signal: options.signal,
-        connectTimeoutSecs: options.connectTimeoutSecs,
-      });
+      const chain = await unattended((askKbd) =>
+        openChain(repo(), host, null, {
+          askHostKey: null,
+          askKbd,
+          signal: options.signal,
+          connectTimeoutSecs: options.connectTimeoutSecs,
+        }),
+      );
       const { target } = chain;
       return {
         exec: (command, opts) => target.exec(command, opts),
@@ -72,15 +100,13 @@ export function createLocalTransport(
       const store = repo();
       const profile =
         host.id > 0 && store ? await store.profile(host.id) : null;
-      const hops = await openJumps(
-        store,
-        host,
-        (host.jumpHosts ?? []).map((j) => j.hostId),
-        {
-          askHostKey: null,
-          askKbd: async (req, login) => autoAnswer(req.prompts, login.password),
-          signal: options.signal,
-        },
+      const hops = await unattended((askKbd) =>
+        openJumps(
+          store,
+          host,
+          (host.jumpHosts ?? []).map((j) => j.hostId),
+          { askHostKey: null, askKbd, signal: options.signal },
+        ),
       );
       try {
         const display = await openDisplay(
