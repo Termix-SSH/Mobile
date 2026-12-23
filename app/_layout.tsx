@@ -44,6 +44,7 @@ import { registerBuiltInFeatures } from "@/features";
 import { usePluginFrameFeatures } from "@/features/plugin-webview/register";
 import { AccountSwitcher } from "@/screens/accounts/AccountSwitcher";
 import { ProxyGateHost } from "@/screens/accounts/ProxyGateHost";
+import { HostLinks } from "@/screens/links/HostLinks";
 import { OpenLinkHost } from "@/screens/links/OpenLinkHost";
 import { ShortcutSheet } from "@/screens/shortcuts/ShortcutSheet";
 import { useAppShortcuts } from "@/core/shortcuts/useAppShortcuts";
@@ -133,6 +134,7 @@ function RootLayoutContent() {
           cold starts from a widget. */}
       <WidgetDeepLinkHost />
       <OpenLinkHost />
+      <HostLinks />
       <KeepScreenOn />
       {SHOWCASE ? <ShowcaseHost /> : null}
       <CommandPalette />

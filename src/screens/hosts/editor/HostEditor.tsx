@@ -215,6 +215,8 @@ export default function HostEditor({
             setFilled(found);
             setForm((f) => {
               const next = applyFormDefaults(f, found, {});
+              // A port a link names stays, 22 too.
+              if (draft?.port) next.port = String(draft.port);
               startForm.current = JSON.stringify(next);
               return next;
             });

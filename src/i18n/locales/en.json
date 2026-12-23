@@ -2835,7 +2835,11 @@
     "pinnedDone": "Pinned",
     "unpinnedDone": "Unpinned",
     "deletedDone": "Deleted",
-    "filters": "Filters and tags"
+    "filters": "Filters and tags",
+    "scanAHostCode": "Scan a host code",
+    "notAHostCode": "That is not a host code",
+    "filledFromALink": "Filled in from a link. Check it before you save",
+    "closeTheOpenFormFirst": "Close the open form first, then open the link again"
   },
   "link": {
     "accountSteps": {
@@ -2969,6 +2973,12 @@
       "couldNotOpenThatHost": "Could not open that host",
       "noHostWithIdOn": "No host with id {{hostId}} on {{account}}.",
       "isnTLinkedInThe": "{{value}} isn't linked in the app yet."
+    },
+    "hostLinks": {
+      "unreadable": "Can't read that link",
+      "connectTo": "Connect to {{name}}?",
+      "linkAsks": "A link asks to open {{protocol}} to {{target}}.",
+      "connect": "Connect"
     }
   },
   "notifications": {

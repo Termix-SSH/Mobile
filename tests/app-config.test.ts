@@ -4,6 +4,17 @@ test("Android never backs up app data", () => {
   expect(config.android.allowBackup).toBe(false);
 });
 
+test("other apps can open ssh, rdp, vnc and add host links", () => {
+  const schemes = (filters: any[]) =>
+    filters.flatMap((filter) => filter.data.map((each: any) => each.scheme));
+  expect(new Set(schemes(config.android.intentFilters))).toEqual(
+    new Set(["termix", "ssh", "rdp", "vnc"]),
+  );
+  expect(config.ios.scheme).toEqual(["termix", "ssh", "rdp", "vnc"]);
+  // Sign in and widgets keep the app's own scheme first.
+  expect(config.scheme).toBe("termix-mobile");
+});
+
 test("the local database is built with SQLCipher", () => {
   const sqlite = config.plugins.find(
     (p: unknown) => Array.isArray(p) && p[0] === "expo-sqlite",

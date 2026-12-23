@@ -13,6 +13,15 @@ function restrictOidcCallbackIntentFilters(manifest) {
     for (const activity of application.activity ?? []) {
       for (const intentFilter of activity["intent-filter"] ?? []) {
         const data = intentFilter.data ?? [];
+        // Expo adds the development scheme to every filter. Beside ssh:// its
+        // hosts would count for ssh links too, so it stays in its own filter.
+        const others = data.filter(
+          (entry) => !CALLBACK_SCHEMES.has(entry.$?.["android:scheme"]),
+        );
+        if (others.some((entry) => entry.$?.["android:scheme"])) {
+          intentFilter.data = others;
+          continue;
+        }
         const expanded = [];
         for (const entry of data) {
           const scheme = entry.$?.["android:scheme"];

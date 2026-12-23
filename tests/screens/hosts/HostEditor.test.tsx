@@ -8,7 +8,7 @@ let mockWide = false;
 const mockRepos = {
   credentials: { list: async () => [], get: async () => null },
   hosts: { list: async () => [], get: async () => null, create: mockCreate },
-  hostDefaults: undefined,
+  hostDefaults: undefined as any,
 };
 
 jest.mock("react-native-safe-area-context", () => ({
@@ -30,6 +30,9 @@ jest.mock("@/ui/Confirm", () => ({
 jest.mock("@/core/data/hooks", () => ({ useRepositories: () => mockRepos }));
 jest.mock("@/core/accounts", () => ({
   useActiveAccount: () => ({ id: "a", kind: "local" }),
+}));
+jest.mock("@/core/hosts/defaults/form", () => ({
+  formDefaults: () => ({ port: 2022 }),
 }));
 jest.mock("@/core/features", () => ({
   useHostEditorSections: () => [],
@@ -82,4 +85,22 @@ test("a tablet shows one section picked from the list", async () => {
   expect(screen.queryByText("Jump hosts")).toBeNull();
   await fireEvent.press(screen.getByLabelText("SSH"));
   expect(screen.getAllByText("Jump hosts").length).toBeGreaterThan(0);
+});
+
+test("a port a link names wins over the default one", async () => {
+  mockRepos.hostDefaults = { index: async () => ({}) };
+  await render(
+    <HostEditor
+      visible
+      host={null}
+      draft={{ ip: "new.lan", port: 22 }}
+      onClose={jest.fn()}
+      onSaved={onSaved}
+    />,
+  );
+  mockRepos.hostDefaults = undefined;
+  expect(screen.getByDisplayValue("new.lan")).toBeTruthy();
+  expect(screen.getByDisplayValue("22")).toBeTruthy();
+  expect(screen.queryByDisplayValue("2022")).toBeNull();
+  expect(mockCreate).not.toHaveBeenCalled();
 });

@@ -17,6 +17,8 @@
 - FTP, WebDAV and SMB hosts open in Files through a server on Termix 27.1
 - Session recordings from a server on Termix 27.1: find them by host, type, person or date and play them with seek, speed and skip idle. They stream and are never saved on the phone
 - A Terminal setting keeps the screen on while a session is open
+- ssh, rdp and vnc links from other apps open in Termix. A saved host asks before it connects, any other fills in a form, and passwords in a link are ignored
+- Add a host from a link or QR code made by the web app, or a code from another phone: Scan a host code in the Hosts menu fills in the form and saves nothing on its own
 
 ### Changed
 
