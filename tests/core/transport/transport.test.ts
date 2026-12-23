@@ -61,7 +61,7 @@ test("the relay works while signed in and opens server shells", async () => {
   });
   const t = createRelayTransport(client);
   expect(t.kind).toBe("relay");
-  expect(t.provides).toEqual(["shell", "server", "guacd"]);
+  expect(t.provides).toEqual(["shell", "server", "display"]);
   expect(t.available).toBe(false);
   expect(t.unavailableReason).toMatch(/signed out/);
 

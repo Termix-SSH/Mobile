@@ -97,7 +97,7 @@ test("a This device telnet host opens from the phone, even with SSH off", async 
 
 test("telnet in the terminal keeps only the phone's way", () => {
   const local = { kind: "local", provides: ["shell", "tcp"] } as never;
-  const relay = { kind: "relay", provides: ["shell", "guacd"] } as never;
+  const relay = { kind: "relay", provides: ["shell", "display"] } as never;
   const plan = { origin: "auto" as const, attempts: [local, relay] };
   expect(deviceDialOnly({ plan, attempts: [local, relay] }).attempts).toEqual([
     local,

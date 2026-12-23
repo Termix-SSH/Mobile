@@ -23,12 +23,12 @@ export type TransportKind = "relay" | "local";
  * - `shell`: an interactive terminal
  * - `exec`, `sftp`: commands and files opened by the app itself
  * - `server`: the server's own routes (file manager, docker, metrics, ...)
- * - `guacd`: remote desktop through the server
+ * - `display`: remote desktop through the server
  * - `forward`: port forwards opened by the app itself (tunnels on the phone)
  * - `tcp`: plain connections the app opens itself (Telnet on the phone)
  */
 export type TransportCapability =
-  "shell" | "exec" | "sftp" | "server" | "guacd" | "forward" | "tcp";
+  "shell" | "exec" | "sftp" | "server" | "display" | "forward" | "tcp";
 
 export interface TerminalHostConfig {
   id: number;

@@ -180,7 +180,7 @@ const NEED_WORDS: Record<TransportCapability, string> = {
   sftp: tr("transport.origin.anSshConnection"),
   forward: tr("transport.origin.anSshConnection"),
   server: tr("transport.origin.aTermixServer"),
-  guacd: tr("transport.origin.aTermixServer"),
+  display: tr("transport.origin.aTermixServer"),
   tcp: tr("transport.origin.aConnectionFromThe", { deviceWord }),
 };
 

@@ -10,7 +10,7 @@ export function createRelayTransport(client: AccountClient): Transport {
   return {
     kind: "relay",
     // Whether the server runs a feature's plugin is checked by the registry.
-    provides: ["shell", "server", "guacd"],
+    provides: ["shell", "server", "display"],
     get available() {
       return client.isAuthenticated();
     },

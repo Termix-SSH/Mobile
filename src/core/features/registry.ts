@@ -117,7 +117,7 @@ export class FeatureRegistry {
   /** Tabs that only ever run through a server (other devices can list them at once). */
   serverOnly(type: string): boolean {
     return this.sessionNeeds(type).every((group) =>
-      group.some((n) => n === "server" || n === "guacd"),
+      group.some((n) => n === "server" || n === "display"),
     );
   }
 
