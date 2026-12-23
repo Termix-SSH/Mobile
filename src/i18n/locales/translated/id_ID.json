@@ -226,6 +226,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "Server ini tidak menampilkan kunci yang disematkan, sehingga halaman tidak dibuka."
+    },
+    "sendFile": {
+      "tooBigForThisServer": "File berukuran lebih dari {{size}} MB tidak dapat dikirim ke server dengan sertifikat klien atau kunci yang dipin dari {{deviceWord}} ini."
     }
   },
   "data": {
@@ -300,6 +303,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "Fitur {{id}} sudah terdaftar"
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "Menghubungkan melalui server",
+      "theCanTDoIt": "{{title}} hanya berfungsi dari sana, bukan dari {{deviceWord}}."
     }
   },
   "core": {
@@ -669,7 +676,8 @@
       "typedInputIsOver64": "Input yang diketik melebihi 64 KB, bagian tertua diabaikan",
       "appInTheBackground": "Aplikasi di latar belakang",
       "appInTheForeground": "Aplikasi di latar depan",
-      "thisConnectionCanTRun": "Koneksi ini tidak dapat menjalankan perintah"
+      "thisConnectionCanTRun": "Koneksi ini tidak dapat menjalankan perintah",
+      "theServerSignsIn": "{{title}} hanya berfungsi melalui server Termix, sehingga membuat koneksi ini"
     },
     "errors": {
       "checkTheAddressAndPort": "Periksa alamat dan port, serta pastikan server dapat menjangkau host.",
@@ -701,12 +709,15 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "Agen SSH",
-        "thisHostSignsInWith": "Host ini masuk menggunakan \"{{authType}}\", yang memerlukan server Termix. Hubungkan satu untuk terhubung.",
-        "thisHostUsesA1password": "Host ini menggunakan referensi 1Password, yang memerlukan server Termix dengan Secret Sources. Hubungkan satu dan sambungkan host ini melaluinya.",
+        "thisHostSignsInWith": "Host ini menggunakan metode masuk yang hanya dapat dilakukan oleh server Termix. Hubungkan satu server dan sambungkan host ini melalui server tersebut.",
         "signInWithFirstOpen": "Masuk dengan {{title}} terlebih dahulu. Buka terminal ke host ini sekali, lalu coba lagi.",
         "theSignInAndThe": "proses masuk dan sertifikat berada di server",
         "theHasNoSshAgent": "{{deviceWord}} tidak memiliki agen SSH",
-        "needsATermixServerBecause": "{{title}} memerlukan server Termix karena {{why}}. Hubungkan satu dan sambungkan host ini melaluinya."
+        "needsATermixServerBecause": "{{title}} memerlukan server Termix karena {{why}}. Hubungkan satu dan sambungkan host ini melaluinya.",
+        "sshCertificate": "Sertifikat SSH",
+        "thisSignIn": "Metode masuk ini",
+        "aSecretManager": "Login manajer rahasia",
+        "thisHostUsesASecret": "Login untuk host ini disimpan dalam manajer rahasia, yang hanya dapat dibaca oleh server Termix. Hubungkan satu server dan sambungkan host ini melalui server tersebut."
       },
       "chain": {
         "aJumpHostOfThis": "Jump host dari host ini tidak lagi ada."
@@ -732,8 +743,10 @@
       "theHostsOnThisAre": "Host di {{deviceWord}} ini belum terbuka.",
       "thisServerSHostsAre": "Host dari server ini tidak ada di {{deviceWord}} ini. Aktifkan sinkronisasi di server untuk terhubung dari {{deviceWord}}.",
       "resolve": {
-        "theSavedLoginIsNot": "Login yang disimpan untuk host ini tidak ada di {{deviceWord}} ini, jadi hanya server yang bisa masuk"
-      }
+        "theSavedLoginIsNot": "Login yang disimpan untuk host ini tidak ada di {{deviceWord}} ini, jadi hanya server yang bisa masuk",
+        "theSavedLogin": "Login yang disimpan"
+      },
+      "warpgateNeedsABrowser": "Warpgate meminta masuk melalui browser, yang hanya dilakukan oleh {{deviceWord}} di terminal. Sambungkan host ini melalui server Termix untuk hal ini."
     },
     "origin": {
       "canTConnect": "Tidak dapat terhubung.",
@@ -755,7 +768,8 @@
       "needsToUseIt": "{{title}} membutuhkan {{what}}. {{how}} untuk menggunakannya.",
       "needsWhichThisHostCan": "{{title}} membutuhkan {{what}}, yang tidak dapat digunakan oleh host ini saat ini.",
       "thisDevice": "{{deviceWord}} ini",
-      "automatic": "Otomatis"
+      "automatic": "Otomatis",
+      "onlyWorksThroughTheServer": "{{title}} hanya berfungsi melalui server Termix. {{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "Anda telah keluar dari server ini. Masuk untuk terhubung melaluinya.",
@@ -1008,7 +1022,9 @@
       "useFileBackend": {
         "canTConnect": "Tidak bisa terhubung.",
         "couldNotSaveHowThis": "Gagal menyimpan cara host ini terhubung",
-        "thisWayCanTOpen": "Cara ini tidak bisa membuka file"
+        "thisWayCanTOpen": "Cara ini tidak bisa membuka file",
+        "remoteRefused": "Tidak dapat membuka {{name}} melalui {{protocol}}.",
+        "remoteRefusedHint": "Periksa alamat, port, dan login host. Server Termix yang terhubung ke host tersebut, bukan {{deviceWord}} ini."
       }
     },
     "destinationPicker": {
@@ -1148,7 +1164,10 @@
       "files": "File",
       "browseEditAndMoveFiles": "Jelajahi, edit, dan pindahkan file",
       "files2": "FILE",
-      "fileManagerAndTransfers": "File manager dan transfer"
+      "fileManagerAndTransfers": "File manager dan transfer",
+      "filesOver": "File melalui {{protocol}}",
+      "filesThroughTheServer": "File, melalui server Termix",
+      "needsAServer": "FTP, WebDAV, dan SMB berfungsi melalui server Termix. Hubungkan server untuk membuka file-file ini."
     },
     "transfers": {
       "manager": {
@@ -1216,6 +1235,27 @@
       "home": "Beranda",
       "root": "Root",
       "usedBefore": "Digunakan sebelumnya"
+    },
+    "remoteSection": {
+      "security": "Enkripsi",
+      "securityNone": "Tidak ada",
+      "securityExplicit": "TLS Eksplisit (FTPS)",
+      "securityImplicit": "TLS Implisit (FTPS)",
+      "useHttps": "Gunakan HTTPS",
+      "path": "Jalur",
+      "pathHint": "Di mana WebDAV berada di server. Kosongkan untuk root.",
+      "share": "Bagikan",
+      "shareHint": "Kosongkan untuk menampilkan semua bagikan.",
+      "domain": "Domain",
+      "selfSigned": "Izinkan sertifikat yang ditandatangani sendiri",
+      "selfSignedHint": "Melewati pemeriksaan sertifikat untuk host ini",
+      "port": "Port",
+      "savedLogin": "Masuk dengan login yang disimpan yang dipilih di aplikasi web.",
+      "noLogin": "Tidak perlu login",
+      "username": "Nama pengguna",
+      "password": "Kata sandi",
+      "unchangedIfBlank": "Tidak berubah jika kosong",
+      "throughServer": "Server Termix yang membuka file-file ini, bukan {{deviceWord}} ini."
     }
   },
   "homepage": {
@@ -2397,7 +2437,9 @@
       "none": "Tidak ada",
       "signsInWithInYour": "Melakukan login dengan {{title}} di browser Anda melalui server Termix. Hubungkan host ini melalui server.",
       "needsATermixServerLink": "{{title}} memerlukan server Termix. Hubungkan satu server untuk menggunakan login ini.",
-      "isOffOnThisServer": "{{title}} dinonaktifkan di server ini. Host ini tetap mempertahankan pengaturan loginya."
+      "isOffOnThisServer": "{{title}} dinonaktifkan di server ini. Host ini tetap mempertahankan pengaturan loginya.",
+      "sshCertificate": "Sertifikat SSH",
+      "certificateProfile": "Profil sertifikat"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "Tidak dapat memuat kredensial",
@@ -2509,7 +2551,8 @@
         "sudoPassword": "Kata sandi sudo",
         "typedIntoSudoPromptsWhen": "Diketikkan ke prompt sudo ketika bagian Terminal mengaktifkannya",
         "notSet": "Belum diatur",
-        "thisServer": "server ini"
+        "thisServer": "server ini",
+        "lookedUpByTheServer": "Server mencari ini di manajer rahasia"
       },
       "colorIconField": {
         "color": "Warna",
@@ -2771,7 +2814,11 @@
     "pinnedDone": "Tersemat",
     "unpinnedDone": "Sematan dilepas",
     "deletedDone": "Dihapus",
-    "filters": "Filter dan tag"
+    "filters": "Filter dan tag",
+    "scanAHostCode": "Pindai kode host",
+    "notAHostCode": "Itu bukan kode host",
+    "filledFromALink": "Diisi dari tautan. Periksa sebelum menyimpan",
+    "closeTheOpenFormFirst": "Tutup formulir yang terbuka terlebih dahulu, lalu buka tautan lagi"
   },
   "link": {
     "accountSteps": {
@@ -2905,6 +2952,12 @@
       "couldNotOpenThatHost": "Tidak dapat membuka host tersebut",
       "noHostWithIdOn": "Tidak ada host dengan id {{hostId}} di {{account}}.",
       "isnTLinkedInThe": "{{value}} belum terhubung di aplikasi."
+    },
+    "hostLinks": {
+      "unreadable": "Tidak dapat membaca tautan tersebut",
+      "connectTo": "Sambungkan ke {{name}}?",
+      "linkAsks": "Sebuah tautan meminta untuk membuka {{protocol}} ke {{target}}.",
+      "connect": "Sambungkan"
     }
   },
   "notifications": {
@@ -3332,7 +3385,9 @@
         "logs": "Log",
         "latestLinesFromThisRun": "Baris terbaru dari sesi ini, untuk laporan bug",
         "pushNotifications": "Notifikasi push",
-        "pushNotificationsDescription": "Peringatan dari server Anda di ponsel ini"
+        "pushNotificationsDescription": "Peringatan dari server Anda di ponsel ini",
+        "keepScreenOn": "Jaga layar tetap menyala",
+        "keepScreenOnDescription": "Saat sesi terbuka. Menggunakan lebih banyak baterai"
       },
       "sections": {
         "accountsAndSync": "Akun dan sinkronisasi",
@@ -3853,6 +3908,44 @@
       "noServers": "Hubungkan server untuk mendapatkan peringatannya di sini.",
       "pushHint": "Peringatan dikirim melalui Expo dan Apple atau Google, dengan judul dan teksnya. Pilih mana yang akan dikirim di aturan Alerts di server.",
       "pollHint": "Build ini tidak memiliki layanan Google, jadi Termix memeriksa peringatan baru di latar belakang, sekitar setiap 15 menit."
+    }
+  },
+  "sessionRecording": {
+    "title": "Rekaman",
+    "description": "Tonton sesi yang direkam dari server Anda",
+    "types": {
+      "local": "Terminal lokal",
+      "serial": "Serial"
+    },
+    "list": {
+      "noHost": "Tidak ada host",
+      "live": "Langsung",
+      "onHold": "Ditahan",
+      "hostNotOnServer": "Host ini tidak ada di server",
+      "retry": "Coba lagi",
+      "noMatches": "Tidak ada rekaman yang cocok",
+      "empty": "Belum ada rekaman",
+      "emptyHint": "Aktifkan perekaman untuk host di pengaturan web app",
+      "search": "Cari host, orang, atau jenis",
+      "type": "Jenis",
+      "anyType": "Semua jenis",
+      "started": "Dimulai",
+      "anyTime": "Kapan saja",
+      "lastDays_other": "{{count}} hari terakhir",
+      "person": "Orang",
+      "everyone": "Semua orang",
+      "mine": "Hanya milik saya",
+      "more": "Tampilkan lebih banyak",
+      "loadFailed": "Gagal memuat rekaman"
+    },
+    "player": {
+      "loadFailed": "Gagal memuat rekaman ini",
+      "rustdesk": "Rekaman RustDesk tidak dapat diputar di ponsel. Tonton di web app",
+      "position": "Posisi",
+      "play": "Putar",
+      "pause": "Jeda",
+      "speed": "Kecepatan {{value}}x",
+      "skipIdle": "Lewati saat tidak aktif"
     }
   }
 }

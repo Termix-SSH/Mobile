@@ -226,6 +226,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "Aquest servidor no ha mostrat la clau a la qual està fixat, per la qual cosa la pàgina no s'ha obert."
+    },
+    "sendFile": {
+      "tooBigForThisServer": "Els fitxers de més de {{size}} MB no es poden enviar a un servidor amb un certificat de client o una clau fixada des d'aquest {{deviceWord}}."
     }
   },
   "data": {
@@ -300,6 +303,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "La funció {{id}} ja està registrada"
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "Connectant a través del servidor",
+      "theCanTDoIt": "{{title}} només funciona des d'allà, no des d'aquest {{deviceWord}}."
     }
   },
   "core": {
@@ -681,7 +688,8 @@
       "typedInputIsOver64": "L'entrada escrita supera els 64 KB; s'ha descartat la part més antiga",
       "appInTheBackground": "Aplicació en segon pla",
       "appInTheForeground": "Aplicació en primer pla",
-      "thisConnectionCanTRun": "Aquesta connexió no pot executar ordres"
+      "thisConnectionCanTRun": "Aquesta connexió no pot executar ordres",
+      "theServerSignsIn": "{{title}} només funciona a través del servidor Termix, per la qual cosa estableix aquesta connexió"
     },
     "errors": {
       "checkTheAddressAndPort": "Comprova l'adreça i el port, i que el servidor pugui arribar a l'amfitrió.",
@@ -713,12 +721,15 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "Agent SSH",
-        "thisHostSignsInWith": "Aquest amfitrió inicia la sessió amb «{{authType}}», que necessita un servidor Termix. Enllaça'n un per connectar-te.",
-        "thisHostUsesA1password": "Aquest amfitrió utilitza una referència de 1Password, que necessita un servidor Termix amb Secret Sources. Enllaça'n un i connecta aquest amfitrió a través d'ell.",
+        "thisHostSignsInWith": "Aquest amfitrió utilitza un inici de sessió que només pot fer un servidor Termix. Vincula'n un i connecta aquest amfitrió a través d'ell.",
         "signInWithFirstOpen": "Inicia la sessió amb {{title}} primer. Obre un terminal a aquest amfitrió una vegada i torna-ho a provar.",
         "theSignInAndThe": "l'inici de sessió i el certificat es troben al servidor",
         "theHasNoSshAgent": "el {{deviceWord}} no té cap agent SSH",
-        "needsATermixServerBecause": "{{title}} necessita un servidor Termix perquè {{why}}. Enllaça'n un i connecta aquest amfitrió a través d'ell."
+        "needsATermixServerBecause": "{{title}} necessita un servidor Termix perquè {{why}}. Enllaça'n un i connecta aquest amfitrió a través d'ell.",
+        "sshCertificate": "Certificat SSH",
+        "thisSignIn": "Aquest inici de sessió",
+        "aSecretManager": "Un inici de sessió de gestor de secrets",
+        "thisHostUsesASecret": "L'inici de sessió d'aquest amfitrió es guarda en un gestor de secrets, que només pot llegir un servidor Termix. Vincula'n un i connecta aquest amfitrió a través d'ell."
       },
       "chain": {
         "aJumpHostOfThis": "Un amfitrió de salt d'aquest amfitrió ja no existeix."
@@ -744,8 +755,10 @@
       "theHostsOnThisAre": "Els amfitrions d'aquest {{deviceWord}} encara no estan oberts.",
       "thisServerSHostsAre": "Els amfitrions d'aquest servidor no es troben en aquest {{deviceWord}}. Activeu la sincronització al servidor per connectar-vos des del {{deviceWord}}.",
       "resolve": {
-        "theSavedLoginIsNot": "L'accés desat per a aquest amfitrió no està en aquest {{deviceWord}}, per tant només el servidor pot connectar-se"
-      }
+        "theSavedLoginIsNot": "L'accés desat per a aquest amfitrió no està en aquest {{deviceWord}}, per tant només el servidor pot connectar-se",
+        "theSavedLogin": "L'inici de sessió desat"
+      },
+      "warpgateNeedsABrowser": "Warpgate demana un inici de sessió amb el navegador, que aquest {{deviceWord}} només fa en un terminal. Connecta aquest amfitrió a través d'un servidor Termix per fer-ho."
     },
     "origin": {
       "canTConnect": "No es pot connectar.",
@@ -767,7 +780,8 @@
       "needsToUseIt": "{{title}} necessita {{what}}. {{how}} per utilitzar-lo.",
       "needsWhichThisHostCan": "{{title}} necessita {{what}}, que aquest servidor no pot utilitzar ara mateix.",
       "thisDevice": "Aquest {{deviceWord}}",
-      "automatic": "Automàtic"
+      "automatic": "Automàtic",
+      "onlyWorksThroughTheServer": "{{title}} només funciona a través del servidor Termix. {{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "Has tancat la sessió d'aquest servidor. Inicia la sessió per connectar-te a través d'ell.",
@@ -1022,7 +1036,9 @@
       "useFileBackend": {
         "canTConnect": "No es pot connectar.",
         "couldNotSaveHowThis": "No s'ha pogut desar com es connecta aquest host",
-        "thisWayCanTOpen": "Aquesta manera no pot obrir fitxers"
+        "thisWayCanTOpen": "Aquesta manera no pot obrir fitxers",
+        "remoteRefused": "No s'ha pogut obrir {{name}} a través de {{protocol}}.",
+        "remoteRefusedHint": "Comprova l'adreça, el port i l'inici de sessió de l'amfitrió. El servidor Termix s'hi connecta, no aquest {{deviceWord}}."
       }
     },
     "destinationPicker": {
@@ -1162,7 +1178,10 @@
       "files": "Fitxers",
       "browseEditAndMoveFiles": "Navega, edita i mou fitxers",
       "files2": "FITXERS",
-      "fileManagerAndTransfers": "Gestor de fitxers i transferències"
+      "fileManagerAndTransfers": "Gestor de fitxers i transferències",
+      "filesOver": "Fitxers a través de {{protocol}}",
+      "filesThroughTheServer": "Fitxers, a través del servidor Termix",
+      "needsAServer": "FTP, WebDAV i SMB funcionen a través d'un servidor Termix. Vincula un servidor per obrir aquests fitxers."
     },
     "transfers": {
       "manager": {
@@ -1232,6 +1251,27 @@
       "home": "Inici",
       "root": "Arrel",
       "usedBefore": "Utilitzats abans"
+    },
+    "remoteSection": {
+      "security": "Xifratge",
+      "securityNone": "Cap",
+      "securityExplicit": "TLS explícit (FTPS)",
+      "securityImplicit": "TLS implícit (FTPS)",
+      "useHttps": "Utilitzar HTTPS",
+      "path": "Camí",
+      "pathHint": "On es troba WebDAV al servidor. Deixa-ho buit per a l'arrel.",
+      "share": "Recurs compartit",
+      "shareHint": "Deixa-ho buit per llistar tots els recursos compartits.",
+      "domain": "Domini",
+      "selfSigned": "Permetre un certificat autofirmat",
+      "selfSignedHint": "Salta la comprovació del certificat per a aquest amfitrió",
+      "port": "Port",
+      "savedLogin": "Inicia sessió amb un inici de sessió desat seleccionat a l'aplicació web.",
+      "noLogin": "No cal iniciar sessió",
+      "username": "Nom d'usuari",
+      "password": "Contrasenya",
+      "unchangedIfBlank": "Sense canvis si està buit",
+      "throughServer": "El servidor Termix obre aquests fitxers, no aquest {{deviceWord}}."
     }
   },
   "homepage": {
@@ -2425,7 +2465,9 @@
       "none": "Cap",
       "signsInWithInYour": "Inicia sessió amb {{title}} al navegador a través del servidor Termix. Connecta aquest amfitrió a través del servidor.",
       "needsATermixServerLink": "{{title}} necessita un servidor Termix. Enllaça'n un per utilitzar aquest inici de sessió.",
-      "isOffOnThisServer": "{{title}} està desactivat en aquest servidor. Aquest amfitrió manté la seva configuració d'inici de sessió."
+      "isOffOnThisServer": "{{title}} està desactivat en aquest servidor. Aquest amfitrió manté la seva configuració d'inici de sessió.",
+      "sshCertificate": "Certificat SSH",
+      "certificateProfile": "Perfil de certificat"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "No s'han pogut carregar les credencials",
@@ -2539,7 +2581,8 @@
         "sudoPassword": "Contrasenya de sudo",
         "typedIntoSudoPromptsWhen": "S'escriu als missatges de sudo quan la secció Terminal l'activa",
         "notSet": "No configurat",
-        "thisServer": "aquest servidor"
+        "thisServer": "aquest servidor",
+        "lookedUpByTheServer": "El servidor ho consulta en un gestor de secrets"
       },
       "colorIconField": {
         "color": "Color",
@@ -2811,7 +2854,11 @@
     "pinnedDone": "Fixat",
     "unpinnedDone": "Desfixat",
     "deletedDone": "Suprimit",
-    "filters": "Filtres i etiquetes"
+    "filters": "Filtres i etiquetes",
+    "scanAHostCode": "Escanejar un codi d'amfitrió",
+    "notAHostCode": "Això no és un codi d'amfitrió",
+    "filledFromALink": "Omplert des d'un enllaç. Comprova'l abans de desar",
+    "closeTheOpenFormFirst": "Tanca primer el formulari obert i després torna a obrir l'enllaç"
   },
   "link": {
     "accountSteps": {
@@ -2945,6 +2992,12 @@
       "couldNotOpenThatHost": "No s'ha pogut obrir aquest amfitrió",
       "noHostWithIdOn": "Cap amfitrió amb l'identificador {{hostId}} a {{account}}.",
       "isnTLinkedInThe": "{{value}} encara no està vinculat a l'aplicació."
+    },
+    "hostLinks": {
+      "unreadable": "No es pot llegir aquest enllaç",
+      "connectTo": "Connectar a {{name}}?",
+      "linkAsks": "Un enllaç demana obrir {{protocol}} a {{target}}.",
+      "connect": "Connectar"
     }
   },
   "notifications": {
@@ -3372,7 +3425,9 @@
         "logs": "Registres",
         "latestLinesFromThisRun": "Últimes línies d'aquesta execució, per a informes d'errors",
         "pushNotifications": "Notificacions push",
-        "pushNotificationsDescription": "Alertes dels teus servidors en aquest telèfon"
+        "pushNotificationsDescription": "Alertes dels teus servidors en aquest telèfon",
+        "keepScreenOn": "Mantenir la pantalla encesa",
+        "keepScreenOnDescription": "Mentre hi hagi una sessió oberta. Consumeix més bateria"
       },
       "sections": {
         "accountsAndSync": "Comptes i sincronització",
@@ -3909,6 +3964,46 @@
       "noServers": "Vincula un servidor per rebre les seves alertes aquí.",
       "pushHint": "Les alertes s'envien a través d'Expo i Apple o Google, amb el seu títol i text. Tria quines rebràs a les regles d'Alertes del servidor.",
       "pollHint": "Aquesta versió no té serveis de Google, per tant Termix comprova noves alertes en segon pla, aproximadament cada 15 minuts."
+    }
+  },
+  "sessionRecording": {
+    "title": "Enregistraments",
+    "description": "Visualitza les sessions enregistrades des del teu servidor",
+    "types": {
+      "local": "Terminal local",
+      "serial": "Sèrie"
+    },
+    "list": {
+      "noHost": "Cap amfitrió",
+      "live": "En directe",
+      "onHold": "En espera",
+      "hostNotOnServer": "Aquest amfitrió no és al servidor",
+      "retry": "Torna-ho a provar",
+      "noMatches": "Cap enregistrament coincideix",
+      "empty": "Encara no hi ha enregistraments",
+      "emptyHint": "Activa la gravació per a un amfitrió a la seva configuració a l'aplicació web",
+      "search": "Cerca amfitrió, persona o tipus",
+      "type": "Tipus",
+      "anyType": "Qualsevol tipus",
+      "started": "Iniciat",
+      "anyTime": "Qualsevol moment",
+      "lastDays_one": "L'últim dia",
+      "lastDays_many": "Els últims {{count}} dies",
+      "lastDays_other": "Els últims {{count}} dies",
+      "person": "Persona",
+      "everyone": "Tothom",
+      "mine": "Només els meus",
+      "more": "Mostra'n més",
+      "loadFailed": "No s'han pogut carregar les gravacions"
+    },
+    "player": {
+      "loadFailed": "No s'ha pogut carregar aquesta gravació",
+      "rustdesk": "Les gravacions de RustDesk no es poden reproduir al telèfon. Mira-la a l'aplicació web",
+      "position": "Posició",
+      "play": "Reprodueix",
+      "pause": "Pausa",
+      "speed": "Velocitat {{value}}x",
+      "skipIdle": "Salta els períodes d'inactivitat"
     }
   }
 }

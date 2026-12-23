@@ -226,6 +226,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "لم يعرض هذا الخادم المفتاح المثبت له، لذا لم يتم فتح الصفحة."
+    },
+    "sendFile": {
+      "tooBigForThisServer": "لا يمكن إرسال ملفات أكبر من {{size}} ميجابايت إلى خادم يحتوي على شهادة عميل أو مفتاح مثبت من هذا {{deviceWord}}."
     }
   },
   "data": {
@@ -300,6 +303,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "الميزة {{id}} مسجلة بالفعل"
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "الاتصال عبر الخادم",
+      "theCanTDoIt": "يعمل {{title}} من هناك فقط، وليس من {{deviceWord}}."
     }
   },
   "core": {
@@ -699,7 +706,8 @@
       "typedInputIsOver64": "إدخال النص المكتوب يتجاوز 64 كيلوبايت، تم تجاهل الأقدم",
       "appInTheBackground": "التطبيق في الخلفية",
       "appInTheForeground": "التطبيق في المقدمة",
-      "thisConnectionCanTRun": "لا يمكن لهذا الاتصال تشغيل الأوامر"
+      "thisConnectionCanTRun": "لا يمكن لهذا الاتصال تشغيل الأوامر",
+      "theServerSignsIn": "يعمل {{title}} عبر خادم Termix فقط، لذا يقوم بإنشاء هذا الاتصال"
     },
     "errors": {
       "checkTheAddressAndPort": "تحقق من العنوان والمنفذ، وتأكد من أن الخادم يمكنه الوصول إلى المضيف.",
@@ -731,12 +739,15 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "وكيل SSH",
-        "thisHostSignsInWith": "يسجل هذا المضيف الدخول باستخدام \"{{authType}}\"، مما يتطلب خادم Termix. اربط واحداً للاتصال.",
-        "thisHostUsesA1password": "يستخدم هذا المضيف مرجع 1Password، مما يتطلب خادم Termix مع مصادر الأسرار. اربط واحداً واتصل بهذا المضيف من خلاله.",
+        "thisHostSignsInWith": "يستخدم هذا المضيف تسجيل دخول لا يمكن لخادم Termix إلا القيام به. اربط واحدًا واتصل بهذا المضيف من خلاله.",
         "signInWithFirstOpen": "سجّل الدخول باستخدام {{title}} أولاً. افتح طرفية لهذا المضيف مرة واحدة، ثم حاول مرة أخرى.",
         "theSignInAndThe": "تسجيل الدخول والشهادة موجودان على الخادم",
         "theHasNoSshAgent": "لا يحتوي {{deviceWord}} على وكيل SSH",
-        "needsATermixServerBecause": "يحتاج {{title}} إلى خادم Termix لأن {{why}}. اربط واحداً واتصل بهذا المضيف من خلاله."
+        "needsATermixServerBecause": "يحتاج {{title}} إلى خادم Termix لأن {{why}}. اربط واحداً واتصل بهذا المضيف من خلاله.",
+        "sshCertificate": "شهادة SSH",
+        "thisSignIn": "تسجيل الدخول هذا",
+        "aSecretManager": "تسجيل الدخول بمدير الأسرار",
+        "thisHostUsesASecret": "يتم حفظ بيانات تسجيل الدخول لهذا المضيف في مدير أسرار، والذي لا يمكن لخادم Termix فقط قراءته. اربط واحدًا واتصل بهذا المضيف من خلاله."
       },
       "chain": {
         "aJumpHostOfThis": "مضيف القفز لهذا المضيف لم يعد موجوداً."
@@ -762,8 +773,10 @@
       "theHostsOnThisAre": "المضيفون على هذا {{deviceWord}} غير متاحين بعد.",
       "thisServerSHostsAre": "أجهزة هذا الخادم غير موجودة على هذا الـ{{deviceWord}}. فعّل التزامن على الخادم للاتصال من الـ{{deviceWord}}.",
       "resolve": {
-        "theSavedLoginIsNot": "تسجيل الدخول المحفوظ لهذا المضيف غير موجود على هذا {{deviceWord}}، لذا لا يمكن تسجيل الدخول إلا عبر الخادم"
-      }
+        "theSavedLoginIsNot": "تسجيل الدخول المحفوظ لهذا المضيف غير موجود على هذا {{deviceWord}}، لذا لا يمكن تسجيل الدخول إلا عبر الخادم",
+        "theSavedLogin": "تسجيل الدخول المحفوظ"
+      },
+      "warpgateNeedsABrowser": "يطلب Warpgate تسجيل الدخول عبر المتصفح، والذي يقوم به {{deviceWord}} فقط في نافذة طرفية. اتصل بهذا المضيف عبر خادم Termix لهذا الغرض."
     },
     "origin": {
       "canTConnect": "لا يمكن الاتصال.",
@@ -785,7 +798,8 @@
       "needsToUseIt": "يحتاج {{title}} إلى {{what}}. {{how}} لاستخدامه.",
       "needsWhichThisHostCan": "يحتاج {{title}} إلى {{what}}، وهو ما لا يمكن لهذا المضيف استخدامه حالياً.",
       "thisDevice": "هذا {{deviceWord}}",
-      "automatic": "تلقائي"
+      "automatic": "تلقائي",
+      "onlyWorksThroughTheServer": "يعمل {{title}} عبر خادم Termix فقط. {{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "لقد تم تسجيل خروجك من هذا الخادم. سجّل الدخول للاتصال عبره.",
@@ -1043,7 +1057,9 @@
       "useFileBackend": {
         "canTConnect": "تعذر الاتصال.",
         "couldNotSaveHowThis": "تعذر حفظ كيفية اتصال هذا المضيف",
-        "thisWayCanTOpen": "هذه الطريقة لا يمكنها فتح الملفات"
+        "thisWayCanTOpen": "هذه الطريقة لا يمكنها فتح الملفات",
+        "remoteRefused": "تعذر فتح {{name}} عبر {{protocol}}.",
+        "remoteRefusedHint": "تحقق من عنوان المضيف والمنفذ وتسجيل الدخول. يتصل خادم Termix به، وليس هذا {{deviceWord}}."
       }
     },
     "destinationPicker": {
@@ -1183,7 +1199,10 @@
       "files": "الملفات",
       "browseEditAndMoveFiles": "تصفح، تعديل ونقل الملفات",
       "files2": "الملفات",
-      "fileManagerAndTransfers": "مدير الملفات والنقل"
+      "fileManagerAndTransfers": "مدير الملفات والنقل",
+      "filesOver": "ملفات عبر {{protocol}}",
+      "filesThroughTheServer": "ملفات، عبر خادم Termix",
+      "needsAServer": "يعمل FTP و WebDAV و SMB عبر خادم Termix. اربط خادمًا لفتح هذه الملفات."
     },
     "transfers": {
       "manager": {
@@ -1256,6 +1275,27 @@
       "home": "الرئيسية",
       "root": "الجذر",
       "usedBefore": "تم الاستخدام سابقاً"
+    },
+    "remoteSection": {
+      "security": "التشفير",
+      "securityNone": "بدون",
+      "securityExplicit": "TLS صريح (FTPS)",
+      "securityImplicit": "TLS ضمني (FTPS)",
+      "useHttps": "استخدام HTTPS",
+      "path": "المسار",
+      "pathHint": "أين يوجد WebDAV على الخادم. اتركه فارغًا للجذر.",
+      "share": "مشاركة",
+      "shareHint": "اتركه فارغًا لسرد كل مشاركة.",
+      "domain": "النطاق",
+      "selfSigned": "السماح بشهادة موقعة ذاتيًا",
+      "selfSignedHint": "يتخطى فحص الشهادة لهذا المضيف",
+      "port": "المنفذ",
+      "savedLogin": "يسجل الدخول باستخدام تسجيل دخول محفوظ تم اختياره في تطبيق الويب.",
+      "noLogin": "لا حاجة لتسجيل الدخول",
+      "username": "اسم المستخدم",
+      "password": "كلمة المرور",
+      "unchangedIfBlank": "غير متغير إذا كان فارغًا",
+      "throughServer": "يفتح خادم Termix هذه الملفات، وليس هذا {{deviceWord}}."
     }
   },
   "homepage": {
@@ -2467,7 +2507,9 @@
       "none": "لا شيء",
       "signsInWithInYour": "يسجل الدخول باستخدام {{title}} في متصفحك عبر خادم Termix الخاص بك. اتصل بهذا المضيف عبر الخادم.",
       "needsATermixServerLink": "{{title}} يحتاج إلى خادم Termix. اربط واحدًا لاستخدام هذا تسجيل الدخول.",
-      "isOffOnThisServer": "{{title}} معطل على هذا الخادم. يحتفظ هذا المضيف بإعداد تسجيل الدخول الخاص به."
+      "isOffOnThisServer": "{{title}} معطل على هذا الخادم. يحتفظ هذا المضيف بإعداد تسجيل الدخول الخاص به.",
+      "sshCertificate": "شهادة SSH",
+      "certificateProfile": "ملف تعريف الشهادة"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "تعذر تحميل بيانات الاعتماد",
@@ -2584,7 +2626,8 @@
         "sudoPassword": "كلمة مرور sudo",
         "typedIntoSudoPromptsWhen": "يتم إدخالها في مطالبات sudo عندما يقوم قسم المحطة الطرفية بتفعيل ذلك",
         "notSet": "لم يتم التعيين",
-        "thisServer": "هذا الخادم"
+        "thisServer": "هذا الخادم",
+        "lookedUpByTheServer": "يبحث الخادم عن هذا في مدير الأسرار"
       },
       "colorIconField": {
         "color": "اللون",
@@ -2871,7 +2914,11 @@
     "pinnedDone": "تم التثبيت",
     "unpinnedDone": "تم إلغاء التثبيت",
     "deletedDone": "تم الحذف",
-    "filters": "الفلاتر والوسوم"
+    "filters": "الفلاتر والوسوم",
+    "scanAHostCode": "مسح رمز المضيف",
+    "notAHostCode": "هذا ليس رمز مضيف",
+    "filledFromALink": "تم ملؤه من رابط. تحقق منه قبل الحفظ",
+    "closeTheOpenFormFirst": "أغلق النموذج المفتوح أولاً، ثم افتح الرابط مرة أخرى"
   },
   "link": {
     "accountSteps": {
@@ -3005,6 +3052,12 @@
       "couldNotOpenThatHost": "تعذر فتح ذلك المضيف",
       "noHostWithIdOn": "لا يوجد مضيف بالمعرّف {{hostId}} على {{account}}.",
       "isnTLinkedInThe": "{{value}} غير مرتبط في التطبيق بعد."
+    },
+    "hostLinks": {
+      "unreadable": "تعذر قراءة هذا الرابط",
+      "connectTo": "هل تريد الاتصال بـ {{name}}؟",
+      "linkAsks": "يرجى الرابط لفتح {{protocol}} إلى {{target}}.",
+      "connect": "اتصال"
     }
   },
   "notifications": {
@@ -3432,7 +3485,9 @@
         "logs": "السجلات",
         "latestLinesFromThisRun": "أحدث الأسطر من هذه الجلسة، لتقارير الأخطاء",
         "pushNotifications": "إشعارات الدفع",
-        "pushNotificationsDescription": "تنبيهات من خوادمك على هذا الهاتف"
+        "pushNotificationsDescription": "تنبيهات من خوادمك على هذا الهاتف",
+        "keepScreenOn": "إبقاء الشاشة مضاءة",
+        "keepScreenOnDescription": "بينما تكون الجلسة مفتوحة. يستخدم المزيد من البطارية"
       },
       "sections": {
         "accountsAndSync": "الحسابات والمزامنة",
@@ -3993,6 +4048,49 @@
       "noServers": "اربط بخادم للحصول على تنبيهاته هنا.",
       "pushHint": "تُرسل التنبيهات عبر Expo وApple أو Google، مع عنوانها ونصها. اختر أي منها في قواعد التنبيهات على الخادم.",
       "pollHint": "لا يحتوي هذا الإصدار على خدمات Google، لذا يتحقق Termix من التنبيهات الجديدة في الخلفية، كل 15 دقيقة تقريباً."
+    }
+  },
+  "sessionRecording": {
+    "title": "التسجيلات",
+    "description": "شاهد الجلسات المسجلة من خادمك",
+    "types": {
+      "local": "الطرفية المحلية",
+      "serial": "متسلسل"
+    },
+    "list": {
+      "noHost": "لا يوجد مضيف",
+      "live": "مباشر",
+      "onHold": "معلق",
+      "hostNotOnServer": "هذا المضيف ليس على الخادم",
+      "retry": "حاول مرة أخرى",
+      "noMatches": "لا تتطابق أي تسجيلات",
+      "empty": "لا توجد تسجيلات بعد",
+      "emptyHint": "قم بتشغيل التسجيل لجهاز في إعداداته داخل تطبيق الويب",
+      "search": "البحث عن جهاز، شخص أو نوع",
+      "type": "النوع",
+      "anyType": "أي نوع",
+      "started": "بدأ",
+      "anyTime": "أي وقت",
+      "lastDays_zero": "آخر {{count}} أيام",
+      "lastDays_one": "اليوم السابق",
+      "lastDays_two": "آخر يومين",
+      "lastDays_few": "آخر {{count}} أيام",
+      "lastDays_many": "آخر {{count}} يومًا",
+      "lastDays_other": "آخر {{count}} أيام",
+      "person": "الشخص",
+      "everyone": "الجميع",
+      "mine": "خاص بي فقط",
+      "more": "عرض المزيد",
+      "loadFailed": "تعذر تحميل التسجيلات"
+    },
+    "player": {
+      "loadFailed": "تعذر تحميل هذا التسجيل",
+      "rustdesk": "لا يمكن تشغيل تسجيلات RustDesk على الهاتف. شاهد التسجيل في تطبيق الويب",
+      "position": "الموضع",
+      "play": "تشغيل",
+      "pause": "إيقاف مؤقت",
+      "speed": "السرعة {{value}}x",
+      "skipIdle": "تخطي فترات الخمول"
     }
   }
 }

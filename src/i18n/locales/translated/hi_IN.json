@@ -226,6 +226,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "इस सर्वर ने वह की नहीं दिखाई जिससे इसे पिन किया गया था, इसलिए पेज नहीं खुला।"
+    },
+    "sendFile": {
+      "tooBigForThisServer": "इस {{deviceWord}} से क्लाइंट सर्टिफिकेट या पिंడ్ की वाले सर्वर पर {{size}} MB से बड़ी फाइलें भेजी नहीं जा सकतीं।"
     }
   },
   "data": {
@@ -300,6 +303,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "फीचर {{id}} पहले से पंजीकृत है"
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "सर्वर के माध्यम से कनेक्ट हो रहा है",
+      "theCanTDoIt": "{{title}} केवल वहां से काम करता है, इस {{deviceWord}} से नहीं।"
     }
   },
   "core": {
@@ -675,7 +682,8 @@
       "typedInputIsOver64": "टाइप किया गया इनपुट 64 KB से अधिक है, सबसे पुराना हिस्सा छोड़ दिया गया",
       "appInTheBackground": "ऐप बैकग्राउंड में",
       "appInTheForeground": "ऐप फोरग्राउंड में",
-      "thisConnectionCanTRun": "यह कनेक्शन कमांड नहीं चला सकता"
+      "thisConnectionCanTRun": "यह कनेक्शन कमांड नहीं चला सकता",
+      "theServerSignsIn": "{{title}} केवल Termix सर्वर के माध्यम से काम करता है, इसलिए यह इस कनेक्शन को बनाता है"
     },
     "errors": {
       "checkTheAddressAndPort": "पता और पोर्ट की जाँच करें, और यह सुनिश्चित करें कि सर्वर होस्ट तक पहुँच सकता है।",
@@ -707,12 +715,15 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "SSH एजेंट",
-        "thisHostSignsInWith": "यह होस्ट \"{{authType}}\" के साथ साइन इन करता है, जिसके लिए Termix सर्वर की आवश्यकता होती है। कनेक्ट करने के लिए एक लिंक करें।",
-        "thisHostUsesA1password": "यह होस्ट 1Password संदर्भ का उपयोग करता है, जिसके लिए Secret Sources के साथ Termix सर्वर की आवश्यकता होती है। एक लिंक करें और इस होस्ट को इसके माध्यम से कनेक्ट करें।",
+        "thisHostSignsInWith": "यह होस्ट केवल एक Termix सर्वर द्वारा किया जा सकने वाले साइन-इन का उपयोग करता है। एक सर्वर लिंक करें और इसके माध्यम से इस होस्ट से कनेक्ट करें।",
         "signInWithFirstOpen": "सबसे पहले {{title}} के साथ साइन इन करें। इस होस्ट के लिए एक बार टर्मिनल खोलें, फिर पुनः प्रयास करें।",
         "theSignInAndThe": "साइन इन और प्रमाणपत्र सर्वर पर रहते हैं",
         "theHasNoSshAgent": "{{deviceWord}} पर कोई SSH एजेंट नहीं है",
-        "needsATermixServerBecause": "{{title}} को {{why}} के कारण Termix सर्वर की आवश्यकता है। एक लिंक करें और इस होस्ट को इसके माध्यम से कनेक्ट करें।"
+        "needsATermixServerBecause": "{{title}} को {{why}} के कारण Termix सर्वर की आवश्यकता है। एक लिंक करें और इस होस्ट को इसके माध्यम से कनेक्ट करें।",
+        "sshCertificate": "SSH सर्टिफिकेट",
+        "thisSignIn": "यह साइन-इन",
+        "aSecretManager": "एक सीक्रेट मैनेजर लॉगिन",
+        "thisHostUsesASecret": "इस होस्ट के लिए लॉगिन एक सीक्रेट मैनेजर में रखा गया है, जिसे केवल एक Termix सर्वर पढ़ सकता है। एक सर्वर लिंक करें और इसके माध्यम से इस होस्ट से कनेक्ट करें।"
       },
       "chain": {
         "aJumpHostOfThis": "इस होस्ट का एक जंप होस्ट अब मौजूद नहीं है।"
@@ -738,8 +749,10 @@
       "theHostsOnThisAre": "इस {{deviceWord}} पर होस्ट अभी खुले नहीं हैं।",
       "thisServerSHostsAre": "इस सर्वर के होस्ट इस {{deviceWord}} पर नहीं हैं। {{deviceWord}} से कनेक्ट करने के लिए सर्वर पर सिंक चालू करें।",
       "resolve": {
-        "theSavedLoginIsNot": "इस होस्ट के लिए सेव लॉगिन इस {{deviceWord}} पर नहीं है, इसलिए केवल सर्वर ही साइन इन कर सकता है"
-      }
+        "theSavedLoginIsNot": "इस होस्ट के लिए सेव लॉगिन इस {{deviceWord}} पर नहीं है, इसलिए केवल सर्वर ही साइन इन कर सकता है",
+        "theSavedLogin": "सहेजा गया लॉगिन"
+      },
+      "warpgateNeedsABrowser": "Warpgate ब्राउज़र साइन-इन के लिए कहता है, जो {{deviceWord}} केवल टर्मिनल में करता है। इसके लिए इस होस्ट को एक Termix सर्वर के माध्यम से कनेक्ट करें।"
     },
     "origin": {
       "canTConnect": "कनेक्ट नहीं किया जा सकता।",
@@ -761,7 +774,8 @@
       "needsToUseIt": "{{title}} को {{what}} की आवश्यकता है। इसे उपयोग करने के लिए {{how}}।",
       "needsWhichThisHostCan": "{{title}} को {{what}} की आवश्यकता है, जिसे यह होस्ट अभी उपयोग नहीं कर सकता।",
       "thisDevice": "यह {{deviceWord}}",
-      "automatic": "स्वचालित"
+      "automatic": "स्वचालित",
+      "onlyWorksThroughTheServer": "{{title}} केवल Termix सर्वर के माध्यम से काम करता है। {{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "आप इस सर्वर से साइन आउट हैं। इसके माध्यम से कनेक्ट करने के लिए साइन इन करें।",
@@ -1015,7 +1029,9 @@
       "useFileBackend": {
         "canTConnect": "कनेक्ट नहीं हो सकता।",
         "couldNotSaveHowThis": "यह होस्ट कैसे कनेक्ट होता है, इसे सहेजा नहीं जा सका",
-        "thisWayCanTOpen": "इस तरीके से फ़ाइलें नहीं खोली जा सकतीं"
+        "thisWayCanTOpen": "इस तरीके से फ़ाइलें नहीं खोली जा सकतीं",
+        "remoteRefused": "{{protocol}} के माध्यम से {{name}} नहीं खोला जा सका।",
+        "remoteRefusedHint": "होस्ट का पता, पोर्ट और लॉगिन जांचें। Termix सर्वर इससे कनेक्ट होता है, यह {{deviceWord}} नहीं।"
       }
     },
     "destinationPicker": {
@@ -1155,7 +1171,10 @@
       "files": "फ़ाइलें",
       "browseEditAndMoveFiles": "फ़ाइलों को ब्राउज़, संपादित और स्थानांतरित करें",
       "files2": "फ़ाइलें",
-      "fileManagerAndTransfers": "फ़ाइल मैनेजर और स्थानांतरण"
+      "fileManagerAndTransfers": "फ़ाइल मैनेजर और स्थानांतरण",
+      "filesOver": "{{protocol}} के माध्यम से फाइलें",
+      "filesThroughTheServer": "फाइलें, Termix सर्वर के माध्यम से",
+      "needsAServer": "FTP, WebDAV और SMB एक Termix सर्वर के माध्यम से काम करते हैं। इन फाइलों को खोलने के लिए एक सर्वर लिंक करें।"
     },
     "transfers": {
       "manager": {
@@ -1224,6 +1243,27 @@
       "home": "होम",
       "root": "रूट",
       "usedBefore": "पहले उपयोग किए गए"
+    },
+    "remoteSection": {
+      "security": "एन्क्रिप्शन",
+      "securityNone": "कोई नहीं",
+      "securityExplicit": "स्पष्ट TLS (FTPS)",
+      "securityImplicit": "अंतर्निहित TLS (FTPS)",
+      "useHttps": "HTTPS का उपयोग करें",
+      "path": "पथ",
+      "pathHint": "सर्वर पर WebDAV कहाँ है। रूट के लिए खाली छोड़ें।",
+      "share": "शेयर",
+      "shareHint": "हर शेयर की सूची बनाने के लिए खाली छोड़ें।",
+      "domain": "डोमेन",
+      "selfSigned": "सेल्फ-साइनड सर्टिफिकेट की अनुमति दें",
+      "selfSignedHint": "इस होस्ट के लिए सर्टिफिकेट जांच छोड़ता है",
+      "port": "पोर्ट",
+      "savedLogin": "वेब ऐप में चुने गए सहेजे गए लॉगिन के साथ साइन-इन करता है।",
+      "noLogin": "लॉगिन की आवश्यकता नहीं",
+      "username": "यूज़रनेम",
+      "password": "पासवर्ड",
+      "unchangedIfBlank": "खाली होने पर अपरिवर्तित",
+      "throughServer": "Termix सर्वर ये फाइलें खोलता है, यह {{deviceWord}} नहीं।"
     }
   },
   "homepage": {
@@ -2411,7 +2451,9 @@
       "none": "कोई नहीं",
       "signsInWithInYour": "आपके Termix सर्वर के माध्यम से आपके ब्राउज़र में {{title}} के साथ साइन इन करता है। इस होस्ट को सर्वर के माध्यम से कनेक्ट करें।",
       "needsATermixServerLink": "{{title}} के लिए एक Termix सर्वर की आवश्यकता है। इस साइन इन का उपयोग करने के लिए एक लिंक करें।",
-      "isOffOnThisServer": "{{title}} इस सर्वर पर बंद है। इस होस्ट की साइन इन सेटिंग बनी रहेगी।"
+      "isOffOnThisServer": "{{title}} इस सर्वर पर बंद है। इस होस्ट की साइन इन सेटिंग बनी रहेगी।",
+      "sshCertificate": "SSH सर्टिफिकेट",
+      "certificateProfile": "सर्टिफिकेट प्रोफ़ाइल"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "क्रेडेंशियल्स लोड नहीं कर पाए",
@@ -2524,7 +2566,8 @@
         "sudoPassword": "Sudo पासवर्ड",
         "typedIntoSudoPromptsWhen": "जब टर्मिनल सेक्शन इसे चालू करता है तो sudo प्रॉम्प्ट में टाइप किया जाता है",
         "notSet": "नहीं सेट किया गया",
-        "thisServer": "इस सर्वर"
+        "thisServer": "इस सर्वर",
+        "lookedUpByTheServer": "सर्वर इसे एक सीक्रेट मैनेजर में देखता है"
       },
       "colorIconField": {
         "color": "रंग",
@@ -2791,7 +2834,11 @@
     "pinnedDone": "पिन किया गया",
     "unpinnedDone": "पिन हटाया गया",
     "deletedDone": "हटाया गया",
-    "filters": "फ़िल्टर और टैग"
+    "filters": "फ़िल्टर और टैग",
+    "scanAHostCode": "एक होस्ट कोड स्कैन करें",
+    "notAHostCode": "यह एक होस्ट कोड नहीं है",
+    "filledFromALink": "लिंक से भरा गया। सहेजने से पहले इसे जांचें",
+    "closeTheOpenFormFirst": "पहले खुली फॉर्म को बंद करें, फिर लिंक को फिर से खोलें"
   },
   "link": {
     "accountSteps": {
@@ -2925,6 +2972,12 @@
       "couldNotOpenThatHost": "उस होस्ट को खोला नहीं जा सका",
       "noHostWithIdOn": "{{account}} पर {{hostId}} आईडी वाला कोई होस्ट नहीं है।",
       "isnTLinkedInThe": "{{value}} अभी ऐप में लिंक नहीं है।"
+    },
+    "hostLinks": {
+      "unreadable": "उस लिंक को नहीं पढ़ा जा सकता",
+      "connectTo": "{{name}} से कनेक्ट करें?",
+      "linkAsks": "एक लिंक {{target}} के लिए {{protocol}} खोलने के लिए कहता है।",
+      "connect": "कनेक्ट करें"
     }
   },
   "notifications": {
@@ -3352,7 +3405,9 @@
         "logs": "लॉग",
         "latestLinesFromThisRun": "बग रिपोर्ट के लिए इस रन की नवीनतम पंक्तियाँ",
         "pushNotifications": "पुश नोटिफिकेशन",
-        "pushNotificationsDescription": "इस फ़ोन पर आपके सर्वरों से अलर्ट"
+        "pushNotificationsDescription": "इस फ़ोन पर आपके सर्वरों से अलर्ट",
+        "keepScreenOn": "स्क्रीन को चालू रखें",
+        "keepScreenOnDescription": "जब तक एक सेशन खुला है। इससे अधिक बैटरी खपत होती है"
       },
       "sections": {
         "accountsAndSync": "खाते और सिंक",
@@ -3881,6 +3936,45 @@
       "noServers": "यहाँ इसके अलर्ट प्राप्त करने के लिए एक सर्वर लिंक करें।",
       "pushHint": "अलर्ट Expo और Apple या Google के माध्यम से भेजे जाते हैं, उनके शीर्षक और पाठ के साथ। सर्वर पर Alerts नियमों में चुनें कि कौन से भेजे जाएं।",
       "pollHint": "इस बिल्ड में Google सेवाएं नहीं हैं, इसलिए Termix पृष्ठभूमि में नए अलर्ट के लिए जांचता है, लगभग हर 15 मिनट में।"
+    }
+  },
+  "sessionRecording": {
+    "title": "रिकॉर्डिंग",
+    "description": "अपने सर्वर से रिकॉर्ड किए गए सेशन्स देखें",
+    "types": {
+      "local": "स्थानीय टर्मिनल",
+      "serial": "सीरियल"
+    },
+    "list": {
+      "noHost": "कोई होस्ट नहीं",
+      "live": "लाइव",
+      "onHold": "रुका हुआ",
+      "hostNotOnServer": "यह होस्ट सर्वर पर नहीं है",
+      "retry": "फिर से कोशिश करें",
+      "noMatches": "कोई रिकॉर्डिंग मेल नहीं खाती",
+      "empty": "अभी तक कोई रिकॉर्डिंग नहीं",
+      "emptyHint": "वेब ऐप में होस्ट की सेटिंग्स में रिकॉर्डिंग चालू करें",
+      "search": "होस्ट, व्यक्ति या प्रकार खोजें",
+      "type": "प्रकार",
+      "anyType": "कोई भी प्रकार",
+      "started": "शुरू हुआ",
+      "anyTime": "कोई भी समय",
+      "lastDays_one": "पिछला दिन",
+      "lastDays_other": "पिछले {{count}} दिन",
+      "person": "व्यक्ति",
+      "everyone": "सभी",
+      "mine": "केवल मेरा",
+      "more": "और दिखाएं",
+      "loadFailed": "रिकॉर्डिंग लोड नहीं हो सकी"
+    },
+    "player": {
+      "loadFailed": "यह रिकॉर्डिंग लोड नहीं हो सकी",
+      "rustdesk": "RustDesk रिकॉर्डिंग फोन पर नहीं चल सकती। इसे वेब ऐप में देखें",
+      "position": "स्थिति",
+      "play": "चलाएं",
+      "pause": "विराम",
+      "speed": "गति {{value}}x",
+      "skipIdle": "निष्क्रिय छोड़ें"
     }
   }
 }

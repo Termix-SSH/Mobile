@@ -226,6 +226,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "Šis serveris nerādīja atslēgu, pie kuras tas ir piesprausts, tāpēc lapa netika atvērta."
+    },
+    "sendFile": {
+      "tooBigForThisServer": "Failus, kas lielāki par {{size}} MB, nevar nosūtīt uz serveri ar klienta sertifikātu vai piespraustu atslēgu no šī {{deviceWord}}."
     }
   },
   "data": {
@@ -300,6 +303,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "Funkcija {{id}} jau ir reģistrēta"
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "Savienojums caur serveri",
+      "theCanTDoIt": "{{title}} darbojas tikai no turienes, nevis no šī {{deviceWord}}."
     }
   },
   "core": {
@@ -681,7 +688,8 @@
       "typedInputIsOver64": "Ievadītais teksts pārsniedz 64 KB, vecākā daļa tika noraidīta",
       "appInTheBackground": "Lietotne fona režīmā",
       "appInTheForeground": "Lietotne priekšplānā",
-      "thisConnectionCanTRun": "Šis savienojums nevar izpildīt komandas"
+      "thisConnectionCanTRun": "Šis savienojums nevar izpildīt komandas",
+      "theServerSignsIn": "{{title}} darbojas tikai caur Termix serveri, tāpēc tas izveido šo savienojumu"
     },
     "errors": {
       "checkTheAddressAndPort": "Pārbaudiet adresi un portu, kā arī to, vai serveris var sasniegt mērķa serveri.",
@@ -713,12 +721,15 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "SSH aģents",
-        "thisHostSignsInWith": "Šis serveris pieteicas ar \"{{authType}}\", kam nepieciešams Termix serveris. Savienojiet vienu, lai izveidotu savienojumu.",
-        "thisHostUsesA1password": "Šis serveris izmanto 1Password atsauces, kam nepieciešams Termix serveris ar Secret Sources. Savienojiet vienu un savienojieties ar šo serveri caur to.",
+        "thisHostSignsInWith": "Šis resursdators izmanto pieteikšanās veidu, ko var veikt tikai Termix serveris. Savienojiet vienu un pieslēdzieties šim resursdatam caur to.",
         "signInWithFirstOpen": "Vispirms pieteikties ar {{title}}. Atveriet termināli šim serverim vienu reizi, pēc tam mēģiniet vēlreiz.",
         "theSignInAndThe": "pieteikšanās un sertifikāts atrodas uz servera",
         "theHasNoSshAgent": "šai {{deviceWord}} nav SSH aģenta",
-        "needsATermixServerBecause": "{{title}} nepieciešams Termix serveris, jo {{why}}. Savienojiet vienu un savienojieties ar šo serveri caur to."
+        "needsATermixServerBecause": "{{title}} nepieciešams Termix serveris, jo {{why}}. Savienojiet vienu un savienojieties ar šo serveri caur to.",
+        "sshCertificate": "SSH sertifikāts",
+        "thisSignIn": "Šī pieteikšanās",
+        "aSecretManager": "Noslēpumu pārvaldnieka pieteikšanās",
+        "thisHostUsesASecret": "Šī resursdatora pieteikšanās dati tiek glabāti noslēpumu pārvaldniekā, ko var lasīt tikai Termix serveris. Savienojiet vienu un pieslēdzieties šim resursdatam caur to."
       },
       "chain": {
         "aJumpHostOfThis": "Šī servera starpniekserveris vairs neeksistē."
@@ -744,8 +755,10 @@
       "theHostsOnThisAre": "Serveri šajā {{deviceWord}} vēl nav atvērti.",
       "thisServerSHostsAre": "Šī servera mezgli nav šajā {{deviceWord}}. Ieslēdziet sinhronizāciju serverī, lai varētu savienoties no {{deviceWord}}.",
       "resolve": {
-        "theSavedLoginIsNot": "Šī hosta saglabātie pieteikšanās dati nav šajā {{deviceWord}}, tāpēc pieteikties var tikai serveris"
-      }
+        "theSavedLoginIsNot": "Šī hosta saglabātie pieteikšanās dati nav šajā {{deviceWord}}, tāpēc pieteikties var tikai serveris",
+        "theSavedLogin": "Saglabātie pieteikšanās dati"
+      },
+      "warpgateNeedsABrowser": "Warpgate pieprasa pārlūkprogrammas pieteikšanos, ko {{deviceWord}} veic tikai terminālī. Pieslēdzieties šim resursdatam caur Termix serveri, lai to izdarītu."
     },
     "origin": {
       "canTConnect": "Nevar izveidot savienojumu.",
@@ -767,7 +780,8 @@
       "needsToUseIt": "{{title}} nepieciešams {{what}}. {{how}}, lai to izmantotu.",
       "needsWhichThisHostCan": "{{title}} nepieciešams {{what}}, ko šis mezgls pašlaik nevar izmantot.",
       "thisDevice": "Šī {{deviceWord}}",
-      "automatic": "Automātiski"
+      "automatic": "Automātiski",
+      "onlyWorksThroughTheServer": "{{title}} darbojas tikai caur Termix serveri. {{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "Jūs esat izrakstījies no šī servera. Pierakstieties, lai savienotos caur to.",
@@ -1022,7 +1036,9 @@
       "useFileBackend": {
         "canTConnect": "Nevar izveidot savienojumu.",
         "couldNotSaveHowThis": "Neizdevās saglabāt šī hosta savienojuma informāciju",
-        "thisWayCanTOpen": "Šis veids nevar atvērt failus"
+        "thisWayCanTOpen": "Šis veids nevar atvērt failus",
+        "remoteRefused": "Neizdevās atvērt {{name}} pār {{protocol}}.",
+        "remoteRefusedHint": "Pārbaudiet resursdatora adresi, portu un pieteikšanās datus. Termix serveris pieslēdzas tam, nevis šis {{deviceWord}}."
       }
     },
     "destinationPicker": {
@@ -1162,7 +1178,10 @@
       "files": "Faili",
       "browseEditAndMoveFiles": "Pārlūkojiet, rediģējiet un pārvietojiet failus",
       "files2": "FAILI",
-      "fileManagerAndTransfers": "Failu pārvaldnieks un pārraides"
+      "fileManagerAndTransfers": "Failu pārvaldnieks un pārraides",
+      "filesOver": "Faili pār {{protocol}}",
+      "filesThroughTheServer": "Faili, caur Termix serveri",
+      "needsAServer": "FTP, WebDAV un SMB darbojas caur Termix serveri. Savienojiet serveri, lai atvērtu šos failus."
     },
     "transfers": {
       "manager": {
@@ -1232,6 +1251,27 @@
       "home": "Sākums",
       "root": "Sakne",
       "usedBefore": "Izmantots iepriekš"
+    },
+    "remoteSection": {
+      "security": "Šifrēšana",
+      "securityNone": "Nav",
+      "securityExplicit": "Eksplicīts TLS (FTPS)",
+      "securityImplicit": "Implīcīts TLS (FTPS)",
+      "useHttps": "Izmantot HTTPS",
+      "path": "Ceļš",
+      "pathHint": "Kur WebDAV atrodas uz servera. Atstājiet tukšu, lai norādītu sakni.",
+      "share": "Koplietojums",
+      "shareHint": "Atstājiet tukšu, lai uzskaitītu visus koplietojumus.",
+      "domain": "Domēns",
+      "selfSigned": "Atļaut pašparakstītu sertifikātu",
+      "selfSignedHint": "Izlaiž sertifikāta pārbaudi šim resursdatam",
+      "port": "Ports",
+      "savedLogin": "Pieslēdzas ar saglabātiem pieteikšanās datiem, kas izvēlēti tīmekļa lietotnē.",
+      "noLogin": "Pieteikšanās nav nepieciešama",
+      "username": "Lietotājvārds",
+      "password": "Parole",
+      "unchangedIfBlank": "Nemainās, ja tukšs",
+      "throughServer": "Termix serveris atver šos failus, nevis šis {{deviceWord}}."
     }
   },
   "homepage": {
@@ -2425,7 +2465,9 @@
       "none": "Nav",
       "signsInWithInYour": "Piesakās ar {{title}} pārlūkprogrammā caur jūsu Termix serveri. Savienojiet šo māzini caur serveri.",
       "needsATermixServerLink": "{{title}} nepieciešams Termix serveris. Savienojiet vienu, lai izmantotu šo pieteikšanos.",
-      "isOffOnThisServer": "{{title}} ir izslēgts šajā serverī. Šī māzine saglabā savu pieteikšanās iestatījumu."
+      "isOffOnThisServer": "{{title}} ir izslēgts šajā serverī. Šī māzine saglabā savu pieteikšanās iestatījumu.",
+      "sshCertificate": "SSH sertifikāts",
+      "certificateProfile": "Sertifikāta profils"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "Neizdevās ielādēt akreditācijas datus",
@@ -2539,7 +2581,8 @@
         "sudoPassword": "Sudo parole",
         "typedIntoSudoPromptsWhen": "Tiek ievadīta sudo aicinājumos, kad Termināļa sadaļa to ieslēdz",
         "notSet": "Nav iestatīts",
-        "thisServer": "šim serverim"
+        "thisServer": "šim serverim",
+        "lookedUpByTheServer": "Serveris to meklē noslēpumu pārvaldniekā"
       },
       "colorIconField": {
         "color": "Krāsa",
@@ -2811,7 +2854,11 @@
     "pinnedDone": "Piesprausts",
     "unpinnedDone": "Atsprausts",
     "deletedDone": "Dzēsts",
-    "filters": "Filtri un birkas"
+    "filters": "Filtri un birkas",
+    "scanAHostCode": "Skenēt resursdatora kodu",
+    "notAHostCode": "Tas nav resursdatora kods",
+    "filledFromALink": "Aizpildīts no saites. Pārbaudiet to pirms saglabāšanas",
+    "closeTheOpenFormFirst": "Vispirms aizveriet atvērto formu, tad atkal atveriet saiti"
   },
   "link": {
     "accountSteps": {
@@ -2945,6 +2992,12 @@
       "couldNotOpenThatHost": "Neizdevās atvērt šo resursu",
       "noHostWithIdOn": "Nav resursa ar ID {{hostId}} uz {{account}}.",
       "isnTLinkedInThe": "{{value}} vēl nav saistīts lietotnē."
+    },
+    "hostLinks": {
+      "unreadable": "Nevar izlasīt šo saiti",
+      "connectTo": "Pieslēgties {{name}}?",
+      "linkAsks": "Saite lūdz atvērt {{protocol}} uz {{target}}.",
+      "connect": "Pieslēgties"
     }
   },
   "notifications": {
@@ -3372,7 +3425,9 @@
         "logs": "Žurnāli",
         "latestLinesFromThisRun": "Jaunākās rindas no šīs darbības, kļūdu ziņojumiem",
         "pushNotifications": "Push paziņojumi",
-        "pushNotificationsDescription": "Brīdinājumi no jūsu serveriem šajā telefonā"
+        "pushNotificationsDescription": "Brīdinājumi no jūsu serveriem šajā telefonā",
+        "keepScreenOn": "Turēt ekrānu ieslēgtu",
+        "keepScreenOnDescription": "Kamēr sesija ir atvērta. Patērē vairāk baterijas"
       },
       "sections": {
         "accountsAndSync": "Konti un sinhronizācija",
@@ -3909,6 +3964,46 @@
       "noServers": "Sasaistiet serveri, lai saņemtu tā brīdinājumus šeit.",
       "pushHint": "Brīdinājumi tiek nosūtīti caur Expo un Apple vai Google, ar to nosaukumu un tekstu. Izvēlieties, kuri no tiem, servera Alerts noteikumos.",
       "pollHint": "Šajā versijā nav Google pakalpojumu, tāpēc Termix fonā pārbauda jaunus brīdinājumus aptuveni ik pēc 15 minūtēm."
+    }
+  },
+  "sessionRecording": {
+    "title": "Ieraksti",
+    "description": "Apskatiet ierakstītās sesijas no sava servera",
+    "types": {
+      "local": "Lokālais terminālis",
+      "serial": "Seriālais"
+    },
+    "list": {
+      "noHost": "Nav resursdatora",
+      "live": "Tiešraide",
+      "onHold": "Gaida",
+      "hostNotOnServer": "Šis resursdators nav uz servera",
+      "retry": "Mēģināt vēlreiz",
+      "noMatches": "Nav atbilstošu ierakstu",
+      "empty": "Vēl nav ierakstu",
+      "emptyHint": "Ieslēdziet ierakstīšanu konkrētam mezglam tā iestatījumos tīmekļa lietotnē",
+      "search": "Meklēt mezglu, personu vai veidu",
+      "type": "Veids",
+      "anyType": "Jebkurš veids",
+      "started": "Sākts",
+      "anyTime": "Jebkurā laikā",
+      "lastDays_zero": "Pēdējās {{count}} dienas",
+      "lastDays_one": "Pēdējā diena",
+      "lastDays_other": "Pēdējās {{count}} dienas",
+      "person": "Persona",
+      "everyone": "Visi",
+      "mine": "Tikai manējie",
+      "more": "Rādīt vairāk",
+      "loadFailed": "Neizdevās ielādēt ierakstus"
+    },
+    "player": {
+      "loadFailed": "Neizdevās ielādēt šo ierakstu",
+      "rustdesk": "RustDesk ierakstus nevar atskaņot telefonā. Apskatiet tos tīmekļa lietotnē",
+      "position": "Pozīcija",
+      "play": "Atskaņot",
+      "pause": "Pauzēt",
+      "speed": "Ātrums {{value}}x",
+      "skipIdle": "Izlaist neaktivitāti"
     }
   }
 }

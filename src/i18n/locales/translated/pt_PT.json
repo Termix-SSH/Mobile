@@ -226,6 +226,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "Este servidor não mostrou a chave a que está fixado, pelo que a página não foi aberta."
+    },
+    "sendFile": {
+      "tooBigForThisServer": "Ficheiros superiores a {{size}} MB não podem ser enviados para um servidor com um certificado de cliente ou uma chave fixada a partir deste {{deviceWord}}."
     }
   },
   "data": {
@@ -300,6 +303,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "A funcionalidade {{id}} já está registada"
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "A ligar através do servidor",
+      "theCanTDoIt": "{{title}} só funciona a partir daí, não a partir do {{deviceWord}}."
     }
   },
   "core": {
@@ -681,7 +688,8 @@
       "typedInputIsOver64": "A entrada digitada excede 64 KB; a parte mais antiga foi descartada",
       "appInTheBackground": "Aplicação em segundo plano",
       "appInTheForeground": "Aplicação em primeiro plano",
-      "thisConnectionCanTRun": "Esta ligação não pode executar comandos"
+      "thisConnectionCanTRun": "Esta ligação não pode executar comandos",
+      "theServerSignsIn": "{{title}} só funciona através do servidor Termix, por isso faz esta ligação"
     },
     "errors": {
       "checkTheAddressAndPort": "Verifique o endereço e a porta, e se o servidor consegue aceder ao host.",
@@ -713,12 +721,15 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "Agente SSH",
-        "thisHostSignsInWith": "Este host inicia sessão com \"{{authType}}\", o que requer um servidor Termix. Ligue um para conectar.",
-        "thisHostUsesA1password": "Este host usa uma referência 1Password, o que requer um servidor Termix com Secret Sources. Ligue um e conecte este host através dele.",
+        "thisHostSignsInWith": "Este host utiliza um método de início de sessão que só um servidor Termix pode realizar. Ligue um servidor e conecte este host através dele.",
         "signInWithFirstOpen": "Inicie sessão com {{title}} primeiro. Abra um terminal para este host uma vez e tente novamente.",
         "theSignInAndThe": "o início de sessão e o certificado ficam no servidor",
         "theHasNoSshAgent": "o {{deviceWord}} não tem agente SSH",
-        "needsATermixServerBecause": "{{title}} precisa de um servidor Termix porque {{why}}. Ligue um e conecte este host através dele."
+        "needsATermixServerBecause": "{{title}} precisa de um servidor Termix porque {{why}}. Ligue um e conecte este host através dele.",
+        "sshCertificate": "Certificado SSH",
+        "thisSignIn": "Este início de sessão",
+        "aSecretManager": "Um início de sessão de gestor de segredos",
+        "thisHostUsesASecret": "As credenciais de acesso para este host estão guardadas num gestor de segredos, que apenas um servidor Termix pode ler. Ligue um servidor e conecte este host através dele."
       },
       "chain": {
         "aJumpHostOfThis": "Um host de salto deste host já não existe."
@@ -744,8 +755,10 @@
       "theHostsOnThisAre": "Os hosts neste {{deviceWord}} ainda não estão abertos.",
       "thisServerSHostsAre": "Os hosts deste servidor não estão neste {{deviceWord}}. Ative a sincronização no servidor para se conectar a partir do {{deviceWord}}.",
       "resolve": {
-        "theSavedLoginIsNot": "O início de sessão guardado para este host não está neste {{deviceWord}}, por isso apenas o servidor pode iniciar sessão"
-      }
+        "theSavedLoginIsNot": "O início de sessão guardado para este host não está neste {{deviceWord}}, por isso apenas o servidor pode iniciar sessão",
+        "theSavedLogin": "As credenciais guardadas"
+      },
+      "warpgateNeedsABrowser": "O Warpgate pede um início de sessão no navegador, o que o {{deviceWord}} só faz num terminal. Conecte este host através de um servidor Termix para isso."
     },
     "origin": {
       "canTConnect": "Não é possível conectar.",
@@ -767,7 +780,8 @@
       "needsToUseIt": "{{title}} precisa de {{what}}. {{how}} para o usar.",
       "needsWhichThisHostCan": "{{title}} precisa de {{what}}, o que este host não consegue usar de momento.",
       "thisDevice": "Este {{deviceWord}}",
-      "automatic": "Automático"
+      "automatic": "Automático",
+      "onlyWorksThroughTheServer": "{{title}} só funciona através do servidor Termix. {{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "Sessão terminada neste servidor. Inicie sessão para ligar através dele.",
@@ -1022,7 +1036,9 @@
       "useFileBackend": {
         "canTConnect": "Não é possível ligar.",
         "couldNotSaveHowThis": "Não foi possível guardar como este host se liga",
-        "thisWayCanTOpen": "Este método não consegue abrir ficheiros"
+        "thisWayCanTOpen": "Este método não consegue abrir ficheiros",
+        "remoteRefused": "Não foi possível abrir {{name}} via {{protocol}}.",
+        "remoteRefusedHint": "Verifique o endereço, a porta e as credenciais do host. O servidor Termix liga-se a ele, não este {{deviceWord}}."
       }
     },
     "destinationPicker": {
@@ -1162,7 +1178,10 @@
       "files": "Ficheiros",
       "browseEditAndMoveFiles": "Navegar, editar e mover ficheiros",
       "files2": "FICHEIROS",
-      "fileManagerAndTransfers": "Gestor de ficheiros e transferências"
+      "fileManagerAndTransfers": "Gestor de ficheiros e transferências",
+      "filesOver": "Ficheiros via {{protocol}}",
+      "filesThroughTheServer": "Ficheiros, através do servidor Termix",
+      "needsAServer": "FTP, WebDAV e SMB funcionam através de um servidor Termix. Ligue um servidor para abrir estes ficheiros."
     },
     "transfers": {
       "manager": {
@@ -1232,6 +1251,27 @@
       "home": "Início",
       "root": "Raiz",
       "usedBefore": "Usados anteriormente"
+    },
+    "remoteSection": {
+      "security": "Encriptação",
+      "securityNone": "Nenhuma",
+      "securityExplicit": "TLS Explícito (FTPS)",
+      "securityImplicit": "TLS Implícito (FTPS)",
+      "useHttps": "Usar HTTPS",
+      "path": "Caminho",
+      "pathHint": "Onde o WebDAV reside no servidor. Deixe vazio para a raiz.",
+      "share": "Partilha",
+      "shareHint": "Deixe vazio para listar todas as partilhas.",
+      "domain": "Domínio",
+      "selfSigned": "Permitir um certificado auto-assinado",
+      "selfSignedHint": "Ignora a verificação do certificado para este host",
+      "port": "Porta",
+      "savedLogin": "Inicia sessão com credenciais guardadas selecionadas na aplicação web.",
+      "noLogin": "Não é necessário início de sessão",
+      "username": "Nome de utilizador",
+      "password": "Palavra-passe",
+      "unchangedIfBlank": "Mantém-se inalterado se vazio",
+      "throughServer": "O servidor Termix abre estes ficheiros, não este {{deviceWord}}."
     }
   },
   "homepage": {
@@ -2425,7 +2465,9 @@
       "none": "Nenhum",
       "signsInWithInYour": "Inicia sessão com {{title}} no seu navegador através do seu servidor Termix. Conecte este host através do servidor.",
       "needsATermixServerLink": "{{title}} necessita de um servidor Termix. Ligue um para utilizar este início de sessão.",
-      "isOffOnThisServer": "{{title}} está desativado neste servidor. Este host mantém a sua configuração de início de sessão."
+      "isOffOnThisServer": "{{title}} está desativado neste servidor. Este host mantém a sua configuração de início de sessão.",
+      "sshCertificate": "Certificado SSH",
+      "certificateProfile": "Perfil do certificado"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "Não foi possível carregar as credenciais",
@@ -2539,7 +2581,8 @@
         "sudoPassword": "Palavra-passe sudo",
         "typedIntoSudoPromptsWhen": "Introduzida nos prompts do sudo quando a secção Terminal a ativa",
         "notSet": "Não definida",
-        "thisServer": "este servidor"
+        "thisServer": "este servidor",
+        "lookedUpByTheServer": "O servidor procura isto num gestor de segredos"
       },
       "colorIconField": {
         "color": "Cor",
@@ -2811,7 +2854,11 @@
     "pinnedDone": "Fixado",
     "unpinnedDone": "Desafixado",
     "deletedDone": "Eliminado",
-    "filters": "Filtros e etiquetas"
+    "filters": "Filtros e etiquetas",
+    "scanAHostCode": "Ler código de host",
+    "notAHostCode": "Isto não é um código de host",
+    "filledFromALink": "Preenchido a partir de um link. Verifique antes de guardar",
+    "closeTheOpenFormFirst": "Feche primeiro o formulário aberto, depois abra o link novamente"
   },
   "link": {
     "accountSteps": {
@@ -2945,6 +2992,12 @@
       "couldNotOpenThatHost": "Não foi possível abrir esse host",
       "noHostWithIdOn": "Nenhum host com id {{hostId}} em {{account}}.",
       "isnTLinkedInThe": "{{value}} ainda não está ligado na app."
+    },
+    "hostLinks": {
+      "unreadable": "Não é possível ler esse link",
+      "connectTo": "Ligar a {{name}}?",
+      "linkAsks": "Um link pede para abrir {{protocol}} para {{target}}.",
+      "connect": "Ligar"
     }
   },
   "notifications": {
@@ -3372,7 +3425,9 @@
         "logs": "Registos",
         "latestLinesFromThisRun": "Últimas linhas desta execução, para relatórios de erros",
         "pushNotifications": "Notificações push",
-        "pushNotificationsDescription": "Alertas dos seus servidores neste telemóvel"
+        "pushNotificationsDescription": "Alertas dos seus servidores neste telemóvel",
+        "keepScreenOn": "Manter o ecrã ligado",
+        "keepScreenOnDescription": "Enquanto uma sessão estiver aberta. Consome mais bateria"
       },
       "sections": {
         "accountsAndSync": "Contas e sincronização",
@@ -3909,6 +3964,46 @@
       "noServers": "Ligue um servidor para obter os seus alertas aqui.",
       "pushHint": "Os alertas são enviados através do Expo e da Apple ou Google, com o respetivo título e texto. Escolha quais nas regras de Alertas no servidor.",
       "pollHint": "Esta compilação não tem serviços Google, por isso o Termix verifica novos alertas em segundo plano, aproximadamente a cada 15 minutos."
+    }
+  },
+  "sessionRecording": {
+    "title": "Gravações",
+    "description": "Veja sessões gravadas do seu servidor",
+    "types": {
+      "local": "Terminal local",
+      "serial": "Série"
+    },
+    "list": {
+      "noHost": "Sem host",
+      "live": "Ao vivo",
+      "onHold": "Em espera",
+      "hostNotOnServer": "Este host não está no servidor",
+      "retry": "Tentar novamente",
+      "noMatches": "Nenhuma gravação corresponde",
+      "empty": "Ainda não há gravações",
+      "emptyHint": "Ative a gravação para um host nas suas definições na aplicação web",
+      "search": "Pesquisar host, pessoa ou tipo",
+      "type": "Tipo",
+      "anyType": "Qualquer tipo",
+      "started": "Iniciado",
+      "anyTime": "Qualquer altura",
+      "lastDays_one": "Último dia",
+      "lastDays_many": "Últimos {{count}} dias",
+      "lastDays_other": "Últimos {{count}} dias",
+      "person": "Pessoa",
+      "everyone": "Todos",
+      "mine": "Apenas os meus",
+      "more": "Mostrar mais",
+      "loadFailed": "Não foi possível carregar as gravações"
+    },
+    "player": {
+      "loadFailed": "Não foi possível carregar esta gravação",
+      "rustdesk": "As gravações do RustDesk não podem ser reproduzidas no telemóvel. Veja-as na aplicação web",
+      "position": "Posição",
+      "play": "Reproduzir",
+      "pause": "Pausar",
+      "speed": "Velocidade {{value}}x",
+      "skipIdle": "Saltar inatividade"
     }
   }
 }

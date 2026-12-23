@@ -226,6 +226,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "このサーバーはピン留めされているキーを表示しなかったため、ページは開かれませんでした。"
+    },
+    "sendFile": {
+      "tooBigForThisServer": "この {{deviceWord}} からクライアント証明書または固定キーを使用するサーバーには、{{size}} MB を超えるファイルを送信できません。"
     }
   },
   "data": {
@@ -300,6 +303,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "機能 {{id}} は既に登録されています"
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "サーバー経由で接続中",
+      "theCanTDoIt": "{{title}} はサーバー上でのみ動作し、{{deviceWord}} からは使用できません。"
     }
   },
   "core": {
@@ -669,7 +676,8 @@
       "typedInputIsOver64": "入力データが 64 KB を超えたため、最も古い部分が破棄されました",
       "appInTheBackground": "アプリがバックグラウンドで実行中",
       "appInTheForeground": "アプリがフォアグラウンドで実行中",
-      "thisConnectionCanTRun": "この接続ではコマンドを実行できません"
+      "thisConnectionCanTRun": "この接続ではコマンドを実行できません",
+      "theServerSignsIn": "{{title}} は Termix サーバー経由でのみ動作するため、この接続を行います"
     },
     "errors": {
       "checkTheAddressAndPort": "アドレスとポート、およびサーバーからホストに到達できることを確認してください。",
@@ -701,12 +709,15 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "SSH エージェント",
-        "thisHostSignsInWith": "このホストは「{{authType}}」でサインインします。これには Termix サーバーが必要です。接続するにはサーバーをリンクしてください。",
-        "thisHostUsesA1password": "このホストは 1Password の参照を使用しており、Secret Sources を備えた Termix サーバーが必要です。サーバーをリンクし、その経由でこのホストに接続してください。",
+        "thisHostSignsInWith": "このホストは Termix サーバーのみが実行できる認証方式を使用しています。サーバーをリンクし、それ経由でこのホストに接続してください。",
         "signInWithFirstOpen": "まず {{title}} でサインインしてください。このホストへのターミナルを一度開き、もう一度お試しください。",
         "theSignInAndThe": "サインインと証明書はサーバー上に存在します",
         "theHasNoSshAgent": "{{deviceWord}} に SSH エージェントがありません",
-        "needsATermixServerBecause": "{{title}} は {{why}} のため、Termix サーバーが必要です。サーバーをリンクし、その経由でこのホストに接続してください。"
+        "needsATermixServerBecause": "{{title}} は {{why}} のため、Termix サーバーが必要です。サーバーをリンクし、その経由でこのホストに接続してください。",
+        "sshCertificate": "SSH 証明書",
+        "thisSignIn": "この認証",
+        "aSecretManager": "シークレットマネージャーのログイン",
+        "thisHostUsesASecret": "このホストのログイン情報は Termix サーバーのみが読み取れるシークレットマネージャーに保存されています。サーバーをリンクし、それ経由でこのホストに接続してください。"
       },
       "chain": {
         "aJumpHostOfThis": "このホストのジャンプホストが存在しなくなりました。"
@@ -732,8 +743,10 @@
       "theHostsOnThisAre": "この {{deviceWord}} 上のホストはまだ開かれていません。",
       "thisServerSHostsAre": "このサーバーのホストはこの {{deviceWord}} にはありません。{{deviceWord}} から接続するには、サーバーで同期を有効にしてください。",
       "resolve": {
-        "theSavedLoginIsNot": "このホストの保存されたログイン情報は、この {{deviceWord}} には存在しないため、サーバーでのみサインインできます"
-      }
+        "theSavedLoginIsNot": "このホストの保存されたログイン情報は、この {{deviceWord}} には存在しないため、サーバーでのみサインインできます",
+        "theSavedLogin": "保存されたログイン情報"
+      },
+      "warpgateNeedsABrowser": "Warpgate はブラウザ認証を要求しますが、{{deviceWord}} ではターミナル内でのみ実行できます。これを行うには、Termix サーバー経由でこのホストに接続してください。"
     },
     "origin": {
       "canTConnect": "接続できません。",
@@ -755,7 +768,8 @@
       "needsToUseIt": "{{title}}には{{what}}が必要です。{{how}}して使用してください。",
       "needsWhichThisHostCan": "{{title}}には{{what}}が必要ですが、このホストでは現在使用できません。",
       "thisDevice": "この{{deviceWord}}",
-      "automatic": "自動"
+      "automatic": "自動",
+      "onlyWorksThroughTheServer": "{{title}} は Termix サーバー経由でのみ動作します。{{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "このサーバーからサインアウトしています。経由して接続するにはサインインしてください。",
@@ -1008,7 +1022,9 @@
       "useFileBackend": {
         "canTConnect": "接続できません。",
         "couldNotSaveHowThis": "このホストの接続方法を保存できませんでした",
-        "thisWayCanTOpen": "この方法ではファイルを開けません"
+        "thisWayCanTOpen": "この方法ではファイルを開けません",
+        "remoteRefused": "{{protocol}} 経由で {{name}} を開けませんでした。",
+        "remoteRefusedHint": "ホストのアドレス、ポート、およびログイン情報を確認してください。接続するのはこの {{deviceWord}} ではなく、Termix サーバーです。"
       }
     },
     "destinationPicker": {
@@ -1148,7 +1164,10 @@
       "files": "ファイル",
       "browseEditAndMoveFiles": "ファイルの閲覧、編集、移動",
       "files2": "ファイル",
-      "fileManagerAndTransfers": "ファイルマネージャーと転送"
+      "fileManagerAndTransfers": "ファイルマネージャーと転送",
+      "filesOver": "{{protocol}} 経由のファイル",
+      "filesThroughTheServer": "Termix サーバー経由のファイル",
+      "needsAServer": "FTP、WebDAV、SMB は Termix サーバー経由で動作します。これらのファイルを開くにはサーバーをリンクしてください。"
     },
     "transfers": {
       "manager": {
@@ -1216,6 +1235,27 @@
       "home": "ホーム",
       "root": "ルート",
       "usedBefore": "以前使用"
+    },
+    "remoteSection": {
+      "security": "暗号化",
+      "securityNone": "なし",
+      "securityExplicit": "明示的 TLS (FTPS)",
+      "securityImplicit": "暗黙的 TLS (FTPS)",
+      "useHttps": "HTTPS を使用する",
+      "path": "パス",
+      "pathHint": "サーバー上の WebDAV の場所。ルートの場合は空のままにしてください。",
+      "share": "共有",
+      "shareHint": "すべての共有を一覧表示するには空のままにしてください。",
+      "domain": "ドメイン",
+      "selfSigned": "自己署名証明書を許可する",
+      "selfSignedHint": "このホストの証明書チェックをスキップします",
+      "port": "ポート",
+      "savedLogin": "ウェブアプリで選択された保存済みログイン情報で認証します。",
+      "noLogin": "ログイン不要",
+      "username": "ユーザー名",
+      "password": "パスワード",
+      "unchangedIfBlank": "空白の場合は変更なし",
+      "throughServer": "これらのファイルを開くのはこの {{deviceWord}} ではなく、Termix サーバーです。"
     }
   },
   "homepage": {
@@ -2397,7 +2437,9 @@
       "none": "なし",
       "signsInWithInYour": "Termix サーバー経由でブラウザから {{title}} を使用してサインインします。このホストはサーバー経由で接続されます。",
       "needsATermixServerLink": "{{title}} には Termix サーバーが必要です。このサインインを使用するにはサーバーをリンクしてください。",
-      "isOffOnThisServer": "このサーバーでは {{title}} がオフになっています。このホストはサインイン設定を保持します。"
+      "isOffOnThisServer": "このサーバーでは {{title}} がオフになっています。このホストはサインイン設定を保持します。",
+      "sshCertificate": "SSH 証明書",
+      "certificateProfile": "証明書プロファイル"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "資格情報を読み込めませんでした",
@@ -2509,7 +2551,8 @@
         "sudoPassword": "Sudo パスワード",
         "typedIntoSudoPromptsWhen": "ターミナルセクションで有効にすると、sudo プロンプトに入力されます",
         "notSet": "未設定",
-        "thisServer": "このサーバー"
+        "thisServer": "このサーバー",
+        "lookedUpByTheServer": "サーバーがシークレットマネージャーからこれを検索します"
       },
       "colorIconField": {
         "color": "色",
@@ -2771,7 +2814,11 @@
     "pinnedDone": "ピン留めしました",
     "unpinnedDone": "ピン留めを解除しました",
     "deletedDone": "削除しました",
-    "filters": "フィルターとタグ"
+    "filters": "フィルターとタグ",
+    "scanAHostCode": "ホストコードをスキャン",
+    "notAHostCode": "これはホストコードではありません",
+    "filledFromALink": "リンクから入力されました。保存前に確認してください",
+    "closeTheOpenFormFirst": "まず開いているフォームを閉じてから、再度リンクを開いてください"
   },
   "link": {
     "accountSteps": {
@@ -2905,6 +2952,12 @@
       "couldNotOpenThatHost": "そのホストを開くことができませんでした",
       "noHostWithIdOn": "{{account}}にID {{hostId}}のホストはありません。",
       "isnTLinkedInThe": "{{value}}はまだアプリにリンクされていません。"
+    },
+    "hostLinks": {
+      "unreadable": "そのリンクを読み取れません",
+      "connectTo": "{{name}} に接続しますか？",
+      "linkAsks": "リンクが {{target}} への {{protocol}} を開くよう要求しています。",
+      "connect": "接続"
     }
   },
   "notifications": {
@@ -3332,7 +3385,9 @@
         "logs": "ログ",
         "latestLinesFromThisRun": "バグ報告用の、今回の実行からの最新ログ",
         "pushNotifications": "プッシュ通知",
-        "pushNotificationsDescription": "この電話機へのサーバーからのアラート"
+        "pushNotificationsDescription": "この電話機へのサーバーからのアラート",
+        "keepScreenOn": "画面をオンにする",
+        "keepScreenOnDescription": "セッションが開いている間。バッテリー消費が増加します"
       },
       "sections": {
         "accountsAndSync": "アカウントと同期",
@@ -3853,6 +3908,44 @@
       "noServers": "アラートを受け取るには、サーバーをリンクしてください。",
       "pushHint": "アラートは、タイトルと本文を含めて Expo および Apple または Google を介して送信されます。サーバーの Alerts ルールで、どのアラートを送信するかを選択してください。",
       "pollHint": "このビルドには Google サービスが含まれていないため、Termix は約 15 分ごとにバックグラウンドで新しいアラートをチェックします。"
+    }
+  },
+  "sessionRecording": {
+    "title": "録画",
+    "description": "サーバーから録画されたセッションを視聴",
+    "types": {
+      "local": "ローカルターミナル",
+      "serial": "シリアル"
+    },
+    "list": {
+      "noHost": "ホストなし",
+      "live": "ライブ",
+      "onHold": "保留中",
+      "hostNotOnServer": "このホストはサーバー上にありません",
+      "retry": "再試行",
+      "noMatches": "一致する録画がありません",
+      "empty": "まだ録画はありません",
+      "emptyHint": "Web アプリのホスト設定で録画を有効にしてください",
+      "search": "ホスト、人物、またはタイプを検索",
+      "type": "タイプ",
+      "anyType": "すべてのタイプ",
+      "started": "開始時刻",
+      "anyTime": "すべての期間",
+      "lastDays_other": "過去 {{count}} 日間",
+      "person": "人物",
+      "everyone": "全員",
+      "mine": "自分のみ",
+      "more": "もっと表示",
+      "loadFailed": "録画の読み込みに失敗しました"
+    },
+    "player": {
+      "loadFailed": "この録画の読み込みに失敗しました",
+      "rustdesk": "RustDesk の録画はスマートフォンでは再生できません。Web アプリでご覧ください",
+      "position": "位置",
+      "play": "再生",
+      "pause": "一時停止",
+      "speed": "速度 {{value}}x",
+      "skipIdle": "アイドル状態をスキップ"
     }
   }
 }

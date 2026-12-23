@@ -226,6 +226,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "Bu sunucu sabitlendiği anahtarı göstermediğinden sayfa açılmadı."
+    },
+    "sendFile": {
+      "tooBigForThisServer": "Bu {{deviceWord}}'tan istemci sertifikası veya sabitlenmiş bir anahtarı olan bir sunucuya {{size}} MB'ın üzerindeki dosyalar gönderilemez."
     }
   },
   "data": {
@@ -300,6 +303,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "{{id}} özelliği zaten kayıtlı"
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "Sunucu üzerinden bağlanılıyor",
+      "theCanTDoIt": "{{title}} yalnızca oradan çalışır, {{deviceWord}}'tan değil."
     }
   },
   "core": {
@@ -675,7 +682,8 @@
       "typedInputIsOver64": "Yazılan girdi 64 KB'ı aşıyor, en eski kısım atıldı",
       "appInTheBackground": "Uygulama arka planda",
       "appInTheForeground": "Uygulama ön planda",
-      "thisConnectionCanTRun": "Bu bağlantı komut çalıştıramaz"
+      "thisConnectionCanTRun": "Bu bağlantı komut çalıştıramaz",
+      "theServerSignsIn": "{{title}} yalnızca Termix sunucusu üzerinden çalışır, bu yüzden bu bağlantıyı kurar"
     },
     "errors": {
       "checkTheAddressAndPort": "Adresi ve bağlantı noktasını kontrol edin ve sunucunun ana bilgisayara ulaşabildiğinden emin olun.",
@@ -707,12 +715,15 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "SSH aracı",
-        "thisHostSignsInWith": "Bu ana bilgisayar \"{{authType}}\" ile oturum açıyor, bu bir Termix sunucusu gerektirir. Bağlanmak için bir tane bağlayın.",
-        "thisHostUsesA1password": "Bu ana bilgisayar bir 1Password referansı kullanıyor, bu Gizli Kaynaklar olan bir Termix sunucusu gerektirir. Bir tane bağlayın ve bu ana bilgisayara onun üzerinden bağlanın.",
+        "thisHostSignsInWith": "Bu ana bilgisayar, yalnızca bir Termix sunucusunun yapabileceği bir oturum açma yöntemi kullanır. Bir sunucu bağlayın ve bu ana bilgisayara onun üzerinden bağlanın.",
         "signInWithFirstOpen": "Önce {{title}} ile oturum açın. Bu ana bilgisayara bir kez terminal açın, ardından tekrar deneyin.",
         "theSignInAndThe": "oturum açma ve sertifika sunucuda bulunur",
         "theHasNoSshAgent": "{{deviceWord}}'da SSH aracı yok",
-        "needsATermixServerBecause": "{{title}}, {{why}} nedeniyle bir Termix sunucusu gerektirir. Bir tane bağlayın ve bu ana bilgisayara onun üzerinden bağlanın."
+        "needsATermixServerBecause": "{{title}}, {{why}} nedeniyle bir Termix sunucusu gerektirir. Bir tane bağlayın ve bu ana bilgisayara onun üzerinden bağlanın.",
+        "sshCertificate": "SSH sertifikası",
+        "thisSignIn": "Bu oturum açma yöntemi",
+        "aSecretManager": "Bir gizli bilgi yöneticisi oturumu",
+        "thisHostUsesASecret": "Bu ana bilgisayarın oturum bilgileri, yalnızca bir Termix sunucusunun okuyabileceği bir gizli bilgi yöneticisinde saklanır. Bir sunucu bağlayın ve bu ana bilgisayara onun üzerinden bağlanın."
       },
       "chain": {
         "aJumpHostOfThis": "Bu ana bilgisayarın bir atlayıcı ana bilgisayarı artık mevcut değil."
@@ -738,8 +749,10 @@
       "theHostsOnThisAre": "Bu {{deviceWord}}'daki ana bilgisayarlar henüz açık değil.",
       "thisServerSHostsAre": "Bu sunucunun ana bilgisayarları bu {{deviceWord}} üzerinde değil. {{deviceWord}} üzerinden bağlanmak için sunucuda senkronizasyonu açın.",
       "resolve": {
-        "theSavedLoginIsNot": "Bu ana bilgisayar için kayıtlı giriş bu {{deviceWord}} üzerinde olmadığından, yalnızca sunucu giriş yapabilir"
-      }
+        "theSavedLoginIsNot": "Bu ana bilgisayar için kayıtlı giriş bu {{deviceWord}} üzerinde olmadığından, yalnızca sunucu giriş yapabilir",
+        "theSavedLogin": "Kayıtlı oturum bilgileri"
+      },
+      "warpgateNeedsABrowser": "Warpgate tarayıcı üzerinden oturum açmayı ister, bu da {{deviceWord}} tarafından yalnızca bir terminalde yapılır. Bunun için bu ana bilgisayara bir Termix sunucusu üzerinden bağlanın."
     },
     "origin": {
       "canTConnect": "Bağlanılamıyor.",
@@ -761,7 +774,8 @@
       "needsToUseIt": "{{title}} için {{what}} gerekli. Kullanmak için {{how}}.",
       "needsWhichThisHostCan": "{{title}} için {{what}} gerekli, ancak bu sunucu şu anda bunu kullanamıyor.",
       "thisDevice": "Bu {{deviceWord}}",
-      "automatic": "Otomatik"
+      "automatic": "Otomatik",
+      "onlyWorksThroughTheServer": "{{title}} yalnızca Termix sunucusu üzerinden çalışır. {{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "Bu sunucudan çıkış yapılmış. Üzerinden bağlanmak için giriş yapın.",
@@ -1015,7 +1029,9 @@
       "useFileBackend": {
         "canTConnect": "Bağlanılamıyor.",
         "couldNotSaveHowThis": "Bu ana makinenin nasıl bağlandığı kaydedilemedi",
-        "thisWayCanTOpen": "Bu yöntem dosyaları açamaz"
+        "thisWayCanTOpen": "Bu yöntem dosyaları açamaz",
+        "remoteRefused": "{{name}} dosyası {{protocol}} üzerinden açılamadı.",
+        "remoteRefusedHint": "Ana bilgisayarın adresini, bağlantı noktasını ve oturum bilgilerini kontrol edin. Termix sunucusu ona bağlanır, bu {{deviceWord}} değil."
       }
     },
     "destinationPicker": {
@@ -1155,7 +1171,10 @@
       "files": "Dosyalar",
       "browseEditAndMoveFiles": "Dosyalara göz atın, düzenleyin ve taşıyın",
       "files2": "DOSYALAR",
-      "fileManagerAndTransfers": "Dosya yöneticisi ve aktarımlar"
+      "fileManagerAndTransfers": "Dosya yöneticisi ve aktarımlar",
+      "filesOver": "{{protocol}} üzerinden dosyalar",
+      "filesThroughTheServer": "Termix sunucusu üzerinden dosyalar",
+      "needsAServer": "FTP, WebDAV ve SMB bir Termix sunucusu üzerinden çalışır. Bu dosyaları açmak için bir sunucu bağlayın."
     },
     "transfers": {
       "manager": {
@@ -1224,6 +1243,27 @@
       "home": "Ana dizin",
       "root": "Kök dizin",
       "usedBefore": "Daha önce kullanıldı"
+    },
+    "remoteSection": {
+      "security": "Şifreleme",
+      "securityNone": "Yok",
+      "securityExplicit": "Açık TLS (FTPS)",
+      "securityImplicit": "Gizli TLS (FTPS)",
+      "useHttps": "HTTPS kullan",
+      "path": "Yol",
+      "pathHint": "WebDAV'ın sunucudaki konumu. Kök dizin için boş bırakın.",
+      "share": "Paylaşım",
+      "shareHint": "Tüm paylaşımları listelemek için boş bırakın.",
+      "domain": "Alan adı",
+      "selfSigned": "Kendi kendine imzalı sertifikaya izin ver",
+      "selfSignedHint": "Bu ana bilgisayar için sertifika kontrolünü atlar",
+      "port": "Bağlantı noktası",
+      "savedLogin": "Web uygulamasında seçilen kayıtlı bir oturum bilgisiyle oturum açar.",
+      "noLogin": "Oturum açma gerekmiyor",
+      "username": "Kullanıcı adı",
+      "password": "Şifre",
+      "unchangedIfBlank": "Boşsa değiştirilmez",
+      "throughServer": "Bu dosyaları Termix sunucusu açar, bu {{deviceWord}} değil."
     }
   },
   "homepage": {
@@ -2411,7 +2451,9 @@
       "none": "Yok",
       "signsInWithInYour": "Termix sunucunuz aracılığıyla tarayıcınızda {{title}} ile oturum açar. Bu ana bilgisayara sunucu üzerinden bağlanın.",
       "needsATermixServerLink": "{{title}} bir Termix sunucusu gerektirir. Bu oturum açmayı kullanmak için bir sunucu bağlayın.",
-      "isOffOnThisServer": "{{title}} bu sunucuda kapalı. Bu ana bilgisayar oturum açma ayarını korur."
+      "isOffOnThisServer": "{{title}} bu sunucuda kapalı. Bu ana bilgisayar oturum açma ayarını korur.",
+      "sshCertificate": "SSH sertifikası",
+      "certificateProfile": "Sertifika profili"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "Kimlik bilgileri yüklenemedi",
@@ -2524,7 +2566,8 @@
         "sudoPassword": "Sudo şifresi",
         "typedIntoSudoPromptsWhen": "Terminal bölümü bunu etkinleştirdiğinde sudo istemlerine yazılır",
         "notSet": "Ayarlanmadı",
-        "thisServer": "bu sunucu"
+        "thisServer": "bu sunucu",
+        "lookedUpByTheServer": "Sunucu bunu bir gizli bilgi yöneticisinde arar"
       },
       "colorIconField": {
         "color": "Renk",
@@ -2791,7 +2834,11 @@
     "pinnedDone": "Sabitlendi",
     "unpinnedDone": "Sabitleme kaldırıldı",
     "deletedDone": "Silindi",
-    "filters": "Filtreler ve etiketler"
+    "filters": "Filtreler ve etiketler",
+    "scanAHostCode": "Bir ana bilgisayar kodunu tara",
+    "notAHostCode": "Bu bir ana bilgisayar kodu değil",
+    "filledFromALink": "Bir bağlantıdan dolduruldu. Kaydetmeden önce kontrol edin",
+    "closeTheOpenFormFirst": "Önce açık formu kapatın, ardından bağlantıyı tekrar açın"
   },
   "link": {
     "accountSteps": {
@@ -2925,6 +2972,12 @@
       "couldNotOpenThatHost": "Bu ana bilgisayar açılamadı",
       "noHostWithIdOn": "{{account}} hesabında {{hostId}} kimliğine sahip bir ana bilgisayar yok.",
       "isnTLinkedInThe": "{{value}} henüz uygulamada bağlı değil."
+    },
+    "hostLinks": {
+      "unreadable": "Bu bağlantı okunamıyor",
+      "connectTo": "{{name}}'a bağlanılsın mı?",
+      "linkAsks": "Bir bağlantı, {{target}} için {{protocol}} açılmasını istiyor.",
+      "connect": "Bağlan"
     }
   },
   "notifications": {
@@ -3352,7 +3405,9 @@
         "logs": "Günlükler",
         "latestLinesFromThisRun": "Hata raporları için bu çalışmadan en son satırlar",
         "pushNotifications": "Anlık bildirimler",
-        "pushNotificationsDescription": "Bu telefonda sunucularınızdan gelen uyarılar"
+        "pushNotificationsDescription": "Bu telefonda sunucularınızdan gelen uyarılar",
+        "keepScreenOn": "Ekranı açık tut",
+        "keepScreenOnDescription": "Bir oturum açıkken. Daha fazla pil kullanır"
       },
       "sections": {
         "accountsAndSync": "Hesaplar ve senkronizasyon",
@@ -3881,6 +3936,45 @@
       "noServers": "Uyarılarını burada almak için bir sunucu bağlayın.",
       "pushHint": "Uyarılar, başlık ve metinleriyle birlikte Expo ve Apple veya Google üzerinden gönderilir. Sunucudaki Alerts kurallarında hangilerinin gönderileceğini seçin.",
       "pollHint": "Bu derlemede Google hizmetleri yok, bu nedenle Termix arka planda yaklaşık her 15 dakikada bir yeni uyarıları kontrol eder."
+    }
+  },
+  "sessionRecording": {
+    "title": "Kayıtlar",
+    "description": "Sunucunuzdan kaydedilmiş oturumları izleyin",
+    "types": {
+      "local": "Yerel terminal",
+      "serial": "Seri"
+    },
+    "list": {
+      "noHost": "Ana bilgisayar yok",
+      "live": "Canlı",
+      "onHold": "Beklemede",
+      "hostNotOnServer": "Bu ana bilgisayar sunucuda değil",
+      "retry": "Tekrar dene",
+      "noMatches": "Eşleşen kayıt yok",
+      "empty": "Henüz kayıt yok",
+      "emptyHint": "Kaydı, web uygulamasındaki ayarlarından bir ana bilgisayar için açın",
+      "search": "Ana bilgisayar, kişi veya tür ara",
+      "type": "Tür",
+      "anyType": "Herhangi bir tür",
+      "started": "Başlangıç",
+      "anyTime": "Herhangi bir zaman",
+      "lastDays_one": "Son gün",
+      "lastDays_other": "Son {{count}} gün",
+      "person": "Kişi",
+      "everyone": "Herkes",
+      "mine": "Sadece benimkiler",
+      "more": "Daha fazla göster",
+      "loadFailed": "Kayıtlar yüklenemedi"
+    },
+    "player": {
+      "loadFailed": "Bu kayıt yüklenemedi",
+      "rustdesk": "RustDesk kayıtları telefonda oynatılamaz. Web uygulamasında izleyin",
+      "position": "Konum",
+      "play": "Oynat",
+      "pause": "Duraklat",
+      "speed": "Hız {{value}}x",
+      "skipIdle": "Boş zamanları atla"
     }
   }
 }

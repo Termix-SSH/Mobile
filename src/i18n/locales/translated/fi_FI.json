@@ -226,6 +226,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "Tämä palvelin ei näyttönyt kiinnitettyä avaintaan, joten sivua ei avattu."
+    },
+    "sendFile": {
+      "tooBigForThisServer": "Tiedostoja, jotka ovat suurempia kuin {{size}} Mt, ei voi lähettää palvelimelle, jossa on asiakassertifikaatti tai kiinnitetty avain tältä {{deviceWord}}:ltä."
     }
   },
   "data": {
@@ -300,6 +303,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "Ominaisuus {{id}} on jo rekisteröity"
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "Yhdistetään palvelimen kautta",
+      "theCanTDoIt": "{{title}} toimii vain sieltä, ei {{deviceWord}}:ltä."
     }
   },
   "core": {
@@ -675,7 +682,8 @@
       "typedInputIsOver64": "Kirjoitettu syöte ylittää 64 kt, vanhin osa hylättiin",
       "appInTheBackground": "Sovellus taustalla",
       "appInTheForeground": "Sovellus etualalla",
-      "thisConnectionCanTRun": "Tämä yhteys ei voi suorittaa komentoja"
+      "thisConnectionCanTRun": "Tämä yhteys ei voi suorittaa komentoja",
+      "theServerSignsIn": "{{title}} toimii vain Termix-palvelimen kautta, joten se muodostaa tämän yhteyden"
     },
     "errors": {
       "checkTheAddressAndPort": "Tarkista osoite ja portti sekä se, että palvelin pääsee yhteyteen isäntään.",
@@ -707,12 +715,15 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "SSH-agentti",
-        "thisHostSignsInWith": "Tämä isäntä kirjautuu sisään käyttäen \"{{authType}}\"-tapaa, joka vaatii Termix-palvelimen. Linkitä palvelin yhdistääksesi.",
-        "thisHostUsesA1password": "Tämä isäntä käyttää 1Password-viitettä, joka vaatii Termix-palvelimen, jossa on Secret Sources -ominaisuus. Linkitä palvelin ja yhdistä tähän isäntään sen kautta.",
+        "thisHostSignsInWith": "Tämä isäntä käyttää kirjautumistapaa, jota vain Termix-palvelin osaa suorittaa. Yhdistä palvelin ja yhdistä tähän isäntään sen kautta.",
         "signInWithFirstOpen": "Kirjaudu ensin sisään {{title}}-tilille. Avaa terminaali tähän isäntään kerran ja yritä sitten uudelleen.",
         "theSignInAndThe": "kirjautuminen ja varmenne sijaitsevat palvelimella",
         "theHasNoSshAgent": "{{deviceWord}}:ssä ei ole SSH-agenttia",
-        "needsATermixServerBecause": "{{title}} vaatii Termix-palvelimen, koska {{why}}. Linkitä palvelin ja yhdistä tähän isäntään sen kautta."
+        "needsATermixServerBecause": "{{title}} vaatii Termix-palvelimen, koska {{why}}. Linkitä palvelin ja yhdistä tähän isäntään sen kautta.",
+        "sshCertificate": "SSH-sertifikaatti",
+        "thisSignIn": "Tämä kirjautuminen",
+        "aSecretManager": "Salaisuuksien hallinnan kirjautuminen",
+        "thisHostUsesASecret": "Tämän isännän kirjautumistiedot säilytetään salaisuuksien hallinnassa, jota vain Termix-palvelin osaa lukea. Yhdistä palvelin ja yhdistä tähän isäntään sen kautta."
       },
       "chain": {
         "aJumpHostOfThis": "Tämän isännän välittäjäisäntää ei enää ole olemassa."
@@ -738,8 +749,10 @@
       "theHostsOnThisAre": "Tämän {{deviceWord}} isännät eivät ole vielä avoimia.",
       "thisServerSHostsAre": "Tämän palvelimen isäntiä ei ole tässä {{deviceWord}}:ssa. Ota synkronointi käyttöön palvelimessa, jotta voit muodostaa yhteyden tästä {{deviceWord}}:sta.",
       "resolve": {
-        "theSavedLoginIsNot": "Tämän isännän tallennettu kirjautuminen ei ole tällä {{deviceWord}}:lla, joten vain palvelin voi kirjautua sisään"
-      }
+        "theSavedLoginIsNot": "Tämän isännän tallennettu kirjautuminen ei ole tällä {{deviceWord}}:lla, joten vain palvelin voi kirjautua sisään",
+        "theSavedLogin": "Tallennettu kirjautuminen"
+      },
+      "warpgateNeedsABrowser": "Warpgate pyytää selaimen kirjautumista, jonka {{deviceWord}} osaa suorittaa vain terminaalissa. Yhdistä tähän isäntään Termix-palvelimen kautta tätä varten."
     },
     "origin": {
       "canTConnect": "Yhdistäminen ei onnistu.",
@@ -761,7 +774,8 @@
       "needsToUseIt": "{{title}} tarvitsee {{what}}:n. {{how}} käyttää sitä.",
       "needsWhichThisHostCan": "{{title}} tarvitsee {{what}}:n, jota tämä palvelin ei voi käyttää juuri nyt.",
       "thisDevice": "Tämä {{deviceWord}}",
-      "automatic": "Automaattinen"
+      "automatic": "Automaattinen",
+      "onlyWorksThroughTheServer": "{{title}} toimii vain Termix-palvelimen kautta. {{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "Olet kirjautunut ulos tästä palvelimesta. Kirjaudu sisään yhdistääksesi sen kautta.",
@@ -1015,7 +1029,9 @@
       "useFileBackend": {
         "canTConnect": "Yhteyttä ei voi muodostaa.",
         "couldNotSaveHowThis": "Isäntäpalvelimen yhteystietojen tallentaminen epäonnistui",
-        "thisWayCanTOpen": "Tällä tavalla ei voi avata tiedostoja"
+        "thisWayCanTOpen": "Tällä tavalla ei voi avata tiedostoja",
+        "remoteRefused": "{{name}}:n avaaminen {{protocol}}:n kautta epäonnistui.",
+        "remoteRefusedHint": "Tarkista isännän osoite, portti ja kirjautumistiedot. Termix-palvelin yhdistää siihen, ei tämä {{deviceWord}}."
       }
     },
     "destinationPicker": {
@@ -1155,7 +1171,10 @@
       "files": "Tiedostot",
       "browseEditAndMoveFiles": "Selaa, muokkaa ja siirrä tiedostoja",
       "files2": "TIEDOSTOT",
-      "fileManagerAndTransfers": "Tiedostonhallinta ja siirrot"
+      "fileManagerAndTransfers": "Tiedostonhallinta ja siirrot",
+      "filesOver": "Tiedostot {{protocol}}:n kautta",
+      "filesThroughTheServer": "Tiedostot Termix-palvelimen kautta",
+      "needsAServer": "FTP, WebDAV ja SMB toimivat Termix-palvelimen kautta. Yhdistä palvelin näiden tiedostojen avaamiseksi."
     },
     "transfers": {
       "manager": {
@@ -1224,6 +1243,27 @@
       "home": "Koti",
       "root": "Juuri",
       "usedBefore": "Aiemmin käytetty"
+    },
+    "remoteSection": {
+      "security": "Salaus",
+      "securityNone": "Ei mitään",
+      "securityExplicit": "Nimenomainen TLS (FTPS)",
+      "securityImplicit": "Epäsuora TLS (FTPS)",
+      "useHttps": "Käytä HTTPS:ää",
+      "path": "Polku",
+      "pathHint": "Missä WebDAV sijaitsee palvelimella. Jätä tyhjäksi juurikansioon.",
+      "share": "Jakelu",
+      "shareHint": "Jätä tyhjäksi kaikkien jakelujen listaukseen.",
+      "domain": "Domain",
+      "selfSigned": "Salli itseallekirjoitettu sertifikaatti",
+      "selfSignedHint": "Ohittaa sertifikaattitarkistuksen tälle isännälle",
+      "port": "Portti",
+      "savedLogin": "Kirjautuu tallennetulla kirjautumisella, joka on valittu verkkosovelluksessa.",
+      "noLogin": "Kirjautuminen ei ole tarpeen",
+      "username": "Käyttäjänimi",
+      "password": "Salasana",
+      "unchangedIfBlank": "Ei muutu, jos tyhjä",
+      "throughServer": "Termix-palvelin avaa nämä tiedostot, ei tämä {{deviceWord}}."
     }
   },
   "homepage": {
@@ -2411,7 +2451,9 @@
       "none": "Ei mitään",
       "signsInWithInYour": "Kirjautuu sisään {{title}}:n kautta selaimessa Termix-palvelimesi välityksellä. Yhdistä tämä isäntäpalvelin palvelimen kautta.",
       "needsATermixServerLink": "{{title}} vaatii Termix-palvelimen. Liitä palvelin käyttääksesi tätä kirjautumistapaa.",
-      "isOffOnThisServer": "{{title}} on poissa käytöstä tässä palvelimessa. Tämä isäntäpalvelin säilyttää kirjautumisasetuksensa."
+      "isOffOnThisServer": "{{title}} on poissa käytöstä tässä palvelimessa. Tämä isäntäpalvelin säilyttää kirjautumisasetuksensa.",
+      "sshCertificate": "SSH-sertifikaatti",
+      "certificateProfile": "Sertifikaattiprofiili"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "Tunnuksia ei voitu ladata",
@@ -2524,7 +2566,8 @@
         "sudoPassword": "Sudo-salasana",
         "typedIntoSudoPromptsWhen": "Syötetään sudo-pyyntöihin, kun Terminaaliosio ottaa sen käyttöön",
         "notSet": "Ei asetettu",
-        "thisServer": "tämä palvelin"
+        "thisServer": "tämä palvelin",
+        "lookedUpByTheServer": "Palvelin hakee tämän salaisuuksien hallinnasta"
       },
       "colorIconField": {
         "color": "Väri",
@@ -2791,7 +2834,11 @@
     "pinnedDone": "Kiinnitetty",
     "unpinnedDone": "Kiinnitys irrotettu",
     "deletedDone": "Poistettu",
-    "filters": "Suodattimet ja tunnisteet"
+    "filters": "Suodattimet ja tunnisteet",
+    "scanAHostCode": "Skannaa isäntäkoodi",
+    "notAHostCode": "Tämä ei ole isäntäkoodi",
+    "filledFromALink": "Täytetty linkistä. Tarkista ennen tallentamista",
+    "closeTheOpenFormFirst": "Sulje avoin lomake ensin, sitten avaa linkki uudelleen"
   },
   "link": {
     "accountSteps": {
@@ -2925,6 +2972,12 @@
       "couldNotOpenThatHost": "Isäntää ei voitu avata",
       "noHostWithIdOn": "Isäntää, jonka tunniste on {{hostId}}, ei ole tilillä {{account}}.",
       "isnTLinkedInThe": "{{value}}:ää ei ole vielä linkitetty sovellukseen."
+    },
+    "hostLinks": {
+      "unreadable": "Linkkiä ei voi lukea",
+      "connectTo": "Yhdistetäänko {{name}}:ään?",
+      "linkAsks": "Linkki pyytää avaamaan {{protocol}}:n kohteeseen {{target}}.",
+      "connect": "Yhdistä"
     }
   },
   "notifications": {
@@ -3352,7 +3405,9 @@
         "logs": "Lokit",
         "latestLinesFromThisRun": "Viimeisimmät rivit tästä ajosta, virheraportteja varten",
         "pushNotifications": "Push-ilmoitukset",
-        "pushNotificationsDescription": "Palvelimesi hälytykset tällä puhelimella"
+        "pushNotificationsDescription": "Palvelimesi hälytykset tällä puhelimella",
+        "keepScreenOn": "Pidä näyttö päällä",
+        "keepScreenOnDescription": "Kun istunto on auki. Kuluttaa enemmän akkua"
       },
       "sections": {
         "accountsAndSync": "Tilit ja synkronointi",
@@ -3881,6 +3936,45 @@
       "noServers": "Linkitä palvelin saadaksesi sen hälytykset tänne.",
       "pushHint": "Hälytykset lähetetään Expon ja Applen tai Googlen kautta niiden otsikolla ja tekstillä. Valitse, mitkä niistä näytetään palvelimen Alerts-säännöissä.",
       "pollHint": "Tässä rakennuksessa ei ole Google-palveluita, joten Termix tarkistaa uudet hälytykset taustalla noin 15 minuutin välein."
+    }
+  },
+  "sessionRecording": {
+    "title": "Nauhoitukset",
+    "description": "Katso nauhoitettuja istuntoja palvelimeltasi",
+    "types": {
+      "local": "Paikallinen terminaali",
+      "serial": "Sarjaliitäntä"
+    },
+    "list": {
+      "noHost": "Ei isäntää",
+      "live": "Suora lähetys",
+      "onHold": "Odottaa",
+      "hostNotOnServer": "Tämä isäntä ei ole palvelimella",
+      "retry": "Yritä uudelleen",
+      "noMatches": "Yhtään nauhoitusta ei vastaa",
+      "empty": "Ei vielä nauhoituksia",
+      "emptyHint": "Ota tallennus käyttöön isäntäkonfiguraatiossa verkkosovelluksessa",
+      "search": "Hae isäntäkonfiguraatiota, henkilöä tai tyyppiä",
+      "type": "Tyyppi",
+      "anyType": "Mikä tahansa tyyppi",
+      "started": "Aloitettu",
+      "anyTime": "Milloin tahansa",
+      "lastDays_one": "Viimeinen päivä",
+      "lastDays_other": "Viimeiset {{count}} päivää",
+      "person": "Henkilö",
+      "everyone": "Kaikki",
+      "mine": "Vain omat",
+      "more": "Näytä lisää",
+      "loadFailed": "Tallenteita ei voitu ladata"
+    },
+    "player": {
+      "loadFailed": "Tätä tallennetta ei voitu ladata",
+      "rustdesk": "RustDesk-tallenteita ei voi toistaa puhelimessa. Katso tallenne verkkosovelluksessa",
+      "position": "Aikajana",
+      "play": "Toista",
+      "pause": "Keskeytä",
+      "speed": "Nopeus {{value}}x",
+      "skipIdle": "Ohita tyhjät hetket"
     }
   }
 }

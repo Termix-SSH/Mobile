@@ -226,6 +226,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "שרת זה לא הראה את המפתח אליו הוא מצורף, ולכן הדף לא נפתח."
+    },
+    "sendFile": {
+      "tooBigForThisServer": "קבצים גדולים מ-{{size}} MB לא יכולים להישלח לשרת עם תעודת לקוח או מפתח קבוע מ-{{deviceWord}} זה."
     }
   },
   "data": {
@@ -300,6 +303,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "התכונה {{id}} כבר רשומה"
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "מתחבר דרך השרת",
+      "theCanTDoIt": "{{title}} עובד רק משם, לא מ-{{deviceWord}}."
     }
   },
   "core": {
@@ -681,7 +688,8 @@
       "typedInputIsOver64": "הקלט המקולל עולה על 64 KB, החלק העתיק ביותר הושמט",
       "appInTheBackground": "האפליקציה ברקע",
       "appInTheForeground": "האפליקציה בקדמה",
-      "thisConnectionCanTRun": "חיבור זה אינו יכול להפעיל פקודות"
+      "thisConnectionCanTRun": "חיבור זה אינו יכול להפעיל פקודות",
+      "theServerSignsIn": "{{title}} עובד רק דרך שרת Termix, ולכן הוא יוצר חיבור זה"
     },
     "errors": {
       "checkTheAddressAndPort": "בדוק את הכתובת ואת הפורט, וודא שהשרת יכול להגיע למארח.",
@@ -713,12 +721,15 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "סוכן SSH",
-        "thisHostSignsInWith": "מארח זה מתחבר עם \"{{authType}}\", שדורש שרת Termix. חבר אחד כדי להתחבר.",
-        "thisHostUsesA1password": "מארח זה משתמש בהפניה ל-1Password, שדורשת שרת Termix עם Secret Sources. חבר אחד והתחבר למארח זה דרכו.",
+        "thisHostSignsInWith": "מארח זה משתמש בהתחברות שרק שרת Termix יכול לבצע. חבר שרת וחבר מארח זה דרכו.",
         "signInWithFirstOpen": "התחבר עם {{title}} תחילה. פתח מסוף למארח זה פעם אחת, ואז נסה שוב.",
         "theSignInAndThe": "ההתחברות והתעודה נמצאות בשרת",
         "theHasNoSshAgent": "ל-{{deviceWord}} אין סוכן SSH",
-        "needsATermixServerBecause": "{{title}} דורש שרת Termix כי {{why}}. חבר אחד והתחבר למארח זה דרכו."
+        "needsATermixServerBecause": "{{title}} דורש שרת Termix כי {{why}}. חבר אחד והתחבר למארח זה דרכו.",
+        "sshCertificate": "תעודת SSH",
+        "thisSignIn": "ההתחברות הזו",
+        "aSecretManager": "התחברות מנהל סודות",
+        "thisHostUsesASecret": "פרטי ההתחברות למארח זה נשמרים במנהל סודות, שרק שרת Termix יכול לקרוא. חבר שרת וחבר מארח זה דרכו."
       },
       "chain": {
         "aJumpHostOfThis": "מארח קפיצה של מארח זה אינו קיים עוד."
@@ -744,8 +755,10 @@
       "theHostsOnThisAre": "המארחים ב-{{deviceWord}} זה עדיין לא פתוחים.",
       "thisServerSHostsAre": "המארחים של שרת זה אינם נמצאים ב-{{deviceWord}} זה. הפעל סנכרון בשרת כדי להתחבר מה-{{deviceWord}}.",
       "resolve": {
-        "theSavedLoginIsNot": "ההתחברות השמורה למארח זה אינה נמצאת על ה-{{deviceWord}} הזה, ולכן רק השרת יכול להתחבר"
-      }
+        "theSavedLoginIsNot": "ההתחברות השמורה למארח זה אינה נמצאת על ה-{{deviceWord}} הזה, ולכן רק השרת יכול להתחבר",
+        "theSavedLogin": "ההתחברות השמורה"
+      },
+      "warpgateNeedsABrowser": "Warpgate מבקש התחברות בדפדפן, ש-{{deviceWord}} מבצע רק בטרמינל. חבר מארח זה דרך שרת Termix לכך."
     },
     "origin": {
       "canTConnect": "לא ניתן להתחבר.",
@@ -767,7 +780,8 @@
       "needsToUseIt": "{{title}} דורש {{what}}. {{how}} כדי להשתמש בו.",
       "needsWhichThisHostCan": "{{title}} דורש {{what}}, שזה השרת לא יכול להשתמש בו כרגע.",
       "thisDevice": "ה{{deviceWord}} הזה",
-      "automatic": "אוטומטי"
+      "automatic": "אוטומטי",
+      "onlyWorksThroughTheServer": "{{title}} עובד רק דרך שרת Termix. {{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "התנתקת מהשרת הזה. התחבר כדי להתחבר דרכו.",
@@ -1022,7 +1036,9 @@
       "useFileBackend": {
         "canTConnect": "לא ניתן להתחבר.",
         "couldNotSaveHowThis": "לא ניתן היה לשמור את פרטי החיבור של מארח זה",
-        "thisWayCanTOpen": "שיטה זו אינה יכולה לפתוח קבצים"
+        "thisWayCanTOpen": "שיטה זו אינה יכולה לפתוח קבצים",
+        "remoteRefused": "לא ניתן לפתוח את {{name}} דרך {{protocol}}.",
+        "remoteRefusedHint": "בדוק את הכתובת, הפורט ופרטי ההתחברות של המארח. שרת Termix מתחבר אליו, לא {{deviceWord}} זה."
       }
     },
     "destinationPicker": {
@@ -1162,7 +1178,10 @@
       "files": "קבצים",
       "browseEditAndMoveFiles": "דפדוף, עריכה והזזת קבצים",
       "files2": "קבצים",
-      "fileManagerAndTransfers": "מנהל קבצים והעברות"
+      "fileManagerAndTransfers": "מנהל קבצים והעברות",
+      "filesOver": "קבצים דרך {{protocol}}",
+      "filesThroughTheServer": "קבצים, דרך שרת Termix",
+      "needsAServer": "FTP, WebDAV ו-SMB עובדים דרך שרת Termix. חבר שרת כדי לפתוח קבצים אלה."
     },
     "transfers": {
       "manager": {
@@ -1232,6 +1251,27 @@
       "home": "בית",
       "root": "שורש",
       "usedBefore": "שימש בעבר"
+    },
+    "remoteSection": {
+      "security": "הצפנה",
+      "securityNone": "ללא",
+      "securityExplicit": "TLS מפורש (FTPS)",
+      "securityImplicit": "TLS מרומז (FTPS)",
+      "useHttps": "השתמש ב-HTTPS",
+      "path": "נתיב",
+      "pathHint": "איפה WebDAV נמצא בשרת. השאר ריק לשורש.",
+      "share": "שיתוף",
+      "shareHint": "השאר ריק כדי לרשום כל שיתוף.",
+      "domain": "דומיין",
+      "selfSigned": "אפשר תעודה חתומה עצמית",
+      "selfSignedHint": "דלג על בדיקת התעודה עבור מארח זה",
+      "port": "פורט",
+      "savedLogin": "מתחבר עם התחברות שמורה שנבחרה באפליקציית ה-Web.",
+      "noLogin": "אין צורך בהתחברות",
+      "username": "שם משתמש",
+      "password": "סיסמה",
+      "unchangedIfBlank": "לא משתנה אם ריק",
+      "throughServer": "שרת Termix פותח קבצים אלה, לא {{deviceWord}} זה."
     }
   },
   "homepage": {
@@ -2425,7 +2465,9 @@
       "none": "ללא",
       "signsInWithInYour": "מתחבר עם {{title}} בדפדפן שלך דרך שרת Termix שלך. חבר מארח זה דרך השרת.",
       "needsATermixServerLink": "נדרש שרת Termix ל-{{title}}. חבר אחד כדי להשתמש בהתחברות זו.",
-      "isOffOnThisServer": "{{title}} כבוי בשרת זה. מארח זה שומר על הגדרת ההתחברות שלו."
+      "isOffOnThisServer": "{{title}} כבוי בשרת זה. מארח זה שומר על הגדרת ההתחברות שלו.",
+      "sshCertificate": "תעודת SSH",
+      "certificateProfile": "פרופיל תעודה"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "לא ניתן לטעון אישורי כניסה",
@@ -2539,7 +2581,8 @@
         "sudoPassword": "סיסמת sudo",
         "typedIntoSudoPromptsWhen": "מוקלד בקריאות sudo כאשר חלק הטרמינל מפעיל זאת",
         "notSet": "לא הוגדר",
-        "thisServer": "שרת זה"
+        "thisServer": "שרת זה",
+        "lookedUpByTheServer": "השרת מחפש זאת במנהל סודות"
       },
       "colorIconField": {
         "color": "צבע",
@@ -2811,7 +2854,11 @@
     "pinnedDone": "מצומד",
     "unpinnedDone": "צימוד בוטל",
     "deletedDone": "נמחק",
-    "filters": "מסננים ותגיות"
+    "filters": "מסננים ותגיות",
+    "scanAHostCode": "סרוק קוד מארח",
+    "notAHostCode": "זה לא קוד מארח",
+    "filledFromALink": "מולא מקישור. בדוק לפני שמירה",
+    "closeTheOpenFormFirst": "סגור את הטופס הפתוח תחילה, ואז פתח את הקישור שוב"
   },
   "link": {
     "accountSteps": {
@@ -2945,6 +2992,12 @@
       "couldNotOpenThatHost": "לא ניתן לפתוח את המארח הזה",
       "noHostWithIdOn": "אין מארח עם מזהה {{hostId}} ב-{{account}}.",
       "isnTLinkedInThe": "{{value}} עדיין לא מקושר באפליקציה."
+    },
+    "hostLinks": {
+      "unreadable": "לא ניתן לקרוא את הקישור הזה",
+      "connectTo": "להתחבר ל-{{name}}?",
+      "linkAsks": "קישור מבקש לפתוח {{protocol}} ל-{{target}}.",
+      "connect": "התחבר"
     }
   },
   "notifications": {
@@ -3372,7 +3425,9 @@
         "logs": "יומנים",
         "latestLinesFromThisRun": "שורות אחרונות מהרץ הזה, לדוחות באגים",
         "pushNotifications": "התראות דחיפה",
-        "pushNotificationsDescription": "התראות מהשרתים שלך על הטלפון הזה"
+        "pushNotificationsDescription": "התראות מהשרתים שלך על הטלפון הזה",
+        "keepScreenOn": "שמור על המסך דלוק",
+        "keepScreenOnDescription": "כאשר סשן פתוח. צורך יותר סוללה"
       },
       "sections": {
         "accountsAndSync": "חשבונות וסנכרון",
@@ -3909,6 +3964,46 @@
       "noServers": "קשר שרת כדי לקבל את ההתראות שלו כאן.",
       "pushHint": "התראות נשלחות דרך Expo ו-Apple או Google, עם הכותרת והטקסט שלהן. בחר אילו מהן בכללי ה-Alerts בשרת.",
       "pollHint": "לגרסה זו אין שירותי Google, ולכן Termix בודקת התראות חדשות ברקע, בערך כל 15 דקות."
+    }
+  },
+  "sessionRecording": {
+    "title": "הקלטות",
+    "description": "צפה בהקלטות סשנים מהשרת שלך",
+    "types": {
+      "local": "טרמינל מקומי",
+      "serial": "סיריאלי"
+    },
+    "list": {
+      "noHost": "ללא מארח",
+      "live": "בשידור חי",
+      "onHold": "בהמתנה",
+      "hostNotOnServer": "מארח זה אינו בשרת",
+      "retry": "נסה שוב",
+      "noMatches": "אין התאמות להקלטות",
+      "empty": "אין הקלטות עדיין",
+      "emptyHint": "הפעל הקלטה עבור מארח בהגדרות שלו באפליקציית ה-Web",
+      "search": "חיפוש מארח, אדם או סוג",
+      "type": "סוג",
+      "anyType": "כל סוג",
+      "started": "התחיל",
+      "anyTime": "כל זמן",
+      "lastDays_one": "היום האחרון",
+      "lastDays_two": "שני הימים האחרונים",
+      "lastDays_other": "{{count}} הימים האחרונים",
+      "person": "אדם",
+      "everyone": "כולם",
+      "mine": "ה שלי בלבד",
+      "more": "הצג עוד",
+      "loadFailed": "לא ניתן היה לטעון את ההקלטות"
+    },
+    "player": {
+      "loadFailed": "לא ניתן היה לטעון את ההקלטה הזו",
+      "rustdesk": "הקלטות RustDesk אינן יכולות להפעל בטלפון. צפה בה באפליקציית ה-Web",
+      "position": "מיקום",
+      "play": "הפעל",
+      "pause": "השהה",
+      "speed": "מהירות {{value}}x",
+      "skipIdle": "דלג על זמן ריק"
     }
   }
 }

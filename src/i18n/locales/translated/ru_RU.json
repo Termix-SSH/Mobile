@@ -226,6 +226,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "Этот сервер не показал ключ, на который он закреплен, поэтому страница не была открыта."
+    },
+    "sendFile": {
+      "tooBigForThisServer": "Файлы размером более {{size}} МБ нельзя отправить на сервер с клиентским сертификатом или закрепленным ключом с этого {{deviceWord}}."
     }
   },
   "data": {
@@ -300,6 +303,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "Функция {{id}} уже зарегистрирована."
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "Подключение через сервер",
+      "theCanTDoIt": "{{title}} работает только оттуда, а не с этого {{deviceWord}}."
     }
   },
   "core": {
@@ -687,7 +694,8 @@
       "typedInputIsOver64": "Введённый текст превышает 64 КБ, самая старая часть была удалена",
       "appInTheBackground": "Приложение в фоне",
       "appInTheForeground": "Приложение на переднем плане",
-      "thisConnectionCanTRun": "В этом соединении нельзя выполнять команды"
+      "thisConnectionCanTRun": "В этом соединении нельзя выполнять команды",
+      "theServerSignsIn": "{{title}} работает только через сервер Termix, поэтому устанавливается это соединение"
     },
     "errors": {
       "checkTheAddressAndPort": "Проверьте адрес и порт, а также убедитесь, что сервер может достичь хоста.",
@@ -719,12 +727,15 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "SSH-агент",
-        "thisHostSignsInWith": "Этот хост использует вход через «{{authType}}», для чего требуется сервер Termix. Привяжите сервер для подключения.",
-        "thisHostUsesA1password": "Этот хост использует ссылку на 1Password, для чего требуется сервер Termix с Secret Sources. Привяжите сервер и подключитесь к этому хосту через него.",
+        "thisHostSignsInWith": "Этот хост использует метод входа, который может выполнить только сервер Termix. Привяжите сервер и подключитесь к этому хосту через него.",
         "signInWithFirstOpen": "Сначала войдите через {{title}}. Откройте терминал для этого хоста один раз, затем повторите попытку.",
         "theSignInAndThe": "вход и сертификат находятся на сервере",
         "theHasNoSshAgent": "на этом {{deviceWord}} нет SSH-агента",
-        "needsATermixServerBecause": "{{title}} требует сервер Termix, потому что {{why}}. Привяжите сервер и подключитесь к этому хосту через него."
+        "needsATermixServerBecause": "{{title}} требует сервер Termix, потому что {{why}}. Привяжите сервер и подключитесь к этому хосту через него.",
+        "sshCertificate": "SSH-сертификат",
+        "thisSignIn": "Этот вход",
+        "aSecretManager": "Вход через менеджер секретов",
+        "thisHostUsesASecret": "Учетные данные для этого хоста хранятся в менеджере секретов, который может прочитать только сервер Termix. Привяжите сервер и подключитесь к этому хосту через него."
       },
       "chain": {
         "aJumpHostOfThis": "Хост-переходник для этого хоста больше не существует."
@@ -750,8 +761,10 @@
       "theHostsOnThisAre": "Хосты на этом {{deviceWord}} ещё не открыты.",
       "thisServerSHostsAre": "Хосты этого сервера не находятся на этом {{deviceWord}}. Включите синхронизацию на сервере, чтобы подключаться с {{deviceWord}}.",
       "resolve": {
-        "theSavedLoginIsNot": "Сохранённые данные входа для этого хоста отсутствуют на этом {{deviceWord}}, поэтому войти может только сервер"
-      }
+        "theSavedLoginIsNot": "Сохранённые данные входа для этого хоста отсутствуют на этом {{deviceWord}}, поэтому войти может только сервер",
+        "theSavedLogin": "Сохраненные учетные данные"
+      },
+      "warpgateNeedsABrowser": "Warpgate запрашивает вход через браузер, который на {{deviceWord}} доступен только в терминале. Подключитесь к этому хосту через сервер Termix."
     },
     "origin": {
       "canTConnect": "Не удалось подключиться.",
@@ -773,7 +786,8 @@
       "needsToUseIt": "Для {{title}} требуется {{what}}. {{how}}, чтобы использовать её.",
       "needsWhichThisHostCan": "Для {{title}} требуется {{what}}, но этот хост не может использовать его прямо сейчас.",
       "thisDevice": "Это устройство {{deviceWord}}",
-      "automatic": "Автоматически"
+      "automatic": "Автоматически",
+      "onlyWorksThroughTheServer": "{{title}} работает только через сервер Termix. {{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "Вы вышли из системы на этом сервере. Войдите, чтобы подключаться через него.",
@@ -1029,7 +1043,9 @@
       "useFileBackend": {
         "canTConnect": "Не удалось подключиться.",
         "couldNotSaveHowThis": "Не удалось сохранить способ подключения этого хоста",
-        "thisWayCanTOpen": "Этот способ не позволяет открывать файлы"
+        "thisWayCanTOpen": "Этот способ не позволяет открывать файлы",
+        "remoteRefused": "Не удалось открыть {{name}} по протоколу {{protocol}}.",
+        "remoteRefusedHint": "Проверьте адрес, порт и учетные данные хоста. К нему подключается сервер Termix, а не этот {{deviceWord}}."
       }
     },
     "destinationPicker": {
@@ -1169,7 +1185,10 @@
       "files": "Файлы",
       "browseEditAndMoveFiles": "Просмотр, редактирование и перемещение файлов",
       "files2": "ФАЙЛЫ",
-      "fileManagerAndTransfers": "Файловый менеджер и передачи"
+      "fileManagerAndTransfers": "Файловый менеджер и передачи",
+      "filesOver": "Файлы по {{protocol}}",
+      "filesThroughTheServer": "Файлы через сервер Termix",
+      "needsAServer": "FTP, WebDAV и SMB работают через сервер Termix. Привяжите сервер, чтобы открыть эти файлы."
     },
     "transfers": {
       "manager": {
@@ -1240,6 +1259,27 @@
       "home": "Домашняя",
       "root": "Корень",
       "usedBefore": "Недавние"
+    },
+    "remoteSection": {
+      "security": "Шифрование",
+      "securityNone": "Нет",
+      "securityExplicit": "Явный TLS (FTPS)",
+      "securityImplicit": "Неявный TLS (FTPS)",
+      "useHttps": "Использовать HTTPS",
+      "path": "Путь",
+      "pathHint": "Путь к WebDAV на сервере. Оставьте пустым для корня.",
+      "share": "Ресурс",
+      "shareHint": "Оставьте пустым, чтобы отобразить все ресурсы.",
+      "domain": "Домен",
+      "selfSigned": "Разрешить самоподписанный сертификат",
+      "selfSignedHint": "Пропускает проверку сертификата для этого хоста",
+      "port": "Порт",
+      "savedLogin": "Вход выполняется с помощью сохраненных учетных данных, выбранных в веб-приложении.",
+      "noLogin": "Вход не требуется",
+      "username": "Имя пользователя",
+      "password": "Пароль",
+      "unchangedIfBlank": "Не изменяется, если пусто",
+      "throughServer": "Эти файлы открывает сервер Termix, а не этот {{deviceWord}}."
     }
   },
   "homepage": {
@@ -2439,7 +2479,9 @@
       "none": "Нет",
       "signsInWithInYour": "Вход выполняется через {{title}} в вашем браузере с использованием сервера Termix. Подключайте этот хост через сервер.",
       "needsATermixServerLink": "Для {{title}} требуется сервер Termix. Свяжите его, чтобы использовать этот метод входа.",
-      "isOffOnThisServer": "{{title}} отключён на этом сервере. Настройки входа для этого хоста сохранятся."
+      "isOffOnThisServer": "{{title}} отключён на этом сервере. Настройки входа для этого хоста сохранятся.",
+      "sshCertificate": "SSH-сертификат",
+      "certificateProfile": "Профиль сертификата"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "Не удалось загрузить учётные данные",
@@ -2554,7 +2596,8 @@
         "sudoPassword": "Пароль для sudo",
         "typedIntoSudoPromptsWhen": "Вводится в запросы sudo, если это включено в разделе Терминал",
         "notSet": "Не задано",
-        "thisServer": "этого сервера"
+        "thisServer": "этого сервера",
+        "lookedUpByTheServer": "Сервер ищет это в менеджере секретов"
       },
       "colorIconField": {
         "color": "Цвет",
@@ -2831,7 +2874,11 @@
     "pinnedDone": "Закреплено",
     "unpinnedDone": "Откреплено",
     "deletedDone": "Удалено",
-    "filters": "Фильтры и теги"
+    "filters": "Фильтры и теги",
+    "scanAHostCode": "Сканировать код хоста",
+    "notAHostCode": "Это не код хоста",
+    "filledFromALink": "Заполнено по ссылке. Проверьте перед сохранением",
+    "closeTheOpenFormFirst": "Сначала закройте открытую форму, затем откройте ссылку снова"
   },
   "link": {
     "accountSteps": {
@@ -2965,6 +3012,12 @@
       "couldNotOpenThatHost": "Не удалось открыть этот хост",
       "noHostWithIdOn": "Нет хоста с id {{hostId}} на {{account}}.",
       "isnTLinkedInThe": "{{value}} еще не привязан в приложении."
+    },
+    "hostLinks": {
+      "unreadable": "Не удалось прочитать эту ссылку",
+      "connectTo": "Подключиться к {{name}}?",
+      "linkAsks": "Ссылка запрашивает открытие {{protocol}} для {{target}}.",
+      "connect": "Подключиться"
     }
   },
   "notifications": {
@@ -3392,7 +3445,9 @@
         "logs": "Журналы",
         "latestLinesFromThisRun": "Последние строки из этого запуска, для отчетов об ошибках",
         "pushNotifications": "Push-уведомления",
-        "pushNotificationsDescription": "Оповещения от ваших серверов на этом телефоне"
+        "pushNotificationsDescription": "Оповещения от ваших серверов на этом телефоне",
+        "keepScreenOn": "Держать экран включенным",
+        "keepScreenOnDescription": "Пока открыта сессия. Увеличивает расход батареи"
       },
       "sections": {
         "accountsAndSync": "Учетные записи и синхронизация",
@@ -3937,6 +3992,47 @@
       "noServers": "Свяжите сервер, чтобы получать его оповещения здесь.",
       "pushHint": "Оповещения отправляются через Expo, а также Apple или Google, с их заголовком и текстом. Выберите, какие из них отправлять, в правилах Alerts на сервере.",
       "pollHint": "В этой сборке нет сервисов Google, поэтому Termix проверяет наличие новых оповещений в фоновом режиме примерно каждые 15 минут."
+    }
+  },
+  "sessionRecording": {
+    "title": "Записи",
+    "description": "Просмотр записанных сессий с вашего сервера",
+    "types": {
+      "local": "Локальный терминал",
+      "serial": "Последовательный"
+    },
+    "list": {
+      "noHost": "Нет хоста",
+      "live": "В прямом эфире",
+      "onHold": "На паузе",
+      "hostNotOnServer": "Этот хост отсутствует на сервере",
+      "retry": "Попробовать снова",
+      "noMatches": "Нет подходящих записей",
+      "empty": "Записей пока нет",
+      "emptyHint": "Включите запись для хоста в его настройках в веб-приложении",
+      "search": "Поиск хоста, пользователя или типа",
+      "type": "Тип",
+      "anyType": "Любой тип",
+      "started": "Начало",
+      "anyTime": "Любое время",
+      "lastDays_one": "За последние сутки",
+      "lastDays_few": "За последние {{count}} дня",
+      "lastDays_many": "За последние {{count}} дней",
+      "lastDays_other": "За последние {{count}} дней",
+      "person": "Пользователь",
+      "everyone": "Все",
+      "mine": "Только мои",
+      "more": "Показать ещё",
+      "loadFailed": "Не удалось загрузить записи"
+    },
+    "player": {
+      "loadFailed": "Не удалось загрузить эту запись",
+      "rustdesk": "Записи RustDesk нельзя воспроизводить на телефоне. Посмотрите их в веб-приложении",
+      "position": "Позиция",
+      "play": "Воспроизвести",
+      "pause": "Пауза",
+      "speed": "Скорость {{value}}x",
+      "skipIdle": "Пропуск бездействия"
     }
   }
 }

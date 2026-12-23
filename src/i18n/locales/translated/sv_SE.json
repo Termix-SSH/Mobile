@@ -226,6 +226,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "Den här servern visade inte den nyckel den är fäst vid, så sidan öppnades inte."
+    },
+    "sendFile": {
+      "tooBigForThisServer": "Filer större än {{size}} MB kan inte skickas till en server med ett klientcertifikat eller en fastställd nyckel från denna {{deviceWord}}."
     }
   },
   "data": {
@@ -300,6 +303,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "Funktionen {{id}} är redan registrerad"
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "Ansluter via servern",
+      "theCanTDoIt": "{{title}} fungerar bara därifrån, inte från {{deviceWord}}."
     }
   },
   "core": {
@@ -675,7 +682,8 @@
       "typedInputIsOver64": "Skriven inmatning är över 64 KB, den äldsta delen tappades",
       "appInTheBackground": "Appen i bakgrunden",
       "appInTheForeground": "Appen i förgrunden",
-      "thisConnectionCanTRun": "Denna anslutning kan inte köra kommandon"
+      "thisConnectionCanTRun": "Denna anslutning kan inte köra kommandon",
+      "theServerSignsIn": "{{title}} fungerar bara via Termix-servern, så den skapar denna anslutning"
     },
     "errors": {
       "checkTheAddressAndPort": "Kontrollera adressen och porten, samt att servern kan nå värden.",
@@ -707,12 +715,15 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "SSH-agent",
-        "thisHostSignsInWith": "Detta värd loggar in med \"{{authType}}\", vilket kräver en Termix-server. Länka en för att ansluta.",
-        "thisHostUsesA1password": "Detta värd använder en 1Password-referens, vilket kräver en Termix-server med Secret Sources. Länka en och anslut detta värd via den.",
+        "thisHostSignsInWith": "Denna värd använder en inloggning som bara en Termix-server kan utföra. Koppla en server och anslut till denna värd via den.",
         "signInWithFirstOpen": "Logga in med {{title}} först. Öppna en terminal till detta värd en gång, och försök sedan igen.",
         "theSignInAndThe": "inloggningen och certifikatet finns på servern",
         "theHasNoSshAgent": "{{deviceWord}} har ingen SSH-agent",
-        "needsATermixServerBecause": "{{title}} kräver en Termix-server eftersom {{why}}. Länka en och anslut detta värd via den."
+        "needsATermixServerBecause": "{{title}} kräver en Termix-server eftersom {{why}}. Länka en och anslut detta värd via den.",
+        "sshCertificate": "SSH-certifikat",
+        "thisSignIn": "Denna inloggning",
+        "aSecretManager": "En inloggning via ett hemlighetsbevarande verktyg",
+        "thisHostUsesASecret": "Inloggningsuppgifterna för denna värd förvaras i ett hemlighetsbevarande verktyg som bara en Termix-server kan läsa. Koppla en server och anslut till denna värd via den."
       },
       "chain": {
         "aJumpHostOfThis": "Ett hoppvärd för detta värd finns inte längre."
@@ -738,8 +749,10 @@
       "theHostsOnThisAre": "Värdarna på denna {{deviceWord}} är inte öppna ännu.",
       "thisServerSHostsAre": "Denna servers värdar finns inte på denna {{deviceWord}}. Aktivera synkronisering på servern för att ansluta från {{deviceWord}}.",
       "resolve": {
-        "theSavedLoginIsNot": "Den sparade inloggningen för denna värd finns inte på denna {{deviceWord}}, så endast servern kan logga in"
-      }
+        "theSavedLoginIsNot": "Den sparade inloggningen för denna värd finns inte på denna {{deviceWord}}, så endast servern kan logga in",
+        "theSavedLogin": "De sparade inloggningsuppgifterna"
+      },
+      "warpgateNeedsABrowser": "Warpgate begär en inloggning via webbläsare, vilket {{deviceWord}} bara gör i en terminal. Anslut till denna värd via en Termix-server för detta."
     },
     "origin": {
       "canTConnect": "Kan inte ansluta.",
@@ -761,7 +774,8 @@
       "needsToUseIt": "{{title}} kräver {{what}}. {{how}} för att använda det.",
       "needsWhichThisHostCan": "{{title}} kräver {{what}}, vilket denna värd inte kan använda just nu.",
       "thisDevice": "Den här {{deviceWord}}:en",
-      "automatic": "Automatiskt"
+      "automatic": "Automatiskt",
+      "onlyWorksThroughTheServer": "{{title}} fungerar bara via Termix-servern. {{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "Du är inloggad från denna server. Logga in för att ansluta via den.",
@@ -1015,7 +1029,9 @@
       "useFileBackend": {
         "canTConnect": "Kan inte ansluta.",
         "couldNotSaveHowThis": "Kunde inte spara hur denna värd ansluter",
-        "thisWayCanTOpen": "Detta sätt kan inte öppna filer"
+        "thisWayCanTOpen": "Detta sätt kan inte öppna filer",
+        "remoteRefused": "Kunde inte öppna {{name}} över {{protocol}}.",
+        "remoteRefusedHint": "Kontrollera adressen, porten och inloggningsuppgifterna för värden. Termix-servern ansluter till den, inte denna {{deviceWord}}."
       }
     },
     "destinationPicker": {
@@ -1155,7 +1171,10 @@
       "files": "Filer",
       "browseEditAndMoveFiles": "Bläddra, redigera och flytta filer",
       "files2": "FILER",
-      "fileManagerAndTransfers": "Filhanterare och överföringar"
+      "fileManagerAndTransfers": "Filhanterare och överföringar",
+      "filesOver": "Filer över {{protocol}}",
+      "filesThroughTheServer": "Filer, via Termix-servern",
+      "needsAServer": "FTP, WebDAV och SMB fungerar via en Termix-server. Koppla en server för att öppna dessa filer."
     },
     "transfers": {
       "manager": {
@@ -1224,6 +1243,27 @@
       "home": "Hem",
       "root": "Rot",
       "usedBefore": "Använt tidigare"
+    },
+    "remoteSection": {
+      "security": "Kryptering",
+      "securityNone": "Ingen",
+      "securityExplicit": "Explicit TLS (FTPS)",
+      "securityImplicit": "Implicit TLS (FTPS)",
+      "useHttps": "Använd HTTPS",
+      "path": "Sökväg",
+      "pathHint": "Var WebDAV finns på servern. Lämna tomt för roten.",
+      "share": "Delad mapp",
+      "shareHint": "Lämna tomt för att lista alla delade mappar.",
+      "domain": "Domän",
+      "selfSigned": "Tillåt ett självsignerat certifikat",
+      "selfSignedHint": "Hoppa över certifikatkontrollen för denna värd",
+      "port": "Port",
+      "savedLogin": "Loggar in med sparade inloggningsuppgifter valda i webbappen.",
+      "noLogin": "Ingen inloggning krävs",
+      "username": "Användarnamn",
+      "password": "Lösenord",
+      "unchangedIfBlank": "Oförändrat om tomt",
+      "throughServer": "Termix-servern öppnar dessa filer, inte denna {{deviceWord}}."
     }
   },
   "homepage": {
@@ -2411,7 +2451,9 @@
       "none": "Ingen",
       "signsInWithInYour": "Loggar in med {{title}} i din webbläsare via din Termix-server. Anslut denna värd via servern.",
       "needsATermixServerLink": "{{title}} kräver en Termix-server. Länka en för att använda denna inloggning.",
-      "isOffOnThisServer": "{{title}} är inaktiverat på denna server. Denna värd behåller sina inloggningsinställningar."
+      "isOffOnThisServer": "{{title}} är inaktiverat på denna server. Denna värd behåller sina inloggningsinställningar.",
+      "sshCertificate": "SSH-certifikat",
+      "certificateProfile": "Certifikatprofil"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "Kunde inte ladda in anmälningsuppgifter",
@@ -2524,7 +2566,8 @@
         "sudoPassword": "Sudo-lösenord",
         "typedIntoSudoPromptsWhen": "Skrivs in i sudo-prompter när Terminal-sektionen aktiverar det",
         "notSet": "Ej inställt",
-        "thisServer": "den här servern"
+        "thisServer": "den här servern",
+        "lookedUpByTheServer": "Servern letar upp detta i ett hemlighetsbevarande verktyg"
       },
       "colorIconField": {
         "color": "Färg",
@@ -2791,7 +2834,11 @@
     "pinnedDone": "Fäst",
     "unpinnedDone": "Lossad",
     "deletedDone": "Borttagen",
-    "filters": "Filter och taggar"
+    "filters": "Filter och taggar",
+    "scanAHostCode": "Skanna en värdkod",
+    "notAHostCode": "Det är inte en värdkod",
+    "filledFromALink": "Ifylld från en länk. Kontrollera innan du sparar",
+    "closeTheOpenFormFirst": "Stäng det öppna formuläret först, öppna sedan länken igen"
   },
   "link": {
     "accountSteps": {
@@ -2925,6 +2972,12 @@
       "couldNotOpenThatHost": "Kunde inte öppna den värden",
       "noHostWithIdOn": "Ingen värd med id {{hostId}} på {{account}}.",
       "isnTLinkedInThe": "{{value}} är inte länkad i appen än."
+    },
+    "hostLinks": {
+      "unreadable": "Kan inte läsa den länken",
+      "connectTo": "Vill du ansluta till {{name}}?",
+      "linkAsks": "En länk ber om att öppna {{protocol}} till {{target}}.",
+      "connect": "Anslut"
     }
   },
   "notifications": {
@@ -3352,7 +3405,9 @@
         "logs": "Loggar",
         "latestLinesFromThisRun": "Senaste raderna från denna körning, för felrapporter",
         "pushNotifications": "Push-meddelanden",
-        "pushNotificationsDescription": "Varningar från dina servrar på denna telefon"
+        "pushNotificationsDescription": "Varningar från dina servrar på denna telefon",
+        "keepScreenOn": "Håll skärmen på",
+        "keepScreenOnDescription": "När en session är öppen. Använder mer batteri"
       },
       "sections": {
         "accountsAndSync": "Konton och synkronisering",
@@ -3881,6 +3936,45 @@
       "noServers": "Länka en server för att få dess varningar här.",
       "pushHint": "Varningar skickas via Expo och Apple eller Google, med deras titel och text. Välj vilka som ska skickas i Alerts-reglerna på servern.",
       "pollHint": "Den här versionen har inga Google-tjänster, så Termix kontrollerar efter nya varningar i bakgrunden, ungefär var 15:e minut."
+    }
+  },
+  "sessionRecording": {
+    "title": "Inspelningar",
+    "description": "Titta på inspelade sessioner från din server",
+    "types": {
+      "local": "Lokal terminal",
+      "serial": "Serial"
+    },
+    "list": {
+      "noHost": "Ingen värd",
+      "live": "Live",
+      "onHold": "På pause",
+      "hostNotOnServer": "Denna värd finns inte på servern",
+      "retry": "Försök igen",
+      "noMatches": "Inga inspelningsmatcher",
+      "empty": "Inga inspelningar ännu",
+      "emptyHint": "Aktivera inspelning för en värd i dess inställningar i webbappen",
+      "search": "Sök efter värd, person eller typ",
+      "type": "Typ",
+      "anyType": "Alla typer",
+      "started": "Startad",
+      "anyTime": "Närsomhelst",
+      "lastDays_one": "Senaste dygnet",
+      "lastDays_other": "Senaste {{count}} dagarna",
+      "person": "Person",
+      "everyone": "Alla",
+      "mine": "Endast mina",
+      "more": "Visa mer",
+      "loadFailed": "Kunde inte ladda inspelningsfilerna"
+    },
+    "player": {
+      "loadFailed": "Kunde inte ladda denna inspelning",
+      "rustdesk": "RustDesk-inspelningar kan inte spelas upp på mobilen. Titta på den i webbappen",
+      "position": "Position",
+      "play": "Spela",
+      "pause": "Pausa",
+      "speed": "Hastighet {{value}}x",
+      "skipIdle": "Hoppa över inaktivitet"
     }
   }
 }

@@ -226,6 +226,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "Šis serveris nerodė rakto, prie kurio jis pritvirtintas, todėl puslapis nebuvo atidarytas."
+    },
+    "sendFile": {
+      "tooBigForThisServer": "Failų, didesnių nei {{size}} MB, negalima siųsti į serverį, kuriame naudojamas kliento sertifikatas arba fiksuotas raktas iš šio {{deviceWord}}."
     }
   },
   "data": {
@@ -300,6 +303,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "Funkcija {{id}} jau yra užregistruota"
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "Jungiamasi per serverį",
+      "theCanTDoIt": "{{title}} veikia tik ten, o ne iš šio {{deviceWord}}."
     }
   },
   "core": {
@@ -687,7 +694,8 @@
       "typedInputIsOver64": "Įvestas tekstas viršija 64 KB, seniausia dalis buvo atmesta",
       "appInTheBackground": "Programa veikia fone",
       "appInTheForeground": "Programa veikia priekiniame plane",
-      "thisConnectionCanTRun": "Šiuo ryšiu negalima vykdyti komandų"
+      "thisConnectionCanTRun": "Šiuo ryšiu negalima vykdyti komandų",
+      "theServerSignsIn": "{{title}} veikia tik per Termix serverį, todėl sukuriama ši jungtis"
     },
     "errors": {
       "checkTheAddressAndPort": "Patikrinkite adresą ir portą bei įsitikinkite, kad serveris gali pasiekti šį serverį.",
@@ -719,12 +727,15 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "SSH agentas",
-        "thisHostSignsInWith": "Šis serveris prisijungia naudodamas „{{authType}}“, tam reikia Termix serverio. Prisijunkite prie vieno, kad galėtumėte jungtis.",
-        "thisHostUsesA1password": "Šis serveris naudoja 1Password nuorodą, tam reikia Termix serverio su Secret Sources. Prisijunkite prie vieno ir jungkitės prie šio serverio per jį.",
+        "thisHostSignsInWith": "Šis hostas naudoja prisijungimo būdą, kurį gali atlikti tik Termix serveris. Susiekite serverį ir jungkitės prie šio hosto per jį.",
         "signInWithFirstOpen": "Pirmiausia prisijunkite naudodami {{title}}. Atidarykite terminalą į šį serverį vieną kartą, tada bandykite dar kartą.",
         "theSignInAndThe": "prisijungimas ir sertifikatas yra serveryje",
         "theHasNoSshAgent": "{{deviceWord}} neturi SSH agento",
-        "needsATermixServerBecause": "{{title}} reikia Termix serverio, nes {{why}}. Prisijunkite prie vieno ir jungkitės prie šio serverio per jį."
+        "needsATermixServerBecause": "{{title}} reikia Termix serverio, nes {{why}}. Prisijunkite prie vieno ir jungkitės prie šio serverio per jį.",
+        "sshCertificate": "SSH sertifikatas",
+        "thisSignIn": "Šis prisijungimas",
+        "aSecretManager": "Slaptažodžių valdytuvo prisijungimas",
+        "thisHostUsesASecret": "Šio hosto prisijungimo duomenys saugomi slaptažodžių valdytuve, kurį gali skaityti tik Termix serveris. Susiekite serverį ir jungkitės prie šio hosto per jį."
       },
       "chain": {
         "aJumpHostOfThis": "Vienas iš šio serverio tarpinių serverių nebeegzistuoja."
@@ -750,8 +761,10 @@
       "theHostsOnThisAre": "Šio {{deviceWord}} serveriai dar nėra atidaryti.",
       "thisServerSHostsAre": "Šio serverio kompiuteriai nėra šiame {{deviceWord}}. Įjunkite sinchronizaciją serveryje, kad galėtumėte jungtis iš {{deviceWord}}.",
       "resolve": {
-        "theSavedLoginIsNot": "Išsaugoti šio serverio prisijungimo duomenys nėra šiame {{deviceWord}}, todėl prisijungti gali tik serveris"
-      }
+        "theSavedLoginIsNot": "Išsaugoti šio serverio prisijungimo duomenys nėra šiame {{deviceWord}}, todėl prisijungti gali tik serveris",
+        "theSavedLogin": "Išsaugoti prisijungimo duomenys"
+      },
+      "warpgateNeedsABrowser": "Warpgate prašo prisijungti per naršyklę, o {{deviceWord}} tai gali padaryti tik per terminalą. Norėdami tai atlikti, jungkitės prie šio hosto per Termix serverį."
     },
     "origin": {
       "canTConnect": "Nepavyko prisijungti.",
@@ -773,7 +786,8 @@
       "needsToUseIt": "{{title}} reikia {{what}}. {{how}}, kad jį naudotumėte.",
       "needsWhichThisHostCan": "{{title}} reikia {{what}}, ko šis serveris šiuo metu negali naudoti.",
       "thisDevice": "Šis {{deviceWord}}",
-      "automatic": "Automatiškai"
+      "automatic": "Automatiškai",
+      "onlyWorksThroughTheServer": "{{title}} veikia tik per Termix serverį. {{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "Atsijungėte nuo šio serverio. Prisijunkite, kad jungtumėtės per jį.",
@@ -1029,7 +1043,9 @@
       "useFileBackend": {
         "canTConnect": "Nepavyko prisijungti.",
         "couldNotSaveHowThis": "Nepavyko išsaugoti, kaip šis hostas prisijungia",
-        "thisWayCanTOpen": "Šiuo būdu negalima atidaryti failų"
+        "thisWayCanTOpen": "Šiuo būdu negalima atidaryti failų",
+        "remoteRefused": "Nepavyko atidaryti {{name}} per {{protocol}}.",
+        "remoteRefusedHint": "Patikrinkite hosto adresą, prievadą ir prisijungimo duomenis. Termix serveris jungiasi prie jo, o ne šis {{deviceWord}}."
       }
     },
     "destinationPicker": {
@@ -1169,7 +1185,10 @@
       "files": "Failai",
       "browseEditAndMoveFiles": "Naršykite, redaguokite ir perkelti failus",
       "files2": "FAILAI",
-      "fileManagerAndTransfers": "Failų tvarkytuvė ir perdavimai"
+      "fileManagerAndTransfers": "Failų tvarkytuvė ir perdavimai",
+      "filesOver": "Failai per {{protocol}}",
+      "filesThroughTheServer": "Failai per Termix serverį",
+      "needsAServer": "FTP, WebDAV ir SMB veikia per Termix serverį. Susiekite serverį, kad galėtumėte atidaryti šiuos failus."
     },
     "transfers": {
       "manager": {
@@ -1240,6 +1259,27 @@
       "home": "Namai",
       "root": "Šaknis",
       "usedBefore": "Anksčiau naudota"
+    },
+    "remoteSection": {
+      "security": "Šifravimas",
+      "securityNone": "Nėra",
+      "securityExplicit": "Eksplicitinis TLS (FTPS)",
+      "securityImplicit": "Implicitinis TLS (FTPS)",
+      "useHttps": "Naudoti HTTPS",
+      "path": "Kelias",
+      "pathHint": "Kur WebDAV yra serveryje. Palikite tuščią, jei norite šaknies.",
+      "share": "Bendrinimas",
+      "shareHint": "Palikite tuščią, kad būtų išvardinti visi bendrinimai.",
+      "domain": "Domenas",
+      "selfSigned": "Leisti pasirašytą sertifikatą",
+      "selfSignedHint": "Šiam hostui praleidžiamas sertifikato tikrinimas",
+      "port": "Prievadas",
+      "savedLogin": "Prisijungiama naudojant išsaugotus prisijungimo duomenis, pasirinktus naršyklės programoje.",
+      "noLogin": "Prisijungimas nereikalingas",
+      "username": "Vartotojo vardas",
+      "password": "Slaptažodis",
+      "unchangedIfBlank": "Nepakeičiama, jei tuščia",
+      "throughServer": "Termix serveris atidaro šiuos failus, o ne šis {{deviceWord}}."
     }
   },
   "homepage": {
@@ -2439,7 +2479,9 @@
       "none": "Nėra",
       "signsInWithInYour": "Prisijungia su {{title}} naršyklėje per jūsų Termix serverį. Prijunkite šią priimti per serverį.",
       "needsATermixServerLink": "{{title}} reikia Termix serverio. Susiekite vieną, kad naudotumėte šį prisijungimą.",
-      "isOffOnThisServer": "{{title}} išjungtas šiame serveryje. Ši priimti išlaiko savo prisijungimo nustatymą."
+      "isOffOnThisServer": "{{title}} išjungtas šiame serveryje. Ši priimti išlaiko savo prisijungimo nustatymą.",
+      "sshCertificate": "SSH sertifikatas",
+      "certificateProfile": "Sertifikato profilis"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "Nepavyko įkelti prisijungimo duomenų",
@@ -2554,7 +2596,8 @@
         "sudoPassword": "Sudo slaptažodis",
         "typedIntoSudoPromptsWhen": "Įvedamas į sudo užklausas, kai Terminalo skiltyje tai įjungta",
         "notSet": "Nenustatyta",
-        "thisServer": "šis serveris"
+        "thisServer": "šis serveris",
+        "lookedUpByTheServer": "Serveris tai ieško slaptažodžių valdytuve"
       },
       "colorIconField": {
         "color": "Spalva",
@@ -2831,7 +2874,11 @@
     "pinnedDone": "Pritvirtinta",
     "unpinnedDone": "Atsiešta",
     "deletedDone": "Ištrinta",
-    "filters": "Filtrai ir žymos"
+    "filters": "Filtrai ir žymos",
+    "scanAHostCode": "Skaityti hosto kodą",
+    "notAHostCode": "Tai nėra hosto kodas",
+    "filledFromALink": "Užpildyta iš nuorodos. Patikrinkite prieš išsaugodami",
+    "closeTheOpenFormFirst": "Pirmiausia uždarykite atidarytą formą, tada vėl atidarykite nuorodą"
   },
   "link": {
     "accountSteps": {
@@ -2965,6 +3012,12 @@
       "couldNotOpenThatHost": "Nepavyko atidaryti šio kompiuterio",
       "noHostWithIdOn": "Paskyroje {{account}} nėra kompiuterio su ID {{hostId}}.",
       "isnTLinkedInThe": "{{value}} dar nėra susieta su programėle."
+    },
+    "hostLinks": {
+      "unreadable": "Nepavyko perskaityti šios nuorodos",
+      "connectTo": "Jungtis prie {{name}}?",
+      "linkAsks": "Nuoroda prašo atidaryti {{protocol}} prie {{target}}.",
+      "connect": "Jungtis"
     }
   },
   "notifications": {
@@ -3392,7 +3445,9 @@
         "logs": "Žurnalai",
         "latestLinesFromThisRun": "Naujausios eilutės iš šio paleidimo, skirtos klaidų pranešimams",
         "pushNotifications": "Stumiamieji pranešimai",
-        "pushNotificationsDescription": "Pranešimai iš jūsų serverių šiame telefone"
+        "pushNotificationsDescription": "Pranešimai iš jūsų serverių šiame telefone",
+        "keepScreenOn": "Laikyti ekraną įjungtą",
+        "keepScreenOnDescription": "Kai sesija atidaryta. Vartoja daugiau baterijos"
       },
       "sections": {
         "accountsAndSync": "Paskyros ir sinchronizavimas",
@@ -3937,6 +3992,47 @@
       "noServers": "Susiekite serverį, kad čia gautumėte jo įspėjimus.",
       "pushHint": "Įspėjimai siunčiami per „Expo“ ir „Apple“ arba „Google“, su jų pavadinimu ir tekstu. Pasirinkite, kuriuos norite gauti, serverio „Alerts“ taisyklėse.",
       "pollHint": "Šioje versijoje nėra „Google“ paslaugų, todėl Termix fone tikrina naujus įspėjimus maždaug kas 15 minučių."
+    }
+  },
+  "sessionRecording": {
+    "title": "Įrašai",
+    "description": "Žiūrėkite įrašytas sesijas iš savo serverio",
+    "types": {
+      "local": "Vietinis terminalas",
+      "serial": "Serijinis"
+    },
+    "list": {
+      "noHost": "Nėra hosto",
+      "live": "Tiesiogiai",
+      "onHold": "Pauzė",
+      "hostNotOnServer": "Šis hostas nėra serveryje",
+      "retry": "Bandyti dar kartą",
+      "noMatches": "Nėra atitinkančių įrašų",
+      "empty": "Dar nėra įrašų",
+      "emptyHint": "Įjunkite įrašymą šiam hostui jo nustatymuose naršyklės programėlėje",
+      "search": "Ieškoti hosto, asmens ar tipo",
+      "type": "Tipas",
+      "anyType": "Bet koks tipas",
+      "started": "Pradėta",
+      "anyTime": "Bet kada",
+      "lastDays_one": "Per pastarąją dieną",
+      "lastDays_few": "Per pastarąsias {{count}} dienas",
+      "lastDays_many": "Per pastarąsias {{count}} dienų",
+      "lastDays_other": "Per pastarąsias {{count}} dienas",
+      "person": "Asmuo",
+      "everyone": "Visi",
+      "mine": "Tik mano",
+      "more": "Rodyti daugiau",
+      "loadFailed": "Nepavyko įkelti įrašų"
+    },
+    "player": {
+      "loadFailed": "Nepavyko įkelti šio įrašo",
+      "rustdesk": "RustDesk įrašų negalima atkurti telefone. Peržiūrėkite juos naršyklės programėlėje",
+      "position": "Pozicija",
+      "play": "Groti",
+      "pause": "Pauzė",
+      "speed": "Greitis {{value}}x",
+      "skipIdle": "Praleisti neveiklumą"
     }
   }
 }

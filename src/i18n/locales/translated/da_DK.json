@@ -226,6 +226,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "Denne server viste ikke den nøgle, den er fastgjort til, så siden blev ikke åbnet."
+    },
+    "sendFile": {
+      "tooBigForThisServer": "Filer over {{size}} MB kan ikke sendes til en server med et klientcertifikat eller en fastsat nøgle fra denne {{deviceWord}}."
     }
   },
   "data": {
@@ -300,6 +303,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "Funktions-ID {{id}} er allerede registreret"
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "Forbinder gennem serveren",
+      "theCanTDoIt": "{{title}} fungerer kun derfra, ikke fra {{deviceWord}}."
     }
   },
   "core": {
@@ -675,7 +682,8 @@
       "typedInputIsOver64": "Tastet input er over 64 KB, den ældste del blev kasseret",
       "appInTheBackground": "App i baggrunden",
       "appInTheForeground": "App i forgrunden",
-      "thisConnectionCanTRun": "Denne forbindelse kan ikke køre kommandoer"
+      "thisConnectionCanTRun": "Denne forbindelse kan ikke køre kommandoer",
+      "theServerSignsIn": "{{title}} fungerer kun gennem Termix-serveren, så den opretter denne forbindelse"
     },
     "errors": {
       "checkTheAddressAndPort": "Tjek adressen og porten, og at serveren kan nå værten.",
@@ -707,12 +715,15 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "SSH-agent",
-        "thisHostSignsInWith": "Denne vært logger ind med \"{{authType}}\", hvilket kræver en Termix-server. Link en for at forbinde.",
-        "thisHostUsesA1password": "Denne vært bruger en 1Password-reference, hvilket kræver en Termix-server med Secret Sources. Link en og forbind denne vært gennem den.",
+        "thisHostSignsInWith": "Denne vært bruger en loginmetode, som kun en Termix-server kan udføre. Link en server og forbind til denne vært gennem den.",
         "signInWithFirstOpen": "Log ind med {{title}} først. Åbn en terminal til denne vært én gang, og prøv derefter igen.",
         "theSignInAndThe": "login og certifikatet befinder sig på serveren",
         "theHasNoSshAgent": "{{deviceWord}} har ingen SSH-agent",
-        "needsATermixServerBecause": "{{title}} kræver en Termix-server, fordi {{why}}. Link en og forbind denne vært gennem den."
+        "needsATermixServerBecause": "{{title}} kræver en Termix-server, fordi {{why}}. Link en og forbind denne vært gennem den.",
+        "sshCertificate": "SSH-certifikat",
+        "thisSignIn": "Denne login",
+        "aSecretManager": "En login fra en hemmelighedsmanager",
+        "thisHostUsesASecret": "Loginoplysningerne til denne vært gemmes i en hemmelighedsmanager, som kun en Termix-server kan læse. Link en server og forbind til denne vært gennem den."
       },
       "chain": {
         "aJumpHostOfThis": "En springvært for denne vært eksisterer ikke længere."
@@ -738,8 +749,10 @@
       "theHostsOnThisAre": "Værterne på denne {{deviceWord}} er ikke åbne endnu.",
       "thisServerSHostsAre": "Denne servers værter er ikke på denne {{deviceWord}}. Slå synkronisering til på serveren for at oprette forbindelse fra {{deviceWord}}.",
       "resolve": {
-        "theSavedLoginIsNot": "Den gemte login for denne vært er ikke på denne {{deviceWord}}, så kun serveren kan logge ind"
-      }
+        "theSavedLoginIsNot": "Den gemte login for denne vært er ikke på denne {{deviceWord}}, så kun serveren kan logge ind",
+        "theSavedLogin": "De gemte loginoplysninger"
+      },
+      "warpgateNeedsABrowser": "Warpgate beder om en browserlogin, som {{deviceWord}} kun udfører i en terminal. Forbind til denne vært gennem en Termix-server for at gøre dette."
     },
     "origin": {
       "canTConnect": "Kan ikke forbinde.",
@@ -761,7 +774,8 @@
       "needsToUseIt": "{{title}} kræver {{what}}. {{how}} for at bruge det.",
       "needsWhichThisHostCan": "{{title}} kræver {{what}}, som denne vært ikke kan bruge lige nu.",
       "thisDevice": "Denne {{deviceWord}}",
-      "automatic": "Automatisk"
+      "automatic": "Automatisk",
+      "onlyWorksThroughTheServer": "{{title}} fungerer kun gennem Termix-serveren. {{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "Du er logget ud af denne server. Log ind for at oprette forbindelse gennem den.",
@@ -1015,7 +1029,9 @@
       "useFileBackend": {
         "canTConnect": "Kan ikke oprette forbindelse.",
         "couldNotSaveHowThis": "Kunne ikke gemme, hvordan denne host forbinder",
-        "thisWayCanTOpen": "Denne metode kan ikke åbne filer"
+        "thisWayCanTOpen": "Denne metode kan ikke åbne filer",
+        "remoteRefused": "Kunne ikke åbne {{name}} over {{protocol}}.",
+        "remoteRefusedHint": "Tjek adressen, porten og loginoplysningerne for værten. Termix-serveren forbinder til den, ikke denne {{deviceWord}}."
       }
     },
     "destinationPicker": {
@@ -1155,7 +1171,10 @@
       "files": "Filer",
       "browseEditAndMoveFiles": "Gennemse, redigér og flyt filer",
       "files2": "FILER",
-      "fileManagerAndTransfers": "Filhåndtering og overførsler"
+      "fileManagerAndTransfers": "Filhåndtering og overførsler",
+      "filesOver": "Filer over {{protocol}}",
+      "filesThroughTheServer": "Filer, gennem Termix-serveren",
+      "needsAServer": "FTP, WebDAV og SMB fungerer gennem en Termix-server. Link en server for at åbne disse filer."
     },
     "transfers": {
       "manager": {
@@ -1224,6 +1243,27 @@
       "home": "Hjem",
       "root": "Rod",
       "usedBefore": "Brugt før"
+    },
+    "remoteSection": {
+      "security": "Kryptering",
+      "securityNone": "Ingen",
+      "securityExplicit": "Eksplicit TLS (FTPS)",
+      "securityImplicit": "Implicit TLS (FTPS)",
+      "useHttps": "Brug HTTPS",
+      "path": "Sti",
+      "pathHint": "Hvor WebDAV befinder sig på serveren. Lad være med at udfylde for roden.",
+      "share": "Deling",
+      "shareHint": "Lad være med at udfylde for at liste alle delinger.",
+      "domain": "Domæne",
+      "selfSigned": "Tillad et selvsigneret certifikat",
+      "selfSignedHint": "Springer certifikattjekket over for denne vært",
+      "port": "Port",
+      "savedLogin": "Logger ind med en gemt login, der er valgt i webappen.",
+      "noLogin": "Ingen login nødvendig",
+      "username": "Brugernavn",
+      "password": "Adgangskode",
+      "unchangedIfBlank": "Uændret, hvis tomt",
+      "throughServer": "Termix-serveren åbner disse filer, ikke denne {{deviceWord}}."
     }
   },
   "homepage": {
@@ -2411,7 +2451,9 @@
       "none": "Ingen",
       "signsInWithInYour": "Logger ind med {{title}} i din browser via din Termix-server. Forbind denne vært gennem serveren.",
       "needsATermixServerLink": "{{title}} kræver en Termix-server. Link en for at bruge denne login.",
-      "isOffOnThisServer": "{{title}} er slået fra på denne server. Denne vært beholder sin login-indstilling."
+      "isOffOnThisServer": "{{title}} er slået fra på denne server. Denne vært beholder sin login-indstilling.",
+      "sshCertificate": "SSH-certifikat",
+      "certificateProfile": "Certifikatprofil"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "Kunne ikke indlæse legitimationsoplysninger",
@@ -2524,7 +2566,8 @@
         "sudoPassword": "Sudo-adgangskode",
         "typedIntoSudoPromptsWhen": "Indtastes i sudo-prompter, når Terminal-sektionen aktiverer det",
         "notSet": "Ikke indstillet",
-        "thisServer": "denne server"
+        "thisServer": "denne server",
+        "lookedUpByTheServer": "Serveren slår dette op i en hemmelighedsmanager"
       },
       "colorIconField": {
         "color": "Farve",
@@ -2791,7 +2834,11 @@
     "pinnedDone": "Fastgjort",
     "unpinnedDone": "Frigjort",
     "deletedDone": "Slettet",
-    "filters": "Filtre og tags"
+    "filters": "Filtre og tags",
+    "scanAHostCode": "Scan en værtkode",
+    "notAHostCode": "Det er ikke en værtkode",
+    "filledFromALink": "Udfyldt fra et link. Tjek det, før du gemmer",
+    "closeTheOpenFormFirst": "Luk det åbne formular først, og åbn derefter linket igen"
   },
   "link": {
     "accountSteps": {
@@ -2925,6 +2972,12 @@
       "couldNotOpenThatHost": "Kunne ikke åbne den vært",
       "noHostWithIdOn": "Ingen vært med id {{hostId}} på {{account}}.",
       "isnTLinkedInThe": "{{value}} er ikke linket i appen endnu."
+    },
+    "hostLinks": {
+      "unreadable": "Kan ikke læse det link",
+      "connectTo": "Forbind til {{name}}?",
+      "linkAsks": "Et link beder om at åbne {{protocol}} til {{target}}.",
+      "connect": "Forbind"
     }
   },
   "notifications": {
@@ -3352,7 +3405,9 @@
         "logs": "Logs",
         "latestLinesFromThisRun": "Seneste linjer fra denne kørsel, til fejlrapporter",
         "pushNotifications": "Push-notifikationer",
-        "pushNotificationsDescription": "Advarsler fra dine servere på denne telefon"
+        "pushNotificationsDescription": "Advarsler fra dine servere på denne telefon",
+        "keepScreenOn": "Hold skærmen tændt",
+        "keepScreenOnDescription": "Mens en session er åben. Bruger mere batteri"
       },
       "sections": {
         "accountsAndSync": "Konti og synkronisering",
@@ -3881,6 +3936,45 @@
       "noServers": "Link en server for at modtage dens advarsler her.",
       "pushHint": "Advarsler sendes gennem Expo og Apple eller Google, med deres titel og tekst. Vælg hvilke i Alerts-reglerne på serveren.",
       "pollHint": "Denne build har ingen Google-tjenester, så Termix tjekker for nye advarsler i baggrunden, cirka hver 15. minut."
+    }
+  },
+  "sessionRecording": {
+    "title": "Optagelser",
+    "description": "Se optagede sessioner fra din server",
+    "types": {
+      "local": "Lokal terminal",
+      "serial": "Serial"
+    },
+    "list": {
+      "noHost": "Ingen vært",
+      "live": "Live",
+      "onHold": "På pause",
+      "hostNotOnServer": "Denne vært er ikke på serveren",
+      "retry": "Prøv igen",
+      "noMatches": "Ingen optagelser matcher",
+      "empty": "Ingen optagelser endnu",
+      "emptyHint": "Aktivér optagelse for en vært i dens indstillinger i webappen",
+      "search": "Søg efter vært, person eller type",
+      "type": "Type",
+      "anyType": "Alle typer",
+      "started": "Startet",
+      "anyTime": "Alle tider",
+      "lastDays_one": "Seneste dag",
+      "lastDays_other": "Seneste {{count}} dage",
+      "person": "Person",
+      "everyone": "Alle",
+      "mine": "Kun mine",
+      "more": "Vis mere",
+      "loadFailed": "Kunne ikke indlæse optagelserne"
+    },
+    "player": {
+      "loadFailed": "Kunne ikke indlæse denne optagelse",
+      "rustdesk": "RustDesk-optagelser kan ikke afspilles på telefonen. Se den i webappen",
+      "position": "Position",
+      "play": "Afspil",
+      "pause": "Pause",
+      "speed": "Hastighed {{value}}x",
+      "skipIdle": "Spring inaktivitet over"
     }
   }
 }

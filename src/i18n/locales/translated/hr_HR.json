@@ -226,6 +226,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "Ovaj poslužitelj nije prikazao ključ na koji je učvršćen, stoga stranica nije otvorena."
+    },
+    "sendFile": {
+      "tooBigForThisServer": "Datoteke veće od {{size}} MB ne mogu se poslati na poslužitelj s klijentskim certifikatom ili učvršćenim ključem s ovog {{deviceWord}}."
     }
   },
   "data": {
@@ -300,6 +303,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "Značajka {{id}} je već registrirana"
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "Povezivanje putem poslužitelja",
+      "theCanTDoIt": "{{title}} radi samo s tog poslužitelja, ne s ovog {{deviceWord}}."
     }
   },
   "core": {
@@ -681,7 +688,8 @@
       "typedInputIsOver64": "Upisani unos veći je od 64 KB, najstariji dio je ispušten",
       "appInTheBackground": "Aplikacija u pozadini",
       "appInTheForeground": "Aplikacija u prvom planu",
-      "thisConnectionCanTRun": "Ova veza ne može izvršavati naredbe"
+      "thisConnectionCanTRun": "Ova veza ne može izvršavati naredbe",
+      "theServerSignsIn": "{{title}} radi samo putem Termix poslužitelja, stoga uspostavlja ovu vezu"
     },
     "errors": {
       "checkTheAddressAndPort": "Provjerite adresu i port te da li poslužitelj može doseći domaćina.",
@@ -713,12 +721,15 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "SSH agent",
-        "thisHostSignsInWith": "Ovaj domaćin se prijavljuje putem \"{{authType}}\", što zahtijeva Termix poslužitelj. Povežite ga za povezivanje.",
-        "thisHostUsesA1password": "Ovaj domaćin koristi 1Password referencu, što zahtijeva Termix poslužitelj s Secret Sources. Povežite ga i povežite ovog domaćina putem njega.",
+        "thisHostSignsInWith": "Ovaj host koristi prijavu koju može izvršiti samo Termix poslužitelj. Povežite ga i povežite se s ovim hostom putem njega.",
         "signInWithFirstOpen": "Prvo se prijavite putem {{title}}. Otvorite terminal za ovog domaćina jednom, a zatim pokušajte ponovno.",
         "theSignInAndThe": "prijava i certifikat se nalaze na poslužitelju",
         "theHasNoSshAgent": "{{deviceWord}} nema SSH agenta",
-        "needsATermixServerBecause": "{{title}} zahtijeva Termix poslužitelj jer {{why}}. Povežite ga i povežite ovog domaćina putem njega."
+        "needsATermixServerBecause": "{{title}} zahtijeva Termix poslužitelj jer {{why}}. Povežite ga i povežite ovog domaćina putem njega.",
+        "sshCertificate": "SSH certifikat",
+        "thisSignIn": "Ova prijava",
+        "aSecretManager": "Prijava putem upravitelja tajni",
+        "thisHostUsesASecret": "Prijavni podaci za ovaj host čuvaju se u upravitelju tajni koji može čitati samo Termix poslužitelj. Povežite ga i povežite se s ovim hostom putem njega."
       },
       "chain": {
         "aJumpHostOfThis": "Posrednički domaćin ovog domaćina više ne postoji."
@@ -744,8 +755,10 @@
       "theHostsOnThisAre": "Domaćini na ovom {{deviceWord}} još nisu otvoreni.",
       "thisServerSHostsAre": "Poslužitelji s ovog poslužitelja nisu na ovom {{deviceWord}}. Uključite sinkronizaciju na poslužitelju kako biste se povezali s {{deviceWord}}.",
       "resolve": {
-        "theSavedLoginIsNot": "Spremljena prijava za ovaj host nije na ovom {{deviceWord}}, pa se samo poslužitelj može prijaviti"
-      }
+        "theSavedLoginIsNot": "Spremljena prijava za ovaj host nije na ovom {{deviceWord}}, pa se samo poslužitelj može prijaviti",
+        "theSavedLogin": "Spremljeni prijavni podaci"
+      },
+      "warpgateNeedsABrowser": "Warpgate traži prijavu putem preglednika, što {{deviceWord}} može učiniti samo u terminalu. Povežite se s ovim hostom putem Termix poslužitelja."
     },
     "origin": {
       "canTConnect": "Nije moguće povezati se.",
@@ -767,7 +780,8 @@
       "needsToUseIt": "{{title}} zahtijeva {{what}}. {{how}} za korištenje.",
       "needsWhichThisHostCan": "{{title}} zahtijeva {{what}}, što ovaj host trenutno ne može koristiti.",
       "thisDevice": "Ovaj {{deviceWord}}",
-      "automatic": "Automatski"
+      "automatic": "Automatski",
+      "onlyWorksThroughTheServer": "{{title}} radi samo putem Termix poslužitelja. {{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "Odjavljeni ste s ovog poslužitelja. Prijavite se za povezivanje putem njega.",
@@ -1022,7 +1036,9 @@
       "useFileBackend": {
         "canTConnect": "Povezivanje nije moguće.",
         "couldNotSaveHowThis": "Nije moguće spremiti način povezivanja ovog hosta",
-        "thisWayCanTOpen": "Ovaj način ne može otvoriti datoteke"
+        "thisWayCanTOpen": "Ovaj način ne može otvoriti datoteke",
+        "remoteRefused": "Nije moguće otvoriti {{name}} putem {{protocol}}.",
+        "remoteRefusedHint": "Provjerite adresu, port i prijavne podatke hosta. Termix poslužitelj se povezuje s njim, a ne ovaj {{deviceWord}}."
       }
     },
     "destinationPicker": {
@@ -1162,7 +1178,10 @@
       "files": "Datoteke",
       "browseEditAndMoveFiles": "Pregledavaj, uređuj i pomiči datoteke",
       "files2": "DATOTEKE",
-      "fileManagerAndTransfers": "Upravitelj datoteka i prijenosi"
+      "fileManagerAndTransfers": "Upravitelj datoteka i prijenosi",
+      "filesOver": "Datoteke putem {{protocol}}",
+      "filesThroughTheServer": "Datoteke putem Termix poslužitelja",
+      "needsAServer": "FTP, WebDAV i SMB rade putem Termix poslužitelja. Povežite poslužitelj za otvaranje ovih datoteka."
     },
     "transfers": {
       "manager": {
@@ -1232,6 +1251,27 @@
       "home": "Početna",
       "root": "Korijen",
       "usedBefore": "Korišteno prije"
+    },
+    "remoteSection": {
+      "security": "Šifriranje",
+      "securityNone": "Bez šifriranja",
+      "securityExplicit": "Eksplicitni TLS (FTPS)",
+      "securityImplicit": "Implicitni TLS (FTPS)",
+      "useHttps": "Koristi HTTPS",
+      "path": "Putanja",
+      "pathHint": "Gdje se WebDAV nalazi na poslužitelju. Ostavite prazno za korijen.",
+      "share": "Dijeljeni resurs",
+      "shareHint": "Ostavite prazno za prikaz svih dijeljenih resursa.",
+      "domain": "Domena",
+      "selfSigned": "Dopusti samopotpisani certifikat",
+      "selfSignedHint": "Preskače provjeru certifikata za ovaj host",
+      "port": "Port",
+      "savedLogin": "Prijavljuje se spremljenim prijavnim podacima odabranima u web aplikaciji.",
+      "noLogin": "Prijava nije potrebna",
+      "username": "Korisničko ime",
+      "password": "Lozinka",
+      "unchangedIfBlank": "Ne mijenja se ako je prazno",
+      "throughServer": "Termix poslužitelj otvara ove datoteke, a ne ovaj {{deviceWord}}."
     }
   },
   "homepage": {
@@ -2425,7 +2465,9 @@
       "none": "Ništa",
       "signsInWithInYour": "Prijava putem {{title}} u pregledniku preko vašeg Termix poslužitelja. Povežite ovog domaćina preko poslužitelja.",
       "needsATermixServerLink": "{{title}} zahtijeva Termix poslužitelj. Povežite ga za korištenje ove prijave.",
-      "isOffOnThisServer": "{{title}} je isključen na ovom poslužitelju. Ovaj domaćin zadržava svoju postavku prijave."
+      "isOffOnThisServer": "{{title}} je isključen na ovom poslužitelju. Ovaj domaćin zadržava svoju postavku prijave.",
+      "sshCertificate": "SSH certifikat",
+      "certificateProfile": "Profil certifikata"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "Ne mogu učitati vjerodajnice",
@@ -2539,7 +2581,8 @@
         "sudoPassword": "Lozinka za sudo",
         "typedIntoSudoPromptsWhen": "Unosi se u sudo upite kada se to uključi u odjeljku Terminal",
         "notSet": "Nije postavljeno",
-        "thisServer": "ovaj poslužitelj"
+        "thisServer": "ovaj poslužitelj",
+        "lookedUpByTheServer": "Poslužitelj to traži u upravitelju tajni"
       },
       "colorIconField": {
         "color": "Boja",
@@ -2811,7 +2854,11 @@
     "pinnedDone": "Prikvačeno",
     "unpinnedDone": "Otkvačeno",
     "deletedDone": "Izbrisano",
-    "filters": "Filteri i oznake"
+    "filters": "Filteri i oznake",
+    "scanAHostCode": "Skeniraj kod hosta",
+    "notAHostCode": "To nije kod hosta",
+    "filledFromALink": "Popunjeno iz poveznice. Provjerite prije spremanja",
+    "closeTheOpenFormFirst": "Prvo zatvorite otvoren obrazac, zatim ponovno otvorite poveznicu"
   },
   "link": {
     "accountSteps": {
@@ -2945,6 +2992,12 @@
       "couldNotOpenThatHost": "Nije moguće otvoriti taj host",
       "noHostWithIdOn": "Nema hosta s idem {{hostId}} na {{account}}.",
       "isnTLinkedInThe": "{{value}} još nije povezan u aplikaciji."
+    },
+    "hostLinks": {
+      "unreadable": "Nije moguće pročitati tu poveznicu",
+      "connectTo": "Povezati se s {{name}}?",
+      "linkAsks": "Poveznica traži otvaranje {{protocol}} prema {{target}}.",
+      "connect": "Poveži se"
     }
   },
   "notifications": {
@@ -3372,7 +3425,9 @@
         "logs": "Zapisnici",
         "latestLinesFromThisRun": "Najnovije retke iz ove sesije, za prijavu grešaka",
         "pushNotifications": "Push obavijesti",
-        "pushNotificationsDescription": "Upozorenja s vaših poslužitelja na ovom telefonu"
+        "pushNotificationsDescription": "Upozorenja s vaših poslužitelja na ovom telefonu",
+        "keepScreenOn": "Zadrži ekran uključenim",
+        "keepScreenOnDescription": "Dok je sesija otvorena. Troši više baterije"
       },
       "sections": {
         "accountsAndSync": "Računi i sinkronizacija",
@@ -3909,6 +3964,46 @@
       "noServers": "Povežite poslužitelj da biste ovdje dobili njegova upozorenja.",
       "pushHint": "Upozorenja se šalju putem Expoa te Applea ili Googlea, s njihovim naslovom i tekstom. Odaberite koja u pravilima za Alerts na poslužitelju.",
       "pollHint": "Ova verzija nema Google usluge, pa Termix provjerava nova upozorenja u pozadini, otprilike svakih 15 minuta."
+    }
+  },
+  "sessionRecording": {
+    "title": "Snimke",
+    "description": "Gledajte snimljene sesije s vašeg poslužitelja",
+    "types": {
+      "local": "Lokalni terminal",
+      "serial": "Serijski"
+    },
+    "list": {
+      "noHost": "Nema hosta",
+      "live": "Uživo",
+      "onHold": "Na čekanju",
+      "hostNotOnServer": "Ovaj host nije na poslužitelju",
+      "retry": "Pokušaj ponovo",
+      "noMatches": "Nema odgovarajućih snimki",
+      "empty": "Još nema snimki",
+      "emptyHint": "Uključite snimanje za host u njegovim postavkama u web aplikaciji",
+      "search": "Pretraži host, osobu ili vrstu",
+      "type": "Vrsta",
+      "anyType": "Bilo koja vrsta",
+      "started": "Započeto",
+      "anyTime": "Bilo koje vrijeme",
+      "lastDays_one": "Posljednji dan",
+      "lastDays_few": "Posljednjih {{count}} dana",
+      "lastDays_other": "Posljednjih {{count}} dana",
+      "person": "Osoba",
+      "everyone": "Svi",
+      "mine": "Samo moje",
+      "more": "Prikaži više",
+      "loadFailed": "Nije moguće učitati snimke"
+    },
+    "player": {
+      "loadFailed": "Nije moguće učitati ovu snimku",
+      "rustdesk": "RustDesk snimke se ne mogu reproducirati na telefonu. Pogledajte ih u web aplikaciji",
+      "position": "Pozicija",
+      "play": "Reproduciraj",
+      "pause": "Pauziraj",
+      "speed": "Brzina {{value}}x",
+      "skipIdle": "Preskoči neaktivnost"
     }
   }
 }

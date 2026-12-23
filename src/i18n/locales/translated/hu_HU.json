@@ -226,6 +226,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "A kiszolgáló nem mutatta meg a rögzített kulcsot, ezért az oldal nem nyílt meg."
+    },
+    "sendFile": {
+      "tooBigForThisServer": "A(z) {{size}} MB-nál nagyobb fájlokat nem lehet elküldeni egy olyan szerverre, amelynek van ügyféltanúsítványa vagy rögzített kulcsa ebből a(z) {{deviceWord}}-ből."
     }
   },
   "data": {
@@ -300,6 +303,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "A(z) {{id}} funkció már regisztrálva van"
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "Csatlakozás a szerveren keresztül",
+      "theCanTDoIt": "A(z) {{title}} csak onnan működik, nem ebből a(z) {{deviceWord}}-ből."
     }
   },
   "core": {
@@ -675,7 +682,8 @@
       "typedInputIsOver64": "A begépelt bemenet meghaladja a 64 KB-ot, a legrégebbi rész eldobásra került",
       "appInTheBackground": "Alkalmazás a háttérben",
       "appInTheForeground": "Alkalmazás az előtérben",
-      "thisConnectionCanTRun": "Ez a kapcsolat nem tud parancsokat futtatni"
+      "thisConnectionCanTRun": "Ez a kapcsolat nem tud parancsokat futtatni",
+      "theServerSignsIn": "A(z) {{title}} csak a Termix szerveren keresztül működik, ezért hozza létre ezt a kapcsolatot"
     },
     "errors": {
       "checkTheAddressAndPort": "Ellenőrizze a címet és a portot, valamint hogy a szerver elérheti-e a hostot.",
@@ -707,12 +715,15 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "SSH ügynök",
-        "thisHostSignsInWith": "Ez a host \"{{authType}}\" segítségével jelentkezik be, amihez Termix szerver szükséges. Hozzon létre egyet a csatlakozáshoz.",
-        "thisHostUsesA1password": "Ez a host egy 1Password hivatkozást használ, amihez Termix szerverre van szükség Secret Sources funkcióval. Hozzon létre egyet, és csatlakozzon a hosthoz ezen keresztül.",
+        "thisHostSignsInWith": "Ez a gazdagép olyan bejelentkezést használ, amelyet csak egy Termix szerver tud végrehajtani. Hozzon létre egyet, és csatlakozzon ehhez a gazdagéphez azon keresztül.",
         "signInWithFirstOpen": "Először jelentkezzen be a(z) {{title}} segítségével. Nyisson meg egyszer egy terminált ehhez a hosthoz, majd próbálja újra.",
         "theSignInAndThe": "a bejelentkezés és a tanúsítvány a szerveren található",
         "theHasNoSshAgent": "a(z) {{deviceWord}} eszköznek nincs SSH ügynöke",
-        "needsATermixServerBecause": "A(z) {{title}} Termix szervert igényel, mert {{why}}. Hozzon létre egyet, és csatlakozzon a hosthoz ezen keresztül."
+        "needsATermixServerBecause": "A(z) {{title}} Termix szervert igényel, mert {{why}}. Hozzon létre egyet, és csatlakozzon a hosthoz ezen keresztül.",
+        "sshCertificate": "SSH-tanúsítvány",
+        "thisSignIn": "Ez a bejelentkezés",
+        "aSecretManager": "Titokkezelő bejelentkezés",
+        "thisHostUsesASecret": "Ennek a gazdagépnek a bejelentkezési adatait egy titokkezelő tárolja, amelyet csak egy Termix szerver tud olvasni. Hozzon létre egyet, és csatlakozzon ehhez a gazdagéphez azon keresztül."
       },
       "chain": {
         "aJumpHostOfThis": "Ez a host egyik átugró hostja már nem létezik."
@@ -738,8 +749,10 @@
       "theHostsOnThisAre": "A(z) {{deviceWord}} eszközön lévő hostok még nem nyitottak.",
       "thisServerSHostsAre": "Ez a szerver hostjai nem találhatók meg ezen a(z) {{deviceWord}} eszközön. Kapcsolja be a szinkronizálást a szerveren, hogy csatlakozhasson a(z) {{deviceWord}} eszközről.",
       "resolve": {
-        "theSavedLoginIsNot": "Ennek a hosztnak a mentett bejelentkezési adatai nincsenek ezen a {{deviceWord}} eszközön, így csak a szerver tud bejelentkezni."
-      }
+        "theSavedLoginIsNot": "Ennek a hosztnak a mentett bejelentkezési adatai nincsenek ezen a {{deviceWord}} eszközön, így csak a szerver tud bejelentkezni.",
+        "theSavedLogin": "A mentett bejelentkezés"
+      },
+      "warpgateNeedsABrowser": "A Warpgate böngészős bejelentkezést kér, amelyet a(z) {{deviceWord}} csak terminálban tud végrehajtani. Csatlakozzon ehhez a gazdagéphez egy Termix szerveren keresztül ehhez."
     },
     "origin": {
       "canTConnect": "Nem lehet csatlakozni.",
@@ -761,7 +774,8 @@
       "needsToUseIt": "A(z) {{title}}-hoz szükséges a(z) {{what}}. {{how}} a használatához.",
       "needsWhichThisHostCan": "A(z) {{title}}-hoz szükséges a(z) {{what}}, amelyet ez a hoszt jelenleg nem tud használni.",
       "thisDevice": "Ez a(z) {{deviceWord}}",
-      "automatic": "Automatikus"
+      "automatic": "Automatikus",
+      "onlyWorksThroughTheServer": "A(z) {{title}} csak a Termix szerveren keresztül működik. {{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "Kijelentkeztél erről a szerverről. Jelentkezz be, hogy keresztül lehessen csatlakozni rajta.",
@@ -1015,7 +1029,9 @@
       "useFileBackend": {
         "canTConnect": "Nem sikerült csatlakozni.",
         "couldNotSaveHowThis": "Nem sikerült menteni a host csatlakozási beállításait",
-        "thisWayCanTOpen": "Ez a módszer nem nyithat meg fájlokat"
+        "thisWayCanTOpen": "Ez a módszer nem nyithat meg fájlokat",
+        "remoteRefused": "Nem sikerült megnyitni a(z) {{name}} fájlt a(z) {{protocol}} protokollon keresztül.",
+        "remoteRefusedHint": "Ellenőrizze a gazdagép címét, portját és bejelentkezési adatait. A Termix szerver csatlakozik hozzá, nem ez a(z) {{deviceWord}}."
       }
     },
     "destinationPicker": {
@@ -1155,7 +1171,10 @@
       "files": "Fájlok",
       "browseEditAndMoveFiles": "Fájlok böngészése, szerkesztése és áthelyezése",
       "files2": "FÁJLOK",
-      "fileManagerAndTransfers": "Fájlkezelő és átvitelek"
+      "fileManagerAndTransfers": "Fájlkezelő és átvitelek",
+      "filesOver": "Fájlok a(z) {{protocol}} protokollon keresztül",
+      "filesThroughTheServer": "Fájlok, a Termix szerveren keresztül",
+      "needsAServer": "Az FTP, WebDAV és SMB a Termix szerveren keresztül működik. Hozzon létre egy szervert, hogy megnyithassa ezeket a fájlokat."
     },
     "transfers": {
       "manager": {
@@ -1224,6 +1243,27 @@
       "home": "Otthon",
       "root": "Gyökér",
       "usedBefore": "Korábban használt"
+    },
+    "remoteSection": {
+      "security": "Titkosítás",
+      "securityNone": "Nincs",
+      "securityExplicit": "Explicit TLS (FTPS)",
+      "securityImplicit": "Implicit TLS (FTPS)",
+      "useHttps": "HTTPS használata",
+      "path": "Útvonal",
+      "pathHint": "Ahol a WebDAV található a szerveren. Hagyja üresen a gyökérkönyvtár esetén.",
+      "share": "Megosztás",
+      "shareHint": "Hagyja üresen az összes megosztás listázásához.",
+      "domain": "Domain",
+      "selfSigned": "Önaláírt tanúsítvány engedélyezése",
+      "selfSignedHint": "Kihagyja a tanúsítvány ellenőrzését ennek a gazdagépnek",
+      "port": "Port",
+      "savedLogin": "Bejelentkezés egy webes alkalmazásban kiválasztott mentett bejelentkezéssel.",
+      "noLogin": "Nem szükséges bejelentkezés",
+      "username": "Felhasználónév",
+      "password": "Jelszó",
+      "unchangedIfBlank": "Nem változik, ha üres",
+      "throughServer": "A Termix szerver nyitja meg ezeket a fájlokat, nem ez a(z) {{deviceWord}}."
     }
   },
   "homepage": {
@@ -2411,7 +2451,9 @@
       "none": "Egyik sem",
       "signsInWithInYour": "Bejelentkezés a(z) {{title}} segítségével a böngészőben, a Termix szerveren keresztül. Csatlakoztassa ezt a hostot a szerveren keresztül.",
       "needsATermixServerLink": "A(z) {{title}} egy Termix szervert igényel. Hozzon létre egyet a bejelentkezés használatához.",
-      "isOffOnThisServer": "A(z) {{title}} ki van kapcsolva ezen a szerveren. Ez a host megtartja a bejelentkezési beállítását."
+      "isOffOnThisServer": "A(z) {{title}} ki van kapcsolva ezen a szerveren. Ez a host megtartja a bejelentkezési beállítását.",
+      "sshCertificate": "SSH-tanúsítvány",
+      "certificateProfile": "Tanúsítványprofil"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "Nem sikerült betölteni a hitelesítő adatokat",
@@ -2524,7 +2566,8 @@
         "sudoPassword": "Sudo jelszó",
         "typedIntoSudoPromptsWhen": "A sudo kérésekbe írandó, ha a Terminál szakasz engedélyezi",
         "notSet": "Nincs beállítva",
-        "thisServer": "ezen szerver"
+        "thisServer": "ezen szerver",
+        "lookedUpByTheServer": "A szerver ezt egy titokkezelőben keresi meg"
       },
       "colorIconField": {
         "color": "Szín",
@@ -2791,7 +2834,11 @@
     "pinnedDone": "Rögzítve",
     "unpinnedDone": "Rögzítés feloldva",
     "deletedDone": "Törölve",
-    "filters": "Szűrők és címkék"
+    "filters": "Szűrők és címkék",
+    "scanAHostCode": "Gazdagép-kód beolvasása",
+    "notAHostCode": "Ez nem gazdagép-kód",
+    "filledFromALink": "Kitöltve egy hivatkozásból. Ellenőrizze mentés előtt",
+    "closeTheOpenFormFirst": "Először zárja be a megnyitott űrlapot, majd nyissa meg újra a hivatkozást"
   },
   "link": {
     "accountSteps": {
@@ -2925,6 +2972,12 @@
       "couldNotOpenThatHost": "Nem sikerült megnyitni ezt a hostot",
       "noHostWithIdOn": "Nincs {{hostId}} azonosítójú host a(z) {{account}} fiókon.",
       "isnTLinkedInThe": "A(z) {{value}} még nincs összekapcsolva az alkalmazással."
+    },
+    "hostLinks": {
+      "unreadable": "Nem lehet beolvasni ezt a hivatkozást",
+      "connectTo": "Csatlakozás a(z) {{name}} gazdagéphez?",
+      "linkAsks": "Egy hivatkozás a(z) {{target}} gazdagéphez való {{protocol}} kapcsolódást kéri.",
+      "connect": "Csatlakozás"
     }
   },
   "notifications": {
@@ -3352,7 +3405,9 @@
         "logs": "Naplók",
         "latestLinesFromThisRun": "A legutóbbi sorok ebből a futtatásból, hibajelentésekhez",
         "pushNotifications": "Push értesítések",
-        "pushNotificationsDescription": "Értesítések a szervereidtől ezen a telefonon"
+        "pushNotificationsDescription": "Értesítések a szervereidtől ezen a telefonon",
+        "keepScreenOn": "Képernyő bekapcsolva tartása",
+        "keepScreenOnDescription": "Míg egy munkamenet nyitva van. Több akkumulátort fogyaszt"
       },
       "sections": {
         "accountsAndSync": "Fiókok és szinkronizálás",
@@ -3881,6 +3936,45 @@
       "noServers": "Kapcsold össze egy szervert, hogy itt kapd meg az értesítéseit.",
       "pushHint": "Az értesítéseket az Expo és az Apple vagy Google közvetíti, a címükkel és szövegükkel együtt. Válaszd ki, melyeket szeretnél a szerver Alerts szabályaiban.",
       "pollHint": "Ez a verzió nem tartalmaz Google szolgáltatásokat, így a Termix háttérben ellenőrzi az új értesítéseket, kb. 15 percenként."
+    }
+  },
+  "sessionRecording": {
+    "title": "Felvételek",
+    "description": "Nézze meg a szerveréről rögzített munkameneteket",
+    "types": {
+      "local": "Helyi terminál",
+      "serial": "Soros"
+    },
+    "list": {
+      "noHost": "Nincs gazdagép",
+      "live": "Élő",
+      "onHold": "Felfüggesztve",
+      "hostNotOnServer": "Ez a gazdagép nincs a szerveren",
+      "retry": "Próbálja újra",
+      "noMatches": "Nincs egyező felvétel",
+      "empty": "Még nincsenek felvételek",
+      "emptyHint": "Kapcsold be a rögzítést egy host beállításaiban a webes alkalmazásban",
+      "search": "Host, személy vagy típus keresése",
+      "type": "Típus",
+      "anyType": "Bármilyen típus",
+      "started": "Kezdés",
+      "anyTime": "Bármikor",
+      "lastDays_one": "Múlt nap",
+      "lastDays_other": "Múlt {{count}} nap",
+      "person": "Személy",
+      "everyone": "Mindenki",
+      "mine": "Csak az enyém",
+      "more": "Több megjelenítése",
+      "loadFailed": "Nem sikerült betölteni a rögzítéseket"
+    },
+    "player": {
+      "loadFailed": "Nem sikerült betölteni ezt a rögzítést",
+      "rustdesk": "A RustDesk-rögzítések nem lejátszhatók telefonon. Nézd meg a webes alkalmazásban",
+      "position": "Pozíció",
+      "play": "Lejátszás",
+      "pause": "Szünet",
+      "speed": "Sebesség {{value}}x",
+      "skipIdle": "Tétlenség kihagyása"
     }
   }
 }

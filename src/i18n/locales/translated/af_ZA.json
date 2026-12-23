@@ -226,6 +226,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "Hierdie bediener het nie die sleutel getoon waaraan dit vasgepen is nie, dus is die bladsy nie oopgemaak nie."
+    },
+    "sendFile": {
+      "tooBigForThisServer": "Lêe groter as {{size}} MB kan nie na 'n bediener gestuur word met 'n kliëntsertifikaat of 'n vasgepen sleutel vanaf hierdie {{deviceWord}} nie."
     }
   },
   "data": {
@@ -300,6 +303,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "Eienskap {{id}} is reeds geregistreer"
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "Verbind deur die bediener",
+      "theCanTDoIt": "{{title}} werk slegs vanaf daar, nie vanaf die {{deviceWord}} nie."
     }
   },
   "core": {
@@ -675,7 +682,8 @@
       "typedInputIsOver64": "Getik invoer is meer as 64 KB, die oudste deel is verlore",
       "appInTheBackground": "Program op die agtergrond",
       "appInTheForeground": "Program op die voorgrond",
-      "thisConnectionCanTRun": "Hierdie verbinding kan nie opdragte uitvoer nie"
+      "thisConnectionCanTRun": "Hierdie verbinding kan nie opdragte uitvoer nie",
+      "theServerSignsIn": "{{title}} werk slegs deur die Termix-bediener, so dit maak hierdie verbinding"
     },
     "errors": {
       "checkTheAddressAndPort": "Kontroleer die adres en poort, en dat die bediener die gasheer kan bereik.",
@@ -707,12 +715,15 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "SSH-agent",
-        "thisHostSignsInWith": "Hierdie gasheer meld aan met \"{{authType}}\", wat 'n Termix-bedriener benodig. Koppel een om te verbind.",
-        "thisHostUsesA1password": "Hierdie gasheer gebruik 'n 1Password-verwysing, wat 'n Termix-bedriener met Geheime Bronne benodig. Koppel een en verbind hierdie gasheer daardeur.",
+        "thisHostSignsInWith": "Hierdie gasheer gebruik 'n aanmelding wat slegs 'n Termix-bediener kan doen. Koppel een en verbind hierdie gasheer deur dit.",
         "signInWithFirstOpen": "Meld eers aan met {{title}}. Maak 'n terminaal na hierdie gasheer oop, en probeer dan weer.",
         "theSignInAndThe": "die aanmelding en die sertifikaat is op die bediener",
         "theHasNoSshAgent": "die {{deviceWord}} het geen SSH-agent nie",
-        "needsATermixServerBecause": "{{title}} benodig 'n Termix-bedriener omdat {{why}}. Koppel een en verbind hierdie gasheer daardeur."
+        "needsATermixServerBecause": "{{title}} benodig 'n Termix-bedriener omdat {{why}}. Koppel een en verbind hierdie gasheer daardeur.",
+        "sshCertificate": "SSH-sertifikaat",
+        "thisSignIn": "Hierdie aanmelding",
+        "aSecretManager": "'n Geheimebestuurder-aanmelding",
+        "thisHostUsesASecret": "Die aanmelding vir hierdie gasheer word in 'n geheimebestuurder gehou, wat slegs 'n Termix-bediener kan lees. Koppel een en verbind hierdie gasheer deur dit."
       },
       "chain": {
         "aJumpHostOfThis": "'n Spring-gasheer van hierdie gasheer bestaan nie meer nie."
@@ -738,8 +749,10 @@
       "theHostsOnThisAre": "Die gasheers op hierdie {{deviceWord}} is nog nie oop nie.",
       "thisServerSHostsAre": "Hierdie bediener se gasheer is nie op hierdie {{deviceWord}} nie. Skakel sinkronisering op die bediener aan om vanaf die {{deviceWord}} te verbind.",
       "resolve": {
-        "theSavedLoginIsNot": "Die gestoorde aanmelding vir hierdie gasheer is nie op hierdie {{deviceWord}} nie, dus kan slegs die bediener aanmeld"
-      }
+        "theSavedLoginIsNot": "Die gestoorde aanmelding vir hierdie gasheer is nie op hierdie {{deviceWord}} nie, dus kan slegs die bediener aanmeld",
+        "theSavedLogin": "Die gestoorde aanmelding"
+      },
+      "warpgateNeedsABrowser": "Warpgate vra vir 'n blaaier-aanmelding, wat die {{deviceWord}} slegs in 'n terminaal doen. Verbind hierdie gasheer deur 'n Termix-bediener vir dit."
     },
     "origin": {
       "canTConnect": "Kan nie verbind nie.",
@@ -761,7 +774,8 @@
       "needsToUseIt": "{{title}} benodig {{what}}. {{how}} om dit te gebruik.",
       "needsWhichThisHostCan": "{{title}} benodig {{what}}, wat hierdie gasheer tans nie kan gebruik nie.",
       "thisDevice": "Hierdie {{deviceWord}}",
-      "automatic": "Outomaties"
+      "automatic": "Outomaties",
+      "onlyWorksThroughTheServer": "{{title}} werk slegs deur die Termix-bediener. {{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "Jy is uitgelog van hierdie bediener. Meld aan om daardeur aan te sluit.",
@@ -1015,7 +1029,9 @@
       "useFileBackend": {
         "canTConnect": "Kan nie verbind nie.",
         "couldNotSaveHowThis": "Kon nie stoor hoe hierdie gasheer verbind nie",
-        "thisWayCanTOpen": "Hierdie manier kan nie lêers oopmaak nie"
+        "thisWayCanTOpen": "Hierdie manier kan nie lêers oopmaak nie",
+        "remoteRefused": "Kon nie {{name}} oopmaak oor {{protocol}} nie.",
+        "remoteRefusedHint": "Kontroleer die adres, poort en aanmelding van die gasheer. Die Termix-bediener verbind daaraan, nie hierdie {{deviceWord}} nie."
       }
     },
     "destinationPicker": {
@@ -1155,7 +1171,10 @@
       "files": "Lêers",
       "browseEditAndMoveFiles": "Blader, redigeer en verskuif lêers",
       "files2": "LÊERS",
-      "fileManagerAndTransfers": "Lêerbestuurder en oordragte"
+      "fileManagerAndTransfers": "Lêerbestuurder en oordragte",
+      "filesOver": "Lêe oor {{protocol}}",
+      "filesThroughTheServer": "Lêe, deur die Termix-bediener",
+      "needsAServer": "FTP, WebDAV en SMB werk deur 'n Termix-bediener. Koppel 'n bediener om hierdie lêers oop te maak."
     },
     "transfers": {
       "manager": {
@@ -1224,6 +1243,27 @@
       "home": "Tuis",
       "root": "Wortel",
       "usedBefore": "Voorheen gebruik"
+    },
+    "remoteSection": {
+      "security": "Versleuteling",
+      "securityNone": "Geen",
+      "securityExplicit": "Eksplisiete TLS (FTPS)",
+      "securityImplicit": "Implisiete TLS (FTPS)",
+      "useHttps": "Gebruik HTTPS",
+      "path": "Pad",
+      "pathHint": "Waar WebDAV op die bediener woon. Laat leeg vir die wortel.",
+      "share": "Deel",
+      "shareHint": "Laat leeg om elke deel te lys.",
+      "domain": "Domein",
+      "selfSigned": "Staaf 'n self-ondertekende sertifikaat toe",
+      "selfSignedHint": "Slaan die sertifikaatkontrole oor vir hierdie gasheer",
+      "port": "Poort",
+      "savedLogin": "Meld aan met 'n gestoorde aanmelding gekies in die web-toepassing.",
+      "noLogin": "Geen aanmelding nodig nie",
+      "username": "Gebruikersnaam",
+      "password": "Wagwoord",
+      "unchangedIfBlank": "Onveranderd as leeg",
+      "throughServer": "Die Termix-bediener maak hierdie lêers oop, nie hierdie {{deviceWord}} nie."
     }
   },
   "homepage": {
@@ -2411,7 +2451,9 @@
       "none": "Geen",
       "signsInWithInYour": "Meld aan met {{title}} in jou blaaier deur jou Termix-bedriener. Verbind hierdie gasheer deur die bediener.",
       "needsATermixServerLink": "{{title}} benodig 'n Termix-bedriener. Koppel een om hierdie aanmelding te gebruik.",
-      "isOffOnThisServer": "{{title}} is af op hierdie bediener. Hierdie gasheer behou sy aanmeldinstelling."
+      "isOffOnThisServer": "{{title}} is af op hierdie bediener. Hierdie gasheer behou sy aanmeldinstelling.",
+      "sshCertificate": "SSH-sertifikaat",
+      "certificateProfile": "Sertifikaatprofiel"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "Kon nie geloofsbriewe laai nie",
@@ -2524,7 +2566,8 @@
         "sudoPassword": "Sudo-wagwoord",
         "typedIntoSudoPromptsWhen": "Getik in sudo-aanwysings wanneer die Terminaal-seksie dit inskakel",
         "notSet": "Nie gestel nie",
-        "thisServer": "hierdie bediener"
+        "thisServer": "hierdie bediener",
+        "lookedUpByTheServer": "Die bediener kyk dit op in 'n geheimebestuurder"
       },
       "colorIconField": {
         "color": "Kleur",
@@ -2791,7 +2834,11 @@
     "pinnedDone": "Vasgespyld",
     "unpinnedDone": "Losgemaak",
     "deletedDone": "Verwyder",
-    "filters": "Filters en etikette"
+    "filters": "Filters en etikette",
+    "scanAHostCode": "Skandeer 'n gasheerkode",
+    "notAHostCode": "Dit is nie 'n gasheerkode nie",
+    "filledFromALink": "Invul vanaf 'n skakel. Kontroleer dit voordat jy stoor",
+    "closeTheOpenFormFirst": "Maak die oop vorm eers toe, en maak dan die skakel weer oop"
   },
   "link": {
     "accountSteps": {
@@ -2925,6 +2972,12 @@
       "couldNotOpenThatHost": "Kon nie daardie gasheer oopmaak nie",
       "noHostWithIdOn": "Geen gasheer met id {{hostId}} op {{account}} nie.",
       "isnTLinkedInThe": "{{value}} is nog nie in die app gekoppel nie."
+    },
+    "hostLinks": {
+      "unreadable": "Kan daardie skakel nie lees nie",
+      "connectTo": "Verbind na {{name}}?",
+      "linkAsks": "'n Skakel vra om {{protocol}} na {{target}} oop te maak.",
+      "connect": "Verbind"
     }
   },
   "notifications": {
@@ -3352,7 +3405,9 @@
         "logs": "Logboeke",
         "latestLinesFromThisRun": "Nuutste reëls van hierdie loop, vir foutverslae",
         "pushNotifications": "Stootmeldings",
-        "pushNotificationsDescription": "Waarskuwings van jou bedieners op hierdie foon"
+        "pushNotificationsDescription": "Waarskuwings van jou bedieners op hierdie foon",
+        "keepScreenOn": "Hou die skerm aan",
+        "keepScreenOnDescription": "Terwyl 'n sessie oop is. Gebruik meer batterylewe"
       },
       "sections": {
         "accountsAndSync": "Rekeninge en sinkronisering",
@@ -3881,6 +3936,45 @@
       "noServers": "Koppel 'n bediener om sy waarskuwings hier te kry.",
       "pushHint": "Waarskuwings word deur Expo en Apple of Google gestuur, met hul titel en teks. Kies watter in die Waarskuwingsreëls op die bediener.",
       "pollHint": "Hierdie bou het geen Google-dienste nie, so Termix kyk in die agtergrond na nuwe waarskuwings, ongeveer elke 15 minute."
+    }
+  },
+  "sessionRecording": {
+    "title": "Opnames",
+    "description": "Kyk opgeneemde sessies vanaf jou bediener",
+    "types": {
+      "local": "Plaaslike terminaal",
+      "serial": "Reeks"
+    },
+    "list": {
+      "noHost": "Geen gasheer nie",
+      "live": "Lewend",
+      "onHold": "In wagpos",
+      "hostNotOnServer": "Hierdie gasheer is nie op die bediener nie",
+      "retry": "Probeer weer",
+      "noMatches": "Geen opnames pas nie",
+      "empty": "Nog geen opnames nie",
+      "emptyHint": "Skakel opname aan vir 'n gasheer in sy instellings in die webtoepassing",
+      "search": "Soek gasheer, persoon of tipe",
+      "type": "Tipe",
+      "anyType": "Enige tipe",
+      "started": "Begin",
+      "anyTime": "Enige tyd",
+      "lastDays_one": "Laaste dag",
+      "lastDays_other": "Laaste {{count}} dae",
+      "person": "Persoon",
+      "everyone": "Iedereen",
+      "mine": "Slegs myne",
+      "more": "Wys meer",
+      "loadFailed": "Kon nie die opnames laai nie"
+    },
+    "player": {
+      "loadFailed": "Kon nie hierdie opname laai nie",
+      "rustdesk": "RustDesk-opnames kan nie op die foon afspeel nie. Kyk daarna in die webtoepassing",
+      "position": "Posisie",
+      "play": "Speel",
+      "pause": "Pouseer",
+      "speed": "Spoed {{value}}x",
+      "skipIdle": "Slaan inaktiwiteit oor"
     }
   }
 }

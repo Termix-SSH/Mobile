@@ -226,6 +226,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "Máy chủ này không hiển thị khóa đã ghim, vì vậy trang không được mở."
+    },
+    "sendFile": {
+      "tooBigForThisServer": "Không thể gửi các tệp lớn hơn {{size}} MB đến máy chủ có chứng chỉ khách hàng hoặc khóa được ghim từ {{deviceWord}} này."
     }
   },
   "data": {
@@ -300,6 +303,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "Tính năng {{id}} đã được đăng ký"
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "Đang kết nối qua máy chủ",
+      "theCanTDoIt": "{{title}} chỉ hoạt động từ đó, không phải từ {{deviceWord}}."
     }
   },
   "core": {
@@ -669,7 +676,8 @@
       "typedInputIsOver64": "Dữ liệu nhập vượt quá 64 KB, phần cũ nhất đã bị bỏ",
       "appInTheBackground": "Ứng dụng đang chạy ở nền",
       "appInTheForeground": "Ứng dụng đang ở tiền cảnh",
-      "thisConnectionCanTRun": "Kết nối này không thể chạy lệnh"
+      "thisConnectionCanTRun": "Kết nối này không thể chạy lệnh",
+      "theServerSignsIn": "{{title}} chỉ hoạt động qua máy chủ Termix, nên nó tạo kết nối này"
     },
     "errors": {
       "checkTheAddressAndPort": "Kiểm tra địa chỉ và cổng, cũng như khả năng máy chủ có thể tiếp cận được máy chủ đích.",
@@ -701,12 +709,15 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "SSH agent",
-        "thisHostSignsInWith": "Máy chủ này đăng nhập bằng \"{{authType}}\", cần máy chủ Termix. Hãy liên kết một máy chủ để kết nối.",
-        "thisHostUsesA1password": "Máy chủ này sử dụng tham chiếu 1Password, cần máy chủ Termix có Secret Sources. Hãy liên kết một máy chủ và kết nối máy chủ này thông qua nó.",
+        "thisHostSignsInWith": "Máy chủ này sử dụng phương thức đăng nhập chỉ máy chủ Termix mới thực hiện được. Hãy liên kết một máy chủ và kết nối máy chủ này qua nó.",
         "signInWithFirstOpen": "Đăng nhập bằng {{title}} trước. Mở một terminal đến máy chủ này một lần, sau đó thử lại.",
         "theSignInAndThe": "thông tin đăng nhập và chứng chỉ nằm trên máy chủ",
         "theHasNoSshAgent": "{{deviceWord}} không có SSH agent",
-        "needsATermixServerBecause": "{{title}} cần máy chủ Termix vì {{why}}. Hãy liên kết một máy chủ và kết nối máy chủ này thông qua nó."
+        "needsATermixServerBecause": "{{title}} cần máy chủ Termix vì {{why}}. Hãy liên kết một máy chủ và kết nối máy chủ này thông qua nó.",
+        "sshCertificate": "Chứng chỉ SSH",
+        "thisSignIn": "Đăng nhập này",
+        "aSecretManager": "Đăng nhập bằng trình quản lý bí mật",
+        "thisHostUsesASecret": "Thông tin đăng nhập cho máy chủ này được lưu trong trình quản lý bí mật, chỉ máy chủ Termix mới đọc được. Hãy liên kết một máy chủ và kết nối máy chủ này qua nó."
       },
       "chain": {
         "aJumpHostOfThis": "Một máy chủ trung gian của máy chủ này không còn tồn tại."
@@ -732,8 +743,10 @@
       "theHostsOnThisAre": "Các máy chủ trên {{deviceWord}} này chưa được mở.",
       "thisServerSHostsAre": "Các host của máy chủ này không có trên {{deviceWord}} này. Hãy bật đồng bộ hóa trên máy chủ để kết nối từ {{deviceWord}}.",
       "resolve": {
-        "theSavedLoginIsNot": "Thông tin đăng nhập đã lưu cho host này không có trên {{deviceWord}} này, vì vậy chỉ có máy chủ mới có thể đăng nhập"
-      }
+        "theSavedLoginIsNot": "Thông tin đăng nhập đã lưu cho host này không có trên {{deviceWord}} này, vì vậy chỉ có máy chủ mới có thể đăng nhập",
+        "theSavedLogin": "Thông tin đăng nhập đã lưu"
+      },
+      "warpgateNeedsABrowser": "Warpgate yêu cầu đăng nhập qua trình duyệt, việc này {{deviceWord}} chỉ thực hiện được trong terminal. Hãy kết nối máy chủ này qua máy chủ Termix để thực hiện điều này."
     },
     "origin": {
       "canTConnect": "Không thể kết nối.",
@@ -755,7 +768,8 @@
       "needsToUseIt": "{{title}} cần {{what}}. {{how}} để sử dụng.",
       "needsWhichThisHostCan": "{{title}} cần {{what}}, nhưng máy chủ này hiện không thể sử dụng được.",
       "thisDevice": "{{deviceWord}} này",
-      "automatic": "Tự động"
+      "automatic": "Tự động",
+      "onlyWorksThroughTheServer": "{{title}} chỉ hoạt động qua máy chủ Termix. {{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "Bạn đã đăng xuất khỏi máy chủ này. Đăng nhập để kết nối thông qua nó.",
@@ -1008,7 +1022,9 @@
       "useFileBackend": {
         "canTConnect": "Không thể kết nối.",
         "couldNotSaveHowThis": "Không thể lưu cách kết nối của host này",
-        "thisWayCanTOpen": "Cách này không thể mở tệp"
+        "thisWayCanTOpen": "Cách này không thể mở tệp",
+        "remoteRefused": "Không thể mở {{name}} qua {{protocol}}.",
+        "remoteRefusedHint": "Kiểm tra địa chỉ, cổng và thông tin đăng nhập của máy chủ. Máy chủ Termix sẽ kết nối đến nó, không phải {{deviceWord}} này."
       }
     },
     "destinationPicker": {
@@ -1148,7 +1164,10 @@
       "files": "Tệp",
       "browseEditAndMoveFiles": "Duyệt, chỉnh sửa và di chuyển tệp",
       "files2": "TỆP",
-      "fileManagerAndTransfers": "Trình quản lý tệp và truyền tệp"
+      "fileManagerAndTransfers": "Trình quản lý tệp và truyền tệp",
+      "filesOver": "Tệp qua {{protocol}}",
+      "filesThroughTheServer": "Tệp, qua máy chủ Termix",
+      "needsAServer": "FTP, WebDAV và SMB hoạt động qua máy chủ Termix. Hãy liên kết một máy chủ để mở các tệp này."
     },
     "transfers": {
       "manager": {
@@ -1216,6 +1235,27 @@
       "home": "Trang chủ",
       "root": "Gốc",
       "usedBefore": "Đã dùng trước đó"
+    },
+    "remoteSection": {
+      "security": "Mã hóa",
+      "securityNone": "Không có",
+      "securityExplicit": "TLS rõ ràng (FTPS)",
+      "securityImplicit": "TLS ngầm định (FTPS)",
+      "useHttps": "Sử dụng HTTPS",
+      "path": "Đường dẫn",
+      "pathHint": "Nơi WebDAV tồn tại trên máy chủ. Để trống nếu là thư mục gốc.",
+      "share": "Chia sẻ",
+      "shareHint": "Để trống để liệt kê mọi thư mục chia sẻ.",
+      "domain": "Tên miền",
+      "selfSigned": "Cho phép chứng chỉ tự ký",
+      "selfSignedHint": "Bỏ qua kiểm tra chứng chỉ cho máy chủ này",
+      "port": "Cổng",
+      "savedLogin": "Đăng nhập bằng thông tin đã lưu được chọn trong ứng dụng web.",
+      "noLogin": "Không cần đăng nhập",
+      "username": "Tên người dùng",
+      "password": "Mật khẩu",
+      "unchangedIfBlank": "Không thay đổi nếu để trống",
+      "throughServer": "Máy chủ Termix sẽ mở các tệp này, không phải {{deviceWord}} này."
     }
   },
   "homepage": {
@@ -2397,7 +2437,9 @@
       "none": "Không có",
       "signsInWithInYour": "Đăng nhập bằng {{title}} trong trình duyệt của bạn thông qua máy chủ Termix. Kết nối máy chủ này thông qua máy chủ.",
       "needsATermixServerLink": "{{title}} cần một máy chủ Termix. Liên kết một máy chủ để sử dụng phương thức đăng nhập này.",
-      "isOffOnThisServer": "{{title}} đang tắt trên máy chủ này. Máy chủ này vẫn giữ cài đặt đăng nhập hiện tại."
+      "isOffOnThisServer": "{{title}} đang tắt trên máy chủ này. Máy chủ này vẫn giữ cài đặt đăng nhập hiện tại.",
+      "sshCertificate": "Chứng chỉ SSH",
+      "certificateProfile": "Hồ sơ chứng chỉ"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "Không thể tải thông tin đăng nhập",
@@ -2509,7 +2551,8 @@
         "sudoPassword": "Mật khẩu sudo",
         "typedIntoSudoPromptsWhen": "Được nhập vào các lời nhắc sudo khi phần Terminal bật tính năng này",
         "notSet": "Chưa đặt",
-        "thisServer": "máy chủ này"
+        "thisServer": "máy chủ này",
+        "lookedUpByTheServer": "Máy chủ sẽ tra cứu điều này trong trình quản lý bí mật"
       },
       "colorIconField": {
         "color": "Màu sắc",
@@ -2771,7 +2814,11 @@
     "pinnedDone": "Đã ghim",
     "unpinnedDone": "Đã bỏ ghim",
     "deletedDone": "Đã xóa",
-    "filters": "Bộ lọc và thẻ"
+    "filters": "Bộ lọc và thẻ",
+    "scanAHostCode": "Quét mã máy chủ",
+    "notAHostCode": "Đó không phải là mã máy chủ",
+    "filledFromALink": "Đã điền từ liên kết. Hãy kiểm tra trước khi lưu",
+    "closeTheOpenFormFirst": "Đóng biểu mẫu đang mở trước, sau đó mở liên kết lại"
   },
   "link": {
     "accountSteps": {
@@ -2905,6 +2952,12 @@
       "couldNotOpenThatHost": "Không thể mở máy chủ đó",
       "noHostWithIdOn": "Không tìm thấy máy chủ có id {{hostId}} trên {{account}}.",
       "isnTLinkedInThe": "{{value}} chưa được liên kết trong ứng dụng."
+    },
+    "hostLinks": {
+      "unreadable": "Không thể đọc liên kết đó",
+      "connectTo": "Kết nối đến {{name}}?",
+      "linkAsks": "Một liên kết yêu cầu mở {{protocol}} đến {{target}}.",
+      "connect": "Kết nối"
     }
   },
   "notifications": {
@@ -3332,7 +3385,9 @@
         "logs": "Nhật ký",
         "latestLinesFromThisRun": "Các dòng mới nhất từ lần chạy này, dùng cho báo cáo lỗi",
         "pushNotifications": "Thông báo đẩy",
-        "pushNotificationsDescription": "Cảnh báo từ máy chủ của bạn trên điện thoại này"
+        "pushNotificationsDescription": "Cảnh báo từ máy chủ của bạn trên điện thoại này",
+        "keepScreenOn": "Giữ màn hình sáng",
+        "keepScreenOnDescription": "Khi phiên đang mở. Tiêu tốn nhiều pin hơn"
       },
       "sections": {
         "accountsAndSync": "Tài khoản và đồng bộ",
@@ -3853,6 +3908,44 @@
       "noServers": "Liên kết một máy chủ để nhận cảnh báo của nó ở đây.",
       "pushHint": "Cảnh báo được gửi qua Expo và Apple hoặc Google, với tiêu đề và nội dung của chúng. Chọn những cảnh báo nào trong quy tắc Alerts trên máy chủ.",
       "pollHint": "Phiên bản này không có dịch vụ Google, vì vậy Termix kiểm tra các cảnh báo mới trong nền, khoảng mỗi 15 phút."
+    }
+  },
+  "sessionRecording": {
+    "title": "Bản ghi",
+    "description": "Xem các phiên đã ghi lại từ máy chủ của bạn",
+    "types": {
+      "local": "Terminal cục bộ",
+      "serial": "Serial"
+    },
+    "list": {
+      "noHost": "Không có máy chủ",
+      "live": "Trực tiếp",
+      "onHold": "Đang tạm dừng",
+      "hostNotOnServer": "Máy chủ này không có trên máy chủ",
+      "retry": "Thử lại",
+      "noMatches": "Không có bản ghi nào khớp",
+      "empty": "Chưa có bản ghi nào",
+      "emptyHint": "Bật tính năng ghi lại phiên cho một host trong cài đặt của nó trên ứng dụng web",
+      "search": "Tìm kiếm host, người dùng hoặc loại",
+      "type": "Loại",
+      "anyType": "Mọi loại",
+      "started": "Bắt đầu",
+      "anyTime": "Mọi thời điểm",
+      "lastDays_other": "{{count}} ngày qua",
+      "person": "Người dùng",
+      "everyone": "Tất cả mọi người",
+      "mine": "Chỉ của tôi",
+      "more": "Hiển thị thêm",
+      "loadFailed": "Không thể tải danh sách ghi lại phiên"
+    },
+    "player": {
+      "loadFailed": "Không thể tải bản ghi này",
+      "rustdesk": "Bản ghi RustDesk không thể phát trên điện thoại. Xem nó trên ứng dụng web",
+      "position": "Vị trí",
+      "play": "Phát",
+      "pause": "Tạm dừng",
+      "speed": "Tốc độ {{value}}x",
+      "skipIdle": "Bỏ qua thời gian chờ"
     }
   }
 }

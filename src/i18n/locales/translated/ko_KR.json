@@ -226,6 +226,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "이 서버가 고정된 키를 표시하지 않았으므로 페이지가 열리지 않았습니다."
+    },
+    "sendFile": {
+      "tooBigForThisServer": "이 {{deviceWord}}에서 클라이언트 인증서 또는 고정 키가 있는 서버로는 {{size}}MB가 넘는 파일을 보낼 수 없습니다."
     }
   },
   "data": {
@@ -300,6 +303,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "기능 {{id}}은(는) 이미 등록되어 있습니다."
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "서버를 통해 연결 중",
+      "theCanTDoIt": "{{title}}은(는) {{deviceWord}}가 아닌 서버에서만 작동합니다."
     }
   },
   "core": {
@@ -669,7 +676,8 @@
       "typedInputIsOver64": "입력 내용이 64KB를 초과하여 가장 오래된 부분이 삭제되었습니다.",
       "appInTheBackground": "앱이 백그라운드에서 실행 중",
       "appInTheForeground": "앱이 포그라운드에서 실행 중",
-      "thisConnectionCanTRun": "이 연결에서는 명령어를 실행할 수 없습니다."
+      "thisConnectionCanTRun": "이 연결에서는 명령어를 실행할 수 없습니다.",
+      "theServerSignsIn": "{{title}}은(는) Termix 서버를 통해서만 작동하므로 이 연결을 생성합니다"
     },
     "errors": {
       "checkTheAddressAndPort": "주소와 포트를 확인하고, 서버가 호스트에 도달할 수 있는지 확인하세요.",
@@ -701,12 +709,15 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "SSH 에이전트",
-        "thisHostSignsInWith": "이 호스트는 \"{{authType}}\"으로 로그인하며, Termix 서버가 필요합니다. 연결하려면 서버를 연결하세요.",
-        "thisHostUsesA1password": "이 호스트는 Secret Sources가 있는 Termix 서버가 필요한 1Password 참조를 사용합니다. 서버를 연결하고 이를 통해 호스트에 연결하세요.",
+        "thisHostSignsInWith": "이 호스트는 Termix 서버만 수행할 수 있는 로그인 방식을 사용합니다. 서버를 연결하고 이를 통해 호스트에 연결하세요.",
         "signInWithFirstOpen": "먼저 {{title}}에 로그인하세요. 이 호스트에 대한 터미널을 한 번 열었다가 다시 시도하세요.",
         "theSignInAndThe": "로그인과 인증서는 서버에 있습니다.",
         "theHasNoSshAgent": "{{deviceWord}}에 SSH 에이전트가 없습니다.",
-        "needsATermixServerBecause": "{{title}}은(는) {{why}} 때문에 Termix 서버가 필요합니다. 서버를 연결하고 이를 통해 호스트에 연결하세요."
+        "needsATermixServerBecause": "{{title}}은(는) {{why}} 때문에 Termix 서버가 필요합니다. 서버를 연결하고 이를 통해 호스트에 연결하세요.",
+        "sshCertificate": "SSH 인증서",
+        "thisSignIn": "이 로그인",
+        "aSecretManager": "비밀 관리 도구 로그인",
+        "thisHostUsesASecret": "이 호스트의 로그인 정보는 Termix 서버만 읽을 수 있는 비밀 관리 도구에 저장되어 있습니다. 서버를 연결하고 이를 통해 호스트에 연결하세요."
       },
       "chain": {
         "aJumpHostOfThis": "이 호스트의 점프 호스트가 더 이상 존재하지 않습니다."
@@ -732,8 +743,10 @@
       "theHostsOnThisAre": "이 {{deviceWord}}의 호스트가 아직 열리지 않았습니다.",
       "thisServerSHostsAre": "이 서버의 호스트는 이 {{deviceWord}}에 없습니다. {{deviceWord}}에서 연결하려면 서버에서 동기화를 켜세요.",
       "resolve": {
-        "theSavedLoginIsNot": "이 호스트의 저장된 로그인이 이 {{deviceWord}}에 없으므로 서버에서만 로그인할 수 있습니다"
-      }
+        "theSavedLoginIsNot": "이 호스트의 저장된 로그인이 이 {{deviceWord}}에 없으므로 서버에서만 로그인할 수 있습니다",
+        "theSavedLogin": "저장된 로그인"
+      },
+      "warpgateNeedsABrowser": "Warpgate는 브라우저 로그인을 요청하며, {{deviceWord}}는 터미널에서만 이를 처리합니다. 이를 위해 Termix 서버를 통해 이 호스트에 연결하세요."
     },
     "origin": {
       "canTConnect": "연결할 수 없습니다.",
@@ -755,7 +768,8 @@
       "needsToUseIt": "{{title}}에는 {{what}}이(가) 필요합니다. 사용하려면 {{how}}.",
       "needsWhichThisHostCan": "{{title}}에는 {{what}}이(가) 필요하지만, 현재 이 호스트에서는 사용할 수 없습니다.",
       "thisDevice": "이 {{deviceWord}}",
-      "automatic": "자동"
+      "automatic": "자동",
+      "onlyWorksThroughTheServer": "{{title}}은(는) Termix 서버를 통해서만 작동합니다. {{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "이 서버에서 로그아웃되었습니다. 이를 통해 연결하려면 로그인하세요.",
@@ -1008,7 +1022,9 @@
       "useFileBackend": {
         "canTConnect": "연결할 수 없습니다.",
         "couldNotSaveHowThis": "이 호스트의 연결 방법을 저장할 수 없습니다",
-        "thisWayCanTOpen": "이 방식으로는 파일을 열 수 없습니다"
+        "thisWayCanTOpen": "이 방식으로는 파일을 열 수 없습니다",
+        "remoteRefused": "{{protocol}}을(를) 통해 {{name}}을(를) 열 수 없습니다.",
+        "remoteRefusedHint": "호스트의 주소, 포트 및 로그인 정보를 확인하세요. Termix 서버가 이 호스트에 연결하는 것이지 이 {{deviceWord}}가 연결하는 것이 아닙니다."
       }
     },
     "destinationPicker": {
@@ -1148,7 +1164,10 @@
       "files": "파일",
       "browseEditAndMoveFiles": "파일 탐색, 편집 및 이동",
       "files2": "파일",
-      "fileManagerAndTransfers": "파일 관리자 및 전송"
+      "fileManagerAndTransfers": "파일 관리자 및 전송",
+      "filesOver": "{{protocol}} 파일",
+      "filesThroughTheServer": "Termix 서버를 통한 파일",
+      "needsAServer": "FTP, WebDAV 및 SMB는 Termix 서버를 통해 작동합니다. 이러한 파일을 열려면 서버를 연결하세요."
     },
     "transfers": {
       "manager": {
@@ -1216,6 +1235,27 @@
       "home": "홈",
       "root": "루트",
       "usedBefore": "이전 사용 기록"
+    },
+    "remoteSection": {
+      "security": "암호화",
+      "securityNone": "없음",
+      "securityExplicit": "명시적 TLS (FTPS)",
+      "securityImplicit": "암시적 TLS (FTPS)",
+      "useHttps": "HTTPS 사용",
+      "path": "경로",
+      "pathHint": "서버에서 WebDAV가 위치한 위치입니다. 루트 디렉토리를 사용하려면 비워두세요.",
+      "share": "공유",
+      "shareHint": "모든 공유를 나열하려면 비워두세요.",
+      "domain": "도메인",
+      "selfSigned": "자체 서명 인증서 허용",
+      "selfSignedHint": "이 호스트의 인증서 검증을 건너뜁니다",
+      "port": "포트",
+      "savedLogin": "웹 앱에서 선택한 저장된 로그인으로 로그인합니다.",
+      "noLogin": "로그인 불필요",
+      "username": "사용자 이름",
+      "password": "비밀번호",
+      "unchangedIfBlank": "비어 있으면 변경되지 않음",
+      "throughServer": "이 파일은 이 {{deviceWord}}가 아닌 Termix 서버에서 엽니다."
     }
   },
   "homepage": {
@@ -2396,7 +2436,9 @@
       "none": "없음",
       "signsInWithInYour": "Termix 서버를 통해 브라우저에서 {{title}}으로 로그인합니다. 이 호스트를 서버를 통해 연결하세요.",
       "needsATermixServerLink": "{{title}}에는 Termix 서버가 필요합니다. 이 로그인을 사용하려면 서버를 연결하세요.",
-      "isOffOnThisServer": "이 서버에서 {{title}}이(가) 꺼져 있습니다. 이 호스트는 로그인 설정을 유지합니다."
+      "isOffOnThisServer": "이 서버에서 {{title}}이(가) 꺼져 있습니다. 이 호스트는 로그인 설정을 유지합니다.",
+      "sshCertificate": "SSH 인증서",
+      "certificateProfile": "인증서 프로필"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "신원 정보를 로드할 수 없습니다",
@@ -2508,7 +2550,8 @@
         "sudoPassword": "Sudo 비밀번호",
         "typedIntoSudoPromptsWhen": "터미널 섹션에서 이를 켤 때 sudo 프롬프트에 입력됨",
         "notSet": "설정 안 함",
-        "thisServer": "이 서버"
+        "thisServer": "이 서버",
+        "lookedUpByTheServer": "서버가 비밀 관리 도구에서 이를 조회합니다"
       },
       "colorIconField": {
         "color": "색상",
@@ -2770,7 +2813,11 @@
     "pinnedDone": "고정됨",
     "unpinnedDone": "고정 해제됨",
     "deletedDone": "삭제됨",
-    "filters": "필터 및 태그"
+    "filters": "필터 및 태그",
+    "scanAHostCode": "호스트 코드 스캔",
+    "notAHostCode": "호스트 코드가 아닙니다",
+    "filledFromALink": "링크에서 채워졌습니다. 저장 전에 확인하세요",
+    "closeTheOpenFormFirst": "먼저 열린 양식을 닫은 후 링크를 다시 열어주세요"
   },
   "link": {
     "accountSteps": {
@@ -2904,6 +2951,12 @@
       "couldNotOpenThatHost": "해당 호스트를 열 수 없습니다",
       "noHostWithIdOn": "{{account}}에 id가 {{hostId}}인 호스트가 없습니다.",
       "isnTLinkedInThe": "{{value}}은(는) 아직 앱에 연결되지 않았습니다."
+    },
+    "hostLinks": {
+      "unreadable": "링크를 읽을 수 없습니다",
+      "connectTo": "{{name}}(으)로 연결하시겠습니까?",
+      "linkAsks": "링크가 {{target}}(으)로 {{protocol}}을(를) 열도록 요청합니다.",
+      "connect": "연결"
     }
   },
   "notifications": {
@@ -3331,7 +3384,9 @@
         "logs": "로그",
         "latestLinesFromThisRun": "버그 보고를 위한 이번 실행의 최신 로그 줄",
         "pushNotifications": "푸시 알림",
-        "pushNotificationsDescription": "이 휴대폰에서 서버 알림 받기"
+        "pushNotificationsDescription": "이 휴대폰에서 서버 알림 받기",
+        "keepScreenOn": "화면 켜기 유지",
+        "keepScreenOnDescription": "세션이 열려 있는 동안 유지합니다. 배터리 소모가 더 많습니다"
       },
       "sections": {
         "accountsAndSync": "계정 및 동기화",
@@ -3852,6 +3907,44 @@
       "noServers": "서버를 연결하여 여기서 알림을 받으세요.",
       "pushHint": "알림은 제목과 텍스트와 함께 Expo 및 Apple 또는 Google을 통해 전송됩니다. 서버의 Alerts 규칙에서 표시할 알림을 선택하세요.",
       "pollHint": "이 빌드에는 Google 서비스가 없으므로 Termix는 백그라운드에서 약 15분마다 새 알림을 확인합니다."
+    }
+  },
+  "sessionRecording": {
+    "title": "녹화",
+    "description": "서버에서 녹화된 세션 보기",
+    "types": {
+      "local": "로컬 터미널",
+      "serial": "시리얼"
+    },
+    "list": {
+      "noHost": "호스트 없음",
+      "live": "실시간",
+      "onHold": "대기 중",
+      "hostNotOnServer": "이 호스트는 서버에 없습니다",
+      "retry": "다시 시도",
+      "noMatches": "일치하는 녹화 파일이 없습니다",
+      "empty": "아직 녹화 내역이 없습니다",
+      "emptyHint": "웹 앱에서 호스트 설정을 통해 녹화를 활성화하세요",
+      "search": "호스트, 사용자 또는 유형 검색",
+      "type": "유형",
+      "anyType": "모든 유형",
+      "started": "시작 시간",
+      "anyTime": "모든 시간",
+      "lastDays_other": "최근 {{count}}일",
+      "person": "사용자",
+      "everyone": "모든 사용자",
+      "mine": "내 녹화만",
+      "more": "더 보기",
+      "loadFailed": "녹화 내역을 불러오지 못했습니다"
+    },
+    "player": {
+      "loadFailed": "이 녹화 파일을 불러오지 못했습니다",
+      "rustdesk": "RustDesk 녹화 파일은 모바일 기기에서 재생할 수 없습니다. 웹 앱에서 시청하세요",
+      "position": "위치",
+      "play": "재생",
+      "pause": "일시 정지",
+      "speed": "속도 {{value}}배",
+      "skipIdle": "대기 시간 건너뛰기"
     }
   }
 }

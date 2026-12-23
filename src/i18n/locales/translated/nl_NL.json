@@ -226,6 +226,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "Deze server toonde niet de sleutel waaraan hij is vastgezet, dus de pagina is niet geopend."
+    },
+    "sendFile": {
+      "tooBigForThisServer": "Bestanden groter dan {{size}} MB kunnen niet worden verzonden naar een server met een cliëntcertificaat of een vastgezette sleutel vanaf dit {{deviceWord}}."
     }
   },
   "data": {
@@ -300,6 +303,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "Functie {{id}} is al geregistreerd"
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "Verbinden via de server",
+      "theCanTDoIt": "{{title}} werkt alleen vanaf daar, niet vanaf het {{deviceWord}}."
     }
   },
   "core": {
@@ -675,7 +682,8 @@
       "typedInputIsOver64": "Getypte invoer is groter dan 64 KB, het oudste deel is verwijderd",
       "appInTheBackground": "App op de achtergrond",
       "appInTheForeground": "App op de voorgrond",
-      "thisConnectionCanTRun": "Deze verbinding kan geen opdrachten uitvoeren"
+      "thisConnectionCanTRun": "Deze verbinding kan geen opdrachten uitvoeren",
+      "theServerSignsIn": "{{title}} werkt alleen via de Termix-server, dus maakt deze verbinding"
     },
     "errors": {
       "checkTheAddressAndPort": "Controleer het adres en de poort, en of de server de host kan bereiken.",
@@ -707,12 +715,15 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "SSH-agent",
-        "thisHostSignsInWith": "Deze host logt in met \"{{authType}}\", wat een Termix-server vereist. Koppel er een om te verbinden.",
-        "thisHostUsesA1password": "Deze host gebruikt een 1Password-referentie, wat een Termix-server met Secret Sources vereist. Koppel er een en verbind deze host via die server.",
+        "thisHostSignsInWith": "Deze host gebruikt een aanmelding die alleen een Termix-server kan uitvoeren. Koppel er een en verbind deze host via die server.",
         "signInWithFirstOpen": "Log eerst in met {{title}}. Open eenmaal een terminal naar deze host en probeer het opnieuw.",
         "theSignInAndThe": "het inloggen en het certificaat staan op de server",
         "theHasNoSshAgent": "de {{deviceWord}} heeft geen SSH-agent",
-        "needsATermixServerBecause": "{{title}} vereist een Termix-server omdat {{why}}. Koppel er een en verbind deze host via die server."
+        "needsATermixServerBecause": "{{title}} vereist een Termix-server omdat {{why}}. Koppel er een en verbind deze host via die server.",
+        "sshCertificate": "SSH-certificaat",
+        "thisSignIn": "Deze aanmelding",
+        "aSecretManager": "Een aanmelding via een geheimenbeheerder",
+        "thisHostUsesASecret": "De aanmelding voor deze host wordt bewaard in een geheimenbeheerder, die alleen een Termix-server kan lezen. Koppel er een en verbind deze host via die server."
       },
       "chain": {
         "aJumpHostOfThis": "Een jump host van deze host bestaat niet meer."
@@ -738,8 +749,10 @@
       "theHostsOnThisAre": "De hosts op deze {{deviceWord}} zijn nog niet geopend.",
       "thisServerSHostsAre": "De hosts van deze server staan niet op dit {{deviceWord}}. Schakel synchronisatie in op de server om vanaf dit {{deviceWord}} te verbinden.",
       "resolve": {
-        "theSavedLoginIsNot": "De opgeslagen inloggegevens voor deze host staan niet op dit {{deviceWord}}, dus alleen de server kan inloggen"
-      }
+        "theSavedLoginIsNot": "De opgeslagen inloggegevens voor deze host staan niet op dit {{deviceWord}}, dus alleen de server kan inloggen",
+        "theSavedLogin": "De opgeslagen aanmelding"
+      },
+      "warpgateNeedsABrowser": "Warpgate vraagt om een browseraanmelding, wat het {{deviceWord}} alleen in een terminal doet. Verbind deze host via een Termix-server hiervoor."
     },
     "origin": {
       "canTConnect": "Kan niet verbinden.",
@@ -761,7 +774,8 @@
       "needsToUseIt": "{{title}} heeft {{what}} nodig. {{how}} om het te gebruiken.",
       "needsWhichThisHostCan": "{{title}} heeft {{what}} nodig, wat deze host op dit moment niet kan gebruiken.",
       "thisDevice": "Deze {{deviceWord}}",
-      "automatic": "Automatisch"
+      "automatic": "Automatisch",
+      "onlyWorksThroughTheServer": "{{title}} werkt alleen via de Termix-server. {{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "Je bent uitgelogd bij deze server. Log in om via deze server verbinding te maken.",
@@ -1015,7 +1029,9 @@
       "useFileBackend": {
         "canTConnect": "Kan geen verbinding maken.",
         "couldNotSaveHowThis": "De verbinding van deze host kon niet worden opgeslagen",
-        "thisWayCanTOpen": "Op deze manier kunnen geen bestanden worden geopend"
+        "thisWayCanTOpen": "Op deze manier kunnen geen bestanden worden geopend",
+        "remoteRefused": "Kon {{name}} niet openen via {{protocol}}.",
+        "remoteRefusedHint": "Controleer het adres, de poort en de aanmelding van de host. De Termix-server verbindt ermee, niet dit {{deviceWord}}."
       }
     },
     "destinationPicker": {
@@ -1155,7 +1171,10 @@
       "files": "Bestanden",
       "browseEditAndMoveFiles": "Bladeren, bewerken en verplaatsen van bestanden",
       "files2": "BESTANDEN",
-      "fileManagerAndTransfers": "Bestandsbeheerder en overdrachten"
+      "fileManagerAndTransfers": "Bestandsbeheerder en overdrachten",
+      "filesOver": "Bestanden via {{protocol}}",
+      "filesThroughTheServer": "Bestanden, via de Termix-server",
+      "needsAServer": "FTP, WebDAV en SMB werken via een Termix-server. Koppel een server om deze bestanden te openen."
     },
     "transfers": {
       "manager": {
@@ -1224,6 +1243,27 @@
       "home": "Home",
       "root": "Root",
       "usedBefore": "Voorheen gebruikt"
+    },
+    "remoteSection": {
+      "security": "Versleuteling",
+      "securityNone": "Geen",
+      "securityExplicit": "Expliciete TLS (FTPS)",
+      "securityImplicit": "Impliciete TLS (FTPS)",
+      "useHttps": "HTTPS gebruiken",
+      "path": "Pad",
+      "pathHint": "Waar WebDAV op de server staat. Laat leeg voor de root.",
+      "share": "Share",
+      "shareHint": "Laat leeg om alle shares weer te geven.",
+      "domain": "Domein",
+      "selfSigned": "Zelfondertekend certificaat toestaan",
+      "selfSignedHint": "Slaat de certificaatcontrole over voor deze host",
+      "port": "Poort",
+      "savedLogin": "Meldt zich aan met een opgeslagen aanmelding die in de webapp is gekozen.",
+      "noLogin": "Geen aanmelding nodig",
+      "username": "Gebruikersnaam",
+      "password": "Wachtwoord",
+      "unchangedIfBlank": "Onveranderd als leeg",
+      "throughServer": "De Termix-server opent deze bestanden, niet dit {{deviceWord}}."
     }
   },
   "homepage": {
@@ -2411,7 +2451,9 @@
       "none": "Geen",
       "signsInWithInYour": "Meldt aan met {{title}} in je browser via je Termix-server. Verbind deze host via de server.",
       "needsATermixServerLink": "{{title}} vereist een Termix-server. Koppel er een om deze aanmelding te gebruiken.",
-      "isOffOnThisServer": "{{title}} is uitgeschakeld op deze server. Deze host behoudt zijn aanmeldinstelling."
+      "isOffOnThisServer": "{{title}} is uitgeschakeld op deze server. Deze host behoudt zijn aanmeldinstelling.",
+      "sshCertificate": "SSH-certificaat",
+      "certificateProfile": "Certificaatprofiel"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "Kon referenties niet laden",
@@ -2524,7 +2566,8 @@
         "sudoPassword": "Sudo-wachtwoord",
         "typedIntoSudoPromptsWhen": "Wordt ingevoerd bij sudo-prompten als de sectie Terminal dit inschakelt",
         "notSet": "Niet ingesteld",
-        "thisServer": "deze server"
+        "thisServer": "deze server",
+        "lookedUpByTheServer": "De server zoekt dit op in een geheimenbeheerder"
       },
       "colorIconField": {
         "color": "Kleur",
@@ -2791,7 +2834,11 @@
     "pinnedDone": "Vastgemaakt",
     "unpinnedDone": "Losgemaakt",
     "deletedDone": "Verwijderd",
-    "filters": "Filters en labels"
+    "filters": "Filters en labels",
+    "scanAHostCode": "Een hostcode scannen",
+    "notAHostCode": "Dat is geen hostcode",
+    "filledFromALink": "Ingevuld vanuit een link. Controleer het voordat je opslaat",
+    "closeTheOpenFormFirst": "Sluit eerst het open formulier, en open de link opnieuw"
   },
   "link": {
     "accountSteps": {
@@ -2925,6 +2972,12 @@
       "couldNotOpenThatHost": "Kon die host niet openen",
       "noHostWithIdOn": "Geen host met id {{hostId}} op {{account}}.",
       "isnTLinkedInThe": "{{value}} is nog niet gekoppeld in de app."
+    },
+    "hostLinks": {
+      "unreadable": "Kan die link niet lezen",
+      "connectTo": "Verbinden met {{name}}?",
+      "linkAsks": "Een link vraagt om {{protocol}} naar {{target}} te openen.",
+      "connect": "Verbinden"
     }
   },
   "notifications": {
@@ -3352,7 +3405,9 @@
         "logs": "Logs",
         "latestLinesFromThisRun": "Laatste regels van deze uitvoering, voor bugrapporten",
         "pushNotifications": "Pushmeldingen",
-        "pushNotificationsDescription": "Meldingen van je servers op deze telefoon"
+        "pushNotificationsDescription": "Meldingen van je servers op deze telefoon",
+        "keepScreenOn": "Scherm aan houden",
+        "keepScreenOnDescription": "Terwijl een sessie open is. Verbruikt meer batterij"
       },
       "sections": {
         "accountsAndSync": "Accounts en synchronisatie",
@@ -3881,6 +3936,45 @@
       "noServers": "Koppel een server om de meldingen ervan hier te ontvangen.",
       "pushHint": "Meldingen worden verzonden via Expo en Apple of Google, met hun titel en tekst. Kies welke in de Alerts-regels op de server.",
       "pollHint": "Deze build heeft geen Google-services, dus Termix controleert op de achtergrond op nieuwe meldingen, ongeveer elke 15 minuten."
+    }
+  },
+  "sessionRecording": {
+    "title": "Opnames",
+    "description": "Bekijk opgenomen sessies van je server",
+    "types": {
+      "local": "Lokale terminal",
+      "serial": "Serieel"
+    },
+    "list": {
+      "noHost": "Geen host",
+      "live": "Live",
+      "onHold": "In afwachting",
+      "hostNotOnServer": "Deze host staat niet op de server",
+      "retry": "Opnieuw proberen",
+      "noMatches": "Geen opnames komen overeen",
+      "empty": "Nog geen opnames",
+      "emptyHint": "Schakel opname in voor een host in de instellingen in de webapp",
+      "search": "Zoek op host, persoon of type",
+      "type": "Type",
+      "anyType": "Elk type",
+      "started": "Gestart",
+      "anyTime": "Elk moment",
+      "lastDays_one": "Afgelopen dag",
+      "lastDays_other": "Afgelopen {{count}} dagen",
+      "person": "Persoon",
+      "everyone": "Iedereen",
+      "mine": "Alleen van mij",
+      "more": "Meer tonen",
+      "loadFailed": "Kon de opnames niet laden"
+    },
+    "player": {
+      "loadFailed": "Kon deze opname niet laden",
+      "rustdesk": "RustDesk-opnames kunnen niet op de telefoon worden afgespeeld. Bekijk het in de webapp",
+      "position": "Positie",
+      "play": "Afspelen",
+      "pause": "Pauzeren",
+      "speed": "Snelheid {{value}}x",
+      "skipIdle": "Inactiviteit overslaan"
     }
   }
 }

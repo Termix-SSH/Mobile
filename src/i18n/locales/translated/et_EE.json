@@ -226,6 +226,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "See server ei näidanud oma fikseeritud võtit, seetõttu lehekülge ei avatud."
+    },
+    "sendFile": {
+      "tooBigForThisServer": "Sellel {{deviceWord}}il ei saa saata faile, mis on suuremad kui {{size}} MB, serverile, millel on kliendisertifikaat või fikseeritud võti."
     }
   },
   "data": {
@@ -300,6 +303,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "Funktsioon {{id}} on juba registreeritud"
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "Ühendamine läbi serveri",
+      "theCanTDoIt": "{{title}} töötab ainult sealt, mitte sellelt {{deviceWord}}ilt."
     }
   },
   "core": {
@@ -675,7 +682,8 @@
       "typedInputIsOver64": "Trükitud sisend ületas 64 KB, vanim osa jäeti vahele",
       "appInTheBackground": "Rakendus taustal",
       "appInTheForeground": "Rakendus esiplaanil",
-      "thisConnectionCanTRun": "Selle ühenduse kaudu ei saa käsureakäsku käivitada"
+      "thisConnectionCanTRun": "Selle ühenduse kaudu ei saa käsureakäsku käivitada",
+      "theServerSignsIn": "{{title}} töötab ainult läbi Termixi serveri, seega luuakse see ühendus"
     },
     "errors": {
       "checkTheAddressAndPort": "Kontrolli aadressi ja porti ning veendu, et server suudab hostini jõuda.",
@@ -707,12 +715,15 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "SSH agent",
-        "thisHostSignsInWith": "See host logib sisse kasutades \"{{authType}}\", mis vajab Termix serverit. Ühenda üks, et ühendust luua.",
-        "thisHostUsesA1password": "See host kasutab 1Password viidet, mis vajab Termix serverit koos Secret Sources funktsiooniga. Ühenda server ja ühenda see host selle kaudu.",
+        "thisHostSignsInWith": "See host kasutab sisselogimist, mida suudab teha ainult Termixi server. Ühenda üks server ja ühenda see host läbi selle.",
         "signInWithFirstOpen": "Logi esmalt sisse {{title}}. Ava selle hosti jaoks üks kord terminal ja proovi uuesti.",
         "theSignInAndThe": "sisselogimine ja sertifikaat asuvad serveris",
         "theHasNoSshAgent": "sel {{deviceWord}} puudub SSH agent",
-        "needsATermixServerBecause": "{{title}} vajab Termix serverit, sest {{why}}. Ühenda server ja ühenda see host selle kaudu."
+        "needsATermixServerBecause": "{{title}} vajab Termix serverit, sest {{why}}. Ühenda server ja ühenda see host selle kaudu.",
+        "sshCertificate": "SSH-sertifikaat",
+        "thisSignIn": "See sisselogimine",
+        "aSecretManager": "Salajaste halduri sisselogimine",
+        "thisHostUsesASecret": "Selle hosti sisselogimisandmed hoitakse salajaste halduris, mida suudab lugeda ainult Termixi server. Ühenda üks server ja ühenda see host läbi selle."
       },
       "chain": {
         "aJumpHostOfThis": "Selle hosti hüppemaja ei eksisteeri enam."
@@ -738,8 +749,10 @@
       "theHostsOnThisAre": "Selle {{deviceWord}} hostid pole veel avatud.",
       "thisServerSHostsAre": "Selle serveri hostid ei ole sellel {{deviceWord}}. Ühendamiseks {{deviceWord}}-ilt lülitage serveril sisse sünkroonimine.",
       "resolve": {
-        "theSavedLoginIsNot": "Selle peremeasarvuti salvestatud sisselogimisandmed ei ole sellel {{deviceWord}}, seega saab sisse logida ainult serveri kaudu"
-      }
+        "theSavedLoginIsNot": "Selle peremeasarvuti salvestatud sisselogimisandmed ei ole sellel {{deviceWord}}, seega saab sisse logida ainult serveri kaudu",
+        "theSavedLogin": "Salvestatud sisselogimine"
+      },
+      "warpgateNeedsABrowser": "Warpgate küsib brauseri kaudu sisselogimist, mida {{deviceWord}} teeb ainult terminalis. Ühenda see host läbi Termixi serveri."
     },
     "origin": {
       "canTConnect": "Ühendust ei saa luua.",
@@ -761,7 +774,8 @@
       "needsToUseIt": "{{title}} vajab {{what}}. {{how}}, et seda kasutada.",
       "needsWhichThisHostCan": "{{title}} vajab {{what}}, mida see majutis praegu kasutada ei saa.",
       "thisDevice": "See {{deviceWord}}",
-      "automatic": "Automaatne"
+      "automatic": "Automaatne",
+      "onlyWorksThroughTheServer": "{{title}} töötab ainult läbi Termixi serveri. {{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "Oled sellelt serverilt välja logitud. Logi sisse, et selle kaudu ühenduda.",
@@ -1015,7 +1029,9 @@
       "useFileBackend": {
         "canTConnect": "Ühenduse loomine ebaõnnestus.",
         "couldNotSaveHowThis": "Selle hosti ühenduse salvestamine ebaõnnestus",
-        "thisWayCanTOpen": "Selle viisiga ei saa faile avada"
+        "thisWayCanTOpen": "Selle viisiga ei saa faile avada",
+        "remoteRefused": "{{name}} avamine protokolliga {{protocol}} ei õnnestunud.",
+        "remoteRefusedHint": "Kontrolli hosti aadressi, porti ja sisselogimisandmeid. Termixi server ühendub sellega, mitte see {{deviceWord}}."
       }
     },
     "destinationPicker": {
@@ -1155,7 +1171,10 @@
       "files": "Failid",
       "browseEditAndMoveFiles": "Sirvi, muuda ja liiguta faile",
       "files2": "FAILID",
-      "fileManagerAndTransfers": "Failihaldur ja ülekanded"
+      "fileManagerAndTransfers": "Failihaldur ja ülekanded",
+      "filesOver": "Failid protokolliga {{protocol}}",
+      "filesThroughTheServer": "Failid läbi Termixi serveri",
+      "needsAServer": "FTP, WebDAV ja SMB töötavad läbi Termixi serveri. Ühenda server, et avada need failid."
     },
     "transfers": {
       "manager": {
@@ -1224,6 +1243,27 @@
       "home": "Kodu",
       "root": "Root",
       "usedBefore": "Varasemalt kasutatud"
+    },
+    "remoteSection": {
+      "security": "Krüpteerimine",
+      "securityNone": "Puudub",
+      "securityExplicit": "Ekspliitselt TLS (FTPS)",
+      "securityImplicit": "Implitsiitselt TLS (FTPS)",
+      "useHttps": "Kasuta HTTPS-i",
+      "path": "Asukoht",
+      "pathHint": "Kus WebDAV serveris asub. Jäta tühjaks, kui kasutatakse juurt.",
+      "share": "Jagamine",
+      "shareHint": "Jäta tühjaks, et näidata kõiki jagamisi.",
+      "domain": "Domeen",
+      "selfSigned": "Luba isesertifitseeritud sertifikaat",
+      "selfSignedHint": "Jätab selle hosti sertifikaadi kontrolli vahele",
+      "port": "Port",
+      "savedLogin": "Logib sisse veebirakenduses valitud salvestatud sisselogimisandmetega.",
+      "noLogin": "Sisselogimine pole vajalik",
+      "username": "Kasutajanimi",
+      "password": "Parool",
+      "unchangedIfBlank": "Muutumatu, kui tühi",
+      "throughServer": "Need failid avab Termixi server, mitte see {{deviceWord}}."
     }
   },
   "homepage": {
@@ -2411,7 +2451,9 @@
       "none": "Puudub",
       "signsInWithInYour": "Sisselogimine toimub brauseris läbi Termixi serveri, kasutades {{title}}. Ühenda see host serveri kaudu.",
       "needsATermixServerLink": "{{title}} nõuab Termixi serverit. Ühenda üks, et kasutada seda sisselogimist.",
-      "isOffOnThisServer": "{{title}} on sellel serveril välja lülitatud. See host säilitab oma sisselogimise seadete."
+      "isOffOnThisServer": "{{title}} on sellel serveril välja lülitatud. See host säilitab oma sisselogimise seadete.",
+      "sshCertificate": "SSH-sertifikaat",
+      "certificateProfile": "Sertifikaadi profiil"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "Logimisandmeid ei õnnestunud laadida",
@@ -2524,7 +2566,8 @@
         "sudoPassword": "Sudo parool",
         "typedIntoSudoPromptsWhen": "Sisestatakse sudo küsimistesse, kui Terminaali jaotus selle lubab",
         "notSet": "Määramata",
-        "thisServer": "see server"
+        "thisServer": "see server",
+        "lookedUpByTheServer": "Server otsib seda salajaste haldurist"
       },
       "colorIconField": {
         "color": "Värv",
@@ -2791,7 +2834,11 @@
     "pinnedDone": "Kinnitatud",
     "unpinnedDone": "Kinnitamine eemaldatud",
     "deletedDone": "Kustutatud",
-    "filters": "Filtrid ja sildid"
+    "filters": "Filtrid ja sildid",
+    "scanAHostCode": "Skaneeri hosti kood",
+    "notAHostCode": "See ei ole hosti kood",
+    "filledFromALink": "Täidetud lingilt. Kontrolli enne salvestamist",
+    "closeTheOpenFormFirst": "Sulge avatud vorm ja ava link uuesti"
   },
   "link": {
     "accountSteps": {
@@ -2925,6 +2972,12 @@
       "couldNotOpenThatHost": "Seda peremeesmasinat ei õnnestunud avada",
       "noHostWithIdOn": "Peremeesmasinat id-ga {{hostId}} ei leitud kontolt {{account}}.",
       "isnTLinkedInThe": "{{value}} pole veel rakenduses seotud."
+    },
+    "hostLinks": {
+      "unreadable": "Seda linki ei saa lugeda",
+      "connectTo": "Ühendada {{name}}-ga?",
+      "linkAsks": "Link küsib luba avada {{protocol}} ühendus sihtmärgiga {{target}}.",
+      "connect": "Ühenda"
     }
   },
   "notifications": {
@@ -3352,7 +3405,9 @@
         "logs": "Logid",
         "latestLinesFromThisRun": "Viimased read selle käivitusest, veearuannete jaoks",
         "pushNotifications": "Push-teavitused",
-        "pushNotificationsDescription": "Sinu serverite hoiatused sellel telefonil"
+        "pushNotificationsDescription": "Sinu serverite hoiatused sellel telefonil",
+        "keepScreenOn": "Hoia ekraan sisse lülitatuna",
+        "keepScreenOnDescription": "Kui sessioon on avatud. Kasutab rohkem akut"
       },
       "sections": {
         "accountsAndSync": "Kontod ja sünkroonimine",
@@ -3881,6 +3936,45 @@
       "noServers": "Ühenda server, et saada selle hoiatused siia.",
       "pushHint": "Hoiatused saadetakse Expo ja Apple'i või Google'i kaudu koos nende pealkirja ja tekstiga. Vali, millised neist serveri Alerts reeglites.",
       "pollHint": "Selles versioonis pole Google'i teenuseid, seega kontrollib Termix uusi hoiatusi taustal umbes iga 15 minuti tagant."
+    }
+  },
+  "sessionRecording": {
+    "title": "Salvestused",
+    "description": "Vaata serverist salvestatud sessioone",
+    "types": {
+      "local": "Lokaalne terminal",
+      "serial": "Seeria"
+    },
+    "list": {
+      "noHost": "Host puudub",
+      "live": "Otse",
+      "onHold": "Ootel",
+      "hostNotOnServer": "See host ei asu serveris",
+      "retry": "Proovi uuesti",
+      "noMatches": "Ühtegi salvestust ei leitud",
+      "empty": "Salvestusi veel pole",
+      "emptyHint": "Lülita sisse salvestamine hosti seadetes veebirakenduses",
+      "search": "Otsi hosti, inimest või tüüpi",
+      "type": "Tüüp",
+      "anyType": "Suvaline tüüp",
+      "started": "Alustatud",
+      "anyTime": "Suvaline aeg",
+      "lastDays_one": "Eelmine päev",
+      "lastDays_other": "Viimased {{count}} päeva",
+      "person": "Isik",
+      "everyone": "Kõik",
+      "mine": "Ainult minu",
+      "more": "Kuva rohkem",
+      "loadFailed": "Salvestusi ei õnnestunud laadida"
+    },
+    "player": {
+      "loadFailed": "Seda salvestist ei õnnestunud laadida",
+      "rustdesk": "RustDeski salvestisi ei saa telefonis esitada. Vaata seda veebirakenduses",
+      "position": "Asukoht",
+      "play": "Esita",
+      "pause": "Paus",
+      "speed": "Kiirus {{value}}x",
+      "skipIdle": "Jäta vahele ooteaeg"
     }
   }
 }

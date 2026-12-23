@@ -226,6 +226,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "此伺服器未顯示其固定的金鑰，因此未開啟頁面。"
+    },
+    "sendFile": {
+      "tooBigForThisServer": "無法從這個 {{deviceWord}} 將超過 {{size}} MB 的檔案傳送至使用用戶端憑證或固定金鑰的伺服器。"
     }
   },
   "data": {
@@ -300,6 +303,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "功能 {{id}} 已註冊"
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "透過伺服器連線",
+      "theCanTDoIt": "{{title}} 僅能在該處運作，無法在 {{deviceWord}} 上運作。"
     }
   },
   "core": {
@@ -669,7 +676,8 @@
       "typedInputIsOver64": "輸入內容超過 64 KB，已遺失最早的部分",
       "appInTheBackground": "應用程式在背景執行",
       "appInTheForeground": "應用程式在前台執行",
-      "thisConnectionCanTRun": "此連線無法執行指令"
+      "thisConnectionCanTRun": "此連線無法執行指令",
+      "theServerSignsIn": "{{title}} 僅能透過 Termix 伺服器運作，因此會建立此連線"
     },
     "errors": {
       "checkTheAddressAndPort": "請檢查位址與通訊埠，並確認伺服器能連線至主機。",
@@ -701,12 +709,15 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "SSH agent",
-        "thisHostSignsInWith": "此主機使用「{{authType}}」登入，需要 Termix 伺服器。請連結一個伺服器以進行連線。",
-        "thisHostUsesA1password": "此主機使用 1Password 參考，需要具有 Secret Sources 功能的 Termix 伺服器。請連結一個伺服器，並透過它連線至此主機。",
+        "thisHostSignsInWith": "此主機使用的登入方式僅有 Termix 伺服器支援。請連結一台伺服器，並透過它連線至此主機。",
         "signInWithFirstOpen": "請先使用 {{title}} 登入。開啟一次至此主機的終端機，然後再試一次。",
         "theSignInAndThe": "登入與憑證位於伺服器上",
         "theHasNoSshAgent": "此 {{deviceWord}} 沒有 SSH agent",
-        "needsATermixServerBecause": "{{title}} 需要 Termix 伺服器，因為 {{why}}。請連結一個伺服器，並透過它連線至此主機。"
+        "needsATermixServerBecause": "{{title}} 需要 Termix 伺服器，因為 {{why}}。請連結一個伺服器，並透過它連線至此主機。",
+        "sshCertificate": "SSH 憑證",
+        "thisSignIn": "此登入方式",
+        "aSecretManager": "密碼管理員登入",
+        "thisHostUsesASecret": "此主機的登入資訊儲存於密碼管理員中，僅有 Termix 伺服器可讀取。請連結一台伺服器，並透過它連線至此主機。"
       },
       "chain": {
         "aJumpHostOfThis": "此主機的跳板主機已不存在。"
@@ -732,8 +743,10 @@
       "theHostsOnThisAre": "此 {{deviceWord}} 上的主機尚未開啟。",
       "thisServerSHostsAre": "此伺服器的主機不在這個 {{deviceWord}} 上。請在伺服器上開啟同步功能，以便從 {{deviceWord}} 連線。",
       "resolve": {
-        "theSavedLoginIsNot": "此主機的已儲存登入資訊不在這個 {{deviceWord}} 上，因此只有伺服器可以登入"
-      }
+        "theSavedLoginIsNot": "此主機的已儲存登入資訊不在這個 {{deviceWord}} 上，因此只有伺服器可以登入",
+        "theSavedLogin": "已儲存的登入資訊"
+      },
+      "warpgateNeedsABrowser": "Warpgate 要求使用瀏覽器登入，而 {{deviceWord}} 僅能在終端機中執行此操作。請透過 Termix 伺服器連線至此主機以完成此操作。"
     },
     "origin": {
       "canTConnect": "無法連線。",
@@ -755,7 +768,8 @@
       "needsToUseIt": "{{title}} 需要 {{what}}。{{how}} 以使用它。",
       "needsWhichThisHostCan": "{{title}} 需要 {{what}}，但此主機目前無法使用。",
       "thisDevice": "此 {{deviceWord}}",
-      "automatic": "自動"
+      "automatic": "自動",
+      "onlyWorksThroughTheServer": "{{title}} 僅能透過 Termix 伺服器運作。{{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "您已登出此伺服器。請登入以透過它連線。",
@@ -1007,7 +1021,9 @@
       "useFileBackend": {
         "canTConnect": "無法連線。",
         "couldNotSaveHowThis": "無法儲存此主機的連線方式",
-        "thisWayCanTOpen": "此方式無法開啟檔案"
+        "thisWayCanTOpen": "此方式無法開啟檔案",
+        "remoteRefused": "無法透過 {{protocol}} 開啟 {{name}}。",
+        "remoteRefusedHint": "請檢查主機的位址、埠號與登入資訊。是由 Termix 伺服器連線至該主機，而非這個 {{deviceWord}}。"
       }
     },
     "destinationPicker": {
@@ -1147,7 +1163,10 @@
       "files": "檔案",
       "browseEditAndMoveFiles": "瀏覽、編輯與移動檔案",
       "files2": "檔案",
-      "fileManagerAndTransfers": "檔案管理器與傳輸"
+      "fileManagerAndTransfers": "檔案管理器與傳輸",
+      "filesOver": "透過 {{protocol}} 的檔案",
+      "filesThroughTheServer": "檔案（透過 Termix 伺服器）",
+      "needsAServer": "FTP、WebDAV 與 SMB 需透過 Termix 伺服器運作。請連結一台伺服器以開啟這些檔案。"
     },
     "transfers": {
       "manager": {
@@ -1215,6 +1234,27 @@
       "home": "主目錄",
       "root": "根目錄",
       "usedBefore": "曾使用過"
+    },
+    "remoteSection": {
+      "security": "加密",
+      "securityNone": "無",
+      "securityExplicit": "明確式 TLS (FTPS)",
+      "securityImplicit": "隱含式 TLS (FTPS)",
+      "useHttps": "使用 HTTPS",
+      "path": "路徑",
+      "pathHint": "WebDAV 在伺服器上的位置。留空表示根目錄。",
+      "share": "共用資源",
+      "shareHint": "留空以列出所有共用資源。",
+      "domain": "網域",
+      "selfSigned": "允許自我簽署憑證",
+      "selfSignedHint": "跳過此主機的憑證檢查",
+      "port": "埠號",
+      "savedLogin": "使用在網頁應用程式中選取的已儲存登入資訊進行登入。",
+      "noLogin": "無需登入",
+      "username": "使用者名稱",
+      "password": "密碼",
+      "unchangedIfBlank": "留空則保持不變",
+      "throughServer": "這些檔案由 Termix 伺服器開啟，而非這個 {{deviceWord}}。"
     }
   },
   "homepage": {
@@ -2396,7 +2436,9 @@
       "none": "無",
       "signsInWithInYour": "透過您的 Termix 伺服器，在瀏覽器中使用 {{title}} 登入。請透過伺服器連線至此主機。",
       "needsATermixServerLink": "{{title}} 需要 Termix 伺服器。請連結一個伺服器以使用此登入方式。",
-      "isOffOnThisServer": "此伺服器上的 {{title}} 已關閉。此主機將保留其登入設定。"
+      "isOffOnThisServer": "此伺服器上的 {{title}} 已關閉。此主機將保留其登入設定。",
+      "sshCertificate": "SSH 憑證",
+      "certificateProfile": "憑證設定檔"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "無法載入憑證",
@@ -2508,7 +2550,8 @@
         "sudoPassword": "Sudo 密碼",
         "typedIntoSudoPromptsWhen": "當終端機區段開啟此功能時，會輸入至 sudo 提示中",
         "notSet": "未設定",
-        "thisServer": "此伺服器"
+        "thisServer": "此伺服器",
+        "lookedUpByTheServer": "伺服器會在密碼管理員中查詢此資訊"
       },
       "colorIconField": {
         "color": "顏色",
@@ -2770,7 +2813,11 @@
     "pinnedDone": "已釘選",
     "unpinnedDone": "已取消釘選",
     "deletedDone": "已刪除",
-    "filters": "篩選器與標籤"
+    "filters": "篩選器與標籤",
+    "scanAHostCode": "掃描主機代碼",
+    "notAHostCode": "這不是有效的主機代碼",
+    "filledFromALink": "已從連結填入內容。儲存前請確認無誤",
+    "closeTheOpenFormFirst": "請先關閉開啟中的表單，然後再次開啟連結"
   },
   "link": {
     "accountSteps": {
@@ -2904,6 +2951,12 @@
       "couldNotOpenThatHost": "無法開啟該主機",
       "noHostWithIdOn": "{{account}} 上沒有 ID 為 {{hostId}} 的主機。",
       "isnTLinkedInThe": "{{value}} 尚未在應用程式中連結。"
+    },
+    "hostLinks": {
+      "unreadable": "無法讀取該連結",
+      "connectTo": "要連線至 {{name}} 嗎？",
+      "linkAsks": "連結要求開啟至 {{target}} 的 {{protocol}}。",
+      "connect": "連線"
     }
   },
   "notifications": {
@@ -3331,7 +3384,9 @@
         "logs": "記錄",
         "latestLinesFromThisRun": "本次執行的最新記錄行，用於錯誤回報",
         "pushNotifications": "推送通知",
-        "pushNotificationsDescription": "來自您伺服器的此手機警示"
+        "pushNotificationsDescription": "來自您伺服器的此手機警示",
+        "keepScreenOn": "保持螢幕開啟",
+        "keepScreenOnDescription": "當工作階段開啟時。會消耗更多電量"
       },
       "sections": {
         "accountsAndSync": "帳戶與同步",
@@ -3852,6 +3907,44 @@
       "noServers": "連結伺服器以在此處接收其警示。",
       "pushHint": "警示會透過 Expo 以及 Apple 或 Google 傳送，並包含其標題與文字。您可以在伺服器的 Alerts 規則中選擇要接收的項目。",
       "pollHint": "此版本沒有 Google 服務，因此 Termix 會在背景檢查新的警示，大約每 15 分鐘一次。"
+    }
+  },
+  "sessionRecording": {
+    "title": "錄製內容",
+    "description": "觀看來自您伺服器的錄製工作階段",
+    "types": {
+      "local": "本機終端機",
+      "serial": "序列埠"
+    },
+    "list": {
+      "noHost": "無主機",
+      "live": "即時",
+      "onHold": "暫停中",
+      "hostNotOnServer": "此主機不在伺服器上",
+      "retry": "再試一次",
+      "noMatches": "沒有符合的錄製內容",
+      "empty": "尚無錄製檔案",
+      "emptyHint": "請在網頁版應用程式中，於主機設定開啟錄製功能",
+      "search": "搜尋主機、人員或類型",
+      "type": "類型",
+      "anyType": "所有類型",
+      "started": "開始時間",
+      "anyTime": "不限時間",
+      "lastDays_other": "最近 {{count}} 天",
+      "person": "人員",
+      "everyone": "所有人",
+      "mine": "僅我的",
+      "more": "顯示更多",
+      "loadFailed": "無法載入錄製檔案"
+    },
+    "player": {
+      "loadFailed": "無法載入此錄製檔案",
+      "rustdesk": "RustDesk 錄製檔案無法在手機上播放，請前往網頁版應用程式觀看",
+      "position": "位置",
+      "play": "播放",
+      "pause": "暫停",
+      "speed": "速度 {{value}}x",
+      "skipIdle": "跳過閒置"
     }
   }
 }
