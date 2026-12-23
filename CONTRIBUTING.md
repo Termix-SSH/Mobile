@@ -7,6 +7,11 @@ Termix Mobile is the iOS and Android app for [Termix](https://github.com/Termix-
 - [Node.js](https://nodejs.org/en/download/) (built with v24)
 - [NPM](https://docs.npmjs.com/downloading-and-installing-node-js-and-npm)
 - [Git](https://git-scm.com/downloads)
+- For Android: JDK 17 and Android Studio. For iOS: a Mac with Xcode
+
+`package.json` and `package-lock.json` list the libraries. The SSH engine and the terminal engine are native code that
+prebuild downloads, pinned by hash. Rust, `cargo-ndk` and the Android NDK are needed only to change the SSH engine in
+`modules/termix-ssh`. Release builds are in `.github/workflows/app.yml`.
 
 ## Installation
 
@@ -113,7 +118,14 @@ All text in the app comes from `src/i18n/locales/en.json`. Other languages are t
 npm run verify
 ```
 
-This runs the type check, lint, format check and tests. `npm test` runs only the tests.
+This runs the type check, lint, format check and tests. `npm test` runs only the tests. The same checks run on every
+pull request (CI). The SSH engine and native build workflows run when their folders change. A failed check shows the
+reason in its log.
+
+Every new feature and every bug fix adds or updates a test.
+
+By contributing you agree that your work is licensed under Apache 2.0 and that you have the right to give it. How
+dependencies and scan findings are handled is in the [dependency policy](https://docs.termix.site/security/dependencies).
 
 ## Making a change
 

@@ -1,0 +1,279 @@
+{
+  "@context": "https://openvex.dev/ns/v0.2.0",
+  "@id": "https://github.com/Termix-SSH/Mobile/blob/main/openvex.json",
+  "author": "Termix maintainers",
+  "timestamp": "2026-12-22T00:00:00Z",
+  "version": 1,
+  "statements": [
+    {
+      "vulnerability": {
+        "name": "GHSA-2xp8-p559-r942"
+      },
+      "products": [
+        {
+          "@id": "pkg:github/Termix-SSH/Mobile",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/css-what@6.2.2"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "Only css-select inside react-native-svg uses it, for its CSS styling components. The app imports none of them."
+    },
+    {
+      "vulnerability": {
+        "name": "GHSA-42h4-gpjh-8xhf"
+      },
+      "products": [
+        {
+          "@id": "pkg:github/Termix-SSH/Mobile",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/domutils@3.2.2"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "Only css-select inside react-native-svg uses it, for its CSS styling components. The app imports none of them."
+    },
+    {
+      "vulnerability": {
+        "name": "GHSA-4x64-245j-54h4"
+      },
+      "products": [
+        {
+          "@id": "pkg:github/Termix-SSH/Mobile",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/css-what@6.2.2"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "Only css-select inside react-native-svg uses it, for its CSS styling components. The app imports none of them."
+    },
+    {
+      "vulnerability": {
+        "name": "GHSA-5pwf-qwq7-cwxj"
+      },
+      "products": [
+        {
+          "@id": "pkg:github/Termix-SSH/Mobile",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/domutils@3.2.2"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "Only css-select inside react-native-svg uses it, for its CSS styling components. The app imports none of them."
+    },
+    {
+      "vulnerability": {
+        "name": "GHSA-67mh-4wv8-2f99"
+      },
+      "products": [
+        {
+          "@id": "pkg:github/Termix-SSH/Mobile",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/esbuild"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "esbuild 0.18 is inside drizzle-kit, a dev tool that never starts the esbuild dev server."
+    },
+    {
+      "vulnerability": {
+        "name": "GHSA-67qx-9g9r-35qr"
+      },
+      "products": [
+        {
+          "@id": "pkg:github/Termix-SSH/Mobile",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/domutils@3.2.2"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "Only css-select inside react-native-svg uses it, for its CSS styling components. The app imports none of them."
+    },
+    {
+      "vulnerability": {
+        "name": "GHSA-9j36-46c5-8qff"
+      },
+      "products": [
+        {
+          "@id": "pkg:github/Termix-SSH/Mobile",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/css-what@6.2.2"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "Only css-select inside react-native-svg uses it, for its CSS styling components. The app imports none of them."
+    },
+    {
+      "vulnerability": {
+        "name": "GHSA-f3vc-4w2g-4762"
+      },
+      "products": [
+        {
+          "@id": "pkg:github/Termix-SSH/Mobile",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/domutils@3.2.2"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "Only css-select inside react-native-svg uses it, for its CSS styling components. The app imports none of them."
+    },
+    {
+      "vulnerability": {
+        "name": "GHSA-mrhx-c7xc-m3w5"
+      },
+      "products": [
+        {
+          "@id": "pkg:github/Termix-SSH/Mobile",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/zod@4.6.7"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_cannot_be_controlled_by_adversary",
+      "impact_statement": "zod 3 is inside @expo/cli, a dev tool that only validates its own config. The app uses zod 4.6.7."
+    },
+    {
+      "vulnerability": {
+        "name": "GHSA-pvqx-4ghw-x6gp"
+      },
+      "products": [
+        {
+          "@id": "pkg:github/Termix-SSH/Mobile",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/domutils@3.2.2"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "Only css-select inside react-native-svg uses it, for its CSS styling components. The app imports none of them."
+    },
+    {
+      "vulnerability": {
+        "name": "GHSA-qr28-fpjm-wq7f"
+      },
+      "products": [
+        {
+          "@id": "pkg:github/Termix-SSH/Mobile",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/decode-uri-component@0.2.2"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_cannot_be_controlled_by_adversary",
+      "impact_statement": "decode-uri-component 0.2 comes from expo-router's query-string 7 and only sees links opened on the phone itself. The fixed 0.5 is ESM only and query-string 7 can't load it."
+    },
+    {
+      "vulnerability": {
+        "name": "GHSA-qx47-vpjg-465w"
+      },
+      "products": [
+        {
+          "@id": "pkg:github/Termix-SSH/Mobile",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/domutils@3.2.2"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "Only css-select inside react-native-svg uses it, for its CSS styling components. The app imports none of them."
+    },
+    {
+      "vulnerability": {
+        "name": "GHSA-rwwr-mcmf-whxp"
+      },
+      "products": [
+        {
+          "@id": "pkg:github/Termix-SSH/Mobile",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/plist@3.1.1"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_cannot_be_controlled_by_adversary",
+      "impact_statement": "Only Expo config plugins use it at build time, on project files we write. It is not in the app."
+    },
+    {
+      "vulnerability": {
+        "name": "GHSA-vcc3-ghjq-m6fr"
+      },
+      "products": [
+        {
+          "@id": "pkg:github/Termix-SSH/Mobile",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/decode-uri-component@0.2.2"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_cannot_be_controlled_by_adversary",
+      "impact_statement": "Same decode-uri-component 0.2 as above, fixed only in the ESM only 0.5."
+    },
+    {
+      "vulnerability": {
+        "name": "GHSA-wp8c-jm64-5g84"
+      },
+      "products": [
+        {
+          "@id": "pkg:github/Termix-SSH/Mobile",
+          "subcomponents": [
+            {
+              "@id": "pkg:npm/parse5@7.3.0"
+            }
+          ]
+        }
+      ],
+      "status": "not_affected",
+      "justification": "vulnerable_code_not_in_execute_path",
+      "impact_statement": "Only the jsdom test environment uses it. It is not in the app."
+    }
+  ]
+}

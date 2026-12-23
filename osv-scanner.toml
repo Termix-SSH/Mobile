@@ -17,3 +17,58 @@ reason = "esbuild 0.18 is inside drizzle-kit, a dev tool that never starts the e
 id = "GHSA-mrhx-c7xc-m3w5"
 ignoreUntil = 2027-02-15
 reason = "zod 3 is inside @expo/cli, a dev tool that only validates its own config. The app uses zod 4.6.7."
+
+[[IgnoredVulns]]
+id = "GHSA-2xp8-p559-r942"
+ignoreUntil = 2027-03-31
+reason = "Only css-select inside react-native-svg uses it, for its CSS styling components. The app imports none of them."
+
+[[IgnoredVulns]]
+id = "GHSA-4x64-245j-54h4"
+ignoreUntil = 2027-03-31
+reason = "Only css-select inside react-native-svg uses it, for its CSS styling components. The app imports none of them."
+
+[[IgnoredVulns]]
+id = "GHSA-9j36-46c5-8qff"
+ignoreUntil = 2027-03-31
+reason = "Only css-select inside react-native-svg uses it, for its CSS styling components. The app imports none of them."
+
+[[IgnoredVulns]]
+id = "GHSA-42h4-gpjh-8xhf"
+ignoreUntil = 2027-03-31
+reason = "Only css-select inside react-native-svg uses it, for its CSS styling components. The app imports none of them."
+
+[[IgnoredVulns]]
+id = "GHSA-5pwf-qwq7-cwxj"
+ignoreUntil = 2027-03-31
+reason = "Only css-select inside react-native-svg uses it, for its CSS styling components. The app imports none of them."
+
+[[IgnoredVulns]]
+id = "GHSA-67qx-9g9r-35qr"
+ignoreUntil = 2027-03-31
+reason = "Only css-select inside react-native-svg uses it, for its CSS styling components. The app imports none of them."
+
+[[IgnoredVulns]]
+id = "GHSA-f3vc-4w2g-4762"
+ignoreUntil = 2027-03-31
+reason = "Only css-select inside react-native-svg uses it, for its CSS styling components. The app imports none of them."
+
+[[IgnoredVulns]]
+id = "GHSA-pvqx-4ghw-x6gp"
+ignoreUntil = 2027-03-31
+reason = "Only css-select inside react-native-svg uses it, for its CSS styling components. The app imports none of them."
+
+[[IgnoredVulns]]
+id = "GHSA-qx47-vpjg-465w"
+ignoreUntil = 2027-03-31
+reason = "Only css-select inside react-native-svg uses it, for its CSS styling components. The app imports none of them."
+
+[[IgnoredVulns]]
+id = "GHSA-wp8c-jm64-5g84"
+ignoreUntil = 2027-03-31
+reason = "Only the jsdom test environment uses it. It is not in the app."
+
+[[IgnoredVulns]]
+id = "GHSA-rwwr-mcmf-whxp"
+ignoreUntil = 2027-03-31
+reason = "Only Expo config plugins use it at build time, on project files we write. It is not in the app."

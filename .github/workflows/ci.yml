@@ -31,10 +31,9 @@ jobs:
           node-version-file: ".nvmrc"
           cache: npm
 
-      - name: Lockfile lint
+      - name: Lockfile lint and osv-scanner
         uses: Termix-SSH/Termix-Registry/.github/actions/supply-chain@main
         with:
-          osv: "false"
           aliases: >-
             @jest/react-is-18:react-is
             @jest/react-is-19:react-is
