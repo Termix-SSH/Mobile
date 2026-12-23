@@ -1,11 +1,11 @@
 /**
- * Power widget: wakes or shuts down one Wake-on-LAN device straight from the
- * home screen, without opening the app.
+ * Power widget: wakes one Wake-on-LAN device straight from the home screen,
+ * without opening the app. Servers before 27.1 can also shut it down.
  *
  * The app publishes two things. The device list (names and last status, no
  * secrets) goes in the same shared storage as the other widgets. Each server's
  * base URL and request headers go in the Keychain (iOS) or a Keystore sealed
- * file (Android), so the widget can call the Power API itself.
+ * file (Android), so the widget can call the server itself.
  *
  * Mirrored by:
  *   - iOS      modules/termix-widgets/ios/widget/PowerWidget.swift
@@ -20,6 +20,7 @@ import {
 } from "@/modules/termix-widgets";
 import { accounts, accountLabel, isServerAccount } from "@/core/accounts";
 import type { AccountClient } from "@/core/api/AccountClient";
+import type { SSHHost } from "@/types";
 import { systemLogger } from "@/core/log/logger";
 import { loadWidgetPreferences } from "./preferences";
 
@@ -56,6 +57,8 @@ export interface PowerSnapshot {
 /** What the widget needs to reach one server. Kept out of the snapshot. */
 export interface PowerAccess {
   base: string;
+  /** "core" on 27.1+, where waking is built in and nothing shuts down. */
+  api?: "core";
   headers: Record<string, string>;
 }
 
@@ -112,6 +115,29 @@ export function toPowerDevices(
 }
 
 /**
+ * Widget rows for a 27.1 server, which has no device list: every host with a
+ * MAC address can be woken, and no host can be shut down.
+ */
+export function hostPowerDevices(
+  accountId: string,
+  server: string,
+  hosts: Pick<SSHHost, "id" | "name" | "ip" | "macAddress">[],
+  statuses: Record<number, { status?: string } | undefined>,
+): PowerDevice[] {
+  return toPowerDevices(accountId, server, {
+    devices: hosts
+      .filter((host) => !!host.macAddress?.trim())
+      .map((host) => ({
+        hostId: host.id,
+        name: host.name,
+        address: host.ip,
+        status: statuses[host.id]?.status,
+        canWake: true,
+      })),
+  });
+}
+
+/**
  * The widget sends plain requests, so a server that needs a pinned key or a
  * client certificate stays app only.
  */
@@ -127,7 +153,9 @@ export function widgetCanReach(client: AccountClient): boolean {
 export function powerAccessOf(client: AccountClient): PowerAccess {
   const headers = client.requestHeaders();
   delete headers["User-Agent"];
-  return { base: client.rootBase(), headers };
+  const access: PowerAccess = { base: client.rootBase(), headers };
+  if (client.hasBuiltInFeatures()) access.api = "core";
+  return access;
 }
 
 let chain: Promise<void> = Promise.resolve();
@@ -146,6 +174,13 @@ async function writeAccess(accountId: string, access: PowerAccess | null) {
 async function devicesOf(client: AccountClient): Promise<PowerDevice[]> {
   const account = accounts.find(client.accountId);
   const server = account ? accountLabel(account) : "";
+  if (client.hasBuiltInFeatures()) {
+    const [hosts, statuses] = await Promise.all([
+      client.api.hosts.getSSHHosts(),
+      client.api.metrics.getAllServerStatuses().catch(() => ({})),
+    ]);
+    return hostPowerDevices(client.accountId, server, hosts, statuses);
+  }
   const res = await client.http.auth.get(
     `/plugin-api/${POWER_PLUGIN_ID}/devices`,
   );

@@ -6,7 +6,7 @@ import Security
 
  The app writes the device list into the App Group and each server's base URL
  and headers into the shared keychain item (see `src/widgets/power.ts`). The
- widget then talks to the Wake-on-LAN plugin itself, so a tap works with the
+ widget then talks to the server itself, so a tap works with the
  app closed.
  */
 
@@ -70,6 +70,10 @@ struct PowerSnapshot: Codable {
 struct PowerAccess: Decodable {
   let base: String
   let headers: [String: String]
+  /// "core" on Termix 27.1+, where waking is built in and has other paths.
+  let api: String?
+
+  var isCore: Bool { api == "core" }
 }
 
 /// What the widget changed or learned since the app last published.
@@ -210,11 +214,8 @@ enum PowerStore {
     return URLSession(configuration: config)
   }()
 
-  private static func makeRequest(_ device: PowerDevice, path: String, method: String) throws -> URLRequest {
-    guard
-      let access = Self.access(accountId: device.accountId),
-      let url = URL(string: "\(access.base)/plugin-api/wake-on-lan\(path)")
-    else {
+  private static func makeRequest(_ access: PowerAccess, path: String, method: String) throws -> URLRequest {
+    guard let url = URL(string: "\(access.base)\(path)") else {
       throw PowerError.noAccess
     }
     var request = URLRequest(url: url)
@@ -238,6 +239,10 @@ enum PowerStore {
     let statuses: [Row]
   }
 
+  private struct CoreStatus: Decodable {
+    let status: String?
+  }
+
   private struct ErrorBody: Decodable {
     let error: String?
   }
@@ -245,19 +250,39 @@ enum PowerStore {
   /// Live status of one device, or nil when the server can't be reached.
   static func fetchStatus(_ device: PowerDevice) async -> PowerStatus? {
     guard
-      let request = try? makeRequest(device, path: "/status", method: "GET"),
+      let access = Self.access(accountId: device.accountId),
+      let request = try? makeRequest(
+        access,
+        path: access.isCore
+          ? "/host/status?hostIds=\(device.hostId)" : "/plugin-api/wake-on-lan/status",
+        method: "GET"
+      ),
       let (data, response) = try? await session.data(for: request),
-      (response as? HTTPURLResponse)?.statusCode == 200,
-      let body = try? JSONDecoder().decode(StatusBody.self, from: data)
+      (response as? HTTPURLResponse)?.statusCode == 200
     else {
       return nil
     }
+    if access.isCore {
+      let map = try? JSONDecoder().decode([String: CoreStatus].self, from: data)
+      guard let raw = map?[String(device.hostId)]?.status else { return nil }
+      // "reachable" is a host that answers but refuses the saved login.
+      return raw == "reachable" ? .online : PowerStatus(rawValue: raw) ?? .unknown
+    }
+    guard let body = try? JSONDecoder().decode(StatusBody.self, from: data) else { return nil }
     return body.statuses.first { $0.hostId == device.hostId }?.status
   }
 
   /// Sends "wake" or "shutdown".
   static func send(_ device: PowerDevice, action: String) async throws {
-    let request = try makeRequest(device, path: "/devices/\(device.hostId)/\(action)", method: "POST")
+    guard let access = Self.access(accountId: device.accountId) else { throw PowerError.noAccess }
+    if access.isCore, action != "wake" { throw PowerError.server("No shutdown access") }
+    let request = try makeRequest(
+      access,
+      path: access.isCore
+        ? "/plugin-api/wake-on-lan/host/\(device.hostId)/wake"
+        : "/plugin-api/wake-on-lan/devices/\(device.hostId)/\(action)",
+      method: "POST"
+    )
     let (data, response) = try await session.data(for: request)
     let code = (response as? HTTPURLResponse)?.statusCode ?? 0
     guard (200..<300).contains(code) else {
