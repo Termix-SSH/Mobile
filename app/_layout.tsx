@@ -57,6 +57,7 @@ import "@/core/sync/background";
 // Same for the F-Droid alert check.
 import "@/core/push/poll";
 import { usePushNotifications } from "@/core/push/usePushNotifications";
+import { KeepScreenOn } from "@/screens/sessions/KeepScreenOn";
 import { t } from "@/i18n";
 
 registerBuiltInFeatures();
@@ -132,6 +133,7 @@ function RootLayoutContent() {
           cold starts from a widget. */}
       <WidgetDeepLinkHost />
       <OpenLinkHost />
+      <KeepScreenOn />
       {SHOWCASE ? <ShowcaseHost /> : null}
       <CommandPalette />
       <ShortcutSheet />

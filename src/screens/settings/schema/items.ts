@@ -28,6 +28,7 @@ import {
 } from "../controls/AppearanceControls";
 import {
   BackgroundSessionsControl,
+  KeepScreenOnControl,
   ClearRecentControl,
   PrivacyNoteControl,
   VersionControl,
@@ -274,6 +275,16 @@ export const SETTINGS_ITEMS: SettingsItemDef[] = [
   },
 
   // Notifications
+  {
+    id: "keep-screen-on",
+    section: "terminal",
+    label: t("settings.schema.items.keepScreenOn"),
+    description: t("settings.schema.items.keepScreenOnDescription"),
+    keywords: ["awake", "sleep", "display", "timeout"],
+    order: 15,
+    icon: StopwatchIcon,
+    Control: KeepScreenOnControl,
+  },
   {
     id: "background-sessions",
     ownCard: true,

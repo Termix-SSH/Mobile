@@ -3396,7 +3396,9 @@
         "logs": "Logs",
         "latestLinesFromThisRun": "Latest lines from this run, for bug reports",
         "pushNotifications": "Push notifications",
-        "pushNotificationsDescription": "Alerts from your servers on this phone"
+        "pushNotificationsDescription": "Alerts from your servers on this phone",
+        "keepScreenOn": "Keep the screen on",
+        "keepScreenOnDescription": "While a session is open. Uses more battery"
       },
       "sections": {
         "accountsAndSync": "Accounts and sync",

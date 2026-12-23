@@ -16,6 +16,7 @@
 - A host only the server can sign in to, like OPKSSH, an SSH certificate or a login kept in a secret manager, goes through the server on its own and says so once. Without a server it says what is missing
 - FTP, WebDAV and SMB hosts open in Files through a server on Termix 27.1
 - Session recordings from a server on Termix 27.1: find them by host, type, person or date and play them with seek, speed and skip idle. They stream and are never saved on the phone
+- A Terminal setting keeps the screen on while a session is open
 
 ### Changed
 
