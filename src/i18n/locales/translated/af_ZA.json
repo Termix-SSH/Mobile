@@ -3820,6 +3820,10 @@
     "unpinFromSidebar": "Haal pin van sybalk"
   },
   "ui": {
+    "longRows": {
+      "more_one": "Wys {{count}} meer",
+      "more_other": "Wys {{count}} meer"
+    },
     "spinner": {
       "loading": "Laai"
     },

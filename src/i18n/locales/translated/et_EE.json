@@ -3820,6 +3820,10 @@
     "unpinFromSidebar": "Eemalda kinnitamine külgribalt"
   },
   "ui": {
+    "longRows": {
+      "more_one": "Kuva {{count}} rohkem",
+      "more_other": "Kuva {{count}} rohkem"
+    },
     "spinner": {
       "loading": "Laadimine"
     },

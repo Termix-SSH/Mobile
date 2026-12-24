@@ -3790,6 +3790,9 @@
     "unpinFromSidebar": "从侧边栏取消固定"
   },
   "ui": {
+    "longRows": {
+      "more_other": "显示更多 {{count}} 项"
+    },
     "spinner": {
       "loading": "加载中"
     },

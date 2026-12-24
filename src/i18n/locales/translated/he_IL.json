@@ -3849,6 +3849,11 @@
     "unpinFromSidebar": "בטל הצמדה לסרגל הצד"
   },
   "ui": {
+    "longRows": {
+      "more_one": "הצג עוד {{count}}",
+      "more_two": "הצג עוד {{count}}",
+      "more_other": "הצג עוד {{count}}"
+    },
     "spinner": {
       "loading": "טוען"
     },

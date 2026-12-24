@@ -3820,6 +3820,10 @@
     "unpinFromSidebar": "Откачи от страничната лента"
   },
   "ui": {
+    "longRows": {
+      "more_one": "Покажи още {{count}}",
+      "more_other": "Покажи още {{count}}"
+    },
     "spinner": {
       "loading": "Зареждане"
     },

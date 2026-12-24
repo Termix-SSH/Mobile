@@ -3820,6 +3820,10 @@
     "unpinFromSidebar": "Losmaken van zijbalk"
   },
   "ui": {
+    "longRows": {
+      "more_one": "Toon {{count}} meer",
+      "more_other": "Toon {{count}} meer"
+    },
     "spinner": {
       "loading": "Laden"
     },

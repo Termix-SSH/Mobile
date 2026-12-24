@@ -3820,6 +3820,10 @@
     "unpinFromSidebar": "साइडबार से अनपिन करें"
   },
   "ui": {
+    "longRows": {
+      "more_one": "{{count}} और दिखाएं",
+      "more_other": "{{count}} और दिखाएं"
+    },
     "spinner": {
       "loading": "लोड हो रहा है"
     },

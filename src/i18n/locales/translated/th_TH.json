@@ -3791,6 +3791,9 @@
     "unpinFromSidebar": "ยกเลิกการปักหมุดจากแถบด้านข้าง"
   },
   "ui": {
+    "longRows": {
+      "more_other": "แสดงอีก {{count}} รายการ"
+    },
     "spinner": {
       "loading": "กำลังโหลด"
     },

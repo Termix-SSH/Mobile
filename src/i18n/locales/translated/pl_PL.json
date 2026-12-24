@@ -3878,6 +3878,12 @@
     "unpinFromSidebar": "Odepnij z paska bocznego"
   },
   "ui": {
+    "longRows": {
+      "more_one": "Pokaż {{count}} więcej",
+      "more_few": "Pokaż {{count}} więcej",
+      "more_many": "Pokaż {{count}} więcej",
+      "more_other": "Pokaż {{count}} więcej"
+    },
     "spinner": {
       "loading": "Ładowanie"
     },

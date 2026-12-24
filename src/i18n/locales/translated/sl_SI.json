@@ -3878,6 +3878,12 @@
     "unpinFromSidebar": "Odpni s stranske vrstice"
   },
   "ui": {
+    "longRows": {
+      "more_one": "Prikaži še {{count}}",
+      "more_two": "Prikaži še {{count}}",
+      "more_few": "Prikaži še {{count}}",
+      "more_other": "Prikaži še {{count}}"
+    },
     "spinner": {
       "loading": "Nalaganje"
     },

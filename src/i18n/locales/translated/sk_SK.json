@@ -3878,6 +3878,12 @@
     "unpinFromSidebar": "Odopnúť z bočného panela"
   },
   "ui": {
+    "longRows": {
+      "more_one": "Zobraziť {{count}} ďalší",
+      "more_few": "Zobraziť {{count}} ďalšie",
+      "more_many": "Zobraziť {{count}} ďalších",
+      "more_other": "Zobraziť {{count}} ďalších"
+    },
     "spinner": {
       "loading": "Načítava sa"
     },

@@ -3849,6 +3849,11 @@
     "unpinFromSidebar": "Откачи са бочне траке"
   },
   "ui": {
+    "longRows": {
+      "more_one": "Прикажи још {{count}}",
+      "more_few": "Прикажи још {{count}}",
+      "more_other": "Прикажи још {{count}}"
+    },
     "spinner": {
       "loading": "Учитавање"
     },

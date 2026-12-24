@@ -3820,6 +3820,10 @@
     "unpinFromSidebar": "Rögzítés feloldása az oldalsávról"
   },
   "ui": {
+    "longRows": {
+      "more_one": "Még {{count}} megjelenítése",
+      "more_other": "Még {{count}} megjelenítése"
+    },
     "spinner": {
       "loading": "Betöltés"
     },

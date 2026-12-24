@@ -3820,6 +3820,10 @@
     "unpinFromSidebar": "Αποκαρφίτσωμα από τη πλευρική γραμμή"
   },
   "ui": {
+    "longRows": {
+      "more_one": "Εμφάνιση {{count}} ακόμη",
+      "more_other": "Εμφάνιση {{count}} ακόμη"
+    },
     "spinner": {
       "loading": "Φόρτωση"
     },

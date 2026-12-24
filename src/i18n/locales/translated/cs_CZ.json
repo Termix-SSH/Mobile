@@ -3878,6 +3878,12 @@
     "unpinFromSidebar": "Odepnout z postranního panelu"
   },
   "ui": {
+    "longRows": {
+      "more_one": "Zobrazit {{count}} další",
+      "more_few": "Zobrazit {{count}} další",
+      "more_many": "Zobrazit {{count}} dalších",
+      "more_other": "Zobrazit {{count}} dalších"
+    },
     "spinner": {
       "loading": "Načítání"
     },

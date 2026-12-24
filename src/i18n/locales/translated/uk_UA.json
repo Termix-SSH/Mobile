@@ -3878,6 +3878,12 @@
     "unpinFromSidebar": "Відкріпити від бічної панелі"
   },
   "ui": {
+    "longRows": {
+      "more_one": "Показати ще {{count}}",
+      "more_few": "Показати ще {{count}}",
+      "more_many": "Показати ще {{count}}",
+      "more_other": "Показати ще {{count}}"
+    },
     "spinner": {
       "loading": "Завантаження"
     },

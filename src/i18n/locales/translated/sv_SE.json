@@ -3820,6 +3820,10 @@
     "unpinFromSidebar": "Lossa från sidofältet"
   },
   "ui": {
+    "longRows": {
+      "more_one": "Visa {{count}} till",
+      "more_other": "Visa {{count}} till"
+    },
     "spinner": {
       "loading": "Laddar"
     },

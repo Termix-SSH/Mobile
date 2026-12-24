@@ -3820,6 +3820,10 @@
     "unpinFromSidebar": "Løsne fra sidefeltet"
   },
   "ui": {
+    "longRows": {
+      "more_one": "Vis {{count}} til",
+      "more_other": "Vis {{count}} til"
+    },
     "spinner": {
       "loading": "Laster"
     },

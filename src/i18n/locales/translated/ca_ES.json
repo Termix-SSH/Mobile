@@ -3849,6 +3849,11 @@
     "unpinFromSidebar": "Desfixa de la barra lateral"
   },
   "ui": {
+    "longRows": {
+      "more_one": "Mostra {{count}} més",
+      "more_many": "Mostra {{count}} més",
+      "more_other": "Mostra {{count}} més"
+    },
     "spinner": {
       "loading": "S'està carregant"
     },

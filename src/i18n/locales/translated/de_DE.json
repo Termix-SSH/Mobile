@@ -3820,6 +3820,10 @@
     "unpinFromSidebar": "Von Seitenleiste lösen"
   },
   "ui": {
+    "longRows": {
+      "more_one": "{{count}} weitere anzeigen",
+      "more_other": "{{count}} weitere anzeigen"
+    },
     "spinner": {
       "loading": "Wird geladen"
     },

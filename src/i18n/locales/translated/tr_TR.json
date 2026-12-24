@@ -3820,6 +3820,10 @@
     "unpinFromSidebar": "Kenar çubuğundan sabitlemeyi kaldır"
   },
   "ui": {
+    "longRows": {
+      "more_one": "{{count}} tane daha göster",
+      "more_other": "{{count}} tane daha göster"
+    },
     "spinner": {
       "loading": "Yükleniyor"
     },

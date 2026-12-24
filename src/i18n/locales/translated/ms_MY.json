@@ -3791,6 +3791,9 @@
     "unpinFromSidebar": "Tanggalkan dari bar sisi"
   },
   "ui": {
+    "longRows": {
+      "more_other": "Tunjukkan {{count}} lagi"
+    },
     "spinner": {
       "loading": "Memuatkan"
     },

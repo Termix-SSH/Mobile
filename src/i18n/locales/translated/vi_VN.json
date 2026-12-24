@@ -3791,6 +3791,9 @@
     "unpinFromSidebar": "Bỏ ghim khỏi thanh bên"
   },
   "ui": {
+    "longRows": {
+      "more_other": "Hiển thị thêm {{count}}"
+    },
     "spinner": {
       "loading": "Đang tải"
     },

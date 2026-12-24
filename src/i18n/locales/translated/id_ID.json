@@ -3791,6 +3791,9 @@
     "unpinFromSidebar": "Lepas sematan dari bilah sisi"
   },
   "ui": {
+    "longRows": {
+      "more_other": "Tampilkan {{count}} lagi"
+    },
     "spinner": {
       "loading": "Memuat"
     },

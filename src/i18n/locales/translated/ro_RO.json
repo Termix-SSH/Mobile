@@ -3849,6 +3849,11 @@
     "unpinFromSidebar": "Anulează fixarea din bara laterală"
   },
   "ui": {
+    "longRows": {
+      "more_one": "Afișează încă {{count}}",
+      "more_few": "Afișează încă {{count}}",
+      "more_other": "Afișează încă {{count}}"
+    },
     "spinner": {
       "loading": "Se încarcă"
     },

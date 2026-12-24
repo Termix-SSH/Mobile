@@ -3878,6 +3878,12 @@
     "unpinFromSidebar": "Atsieti nuo šoninės juostos"
   },
   "ui": {
+    "longRows": {
+      "more_one": "Rodyti dar {{count}}",
+      "more_few": "Rodyti dar {{count}}",
+      "more_many": "Rodyti dar {{count}}",
+      "more_other": "Rodyti dar {{count}}"
+    },
     "spinner": {
       "loading": "Kraunama"
     },

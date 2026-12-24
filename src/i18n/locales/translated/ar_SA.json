@@ -3936,6 +3936,14 @@
     "unpinFromSidebar": "إلغاء التثبيت من الشريط الجانبي"
   },
   "ui": {
+    "longRows": {
+      "more_zero": "عرض {{count}} أخرى",
+      "more_one": "عرض {{count}} أخرى",
+      "more_two": "عرض {{count}} أخرى",
+      "more_few": "عرض {{count}} أخرى",
+      "more_many": "عرض {{count}} أخرى",
+      "more_other": "عرض {{count}} أخرى"
+    },
     "spinner": {
       "loading": "جارٍ التحميل"
     },

@@ -3878,6 +3878,12 @@
     "unpinFromSidebar": "Открепить с боковой панели"
   },
   "ui": {
+    "longRows": {
+      "more_one": "Показать ещё {{count}}",
+      "more_few": "Показать ещё {{count}}",
+      "more_many": "Показать ещё {{count}}",
+      "more_other": "Показать ещё {{count}}"
+    },
     "spinner": {
       "loading": "Загрузка"
     },

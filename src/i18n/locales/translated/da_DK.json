@@ -3820,6 +3820,10 @@
     "unpinFromSidebar": "Frigør fra sidebjælke"
   },
   "ui": {
+    "longRows": {
+      "more_one": "Vis {{count}} mere",
+      "more_other": "Vis {{count}} mere"
+    },
     "spinner": {
       "loading": "Indlæser"
     },

@@ -3790,6 +3790,9 @@
     "unpinFromSidebar": "사이드바 고정 해제"
   },
   "ui": {
+    "longRows": {
+      "more_other": "{{count}}개 더 보기"
+    },
     "spinner": {
       "loading": "로딩 중"
     },

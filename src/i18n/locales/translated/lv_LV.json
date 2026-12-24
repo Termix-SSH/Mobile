@@ -3849,6 +3849,11 @@
     "unpinFromSidebar": "Atpiestiprināt no sānjoslas"
   },
   "ui": {
+    "longRows": {
+      "more_zero": "Rādīt {{count}} vairāk",
+      "more_one": "Rādīt {{count}} vairāk",
+      "more_other": "Rādīt {{count}} vairāk"
+    },
     "spinner": {
       "loading": "Ielādē"
     },

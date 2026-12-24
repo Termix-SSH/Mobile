@@ -3820,6 +3820,10 @@
     "unpinFromSidebar": "Irrota sivupalkista"
   },
   "ui": {
+    "longRows": {
+      "more_one": "Näytä {{count}} lisää",
+      "more_other": "Näytä {{count}} lisää"
+    },
     "spinner": {
       "loading": "Ladataan"
     },
