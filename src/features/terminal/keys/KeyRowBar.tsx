@@ -21,15 +21,11 @@ import { t } from "@/i18n";
 export default function KeyRowBar({
   terminalRef,
   host,
-  isVisible,
-  isKeyboardIntentionallyHidden = false,
   bottomInset = 0,
   onCommand,
 }: {
   terminalRef: React.RefObject<TerminalInputHandle | null>;
   host?: SSHHost | null;
-  isVisible: boolean;
-  isKeyboardIntentionallyHidden?: boolean;
   bottomInset?: number;
   onCommand?: (id: string) => void;
 }) {
@@ -49,7 +45,7 @@ export default function KeyRowBar({
     if (rowIndex >= layout.rows.length) setRowIndex(0);
   }, [layout.rows.length, rowIndex]);
 
-  if (!isVisible || layout.rows.length === 0) return null;
+  if (layout.rows.length === 0) return null;
   const row = layout.rows[Math.min(rowIndex, layout.rows.length - 1)];
   const multi = layout.rows.length > 1;
 
@@ -58,7 +54,7 @@ export default function KeyRowBar({
       edge="top"
       className="flex-1 flex-row items-stretch overflow-hidden"
       style={{
-        paddingBottom: isKeyboardIntentionallyHidden ? bottomInset : 0,
+        paddingBottom: bottomInset,
       }}
     >
       {multi ? (

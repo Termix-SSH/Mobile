@@ -25,14 +25,11 @@ import { t } from "@/i18n";
 let logSeq = 0;
 
 /**
- * Connection-log state for a session. Mirrors the web `connection-log`: connect
- * endpoints return arrays of `{type, stage, message}` (sans id/timestamp); this
- * stamps each with an id/timestamp and exposes append/ingest/clear plus the
- * highest level seen (so the UI can auto-expand on error).
+ * Connection-log state for a session. Connect endpoints return arrays of
+ * `{type, stage, message}`; this gives each an id and a time.
  */
 export function useConnectionLog() {
   const [entries, setEntries] = useState<ConnectionLogEntry[]>([]);
-  const highestLevelRef = useRef<ConnectionLogLevel>("info");
 
   const append = useCallback((payload: ConnectionLogPayload) => {
     const entry: ConnectionLogEntry = {
@@ -41,9 +38,6 @@ export function useConnectionLog() {
       timestamp: Date.now(),
     };
     setEntries((prev) => [...prev, entry]);
-    if (rank(payload.level) > rank(highestLevelRef.current)) {
-      highestLevelRef.current = payload.level;
-    }
   }, []);
 
   /**
@@ -68,7 +62,6 @@ export function useConnectionLog() {
 
   const clear = useCallback(() => {
     setEntries([]);
-    highestLevelRef.current = "info";
   }, []);
 
   return {
@@ -76,21 +69,7 @@ export function useConnectionLog() {
     append,
     ingest,
     clear,
-    hasError: entries.some((e) => e.level === "error"),
   };
-}
-
-function rank(level: ConnectionLogLevel): number {
-  switch (level) {
-    case "error":
-      return 3;
-    case "warning":
-      return 2;
-    case "success":
-      return 1;
-    default:
-      return 0;
-  }
 }
 
 const LEVELS: Record<ConnectionLogLevel, { icon: IconComponent; ink: string }> =

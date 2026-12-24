@@ -13,10 +13,7 @@ export function useKeyboardFocus({
   tabRefs,
   keys,
   sessionCount,
-  sessions,
   activeSessionId,
-  activeSessionType,
-  activeIsTerminal,
   isCustomKeyboardVisible,
   showConnectionsPanel,
   setShowConnectionsPanel,
@@ -32,10 +29,7 @@ export function useKeyboardFocus({
   tabRefs: TabRefs;
   keys: ReturnType<typeof useSessionKeyboard>;
   sessionCount: number;
-  sessions: unknown;
   activeSessionId: string | null;
-  activeSessionType: string | undefined;
-  activeIsTerminal: boolean;
   isCustomKeyboardVisible: boolean;
   showConnectionsPanel: boolean;
   setShowConnectionsPanel: (show: boolean) => void;
@@ -72,21 +66,33 @@ export function useKeyboardFocus({
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [activeSessionId]);
 
-  // Coming back to Sessions: leaving it took the keyboard away, so give it back.
+  // Coming back to Sessions or to the app on it: leaving took the keyboard
+  // away, so give it back.
   const hasSessions = sessionCount > 0;
   useFocusEffect(
     React.useCallback(() => {
       if (!hasSessions) return;
-      const timeoutId = setTimeout(() => {
-        if (
-          activeIsTerminalRef.current &&
-          !keysPanelRef.current &&
-          !keyboardIntentionallyHiddenRef.current
-        ) {
-          keyboard("focus");
-        }
-      }, 250);
-      return () => clearTimeout(timeoutId);
+      let timer: ReturnType<typeof setTimeout>;
+      const focusIn = (ms: number) => {
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          if (
+            activeIsTerminalRef.current &&
+            !keysPanelRef.current &&
+            !keyboardIntentionallyHiddenRef.current
+          ) {
+            keyboard("focus");
+          }
+        }, ms);
+      };
+      focusIn(250);
+      const sub = AppState.addEventListener("change", (state) => {
+        if (state === "active") focusIn(500);
+      });
+      return () => {
+        clearTimeout(timer);
+        sub.remove();
+      };
     }, [
       hasSessions,
       keyboard,
@@ -95,29 +101,6 @@ export function useKeyboardFocus({
       keysPanelRef,
     ]),
   );
-
-  useEffect(() => {
-    const subscription = AppState.addEventListener("change", (nextAppState) => {
-      // Connections hear about the app state from the session lifecycle.
-      if (nextAppState === "active") {
-        if (
-          sessionCount > 0 &&
-          activeIsTerminal &&
-          !isCustomKeyboardVisible &&
-          !keyboardIntentionallyHiddenRef.current
-        ) {
-          setTimeout(() => {
-            keyboard("focus");
-          }, 500);
-        }
-      }
-    });
-
-    return () => {
-      subscription.remove();
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [sessions, activeSessionType, isCustomKeyboardVisible]);
 
   useEffect(() => {
     if (Platform.OS === "android" && sessionCount > 0) {

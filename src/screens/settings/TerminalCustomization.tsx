@@ -100,8 +100,7 @@ export default function TerminalCustomization() {
   const router = useRouter();
   const bottom = useBottomInset();
   const { appTheme } = useTheme();
-  const { config, updateConfig, updateFontSize, resetToDefault } =
-    useTerminalCustomization();
+  const { config, updateConfig, resetConfig } = useTerminalCustomization();
   const [showResetConfirm, setShowResetConfirm] = useState(false);
   const [customFontSize, setCustomFontSize] = useState("");
   const [showCustomInput, setShowCustomInput] = useState(false);
@@ -122,7 +121,7 @@ export default function TerminalCustomization() {
     );
   };
 
-  const handleCustomFontSize = async () => {
+  const handleCustomFontSize = () => {
     const size = Number(customFontSize);
     if (
       !Number.isFinite(size) ||
@@ -137,15 +136,19 @@ export default function TerminalCustomization() {
       );
       return;
     }
-    await updateFontSize(size);
+    save({ fontSize: size });
     setShowCustomInput(false);
     setCustomFontSize("");
   };
 
   const handleReset = async () => {
-    await resetToDefault();
-    toast.success(t("settings.terminalCustomization.terminalSettingsReset"));
     setShowResetConfirm(false);
+    try {
+      await resetConfig();
+      toast.success(t("settings.terminalCustomization.terminalSettingsReset"));
+    } catch {
+      toast.error(t("settings.terminalCustomization.couldNotSave"));
+    }
   };
 
   return (
@@ -252,7 +255,9 @@ export default function TerminalCustomization() {
                 : -1
             }
             onPick={(value) =>
-              value === -1 ? setShowCustomInput(true) : updateFontSize(value)
+              value === -1
+                ? setShowCustomInput(true)
+                : save({ fontSize: value })
             }
           />
           <Choices

@@ -381,6 +381,8 @@ export const AppProvider: React.FC<AppProviderProps> = ({ children }) => {
       try {
         const client = accounts.activeClient();
         const userInfo = await client?.api.auth.getUserInfo();
+        // Another account was picked meanwhile; its own check runs.
+        if (accounts.activeClient() !== client) return;
         if (!userInfo?.username) {
           setAuthenticated(false);
         } else {

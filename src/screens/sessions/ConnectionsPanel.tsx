@@ -1,9 +1,11 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { RefreshControl, ScrollView } from "react-native";
 import { PlugIcon, TerminalIcon, LinkExternalIcon, XIcon } from "@/ui/icons";
+import { useIsFocused } from "expo-router";
 import { features, useFeatureContext } from "@/core/features";
 import { useTerminalSessions } from "@/contexts/TerminalSessionsContext";
 import { displayTitle } from "@/contexts/session-tabs";
+import { useSessionStatuses } from "@/core/sessions/status";
 import {
   Badge,
   Button,
@@ -16,7 +18,8 @@ import {
 } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { SSHHost } from "@/types";
-import { accounts, api } from "@/core/accounts";
+import { accounts, api, useActiveAccount } from "@/core/accounts";
+import { toast } from "@/utils/toast";
 import { usePoll } from "@/core/exec";
 import type { ActiveSessionInfo, OpenTabRecord } from "@/core/api/types";
 import { t } from "@/i18n";
@@ -135,6 +138,8 @@ export function ConnectionsPanel({
   const [activeSessions, setActiveSessions] = useState<ActiveSessionInfo[]>([]);
   const [hosts, setHosts] = useState<SSHHost[]>([]);
   const [refreshing, setRefreshing] = useState(false);
+  const statuses = useSessionStatuses();
+  const accountId = useActiveAccount().id;
 
   const refresh = async () => {
     const [live] = await Promise.all([
@@ -143,18 +148,23 @@ export function ConnectionsPanel({
     ]);
     setActiveSessions(live);
   };
-  usePoll(refresh, { intervalMs: 5000 });
+  // With no tabs this panel stays mounted behind the other screens.
+  usePoll(refresh, { intervalMs: 5000, enabled: useIsFocused() });
 
-  useEffect(() => {
+  // The server's hosts, to open a tab from another device.
+  const loadHosts = useCallback(() => {
     accounts
-      .activeClient()
+      .client(accountId)
       ?.api.hosts.getSSHHosts()
-      .then((res: any) => {
-        const list = Array.isArray(res) ? res : (res?.hosts ?? []);
-        setHosts(list);
+      .then((list) => {
+        if (accounts.active().id === accountId) setHosts(list);
       })
       .catch(() => {});
-  }, []);
+  }, [accountId]);
+  useEffect(() => {
+    setHosts([]);
+    loadHosts();
+  }, [loadHosts]);
 
   const sessionByInstance = new Map(
     activeSessions.map((s) => [s.tabInstanceId, s]),
@@ -169,7 +179,11 @@ export function ConnectionsPanel({
   const reviveBackground = (record: OpenTabRecord) => {
     const host = hosts.find((h) => h.id === record.hostId);
     const target = restoreTarget(record.tabType);
-    if (!host || !target) return;
+    if (!host || !target) {
+      toast.error(t("sessions.connectionsPanel.hostNotLoaded"));
+      loadHosts();
+      return;
+    }
     const live = sessionByInstance.get(record.id);
     addSession(host, target.type, {
       instanceId: record.id,
@@ -205,8 +219,7 @@ export function ConnectionsPanel({
           refreshing={refreshing}
           onRefresh={async () => {
             setRefreshing(true);
-            await refresh();
-            setRefreshing(false);
+            await refresh().finally(() => setRefreshing(false));
           }}
           tintColor={color("fg-dim")}
           colors={[color("fg-dim")]}
@@ -229,9 +242,11 @@ export function ConnectionsPanel({
           </ListGroup>
           {sessions.map((s) => {
             const live = sessionByInstance.get(s.instanceId);
-            const isLive = features.sessionHas(s.type, "terminal-input")
-              ? (live?.isConnected ?? !!s.backendSessionId)
-              : true;
+            const state = statuses[s.id]?.state;
+            const isLive = state
+              ? state === "connected"
+              : !features.sessionHas(s.type, "terminal-input") ||
+                !!live?.isConnected;
             return (
               <ConnectionRow
                 key={s.id}

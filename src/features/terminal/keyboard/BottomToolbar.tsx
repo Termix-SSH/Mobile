@@ -11,7 +11,6 @@ import type { IconComponent } from "@/ui/icons";
  */
 export default function BottomToolbar({
   terminalRef,
-  isVisible,
   keyboardHeight,
   host,
   onCommand,
@@ -19,7 +18,6 @@ export default function BottomToolbar({
 }: SessionKeyPanelProps) {
   const bottomInset = useBottomInset();
   const lists = useSideLists();
-  if (!isVisible) return null;
   return (
     <Pane
       edge="top"

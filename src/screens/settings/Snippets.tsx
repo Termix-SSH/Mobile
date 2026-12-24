@@ -288,7 +288,9 @@ export default function Snippets() {
           <Switch
             checked={!!config.confirmSnippetRun}
             onChange={(v) =>
-              void updateConfig({ confirmSnippetRun: v }).catch(() => {})
+              void updateConfig({ confirmSnippetRun: v }).catch(() =>
+                toast.error(t("settings.terminalCustomization.couldNotSave")),
+              )
             }
           />
         </SettingRow>

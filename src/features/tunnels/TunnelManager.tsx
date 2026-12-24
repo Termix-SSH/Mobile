@@ -12,7 +12,8 @@ import type { TunnelStatus, SSHHost, TunnelSessionProps } from "@/types";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { toast } from "@/utils/toast";
 import { toTerminalHostConfig } from "@/utils/hosts";
-import { SessionFrame, usePolling } from "@/screens/sessions/shared";
+import { usePoll } from "@/core/exec";
+import { SessionFrame } from "@/screens/sessions/shared";
 import { ActionRow, Button, List, Notice, Segmented } from "@/ui";
 import { useBottomInset } from "@/ui/bottom-inset";
 import { SPACE } from "@/constants/tokens";
@@ -131,7 +132,10 @@ export const TunnelManager = forwardRef<
     }
   }, [isVisible, fetchStatuses, fetchHosts]);
 
-  usePolling(fetchStatuses, 4000, isVisible && !onPhone && status !== "error");
+  usePoll(fetchStatuses, {
+    intervalMs: 4000,
+    enabled: isVisible && !onPhone && status !== "error",
+  });
 
   useImperativeHandle(
     ref,

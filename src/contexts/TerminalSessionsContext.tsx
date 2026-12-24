@@ -212,13 +212,12 @@ export const TerminalSessionsProvider: React.FC<
   const [isCustomKeyboardVisible, setIsCustomKeyboardVisible] = useState(false);
   const [lastKeyboardHeight, setLastKeyboardHeight] = useState(300);
   const keyboardIntentionallyHiddenRef = useRef(false);
-  const [, forceUpdate] = useState({});
 
   const refreshBackgroundTabs = useCallback(async () => {
     const client = accounts.activeClient();
-    setBackgroundTabRecords(
-      client ? await client.api.openTabs.getOpenTabs() : [],
-    );
+    const records = client ? await client.api.openTabs.getOpenTabs() : [];
+    // The account may have changed meanwhile.
+    if (accounts.activeClient() === client) setBackgroundTabRecords(records);
   }, []);
 
   const addSession = useCallback(
@@ -574,7 +573,6 @@ export const TerminalSessionsProvider: React.FC<
 
   const setKeyboardIntentionallyHidden = useCallback((hidden: boolean) => {
     keyboardIntentionallyHiddenRef.current = hidden;
-    forceUpdate({});
   }, []);
 
   const closeAllSessions = useCallback(() => {

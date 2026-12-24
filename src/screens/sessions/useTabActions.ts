@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef } from "react";
+import { useEffect, useRef } from "react";
 import type { TerminalSession } from "@/contexts/TerminalSessionsContext";
 import { neighborTab, tabNumber } from "@/contexts/session-tabs";
 import { features } from "@/core/features";
@@ -13,7 +13,6 @@ export function useTabActions({
   keys,
   sessions,
   activeSessionId,
-  activeSessionType,
   activeIsTerminal,
   isCustomKeyboardVisible,
   toggleCustomKeyboard,
@@ -23,14 +22,12 @@ export function useTabActions({
   setSplitWith,
   setKeyboardIntentionallyHidden,
   setShowConnectionsPanel,
-  navigateToHosts,
   laptopNow,
 }: {
   tabRefs: TabRefs;
   keys: ReturnType<typeof useSessionKeyboard>;
   sessions: TerminalSession[];
   activeSessionId: string | null;
-  activeSessionType: string | undefined;
   activeIsTerminal: boolean;
   isCustomKeyboardVisible: boolean;
   toggleCustomKeyboard: () => void;
@@ -40,7 +37,6 @@ export function useTabActions({
   setSplitWith: React.Dispatch<React.SetStateAction<string | null>>;
   setKeyboardIntentionallyHidden: (hidden: boolean) => void;
   setShowConnectionsPanel: (show: boolean) => void;
-  navigateToHosts: () => void;
   /** Bent like a laptop, the keys panel goes on the bottom half. */
   laptopNow: boolean;
 }) {
@@ -112,21 +108,12 @@ export function useTabActions({
     }, 100);
   };
 
-  const closeConnectionsPanel = useCallback(() => {
+  const closeConnectionsPanel = () => {
     setShowConnectionsPanel(false);
     if (activeIsTerminal && !isCustomKeyboardVisible) {
       setKeyboardIntentionallyHidden(false);
       setTimeout(() => keyboard("focus"), 100);
     }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [
-    activeSessionType,
-    isCustomKeyboardVisible,
-    setKeyboardIntentionallyHidden,
-  ]);
-
-  const handleAddSession = () => {
-    navigateToHosts();
   };
 
   /** Sizes the terminal again once the keyboard or the keys panel moved. */
@@ -190,7 +177,6 @@ export function useTabActions({
     stepTab,
     handleTabClose,
     closeConnectionsPanel,
-    handleAddSession,
     handleToggleKeyboard,
   };
 }

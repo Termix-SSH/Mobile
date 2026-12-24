@@ -91,7 +91,7 @@ const TerminalComponent = forwardRef<TerminalHandle, TerminalProps>(
     const repos = useSessionRepositories();
     const { appTheme } = useTheme();
     const { fontScale } = useWindowDimensions();
-    const { config, updateFontSize } = useTerminalCustomization();
+    const { config, updateConfig } = useTerminalCustomization();
     const nativeRef = useRef<TerminalViewApi>(null);
     const xtermRef = useRef<XtermTerminalApi>(null);
     const connRef = useRef<HostConnection | null>(null);
@@ -281,9 +281,10 @@ const TerminalComponent = forwardRef<TerminalHandle, TerminalProps>(
       (size: number) => {
         // The view reports the drawn size; keep the base size the user picked.
         const base = Math.round((size / Math.max(1, fontScale)) * 2) / 2;
-        if (base !== settings.fontSize) updateFontSize(base).catch(() => {});
+        if (base !== settings.fontSize)
+          updateConfig({ fontSize: base }).catch(() => {});
       },
-      [fontScale, settings.fontSize, updateFontSize],
+      [fontScale, settings.fontSize, updateConfig],
     );
 
     const {
@@ -317,9 +318,10 @@ const TerminalComponent = forwardRef<TerminalHandle, TerminalProps>(
           max: MAX_FONT_SIZE,
           reset: MOBILE_DEFAULT_TERMINAL_CONFIG.fontSize ?? 14,
         });
-        if (size !== settings.fontSize) updateFontSize(size).catch(() => {});
+        if (size !== settings.fontSize)
+          updateConfig({ fontSize: size }).catch(() => {});
       },
-      [onShortcut, settings.fontSize, updateFontSize],
+      [onShortcut, settings.fontSize, updateConfig],
     );
 
     const { keyTarget, handleModifiers } = useKeyTarget(nativeRef);

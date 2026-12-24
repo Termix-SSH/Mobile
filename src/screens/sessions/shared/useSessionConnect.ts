@@ -57,7 +57,7 @@ export function useSessionConnect(
   const sessionAccount = useSessionAccountId();
   const activeAccount = useActiveAccount().id;
   const client = useClient(sessionAccount ?? activeAccount);
-  const log = useConnectionLog();
+  const { entries, append, ingest, clear } = useConnectionLog();
   const [state, setState] = useState<SessionConnectState>("idle");
   const [errorMessage, setErrorMessage] = useState<string>("");
   // What failed and what to try, for the shared error panel.
@@ -94,23 +94,23 @@ export function useSessionConnect(
             t("sessions.shared.useSessionConnect.connectionLost");
           setErrorMessage(message);
           setState("error");
-          log.append({ level: "error", message });
+          append({ level: "error", message });
         });
       }
     }, keepAliveMs);
-  }, [transport, keepAliveMs, stopKeepAlive, log]);
+  }, [transport, keepAliveMs, stopKeepAlive, append]);
 
   const markConnected = useCallback(async () => {
     // Closed while a code was being checked.
     if (!sessionIdRef.current) return;
     setState("connected");
-    log.append({
+    append({
       level: "success",
       message: t("sessions.shared.useSessionConnect.connected"),
     });
     startKeepAlive();
     await onConnectedRef.current(sessionIdRef.current);
-  }, [log, startKeepAlive]);
+  }, [append, startKeepAlive]);
 
   const runConnect = useCallback(
     async (overrides: SessionAuthOverrides) => {
@@ -125,7 +125,7 @@ export function useSessionConnect(
       try {
         const userId = (await getCurrentUserId(client)) || undefined;
         if (gone()) return;
-        log.append({
+        append({
           level: "info",
           message: t("sessions.shared.useSessionConnect.connectingTo", {
             name: host.name,
@@ -141,7 +141,7 @@ export function useSessionConnect(
           transport.disconnect?.(sessionId).catch(() => {});
           return;
         }
-        log.ingest(extractConnectionLogs(result));
+        ingest(extractConnectionLogs(result));
 
         // Servers have used both spellings over time, accept all of them.
         if (
@@ -168,7 +168,7 @@ export function useSessionConnect(
         const signIn = signInFirstMessage(result?.requiresAuthInteraction);
         if (signIn) {
           setErrorMessage(signIn);
-          log.append({ level: "error", message: signIn });
+          append({ level: "error", message: signIn });
           setState("error");
           return;
         }
@@ -186,7 +186,7 @@ export function useSessionConnect(
         await markConnected();
       } catch (error: any) {
         if (gone()) return;
-        log.ingest(extractConnectionLogs(error));
+        ingest(extractConnectionLogs(error));
         const signIn = signInFirstMessage(
           error?.response?.data?.requiresAuthInteraction,
         );
@@ -195,7 +195,7 @@ export function useSessionConnect(
           error?.message ||
           t("sessions.shared.useSessionConnect.failedToConnect");
         setErrorMessage(msg);
-        log.append({ level: "error", message: msg });
+        append({ level: "error", message: msg });
         // Surface auth dialog rather than a dead error when the host needs creds.
         if (signIn) {
           setState("error");
@@ -210,7 +210,7 @@ export function useSessionConnect(
         }
       }
     },
-    [host, transport, log, markConnected, client],
+    [host, transport, append, ingest, markConnected, client],
   );
 
   const connect = useCallback(() => {
@@ -218,27 +218,27 @@ export function useSessionConnect(
       transport.disconnect?.(sessionIdRef.current).catch(() => {});
     }
     sessionIdRef.current = "";
-    log.clear();
+    clear();
     return runConnect({});
-  }, [runConnect, transport, log]);
+  }, [runConnect, transport, clear]);
 
   const submitTotp = useCallback(
     async (code: string) => {
       setState("connecting");
       try {
         const result = await transport.submitTotp(sessionIdRef.current, code);
-        log.ingest(extractConnectionLogs(result));
+        ingest(extractConnectionLogs(result));
         await markConnected();
       } catch (error: any) {
         const msg =
           error?.message || t("sessions.shared.useSessionConnect.invalidCode");
-        log.append({ level: "error", message: msg });
+        append({ level: "error", message: msg });
         setErrorMessage(msg);
         setState("totp");
         throw error;
       }
     },
-    [transport, log, markConnected],
+    [transport, append, ingest, markConnected],
   );
 
   const submitWarpgate = useCallback(
@@ -251,19 +251,19 @@ export function useSessionConnect(
           url,
           securityKey,
         );
-        log.ingest(extractConnectionLogs(result));
+        ingest(extractConnectionLogs(result));
         await markConnected();
       } catch (error: any) {
         const msg =
           error?.message ||
           t("sessions.shared.useSessionConnect.warpgateAuthenticationFailed");
-        log.append({ level: "error", message: msg });
+        append({ level: "error", message: msg });
         setErrorMessage(msg);
         setState("warpgate");
         throw error;
       }
     },
-    [transport, log, markConnected],
+    [transport, append, ingest, markConnected],
   );
 
   const submitAuth = useCallback(
@@ -310,8 +310,8 @@ export function useSessionConnect(
     errorMessage,
     failure,
     sessionId: sessionIdRef,
-    logEntries: log.entries,
-    logClear: log.clear,
+    logEntries: entries,
+    logClear: clear,
     connect,
     retry: connect,
     disconnect,

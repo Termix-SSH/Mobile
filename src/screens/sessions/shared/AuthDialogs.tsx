@@ -17,7 +17,9 @@ import { SessionAuthOverrides } from "@/types";
 import type { SessionConnectState } from "./useSessionConnect";
 import { t as tr } from "@/i18n";
 
-function useTotpCountdown() {
+/** The time left for a code. It ticks only while its dialog is up. */
+function TotpCountdown() {
+  const color = useThemeColor();
   const [secondsLeft, setSecondsLeft] = useState(
     () => 30 - (Math.floor(Date.now() / 1000) % 30),
   );
@@ -27,7 +29,20 @@ function useTotpCountdown() {
     }, 1000);
     return () => clearInterval(interval);
   }, []);
-  return secondsLeft;
+  const soon = secondsLeft <= 5;
+  return (
+    <View className="flex-row items-center gap-1">
+      <ClockIcon size={14} color={color(soon ? "error" : "fg-dim")} />
+      <Text className={`text-small ${soon ? "text-error" : "text-fg-dim"}`}>
+        {tr(
+          soon
+            ? "sessions.shared.authDialogs.codeExpiresInSGet"
+            : "sessions.shared.authDialogs.secondsLeft",
+          { totpCountdown: secondsLeft },
+        )}
+      </Text>
+    </View>
+  );
 }
 
 export function AuthDialogs({
@@ -52,7 +67,6 @@ export function AuthDialogs({
   // --- TOTP ---
   const [code, setCode] = useState("");
   const [totpBusy, setTotpBusy] = useState(false);
-  const totpCountdown = useTotpCountdown();
   useEffect(() => {
     if (state !== "totp") {
       setCode("");
@@ -127,8 +141,6 @@ export function AuthDialogs({
     // authBusy is reset when state leaves "auth" (via the useEffect above)
   };
 
-  const totpExpiringSoon = totpCountdown <= 5;
-
   return (
     <>
       {/* TOTP */}
@@ -164,22 +176,7 @@ export function AuthDialogs({
             autoFocus
             maxLength={6}
           />
-          <View className="flex-row items-center gap-1">
-            <ClockIcon
-              size={14}
-              color={color(totpExpiringSoon ? "error" : "fg-dim")}
-            />
-            <Text
-              className={`text-small ${totpExpiringSoon ? "text-error" : "text-fg-dim"}`}
-            >
-              {tr(
-                totpExpiringSoon
-                  ? "sessions.shared.authDialogs.codeExpiresInSGet"
-                  : "sessions.shared.authDialogs.secondsLeft",
-                { totpCountdown },
-              )}
-            </Text>
-          </View>
+          <TotpCountdown />
           {errorMessage ? <ErrorLine>{errorMessage}</ErrorLine> : null}
         </SheetBody>
       </Sheet>

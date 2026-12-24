@@ -2,7 +2,7 @@ import { useState, useRef } from "react";
 import { View, Keyboard, Platform } from "react-native";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { usePathname, useRouter } from "expo-router";
+import { usePathname } from "expo-router";
 import {
   type TerminalSession,
   useTerminalSessions,
@@ -54,7 +54,6 @@ export default function Sessions() {
   const bottomInset = useBottomInset();
   // Tabs swap to a note when their plugin is turned off, and back.
   useRegistryVersion();
-  const router = useRouter();
   const win = useWindowInfo();
   const { height, isLandscape } = win;
   const isIPad = Platform.OS === "ios" && Platform.isPad;
@@ -62,7 +61,6 @@ export default function Sessions() {
     sessions,
     activeSessionId,
     addSession,
-    backgroundTabRecords,
     setActiveSession,
     removeSession,
     setBackendSessionId,
@@ -189,10 +187,7 @@ export default function Sessions() {
     tabRefs,
     keys,
     sessionCount: sessions.length,
-    sessions,
     activeSessionId,
-    activeSessionType: activeSession?.type,
-    activeIsTerminal,
     isCustomKeyboardVisible,
     showConnectionsPanel,
     setShowConnectionsPanel,
@@ -212,14 +207,12 @@ export default function Sessions() {
     stepTab,
     handleTabClose,
     closeConnectionsPanel,
-    handleAddSession,
     handleToggleKeyboard,
   } = useTabActions({
     tabRefs,
     keys,
     sessions,
     activeSessionId,
-    activeSessionType: activeSession?.type,
     activeIsTerminal,
     isCustomKeyboardVisible,
     toggleCustomKeyboard,
@@ -229,7 +222,6 @@ export default function Sessions() {
     setSplitWith,
     setKeyboardIntentionallyHidden,
     setShowConnectionsPanel,
-    navigateToHosts: () => router.navigate("/hosts" as any),
     laptopNow: !!laptopFold,
   });
 
@@ -357,7 +349,6 @@ export default function Sessions() {
           activeSessionId={activeSessionId}
           activeIsTerminal={activeIsTerminal}
           isCustomKeyboardVisible={isCustomKeyboardVisible}
-          keyboardHidden={keyboardIntentionallyHiddenRef.current}
           keyboardIntentionallyHiddenRef={keyboardIntentionallyHiddenRef}
           rdpKeyboardOpen={keys.isRdpKeyboardOpen}
           onKeyCommand={handleKeyCommand}
@@ -366,7 +357,6 @@ export default function Sessions() {
             activeSessionId,
             onTabPress: handleTabPress,
             onTabClose: handleTabClose,
-            onAddSession: handleAddSession,
             onToggleKeyboard: handleToggleKeyboard,
             isCustomKeyboardVisible,
             onKeyboard: keyboard,
@@ -380,9 +370,6 @@ export default function Sessions() {
               keyboard("blur");
               setShowConnectionsPanel(true);
             },
-            hasBackgroundSessions: backgroundTabRecords.some(
-              (r) => !sessions.find((s) => s.instanceId === r.id),
-            ),
             onTabMenu: setMenuFor,
             onTabMove: moveSession,
             sidebar: layout.fitsSidebar

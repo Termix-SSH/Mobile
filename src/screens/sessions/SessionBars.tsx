@@ -25,7 +25,6 @@ export function SessionBars({
   activeSessionId,
   activeIsTerminal,
   isCustomKeyboardVisible,
-  keyboardHidden,
   keyboardIntentionallyHiddenRef,
   rdpKeyboardOpen,
   tabBar,
@@ -37,7 +36,6 @@ export function SessionBars({
   activeSessionId: string | null;
   activeIsTerminal: boolean;
   isCustomKeyboardVisible: boolean;
-  keyboardHidden: boolean;
   keyboardIntentionallyHiddenRef: React.RefObject<boolean>;
   /** A tab with its own keyboard has it up, so the tab bar steps aside. */
   rdpKeyboardOpen: boolean;
@@ -82,9 +80,7 @@ export function SessionBars({
               <KeyRowBar
                 terminalRef={terminalRef()}
                 host={activeSession?.host}
-                isVisible={true}
-                isKeyboardIntentionallyHidden={!layout.barsOnKeyboard}
-                bottomInset={layout.barBottomInset}
+                bottomInset={layout.barsOnKeyboard ? 0 : layout.barBottomInset}
                 onCommand={onKeyCommand}
               />
             </SessionAccountProvider>
@@ -126,11 +122,8 @@ export function SessionBars({
             <SessionAccountProvider accountId={activeSession.accountId}>
               <BottomToolbar
                 terminalRef={terminalRef()}
-                isVisible={isCustomKeyboardVisible}
                 keyboardHeight={layout.customKeyboardHeight}
                 barHeight={layout.customTabHeight}
-                isKeyboardIntentionallyHidden={keyboardHidden}
-                hostId={activeSession?.host?.id}
                 host={activeSession?.host}
                 onCommand={onKeyCommand}
               />
