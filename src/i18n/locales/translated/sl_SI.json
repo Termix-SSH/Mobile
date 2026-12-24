@@ -173,7 +173,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Prijava v Termix",
-      "faceUnlock": "odključitev z obrazom"
+      "faceUnlock": "odključitev z obrazom",
+      "fingerprint": "otisk prsta"
     }
   },
   "api": {
@@ -196,7 +197,6 @@
       "conflictTheResourceAlreadyExists": "Konflikt. Vir že obstaja ali je v uporabi.",
       "validationErrorPleaseCheckYour": "Napaka pri preverjanju. Preverite svoj vnos in poskusite znova.",
       "serverErrorOccurredPleaseTry": "Prišlo je do napake na strežniku. Poskusite znova kasneje.",
-      "sslCertificateVerificationFailed": "Preverjanje SSL certifikata ni uspelo.",
       "networkErrorPleaseCheckYour": "Omrežna napaka. Preverite svojo povezavo in poskusite znova.",
       "failedTo": "Ni uspelo {{operation}}",
       "unknownError": "Neznana napaka",
@@ -436,6 +436,7 @@
       "resizeThePanel": "Spremeni velikost plošče {{title}}"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "Ni bilo mogoče naložiti gostitelja tega zavihka, poskusite znova",
       "close": "Zapri",
       "closeAllTabs": "Zapreti vse {{count}} zavihke?",
       "everySessionEnds": "Vse seje se končajo.",
@@ -846,7 +847,8 @@
       "connected": "Povezano",
       "retrying": "Ponovni poskus",
       "waiting": "Čakanje",
-      "failed": "Napaka"
+      "failed": "Napaka",
+      "starting": "Zaganjanje"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Še ni tunelov. Dodajte enega za posredovanje vrat od končnega gostitelja k temu gostitelju.",
@@ -1159,7 +1161,6 @@
       "discardChanges": "Zavrni spremembe?",
       "hasChangesThatAreNot": "{{name}} ima neshranjene spremembe.",
       "discard": "Zavrzi",
-      "readOnly": "{{path}} | samo za branje",
       "find": "Poišči",
       "smallerText": "Manjša pisava",
       "biggerText": "Večja pisava",
@@ -2049,6 +2050,8 @@
         "typeWithoutRunning": "Vpiši brez izvedbe",
         "copy": "Kopiraj",
         "delete": "Izbriši",
+        "couldNotClear": "Zgodovine ni bilo mogoče počistiti",
+        "couldNotDelete": "Ukaza ni bilo mogoče izbrisati",
         "historyCleared": "Zgodovina je očiščena",
         "copied": "Kopirano"
       },
@@ -2332,7 +2335,9 @@
     "theServerSessionEndedThis": "Seja na strežniku se je končala. To je nova lupina.",
     "termixWasClosedSoThe": "Termix je bil zaprt, zato se je stara lupina končala. To je nova lupina.",
     "theConnectionDroppedAndThe": "Povezava je bila prekinjena in stara lupina se je končala. To je nova lupina.",
-    "disconnectedFrom": "Prekinjena povezava z {{hostName}}"
+    "disconnectedFrom": "Prekinjena povezava z {{hostName}}",
+    "tmuxNotInstalled": "tmux ni nameščen na tem gostitelju",
+    "noTmuxWindows": "Ni najdenih tmux oken"
   },
   "totp": {
     "register": {
@@ -2790,6 +2795,7 @@
     "couldNotPinTheHost": "Ni bilo mogoče pripeti gostitelja",
     "deleted": "Izbrisano {{name}}",
     "failedToDeleteHost": "Brisanje gostitelja ni uspelo",
+    "copyName": "{{name}} (kopija)",
     "cloned": "Klonirano {{name}}",
     "failedToCloneHost": "Kloniranje gostitelja ni uspelo",
     "reorderWorksWithTheDefault": "Ponovno razvrščanje deluje s privzeto razvrstitvijo in brez iskanja ali filtra",

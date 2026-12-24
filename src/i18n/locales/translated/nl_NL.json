@@ -173,7 +173,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Aanmelden bij Termix",
-      "faceUnlock": "ontgrendelen met gezichtsherkenning"
+      "faceUnlock": "ontgrendelen met gezichtsherkenning",
+      "fingerprint": "vingerafdruk"
     }
   },
   "api": {
@@ -196,7 +197,6 @@
       "conflictTheResourceAlreadyExists": "Conflict. De bron bestaat al of is in gebruik.",
       "validationErrorPleaseCheckYour": "Validatiefout. Controleer je invoer en probeer het opnieuw.",
       "serverErrorOccurredPleaseTry": "Er is een serverfout opgetreden. Probeer het later opnieuw.",
-      "sslCertificateVerificationFailed": "SSL-certificaatverificatie mislukt.",
       "networkErrorPleaseCheckYour": "Netwerkfout. Controleer je verbinding en probeer het opnieuw.",
       "failedTo": "{{operation}} is mislukt",
       "unknownError": "Onbekende fout",
@@ -430,6 +430,7 @@
       "resizeThePanel": "De {{title}}-paneel aanpassen"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "De host van dit tabblad kan niet worden geladen, probeer het opnieuw",
       "close": "Sluiten",
       "closeAllTabs": "Alle {{count}} tabbladen sluiten?",
       "everySessionEnds": "Elke sessie wordt beëindigd.",
@@ -830,7 +831,8 @@
       "connected": "Verbonden",
       "retrying": "Opnieuw proberen",
       "waiting": "Wachten",
-      "failed": "Mislukt"
+      "failed": "Mislukt",
+      "starting": "Starten"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Nog geen tunnels. Voeg er een toe om een poort van de eindhost naar deze host te forwarden.",
@@ -1141,7 +1143,6 @@
       "discardChanges": "Wijzigingen negeren?",
       "hasChangesThatAreNot": "{{name}} heeft wijzigingen die niet zijn opgeslagen.",
       "discard": "Verwijderen",
-      "readOnly": "{{path}} | alleen-lezen",
       "find": "Zoeken",
       "smallerText": "Kleinere tekst",
       "biggerText": "Grotere tekst",
@@ -2021,6 +2022,8 @@
         "typeWithoutRunning": "Typen zonder uit te voeren",
         "copy": "Kopiëren",
         "delete": "Verwijderen",
+        "couldNotClear": "De geschiedenis kan niet worden gewist",
+        "couldNotDelete": "Het commando kan niet worden verwijderd",
         "historyCleared": "Geschiedenis gewist",
         "copied": "Gekopieerd"
       },
@@ -2298,7 +2301,9 @@
     "theServerSessionEndedThis": "De serversessie is beëindigd. Dit is een nieuwe shell.",
     "termixWasClosedSoThe": "Termix was gesloten, dus de oude shell is beëindigd. Dit is een nieuwe shell.",
     "theConnectionDroppedAndThe": "De verbinding viel weg en de oude shell is beëindigd. Dit is een nieuwe shell.",
-    "disconnectedFrom": "Verbinding verbroken met {{hostName}}"
+    "disconnectedFrom": "Verbinding verbroken met {{hostName}}",
+    "tmuxNotInstalled": "tmux is niet geïnstalleerd op deze host",
+    "noTmuxWindows": "Geen tmux-vensters gevonden"
   },
   "totp": {
     "register": {
@@ -2752,6 +2757,7 @@
     "couldNotPinTheHost": "Kon de host niet vastmaken",
     "deleted": "{{name}} verwijderd",
     "failedToDeleteHost": "Host verwijderen mislukt",
+    "copyName": "{{name}} (kopie)",
     "cloned": "{{name}} gekloond",
     "failedToCloneHost": "Host klonen mislukt",
     "reorderWorksWithTheDefault": "Volgorde wijzigen werkt alleen met de standaard sortering en zonder zoekopdracht of filter",

@@ -173,7 +173,8 @@
     },
     "savedLogin": {
       "signInToTermix": "登入 Termix",
-      "faceUnlock": "臉部解鎖"
+      "faceUnlock": "臉部解鎖",
+      "fingerprint": "指紋"
     }
   },
   "api": {
@@ -196,7 +197,6 @@
       "conflictTheResourceAlreadyExists": "衝突。資源已存在或正在使用中。",
       "validationErrorPleaseCheckYour": "驗證錯誤。請檢查您的輸入並重試。",
       "serverErrorOccurredPleaseTry": "發生伺服器錯誤。請稍後再試。",
-      "sslCertificateVerificationFailed": "SSL 憑證驗證失敗。",
       "networkErrorPleaseCheckYour": "網路錯誤。請檢查您的連線並重試。",
       "failedTo": "{{operation}} 失敗",
       "unknownError": "未知錯誤",
@@ -427,6 +427,7 @@
       "resizeThePanel": "調整 {{title}} 面板大小"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "無法載入此分頁的主機，請重試",
       "close": "關閉",
       "closeAllTabs": "要關閉所有 {{count}} 個分頁嗎？",
       "everySessionEnds": "所有階段都會結束。",
@@ -821,7 +822,8 @@
       "connected": "已連線",
       "retrying": "重試中",
       "waiting": "等待中",
-      "failed": "失敗"
+      "failed": "失敗",
+      "starting": "正在啟動"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "尚無隧道。新增一個隧道，將端點主機的埠號轉發至此主機。",
@@ -1131,7 +1133,6 @@
       "discardChanges": "要捨棄變更嗎？",
       "hasChangesThatAreNot": "{{name}} 有未儲存的變更。",
       "discard": "捨棄",
-      "readOnly": "{{path}} | 唯讀",
       "find": "尋找",
       "smallerText": "縮小文字",
       "biggerText": "放大文字",
@@ -2006,6 +2007,8 @@
         "typeWithoutRunning": "輸入但不執行",
         "copy": "複製",
         "delete": "刪除",
+        "couldNotClear": "無法清除歷史記錄",
+        "couldNotDelete": "無法刪除該命令",
         "historyCleared": "歷史記錄已清除",
         "copied": "已複製"
       },
@@ -2280,7 +2283,9 @@
     "theServerSessionEndedThis": "伺服器工作階段已結束。這是新的 Shell。",
     "termixWasClosedSoThe": "Termix 已關閉，因此舊的 Shell 已結束。這是新的 Shell。",
     "theConnectionDroppedAndThe": "連線中斷且舊的 Shell 已結束。這是新的 Shell。",
-    "disconnectedFrom": "已與 {{hostName}} 斷開連線"
+    "disconnectedFrom": "已與 {{hostName}} 斷開連線",
+    "tmuxNotInstalled": "此主機未安裝 tmux",
+    "noTmuxWindows": "找不到任何 tmux 視窗"
   },
   "totp": {
     "register": {
@@ -2732,6 +2737,7 @@
     "couldNotPinTheHost": "無法固定主機",
     "deleted": "已刪除 {{name}}",
     "failedToDeleteHost": "刪除主機失敗",
+    "copyName": "{{name}}（副本）",
     "cloned": "已複製 {{name}}",
     "failedToCloneHost": "複製主機失敗",
     "reorderWorksWithTheDefault": "重新排序僅在預設排序且無搜尋或篩選時有效",

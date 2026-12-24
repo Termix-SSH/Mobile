@@ -173,7 +173,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Termix में साइन इन करें",
-      "faceUnlock": "फेस अनलॉक"
+      "faceUnlock": "फेस अनलॉक",
+      "fingerprint": "फिंगरप्रिंट"
     }
   },
   "api": {
@@ -196,7 +197,6 @@
       "conflictTheResourceAlreadyExists": "संघर्ष। संसाधन पहले से मौजूद है या उपयोग में है।",
       "validationErrorPleaseCheckYour": "सत्यापन त्रुटि। कृपया अपनी इनपुट की जांच करें और पुनः प्रयास करें।",
       "serverErrorOccurredPleaseTry": "सर्वर त्रुटि हुई। कृपया बाद में पुनः प्रयास करें।",
-      "sslCertificateVerificationFailed": "SSL सर्टिफिकेट सत्यापन विफल रहा।",
       "networkErrorPleaseCheckYour": "नेटवर्क त्रुटि। कृपया अपनी कनेक्शन की जांच करें और पुनः प्रयास करें।",
       "failedTo": "{{operation}} विफल रहा",
       "unknownError": "अज्ञात त्रुटि",
@@ -430,6 +430,7 @@
       "resizeThePanel": "{{title}} पैनल का आकार बदलें"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "इस टैब का होस्ट लोड नहीं हो सका, कृपया पुनः प्रयास करें",
       "close": "बंद करें",
       "closeAllTabs": "सभी {{count}} टैब बंद करें?",
       "everySessionEnds": "हर सत्र समाप्त हो जाता है।",
@@ -830,7 +831,8 @@
       "connected": "कनेक्ट किया गया",
       "retrying": "पुनः प्रयास हो रहा है",
       "waiting": "प्रतीक्षा में",
-      "failed": "विफल"
+      "failed": "विफल",
+      "starting": "शुरू हो रहा है"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "अभी तक कोई टनल नहीं। एंडपॉइंट होस्ट से इस होस्ट पर पोर्ट फॉरवर्ड करने के लिए एक टनल जोड़ें।",
@@ -1141,7 +1143,6 @@
       "discardChanges": "परिवर्तनों को छोड़ें?",
       "hasChangesThatAreNot": "{{name}} में ऐसे परिवर्तन हैं जो सहेजे नहीं गए हैं।",
       "discard": "निरस्त करें",
-      "readOnly": "{{path}} | केवल-पठनीय",
       "find": "खोजें",
       "smallerText": "छोटा पाठ",
       "biggerText": "बड़ा पाठ",
@@ -2021,6 +2022,8 @@
         "typeWithoutRunning": "चलाए बिना टाइप करें",
         "copy": "कॉपी करें",
         "delete": "हटाएं",
+        "couldNotClear": "इतिहास साफ नहीं किया जा सका",
+        "couldNotDelete": "कमांड हटाई नहीं जा सकी",
         "historyCleared": "इतिहास साफ़ किया गया",
         "copied": "कॉपी किया गया"
       },
@@ -2298,7 +2301,9 @@
     "theServerSessionEndedThis": "सर्वर सत्र समाप्त हो गया। यह एक नया शेल है।",
     "termixWasClosedSoThe": "Termix बंद हो गया था, इसलिए पुराना शेल समाप्त हो गया। यह एक नया शेल है।",
     "theConnectionDroppedAndThe": "कनेक्शन टूट गया और पुराना शेल समाप्त हो गया। यह एक नया शेल है।",
-    "disconnectedFrom": "{{hostName}} से डिस्कनेक्ट हो गया"
+    "disconnectedFrom": "{{hostName}} से डिस्कनेक्ट हो गया",
+    "tmuxNotInstalled": "इस होस्ट पर tmux इंस्टॉल नहीं है",
+    "noTmuxWindows": "कोई tmux विंडो नहीं मिली"
   },
   "totp": {
     "register": {
@@ -2752,6 +2757,7 @@
     "couldNotPinTheHost": "होस्ट पिन नहीं किया जा सका",
     "deleted": "{{name}} हटाया गया",
     "failedToDeleteHost": "होस्ट हटाने में विफल",
+    "copyName": "{{name}} (प्रतिलिपि)",
     "cloned": "{{name}} क्लोन किया गया",
     "failedToCloneHost": "होस्ट क्लोन करने में विफल",
     "reorderWorksWithTheDefault": "पुनः क्रमबद्ध करना डिफ़ॉल्ट क्रम और बिना खोज या फ़िल्टर के काम करता है",

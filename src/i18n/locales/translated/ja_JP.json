@@ -173,7 +173,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Termix にサインイン",
-      "faceUnlock": "顔認証ロック解除"
+      "faceUnlock": "顔認証ロック解除",
+      "fingerprint": "フィンガープリント"
     }
   },
   "api": {
@@ -196,7 +197,6 @@
       "conflictTheResourceAlreadyExists": "競合が発生しました。リソースは既に存在するか、使用中です。",
       "validationErrorPleaseCheckYour": "検証エラーです。入力内容を確認して、もう一度お試しください。",
       "serverErrorOccurredPleaseTry": "サーバーエラーが発生しました。後でもう一度お試しください。",
-      "sslCertificateVerificationFailed": "SSL 証明書の検証に失敗しました。",
       "networkErrorPleaseCheckYour": "ネットワークエラーです。接続を確認して、もう一度お試しください。",
       "failedTo": "{{operation}} に失敗しました",
       "unknownError": "不明なエラー",
@@ -427,6 +427,7 @@
       "resizeThePanel": "{{title}} パネルのサイズを変更"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "このタブのホストを読み込めませんでした。もう一度お試しください",
       "close": "閉じる",
       "closeAllTabs": "すべての {{count}} タブを閉じますか？",
       "everySessionEnds": "すべてのセッションが終了します。",
@@ -822,7 +823,8 @@
       "connected": "接続済み",
       "retrying": "再試行中",
       "waiting": "待機中",
-      "failed": "失敗"
+      "failed": "失敗",
+      "starting": "起動中"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "トンネルがまだありません。エンドポイントホストからこのホストへのポートフォワーディングを追加してください。",
@@ -1132,7 +1134,6 @@
       "discardChanges": "変更を破棄しますか？",
       "hasChangesThatAreNot": "{{name}} に保存されていない変更があります。",
       "discard": "破棄",
-      "readOnly": "{{path}} | 読み取り専用",
       "find": "検索",
       "smallerText": "文字を小さく",
       "biggerText": "文字を大きく",
@@ -2007,6 +2008,8 @@
         "typeWithoutRunning": "実行せずに入力",
         "copy": "コピー",
         "delete": "削除",
+        "couldNotClear": "履歴をクリアできませんでした",
+        "couldNotDelete": "コマンドを削除できませんでした",
         "historyCleared": "履歴をクリアしました",
         "copied": "コピーしました"
       },
@@ -2281,7 +2284,9 @@
     "theServerSessionEndedThis": "サーバーセッションが終了しました。新しいシェルです。",
     "termixWasClosedSoThe": "Termixが閉じられたため、以前のシェルは終了しました。新しいシェルです。",
     "theConnectionDroppedAndThe": "接続が切断され、以前のシェルは終了しました。新しいシェルです。",
-    "disconnectedFrom": "{{hostName}} から切断されました"
+    "disconnectedFrom": "{{hostName}} から切断されました",
+    "tmuxNotInstalled": "このホストには tmux がインストールされていません",
+    "noTmuxWindows": "tmux ウィンドウが見つかりません"
   },
   "totp": {
     "register": {
@@ -2733,6 +2738,7 @@
     "couldNotPinTheHost": "ホストをピン留めできませんでした",
     "deleted": "{{name}} を削除しました",
     "failedToDeleteHost": "ホストの削除に失敗しました",
+    "copyName": "{{name}} (コピー)",
     "cloned": "{{name}} を複製しました",
     "failedToCloneHost": "ホストの複製に失敗しました",
     "reorderWorksWithTheDefault": "並べ替えは「デフォルト」ソートで、検索やフィルターなしの場合にのみ機能します",

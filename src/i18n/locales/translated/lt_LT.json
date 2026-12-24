@@ -173,7 +173,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Prisijungti prie Termix",
-      "faceUnlock": "veido atrakinimas"
+      "faceUnlock": "veido atrakinimas",
+      "fingerprint": "pirštų atspaudas"
     }
   },
   "api": {
@@ -196,7 +197,6 @@
       "conflictTheResourceAlreadyExists": "Konfliktas. Išteklis jau egzistuoja arba yra naudojamas.",
       "validationErrorPleaseCheckYour": "Patikrinimo klaida. Patikrinkite įvestus duomenis ir bandykite dar kartą.",
       "serverErrorOccurredPleaseTry": "Įvyko serverio klaida. Pabandykite vėliau.",
-      "sslCertificateVerificationFailed": "Nepavyko patikrinti SSL sertifikato.",
       "networkErrorPleaseCheckYour": "Tinklo klaida. Patikrinkite savo ryšį ir bandykite dar kartą.",
       "failedTo": "Nepavyko atlikti {{operation}}",
       "unknownError": "Nežinoma klaida",
@@ -436,6 +436,7 @@
       "resizeThePanel": "Keisti {{title}} skydelio dydį"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "Nepavyko įkelti šio skirtuko hosto, bandykite dar kartą",
       "close": "Uždaryti",
       "closeAllTabs": "Uždaryti visus {{count}} skirtukus?",
       "everySessionEnds": "Visos sesijos baigiamos.",
@@ -846,7 +847,8 @@
       "connected": "Jungtis įsteigta",
       "retrying": "Bandoma dar kartą",
       "waiting": "Laukiama",
-      "failed": "Nepavyko"
+      "failed": "Nepavyko",
+      "starting": "Pradedama"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Dar nėra tunelių. Pridėkite vieną, kad nukreiptumėte prievadą iš galinio taško serverio į šį serverį.",
@@ -1159,7 +1161,6 @@
       "discardChanges": "Atmesti pakeitimus?",
       "hasChangesThatAreNot": "{{name}} turi pakeitimų, kurie nėra išsaugoti.",
       "discard": "Atmesti",
-      "readOnly": "{{path}} | tik skaitymui",
       "find": "Ieškoti",
       "smallerText": "Mažesnis tekstas",
       "biggerText": "Didesnis tekstas",
@@ -2049,6 +2050,8 @@
         "typeWithoutRunning": "Įvesti nevykdant",
         "copy": "Kopijuoti",
         "delete": "Ištrinti",
+        "couldNotClear": "Nepavyko išvalyti istorijos",
+        "couldNotDelete": "Nepavyko ištrinti komandos",
         "historyCleared": "Istorija išvalyta",
         "copied": "Nukopijuota"
       },
@@ -2332,7 +2335,9 @@
     "theServerSessionEndedThis": "Serverio sesija baigėsi. Tai naujas shell.",
     "termixWasClosedSoThe": "Termix buvo uždarytas, todėl senas shell baigėsi. Tai naujas shell.",
     "theConnectionDroppedAndThe": "Jungtis nutrūko ir senas shell baigėsi. Tai naujas shell.",
-    "disconnectedFrom": "Atsijungta nuo „{{hostName}}“"
+    "disconnectedFrom": "Atsijungta nuo „{{hostName}}“",
+    "tmuxNotInstalled": "tmux nėra įdiegtas šiame hoste",
+    "noTmuxWindows": "tmux langų nerasta"
   },
   "totp": {
     "register": {
@@ -2790,6 +2795,7 @@
     "couldNotPinTheHost": "Nepavyko pritvirtinti serverio",
     "deleted": "Ištrinta „{{name}}“",
     "failedToDeleteHost": "Nepavyko ištrinti serverio",
+    "copyName": "{{name}} (kopija)",
     "cloned": "Klonuota „{{name}}“",
     "failedToCloneHost": "Nepavyko klonuoti serverio",
     "reorderWorksWithTheDefault": "Tvarkos keitimas veikia tik su numatytąja rūšiavimo tvarka ir be paieškos ar filtro",

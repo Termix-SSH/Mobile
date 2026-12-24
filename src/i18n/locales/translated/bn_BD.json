@@ -173,7 +173,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Termix-এ সাইন ইন করুন",
-      "faceUnlock": "ফেস আনলক"
+      "faceUnlock": "ফেস আনলক",
+      "fingerprint": "ফিঙ্গারপ্রিন্ট"
     }
   },
   "api": {
@@ -196,7 +197,6 @@
       "conflictTheResourceAlreadyExists": "দ্বন্দ্ব। সম্পদটি ইতিমধ্যে বিদ্যমান বা ব্যবহারে আছে।",
       "validationErrorPleaseCheckYour": "বৈধতা ত্রুটি। অনুগ্রহ করে আপনার ইনপুট পরীক্ষা করুন এবং আবার চেষ্টা করুন।",
       "serverErrorOccurredPleaseTry": "সার্ভার ত্রুটি হয়েছে। অনুগ্রহ করে পরে আবার চেষ্টা করুন।",
-      "sslCertificateVerificationFailed": "SSL সার্টিফিকেট যাচাইকরণ ব্যর্থ হয়েছে।",
       "networkErrorPleaseCheckYour": "নেটওয়ার্ক ত্রুটি। অনুগ্রহ করে আপনার সংযোগ পরীক্ষা করুন এবং আবার চেষ্টা করুন।",
       "failedTo": "{{operation}} ব্যর্থ হয়েছে",
       "unknownError": "অজানা ত্রুটি",
@@ -430,6 +430,7 @@
       "resizeThePanel": "{{title}} প্যানেলটি রিসাইজ করুন"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "এই ট্যাবের হোস্ট লোড করা যায়নি, আবার চেষ্টা করুন",
       "close": "বন্ধ করুন",
       "closeAllTabs": "সব {{count}} ট্যাব বন্ধ করবেন?",
       "everySessionEnds": "প্রতিটি সেশন শেষ হয়।",
@@ -830,7 +831,8 @@
       "connected": "সংযুক্ত",
       "retrying": "পুনরায় চেষ্টা করা হচ্ছে",
       "waiting": "অপেক্ষা করা হচ্ছে",
-      "failed": "ব্যর্থ"
+      "failed": "ব্যর্থ",
+      "starting": "শুরু হচ্ছে"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "এখনো কোনো টানেল নেই। এন্ডপয়েন্ট হোস্ট থেকে এই হোস্টে একটি পোর্ট ফরওয়ার্ড করতে একটি টানেল যোগ করুন।",
@@ -1141,7 +1143,6 @@
       "discardChanges": "পরিবর্তন বাতিল করবেন?",
       "hasChangesThatAreNot": "{{name}}-এর কিছু পরিবর্তন সংরক্ষণ করা হয়নি।",
       "discard": "বাতিল করুন",
-      "readOnly": "{{path}} | শুধুমাত্র পঠনযোগ্য",
       "find": "খুঁজুন",
       "smallerText": "ছোট লেখা",
       "biggerText": "বড় লেখা",
@@ -2021,6 +2022,8 @@
         "typeWithoutRunning": "চালু না করেই টাইপ করুন",
         "copy": "কপি করুন",
         "delete": "মুছুন",
+        "couldNotClear": "ইতিহাস মুছে ফেলা যায়নি",
+        "couldNotDelete": "কমান্ডটি মুছে ফেলা যায়নি",
         "historyCleared": "ইতিহাস মুছে ফেলা হয়েছে",
         "copied": "কপি হয়েছে"
       },
@@ -2298,7 +2301,9 @@
     "theServerSessionEndedThis": "সার্ভার সেশন শেষ হয়েছে। এটি একটি নতুন শেল।",
     "termixWasClosedSoThe": "Termix বন্ধ ছিল, তাই পুরানো শেল শেষ হয়ে গেছে। এটি একটি নতুন শেল।",
     "theConnectionDroppedAndThe": "সংযোগ বিচ্ছিন্ন হয়েছিল এবং পুরানো শেল শেষ হয়ে গেছে। এটি একটি নতুন শেল।",
-    "disconnectedFrom": "{{hostName}} থেকে সংযোগ বিচ্ছিন্ন"
+    "disconnectedFrom": "{{hostName}} থেকে সংযোগ বিচ্ছিন্ন",
+    "tmuxNotInstalled": "এই হোস্টে tmux ইনস্টল করা নেই",
+    "noTmuxWindows": "কোনো tmux উইন্ডো পাওয়া যায়নি"
   },
   "totp": {
     "register": {
@@ -2752,6 +2757,7 @@
     "couldNotPinTheHost": "হোস্ট পিন করা যায়নি",
     "deleted": "{{name}} মুছে ফেলা হয়েছে",
     "failedToDeleteHost": "হোস্ট মুছে ফেলতে ব্যর্থ হয়েছে",
+    "copyName": "{{name}} (কপি)",
     "cloned": "{{name}} ক্লোন করা হয়েছে",
     "failedToCloneHost": "হোস্ট ক্লোন করতে ব্যর্থ হয়েছে",
     "reorderWorksWithTheDefault": "ক্রম পরিবর্তন ডিফল্ট সর্ট এবং কোনো অনুসন্ধান বা ফিল্টার ছাড়া কাজ করে",

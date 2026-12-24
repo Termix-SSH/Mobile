@@ -173,7 +173,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Prihlásiť sa do Termix",
-      "faceUnlock": "odomykanie tvárou"
+      "faceUnlock": "odomykanie tvárou",
+      "fingerprint": "otlač"
     }
   },
   "api": {
@@ -196,7 +197,6 @@
       "conflictTheResourceAlreadyExists": "Konflikt. Zdroj už existuje alebo je v používaní.",
       "validationErrorPleaseCheckYour": "Chyba overovania. Skontrolujte svoj vstup a skúste to znova.",
       "serverErrorOccurredPleaseTry": "Došlo k chybe servera. Skúste to prosím neskôr znova.",
-      "sslCertificateVerificationFailed": "Overenie SSL certifikátu zlyhalo.",
       "networkErrorPleaseCheckYour": "Sieťová chyba. Skontrolujte svoje pripojenie a skúste to znova.",
       "failedTo": "Nepodarilo sa {{operation}}",
       "unknownError": "Neznáma chyba",
@@ -436,6 +436,7 @@
       "resizeThePanel": "Zmeniť veľkosť panela {{title}}"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "Nepodarilo sa načítať hostiteľa tejto karty, skúste to znova",
       "close": "Zavrieť",
       "closeAllTabs": "Zavrieť všetkých {{count}} kariet?",
       "everySessionEnds": "Každá relácia sa ukončí.",
@@ -846,7 +847,8 @@
       "connected": "Pripojené",
       "retrying": "Opakované skúšanie",
       "waiting": "Čaká sa",
-      "failed": "Zlyhalo"
+      "failed": "Zlyhalo",
+      "starting": "Spúšťanie"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Zatiaľ žiadne tunely. Pridajte jeden na presmerovanie portu z koncového hostiteľa na tento hostiteľ.",
@@ -1159,7 +1161,6 @@
       "discardChanges": "Zahodiť zmeny?",
       "hasChangesThatAreNot": "{{name}} má zmeny, ktoré nie sú uložené.",
       "discard": "Zahodiť",
-      "readOnly": "{{path}} | len na čítanie",
       "find": "Nájsť",
       "smallerText": "Menší text",
       "biggerText": "Väčší text",
@@ -2049,6 +2050,8 @@
         "typeWithoutRunning": "Napísať bez spustenia",
         "copy": "Kopírovať",
         "delete": "Odstrániť",
+        "couldNotClear": "Nepodarilo sa vymazať históriu",
+        "couldNotDelete": "Nepodarilo sa vymazať príkaz",
         "historyCleared": "História vymazaná",
         "copied": "Skopírované"
       },
@@ -2332,7 +2335,9 @@
     "theServerSessionEndedThis": "Serverová relácia sa ukončila. Toto je nový shell.",
     "termixWasClosedSoThe": "Termix bol zatvorený, takže sa ukončil starý shell. Toto je nový shell.",
     "theConnectionDroppedAndThe": "Spojenie bolo prerušené a starý shell sa ukončil. Toto je nový shell.",
-    "disconnectedFrom": "Odpojené od {{hostName}}"
+    "disconnectedFrom": "Odpojené od {{hostName}}",
+    "tmuxNotInstalled": "tmux nie je na tomto hostiteľovi nainštalovaný",
+    "noTmuxWindows": "Nenašli sa žiadne tmux okná"
   },
   "totp": {
     "register": {
@@ -2790,6 +2795,7 @@
     "couldNotPinTheHost": "Nepodarilo sa pripnúť hostiteľa",
     "deleted": "Odstránený {{name}}",
     "failedToDeleteHost": "Nepodarilo sa odstrániť hostiteľa",
+    "copyName": "{{name}} (kópia)",
     "cloned": "Klonovaný {{name}}",
     "failedToCloneHost": "Nepodarilo sa klonovať hostiteľa",
     "reorderWorksWithTheDefault": "Zmena poradia funguje s predvoleným zoradením a bez vyhľadávania alebo filtra",

@@ -173,7 +173,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Termix'e oturum aç",
-      "faceUnlock": "yüz kilidi açma"
+      "faceUnlock": "yüz kilidi açma",
+      "fingerprint": "parmak izi"
     }
   },
   "api": {
@@ -196,7 +197,6 @@
       "conflictTheResourceAlreadyExists": "Çakışma. Kaynak zaten mevcut veya kullanımda.",
       "validationErrorPleaseCheckYour": "Doğrulama hatası. Lütfen girdinizi kontrol edin ve tekrar deneyin.",
       "serverErrorOccurredPleaseTry": "Sunucu hatası oluştu. Lütfen daha sonra tekrar deneyin.",
-      "sslCertificateVerificationFailed": "SSL sertifikası doğrulaması başarısız oldu.",
       "networkErrorPleaseCheckYour": "Ağ hatası. Lütfen bağlantınızı kontrol edin ve tekrar deneyin.",
       "failedTo": "{{operation}} işlemi başarısız oldu",
       "unknownError": "Bilinmeyen hata",
@@ -430,6 +430,7 @@
       "resizeThePanel": "{{title}} panelini yeniden boyutlandır"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "Bu sekmenin sunucusu yüklenemedi, lütfen tekrar deneyin",
       "close": "Kapat",
       "closeAllTabs": "Tüm {{count}} sekme kapatılsın mı?",
       "everySessionEnds": "Her oturum sona erer.",
@@ -830,7 +831,8 @@
       "connected": "Bağlandı",
       "retrying": "Yeniden deneniyor",
       "waiting": "Bekleniyor",
-      "failed": "Başarısız"
+      "failed": "Başarısız",
+      "starting": "Başlatılıyor"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Henüz tünel yok. Uç nokta sunucusundan bu sunucuya bir bağlantı noktası yönlendirmek için bir tünel ekleyin.",
@@ -1141,7 +1143,6 @@
       "discardChanges": "Değişiklikler iptal edilsin mi?",
       "hasChangesThatAreNot": "{{name}} dosyasında kaydedilmemiş değişiklikler var.",
       "discard": "İptal Et",
-      "readOnly": "{{path}} | salt okunur",
       "find": "Bul",
       "smallerText": "Küçük yazı",
       "biggerText": "Büyük yazı",
@@ -2021,6 +2022,8 @@
         "typeWithoutRunning": "Çalıştırmadan yaz",
         "copy": "Kopyala",
         "delete": "Sil",
+        "couldNotClear": "Geçmiş temizlenemedi",
+        "couldNotDelete": "Komut silinemedi",
         "historyCleared": "Geçmiş temizlendi",
         "copied": "Kopyalandı"
       },
@@ -2298,7 +2301,9 @@
     "theServerSessionEndedThis": "Sunucu oturumu sona erdi. Bu yeni bir kabuk.",
     "termixWasClosedSoThe": "Termix kapatıldığı için eski kabuk sona erdi. Bu yeni bir kabuk.",
     "theConnectionDroppedAndThe": "Bağlantı koptu ve eski kabuk sona erdi. Bu yeni bir kabuk.",
-    "disconnectedFrom": "{{hostName}} bağlantısı kesildi"
+    "disconnectedFrom": "{{hostName}} bağlantısı kesildi",
+    "tmuxNotInstalled": "tmux bu sunucuda yüklü değil",
+    "noTmuxWindows": "tmux penceresi bulunamadı"
   },
   "totp": {
     "register": {
@@ -2752,6 +2757,7 @@
     "couldNotPinTheHost": "Ana bilgisayar sabitlenemedi",
     "deleted": "{{name}} silindi",
     "failedToDeleteHost": "Ana bilgisayar silinemedi",
+    "copyName": "{{name}} (kopya)",
     "cloned": "{{name}} klonlandı",
     "failedToCloneHost": "Ana bilgisayar klonlanamadı",
     "reorderWorksWithTheDefault": "Sıralama, Varsayılan sıralama ve arama veya filtre yokken çalışır",

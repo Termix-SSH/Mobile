@@ -173,7 +173,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Kirjaudu Termixiin",
-      "faceUnlock": "kasvotunnistus"
+      "faceUnlock": "kasvotunnistus",
+      "fingerprint": "sormenjälki"
     }
   },
   "api": {
@@ -196,7 +197,6 @@
       "conflictTheResourceAlreadyExists": "Ristiriita. Resurssi on jo olemassa tai sitä käytetään.",
       "validationErrorPleaseCheckYour": "Vahvistusvirhe. Tarkista syöte ja yritä uudelleen.",
       "serverErrorOccurredPleaseTry": "Palvelinvirhe. Yritä myöhemmin uudelleen.",
-      "sslCertificateVerificationFailed": "SSL-sertifikaatin vahvistus epäonnistui.",
       "networkErrorPleaseCheckYour": "Verkkovirhe. Tarkista yhteys ja yritä uudelleen.",
       "failedTo": "Toiminto {{operation}} epäonnistui",
       "unknownError": "Tuntematon virhe",
@@ -430,6 +430,7 @@
       "resizeThePanel": "Muuta {{title}}-paneelin kokoa"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "Tämän välilehden isäntää ei voitu ladata, yritä uudelleen",
       "close": "Sulje",
       "closeAllTabs": "Suljetaanko kaikki {{count}} välilehteä?",
       "everySessionEnds": "Jokainen istunto päättyy.",
@@ -830,7 +831,8 @@
       "connected": "Yhdistetty",
       "retrying": "Yritetään uudelleen",
       "waiting": "Odottaa",
-      "failed": "Epäonnistui"
+      "failed": "Epäonnistui",
+      "starting": "Käynnistyy"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Ei tunnelia vielä. Lisää tunneli välittääksesi portin päätepisteenä toimivalta palvelimelta tälle palvelimelle.",
@@ -1141,7 +1143,6 @@
       "discardChanges": "Hylätäänkö muutokset?",
       "hasChangesThatAreNot": "{{name}} sisältää tallentamattomia muutoksia.",
       "discard": "Hylkää",
-      "readOnly": "{{path}} | vain luku",
       "find": "Etsi",
       "smallerText": "Pienempi teksti",
       "biggerText": "Suurempi teksti",
@@ -2021,6 +2022,8 @@
         "typeWithoutRunning": "Kirjoita suorittamatta",
         "copy": "Kopioi",
         "delete": "Poista",
+        "couldNotClear": "Historiaa ei voitu tyhjentää",
+        "couldNotDelete": "Komentoa ei voitu poistaa",
         "historyCleared": "Historia tyhjennetty",
         "copied": "Kopioitu"
       },
@@ -2298,7 +2301,9 @@
     "theServerSessionEndedThis": "Palvelimen istunto päättyi. Tämä on uusi komentorivi.",
     "termixWasClosedSoThe": "Termix suljettiin, joten vanha komentorivi päättyi. Tämä on uusi komentorivi.",
     "theConnectionDroppedAndThe": "Yhteys katkesi ja vanha komentorivi päättyi. Tämä on uusi komentorivi.",
-    "disconnectedFrom": "Yhteys katkaistu palvelimelle {{hostName}}"
+    "disconnectedFrom": "Yhteys katkaistu palvelimelle {{hostName}}",
+    "tmuxNotInstalled": "tmux ei ole asennettu tähän isäntään",
+    "noTmuxWindows": "tmux-ikkunoita ei löytynyt"
   },
   "totp": {
     "register": {
@@ -2752,6 +2757,7 @@
     "couldNotPinTheHost": "Isäntäpalvelinta ei voitu kiinnittää",
     "deleted": "Poistettu {{name}}",
     "failedToDeleteHost": "Isäntäpalvelimen poistaminen epäonnistui",
+    "copyName": "{{name}} (kopio)",
     "cloned": "Kloonattu {{name}}",
     "failedToCloneHost": "Isäntäpalvelimen kloonaus epäonnistui",
     "reorderWorksWithTheDefault": "Uudelleenjärjestely toimii oletusjärjestyksellä ilman hakua tai suodatinta",

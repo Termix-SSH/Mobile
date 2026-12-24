@@ -173,7 +173,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Đăng nhập vào Termix",
-      "faceUnlock": "mở khóa khuôn mặt"
+      "faceUnlock": "mở khóa khuôn mặt",
+      "fingerprint": "dấu vân tay"
     }
   },
   "api": {
@@ -196,7 +197,6 @@
       "conflictTheResourceAlreadyExists": "Xung đột. Tài nguyên đã tồn tại hoặc đang được sử dụng.",
       "validationErrorPleaseCheckYour": "Lỗi xác thực. Vui lòng kiểm tra đầu vào của bạn và thử lại.",
       "serverErrorOccurredPleaseTry": "Đã xảy ra lỗi máy chủ. Vui lòng thử lại sau.",
-      "sslCertificateVerificationFailed": "Xác minh chứng chỉ SSL thất bại.",
       "networkErrorPleaseCheckYour": "Lỗi mạng. Vui lòng kiểm tra kết nối của bạn và thử lại.",
       "failedTo": "Không thể {{operation}}",
       "unknownError": "Lỗi không xác định",
@@ -427,6 +427,7 @@
       "resizeThePanel": "Điều chỉnh kích thước bảng {{title}}"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "Không thể tải máy chủ của tab này, vui lòng thử lại",
       "close": "Đóng",
       "closeAllTabs": "Đóng tất cả {{count}} tab?",
       "everySessionEnds": "Mọi phiên sẽ kết thúc.",
@@ -822,7 +823,8 @@
       "connected": "Đã kết nối",
       "retrying": "Đang thử lại",
       "waiting": "Đang chờ",
-      "failed": "Thất bại"
+      "failed": "Thất bại",
+      "starting": "Đang khởi động"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Chưa có đường hầm nào. Hãy thêm một đường hầm để chuyển tiếp cổng từ máy chủ đích sang máy chủ này.",
@@ -1132,7 +1134,6 @@
       "discardChanges": "Hủy thay đổi?",
       "hasChangesThatAreNot": "{{name}} có những thay đổi chưa được lưu.",
       "discard": "Bỏ qua",
-      "readOnly": "{{path}} | chỉ đọc",
       "find": "Tìm kiếm",
       "smallerText": "Giảm cỡ chữ",
       "biggerText": "Tăng cỡ chữ",
@@ -2007,6 +2008,8 @@
         "typeWithoutRunning": "Nhập mà không chạy",
         "copy": "Sao chép",
         "delete": "Xóa",
+        "couldNotClear": "Không thể xóa lịch sử",
+        "couldNotDelete": "Không thể xóa lệnh",
         "historyCleared": "Đã xóa lịch sử",
         "copied": "Đã sao chép"
       },
@@ -2281,7 +2284,9 @@
     "theServerSessionEndedThis": "Phiên máy chủ đã kết thúc. Đây là một shell mới.",
     "termixWasClosedSoThe": "Termix đã đóng nên shell cũ đã kết thúc. Đây là một shell mới.",
     "theConnectionDroppedAndThe": "Kết nối bị ngắt và shell cũ đã kết thúc. Đây là một shell mới.",
-    "disconnectedFrom": "Đã ngắt kết nối từ {{hostName}}"
+    "disconnectedFrom": "Đã ngắt kết nối từ {{hostName}}",
+    "tmuxNotInstalled": "tmux chưa được cài đặt trên máy chủ này",
+    "noTmuxWindows": "Không tìm thấy cửa sổ tmux nào"
   },
   "totp": {
     "register": {
@@ -2733,6 +2738,7 @@
     "couldNotPinTheHost": "Không thể ghim host",
     "deleted": "Đã xóa {{name}}",
     "failedToDeleteHost": "Không thể xóa host",
+    "copyName": "{{name}} (bản sao)",
     "cloned": "Đã nhân bản {{name}}",
     "failedToCloneHost": "Không thể nhân bản host",
     "reorderWorksWithTheDefault": "Sắp xếp lại hoạt động với chế độ sắp xếp Mặc định và không có tìm kiếm hoặc bộ lọc",

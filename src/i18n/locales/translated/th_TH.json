@@ -173,7 +173,8 @@
     },
     "savedLogin": {
       "signInToTermix": "เข้าสู่ระบบ Termix",
-      "faceUnlock": "ปลดล็อกด้วยใบหน้า"
+      "faceUnlock": "ปลดล็อกด้วยใบหน้า",
+      "fingerprint": "ลายนิ้วมือ"
     }
   },
   "api": {
@@ -196,7 +197,6 @@
       "conflictTheResourceAlreadyExists": "มีความขัดแย้ง ทรัพยากรนี้มีอยู่แล้วหรือกำลังถูกใช้งาน",
       "validationErrorPleaseCheckYour": "ข้อผิดพลาดในการตรวจสอบ กรุณาตรวจสอบข้อมูลที่คุณป้อนและลองอีกครั้ง",
       "serverErrorOccurredPleaseTry": "เกิดข้อผิดพลาดบนเซิร์ฟเวอร์ กรุณาลองอีกครั้งในภายหลัง",
-      "sslCertificateVerificationFailed": "การตรวจสอบใบรับรอง SSL ล้มเหลว",
       "networkErrorPleaseCheckYour": "ข้อผิดพลาดเครือข่าย กรุณาตรวจสอบการเชื่อมต่อของคุณและลองอีกครั้ง",
       "failedTo": "ล้มเหลวในการ {{operation}}",
       "unknownError": "ข้อผิดพลาดที่ไม่ทราบสาเหตุ",
@@ -427,6 +427,7 @@
       "resizeThePanel": "ปรับขนาดแผง {{title}}"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "ไม่สามารถโหลดโฮสต์ของแท็บนี้ได้ โปรดลองอีกครั้ง",
       "close": "ปิด",
       "closeAllTabs": "ปิดแท็บทั้งหมด {{count}} แท็บหรือไม่?",
       "everySessionEnds": "ทุกเซสชันจะสิ้นสุด",
@@ -822,7 +823,8 @@
       "connected": "เชื่อมต่อแล้ว",
       "retrying": "กำลังลองใหม่",
       "waiting": "กำลังรอ",
-      "failed": "ล้มเหลว"
+      "failed": "ล้มเหลว",
+      "starting": "กำลังเริ่มต้น"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "ยังไม่มี tunnel เพิ่ม tunnel เพื่อ forward port จาก endpoint host ไปยัง host นี้",
@@ -1132,7 +1134,6 @@
       "discardChanges": "ยกเลิกการเปลี่ยนแปลงหรือไม่?",
       "hasChangesThatAreNot": "{{name}} มีการเปลี่ยนแปลงที่ยังไม่ได้บันทึก",
       "discard": "ยกเลิกการเปลี่ยนแปลง",
-      "readOnly": "{{path}} | อ่านอย่างเดียว",
       "find": "ค้นหา",
       "smallerText": "ตัวเลขน้อยลง",
       "biggerText": "ตัวเลขน้อยขึ้น",
@@ -2007,6 +2008,8 @@
         "typeWithoutRunning": "พิมพ์โดยไม่รัน",
         "copy": "คัดลอก",
         "delete": "ลบ",
+        "couldNotClear": "ไม่สามารถล้างประวัติได้",
+        "couldNotDelete": "ไม่สามารถลบคำสั่งได้",
         "historyCleared": "ล้างประวัติแล้ว",
         "copied": "คัดลอกแล้ว"
       },
@@ -2281,7 +2284,9 @@
     "theServerSessionEndedThis": "เซสชันเซิร์ฟเวอร์สิ้นสุดลง นี่คือเชลล์ใหม่",
     "termixWasClosedSoThe": "Termix ถูกปิด ทำให้เชลล์เก่าสิ้นสุดลง นี่คือเชลล์ใหม่",
     "theConnectionDroppedAndThe": "การเชื่อมต่อขาดและเชลล์เก่าสิ้นสุดลง นี่คือเชลล์ใหม่",
-    "disconnectedFrom": "ตัดการเชื่อมต่อจาก {{hostName}}"
+    "disconnectedFrom": "ตัดการเชื่อมต่อจาก {{hostName}}",
+    "tmuxNotInstalled": "ไม่พบ tmux ติดตั้งบนโฮสต์นี้",
+    "noTmuxWindows": "ไม่พบหน้าต่าง tmux"
   },
   "totp": {
     "register": {
@@ -2733,6 +2738,7 @@
     "couldNotPinTheHost": "ไม่สามารถปักหมุดโฮสต์ได้",
     "deleted": "ลบ {{name}} แล้ว",
     "failedToDeleteHost": "ลบโฮสต์ไม่สำเร็จ",
+    "copyName": "{{name}} (สำเนา)",
     "cloned": "โคลน {{name}} แล้ว",
     "failedToCloneHost": "โคลนโฮสต์ไม่สำเร็จ",
     "reorderWorksWithTheDefault": "การเรียงลำดับใหม่ทำงานได้เฉพาะกับการเรียงลำดับแบบค่าเริ่มต้น โดยไม่มีการค้นหาหรือตัวกรอง",

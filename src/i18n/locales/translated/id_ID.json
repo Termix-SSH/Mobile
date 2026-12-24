@@ -173,7 +173,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Masuk ke Termix",
-      "faceUnlock": "buka kunci wajah"
+      "faceUnlock": "buka kunci wajah",
+      "fingerprint": "sidik jari"
     }
   },
   "api": {
@@ -196,7 +197,6 @@
       "conflictTheResourceAlreadyExists": "Konflik. Sumber daya sudah ada atau sedang digunakan.",
       "validationErrorPleaseCheckYour": "Kesalahan validasi. Periksa input Anda dan coba lagi.",
       "serverErrorOccurredPleaseTry": "Terjadi kesalahan server. Silakan coba lagi nanti.",
-      "sslCertificateVerificationFailed": "Verifikasi sertifikat SSL gagal.",
       "networkErrorPleaseCheckYour": "Kesalahan jaringan. Periksa koneksi Anda dan coba lagi.",
       "failedTo": "Gagal {{operation}}",
       "unknownError": "Kesalahan tidak dikenal",
@@ -427,6 +427,7 @@
       "resizeThePanel": "Ubah ukuran panel {{title}}"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "Tidak dapat memuat host dari tab ini, coba lagi",
       "close": "Tutup",
       "closeAllTabs": "Tutup semua {{count}} tab?",
       "everySessionEnds": "Setiap sesi akan berakhir.",
@@ -822,7 +823,8 @@
       "connected": "Terhubung",
       "retrying": "Mencoba lagi",
       "waiting": "Menunggu",
-      "failed": "Gagal"
+      "failed": "Gagal",
+      "starting": "Memulai"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Belum ada terowongan. Tambahkan satu untuk meneruskan port dari host titik akhir ke host ini.",
@@ -1132,7 +1134,6 @@
       "discardChanges": "Buang perubahan?",
       "hasChangesThatAreNot": "{{name}} memiliki perubahan yang belum disimpan.",
       "discard": "Buang",
-      "readOnly": "{{path}} | baca saja",
       "find": "Cari",
       "smallerText": "Teks lebih kecil",
       "biggerText": "Teks lebih besar",
@@ -2007,6 +2008,8 @@
         "typeWithoutRunning": "Ketik tanpa menjalankan",
         "copy": "Salin",
         "delete": "Hapus",
+        "couldNotClear": "Tidak dapat menghapus riwayat",
+        "couldNotDelete": "Tidak dapat menghapus perintah",
         "historyCleared": "Riwayat dihapus",
         "copied": "Disalin"
       },
@@ -2281,7 +2284,9 @@
     "theServerSessionEndedThis": "Sesi server berakhir. Ini adalah shell baru.",
     "termixWasClosedSoThe": "Termix ditutup, sehingga shell lama berakhir. Ini adalah shell baru.",
     "theConnectionDroppedAndThe": "Koneksi terputus dan shell lama berakhir. Ini adalah shell baru.",
-    "disconnectedFrom": "Terputus dari {{hostName}}"
+    "disconnectedFrom": "Terputus dari {{hostName}}",
+    "tmuxNotInstalled": "tmux tidak terinstal di host ini",
+    "noTmuxWindows": "Tidak ada jendela tmux yang ditemukan"
   },
   "totp": {
     "register": {
@@ -2733,6 +2738,7 @@
     "couldNotPinTheHost": "Gagal mem-pin host",
     "deleted": "{{name}} dihapus",
     "failedToDeleteHost": "Gagal menghapus host",
+    "copyName": "{{name}} (salinan)",
     "cloned": "{{name}} diklon",
     "failedToCloneHost": "Gagal mengklon host",
     "reorderWorksWithTheDefault": "Pengurutan ulang bekerja dengan pengurutan Bawaan dan tanpa pencarian atau filter",

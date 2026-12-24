@@ -173,7 +173,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Σύνδεση στο Termix",
-      "faceUnlock": "αποκλείδωμα με πρόσωπο"
+      "faceUnlock": "αποκλείδωμα με πρόσωπο",
+      "fingerprint": "αποτύπωμα"
     }
   },
   "api": {
@@ -196,7 +197,6 @@
       "conflictTheResourceAlreadyExists": "Συγκρούση. Ο πόρος υπάρχει ήδη ή χρησιμοποιείται.",
       "validationErrorPleaseCheckYour": "Σφάλμα επικύρωσης. Παρακαλώ ελέγξτε τα δεδομένα εισόδου και προσπαθήστε ξανά.",
       "serverErrorOccurredPleaseTry": "Παρουσιάστηκε σφάλμα διακομιστή. Παρακαλώ προσπαθήστε ξανά αργότερα.",
-      "sslCertificateVerificationFailed": "Αποτυχία επαλήθευσης πιστοποιητικού SSL.",
       "networkErrorPleaseCheckYour": "Σφάλμα δικτύου. Παρακαλώ ελέγξτε τη σύνδεσή σας και προσπαθήστε ξανά.",
       "failedTo": "Αποτυχία {{operation}}",
       "unknownError": "Άγνωστο σφάλμα",
@@ -430,6 +430,7 @@
       "resizeThePanel": "Αλλαγή μεγέθους του πίνακα {{title}}"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "Δεν ήταν δυνατή η φόρτωση του host για αυτήν την καρτέλα, δοκιμάστε ξανά",
       "close": "Κλείσιμο",
       "closeAllTabs": "Κλείσιμο όλων των {{count}} καρτελών;",
       "everySessionEnds": "Κάθε συνεδρία τερματίζεται.",
@@ -830,7 +831,8 @@
       "connected": "Συνδεδεμένο",
       "retrying": "Επανάληψη",
       "waiting": "Αναμονή",
-      "failed": "Αποτυχία"
+      "failed": "Αποτυχία",
+      "starting": "Έναρξη"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Δεν υπάρχουν σήραγγες ακόμα. Προσθέστε μία για να προωθήσετε μια θύρα από τον τελικό υπολογιστή σε αυτόν τον υπολογιστή.",
@@ -1141,7 +1143,6 @@
       "discardChanges": "Απόρριψη αλλαγών;",
       "hasChangesThatAreNot": "{{name}} έχει αλλαγές που δεν έχουν αποθηκευτεί.",
       "discard": "Απόρριψη",
-      "readOnly": "{{path}} | μόνο για ανάγνωση",
       "find": "Εύρεση",
       "smallerText": "Μικρότερο κείμενο",
       "biggerText": "Μεγαλύτερο κείμενο",
@@ -2021,6 +2022,8 @@
         "typeWithoutRunning": "Πληκτρολόγηση χωρίς εκτέλεση",
         "copy": "Αντιγραφή",
         "delete": "Διαγραφή",
+        "couldNotClear": "Δεν ήταν δυνατός ο καθαρισμός του ιστορικού",
+        "couldNotDelete": "Δεν ήταν δυνατή η διαγραφή της εντολής",
         "historyCleared": "Το ιστορικό εκκαθαρίστηκε",
         "copied": "Αντιγράφηκε"
       },
@@ -2298,7 +2301,9 @@
     "theServerSessionEndedThis": "Η συνεδρία του διακομιστή τερματίστηκε. Αυτό είναι ένα νέο shell.",
     "termixWasClosedSoThe": "Το Termix έκλεισε, οπότε το παλιό shell τερματίστηκε. Αυτό είναι ένα νέο shell.",
     "theConnectionDroppedAndThe": "Η σύνδεση διακόπηκε και το παλιό shell τερματίστηκε. Αυτό είναι ένα νέο shell.",
-    "disconnectedFrom": "Αποσυνδέθηκε από {{hostName}}"
+    "disconnectedFrom": "Αποσυνδέθηκε από {{hostName}}",
+    "tmuxNotInstalled": "Το tmux δεν είναι εγκατεστημένο σε αυτό το host",
+    "noTmuxWindows": "Δεν βρέθηκαν παράθυρα tmux"
   },
   "totp": {
     "register": {
@@ -2752,6 +2757,7 @@
     "couldNotPinTheHost": "Αδυναμία καρφίτσωμα του host",
     "deleted": "Διαγράφηκε το {{name}}",
     "failedToDeleteHost": "Αποτυχία διαγραφής host",
+    "copyName": "{{name}} (αντίγραφο)",
     "cloned": "Αντιγράφηκε το {{name}}",
     "failedToCloneHost": "Αποτυχία αντιγραφής host",
     "reorderWorksWithTheDefault": "Η αναδιάταξη λειτουργεί με την προεπιλεγμένη ταξινόμηση και χωρίς αναζήτηση ή φίλτρο",

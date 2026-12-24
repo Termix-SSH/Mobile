@@ -173,7 +173,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Autentificare în Termix",
-      "faceUnlock": "deblocare facială"
+      "faceUnlock": "deblocare facială",
+      "fingerprint": "amprentă"
     }
   },
   "api": {
@@ -196,7 +197,6 @@
       "conflictTheResourceAlreadyExists": "Conflict. Resursa există deja sau este în utilizare.",
       "validationErrorPleaseCheckYour": "Eroare de validare. Te rugăm să verifici intrarea și să încerci din nou.",
       "serverErrorOccurredPleaseTry": "A apărut o eroare de server. Te rugăm să încerci din nou mai târziu.",
-      "sslCertificateVerificationFailed": "Verificarea certificatului SSL a eșuat.",
       "networkErrorPleaseCheckYour": "Eroare de rețea. Te rugăm să verifici conexiunea și să încerci din nou.",
       "failedTo": "Eșec la {{operation}}",
       "unknownError": "Eroare necunoscută",
@@ -433,6 +433,7 @@
       "resizeThePanel": "Redimensionează panoul {{title}}"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "Nu s-a putut încărca gazda acestui tab, încercați din nou",
       "close": "Închide",
       "closeAllTabs": "Închizi toate cele {{count}} file?",
       "everySessionEnds": "Fiecare sesiune se încheie.",
@@ -838,7 +839,8 @@
       "connected": "Conectat",
       "retrying": "Se reîncearcă",
       "waiting": "Se așteaptă",
-      "failed": "Eșuat"
+      "failed": "Eșuat",
+      "starting": "Se pornește"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Încă nu există tuneluri. Adaugă unul pentru a redirecționa un port de la gazda de capăt către această gazdă.",
@@ -1150,7 +1152,6 @@
       "discardChanges": "Renunți la modificări?",
       "hasChangesThatAreNot": "{{name}} are modificări nesalvate.",
       "discard": "Renunță",
-      "readOnly": "{{path}} | doar citire",
       "find": "Caută",
       "smallerText": "Text mai mic",
       "biggerText": "Text mai mare",
@@ -2035,6 +2036,8 @@
         "typeWithoutRunning": "Tastează fără a executa",
         "copy": "Copiază",
         "delete": "Șterge",
+        "couldNotClear": "Nu s-a putut șterge istoricul",
+        "couldNotDelete": "Nu s-a putut șterge comanda",
         "historyCleared": "Istoricul a fost șters",
         "copied": "Copiat"
       },
@@ -2315,7 +2318,9 @@
     "theServerSessionEndedThis": "Sesiunea serverului s-a încheiat. Acesta este un shell nou.",
     "termixWasClosedSoThe": "Termix a fost închis, așa că shell-ul vechi s-a încheiat. Acesta este un shell nou.",
     "theConnectionDroppedAndThe": "Conexiunea s-a întrerupt și shell-ul vechi s-a încheiat. Acesta este un shell nou.",
-    "disconnectedFrom": "Deconectat de la {{hostName}}"
+    "disconnectedFrom": "Deconectat de la {{hostName}}",
+    "tmuxNotInstalled": "tmux nu este instalat pe această gazdă",
+    "noTmuxWindows": "Nu s-au găsit ferestre tmux"
   },
   "totp": {
     "register": {
@@ -2771,6 +2776,7 @@
     "couldNotPinTheHost": "Nu s-a putut fixa gazda",
     "deleted": "Am șters {{name}}",
     "failedToDeleteHost": "Ștergerea gazdei a eșuat",
+    "copyName": "{{name}} (copie)",
     "cloned": "Am clonat {{name}}",
     "failedToCloneHost": "Clonarea gazdei a eșuat",
     "reorderWorksWithTheDefault": "Reordonarea funcționează cu sortarea Implicită și fără căutare sau filtru",

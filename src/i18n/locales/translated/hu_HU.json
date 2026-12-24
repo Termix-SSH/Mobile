@@ -173,7 +173,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Bejelentkezés a Termixbe",
-      "faceUnlock": "arcfelismeréses feloldás"
+      "faceUnlock": "arcfelismeréses feloldás",
+      "fingerprint": "ujjlenyomat"
     }
   },
   "api": {
@@ -196,7 +197,6 @@
       "conflictTheResourceAlreadyExists": "Ütközés. Az erőforrás már létezik vagy használatban van.",
       "validationErrorPleaseCheckYour": "Érvényesítési hiba. Kérjük, ellenőrizze a bemenetet, és próbálja újra.",
       "serverErrorOccurredPleaseTry": "Kiszolgálóhiba történt. Kérjük, próbálja újra később.",
-      "sslCertificateVerificationFailed": "Az SSL-tanúsítvány ellenőrzése sikertelen.",
       "networkErrorPleaseCheckYour": "Hálózati hiba. Kérjük, ellenőrizze a kapcsolatot, és próbálja újra.",
       "failedTo": "Sikertelen: {{operation}}",
       "unknownError": "Ismeretlen hiba",
@@ -430,6 +430,7 @@
       "resizeThePanel": "{{title}} panel átméretezése"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "Nem sikerült betölteni a lap gazdagépet, próbálja újra",
       "close": "Bezárás",
       "closeAllTabs": "Bezárja az összes {{count}} fület?",
       "everySessionEnds": "Minden munkamenet véget ér.",
@@ -830,7 +831,8 @@
       "connected": "Csatlakozva",
       "retrying": "Újrapróbálás",
       "waiting": "Várakozás",
-      "failed": "Sikertelen"
+      "failed": "Sikertelen",
+      "starting": "Indítás"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Még nincsenek alagutak. Hozzon létre egyet a végpont gazdagépről erre a gazdagépre irányuló porttovábbításhoz.",
@@ -1141,7 +1143,6 @@
       "discardChanges": "Visszavonja a módosításokat?",
       "hasChangesThatAreNot": "{{name}} tartalmaz nem mentett módosításokat.",
       "discard": "Elvetés",
-      "readOnly": "{{path}} | csak olvasható",
       "find": "Keresés",
       "smallerText": "Kisebb betűméret",
       "biggerText": "Nagyobb betűméret",
@@ -2021,6 +2022,8 @@
         "typeWithoutRunning": "Begépelés futtatás nélkül",
         "copy": "Másolás",
         "delete": "Törlés",
+        "couldNotClear": "Nem sikerült törölni az előzményeket",
+        "couldNotDelete": "Nem sikerült törölni a parancsot",
         "historyCleared": "Előzmények törölve",
         "copied": "Másolva"
       },
@@ -2298,7 +2301,9 @@
     "theServerSessionEndedThis": "A kiszolgálói munkamenet véget ért. Ez egy új shell.",
     "termixWasClosedSoThe": "A Termix bezárult, így a régi shell véget ért. Ez egy új shell.",
     "theConnectionDroppedAndThe": "A kapcsolat megszakadt, és a régi shell véget ért. Ez egy új shell.",
-    "disconnectedFrom": "Kapcsolat bontása a(z) {{hostName}} hoszttal"
+    "disconnectedFrom": "Kapcsolat bontása a(z) {{hostName}} hoszttal",
+    "tmuxNotInstalled": "A tmux nincs telepítve ezen a gazdagépen",
+    "noTmuxWindows": "Nem található tmux ablak"
   },
   "totp": {
     "register": {
@@ -2752,6 +2757,7 @@
     "couldNotPinTheHost": "Nem sikerült kitűzni a hostot",
     "deleted": "{{name}} törölve",
     "failedToDeleteHost": "Nem sikerült törölni a hostot",
+    "copyName": "{{name}} (másolat)",
     "cloned": "{{name}} klónozva",
     "failedToCloneHost": "Nem sikerült klónozni a hostot",
     "reorderWorksWithTheDefault": "A sorrend módosítása az Alapértelmezett rendezéssel működik, keresés vagy szűrés nélkül",

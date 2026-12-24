@@ -173,7 +173,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Пријавите се у Termix",
-      "faceUnlock": "откључавање лицем"
+      "faceUnlock": "откључавање лицем",
+      "fingerprint": "отисак"
     }
   },
   "api": {
@@ -196,7 +197,6 @@
       "conflictTheResourceAlreadyExists": "Сукоб. Ресурс већ постоји или је у употреби.",
       "validationErrorPleaseCheckYour": "Грешка у ваљаности. Проверите унос и покушајте поново.",
       "serverErrorOccurredPleaseTry": "Дошло је до грешке на серверу. Покушајте поново касније.",
-      "sslCertificateVerificationFailed": "Верификација SSL сертификата није успела.",
       "networkErrorPleaseCheckYour": "Мрежна грешка. Проверите везу и покушајте поново.",
       "failedTo": "Није успело {{operation}}",
       "unknownError": "Непозната грешка",
@@ -433,6 +433,7 @@
       "resizeThePanel": "Промените величину панела {{title}}"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "Није могуће учитати домаћина за овај картицу, покушајте поново",
       "close": "Затвори",
       "closeAllTabs": "Затворити свих {{count}} картица?",
       "everySessionEnds": "Свака сесија се завршава.",
@@ -838,7 +839,8 @@
       "connected": "Повезано",
       "retrying": "Покушај поново",
       "waiting": "Чекање",
-      "failed": "Неуспех"
+      "failed": "Неуспех",
+      "starting": "Покретање"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Још нема тунела. Додајте један да проследите порт са крајњег домаћина на овај домаћин.",
@@ -1150,7 +1152,6 @@
       "discardChanges": "Одбацити промене?",
       "hasChangesThatAreNot": "{{name}} има непромењене промене.",
       "discard": "Одбаци",
-      "readOnly": "{{path}} | само за читање",
       "find": "Пронађи",
       "smallerText": "Мањи текст",
       "biggerText": "Већи текст",
@@ -2035,6 +2036,8 @@
         "typeWithoutRunning": "Унеси без покретања",
         "copy": "Копирај",
         "delete": "Обриши",
+        "couldNotClear": "Није могуће обрисати историју",
+        "couldNotDelete": "Није могуће обрисати наредбу",
         "historyCleared": "Историја је обрисана",
         "copied": "Копирано"
       },
@@ -2315,7 +2318,9 @@
     "theServerSessionEndedThis": "Серверска сесија је завршена. Ово је нови шел.",
     "termixWasClosedSoThe": "Termix је био затворен, па је стари шел завршен. Ово је нови шел.",
     "theConnectionDroppedAndThe": "Веза је прекинута и стари шел је завршен. Ово је нови шел.",
-    "disconnectedFrom": "Прекинуто повезивање са {{hostName}}"
+    "disconnectedFrom": "Прекинуто повезивање са {{hostName}}",
+    "tmuxNotInstalled": "tmux није инсталиран на овом домаћину",
+    "noTmuxWindows": "Није пронађен ниједан tmux прозор"
   },
   "totp": {
     "register": {
@@ -2771,6 +2776,7 @@
     "couldNotPinTheHost": "Није могуће закачити хост",
     "deleted": "Обрисан {{name}}",
     "failedToDeleteHost": "Брисање хоста није успело",
+    "copyName": "{{name}} (копија)",
     "cloned": "Клониран {{name}}",
     "failedToCloneHost": "Клонирање хоста није успело",
     "reorderWorksWithTheDefault": "Преуређивање ради са подразумеваним сортирањем и без претраге или филтера",

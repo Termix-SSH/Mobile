@@ -173,7 +173,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Log masuk ke Termix",
-      "faceUnlock": "buka kunci muka"
+      "faceUnlock": "buka kunci muka",
+      "fingerprint": "cap jari"
     }
   },
   "api": {
@@ -196,7 +197,6 @@
       "conflictTheResourceAlreadyExists": "Pertentangan. Sumber tersebut sudah wujud atau sedang digunakan.",
       "validationErrorPleaseCheckYour": "Ralat pengesahan. Sila semak input anda dan cuba lagi.",
       "serverErrorOccurredPleaseTry": "Ralat pelayan berlaku. Sila cuba lagi kemudian.",
-      "sslCertificateVerificationFailed": "Pengesahan sijil SSL gagal.",
       "networkErrorPleaseCheckYour": "Ralat rangkaian. Sila semak sambungan anda dan cuba lagi.",
       "failedTo": "Gagal untuk {{operation}}",
       "unknownError": "Ralat tidak diketahui",
@@ -427,6 +427,7 @@
       "resizeThePanel": "Ubah saiz panel {{title}}"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "Tidak dapat memuatkan hos tab ini, cuba lagi",
       "close": "Tutup",
       "closeAllTabs": "Tutup semua {{count}} tab?",
       "everySessionEnds": "Setiap sesi akan tamat.",
@@ -822,7 +823,8 @@
       "connected": "Bersambung",
       "retrying": "Mencuba semula",
       "waiting": "Menunggu",
-      "failed": "Gagal"
+      "failed": "Gagal",
+      "starting": "Memulakan"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Tiada terowong lagi. Tambah satu untuk meneruskan port dari hos hujung ke hos ini.",
@@ -1132,7 +1134,6 @@
       "discardChanges": "Buang perubahan?",
       "hasChangesThatAreNot": "{{name}} mempunyai perubahan yang belum disimpan.",
       "discard": "Buang",
-      "readOnly": "{{path}} | baca sahaja",
       "find": "Cari",
       "smallerText": "Teks lebih kecil",
       "biggerText": "Teks lebih besar",
@@ -2007,6 +2008,8 @@
         "typeWithoutRunning": "Taip tanpa menjalankan",
         "copy": "Salin",
         "delete": "Padam",
+        "couldNotClear": "Tidak dapat membersihkan sejarah",
+        "couldNotDelete": "Tidak dapat memadam arahan",
         "historyCleared": "Sejarah dikosongkan",
         "copied": "Disalin"
       },
@@ -2281,7 +2284,9 @@
     "theServerSessionEndedThis": "Sesi pelayan telah tamat. Ini adalah shell baru.",
     "termixWasClosedSoThe": "Termix telah ditutup, jadi shell lama telah tamat. Ini adalah shell baru.",
     "theConnectionDroppedAndThe": "Sambungan terputus dan shell lama telah tamat. Ini adalah shell baru.",
-    "disconnectedFrom": "Terputus dari {{hostName}}"
+    "disconnectedFrom": "Terputus dari {{hostName}}",
+    "tmuxNotInstalled": "tmux tidak dipasang pada hos ini",
+    "noTmuxWindows": "Tiada tetingkap tmux ditemui"
   },
   "totp": {
     "register": {
@@ -2733,6 +2738,7 @@
     "couldNotPinTheHost": "Gagal mempin hos",
     "deleted": "{{name}} dipadam",
     "failedToDeleteHost": "Gagal memadam hos",
+    "copyName": "{{name}} (salinan)",
     "cloned": "{{name}} diklon",
     "failedToCloneHost": "Gagal mengklon hos",
     "reorderWorksWithTheDefault": "Susunan semula berfungsi dengan susunan Lalai dan tanpa carian atau penapis",

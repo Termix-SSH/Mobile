@@ -173,7 +173,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Logga in på Termix",
-      "faceUnlock": "ansiktslås"
+      "faceUnlock": "ansiktslås",
+      "fingerprint": "fingeravtryck"
     }
   },
   "api": {
@@ -196,7 +197,6 @@
       "conflictTheResourceAlreadyExists": "Konflikt. Resursen finns redan eller är i användning.",
       "validationErrorPleaseCheckYour": "Valideringsfel. Kontrollera din inmatning och försök igen.",
       "serverErrorOccurredPleaseTry": "Serverfel inträffade. Försök igen senare.",
-      "sslCertificateVerificationFailed": "Verifiering av SSL-certifikat misslyckades.",
       "networkErrorPleaseCheckYour": "Nätverksfel. Kontrollera din anslutning och försök igen.",
       "failedTo": "Misslyckades med {{operation}}",
       "unknownError": "Okänt fel",
@@ -430,6 +430,7 @@
       "resizeThePanel": "Ändra storlek på {{title}}-panelen"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "Kunde inte läsa in värdens för denna flik, försök igen",
       "close": "Stäng",
       "closeAllTabs": "Stäng alla {{count}} flikar?",
       "everySessionEnds": "Alla sessioner avslutas.",
@@ -830,7 +831,8 @@
       "connected": "Ansluten",
       "retrying": "Försöker igen",
       "waiting": "Väntar",
-      "failed": "Misslyckades"
+      "failed": "Misslyckades",
+      "starting": "Startar"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Inga tunnlar ännu. Lägg till en för att vidarebefordra en port från ändpunktsvärd till denna värd.",
@@ -1141,7 +1143,6 @@
       "discardChanges": "Släng ändringar?",
       "hasChangesThatAreNot": "{{name}} har ändringar som inte är sparade.",
       "discard": "Släng",
-      "readOnly": "{{path}} | skrivskyddad",
       "find": "Sök",
       "smallerText": "Mindre text",
       "biggerText": "Större text",
@@ -2021,6 +2022,8 @@
         "typeWithoutRunning": "Skriv utan att köra",
         "copy": "Kopiera",
         "delete": "Ta bort",
+        "couldNotClear": "Kunde inte rensa historiken",
+        "couldNotDelete": "Kunde inte ta bort kommandot",
         "historyCleared": "Historik rensad",
         "copied": "Kopierad"
       },
@@ -2298,7 +2301,9 @@
     "theServerSessionEndedThis": "Serverns session avslutades. Detta är ett nytt skal.",
     "termixWasClosedSoThe": "Termix stängdes, så det gamla skalet avslutades. Detta är ett nytt skal.",
     "theConnectionDroppedAndThe": "Anslutningen droppade och det gamla skalet avslutades. Detta är ett nytt skal.",
-    "disconnectedFrom": "Kopplad från {{hostName}}"
+    "disconnectedFrom": "Kopplad från {{hostName}}",
+    "tmuxNotInstalled": "tmux är inte installerat på denna värd",
+    "noTmuxWindows": "Inga tmux-fönster hittades"
   },
   "totp": {
     "register": {
@@ -2752,6 +2757,7 @@
     "couldNotPinTheHost": "Kunde inte fästa värd",
     "deleted": "Tog bort {{name}}",
     "failedToDeleteHost": "Misslyckades med att ta bort värd",
+    "copyName": "{{name}} (kopia)",
     "cloned": "Klonade {{name}}",
     "failedToCloneHost": "Misslyckades med att klona värd",
     "reorderWorksWithTheDefault": "Omordning fungerar med standard sorteringsordning och ingen sökning eller filter",

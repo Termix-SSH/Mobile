@@ -173,7 +173,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Iniciar sesión en Termix",
-      "faceUnlock": "desbloqueo facial"
+      "faceUnlock": "desbloqueo facial",
+      "fingerprint": "huella digital"
     }
   },
   "api": {
@@ -196,7 +197,6 @@
       "conflictTheResourceAlreadyExists": "Conflicto. El recurso ya existe o está en uso.",
       "validationErrorPleaseCheckYour": "Error de validación. Por favor, comprueba tu entrada e inténtalo de nuevo.",
       "serverErrorOccurredPleaseTry": "Se ha producido un error en el servidor. Por favor, inténtalo de nuevo más tarde.",
-      "sslCertificateVerificationFailed": "La verificación del certificado SSL ha fallado.",
       "networkErrorPleaseCheckYour": "Error de red. Por favor, comprueba tu conexión e inténtalo de nuevo.",
       "failedTo": "Error al {{operation}}",
       "unknownError": "Error desconocido",
@@ -433,6 +433,7 @@
       "resizeThePanel": "Cambiar el tamaño del panel {{title}}"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "No se ha podido cargar el host de esta pestaña, inténtalo de nuevo",
       "close": "Cerrar",
       "closeAllTabs": "¿Cerrar las {{count}} pestañas?",
       "everySessionEnds": "Se cerrará cada sesión.",
@@ -838,7 +839,8 @@
       "connected": "Conectado",
       "retrying": "Reintentando",
       "waiting": "Esperando",
-      "failed": "Fallido"
+      "failed": "Fallido",
+      "starting": "Iniciando"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Aún no hay túneles. Añade uno para reenviar un puerto desde el host de destino a este host.",
@@ -1150,7 +1152,6 @@
       "discardChanges": "¿Descartar los cambios?",
       "hasChangesThatAreNot": "{{name}} tiene cambios que no se han guardado.",
       "discard": "Descartar",
-      "readOnly": "{{path}} | solo lectura",
       "find": "Buscar",
       "smallerText": "Texto más pequeño",
       "biggerText": "Texto más grande",
@@ -2035,6 +2036,8 @@
         "typeWithoutRunning": "Escribir sin ejecutar",
         "copy": "Copiar",
         "delete": "Eliminar",
+        "couldNotClear": "No se ha podido borrar el historial",
+        "couldNotDelete": "No se ha podido eliminar el comando",
         "historyCleared": "Historial borrado",
         "copied": "Copiado"
       },
@@ -2315,7 +2318,9 @@
     "theServerSessionEndedThis": "La sesión del servidor ha finalizado. Esta es una nueva shell.",
     "termixWasClosedSoThe": "Termix se cerró, por lo que la shell anterior finalizó. Esta es una nueva shell.",
     "theConnectionDroppedAndThe": "Se perdió la conexión y la shell anterior finalizó. Esta es una nueva shell.",
-    "disconnectedFrom": "Desconectado de {{hostName}}"
+    "disconnectedFrom": "Desconectado de {{hostName}}",
+    "tmuxNotInstalled": "tmux no está instalado en este host",
+    "noTmuxWindows": "No se han encontrado ventanas de tmux"
   },
   "totp": {
     "register": {
@@ -2771,6 +2776,7 @@
     "couldNotPinTheHost": "No se ha podido anclar el host",
     "deleted": "{{name}} eliminado",
     "failedToDeleteHost": "Error al eliminar el host",
+    "copyName": "{{name}} (copia)",
     "cloned": "{{name}} clonado",
     "failedToCloneHost": "Error al clonar el host",
     "reorderWorksWithTheDefault": "El reordenado funciona con la ordenación predeterminada y sin búsqueda ni filtro",

@@ -173,7 +173,8 @@
     },
     "savedLogin": {
       "signInToTermix": "התחבר ל-Termix",
-      "faceUnlock": "פתיחה באמצעות פנים"
+      "faceUnlock": "פתיחה באמצעות פנים",
+      "fingerprint": "טביעת אצבע"
     }
   },
   "api": {
@@ -196,7 +197,6 @@
       "conflictTheResourceAlreadyExists": "סכסוך. המשאב כבר קיים או בשימוש.",
       "validationErrorPleaseCheckYour": "שגיאת אימות. אנא בדוק את הקלט שלך ונסה שוב.",
       "serverErrorOccurredPleaseTry": "אירעה שגיאת שרת. אנא נסה שוב מאוחר יותר.",
-      "sslCertificateVerificationFailed": "אימות אישור SSL נכשל.",
       "networkErrorPleaseCheckYour": "שגיאת רשת. אנא בדוק את החיבור שלך ונסה שוב.",
       "failedTo": "נכשל ב-{{operation}}",
       "unknownError": "שגיאה לא ידועה",
@@ -433,6 +433,7 @@
       "resizeThePanel": "שנה את גודל הפאנל {{title}}"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "לא ניתן לטעון את המארח של הלשונית הזו, נסה שוב",
       "close": "סגור",
       "closeAllTabs": "לסגור את כל {{count}} הלשוניות?",
       "everySessionEnds": "כל הפגישות מסתיימות.",
@@ -838,7 +839,8 @@
       "connected": "מחובר",
       "retrying": "מנסה שוב",
       "waiting": "ממתין",
-      "failed": "נכשל"
+      "failed": "נכשל",
+      "starting": "מתחיל"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "אין מנהרות עדיין. הוסף אחת כדי להעביר פורט מהמארח הקצה למארח זה.",
@@ -1150,7 +1152,6 @@
       "discardChanges": "לבטל שינויים?",
       "hasChangesThatAreNot": "{{name}} מכיל שינויים שלא נשמרו.",
       "discard": "בטל שינויים",
-      "readOnly": "{{path}} | קריאה בלבד",
       "find": "חפש",
       "smallerText": "טקסט קטן יותר",
       "biggerText": "טקסט גדול יותר",
@@ -2035,6 +2036,8 @@
         "typeWithoutRunning": "הקלד ללא הרצה",
         "copy": "העתק",
         "delete": "מחק",
+        "couldNotClear": "לא ניתן לנקות את ההיסטוריה",
+        "couldNotDelete": "לא ניתן למחוק את הפקודה",
         "historyCleared": "ההיסטוריה נוקתה",
         "copied": "הועתק"
       },
@@ -2315,7 +2318,9 @@
     "theServerSessionEndedThis": "סשן השרת הסתיים. זהו shell חדש.",
     "termixWasClosedSoThe": "Termix נסגר, ולכן ה-shell הישן הסתיים. זהו shell חדש.",
     "theConnectionDroppedAndThe": "החיבור נותק וה-shell הישן הסתיים. זהו shell חדש.",
-    "disconnectedFrom": "החיבור ל-{{hostName}} נותק"
+    "disconnectedFrom": "החיבור ל-{{hostName}} נותק",
+    "tmuxNotInstalled": "tmux לא מותקן במארח הזה",
+    "noTmuxWindows": "לא נמצאו חלונות tmux"
   },
   "totp": {
     "register": {
@@ -2771,6 +2776,7 @@
     "couldNotPinTheHost": "לא ניתן לעגן את השרת",
     "deleted": "נמחק {{name}}",
     "failedToDeleteHost": "המחיקה של השרת נכשלה",
+    "copyName": "{{name}} (עותק)",
     "cloned": "הועתק {{name}}",
     "failedToCloneHost": "העתקת השרת נכשלה",
     "reorderWorksWithTheDefault": "מיומנות עובדת עם המיון ברירת מחדל וללא חיפוש או סינון",

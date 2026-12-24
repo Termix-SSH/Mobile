@@ -173,7 +173,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Pieslēgties Termix",
-      "faceUnlock": "sejas atbloķēšana"
+      "faceUnlock": "sejas atbloķēšana",
+      "fingerprint": "pirkstu nospiedums"
     }
   },
   "api": {
@@ -196,7 +197,6 @@
       "conflictTheResourceAlreadyExists": "Konflikts. Resurss jau eksistē vai tiek izmantots.",
       "validationErrorPleaseCheckYour": "Validācijas kļūda. Lūdzu, pārbaudiet savu ievadi un mēģiniet vēlreiz.",
       "serverErrorOccurredPleaseTry": "Radās servera kļūda. Lūdzu, mēģiniet vēlreiz vēlāk.",
-      "sslCertificateVerificationFailed": "SSL sertifikāta verifikācija neizdevās.",
       "networkErrorPleaseCheckYour": "Tīkla kļūda. Lūdzu, pārbaudiet savu savienojumu un mēģiniet vēlreiz.",
       "failedTo": "Neizdevās {{operation}}",
       "unknownError": "Nezināma kļūda",
@@ -433,6 +433,7 @@
       "resizeThePanel": "Mainīt {{title}} panela izmēru"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "Neizdevās ielādēt šīs cilnes hostu, mēģiniet vēlreiz",
       "close": "Aizvērt",
       "closeAllTabs": "Aizvērt visas {{count}} cilnes?",
       "everySessionEnds": "Visas sesijas tiek pabeigtas.",
@@ -838,7 +839,8 @@
       "connected": "Savienots",
       "retrying": "Mēģina vēlreiz",
       "waiting": "Gaida",
-      "failed": "Neizdevās"
+      "failed": "Neizdevās",
+      "starting": "Sākas"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Vēl nav tuneļu. Pievienojiet vienu, lai pārvirzītu portu no galapunkta hosta uz šo hostu.",
@@ -1150,7 +1152,6 @@
       "discardChanges": "Atmest izmaiņas?",
       "hasChangesThatAreNot": "{{name}} satur nesaglabātas izmaiņas.",
       "discard": "Atmest",
-      "readOnly": "{{path}} | tikai lasīšanai",
       "find": "Meklēt",
       "smallerText": "Mazāks teksts",
       "biggerText": "Lielāks teksts",
@@ -2035,6 +2036,8 @@
         "typeWithoutRunning": "Ierakstīt, nepalaidot",
         "copy": "Kopēt",
         "delete": "Dzēst",
+        "couldNotClear": "Neizdevās notīrīt vēsturi",
+        "couldNotDelete": "Neizdevās dzēst komandu",
         "historyCleared": "Vēsture notīrīta",
         "copied": "Kopēts"
       },
@@ -2315,7 +2318,9 @@
     "theServerSessionEndedThis": "Servera sesija beidzās. Šis ir jauns čauls.",
     "termixWasClosedSoThe": "Termix tika aizvērts, tāpēc vecais čauls beidzās. Šis ir jauns čauls.",
     "theConnectionDroppedAndThe": "Savienojums tika pārtraukts un vecais čauls beidzās. Šis ir jauns čauls.",
-    "disconnectedFrom": "Atvienots no {{hostName}}"
+    "disconnectedFrom": "Atvienots no {{hostName}}",
+    "tmuxNotInstalled": "tmux nav instalēts šajā hostā",
+    "noTmuxWindows": "Nav atrasts neviens tmux logs"
   },
   "totp": {
     "register": {
@@ -2771,6 +2776,7 @@
     "couldNotPinTheHost": "Neizdevās piespraust resursdatoru",
     "deleted": "Dzēsts {{name}}",
     "failedToDeleteHost": "Neizdevās dzēst resursdatoru",
+    "copyName": "{{name}} (kopija)",
     "cloned": "Klonēts {{name}}",
     "failedToCloneHost": "Neizdevās klonēt resursdatoru",
     "reorderWorksWithTheDefault": "Pārkārtošana darbojas ar noklusējuma kārtošanu un bez meklēšanas vai filtra",

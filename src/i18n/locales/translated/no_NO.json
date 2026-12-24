@@ -173,7 +173,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Logg inn på Termix",
-      "faceUnlock": "ansiktsgjenkjenning"
+      "faceUnlock": "ansiktsgjenkjenning",
+      "fingerprint": "fingeravtrykk"
     }
   },
   "api": {
@@ -196,7 +197,6 @@
       "conflictTheResourceAlreadyExists": "Konflikt. Ressursen finnes allerede eller er i bruk.",
       "validationErrorPleaseCheckYour": "Valideringsfeil. Vennligst sjekk inndataene dine og prøv igjen.",
       "serverErrorOccurredPleaseTry": "Serverfeil oppstod. Vennligst prøv igjen senere.",
-      "sslCertificateVerificationFailed": "Verifisering av SSL-sertifikat mislyktes.",
       "networkErrorPleaseCheckYour": "Nettverksfeil. Vennligst sjekk tilkoblingen din og prøv igjen.",
       "failedTo": "Kunne ikke {{operation}}",
       "unknownError": "Ukjent feil",
@@ -430,6 +430,7 @@
       "resizeThePanel": "Endre størrelse på {{title}}-panelet"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "Kunne ikke laste verten for denne fanen, prøv igjen",
       "close": "Lukk",
       "closeAllTabs": "Lukk alle {{count}} faner?",
       "everySessionEnds": "Alle økter avsluttes.",
@@ -830,7 +831,8 @@
       "connected": "Tilkoblet",
       "retrying": "Prøver igjen",
       "waiting": "Venter",
-      "failed": "Mislyktes"
+      "failed": "Mislyktes",
+      "starting": "Starter"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Ingen tunneler ennå. Legg til en for å videresende en port fra sluttpunktsverten til denne verten.",
@@ -1141,7 +1143,6 @@
       "discardChanges": "Forkast endringer?",
       "hasChangesThatAreNot": "{{name}} har endringer som ikke er lagret.",
       "discard": "Forkast",
-      "readOnly": "{{path}} | skrivebeskyttet",
       "find": "Søk",
       "smallerText": "Mindre tekst",
       "biggerText": "Større tekst",
@@ -2021,6 +2022,8 @@
         "typeWithoutRunning": "Skriv uten å kjøre",
         "copy": "Kopier",
         "delete": "Slett",
+        "couldNotClear": "Kunne ikke tømme historikken",
+        "couldNotDelete": "Kunne ikke slette kommandoen",
         "historyCleared": "Historikk tømt",
         "copied": "Kopiert"
       },
@@ -2298,7 +2301,9 @@
     "theServerSessionEndedThis": "Serverøkten ble avsluttet. Dette er en ny skal.",
     "termixWasClosedSoThe": "Termix ble lukket, så den gamle skalen ble avsluttet. Dette er en ny skal.",
     "theConnectionDroppedAndThe": "Tilkoblingen ble brutt og den gamle skalen ble avsluttet. Dette er en ny skal.",
-    "disconnectedFrom": "Frakoblet {{hostName}}"
+    "disconnectedFrom": "Frakoblet {{hostName}}",
+    "tmuxNotInstalled": "tmux er ikke installert på denne verten",
+    "noTmuxWindows": "Ingen tmux-vinduer funnet"
   },
   "totp": {
     "register": {
@@ -2752,6 +2757,7 @@
     "couldNotPinTheHost": "Kunne ikke feste verten",
     "deleted": "Slettet {{name}}",
     "failedToDeleteHost": "Kunne ikke slette verten",
+    "copyName": "{{name}} (kopier)",
     "cloned": "Klonet {{name}}",
     "failedToCloneHost": "Kunne ikke klonen verten",
     "reorderWorksWithTheDefault": "Omordning fungerer med standard sortering og uten søk eller filter",

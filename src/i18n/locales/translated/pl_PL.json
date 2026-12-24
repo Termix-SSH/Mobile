@@ -173,7 +173,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Zaloguj się do Termix",
-      "faceUnlock": "odblokowanie twarzą"
+      "faceUnlock": "odblokowanie twarzą",
+      "fingerprint": "odcisk palca"
     }
   },
   "api": {
@@ -196,7 +197,6 @@
       "conflictTheResourceAlreadyExists": "Konflikt. Zasób już istnieje lub jest w użyciu.",
       "validationErrorPleaseCheckYour": "Błąd walidacji. Sprawdź wprowadzone dane i spróbuj ponownie.",
       "serverErrorOccurredPleaseTry": "Wystąpił błąd serwera. Spróbuj ponownie później.",
-      "sslCertificateVerificationFailed": "Weryfikacja certyfikatu SSL nie powiodła się.",
       "networkErrorPleaseCheckYour": "Błąd sieci. Sprawdź połączenie i spróbuj ponownie.",
       "failedTo": "Nie udało się {{operation}}",
       "unknownError": "Nieznany błąd",
@@ -436,6 +436,7 @@
       "resizeThePanel": "Zmień rozmiar panelu {{title}}"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "Nie udało się załadować hosta dla tej karty. Spróbuj ponownie",
       "close": "Zamknij",
       "closeAllTabs": "Zamknąć wszystkie {{count}} karty?",
       "everySessionEnds": "Każda sesja zostanie zakończona.",
@@ -846,7 +847,8 @@
       "connected": "Połączono",
       "retrying": "Ponawianie",
       "waiting": "Oczekiwanie",
-      "failed": "Niepowodzenie"
+      "failed": "Niepowodzenie",
+      "starting": "Rozpoczynanie"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Brak tuneli. Dodaj jeden, aby przekierować port z hosta końcowego na ten host.",
@@ -1159,7 +1161,6 @@
       "discardChanges": "Odrzucić zmiany?",
       "hasChangesThatAreNot": "{{name}} zawiera niezapisane zmiany.",
       "discard": "Odrzuć",
-      "readOnly": "{{path}} | tylko do odczytu",
       "find": "Szukaj",
       "smallerText": "Mniejszy tekst",
       "biggerText": "Większy tekst",
@@ -2049,6 +2050,8 @@
         "typeWithoutRunning": "Wpisz bez uruchamiania",
         "copy": "Kopiuj",
         "delete": "Usuń",
+        "couldNotClear": "Nie udało się wyczyścić historii",
+        "couldNotDelete": "Nie udało się usunąć polecenia",
         "historyCleared": "Historia wyczyszczona",
         "copied": "Skopiowano"
       },
@@ -2332,7 +2335,9 @@
     "theServerSessionEndedThis": "Sesja na serwerze została zakończona. To jest nowa powłoka.",
     "termixWasClosedSoThe": "Termix został zamknięty, więc stara powłoka została zakończona. To jest nowa powłoka.",
     "theConnectionDroppedAndThe": "Połączenie zostało zerwane, a stara powłoka zakończona. To jest nowa powłoka.",
-    "disconnectedFrom": "Rozłączono z {{hostName}}"
+    "disconnectedFrom": "Rozłączono z {{hostName}}",
+    "tmuxNotInstalled": "tmux nie jest zainstalowany na tym hoście",
+    "noTmuxWindows": "Nie znaleziono okien tmux"
   },
   "totp": {
     "register": {
@@ -2790,6 +2795,7 @@
     "couldNotPinTheHost": "Nie udało się przypiąć hosta",
     "deleted": "Usunięto {{name}}",
     "failedToDeleteHost": "Nie udało się usunąć hosta",
+    "copyName": "{{name}} (kopia)",
     "cloned": "Sklonowano {{name}}",
     "failedToCloneHost": "Nie udało się sklonować hosta",
     "reorderWorksWithTheDefault": "Zmiana kolejności działa przy sortowaniu domyślnym i bez wyszukiwania ani filtrów",

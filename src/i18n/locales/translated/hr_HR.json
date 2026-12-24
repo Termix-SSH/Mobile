@@ -173,7 +173,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Prijava u Termix",
-      "faceUnlock": "otključavanje licem"
+      "faceUnlock": "otključavanje licem",
+      "fingerprint": "otisni trag"
     }
   },
   "api": {
@@ -196,7 +197,6 @@
       "conflictTheResourceAlreadyExists": "Sukob. Resurs već postoji ili je u uporabi.",
       "validationErrorPleaseCheckYour": "Greška u validaciji. Provjerite svoj unos i pokušajte ponovno.",
       "serverErrorOccurredPleaseTry": "Došlo je do greške na poslužitelju. Pokušajte ponovno kasnije.",
-      "sslCertificateVerificationFailed": "Provjera SSL certifikata nije uspjela.",
       "networkErrorPleaseCheckYour": "Mrežna greška. Provjerite svoju vezu i pokušajte ponovno.",
       "failedTo": "Neuspjelo {{operation}}",
       "unknownError": "Nepoznata greška",
@@ -433,6 +433,7 @@
       "resizeThePanel": "Promijeni veličinu {{title}} panela"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "Nije moguće učitati host za ovaj tab, pokušajte ponovno",
       "close": "Zatvori",
       "closeAllTabs": "Zatvoriti svih {{count}} kartica?",
       "everySessionEnds": "Svaka sesija se završava.",
@@ -838,7 +839,8 @@
       "connected": "Povezano",
       "retrying": "Ponovni pokušaj",
       "waiting": "Čekanje",
-      "failed": "Neuspjelo"
+      "failed": "Neuspjelo",
+      "starting": "Pokretanje"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Još nema tunela. Dodajte jedan za preusmjeravanje porta s krajnjeg hosta na ovaj host.",
@@ -1150,7 +1152,6 @@
       "discardChanges": "Odbaciti promjene?",
       "hasChangesThatAreNot": "{{name}} ima promjene koje nisu spremljene.",
       "discard": "Odbaci",
-      "readOnly": "{{path}} | samo za čitanje",
       "find": "Pronađi",
       "smallerText": "Manji tekst",
       "biggerText": "Veći tekst",
@@ -2035,6 +2036,8 @@
         "typeWithoutRunning": "Upiši bez izvršavanja",
         "copy": "Kopiraj",
         "delete": "Obriši",
+        "couldNotClear": "Nije moguće obrisati povijest",
+        "couldNotDelete": "Nije moguće obrisati naredbu",
         "historyCleared": "Povijest obrisana",
         "copied": "Kopirano"
       },
@@ -2315,7 +2318,9 @@
     "theServerSessionEndedThis": "Serverska sesija je završena. Ovo je nova ljuska.",
     "termixWasClosedSoThe": "Termix je zatvoren, pa je stara ljuska završena. Ovo je nova ljuska.",
     "theConnectionDroppedAndThe": "Veza je prekinuta i stara ljuska je završena. Ovo je nova ljuska.",
-    "disconnectedFrom": "Prekinuta veza s {{hostName}}"
+    "disconnectedFrom": "Prekinuta veza s {{hostName}}",
+    "tmuxNotInstalled": "tmux nije instaliran na ovom hostu",
+    "noTmuxWindows": "Nema pronađenih tmux prozora"
   },
   "totp": {
     "register": {
@@ -2771,6 +2776,7 @@
     "couldNotPinTheHost": "Nije moguće prikačiti host",
     "deleted": "Izbrisan {{name}}",
     "failedToDeleteHost": "Brisanje hosta nije uspjelo",
+    "copyName": "{{name}} (kopija)",
     "cloned": "Kloniran {{name}}",
     "failedToCloneHost": "Kloniranje hosta nije uspjelo",
     "reorderWorksWithTheDefault": "Prelaganje radi s zadanim sortiranjem i bez pretraživanja ili filtra",

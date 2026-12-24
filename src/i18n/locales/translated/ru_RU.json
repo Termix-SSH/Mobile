@@ -173,7 +173,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Войти в Termix",
-      "faceUnlock": "разблокировка по лицу"
+      "faceUnlock": "разблокировка по лицу",
+      "fingerprint": "отпечаток"
     }
   },
   "api": {
@@ -196,7 +197,6 @@
       "conflictTheResourceAlreadyExists": "Конфликт. Ресурс уже существует или используется.",
       "validationErrorPleaseCheckYour": "Ошибка проверки. Пожалуйста, проверьте введенные данные и попробуйте снова.",
       "serverErrorOccurredPleaseTry": "Произошла ошибка сервера. Пожалуйста, попробуйте позже.",
-      "sslCertificateVerificationFailed": "Не удалось проверить SSL-сертификат.",
       "networkErrorPleaseCheckYour": "Ошибка сети. Пожалуйста, проверьте подключение и попробуйте снова.",
       "failedTo": "Не удалось выполнить {{operation}}",
       "unknownError": "Неизвестная ошибка",
@@ -436,6 +436,7 @@
       "resizeThePanel": "Изменить размер панели {{title}}"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "Не удалось загрузить хост для этой вкладки. Повторите попытку",
       "close": "Закрыть",
       "closeAllTabs": "Закрыть все {{count}} вкладок?",
       "everySessionEnds": "Все сессии завершаются.",
@@ -846,7 +847,8 @@
       "connected": "Подключено",
       "retrying": "Повторная попытка",
       "waiting": "Ожидание",
-      "failed": "Ошибка"
+      "failed": "Ошибка",
+      "starting": "Запуск"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Туннелей пока нет. Добавьте один, чтобы перенаправить порт с конечного хоста на этот.",
@@ -1159,7 +1161,6 @@
       "discardChanges": "Отменить изменения?",
       "hasChangesThatAreNot": "{{name}} содержит несохранённые изменения.",
       "discard": "Отменить",
-      "readOnly": "{{path}} | только для чтения",
       "find": "Найти",
       "smallerText": "Уменьшить текст",
       "biggerText": "Увеличить текст",
@@ -2049,6 +2050,8 @@
         "typeWithoutRunning": "Ввести без выполнения",
         "copy": "Копировать",
         "delete": "Удалить",
+        "couldNotClear": "Не удалось очистить историю",
+        "couldNotDelete": "Не удалось удалить команду",
         "historyCleared": "История очищена",
         "copied": "Скопировано"
       },
@@ -2332,7 +2335,9 @@
     "theServerSessionEndedThis": "Сеанс на сервере завершён. Это новая оболочка.",
     "termixWasClosedSoThe": "Termix был закрыт, поэтому старый сеанс оболочки завершён. Это новая оболочка.",
     "theConnectionDroppedAndThe": "Соединение прервано, старый сеанс оболочки завершён. Это новая оболочка.",
-    "disconnectedFrom": "Отключено от {{hostName}}"
+    "disconnectedFrom": "Отключено от {{hostName}}",
+    "tmuxNotInstalled": "tmux не установлен на этом хосте",
+    "noTmuxWindows": "Окна tmux не найдены"
   },
   "totp": {
     "register": {
@@ -2790,6 +2795,7 @@
     "couldNotPinTheHost": "Не удалось закрепить хост",
     "deleted": "Удалено: {{name}}",
     "failedToDeleteHost": "Не удалось удалить хост",
+    "copyName": "{{name}} (копия)",
     "cloned": "Клонировано: {{name}}",
     "failedToCloneHost": "Не удалось клонировать хост",
     "reorderWorksWithTheDefault": "Перестановка работает только при сортировке «По умолчанию» и без поиска или фильтра",

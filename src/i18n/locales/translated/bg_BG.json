@@ -173,7 +173,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Вписване в Termix",
-      "faceUnlock": "отключване с лице"
+      "faceUnlock": "отключване с лице",
+      "fingerprint": "отпечатък"
     }
   },
   "api": {
@@ -196,7 +197,6 @@
       "conflictTheResourceAlreadyExists": "Конфликт. Ресурсът вече съществува или се използва.",
       "validationErrorPleaseCheckYour": "Грешка при валидирането. Моля, проверете въведените данни и опитайте отново.",
       "serverErrorOccurredPleaseTry": "Възникна грешка на сървъра. Моля, опитайте отново по-късно.",
-      "sslCertificateVerificationFailed": "Неуспешна проверка на SSL сертификата.",
       "networkErrorPleaseCheckYour": "Мрежова грешка. Моля, проверете връзката си и опитайте отново.",
       "failedTo": "Неуспешно извършване на {{operation}}",
       "unknownError": "Неизвестна грешка",
@@ -430,6 +430,7 @@
       "resizeThePanel": "Промяна на размера на панела {{title}}"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "Не можахме да заредим хоста за този раздел. Опитайте отново",
       "close": "Затвори",
       "closeAllTabs": "Да се затворят всички {{count}} таба?",
       "everySessionEnds": "Всяка сесия приключва.",
@@ -830,7 +831,8 @@
       "connected": "Свързан",
       "retrying": "Повторен опит",
       "waiting": "Изчакване",
-      "failed": "Неуспешно"
+      "failed": "Неуспешно",
+      "starting": "Стартиране"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Все още няма тунели. Добавете такъв, за да пренасочите порт от крайния хост към този хост.",
@@ -1141,7 +1143,6 @@
       "discardChanges": "Да се отхвърлят промените?",
       "hasChangesThatAreNot": "{{name}} има промени, които не са запазени.",
       "discard": "Отхвърли",
-      "readOnly": "{{path}} | само за четене",
       "find": "Търси",
       "smallerText": "По-малък текст",
       "biggerText": "По-голям текст",
@@ -2021,6 +2022,8 @@
         "typeWithoutRunning": "Въвеждане без изпълнение",
         "copy": "Копиране",
         "delete": "Изтриване",
+        "couldNotClear": "Не можахме да изчистим историята",
+        "couldNotDelete": "Не можахме да изтрием командата",
         "historyCleared": "Историята е изчистена",
         "copied": "Копирано"
       },
@@ -2298,7 +2301,9 @@
     "theServerSessionEndedThis": "Сесията на сървъра приключи. Това е нов шел.",
     "termixWasClosedSoThe": "Termix беше затворен, така че старият шел приключи. Това е нов шел.",
     "theConnectionDroppedAndThe": "Връзката прекъсна и старият шел приключи. Това е нов шел.",
-    "disconnectedFrom": "Прекъсната връзка с {{hostName}}"
+    "disconnectedFrom": "Прекъсната връзка с {{hostName}}",
+    "tmuxNotInstalled": "tmux не е инсталиран на този хост",
+    "noTmuxWindows": "Не са намерени tmux прозорци"
   },
   "totp": {
     "register": {
@@ -2752,6 +2757,7 @@
     "couldNotPinTheHost": "Неуспешно закачане на хоста",
     "deleted": "Изтрит {{name}}",
     "failedToDeleteHost": "Неуспешно изтриване на хост",
+    "copyName": "{{name}} (копия)",
     "cloned": "Клониран {{name}}",
     "failedToCloneHost": "Неуспешно клониране на хост",
     "reorderWorksWithTheDefault": "Преподреждането работи само при сортиране по подразбиране и без търсене или филтър",

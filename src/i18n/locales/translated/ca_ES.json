@@ -173,7 +173,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Inicia la sessió a Termix",
-      "faceUnlock": "desbloqueig facial"
+      "faceUnlock": "desbloqueig facial",
+      "fingerprint": "empremta digital"
     }
   },
   "api": {
@@ -196,7 +197,6 @@
       "conflictTheResourceAlreadyExists": "Conflicte. El recurs ja existeix o està en ús.",
       "validationErrorPleaseCheckYour": "Error de validació. Si us plau, comprova la teva entrada i torna-ho a provar.",
       "serverErrorOccurredPleaseTry": "S'ha produït un error al servidor. Si us plau, torna-ho a provar més tard.",
-      "sslCertificateVerificationFailed": "Ha fallat la verificació del certificat SSL.",
       "networkErrorPleaseCheckYour": "Error de xarxa. Si us plau, comprova la teva connexió i torna-ho a provar.",
       "failedTo": "Ha fallat {{operation}}",
       "unknownError": "Error desconegut",
@@ -433,6 +433,7 @@
       "resizeThePanel": "Redimensiona el panell {{title}}"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "No s'ha pogut carregar l'amfitrió d'aquesta pestanya, torneu-ho a provar",
       "close": "Tanca",
       "closeAllTabs": "Vols tancar les {{count}} pestanyes?",
       "everySessionEnds": "Totes les sessions finalitzen.",
@@ -838,7 +839,8 @@
       "connected": "Connectat",
       "retrying": "Reintentant",
       "waiting": "Esperant",
-      "failed": "Ha fallat"
+      "failed": "Ha fallat",
+      "starting": "S'està iniciant"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Encara no hi ha túnels. Afege'n un per reenviar un port des de l'amfitrió de destí fins a aquest amfitrió.",
@@ -1150,7 +1152,6 @@
       "discardChanges": "Vols descartar els canvis?",
       "hasChangesThatAreNot": "{{name}} té canvis que no s'han desat.",
       "discard": "Descartar",
-      "readOnly": "{{path}} | només lectura",
       "find": "Cercar",
       "smallerText": "Text més petit",
       "biggerText": "Text més gran",
@@ -2035,6 +2036,8 @@
         "typeWithoutRunning": "Escriu sense executar",
         "copy": "Copia",
         "delete": "Suprimeix",
+        "couldNotClear": "No s'ha pogut esborrar l'historial",
+        "couldNotDelete": "No s'ha pogut suprimir l'ordre",
         "historyCleared": "Historial esborrat",
         "copied": "Copiat"
       },
@@ -2315,7 +2318,9 @@
     "theServerSessionEndedThis": "La sessió del servidor ha finalitzat. Aquest és un intèrpret d'ordres nou.",
     "termixWasClosedSoThe": "Termix s'ha tancat, per la qual cosa l'intèrpret d'ordres anterior ha finalitzat. Aquest és un intèrpret d'ordres nou.",
     "theConnectionDroppedAndThe": "La connexió s'ha interromput i l'intèrpret d'ordres anterior ha finalitzat. Aquest és un intèrpret d'ordres nou.",
-    "disconnectedFrom": "Desconnectat de {{hostName}}"
+    "disconnectedFrom": "Desconnectat de {{hostName}}",
+    "tmuxNotInstalled": "tmux no està instal·lat en aquest amfitrió",
+    "noTmuxWindows": "No s'han trobat finestres de tmux"
   },
   "totp": {
     "register": {
@@ -2771,6 +2776,7 @@
     "couldNotPinTheHost": "No s'ha pogut enganxar l'amfitrió",
     "deleted": "S'ha suprimit {{name}}",
     "failedToDeleteHost": "No s'ha pogut suprimir l'amfitrió",
+    "copyName": "{{name}} (còpia)",
     "cloned": "S'ha clonat {{name}}",
     "failedToCloneHost": "No s'ha pogut clonar l'amfitrió",
     "reorderWorksWithTheDefault": "La reordenació funciona amb l'ordenació per defecte i sense cerca ni filtre",

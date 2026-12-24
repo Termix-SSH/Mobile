@@ -173,7 +173,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Logi sisse Termixi",
-      "faceUnlock": "näotuvastus"
+      "faceUnlock": "näotuvastus",
+      "fingerprint": "sõrmejälg"
     }
   },
   "api": {
@@ -196,7 +197,6 @@
       "conflictTheResourceAlreadyExists": "Konflikt. Ressurs on juba olemas või on kasutusel.",
       "validationErrorPleaseCheckYour": "Valideerimisviga. Palun kontrolli oma sisendit ja proovi uuesti.",
       "serverErrorOccurredPleaseTry": "Tekkis serveriviga. Palun proovi hiljem uuesti.",
-      "sslCertificateVerificationFailed": "SSL-sertifikaadi kontroll ebaõnnestus.",
       "networkErrorPleaseCheckYour": "Võrguviga. Palun kontrolli oma ühendust ja proovi uuesti.",
       "failedTo": "Toiming {{operation}} ebaõnnestus",
       "unknownError": "Tundmatu viga",
@@ -430,6 +430,7 @@
       "resizeThePanel": "Muuda {{title}} paneeli suurust"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "Selle vahekaardi peremeesmasinat ei õnnestunud laadida, proovige uuesti",
       "close": "Sulge",
       "closeAllTabs": "Kas sulged kõik {{count}} vahekaart?",
       "everySessionEnds": "Kõik sessioonid lõppevad.",
@@ -830,7 +831,8 @@
       "connected": "Ühendatud",
       "retrying": "Uuesti proovimine",
       "waiting": "Ootamine",
-      "failed": "Ebaõnnestus"
+      "failed": "Ebaõnnestus",
+      "starting": "Käivitamine"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Ühendustunneli pole veel. Lisa üks, et suunata port lõppmängija hostilt sellele hostile.",
@@ -1141,7 +1143,6 @@
       "discardChanges": "Kas loobuda muudatustest?",
       "hasChangesThatAreNot": "{{name}} sisaldab salvestamata muudatusi.",
       "discard": "Loobu",
-      "readOnly": "{{path}} | ainult lugemiseks",
       "find": "Otsi",
       "smallerText": "Väiksem tekst",
       "biggerText": "Suurem tekst",
@@ -2021,6 +2022,8 @@
         "typeWithoutRunning": "Trüki ilma käivitamata",
         "copy": "Kopeeri",
         "delete": "Kustuta",
+        "couldNotClear": "Ajalugu ei õnnestunud kustutada",
+        "couldNotDelete": "Käsku ei õnnestunud kustutada",
         "historyCleared": "Ajalugu kustutatud",
         "copied": "Kopeeritud"
       },
@@ -2298,7 +2301,9 @@
     "theServerSessionEndedThis": "Serveri sessioon lõppes. See on uus käsurea keskkond.",
     "termixWasClosedSoThe": "Termix suleti, seega lõppes vana käsurea keskkond. See on uus käsurea keskkond.",
     "theConnectionDroppedAndThe": "Ühendus katkes ja vana käsurea keskkond lõppes. See on uus käsurea keskkond.",
-    "disconnectedFrom": "Ühendus hostiga {{hostName}} katkenud"
+    "disconnectedFrom": "Ühendus hostiga {{hostName}} katkenud",
+    "tmuxNotInstalled": "tmux ei ole sellel peremeesmasinal paigaldatud",
+    "noTmuxWindows": "tmux-i aknaid ei leitud"
   },
   "totp": {
     "register": {
@@ -2752,6 +2757,7 @@
     "couldNotPinTheHost": "Ei õnnestunud hosti kinnitada",
     "deleted": "Kustutatud {{name}}",
     "failedToDeleteHost": "Hosti kustutamine ebaõnnestus",
+    "copyName": "{{name}} (koopia)",
     "cloned": "Kloonitud {{name}}",
     "failedToCloneHost": "Hosti kloonimine ebaõnnestus",
     "reorderWorksWithTheDefault": "Järjestamine toimib ainult vaikimisi sortimise ja ilma otsingu või filtrita",

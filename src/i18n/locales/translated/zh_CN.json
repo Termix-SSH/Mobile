@@ -173,7 +173,8 @@
     },
     "savedLogin": {
       "signInToTermix": "登录 Termix",
-      "faceUnlock": "面容解锁"
+      "faceUnlock": "面容解锁",
+      "fingerprint": "指纹"
     }
   },
   "api": {
@@ -196,7 +197,6 @@
       "conflictTheResourceAlreadyExists": "冲突。资源已存在或正在使用中。",
       "validationErrorPleaseCheckYour": "验证错误。请检查您的输入并重试。",
       "serverErrorOccurredPleaseTry": "发生服务器错误。请稍后重试。",
-      "sslCertificateVerificationFailed": "SSL 证书验证失败。",
       "networkErrorPleaseCheckYour": "网络错误。请检查您的连接并重试。",
       "failedTo": "{{operation}} 失败",
       "unknownError": "未知错误",
@@ -427,6 +427,7 @@
       "resizeThePanel": "调整 {{title}} 面板大小"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "无法加载此标签页的主机，请重试",
       "close": "关闭",
       "closeAllTabs": "关闭所有 {{count}} 个标签页？",
       "everySessionEnds": "所有会话都将结束。",
@@ -821,7 +822,8 @@
       "connected": "已连接",
       "retrying": "正在重试",
       "waiting": "等待中",
-      "failed": "失败"
+      "failed": "失败",
+      "starting": "正在启动"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "暂无隧道。添加一个隧道，将端点主机的端口转发到当前主机。",
@@ -1131,7 +1133,6 @@
       "discardChanges": "放弃更改？",
       "hasChangesThatAreNot": "{{name}} 有未保存的更改。",
       "discard": "放弃",
-      "readOnly": "{{path}} | 只读",
       "find": "查找",
       "smallerText": "缩小文字",
       "biggerText": "放大文字",
@@ -2006,6 +2007,8 @@
         "typeWithoutRunning": "输入但不运行",
         "copy": "复制",
         "delete": "删除",
+        "couldNotClear": "无法清除历史记录",
+        "couldNotDelete": "无法删除该命令",
         "historyCleared": "历史记录已清除",
         "copied": "已复制"
       },
@@ -2280,7 +2283,9 @@
     "theServerSessionEndedThis": "服务器会话已结束。这是一个新的 Shell。",
     "termixWasClosedSoThe": "Termix 已关闭，因此旧的 Shell 已结束。这是一个新的 Shell。",
     "theConnectionDroppedAndThe": "连接已断开，旧的 Shell 已结束。这是一个新的 Shell。",
-    "disconnectedFrom": "已与 {{hostName}} 断开连接"
+    "disconnectedFrom": "已与 {{hostName}} 断开连接",
+    "tmuxNotInstalled": "此主机未安装 tmux",
+    "noTmuxWindows": "未找到 tmux 窗口"
   },
   "totp": {
     "register": {
@@ -2732,6 +2737,7 @@
     "couldNotPinTheHost": "无法置顶该主机",
     "deleted": "已删除 {{name}}",
     "failedToDeleteHost": "删除主机失败",
+    "copyName": "{{name}}（副本）",
     "cloned": "已克隆 {{name}}",
     "failedToCloneHost": "克隆主机失败",
     "reorderWorksWithTheDefault": "重新排序仅在默认排序且无搜索或筛选时生效",

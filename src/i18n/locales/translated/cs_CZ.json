@@ -173,7 +173,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Přihlásit se do Termix",
-      "faceUnlock": "odemknutí obličejem"
+      "faceUnlock": "odemknutí obličejem",
+      "fingerprint": "otisk"
     }
   },
   "api": {
@@ -196,7 +197,6 @@
       "conflictTheResourceAlreadyExists": "Konflikt. Zdroj již existuje nebo je používán.",
       "validationErrorPleaseCheckYour": "Chyba ověření. Zkontrolujte svůj vstup a zkuste to znovu.",
       "serverErrorOccurredPleaseTry": "Došlo k chybě serveru. Zkuste to prosím později.",
-      "sslCertificateVerificationFailed": "Ověření SSL certifikátu selhalo.",
       "networkErrorPleaseCheckYour": "Síťová chyba. Zkontrolujte své připojení a zkuste to znovu.",
       "failedTo": "Operace {{operation}} selhala",
       "unknownError": "Neznámá chyba",
@@ -436,6 +436,7 @@
       "resizeThePanel": "Změnit velikost panelu {{title}}"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "Nelze načíst hostitele této karty, zkuste to znovu",
       "close": "Zavřít",
       "closeAllTabs": "Zavřít všech {{count}} záložek?",
       "everySessionEnds": "Každá relace skončí.",
@@ -846,7 +847,8 @@
       "connected": "Připojeno",
       "retrying": "Opakování",
       "waiting": "Čekání",
-      "failed": "Selhalo"
+      "failed": "Selhalo",
+      "starting": "Spouštění"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Zatím žádné tunely. Přidejte jeden pro přeposílání portu z koncového hostitele na tento hostitel.",
@@ -1159,7 +1161,6 @@
       "discardChanges": "Zahodit změny?",
       "hasChangesThatAreNot": "{{name}} má neuložené změny.",
       "discard": "Zahodit",
-      "readOnly": "{{path}} | pouze pro čtení",
       "find": "Hledat",
       "smallerText": "Menší text",
       "biggerText": "Větší text",
@@ -2049,6 +2050,8 @@
         "typeWithoutRunning": "Napsat bez spuštění",
         "copy": "Kopírovat",
         "delete": "Smazat",
+        "couldNotClear": "Nelze vymazat historii",
+        "couldNotDelete": "Nelze smazat příkaz",
         "historyCleared": "Historie vymazána",
         "copied": "Zkopírováno"
       },
@@ -2332,7 +2335,9 @@
     "theServerSessionEndedThis": "Relace na serveru skončila. Toto je nový shell.",
     "termixWasClosedSoThe": "Termix byl zavřen, takže starý shell skončil. Toto je nový shell.",
     "theConnectionDroppedAndThe": "Připojení bylo přerušeno a starý shell skončil. Toto je nový shell.",
-    "disconnectedFrom": "Odpojeno od {{hostName}}"
+    "disconnectedFrom": "Odpojeno od {{hostName}}",
+    "tmuxNotInstalled": "tmux není na tomto hostiteli nainstalován",
+    "noTmuxWindows": "Nebyla nalezena žádná tmux okna"
   },
   "totp": {
     "register": {
@@ -2790,6 +2795,7 @@
     "couldNotPinTheHost": "Nepodařilo se připnout hostitele",
     "deleted": "Smazáno {{name}}",
     "failedToDeleteHost": "Mazání hostitele selhalo",
+    "copyName": "{{name}} (kopie)",
     "cloned": "Klonováno {{name}}",
     "failedToCloneHost": "Klonování hostitele selhalo",
     "reorderWorksWithTheDefault": "Přeuspořádávání funguje s výchozím řazením a bez vyhledávání nebo filtru",

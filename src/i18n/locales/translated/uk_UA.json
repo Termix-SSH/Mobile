@@ -173,7 +173,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Увійти в Termix",
-      "faceUnlock": "розблокування обличчям"
+      "faceUnlock": "розблокування обличчям",
+      "fingerprint": "відбиток"
     }
   },
   "api": {
@@ -196,7 +197,6 @@
       "conflictTheResourceAlreadyExists": "Конфлікт. Ресурс вже існує або використовується.",
       "validationErrorPleaseCheckYour": "Помилка валідації. Будь ласка, перевірте введені дані та спробуйте ще раз.",
       "serverErrorOccurredPleaseTry": "Сталася помилка сервера. Будь ласка, спробуйте пізніше.",
-      "sslCertificateVerificationFailed": "Не вдалося перевірити сертифікат SSL.",
       "networkErrorPleaseCheckYour": "Помилка мережі. Будь ласка, перевірте з'єднання та спробуйте ще раз.",
       "failedTo": "Не вдалося виконати {{operation}}",
       "unknownError": "Невідома помилка",
@@ -436,6 +436,7 @@
       "resizeThePanel": "Змінити розмір панелі {{title}}"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "Не вдалося завантажити хост цієї вкладки, спробуйте ще раз",
       "close": "Закрити",
       "closeAllTabs": "Закрити всі {{count}} вкладки?",
       "everySessionEnds": "Кожна сесія завершується.",
@@ -846,7 +847,8 @@
       "connected": "Підключено",
       "retrying": "Повторна спроба",
       "waiting": "Очікування",
-      "failed": "Не вдалося"
+      "failed": "Не вдалося",
+      "starting": "Запуск"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Тунелів ще немає. Додайте один, щоб переслати порт з кінцевого хоста на цей хост.",
@@ -1159,7 +1161,6 @@
       "discardChanges": "Відмінити зміни?",
       "hasChangesThatAreNot": "{{name}} має незбережені зміни.",
       "discard": "Відмінити",
-      "readOnly": "{{path}} | тільки для читання",
       "find": "Знайти",
       "smallerText": "Зменшити текст",
       "biggerText": "Збільшити текст",
@@ -2049,6 +2050,8 @@
         "typeWithoutRunning": "Ввести без запуску",
         "copy": "Копіювати",
         "delete": "Видалити",
+        "couldNotClear": "Не вдалося очистити історію",
+        "couldNotDelete": "Не вдалося видалити команду",
         "historyCleared": "Історію очищено",
         "copied": "Скопійовано"
       },
@@ -2332,7 +2335,9 @@
     "theServerSessionEndedThis": "Сеанс на сервері завершено. Це нова оболонка.",
     "termixWasClosedSoThe": "Termix було закрито, тому стару оболонку завершено. Це нова оболонка.",
     "theConnectionDroppedAndThe": "З'єднання втрачено, і стару оболонку завершено. Це нова оболонка.",
-    "disconnectedFrom": "Відключено від {{hostName}}"
+    "disconnectedFrom": "Відключено від {{hostName}}",
+    "tmuxNotInstalled": "tmux не встановлено на цьому хості",
+    "noTmuxWindows": "Вікон tmux не знайдено"
   },
   "totp": {
     "register": {
@@ -2790,6 +2795,7 @@
     "couldNotPinTheHost": "Не вдалося закріпити хост",
     "deleted": "Видалено {{name}}",
     "failedToDeleteHost": "Не вдалося видалити хост",
+    "copyName": "{{name}} (копія)",
     "cloned": "Клонувано {{name}}",
     "failedToCloneHost": "Не вдалося клонувати хост",
     "reorderWorksWithTheDefault": "Перестановка працює лише за сортуванням «За замовчуванням» без пошуку чи фільтрів",

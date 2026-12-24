@@ -173,7 +173,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Accedi a Termix",
-      "faceUnlock": "sblocco facciale"
+      "faceUnlock": "sblocco facciale",
+      "fingerprint": "impronta digitale"
     }
   },
   "api": {
@@ -196,7 +197,6 @@
       "conflictTheResourceAlreadyExists": "Conflitto. La risorsa esiste già o è in uso.",
       "validationErrorPleaseCheckYour": "Errore di convalida. Controlla i dati inseriti e riprova.",
       "serverErrorOccurredPleaseTry": "Si è verificato un errore del server. Riprova più tardi.",
-      "sslCertificateVerificationFailed": "Verifica del certificato SSL non riuscita.",
       "networkErrorPleaseCheckYour": "Errore di rete. Controlla la tua connessione e riprova.",
       "failedTo": "Impossibile {{operation}}",
       "unknownError": "Errore sconosciuto",
@@ -433,6 +433,7 @@
       "resizeThePanel": "Ridimensiona il pannello {{title}}"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "Impossibile caricare l'host di questa scheda, riprova",
       "close": "Chiudi",
       "closeAllTabs": "Chiudere tutte le {{count}} schede?",
       "everySessionEnds": "Ogni sessione termina.",
@@ -838,7 +839,8 @@
       "connected": "Connesso",
       "retrying": "Riprovo",
       "waiting": "In attesa",
-      "failed": "Non riuscito"
+      "failed": "Non riuscito",
+      "starting": "Avvio in corso"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Nessun tunnel configurato. Aggiungine uno per inoltrare una porta dall'host endpoint a questo host.",
@@ -1150,7 +1152,6 @@
       "discardChanges": "Annullare le modifiche?",
       "hasChangesThatAreNot": "{{name}} ha modifiche non salvate.",
       "discard": "Scarta",
-      "readOnly": "{{path}} | sola lettura",
       "find": "Cerca",
       "smallerText": "Testo più piccolo",
       "biggerText": "Testo più grande",
@@ -2035,6 +2036,8 @@
         "typeWithoutRunning": "Digita senza eseguire",
         "copy": "Copia",
         "delete": "Elimina",
+        "couldNotClear": "Impossibile cancellare la cronologia",
+        "couldNotDelete": "Impossibile eliminare il comando",
         "historyCleared": "Cronologia cancellata",
         "copied": "Copiato"
       },
@@ -2315,7 +2318,9 @@
     "theServerSessionEndedThis": "La sessione del server è terminata. Questa è una nuova shell.",
     "termixWasClosedSoThe": "Termix è stato chiuso, quindi la vecchia shell è terminata. Questa è una nuova shell.",
     "theConnectionDroppedAndThe": "La connessione è stata interrotta e la vecchia shell è terminata. Questa è una nuova shell.",
-    "disconnectedFrom": "Disconnesso da {{hostName}}"
+    "disconnectedFrom": "Disconnesso da {{hostName}}",
+    "tmuxNotInstalled": "tmux non è installato su questo host",
+    "noTmuxWindows": "Nessuna finestra tmux trovata"
   },
   "totp": {
     "register": {
@@ -2771,6 +2776,7 @@
     "couldNotPinTheHost": "Impossibile fissare l'host",
     "deleted": "Eliminato {{name}}",
     "failedToDeleteHost": "Eliminazione host fallita",
+    "copyName": "{{name}} (copia)",
     "cloned": "Clonato {{name}}",
     "failedToCloneHost": "Clonazione host fallita",
     "reorderWorksWithTheDefault": "Il riordinamento funziona con l'ordinamento predefinito e senza ricerche o filtri",

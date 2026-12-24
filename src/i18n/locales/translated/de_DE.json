@@ -173,7 +173,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Bei Termix anmelden",
-      "faceUnlock": "Gesichtsentriegelung"
+      "faceUnlock": "Gesichtsentriegelung",
+      "fingerprint": "Fingerabdruck"
     }
   },
   "api": {
@@ -196,7 +197,6 @@
       "conflictTheResourceAlreadyExists": "Konflikt. Die Ressource existiert bereits oder wird verwendet.",
       "validationErrorPleaseCheckYour": "Validierungsfehler. Bitte überprüfen Sie Ihre Eingabe und versuchen Sie es erneut.",
       "serverErrorOccurredPleaseTry": "Serverfehler aufgetreten. Bitte versuchen Sie es später erneut.",
-      "sslCertificateVerificationFailed": "SSL-Zertifikatsüberprüfung fehlgeschlagen.",
       "networkErrorPleaseCheckYour": "Netzwerkfehler. Bitte überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
       "failedTo": "{{operation}} fehlgeschlagen",
       "unknownError": "Unbekannter Fehler",
@@ -430,6 +430,7 @@
       "resizeThePanel": "{{title}}-Panel anpassen"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "Der Host dieses Tabs konnte nicht geladen werden. Bitte versuchen Sie es erneut.",
       "close": "Schließen",
       "closeAllTabs": "Alle {{count}} Tabs schließen?",
       "everySessionEnds": "Jede Sitzung wird beendet.",
@@ -830,7 +831,8 @@
       "connected": "Verbunden",
       "retrying": "Wiederhole",
       "waiting": "Warten",
-      "failed": "Fehlgeschlagen"
+      "failed": "Fehlgeschlagen",
+      "starting": "Wird gestartet"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Noch keine Tunnel vorhanden. Fügen Sie einen hinzu, um einen Port vom Endpunkt-Host zu diesem Host weiterzuleiten.",
@@ -1141,7 +1143,6 @@
       "discardChanges": "Änderungen verwerfen?",
       "hasChangesThatAreNot": "{{name}} hat nicht gespeicherte Änderungen.",
       "discard": "Verwerfen",
-      "readOnly": "{{path}} | schreibgeschützt",
       "find": "Suchen",
       "smallerText": "Kleinere Schrift",
       "biggerText": "Größere Schrift",
@@ -2021,6 +2022,8 @@
         "typeWithoutRunning": "Eingeben, ohne auszuführen",
         "copy": "Kopieren",
         "delete": "Löschen",
+        "couldNotClear": "Verlauf konnte nicht gelöscht werden",
+        "couldNotDelete": "Befehl konnte nicht gelöscht werden",
         "historyCleared": "Verlauf gelöscht",
         "copied": "Kopiert"
       },
@@ -2298,7 +2301,9 @@
     "theServerSessionEndedThis": "Die Server-Sitzung wurde beendet. Dies ist eine neue Shell.",
     "termixWasClosedSoThe": "Termix wurde geschlossen, daher wurde die alte Shell beendet. Dies ist eine neue Shell.",
     "theConnectionDroppedAndThe": "Die Verbindung wurde unterbrochen und die alte Shell beendet. Dies ist eine neue Shell.",
-    "disconnectedFrom": "Verbindung mit {{hostName}} getrennt"
+    "disconnectedFrom": "Verbindung mit {{hostName}} getrennt",
+    "tmuxNotInstalled": "tmux ist auf diesem Host nicht installiert",
+    "noTmuxWindows": "Keine tmux-Fenster gefunden"
   },
   "totp": {
     "register": {
@@ -2752,6 +2757,7 @@
     "couldNotPinTheHost": "Der Host konnte nicht angeheftet werden",
     "deleted": "{{name}} gelöscht",
     "failedToDeleteHost": "Host konnte nicht gelöscht werden",
+    "copyName": "{{name}} (Kopie)",
     "cloned": "{{name}} geklont",
     "failedToCloneHost": "Host konnte nicht geklont werden",
     "reorderWorksWithTheDefault": "Das Neuordnen funktioniert nur mit der Standardsortierung und ohne Suche oder Filter",

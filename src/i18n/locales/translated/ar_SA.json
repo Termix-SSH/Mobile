@@ -173,7 +173,8 @@
     },
     "savedLogin": {
       "signInToTermix": "تسجيل الدخول إلى Termix",
-      "faceUnlock": "فتح القفل بالوجه"
+      "faceUnlock": "فتح القفل بالوجه",
+      "fingerprint": "البصمة"
     }
   },
   "api": {
@@ -196,7 +197,6 @@
       "conflictTheResourceAlreadyExists": "تعارض. المورد موجود بالفعل أو قيد الاستخدام.",
       "validationErrorPleaseCheckYour": "خطأ في التحقق. يرجى التحقق من إدخالك والمحاولة مرة أخرى.",
       "serverErrorOccurredPleaseTry": "حدث خطأ في الخادم. يرجى المحاولة مرة أخرى لاحقاً.",
-      "sslCertificateVerificationFailed": "فشل التحقق من شهادة SSL.",
       "networkErrorPleaseCheckYour": "خطأ في الشبكة. يرجى التحقق من اتصالك والمحاولة مرة أخرى.",
       "failedTo": "فشل في {{operation}}",
       "unknownError": "خطأ غير معروف",
@@ -442,6 +442,7 @@
       "resizeThePanel": "تغيير حجم لوحة {{title}}"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "تعذر تحميل المضيف الخاص بهذه اللسانة، حاول مرة أخرى",
       "close": "إغلاق",
       "closeAllTabs": "إغلاق جميع {{count}} علامات التبويب؟",
       "everySessionEnds": "تنتهي كل جلسة.",
@@ -862,7 +863,8 @@
       "connected": "متصل",
       "retrying": "جاري إعادة المحاولة",
       "waiting": "في الانتظار",
-      "failed": "فشل"
+      "failed": "فشل",
+      "starting": "جارٍ البدء"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "لا توجد أنفاق بعد. أضف نفقًا لتوجيه منفذ من مضيف النهاية إلى هذا المضيف.",
@@ -1177,7 +1179,6 @@
       "discardChanges": "تجاهل التغييرات؟",
       "hasChangesThatAreNot": "{{name}} يحتوي على تغييرات غير محفوظة.",
       "discard": "تجاهل",
-      "readOnly": "{{path}} | للقراءة فقط",
       "find": "بحث",
       "smallerText": "تصغير النص",
       "biggerText": "تكبير النص",
@@ -2077,6 +2078,8 @@
         "typeWithoutRunning": "الكتابة دون التنفيذ",
         "copy": "نسخ",
         "delete": "حذف",
+        "couldNotClear": "تعذر مسح السجل",
+        "couldNotDelete": "تعذر حذف الأمر",
         "historyCleared": "تم مسح السجل",
         "copied": "تم النسخ"
       },
@@ -2366,7 +2369,9 @@
     "theServerSessionEndedThis": "انتهت جلسة الخادم. هذا موجه أوامر جديد.",
     "termixWasClosedSoThe": "تم إغلاق Termix، لذا انتهت الجلسة القديمة. هذا موجه أوامر جديد.",
     "theConnectionDroppedAndThe": "انقطع الاتصال وانتهت الجلسة القديمة. هذا موجه أوامر جديد.",
-    "disconnectedFrom": "تم قطع الاتصال من {{hostName}}"
+    "disconnectedFrom": "تم قطع الاتصال من {{hostName}}",
+    "tmuxNotInstalled": "لم يتم تثبيت tmux على هذا المضيف",
+    "noTmuxWindows": "لم يتم العثور على نوافذ tmux"
   },
   "totp": {
     "register": {
@@ -2828,6 +2833,7 @@
     "couldNotPinTheHost": "تعذر تثبيت المضيف",
     "deleted": "تم حذف {{name}}",
     "failedToDeleteHost": "فشل في حذف المضيف",
+    "copyName": "{{name}} (نسخة)",
     "cloned": "تم استنساخ {{name}}",
     "failedToCloneHost": "فشل في استنساخ المضيف",
     "reorderWorksWithTheDefault": "يعمل إعادة الترتيب مع الترتيب الافتراضي وبدون بحث أو تصفية",
