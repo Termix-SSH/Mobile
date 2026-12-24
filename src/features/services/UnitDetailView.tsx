@@ -35,11 +35,7 @@ const SHOWN_PROPS: [string, string][] = [
 
 /** systemd prints bytes; "[not set]" and huge sentinels mean nothing. */
 export function propValue(key: string, raw: string | undefined): string | null {
-  if (
-    !raw ||
-    raw === t("services.unitDetailView.notSet") ||
-    (raw === "0" && key === "MainPID")
-  )
+  if (!raw || raw === "[not set]" || (raw === "0" && key === "MainPID"))
     return null;
   if (key === "MemoryCurrent") {
     const n = Number(raw);

@@ -207,7 +207,8 @@ export function DockerView({
   const [refreshing, setRefreshing] = useState(false);
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
-  const [selected, setSelected] = useState<DockerContainer | null>(null);
+  const [openId, setOpenId] = useState<string | null>(null);
+  const selected = containers.find((c) => c.id === openId);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [stacksOn, setStacksOn] = useState(false);
 
@@ -226,6 +227,8 @@ export function DockerView({
     };
   }, [backend]);
 
+  const failing = useRef(false);
+
   const load = useCallback(
     async (signal?: AbortSignal) => {
       try {
@@ -237,11 +240,16 @@ export function DockerView({
           if (!current.available) return;
         }
         setContainers(await backend.containers(signal));
+        failing.current = false;
       } catch (e) {
         if (signal?.aborted) return;
-        if (!check)
+        if (!check) {
           setCheckError(toUserMessage(e, t("docker.dockerDidNotAnswer")));
-        else toast.error(toUserMessage(e, t("docker.failedToLoadContainers")));
+        } else if (!signal || !failing.current) {
+          // Polling says it once, not every five seconds.
+          failing.current = true;
+          toast.error(toUserMessage(e, t("docker.failedToLoadContainers")));
+        }
       } finally {
         if (!signal?.aborted) setLoaded(true);
       }
@@ -317,7 +325,7 @@ export function DockerView({
       <ContainerDetail
         backend={backend}
         container={selected}
-        onBack={() => setSelected(null)}
+        onBack={() => setOpenId(null)}
         onAction={runAction}
       />
     );
@@ -438,7 +446,7 @@ export function DockerView({
                 key={c.id}
                 container={c}
                 busy={busyId === c.id}
-                onPress={() => setSelected(c)}
+                onPress={() => setOpenId(c.id)}
                 onAction={(a) => void runAction(c, a)}
               />
             ))}

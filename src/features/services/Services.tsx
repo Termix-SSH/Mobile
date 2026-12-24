@@ -113,10 +113,10 @@ export function ServicesView({
   const refresh = async () => {
     setRefreshing(true);
     try {
-      setStatus(null);
       const s = await backend.status();
       setStatus(s);
       if (s.init !== "none") setUnits(await backend.units("service"));
+      setError("");
     } catch (e) {
       setError(toUserMessage(e, t("services.couldNotReadServices")));
     } finally {
