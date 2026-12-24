@@ -1,6 +1,6 @@
 /**
  * Plugin-Sync's /sync/v2 protocol, as the server speaks it. See
- * Plugins/Plugin-Sync/docs/protocol.md and src/backend/server-routes.ts.
+ * Termix/src/backend/features/sync (protocol.ts, server-routes.ts).
  */
 
 /** The protocol numbers this app understands. */
