@@ -114,5 +114,3 @@ export function createTunnelsApi(c: AccountClient) {
     putSavedTunnels,
   };
 }
-
-export type TunnelsApi = ReturnType<typeof createTunnelsApi>;

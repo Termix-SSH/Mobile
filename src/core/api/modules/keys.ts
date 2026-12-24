@@ -37,5 +37,3 @@ export function createKeysApi(c: AccountClient) {
 
   return { canMakeRsa, makeRsaKeyPair };
 }
-
-export type KeysApi = ReturnType<typeof createKeysApi>;

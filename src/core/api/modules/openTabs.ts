@@ -62,5 +62,3 @@ export function createOpenTabsApi(c: AccountClient) {
     getActiveSessions,
   };
 }
-
-export type OpenTabsApi = ReturnType<typeof createOpenTabsApi>;

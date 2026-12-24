@@ -367,19 +367,6 @@ export interface Tab {
   dirty?: boolean;
 }
 
-export interface FileManagerFile {
-  name: string;
-  path: string;
-  type?: "file" | "directory";
-  isSSH?: boolean;
-  sshSessionId?: string;
-}
-
-export interface FileManagerShortcut {
-  name: string;
-  path: string;
-}
-
 // ============================================================================
 // TERMINAL CONFIGURATION TYPES
 // ============================================================================
@@ -834,24 +821,8 @@ export interface UserInfo {
   data_unlocked: boolean;
 }
 
-export interface UserCount {
-  count: number;
-}
-
 export interface OIDCAuthorize {
   auth_url: string;
-}
-
-// ============================================================================
-// FILE MANAGER OPERATION TYPES
-// ============================================================================
-
-export interface FileManagerOperation {
-  name: string;
-  path: string;
-  isSSH: boolean;
-  sshSessionId?: string;
-  hostId: number;
 }
 
 // ============================================================================

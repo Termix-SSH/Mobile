@@ -470,6 +470,3 @@ function filesApi(c: AccountClient, protocol?: RemoteFilesProtocol) {
     changeSSHPermissions,
   };
 }
-
-export type FilesApi = ReturnType<typeof createFilesApi>;
-export type RemoteFilesApi = ReturnType<FilesApi["remote"]>;

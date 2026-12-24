@@ -147,13 +147,6 @@ export class LocalTunnelRunner {
     [...this.entries.keys()].forEach((k) => this.stop(k));
   }
 
-  /** Stops the tunnels of a host, as when its session closes. */
-  stopHost(hostId: number) {
-    for (const e of [...this.entries.values()]) {
-      if (e.job.hostId === hostId) this.stop(e.job.key);
-    }
-  }
-
   private set(key: string, status: TunnelStatus) {
     this.statuses = { ...this.statuses, [key]: status };
     this.listeners.forEach((l) => l());

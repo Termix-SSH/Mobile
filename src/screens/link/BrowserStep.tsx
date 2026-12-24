@@ -25,7 +25,7 @@ import { consumeFreshWebSession } from "@/core/api/webSession";
 import {
   currentChallenge,
   startFlow,
-  takeFlowEntry,
+  takeFlow,
 } from "@/core/accounts/link/flow";
 import {
   APP_CALLBACK_URL,
@@ -155,7 +155,7 @@ export function BrowserStep({
       if (isOidcCallbackHandled(link)) return;
       markOidcCallbackHandled(link);
       // Only the sign in open now, and only once.
-      const taken = await takeFlowEntry(result.flow ?? null);
+      const taken = await takeFlow(result.flow ?? null);
       if (!taken) {
         toast.error(
           t("link.browserStep.signInFailed"),

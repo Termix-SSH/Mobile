@@ -28,5 +28,3 @@ export function createLookApi(c: AccountClient) {
 
   return { get };
 }
-
-export type LookApi = ReturnType<typeof createLookApi>;

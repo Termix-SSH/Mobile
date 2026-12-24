@@ -24,5 +24,3 @@ export function createServerApi(c: AccountClient) {
     getDatabaseHealth,
   };
 }
-
-export type ServerApi = ReturnType<typeof createServerApi>;

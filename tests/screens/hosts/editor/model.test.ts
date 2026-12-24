@@ -6,7 +6,6 @@ import {
   applyFormDefaults,
   canJumpThrough,
   folderUnder,
-  formError,
   formErrors,
   formFromHost,
   parentChoices,
@@ -17,6 +16,10 @@ import {
 import { addTags } from "@/screens/hosts/editor/TagsField";
 import { moveItem } from "@/screens/hosts/editor/JumpHostsField";
 import type { SSHHost } from "@/types";
+
+/** The first thing stopping a save. */
+const formError = (...args: Parameters<typeof formErrors>) =>
+  Object.values(formErrors(...args))[0] ?? null;
 
 const toggles: HostToggleDef[] = [
   {

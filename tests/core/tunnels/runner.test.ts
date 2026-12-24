@@ -139,12 +139,3 @@ test("waits for the network and starts again when it is back", async () => {
   await flush();
   expect(r.getSnapshot().k.status).toBe("connected");
 });
-
-test("stopHost stops only that host", async () => {
-  const r = new LocalTunnelRunner();
-  r.start(job(async () => fakeSession().session));
-  r.start({ ...job(async () => fakeSession().session), key: "o", hostId: 2 });
-  await flush();
-  r.stopHost(1);
-  expect(r.active().map((a) => a.key)).toEqual(["o"]);
-});

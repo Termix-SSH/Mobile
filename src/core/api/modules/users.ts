@@ -94,5 +94,3 @@ export function createUsersApi(c: AccountClient) {
     deleteAccount,
   };
 }
-
-export type UsersApi = ReturnType<typeof createUsersApi>;

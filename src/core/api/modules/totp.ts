@@ -149,5 +149,3 @@ export function createTotpApi(c: AccountClient) {
     getTOTPBackupCodes,
   };
 }
-
-export type TotpApi = ReturnType<typeof createTotpApi>;

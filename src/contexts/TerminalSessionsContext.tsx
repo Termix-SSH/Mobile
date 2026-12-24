@@ -82,8 +82,16 @@ export interface TerminalSession {
   linkedSessionId?: string | null;
 }
 
-function getSessionTypeLabel(type: SessionType, remoteProtocol?: string) {
-  return features.sessionTab(type)?.titleSuffix({ remoteProtocol }) ?? "";
+/** The host's name, the kind of tab, and a number from the second one on. */
+function tabTitle(
+  host: SSHHost,
+  type: SessionType,
+  remoteProtocol: string | undefined,
+  before: number,
+): string {
+  const kind = features.sessionTab(type)?.titleSuffix({ remoteProtocol });
+  const name = kind ? `${host.name} - ${kind}` : host.name;
+  return before > 0 ? `${name} (${before + 1})` : name;
 }
 
 function isSameSessionKind(
@@ -146,7 +154,6 @@ interface TerminalSessionsContextType {
   /** Another tab of the same kind on the same host. */
   duplicateSession: (sessionId: string) => string | null;
   setActiveSession: (sessionId: string) => void;
-  clearAllSessions: () => void;
   /** Ends every session and closes its tab (the notification's Disconnect all). */
   closeAllSessions: () => void;
   /** Saves what a tab needs to pick up again after a restart. */
@@ -240,13 +247,12 @@ export const TerminalSessionsProvider: React.FC<
           isSameSessionKind(session, host, type, opts?.remoteProtocol),
         );
 
-        const typeLabel = getSessionTypeLabel(type, opts?.remoteProtocol);
-        let title = typeLabel ? `${host.name} - ${typeLabel}` : host.name;
-        if (existingSessions.length > 0) {
-          title = typeLabel
-            ? `${host.name} - ${typeLabel} (${existingSessions.length + 1})`
-            : `${host.name} (${existingSessions.length + 1})`;
-        }
+        const title = tabTitle(
+          host,
+          type,
+          opts?.remoteProtocol,
+          existingSessions.length,
+        );
 
         const newSession: TerminalSession = {
           id: sessionId,
@@ -338,16 +344,14 @@ export const TerminalSessionsProvider: React.FC<
             (s) => s.id === session.id,
           );
           if (sessionIndex !== -1) {
-            const typeLabel = getSessionTypeLabel(
-              session.type,
-              session.remoteProtocol,
-            );
-            const baseName = typeLabel
-              ? `${session.host.name} - ${typeLabel}`
-              : session.host.name;
             updatedSessions[sessionIndex] = {
               ...session,
-              title: index === 0 ? baseName : `${baseName} (${index + 1})`,
+              title: tabTitle(
+                session.host,
+                session.type,
+                session.remoteProtocol,
+                index,
+              ),
             };
           }
         });
@@ -573,14 +577,6 @@ export const TerminalSessionsProvider: React.FC<
     forceUpdate({});
   }, []);
 
-  const clearAllSessions = useCallback(() => {
-    setSessions([]);
-    setActiveSessionId(null);
-    setBackgroundTabRecords([]);
-    setIsCustomKeyboardVisible(false);
-    keyboardIntentionallyHiddenRef.current = false;
-  }, []);
-
   const closeAllSessions = useCallback(() => {
     setSessions((prev) => {
       for (const s of prev) {
@@ -799,7 +795,6 @@ export const TerminalSessionsProvider: React.FC<
       moveSession,
       duplicateSession,
       setActiveSession,
-      clearAllSessions,
       closeAllSessions,
       setResumeData,
       setBackendSessionId,
@@ -825,7 +820,6 @@ export const TerminalSessionsProvider: React.FC<
       moveSession,
       duplicateSession,
       setActiveSession,
-      clearAllSessions,
       closeAllSessions,
       setResumeData,
       setBackendSessionId,

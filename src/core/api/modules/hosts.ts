@@ -385,5 +385,3 @@ export function createHostsApi(c: AccountClient) {
     deleteSSHHost,
   };
 }
-
-export type HostsApi = ReturnType<typeof createHostsApi>;

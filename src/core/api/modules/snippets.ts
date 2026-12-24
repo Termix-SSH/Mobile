@@ -145,5 +145,3 @@ export function createSnippetsApi(c: AccountClient) {
     deleteSnippetFolder,
   };
 }
-
-export type SnippetsApi = ReturnType<typeof createSnippetsApi>;

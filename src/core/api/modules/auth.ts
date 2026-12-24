@@ -331,5 +331,3 @@ export function createAuthApi(c: AccountClient) {
     getOIDCAuthorizeUrl,
   };
 }
-
-export type AuthApi = ReturnType<typeof createAuthApi>;

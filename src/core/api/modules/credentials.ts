@@ -102,5 +102,3 @@ export function createCredentialsApi(c: AccountClient) {
     getSSHHostWithCredentials,
   };
 }
-
-export type CredentialsApi = ReturnType<typeof createCredentialsApi>;

@@ -125,23 +125,6 @@ export class SyncEngine {
     return summary;
   }
 
-  /** Sends local edits only, for a quick push after the user saves. */
-  async pushOnly(): Promise<PassSummary> {
-    const { db } = await this.deps.open();
-    const book = new SyncBook(db);
-    const summary: PassSummary = {
-      pulled: 0,
-      pushed: 0,
-      conflicts: 0,
-      rejected: 0,
-      first: false,
-      removed: 0,
-    };
-    if (book.state().knownTypes.length === 0) return summary;
-    await this.push(this.context(db, book), book, summary);
-    return summary;
-  }
-
   private context(db: OpenedDb["db"], book: SyncBook): SyncContext {
     return {
       db,

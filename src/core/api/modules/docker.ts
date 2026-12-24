@@ -249,8 +249,6 @@ export function createDockerApi(c: AccountClient) {
   };
 }
 
-export type DockerApi = ReturnType<typeof createDockerApi>;
-
 export interface DockerStackSummary {
   name: string;
   managed: boolean;

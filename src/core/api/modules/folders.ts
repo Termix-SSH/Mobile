@@ -58,5 +58,3 @@ export function createFoldersApi(c: AccountClient) {
     renameFolder,
   };
 }
-
-export type FoldersApi = ReturnType<typeof createFoldersApi>;

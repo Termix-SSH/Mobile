@@ -266,8 +266,6 @@ export function createMetricsApi(c: AccountClient) {
   };
 }
 
-export type MetricsApi = ReturnType<typeof createMetricsApi>;
-
 /** Server timestamps come as "2026-10-24 12:00:00" in UTC, or ISO. */
 export function parseServerTime(value: unknown): number {
   if (typeof value === "number") return value;

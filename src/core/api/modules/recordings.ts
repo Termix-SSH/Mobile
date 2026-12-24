@@ -116,5 +116,3 @@ async function readAll(response: Response, size: number): Promise<Uint8Array> {
     at = Math.min(size, at + value.length);
   }
 }
-
-export type RecordingsApi = ReturnType<typeof createRecordingsApi>;

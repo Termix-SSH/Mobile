@@ -235,15 +235,6 @@ export function formErrors(
   return errors;
 }
 
-/** The first thing stopping a save. */
-export function formError(
-  form: HostEditorForm,
-  toggles: HostToggleDef[],
-  host?: Pick<SSHHost, "pluginSettings"> | null,
-): string | null {
-  return Object.values(formErrors(form, toggles, host))[0] ?? null;
-}
-
 /** Whether a host can be a jump host for this one without a loop. */
 export function canJumpThrough(
   candidate: SSHHost,

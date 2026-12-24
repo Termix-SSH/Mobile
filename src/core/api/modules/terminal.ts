@@ -65,5 +65,3 @@ export function createTerminalApi(c: AccountClient) {
     clearCommandHistory,
   };
 }
-
-export type TerminalApi = ReturnType<typeof createTerminalApi>;
