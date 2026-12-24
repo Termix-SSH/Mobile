@@ -830,3 +830,33 @@ describe("HostConnection reconnect", () => {
     expect(log.at(-1)?.message).toBe("line 599");
   });
 });
+
+test("key questions queue up, close when done or answered, and go with the shell", async () => {
+  const relay = fakeTransport("relay");
+  const { conn } = setup([relay.transport]);
+  await conn.connect(80, 24);
+  await flush();
+  const { options, channel } = relay.last();
+  (channel as any).sendAgentAnswer = jest.fn();
+  options.onStateChange("connected", {});
+  const ask = (id: string) =>
+    options.onAgentSignRequest?.({
+      id,
+      seconds: 60,
+      fingerprint: "SHA256:abc",
+      keyName: null,
+      purpose: { kind: "unknown" },
+    });
+  const open = () => conn.getSnapshot().agentQuestions.map((q) => q.id);
+  ask("a");
+  ask("b");
+  ask("c");
+  expect(open()).toEqual(["a", "b", "c"]);
+  conn.answerAgent("a", "once");
+  expect(channel.sendAgentAnswer).toHaveBeenCalledWith("a", "once");
+  options.onAgentSignDone?.("b");
+  expect(open()).toEqual(["c"]);
+  options.onDropped?.({ kind: "network", reason: "gone" });
+  expect(open()).toEqual([]);
+  conn.destroy();
+});

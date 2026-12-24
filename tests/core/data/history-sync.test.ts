@@ -26,7 +26,7 @@ function localRepo() {
 function fakeClient(enabled = true) {
   const terminal = {
     getCommandHistory: jest.fn(async () => ["from server"]),
-    saveCommandToHistory: jest.fn(async () => {}),
+    saveCommandToHistory: jest.fn(async () => ({ saved: true })),
     deleteCommandFromHistory: jest.fn(async () => {}),
     clearCommandHistory: jest.fn(async () => {}),
   };
@@ -104,4 +104,21 @@ test("a failed server read is tried again on the next list", async () => {
   await history.list(host);
   await flush();
   expect(terminal.getCommandHistory).toHaveBeenCalledTimes(2);
+});
+
+test("a line the server skipped leaves the phone too, unless it was there before", async () => {
+  const { repo, calls } = localRepo();
+  const { client, terminal } = fakeClient();
+  terminal.saveCommandToHistory.mockResolvedValue({ saved: false });
+  const history = withServerHistory(repo, () => client);
+  await history.add(host, "tool --key abc123");
+  await flush();
+  // "local" is in the phone's list already.
+  await history.add(host, "local");
+  await flush();
+  expect(calls).toEqual([
+    "add:tool --key abc123",
+    "remove:tool --key abc123",
+    "add:local",
+  ]);
 });

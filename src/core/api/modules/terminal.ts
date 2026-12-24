@@ -24,11 +24,16 @@ export function createTerminalApi(c: AccountClient) {
   async function saveCommandToHistory(
     hostId: number,
     command: string,
-  ): Promise<void> {
+  ): Promise<{ saved: boolean }> {
     try {
-      await c.http.auth.post("/terminal/command_history", { hostId, command });
+      const { data } = await c.http.auth.post("/terminal/command_history", {
+        hostId,
+        command,
+      });
+      return { saved: data?.saved !== false };
     } catch {
       // History is best-effort; never block the terminal on it.
+      return { saved: true };
     }
   }
 

@@ -13,6 +13,8 @@ import type { ServerOnly } from "./local/auth-support";
 import type { Blocked } from "./origin";
 import { isRetryable, MAX_RECONNECT_TRIES, reconnectDelay } from "./reconnect";
 import type {
+  AgentSignAnswer,
+  AgentSignQuestion,
   HostKeyData,
   RelayTmuxSession,
   ShellDrop,
@@ -206,6 +208,8 @@ export interface ConnectionSnapshot {
    * picks send or discard.
    */
   pendingHeld: boolean;
+  /** Asks to use a forwarded SSH key, oldest first. */
+  agentQuestions: AgentSignQuestion[];
 }
 
 /** What the app knows about the network, from the lifecycle listener. */
@@ -237,6 +241,7 @@ export class HostConnection {
     log: [],
     pending: 0,
     pendingHeld: false,
+    agentQuestions: [],
   };
   private listeners = new Set<() => void>();
   private channel: ShellChannel | null = null;
@@ -489,6 +494,13 @@ export class HostConnection {
       onPostConnectionSetup: guard(() =>
         this.options.onPostConnectionSetup?.({ resumed: this.lastResumed }),
       ),
+      onAgentSignRequest: guard((question) =>
+        this.setQuestions([
+          ...this.snapshot.agentQuestions.filter((q) => q.id !== question.id),
+          question,
+        ]),
+      ),
+      onAgentSignDone: guard((id) => this.closeQuestion(id)),
       onTmuxSessions: guard((sessions) =>
         this.options.onTmuxSessions?.(sessions),
       ),
@@ -613,6 +625,16 @@ export class HostConnection {
     const channel = this.channel;
     this.channel = null;
     channel?.destroy();
+    this.setQuestions([]);
+  }
+
+  private setQuestions(agentQuestions: AgentSignQuestion[]) {
+    if (!agentQuestions.length && !this.snapshot.agentQuestions.length) return;
+    this.set({ ...this.snapshot, agentQuestions });
+  }
+
+  private closeQuestion(id: string) {
+    this.setQuestions(this.snapshot.agentQuestions.filter((q) => q.id !== id));
   }
 
   // Reconnecting
@@ -895,6 +917,12 @@ export class HostConnection {
   continueBrowserSignIn() {
     this.channel?.sendWarpgateContinue();
     this.dispatch({ type: "answered" });
+  }
+
+  /** Lets the server sign with a forwarded SSH key, or not. */
+  answerAgent(id: string, answer: AgentSignAnswer) {
+    this.channel?.sendAgentAnswer?.(id, answer);
+    this.closeQuestion(id);
   }
 
   /** The user closed a prompt. */

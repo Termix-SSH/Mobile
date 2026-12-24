@@ -188,6 +188,7 @@ export function useHostConnection(
     state,
     log: snapshot.log,
     pending: snapshot.pending,
+    agentQuestions: snapshot.agentQuestions,
     pendingHeld: snapshot.pendingHeld,
     switchTo,
     switchOrigin,

@@ -19,6 +19,7 @@
 - A Terminal setting keeps the screen on while a session is open
 - ssh, rdp and vnc links from other apps open in Termix. A saved host asks before it connects, any other fills in a form, and passwords in a link are ignored
 - Add a host from a link or QR code made by the web app, or a code from another phone: Scan a host code in the Hosts menu fills in the form and saves nothing on its own
+- A server that wants to use the SSH key you forwarded to it asks on the phone first: allow it once, for the session, or refuse. Needs a server on Termix 27.1
 
 ### Changed
 
@@ -32,6 +33,7 @@
 - The themes you already use keep their names and take the 27.1 colors, and your accent color stays. The accent is now optional, each theme has its own
 - The terminal and plugin pages follow every app theme
 - New app icon colors: a blue mark on the dark gray of the web app
+- A command the server leaves out of its history, like one with a password in it, is not kept on the phone either
 - The start screen is light on a light phone and dark on a dark one
 - Home screen widgets use the app's theme and accent with the 27.1 look and the phone's font
 - Phones: one strip on top of the main tabs with search, notifications and the account. The page titles are gone

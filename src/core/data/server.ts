@@ -147,7 +147,9 @@ export function serverRepositories(
       // The server is the only copy here.
       merge: async () => {},
       add: (host, command) =>
-        historyChanges.after(terminal.saveCommandToHistory(host.id, command)),
+        historyChanges.after(
+          terminal.saveCommandToHistory(host.id, command).then(() => {}),
+        ),
       remove: (host, command) =>
         historyChanges.after(
           terminal.deleteCommandFromHistory(host.id, command),

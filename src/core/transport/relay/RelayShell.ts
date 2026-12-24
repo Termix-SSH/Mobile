@@ -3,6 +3,8 @@ import { sshLogger } from "@/core/log/logger";
 import { fromRelayMessage } from "../errors";
 import { BROWSER_SIGN_IN_TITLES } from "../local/auth-support";
 import type {
+  AgentSignAnswer,
+  AgentSignQuestion,
   HostKeyData,
   ShellChannel,
   ShellOptions,
@@ -13,6 +15,31 @@ import { t } from "@/i18n";
 /** Socket URL without the query, which can carry the token on old servers. */
 function socketPath(url: string): string {
   return url.split("?")[0];
+}
+
+/** A question whose purpose can't be read is still asked, as unknown. */
+function readAgentQuestion(data: any): AgentSignQuestion | null {
+  if (typeof data?.id !== "string" || typeof data.fingerprint !== "string") {
+    return null;
+  }
+  const from = data.purpose;
+  let purpose: AgentSignQuestion["purpose"] = { kind: "unknown" };
+  if (from?.kind === "login" && typeof from.username === "string") {
+    purpose = {
+      kind: "login",
+      username: from.username,
+      hostKey: typeof from.hostKey === "string" ? from.hostKey : undefined,
+    };
+  } else if (from?.kind === "data" && typeof from.namespace === "string") {
+    purpose = { kind: "data", namespace: from.namespace };
+  }
+  return {
+    id: data.id,
+    seconds: Number(data.seconds) || 60,
+    fingerprint: data.fingerprint,
+    keyName: typeof data.keyName === "string" ? data.keyName : null,
+    purpose,
+  };
 }
 
 const TAKEN_OVER = t("transport.relay.relayShell.thisSessionWasOpenedOn");
@@ -198,6 +225,21 @@ export class RelayShell implements ShellChannel {
           }),
         );
       } catch (e) {}
+    }
+  }
+
+  /** The server only asks about a forwarded key when the app says it can. */
+  private canAsk(): { agentPrompts?: true } {
+    return this.config.onAgentSignRequest ? { agentPrompts: true } : {};
+  }
+
+  sendAgentAnswer(id: string, answer: AgentSignAnswer): void {
+    if (this.ws && this.ws.readyState === WebSocket.OPEN) {
+      try {
+        this.ws.send(
+          JSON.stringify({ type: "agent_sign_answer", data: { id, answer } }),
+        );
+      } catch (_) {}
     }
   }
 
@@ -530,6 +572,7 @@ export class RelayShell implements ShellChannel {
               cols: this.cols,
               rows: this.rows,
               tabInstanceId: this.config.tabInstanceId,
+              ...this.canAsk(),
             },
           }),
         );
@@ -542,6 +585,7 @@ export class RelayShell implements ShellChannel {
               rows: this.rows,
               hostConfig: this.config.hostConfig,
               tabInstanceId: this.config.tabInstanceId,
+              ...this.canAsk(),
             },
           }),
         );
@@ -736,6 +780,7 @@ export class RelayShell implements ShellChannel {
                   rows: this.rows,
                   hostConfig: this.config.hostConfig,
                   tabInstanceId: this.config.tabInstanceId,
+                  ...this.canAsk(),
                 },
               }),
             );
@@ -756,6 +801,13 @@ export class RelayShell implements ShellChannel {
                 lastActivity: Number(s.lastActivity) || 0,
               })),
           );
+        } else if (msg.type === "agent_sign_request") {
+          const question = readAgentQuestion(msg.data);
+          if (question) this.config.onAgentSignRequest?.(question);
+        } else if (msg.type === "agent_sign_done") {
+          if (typeof msg.data?.id === "string") {
+            this.config.onAgentSignDone?.(msg.data.id);
+          }
         } else if (msg.type === "tmux_unavailable") {
           this.config.onConnectionLog?.({
             level: "warning",

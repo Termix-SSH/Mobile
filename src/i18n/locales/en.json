@@ -2158,6 +2158,23 @@
       "asksNoMoreOnThis": "Asks no more on this {{deviceWord}}. Turn it off in the host's Terminal tab.",
       "notNow": "Not now"
     },
+    "agentKeySheet": {
+      "title": "Allow use of your SSH key?",
+      "description": "{{host}} wants to sign with the key you forwarded to it.",
+      "key": "Key",
+      "usedFor": "Used for",
+      "login": "Signing in as {{username}} on another server",
+      "hostKey": "Key of that server: {{key}}",
+      "data": "Signing data for {{namespace}}",
+      "unknown": "Unknown, the request could not be read",
+      "timeout_one": "Refused without an answer in {{count}} second.",
+      "timeout_other": "Refused without an answer in {{count}} seconds.",
+      "waiting": "{{host}} wants to use your SSH key. Open its terminal to answer.",
+      "once": "Allow once",
+      "session": "Allow for this session",
+      "sessionHint": "Asks no more until this session ends.",
+      "refuse": "Refuse"
+    },
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal and keepalive",

@@ -1,6 +1,8 @@
 import type { RefObject } from "react";
 import type { HostConnection, TerminalHostConfig } from "@/core/transport";
+import type { AgentSignQuestion } from "@/core/transport/types";
 import { ConnectionPrompts } from "@/screens/sessions/shared/ConnectionPrompts";
+import { AgentKeySheet } from "./AgentKeySheet";
 import { ConnectionLogSheet } from "./ConnectionLogSheet";
 import { PasswordFillSheet } from "./PasswordFillSheet";
 import { selectWindowKeys } from "./tmux/tmux";
@@ -22,6 +24,7 @@ export function TerminalSheets({
   tmuxPrefix,
   passwordFill,
   connectionLog,
+  agentQuestion,
 }: {
   hostConfig: TerminalHostConfig;
   isVisible: boolean;
@@ -33,6 +36,7 @@ export function TerminalSheets({
   tmuxPrefix: string;
   passwordFill: ReturnType<typeof usePasswordFill>;
   connectionLog: ReturnType<typeof useConnectionLogText>;
+  agentQuestion: AgentSignQuestion | null;
 }) {
   const { tmuxPick, onTmuxPick } = startup;
   const { tmuxWindows, setTmuxWindows } = windows;
@@ -65,6 +69,13 @@ export function TerminalSheets({
       <ConnectionLogSheet
         text={connectionLog.logText}
         onClose={() => connectionLog.setLogText(null)}
+      />
+
+      <AgentKeySheet
+        question={agentQuestion}
+        hostName={hostConfig.name || hostConfig.ip}
+        isVisible={isVisible}
+        onAnswer={(id, answer) => conn.answerAgent(id, answer)}
       />
 
       <ConnectionPrompts

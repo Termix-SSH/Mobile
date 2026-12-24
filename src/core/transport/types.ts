@@ -76,6 +76,23 @@ export interface ShellDrop {
   reason: string;
 }
 
+/**
+ * The server wants to sign with the SSH key you forwarded to it. Refused when nobody
+ * answers in time.
+ */
+export interface AgentSignQuestion {
+  id: string;
+  seconds: number;
+  fingerprint: string;
+  keyName: string | null;
+  purpose:
+    | { kind: "login"; username: string; hostKey?: string }
+    | { kind: "data"; namespace: string }
+    | { kind: "unknown" };
+}
+
+export type AgentSignAnswer = "once" | "session" | "refuse";
+
 /** What a shell reports back. Prompts mirror what the server asks for today. */
 export interface ShellEvents {
   onStateChange: (state: ShellState, data?: Record<string, unknown>) => void;
@@ -114,6 +131,10 @@ export interface ShellEvents {
     stage?: string;
     message: string;
   }) => void;
+  /** A forwarded key is asked for; answer with `sendAgentAnswer`. */
+  onAgentSignRequest?: (question: AgentSignQuestion) => void;
+  /** Answered, timed out or gone, so the question can close. */
+  onAgentSignDone?: (id: string) => void;
   /** The server found several tmux sessions; answer with `attachTmux`. */
   onTmuxSessions?: (sessions: RelayTmuxSession[]) => void;
 }
@@ -167,6 +188,8 @@ export interface ShellChannel {
     rows: number,
   ): void;
   sendWarpgateContinue(): void;
+  /** Answers a question about a forwarded SSH key. Relay only. */
+  sendAgentAnswer?(id: string, answer: AgentSignAnswer): void;
   /** Runs a command next to the shell, on the same connection. Phone shells only. */
   exec?(command: string, timeoutSecs?: number): Promise<ShellExecResult>;
   /** The shell's working directory, or null when it can't tell. */
