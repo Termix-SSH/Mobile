@@ -15,13 +15,13 @@
     "node": ">=22.12.0"
   },
   "dependencies": {
-    "@remotion/bundler": "^4.0.550",
-    "@remotion/cli": "^4.0.550",
-    "@remotion/google-fonts": "^4.0.550",
-    "@remotion/renderer": "^4.0.544",
+    "@remotion/bundler": "4.0.551",
+    "@remotion/cli": "4.0.551",
+    "@remotion/google-fonts": "4.0.551",
+    "@remotion/renderer": "4.0.551",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "remotion": "^4.0.544"
+    "remotion": "4.0.551"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",
