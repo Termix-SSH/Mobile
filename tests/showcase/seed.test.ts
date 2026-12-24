@@ -25,6 +25,10 @@ test("replaces the local data with the showcase homelab", async () => {
   expect((await repos.snippets.list()).length).toBe(SEED_SNIPPETS.length);
   expect((await repos.credentials.list()).length).toBe(2);
 
+  // Every ten minutes of the last day, for the history charts.
+  const web = hosts.get("web-01")!;
+  expect((await repos.metricSamples.range(web, 0)).length).toBe(144);
+
   // Seeding twice gives the same data, not twice as much.
   await seedShowcase(repos);
   expect((await repos.hosts.list()).length).toBe(SEED_HOSTS.length);

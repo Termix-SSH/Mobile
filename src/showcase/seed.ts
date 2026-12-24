@@ -184,6 +184,28 @@ export function wave(seed: number, i: number): number {
   return (x + y + 1) / 2;
 }
 
+/** A day of history, one point every 10 minutes, for the metric charts. */
+async function seedMetrics(
+  repos: DataRepositories,
+  host: SSHHost,
+  now: number,
+) {
+  const seed = [MAIN_HOST, SECOND_HOST, DOCKER_HOST].indexOf(host.name ?? "");
+  if (seed < 0) return;
+  const step = 10 * 60_000;
+  for (let i = 144; i >= 1; i--) {
+    const w = wave(seed + 1, i);
+    await repos.metricSamples.append(host, {
+      ts: now - i * step,
+      cpu: Math.round((12 + w * 38) * 10) / 10,
+      mem: Math.round((48 + w * 14) * 10) / 10,
+      disk: 61 + seed * 7,
+      rx: Math.round(200_000 + w * 1_800_000),
+      tx: Math.round(80_000 + w * 600_000),
+    });
+  }
+}
+
 /**
  * Replaces everything on This device with the showcase data. Returns the
  * created hosts by name.
@@ -217,6 +239,9 @@ export async function seedShowcase(
   const byName = new Map<string, SSHHost>();
   for (const { os, ...draft } of SEED_HOSTS) {
     const host = await repos.hosts.create(draft);
+    // Before the next host: a card on screen saves a live point once it sees
+    // the host, and older points are refused after that.
+    await seedMetrics(repos, host, now);
     if (os) await rememberHostOs(LOCAL_ACCOUNT_ID, host.id, os);
     byName.set(draft.name, host);
   }
@@ -232,24 +257,6 @@ export async function seedShowcase(
   if (main) {
     for (const cmd of [...SEED_HISTORY].reverse()) {
       await repos.commandHistory.add(main, cmd);
-    }
-  }
-
-  // A day of history, one point every 10 minutes, for the metric charts.
-  const step = 10 * 60_000;
-  for (const [seed, name] of [MAIN_HOST, SECOND_HOST, DOCKER_HOST].entries()) {
-    const host = byName.get(name);
-    if (!host) continue;
-    for (let i = 144; i >= 1; i--) {
-      const w = wave(seed + 1, i);
-      await repos.metricSamples.append(host, {
-        ts: now - i * step,
-        cpu: Math.round((12 + w * 38) * 10) / 10,
-        mem: Math.round((48 + w * 14) * 10) / 10,
-        disk: 61 + seed * 7,
-        rx: Math.round(200_000 + w * 1_800_000),
-        tx: Math.round(80_000 + w * 600_000),
-      });
     }
   }
 
