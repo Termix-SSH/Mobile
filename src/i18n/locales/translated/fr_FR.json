@@ -755,7 +755,8 @@
         "thisHostUsesASecret": "Les identifiants de cet hôte sont stockés dans un gestionnaire de secrets, que seul un serveur Termix peut lire. Liez-en un et connectez cet hôte via celui-ci."
       },
       "chain": {
-        "aJumpHostOfThis": "Un hôte de saut de cet hôte n'existe plus."
+        "aJumpHostOfThis": "Un hôte de saut de cet hôte n'existe plus.",
+        "theHostDidNotAnswer": "L'hôte a accepté la connexion mais n'a pas répondu"
       },
       "localShell": {
         "theConnectionWasCut": "La connexion a été interrompue",

@@ -747,7 +747,8 @@
         "thisHostUsesASecret": "Loginoplysningerne til denne vært gemmes i en hemmelighedsmanager, som kun en Termix-server kan læse. Link en server og forbind til denne vært gennem den."
       },
       "chain": {
-        "aJumpHostOfThis": "En springvært for denne vært eksisterer ikke længere."
+        "aJumpHostOfThis": "En springvært for denne vært eksisterer ikke længere.",
+        "theHostDidNotAnswer": "Værten accepterede forbindelsen, men svarede ikke"
       },
       "localShell": {
         "theConnectionWasCut": "Forbindelsen blev afbrudt",

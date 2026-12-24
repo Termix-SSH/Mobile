@@ -747,7 +747,8 @@
         "thisHostUsesASecret": "Påloggingen for denne verten lagres i en hemmelighetsbehandler, som bare en Termix-server kan lese. Koble til en server og koble til denne verten gjennom den."
       },
       "chain": {
-        "aJumpHostOfThis": "En hoppvert for denne verten finnes ikke lenger."
+        "aJumpHostOfThis": "En hoppvert for denne verten finnes ikke lenger.",
+        "theHostDidNotAnswer": "Verten aksepterte tilkoblingen, men svarte ikke"
       },
       "localShell": {
         "theConnectionWasCut": "Tilkoblingen ble brutt",

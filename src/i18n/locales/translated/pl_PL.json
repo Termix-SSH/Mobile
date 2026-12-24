@@ -763,7 +763,8 @@
         "thisHostUsesASecret": "Dane logowania do tego hosta są przechowywane w menedżerze haseł, który może odczytać tylko serwer Termix. Połącz go i łącz się z tym hostem przez serwer."
       },
       "chain": {
-        "aJumpHostOfThis": "Host przeskoku tego hosta już nie istnieje."
+        "aJumpHostOfThis": "Host przeskoku tego hosta już nie istnieje.",
+        "theHostDidNotAnswer": "Host przyjął połączenie, ale nie odpowiedział"
       },
       "localShell": {
         "theConnectionWasCut": "Połączenie zostało zerwane",

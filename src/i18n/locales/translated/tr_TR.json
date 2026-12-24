@@ -747,7 +747,8 @@
         "thisHostUsesASecret": "Bu ana bilgisayarın oturum bilgileri, yalnızca bir Termix sunucusunun okuyabileceği bir gizli bilgi yöneticisinde saklanır. Bir sunucu bağlayın ve bu ana bilgisayara onun üzerinden bağlanın."
       },
       "chain": {
-        "aJumpHostOfThis": "Bu ana bilgisayarın bir atlayıcı ana bilgisayarı artık mevcut değil."
+        "aJumpHostOfThis": "Bu ana bilgisayarın bir atlayıcı ana bilgisayarı artık mevcut değil.",
+        "theHostDidNotAnswer": "Ana makine bağlantıyı kabul etti ancak yanıt vermedi"
       },
       "localShell": {
         "theConnectionWasCut": "Bağlantı kesildi",

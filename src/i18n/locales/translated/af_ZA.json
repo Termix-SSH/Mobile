@@ -747,7 +747,8 @@
         "thisHostUsesASecret": "Die aanmelding vir hierdie gasheer word in 'n geheimebestuurder gehou, wat slegs 'n Termix-bediener kan lees. Koppel een en verbind hierdie gasheer deur dit."
       },
       "chain": {
-        "aJumpHostOfThis": "'n Spring-gasheer van hierdie gasheer bestaan nie meer nie."
+        "aJumpHostOfThis": "'n Spring-gasheer van hierdie gasheer bestaan nie meer nie.",
+        "theHostDidNotAnswer": "Die gasheer het die verbinding aanvaar, maar het nie geantwoord nie"
       },
       "localShell": {
         "theConnectionWasCut": "Die verbinding is verbroken",

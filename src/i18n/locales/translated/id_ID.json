@@ -739,7 +739,8 @@
         "thisHostUsesASecret": "Login untuk host ini disimpan dalam manajer rahasia, yang hanya dapat dibaca oleh server Termix. Hubungkan satu server dan sambungkan host ini melalui server tersebut."
       },
       "chain": {
-        "aJumpHostOfThis": "Jump host dari host ini tidak lagi ada."
+        "aJumpHostOfThis": "Jump host dari host ini tidak lagi ada.",
+        "theHostDidNotAnswer": "Host menerima koneksi tetapi tidak memberikan respons"
       },
       "localShell": {
         "theConnectionWasCut": "Koneksi terputus",

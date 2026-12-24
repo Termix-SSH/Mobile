@@ -739,7 +739,8 @@
         "thisHostUsesASecret": "Log masuk untuk hos ini disimpan dalam pengurus rahsia, yang hanya boleh dibaca oleh pelayan Termix. Pautkan satu dan sambungkan hos ini melalui pelayan tersebut."
       },
       "chain": {
-        "aJumpHostOfThis": "Hos lompat hos ini tidak lagi wujud."
+        "aJumpHostOfThis": "Hos lompat hos ini tidak lagi wujud.",
+        "theHostDidNotAnswer": "Hos menerima sambungan tetapi tidak memberikan respons"
       },
       "localShell": {
         "theConnectionWasCut": "Sambungan terputus",

@@ -739,7 +739,8 @@
         "thisHostUsesASecret": "このホストのログイン情報は Termix サーバーのみが読み取れるシークレットマネージャーに保存されています。サーバーをリンクし、それ経由でこのホストに接続してください。"
       },
       "chain": {
-        "aJumpHostOfThis": "このホストのジャンプホストが存在しなくなりました。"
+        "aJumpHostOfThis": "このホストのジャンプホストが存在しなくなりました。",
+        "theHostDidNotAnswer": "ホストは接続を受け付けましたが、応答がありませんでした"
       },
       "localShell": {
         "theConnectionWasCut": "接続が切断されました",

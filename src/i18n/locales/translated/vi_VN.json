@@ -739,7 +739,8 @@
         "thisHostUsesASecret": "Thông tin đăng nhập cho máy chủ này được lưu trong trình quản lý bí mật, chỉ máy chủ Termix mới đọc được. Hãy liên kết một máy chủ và kết nối máy chủ này qua nó."
       },
       "chain": {
-        "aJumpHostOfThis": "Một máy chủ trung gian của máy chủ này không còn tồn tại."
+        "aJumpHostOfThis": "Một máy chủ trung gian của máy chủ này không còn tồn tại.",
+        "theHostDidNotAnswer": "Máy chủ đã chấp nhận kết nối nhưng không phản hồi"
       },
       "localShell": {
         "theConnectionWasCut": "Kết nối bị ngắt",

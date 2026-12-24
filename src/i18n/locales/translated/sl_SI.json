@@ -763,7 +763,8 @@
         "thisHostUsesASecret": "Prijava za ta gostitelj je shranjena v upravitelju skrivnosti, ki ga lahko bere le strežnik Termix. Povežite ga in se s tem gostiteljem povežite prek njega."
       },
       "chain": {
-        "aJumpHostOfThis": "Poskočni gostitelj tega gostitelja ne obstaja več."
+        "aJumpHostOfThis": "Poskočni gostitelj tega gostitelja ne obstaja več.",
+        "theHostDidNotAnswer": "Gostitelj je sprejel povezavo, vendar ni odgovoril"
       },
       "localShell": {
         "theConnectionWasCut": "Povezava je bila prekinjena",

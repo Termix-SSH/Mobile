@@ -747,7 +747,8 @@
         "thisHostUsesASecret": "Selle hosti sisselogimisandmed hoitakse salajaste halduris, mida suudab lugeda ainult Termixi server. Ühenda üks server ja ühenda see host läbi selle."
       },
       "chain": {
-        "aJumpHostOfThis": "Selle hosti hüppemaja ei eksisteeri enam."
+        "aJumpHostOfThis": "Selle hosti hüppemaja ei eksisteeri enam.",
+        "theHostDidNotAnswer": "Host võttis ühenduse vastu, kuid ei vastanud"
       },
       "localShell": {
         "theConnectionWasCut": "Ühendus katkes",

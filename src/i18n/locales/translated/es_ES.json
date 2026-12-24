@@ -755,7 +755,8 @@
         "thisHostUsesASecret": "Las credenciales de este host se guardan en un gestor de secretos, que solo puede leer un servidor de Termix. Enlaza uno y conecta este host a través de él."
       },
       "chain": {
-        "aJumpHostOfThis": "Un host de salto de este host ya no existe."
+        "aJumpHostOfThis": "Un host de salto de este host ya no existe.",
+        "theHostDidNotAnswer": "El host aceptó la conexión, pero no respondió"
       },
       "localShell": {
         "theConnectionWasCut": "Se ha cortado la conexión",

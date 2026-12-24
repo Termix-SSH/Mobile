@@ -747,7 +747,8 @@
         "thisHostUsesASecret": "De aanmelding voor deze host wordt bewaard in een geheimenbeheerder, die alleen een Termix-server kan lezen. Koppel er een en verbind deze host via die server."
       },
       "chain": {
-        "aJumpHostOfThis": "Een jump host van deze host bestaat niet meer."
+        "aJumpHostOfThis": "Een jump host van deze host bestaat niet meer.",
+        "theHostDidNotAnswer": "De host nam de verbinding aan, maar reageerde niet"
       },
       "localShell": {
         "theConnectionWasCut": "De verbinding werd verbroken",

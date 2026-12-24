@@ -763,7 +763,8 @@
         "thisHostUsesASecret": "Prihlasovacie údaje pre tento hostiteľ sú uložené v správcovi tajomstiev, ktorý vie čítať len server Termix. Pripojte jeden a pripojte tento hostiteľ cez neho."
       },
       "chain": {
-        "aJumpHostOfThis": "Preskakovací hostiteľ tohto hostiteľa už neexistuje."
+        "aJumpHostOfThis": "Preskakovací hostiteľ tohto hostiteľa už neexistuje.",
+        "theHostDidNotAnswer": "Host prijal pripojenie, ale neodpovedal"
       },
       "localShell": {
         "theConnectionWasCut": "Pripojenie bolo prerušené",

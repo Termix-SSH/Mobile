@@ -755,7 +755,8 @@
         "thisHostUsesASecret": "Šī resursdatora pieteikšanās dati tiek glabāti noslēpumu pārvaldniekā, ko var lasīt tikai Termix serveris. Savienojiet vienu un pieslēdzieties šim resursdatam caur to."
       },
       "chain": {
-        "aJumpHostOfThis": "Šī servera starpniekserveris vairs neeksistē."
+        "aJumpHostOfThis": "Šī servera starpniekserveris vairs neeksistē.",
+        "theHostDidNotAnswer": "Hosts pieņēma savienojumu, bet neatbildēja"
       },
       "localShell": {
         "theConnectionWasCut": "Savienojums tika pārtraukts",

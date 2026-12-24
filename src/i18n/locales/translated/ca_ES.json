@@ -755,7 +755,8 @@
         "thisHostUsesASecret": "L'inici de sessió d'aquest amfitrió es guarda en un gestor de secrets, que només pot llegir un servidor Termix. Vincula'n un i connecta aquest amfitrió a través d'ell."
       },
       "chain": {
-        "aJumpHostOfThis": "Un amfitrió de salt d'aquest amfitrió ja no existeix."
+        "aJumpHostOfThis": "Un amfitrió de salt d'aquest amfitrió ja no existeix.",
+        "theHostDidNotAnswer": "L'amfitrió ha acceptat la connexió, però no ha respost"
       },
       "localShell": {
         "theConnectionWasCut": "La connexió s'ha tallat",

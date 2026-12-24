@@ -529,6 +529,7 @@
   "transport.local.authSupport.aSecretManager": "7f8f2546979e",
   "transport.local.authSupport.thisHostUsesASecret": "b0ce066798e5",
   "transport.local.chain.aJumpHostOfThis": "530d02fa2526",
+  "transport.local.chain.theHostDidNotAnswer": "e1c378a1916f",
   "transport.local.localShell.theConnectionWasCut": "656c6d1a0a92",
   "transport.local.localShell.theShellChannelClosed": "ee520b54396c",
   "transport.local.localShell.jumpHost": "80b1b667e56b",

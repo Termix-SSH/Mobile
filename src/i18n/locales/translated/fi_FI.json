@@ -747,7 +747,8 @@
         "thisHostUsesASecret": "Tämän isännän kirjautumistiedot säilytetään salaisuuksien hallinnassa, jota vain Termix-palvelin osaa lukea. Yhdistä palvelin ja yhdistä tähän isäntään sen kautta."
       },
       "chain": {
-        "aJumpHostOfThis": "Tämän isännän välittäjäisäntää ei enää ole olemassa."
+        "aJumpHostOfThis": "Tämän isännän välittäjäisäntää ei enää ole olemassa.",
+        "theHostDidNotAnswer": "Isäntä hyväksyi yhteyden, mutta ei vastannut"
       },
       "localShell": {
         "theConnectionWasCut": "Yhteys katkesi",

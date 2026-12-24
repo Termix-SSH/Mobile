@@ -755,7 +755,8 @@
         "thisHostUsesASecret": "פרטי ההתחברות למארח זה נשמרים במנהל סודות, שרק שרת Termix יכול לקרוא. חבר שרת וחבר מארח זה דרכו."
       },
       "chain": {
-        "aJumpHostOfThis": "מארח קפיצה של מארח זה אינו קיים עוד."
+        "aJumpHostOfThis": "מארח קפיצה של מארח זה אינו קיים עוד.",
+        "theHostDidNotAnswer": "המארח קיבל את החיבור אך לא הגיב"
       },
       "localShell": {
         "theConnectionWasCut": "החיבור נותק",

@@ -739,7 +739,8 @@
         "thisHostUsesASecret": "此主機的登入資訊儲存於密碼管理員中，僅有 Termix 伺服器可讀取。請連結一台伺服器，並透過它連線至此主機。"
       },
       "chain": {
-        "aJumpHostOfThis": "此主機的跳板主機已不存在。"
+        "aJumpHostOfThis": "此主機的跳板主機已不存在。",
+        "theHostDidNotAnswer": "主機已接受連線，但未回應"
       },
       "localShell": {
         "theConnectionWasCut": "連線已中斷",

@@ -739,7 +739,8 @@
         "thisHostUsesASecret": "此主机的登录信息存储在密钥管理器中，仅 Termix 服务器可以读取。请关联一个服务器并通过它连接此主机。"
       },
       "chain": {
-        "aJumpHostOfThis": "此主机的一个跳板主机已不存在。"
+        "aJumpHostOfThis": "此主机的一个跳板主机已不存在。",
+        "theHostDidNotAnswer": "主机已接受连接，但未响应"
       },
       "localShell": {
         "theConnectionWasCut": "连接已中断",

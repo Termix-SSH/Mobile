@@ -747,7 +747,8 @@
         "thisHostUsesASecret": "Inloggningsuppgifterna för denna värd förvaras i ett hemlighetsbevarande verktyg som bara en Termix-server kan läsa. Koppla en server och anslut till denna värd via den."
       },
       "chain": {
-        "aJumpHostOfThis": "Ett hoppvärd för detta värd finns inte längre."
+        "aJumpHostOfThis": "Ett hoppvärd för detta värd finns inte längre.",
+        "theHostDidNotAnswer": "Värdens svarade inte efter anslutning"
       },
       "localShell": {
         "theConnectionWasCut": "Anslutningen avbröts",

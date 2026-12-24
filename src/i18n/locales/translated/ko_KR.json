@@ -739,7 +739,8 @@
         "thisHostUsesASecret": "이 호스트의 로그인 정보는 Termix 서버만 읽을 수 있는 비밀 관리 도구에 저장되어 있습니다. 서버를 연결하고 이를 통해 호스트에 연결하세요."
       },
       "chain": {
-        "aJumpHostOfThis": "이 호스트의 점프 호스트가 더 이상 존재하지 않습니다."
+        "aJumpHostOfThis": "이 호스트의 점프 호스트가 더 이상 존재하지 않습니다.",
+        "theHostDidNotAnswer": "호스트가 연결은 수락했지만 응답하지 않았습니다"
       },
       "localShell": {
         "theConnectionWasCut": "연결이 끊겼습니다.",

@@ -747,7 +747,8 @@
         "thisHostUsesASecret": "Ennek a gazdagépnek a bejelentkezési adatait egy titokkezelő tárolja, amelyet csak egy Termix szerver tud olvasni. Hozzon létre egyet, és csatlakozzon ehhez a gazdagéphez azon keresztül."
       },
       "chain": {
-        "aJumpHostOfThis": "Ez a host egyik átugró hostja már nem létezik."
+        "aJumpHostOfThis": "Ez a host egyik átugró hostja már nem létezik.",
+        "theHostDidNotAnswer": "A host elfogadta a kapcsolatot, de nem válaszolt"
       },
       "localShell": {
         "theConnectionWasCut": "A kapcsolat megszakadt",

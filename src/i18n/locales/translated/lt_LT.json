@@ -763,7 +763,8 @@
         "thisHostUsesASecret": "Šio hosto prisijungimo duomenys saugomi slaptažodžių valdytuve, kurį gali skaityti tik Termix serveris. Susiekite serverį ir jungkitės prie šio hosto per jį."
       },
       "chain": {
-        "aJumpHostOfThis": "Vienas iš šio serverio tarpinių serverių nebeegzistuoja."
+        "aJumpHostOfThis": "Vienas iš šio serverio tarpinių serverių nebeegzistuoja.",
+        "theHostDidNotAnswer": "Sveikintinis priėmė ryšį, bet neatsakė"
       },
       "localShell": {
         "theConnectionWasCut": "Ryšys buvo nutrauktas",

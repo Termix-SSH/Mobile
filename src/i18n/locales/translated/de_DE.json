@@ -747,7 +747,8 @@
         "thisHostUsesASecret": "Die Anmeldedaten für diesen Host werden in einem Geheimnis-Manager gespeichert, auf den nur ein Termix-Server zugreifen kann. Verknüpfen Sie einen Server und verbinden Sie diesen Host über diesen."
       },
       "chain": {
-        "aJumpHostOfThis": "Ein Jump-Host dieses Hosts existiert nicht mehr."
+        "aJumpHostOfThis": "Ein Jump-Host dieses Hosts existiert nicht mehr.",
+        "theHostDidNotAnswer": "Der Host hat die Verbindung angenommen, aber nicht geantwortet"
       },
       "localShell": {
         "theConnectionWasCut": "Die Verbindung wurde unterbrochen",

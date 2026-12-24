@@ -755,7 +755,8 @@
         "thisHostUsesASecret": "Prijavni podaci za ovaj host čuvaju se u upravitelju tajni koji može čitati samo Termix poslužitelj. Povežite ga i povežite se s ovim hostom putem njega."
       },
       "chain": {
-        "aJumpHostOfThis": "Posrednički domaćin ovog domaćina više ne postoji."
+        "aJumpHostOfThis": "Posrednički domaćin ovog domaćina više ne postoji.",
+        "theHostDidNotAnswer": "Domaćin je prihvatio povezivanje, ali nije odgovorio"
       },
       "localShell": {
         "theConnectionWasCut": "Veza je prekinuta",

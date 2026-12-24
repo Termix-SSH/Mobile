@@ -755,7 +755,8 @@
         "thisHostUsesASecret": "Datele de autentificare pentru această gazdă sunt stocate într-un manager de secrete, pe care doar un server Termix le poate citi. Conectați un server și conectați această gazdă prin intermediul acestuia."
       },
       "chain": {
-        "aJumpHostOfThis": "O gazdă intermediară a acestei gazde nu mai există."
+        "aJumpHostOfThis": "O gazdă intermediară a acestei gazde nu mai există.",
+        "theHostDidNotAnswer": "Gazda a acceptat conexiunea, dar nu a răspuns"
       },
       "localShell": {
         "theConnectionWasCut": "Conexiunea a fost întreruptă",
