@@ -44,6 +44,7 @@ export { Notice } from "./Notice";
 export { KeyCap, KEY_CAP, type KeyCapSize } from "./KeyCap";
 export { List, ListGroup, Table, TableHead, type TableColumn } from "./List";
 export { ListRow } from "./ListRow";
+export { LongRows } from "./LongRows";
 export type { ListRowTone } from "./ListRow";
 export {
   CountBadge,

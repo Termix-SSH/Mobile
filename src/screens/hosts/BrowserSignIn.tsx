@@ -12,22 +12,18 @@ export const BROWSER_SIGN_INS = [
   {
     id: "opkssh",
     label: "OPKSSH",
-    title: "OPKSSH",
   },
   {
     id: "ssh-cert",
     label: t("hosts.browserSignIn.sshCertificate"),
-    title: t("hosts.browserSignIn.sshCertificate"),
   },
   {
     id: "stepca",
     label: t("hosts.browserSignIn.stepCa"),
-    title: t("hosts.browserSignIn.stepCa"),
   },
   {
     id: "vault",
     label: t("hosts.browserSignIn.vault"),
-    title: t("hosts.browserSignIn.vault"),
   },
 ] as const;
 
@@ -87,10 +83,10 @@ export function BrowserSignInFields({
   }, [authType, on, client]);
 
   const note = !client
-    ? t("hosts.browserSignIn.needsATermixServerLink", { title: info.title })
+    ? t("hosts.browserSignIn.needsATermixServerLink", { title: info.label })
     : !on
-      ? t("hosts.browserSignIn.isOffOnThisServer", { title: info.title })
-      : t("hosts.browserSignIn.signsInWithInYour", { title: info.title });
+      ? t("hosts.browserSignIn.isOffOnThisServer", { title: info.label })
+      : t("hosts.browserSignIn.signsInWithInYour", { title: info.label });
 
   return (
     <View className="gap-2">

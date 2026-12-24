@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { View } from "react-native";
 import { ArrowDownIcon, ArrowUpIcon, XIcon } from "@/ui/icons";
 import {
+  LongRows,
   AddButton,
   Card,
   Field,
@@ -131,18 +132,19 @@ export function JumpHostsField({
               {t("hosts.editor.jumpHostsField.noOtherHostsToPick")}
             </Text>
           ) : (
-            choices.map((h) => (
-              <SheetRow
-                key={h.id}
-                label={h.name || h.ip}
-                description={`${h.username ? `${h.username}@` : ""}${h.ip}:${h.port}`}
-                onPress={() => {
-                  onChange([...value, h.id]);
-                  setPicking(false);
-                  setQuery("");
-                }}
-              />
-            ))
+            <LongRows items={choices}>
+              {(h) => (
+                <SheetRow
+                  label={h.name || h.ip}
+                  description={`${h.username ? `${h.username}@` : ""}${h.ip}:${h.port}`}
+                  onPress={() => {
+                    onChange([...value, h.id]);
+                    setPicking(false);
+                    setQuery("");
+                  }}
+                />
+              )}
+            </LongRows>
           )}
         </SheetBody>
       </Sheet>

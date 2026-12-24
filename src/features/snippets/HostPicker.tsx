@@ -1,6 +1,6 @@
 import { View } from "react-native";
 import type { SSHHost } from "@/types";
-import { Button, Checkbox, ListRow, Sheet } from "@/ui";
+import { LongRows, Button, Checkbox, ListRow, Sheet } from "@/ui";
 import { t } from "@/i18n";
 
 /** Pick any number of hosts. The caller owns the selection. */
@@ -54,21 +54,22 @@ export function HostPicker({
         </View>
       }
     >
-      {hosts.map((host) => (
-        <ListRow
-          key={host.id}
-          title={host.name || host.ip}
-          meta={`${host.username ? `${host.username}@` : ""}${host.ip}:${host.port}`}
-          leading={
-            <Checkbox
-              checked={selected.has(host.id)}
-              onChange={() => toggle(host.id)}
-              accessibilityLabel={host.name || host.ip}
-            />
-          }
-          onPress={() => toggle(host.id)}
-        />
-      ))}
+      <LongRows items={hosts}>
+        {(host) => (
+          <ListRow
+            title={host.name || host.ip}
+            meta={`${host.username ? `${host.username}@` : ""}${host.ip}:${host.port}`}
+            leading={
+              <Checkbox
+                checked={selected.has(host.id)}
+                onChange={() => toggle(host.id)}
+                accessibilityLabel={host.name || host.ip}
+              />
+            }
+            onPress={() => toggle(host.id)}
+          />
+        )}
+      </LongRows>
     </Sheet>
   );
 }

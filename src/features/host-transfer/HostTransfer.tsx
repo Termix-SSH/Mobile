@@ -9,6 +9,7 @@ import { buildExport, withJumpHosts } from "@/core/hosts/transfer/termix-json";
 import type { SSHHost } from "@/types";
 import { toast } from "@/utils/toast";
 import {
+  LongRows,
   Button,
   Checkbox,
   ListRow,
@@ -182,22 +183,23 @@ export default function HostTransfer() {
         title={t("hostTransfer.pickHosts")}
         scroll
       >
-        {hosts.map((h) => (
-          <ListRow
-            key={h.id}
-            title={h.name || h.ip}
-            meta={`${h.username ? `${h.username}@` : ""}${h.ip}:${h.port}`}
-            selected={picked.has(h.id)}
-            onPress={() => toggle(h.id)}
-            end={
-              <Checkbox
-                checked={picked.has(h.id)}
-                onChange={() => toggle(h.id)}
-                accessibilityLabel={h.name || h.ip}
-              />
-            }
-          />
-        ))}
+        <LongRows items={hosts}>
+          {(h) => (
+            <ListRow
+              title={h.name || h.ip}
+              meta={`${h.username ? `${h.username}@` : ""}${h.ip}:${h.port}`}
+              selected={picked.has(h.id)}
+              onPress={() => toggle(h.id)}
+              end={
+                <Checkbox
+                  checked={picked.has(h.id)}
+                  onChange={() => toggle(h.id)}
+                  accessibilityLabel={h.name || h.ip}
+                />
+              }
+            />
+          )}
+        </LongRows>
       </Sheet>
     </SettingsScreen>
   );

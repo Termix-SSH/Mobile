@@ -3821,6 +3821,10 @@
     "unpinFromSidebar": "Unpin from sidebar"
   },
   "ui": {
+    "longRows": {
+      "more_one": "Show {{count}} more",
+      "more_other": "Show {{count}} more"
+    },
     "spinner": {
       "loading": "Loading"
     },
