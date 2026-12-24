@@ -45,14 +45,10 @@ const messageOf = (error: unknown) =>
  */
 export function SystemRequests() {
   const { isAuthenticated, authFlowVisible, welcomeVisible } = useAppContext();
-  const { enabled, locked } = useAppLock();
+  const { open, enabled, locked } = useAppLock();
   const started = Boolean(useRootNavigationState()?.key);
-  const ready =
-    started &&
-    isAuthenticated &&
-    !authFlowVisible &&
-    !welcomeVisible &&
-    !(enabled && locked);
+  const shut = !isAuthenticated || (enabled && locked);
+  const ready = started && open && !shut && !authFlowVisible && !welcomeVisible;
   const repos = useRepositories();
   const [runs, setRuns] = useState<SystemRequest[]>([]);
   const [question, setQuestion] = useState<Question | null>(null);
@@ -157,8 +153,8 @@ export function SystemRequests() {
 
   // Locking the app takes an open question away unanswered.
   useEffect(() => {
-    if (!ready) question?.settle("no");
-  }, [ready, question]);
+    if (shut) question?.settle("no");
+  }, [shut, question]);
 
   const hostName = question ? question.host.name || question.host.ip : "";
   return (

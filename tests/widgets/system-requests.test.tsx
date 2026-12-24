@@ -9,7 +9,7 @@ import { runOnHost } from "@/features/snippets/run-hosts";
 import { openWidgetLink } from "@/widgets/useWidgetDeepLink";
 import { loadSystemPreferences } from "@/widgets/system-preferences";
 
-const lock = { enabled: false, locked: false };
+const lock = { enabled: false, locked: false, open: true };
 let wake = () => {};
 jest.mock("@/modules/termix-widgets", () => ({
   takeSystemRequests: jest.fn(() => []),
@@ -41,6 +41,9 @@ jest.mock("react-native-safe-area-context", () => ({
 }));
 const snippets: Record<number, any> = {
   5: { id: 5, name: "Uptime", content: "uptime -p" },
+  // Allowed for good by one test, so each one that asks has its own.
+  8: { id: 8, name: "Disk", content: "df -h" },
+  9: { id: 9, name: "Users", content: "who" },
   6: { id: 6, name: "Asks", content: "echo ${INPUT_1:Name}" },
 };
 const mockRepos = {
@@ -74,6 +77,7 @@ beforeEach(async () => {
   take.mockReturnValue([]);
   lock.enabled = false;
   lock.locked = false;
+  lock.open = true;
   await AsyncStorage.clear();
 });
 
@@ -115,14 +119,37 @@ test("waits for App Lock, also for an allowed snippet", async () => {
 
   lock.enabled = true;
   lock.locked = true;
+  lock.open = false;
   await view.rerender(<SystemRequests />);
   await ask();
   expect(runOnHost).toHaveBeenCalledTimes(1);
   lock.locked = false;
+  lock.open = true;
   await view.rerender(<SystemRequests />);
   // Allowed before, so no question this time.
   expect(runOnHost).toHaveBeenCalledTimes(2);
   expect(screen.queryByText("Run once")).toBeNull();
+});
+
+test("an allowed snippet waits until the lock has decided", async () => {
+  const view = await render(<SystemRequests />);
+  await ask({ snippetId: 8 });
+  await fireEvent.press(screen.getByText("Always run this snippet"));
+  expect(runOnHost).toHaveBeenCalledTimes(1);
+  // Coming back from the background: not locked yet, but about to be.
+  lock.enabled = true;
+  lock.open = false;
+  await act(async () => view.rerender(<SystemRequests />));
+  await ask({ snippetId: 8 });
+  expect(runOnHost).toHaveBeenCalledTimes(1);
+});
+
+test("pulling Control Center over the question keeps it", async () => {
+  const view = await render(<SystemRequests />);
+  await ask({ snippetId: 9 });
+  lock.open = false;
+  await act(async () => view.rerender(<SystemRequests />));
+  expect(screen.getByText("Run once")).toBeTruthy();
 });
 
 test("locking the app takes the question away unanswered", async () => {
@@ -132,6 +159,7 @@ test("locking the app takes the question away unanswered", async () => {
   expect(screen.getByText("reboot")).toBeTruthy();
   lock.enabled = true;
   lock.locked = true;
+  lock.open = false;
   await act(async () => view.rerender(<SystemRequests />));
   expect(screen.queryByText("reboot")).toBeNull();
   expect(runOnHost).not.toHaveBeenCalled();

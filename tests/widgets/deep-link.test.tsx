@@ -6,7 +6,7 @@ import {
   useWidgetDeepLink,
 } from "@/widgets/useWidgetDeepLink";
 
-const lock = { enabled: true, locked: true };
+const lock = { open: false };
 const mockTabs = {
   sessions: [{ id: "ssh:1" }],
   navigateToSessions: jest.fn(async () => {}),
@@ -39,14 +39,14 @@ const HOST = "termix-mobile://widget/connect?hostId=4&type=terminal";
 
 beforeEach(() => {
   jest.clearAllMocks();
-  lock.locked = true;
+  lock.open = false;
 });
 
-test("a link that comes while App Lock is on waits for the unlock", async () => {
+test("a link that comes while App Lock is on waits until it is open", async () => {
   const hook = await renderHook(() => useWidgetDeepLink());
   await act(async () => openWidgetLink(HOST));
   expect(mockTabs.navigateToSessions).not.toHaveBeenCalled();
-  lock.locked = false;
+  lock.open = true;
   await act(async () => hook.rerender({}));
   expect(mockTabs.navigateToSessions).toHaveBeenCalledTimes(1);
   expect((mockTabs.navigateToSessions.mock.calls as any)[0][0].name).toBe(
@@ -55,7 +55,7 @@ test("a link that comes while App Lock is on waits for the unlock", async () => 
 });
 
 test("a tap on the Live Activity goes to that tab", async () => {
-  lock.locked = false;
+  lock.open = true;
   await renderHook(() => useWidgetDeepLink());
   await act(async () =>
     openWidgetLink("termix-mobile://widget/session?id=ssh%3A1"),

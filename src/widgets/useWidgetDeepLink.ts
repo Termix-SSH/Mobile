@@ -110,9 +110,9 @@ export function useWidgetDeepLink(): {
   dismissSnippet: () => void;
 } {
   const { isAuthenticated: signedIn } = useAppContext();
-  const { enabled: lockOn, locked } = useAppLock();
+  const { open } = useAppLock();
   // The hosts can't be read while the app is locked, so a link waits for it.
-  const isAuthenticated = signedIn && !(lockOn && locked);
+  const isAuthenticated = signedIn && open;
   const { navigateToSessions, sessions, setActiveSession } =
     useTerminalSessions();
   const sessionsRef = useRef(sessions);
