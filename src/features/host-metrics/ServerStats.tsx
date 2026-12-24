@@ -40,17 +40,11 @@ import { useSessionAccountId } from "@/core/accounts/session";
 import type { AccountClient } from "@/core/api/AccountClient";
 import { useSessionRepositories } from "@/core/data/hooks";
 import { rememberHostOs } from "@/core/hosts/host-os";
-import type { MetricPoint } from "@/core/data/types";
+
 import { useExecTarget, usePoll, type ExecRunner } from "@/core/exec";
 import { createLocalMetrics } from "./backend/local";
 import { HistoryCard, type HistoryRange } from "./HistoryCard";
-import {
-  LIVE_MAX_ERRORS,
-  LIVE_POLL_MS,
-  LIVE_RETRY_MS,
-  mergeLive,
-  type LiveSample,
-} from "./live";
+import { useRelayMetrics, type MetricsFeed } from "./relay-metrics";
 import { deviceWord } from "@/utils/device-word";
 import { t } from "@/i18n";
 import { toUserMessage } from "@/core/errors";
@@ -86,16 +80,6 @@ export function parseConfig(raw?: string): StatsConfig {
   } catch {
     return DEFAULT_STATS_CONFIG;
   }
-}
-
-/** What a metrics source hands the view. */
-interface MetricsFeed {
-  metrics: ServerMetrics | null;
-  status: "loading" | "ready" | "error";
-  error: string;
-  refresh: () => Promise<void>;
-  retry: () => void;
-  history: (range: HistoryRange) => Promise<MetricPoint[]>;
 }
 
 /** Host metrics: sampled by the phone over SSH, or read from the server's plugin. */
@@ -234,169 +218,6 @@ function RelayStats({
       client={client}
     />
   );
-}
-
-/** The server's collector: start it, keep a viewer alive, read its samples. */
-function useRelayMetrics(
-  client: AccountClient | null,
-  hostId: number,
-): MetricsFeed {
-  const [metrics, setMetrics] = useState<ServerMetrics | null>(null);
-  const [status, setStatus] = useState<"loading" | "ready" | "error">(
-    "loading",
-  );
-  const [error, setError] = useState("");
-  const [run, setRun] = useState(0);
-  /** Error from starting polling, surfaced only if no metrics ever arrive. */
-  const startErrorRef = useRef<string | null>(null);
-  const viewerRef = useRef<string | null>(null);
-  const hasMetrics = useRef(false);
-
-  const fetchMetrics = useCallback(async () => {
-    if (!client) return;
-    try {
-      const data = await client.api.metrics.getServerMetricsById(hostId);
-      if (data === null) {
-        // Not ready yet. If starting failed outright it never will be.
-        if (startErrorRef.current && !hasMetrics.current) {
-          setError(startErrorRef.current);
-          setStatus("error");
-        }
-        return;
-      }
-      startErrorRef.current = null;
-      hasMetrics.current = true;
-      setMetrics(data);
-      setStatus("ready");
-      setError("");
-    } catch (e) {
-      if (!hasMetrics.current) {
-        setError(
-          toUserMessage(e, t("hostMetrics.serverStats.failedToLoadMetrics")),
-        );
-        setStatus("error");
-      }
-    }
-  }, [client, hostId]);
-
-  useEffect(() => {
-    if (!client) {
-      setError(t("hostMetrics.serverStats.thisSessionHasNoServer"));
-      setStatus("error");
-      return;
-    }
-    let cancelled = false;
-    (async () => {
-      try {
-        const res = await client.api.metrics.startMetricsPolling(hostId);
-        if (res?.requiresTOTP) {
-          setError(t("hostMetrics.serverStats.twoFactorRequiredForThis"));
-          setStatus("error");
-          return;
-        }
-        if (res?.viewerSessionId) viewerRef.current = res.viewerSessionId;
-      } catch (e) {
-        // The host may already be polling, so metrics can still arrive.
-        startErrorRef.current = toUserMessage(
-          e,
-          t("hostMetrics.serverStats.failedToStartMetrics"),
-        );
-      }
-      if (!viewerRef.current && !cancelled) {
-        const reg = await client.api.metrics
-          .registerMetricsViewer(hostId)
-          .catch(() => null);
-        if (reg?.viewerSessionId) viewerRef.current = reg.viewerSessionId;
-      }
-      if (!cancelled) void fetchMetrics();
-    })();
-    return () => {
-      cancelled = true;
-      const vsid = viewerRef.current;
-      viewerRef.current = null;
-      if (vsid) {
-        client.api.metrics.unregisterMetricsViewer(hostId, vsid);
-        client.api.metrics.stopMetricsPolling(hostId, vsid);
-      } else {
-        client.api.metrics.stopMetricsPolling(hostId);
-      }
-    };
-  }, [client, hostId, run, fetchMetrics]);
-
-  usePoll(
-    async () => {
-      await fetchMetrics();
-      if (viewerRef.current) {
-        client?.api.metrics.sendMetricsHeartbeat(viewerRef.current);
-      }
-    },
-    { intervalMs: 3000, enabled: status !== "error" },
-  );
-
-  const live = useLiveSample(client, hostId, status === "ready");
-
-  return {
-    metrics: mergeLive(metrics, live),
-    status,
-    error,
-    refresh: fetchMetrics,
-    retry: () => {
-      setStatus("loading");
-      setError("");
-      startErrorRef.current = null;
-      setRun((r) => r + 1);
-    },
-    history: async (range) => {
-      if (!client) return [];
-      const rows = await client.api.metrics.getMetricsHistory(hostId, range);
-      return rows.map((r) => ({ ...r, rx: null, tx: null }));
-    },
-  };
-}
-
-/**
- * Polls the server's 1s live sample while metrics show, for per core CPU,
- * memory split, network rates and the live process list. Never overlaps.
- */
-function useLiveSample(
-  client: AccountClient | null,
-  hostId: number,
-  active: boolean,
-): LiveSample | null {
-  const [live, setLive] = useState<LiveSample | null>(null);
-  useEffect(() => {
-    if (!client || !active) return;
-    let stopped = false;
-    let errors = 0;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const tick = async () => {
-      let delay = LIVE_POLL_MS;
-      try {
-        const sample = (await client.api.metrics.getLiveSample(
-          hostId,
-        )) as LiveSample | null;
-        if (stopped) return;
-        if (!sample) return; // An older server: no live route.
-        errors = 0;
-        setLive(sample);
-        delay = Math.max(LIVE_POLL_MS, (sample.minIntervalS ?? 0) * 1000);
-      } catch (e) {
-        if (stopped) return;
-        setLive(null);
-        const code = (e as { code?: string })?.code;
-        if (code === "LIVE_DISABLED" || ++errors >= LIVE_MAX_ERRORS) {
-          delay = LIVE_RETRY_MS;
-        }
-      }
-      timer = setTimeout(() => void tick(), delay);
-    };
-    void tick();
-    return () => {
-      stopped = true;
-      if (timer) clearTimeout(timer);
-    };
-  }, [client, hostId, active]);
-  return live;
 }
 
 function MetricsView({

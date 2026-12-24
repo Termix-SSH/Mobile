@@ -43,7 +43,7 @@ const SERIES = [
   { key: "disk", label: t("hostMetrics.historyCard.disk") },
 ] as const;
 
-function Poller({ run }: { run: () => Promise<void> }) {
+function Poller({ run }: { run: (signal: AbortSignal) => Promise<void> }) {
   usePoll(run, { intervalMs: 60_000 });
   return null;
 }
@@ -57,13 +57,14 @@ export function HistoryCard({
   const [range, setRange] = useState<HistoryRange>("1h");
   const [points, setPoints] = useState<MetricPoint[] | null>(null);
 
-  const refresh = useCallback(async () => {
-    try {
-      setPoints(await load(range));
-    } catch {
-      setPoints([]);
-    }
-  }, [load, range]);
+  const refresh = useCallback(
+    async (signal: AbortSignal) => {
+      const found = await load(range).catch(() => []);
+      // Another range may have been picked meanwhile.
+      if (!signal.aborted) setPoints(found);
+    },
+    [load, range],
+  );
 
   useEffect(() => setPoints(null), [range]);
 

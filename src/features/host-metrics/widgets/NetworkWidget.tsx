@@ -32,7 +32,8 @@ export function NetworkWidget({ metrics }: { metrics: ServerMetrics }) {
       ) : (
         <View className="gap-2">
           {interfaces.map((iface) => {
-            const up = (iface.state || "").toUpperCase() === "UP";
+            // The phone reads rates only, not whether the link is up.
+            const up = iface.state?.toUpperCase() === "UP";
             const live = iface.rxRateBps != null || iface.txRateBps != null;
             const rx = live
               ? formatRate(iface.rxRateBps ?? 0)
@@ -42,14 +43,16 @@ export function NetworkWidget({ metrics }: { metrics: ServerMetrics }) {
               : (iface.tx ?? iface.txBytes);
             return (
               <View key={iface.name} className="flex-row items-center gap-2">
-                <StatusDot
-                  tone={up ? "ok" : "error"}
-                  label={
-                    up
-                      ? t("hostMetrics.widgets.networkWidget.up")
-                      : t("hostMetrics.widgets.networkWidget.down")
-                  }
-                />
+                {iface.state ? (
+                  <StatusDot
+                    tone={up ? "ok" : "error"}
+                    label={
+                      up
+                        ? t("hostMetrics.widgets.networkWidget.up")
+                        : t("hostMetrics.widgets.networkWidget.down")
+                    }
+                  />
+                ) : null}
                 <View className="min-w-0 flex-1">
                   <Text className="text-normal" numberOfLines={1}>
                     {iface.name}
