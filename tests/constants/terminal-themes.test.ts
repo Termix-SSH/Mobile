@@ -27,3 +27,11 @@ test("every theme has a name and all 16 colors", () => {
     }
   }
 });
+
+test("white text is not white on the light background", () => {
+  const { background, white, brightWhite } = TERMINAL_THEMES.termixLight.colors;
+  expect(background).toBe("#ffffff");
+  // About 4.5 to 1 or better against the background.
+  for (const color of [white, brightWhite])
+    expect(parseInt(color!.slice(1, 3), 16)).toBeLessThan(0x78);
+});
