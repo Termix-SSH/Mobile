@@ -143,6 +143,7 @@
 - Android: Tab and the other keys of the key row no longer bring the word typed before them back, and a suggested word replaces the one you typed
 - Android: copying from the terminal says so when nothing reached the clipboard, instead of Copied
 - Text is no longer cut off at the top and bottom on an external display or in Samsung DeX
+- Moving to a split screen or another display on Android keeps the page you were on
 
 ## 2.1.0
 

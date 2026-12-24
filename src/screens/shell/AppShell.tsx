@@ -5,6 +5,7 @@ import { useKeyboard } from "@/contexts/KeyboardContext";
 import { useTerminalSessions } from "@/contexts/TerminalSessionsContext";
 import { BottomBarShown, SideBarShown } from "@/ui/bottom-inset";
 import { useWindowInfo } from "@/utils/window-class";
+import { useRememberPage } from "./last-page";
 import { shellLayout } from "./layout";
 import { Rail } from "./Rail";
 import { isRunning, useRunning } from "./running";
@@ -25,6 +26,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const { sessions } = useTerminalSessions();
   const onSessions = usePathname() === "/sessions";
   const running = useRunning(layout.fitsSidebar);
+  useRememberPage();
 
   const nav = !layout.onEveryPage ? null : layout.nav === "sidebar" ? (
     <Sidebar />
