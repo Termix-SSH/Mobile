@@ -19,7 +19,10 @@ type Flow =
     };
 
 const ENABLE_TEXT = {
-  new: ["Set a PIN", t("settings.controls.securityControls.chooseA4DigitPin")],
+  new: [
+    t("settings.controls.securityControls.setAPin"),
+    t("settings.controls.securityControls.chooseA4DigitPin"),
+  ],
   confirm: [
     t("settings.controls.securityControls.confirmPin"),
     t("settings.controls.securityControls.enterTheSamePinAgain"),

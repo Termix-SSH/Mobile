@@ -3150,7 +3150,8 @@
       "yyyyMmDd": "YYYY/MM/DD",
       "yearMonthDay": "Year / Month / Day",
       "admin": "Admin",
-      "never": "never"
+      "never": "never",
+      "notADate": "That is not a date"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Keep sessions running",
@@ -3267,7 +3268,8 @@
         "newPin": "New PIN",
         "chooseANew4Digit": "Choose a new 4 digit PIN.",
         "confirmNewPin": "Confirm new PIN",
-        "enterTheNewPinAgain": "Enter the new PIN again."
+        "enterTheNewPinAgain": "Enter the new PIN again.",
+        "setAPin": "Set a PIN"
       },
       "widgetsControl": {
         "homeScreenWidgets": "Home screen widgets",
@@ -3615,7 +3617,8 @@
       "waitingToSync": "Waiting to sync",
       "synced": "Synced",
       "syncing": "Syncing",
-      "offline": "Offline"
+      "offline": "Offline",
+      "hoursAgo": "{{value}} h ago"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3721,7 +3724,8 @@
       "n2faIsEnabled": "2FA is enabled",
       "n2faIsNotEnabled": "2FA is not enabled",
       "code": "Code",
-      "copySecret": "Copy secret"
+      "copySecret": "Copy secret",
+      "couldNotLoad": "Could not check two-factor authentication"
     },
     "language": {
       "label": "Language",
@@ -3882,7 +3886,10 @@
       "loadedItNeedsItsPassphrase": "Loaded {{name}}. It needs its passphrase to connect"
     },
     "ago": {
-      "justNow": "just now"
+      "justNow": "just now",
+      "minutesAgo": "{{value}}m ago",
+      "hoursAgo": "{{value}}h ago",
+      "daysAgo": "{{value}}d ago"
     }
   },
   "widgets": {

@@ -4,6 +4,7 @@ import { useRouter } from "expo-router";
 import { CopyIcon } from "@/ui/icons";
 import * as Clipboard from "expo-clipboard";
 import {
+  EmptyState,
   Button,
   Field,
   IconButton,
@@ -33,6 +34,7 @@ export default function TwoFactorAuth() {
 
   const [totpEnabled, setTotpEnabled] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
 
   // Setup flow
   const [phase, setPhase] = useState<TotpPhase>("idle");
@@ -51,7 +53,7 @@ export default function TwoFactorAuth() {
     apiOf(client)
       .auth.getUserInfo()
       .then((u) => setTotpEnabled(!!u.totp_enabled))
-      .catch(() => {})
+      .catch(() => setFailed(true))
       .finally(() => setLoading(false));
   }, [client]);
 
@@ -61,6 +63,7 @@ export default function TwoFactorAuth() {
       const res = await apiOf(client).totp.setupTOTP();
       setQrCode(res.qr_code);
       setSecret(res.secret);
+      setVerifyCode("");
       setPhase("setup");
     } catch (e: any) {
       toast.error(
@@ -149,6 +152,8 @@ export default function TwoFactorAuth() {
       >
         {loading ? (
           <LoadingState />
+        ) : failed ? (
+          <EmptyState title={tr("settings.twoFactorAuth.couldNotLoad")} />
         ) : phase === "setup" ? (
           <SectionCard
             title={tr("settings.twoFactorAuth.enable2fa")}

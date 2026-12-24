@@ -50,7 +50,8 @@ function since(iso: string | null): string {
   if (seconds < 60) return t("settings.sync.justNow");
   if (seconds < 3600)
     return t("settings.sync.minAgo", { value: Math.floor(seconds / 60) });
-  if (seconds < 86400) return `${Math.floor(seconds / 3600)} h ago`;
+  if (seconds < 86400)
+    return t("settings.sync.hoursAgo", { value: Math.floor(seconds / 3600) });
   return new Date(iso).toLocaleDateString();
 }
 

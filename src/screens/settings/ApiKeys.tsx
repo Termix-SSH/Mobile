@@ -30,20 +30,22 @@ import { t } from "@/i18n";
 
 function formatDate(iso: string | null): string {
   if (!iso) return t("settings.apiKeys.never");
-  try {
-    return new Date(iso).toLocaleDateString(undefined, {
-      year: "numeric",
-      month: "short",
-      day: "numeric",
-    });
-  } catch {
-    return iso;
-  }
+  return new Date(iso).toLocaleDateString(undefined, {
+    year: "numeric",
+    month: "short",
+    day: "numeric",
+  });
 }
 
-// Defensive ID extraction - handles backends that return `id` instead of `userId`
+/** The end date as typed, YYYY/MM/DD. Null when it is no real date. */
+function parseExpiry(text: string): Date | null {
+  const date = new Date(text.trim().replace(/\//g, "-"));
+  return Number.isNaN(date.getTime()) ? null : date;
+}
+
+// Older servers send `id` in place of `userId`.
 function getUserId(u: UserInfo): string {
-  return u.userId || (u as any).id || "";
+  return u.userId || (u as { id?: string }).id || "";
 }
 
 export default function ApiKeys() {
@@ -63,6 +65,7 @@ export default function ApiKeys() {
   const [keyName, setKeyName] = useState("");
   const [keyUserId, setKeyUserId] = useState("");
   const [expiresAt, setExpiresAt] = useState("");
+  const [dateError, setDateError] = useState<string>();
   const [createBusy, setCreateBusy] = useState(false);
 
   // Shown once in the same sheet, since swapping sheets can drop the second.
@@ -75,11 +78,7 @@ export default function ApiKeys() {
         apiOf(client).users.getUserList(),
       ]);
       setKeys(keysRes?.apiKeys ?? []);
-      const userList = usersRes?.users ?? [];
-      setUsers(userList);
-      if (userList.length > 0) {
-        setKeyUserId((prev) => (prev ? prev : getUserId(userList[0])));
-      }
+      setUsers(usersRes?.users ?? []);
     } catch {
       toast.error(t("settings.apiKeys.failedToLoadApiKeys"));
     }
@@ -92,6 +91,7 @@ export default function ApiKeys() {
   const openCreate = () => {
     setKeyName("");
     setExpiresAt("");
+    setDateError(undefined);
     setCreateBusy(false);
     setKeyUserId(users.length > 0 ? getUserId(users[0]) : "");
     setCreateDialog(true);
@@ -103,22 +103,8 @@ export default function ApiKeys() {
     setNewKeySecret("");
   };
 
-  // Accepts "YYYY/MM/DD" or "YYYY-MM-DD" with partial tolerance
-  const buildExpiresAt = (): string | undefined => {
-    const raw = expiresAt.trim();
-    if (!raw) return undefined;
-    try {
-      const normalized = raw.replace(/\//g, "-");
-      const d = new Date(normalized);
-      return Number.isNaN(d.getTime()) ? undefined : d.toISOString();
-    } catch {
-      return undefined;
-    }
-  };
-
-  // Auto-format typed digits into YYYY/MM/DD as the user goes
+  // Puts the slashes into YYYY/MM/DD while typing.
   const handleExpiresChange = (text: string) => {
-    // Strip everything except digits and slashes
     const digits = text.replace(/[^\d]/g, "");
     let formatted = digits;
     if (digits.length > 4)
@@ -131,16 +117,22 @@ export default function ApiKeys() {
         "/" +
         digits.slice(6, 8);
     setExpiresAt(formatted);
+    setDateError(undefined);
   };
 
   const handleCreate = async () => {
     if (!keyName.trim() || !keyUserId) return;
+    const expiry = expiresAt ? parseExpiry(expiresAt) : undefined;
+    if (expiry === null) {
+      setDateError(t("settings.apiKeys.notADate"));
+      return;
+    }
     setCreateBusy(true);
     try {
       const res = await apiOf(client).apiKeys.createApiKey(
         keyName.trim(),
         keyUserId,
-        buildExpiresAt(),
+        expiry?.toISOString(),
       );
       load();
       const secret = res?.token ?? res?.key ?? "";
@@ -220,7 +212,7 @@ export default function ApiKeys() {
                   meta={
                     <Text className="text-small text-fg-dim">
                       {[
-                        (k as any).username,
+                        (k as { username?: string }).username,
                         t("settings.apiKeys.created", {
                           createdAt: formatDate(k.createdAt),
                         }),
@@ -333,6 +325,7 @@ export default function ApiKeys() {
               <Field
                 label={t("settings.apiKeys.expiresAtOptional")}
                 hint={t("settings.apiKeys.yearMonthDay")}
+                error={dateError}
               >
                 <Input
                   value={expiresAt}

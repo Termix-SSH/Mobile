@@ -83,6 +83,9 @@
 
 ### Fixed
 
+- An API key with an end date that does not exist is refused. It was made without an end date
+- Searching Settings works in every language, not only in the Latin alphabet
+- Two-factor authentication says when its status could not be read, instead of showing it as off
 - Android: saving a download to a folder you picked works. It failed for every file
 - A host key you refuse on a connection through your server says so, instead of telling you to check the username
 - Tapping a widget while App Lock is on opens the host once you unlock

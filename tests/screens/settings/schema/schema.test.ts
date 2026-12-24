@@ -149,6 +149,17 @@ describe("searchSettings", () => {
     expect(top("   ")).toEqual([]);
   });
 
+  it("finds words in other alphabets and with accents", () => {
+    const [group] = groups();
+    const item = { ...group.items[0], keywords: [] };
+    const found = (label: string, q: string) =>
+      searchSettings([{ ...group, items: [{ ...item, label }] }], q).length;
+    expect(found("Язык", "язы")).toBe(1);
+    expect(found("言語", "言語")).toBe(1);
+    expect(found("Réseau", "rese")).toBe(1);
+    expect(found("Язык", "тема")).toBe(0);
+  });
+
   it("matches the section name last", () => {
     const hits = searchSettings(groups(), "look");
     // Density says nothing about looks itself, only its section does.
