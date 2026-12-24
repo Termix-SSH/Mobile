@@ -106,6 +106,10 @@
 - The folder picker and the service journal no longer show an older answer that came in late
 - Android: the open sessions list and the folder beside a terminal are not read while the app is in the background
 - With no connection the app says to check it, instead of only "Network Error"
+- A tunnel on the phone no longer logs in twice when the network comes back during its login
+- Closing a Files tab no longer leaves a login open on the host, and a dropped connection is opened again once instead of once per action
+- Text typed in the file editor while it saves stays marked as not saved
+- The file editor keeps the line ends of Windows files, and no longer opens files it would damage on save because they are not UTF-8
 
 ## 2.1.0
 

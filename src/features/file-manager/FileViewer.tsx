@@ -22,7 +22,6 @@ export function FileViewer({
   name,
   path,
   text,
-  readOnly,
   onClose,
   onSave,
 }: {
@@ -30,7 +29,6 @@ export function FileViewer({
   name: string;
   path: string;
   text: string;
-  readOnly?: boolean;
   onClose: () => void;
   onSave: (text: string) => Promise<void>;
 }) {
@@ -41,13 +39,12 @@ export function FileViewer({
   const [saving, setSaving] = useState(false);
 
   const save = async () => {
-    if (readOnly || saving || !editor.current) return;
+    if (saving || !editor.current) return;
     setSaving(true);
     try {
       const current = await editor.current.getText();
       await onSave(current);
-      editor.current.markSaved();
-      setDirty(false);
+      editor.current?.markSaved(current);
       toast.success(t("fileManager.fileViewer.saved", { name }));
     } catch (error) {
       toast.error(
@@ -75,24 +72,20 @@ export function FileViewer({
       onClose={onClose}
       onBeforeClose={beforeClose}
       title={`${dirty ? "* " : ""}${name}`}
-      subtitle={
-        readOnly ? t("fileManager.fileViewer.readOnly", { path }) : path
-      }
+      subtitle={path}
       bare
       scroll={false}
       actions={
-        readOnly ? undefined : (
-          <View className="pr-2">
-            <Button
-              size="sm"
-              loading={saving}
-              disabled={!dirty}
-              onPress={() => void save()}
-            >
-              {t("fileManager.fileViewer.save")}
-            </Button>
-          </View>
-        )
+        <View className="pr-2">
+          <Button
+            size="sm"
+            loading={saving}
+            disabled={!dirty}
+            onPress={() => void save()}
+          >
+            {t("fileManager.fileViewer.save")}
+          </Button>
+        </View>
       }
     >
       <ToolRow>
@@ -132,7 +125,6 @@ export function FileViewer({
         text={text}
         name={name}
         path={path}
-        readOnly={readOnly}
         fontSize={size}
         wrap={settings.editorWrap}
         onDirty={setDirty}
