@@ -71,6 +71,7 @@ Get it for [Android](https://docs.termix.site/install/apps/android) or [iOS](htt
 - One search for hosts, snippets, actions and settings
 - Sidebar with your hosts and open sessions, split view and a status bar on tablets, foldable support, keyboard shortcuts and mouse or trackpad support
 - Home screen widgets on iOS and Android to open a host, run a snippet, check metrics or wake a machine
+- A Live Activity, Siri and Shortcuts, a Control Center button and hosts in search on iPhone, and a quick settings tile on Android
 - App lock with Face ID, Touch ID or fingerprint, with a PIN as backup
 - Dark, light and 13 more themes with your own accent color, or the same look as your server
 - 41 languages. Anyone can fix a translation or add a new one, see [translations](src/i18n/locales/README.md)

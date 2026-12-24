@@ -119,6 +119,10 @@ public class TermixWidgetsModule: Module {
       SessionActivity.show(json, staleAt: staleAt) { promise.resolve($0) }
     }
 
+    Function("activityNow") { () -> String? in
+      SessionActivity.now()
+    }
+
     AsyncFunction("endActivity") { (promise: Promise) in
       SessionActivity.end { promise.resolve() }
     }

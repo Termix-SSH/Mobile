@@ -130,6 +130,7 @@ export function ShowcaseHost() {
         },
         sessionIds: () => latest.current.tabs.sessions.map((s) => s.id),
         activate: (id) => latest.current.tabs.setActiveSession(id),
+        closeAll: () => latest.current.tabs.closeAllSessions(),
         wait,
         server: linkShowcaseServer,
         serverHost: showcaseServerHost,

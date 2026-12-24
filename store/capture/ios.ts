@@ -1,4 +1,5 @@
 import { spawn } from "node:child_process";
+import { join } from "node:path";
 import type { Source } from "../devices";
 import { LogWatch, retry, run, showcaseUrl, sleep } from "./proc";
 import { cropFrom, type CaptureTarget, type TourResult } from "./types";
@@ -80,6 +81,25 @@ function screenshot(udid: string, file: string) {
       file,
     );
   }
+}
+
+/** Only a UI test can swipe, so a tiny one does. Needs xcodegen. */
+function pullDownLockScreen(udid: string) {
+  const dir = join(import.meta.dirname, "lock-screen");
+  run("xcodegen", ["--spec", join(dir, "project.yml")], true);
+  run(
+    "xcodebuild",
+    [
+      "test",
+      "-project",
+      join(dir, "LockScreen.xcodeproj"),
+      "-scheme",
+      "LockScreen",
+      "-destination",
+      `id=${udid}`,
+    ],
+    true,
+  );
 }
 
 /** Creates (or reuses) and boots the simulator for a device. */
@@ -180,6 +200,13 @@ export function iosTarget(device: Source, app: string): CaptureTarget {
         new RegExp(`SHOWCASE_READY ${capture.scenario}\\b.*`),
         90_000,
       );
+      if (capture.scenario === "live-activity") {
+        // With the app out of the way iOS shows it at the top of the screen.
+        simctl("launch", udid, "com.apple.Preferences");
+        await sleep(3000);
+        screenshot(udid, file.replace(".png", "-island.png"));
+        pullDownLockScreen(udid);
+      }
       screenshot(udid, file);
       return cropFrom(ready);
     },

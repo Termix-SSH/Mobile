@@ -95,6 +95,9 @@ jobs:
       # Unfolds the iPhone Duo simulator, which boots folded on its cover screen.
       - name: Install hinge
         run: brew install artemnovichkov/tap/hinge
+      # Makes the project of store/capture/lock-screen.
+      - name: Install xcodegen
+        run: brew install xcodegen
 
       - name: Simulators on hand
         run: xcrun simctl list devicetypes | grep -E "iPhone|iPad"

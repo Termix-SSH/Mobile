@@ -244,6 +244,7 @@ export const PREVIEW = [
   "sidebar",
   "rail",
   "transfers",
+  "live-activity",
   "terminal",
   "split",
   "session-menu",
@@ -368,6 +369,9 @@ export const PREVIEW_WIDE = [
   "terminal-files",
 ];
 
+/** Preview scenarios of things only an iPhone has. */
+export const PREVIEW_IPHONE = ["live-activity"];
+
 /** Both default themes, and two presets with an accent someone picked. */
 export const PREVIEW_LOOKS = [
   { theme: "dark" },
@@ -382,7 +386,9 @@ export function previewCaptures(source: Source): Capture[] {
   const looks =
     source.platform === "ios" ? PREVIEW_LOOKS.slice(0, 2) : PREVIEW_LOOKS;
   return PREVIEW.filter(
-    (scenario) => source.wide || !PREVIEW_WIDE.includes(scenario),
+    (scenario) =>
+      (source.wide || !PREVIEW_WIDE.includes(scenario)) &&
+      (source.id === "iphone" || !PREVIEW_IPHONE.includes(scenario)),
   ).flatMap((scenario) =>
     looks.map((look) => ({
       id: `${scenario}-${look.theme}`,

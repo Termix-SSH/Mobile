@@ -28,6 +28,7 @@ interface TermixWidgetsNativeModule {
   setSpotlight?(json: string): Promise<void>;
   showActivity?(json: string, staleAt: number): Promise<boolean>;
   endActivity?(): Promise<void>;
+  activityNow?(): string | null;
   takeRequests?(): string;
   finishRequest?(id: string, json: string): void;
   addListener?(event: "onRequest", cb: () => void): { remove(): void };
@@ -125,6 +126,11 @@ export async function showLiveActivity(
 
 export async function endLiveActivity(): Promise<void> {
   await NativeModule?.endActivity?.();
+}
+
+/** What iOS shows right now, or null. The showcase checks it. */
+export function liveActivityNow(): unknown {
+  return JSON.parse(NativeModule?.activityNow?.() ?? "null");
 }
 
 /** What Shortcuts, Control Center or the phone's search asked the app to do. */

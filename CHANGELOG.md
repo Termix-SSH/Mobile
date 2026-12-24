@@ -20,6 +20,13 @@
 - ssh, rdp and vnc links from other apps open in Termix. A saved host asks before it connects, any other fills in a form, and passwords in a link are ignored
 - Add a host from a link or QR code made by the web app, or a code from another phone: Scan a host code in the Hosts menu fills in the form and saves nothing on its own
 - A server that wants to use the SSH key you forwarded to it asks on the phone first: allow it once, for the session, or refuse. Needs a server on Termix 27.1
+- iPhone: a Live Activity on the lock screen and Dynamic Island shows your open sessions and file transfers while they run. Tap one to go to it
+- iPhone: Shortcuts and Siri can connect to a host, and run a snippet and use what it printed. Termix opens, asks for App Lock and asks before it runs the snippet, unless you allowed that one
+- iPhone: a Control Center button opens a host you choose, on iOS 18 and later
+- Android: a quick settings tile opens a host you choose. Hold it to pick another
+- iPhone: find your hosts by name, address or tag in the phone's search
+- Settings, Look has an Outside the app card for the Live Activity and search. With App Lock on, both keep host names to themselves unless you allow them
+- Android: the session notification shows file transfers with a progress bar
 
 ### Changed
 
@@ -70,6 +77,7 @@
 
 ### Fixed
 
+- Tapping a widget while App Lock is on opens the host after you unlock, instead of doing nothing
 - The Power widget works with Termix 27.1. It wakes hosts there, since 27.1 no longer turns them off
 - A password that points to a secret manager entry is no longer typed into a prompt or used as the password itself
 - Home shows no database error to people who are not an admin on the server

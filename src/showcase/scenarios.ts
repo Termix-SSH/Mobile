@@ -7,6 +7,7 @@ import { updateSidebar } from "@/screens/shell/store";
 import type { SSHHost } from "@/types";
 import { DOCKER_HOST, MAIN_HOST, SECOND_HOST } from "./seed";
 import { setFirstCommand, waitForShell } from "./shell";
+import { LIVE_ACTIVITY } from "./live-activity";
 import { requestShowcase } from "./requests";
 import { DEEP_SCENARIOS } from "./deep-scenarios";
 
@@ -17,6 +18,7 @@ export interface ShowcaseControl {
   /** Ids of the open tabs, oldest first. */
   sessionIds(): string[];
   activate(sessionId: string): void;
+  closeAll(): void;
   wait(ms: number): Promise<void>;
   /** The sign in that links a server, on its first step. */
   linkServer(): void;
@@ -140,6 +142,7 @@ export const SCENARIOS: Scenario[] = [
       openTab("/(tabs)/hosts");
     },
   },
+  LIVE_ACTIVITY,
   {
     id: "terminal",
     setup: async (ctl) => terminal(ctl),

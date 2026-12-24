@@ -166,10 +166,7 @@ enum SessionActivity {
       return false
     }
     let content = ActivityContent(state: state, staleDate: staleAt)
-    let open = Activity<TermixSessionAttributes>.activities.first {
-      $0.activityState == .active || $0.activityState == .stale
-    }
-    if let open {
+    if let open = current {
       await open.update(content)
       return true
     }
@@ -180,6 +177,22 @@ enum SessionActivity {
     } catch {
       return false
     }
+  }
+
+  private static var current: Activity<TermixSessionAttributes>? {
+    Activity<TermixSessionAttributes>.activities.first {
+      $0.activityState == .active || $0.activityState == .stale
+    }
+  }
+
+  static func now() -> String? {
+    guard
+      let state = current?.content.state,
+      let data = try? JSONEncoder().encode(state)
+    else {
+      return nil
+    }
+    return String(data: data, encoding: .utf8)
   }
 
   private static func endAll() async {
