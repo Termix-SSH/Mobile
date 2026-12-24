@@ -151,10 +151,9 @@ function boot(device: Source): string {
     "100",
   );
   if (device.foldable) {
-    // simctl can't fold a simulator; hinge (brew) drives the hinge like Device Hub.
-    // It gives up after 2 seconds, which a busy runner often needs more of.
-    retry(5, () => run("hinge", ["-d", udid, "open"]));
-    run("sleep", ["3"]);
+    // simctl can't fold a simulator; hinge (brew, 0.4.0+) drives the hinge like
+    // Device Hub. --wait returns once the inner screen is on, or fails.
+    retry(5, () => run("hinge", ["-d", udid, "open", "--wait"]));
   }
   return udid;
 }
