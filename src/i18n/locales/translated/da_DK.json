@@ -422,7 +422,9 @@
       "connected": "Forbundet",
       "reconnecting": "Genforbinder",
       "failed": "Mislykkedes",
-      "closed": "Lukket"
+      "closed": "Lukket",
+      "transfersRunning_one": "{{count}} overførsel",
+      "transfersRunning_other": "{{count}} overførsler"
     },
     "companionPane": {
       "resizeThePanel": "Ændr størrelsen på {{title}}-panelet"
@@ -547,6 +549,12 @@
     },
     "sideList": {
       "title": "Snippets og historik"
+    },
+    "liveActivity": {
+      "session": "Session",
+      "transfers_one": "{{count}} overførsel",
+      "transfers_other": "{{count}} overførsler",
+      "paused": "Sat på pause. Åbn Termix for at fortsætte"
     }
   },
   "shortcuts": {
@@ -2157,6 +2165,23 @@
       "asksNoMoreOnThis": "Spørger ikke mere på denne {{deviceWord}}. Slå det fra i værtsfanen Terminal.",
       "notNow": "Ikke nu"
     },
+    "agentKeySheet": {
+      "title": "Tillad brug af din SSH-nøgle?",
+      "description": "{{host}} vil gerne signere med den nøgle, du har videresendt til den.",
+      "key": "Nøgle",
+      "usedFor": "Bruges til",
+      "login": "Logger ind som {{username}} på en anden server",
+      "hostKey": "Serverens nøgle: {{key}}",
+      "data": "Signerer data for {{namespace}}",
+      "unknown": "Ukendt, anmodningen kunne ikke læses",
+      "timeout_one": "Afvist uden svar efter {{count}} sekund.",
+      "timeout_other": "Afvist uden svar efter {{count}} sekunder.",
+      "waiting": "{{host}} vil gerne bruge din SSH-nøgle. Åbn dens terminal for at svare.",
+      "once": "Tillad én gang",
+      "session": "Tillad for denne session",
+      "sessionHint": "Spørger ikke igen, før sessionen slutter.",
+      "refuse": "Afvis"
+    },
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal og keepalive",
@@ -3221,6 +3246,16 @@
         "showSavedCommandsOnThe": "Vis gemte kommandoer på hjemmeskærmen",
         "showCommandPreview": "Vis kommandoforhåndsvisning",
         "showTheFirstLineOf": "Vis den første linje af hver kommando"
+      },
+      "systemControl": {
+        "liveActivity": "Live Activity",
+        "liveActivityHint": "Åbne sessioner og filoverførsler på låseskærmen og Dynamic Island",
+        "spotlight": "Værter i søgning",
+        "spotlightHint": "Find værter efter navn, adresse eller mærke i iPhone's søgning",
+        "namesWithLock": "Værtnavne med App-lås aktiveret",
+        "namesWithLockHint": "Slået fra skjuler navne på låseskærmen og holder værter ude af søgningen",
+        "runsWithoutAsking": "Genveje kører det uden at spørge",
+        "askAgain": "Spørg igen"
       }
     },
     "fileSettings": {
@@ -3407,7 +3442,9 @@
         "pushNotifications": "Push-notifikationer",
         "pushNotificationsDescription": "Advarsler fra dine servere på denne telefon",
         "keepScreenOn": "Hold skærmen tændt",
-        "keepScreenOnDescription": "Mens en session er åben. Bruger mere batteri"
+        "keepScreenOnDescription": "Mens en session er åben. Bruger mere batteri",
+        "outsideTheApp": "Uden for appen",
+        "outsideTheAppHint": "Live Activity, søgning og Genveje"
       },
       "sections": {
         "accountsAndSync": "Konti og synkronisering",
@@ -3825,6 +3862,16 @@
       "couldNotOpenThatSnippet": "Kunne ikke åbne det uddrag.",
       "thatHostNoLongerExists": "Den vært findes ikke længere.",
       "couldNotOpenThatHost": "Kunne ikke åbne den vært."
+    },
+    "systemRequests": {
+      "title": "Kør \"{{name}}\"?",
+      "description": "En genvej vil gerne køre det på {{host}}.",
+      "runOnce": "Kør én gang",
+      "always": "Kør altid dette snippet",
+      "alwaysHint": "Genveje spørger ikke igen, før kommandoen ændres. Omgør det i Indstillinger, Se.",
+      "dontRun": "Kør ikke",
+      "notAllowed": "Det var ikke tilladt at køre.",
+      "asksForValues": "Dette snippet beder om værdier. Kør det i Termix i stedet."
     }
   },
   "app": {

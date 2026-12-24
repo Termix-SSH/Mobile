@@ -420,7 +420,8 @@
       "connected": "연결됨",
       "reconnecting": "재연결 중",
       "failed": "실패",
-      "closed": "닫힘"
+      "closed": "닫힘",
+      "transfersRunning_other": "{{count}}개 전송 중"
     },
     "companionPane": {
       "resizeThePanel": "{{title}} 패널 크기 조정"
@@ -545,6 +546,11 @@
     },
     "sideList": {
       "title": "스니펫 및 기록"
+    },
+    "liveActivity": {
+      "session": "세션",
+      "transfers_other": "{{count}}개 전송 중",
+      "paused": "일시 정지됨. Termix를 열어 계속하세요."
     }
   },
   "shortcuts": {
@@ -2144,6 +2150,22 @@
       "asksNoMoreOnThis": "이 {{deviceWord}}에서는 더 이상 요청하지 않습니다. 호스트의 터미널 탭에서 끌 수 있습니다.",
       "notNow": "나중에"
     },
+    "agentKeySheet": {
+      "title": "SSH 키 사용을 허용하시겠습니까?",
+      "description": "{{host}}에서 전달한 키로 서명을 요청합니다.",
+      "key": "키",
+      "usedFor": "용도",
+      "login": "다른 서버에서 {{username}}(으)로 로그인 중",
+      "hostKey": "해당 서버의 키: {{key}}",
+      "data": "{{namespace}} 데이터 서명 중",
+      "unknown": "알 수 없음, 요청을 읽지 못했습니다",
+      "timeout_other": "{{count}}초 내에 응답이 없어 거부되었습니다.",
+      "waiting": "{{host}}에서 SSH 키를 사용하려 합니다. 응답하려면 해당 터미널을 여세요.",
+      "once": "한 번만 허용",
+      "session": "이 세션 동안 허용",
+      "sessionHint": "이 세션이 종료될 때까지 더 이상 묻지 않습니다.",
+      "refuse": "거부"
+    },
     "register": {
       "terminal": "터미널",
       "terminalAndKeepalive": "터미널 및 연결 유지",
@@ -3200,6 +3222,16 @@
         "showSavedCommandsOnThe": "홈 화면에 저장된 명령어 표시",
         "showCommandPreview": "명령어 미리보기 표시",
         "showTheFirstLineOf": "각 명령어의 첫 줄 표시"
+      },
+      "systemControl": {
+        "liveActivity": "라이브 액티비티",
+        "liveActivityHint": "잠금 화면과 다이내믹 아일랜드에서 열린 세션 및 파일 전송 보기",
+        "spotlight": "검색에서 호스트 보기",
+        "spotlightHint": "iPhone 검색에서 이름, 주소 또는 태그로 호스트 찾기",
+        "namesWithLock": "앱 잠금이 켜져 있을 때 호스트 이름 표시",
+        "namesWithLockHint": "끄면 잠금 화면에서 이름이 숨겨지고 검색에서 호스트가 제외됩니다",
+        "runsWithoutAsking": "단축 명령이 확인 없이 실행됨",
+        "askAgain": "다시 묻기"
       }
     },
     "fileSettings": {
@@ -3386,7 +3418,9 @@
         "pushNotifications": "푸시 알림",
         "pushNotificationsDescription": "이 휴대폰에서 서버 알림 받기",
         "keepScreenOn": "화면 켜기 유지",
-        "keepScreenOnDescription": "세션이 열려 있는 동안 유지합니다. 배터리 소모가 더 많습니다"
+        "keepScreenOnDescription": "세션이 열려 있는 동안 유지합니다. 배터리 소모가 더 많습니다",
+        "outsideTheApp": "앱 외부",
+        "outsideTheAppHint": "라이브 액티비티, 검색 및 단축 명령"
       },
       "sections": {
         "accountsAndSync": "계정 및 동기화",
@@ -3798,6 +3832,16 @@
       "couldNotOpenThatSnippet": "해당 스니펫을 열 수 없습니다.",
       "thatHostNoLongerExists": "해당 호스트는 더 이상 존재하지 않습니다.",
       "couldNotOpenThatHost": "해당 호스트를 열 수 없습니다."
+    },
+    "systemRequests": {
+      "title": "\"{{name}}\"을(를) 실행하시겠습니까?",
+      "description": "단축 명령이 {{host}}에서 이를 실행하려 합니다.",
+      "runOnce": "한 번만 실행",
+      "always": "이 스니펫은 항상 실행",
+      "alwaysHint": "명령이 변경될 때까지 단축 명령은 다시 묻지 않습니다. 설정 > 보기에서 변경할 수 있습니다.",
+      "dontRun": "실행 안 함",
+      "notAllowed": "실행이 허용되지 않았습니다.",
+      "asksForValues": "이 스니펫은 값을 요청합니다. 대신 Termix에서 실행하세요."
     }
   },
   "app": {

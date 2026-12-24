@@ -420,7 +420,8 @@
       "connected": "接続済み",
       "reconnecting": "再接続中",
       "failed": "失敗しました",
-      "closed": "閉じられました"
+      "closed": "閉じられました",
+      "transfersRunning_other": "{{count}} 件の転送"
     },
     "companionPane": {
       "resizeThePanel": "{{title}} パネルのサイズを変更"
@@ -545,6 +546,11 @@
     },
     "sideList": {
       "title": "スニペットと履歴"
+    },
+    "liveActivity": {
+      "session": "セッション",
+      "transfers_other": "{{count}} 件の転送",
+      "paused": "一時停止中。Termix を開いて再開してください"
     }
   },
   "shortcuts": {
@@ -2145,6 +2151,22 @@
       "asksNoMoreOnThis": "この {{deviceWord}} ではこれ以上確認しません。ホストのターミナルタブで無効にできます。",
       "notNow": "今はしない"
     },
+    "agentKeySheet": {
+      "title": "SSH キーの使用を許可しますか？",
+      "description": "{{host}} が、転送したキーで署名しようとしています。",
+      "key": "キー",
+      "usedFor": "用途",
+      "login": "別のサーバーで {{username}} としてサインイン中",
+      "hostKey": "そのサーバーのキー: {{key}}",
+      "data": "{{namespace}} のデータを署名中",
+      "unknown": "不明、リクエストを読み取れませんでした",
+      "timeout_other": "{{count}} 秒以内に回答がないため拒否されました。",
+      "waiting": "{{host}} が SSH キーを使用しようとしています。回答するにはそのターミナルを開いてください。",
+      "once": "1回だけ許可",
+      "session": "このセッション中は許可",
+      "sessionHint": "このセッションが終了するまで、再度確認しません。",
+      "refuse": "拒否"
+    },
     "register": {
       "terminal": "ターミナル",
       "terminalAndKeepalive": "ターミナルとキープアライブ",
@@ -3201,6 +3223,16 @@
         "showSavedCommandsOnThe": "ホーム画面に保存したコマンドを表示",
         "showCommandPreview": "コマンドプレビューを表示",
         "showTheFirstLineOf": "各コマンドの最初の行を表示"
+      },
+      "systemControl": {
+        "liveActivity": "ライブアクティビティ",
+        "liveActivityHint": "ロック画面とダイナミックアイランドで、開いているセッションとファイル転送を表示します",
+        "spotlight": "検索でホストを表示",
+        "spotlightHint": "iPhone の検索で、名前、アドレス、タグからホストを検索できるようにします",
+        "namesWithLock": "アプリロック有効時にホスト名を表示",
+        "namesWithLockHint": "オフにすると、ロック画面での名前表示と検索でのホスト表示が無効になります",
+        "runsWithoutAsking": "ショートカットで確認なしに実行",
+        "askAgain": "再度確認"
       }
     },
     "fileSettings": {
@@ -3387,7 +3419,9 @@
         "pushNotifications": "プッシュ通知",
         "pushNotificationsDescription": "この電話機へのサーバーからのアラート",
         "keepScreenOn": "画面をオンにする",
-        "keepScreenOnDescription": "セッションが開いている間。バッテリー消費が増加します"
+        "keepScreenOnDescription": "セッションが開いている間。バッテリー消費が増加します",
+        "outsideTheApp": "アプリ外",
+        "outsideTheAppHint": "ライブアクティビティ、検索、ショートカット"
       },
       "sections": {
         "accountsAndSync": "アカウントと同期",
@@ -3799,6 +3833,16 @@
       "couldNotOpenThatSnippet": "そのスニペットを開けませんでした。",
       "thatHostNoLongerExists": "そのホストはもう存在しません。",
       "couldNotOpenThatHost": "そのホストを開くことができませんでした。"
+    },
+    "systemRequests": {
+      "title": "「{{name}}」を実行しますか？",
+      "description": "ショートカットが {{host}} でこれを実行しようとしています。",
+      "runOnce": "1回だけ実行",
+      "always": "このスニペットは常に実行",
+      "alwaysHint": "コマンドが変更されるまで、ショートカットは再度確認しません。設定の「外観」で取り消せます。",
+      "dontRun": "実行しない",
+      "notAllowed": "実行が許可されていませんでした。",
+      "asksForValues": "このスニペットは値の入力を求めます。代わりに Termix で実行してください。"
     }
   },
   "app": {

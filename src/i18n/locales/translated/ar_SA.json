@@ -430,7 +430,13 @@
       "connected": "متصل",
       "reconnecting": "جاري إعادة الاتصال",
       "failed": "فشل",
-      "closed": "مغلق"
+      "closed": "مغلق",
+      "transfersRunning_zero": "لا توجد عمليات نقل",
+      "transfersRunning_one": "عملية نقل واحدة",
+      "transfersRunning_two": "عمليتا نقل",
+      "transfersRunning_few": "{{count}} عمليات نقل",
+      "transfersRunning_many": "{{count}} عملية نقل",
+      "transfersRunning_other": "{{count}} عملية نقل"
     },
     "companionPane": {
       "resizeThePanel": "تغيير حجم لوحة {{title}}"
@@ -555,6 +561,16 @@
     },
     "sideList": {
       "title": "المقتطفات والسجل"
+    },
+    "liveActivity": {
+      "session": "جلسة",
+      "transfers_zero": "لا توجد عمليات نقل",
+      "transfers_one": "عملية نقل واحدة",
+      "transfers_two": "عمليتا نقل",
+      "transfers_few": "{{count}} عمليات نقل",
+      "transfers_many": "{{count}} عملية نقل",
+      "transfers_other": "{{count}} عملية نقل",
+      "paused": "متوقف مؤقتاً. افتح Termix للمتابعة"
     }
   },
   "shortcuts": {
@@ -2205,6 +2221,27 @@
       "asksNoMoreOnThis": "لن يسأل مرة أخرى على هذا {{deviceWord}}. يمكنك إيقافه في علامة تبويب Terminal الخاصة بالمضيف.",
       "notNow": "ليس الآن"
     },
+    "agentKeySheet": {
+      "title": "هل تريد السماح باستخدام مفتاح SSH الخاص بك؟",
+      "description": "يرغب {{host}} في التوقيع باستخدام المفتاح الذي قمت بتوجيهه إليه.",
+      "key": "المفتاح",
+      "usedFor": "يُستخدم لـ",
+      "login": "تسجيل الدخول باسم {{username}} على خادم آخر",
+      "hostKey": "مفتاح ذلك الخادم: {{key}}",
+      "data": "توقيع البيانات الخاصة بـ {{namespace}}",
+      "unknown": "غير معروف، لم يمكن قراءة الطلب",
+      "timeout_zero": "تم الرفض دون إجابة في {{count}} ثانية.",
+      "timeout_one": "تم الرفض دون إجابة في ثانية واحدة.",
+      "timeout_two": "تم الرفض دون إجابة في ثانيتين.",
+      "timeout_few": "تم الرفض دون إجابة في {{count}} ثوانٍ.",
+      "timeout_many": "تم الرفض دون إجابة في {{count}} ثانية.",
+      "timeout_other": "تم الرفض دون إجابة في {{count}} ثانية.",
+      "waiting": "يرغب {{host}} في استخدام مفتاح SSH الخاص بك. افتح طرفية الخادم للإجابة.",
+      "once": "السماح لمرة واحدة",
+      "session": "السماح لهذه الجلسة",
+      "sessionHint": "لن يُطلب منك مرة أخرى حتى تنتهي هذه الجلسة.",
+      "refuse": "رفض"
+    },
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal والحفاظ على الاتصال",
@@ -3301,6 +3338,16 @@
         "showSavedCommandsOnThe": "إظهار الأوامر المحفوظة على الشاشة الرئيسية",
         "showCommandPreview": "إظهار معاينة الأمر",
         "showTheFirstLineOf": "إظهار السطر الأول من كل أمر"
+      },
+      "systemControl": {
+        "liveActivity": "النشاط المباشر",
+        "liveActivityHint": "الجلسات المفتوحة ونقل الملفات على شاشة القفل وجزيرة ديناميكية",
+        "spotlight": "المضيفون في البحث",
+        "spotlightHint": "ابحث عن المضيفين بالاسم أو العنوان أو الوسم في بحث iPhone",
+        "namesWithLock": "أسماء المضيفين عند تفعيل قفل التطبيق",
+        "namesWithLockHint": "عند الإيقاف، تُخفى الأسماء عن شاشة القفل ولا تظهر المضيفون في البحث",
+        "runsWithoutAsking": "تشغيل الاختصارات دون سؤال",
+        "askAgain": "السؤال مرة أخرى"
       }
     },
     "fileSettings": {
@@ -3487,7 +3534,9 @@
         "pushNotifications": "إشعارات الدفع",
         "pushNotificationsDescription": "تنبيهات من خوادمك على هذا الهاتف",
         "keepScreenOn": "إبقاء الشاشة مضاءة",
-        "keepScreenOnDescription": "بينما تكون الجلسة مفتوحة. يستخدم المزيد من البطارية"
+        "keepScreenOnDescription": "بينما تكون الجلسة مفتوحة. يستخدم المزيد من البطارية",
+        "outsideTheApp": "خارج التطبيق",
+        "outsideTheAppHint": "النشاط المباشر، البحث والاختصارات"
       },
       "sections": {
         "accountsAndSync": "الحسابات والمزامنة",
@@ -3929,6 +3978,16 @@
       "couldNotOpenThatSnippet": "تعذر فتح هذا المقطع.",
       "thatHostNoLongerExists": "هذا الخادم لم يعد موجودًا.",
       "couldNotOpenThatHost": "تعذر فتح هذا المضيف."
+    },
+    "systemRequests": {
+      "title": "تشغيل \"{{name}}\"؟",
+      "description": "يرغب اختصار في تشغيله على {{host}}.",
+      "runOnce": "تشغيل لمرة واحدة",
+      "always": "تشغيل هذا المقطع دائماً",
+      "alwaysHint": "لن تسألك الاختصارات مرة أخرى حتى يتغير الأمر. يمكنك التراجع في الإعدادات، المظهر.",
+      "dontRun": "عدم التشغيل",
+      "notAllowed": "لم يُسمح بتشغيله.",
+      "asksForValues": "يطلب هذا المقطع إدخال قيم. قم بتشغيله في Termix بدلاً من ذلك."
     }
   },
   "app": {

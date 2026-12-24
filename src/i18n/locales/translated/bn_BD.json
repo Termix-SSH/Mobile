@@ -422,7 +422,9 @@
       "connected": "কানেক্ট করা হয়েছে",
       "reconnecting": "আবার কানেক্ট হচ্ছে",
       "failed": "ব্যর্থ হয়েছে",
-      "closed": "বন্ধ হয়েছে"
+      "closed": "বন্ধ হয়েছে",
+      "transfersRunning_one": "{{count}} ট্রান্সফার",
+      "transfersRunning_other": "{{count}} টি ট্রান্সফার"
     },
     "companionPane": {
       "resizeThePanel": "{{title}} প্যানেলটি রিসাইজ করুন"
@@ -547,6 +549,12 @@
     },
     "sideList": {
       "title": "স্নিপেট এবং ইতিহাস"
+    },
+    "liveActivity": {
+      "session": "সেশন",
+      "transfers_one": "{{count}} ট্রান্সফার",
+      "transfers_other": "{{count}} টি ট্রান্সফার",
+      "paused": "বিরত। চালিয়ে যেতে Termix খুলুন"
     }
   },
   "shortcuts": {
@@ -2157,6 +2165,23 @@
       "asksNoMoreOnThis": "এই {{deviceWord}}-এ আর জিজ্ঞাসা করা হবে না। হোস্টের টার্মিনাল ট্যাব থেকে এটি বন্ধ করুন।",
       "notNow": "এখন নয়"
     },
+    "agentKeySheet": {
+      "title": "আপনার SSH কী ব্যবহারের অনুমতি দেবেন?",
+      "description": "{{host}} আপনার কাছে ফরওয়ার্ড করা কী দিয়ে সাইন করতে চায়।",
+      "key": "কী",
+      "usedFor": "ব্যবহারের উদ্দেশ্য",
+      "login": "অন্য একটি সার্ভারে {{username}} হিসেবে সাইন ইন করা হচ্ছে",
+      "hostKey": "সেই সার্ভারের কী: {{key}}",
+      "data": "{{namespace}} এর জন্য ডেটা সাইন করা হচ্ছে",
+      "unknown": "অজানা, অনুরোধটি পড়া যায়নি",
+      "timeout_one": "{{count}} সেকেন্ডের মধ্যে উত্তর না পেয়ে প্রত্যাখ্যান করা হয়েছে।",
+      "timeout_other": "{{count}} সেকেন্ডের মধ্যে উত্তর না পেয়ে প্রত্যাখ্যান করা হয়েছে।",
+      "waiting": "{{host}} আপনার SSH কী ব্যবহার করতে চায়। উত্তর দিতে তার টার্মিনাল খুলুন।",
+      "once": "একবার অনুমতি দিন",
+      "session": "এই সেশনের জন্য অনুমতি দিন",
+      "sessionHint": "এই সেশন শেষ না হওয়া পর্যন্ত আর জিজ্ঞাসা করা হবে না।",
+      "refuse": "প্রত্যাখ্যান করুন"
+    },
     "register": {
       "terminal": "টার্মিনাল",
       "terminalAndKeepalive": "টার্মিনাল এবং কিপঅ্যালাইভ",
@@ -3221,6 +3246,16 @@
         "showSavedCommandsOnThe": "হোম স্ক্রিনে সংরক্ষিত কমান্ড দেখান",
         "showCommandPreview": "কমান্ড প্রিভিউ দেখান",
         "showTheFirstLineOf": "প্রতিটি কমান্ডের প্রথম লাইন দেখান"
+      },
+      "systemControl": {
+        "liveActivity": "লাইভ অ্যাক্টিভিটি",
+        "liveActivityHint": "লক স্ক্রিন এবং ডায়নামিক আইল্যান্ডে ওপেন সেশন এবং ফাইল ট্রান্সফার দেখান",
+        "spotlight": "সার্চে হোস্ট",
+        "spotlightHint": "আইফোনের সার্চে নাম, ঠিকানা বা ট্যাগ দিয়ে হোস্ট খুঁজুন",
+        "namesWithLock": "অ্যাপ লক চালু থাকলে হোস্টের নাম",
+        "namesWithLockHint": "বন্ধ রাখলে লক স্ক্রিনে নাম এবং সার্চ থেকে হোস্ট লুকিয়ে থাকবে",
+        "runsWithoutAsking": "শর্টকাট অনুমতি ছাড়াই এটি চালাবে",
+        "askAgain": "আবার জিজ্ঞাসা করুন"
       }
     },
     "fileSettings": {
@@ -3407,7 +3442,9 @@
         "pushNotifications": "পুশ নোটিফিকেশন",
         "pushNotificationsDescription": "এই ফোনে আপনার সার্ভারগুলোর সতর্কতা",
         "keepScreenOn": "স্ক্রিন চালু রাখুন",
-        "keepScreenOnDescription": "যখন একটি সেশন খোলা থাকে। বেশি ব্যাটারি ব্যবহার করে"
+        "keepScreenOnDescription": "যখন একটি সেশন খোলা থাকে। বেশি ব্যাটারি ব্যবহার করে",
+        "outsideTheApp": "অ্যাপের বাইরে",
+        "outsideTheAppHint": "লাইভ অ্যাক্টিভিটি, সার্চ এবং শর্টকাট"
       },
       "sections": {
         "accountsAndSync": "অ্যাকাউন্ট এবং সিঙ্ক",
@@ -3825,6 +3862,16 @@
       "couldNotOpenThatSnippet": "সেই স্নিপেটটি খোলা যায়নি।",
       "thatHostNoLongerExists": "সেই হোস্টটি আর বিদ্যমান নেই।",
       "couldNotOpenThatHost": "এই হোস্টটি খোলা যায়নি।"
+    },
+    "systemRequests": {
+      "title": "\"{{name}}\" চালাবেন?",
+      "description": "একটি শর্টকাট এটি {{host}} এ চালাতে চায়।",
+      "runOnce": "একবার চালাও",
+      "always": "সবসময় এই স্নিপেট চালাও",
+      "alwaysHint": "কমান্ড পরিবর্তন না হওয়া পর্যন্ত শর্টকাট আর জিজ্ঞাসা করবে না। সেটিংস, দেখুন থেকে এটি ফিরিয়ে নিন।",
+      "dontRun": "চালাও না",
+      "notAllowed": "এটি চালানোর অনুমতি দেওয়া হয়নি।",
+      "asksForValues": "এই স্নিপেটটি মানের জন্য জিজ্ঞাসা করে। এর পরিবর্তে এটি Termix এ চালাও।"
     }
   },
   "app": {

@@ -424,7 +424,10 @@
       "connected": "Conectado",
       "reconnecting": "Reconectando",
       "failed": "Error",
-      "closed": "Cerrado"
+      "closed": "Cerrado",
+      "transfersRunning_one": "{{count}} transferencia",
+      "transfersRunning_many": "{{count}} transferencias",
+      "transfersRunning_other": "{{count}} transferencias"
     },
     "companionPane": {
       "resizeThePanel": "Cambiar el tamaño del panel {{title}}"
@@ -549,6 +552,13 @@
     },
     "sideList": {
       "title": "Fragmentos e historial"
+    },
+    "liveActivity": {
+      "session": "Sesión",
+      "transfers_one": "{{count}} transferencia",
+      "transfers_many": "{{count}} transferencias",
+      "transfers_other": "{{count}} transferencias",
+      "paused": "En pausa. Abre Termix para continuar"
     }
   },
   "shortcuts": {
@@ -2169,6 +2179,24 @@
       "asksNoMoreOnThis": "No volverá a preguntar en este {{deviceWord}}. Desactívalo en la pestaña Terminal del host.",
       "notNow": "Ahora no"
     },
+    "agentKeySheet": {
+      "title": "¿Permitir el uso de tu clave SSH?",
+      "description": "{{host}} quiere firmar con la clave que le reenviaste.",
+      "key": "Clave",
+      "usedFor": "Usado para",
+      "login": "Iniciando sesión como {{username}} en otro servidor",
+      "hostKey": "Clave de ese servidor: {{key}}",
+      "data": "Firmando datos para {{namespace}}",
+      "unknown": "Desconocido, no se pudo leer la solicitud",
+      "timeout_one": "Rechazado sin respuesta en {{count}} segundo.",
+      "timeout_many": "Rechazado sin respuesta en {{count}} segundos.",
+      "timeout_other": "Rechazado sin respuesta en {{count}} segundos.",
+      "waiting": "{{host}} quiere usar tu clave SSH. Abre su terminal para responder.",
+      "once": "Permitir una vez",
+      "session": "Permitir para esta sesión",
+      "sessionHint": "No volverá a preguntar hasta que finalice esta sesión.",
+      "refuse": "Rechazar"
+    },
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal y keepalive",
@@ -3241,6 +3269,16 @@
         "showSavedCommandsOnThe": "Mostrar comandos guardados en la pantalla de inicio",
         "showCommandPreview": "Mostrar vista previa del comando",
         "showTheFirstLineOf": "Mostrar la primera línea de cada comando"
+      },
+      "systemControl": {
+        "liveActivity": "Actividad en vivo",
+        "liveActivityHint": "Sesiones abiertas y transferencias de archivos en la pantalla de bloqueo y la Dynamic Island",
+        "spotlight": "Servidores en la búsqueda",
+        "spotlightHint": "Encuentra servidores por nombre, dirección o etiqueta en la búsqueda del iPhone",
+        "namesWithLock": "Nombres de servidores con el bloqueo de la app activado",
+        "namesWithLockHint": "Si está desactivado, los nombres no se muestran en la pantalla de bloqueo y los servidores no aparecen en la búsqueda",
+        "runsWithoutAsking": "Los atajos lo ejecutan sin preguntar",
+        "askAgain": "Volver a preguntar"
       }
     },
     "fileSettings": {
@@ -3427,7 +3465,9 @@
         "pushNotifications": "Notificaciones push",
         "pushNotificationsDescription": "Alertas de tus servidores en este teléfono",
         "keepScreenOn": "Mantener la pantalla encendida",
-        "keepScreenOnDescription": "Mientras haya una sesión abierta. Consume más batería"
+        "keepScreenOnDescription": "Mientras haya una sesión abierta. Consume más batería",
+        "outsideTheApp": "Fuera de la app",
+        "outsideTheAppHint": "Actividad en vivo, búsqueda y atajos"
       },
       "sections": {
         "accountsAndSync": "Cuentas y sincronización",
@@ -3851,6 +3891,16 @@
       "couldNotOpenThatSnippet": "No se ha podido abrir ese fragmento.",
       "thatHostNoLongerExists": "Ese host ya no existe.",
       "couldNotOpenThatHost": "No se ha podido abrir ese host."
+    },
+    "systemRequests": {
+      "title": "¿Ejecutar «{{name}}»?",
+      "description": "Un atajo quiere ejecutarlo en {{host}}.",
+      "runOnce": "Ejecutar una vez",
+      "always": "Ejecutar siempre este fragmento",
+      "alwaysHint": "Los atajos no volverán a preguntar hasta que cambie el comando. Puedes revocarlo en Configuración, Buscar.",
+      "dontRun": "No ejecutar",
+      "notAllowed": "No se permitió su ejecución.",
+      "asksForValues": "Este fragmento solicita valores. Ejecútalo en Termix en su lugar."
     }
   },
   "app": {

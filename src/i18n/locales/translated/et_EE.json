@@ -422,7 +422,9 @@
       "connected": "Ühendatud",
       "reconnecting": "Ühenduse taastamine",
       "failed": "Ebaõnnestus",
-      "closed": "Sulgetud"
+      "closed": "Sulgetud",
+      "transfersRunning_one": "{{count}} ülekandmine",
+      "transfersRunning_other": "{{count}} ülekannet"
     },
     "companionPane": {
       "resizeThePanel": "Muuda {{title}} paneeli suurust"
@@ -547,6 +549,12 @@
     },
     "sideList": {
       "title": "Snippets and history"
+    },
+    "liveActivity": {
+      "session": "Seanss",
+      "transfers_one": "{{count}} ülekandmine",
+      "transfers_other": "{{count}} ülekannet",
+      "paused": "Peatatud. Ava Termix, et jätkata"
     }
   },
   "shortcuts": {
@@ -2157,6 +2165,23 @@
       "asksNoMoreOnThis": "Ei küsi enam sellel {{deviceWord}}. Lülita see välja hosti Terminali vahekaardil.",
       "notNow": "Pole nüüd"
     },
+    "agentKeySheet": {
+      "title": "Kas lubada oma SSH- võtme kasutamist?",
+      "description": "{{host}} soovib alla kirjutada võtmega, mille sa sellele edastasid.",
+      "key": "Võti",
+      "usedFor": "Kasutusotstarve",
+      "login": "Sisselogimine kasutajana {{username}} teisele serverile",
+      "hostKey": "Selle serveri võti: {{key}}",
+      "data": "Andmete allkirjastamine nimekirja {{namespace}} jaoks",
+      "unknown": "Tundmatu, päringut ei õnnestunud lugeda",
+      "timeout_one": "Keelduti vastamata jätmisel {{count}} sekundi jooksul.",
+      "timeout_other": "Keelduti vastamata jätmisel {{count}} sekundi jooksul.",
+      "waiting": "{{host}} soovib kasutada sinu SSH- võtit. Ava selle terminal, et vastata.",
+      "once": "Luba üks kord",
+      "session": "Luba selle seansi jaoks",
+      "sessionHint": "Ei küsi enam, kuni see seanss lõppeb.",
+      "refuse": "Keeldu"
+    },
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal ja ühenduse hoidmine",
@@ -3221,6 +3246,16 @@
         "showSavedCommandsOnThe": "Kuva avalehel salvestatud käsud",
         "showCommandPreview": "Kuva käsu eelvaade",
         "showTheFirstLineOf": "Kuva iga käsu esimene rida"
+      },
+      "systemControl": {
+        "liveActivity": "Live Activity",
+        "liveActivityHint": "Ava seansid ja failide ülekanded lukustuskuval ja Dynamic Islandil",
+        "spotlight": "Hostid otsingus",
+        "spotlightHint": "Leia hostid nime, aadressi või sildi järgi iPhone'i otsingust",
+        "namesWithLock": "Hostide nimed, kui rakenduse lukustus on sisse lülitatud",
+        "namesWithLockHint": "Kui välja lülitatud, ei kuvata nimesid lukustuskuval ega hoste otsingus",
+        "runsWithoutAsking": "Kiirjuhtimised käivitavad selle küsimata",
+        "askAgain": "Küsi uuesti"
       }
     },
     "fileSettings": {
@@ -3407,7 +3442,9 @@
         "pushNotifications": "Push-teavitused",
         "pushNotificationsDescription": "Sinu serverite hoiatused sellel telefonil",
         "keepScreenOn": "Hoia ekraan sisse lülitatuna",
-        "keepScreenOnDescription": "Kui sessioon on avatud. Kasutab rohkem akut"
+        "keepScreenOnDescription": "Kui sessioon on avatud. Kasutab rohkem akut",
+        "outsideTheApp": "Rakenduse väljaspool",
+        "outsideTheAppHint": "Live Activity, otsing ja Kiirjuhtimised"
       },
       "sections": {
         "accountsAndSync": "Kontod ja sünkroonimine",
@@ -3825,6 +3862,16 @@
       "couldNotOpenThatSnippet": "Seda lõiku ei õnnestunud avada.",
       "thatHostNoLongerExists": "Seda hosti ei eksisteeri enam.",
       "couldNotOpenThatHost": "Selle peremeesmasina avamine ei õnnestunud."
+    },
+    "systemRequests": {
+      "title": "Kas käivitada \"{{name}}\"?",
+      "description": "Kiirjuhtimine soovib seda käivitada hostil {{host}}.",
+      "runOnce": "Käivita üks kord",
+      "always": "Käivita see lõik alati",
+      "alwaysHint": "Kiirjuhtimised ei küsi enam, kuni käsk muutub. Võta tagasi Seadistustes, vaata.",
+      "dontRun": "Ära käivita",
+      "notAllowed": "Selle käivitamine ei olnud lubatud.",
+      "asksForValues": "See lõik küsib väärtusi. Käivita see hoopis Termixis."
     }
   },
   "app": {

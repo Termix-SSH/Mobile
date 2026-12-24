@@ -420,7 +420,8 @@
       "connected": "เชื่อมต่อแล้ว",
       "reconnecting": "กำลังเชื่อมต่อใหม่",
       "failed": "ล้มเหลว",
-      "closed": "ปิดแล้ว"
+      "closed": "ปิดแล้ว",
+      "transfersRunning_other": "{{count}} การถ่ายโอน"
     },
     "companionPane": {
       "resizeThePanel": "ปรับขนาดแผง {{title}}"
@@ -545,6 +546,11 @@
     },
     "sideList": {
       "title": "Snippets และประวัติ"
+    },
+    "liveActivity": {
+      "session": "เซสชัน",
+      "transfers_other": "{{count}} การถ่ายโอน",
+      "paused": "หยุดชั่วคราว เปิด Termix เพื่อดำเนินการต่อ"
     }
   },
   "shortcuts": {
@@ -2145,6 +2151,22 @@
       "asksNoMoreOnThis": "จะไม่ถามอีกใน {{deviceWord}} นี้ ปิดการตั้งค่านี้ในแท็บ Terminal ของโฮสต์",
       "notNow": "ไม่ตอนนี้"
     },
+    "agentKeySheet": {
+      "title": "อนุญาตให้ใช้คีย์ SSH ของคุณหรือไม่?",
+      "description": "{{host}} ต้องการลงนามด้วยคีย์ที่คุณส่งต่อให้",
+      "key": "คีย์",
+      "usedFor": "ใช้สำหรับ",
+      "login": "กำลังลงชื่อเข้าใช้ในฐานะ {{username}} บนเซิร์ฟเวอร์อื่น",
+      "hostKey": "คีย์ของเซิร์ฟเวอร์นั้น: {{key}}",
+      "data": "กำลังลงนามข้อมูลสำหรับ {{namespace}}",
+      "unknown": "ไม่ทราบ ไม่สามารถอ่านคำขอได้",
+      "timeout_other": "ปฏิเสธเนื่องจากไม่ได้รับคำตอบภายใน {{count}} วินาที",
+      "waiting": "{{host}} ต้องการใช้คีย์ SSH ของคุณ เปิดเทอร์มินัลของมันเพื่อตอบกลับ",
+      "once": "อนุญาตครั้งเดียว",
+      "session": "อนุญาตสำหรับเซสชันนี้",
+      "sessionHint": "จะไม่ถามอีกจนกว่าเซสชันนี้จะสิ้นสุด",
+      "refuse": "ปฏิเสธ"
+    },
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal และ keepalive",
@@ -3201,6 +3223,16 @@
         "showSavedCommandsOnThe": "แสดงคำสั่งที่บันทึกไว้บนหน้าจอหลัก",
         "showCommandPreview": "แสดงตัวอย่างคำสั่ง",
         "showTheFirstLineOf": "แสดงบรรทัดแรกของแต่ละคำสั่ง"
+      },
+      "systemControl": {
+        "liveActivity": "Live Activity",
+        "liveActivityHint": "แสดงเซสชันที่เปิดอยู่และการถ่ายโอนไฟล์บนหน้าจอล็อกและ Dynamic Island",
+        "spotlight": "โฮสต์ในการค้นหา",
+        "spotlightHint": "ค้นหาโฮสต์ตามชื่อ ที่อยู่ หรือแท็กในการค้นหาของ iPhone",
+        "namesWithLock": "แสดงชื่อโฮสต์เมื่อเปิด App Lock",
+        "namesWithLockHint": "หากปิด จะไม่แสดงชื่อโฮสต์บนหน้าจอล็อกและจะไม่แสดงโฮสต์ในการค้นหา",
+        "runsWithoutAsking": "อนุญาตให้ Shortcuts รันได้โดยไม่ต้องถาม",
+        "askAgain": "ถามอีกครั้ง"
       }
     },
     "fileSettings": {
@@ -3387,7 +3419,9 @@
         "pushNotifications": "การแจ้งเตือนแบบพุช",
         "pushNotificationsDescription": "การแจ้งเตือนจากเซิร์ฟเวอร์ของคุณบนโทรศัพท์เครื่องนี้",
         "keepScreenOn": "เปิดหน้าจอไว้",
-        "keepScreenOnDescription": "เมื่อเซสชันเปิดอยู่ ใช้แบตเตอรี่มากขึ้น"
+        "keepScreenOnDescription": "เมื่อเซสชันเปิดอยู่ ใช้แบตเตอรี่มากขึ้น",
+        "outsideTheApp": "นอกแอป",
+        "outsideTheAppHint": "Live Activity, การค้นหา และ Shortcuts"
       },
       "sections": {
         "accountsAndSync": "บัญชีและการซิงค์",
@@ -3799,6 +3833,16 @@
       "couldNotOpenThatSnippet": "ไม่สามารถเปิดสคริปต์นั้นได้",
       "thatHostNoLongerExists": "โฮสต์นั้นไม่มีอีกต่อไป",
       "couldNotOpenThatHost": "ไม่สามารถเปิดโฮสต์นั้นได้"
+    },
+    "systemRequests": {
+      "title": "ต้องการรัน \"{{name}}\" หรือไม่?",
+      "description": "Shortcuts ต้องการรันคำสั่งนี้บน {{host}}",
+      "runOnce": "รันครั้งเดียว",
+      "always": "รัน snippet นี้เสมอ",
+      "alwaysHint": "Shortcuts จะไม่ถามอีกจนกว่าคำสั่งจะเปลี่ยน สามารถยกเลิกได้ใน Settings, Look",
+      "dontRun": "ไม่รัน",
+      "notAllowed": "ไม่ได้รับอนุญาตให้รัน",
+      "asksForValues": "Snippet นี้ต้องการค่าเพิ่มเติม กรุณารันใน Termix แทน"
     }
   },
   "app": {

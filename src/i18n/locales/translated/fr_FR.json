@@ -424,7 +424,10 @@
       "connected": "Connecté",
       "reconnecting": "Reconnexion en cours",
       "failed": "Échoué",
-      "closed": "Fermé"
+      "closed": "Fermé",
+      "transfersRunning_one": "{{count}} transfert",
+      "transfersRunning_many": "{{count}} transferts",
+      "transfersRunning_other": "{{count}} transferts"
     },
     "companionPane": {
       "resizeThePanel": "Redimensionner le panneau {{title}}"
@@ -549,6 +552,13 @@
     },
     "sideList": {
       "title": "Extraits et historique"
+    },
+    "liveActivity": {
+      "session": "Session",
+      "transfers_one": "{{count}} transfert",
+      "transfers_many": "{{count}} transferts",
+      "transfers_other": "{{count}} transferts",
+      "paused": "En pause. Ouvrez Termix pour continuer"
     }
   },
   "shortcuts": {
@@ -2169,6 +2179,24 @@
       "asksNoMoreOnThis": "Ne plus demander sur cet {{deviceWord}}. Désactivez cette option dans l'onglet Terminal de l'hôte.",
       "notNow": "Pas maintenant"
     },
+    "agentKeySheet": {
+      "title": "Autoriser l'utilisation de votre clé SSH ?",
+      "description": "{{host}} souhaite signer avec la clé que vous lui avez transférée.",
+      "key": "Clé",
+      "usedFor": "Utilisé pour",
+      "login": "Connexion en tant que {{username}} sur un autre serveur",
+      "hostKey": "Clé de ce serveur : {{key}}",
+      "data": "Signature de données pour {{namespace}}",
+      "unknown": "Inconnu, la demande n'a pas pu être lue",
+      "timeout_one": "Refusé sans réponse au bout de {{count}} seconde.",
+      "timeout_many": "Refusé sans réponse au bout de {{count}} secondes.",
+      "timeout_other": "Refusé sans réponse au bout de {{count}} secondes.",
+      "waiting": "{{host}} souhaite utiliser votre clé SSH. Ouvrez son terminal pour répondre.",
+      "once": "Autoriser une fois",
+      "session": "Autoriser pour cette session",
+      "sessionHint": "Ne demandera plus jusqu'à la fin de cette session.",
+      "refuse": "Refuser"
+    },
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal et keepalive",
@@ -3241,6 +3269,16 @@
         "showSavedCommandsOnThe": "Afficher les commandes enregistrées sur l'écran d'accueil",
         "showCommandPreview": "Afficher l'aperçu de la commande",
         "showTheFirstLineOf": "Afficher la première ligne de chaque commande"
+      },
+      "systemControl": {
+        "liveActivity": "Activité en direct",
+        "liveActivityHint": "Sessions ouvertes et transferts de fichiers sur l'écran de verrouillage et l'île dynamique",
+        "spotlight": "Hôtes dans la recherche",
+        "spotlightHint": "Trouver des hôtes par nom, adresse ou étiquette dans la recherche de l'iPhone",
+        "namesWithLock": "Noms d'hôtes avec le verrouillage de l'application activé",
+        "namesWithLockHint": "Désactivé masque les noms sur l'écran de verrouillage et exclut les hôtes de la recherche",
+        "runsWithoutAsking": "Les raccourcis l'exécutent sans demander",
+        "askAgain": "Demander à nouveau"
       }
     },
     "fileSettings": {
@@ -3427,7 +3465,9 @@
         "pushNotifications": "Notifications push",
         "pushNotificationsDescription": "Alertes de vos serveurs sur ce téléphone",
         "keepScreenOn": "Garder l'écran allumé",
-        "keepScreenOnDescription": "Tant qu'une session est ouverte. Consomme plus de batterie"
+        "keepScreenOnDescription": "Tant qu'une session est ouverte. Consomme plus de batterie",
+        "outsideTheApp": "En dehors de l'application",
+        "outsideTheAppHint": "Activité en direct, recherche et raccourcis"
       },
       "sections": {
         "accountsAndSync": "Comptes et synchronisation",
@@ -3851,6 +3891,16 @@
       "couldNotOpenThatSnippet": "Impossible d'ouvrir ce snippet.",
       "thatHostNoLongerExists": "Cet hôte n'existe plus.",
       "couldNotOpenThatHost": "Impossible d'ouvrir cet hôte."
+    },
+    "systemRequests": {
+      "title": "Exécuter « {{name}} » ?",
+      "description": "Un raccourci souhaite l'exécuter sur {{host}}.",
+      "runOnce": "Exécuter une fois",
+      "always": "Toujours exécuter ce snippet",
+      "alwaysHint": "Les raccourcis ne demanderont plus tant que la commande ne change pas. Révoquez-le dans Paramètres, Apparence.",
+      "dontRun": "Ne pas exécuter",
+      "notAllowed": "L'exécution n'a pas été autorisée.",
+      "asksForValues": "Ce snippet demande des valeurs. Exécutez-le dans Termix à la place."
     }
   },
   "app": {

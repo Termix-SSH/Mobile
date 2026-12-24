@@ -420,7 +420,8 @@
       "connected": "已连接",
       "reconnecting": "正在重新连接",
       "failed": "失败",
-      "closed": "已关闭"
+      "closed": "已关闭",
+      "transfersRunning_other": "{{count}} 个传输"
     },
     "companionPane": {
       "resizeThePanel": "调整 {{title}} 面板大小"
@@ -545,6 +546,11 @@
     },
     "sideList": {
       "title": "代码片段与历史记录"
+    },
+    "liveActivity": {
+      "session": "会话",
+      "transfers_other": "{{count}} 个传输",
+      "paused": "已暂停。打开 Termix 以继续"
     }
   },
   "shortcuts": {
@@ -2144,6 +2150,22 @@
       "asksNoMoreOnThis": "在此 {{deviceWord}} 上不再询问。可在该主机的“终端”标签页中关闭此功能。",
       "notNow": "暂不"
     },
+    "agentKeySheet": {
+      "title": "允许使用您的 SSH 密钥吗？",
+      "description": "{{host}} 希望使用您转发给它的密钥进行签名。",
+      "key": "密钥",
+      "usedFor": "用途",
+      "login": "以 {{username}} 身份登录另一台服务器",
+      "hostKey": "该服务器的密钥：{{key}}",
+      "data": "为 {{namespace}} 签名数据",
+      "unknown": "未知，无法读取请求",
+      "timeout_other": "在 {{count}} 秒内未收到答复，已拒绝。",
+      "waiting": "{{host}} 希望使用您的 SSH 密钥。打开其终端以进行响应。",
+      "once": "仅允许一次",
+      "session": "允许本次会话",
+      "sessionHint": "在本次会话结束前不再询问。",
+      "refuse": "拒绝"
+    },
     "register": {
       "terminal": "终端",
       "terminalAndKeepalive": "终端与保活",
@@ -3200,6 +3222,16 @@
         "showSavedCommandsOnThe": "在主屏幕上显示已保存的命令",
         "showCommandPreview": "显示命令预览",
         "showTheFirstLineOf": "显示每条命令的第一行"
+      },
+      "systemControl": {
+        "liveActivity": "实时活动",
+        "liveActivityHint": "在锁定屏幕和灵动岛上显示打开的会话和文件传输",
+        "spotlight": "在搜索中显示主机",
+        "spotlightHint": "在 iPhone 搜索中通过名称、地址或标签查找主机",
+        "namesWithLock": "启用应用锁时显示主机名",
+        "namesWithLockHint": "关闭后，主机名将不会显示在锁定屏幕上，主机也不会出现在搜索结果中",
+        "runsWithoutAsking": "快捷指令无需询问即可运行",
+        "askAgain": "再次询问"
       }
     },
     "fileSettings": {
@@ -3386,7 +3418,9 @@
         "pushNotifications": "推送通知",
         "pushNotificationsDescription": "此手机上来自您服务器的警报",
         "keepScreenOn": "保持屏幕常亮",
-        "keepScreenOnDescription": "在会话打开时。这会消耗更多电量"
+        "keepScreenOnDescription": "在会话打开时。这会消耗更多电量",
+        "outsideTheApp": "应用外部",
+        "outsideTheAppHint": "实时活动、搜索和快捷指令"
       },
       "sections": {
         "accountsAndSync": "账户与同步",
@@ -3798,6 +3832,16 @@
       "couldNotOpenThatSnippet": "无法打开该代码片段。",
       "thatHostNoLongerExists": "该主机已不存在。",
       "couldNotOpenThatHost": "无法打开该主机。"
+    },
+    "systemRequests": {
+      "title": "运行“{{name}}”？",
+      "description": "一个快捷指令希望在 {{host}} 上运行它。",
+      "runOnce": "运行一次",
+      "always": "始终运行此代码片段",
+      "alwaysHint": "在命令更改之前，快捷指令将不再询问。您可以在“设置”中的“外观”里撤销此设置。",
+      "dontRun": "不运行",
+      "notAllowed": "不允许运行。",
+      "asksForValues": "此代码片段需要输入值。请在 Termix 中运行它。"
     }
   },
   "app": {

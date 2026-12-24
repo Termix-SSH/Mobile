@@ -422,7 +422,9 @@
       "connected": "Verbonden",
       "reconnecting": "Opnieuw verbinden",
       "failed": "Mislukt",
-      "closed": "Gesloten"
+      "closed": "Gesloten",
+      "transfersRunning_one": "{{count}} overdracht",
+      "transfersRunning_other": "{{count}} overdrachten"
     },
     "companionPane": {
       "resizeThePanel": "De {{title}}-paneel aanpassen"
@@ -547,6 +549,12 @@
     },
     "sideList": {
       "title": "Snippets en geschiedenis"
+    },
+    "liveActivity": {
+      "session": "Sessie",
+      "transfers_one": "{{count}} overdracht",
+      "transfers_other": "{{count}} overdrachten",
+      "paused": "Gepauzeerd. Open Termix om door te gaan"
     }
   },
   "shortcuts": {
@@ -2157,6 +2165,23 @@
       "asksNoMoreOnThis": "Vraagt niet meer op dit {{deviceWord}}. Schakel dit uit in het tabblad Terminal van de host.",
       "notNow": "Niet nu"
     },
+    "agentKeySheet": {
+      "title": "Toestaan dat uw SSH-sleutel wordt gebruikt?",
+      "description": "{{host}} wil tekenen met de sleutel die u erheen hebt doorgestuurd.",
+      "key": "Sleutel",
+      "usedFor": "Gebruikt voor",
+      "login": "Inloggen als {{username}} op een andere server",
+      "hostKey": "Sleutel van die server: {{key}}",
+      "data": "Gegevens tekenen voor {{namespace}}",
+      "unknown": "Onbekend, het verzoek kon niet worden gelezen",
+      "timeout_one": "Geweigerd zonder antwoord binnen {{count}} seconde.",
+      "timeout_other": "Geweigerd zonder antwoord binnen {{count}} seconden.",
+      "waiting": "{{host}} wil uw SSH-sleutel gebruiken. Open de terminal om te antwoorden.",
+      "once": "Eenmalig toestaan",
+      "session": "Toestaan voor deze sessie",
+      "sessionHint": "Er wordt niet meer gevraagd totdat deze sessie eindigt.",
+      "refuse": "Weigeren"
+    },
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal en keepalive",
@@ -3221,6 +3246,16 @@
         "showSavedCommandsOnThe": "Toon opgeslagen opdrachten op het startscherm",
         "showCommandPreview": "Opdrachtvoorbeeld tonen",
         "showTheFirstLineOf": "Toon de eerste regel van elke opdracht"
+      },
+      "systemControl": {
+        "liveActivity": "Live Activity",
+        "liveActivityHint": "Open sessies en bestandsoverdrachten op het vergrendelscherm en Dynamic Island",
+        "spotlight": "Hosts in zoekopdrachten",
+        "spotlightHint": "Zoek hosts op naam, adres of tag in de zoekfunctie van de iPhone",
+        "namesWithLock": "Hostnamen met App Lock ingeschakeld",
+        "namesWithLockHint": "Uit schakelt namen uit op het vergrendelscherm en houdt hosts uit zoekopdrachten",
+        "runsWithoutAsking": "Shortcuts starten het zonder te vragen",
+        "askAgain": "Opnieuw vragen"
       }
     },
     "fileSettings": {
@@ -3407,7 +3442,9 @@
         "pushNotifications": "Pushmeldingen",
         "pushNotificationsDescription": "Meldingen van je servers op deze telefoon",
         "keepScreenOn": "Scherm aan houden",
-        "keepScreenOnDescription": "Terwijl een sessie open is. Verbruikt meer batterij"
+        "keepScreenOnDescription": "Terwijl een sessie open is. Verbruikt meer batterij",
+        "outsideTheApp": "Buiten de app",
+        "outsideTheAppHint": "Live Activity, zoekopdrachten en Shortcuts"
       },
       "sections": {
         "accountsAndSync": "Accounts en synchronisatie",
@@ -3825,6 +3862,16 @@
       "couldNotOpenThatSnippet": "Kon die snippet niet openen.",
       "thatHostNoLongerExists": "Die host bestaat niet meer.",
       "couldNotOpenThatHost": "Kan die host niet openen."
+    },
+    "systemRequests": {
+      "title": "\"{{name}}\" uitvoeren?",
+      "description": "Een shortcut wil het uitvoeren op {{host}}.",
+      "runOnce": "Eenmalig uitvoeren",
+      "always": "Deze snippet altijd uitvoeren",
+      "alwaysHint": "Shortcuts vragen niet meer totdat het commando verandert. Dit kunt u wijzigen in Instellingen, Kijken.",
+      "dontRun": "Niet uitvoeren",
+      "notAllowed": "Het uitvoeren was niet toegestaan.",
+      "asksForValues": "Deze snippet vraagt om waarden. Voer deze in Termix uit."
     }
   },
   "app": {

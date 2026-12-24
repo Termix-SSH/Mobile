@@ -424,7 +424,10 @@
       "connected": "Повезано",
       "reconnecting": "Поново повезивање",
       "failed": "Неуспешно",
-      "closed": "Затворено"
+      "closed": "Затворено",
+      "transfersRunning_one": "{{count}} пренос",
+      "transfersRunning_few": "{{count}} преноса",
+      "transfersRunning_other": "{{count}} преноса"
     },
     "companionPane": {
       "resizeThePanel": "Промените величину панела {{title}}"
@@ -549,6 +552,13 @@
     },
     "sideList": {
       "title": "Исечци и историја"
+    },
+    "liveActivity": {
+      "session": "Сесија",
+      "transfers_one": "{{count}} пренос",
+      "transfers_few": "{{count}} преноса",
+      "transfers_other": "{{count}} преноса",
+      "paused": "Паузирано. Отворите Termix да наставите"
     }
   },
   "shortcuts": {
@@ -2169,6 +2179,24 @@
       "asksNoMoreOnThis": "Неће више питати на овом {{deviceWord}}. Искључите у картици Терминал хоста.",
       "notNow": "Не сад"
     },
+    "agentKeySheet": {
+      "title": "Дозволити употребу вашег SSH кључа?",
+      "description": "{{host}} жели да потпише податке кључем који сте му проследили.",
+      "key": "Кључ",
+      "usedFor": "Коришћен за",
+      "login": "Пријављивање као {{username}} на другом серверу",
+      "hostKey": "Кључ тог сервера: {{key}}",
+      "data": "Потписивање података за {{namespace}}",
+      "unknown": "Непознато, захтев се није могао прочитати",
+      "timeout_one": "Одбијено без одговора за {{count}} секунду.",
+      "timeout_few": "Одбијено без одговора за {{count}} секунде.",
+      "timeout_other": "Одбијено без одговора за {{count}} секунди.",
+      "waiting": "{{host}} жели да користи ваш SSH кључ. Отворите његов терминал да одговорите.",
+      "once": "Дозволи једном",
+      "session": "Дозволи за ову сесију",
+      "sessionHint": "Неће питати поново док се ова сесија не заврши.",
+      "refuse": "Одбиј"
+    },
     "register": {
       "terminal": "Терминал",
       "terminalAndKeepalive": "Терминал и keepalive",
@@ -3241,6 +3269,16 @@
         "showSavedCommandsOnThe": "Прикажи сачуване команде на почетном екрану",
         "showCommandPreview": "Прикажи преглед команде",
         "showTheFirstLineOf": "Прикажи прву линију сваке команде"
+      },
+      "systemControl": {
+        "liveActivity": "Live Activity",
+        "liveActivityHint": "Отворене сесије и преноси фајлова на екрану за закључавање и Dynamic Island-у",
+        "spotlight": "Домаћини у претрази",
+        "spotlightHint": "Пронађите домаћине по имену, адреси или ознаци у претрази на iPhone-у",
+        "namesWithLock": "Имена домаћина када је закључавање апликације укључено",
+        "namesWithLockHint": "Када је искључено, имена се не приказују на екрану за закључавање, а домаћини се не појављују у претрази",
+        "runsWithoutAsking": "Скраћенице га покрећу без питања",
+        "askAgain": "Питај поново"
       }
     },
     "fileSettings": {
@@ -3427,7 +3465,9 @@
         "pushNotifications": "Push обавештења",
         "pushNotificationsDescription": "Аларми са твојих сервера на овом телефону",
         "keepScreenOn": "Остави екран укљученим",
-        "keepScreenOnDescription": "Док је сесија отворена. Користи више батерије"
+        "keepScreenOnDescription": "Док је сесија отворена. Користи више батерије",
+        "outsideTheApp": "Иван апликације",
+        "outsideTheAppHint": "Live Activity, претрага и Скраћенице"
       },
       "sections": {
         "accountsAndSync": "Налози и синхронизација",
@@ -3851,6 +3891,16 @@
       "couldNotOpenThatSnippet": "Није могуће отворити тај фрагмент.",
       "thatHostNoLongerExists": "Тај хост више не постоји.",
       "couldNotOpenThatHost": "Не могу отворити овог хоста."
+    },
+    "systemRequests": {
+      "title": "Покренути „{{name}}“?",
+      "description": "Скраћеница жели да га покрене на {{host}}.",
+      "runOnce": "Покрени једном",
+      "always": "Увек покрени овај фрагмент",
+      "alwaysHint": "Скраћенице неће питати поново док се команда не промени. Можете поништити у Подешавањима, Поглед.",
+      "dontRun": "Не покрени",
+      "notAllowed": "Није дозвољено покретање.",
+      "asksForValues": "Овај фрагмент тражи вредности. Покрените га у Termix-у."
     }
   },
   "app": {

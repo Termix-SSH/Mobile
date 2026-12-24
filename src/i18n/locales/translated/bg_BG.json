@@ -422,7 +422,9 @@
       "connected": "Свързан",
       "reconnecting": "Повторно свързване",
       "failed": "Неуспешно",
-      "closed": "Затворен"
+      "closed": "Затворен",
+      "transfersRunning_one": "{{count}} трансфер",
+      "transfersRunning_other": "{{count}} трансфера"
     },
     "companionPane": {
       "resizeThePanel": "Промяна на размера на панела {{title}}"
@@ -547,6 +549,12 @@
     },
     "sideList": {
       "title": "Снипети и история"
+    },
+    "liveActivity": {
+      "session": "Сесия",
+      "transfers_one": "{{count}} трансфер",
+      "transfers_other": "{{count}} трансфера",
+      "paused": "На пауза. Отворете Termix, за да продължите"
     }
   },
   "shortcuts": {
@@ -2157,6 +2165,23 @@
       "asksNoMoreOnThis": "Вече няма да пита за това на това {{deviceWord}}. Можете да го изключите в раздела Терминал на хоста.",
       "notNow": "Не сега"
     },
+    "agentKeySheet": {
+      "title": "Разрешавате ли използването на вашия SSH ключ?",
+      "description": "{{host}} иска да подпише с ключа, който сте му препратили.",
+      "key": "Ключ",
+      "usedFor": "Използва се за",
+      "login": "Влизане като {{username}} на друг сървър",
+      "hostKey": "Ключ на този сървър: {{key}}",
+      "data": "Подписване на данни за {{namespace}}",
+      "unknown": "Неизвестно, заявката не може да бъде прочетена",
+      "timeout_one": "Отказано без отговор в рамките на {{count}} секунда.",
+      "timeout_other": "Отказано без отговор в рамките на {{count}} секунди.",
+      "waiting": "{{host}} иска да използва вашия SSH ключ. Отворете терминала му, за да отговорите.",
+      "once": "Разреши веднъж",
+      "session": "Разреши за тази сесия",
+      "sessionHint": "Няма да пита отново, докато сесията приключи.",
+      "refuse": "Откажи"
+    },
     "register": {
       "terminal": "Терминал",
       "terminalAndKeepalive": "Терминал и keepalive",
@@ -3221,6 +3246,16 @@
         "showSavedCommandsOnThe": "Показване на запазените команди на началния екран",
         "showCommandPreview": "Показване на преглед на командата",
         "showTheFirstLineOf": "Показване на първия ред от всяка команда"
+      },
+      "systemControl": {
+        "liveActivity": "Live Activity",
+        "liveActivityHint": "Отворени сесии и файлови трансфери на екрана за заключване и Dynamic Island",
+        "spotlight": "Хостове в търсенето",
+        "spotlightHint": "Намиране на хостове по име, адрес или таг в търсенето на iPhone",
+        "namesWithLock": "Имена на хостове при включена App Lock",
+        "namesWithLockHint": "Изключването крие имената от екрана за заключване и хостовете от търсенето",
+        "runsWithoutAsking": "Shortcuts го стартират без питане",
+        "askAgain": "Питай отново"
       }
     },
     "fileSettings": {
@@ -3407,7 +3442,9 @@
         "pushNotifications": "Push известия",
         "pushNotificationsDescription": "Известия от вашите сървъри на този телефон",
         "keepScreenOn": "Поддържане на екрана включен",
-        "keepScreenOnDescription": "Докато сесията е отворена. Използва повече батерия"
+        "keepScreenOnDescription": "Докато сесията е отворена. Използва повече батерия",
+        "outsideTheApp": "Извън приложението",
+        "outsideTheAppHint": "Live Activity, търсене и Shortcuts"
       },
       "sections": {
         "accountsAndSync": "Акаунти и синхронизация",
@@ -3825,6 +3862,16 @@
       "couldNotOpenThatSnippet": "Не можахме да отворим този фрагмент.",
       "thatHostNoLongerExists": "Този хост вече не съществува.",
       "couldNotOpenThatHost": "Не може да се отвори този хост."
+    },
+    "systemRequests": {
+      "title": "Да се стартира \"{{name}}\"?",
+      "description": "Една shortcut иска да го стартира на {{host}}.",
+      "runOnce": "Стартирай веднъж",
+      "always": "Винаги стартирай този snippet",
+      "alwaysHint": "Shortcuts няма да пита отново, докато командата не се промени. Можете да го промените в Настройки, Раздел \"Външни\".",
+      "dontRun": "Не стартирай",
+      "notAllowed": "Не е разрешено да се стартира.",
+      "asksForValues": "Този snippet изисква стойности. Стартирайте го в Termix вместо това."
     }
   },
   "app": {

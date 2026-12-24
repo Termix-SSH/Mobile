@@ -426,7 +426,11 @@
       "connected": "Povezano",
       "reconnecting": "Ponovno povezovanje",
       "failed": "Napaka",
-      "closed": "Zaprto"
+      "closed": "Zaprto",
+      "transfersRunning_one": "{{count}} prenos",
+      "transfersRunning_two": "{{count}} prenosa",
+      "transfersRunning_few": "{{count}} prenosi",
+      "transfersRunning_other": "{{count}} prenosov"
     },
     "companionPane": {
       "resizeThePanel": "Spremeni velikost plošče {{title}}"
@@ -551,6 +555,14 @@
     },
     "sideList": {
       "title": "Utripki in zgodovina"
+    },
+    "liveActivity": {
+      "session": "Seja",
+      "transfers_one": "{{count}} prenos",
+      "transfers_two": "{{count}} prenosa",
+      "transfers_few": "{{count}} prenosi",
+      "transfers_other": "{{count}} prenosov",
+      "paused": "Začasno ustavljeno. Odprite Termix za nadaljevanje."
     }
   },
   "shortcuts": {
@@ -2181,6 +2193,25 @@
       "asksNoMoreOnThis": "Na tej napravi {{deviceWord}} se ne bo več vprašalo. Izklopite to v zavihku Terminal gostitelja.",
       "notNow": "Ne zdaj"
     },
+    "agentKeySheet": {
+      "title": "Dovoliti uporabo vašega SSH ključa?",
+      "description": "{{host}} želi podpisati s ključem, ki ste ga posredovali nanj.",
+      "key": "Ključ",
+      "usedFor": "Uporabljen za",
+      "login": "Prijava kot {{username}} na drugem strežniku",
+      "hostKey": "Ključ tega strežnika: {{key}}",
+      "data": "Podpisovanje podatkov za {{namespace}}",
+      "unknown": "Neznano, zahteve ni bilo mogoče prebrati",
+      "timeout_one": "Zavrnjeno brez odgovora v {{count}} sekundi.",
+      "timeout_two": "Zavrnjeno brez odgovora v {{count}} sekundah.",
+      "timeout_few": "Zavrnjeno brez odgovora v {{count}} sekundah.",
+      "timeout_other": "Zavrnjeno brez odgovora v {{count}} sekundah.",
+      "waiting": "{{host}} želi uporabiti vaš SSH ključ. Odprite njegov terminal za odgovor.",
+      "once": "Dovoli enkrat",
+      "session": "Dovoli za to sejo",
+      "sessionHint": "Ne bo več vprašal, dokler seja ne konča.",
+      "refuse": "Zavrni"
+    },
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal in ohranjanje povezave",
@@ -3261,6 +3292,16 @@
         "showSavedCommandsOnThe": "Prikaži shranjene ukaze na domači zaslon",
         "showCommandPreview": "Prikaži predogled ukaza",
         "showTheFirstLineOf": "Prikaži prvo vrstico vsakega ukaza"
+      },
+      "systemControl": {
+        "liveActivity": "Aktivna dejavnost",
+        "liveActivityHint": "Odprte seje in prenosi datotek na zaklenjenem zaslonu in Dynamic Island",
+        "spotlight": "Gostitelji v iskanju",
+        "spotlightHint": "Poiščite gostitelje po imenu, naslovu ali oznaki v iskanju na iPhoneu",
+        "namesWithLock": "Imena gostiteljev, ko je vklopljena zaklenitev aplikacije",
+        "namesWithLockHint": "Izklop preprečuje prikaz imen na zaklenjenem zaslonu in gostiteljev v iskanju",
+        "runsWithoutAsking": "Bližnjice ga izvajajo brez vprašanja",
+        "askAgain": "Vprašaj znova"
       }
     },
     "fileSettings": {
@@ -3447,7 +3488,9 @@
         "pushNotifications": "Potisna obvestila",
         "pushNotificationsDescription": "Opozorila z vaših strežnikov na tem telefonu",
         "keepScreenOn": "Obdrži zaslon vklopljen",
-        "keepScreenOnDescription": "Medtem ko je seja odprta. Porabi več baterije"
+        "keepScreenOnDescription": "Medtem ko je seja odprta. Porabi več baterije",
+        "outsideTheApp": "Zunaj aplikacije",
+        "outsideTheAppHint": "Aktivna dejavnost, iskanje in bližnjice"
       },
       "sections": {
         "accountsAndSync": "Računi in sinhronizacija",
@@ -3877,6 +3920,16 @@
       "couldNotOpenThatSnippet": "Tega odlomka ni bilo mogoče odpreti.",
       "thatHostNoLongerExists": "Tega gostitelja ni več.",
       "couldNotOpenThatHost": "Tega gostitelja ni bilo mogoče odpreti."
+    },
+    "systemRequests": {
+      "title": "Izvesti \"{{name}}\"?",
+      "description": "Bližnjica želi izvesti ukaz na {{host}}.",
+      "runOnce": "Izvedi enkrat",
+      "always": "Vedno izvedi ta fragment",
+      "alwaysHint": "Bližnjice ne bodo več vprašale, dokler se ukaz ne spremeni. To lahko spremenite v Nastavitvah, pod Pogled.",
+      "dontRun": "Ne izvedi",
+      "notAllowed": "Izvedba ni bila dovoljena.",
+      "asksForValues": "Ta fragment zahteva vrednosti. Namesto tega ga izvedite v Termixu."
     }
   },
   "app": {

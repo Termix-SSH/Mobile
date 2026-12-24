@@ -420,7 +420,8 @@
       "connected": "Đã kết nối",
       "reconnecting": "Đang kết nối lại",
       "failed": "Thất bại",
-      "closed": "Đã đóng"
+      "closed": "Đã đóng",
+      "transfersRunning_other": "{{count}} chuyển dữ liệu"
     },
     "companionPane": {
       "resizeThePanel": "Điều chỉnh kích thước bảng {{title}}"
@@ -545,6 +546,11 @@
     },
     "sideList": {
       "title": "Mảnh lệnh và lịch sử"
+    },
+    "liveActivity": {
+      "session": "Phiên làm việc",
+      "transfers_other": "{{count}} chuyển dữ liệu",
+      "paused": "Đã tạm dừng. Mở Termix để tiếp tục"
     }
   },
   "shortcuts": {
@@ -2145,6 +2151,22 @@
       "asksNoMoreOnThis": "Không còn hỏi trên {{deviceWord}} này. Tắt tính năng này trong tab Terminal của máy chủ.",
       "notNow": "Không bây giờ"
     },
+    "agentKeySheet": {
+      "title": "Cho phép sử dụng khóa SSH của bạn?",
+      "description": "{{host}} muốn ký bằng khóa bạn đã chuyển tiếp đến nó.",
+      "key": "Khóa",
+      "usedFor": "Mục đích sử dụng",
+      "login": "Đăng nhập với tên {{username}} trên một máy chủ khác",
+      "hostKey": "Khóa của máy chủ đó: {{key}}",
+      "data": "Ký dữ liệu cho {{namespace}}",
+      "unknown": "Không xác định, không thể đọc yêu cầu",
+      "timeout_other": "Từ chối sau {{count}} giây không có phản hồi.",
+      "waiting": "{{host}} muốn sử dụng khóa SSH của bạn. Mở terminal của nó để trả lời.",
+      "once": "Cho phép một lần",
+      "session": "Cho phép trong phiên này",
+      "sessionHint": "Không hỏi lại cho đến khi phiên kết thúc.",
+      "refuse": "Từ chối"
+    },
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal và keepalive",
@@ -3201,6 +3223,16 @@
         "showSavedCommandsOnThe": "Hiển thị lệnh đã lưu trên màn hình chính",
         "showCommandPreview": "Hiển thị bản xem trước lệnh",
         "showTheFirstLineOf": "Hiển thị dòng đầu tiên của mỗi lệnh"
+      },
+      "systemControl": {
+        "liveActivity": "Hoạt động trực tiếp",
+        "liveActivityHint": "Hiển thị phiên làm việc và chuyển tập tin trên màn hình khóa và Dynamic Island",
+        "spotlight": "Máy chủ trong tìm kiếm",
+        "spotlightHint": "Tìm máy chủ theo tên, địa chỉ hoặc thẻ trong tính năng tìm kiếm của iPhone",
+        "namesWithLock": "Tên máy chủ khi bật Khóa ứng dụng",
+        "namesWithLockHint": "Tắt sẽ ẩn tên khỏi màn hình khóa và loại máy chủ khỏi kết quả tìm kiếm",
+        "runsWithoutAsking": "Phép tắt chạy ứng dụng mà không cần hỏi",
+        "askAgain": "Hỏi lại"
       }
     },
     "fileSettings": {
@@ -3387,7 +3419,9 @@
         "pushNotifications": "Thông báo đẩy",
         "pushNotificationsDescription": "Cảnh báo từ máy chủ của bạn trên điện thoại này",
         "keepScreenOn": "Giữ màn hình sáng",
-        "keepScreenOnDescription": "Khi phiên đang mở. Tiêu tốn nhiều pin hơn"
+        "keepScreenOnDescription": "Khi phiên đang mở. Tiêu tốn nhiều pin hơn",
+        "outsideTheApp": "Bên ngoài ứng dụng",
+        "outsideTheAppHint": "Hoạt động trực tiếp, tìm kiếm và Phép tắt"
       },
       "sections": {
         "accountsAndSync": "Tài khoản và đồng bộ",
@@ -3799,6 +3833,16 @@
       "couldNotOpenThatSnippet": "Không thể mở đoạn lệnh đó.",
       "thatHostNoLongerExists": "Máy chủ đó không còn tồn tại.",
       "couldNotOpenThatHost": "Không thể mở máy chủ đó."
+    },
+    "systemRequests": {
+      "title": "Chạy \"{{name}}\"?",
+      "description": "Một phép tắt muốn chạy nó trên {{host}}.",
+      "runOnce": "Chạy một lần",
+      "always": "Luôn chạy đoạn lệnh này",
+      "alwaysHint": "Phép tắt sẽ không hỏi lại cho đến khi lệnh thay đổi. Bạn có thể hủy trong Cài đặt, mục Xem.",
+      "dontRun": "Không chạy",
+      "notAllowed": "Không được phép chạy.",
+      "asksForValues": "Đoạn lệnh này yêu cầu nhập giá trị. Hãy chạy nó trong Termix thay vì ở đây."
     }
   },
   "app": {

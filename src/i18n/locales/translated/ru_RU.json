@@ -426,7 +426,11 @@
       "connected": "Подключено",
       "reconnecting": "Повторное подключение",
       "failed": "Ошибка",
-      "closed": "Закрыто"
+      "closed": "Закрыто",
+      "transfersRunning_one": "{{count}} передача",
+      "transfersRunning_few": "{{count}} передачи",
+      "transfersRunning_many": "{{count}} передач",
+      "transfersRunning_other": "{{count}} передач"
     },
     "companionPane": {
       "resizeThePanel": "Изменить размер панели {{title}}"
@@ -551,6 +555,14 @@
     },
     "sideList": {
       "title": "Сниппеты и история"
+    },
+    "liveActivity": {
+      "session": "Сессия",
+      "transfers_one": "{{count}} передача",
+      "transfers_few": "{{count}} передачи",
+      "transfers_many": "{{count}} передач",
+      "transfers_other": "{{count}} передач",
+      "paused": "Пауза. Откройте Termix, чтобы продолжить"
     }
   },
   "shortcuts": {
@@ -2181,6 +2193,25 @@
       "asksNoMoreOnThis": "Больше не спрашивать на этом {{deviceWord}}. Отключите это на вкладке Терминал хоста.",
       "notNow": "Не сейчас"
     },
+    "agentKeySheet": {
+      "title": "Разрешить использование вашего SSH-ключа?",
+      "description": "{{host}} хочет подписать данные с помощью ключа, который вы переслали ему.",
+      "key": "Ключ",
+      "usedFor": "Назначение",
+      "login": "Вход как {{username}} на другом сервере",
+      "hostKey": "Ключ этого сервера: {{key}}",
+      "data": "Подписание данных для {{namespace}}",
+      "unknown": "Неизвестно, запрос не удалось прочитать",
+      "timeout_one": "Отклонено без ответа через {{count}} секунду.",
+      "timeout_few": "Отклонено без ответа через {{count}} секунды.",
+      "timeout_many": "Отклонено без ответа через {{count}} секунд.",
+      "timeout_other": "Отклонено без ответа через {{count}} секунд.",
+      "waiting": "{{host}} хочет использовать ваш SSH-ключ. Откройте его терминал, чтобы ответить.",
+      "once": "Разрешить один раз",
+      "session": "Разрешить для этой сессии",
+      "sessionHint": "Больше не будет спрашивать до конца сессии.",
+      "refuse": "Отказать"
+    },
     "register": {
       "terminal": "Терминал",
       "terminalAndKeepalive": "Терминал и keepalive",
@@ -3261,6 +3292,16 @@
         "showSavedCommandsOnThe": "Показывать сохраненные команды на главном экране",
         "showCommandPreview": "Показывать превью команд",
         "showTheFirstLineOf": "Показывать первую строку каждой команды"
+      },
+      "systemControl": {
+        "liveActivity": "Live Activity",
+        "liveActivityHint": "Открытые сессии и передача файлов на экране блокировки и Dynamic Island",
+        "spotlight": "Серверы в поиске",
+        "spotlightHint": "Находите серверы по имени, адресу или тегу в поиске iPhone",
+        "namesWithLock": "Имена серверов при включённой блокировке приложения",
+        "namesWithLockHint": "При отключении имена не отображаются на экране блокировки, а серверы исключаются из поиска",
+        "runsWithoutAsking": "Сценарии запускают его без запроса",
+        "askAgain": "Спросить снова"
       }
     },
     "fileSettings": {
@@ -3447,7 +3488,9 @@
         "pushNotifications": "Push-уведомления",
         "pushNotificationsDescription": "Оповещения от ваших серверов на этом телефоне",
         "keepScreenOn": "Держать экран включенным",
-        "keepScreenOnDescription": "Пока открыта сессия. Увеличивает расход батареи"
+        "keepScreenOnDescription": "Пока открыта сессия. Увеличивает расход батареи",
+        "outsideTheApp": "За пределами приложения",
+        "outsideTheAppHint": "Live Activity, поиск и Сценарии"
       },
       "sections": {
         "accountsAndSync": "Учетные записи и синхронизация",
@@ -3877,6 +3920,16 @@
       "couldNotOpenThatSnippet": "Не удалось открыть этот сниппет.",
       "thatHostNoLongerExists": "Этот хост больше не существует.",
       "couldNotOpenThatHost": "Не удалось открыть этот хост."
+    },
+    "systemRequests": {
+      "title": "Выполнить «{{name}}»?",
+      "description": "Сценарий хочет выполнить его на {{host}}.",
+      "runOnce": "Выполнить один раз",
+      "always": "Всегда выполнять этот фрагмент",
+      "alwaysHint": "Сценарии больше не будут спрашивать, пока команда не изменится. Можно отменить в настройках, раздел «Внешний вид».",
+      "dontRun": "Не выполнять",
+      "notAllowed": "Выполнение не было разрешено.",
+      "asksForValues": "Этот фрагмент запрашивает значения. Выполните его в Termix."
     }
   },
   "app": {

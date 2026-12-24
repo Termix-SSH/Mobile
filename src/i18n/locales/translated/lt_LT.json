@@ -426,7 +426,11 @@
       "connected": "Prisijungta",
       "reconnecting": "Vėl prisijungiama",
       "failed": "Nepavyko",
-      "closed": "Uždaryta"
+      "closed": "Uždaryta",
+      "transfersRunning_one": "{{count}} perdavimas",
+      "transfersRunning_few": "{{count}} perdavimai",
+      "transfersRunning_many": "{{count}} perdavimų",
+      "transfersRunning_other": "{{count}} perdavimų"
     },
     "companionPane": {
       "resizeThePanel": "Keisti {{title}} skydelio dydį"
@@ -551,6 +555,14 @@
     },
     "sideList": {
       "title": "Ištraukos ir istorija"
+    },
+    "liveActivity": {
+      "session": "Sesija",
+      "transfers_one": "{{count}} perdavimas",
+      "transfers_few": "{{count}} perdavimai",
+      "transfers_many": "{{count}} perdavimų",
+      "transfers_other": "{{count}} perdavimų",
+      "paused": "Pristabdyta. Atidarykite „Termix“, kad tęstumėte"
     }
   },
   "shortcuts": {
@@ -2181,6 +2193,25 @@
       "asksNoMoreOnThis": "Šiame {{deviceWord}} daugiau nebeklaus. Išjunkite serveryje skirtuke „Terminalas“.",
       "notNow": "Ne dabar"
     },
+    "agentKeySheet": {
+      "title": "Leisti naudoti jūsų SSH raktą?",
+      "description": "{{host}} nori pasirašyti raktu, kurį jam nukreipėte.",
+      "key": "Raktas",
+      "usedFor": "Naudojama",
+      "login": "Prisijungiama kaip {{username}} prie kito serverio",
+      "hostKey": "To serverio raktas: {{key}}",
+      "data": "Duomenų pasirašymas skirtas {{namespace}}",
+      "unknown": "Nežinoma, užklausos nepavyko perskaityti",
+      "timeout_one": "Atmesta, nes per {{count}} sekundę nebuvo atsakymo.",
+      "timeout_few": "Atmesta, nes per {{count}} sekundes nebuvo atsakymo.",
+      "timeout_many": "Atmesta, nes per {{count}} sekundžių nebuvo atsakymo.",
+      "timeout_other": "Atmesta, nes per {{count}} sekundžių nebuvo atsakymo.",
+      "waiting": "{{host}} nori naudoti jūsų SSH raktą. Atidarykite jo terminalą, kad atsakytumėte.",
+      "once": "Leisti vieną kartą",
+      "session": "Leisti šiai sesijai",
+      "sessionHint": "Daugiau nebeklaus, kol baigsis ši sesija.",
+      "refuse": "Atmesti"
+    },
     "register": {
       "terminal": "Terminalas",
       "terminalAndKeepalive": "Terminalas ir ryšio palaikymas",
@@ -3261,6 +3292,16 @@
         "showSavedCommandsOnThe": "Rodyti išsaugotas komandas pradinio ekrane",
         "showCommandPreview": "Rodyti komandos peržiūrą",
         "showTheFirstLineOf": "Rodyti kiekvienos komandos pirmąją eilutę"
+      },
+      "systemControl": {
+        "liveActivity": "Tiesioginė veikla",
+        "liveActivityHint": "Atidarytos sesijos ir failų perdavimai užrakto ekrane ir „Dynamic Island“",
+        "spotlight": "Serveriai paieškoje",
+        "spotlightHint": "Raskite serverius pagal pavadinimą, adresą arba žymą „iPhone“ paieškoje",
+        "namesWithLock": "Serverių pavadinimai, kai įjungtas programos užraktas",
+        "namesWithLockHint": "Jei išjungta, pavadinimai nerodomi užrakto ekrane, o serveriai nepasiekiami per paiešką",
+        "runsWithoutAsking": "Komandos paleidžia ją neklausiant",
+        "askAgain": "Klausti dar kartą"
       }
     },
     "fileSettings": {
@@ -3447,7 +3488,9 @@
         "pushNotifications": "Stumiamieji pranešimai",
         "pushNotificationsDescription": "Pranešimai iš jūsų serverių šiame telefone",
         "keepScreenOn": "Laikyti ekraną įjungtą",
-        "keepScreenOnDescription": "Kai sesija atidaryta. Vartoja daugiau baterijos"
+        "keepScreenOnDescription": "Kai sesija atidaryta. Vartoja daugiau baterijos",
+        "outsideTheApp": "Už programos ribų",
+        "outsideTheAppHint": "Tiesioginė veikla, paieška ir komandos"
       },
       "sections": {
         "accountsAndSync": "Paskyros ir sinchronizavimas",
@@ -3877,6 +3920,16 @@
       "couldNotOpenThatSnippet": "Nepavyko atidaryti šios komandos.",
       "thatHostNoLongerExists": "Šio serverio nebėra.",
       "couldNotOpenThatHost": "Nepavyko atidaryti šio hosto."
+    },
+    "systemRequests": {
+      "title": "Paleisti „{{name}}“?",
+      "description": "Komanda nori ją paleisti serveryje {{host}}.",
+      "runOnce": "Paleisti vieną kartą",
+      "always": "Visada paleisti šį komandų fragmentą",
+      "alwaysHint": "Komandos daugiau nebeklaus, kol komanda nepasikeis. Tai galite pakeisti nustatymuose, skiltyje „Išvaizda“.",
+      "dontRun": "Nepaleisti",
+      "notAllowed": "Paleisti nebuvo leista.",
+      "asksForValues": "Šis komandų fragmentas prašo įvesti reikšmes. Vietoj to paleiskite jį „Termix“."
     }
   },
   "app": {

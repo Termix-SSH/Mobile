@@ -420,7 +420,8 @@
       "connected": "Terhubung",
       "reconnecting": "Menghubungkan ulang",
       "failed": "Gagal",
-      "closed": "Ditutup"
+      "closed": "Ditutup",
+      "transfersRunning_other": "{{count}} transfer"
     },
     "companionPane": {
       "resizeThePanel": "Ubah ukuran panel {{title}}"
@@ -545,6 +546,11 @@
     },
     "sideList": {
       "title": "Snippet dan riwayat"
+    },
+    "liveActivity": {
+      "session": "Sesi",
+      "transfers_other": "{{count}} transfer",
+      "paused": "Dijeda. Buka Termix untuk melanjutkan"
     }
   },
   "shortcuts": {
@@ -2145,6 +2151,22 @@
       "asksNoMoreOnThis": "Tidak akan bertanya lagi di {{deviceWord}} ini. Matikan di tab Terminal host.",
       "notNow": "Tidak sekarang"
     },
+    "agentKeySheet": {
+      "title": "Izinkan penggunaan kunci SSH Anda?",
+      "description": "{{host}} ingin menandatangani dengan kunci yang Anda teruskan kepadanya.",
+      "key": "Kunci",
+      "usedFor": "Digunakan untuk",
+      "login": "Masuk sebagai {{username}} di server lain",
+      "hostKey": "Kunci server tersebut: {{key}}",
+      "data": "Menandatangani data untuk {{namespace}}",
+      "unknown": "Tidak diketahui, permintaan tidak dapat dibaca",
+      "timeout_other": "Ditolak tanpa jawaban dalam {{count}} detik.",
+      "waiting": "{{host}} ingin menggunakan kunci SSH Anda. Buka terminalnya untuk menjawab.",
+      "once": "Izinkan sekali",
+      "session": "Izinkan untuk sesi ini",
+      "sessionHint": "Tidak akan bertanya lagi hingga sesi ini berakhir.",
+      "refuse": "Tolak"
+    },
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal dan keepalive",
@@ -3201,6 +3223,16 @@
         "showSavedCommandsOnThe": "Tampilkan perintah yang disimpan di layar beranda",
         "showCommandPreview": "Tampilkan pratinjau perintah",
         "showTheFirstLineOf": "Tampilkan baris pertama dari setiap perintah"
+      },
+      "systemControl": {
+        "liveActivity": "Live Activity",
+        "liveActivityHint": "Sesi terbuka dan transfer file di layar kunci dan Dynamic Island",
+        "spotlight": "Host di pencarian",
+        "spotlightHint": "Temukan host berdasarkan nama, alamat, atau tag di pencarian iPhone",
+        "namesWithLock": "Nama host saat App Lock aktif",
+        "namesWithLockHint": "Nonaktifkan untuk menyembunyikan nama dari layar kunci dan host dari pencarian",
+        "runsWithoutAsking": "Shortcuts menjalankannya tanpa bertanya",
+        "askAgain": "Tanya lagi"
       }
     },
     "fileSettings": {
@@ -3387,7 +3419,9 @@
         "pushNotifications": "Notifikasi push",
         "pushNotificationsDescription": "Peringatan dari server Anda di ponsel ini",
         "keepScreenOn": "Jaga layar tetap menyala",
-        "keepScreenOnDescription": "Saat sesi terbuka. Menggunakan lebih banyak baterai"
+        "keepScreenOnDescription": "Saat sesi terbuka. Menggunakan lebih banyak baterai",
+        "outsideTheApp": "Di luar aplikasi",
+        "outsideTheAppHint": "Live Activity, pencarian, dan Shortcuts"
       },
       "sections": {
         "accountsAndSync": "Akun dan sinkronisasi",
@@ -3799,6 +3833,16 @@
       "couldNotOpenThatSnippet": "Tidak dapat membuka cuplikan tersebut.",
       "thatHostNoLongerExists": "Host tersebut tidak lagi ada.",
       "couldNotOpenThatHost": "Tidak dapat membuka host tersebut."
+    },
+    "systemRequests": {
+      "title": "Jalankan \"{{name}}\"?",
+      "description": "Sebuah shortcut ingin menjalankannya di {{host}}.",
+      "runOnce": "Jalankan sekali",
+      "always": "Selalu jalankan snippet ini",
+      "alwaysHint": "Shortcuts tidak akan bertanya lagi hingga perintah berubah. Batalkan di Pengaturan, Tampilan.",
+      "dontRun": "Jangan jalankan",
+      "notAllowed": "Tidak diizinkan untuk dijalankan.",
+      "asksForValues": "Snippet ini meminta nilai. Jalankan di Termix saja."
     }
   },
   "app": {

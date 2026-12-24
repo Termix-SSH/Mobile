@@ -422,7 +422,9 @@
       "connected": "Συνδεδεμένο",
       "reconnecting": "Επανασύνδεση",
       "failed": "Αποτυχία",
-      "closed": "Κλειστό"
+      "closed": "Κλειστό",
+      "transfersRunning_one": "{{count}} μεταφορά",
+      "transfersRunning_other": "{{count}} μεταφορές"
     },
     "companionPane": {
       "resizeThePanel": "Αλλαγή μεγέθους του πίνακα {{title}}"
@@ -547,6 +549,12 @@
     },
     "sideList": {
       "title": "Αποσπάσματα και ιστορικό"
+    },
+    "liveActivity": {
+      "session": "Συνεδρία",
+      "transfers_one": "{{count}} μεταφορά",
+      "transfers_other": "{{count}} μεταφορές",
+      "paused": "Παύση. Ανοίξτε το Termix για να συνεχίσετε"
     }
   },
   "shortcuts": {
@@ -2157,6 +2165,23 @@
       "asksNoMoreOnThis": "Δεν θα ζητηθεί ξανά σε αυτή τη {{deviceWord}}. Απενεργοποιήστε το στην καρτέλα Terminal του υπολογιστή.",
       "notNow": "Όχι τώρα"
     },
+    "agentKeySheet": {
+      "title": "Να επιτραπεί η χρήση του SSH κλειδιού σας;",
+      "description": "Το {{host}} θέλει να υπογράψει με το κλειδί που του προώθησατε.",
+      "key": "Κλειδί",
+      "usedFor": "Χρησιμοποιείται για",
+      "login": "Σύνδεση ως {{username}} σε έναν άλλο διακομιστή",
+      "hostKey": "Κλειδί αυτού του διακομιστή: {{key}}",
+      "data": "Υπογραφή δεδομένων για {{namespace}}",
+      "unknown": "Άγνωστο, το αίτημα δεν μπόρεσε να διαβαστεί",
+      "timeout_one": "Αρνήθηκε χωρίς απάντηση σε {{count}} δευτερόλεπτο.",
+      "timeout_other": "Αρνήθηκε χωρίς απάντηση σε {{count}} δευτερόλεπτα.",
+      "waiting": "Το {{host}} θέλει να χρησιμοποιήσει το SSH κλειδί σας. Ανοίξτε τον τερματικό του για να απαντήσετε.",
+      "once": "Επιτρέψτε μία φορά",
+      "session": "Επιτρέψτε για αυτή τη συνεδρία",
+      "sessionHint": "Δεν θα ζητηθεί ξανά μέχρι να λήξει η συνεδρία.",
+      "refuse": "Απόρριψη"
+    },
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal και keepalive",
@@ -3221,6 +3246,16 @@
         "showSavedCommandsOnThe": "Εμφάνιση αποθηκευμένων εντολών στην αρχική οθόνη",
         "showCommandPreview": "Εμφάνιση προεπισκόπησης εντολής",
         "showTheFirstLineOf": "Εμφάνιση της πρώτης γραμμής κάθε εντολής"
+      },
+      "systemControl": {
+        "liveActivity": "Live Activity",
+        "liveActivityHint": "Ενεργές συνεδρίες και μεταφορές αρχείων στην οθόνη κλειδώματος και το Dynamic Island",
+        "spotlight": "Διακομιστές στην αναζήτηση",
+        "spotlightHint": "Βρείτε διακομιστές με όνομα, διεύθυνση ή ετικέτα στην αναζήτηση του iPhone",
+        "namesWithLock": "Ονόματα διακομιστών με ενεργοποιημένο το App Lock",
+        "namesWithLockHint": "Η απενεργοποίηση κρύβει τα ονόματα από την οθόνη κλειδώματος και τους διακομιστές από την αναζήτηση",
+        "runsWithoutAsking": "Τα Shortcuts το εκτελούν χωρίς ερώτηση",
+        "askAgain": "Ρώτα ξανά"
       }
     },
     "fileSettings": {
@@ -3407,7 +3442,9 @@
         "pushNotifications": "Ειδοποιήσεις push",
         "pushNotificationsDescription": "Ειδοποιήσεις από τους διακομιστές σας σε αυτό το τηλέφωνο",
         "keepScreenOn": "Διατήρηση της οθόνης ενεργής",
-        "keepScreenOnDescription": "Ενώ μια συνεδρία είναι ανοιχτή. Καταναλώνει περισσότερη μπαταρία"
+        "keepScreenOnDescription": "Ενώ μια συνεδρία είναι ανοιχτή. Καταναλώνει περισσότερη μπαταρία",
+        "outsideTheApp": "Εκτός της εφαρμογής",
+        "outsideTheAppHint": "Live Activity, αναζήτηση και Shortcuts"
       },
       "sections": {
         "accountsAndSync": "Λογαριασμοί και συγχρονισμός",
@@ -3825,6 +3862,16 @@
       "couldNotOpenThatSnippet": "Δεν ήταν δυνατή η άνοιγμα αυτού του αποσπάσματος.",
       "thatHostNoLongerExists": "Αυτός ο διακομιστής δεν υπάρχει πλέον.",
       "couldNotOpenThatHost": "Δεν ήταν δυνατή η άνοιγμα αυτού του host."
+    },
+    "systemRequests": {
+      "title": "Να εκτελεστεί το \"{{name}}\";",
+      "description": "Ένα shortcut θέλει να το εκτελέσει στο {{host}}.",
+      "runOnce": "Εκτέλεση μία φορά",
+      "always": "Να εκτελείται πάντα αυτό το snippet",
+      "alwaysHint": "Τα Shortcuts δεν θα ζητήσουν ξανά μέχρι να αλλάξει η εντολή. Αλλάξτε το στις Ρυθμίσεις, Εμφάνιση.",
+      "dontRun": "Μην εκτελέσεις",
+      "notAllowed": "Δεν επιτράπηκε η εκτέλεσή του.",
+      "asksForValues": "Αυτό το snippet ζητά τιμές. Εκτελέστε το στο Termix αντί για αυτό."
     }
   },
   "app": {

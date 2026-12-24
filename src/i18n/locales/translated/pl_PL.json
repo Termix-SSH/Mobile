@@ -426,7 +426,11 @@
       "connected": "Połączony",
       "reconnecting": "Ponowne łączenie",
       "failed": "Nieudane",
-      "closed": "Zamknięty"
+      "closed": "Zamknięty",
+      "transfersRunning_one": "{{count}} transfer",
+      "transfersRunning_few": "{{count}} transfery",
+      "transfersRunning_many": "{{count}} transferów",
+      "transfersRunning_other": "{{count}} transferów"
     },
     "companionPane": {
       "resizeThePanel": "Zmień rozmiar panelu {{title}}"
@@ -551,6 +555,14 @@
     },
     "sideList": {
       "title": "Fragmenty i historia"
+    },
+    "liveActivity": {
+      "session": "Sesja",
+      "transfers_one": "{{count}} transfer",
+      "transfers_few": "{{count}} transfery",
+      "transfers_many": "{{count}} transferów",
+      "transfers_other": "{{count}} transferów",
+      "paused": "Wstrzymano. Otwórz Termix, aby kontynuować"
     }
   },
   "shortcuts": {
@@ -2181,6 +2193,25 @@
       "asksNoMoreOnThis": "Nie będzie już pytać na tym {{deviceWord}}. Wyłącz to w zakładce Terminal hosta.",
       "notNow": "Nie teraz"
     },
+    "agentKeySheet": {
+      "title": "Zezwolić na użycie klucza SSH?",
+      "description": "{{host}} chce podpisać dane za pomocą klucza, który do niego przekierowałeś.",
+      "key": "Klucz",
+      "usedFor": "Używane do",
+      "login": "Logowanie jako {{username}} na innym serwerze",
+      "hostKey": "Klucz tego serwera: {{key}}",
+      "data": "Podpisywanie danych dla {{namespace}}",
+      "unknown": "Nieznane, nie udało się odczytać żądania",
+      "timeout_one": "Odrzucono bez odpowiedzi po {{count}} sekundzie.",
+      "timeout_few": "Odrzucono bez odpowiedzi po {{count}} sekundach.",
+      "timeout_many": "Odrzucono bez odpowiedzi po {{count}} sekundach.",
+      "timeout_other": "Odrzucono bez odpowiedzi po {{count}} sekundach.",
+      "waiting": "{{host}} chce użyć Twojego klucza SSH. Otwórz jego terminal, aby odpowiedzieć.",
+      "once": "Zezwól raz",
+      "session": "Zezwól w tej sesji",
+      "sessionHint": "Nie będzie pytać ponownie do końca tej sesji.",
+      "refuse": "Odrzuć"
+    },
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal i keepalive",
@@ -3261,6 +3292,16 @@
         "showSavedCommandsOnThe": "Wyświetlaj zapisane polecenia na ekranie głównym",
         "showCommandPreview": "Wyświetlaj podgląd polecenia",
         "showTheFirstLineOf": "Wyświetlaj pierwszą linię każdego polecenia"
+      },
+      "systemControl": {
+        "liveActivity": "Live Activity",
+        "liveActivityHint": "Otwarte sesje i transfery plików na ekranie blokady i Dynamic Island",
+        "spotlight": "Hosty w wyszukiwarce",
+        "spotlightHint": "Znajdź hosty po nazwie, adresie lub tagu w wyszukiwarce iPhone'a",
+        "namesWithLock": "Nazwy hostów przy włączonym blokadzie aplikacji",
+        "namesWithLockHint": "Wyłączenie ukrywa nazwy na ekranie blokady i hosty z wyszukiwarki",
+        "runsWithoutAsking": "Skróty uruchamiają go bez pytania",
+        "askAgain": "Zapytaj ponownie"
       }
     },
     "fileSettings": {
@@ -3447,7 +3488,9 @@
         "pushNotifications": "Powiadomienia push",
         "pushNotificationsDescription": "Alerty z Twoich serwerów na tym telefonie",
         "keepScreenOn": "Utrzymuj ekran włączony",
-        "keepScreenOnDescription": "Podczas gdy sesja jest otwarta. Zużywa więcej baterii"
+        "keepScreenOnDescription": "Podczas gdy sesja jest otwarta. Zużywa więcej baterii",
+        "outsideTheApp": "Na zewnątrz aplikacji",
+        "outsideTheAppHint": "Live Activity, wyszukiwarka i Skróty"
       },
       "sections": {
         "accountsAndSync": "Konta i synchronizacja",
@@ -3877,6 +3920,16 @@
       "couldNotOpenThatSnippet": "Nie udało się otworzyć tego fragmentu.",
       "thatHostNoLongerExists": "Ten host już nie istnieje.",
       "couldNotOpenThatHost": "Nie udało się otworzyć tego hosta."
+    },
+    "systemRequests": {
+      "title": "Uruchomić „{{name}}”?",
+      "description": "Skrót chce uruchomić go na {{host}}.",
+      "runOnce": "Uruchom raz",
+      "always": "Zawsze uruchomij ten fragment",
+      "alwaysHint": "Skróty nie będą pytać ponownie, dopóki polecenie się nie zmieni. Możesz to cofnąć w Ustawieniach, Wygląd.",
+      "dontRun": "Nie uruchamiaj",
+      "notAllowed": "Nie zezwolono na uruchomienie.",
+      "asksForValues": "Ten fragment prosi o wartości. Uruchom go w Termix."
     }
   },
   "app": {

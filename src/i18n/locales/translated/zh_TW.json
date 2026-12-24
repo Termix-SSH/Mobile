@@ -420,7 +420,8 @@
       "connected": "已連線",
       "reconnecting": "重新連線中",
       "failed": "失敗",
-      "closed": "已關閉"
+      "closed": "已關閉",
+      "transfersRunning_other": "{{count}} 個傳輸"
     },
     "companionPane": {
       "resizeThePanel": "調整 {{title}} 面板大小"
@@ -545,6 +546,11 @@
     },
     "sideList": {
       "title": "程式碼片段與歷史記錄"
+    },
+    "liveActivity": {
+      "session": "工作階段",
+      "transfers_other": "{{count}} 個傳輸",
+      "paused": "已暫停。開啟 Termix 以繼續"
     }
   },
   "shortcuts": {
@@ -2144,6 +2150,22 @@
       "asksNoMoreOnThis": "在此 {{deviceWord}} 上不再詢問。可在該主機的「終端機」分頁中關閉此功能。",
       "notNow": "現在不要"
     },
+    "agentKeySheet": {
+      "title": "允許使用您的 SSH 金鑰嗎？",
+      "description": "{{host}} 想要使用您轉發給它的金鑰進行簽署。",
+      "key": "金鑰",
+      "usedFor": "用途",
+      "login": "以 {{username}} 身分登入另一台伺服器",
+      "hostKey": "該伺服器的金鑰：{{key}}",
+      "data": "為 {{namespace}} 簽署資料",
+      "unknown": "未知，無法讀取請求",
+      "timeout_other": "在 {{count}} 秒內未獲回應，已拒絕。",
+      "waiting": "{{host}} 想要使用您的 SSH 金鑰。請開啟其終端機以回應。",
+      "once": "僅允許一次",
+      "session": "允許本次工作階段",
+      "sessionHint": "直到本次工作階段結束前，不再詢問。",
+      "refuse": "拒絕"
+    },
     "register": {
       "terminal": "終端機",
       "terminalAndKeepalive": "終端機與保持連線",
@@ -3200,6 +3222,16 @@
         "showSavedCommandsOnThe": "在主畫面上顯示已儲存的指令",
         "showCommandPreview": "顯示指令預覽",
         "showTheFirstLineOf": "顯示每個指令的第一行"
+      },
+      "systemControl": {
+        "liveActivity": "即時活動",
+        "liveActivityHint": "在鎖定畫面與動態島顯示開啟的工作階段與檔案傳輸",
+        "spotlight": "搜尋中的主機",
+        "spotlightHint": "在 iPhone 搜尋中透過名稱、位址或標籤尋找主機",
+        "namesWithLock": "開啟 App 鎖定時顯示主機名稱",
+        "namesWithLockHint": "關閉可避免主機名稱出現在鎖定畫面，並將主機排除於搜尋之外",
+        "runsWithoutAsking": "允許快捷指令未經詢問直接執行",
+        "askAgain": "再次詢問"
       }
     },
     "fileSettings": {
@@ -3386,7 +3418,9 @@
         "pushNotifications": "推送通知",
         "pushNotificationsDescription": "來自您伺服器的此手機警示",
         "keepScreenOn": "保持螢幕開啟",
-        "keepScreenOnDescription": "當工作階段開啟時。會消耗更多電量"
+        "keepScreenOnDescription": "當工作階段開啟時。會消耗更多電量",
+        "outsideTheApp": "App 外部",
+        "outsideTheAppHint": "即時活動、搜尋與快捷指令"
       },
       "sections": {
         "accountsAndSync": "帳戶與同步",
@@ -3798,6 +3832,16 @@
       "couldNotOpenThatSnippet": "無法開啟該程式碼片段。",
       "thatHostNoLongerExists": "該主機已不存在。",
       "couldNotOpenThatHost": "無法開啟該主機。"
+    },
+    "systemRequests": {
+      "title": "執行「{{name}}」嗎？",
+      "description": "一個快捷指令想要在 {{host}} 上執行它。",
+      "runOnce": "執行一次",
+      "always": "一律執行此程式碼片段",
+      "alwaysHint": "除非指令變更，否則快捷指令不會再詢問。您可以在「設定」>「外觀」中撤銷此設定。",
+      "dontRun": "不執行",
+      "notAllowed": "未獲允許執行。",
+      "asksForValues": "此程式碼片段需要輸入值。請改為在 Termix 中執行。"
     }
   },
   "app": {

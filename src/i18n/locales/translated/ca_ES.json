@@ -424,7 +424,10 @@
       "connected": "Connectat",
       "reconnecting": "Reconnectant",
       "failed": "Ha fallat",
-      "closed": "Tancat"
+      "closed": "Tancat",
+      "transfersRunning_one": "{{count}} transferència",
+      "transfersRunning_many": "{{count}} transferències",
+      "transfersRunning_other": "{{count}} transferències"
     },
     "companionPane": {
       "resizeThePanel": "Redimensiona el panell {{title}}"
@@ -549,6 +552,13 @@
     },
     "sideList": {
       "title": "Fragments i historial"
+    },
+    "liveActivity": {
+      "session": "Sessió",
+      "transfers_one": "{{count}} transferència",
+      "transfers_many": "{{count}} transferències",
+      "transfers_other": "{{count}} transferències",
+      "paused": "En pausa. Obre Termix per continuar"
     }
   },
   "shortcuts": {
@@ -2169,6 +2179,24 @@
       "asksNoMoreOnThis": "No preguntarà més en aquest {{deviceWord}}. Pots desactivar-ho a la pestanya Terminal de l'host.",
       "notNow": "Ara no"
     },
+    "agentKeySheet": {
+      "title": "Vols permetre l'ús de la teva clau SSH?",
+      "description": "{{host}} vol signar amb la clau que li has reenviat.",
+      "key": "Clau",
+      "usedFor": "Utilitzat per",
+      "login": "Iniciant sessió com a {{username}} en un altre servidor",
+      "hostKey": "Clau d'aquest servidor: {{key}}",
+      "data": "Signant dades per a {{namespace}}",
+      "unknown": "Desconegut, no s'ha pogut llegir la sol·licitud",
+      "timeout_one": "Refusat sense resposta en {{count}} segon.",
+      "timeout_many": "Refusat sense resposta en {{count}} segons.",
+      "timeout_other": "Refusat sense resposta en {{count}} segons.",
+      "waiting": "{{host}} vol utilitzar la teva clau SSH. Obre el terminal per respondre.",
+      "once": "Permetre una vegada",
+      "session": "Permetre per a aquesta sessió",
+      "sessionHint": "No preguntarà més fins que acabi aquesta sessió.",
+      "refuse": "Refusar"
+    },
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal i manteniment de connexió",
@@ -3241,6 +3269,16 @@
         "showSavedCommandsOnThe": "Mostra els comandaments desats a la pantalla d'inici",
         "showCommandPreview": "Mostra la vista prèvia del comandament",
         "showTheFirstLineOf": "Mostra la primera línia de cada comandament"
+      },
+      "systemControl": {
+        "liveActivity": "Activitat en directe",
+        "liveActivityHint": "Sessions obertes i transferències de fitxers a la pantalla de bloqueig i a la Dynamic Island",
+        "spotlight": "Amfitrions a la cerca",
+        "spotlightHint": "Troba amfitrions per nom, adreça o etiqueta a la cerca de l'iPhone",
+        "namesWithLock": "Noms d'amfitrió amb el bloqueig de l'aplicació activat",
+        "namesWithLockHint": "Desactivat manté els noms fora de la pantalla de bloqueig i els amfitrions fora de la cerca",
+        "runsWithoutAsking": "Les dreceres l'executen sense preguntar",
+        "askAgain": "Preguntar de nou"
       }
     },
     "fileSettings": {
@@ -3427,7 +3465,9 @@
         "pushNotifications": "Notificacions push",
         "pushNotificationsDescription": "Alertes dels teus servidors en aquest telèfon",
         "keepScreenOn": "Mantenir la pantalla encesa",
-        "keepScreenOnDescription": "Mentre hi hagi una sessió oberta. Consumeix més bateria"
+        "keepScreenOnDescription": "Mentre hi hagi una sessió oberta. Consumeix més bateria",
+        "outsideTheApp": "Fora de l'aplicació",
+        "outsideTheAppHint": "Activitat en directe, cerca i Dreceres"
       },
       "sections": {
         "accountsAndSync": "Comptes i sincronització",
@@ -3851,6 +3891,16 @@
       "couldNotOpenThatSnippet": "No s'ha pogut obrir aquest fragment.",
       "thatHostNoLongerExists": "Aquest servidor ja no existeix.",
       "couldNotOpenThatHost": "No s'ha pogut obrir aquest amfitrió."
+    },
+    "systemRequests": {
+      "title": "Vols executar «{{name}}»?",
+      "description": "Una drecera vol executar-lo a {{host}}.",
+      "runOnce": "Executar una vegada",
+      "always": "Executar sempre aquest fragment",
+      "alwaysHint": "Les dreceres no preguntaran de nou fins que el comandament canviï. Pots revertir-ho a Configuració, Mira.",
+      "dontRun": "No executar",
+      "notAllowed": "No s'ha permès l'execució.",
+      "asksForValues": "Aquest fragment demana valors. Executa'l a Termix en canvi."
     }
   },
   "app": {

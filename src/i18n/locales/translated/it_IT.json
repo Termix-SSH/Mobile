@@ -424,7 +424,10 @@
       "connected": "Connesso",
       "reconnecting": "Riconnessione in corso",
       "failed": "Fallito",
-      "closed": "Chiuso"
+      "closed": "Chiuso",
+      "transfersRunning_one": "{{count}} trasferimento",
+      "transfersRunning_many": "{{count}} trasferimenti",
+      "transfersRunning_other": "{{count}} trasferimenti"
     },
     "companionPane": {
       "resizeThePanel": "Ridimensiona il pannello {{title}}"
@@ -549,6 +552,13 @@
     },
     "sideList": {
       "title": "Comandi e cronologia"
+    },
+    "liveActivity": {
+      "session": "Sessione",
+      "transfers_one": "{{count}} trasferimento",
+      "transfers_many": "{{count}} trasferimenti",
+      "transfers_other": "{{count}} trasferimenti",
+      "paused": "In pausa. Apri Termix per continuare"
     }
   },
   "shortcuts": {
@@ -2169,6 +2179,24 @@
       "asksNoMoreOnThis": "Non chiederà più su questo {{deviceWord}}. Disabilitalo nella scheda Terminale dell'host.",
       "notNow": "Non ora"
     },
+    "agentKeySheet": {
+      "title": "Consentire l'uso della tua chiave SSH?",
+      "description": "{{host}} vuole firmare con la chiave che le hai inoltrato.",
+      "key": "Chiave",
+      "usedFor": "Utilizzato per",
+      "login": "Accesso come {{username}} su un altro server",
+      "hostKey": "Chiave di quel server: {{key}}",
+      "data": "Firma dei dati per {{namespace}}",
+      "unknown": "Sconosciuto, la richiesta non può essere letta",
+      "timeout_one": "Rifiutato senza risposta in {{count}} secondo.",
+      "timeout_many": "Rifiutato senza risposta in {{count}} secondi.",
+      "timeout_other": "Rifiutato senza risposta in {{count}} secondi.",
+      "waiting": "{{host}} vuole usare la tua chiave SSH. Apri il suo terminale per rispondere.",
+      "once": "Consenti una volta",
+      "session": "Consenti per questa sessione",
+      "sessionHint": "Non chiederà più fino alla fine di questa sessione.",
+      "refuse": "Rifiuta"
+    },
     "register": {
       "terminal": "Terminale",
       "terminalAndKeepalive": "Terminale e keepalive",
@@ -3241,6 +3269,16 @@
         "showSavedCommandsOnThe": "Mostra i comandi salvati nella schermata iniziale",
         "showCommandPreview": "Mostra anteprima comando",
         "showTheFirstLineOf": "Mostra la prima riga di ogni comando"
+      },
+      "systemControl": {
+        "liveActivity": "Attività in tempo reale",
+        "liveActivityHint": "Sessioni aperte e trasferimenti file sullo schermo di blocco e Dynamic Island",
+        "spotlight": "Host nella ricerca",
+        "spotlightHint": "Trova host per nome, indirizzo o tag nella ricerca dell'iPhone",
+        "namesWithLock": "Nomi host con Blocco app attivo",
+        "namesWithLockHint": "Se disattivato, i nomi non appaiono sullo schermo di blocco e gli host non sono nella ricerca",
+        "runsWithoutAsking": "Le scorciatoie lo eseguono senza chiedere",
+        "askAgain": "Chiedi di nuovo"
       }
     },
     "fileSettings": {
@@ -3427,7 +3465,9 @@
         "pushNotifications": "Notifiche push",
         "pushNotificationsDescription": "Avvisi dai tuoi server su questo telefono",
         "keepScreenOn": "Mantieni lo schermo acceso",
-        "keepScreenOnDescription": "Mentre una sessione è aperta. Consuma più batteria"
+        "keepScreenOnDescription": "Mentre una sessione è aperta. Consuma più batteria",
+        "outsideTheApp": "Fuori dall'app",
+        "outsideTheAppHint": "Attività in tempo reale, ricerca e Scorciatoie"
       },
       "sections": {
         "accountsAndSync": "Account e sincronizzazione",
@@ -3851,6 +3891,16 @@
       "couldNotOpenThatSnippet": "Impossibile aprire questo snippet.",
       "thatHostNoLongerExists": "Questo host non esiste più.",
       "couldNotOpenThatHost": "Impossibile aprire quell'host."
+    },
+    "systemRequests": {
+      "title": "Eseguire \"{{name}}\"?",
+      "description": "Una scorciatoia vuole eseguirlo su {{host}}.",
+      "runOnce": "Esegui una volta",
+      "always": "Esegui sempre questo snippet",
+      "alwaysHint": "Le scorciatoie non chiederanno più fino a quando il comando non cambia. Puoi revocarlo in Impostazioni, Aspetto.",
+      "dontRun": "Non eseguire",
+      "notAllowed": "Non è stato consentito l'esecuzione.",
+      "asksForValues": "Questo snippet richiede dei valori. Esegui invece in Termix."
     }
   },
   "app": {

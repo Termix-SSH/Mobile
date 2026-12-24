@@ -422,7 +422,9 @@
       "connected": "Verbunden",
       "reconnecting": "Verbindung wird wiederhergestellt",
       "failed": "Fehlgeschlagen",
-      "closed": "Geschlossen"
+      "closed": "Geschlossen",
+      "transfersRunning_one": "{{count}} Übertragung",
+      "transfersRunning_other": "{{count}} Übertragungen"
     },
     "companionPane": {
       "resizeThePanel": "{{title}}-Panel anpassen"
@@ -547,6 +549,12 @@
     },
     "sideList": {
       "title": "Snippets und Verlauf"
+    },
+    "liveActivity": {
+      "session": "Sitzung",
+      "transfers_one": "{{count}} Übertragung",
+      "transfers_other": "{{count}} Übertragungen",
+      "paused": "Pausiert. Öffne Termix, um fortzufahren."
     }
   },
   "shortcuts": {
@@ -2157,6 +2165,23 @@
       "asksNoMoreOnThis": "Fragt auf diesem {{deviceWord}} nicht mehr nach. Deaktivieren Sie dies im Terminal-Tab des Hosts.",
       "notNow": "Nicht jetzt"
     },
+    "agentKeySheet": {
+      "title": "SSH-Schlüssel verwenden erlauben?",
+      "description": "{{host}} möchte mit dem Schlüssel signieren, den du an ihn weitergeleitet hast.",
+      "key": "Schlüssel",
+      "usedFor": "Verwendet für",
+      "login": "Anmeldung als {{username}} auf einem anderen Server",
+      "hostKey": "Schlüssel dieses Servers: {{key}}",
+      "data": "Daten für {{namespace}} signieren",
+      "unknown": "Unbekannt, die Anfrage konnte nicht gelesen werden",
+      "timeout_one": "Abgelehnt, da keine Antwort innerhalb von {{count}} Sekunde.",
+      "timeout_other": "Abgelehnt, da keine Antwort innerhalb von {{count}} Sekunden.",
+      "waiting": "{{host}} möchte deinen SSH-Schlüssel verwenden. Öffne das Terminal, um zu antworten.",
+      "once": "Einmal erlauben",
+      "session": "Für diese Sitzung erlauben",
+      "sessionHint": "Wird nicht erneut gefragt, bis diese Sitzung endet.",
+      "refuse": "Ablehnen"
+    },
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal und Keepalive",
@@ -3221,6 +3246,16 @@
         "showSavedCommandsOnThe": "Gespeicherte Befehle auf dem Startbildschirm anzeigen",
         "showCommandPreview": "Befehlsvorschau anzeigen",
         "showTheFirstLineOf": "Die erste Zeile jedes Befehls anzeigen"
+      },
+      "systemControl": {
+        "liveActivity": "Live-Aktivität",
+        "liveActivityHint": "Offene Sitzungen und Dateiübertragungen auf dem Sperrbildschirm und der Dynamic Island anzeigen",
+        "spotlight": "Hosts in der Suche",
+        "spotlightHint": "Hosts nach Name, Adresse oder Tag in der iPhone-Suche finden",
+        "namesWithLock": "Hostnamen bei aktivem App-Lock",
+        "namesWithLockHint": "Deaktiviert: Namen werden nicht auf dem Sperrbildschirm angezeigt und Hosts nicht in der Suche",
+        "runsWithoutAsking": "Shortcuts führen es ohne Nachfrage aus",
+        "askAgain": "Erneut fragen"
       }
     },
     "fileSettings": {
@@ -3407,7 +3442,9 @@
         "pushNotifications": "Push-Benachrichtigungen",
         "pushNotificationsDescription": "Warnungen von deinen Servern auf diesem Telefon",
         "keepScreenOn": "Bildschirm eingeschaltet lassen",
-        "keepScreenOnDescription": "Während eine Sitzung offen ist. Verbraucht mehr Akku"
+        "keepScreenOnDescription": "Während eine Sitzung offen ist. Verbraucht mehr Akku",
+        "outsideTheApp": "Außerhalb der App",
+        "outsideTheAppHint": "Live-Aktivität, Suche und Shortcuts"
       },
       "sections": {
         "accountsAndSync": "Konten und Synchronisierung",
@@ -3825,6 +3862,16 @@
       "couldNotOpenThatSnippet": "Dieses Snippet konnte nicht geöffnet werden.",
       "thatHostNoLongerExists": "Dieser Host existiert nicht mehr.",
       "couldNotOpenThatHost": "Dieser Host konnte nicht geöffnet werden."
+    },
+    "systemRequests": {
+      "title": "\"{{name}}\" ausführen?",
+      "description": "Ein Shortcut möchte es auf {{host}} ausführen.",
+      "runOnce": "Einmal ausführen",
+      "always": "Diesen Snippet immer ausführen",
+      "alwaysHint": "Shortcuts fragen nicht erneut, bis sich der Befehl ändert. Kann in den Einstellungen unter „Suchen“ rückgängig gemacht werden.",
+      "dontRun": "Nicht ausführen",
+      "notAllowed": "Die Ausführung wurde nicht erlaubt.",
+      "asksForValues": "Dieser Snippet fragt nach Werten. Führe ihn stattdessen in Termix aus."
     }
   },
   "app": {

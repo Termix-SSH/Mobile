@@ -422,7 +422,9 @@
       "connected": "Gekoppel",
       "reconnecting": "Herkoppel tans",
       "failed": "Misluk",
-      "closed": "Gesluit"
+      "closed": "Gesluit",
+      "transfersRunning_one": "{{count}} oordrag",
+      "transfersRunning_other": "{{count}} oordragte"
     },
     "companionPane": {
       "resizeThePanel": "Verander die grootte van die {{title}}-paneel"
@@ -547,6 +549,12 @@
     },
     "sideList": {
       "title": "Sneppets en geskiedenis"
+    },
+    "liveActivity": {
+      "session": "Sessie",
+      "transfers_one": "{{count}} oordrag",
+      "transfers_other": "{{count}} oordragte",
+      "paused": "Gepouseer. Maak Termix oop om voort te gaan"
     }
   },
   "shortcuts": {
@@ -2157,6 +2165,23 @@
       "asksNoMoreOnThis": "Vra nie meer op hierdie {{deviceWord}} nie. Skakel dit af in die gasheer se Terminaal-oortjie.",
       "notNow": "Nie nou nie"
     },
+    "agentKeySheet": {
+      "title": "Toelaat dat jou SSH-sleutel gebruik word?",
+      "description": "{{host}} wil onderteken met die sleutel wat jy daaraan vorentoe gestuur het.",
+      "key": "Sleutel",
+      "usedFor": "Gebruik vir",
+      "login": "Aanmeld as {{username}} op ’n ander bediener",
+      "hostKey": "Sleutel van daardie bediener: {{key}}",
+      "data": "Onderteken data vir {{namespace}}",
+      "unknown": "Onbekend, die versoek kon nie gelees word nie",
+      "timeout_one": "Verwerp sonder ’n antwoord binne {{count}} sekonde.",
+      "timeout_other": "Verwerp sonder ’n antwoord binne {{count}} sekondes.",
+      "waiting": "{{host}} wil jou SSH-sleutel gebruik. Maak sy terminaal oop om te antwoord.",
+      "once": "Toelaat een keer",
+      "session": "Toelaat vir hierdie sessie",
+      "sessionHint": "Vra nie weer totdat hierdie sessie eindig nie.",
+      "refuse": "Weier"
+    },
     "register": {
       "terminal": "Terminaal",
       "terminalAndKeepalive": "Terminaal en keepalive",
@@ -3221,6 +3246,16 @@
         "showSavedCommandsOnThe": "Wys opgeslate opdragte op die tuis-skerm",
         "showCommandPreview": "Wys opdrag voorskou",
         "showTheFirstLineOf": "Wys die eerste lyn van elke opdrag"
+      },
+      "systemControl": {
+        "liveActivity": "Live Activity",
+        "liveActivityHint": "Oop sessies en lêer-oordragte op die slotskerm en Dynamic Island",
+        "spotlight": "Bedieners in soek",
+        "spotlightHint": "Vind bedieners volgens naam, adres of etiket in die iPhone se soekfunksie",
+        "namesWithLock": "Bedienername met App Lock aan",
+        "namesWithLockHint": "Af hou name weg van die slotskerm en bedieners uit soek",
+        "runsWithoutAsking": "Kortpaaie draai dit sonder om te vra",
+        "askAgain": "Vra weer"
       }
     },
     "fileSettings": {
@@ -3407,7 +3442,9 @@
         "pushNotifications": "Stootmeldings",
         "pushNotificationsDescription": "Waarskuwings van jou bedieners op hierdie foon",
         "keepScreenOn": "Hou die skerm aan",
-        "keepScreenOnDescription": "Terwyl 'n sessie oop is. Gebruik meer batterylewe"
+        "keepScreenOnDescription": "Terwyl 'n sessie oop is. Gebruik meer batterylewe",
+        "outsideTheApp": "Buite die app",
+        "outsideTheAppHint": "Live Activity, soek en Kortpaaie"
       },
       "sections": {
         "accountsAndSync": "Rekeninge en sinkronisering",
@@ -3825,6 +3862,16 @@
       "couldNotOpenThatSnippet": "Kon nie daardie fragment oopmaak nie.",
       "thatHostNoLongerExists": "Daardie gasheer bestaan nie meer nie.",
       "couldNotOpenThatHost": "Kon nie daardie gasheer oopmaak nie."
+    },
+    "systemRequests": {
+      "title": "Draai \"{{name}}\"?",
+      "description": "’n Kortpad wil dit op {{host}} draai.",
+      "runOnce": "Draai een keer",
+      "always": "Draai altyd hierdie snippet",
+      "alwaysHint": "Kortpaaie sal nie weer vra totdat die opdrag verander nie. Herstel dit in Instellings, Kyk.",
+      "dontRun": "Moenie draai nie",
+      "notAllowed": "Dit is nie toegelaat om te draai nie.",
+      "asksForValues": "Hierdie snippet vra vir waardes. Draai dit in Termix in plaas daarvan."
     }
   },
   "app": {

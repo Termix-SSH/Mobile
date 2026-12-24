@@ -422,7 +422,9 @@
       "connected": "कनेक्ट हुआ",
       "reconnecting": "फिर से कनेक्ट हो रहा है",
       "failed": "विफल",
-      "closed": "बंद"
+      "closed": "बंद",
+      "transfersRunning_one": "{{count}} ट्रांसफर",
+      "transfersRunning_other": "{{count}} ट्रांसफर"
     },
     "companionPane": {
       "resizeThePanel": "{{title}} पैनल का आकार बदलें"
@@ -547,6 +549,12 @@
     },
     "sideList": {
       "title": "स्निपेट और इतिहास"
+    },
+    "liveActivity": {
+      "session": "सत्र",
+      "transfers_one": "{{count}} ट्रांसफर",
+      "transfers_other": "{{count}} ट्रांसफर",
+      "paused": "रोका गया। जारी रखने के लिए Termix खोलें"
     }
   },
   "shortcuts": {
@@ -2157,6 +2165,23 @@
       "asksNoMoreOnThis": "इस {{deviceWord}} पर अब नहीं पूछेगा। होस्ट के टर्मिनल टैब में इसे बंद करें।",
       "notNow": "अभी नहीं"
     },
+    "agentKeySheet": {
+      "title": "क्या आपका SSH कुंजी का उपयोग करने की अनुमति दें?",
+      "description": "{{host}} उस कुंजी से हस्ताक्षर करना चाहता है जिसे आपने उसे फॉरवर्ड किया था।",
+      "key": "कुंजी",
+      "usedFor": "उपयोग",
+      "login": "एक अन्य सर्वर पर {{username}} के रूप में साइन इन करना",
+      "hostKey": "उस सर्वर की कुंजी: {{key}}",
+      "data": "{{namespace}} के लिए डेटा पर हस्ताक्षर करना",
+      "unknown": "अज्ञात, अनुरोध पढ़ा नहीं जा सका",
+      "timeout_one": "{{count}} सेकंड में जवाब न मिलने पर अस्वीकार किया गया।",
+      "timeout_other": "{{count}} सेकंड में जवाब न मिलने पर अस्वीकार किया गया।",
+      "waiting": "{{host}} आपकी SSH कुंजी का उपयोग करना चाहता है। जवाब देने के लिए उसका टर्मिनल खोलें।",
+      "once": "एक बार अनुमति दें",
+      "session": "इस सत्र के लिए अनुमति दें",
+      "sessionHint": "इस सत्र समाप्त होने तक फिर से नहीं पूछा जाएगा।",
+      "refuse": "अस्वीकार करें"
+    },
     "register": {
       "terminal": "टर्मिनल",
       "terminalAndKeepalive": "टर्मिनल और कीपअलाइव",
@@ -3221,6 +3246,16 @@
         "showSavedCommandsOnThe": "होम स्क्रीन पर सेव किए गए कमांड दिखाएं",
         "showCommandPreview": "कमांड पूर्वावलोकन दिखाएं",
         "showTheFirstLineOf": "प्रत्येक कमांड की पहली पंक्ति दिखाएं"
+      },
+      "systemControl": {
+        "liveActivity": "लाइव एक्टिविटी",
+        "liveActivityHint": "लॉक स्क्रीन और डायनामिक आइलैंड पर खुले सत्र और फ़ाइल ट्रांसफर",
+        "spotlight": "खोज में होस्ट",
+        "spotlightHint": "iPhone की खोज में नाम, पता या टैग से होस्ट खोजें",
+        "namesWithLock": "ऐप लॉक चालू होने पर होस्ट नाम",
+        "namesWithLockHint": "बंद रखने से लॉक स्क्रीन से नाम हट जाएंगे और खोज से होस्ट बाहर रहेंगे",
+        "runsWithoutAsking": "शॉर्टकट बिना पूछे इसे चलाते हैं",
+        "askAgain": "फिर से पूछें"
       }
     },
     "fileSettings": {
@@ -3407,7 +3442,9 @@
         "pushNotifications": "पुश नोटिफिकेशन",
         "pushNotificationsDescription": "इस फ़ोन पर आपके सर्वरों से अलर्ट",
         "keepScreenOn": "स्क्रीन को चालू रखें",
-        "keepScreenOnDescription": "जब तक एक सेशन खुला है। इससे अधिक बैटरी खपत होती है"
+        "keepScreenOnDescription": "जब तक एक सेशन खुला है। इससे अधिक बैटरी खपत होती है",
+        "outsideTheApp": "ऐप के बाहर",
+        "outsideTheAppHint": "लाइव एक्टिविटी, खोज और शॉर्टकट"
       },
       "sections": {
         "accountsAndSync": "खाते और सिंक",
@@ -3825,6 +3862,16 @@
       "couldNotOpenThatSnippet": "वह स्निपेट खोला नहीं जा सका।",
       "thatHostNoLongerExists": "वह होस्ट अब मौजूद नहीं है।",
       "couldNotOpenThatHost": "उस होस्ट को नहीं खोला जा सका।"
+    },
+    "systemRequests": {
+      "title": "\"{{name}}\" चलाएं?",
+      "description": "एक शॉर्टकट इसे {{host}} पर चलाना चाहता है।",
+      "runOnce": "एक बार चलाएं",
+      "always": "हमेशा यह स्निपेट चलाएं",
+      "alwaysHint": "कमांड बदलने तक शॉर्टकट फिर से नहीं पूछेंगे। सेटिंग्स, देखें में इसे वापस लें।",
+      "dontRun": "न चलाएं",
+      "notAllowed": "इसे चलाने की अनुमति नहीं थी।",
+      "asksForValues": "यह स्निपेट मानों के लिए पूछता है। इसके बजाय इसे Termix में चलाएं।"
     }
   },
   "app": {

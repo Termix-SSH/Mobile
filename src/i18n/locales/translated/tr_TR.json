@@ -422,7 +422,9 @@
       "connected": "Bağlandı",
       "reconnecting": "Tekrar bağlanıyor",
       "failed": "Başarısız",
-      "closed": "Kapalı"
+      "closed": "Kapalı",
+      "transfersRunning_one": "{{count}} aktarım",
+      "transfersRunning_other": "{{count}} aktarım"
     },
     "companionPane": {
       "resizeThePanel": "{{title}} panelini yeniden boyutlandır"
@@ -547,6 +549,12 @@
     },
     "sideList": {
       "title": "Kısa komutlar ve geçmiş"
+    },
+    "liveActivity": {
+      "session": "Oturum",
+      "transfers_one": "{{count}} aktarım",
+      "transfers_other": "{{count}} aktarım",
+      "paused": "Duraklatıldı. Devam etmek için Termix'i açın"
     }
   },
   "shortcuts": {
@@ -2157,6 +2165,23 @@
       "asksNoMoreOnThis": "Bu {{deviceWord}} üzerinde artık sormayacak. Sunucunun Terminal sekmesinden kapatın.",
       "notNow": "Şimdi değil"
     },
+    "agentKeySheet": {
+      "title": "SSH anahtarınızın kullanmasına izin verilsin mi?",
+      "description": "{{host}}, ona iletmiş olduğunuz anahtarla imza atmak istiyor.",
+      "key": "Anahtar",
+      "usedFor": "Kullanım amacı",
+      "login": "Başka bir sunucuda {{username}} olarak giriş yapılıyor",
+      "hostKey": "O sunucunun anahtarı: {{key}}",
+      "data": "{{namespace}} için veri imzalanıyor",
+      "unknown": "Bilinmiyor, istek okunamadı",
+      "timeout_one": "{{count}} saniye içinde yanıt verilmedi, reddedildi.",
+      "timeout_other": "{{count}} saniye içinde yanıt verilmedi, reddedildi.",
+      "waiting": "{{host}}, SSH anahtarınızı kullanmak istiyor. Yanıtlamak için terminalini açın.",
+      "once": "Bir kez izin ver",
+      "session": "Bu oturum için izin ver",
+      "sessionHint": "Bu oturum sonlanana kadar tekrar sorulmaz.",
+      "refuse": "Reddet"
+    },
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal ve bağlantıyı canlı tutma",
@@ -3221,6 +3246,16 @@
         "showSavedCommandsOnThe": "Ana ekranda kaydedilmiş komutları göster",
         "showCommandPreview": "Komut önizlemesini göster",
         "showTheFirstLineOf": "Her komutun ilk satırını göster"
+      },
+      "systemControl": {
+        "liveActivity": "Canlı Etkinlik",
+        "liveActivityHint": "Kilit ekranında ve Dynamic Island'da açık oturumlar ve dosya aktarımları",
+        "spotlight": "Aramada sunucular",
+        "spotlightHint": "iPhone aramasında sunucuları isim, adres veya etikete göre bulun",
+        "namesWithLock": "Uygulama Kilidi açıkken sunucu isimleri",
+        "namesWithLockHint": "Kapalıyken isimler kilit ekranında gizlenir ve sunucular aramadan çıkar",
+        "runsWithoutAsking": "Kısayollar sorulmadan çalıştırır",
+        "askAgain": "Tekrar sor"
       }
     },
     "fileSettings": {
@@ -3407,7 +3442,9 @@
         "pushNotifications": "Anlık bildirimler",
         "pushNotificationsDescription": "Bu telefonda sunucularınızdan gelen uyarılar",
         "keepScreenOn": "Ekranı açık tut",
-        "keepScreenOnDescription": "Bir oturum açıkken. Daha fazla pil kullanır"
+        "keepScreenOnDescription": "Bir oturum açıkken. Daha fazla pil kullanır",
+        "outsideTheApp": "Uygulama dışında",
+        "outsideTheAppHint": "Canlı Etkinlik, arama ve Kısayollar"
       },
       "sections": {
         "accountsAndSync": "Hesaplar ve senkronizasyon",
@@ -3825,6 +3862,16 @@
       "couldNotOpenThatSnippet": "Bu komut parçası açılamadı.",
       "thatHostNoLongerExists": "Bu sunucu artık mevcut değil.",
       "couldNotOpenThatHost": "Bu ana bilgisayar açılamadı."
+    },
+    "systemRequests": {
+      "title": "\"{{name}}\" çalıştırılsın mı?",
+      "description": "Bir kısayol bunu {{host}} üzerinde çalıştırmak istiyor.",
+      "runOnce": "Bir kez çalıştır",
+      "always": "Bu komut parçasını her zaman çalıştır",
+      "alwaysHint": "Komut değişene kadar kısayollar tekrar sormaz. Ayarlar > Görünüm bölümünden geri alabilirsiniz.",
+      "dontRun": "Çalıştırma",
+      "notAllowed": "Çalıştırmasına izin verilmedi.",
+      "asksForValues": "Bu komut parçası değerler istiyor. Bunun yerine Termix'te çalıştırın."
     }
   },
   "app": {

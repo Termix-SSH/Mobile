@@ -426,7 +426,11 @@
       "connected": "Pripojené",
       "reconnecting": "Znova sa pripája",
       "failed": "Zlyhalo",
-      "closed": "Ukončené"
+      "closed": "Ukončené",
+      "transfersRunning_one": "{{count}} prenos",
+      "transfersRunning_few": "{{count}} prenosy",
+      "transfersRunning_many": "{{count}} prenosov",
+      "transfersRunning_other": "{{count}} prenosov"
     },
     "companionPane": {
       "resizeThePanel": "Zmeniť veľkosť panela {{title}}"
@@ -551,6 +555,14 @@
     },
     "sideList": {
       "title": "Útržky a história"
+    },
+    "liveActivity": {
+      "session": "Relácia",
+      "transfers_one": "{{count}} prenos",
+      "transfers_few": "{{count}} prenosy",
+      "transfers_many": "{{count}} prenosov",
+      "transfers_other": "{{count}} prenosov",
+      "paused": "Pozastavené. Otvorte Termix pre pokračovanie"
     }
   },
   "shortcuts": {
@@ -2181,6 +2193,25 @@
       "asksNoMoreOnThis": "Už sa nebude pýtať na tomto {{deviceWord}}. Vypnite to v karte Terminál hostiteľa.",
       "notNow": "Nie teraz"
     },
+    "agentKeySheet": {
+      "title": "Povoliť použitie vášho SSH kľúča?",
+      "description": "{{host}} chce použiť kľúč, ktorý ste mu posunuli.",
+      "key": "Kľúč",
+      "usedFor": "Používané na",
+      "login": "Prihlasovanie ako {{username}} na inom serveri",
+      "hostKey": "Kľúč tohto servera: {{key}}",
+      "data": "Podpisovanie dát pre {{namespace}}",
+      "unknown": "Neznáme, požiadavku sa nepodarilo prečítať",
+      "timeout_one": "Odmietnuté bez odpovede za {{count}} sekundu.",
+      "timeout_few": "Odmietnuté bez odpovede za {{count}} sekundy.",
+      "timeout_many": "Odmietnuté bez odpovede za {{count}} sekúnd.",
+      "timeout_other": "Odmietnuté bez odpovede za {{count}} sekúnd.",
+      "waiting": "{{host}} chce použiť váš SSH kľúč. Otvorte jeho terminál pre odpoveď.",
+      "once": "Povoliť raz",
+      "session": "Povoliť pre túto reláciu",
+      "sessionHint": "Nebude sa pýtať znova, kým táto relácia neskončí.",
+      "refuse": "Odmietnuť"
+    },
     "register": {
       "terminal": "Terminál",
       "terminalAndKeepalive": "Terminál a keepalive",
@@ -3261,6 +3292,16 @@
         "showSavedCommandsOnThe": "Zobraziť uložené príkazy na domovskej obrazovke",
         "showCommandPreview": "Zobraziť náhľad príkazu",
         "showTheFirstLineOf": "Zobraziť prvý riadok každého príkazu"
+      },
+      "systemControl": {
+        "liveActivity": "Live Activity",
+        "liveActivityHint": "Otvorené relácie a prenosy súborov na zámke obrazovky a Dynamic Island",
+        "spotlight": "Hostitelia vo vyhľadávaní",
+        "spotlightHint": "Nájdite hostiteľov podľa mena, adresy alebo značky vo vyhľadávaní iPhone",
+        "namesWithLock": "Mená hostiteľov pri zapnutom App Lock",
+        "namesWithLockHint": "Vypnuté skryje mená na zámke obrazovky a hostiteľov z vyhľadávania",
+        "runsWithoutAsking": "Skratky ho spustia bez otázky",
+        "askAgain": "Pýtať sa znova"
       }
     },
     "fileSettings": {
@@ -3447,7 +3488,9 @@
         "pushNotifications": "Push notifikácie",
         "pushNotificationsDescription": "Upozornenia z vašich serverov na tomto telefóne",
         "keepScreenOn": "Nechať obrazovku zapnutú",
-        "keepScreenOnDescription": "Kým je relácia otvorená. Spotrebuje viac batérie"
+        "keepScreenOnDescription": "Kým je relácia otvorená. Spotrebuje viac batérie",
+        "outsideTheApp": "Mimo aplikácie",
+        "outsideTheAppHint": "Live Activity, vyhľadávanie a Skratky"
       },
       "sections": {
         "accountsAndSync": "Účty a synchronizácia",
@@ -3877,6 +3920,16 @@
       "couldNotOpenThatSnippet": "Nepodarilo sa otvoriť tento útržok.",
       "thatHostNoLongerExists": "Tento hostiteľ už neexistuje.",
       "couldNotOpenThatHost": "Tento hostiteľ sa nepodarilo otvoriť."
+    },
+    "systemRequests": {
+      "title": "Spustiť \"{{name}}\"?",
+      "description": "Skratka chce spustiť na {{host}}.",
+      "runOnce": "Spustiť raz",
+      "always": "Vždy spustiť tento snippet",
+      "alwaysHint": "Skratky sa nebudú pýtať znova, kým sa príkaz nezmení. Zmeňte to v Nastaveniach, Vzhľad.",
+      "dontRun": "Nespúšťať",
+      "notAllowed": "Nebolo povolené spustiť.",
+      "asksForValues": "Tento snippet sa pýta na hodnoty. Spustite ho namiesto toho v Termix."
     }
   },
   "app": {

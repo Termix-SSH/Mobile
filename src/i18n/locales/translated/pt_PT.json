@@ -424,7 +424,10 @@
       "connected": "Conectado",
       "reconnecting": "A reconectar",
       "failed": "Falhou",
-      "closed": "Fechado"
+      "closed": "Fechado",
+      "transfersRunning_one": "{{count}} transferência",
+      "transfersRunning_many": "{{count}} transferências",
+      "transfersRunning_other": "{{count}} transferências"
     },
     "companionPane": {
       "resizeThePanel": "Redimensionar o painel {{title}}"
@@ -549,6 +552,13 @@
     },
     "sideList": {
       "title": "Snippets e histórico"
+    },
+    "liveActivity": {
+      "session": "Sessão",
+      "transfers_one": "{{count}} transferência",
+      "transfers_many": "{{count}} transferências",
+      "transfers_other": "{{count}} transferências",
+      "paused": "Em pausa. Abra o Termix para continuar"
     }
   },
   "shortcuts": {
@@ -2169,6 +2179,24 @@
       "asksNoMoreOnThis": "Não pergunta mais neste {{deviceWord}}. Desative na separador Terminal do host.",
       "notNow": "Agora não"
     },
+    "agentKeySheet": {
+      "title": "Permitir o uso da sua chave SSH?",
+      "description": "{{host}} quer assinar com a chave que lhe foi encaminhada.",
+      "key": "Chave",
+      "usedFor": "Usado para",
+      "login": "A iniciar sessão como {{username}} num outro servidor",
+      "hostKey": "Chave desse servidor: {{key}}",
+      "data": "A assinar dados para {{namespace}}",
+      "unknown": "Desconhecido, o pedido não pôde ser lido",
+      "timeout_one": "Recusado sem resposta em {{count}} segundo.",
+      "timeout_many": "Recusado sem resposta em {{count}} segundos.",
+      "timeout_other": "Recusado sem resposta em {{count}} segundos.",
+      "waiting": "{{host}} quer usar a sua chave SSH. Abra o terminal para responder.",
+      "once": "Permitir uma vez",
+      "session": "Permitir nesta sessão",
+      "sessionHint": "Não pergunta mais até que esta sessão termine.",
+      "refuse": "Recusar"
+    },
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal e keepalive",
@@ -3241,6 +3269,16 @@
         "showSavedCommandsOnThe": "Mostrar comandos guardados no ecrã inicial",
         "showCommandPreview": "Mostrar pré-visualização do comando",
         "showTheFirstLineOf": "Mostrar a primeira linha de cada comando"
+      },
+      "systemControl": {
+        "liveActivity": "Atividade em direto",
+        "liveActivityHint": "Sessões abertas e transferências de ficheiros no ecrã de bloqueio e na Dynamic Island",
+        "spotlight": "Servidores na pesquisa",
+        "spotlightHint": "Encontre servidores por nome, endereço ou etiqueta na pesquisa do iPhone",
+        "namesWithLock": "Nomes de servidores com Bloqueio da App ativado",
+        "namesWithLockHint": "Desativado mantém os nomes fora do ecrã de bloqueio e os servidores fora da pesquisa",
+        "runsWithoutAsking": "Atalhos executam-no sem pedir",
+        "askAgain": "Perguntar novamente"
       }
     },
     "fileSettings": {
@@ -3427,7 +3465,9 @@
         "pushNotifications": "Notificações push",
         "pushNotificationsDescription": "Alertas dos seus servidores neste telemóvel",
         "keepScreenOn": "Manter o ecrã ligado",
-        "keepScreenOnDescription": "Enquanto uma sessão estiver aberta. Consome mais bateria"
+        "keepScreenOnDescription": "Enquanto uma sessão estiver aberta. Consome mais bateria",
+        "outsideTheApp": "Fora da app",
+        "outsideTheAppHint": "Atividade em direto, pesquisa e Atalhos"
       },
       "sections": {
         "accountsAndSync": "Contas e sincronização",
@@ -3851,6 +3891,16 @@
       "couldNotOpenThatSnippet": "Não foi possível abrir esse snippet.",
       "thatHostNoLongerExists": "Esse servidor já não existe.",
       "couldNotOpenThatHost": "Não foi possível abrir esse host."
+    },
+    "systemRequests": {
+      "title": "Executar \"{{name}}\"?",
+      "description": "Um atalho quer executá-lo em {{host}}.",
+      "runOnce": "Executar uma vez",
+      "always": "Executar sempre este snippet",
+      "alwaysHint": "Os atalhos não voltarão a perguntar até que o comando mude. Pode revogar nas Definições, Ver.",
+      "dontRun": "Não executar",
+      "notAllowed": "Não foi permitido executar.",
+      "asksForValues": "Este snippet pede valores. Execute-o no Termix em vez disso."
     }
   },
   "app": {

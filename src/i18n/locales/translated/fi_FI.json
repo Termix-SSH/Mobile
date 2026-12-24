@@ -422,7 +422,9 @@
       "connected": "Yhdistetty",
       "reconnecting": "Uudelleen yhdistetään",
       "failed": "Epäonnistui",
-      "closed": "Suljettu"
+      "closed": "Suljettu",
+      "transfersRunning_one": "{{count}} siirto",
+      "transfersRunning_other": "{{count}} siirtoa"
     },
     "companionPane": {
       "resizeThePanel": "Muuta {{title}}-paneelin kokoa"
@@ -547,6 +549,12 @@
     },
     "sideList": {
       "title": "Koodinpätkät ja historia"
+    },
+    "liveActivity": {
+      "session": "Istunto",
+      "transfers_one": "{{count}} siirto",
+      "transfers_other": "{{count}} siirtoa",
+      "paused": "Keskeytetty. Avaa Termix jatkaaksesi"
     }
   },
   "shortcuts": {
@@ -2157,6 +2165,23 @@
       "asksNoMoreOnThis": "Ei enää kysytä tässä {{deviceWord}}. Voit poistaa sen käytöstä isäntäpalvelimen Pääte-välilehdeltä.",
       "notNow": "Ei nyt"
     },
+    "agentKeySheet": {
+      "title": "Sallitaanko SSH-avaimen käyttö?",
+      "description": "{{host}} haluaa allekirjoittaa avaimella, jonka olet välittänyt sille.",
+      "key": "Avain",
+      "usedFor": "Käytetään",
+      "login": "Kirjautuminen käyttäjänä {{username}} toiselle palvelimelle",
+      "hostKey": "Palvelimen avain: {{key}}",
+      "data": "Allekirjoitetaan dataa nimeavaruudelle {{namespace}}",
+      "unknown": "Tuntematon, pyyntöä ei voitu lukea",
+      "timeout_one": "Hylätty, koska vastausta ei tullut {{count}} sekunnissa.",
+      "timeout_other": "Hylätty, koska vastausta ei tullut {{count}} sekunnissa.",
+      "waiting": "{{host}} haluaa käyttää SSH-avaimesi. Avaa sen pääte vastaaksesi.",
+      "once": "Salli kerran",
+      "session": "Salli tälle istunnolle",
+      "sessionHint": "Ei kysy enää, kunnes istunto päättyy.",
+      "refuse": "Kiellä"
+    },
     "register": {
       "terminal": "Pääte",
       "terminalAndKeepalive": "Pääte ja keepalive",
@@ -3221,6 +3246,16 @@
         "showSavedCommandsOnThe": "Näytä tallennetut komennot kotinäytöllä",
         "showCommandPreview": "Näytä komennon esikatselu",
         "showTheFirstLineOf": "Näytä kunkin komennon ensimmäinen rivi"
+      },
+      "systemControl": {
+        "liveActivity": "Live Activity",
+        "liveActivityHint": "Avoinna olevat istunnot ja tiedonsiirrot lukitusnäytöllä ja Dynamic Islandissa",
+        "spotlight": "Palvelimet hakutuloksissa",
+        "spotlightHint": "Etsi palvelimia nimellä, osoitteella tai tunnisteella iPhonen hakutoiminnolla",
+        "namesWithLock": "Palvelinten nimet, kun sovelluksen lukitus on päällä",
+        "namesWithLockHint": "Kun pois päältä, nimet eivät näy lukitusnäytöllä ja palvelimia ei löydy hakutuloksista",
+        "runsWithoutAsking": "Pikatoiminnot suorittavat sen kysymättä",
+        "askAgain": "Kysy uudelleen"
       }
     },
     "fileSettings": {
@@ -3407,7 +3442,9 @@
         "pushNotifications": "Push-ilmoitukset",
         "pushNotificationsDescription": "Palvelimesi hälytykset tällä puhelimella",
         "keepScreenOn": "Pidä näyttö päällä",
-        "keepScreenOnDescription": "Kun istunto on auki. Kuluttaa enemmän akkua"
+        "keepScreenOnDescription": "Kun istunto on auki. Kuluttaa enemmän akkua",
+        "outsideTheApp": "Sovelluksen ulkopuolella",
+        "outsideTheAppHint": "Live Activity, haku ja Pikatoiminnot"
       },
       "sections": {
         "accountsAndSync": "Tilit ja synkronointi",
@@ -3825,6 +3862,16 @@
       "couldNotOpenThatSnippet": "Tätä komentosnippetiä ei voitu avata.",
       "thatHostNoLongerExists": "Tätä palvelinta ei enää ole olemassa.",
       "couldNotOpenThatHost": "Tätä isäntää ei voitu avata."
+    },
+    "systemRequests": {
+      "title": "Suoritetaanko \"{{name}}\"?",
+      "description": "Pikatoiminto haluaa suorittaa sen palvelimella {{host}}.",
+      "runOnce": "Suorita kerran",
+      "always": "Suorita tämä komentosnippit aina",
+      "alwaysHint": "Pikatoiminnot eivät kysy enää, ennen kuin komento muuttuu. Voit peruuttaa Asetukset-kohtaan, Näytä.",
+      "dontRun": "Älä suorita",
+      "notAllowed": "Suorittaminen ei ollut sallittua.",
+      "asksForValues": "Tämä komentosnippit pyytää arvoja. Suorita se Termixissä sen sijaan."
     }
   },
   "app": {

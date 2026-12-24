@@ -424,7 +424,10 @@
       "connected": "Povezano",
       "reconnecting": "Ponovno povezivanje",
       "failed": "Neuspješno",
-      "closed": "Zatvoreno"
+      "closed": "Zatvoreno",
+      "transfersRunning_one": "{{count}} prijenos",
+      "transfersRunning_few": "{{count}} prijenosa",
+      "transfersRunning_other": "{{count}} prijenosa"
     },
     "companionPane": {
       "resizeThePanel": "Promijeni veličinu {{title}} panela"
@@ -549,6 +552,13 @@
     },
     "sideList": {
       "title": "Iscijeci i povijest"
+    },
+    "liveActivity": {
+      "session": "Sesija",
+      "transfers_one": "{{count}} prijenos",
+      "transfers_few": "{{count}} prijenosa",
+      "transfers_other": "{{count}} prijenosa",
+      "paused": "Pauzirano. Otvorite Termix za nastavak"
     }
   },
   "shortcuts": {
@@ -2169,6 +2179,24 @@
       "asksNoMoreOnThis": "Neće više pitati na ovom {{deviceWord}}. Isključite to na kartici Terminal hosta.",
       "notNow": "Ne sada"
     },
+    "agentKeySheet": {
+      "title": "Dopustiti korištenje vašeg SSH ključa?",
+      "description": "{{host}} želi potpisati ključem koji ste mu proslijedili.",
+      "key": "Ključ",
+      "usedFor": "Koristi se za",
+      "login": "Prijava kao {{username}} na drugom poslužitelju",
+      "hostKey": "Ključ tog poslužitelja: {{key}}",
+      "data": "Potpisivanje podataka za {{namespace}}",
+      "unknown": "Nepoznato, zahtjev se nije mogao pročitati",
+      "timeout_one": "Odbijeno bez odgovora u {{count}} sekundi.",
+      "timeout_few": "Odbijeno bez odgovora u {{count}} sekunde.",
+      "timeout_other": "Odbijeno bez odgovora u {{count}} sekundi.",
+      "waiting": "{{host}} želi koristiti vaš SSH ključ. Otvorite njegov terminal za odgovor.",
+      "once": "Dopusti jednom",
+      "session": "Dopusti za ovu sesiju",
+      "sessionHint": "Neće više pitati dok se sesija ne završi.",
+      "refuse": "Odbij"
+    },
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal i keepalive",
@@ -3241,6 +3269,16 @@
         "showSavedCommandsOnThe": "Prikaži spremljene naredbe na početnom zaslonu",
         "showCommandPreview": "Prikaži pregled naredbe",
         "showTheFirstLineOf": "Prikaži prvi redak svake naredbe"
+      },
+      "systemControl": {
+        "liveActivity": "Aktivna aktivnost",
+        "liveActivityHint": "Otvorene sesije i prijenosi datoteka na zaključanom zaslonu i Dynamic Islandu",
+        "spotlight": "Poslužitelji u pretraživanju",
+        "spotlightHint": "Pronađite poslužitelje po imenu, adresi ili oznaci u pretraživanju na iPhoneu",
+        "namesWithLock": "Imena poslužitelja s uključenim zaključavanjem aplikacije",
+        "namesWithLockHint": "Isključeno skriva imena s zaključanog zaslona i poslužitelje iz pretraživanja",
+        "runsWithoutAsking": "Prečaci ga pokreću bez pitanja",
+        "askAgain": "Pitaj ponovno"
       }
     },
     "fileSettings": {
@@ -3427,7 +3465,9 @@
         "pushNotifications": "Push obavijesti",
         "pushNotificationsDescription": "Upozorenja s vaših poslužitelja na ovom telefonu",
         "keepScreenOn": "Zadrži ekran uključenim",
-        "keepScreenOnDescription": "Dok je sesija otvorena. Troši više baterije"
+        "keepScreenOnDescription": "Dok je sesija otvorena. Troši više baterije",
+        "outsideTheApp": "Izvan aplikacije",
+        "outsideTheAppHint": "Aktivna aktivnost, pretraživanje i Prečaci"
       },
       "sections": {
         "accountsAndSync": "Računi i sinkronizacija",
@@ -3851,6 +3891,16 @@
       "couldNotOpenThatSnippet": "Nije moguće otvoriti taj isječak.",
       "thatHostNoLongerExists": "Taj poslužitelj više ne postoji.",
       "couldNotOpenThatHost": "Nije moguće otvoriti taj host."
+    },
+    "systemRequests": {
+      "title": "Pokrenuti „{{name}}“?",
+      "description": "Prečac želi pokrenuti na {{host}}.",
+      "runOnce": "Pokreni jednom",
+      "always": "Uvijek pokreni ovaj isječak",
+      "alwaysHint": "Prečaci više neće pitati dok se naredba ne promijeni. Poništite u Postavkama, Pregled.",
+      "dontRun": "Ne pokreći",
+      "notAllowed": "Pokretanje nije bilo dopušteno.",
+      "asksForValues": "Ovaj isječak traži vrijednosti. Pokrenite ga u Termixu."
     }
   },
   "app": {

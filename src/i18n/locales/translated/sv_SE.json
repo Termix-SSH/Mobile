@@ -422,7 +422,9 @@
       "connected": "Ansluten",
       "reconnecting": "Återansluter",
       "failed": "Misslyckades",
-      "closed": "Stängd"
+      "closed": "Stängd",
+      "transfersRunning_one": "{{count}} överföring",
+      "transfersRunning_other": "{{count}} överföringar"
     },
     "companionPane": {
       "resizeThePanel": "Ändra storlek på {{title}}-panelen"
@@ -547,6 +549,12 @@
     },
     "sideList": {
       "title": "Snippets och historik"
+    },
+    "liveActivity": {
+      "session": "Session",
+      "transfers_one": "{{count}} överföring",
+      "transfers_other": "{{count}} överföringar",
+      "paused": "Pausad. Öppna Termix för att fortsätta"
     }
   },
   "shortcuts": {
@@ -2157,6 +2165,23 @@
       "asksNoMoreOnThis": "Frågar inte längre på denna {{deviceWord}}. Stäng av det i värdens flik Terminal.",
       "notNow": "Inte nu"
     },
+    "agentKeySheet": {
+      "title": "Tillåt användning av din SSH-nyckel?",
+      "description": "{{host}} vill signera med nyckeln du vidarebefordrade till den.",
+      "key": "Nyckel",
+      "usedFor": "Används för",
+      "login": "Loggar in som {{username}} på en annan server",
+      "hostKey": "Nyckel för den servern: {{key}}",
+      "data": "Signerar data för {{namespace}}",
+      "unknown": "Okänd, begäran kunde inte läsas",
+      "timeout_one": "Avvisat utan svar efter {{count}} sekund.",
+      "timeout_other": "Avvisat utan svar efter {{count}} sekunder.",
+      "waiting": "{{host}} vill använda din SSH-nyckel. Öppna dess terminal för att svara.",
+      "once": "Tillåt en gång",
+      "session": "Tillåt för denna session",
+      "sessionHint": "Frågar inte igen förrän sessionen avslutas.",
+      "refuse": "Avvisa"
+    },
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal och keepalive",
@@ -3221,6 +3246,16 @@
         "showSavedCommandsOnThe": "Visa sparade kommandon på startsidan",
         "showCommandPreview": "Visa förhandsgranskning av kommando",
         "showTheFirstLineOf": "Visa den första raden i varje kommando"
+      },
+      "systemControl": {
+        "liveActivity": "Live Activity",
+        "liveActivityHint": "Öppna sessioner och filöverföringar på låsskärmen och Dynamic Island",
+        "spotlight": "Värdar i sökningen",
+        "spotlightHint": "Hitta värdar efter namn, adress eller tagg i iPhone:s sökfunktion",
+        "namesWithLock": "Värdnamn när App-lås är på",
+        "namesWithLockHint": "När det är avstängt visas inte namnen på låsskärmen och värdarna visas inte i sökningen",
+        "runsWithoutAsking": "Genvägar kör det utan att fråga",
+        "askAgain": "Fråga igen"
       }
     },
     "fileSettings": {
@@ -3407,7 +3442,9 @@
         "pushNotifications": "Push-meddelanden",
         "pushNotificationsDescription": "Varningar från dina servrar på denna telefon",
         "keepScreenOn": "Håll skärmen på",
-        "keepScreenOnDescription": "När en session är öppen. Använder mer batteri"
+        "keepScreenOnDescription": "När en session är öppen. Använder mer batteri",
+        "outsideTheApp": "Utanför appen",
+        "outsideTheAppHint": "Live Activity, sökning och Genvägar"
       },
       "sections": {
         "accountsAndSync": "Konton och synkronisering",
@@ -3825,6 +3862,16 @@
       "couldNotOpenThatSnippet": "Kunde inte öppna den kodsnutten.",
       "thatHostNoLongerExists": "Den värd finns inte längre.",
       "couldNotOpenThatHost": "Kunde inte öppna den värd."
+    },
+    "systemRequests": {
+      "title": "Kör \"{{name}}\"?",
+      "description": "En genväg vill köra det på {{host}}.",
+      "runOnce": "Kör en gång",
+      "always": "Kör alltid detta kommando",
+      "alwaysHint": "Genvägar frågar inte igen förrän kommandot ändras. Ångra i Inställningar, Utseende.",
+      "dontRun": "Kör inte",
+      "notAllowed": "Det fick inte köras.",
+      "asksForValues": "Detta kommando frågar efter värden. Kör det i Termix istället."
     }
   },
   "app": {

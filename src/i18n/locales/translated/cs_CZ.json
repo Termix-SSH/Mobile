@@ -426,7 +426,11 @@
       "connected": "Připojeno",
       "reconnecting": "Znovu připojování",
       "failed": "Selhalo",
-      "closed": "Uzavřeno"
+      "closed": "Uzavřeno",
+      "transfersRunning_one": "{{count}} přenos",
+      "transfersRunning_few": "{{count}} přenosy",
+      "transfersRunning_many": "{{count}} přenosů",
+      "transfersRunning_other": "{{count}} přenosů"
     },
     "companionPane": {
       "resizeThePanel": "Změnit velikost panelu {{title}}"
@@ -551,6 +555,14 @@
     },
     "sideList": {
       "title": "Úkazy a historie"
+    },
+    "liveActivity": {
+      "session": "Relace",
+      "transfers_one": "{{count}} přenos",
+      "transfers_few": "{{count}} přenosy",
+      "transfers_many": "{{count}} přenosů",
+      "transfers_other": "{{count}} přenosů",
+      "paused": "Pozastaveno. Otevřete Termix pro pokračování."
     }
   },
   "shortcuts": {
@@ -2181,6 +2193,25 @@
       "asksNoMoreOnThis": "Na tomto {{deviceWord}} se již neptá. Vypněte to na kartě Terminál hostitele.",
       "notNow": "Nyní ne"
     },
+    "agentKeySheet": {
+      "title": "Povolit použití vašeho SSH klíče?",
+      "description": "{{host}} chce podepsat pomocí klíče, který jste mu předali.",
+      "key": "Klíč",
+      "usedFor": "Použito pro",
+      "login": "Přihlašování jako {{username}} na jiném serveru",
+      "hostKey": "Klíč tohoto serveru: {{key}}",
+      "data": "Podepisování dat pro {{namespace}}",
+      "unknown": "Neznámé, požadavek se nepodařilo přečíst",
+      "timeout_one": "Odmítnuto bez odpovědi za {{count}} sekundu.",
+      "timeout_few": "Odmítnuto bez odpovědi za {{count}} sekundy.",
+      "timeout_many": "Odmítnuto bez odpovědi za {{count}} sekund.",
+      "timeout_other": "Odmítnuto bez odpovědi za {{count}} sekund.",
+      "waiting": "{{host}} chce použít váš SSH klíč. Otevřete jeho terminál pro odpověď.",
+      "once": "Povolit jednou",
+      "session": "Povolit pro tuto relaci",
+      "sessionHint": "Neptá se znovu, dokud tato relace neskončí.",
+      "refuse": "Odmítnout"
+    },
     "register": {
       "terminal": "Terminál",
       "terminalAndKeepalive": "Terminál a keepalive",
@@ -3261,6 +3292,16 @@
         "showSavedCommandsOnThe": "Zobrazit uložené příkazy na domovské obrazovce",
         "showCommandPreview": "Zobrazit náhled příkazu",
         "showTheFirstLineOf": "Zobrazit první řádek každého příkazu"
+      },
+      "systemControl": {
+        "liveActivity": "Live Activity",
+        "liveActivityHint": "Otevřené relace a přenosy souborů na zamykací obrazovce a Dynamic Island",
+        "spotlight": "Hostitelé ve vyhledávání",
+        "spotlightHint": "Najděte hostitele podle názvu, adresy nebo štítku ve vyhledávání iPhone",
+        "namesWithLock": "Názvy hostitelů při zapnutém App Lock",
+        "namesWithLockHint": "Vypnuto skryje názvy na zamykací obrazovce a hostitele z vyhledávání",
+        "runsWithoutAsking": "Zkratky jej spouští bez dotazu",
+        "askAgain": "Zeptat se znovu"
       }
     },
     "fileSettings": {
@@ -3447,7 +3488,9 @@
         "pushNotifications": "Push notifikace",
         "pushNotificationsDescription": "Upozornění z vašich serverů na tomto telefonu",
         "keepScreenOn": "Nechat obrazovku zapnutou",
-        "keepScreenOnDescription": "Během otevřené relace. Spotřebovává více baterie"
+        "keepScreenOnDescription": "Během otevřené relace. Spotřebovává více baterie",
+        "outsideTheApp": "Mimo aplikaci",
+        "outsideTheAppHint": "Live Activity, vyhledávání a zkratky"
       },
       "sections": {
         "accountsAndSync": "Účty a synchronizace",
@@ -3877,6 +3920,16 @@
       "couldNotOpenThatSnippet": "Nelze otevřít tento úryvek.",
       "thatHostNoLongerExists": "Tento hostitel již neexistuje.",
       "couldNotOpenThatHost": "Tento hostitel se nepodařilo otevřít."
+    },
+    "systemRequests": {
+      "title": "Spustit „{{name}}“?",
+      "description": "Zkratka chce spustit na {{host}}.",
+      "runOnce": "Spustit jednou",
+      "always": "Vždy spustit tento snippet",
+      "alwaysHint": "Zkratky se nebudou ptát znovu, dokud se příkaz nezmění. Zrušit v Nastavení, Vzhled.",
+      "dontRun": "Nespouštět",
+      "notAllowed": "Spouštění nebylo povoleno.",
+      "asksForValues": "Tento snippet vyžaduje hodnoty. Spusťte jej místo toho v Termix."
     }
   },
   "app": {

@@ -422,7 +422,9 @@
       "connected": "Koblet til",
       "reconnecting": "Kobler til på nytt",
       "failed": "Mislyktes",
-      "closed": "Lukket"
+      "closed": "Lukket",
+      "transfersRunning_one": "{{count}} overføring",
+      "transfersRunning_other": "{{count}} overføringer"
     },
     "companionPane": {
       "resizeThePanel": "Endre størrelse på {{title}}-panelet"
@@ -547,6 +549,12 @@
     },
     "sideList": {
       "title": "Snippets og historikk"
+    },
+    "liveActivity": {
+      "session": "Økt",
+      "transfers_one": "{{count}} overføring",
+      "transfers_other": "{{count}} overføringer",
+      "paused": "Satt på pause. Åpne Termix for å fortsette"
     }
   },
   "shortcuts": {
@@ -2157,6 +2165,23 @@
       "asksNoMoreOnThis": "Spør ikke lenger på denne {{deviceWord}}. Slå det av i vertens Terminal-fane.",
       "notNow": "Ikke nå"
     },
+    "agentKeySheet": {
+      "title": "Tillat bruk av SSH-nøkkelen din?",
+      "description": "{{host}} vil signere med nøkkelen du har videresendt til den.",
+      "key": "Nøkkel",
+      "usedFor": "Brukes til",
+      "login": "Logger på som {{username}} på en annen tjener",
+      "hostKey": "Nøkkel for den tjeneren: {{key}}",
+      "data": "Signerer data for {{namespace}}",
+      "unknown": "Ukjent, forespørselen kunne ikke leses",
+      "timeout_one": "Avvist uten svar etter {{count}} sekund.",
+      "timeout_other": "Avvist uten svar etter {{count}} sekunder.",
+      "waiting": "{{host}} vil bruke SSH-nøkkelen din. Åpne terminalen for å svare.",
+      "once": "Tillat én gang",
+      "session": "Tillat for denne økten",
+      "sessionHint": "Spør ikke igjen før denne økten er over.",
+      "refuse": "Avvis"
+    },
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal og keepalive",
@@ -3221,6 +3246,16 @@
         "showSavedCommandsOnThe": "Vis lagrede kommandoer på hjemmeskjermen",
         "showCommandPreview": "Vis forhåndsvisning av kommando",
         "showTheFirstLineOf": "Vis første linje i hver kommando"
+      },
+      "systemControl": {
+        "liveActivity": "Live Activity",
+        "liveActivityHint": "Åpne økter og filoverføringer på låseskjermen og Dynamic Island",
+        "spotlight": "Tjenere i søk",
+        "spotlightHint": "Finn tjenere etter navn, adresse eller etikett i iPhone-søket",
+        "namesWithLock": "Tjenernavn når App-lås er på",
+        "namesWithLockHint": "Når den er avskrudd, vises ikke navnene på låseskjermen, og tjenere vises ikke i søk",
+        "runsWithoutAsking": "Snarveier kjører den uten å spørre",
+        "askAgain": "Spør igjen"
       }
     },
     "fileSettings": {
@@ -3407,7 +3442,9 @@
         "pushNotifications": "Push-varsler",
         "pushNotificationsDescription": "Varsler fra serverene dine på denne telefonen",
         "keepScreenOn": "Hold skjermen på",
-        "keepScreenOnDescription": "Mens en økt er åpen. Bruker mer batteri"
+        "keepScreenOnDescription": "Mens en økt er åpen. Bruker mer batteri",
+        "outsideTheApp": "Utenfor appen",
+        "outsideTheAppHint": "Live Activity, søk og Snarveier"
       },
       "sections": {
         "accountsAndSync": "Kontoer og synkronisering",
@@ -3825,6 +3862,16 @@
       "couldNotOpenThatSnippet": "Kunne ikke åpne utdraget.",
       "thatHostNoLongerExists": "Verten finnes ikke lenger.",
       "couldNotOpenThatHost": "Kunne ikke åpne den verten."
+    },
+    "systemRequests": {
+      "title": "Kjør «{{name}}»?",
+      "description": "En snarvei vil kjøre den på {{host}}.",
+      "runOnce": "Kjør én gang",
+      "always": "Kjør alltid dette kommandoutdraget",
+      "alwaysHint": "Snarveier spør ikke igjen før kommandoen endres. Du kan reversere dette i Innstillinger, Se.",
+      "dontRun": "Ikke kjør",
+      "notAllowed": "Den fikk ikke tillatelse til å kjøre.",
+      "asksForValues": "Dette kommandoutdraget ber om verdier. Kjør det i Termix i stedet."
     }
   },
   "app": {

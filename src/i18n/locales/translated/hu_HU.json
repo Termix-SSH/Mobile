@@ -422,7 +422,9 @@
       "connected": "Csatlakoztatva",
       "reconnecting": "Újracsatlakozás",
       "failed": "Sikertelen",
-      "closed": "Bezárva"
+      "closed": "Bezárva",
+      "transfersRunning_one": "{{count}} átvitel",
+      "transfersRunning_other": "{{count}} átvitel"
     },
     "companionPane": {
       "resizeThePanel": "{{title}} panel átméretezése"
@@ -547,6 +549,12 @@
     },
     "sideList": {
       "title": "Kódvázlatok és előzmények"
+    },
+    "liveActivity": {
+      "session": "Munkamenet",
+      "transfers_one": "{{count}} átvitel",
+      "transfers_other": "{{count}} átvitel",
+      "paused": "Szüneteltetve. Nyisd meg a Termixet a folytatáshoz"
     }
   },
   "shortcuts": {
@@ -2157,6 +2165,23 @@
       "asksNoMoreOnThis": "Ezentúl nem kérdez rá ezen a(z) {{deviceWord}}-on. Kikapcsolható a hoszt Terminál fülén.",
       "notNow": "Most nem"
     },
+    "agentKeySheet": {
+      "title": "Megengeded az SSH-kulcsod használatát?",
+      "description": "A(z) {{host}} a hozzá továbbított kulccsal szeretne aláírni.",
+      "key": "Kulcs",
+      "usedFor": "Felhasználás",
+      "login": "Bejelentkezés mint {{username}} egy másik szerveren",
+      "hostKey": "A szerver kulcsa: {{key}}",
+      "data": "Adatok aláírása a(z) {{namespace}} számára",
+      "unknown": "Ismeretlen, a kérés nem olvasható",
+      "timeout_one": "Elutasítva {{count}} másodperc alatt válasz nélkül.",
+      "timeout_other": "Elutasítva {{count}} másodperc alatt válasz nélkül.",
+      "waiting": "A(z) {{host}} szeretné használni az SSH-kulcsodat. Nyisd meg a terminálját a válaszadáshoz.",
+      "once": "Egyszeri engedélyezés",
+      "session": "Engedélyezés erre a munkamenetre",
+      "sessionHint": "Nem kérdez újra, amíg a munkamenet le nem zárul.",
+      "refuse": "Elutasítás"
+    },
     "register": {
       "terminal": "Terminál",
       "terminalAndKeepalive": "Terminál és keepalive",
@@ -3221,6 +3246,16 @@
         "showSavedCommandsOnThe": "Mentett parancsok megjelenítése a főképernyőn",
         "showCommandPreview": "Parancs előnézetének megjelenítése",
         "showTheFirstLineOf": "Minden parancs első sorának megjelenítése"
+      },
+      "systemControl": {
+        "liveActivity": "Élő tevékenység",
+        "liveActivityHint": "Munkamenetek és fájlatvitel megjelenítése a zárolási képernyőn és a Dynamic Islandon",
+        "spotlight": "Szerverek a keresésben",
+        "spotlightHint": "Szerverek keresése név, cím vagy címke alapján az iPhone keresésében",
+        "namesWithLock": "Szervernevek az App Lock bekapcsolása esetén",
+        "namesWithLockHint": "Kikapcsolva a nevek nem jelennek meg a zárolási képernyőn, a szerverek pedig nem szerepelnek a keresésben",
+        "runsWithoutAsking": "A gyorsparancsok engedély nélkül futtatják",
+        "askAgain": "Újra kérdezzen"
       }
     },
     "fileSettings": {
@@ -3407,7 +3442,9 @@
         "pushNotifications": "Push értesítések",
         "pushNotificationsDescription": "Értesítések a szervereidtől ezen a telefonon",
         "keepScreenOn": "Képernyő bekapcsolva tartása",
-        "keepScreenOnDescription": "Míg egy munkamenet nyitva van. Több akkumulátort fogyaszt"
+        "keepScreenOnDescription": "Míg egy munkamenet nyitva van. Több akkumulátort fogyaszt",
+        "outsideTheApp": "Az alkalmazáson kívül",
+        "outsideTheAppHint": "Élő tevékenység, keresés és gyorsparancsok"
       },
       "sections": {
         "accountsAndSync": "Fiókok és szinkronizálás",
@@ -3825,6 +3862,16 @@
       "couldNotOpenThatSnippet": "Nem sikerült megnyitni ezt a kódletet.",
       "thatHostNoLongerExists": "Ez a host már nem létezik.",
       "couldNotOpenThatHost": "Nem sikerült megnyitni a gazdagépet."
+    },
+    "systemRequests": {
+      "title": "Futtatja a(z) \"{{name}}\" parancsot?",
+      "description": "Egy gyorsparancs szeretné futtatni a(z) {{host}} szerveren.",
+      "runOnce": "Egyszeri futtatás",
+      "always": "Mindig futtassa ezt a kódrészletet",
+      "alwaysHint": "A gyorsparancsok nem kérdeznek újra, amíg a parancs meg nem változik. Visszavonható a Beállításokban, Nézd meg.",
+      "dontRun": "Ne futtassa",
+      "notAllowed": "Nem engedélyezték a futtatást.",
+      "asksForValues": "Ez a kódrészlet értékeket kér. Futtassa inkább a Termixben."
     }
   },
   "app": {

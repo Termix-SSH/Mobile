@@ -426,7 +426,11 @@
       "connected": "Підключено",
       "reconnecting": "Перепідключення",
       "failed": "Не вдалося",
-      "closed": "Закрито"
+      "closed": "Закрито",
+      "transfersRunning_one": "{{count}} передача",
+      "transfersRunning_few": "{{count}} передачі",
+      "transfersRunning_many": "{{count}} передач",
+      "transfersRunning_other": "{{count}} передач"
     },
     "companionPane": {
       "resizeThePanel": "Змінити розмір панелі {{title}}"
@@ -551,6 +555,14 @@
     },
     "sideList": {
       "title": "Сніпети та історія"
+    },
+    "liveActivity": {
+      "session": "Сесія",
+      "transfers_one": "{{count}} передача",
+      "transfers_few": "{{count}} передачі",
+      "transfers_many": "{{count}} передач",
+      "transfers_other": "{{count}} передач",
+      "paused": "Пауза. Відкрийте Termix, щоб продовжити"
     }
   },
   "shortcuts": {
@@ -2181,6 +2193,25 @@
       "asksNoMoreOnThis": "Більше не запитуватиме на цьому {{deviceWord}}. Вимкніть це на вкладці Термінал хоста.",
       "notNow": "Не зараз"
     },
+    "agentKeySheet": {
+      "title": "Дозволити використання вашого SSH-ключа?",
+      "description": "{{host}} хоче підписати дані ключем, який ви переслали на нього.",
+      "key": "Ключ",
+      "usedFor": "Використовується для",
+      "login": "Увійти як {{username}} на іншому сервері",
+      "hostKey": "Ключ цього сервера: {{key}}",
+      "data": "Підпис даних для {{namespace}}",
+      "unknown": "Невідомо, запит не вдалося прочитати",
+      "timeout_one": "Відхилено без відповіді через {{count}} секунду.",
+      "timeout_few": "Відхилено без відповіді через {{count}} секунди.",
+      "timeout_many": "Відхилено без відповіді через {{count}} секунд.",
+      "timeout_other": "Відхилено без відповіді через {{count}} секунд.",
+      "waiting": "{{host}} хоче використати ваш SSH-ключ. Відкрийте його термінал, щоб відповісти.",
+      "once": "Дозволити один раз",
+      "session": "Дозволити для цієї сесії",
+      "sessionHint": "Більше не запитуватиме, доки триває ця сесія.",
+      "refuse": "Відхилити"
+    },
     "register": {
       "terminal": "Термінал",
       "terminalAndKeepalive": "Термінал та keepalive",
@@ -3261,6 +3292,16 @@
         "showSavedCommandsOnThe": "Показувати збережені команди на головному екрані",
         "showCommandPreview": "Показувати попередній перегляд команди",
         "showTheFirstLineOf": "Показувати перший рядок кожної команди"
+      },
+      "systemControl": {
+        "liveActivity": "Live Activity",
+        "liveActivityHint": "Відкриті сесії та передачі файлів на екрані блокування та Dynamic Island",
+        "spotlight": "Хости в пошуку",
+        "spotlightHint": "Знаходити хости за назвою, адресою або тегом у пошуку iPhone",
+        "namesWithLock": "Назви хостів при увімкненому блокуванні додатка",
+        "namesWithLockHint": "Якщо вимкнено, назви не відображатимуться на екрані блокування, а хости не з’являтимуться в пошуку",
+        "runsWithoutAsking": "Команди запускають його без запиту",
+        "askAgain": "Запитати знову"
       }
     },
     "fileSettings": {
@@ -3447,7 +3488,9 @@
         "pushNotifications": "Push-сповіщення",
         "pushNotificationsDescription": "Сповіщення від ваших серверів на цьому телефоні",
         "keepScreenOn": "Тримати екран увімкненим",
-        "keepScreenOnDescription": "Поки відкрита сесія. Споживає більше батареї"
+        "keepScreenOnDescription": "Поки відкрита сесія. Споживає більше батареї",
+        "outsideTheApp": "Поза додатком",
+        "outsideTheAppHint": "Live Activity, пошук та Команди"
       },
       "sections": {
         "accountsAndSync": "Облікові записи та синхронізація",
@@ -3877,6 +3920,16 @@
       "couldNotOpenThatSnippet": "Не вдалося відкрити цей фрагмент.",
       "thatHostNoLongerExists": "Цього хоста більше не існує.",
       "couldNotOpenThatHost": "Не вдалося відкрити цей хост."
+    },
+    "systemRequests": {
+      "title": "Запустити «{{name}}»?",
+      "description": "Команда хоче запустити його на {{host}}.",
+      "runOnce": "Запустити один раз",
+      "always": "Завжди запускати цей фрагмент",
+      "alwaysHint": "Команди більше не запитуватимуть, доки команда не зміниться. Можна скасувати в Налаштуваннях, Розділ «Зовнішній доступ».",
+      "dontRun": "Не запускати",
+      "notAllowed": "Запуск не дозволено.",
+      "asksForValues": "Цей фрагмент запитує значення. Запустіть його в Termix."
     }
   },
   "app": {

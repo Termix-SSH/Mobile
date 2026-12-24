@@ -424,7 +424,10 @@
       "connected": "מחובר",
       "reconnecting": "מתחבר מחדש",
       "failed": "נכשל",
-      "closed": "נסגר"
+      "closed": "נסגר",
+      "transfersRunning_one": "{{count}} העברה",
+      "transfersRunning_two": "{{count}} העברות",
+      "transfersRunning_other": "{{count}} העברות"
     },
     "companionPane": {
       "resizeThePanel": "שנה את גודל הפאנל {{title}}"
@@ -549,6 +552,13 @@
     },
     "sideList": {
       "title": "קטעי קוד והיסטוריה"
+    },
+    "liveActivity": {
+      "session": "הפעלה",
+      "transfers_one": "{{count}} העברה",
+      "transfers_two": "{{count}} העברות",
+      "transfers_other": "{{count}} העברות",
+      "paused": "מושהה. פתח את Termix כדי להמשיך"
     }
   },
   "shortcuts": {
@@ -2169,6 +2179,24 @@
       "asksNoMoreOnThis": "לא ישאל שוב ב-{{deviceWord}} הזה. ניתן לכבות זאת בלשונית הטרמינל של המארח.",
       "notNow": "לא עכשיו"
     },
+    "agentKeySheet": {
+      "title": "לאפשר שימוש במפתח ה-SSH שלך?",
+      "description": "{{host}} רוצה לחתום באמצעות המפתח שהעברת אליו.",
+      "key": "מפתח",
+      "usedFor": "משמש ל",
+      "login": "התחברות כ-{{username}} בשרת אחר",
+      "hostKey": "מפתח של השרת הזה: {{key}}",
+      "data": "חתימה על נתונים עבור {{namespace}}",
+      "unknown": "לא ידוע, לא ניתן לקרוא את הבקשה",
+      "timeout_one": "נדחה ללא מענה תוך {{count}} שנייה.",
+      "timeout_two": "נדחה ללא מענה תוך {{count}} שניות.",
+      "timeout_other": "נדחה ללא מענה תוך {{count}} שניות.",
+      "waiting": "{{host}} רוצה להשתמש במפתח ה-SSH שלך. פתח את הטרמינל שלו כדי לענות.",
+      "once": "אפשר פעם אחת",
+      "session": "אפשר להפעלה הזו",
+      "sessionHint": "לא ישאל שוב עד לסיום ההפעלה.",
+      "refuse": "דחה"
+    },
     "register": {
       "terminal": "טרמינל",
       "terminalAndKeepalive": "טרמינל ושמירה על חיבור",
@@ -3241,6 +3269,16 @@
         "showSavedCommandsOnThe": "הצג פקודות שמורות במסך הבית",
         "showCommandPreview": "הצג תצוגה מקדימה של פקודה",
         "showTheFirstLineOf": "הצג את השורה הראשונה של כל פקודה"
+      },
+      "systemControl": {
+        "liveActivity": "פעילות חיה",
+        "liveActivityHint": "הפעלות פתוחות והעברות קבצים על מסך הנעילה ו-Dynamic Island",
+        "spotlight": "מארחים בחיפוש",
+        "spotlightHint": "מצא מארחים לפי שם, כתובת או תג בחיפוש של האייפון",
+        "namesWithLock": "שמות מארחים כשנעילת האפליקציה פעילה",
+        "namesWithLockHint": "כיבוי שומר על שמות מחוץ למסך הנעילה ומסיר מארחים מהחיפוש",
+        "runsWithoutAsking": "קיצורי דרך מפעילים אותו ללא שאלה",
+        "askAgain": "שאל שוב"
       }
     },
     "fileSettings": {
@@ -3427,7 +3465,9 @@
         "pushNotifications": "התראות דחיפה",
         "pushNotificationsDescription": "התראות מהשרתים שלך על הטלפון הזה",
         "keepScreenOn": "שמור על המסך דלוק",
-        "keepScreenOnDescription": "כאשר סשן פתוח. צורך יותר סוללה"
+        "keepScreenOnDescription": "כאשר סשן פתוח. צורך יותר סוללה",
+        "outsideTheApp": "מחוץ לאפליקציה",
+        "outsideTheAppHint": "פעילות חיה, חיפוש וקיצורי דרך"
       },
       "sections": {
         "accountsAndSync": "חשבונות וסנכרון",
@@ -3851,6 +3891,16 @@
       "couldNotOpenThatSnippet": "לא ניתן היה לפתוח את קטע הקוד הזה.",
       "thatHostNoLongerExists": "המארח הזה כבר לא קיים.",
       "couldNotOpenThatHost": "לא ניתן לפתוח את המארח הזה."
+    },
+    "systemRequests": {
+      "title": "להפעיל את \"{{name}}\"?",
+      "description": "קיצור דרך רוצה להפעיל אותו על {{host}}.",
+      "runOnce": "הפעל פעם אחת",
+      "always": "הפעל תמיד את הקטע הזה",
+      "alwaysHint": "קיצורי דרך לא ישאלו שוב עד שהפקודה תשתנה. ניתן לבטל בהגדרות, תחת 'מראה'.",
+      "dontRun": "אל תפעיל",
+      "notAllowed": "לא הותר להפעיל.",
+      "asksForValues": "קטע זה מבקש ערכים. הפעל אותו ב-Termix במקום זאת."
     }
   },
   "app": {

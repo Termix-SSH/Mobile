@@ -424,7 +424,10 @@
       "connected": "Conectat",
       "reconnecting": "Se reconectează",
       "failed": "Eșuat",
-      "closed": "Închis"
+      "closed": "Închis",
+      "transfersRunning_one": "{{count}} transfer",
+      "transfersRunning_few": "{{count}} transferuri",
+      "transfersRunning_other": "{{count}} transferuri"
     },
     "companionPane": {
       "resizeThePanel": "Redimensionează panoul {{title}}"
@@ -549,6 +552,13 @@
     },
     "sideList": {
       "title": "Fragmente și istoric"
+    },
+    "liveActivity": {
+      "session": "Sesiune",
+      "transfers_one": "{{count}} transfer",
+      "transfers_few": "{{count}} transferuri",
+      "transfers_other": "{{count}} transferuri",
+      "paused": "În pauză. Deschide Termix pentru a continua"
     }
   },
   "shortcuts": {
@@ -2169,6 +2179,24 @@
       "asksNoMoreOnThis": "Nu va mai întreba pe acest {{deviceWord}}. Dezactivează-l în fila Terminal a host-ului.",
       "notNow": "Nu acum"
     },
+    "agentKeySheet": {
+      "title": "Permiți utilizarea cheii SSH?",
+      "description": "{{host}} dorește să semneze cu cheia pe care i-ai redirecționat-o.",
+      "key": "Cheie",
+      "usedFor": "Utilizat pentru",
+      "login": "Autentificare ca {{username}} pe un alt server",
+      "hostKey": "Cheia acelui server: {{key}}",
+      "data": "Semnarea datelor pentru {{namespace}}",
+      "unknown": "Necunoscut, cererea nu a putut fi citită",
+      "timeout_one": "Refuzat fără răspuns în {{count}} secundă.",
+      "timeout_few": "Refuzat fără răspuns în {{count}} secunde.",
+      "timeout_other": "Refuzat fără răspuns în {{count}} secunde.",
+      "waiting": "{{host}} dorește să utilizeze cheia SSH. Deschide terminalul său pentru a răspunde.",
+      "once": "Permite o dată",
+      "session": "Permite pentru această sesiune",
+      "sessionHint": "Nu va mai întreba până când sesiunea se încheie.",
+      "refuse": "Refuză"
+    },
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal și keepalive",
@@ -3241,6 +3269,16 @@
         "showSavedCommandsOnThe": "Afișează comenzile salvate pe ecranul principal",
         "showCommandPreview": "Afișează previzualizarea comenzii",
         "showTheFirstLineOf": "Afișează prima linie a fiecărei comenzi"
+      },
+      "systemControl": {
+        "liveActivity": "Activitate în direct",
+        "liveActivityHint": "Sesiuni deschise și transferuri de fișiere pe ecranul de blocare și Dynamic Island",
+        "spotlight": "Gazde în căutare",
+        "spotlightHint": "Găsește gazde după nume, adresă sau etichetă în căutarea de pe iPhone",
+        "namesWithLock": "Numele gazdelor cu blocarea aplicației activată",
+        "namesWithLockHint": "Dezactivat păstrează numele afișate pe ecranul de blocare și gazdele excluse din căutare",
+        "runsWithoutAsking": "Scurtăturile îl execută fără să întrebe",
+        "askAgain": "Întreabă din nou"
       }
     },
     "fileSettings": {
@@ -3427,7 +3465,9 @@
         "pushNotifications": "Notificări push",
         "pushNotificationsDescription": "Alerte de la serverele tale pe acest telefon",
         "keepScreenOn": "Păstrează ecranul pornit",
-        "keepScreenOnDescription": "În timp ce o sesiune este deschisă. Consumă mai multă baterie"
+        "keepScreenOnDescription": "În timp ce o sesiune este deschisă. Consumă mai multă baterie",
+        "outsideTheApp": "În afara aplicației",
+        "outsideTheAppHint": "Activitate în direct, căutare și Scurtături"
       },
       "sections": {
         "accountsAndSync": "Conturi și sincronizare",
@@ -3851,6 +3891,16 @@
       "couldNotOpenThatSnippet": "Nu s-a putut deschide acest fragment.",
       "thatHostNoLongerExists": "Această gazdă nu mai există.",
       "couldNotOpenThatHost": "Nu s-a putut deschide gazda respectivă."
+    },
+    "systemRequests": {
+      "title": "Execuți „{{name}}”?",
+      "description": "O scurtătură dorește să o execute pe {{host}}.",
+      "runOnce": "Execută o dată",
+      "always": "Execută întotdeauna acest fragment",
+      "alwaysHint": "Scurtăturile nu vor mai întreba până când comanda se modifică. Poți reveni în Setări, Aspect.",
+      "dontRun": "Nu executa",
+      "notAllowed": "Nu a fost permisă execuția.",
+      "asksForValues": "Acest fragment solicită valori. Execută-l în Termix în schimb."
     }
   },
   "app": {

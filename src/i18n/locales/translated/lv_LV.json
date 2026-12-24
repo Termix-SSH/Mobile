@@ -424,7 +424,10 @@
       "connected": "Savienots",
       "reconnecting": "Atkārtoti savienojas",
       "failed": "Neizdevās",
-      "closed": "Aizvērts"
+      "closed": "Aizvērts",
+      "transfersRunning_zero": "0 pārraides",
+      "transfersRunning_one": "{{count}} pārraide",
+      "transfersRunning_other": "{{count}} pārraides"
     },
     "companionPane": {
       "resizeThePanel": "Mainīt {{title}} panela izmēru"
@@ -549,6 +552,13 @@
     },
     "sideList": {
       "title": "Kodumu fragmenti un vēsture"
+    },
+    "liveActivity": {
+      "session": "Sesija",
+      "transfers_zero": "0 pārraides",
+      "transfers_one": "{{count}} pārraide",
+      "transfers_other": "{{count}} pārraides",
+      "paused": "Pauzēts. Atveriet Termix, lai turpinātu"
     }
   },
   "shortcuts": {
@@ -2169,6 +2179,24 @@
       "asksNoMoreOnThis": "Vairs nepieprasīs šajā {{deviceWord}}. To var atslēgt servera Termināļa cilnē.",
       "notNow": "Ne tagad"
     },
+    "agentKeySheet": {
+      "title": "Atļaut izmantot jūsu SSH atslēgu?",
+      "description": "{{host}} vēlas parakstīties ar atslēgu, kuru tai esat pārsūtījis.",
+      "key": "Atslēga",
+      "usedFor": "Izmantošana",
+      "login": "Pieteikšanās kā {{username}} citā serverī",
+      "hostKey": "Šī servera atslēga: {{key}}",
+      "data": "Datu parakstīšana priekš {{namespace}}",
+      "unknown": "Nezināms, pieprasījumu neizdevās izlasīt",
+      "timeout_zero": "Noraidīts bez atbildes {{count}} sekundēs.",
+      "timeout_one": "Noraidīts bez atbildes {{count}} sekundē.",
+      "timeout_other": "Noraidīts bez atbildes {{count}} sekundēs.",
+      "waiting": "{{host}} vēlas izmantot jūsu SSH atslēgu. Atveriet tā termināli, lai atbildētu.",
+      "once": "Atļaut vienu reizi",
+      "session": "Atļaut šai sesijai",
+      "sessionHint": "Vairs nevaicās, kamēr šī sesija beidzas.",
+      "refuse": "Noraidīt"
+    },
     "register": {
       "terminal": "Terminālis",
       "terminalAndKeepalive": "Terminālis un savienojuma uzturēšana",
@@ -3241,6 +3269,16 @@
         "showSavedCommandsOnThe": "Rādīt saglabātās komandas sākuma ekrānā",
         "showCommandPreview": "Rādīt komandas priekšskatījumu",
         "showTheFirstLineOf": "Rādīt katras komandas pirmo rindu"
+      },
+      "systemControl": {
+        "liveActivity": "Tiešraides aktivitāte",
+        "liveActivityHint": "Atvērtās sesijas un failu pārraides uz ekrāna slēgšanas ekrāna un Dynamic Island",
+        "spotlight": "Mājinieki meklēšanā",
+        "spotlightHint": "Atrast mājiniekus pēc nosaukuma, adreses vai taga iPhone meklēšanā",
+        "namesWithLock": "Mājinieku nosaukumi, kad ir ieslēgta lietotnes bloķēšana",
+        "namesWithLockHint": "Izslēgšanas gadījumā nosaukumi netiek rādīti uz slēgšanas ekrāna, un mājinieki netiek iekļauti meklēšanā",
+        "runsWithoutAsking": "Īsinājumi to palaiž bez jautājuma",
+        "askAgain": "Jautāt vēlreiz"
       }
     },
     "fileSettings": {
@@ -3427,7 +3465,9 @@
         "pushNotifications": "Push paziņojumi",
         "pushNotificationsDescription": "Brīdinājumi no jūsu serveriem šajā telefonā",
         "keepScreenOn": "Turēt ekrānu ieslēgtu",
-        "keepScreenOnDescription": "Kamēr sesija ir atvērta. Patērē vairāk baterijas"
+        "keepScreenOnDescription": "Kamēr sesija ir atvērta. Patērē vairāk baterijas",
+        "outsideTheApp": "Ārpus lietotnes",
+        "outsideTheAppHint": "Tiešraides aktivitāte, meklēšana un Īsinājumi"
       },
       "sections": {
         "accountsAndSync": "Konti un sinhronizācija",
@@ -3851,6 +3891,16 @@
       "couldNotOpenThatSnippet": "Neizdevās atvērt šo fragmentu.",
       "thatHostNoLongerExists": "Šis resursdators vairs neeksistē.",
       "couldNotOpenThatHost": "Neizdevās atvērt šo mezglu."
+    },
+    "systemRequests": {
+      "title": "Palaist \"{{name}}\"?",
+      "description": "Īsinājums vēlas to palaist uz {{host}}.",
+      "runOnce": "Palaist vienu reizi",
+      "always": "Vienmēr palaist šo fragmentu",
+      "alwaysHint": "Īsinājumi vairs nevaicās, kamēr komanda nemainās. Atceliet to Iestatījumos, Skats.",
+      "dontRun": "Nepalaist",
+      "notAllowed": "Tas netika atļauts palaist.",
+      "asksForValues": "Šis fragments prasa vērtības. Palaidiet to Termix vietā."
     }
   },
   "app": {
