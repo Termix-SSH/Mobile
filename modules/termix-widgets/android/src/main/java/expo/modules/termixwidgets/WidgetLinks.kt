@@ -13,7 +13,7 @@ import android.os.Build
  * JS side (`src/widgets/useWidgetDeepLink.ts`) decides what the URL means.
  */
 object WidgetLinks {
-  private fun launchIntent(context: Context): Intent {
+  fun launchIntent(context: Context): Intent {
     val component = context.packageManager
       .getLaunchIntentForPackage(context.packageName)
       ?.component

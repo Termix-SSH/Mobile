@@ -5,11 +5,8 @@ import android.appwidget.AppWidgetManager
 import android.content.Intent
 import android.os.Bundle
 import android.view.View
-import android.view.ViewGroup
-import android.widget.BaseAdapter
 import android.widget.ListView
 import android.widget.RadioGroup
-import android.widget.TextView
 
 /**
  * Host picker shown when a Quick Connect or Server Status widget is placed.
@@ -73,8 +70,16 @@ class WidgetConfigureActivity : Activity() {
 
     // Reconfiguring an existing widget should show what it is set to now.
     val current = WidgetSelection.hostId(this, appWidgetId)
-    val options = listOf(HostOption.automatic(this)) + hosts.map(HostOption::from)
+    val automatic = HostOption(
+      hostId = WidgetSelection.NO_HOST,
+      name = getString(R.string.termix_widget_configure_automatic),
+      subtitle = getString(R.string.termix_widget_configure_automatic_detail)
+    )
+    val options = listOf(automatic) + hosts.map {
+      HostOption(it.id, it.name, it.subtitle.ifEmpty { it.folder })
+    }
     list.adapter = HostOptionAdapter(
+      this,
       options,
       current,
       WidgetTheme.parseAccent(this, snapshot.accent),
@@ -126,60 +131,4 @@ class WidgetConfigureActivity : Activity() {
 
   private fun resultIntent(): Intent =
     Intent().putExtra(AppWidgetManager.EXTRA_APPWIDGET_ID, appWidgetId)
-
-  /** One row: either a real host or the "Automatic" entry. */
-  private data class HostOption(
-    val hostId: Int,
-    val name: String,
-    val subtitle: String
-  ) {
-    companion object {
-      fun automatic(activity: Activity) = HostOption(
-        hostId = WidgetSelection.NO_HOST,
-        name = activity.getString(R.string.termix_widget_configure_automatic),
-        subtitle = activity.getString(R.string.termix_widget_configure_automatic_detail)
-      )
-
-      fun from(host: HostEntry) = HostOption(
-        hostId = host.id,
-        name = host.name,
-        subtitle = host.subtitle.ifEmpty { host.folder }
-      )
-    }
-  }
-
-  private inner class HostOptionAdapter(
-    private val options: List<HostOption>,
-    private val selectedHostId: Int,
-    private val accentColor: Int,
-    private val chrome: Chrome
-  ) : BaseAdapter() {
-    override fun getCount(): Int = options.size
-
-    override fun getItem(position: Int): Any = options[position]
-
-    override fun getItemId(position: Int): Long = options[position].hostId.toLong()
-
-    override fun getView(position: Int, convertView: View?, parent: ViewGroup?): View {
-      val view = convertView ?: layoutInflater.inflate(
-        R.layout.termix_widget_configure_row,
-        parent,
-        false
-      )
-      view.setBackgroundResource(chrome.card)
-      val option = options[position]
-
-      val name = view.findViewById<TextView>(R.id.termix_configure_row_name)
-      val selected = option.hostId == selectedHostId
-      name.text = if (selected) "${option.name}  ✓" else option.name
-      name.setTextColor(if (selected) accentColor else chrome.fg)
-
-      val subtitle = view.findViewById<TextView>(R.id.termix_configure_row_subtitle)
-      subtitle.text = option.subtitle
-      subtitle.setTextColor(chrome.dim)
-      subtitle.visibility = if (option.subtitle.isEmpty()) View.GONE else View.VISIBLE
-
-      return view
-    }
-  }
 }
