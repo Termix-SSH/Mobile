@@ -251,6 +251,7 @@ class TermixTerminalView: ExpoView {
   private var surfaceReady = false
   // In iOS points. Ghostty assumes 96 dpi off macOS, so its sizes draw 4/3 too big.
   private var currentFontSize: Float?
+  private var columns = 0
   private let ghosttyPointScale: Float = 0.75
 
   private var clipboardRequests: [Int: TerminalClipboardConfirmationRequest] = [:]
@@ -334,7 +335,10 @@ class TermixTerminalView: ExpoView {
         DispatchQueue.main.async { self?.onInput(["data": data.base64EncodedString()]) }
       },
       resize: { [weak self] viewport in
-        DispatchQueue.main.async { self?.onResize(["cols": viewport.columns, "rows": viewport.rows]) }
+        DispatchQueue.main.async {
+          self?.columns = Int(viewport.columns)
+          self?.onResize(["cols": viewport.columns, "rows": viewport.rows])
+        }
       }
     )
     let reader = PipeReader(pipe: localPipe)
@@ -623,7 +627,6 @@ class TermixTerminalView: ExpoView {
           let text = session.readViewportText()
     else { return nil }
     let lines = text.components(separatedBy: "\n")
-    let columns = Int(terminalView.surface?.size()?.columns ?? 0)
     return TermixLinkFinder.find(rows: lines, row: cell.row, column: cell.column, columns: columns)
   }
 
