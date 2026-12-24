@@ -138,6 +138,7 @@
 - English can be picked as the app's language on a phone set to another one
 - Files through the server stay connected. The session was closed again as soon as it opened
 - Single sign on works with servers since Termix 26.12.1, which said the app had to be updated
+- Auto-Tmux asks before it joins a session that is open somewhere else, and always when the host says to ask
 
 ## 2.1.0
 

@@ -28,10 +28,18 @@ export interface TmuxWindow {
 
 export type TmuxAttachPlan = "create" | "attach" | "pick";
 
-/** Start one when there is none, reattach to the only one, ask when there is a choice. */
-export function planTmuxAttach(count: number): TmuxAttachPlan {
-  if (count === 0) return "create";
-  return count === 1 ? "attach" : "pick";
+/**
+ * Start one when there is none, reattach to the only one, ask when there is a
+ * choice. Joining one that is open somewhere else only mirrors it, so that
+ * asks too, and `askWhenOne` always does. Same rules as the web terminal.
+ */
+export function planTmuxAttach(
+  sessions: readonly Pick<TmuxSession, "attached">[],
+  askWhenOne = false,
+): TmuxAttachPlan {
+  if (sessions.length === 0) return "create";
+  if (sessions.length > 1 || askWhenOne) return "pick";
+  return sessions[0].attached > 0 ? "pick" : "attach";
 }
 
 /** Exit 127 when tmux is missing, else the session list (empty when none). */

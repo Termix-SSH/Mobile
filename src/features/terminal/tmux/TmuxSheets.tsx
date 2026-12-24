@@ -41,7 +41,7 @@ export function sessionDetail(s: PickSession): string {
     .join(" | ");
 }
 
-/** Which tmux session to open, when the host has more than one. */
+/** Which tmux session to open, when there is a choice to make. */
 export function TmuxPickerSheet({
   sessions,
   allowPlain,
