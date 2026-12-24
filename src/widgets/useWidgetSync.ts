@@ -1,3 +1,4 @@
+import type { AccountClient } from "@/core/api/AccountClient";
 import { useEffect } from "react";
 import { AppState } from "react-native";
 import { accounts, activeClient } from "@/core/accounts";
@@ -63,12 +64,21 @@ export function usePowerWidgetSync() {
         void publishPowerWidget();
       }, 1500);
     };
-    const clientStops = new Map<string, () => void>();
+    const watched = new Map<AccountClient, () => void>();
     const watchClients = () => {
+      const now = new Set<AccountClient>();
       for (const account of accounts.list()) {
-        if (clientStops.has(account.id)) continue;
         const client = accounts.client(account.id);
-        if (client) clientStops.set(account.id, client.subscribe(schedule));
+        if (client) now.add(client);
+      }
+      for (const [client, stop] of watched) {
+        if (now.has(client)) continue;
+        stop();
+        watched.delete(client);
+      }
+      for (const client of now) {
+        if (!watched.has(client))
+          watched.set(client, client.subscribe(schedule));
       }
     };
     watchClients();
@@ -84,7 +94,7 @@ export function usePowerWidgetSync() {
       if (timer) clearTimeout(timer);
       stopAccounts();
       appState.remove();
-      clientStops.forEach((stop) => stop());
+      watched.forEach((stop) => stop());
     };
   }, []);
 }

@@ -3908,8 +3908,7 @@
       "loadingHosts": "Loading hosts…",
       "noHostsAvailable": "No hosts available",
       "addAHostInTermix": "Add a host in Termix to run snippets from your home screen.",
-      "lastUsed": "Last used",
-      "failedToRunSnippet": "Failed to run snippet"
+      "lastUsed": "Last used"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "That snippet no longer exists.",

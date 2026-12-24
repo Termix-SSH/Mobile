@@ -52,7 +52,6 @@ import {
 } from "./layout";
 import { ServerReachBanner } from "./ServerReachBanner";
 import { t } from "@/i18n";
-import { toast } from "@/utils/toast";
 import { useHostWrites } from "@/screens/hosts/useHostWrites";
 
 export { pinnedHosts } from "./cards";

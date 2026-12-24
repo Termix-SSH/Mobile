@@ -132,6 +132,7 @@
 - Live host metrics pause while the app is in the background, and leaving a host right away no longer leaves its collector running
 - Host metrics history no longer shows the range you picked before
 - Service details leave out values systemd has not set, in every language
+- A snippet started from the home screen widget runs from the phone when it can, so it works without a server too
 
 ## 2.1.0
 

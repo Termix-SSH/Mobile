@@ -217,7 +217,7 @@ export function useWidgetDeepLink(): {
           return;
         }
 
-        navigateToSessions(host, link.type);
+        await navigateToSessions(host, link.type);
       } catch (error) {
         systemLogger.warn("[widgets] failed to open host from widget", {
           operation: "widgets",
