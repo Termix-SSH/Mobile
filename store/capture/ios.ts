@@ -201,10 +201,7 @@ export function iosTarget(device: Source, app: string): CaptureTarget {
         90_000,
       );
       if (capture.scenario === "live-activity") {
-        // With the app out of the way iOS shows it at the top of the screen.
-        simctl("launch", udid, "com.apple.Preferences");
-        await sleep(3000);
-        screenshot(udid, file.replace(".png", "-island.png"));
+        // simctl leaves the Dynamic Island out of its pictures.
         pullDownLockScreen(udid);
       }
       screenshot(udid, file);
