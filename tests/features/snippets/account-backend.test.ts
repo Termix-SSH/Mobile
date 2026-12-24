@@ -1,4 +1,4 @@
-import { accountBackend } from "@/features/snippets/run-hosts";
+import { accountBackend, runOnHost } from "@/features/snippets/run-hosts";
 import type { Snippet, SSHHost } from "@/types";
 
 const mockPlan = jest.fn();
@@ -95,4 +95,40 @@ test("the server runs by its own ids and passes the inputs", async () => {
   });
   expect(mockExecute).toHaveBeenCalledWith(205, 101, { INPUT_1: "x" });
   expect(res.output).toBe("done");
+});
+
+test("a command that broke off on the phone is not run again by the server", async () => {
+  const transport = local(
+    jest.fn(async () => {
+      throw new Error("Timed out");
+    }) as never,
+  );
+  mockPlan.mockResolvedValue({
+    origin: "auto",
+    attempts: [transport, { kind: "relay" }],
+  });
+  const snippet = { id: 5, name: "s", content: "reboot" } as Snippet;
+  const res = await runOnHost(accountBackend("acct"), snippet, host);
+  expect(res).toMatchObject({ ok: false, via: "phone", error: "Timed out" });
+  expect(mockExecute).not.toHaveBeenCalled();
+});
+
+test("the server takes over when the phone could not sign in", async () => {
+  const transport = {
+    ...local(jest.fn()),
+    openSession: jest.fn(async () => {
+      throw new Error("No route");
+    }),
+  };
+  mockPlan.mockResolvedValue({
+    origin: "auto",
+    attempts: [transport, { kind: "relay" }],
+  });
+  mockExecute.mockResolvedValue({ success: true, output: "up" });
+  const snippet = { id: 5, name: "s", content: "uptime" } as Snippet;
+  expect(await runOnHost(accountBackend("acct"), snippet, host)).toMatchObject({
+    ok: true,
+    via: "server",
+    output: "up",
+  });
 });

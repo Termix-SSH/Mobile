@@ -156,6 +156,9 @@ export function accountBackend(accountId: string | null): RunBackend {
           stderr: utf8Decode(res.stderr),
           exitCode: res.exitCode,
         };
+      } catch (error) {
+        // It may have run already, so no other way may run it again.
+        return { stdout: "", stderr: message(error), exitCode: -1 };
       } finally {
         void session.close();
       }

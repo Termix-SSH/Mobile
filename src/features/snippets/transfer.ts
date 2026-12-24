@@ -196,5 +196,10 @@ export async function importSnippetFile(
 }
 
 export function snippetImportSummary(r: SnippetImportResult): string {
-  return `${r.imported} added, ${r.updated} updated, ${r.skipped} skipped, ${r.failed} failed`;
+  return t("snippets.transfer.summary", {
+    imported: r.imported,
+    updated: r.updated,
+    skipped: r.skipped,
+    failed: r.failed,
+  });
 }

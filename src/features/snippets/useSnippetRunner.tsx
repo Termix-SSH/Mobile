@@ -4,7 +4,7 @@ import { Button, FormRow, Input, Sheet, SheetBody, useConfirm } from "@/ui";
 import { useTerminalCustomization } from "@/contexts/TerminalCustomizationContext";
 import type { TerminalInputHandle } from "@/core/features/types";
 import type { Snippet, SSHHost } from "@/types";
-import { showToast } from "@/utils/toast";
+import { toast } from "@/utils/toast";
 import {
   hostContext,
   inputsOf,
@@ -55,7 +55,7 @@ export function useSnippetRunner(
       }
       const text = resolveSnippet(snippet, hostContext(host), inputValues);
       if (!sendToTerminal(getTerminal(), text, mode)) {
-        showToast.error(tr("snippets.useSnippetRunner.noTerminalIsOpen"));
+        toast.error(tr("snippets.useSnippetRunner.noTerminalIsOpen"));
       }
     },
     [confirm, confirmRun, getTerminal, host, onSend],

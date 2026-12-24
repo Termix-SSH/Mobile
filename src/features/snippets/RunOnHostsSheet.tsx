@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { ScrollView, View } from "react-native";
 import { useActiveAccount } from "@/core/accounts";
 import { useRepositories } from "@/core/data/hooks";
@@ -49,10 +49,14 @@ export function RunOnHostsSheet({
   const [results, setResults] = useState<HostRunResult[]>([]);
   const [running, setRunning] = useState(false);
   const [picking, setPicking] = useState(false);
+  // Results of a run that was closed are not for the next one.
+  const runId = useRef(0);
   const inputs = useMemo(() => (snippet ? inputsOf(snippet) : []), [snippet]);
 
   useEffect(() => {
     if (!snippet) return;
+    runId.current += 1;
+    setRunning(false);
     setResults([]);
     setValues({});
     let live = true;
@@ -87,15 +91,18 @@ export function RunOnHostsSheet({
       });
       if (!ok) return;
     }
+    const id = ++runId.current;
     setRunning(true);
     setResults([]);
     try {
       await runOnHosts(accountBackend(account.id), snippet, chosen, {
         inputValues: values,
-        onResult: (r) => setResults((prev) => [...prev, r]),
+        onResult: (r) => {
+          if (id === runId.current) setResults((prev) => [...prev, r]);
+        },
       });
     } finally {
-      setRunning(false);
+      if (id === runId.current) setRunning(false);
     }
   };
 

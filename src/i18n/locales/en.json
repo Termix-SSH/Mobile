@@ -1615,7 +1615,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "Done",
       "rejected": "Rejected",
       "approvals": "Approvals",
       "nothingIsWaiting": "Nothing is waiting",
@@ -1667,7 +1666,6 @@
       "undo": "Undo",
       "cancelled": "Cancelled",
       "itAlreadyFinished": "It already finished",
-      "done": "Done",
       "runHistory": "Run history",
       "nothingHasRunYet": "Nothing has run yet",
       "dryRun": "Dry run",
@@ -1733,6 +1731,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "Username",
+      "usernameOptional": "Username (optional)",
       "password": "Password",
       "unchangedIfBlank": "Unchanged if blank",
       "port": "Port",
@@ -1890,7 +1890,6 @@
       "mainPid": "Main PID",
       "activeSince": "Active since",
       "unitFile": "Unit file",
-      "notSet": "[not set]",
       "description": "Description",
       "memory": "Memory",
       "restarts": "Restarts",
@@ -1991,7 +1990,8 @@
       "thatIsNotAValid": "That is not a valid JSON file",
       "theFileNeedsASnippets": "The file needs a snippets or folders list",
       "snippetNameAndContentAre": "Snippet {{value}}: name and content are required",
-      "folder": "Folder {{name}}: {{value}}"
+      "folder": "Folder {{name}}: {{value}}",
+      "summary": "{{imported}} added, {{updated}} updated, {{skipped}} skipped, {{failed}} failed"
     }
   },
   "terminal": {
