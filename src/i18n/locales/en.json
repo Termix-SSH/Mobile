@@ -771,7 +771,9 @@
       "thisServerSHostsAre": "This server's hosts are not on this {{deviceWord}}. Turn on sync on the server to connect from the {{deviceWord}}.",
       "resolve": {
         "theSavedLoginIsNot": "The saved login for this host is not on this {{deviceWord}}, so only the server can sign in",
-        "theSavedLogin": "The saved login"
+        "theSavedLogin": "The saved login",
+        "cloudflareTunnel": "Cloudflare Tunnel",
+        "thisHostIsBehindACloudflare": "This host is behind a Cloudflare Tunnel, which only a Termix server can open. Link one and connect this host through it."
       },
       "warpgateNeedsABrowser": "Warpgate asks for a browser sign in, which the {{deviceWord}} only does in a terminal. Connect this host through a Termix server for this.",
       "passphrase": {

@@ -149,3 +149,20 @@ test("a plain login stays on the phone, and a broken read does not block it", as
   };
   expect(await loginServerOnly(broken as any, h as any)).toBeNull();
 });
+
+test("a host behind a Cloudflare Tunnel goes through the server", async () => {
+  const saved = host({
+    pluginSettings: { "ssh-terminal": { cloudflareTunnelEnabled: true } },
+  });
+  const why = await loginServerOnly(
+    repo({ 1: { ...base, host: saved } }),
+    host() as any,
+  );
+  expect(why?.title).toBe("Cloudflare Tunnel");
+  const off = host({
+    pluginSettings: { "ssh-terminal": { cloudflareTunnelEnabled: false } },
+  });
+  await expect(
+    loginServerOnly(repo({ 1: { ...base, host: off } }), host() as any),
+  ).resolves.toBeNull();
+});

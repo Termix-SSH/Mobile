@@ -120,6 +120,14 @@ export function resolveLogin(
   let authType: string = src.authType || "none";
 
   assertDeviceAuth(authType);
+  // Only the server speaks Cloudflare's tunnel. The host's own address leads
+  // nowhere, so dialing it from here can't work.
+  if (saved?.pluginSettings?.["ssh-terminal"]?.cloudflareTunnelEnabled) {
+    throw new NeedsServerError({
+      title: t("transport.local.resolve.cloudflareTunnel"),
+      message: t("transport.local.resolve.thisHostIsBehindACloudflare"),
+    });
+  }
 
   const cred = profile?.credential;
   if (src.credentialId && cred) {
