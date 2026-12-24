@@ -43,6 +43,16 @@ test("toUserMessage falls back for things that are not errors", () => {
   expect(toUserMessage(undefined, "Fallback")).toBe("Fallback");
 });
 
+test("toUserMessage prefers the server's words over what axios says", () => {
+  expect(toUserMessage(httpError(409, { error: "Name taken" }), "No")).toBe(
+    "Name taken",
+  );
+  expect(toUserMessage(httpError(500, "<html>"), "No")).toBe("No");
+  expect(toUserMessage(new Error("The key changed"), "No")).toBe(
+    "The key changed",
+  );
+});
+
 test("a 401 on a critical endpoint ends the session, others do not", () => {
   const h = hooks();
   expect(() => handleApiError(h, httpError(401, {}, "/users/me"), "x")).toThrow(

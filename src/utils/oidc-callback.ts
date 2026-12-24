@@ -2,11 +2,11 @@
 //
 // The link normally never reaches the router: WebBrowser.openAuthSessionAsync
 // captures the redirect and returns it as result.url, and the Linking listener
-// in OidcStep is the backup. But Android can deliver it as a plain intent - a
+// in BrowserStep is the backup. But Android can deliver it as a plain intent - a
 // Custom Tab handing the redirect to the OS, or a cold start from a browser
 // that outlived the process - and then expo-router resolves it as the path
-// "/oidc-callback". app/oidc-callback.tsx exists so that path is a real route
-// instead of the Unmatched Route screen, and parks the URL here for OidcStep to
+// "/oidc-callback". app/oidc-callback/index.tsx exists so that path is a real route
+// instead of the Unmatched Route screen, and parks the URL here for BrowserStep to
 // consume, so the token is never dropped just because the sign-in screen was
 // not mounted when the intent arrived.
 //

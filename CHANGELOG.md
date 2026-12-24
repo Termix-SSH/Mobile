@@ -119,6 +119,11 @@
 - Text typed in the host editor while the host still loads stays
 - The Connections list no longer asks the server every 5 seconds while another screen is open, and shows a terminal the phone opened itself as connected
 - Clearing or deleting command history says so when it fails
+- Android: the back button in a slow plugin page no longer closes the tab after it already went back a step
+- A remote desktop that fails to connect again says so, instead of staying on reconnecting
+- A password typed for a login prompt keeps a space at its start or end
+- Edit, Copy and Delete in a host's menu on Home do what they say, instead of only opening the host list
+- When linking or signing in to a server fails, the app says why
 
 ## 2.1.0
 

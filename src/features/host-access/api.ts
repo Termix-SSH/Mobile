@@ -122,10 +122,3 @@ export async function getShareTargets(
       .map((r) => ({ id: Number(r.id), name: r.displayName || r.name })),
   };
 }
-
-export function errorText(error: unknown, fallback: string): string {
-  const data = (error as { response?: { data?: { error?: unknown } } })
-    ?.response?.data;
-  if (typeof data?.error === "string") return data.error;
-  return fallback;
-}

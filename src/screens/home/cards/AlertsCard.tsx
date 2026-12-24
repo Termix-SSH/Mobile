@@ -6,21 +6,14 @@ import type { AlertItem } from "@/core/api/modules/alerts";
 import { usePoll } from "@/core/exec";
 import type { HomeCardProps } from "@/core/features/types";
 import { setUnread } from "@/screens/notifications/unread";
-import { ListRow, type ListRowTone } from "@/ui";
+import { ListRow } from "@/ui";
 import { ago } from "@/utils/ago";
 import { HomeCard } from "../HomeCard";
 import { t } from "@/i18n";
+import { alertTone } from "@/screens/notifications/tone";
 
 const SHOWN = 5;
 const POLL_MS = 60_000;
-
-const TONE: Record<string, ListRowTone> = {
-  critical: "error",
-  error: "error",
-  warning: "warn",
-  success: "ok",
-  info: "accent",
-};
 
 const openInbox = () => router.push("/tabs/settings/Notifications" as never);
 
@@ -62,7 +55,7 @@ export function AlertsCard({ accountId, active, refreshKey }: HomeCardProps) {
       {unread.slice(0, SHOWN).map((item) => (
         <ListRow
           key={item.id}
-          tone={TONE[item.severity] ?? "off"}
+          tone={alertTone(item.severity)}
           title={item.title}
           meta={[item.message, ago(item.createdAt)].filter(Boolean).join(" | ")}
           onPress={openInbox}

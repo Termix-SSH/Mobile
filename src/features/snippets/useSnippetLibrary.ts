@@ -6,6 +6,7 @@ import { isSshActive } from "@/utils/hosts";
 import { toast } from "@/utils/toast";
 import { publishSnippetSnapshot } from "@/widgets";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 /** The snippets and folders on screen, and what can be done to them. */
 export function useSnippetLibrary() {
@@ -132,7 +133,9 @@ export function useSnippetLibrary() {
       await load();
       toast.success(t("settings.snippets.folderRenamed"));
     } catch (e: any) {
-      toast.error(e?.message || t("settings.snippets.failedToRenameFolder"));
+      toast.error(
+        toUserMessage(e, t("settings.snippets.failedToRenameFolder")),
+      );
     } finally {
       setFolderBusy(false);
     }

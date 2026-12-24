@@ -78,14 +78,14 @@ export default function HostDefaults() {
     try {
       await store!.set(target, row.fullKey, value);
     } catch (e: any) {
-      toast.error(e?.message || t("hostDefaults.couldNotSaveTheDefault"));
+      toast.error(toUserMessage(e, t("hostDefaults.couldNotSaveTheDefault")));
     }
   };
   const reset = async (row: KeyRow) => {
     try {
       await store!.unset(target, row.fullKey);
     } catch (e: any) {
-      toast.error(e?.message || t("hostDefaults.couldNotResetTheDefault"));
+      toast.error(toUserMessage(e, t("hostDefaults.couldNotResetTheDefault")));
     }
   };
 

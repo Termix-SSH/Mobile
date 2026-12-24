@@ -50,6 +50,7 @@ import { hostStacksOn } from "./backend/stacks-setting";
 import type { DockerBackend, DockerCheck } from "./backend/types";
 import { deviceWord } from "@/utils/device-word";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 interface DockerProps {
   host: SSHHost;
@@ -58,9 +59,6 @@ interface DockerProps {
 
 type StatusFilter = "all" | "running" | "stopped";
 type Section = "containers" | "stacks";
-
-const errorText = (e: unknown, fallback: string) =>
-  e instanceof Error && e.message ? e.message : fallback;
 
 /** Docker for a host: over the phone's SSH, or the server's Docker plugin. */
 export function Docker({ host, isVisible }: DockerProps) {
@@ -241,8 +239,9 @@ export function DockerView({
         setContainers(await backend.containers(signal));
       } catch (e) {
         if (signal?.aborted) return;
-        if (!check) setCheckError(errorText(e, t("docker.dockerDidNotAnswer")));
-        else toast.error(errorText(e, t("docker.failedToLoadContainers")));
+        if (!check)
+          setCheckError(toUserMessage(e, t("docker.dockerDidNotAnswer")));
+        else toast.error(toUserMessage(e, t("docker.failedToLoadContainers")));
       } finally {
         if (!signal?.aborted) setLoaded(true);
       }
@@ -290,7 +289,7 @@ export function DockerView({
         await load();
         return true;
       } catch (e) {
-        toast.error(errorText(e, t("docker.failedTo", { action })));
+        toast.error(toUserMessage(e, t("docker.failedTo", { action })));
         return false;
       } finally {
         setBusyId(null);

@@ -1,5 +1,5 @@
 import { memo, useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { AppState, FlatList, View } from "react-native";
+import { FlatList, View } from "react-native";
 import { router, usePathname } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import {
@@ -93,7 +93,7 @@ export const Sidebar = memo(function Sidebar() {
     [repos],
   );
   const hostStates = useHostStatuses(account.id, hosts, {
-    active: AppState.currentState !== "background",
+    active: true,
   });
   const {
     sessions,
@@ -272,14 +272,14 @@ export const Sidebar = memo(function Sidebar() {
   // Another tab came to the front somewhere else: bring its row into view.
   const tree = useRef<FlatList<Row>>(null);
   const inView = useRef(new Set<string>());
-  const keys = useRef<string[]>([]);
+  const shown = useRef(list);
   useEffect(() => {
-    keys.current = list.map((row) => row.key);
+    shown.current = list;
   });
   useEffect(() => {
     if (!onSessions || !activeSessionId) return;
     const key = `s:${activeSessionId}`;
-    const index = keys.current.indexOf(key);
+    const index = shown.current.findIndex((row) => row.key === key);
     if (index < 0 || inView.current.has(key)) return;
     tree.current?.scrollToIndex({ index, viewPosition: 0.5, animated: false });
   }, [activeSessionId, onSessions]);

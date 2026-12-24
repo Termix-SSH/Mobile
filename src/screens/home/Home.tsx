@@ -50,6 +50,9 @@ import {
 } from "./layout";
 import { ServerReachBanner } from "./ServerReachBanner";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
+import { toast } from "@/utils/toast";
+import { useHostWrites } from "@/screens/hosts/useHostWrites";
 
 export { pinnedHosts } from "./cards";
 
@@ -210,7 +213,12 @@ export default function Home() {
     [hosts.data, hosts.loading, statuses, openHost, openHostAs],
   );
 
-  const toHosts = () => openTab("/(tabs)/hosts");
+  // The Hosts screen owns the editor.
+  const edit = (host: SSHHost) => {
+    setSheetHost(null);
+    openTab(`/(tabs)/hosts?action=edit&id=${host.id}`);
+  };
+  const writes = useHostWrites(repos);
   const refresh = () => {
     setRefreshing(true);
     setRefreshKey((k) => k + 1);
@@ -230,8 +238,12 @@ export default function Home() {
       confirmLabel: t("home.reset"),
     });
     if (!ok) return;
-    await saveHomeLayout(account.id, null);
     setEditing(null);
+    try {
+      await saveHomeLayout(account.id, null);
+    } catch (e) {
+      toast.error(toUserMessage(e));
+    }
   };
 
   // Preview shots open edit mode without a tap.
@@ -317,9 +329,10 @@ export default function Home() {
         status={sheetHost ? (statuses[sheetHost.id] ?? "unknown") : "unknown"}
         visible={sheetHost !== null}
         onClose={() => setSheetHost(null)}
-        onEdit={toHosts}
-        onClone={toHosts}
-        onDelete={toHosts}
+        onEdit={edit}
+        onClone={writes.clone}
+        onDelete={writes.remove}
+        onTogglePin={writes.togglePin}
       />
     </MainScreen>
   );

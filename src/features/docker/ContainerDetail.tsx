@@ -33,11 +33,10 @@ import type { DockerContainerStats } from "@/types";
 import type { DockerBackend } from "./backend/types";
 import { containerFacts, type ContainerFacts, type Fact } from "./details";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 type DetailTab = "logs" | "stats" | "console" | "details";
 
-const errorText = (e: unknown, fallback: string) =>
-  e instanceof Error && e.message ? e.message : fallback;
 /** "12.5%" as 12.5, or null. */
 const percentOf = (text: string | undefined): number | null => {
   const n = parseFloat(text ?? "");
@@ -178,7 +177,9 @@ function LogsTab({
         setLogs(text || t("docker.containerDetail.noOutput"));
       } catch (e) {
         if (!signal.aborted)
-          setLogs(errorText(e, t("docker.containerDetail.failedToLoadLogs")));
+          setLogs(
+            toUserMessage(e, t("docker.containerDetail.failedToLoadLogs")),
+          );
       } finally {
         setLoading(false);
       }
@@ -235,7 +236,9 @@ function StatsTab({
         setError("");
       } catch (e) {
         if (!signal.aborted)
-          setError(errorText(e, t("docker.containerDetail.failedToLoadStats")));
+          setError(
+            toUserMessage(e, t("docker.containerDetail.failedToLoadStats")),
+          );
       }
     },
     [backend, container.id, running],
@@ -323,7 +326,7 @@ function DetailsTab({
       .catch((e) => {
         if (!cancelled)
           setError(
-            errorText(e, t("docker.containerDetail.failedToLoadDetails")),
+            toUserMessage(e, t("docker.containerDetail.failedToLoadDetails")),
           );
       });
     return () => {

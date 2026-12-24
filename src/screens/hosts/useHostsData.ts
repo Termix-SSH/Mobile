@@ -12,6 +12,7 @@ import { publishHostSnapshot } from "@/widgets";
 import { mapSettled } from "@/utils/limit";
 import { toast } from "@/utils/toast";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 /**
  * Hosts with their folders, statuses and metrics for the
@@ -149,7 +150,7 @@ export function useHostsData() {
           error?.message?.includes("Authentication required");
         if (!isAuth)
           toast.error(
-            error?.message || t("hosts.useHostsData.failedToLoadHosts"),
+            toUserMessage(error, t("hosts.useHostsData.failedToLoadHosts")),
           );
       } finally {
         setLoading(false);

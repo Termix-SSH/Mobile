@@ -10,17 +10,13 @@ import { Stat } from "@/screens/home/HomeCard";
 import { Sparkline } from "@/ui";
 import { createLocalMetrics } from "./backend/local";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 interface Reading {
   cpu: number | null;
   memory: number | null;
   disk: number | null;
 }
-
-const errorText = (e: unknown) =>
-  e instanceof Error && e.message
-    ? e.message
-    : t("hostMetrics.metricsCard.couldNotReadMetrics");
 
 /** CPU, memory and disk of a pinned host, with the last hour of CPU. */
 export function MetricsCard({ host, accountId, active }: DashboardCardProps) {
@@ -64,7 +60,10 @@ export function MetricsCard({ host, accountId, active }: DashboardCardProps) {
         } else return;
         setError("");
       } catch (e) {
-        if (!signal.aborted) setError(errorText(e));
+        if (!signal.aborted)
+          setError(
+            toUserMessage(e, t("hostMetrics.metricsCard.couldNotReadMetrics")),
+          );
       }
     },
     [local, target, client, repos, host],

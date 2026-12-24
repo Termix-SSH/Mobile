@@ -56,6 +56,7 @@ import { useWindowInfo } from "@/utils/window-class";
 import { useStableCallback } from "@/utils/hooks";
 import { toast } from "@/utils/toast";
 import { t as tr } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 export { BULK_OPEN_LIMIT } from "@/screens/hosts/useHostSelection";
 
@@ -222,7 +223,7 @@ export default function Hosts() {
     try {
       await repos.hosts.reorder(positions);
     } catch (e: any) {
-      toast.error(e?.message || tr("hosts.couldNotSaveTheOrder"));
+      toast.error(toUserMessage(e, tr("hosts.couldNotSaveTheOrder")));
     }
   };
 

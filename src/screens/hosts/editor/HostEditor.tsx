@@ -75,6 +75,7 @@ import {
 } from "./model";
 import { deviceWord } from "@/utils/device-word";
 import { t as tr } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 /** Narrower than this, a list beside the form leaves the form too little. */
 const SECTION_LIST_MIN_WIDTH = 700;
@@ -362,7 +363,7 @@ export default function HostEditor({
       if (connect) await openHost(saved);
     } catch (e: any) {
       toast.error(
-        e?.message || tr("hosts.editor.hostEditor.couldNotSaveTheHost"),
+        toUserMessage(e, tr("hosts.editor.hostEditor.couldNotSaveTheHost")),
       );
     } finally {
       setSaving(null);

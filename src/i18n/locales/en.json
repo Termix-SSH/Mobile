@@ -84,7 +84,9 @@
       "eachServerKeepsItsOwn": "Each server keeps its own hosts, credentials and settings on this {{deviceWord}}.",
       "signedIn": "Signed in",
       "signedOut": "Signed out",
-      "syncedCopy": "Synced copy"
+      "syncedCopy": "Synced copy",
+      "syncing": "Syncing",
+      "offline": "Offline"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "Could not save the pin",
@@ -108,7 +110,9 @@
       "issuedBy": "Issued by: {{issuer}}",
       "validUntil": "Valid until: {{value}}",
       "checkThatThisKeyMatches": "Check that this key matches the one on your server before you pin it.",
-      "pasteTheBase64Sha256Of": "Paste the base64 sha256 of the server's public key, like openssl prints it."
+      "pasteTheBase64Sha256Of": "Paste the base64 sha256 of the server's public key, like openssl prints it.",
+      "key": "Key: {{pin}}",
+      "selfSigned": "Self-signed"
     },
     "proxySettings": {
       "proxySettingsSaved": "Proxy settings saved",
@@ -3883,7 +3887,8 @@
       "thatPassphraseDoesnTOpen": "That passphrase doesn't open this key.",
       "thisDoesnTLookLike": "This doesn't look like a private key.",
       "loadedAndChangedItTo": "Loaded {{name}} and changed it to OpenSSH format",
-      "loadedItNeedsItsPassphrase": "Loaded {{name}}. It needs its passphrase to connect"
+      "loadedItNeedsItsPassphrase": "Loaded {{name}}. It needs its passphrase to connect",
+      "loaded": "Loaded {{name}}"
     },
     "ago": {
       "justNow": "just now",

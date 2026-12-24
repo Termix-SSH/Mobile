@@ -22,6 +22,7 @@ import { formDefaults } from "@/core/hosts/defaults/form";
 import { parseTarget, targetName } from "@/core/hosts/target";
 import type { SessionLink } from "@/core/links/session-link";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 type AuthType = "password" | "key";
 
@@ -145,7 +146,7 @@ export function QuickConnect({
         .then(() => toast.success(t("hosts.quickConnect.hostSaved")))
         .catch((e) =>
           toast.error(
-            e?.message || t("hosts.quickConnect.couldNotSaveTheHost"),
+            toUserMessage(e, t("hosts.quickConnect.couldNotSaveTheHost")),
           ),
         );
     }

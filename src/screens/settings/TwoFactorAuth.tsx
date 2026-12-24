@@ -21,6 +21,7 @@ import { toast } from "@/utils/toast";
 import { apiOf, useActiveClient } from "@/core/accounts";
 import { SettingsScreen } from "@/screens/settings/SettingsScreen";
 import { t as tr } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 const QR_SIZE = 200;
 
@@ -67,7 +68,7 @@ export default function TwoFactorAuth() {
       setPhase("setup");
     } catch (e: any) {
       toast.error(
-        e?.message ?? tr("settings.twoFactorAuth.failedToStart2faSetup"),
+        toUserMessage(e, tr("settings.twoFactorAuth.failedToStart2faSetup")),
       );
     } finally {
       setBusy(false);
@@ -87,7 +88,7 @@ export default function TwoFactorAuth() {
       );
     } catch (e: any) {
       toast.error(
-        e?.message ?? tr("settings.twoFactorAuth.invalidCodeTryAgain"),
+        toUserMessage(e, tr("settings.twoFactorAuth.invalidCodeTryAgain")),
       );
     } finally {
       setBusy(false);
@@ -106,7 +107,7 @@ export default function TwoFactorAuth() {
       );
     } catch (e: any) {
       toast.error(
-        e?.message ?? tr("settings.twoFactorAuth.failedToDisable2fa"),
+        toUserMessage(e, tr("settings.twoFactorAuth.failedToDisable2fa")),
       );
     } finally {
       setDisableBusy(false);
@@ -121,7 +122,7 @@ export default function TwoFactorAuth() {
       setPhase("backup");
     } catch (e: any) {
       toast.error(
-        e?.message ?? tr("settings.twoFactorAuth.failedToFetchBackupCodes"),
+        toUserMessage(e, tr("settings.twoFactorAuth.failedToFetchBackupCodes")),
       );
     } finally {
       setBusy(false);

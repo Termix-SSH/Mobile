@@ -51,13 +51,13 @@ export type BrowserMode =
   /** A login proxy sits in front, so the web app is opened in place. */
   | { kind: "proxy" };
 
+const FILL = { flex: 1 } as const;
+
 /**
  * Signs in through a browser. Redirect methods and the server's own page open
  * in the system browser's sign in sheet, which shares the phone's browser
  * login so SSO doesn't ask again. A login proxy opens the web app in place.
  */
-const FILL = { flex: 1 } as const;
-
 export function BrowserStep({
   client,
   mode,
@@ -90,6 +90,8 @@ export function BrowserStep({
   // Set after a sign out, so the browser doesn't quietly sign the old user in.
   const fresh = useRef(false);
   const flowId = useRef<string | null>(null);
+  const cancelNote = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => clearTimeout(cancelNote.current ?? undefined), []);
 
   const finish = useCallback(
     async (token: string) => {
@@ -154,6 +156,7 @@ export function BrowserStep({
       // The same link can arrive from the session, the listener and the route.
       if (isOidcCallbackHandled(link)) return;
       markOidcCallbackHandled(link);
+      clearTimeout(cancelNote.current ?? undefined);
       // Only the sign in open now, and only once.
       const taken = await takeFlow(result.flow ?? null);
       if (!taken) {
@@ -213,7 +216,7 @@ export function BrowserStep({
           await handleCallback(result.url);
         } else if (browserCanceled(result.type)) {
           // On Android the callback can arrive as a link just after this.
-          setTimeout(() => {
+          cancelNote.current = setTimeout(() => {
             if (started.current) return;
             toast.info(
               t("link.browserStep.signInCanceled"),

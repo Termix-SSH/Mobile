@@ -14,9 +14,9 @@ import {
 import { useBottomInset } from "@/ui/bottom-inset";
 import { SPACE } from "@/constants/tokens";
 import type { Follow, JournalEntry, ServicesBackend } from "./backend/types";
-import { errorText } from "./state";
 import { useLatest } from "@/utils/use-latest";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 type Level = "all" | "warnings" | "errors";
 const PRIORITY: Record<Level, number | undefined> = {
@@ -68,7 +68,9 @@ export function JournalView({
       if (live()) setEntries(read);
     } catch (e) {
       if (!live()) return;
-      setError(errorText(e, t("services.journalView.couldNotReadTheJournal")));
+      setError(
+        toUserMessage(e, t("services.journalView.couldNotReadTheJournal")),
+      );
       setEntries([]);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps

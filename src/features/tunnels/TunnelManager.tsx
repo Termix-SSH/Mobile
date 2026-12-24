@@ -106,7 +106,10 @@ export const TunnelManager = forwardRef<
       setError("");
     } catch (e: any) {
       setError(
-        e?.message || tr("tunnels.tunnelManager.failedToFetchTunnelStatuses"),
+        toUserMessage(
+          e,
+          tr("tunnels.tunnelManager.failedToFetchTunnelStatuses"),
+        ),
       );
       setStatus((s) => (s === "loading" ? "error" : s));
     }
@@ -324,7 +327,10 @@ export const TunnelManager = forwardRef<
         await fetchStatuses();
       } catch (e: any) {
         toast.error(
-          e?.message || tr("tunnels.tunnelManager.failedToTunnel", { action }),
+          toUserMessage(
+            e,
+            tr("tunnels.tunnelManager.failedToTunnel", { action }),
+          ),
         );
       } finally {
         setLoadingKeys((prev) => {

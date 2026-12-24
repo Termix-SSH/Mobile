@@ -16,7 +16,9 @@ export async function refreshUnread() {
   const client = activeClient();
   if (!client || !client.api.alerts.available()) return setUnread(0);
   try {
-    setUnread(await client.api.alerts.unreadCount());
+    const next = await client.api.alerts.unreadCount();
+    // The account may have changed while it asked.
+    if (activeClient() === client) setUnread(next);
   } catch {
     // Keeps the last count when the server can't be reached.
   }

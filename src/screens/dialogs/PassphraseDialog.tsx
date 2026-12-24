@@ -22,23 +22,16 @@ export function PassphraseDialog({
   hostInfo,
 }: PassphraseDialogProps) {
   const [passphrase, setPassphrase] = useState("");
-  const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     if (!visible) {
       setPassphrase("");
-      setBusy(false);
     }
   }, [visible]);
 
   const handleSubmit = useCallback(() => {
     if (!passphrase.trim()) return;
-    setBusy(true);
-    try {
-      onSubmit(passphrase);
-    } finally {
-      setBusy(false);
-    }
+    onSubmit(passphrase);
   }, [passphrase, onSubmit]);
 
   const hostLabel = hostInfo.name
@@ -60,7 +53,6 @@ export function PassphraseDialog({
           <Button
             className="flex-1"
             onPress={handleSubmit}
-            loading={busy}
             disabled={!passphrase.trim()}
           >
             {t("dialogs.passphraseDialog.connect")}

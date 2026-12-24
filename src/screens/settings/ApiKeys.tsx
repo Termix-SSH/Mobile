@@ -27,6 +27,7 @@ import { apiOf, useActiveClient } from "@/core/accounts";
 import type { ApiKey } from "@/core/api/types";
 import { SettingsScreen } from "./SettingsScreen";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 function formatDate(iso: string | null): string {
   if (!iso) return t("settings.apiKeys.never");
@@ -139,11 +140,7 @@ export default function ApiKeys() {
       if (secret) setNewKeySecret(secret);
       else closeCreate();
     } catch (e: any) {
-      toast.error(
-        e?.response?.data?.error ??
-          e?.message ??
-          t("settings.apiKeys.failedToCreateApiKey"),
-      );
+      toast.error(toUserMessage(e, t("settings.apiKeys.failedToCreateApiKey")));
     } finally {
       setCreateBusy(false);
     }

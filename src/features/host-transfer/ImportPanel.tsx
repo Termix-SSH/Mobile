@@ -16,6 +16,7 @@ import {
 import { canScanQr } from "@/core/distribution";
 import { ScanSheet } from "./ScanSheet";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 /**
  * Brings hosts in from a Termix file, an SSH config, or a host link or QR
@@ -39,7 +40,9 @@ export function ImportPanel({
       setResult(null);
     } catch (e: any) {
       setSource(null);
-      toast.error(e?.message || t("hostTransfer.importPanel.couldNotReadThat"));
+      toast.error(
+        toUserMessage(e, t("hostTransfer.importPanel.couldNotReadThat")),
+      );
     }
   };
 
@@ -66,7 +69,7 @@ export function ImportPanel({
       if (res.created + res.updated > 0) toast.success(importSummary(res));
       onImported?.(res);
     } catch (e: any) {
-      toast.error(e?.message || t("hostTransfer.importPanel.importFailed"));
+      toast.error(toUserMessage(e, t("hostTransfer.importPanel.importFailed")));
     } finally {
       setBusy(false);
     }

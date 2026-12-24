@@ -3,6 +3,7 @@ import type { Credential } from "@/types";
 import { useConfirm } from "@/ui";
 import { toast } from "@/utils/toast";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 /** Asks first, then deletes a saved credential. True when it is gone. */
 export function useDeleteCredential() {
@@ -29,8 +30,10 @@ export function useDeleteCredential() {
       return true;
     } catch (e: any) {
       toast.error(
-        e?.message ||
+        toUserMessage(
+          e,
           t("hosts.credentialListModal.couldNotDeleteTheCredential"),
+        ),
       );
       return false;
     }

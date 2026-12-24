@@ -18,9 +18,10 @@ import {
 import { useBottomInset } from "@/ui/bottom-inset";
 import { SPACE } from "@/constants/tokens";
 import type { ServicesBackend, UnitDetail } from "./backend/types";
-import { errorText, stateTone } from "./state";
+import { stateTone } from "./state";
 import { useUnitActions } from "./useUnitActions";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 const SHOWN_PROPS: [string, string][] = [
   ["Description", t("services.unitDetailView.description")],
@@ -73,7 +74,10 @@ export function UnitDetailView({
       } catch (e) {
         if (!signal?.aborted)
           setError(
-            errorText(e, t("services.unitDetailView.couldNotReadTheService")),
+            toUserMessage(
+              e,
+              t("services.unitDetailView.couldNotReadTheService"),
+            ),
           );
       }
     },

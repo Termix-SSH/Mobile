@@ -90,6 +90,17 @@ export function ProxySettings({
     }
   };
 
+  const drop = async (work: () => Promise<void>) => {
+    try {
+      await work();
+      onSaved?.();
+    } catch (error) {
+      toast.error(
+        toUserMessage(error, t("accounts.proxySettings.couldNotSaveTheProxy")),
+      );
+    }
+  };
+
   const pickCert = async () => {
     try {
       const result = await DocumentPicker.getDocumentAsync({
@@ -212,7 +223,7 @@ export function ProxySettings({
             <Button
               variant="ghost"
               size="sm"
-              onPress={() => void client.removeClientCert().then(onSaved)}
+              onPress={() => void drop(() => client.removeClientCert())}
             >
               {t("accounts.proxySettings.remove")}
             </Button>
@@ -254,7 +265,7 @@ export function ProxySettings({
             {cookies.length ? (
               <Button
                 variant="ghost"
-                onPress={() => void client.setProxyCookies([]).then(onSaved)}
+                onPress={() => void drop(() => client.setProxyCookies([]))}
               >
                 {t("accounts.proxySettings.forget")}
               </Button>

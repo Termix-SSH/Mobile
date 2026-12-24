@@ -9,6 +9,7 @@ import { formatDate, formatFileSize } from "./utils/fileUtils";
 import type { TrashItem } from "@/core/api/types";
 import type { TrashApi } from "./backend/types";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 /**
  * Deleted files go to the host's trash rather than away, so this lists them
@@ -38,7 +39,9 @@ export function TrashView({
       setItems(res.items);
       setRetentionDays(res.retentionDays);
     } catch (e: any) {
-      toast.error(e?.message || t("fileManager.trashView.failedToLoadTrash"));
+      toast.error(
+        toUserMessage(e, t("fileManager.trashView.failedToLoadTrash")),
+      );
     } finally {
       setLoading(false);
     }
@@ -56,7 +59,7 @@ export function TrashView({
       setItems((prev) => prev.filter((i) => i.id !== item.id));
       onRestored();
     } catch (e: any) {
-      toast.error(e?.message || t("fileManager.trashView.failedToRestore"));
+      toast.error(toUserMessage(e, t("fileManager.trashView.failedToRestore")));
     } finally {
       setBusyId(null);
     }
@@ -68,7 +71,7 @@ export function TrashView({
       await trash.remove(item.id);
       setItems((prev) => prev.filter((i) => i.id !== item.id));
     } catch (e: any) {
-      toast.error(e?.message || t("fileManager.trashView.failedToDelete"));
+      toast.error(toUserMessage(e, t("fileManager.trashView.failedToDelete")));
     } finally {
       setBusyId(null);
     }
@@ -81,7 +84,9 @@ export function TrashView({
       setItems([]);
       toast.success(t("fileManager.trashView.trashEmptied"));
     } catch (e: any) {
-      toast.error(e?.message || t("fileManager.trashView.failedToEmptyTrash"));
+      toast.error(
+        toUserMessage(e, t("fileManager.trashView.failedToEmptyTrash")),
+      );
     } finally {
       setLoading(false);
     }

@@ -195,13 +195,6 @@ export function appliesTo(
   );
 }
 
-export function errorText(error: unknown, fallback: string): string {
-  const data = (error as { response?: { data?: { error?: unknown } } })
-    ?.response?.data;
-  if (typeof data?.error === "string") return data.error;
-  return error instanceof Error && error.message ? error.message : fallback;
-}
-
 /** Plain words for a run or approval state. */
 export const STATE_LABELS: Record<string, string> = {
   success: t("operations.api.done"),

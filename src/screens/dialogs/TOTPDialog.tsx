@@ -21,24 +21,18 @@ export function TOTPDialog({
   isPasswordPrompt = false,
 }: TOTPDialogProps) {
   const [code, setCode] = useState("");
-  const [busy, setBusy] = useState(false);
 
   useEffect(() => {
     if (!visible) {
       setCode("");
-      setBusy(false);
     }
   }, [visible]);
 
-  const handleSubmit = useCallback(async () => {
+  const handleSubmit = useCallback(() => {
     if (!code.trim()) return;
-    setBusy(true);
-    try {
-      onSubmit(code.trim());
-    } finally {
-      setBusy(false);
-    }
-  }, [code, onSubmit]);
+    // A password can start or end with a space.
+    onSubmit(isPasswordPrompt ? code : code.trim());
+  }, [code, isPasswordPrompt, onSubmit]);
 
   const handlePaste = useCallback(async () => {
     try {
@@ -73,7 +67,6 @@ export function TOTPDialog({
           <Button
             className="flex-1"
             onPress={handleSubmit}
-            loading={busy}
             disabled={
               !code.trim() || (!isPasswordPrompt && code.trim().length < 6)
             }

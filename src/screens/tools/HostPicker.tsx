@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import { ServerIcon } from "@/ui/icons";
 import type { SSHHost } from "@/types";
-import { EmptyState, ListRow, SearchBox, Sheet } from "@/ui";
+import { EmptyState, ListRow, SearchBox, Sheet, LongRows } from "@/ui";
 import { t } from "@/i18n";
 
 /** Hosts whose name, address, user, folder or tags hold the query. */
@@ -64,17 +64,18 @@ export function HostPicker({
           hint={hosts.length ? undefined : t("tools.hostPicker.turnItOnForA")}
         />
       ) : (
-        shown.map((host) => (
-          <ListRow
-            key={host.id}
-            title={host.name || host.ip}
-            meta={`${host.username ? `${host.username}@` : ""}${host.ip}`}
-            onPress={() => {
-              setQuery("");
-              onPick(host);
-            }}
-          />
-        ))
+        <LongRows items={shown}>
+          {(host) => (
+            <ListRow
+              title={host.name || host.ip}
+              meta={`${host.username ? `${host.username}@` : ""}${host.ip}`}
+              onPress={() => {
+                setQuery("");
+                onPick(host);
+              }}
+            />
+          )}
+        </LongRows>
       )}
     </Sheet>
   );

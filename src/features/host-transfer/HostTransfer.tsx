@@ -25,6 +25,7 @@ import { SPACE } from "@/constants/tokens";
 import { ImportPanel } from "./ImportPanel";
 import { deviceWord } from "@/utils/device-word";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 export default function HostTransfer() {
   const router = useRouter();
@@ -92,7 +93,7 @@ export default function HostTransfer() {
         dialogTitle: t("hostTransfer.saveYourTermixHosts"),
       });
     } catch (e: any) {
-      toast.error(e?.message || t("hostTransfer.couldNotMakeTheFile"));
+      toast.error(toUserMessage(e, t("hostTransfer.couldNotMakeTheFile")));
     } finally {
       setBusy(false);
     }
@@ -107,7 +108,7 @@ export default function HostTransfer() {
       await Clipboard.setStringAsync(content);
       toast.success(t("hostTransfer.copiedToTheClipboard"));
     } catch (e: any) {
-      toast.error(e?.message || t("hostTransfer.couldNotMakeTheFile"));
+      toast.error(toUserMessage(e, t("hostTransfer.couldNotMakeTheFile")));
     }
   };
 

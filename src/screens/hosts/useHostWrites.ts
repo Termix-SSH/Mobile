@@ -4,6 +4,7 @@ import { useConfirm } from "@/ui";
 import { remoteFileFields } from "@/utils/hosts";
 import { toast } from "@/utils/toast";
 import { t as tr } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 /** What a host's menu can change, with a toast about how it went. */
 export function useHostWrites(repos: DataRepositories) {
@@ -12,7 +13,7 @@ export function useHostWrites(repos: DataRepositories) {
     try {
       await repos.hosts.bulkUpdate([host.id], { pin: !host.pin });
     } catch (e: any) {
-      toast.error(e?.message || tr("hosts.couldNotPinTheHost"));
+      toast.error(toUserMessage(e, tr("hosts.couldNotPinTheHost")));
     }
   };
 
@@ -29,7 +30,7 @@ export function useHostWrites(repos: DataRepositories) {
       toast.success(tr("hosts.deleted", { name: host.name }));
       return true;
     } catch (e: any) {
-      toast.error(e?.message || tr("hosts.failedToDeleteHost"));
+      toast.error(toUserMessage(e, tr("hosts.failedToDeleteHost")));
       return false;
     }
   };
@@ -92,7 +93,7 @@ export function useHostWrites(repos: DataRepositories) {
       } as any);
       toast.success(tr("hosts.cloned", { name: host.name }));
     } catch (e: any) {
-      toast.error(e?.message || tr("hosts.failedToCloneHost"));
+      toast.error(toUserMessage(e, tr("hosts.failedToCloneHost")));
     }
   };
 

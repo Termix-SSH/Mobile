@@ -3,7 +3,7 @@ import { useConfirm } from "@/ui";
 import { toast } from "@/utils/toast";
 import { t } from "@/i18n";
 import type { ServiceAction, ServicesBackend } from "./backend/types";
-import { errorText } from "./state";
+import { toUserMessage } from "@/core/errors";
 
 /** Start, stop and restart, asking before a unit goes down. */
 export function useUnitActions(
@@ -40,7 +40,7 @@ export function useUnitActions(
       toast.success(t("services.unitDetailView.is", { name, state }));
       await reload();
     } catch (e) {
-      const message = errorText(
+      const message = toUserMessage(
         e,
         t("services.unitDetailView.couldNot", { action, name }),
       );

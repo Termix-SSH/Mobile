@@ -19,8 +19,8 @@ import { t } from "@/i18n";
 
 const STATUS: Record<string, string> = {
   idle: t("accounts.accountSwitcher.signedIn"),
-  syncing: "Syncing",
-  offline: "Offline",
+  syncing: t("accounts.accountSwitcher.syncing"),
+  offline: t("accounts.accountSwitcher.offline"),
   error: t("accounts.accountSwitcher.error"),
   signed_out: t("accounts.accountSwitcher.signedOut"),
 };

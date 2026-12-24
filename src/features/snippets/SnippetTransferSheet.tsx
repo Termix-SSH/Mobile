@@ -24,6 +24,7 @@ import {
   type SnippetImportResult,
 } from "./transfer";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 /** Import and export the snippets of the active account as a JSON file. */
 export function SnippetTransferSheet({
@@ -62,7 +63,10 @@ export function SnippetTransferSheet({
       });
     } catch (e: any) {
       toast.error(
-        e?.message || t("snippets.snippetTransferSheet.couldNotMakeTheFile"),
+        toUserMessage(
+          e,
+          t("snippets.snippetTransferSheet.couldNotMakeTheFile"),
+        ),
       );
     } finally {
       setBusy(false);
@@ -77,7 +81,10 @@ export function SnippetTransferSheet({
       toast.success(t("snippets.snippetTransferSheet.copiedToTheClipboard"));
     } catch (e: any) {
       toast.error(
-        e?.message || t("snippets.snippetTransferSheet.couldNotMakeTheFile"),
+        toUserMessage(
+          e,
+          t("snippets.snippetTransferSheet.couldNotMakeTheFile"),
+        ),
       );
     }
   };
@@ -94,7 +101,7 @@ export function SnippetTransferSheet({
       }
     } catch (e: any) {
       toast.error(
-        e?.message || t("snippets.snippetTransferSheet.couldNotImport"),
+        toUserMessage(e, t("snippets.snippetTransferSheet.couldNotImport")),
       );
     } finally {
       setBusy(false);

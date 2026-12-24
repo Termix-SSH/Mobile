@@ -8,7 +8,6 @@ import { useTheme, useThemeColor } from "@/contexts/ThemeContext";
 import type { Recording, RecordingIndex } from "@/core/api/modules/recordings";
 import { toBase64 } from "@/core/db/bytes";
 import { systemLogger } from "@/core/log/logger";
-import { errorText } from "@/features/operations/api";
 import { resolveTerminalSettings } from "@/features/terminal/settings";
 import {
   Button,
@@ -42,6 +41,7 @@ import type {
 import { useRecordingsClient } from "./client";
 import { clock, typeName } from "./format";
 import { loadPlayerPage } from "./player-page";
+import { toUserMessage } from "@/core/errors";
 
 const SPEEDS = [0.5, 1, 2, 4, 8];
 
@@ -113,7 +113,9 @@ export default function RecordingPlayer() {
         if (!requests.signal.aborted) setOpened({ recording, index, page });
       } catch (error) {
         if (requests.signal.aborted) return;
-        setProblem(errorText(error, t("sessionRecording.player.loadFailed")));
+        setProblem(
+          toUserMessage(error, t("sessionRecording.player.loadFailed")),
+        );
       }
     })();
     return () => requests.abort();

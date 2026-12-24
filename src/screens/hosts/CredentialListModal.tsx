@@ -19,6 +19,7 @@ import CredentialEditor from "@/screens/hosts/credentials/CredentialEditor";
 import { useDeleteCredential } from "@/screens/hosts/useDeleteCredential";
 import { useRepositories } from "@/core/data/hooks";
 import { t as tr } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 export default function CredentialListModal({
   visible,
@@ -45,7 +46,10 @@ export default function CredentialListModal({
       setCredentials(await repos.credentials.list());
     } catch (e: any) {
       toast.error(
-        e?.message || tr("hosts.credentialListModal.couldNotLoadCredentials"),
+        toUserMessage(
+          e,
+          tr("hosts.credentialListModal.couldNotLoadCredentials"),
+        ),
       );
     } finally {
       setLoading(false);

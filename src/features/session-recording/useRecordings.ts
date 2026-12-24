@@ -5,8 +5,8 @@ import type {
   Recording,
   RecordingFilters,
 } from "@/core/api/modules/recordings";
-import { errorText } from "@/features/operations/api";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 export type Scope = "everyone" | "mine";
 
@@ -53,7 +53,7 @@ export function useRecordings(
         // Loads again as "own" through the changed key.
         if (all && e instanceof ApiError && e.status === 403)
           setMayAudit(false);
-        else setError(errorText(e, t("sessionRecording.list.loadFailed")));
+        else setError(toUserMessage(e, t("sessionRecording.list.loadFailed")));
       }
     },
     [client, key],

@@ -53,6 +53,7 @@ import {
 } from "./live";
 import { deviceWord } from "@/utils/device-word";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 interface ServerStatsProps {
   host: SSHHost;
@@ -86,9 +87,6 @@ export function parseConfig(raw?: string): StatsConfig {
     return DEFAULT_STATS_CONFIG;
   }
 }
-
-const errorText = (e: unknown, fallback: string) =>
-  e instanceof Error && e.message ? e.message : fallback;
 
 /** What a metrics source hands the view. */
 interface MetricsFeed {
@@ -170,7 +168,10 @@ function LocalStats({
       } catch (e) {
         if (signal?.aborted) return;
         setError(
-          errorText(e, t("hostMetrics.serverStats.couldNotReadMetricsFrom")),
+          toUserMessage(
+            e,
+            t("hostMetrics.serverStats.couldNotReadMetricsFrom"),
+          ),
         );
       }
     },
@@ -271,7 +272,7 @@ function useRelayMetrics(
     } catch (e) {
       if (!hasMetrics.current) {
         setError(
-          errorText(e, t("hostMetrics.serverStats.failedToLoadMetrics")),
+          toUserMessage(e, t("hostMetrics.serverStats.failedToLoadMetrics")),
         );
         setStatus("error");
       }
@@ -296,7 +297,7 @@ function useRelayMetrics(
         if (res?.viewerSessionId) viewerRef.current = res.viewerSessionId;
       } catch (e) {
         // The host may already be polling, so metrics can still arrive.
-        startErrorRef.current = errorText(
+        startErrorRef.current = toUserMessage(
           e,
           t("hostMetrics.serverStats.failedToStartMetrics"),
         );
@@ -444,7 +445,7 @@ function MetricsView({
         toast.success(t("hostMetrics.serverStats.ran", { name }));
       } catch (e) {
         toast.error(
-          errorText(e, t("hostMetrics.serverStats.failedToRun", { name })),
+          toUserMessage(e, t("hostMetrics.serverStats.failedToRun", { name })),
         );
       }
     },

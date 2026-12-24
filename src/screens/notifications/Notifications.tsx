@@ -18,19 +18,13 @@ import {
   LoadingState,
   Segmented,
   Text,
-  type ListRowTone,
   type MenuItem,
 } from "@/ui";
 import { useBottomInset } from "@/ui/bottom-inset";
 import { t } from "@/i18n";
-
-const TONE: Record<string, ListRowTone> = {
-  critical: "error",
-  error: "error",
-  warning: "warn",
-  success: "ok",
-  info: "accent",
-};
+import { toUserMessage } from "@/core/errors";
+import { useLatest } from "@/utils/use-latest";
+import { alertTone } from "./tone";
 
 type Filter = "unread" | "all";
 
@@ -47,18 +41,22 @@ export default function Notifications() {
   const [busy, setBusy] = useState(false);
   const canDelete = client?.api.alerts.canDelete() ?? false;
 
+  const begin = useLatest();
   const load = useCallback(async () => {
-    if (!client) return;
+    if (!client) return setItems([]);
+    const live = begin();
     try {
       const page = await client.api.alerts.list({ unread: view === "unread" });
+      if (!live()) return;
       setItems(page.items);
       setUnread(page.unread);
       setError("");
     } catch (e: any) {
-      setError(e?.message || t("notifications.couldNotLoadNotifications"));
+      if (!live()) return;
+      setError(toUserMessage(e, t("notifications.couldNotLoadNotifications")));
       setItems([]);
     }
-  }, [client, view]);
+  }, [begin, client, view]);
 
   useEffect(() => {
     void load();
@@ -69,7 +67,7 @@ export default function Notifications() {
     try {
       await work();
     } catch (e: any) {
-      toast.error(e?.message || failed);
+      toast.error(toUserMessage(e, failed));
     } finally {
       setBusy(false);
       await load();
@@ -205,7 +203,7 @@ export default function Notifications() {
             items.map((item) => (
               <ListRow
                 key={item.id}
-                tone={TONE[item.severity] ?? "off"}
+                tone={alertTone(item.severity)}
                 dimmed={item.read}
                 title={item.title}
                 meta={
