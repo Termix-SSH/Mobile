@@ -135,6 +135,7 @@
 - A snippet started from the home screen widget runs from the phone when it can, so it works without a server too
 - Command history on the phone follows the same rules as the web app. It skips lines that start with a space, more lines with a password, token or key in them, and what you type at a password prompt that shows stars
 - A termix-mobile://open link that can't open its host says so
+- English can be picked as the app's language on a phone set to another one
 
 ## 2.1.0
 

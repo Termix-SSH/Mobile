@@ -20,7 +20,8 @@ const KEY = "app.language";
 export function savedLanguage(): string {
   try {
     const value = Storage.getItemSync(KEY);
-    if (value && (value === "system" || BUNDLES[value])) return value;
+    if (value === "system" || value === "en") return value;
+    if (value && BUNDLES[value]) return value;
   } catch {
     // No storage (tests, first start): follow the device.
   }
