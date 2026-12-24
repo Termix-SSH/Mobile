@@ -23,6 +23,7 @@ import {
   unlockedDeviceKey,
 } from "@/core/db/keys";
 import { keyVault } from "@/core/lock/vault-store";
+import { APP_LOCK_ENABLED_KEY } from "@/core/lock/keys";
 import { DEVICE_ONLY } from "@/core/storage/kv";
 import {
   DEFAULT_LOCK_DELAY_MS,
@@ -48,7 +49,7 @@ import { t as tr } from "@/i18n";
  * the when-to-lock rules live in `core/lock/machine`.
  */
 
-export const APP_LOCK_ENABLED_KEY = "appLockEnabled";
+export { APP_LOCK_ENABLED_KEY };
 export const APP_LOCK_DELAY_KEY = "appLockDelayMs";
 export const APP_LOCK_HIDE_KEY = "appLockHideInSwitcher";
 const ENABLED_KEY = APP_LOCK_ENABLED_KEY;

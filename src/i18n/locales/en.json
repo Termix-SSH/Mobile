@@ -549,6 +549,12 @@
     },
     "sideList": {
       "title": "Snippets and history"
+    },
+    "liveActivity": {
+      "session": "Session",
+      "transfers_one": "{{count}} transfer",
+      "transfers_other": "{{count}} transfers",
+      "paused": "Paused. Open Termix to go on"
     }
   },
   "shortcuts": {
@@ -3241,6 +3247,16 @@
         "showSavedCommandsOnThe": "Show saved commands on the home screen",
         "showCommandPreview": "Show command preview",
         "showTheFirstLineOf": "Show the first line of each command"
+      },
+      "systemControl": {
+        "liveActivity": "Live Activity",
+        "liveActivityHint": "Open sessions and file transfers on the lock screen and Dynamic Island",
+        "spotlight": "Hosts in search",
+        "spotlightHint": "Find hosts by name, address or tag in the iPhone's search",
+        "namesWithLock": "Host names with App Lock on",
+        "namesWithLockHint": "Off keeps names off the lock screen and hosts out of search",
+        "runsWithoutAsking": "Shortcuts run it without asking",
+        "askAgain": "Ask again"
       }
     },
     "fileSettings": {
@@ -3427,7 +3443,9 @@
         "pushNotifications": "Push notifications",
         "pushNotificationsDescription": "Alerts from your servers on this phone",
         "keepScreenOn": "Keep the screen on",
-        "keepScreenOnDescription": "While a session is open. Uses more battery"
+        "keepScreenOnDescription": "While a session is open. Uses more battery",
+        "outsideTheApp": "Outside the app",
+        "outsideTheAppHint": "Live Activity, search and Shortcuts"
       },
       "sections": {
         "accountsAndSync": "Accounts and sync",
@@ -3845,6 +3863,16 @@
       "couldNotOpenThatSnippet": "Could not open that snippet.",
       "thatHostNoLongerExists": "That host no longer exists.",
       "couldNotOpenThatHost": "Could not open that host."
+    },
+    "systemRequests": {
+      "title": "Run \"{{name}}\"?",
+      "description": "A shortcut wants to run it on {{host}}.",
+      "runOnce": "Run once",
+      "always": "Always run this snippet",
+      "alwaysHint": "Shortcuts won't ask again until the command changes. Take it back in Settings, Look.",
+      "dontRun": "Don't run",
+      "notAllowed": "It was not allowed to run.",
+      "asksForValues": "This snippet asks for values. Run it in Termix instead."
     }
   },
   "app": {

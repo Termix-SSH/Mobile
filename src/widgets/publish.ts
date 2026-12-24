@@ -30,6 +30,7 @@ import {
 import { loadWidgetPreferences } from "./preferences";
 import { widgetPalette } from "./palette";
 import { resetPowerWidget } from "./power";
+import { clearSystem, publishSystem } from "./system";
 import type { WidgetPalette, WidgetSnapshot } from "./types";
 
 /**
@@ -130,6 +131,7 @@ async function rebuild(force: boolean): Promise<void> {
     palette,
   });
   await write(snapshot, force);
+  await publishSystem(source, preferences);
 }
 
 function logFailure(message: string, error: unknown): void {
@@ -222,10 +224,25 @@ export async function publishSignedOutSnapshot(): Promise<void> {
       source = EMPTY_SOURCE;
       sourcePopulated = false;
       await resetPowerWidget();
+      await clearSystem();
       const { accent, palette } = await resolveColors();
       await write(buildSignedOutSnapshot(accent, Date.now(), palette), true);
     } catch (error) {
       logFailure("[widgets] failed to clear snapshot", error);
+    }
+  });
+}
+
+/** The widgets switch went off. The phone's search has its own switch. */
+export async function publishWidgetsOff(): Promise<void> {
+  if (!isWidgetSupported) return;
+  if (!sourcePopulated) return publishSignedOutSnapshot();
+  return enqueue(async () => {
+    try {
+      await resetPowerWidget();
+      await rebuild(true);
+    } catch (error) {
+      logFailure("[widgets] failed to turn widgets off", error);
     }
   });
 }
@@ -238,6 +255,7 @@ export async function resetWidgets(): Promise<void> {
       source = EMPTY_SOURCE;
       sourcePopulated = false;
       await clearWidgetSnapshot();
+      await clearSystem();
       await resetPowerWidget();
       lastPublished = null;
       lastPublishedAt = 0;

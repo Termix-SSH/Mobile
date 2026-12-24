@@ -9,6 +9,7 @@ import {
   CommandPaletteIcon,
   LockIcon,
   DeviceDesktopIcon,
+  DeviceMobileIcon,
   SyncIcon,
   TerminalIcon,
   StopwatchIcon,
@@ -44,6 +45,7 @@ import {
   UsageResetIdControl,
   UsageStatsControl,
 } from "../controls/AnalyticsControls";
+import { SystemControl } from "../controls/SystemControl";
 import { WidgetsControl } from "../controls/WidgetsControl";
 import { PushNotificationsControl } from "../controls/PushControls";
 import type { SettingsItemDef } from "./types";
@@ -207,6 +209,26 @@ export const SETTINGS_ITEMS: SettingsItemDef[] = [
     icon: PaintbrushIcon,
     Control: WidgetsControl,
     when: (e) => e.widgets,
+  },
+  {
+    id: "outside-the-app",
+    card: "system",
+    section: "appearance",
+    label: t("settings.schema.items.outsideTheApp"),
+    description: t("settings.schema.items.outsideTheAppHint"),
+    keywords: [
+      "live activity",
+      "dynamic island",
+      "lock screen",
+      "spotlight",
+      "search",
+      "shortcuts",
+      "siri",
+    ],
+    order: 55,
+    icon: DeviceMobileIcon,
+    Control: SystemControl,
+    when: (e) => e.widgets && e.os === "ios",
   },
 
   // Terminal and keyboard

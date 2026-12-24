@@ -5,7 +5,7 @@ import {
   DEFAULT_WIDGET_PREFERENCES,
   loadWidgetPreferences,
   publishPowerWidget,
-  publishSignedOutSnapshot,
+  publishWidgetsOff,
   republishWithPreferences,
   saveWidgetPreferences,
   type WidgetPreferences,
@@ -32,7 +32,7 @@ export function WidgetsControl() {
     if (next.enabled) {
       await republishWithPreferences();
       await publishPowerWidget();
-    } else await publishSignedOutSnapshot();
+    } else await publishWidgetsOff();
   };
 
   return (

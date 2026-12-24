@@ -29,6 +29,7 @@ import { tunnelRunner, tunnelStateText } from "@/core/tunnels";
 import { repositoriesFor } from "@/core/data/repositories";
 import {
   backgroundSessions,
+  liveActivity,
   loadSavedTabs,
   logTabOpened,
   restoreTabs,
@@ -624,8 +625,10 @@ export const TerminalSessionsProvider: React.FC<
           .map((t) => `${t.hostName} | ${tunnelStateText(t.status?.status)}`),
       );
     const unwatch = tunnelRunner.subscribe(sendTunnels);
+    liveActivity.start();
     return () => {
       unwatch();
+      liveActivity.stop();
       backgroundSessions.stop();
     };
   }, [closeAllSessions]);
@@ -650,6 +653,11 @@ export const TerminalSessionsProvider: React.FC<
     void noteSessions(sessions.length).catch(() => {});
     backgroundSessions.setTabs(
       sessions.map((s) => ({ id: s.id, title: displayTitle(s) })),
+    );
+    liveActivity.setTabs(
+      [...sessions]
+        .sort((a, b) => Number(b.isActive) - Number(a.isActive))
+        .map((s) => ({ id: s.id, title: displayTitle(s) })),
     );
   }, [sessions]);
 

@@ -22,6 +22,7 @@ export {
   publishHostSnapshot,
   publishSnippetSnapshot,
   publishSignedOutSnapshot,
+  publishWidgetsOff,
   republishWithPreferences,
   resetWidgets,
   type HostSnapshotInput,
@@ -29,7 +30,13 @@ export {
 export { loadWidgetPreferences, saveWidgetPreferences } from "./preferences";
 export { useWidgetSync, usePowerWidgetSync } from "./useWidgetSync";
 export { publishPowerWidget, resetPowerWidget } from "./power";
-export { useWidgetDeepLink, parseWidgetLink } from "./useWidgetDeepLink";
+export {
+  openWidgetLink,
+  parseWidgetLink,
+  useWidgetDeepLink,
+} from "./useWidgetDeepLink";
+export { SystemRequests } from "./SystemRequests";
+export { useSystemFeatures } from "./useSystemFeatures";
 export { WidgetDeepLinkHost } from "./WidgetDeepLinkHost";
 export { RunSnippetSheet } from "./RunSnippetSheet";
 export { isWidgetSupported } from "@/modules/termix-widgets";

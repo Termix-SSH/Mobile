@@ -18,6 +18,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { Linking } from "react-native";
 import { router, useRootNavigationState } from "expo-router";
 import { useAppContext } from "@/contexts/AppContext";
+import { useAppLock } from "@/contexts/AppLockContext";
 import {
   useTerminalSessions,
   type SessionType,
@@ -38,7 +39,9 @@ const ALLOWED_SESSION_TYPES: SessionType[] = [
 ];
 
 interface WidgetLink {
-  action: "connect" | "snippet" | "snippets" | "open";
+  action: "connect" | "snippet" | "snippets" | "session" | "open";
+  /** The open tab a Live Activity shows. */
+  sessionId?: string;
   hostId?: number;
   snippetId?: number;
   type: SessionType;
@@ -73,6 +76,12 @@ export function parseWidgetLink(url: string): WidgetLink | null {
     return { action: "snippet", snippetId, type: "terminal" };
   }
 
+  if (action === "session") {
+    const sessionId = params.get("id") ?? "";
+    if (!/^[\w.:-]{1,100}$/.test(sessionId)) return null;
+    return { action: "session", sessionId, type: "terminal" };
+  }
+
   if (action !== "connect") return null;
 
   const hostId = Number.parseInt(params.get("hostId") ?? "", 10);
@@ -86,13 +95,28 @@ export function parseWidgetLink(url: string): WidgetLink | null {
   return { action: "connect", hostId, type };
 }
 
+const senders = new Set<(url: string) => void>();
+let unsent: string | null = null;
+
+/** Opens a widget link that did not come in as a URL, like from a shortcut. */
+export function openWidgetLink(url: string): void {
+  if (senders.size) senders.forEach((send) => send(url));
+  else unsent = url;
+}
+
 export function useWidgetDeepLink(): {
   /** Snippet awaiting a target host, or null. */
   pendingSnippet: Snippet | null;
   dismissSnippet: () => void;
 } {
-  const { isAuthenticated } = useAppContext();
-  const { navigateToSessions } = useTerminalSessions();
+  const { isAuthenticated: signedIn } = useAppContext();
+  const { enabled: lockOn, locked } = useAppLock();
+  // The hosts can't be read while the app is locked, so a link waits for it.
+  const isAuthenticated = signedIn && !(lockOn && locked);
+  const { navigateToSessions, sessions, setActiveSession } =
+    useTerminalSessions();
+  const sessionsRef = useRef(sessions);
+  sessionsRef.current = sessions;
   const repos = useRepositories();
   const reposRef = useRef(repos);
   reposRef.current = repos;
@@ -153,7 +177,7 @@ export function useWidgetDeepLink(): {
 
   const runLink = useCallback(
     async (link: WidgetLink) => {
-      const key = `${link.action}:${link.hostId ?? ""}:${link.type ?? ""}:${link.snippetId ?? ""}`;
+      const key = `${link.action}:${link.hostId ?? ""}:${link.type ?? ""}:${link.snippetId ?? ""}:${link.sessionId ?? ""}`;
       const now = Date.now();
       const lastRun = lastRunRef.current;
       if (lastRun && lastRun.key === key && now - lastRun.at < 3000) return;
@@ -166,6 +190,15 @@ export function useWidgetDeepLink(): {
 
       if (link.action === "snippet" && link.snippetId !== undefined) {
         await runSnippetLink(link.snippetId);
+        return;
+      }
+
+      if (link.action === "session") {
+        const id = link.sessionId;
+        if (id && sessionsRef.current.some((s) => s.id === id)) {
+          setActiveSession(id);
+        }
+        openTab("/(tabs)/sessions");
         return;
       }
 
@@ -195,7 +228,7 @@ export function useWidgetDeepLink(): {
         openTab("/(tabs)/hosts");
       }
     },
-    [navigateToSessions, runSnippetLink],
+    [navigateToSessions, runSnippetLink, setActiveSession],
   );
 
   const handleUrl = useCallback(
@@ -242,6 +275,19 @@ export function useWidgetDeepLink(): {
     }
 
     return () => subscription.remove();
+  }, [handleUrl]);
+
+  useEffect(() => {
+    const send = (url: string) => {
+      initialDrainedRef.current = true;
+      handleUrl(url);
+    };
+    senders.add(send);
+    if (unsent) send(unsent);
+    unsent = null;
+    return () => {
+      senders.delete(send);
+    };
   }, [handleUrl]);
 
   // Drain the startup link once the app can actually act on it.

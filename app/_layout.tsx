@@ -34,6 +34,8 @@ import { FONT_MAP } from "@/constants/fonts";
 import "../global.css";
 import UpdateRequired from "@/screens/authentication/UpdateRequired";
 import {
+  SystemRequests,
+  useSystemFeatures,
   WidgetDeepLinkHost,
   usePowerWidgetSync,
   useWidgetSync,
@@ -85,6 +87,7 @@ function RootLayoutContent() {
   usePluginFrameFeatures();
   useAppShortcuts();
   useWidgetSync();
+  useSystemFeatures();
   usePowerWidgetSync();
   usePushNotifications(!isLoading);
 
@@ -133,6 +136,7 @@ function RootLayoutContent() {
           sheet. Mounted here so it is active for the whole session, including
           cold starts from a widget. */}
       <WidgetDeepLinkHost />
+      <SystemRequests />
       <OpenLinkHost />
       <HostLinks />
       <KeepScreenOn />

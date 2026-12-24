@@ -1,0 +1,142 @@
+import {
+  isSpotlightSupported,
+  setSpotlightJson,
+  setSystemListJson,
+} from "@/modules/termix-widgets";
+import type { SSHHost, Snippet } from "@/types";
+import { hostDisplayName, hostSubtitle } from "./snapshot";
+import {
+  appLockOn,
+  loadSystemPreferences,
+  namesAllowed,
+} from "./system-preferences";
+import { buildWidgetLink, type WidgetPreferences } from "./types";
+
+/**
+ * Every host and snippet, for the pickers of Shortcuts, the Control Center
+ * button and the Android quick tile. The widget snapshot only has the few a
+ * widget draws. Decoded by SystemList in Swift and Kotlin.
+ */
+export interface SystemHost {
+  id: number;
+  name: string;
+  subtitle: string;
+  url: string;
+}
+
+export interface SystemSnippet {
+  id: number;
+  name: string;
+  folder: string;
+}
+
+export interface SystemList {
+  version: number;
+  hosts: SystemHost[];
+  snippets: SystemSnippet[];
+}
+
+/** One host in the phone's own search. */
+export interface SpotlightItem {
+  id: string;
+  title: string;
+  detail: string;
+  keywords: string[];
+}
+
+export interface SystemSource {
+  hosts: SSHHost[];
+  snippets: Snippet[];
+}
+
+export const SYSTEM_LIST_VERSION = 1;
+const MAX_ENTRIES = 1000;
+
+const byName = (a: { name: string }, b: { name: string }) =>
+  a.name.localeCompare(b.name, undefined, { sensitivity: "base" });
+
+const usable = <T extends { id: number }>(list: T[]) =>
+  list.filter((item) => item && typeof item.id === "number");
+
+/** Follows the widget settings: off is an empty list. */
+export function buildSystemList(
+  source: SystemSource,
+  widgets: WidgetPreferences,
+): SystemList {
+  const on = widgets.enabled;
+  return {
+    version: SYSTEM_LIST_VERSION,
+    hosts: on
+      ? usable(source.hosts)
+          .map((host) => ({
+            id: host.id,
+            name: hostDisplayName(host),
+            subtitle: hostSubtitle(host, widgets.showAddresses),
+            url: buildWidgetLink(host.id),
+          }))
+          .sort(byName)
+          .slice(0, MAX_ENTRIES)
+      : [],
+    snippets:
+      on && widgets.includeSnippets
+        ? usable(source.snippets)
+            .map((snippet) => ({
+              id: snippet.id,
+              name: (snippet.name ?? "").trim() || `Snippet ${snippet.id}`,
+              folder: (snippet.folder ?? "").trim(),
+            }))
+            .sort(byName)
+            .slice(0, MAX_ENTRIES)
+        : [],
+  };
+}
+
+export function buildSpotlightItems(
+  hosts: SSHHost[],
+  showAddresses: boolean,
+): SpotlightItem[] {
+  return usable(hosts)
+    .slice(0, MAX_ENTRIES)
+    .map((host) => {
+      const address = showAddresses ? (host.ip ?? "").trim() : "";
+      const tags = (host.tags ?? []).map((tag) => tag.trim()).filter(Boolean);
+      return {
+        id: String(host.id),
+        title: hostDisplayName(host),
+        detail: [hostSubtitle(host, showAddresses), ...tags]
+          .filter(Boolean)
+          .join(" | "),
+        keywords: [address, ...tags].filter(Boolean),
+      };
+    });
+}
+
+let lastList: string | null = null;
+let lastItems: string | null = null;
+
+/** Hands both to the phone. What is not in them any more is gone there too. */
+export async function publishSystem(
+  source: SystemSource,
+  widgets: WidgetPreferences,
+): Promise<void> {
+  const list = JSON.stringify(buildSystemList(source, widgets));
+  if (list !== lastList && (await setSystemListJson(list))) lastList = list;
+
+  if (!isSpotlightSupported) return;
+  const prefs = await loadSystemPreferences();
+  const on = prefs.spotlight && namesAllowed(prefs, await appLockOn());
+  const items = JSON.stringify(
+    on ? buildSpotlightItems(source.hosts, widgets.showAddresses) : [],
+  );
+  if (items !== lastItems && (await setSpotlightJson(items))) {
+    lastItems = items;
+  }
+}
+
+/** Signed out: nothing of the account stays with the phone. */
+export async function clearSystem(): Promise<void> {
+  lastList = null;
+  lastItems = null;
+  await setSystemListJson(null);
+  await setSpotlightJson("[]");
+}

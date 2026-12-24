@@ -19,7 +19,8 @@ export interface SettingsEnv {
 }
 
 /** The cards a settings page splits into, besides the one named after it. */
-export type SettingsCardId = "server" | "theme" | "text" | "widgets" | "usage";
+export type SettingsCardId =
+  "server" | "theme" | "text" | "widgets" | "system" | "usage";
 
 export interface SettingsSectionDef {
   id: SettingsSectionId;
