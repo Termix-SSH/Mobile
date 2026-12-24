@@ -130,22 +130,6 @@ export function createTotpApi(c: AccountClient) {
     }
   }
 
-  async function generateBackupCodes(
-    password?: string,
-    totp_code?: string,
-  ): Promise<{ backup_codes: string[] }> {
-    try {
-      const response = await c.http.auth.post("/users/totp/backup-codes", {
-        password,
-        totp_code,
-      });
-      return response.data;
-    } catch (error) {
-      c.fail(error, "generate backup codes");
-      throw error;
-    }
-  }
-
   async function getTOTPBackupCodes(): Promise<{
     backup_codes: string[];
   }> {
@@ -162,7 +146,6 @@ export function createTotpApi(c: AccountClient) {
     enableTOTP,
     disableTOTP,
     verifyTOTPLogin,
-    generateBackupCodes,
     getTOTPBackupCodes,
   };
 }

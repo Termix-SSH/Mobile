@@ -18,13 +18,6 @@ export function createTunnelsApi(c: AccountClient) {
     }
   }
 
-  async function getTunnelStatusByName(
-    tunnelName: string,
-  ): Promise<TunnelStatus | undefined> {
-    const statuses = await getTunnelStatuses();
-    return statuses[tunnelName];
-  }
-
   async function connectTunnel(
     tunnelConfig: TunnelConfig | PluginTunnelConnect,
   ): Promise<any> {
@@ -114,7 +107,6 @@ export function createTunnelsApi(c: AccountClient) {
 
   return {
     getTunnelStatuses,
-    getTunnelStatusByName,
     connectTunnel,
     disconnectTunnel,
     cancelTunnel,

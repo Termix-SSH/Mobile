@@ -111,7 +111,7 @@ export const PluginWebView = forwardRef<
     ref,
   ) => {
     const color = useThemeColor();
-    const { appTheme, isDark } = useTheme();
+    const { appTheme } = useTheme();
     const confirm = useConfirm();
     const network = useNetworkState();
     const web = useRef<WebViewHandle>(null);

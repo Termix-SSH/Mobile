@@ -58,39 +58,6 @@ export function createUsersApi(c: AccountClient) {
     }
   }
 
-  async function makeUserAdmin(username: string): Promise<any> {
-    try {
-      const response = await c.http.auth.post("/users/make-admin", {
-        username,
-      });
-      return response.data;
-    } catch (error) {
-      c.fail(error, "make user admin");
-    }
-  }
-
-  async function removeAdminStatus(username: string): Promise<any> {
-    try {
-      const response = await c.http.auth.post("/users/remove-admin", {
-        username,
-      });
-      return response.data;
-    } catch (error) {
-      c.fail(error, "remove admin status");
-    }
-  }
-
-  async function deleteUser(username: string): Promise<any> {
-    try {
-      const response = await c.http.auth.delete("/users/delete-user", {
-        data: { username },
-      });
-      return response.data;
-    } catch (error) {
-      c.fail(error, "delete user");
-    }
-  }
-
   async function changePassword(
     oldPassword: string,
     newPassword: string,
@@ -118,45 +85,13 @@ export function createUsersApi(c: AccountClient) {
     }
   }
 
-  async function updateRegistrationAllowed(allowed: boolean): Promise<any> {
-    try {
-      const response = await c.http.auth.patch("/users/registration-allowed", {
-        allowed,
-      });
-      return response.data;
-    } catch (error) {
-      c.fail(error, "update registration allowed");
-    }
-  }
-
-  async function updatePasswordLoginAllowed(
-    allowed: boolean,
-  ): Promise<{ allowed: boolean }> {
-    try {
-      const response = await c.http.auth.patch(
-        "/users/password-login-allowed",
-        {
-          allowed,
-        },
-      );
-      return response.data;
-    } catch (error) {
-      c.fail(error, "update password login allowed");
-    }
-  }
-
   return {
     getUserList,
     getSessions,
     revokeSession,
     revokeAllUserSessions,
-    makeUserAdmin,
-    removeAdminStatus,
-    deleteUser,
     changePassword,
     deleteAccount,
-    updateRegistrationAllowed,
-    updatePasswordLoginAllowed,
   };
 }
 

@@ -140,7 +140,7 @@ export interface SSHHostData {
   pin?: boolean;
   authType: AuthType;
   password?: string;
-  key?: File | null;
+  key?: string | null;
   keyPassword?: string;
   keyType?: string;
   /** Undefined keeps the saved one, an empty string clears it. */

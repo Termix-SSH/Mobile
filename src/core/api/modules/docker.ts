@@ -87,19 +87,6 @@ export function createDockerApi(c: AccountClient) {
     }
   }
 
-  async function dockerStatus(
-    sessionId: string,
-  ): Promise<{ connected: boolean }> {
-    try {
-      const response = await dockerApi().get("/docker/ssh/status", {
-        params: { sessionId },
-      });
-      return response.data || { connected: false };
-    } catch {
-      return { connected: false };
-    }
-  }
-
   /** Whether Docker is actually available on the connected host. */
   async function dockerValidate(
     sessionId: string,
@@ -253,7 +240,6 @@ export function createDockerApi(c: AccountClient) {
     dockerConnectBrowserSignIn,
     dockerKeepAlive,
     dockerDisconnect,
-    dockerStatus,
     dockerValidate,
     getDockerContainers,
     getDockerContainerDetail,

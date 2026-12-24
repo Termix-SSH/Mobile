@@ -1,12 +1,6 @@
 // VNC and RDP the phone opens itself: the engine draws into the native display
 // view, touches and keys go straight back. No server and no web view.
-import React, {
-  useCallback,
-  useEffect,
-  useMemo,
-  useRef,
-  useState,
-} from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
   Keyboard,
   PixelRatio,

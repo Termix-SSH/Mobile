@@ -345,7 +345,7 @@ export function payloadFromForm({
     authType: auth,
     vaultProfileId: usesCertProfile(auth) ? form.vaultProfileId : undefined,
     password: auth === "password" ? form.password : undefined,
-    key: auth === "key" ? (form.key as never) : undefined,
+    key: auth === "key" ? form.key : undefined,
     keyPassword: auth === "key" ? form.keyPassword : undefined,
     credentialId: auth === "credential" ? form.credentialId : undefined,
     jumpHosts: form.jumpHosts.map((hostId): JumpHostData => ({ hostId })),
