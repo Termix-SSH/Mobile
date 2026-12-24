@@ -124,6 +124,14 @@
 - A password typed for a login prompt keeps a space at its start or end
 - Edit, Copy and Delete in a host's menu on Home do what they say, instead of only opening the host list
 - When linking or signing in to a server fails, the app says why
+- A snippet run on several hosts no longer runs a second time through the server when it takes too long from the phone
+- Settings that can't be saved say so
+- A container's page shows its new state after you stop, start or pause it
+- A plugin tab stays on the server that opened it when you switch accounts
+- Network cards no longer show every interface as down when the phone reads the host itself
+- Live host metrics pause while the app is in the background, and leaving a host right away no longer leaves its collector running
+- Host metrics history no longer shows the range you picked before
+- Service details leave out values systemd has not set, in every language
 
 ## 2.1.0
 

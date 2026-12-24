@@ -22,6 +22,7 @@ import {
   cancelRun,
   listRuns,
   runControl,
+  sayOutcome,
   STATE_LABELS,
   undoRun,
   useOperationsClient,
@@ -110,12 +111,7 @@ export default function RunHistory() {
         if (cancelled) toast.success(t("operations.runHistory.cancelled"));
         else toast.error(t("operations.runHistory.itAlreadyFinished"));
       } else {
-        const outcome = await undoRun(client, run.id);
-        toast.success(
-          outcome.summary ??
-            STATE_LABELS[outcome.status] ??
-            t("operations.runHistory.done"),
-        );
+        sayOutcome(await undoRun(client, run.id));
       }
     } catch (e) {
       toast.error(

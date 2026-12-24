@@ -33,7 +33,6 @@ import TunnelCard from "./TunnelCard";
 import { deviceWord } from "@/utils/device-word";
 import { t as tr } from "@/i18n";
 import { toUserMessage } from "@/core/errors";
-import { showToast } from "@/utils/toast";
 
 export type TunnelManagerHandle = {
   refresh: () => void;
@@ -91,7 +90,7 @@ export const TunnelManager = forwardRef<
       setTunnels(list);
       setRunOn(where);
     } catch (e) {
-      showToast.error(toUserMessage(e));
+      toast.error(toUserMessage(e));
     }
   }, [client, repos, savedHost]);
 
@@ -115,29 +114,29 @@ export const TunnelManager = forwardRef<
     }
   }, [client, onPhone]);
 
+  /** Servers before 2.9 want both hosts in the connect request. */
   const fetchHosts = useCallback(async () => {
-    if (!client || onPhone) return;
+    if (!client || onPhone || pluginApi) return;
     try {
       setAllHosts(await client.api.hosts.getSSHHosts());
     } catch {
       // Endpoint lookup is best-effort; connect will surface a clear error.
     }
-  }, [client, onPhone]);
+  }, [client, onPhone, pluginApi]);
 
   useEffect(() => {
     if (isVisible) void load();
   }, [isVisible, load]);
 
   useEffect(() => {
-    if (isVisible) {
-      fetchStatuses();
-      fetchHosts();
-    }
-  }, [isVisible, fetchStatuses, fetchHosts]);
+    if (!isVisible) return;
+    if (onPhone) setStatus("ready");
+    void fetchHosts();
+  }, [isVisible, onPhone, fetchHosts]);
 
   usePoll(fetchStatuses, {
     intervalMs: 4000,
-    enabled: isVisible && !onPhone && status !== "error",
+    enabled: isVisible && !onPhone,
   });
 
   useImperativeHandle(

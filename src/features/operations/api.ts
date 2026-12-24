@@ -3,6 +3,7 @@ import { useActiveClient } from "@/core/accounts";
 import { showcaseOperationsClient } from "@/showcase/operations";
 import { SHOWCASE } from "@/showcase/enabled";
 import { t } from "@/i18n";
+import { toast } from "@/utils/toast";
 
 /** One input of an action, as the server's catalog describes it. */
 export interface ActionField {
@@ -207,3 +208,14 @@ export const STATE_LABELS: Record<string, string> = {
   cancelled: t("operations.api.cancelled"),
   expired: t("operations.api.expired"),
 };
+
+/** Says how an action that just ran went, in the server's words. */
+export function sayOutcome(outcome: Outcome): void {
+  const say = outcome.status === "failed" ? toast.error : toast.success;
+  say(
+    outcome.summary ??
+      outcome.error ??
+      STATE_LABELS[outcome.status] ??
+      t("operations.api.done"),
+  );
+}

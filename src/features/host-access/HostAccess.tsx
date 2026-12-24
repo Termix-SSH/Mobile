@@ -88,8 +88,11 @@ export default function HostAccess() {
   useEffect(() => {
     repos.hosts
       .get(Number(id))
-      .then(setHost)
-      .catch(() => setHost(null));
+      .then((found) => {
+        setHost(found);
+        if (!found) setError(t("hostAccess.couldNotLoad"));
+      })
+      .catch((e) => setError(toUserMessage(e, t("hostAccess.couldNotLoad"))));
   }, [id, repos]);
 
   const load = useCallback(async () => {

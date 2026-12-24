@@ -78,7 +78,9 @@ test("items load from the plugin's routes and are shared for a moment", async ()
   expect(first.map((i) => i.id)).toEqual([5, 6, 7, 8]);
   expect(get).toHaveBeenCalledWith("/plugin-api/homepage/items");
   expect(get).toHaveBeenCalledTimes(2);
-  await cachedItems(client, true);
+  // A pull to refresh: every card passes the new number, the first one asks.
+  await cachedItems(client, 1);
+  await cachedItems(client, 1);
   expect(get).toHaveBeenCalledTimes(4);
 });
 

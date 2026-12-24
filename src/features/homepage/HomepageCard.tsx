@@ -45,7 +45,7 @@ export function HomepageCard({
   useEffect(() => {
     if (!client || links) return;
     let live = true;
-    cachedItems(client, refreshKey > 0)
+    cachedItems(client, refreshKey)
       .then((items) => {
         if (live) setItem(items.find((i) => String(i.id) === instance) ?? null);
       })

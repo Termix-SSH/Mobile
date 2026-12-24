@@ -151,18 +151,27 @@ export async function fetchProxy(
 }
 
 // The item list, shared by the card list and each card, so a refresh asks once.
-const cache = new Map<string, { at: number; items: Promise<HomepageItem[]> }>();
+const cache = new Map<
+  string,
+  { at: number; refresh: number; items: Promise<HomepageItem[]> }
+>();
 const FRESH_MS = 15_000;
 
 export function cachedItems(
   client: AccountClient,
-  force = false,
+  /** Home's refresh number: every card passes the same one, so one asks. */
+  refresh = 0,
 ): Promise<HomepageItem[]> {
   const hit = cache.get(client.accountId);
-  if (!force && hit && Date.now() - hit.at < FRESH_MS) return hit.items;
+  const same = refresh === 0 || hit?.refresh === refresh;
+  if (hit && same && Date.now() - hit.at < FRESH_MS) return hit.items;
   const items = fetchItems(client);
-  cache.set(client.accountId, { at: Date.now(), items });
-  items.catch(() => cache.delete(client.accountId));
+  cache.set(client.accountId, { at: Date.now(), refresh, items });
+  items.catch(() => {
+    if (cache.get(client.accountId)?.items === items) {
+      cache.delete(client.accountId);
+    }
+  });
   return items;
 }
 

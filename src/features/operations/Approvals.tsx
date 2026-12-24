@@ -10,7 +10,7 @@ import { useThemeColor } from "@/contexts/ThemeContext";
 import {
   decide,
   listApprovals,
-  STATE_LABELS,
+  sayOutcome,
   useOperationsClient,
   type Approval,
 } from "./api";
@@ -53,13 +53,8 @@ export default function Approvals() {
     setBusy({ id: item.id, approve });
     try {
       const outcome = await decide(client, item.id, approve);
-      toast.success(
-        approve
-          ? (outcome.summary ??
-              STATE_LABELS[outcome.status] ??
-              t("operations.approvals.done"))
-          : t("operations.approvals.rejected"),
-      );
+      if (!approve) toast.success(t("operations.approvals.rejected"));
+      else sayOutcome(outcome);
     } catch (error) {
       toast.error(
         toUserMessage(error, t("operations.approvals.couldNotDecide")),
