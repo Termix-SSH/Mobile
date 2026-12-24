@@ -21,6 +21,7 @@ import { visibleFiles } from "./actions";
 import { remoteName } from "./backend/paths";
 import type { FileEntry } from "./backend/types";
 import { ConnectingView } from "./connection/ConnectingView";
+import { RelayConnector } from "./connection/RelayConnector";
 import { useFileBackend } from "./connection/useFileBackend";
 import { addMenu, itemMenu, moreMenu } from "./file-menus";
 import { FileSheets, type Pick } from "./FileSheets";
@@ -210,8 +211,29 @@ export const FileManager = forwardRef<
     openPlaces: () => setPlacesOpen(true),
   }));
 
+  // Stays mounted in the same place once connected: it keeps the server's
+  // session alive and ends it when the tab closes.
+  const relayHost =
+    conn.state.phase === "relay"
+      ? conn.state.host
+      : conn.state.phase === "ready"
+        ? conn.state.relay
+        : undefined;
+  const connector = relayHost ? (
+    <RelayConnector
+      host={relayHost}
+      onReady={conn.relayReady}
+      onStatus={(s) => s.failure && conn.relayFailed(s.failure)}
+    />
+  ) : null;
+
   if (conn.state.phase !== "ready") {
-    return <ConnectingView conn={conn} onClose={onClose} />;
+    return (
+      <>
+        <ConnectingView conn={conn} onClose={onClose} />
+        {connector}
+      </>
+    );
   }
 
   const b = conn.state.backend;
@@ -354,108 +376,111 @@ export const FileManager = forwardRef<
   );
 
   return (
-    <Surface testID="files" className="flex-1" onLayout={onLayout}>
-      {tools ? <ToolRow>{tools}</ToolRow> : null}
-      {actionRow}
-      {busy ? <Notice busy>{busy}</Notice> : null}
-      {listError ? <Notice tone="error">{listError}</Notice> : null}
-      <View className="flex-1 flex-row">
-        {wide ? (
-          <Pane tone="frame" edge="right" style={{ width: SIZES.sidebar }}>
-            <ScrollView className="flex-1">{places()}</ScrollView>
-          </Pane>
-        ) : null}
-        <View className="min-w-0 flex-1">
+    <>
+      <Surface testID="files" className="flex-1" onLayout={onLayout}>
+        {tools ? <ToolRow>{tools}</ToolRow> : null}
+        {actionRow}
+        {busy ? <Notice busy>{busy}</Notice> : null}
+        {listError ? <Notice tone="error">{listError}</Notice> : null}
+        <View className="flex-1 flex-row">
           {wide ? (
-            <FileTableHead
-              selecting={selecting}
-              sortBy={settings.sortBy}
-              sortOrder={settings.sortOrder}
-              onSort={sortBy}
-            />
+            <Pane tone="frame" edge="right" style={{ width: SIZES.sidebar }}>
+              <ScrollView className="flex-1">{places()}</ScrollView>
+            </Pane>
           ) : null}
-          <FileList
-            path={path}
-            files={shown}
-            selected={selected}
-            selecting={selecting}
-            columns={wide}
-            refreshing={loading && !!files.length}
-            onRefresh={onRefreshList}
-            onPress={onPressRow}
-            onMenu={onMenuRow}
-            empty={
-              loading ? (
-                <LoadingState className="flex-1" />
-              ) : (
-                <EmptyState
-                  icon={query ? SearchIcon : FileDirectoryIcon}
-                  title={
-                    query
-                      ? tr("fileManager.nothingMatches")
-                      : tr("fileManager.emptyFolder")
-                  }
-                  hint={
-                    query ? undefined : tr("fileManager.uploadFilesOrMakeA")
-                  }
-                />
-              )
-            }
-          />
+          <View className="min-w-0 flex-1">
+            {wide ? (
+              <FileTableHead
+                selecting={selecting}
+                sortBy={settings.sortBy}
+                sortOrder={settings.sortOrder}
+                onSort={sortBy}
+              />
+            ) : null}
+            <FileList
+              path={path}
+              files={shown}
+              selected={selected}
+              selecting={selecting}
+              columns={wide}
+              refreshing={loading && !!files.length}
+              onRefresh={onRefreshList}
+              onPress={onPressRow}
+              onMenu={onMenuRow}
+              empty={
+                loading ? (
+                  <LoadingState className="flex-1" />
+                ) : (
+                  <EmptyState
+                    icon={query ? SearchIcon : FileDirectoryIcon}
+                    title={
+                      query
+                        ? tr("fileManager.nothingMatches")
+                        : tr("fileManager.emptyFolder")
+                    }
+                    hint={
+                      query ? undefined : tr("fileManager.uploadFilesOrMakeA")
+                    }
+                  />
+                )
+              }
+            />
+          </View>
         </View>
-      </View>
-      {sessionId ? (
-        <TransferLine
-          sessionId={sessionId}
-          onPress={() => setTransfersOpen(true)}
-        />
-      ) : null}
+        {sessionId ? (
+          <TransferLine
+            sessionId={sessionId}
+            onPress={() => setTransfersOpen(true)}
+          />
+        ) : null}
 
-      <FileSheets
-        backend={b}
-        path={path}
-        menuAt={menu?.at ?? null}
-        menuItems={menu ? rowMenu(menu.entry) : []}
-        onCloseMenu={() => setMenu(null)}
-        placesOpen={placesOpen}
-        places={places(() => setPlacesOpen(false))}
-        onClosePlaces={() => setPlacesOpen(false)}
-        dialog={dialog}
-        onSubmitName={(v) => {
-          setDialog(null);
-          void submitName(dialog, v);
-        }}
-        onCancelName={() => setDialog(null)}
-        perms={perms}
-        onClosePerms={() => setPerms(null)}
-        onApplyPerms={(octal) => {
-          const entry = perms;
-          setPerms(null);
-          const chmod = b.chmod;
-          if (!entry || !chmod) return;
-          void run(tr("fileManager.permissions"), () =>
-            chmod(entry.path, parseInt(octal, 8)),
-          ).then(refresh);
-        }}
-        props={props}
-        onCloseProps={() => setProps(null)}
-        onPermissions={setPerms}
-        trashOpen={trashOpen}
-        onCloseTrash={() => setTrashOpen(false)}
-        onRestored={refresh}
-        manager={manager}
-        transfersOpen={transfersOpen}
-        onCloseTransfers={() => setTransfersOpen(false)}
-        pick={pick}
-        onClosePick={() => setPick(null)}
-        onPick={(dir) => {
-          const p = pick;
-          setPick(null);
-          endSelect();
-          if (p) void relocate(p.mode, p.entries, dir);
-        }}
-        files={opened}
-      />
-    </Surface>
+        <FileSheets
+          backend={b}
+          path={path}
+          menuAt={menu?.at ?? null}
+          menuItems={menu ? rowMenu(menu.entry) : []}
+          onCloseMenu={() => setMenu(null)}
+          placesOpen={placesOpen}
+          places={places(() => setPlacesOpen(false))}
+          onClosePlaces={() => setPlacesOpen(false)}
+          dialog={dialog}
+          onSubmitName={(v) => {
+            setDialog(null);
+            void submitName(dialog, v);
+          }}
+          onCancelName={() => setDialog(null)}
+          perms={perms}
+          onClosePerms={() => setPerms(null)}
+          onApplyPerms={(octal) => {
+            const entry = perms;
+            setPerms(null);
+            const chmod = b.chmod;
+            if (!entry || !chmod) return;
+            void run(tr("fileManager.permissions"), () =>
+              chmod(entry.path, parseInt(octal, 8)),
+            ).then(refresh);
+          }}
+          props={props}
+          onCloseProps={() => setProps(null)}
+          onPermissions={setPerms}
+          trashOpen={trashOpen}
+          onCloseTrash={() => setTrashOpen(false)}
+          onRestored={refresh}
+          manager={manager}
+          transfersOpen={transfersOpen}
+          onCloseTransfers={() => setTransfersOpen(false)}
+          pick={pick}
+          onClosePick={() => setPick(null)}
+          onPick={(dir) => {
+            const p = pick;
+            setPick(null);
+            endSelect();
+            if (p) void relocate(p.mode, p.entries, dir);
+          }}
+          files={opened}
+        />
+      </Surface>
+      {connector}
+    </>
   );
 });

@@ -27,7 +27,8 @@ export type FileConnection =
   | { phase: "connecting"; via: Transport["kind"] | null }
   /** The relay connector is mounted and drives the login. */
   | { phase: "relay"; host: SSHHost }
-  | { phase: "ready"; backend: FileBackend }
+  /** `relay` is the server's host while the connector holds its session. */
+  | { phase: "ready"; backend: FileBackend; relay?: SSHHost }
   | { phase: "failed"; failure: ConnectFailure; fix?: ConnectionOrigin };
 
 /** Failures where the next way to connect might still work. */
@@ -223,9 +224,11 @@ export function useFileBackend(
     [],
   );
 
+  // The connector owns this session and ends it when it unmounts.
   const relayReady = useCallback((backend: FileBackend) => {
-    backendRef.current = backend;
-    setState({ phase: "ready", backend });
+    setState((s) =>
+      s.phase === "relay" ? { phase: "ready", backend, relay: s.host } : s,
+    );
   }, []);
 
   const relayFailed = useCallback((failure: ConnectFailure) => {

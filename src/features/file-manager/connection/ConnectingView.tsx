@@ -2,7 +2,6 @@ import { LoadingState, Surface } from "@/ui";
 import { ConnectionError } from "@/screens/sessions/shared";
 import { t as tr } from "@/i18n";
 import { deviceWord } from "@/utils/device-word";
-import { RelayConnector } from "./RelayConnector";
 import type { useFileBackend } from "./useFileBackend";
 
 /** What shows while there is no connection yet. */
@@ -36,13 +35,6 @@ export function ConnectingView({
               : tr("fileManager.connecting")
         }
       />
-      {conn.state.phase === "relay" ? (
-        <RelayConnector
-          host={conn.state.host}
-          onReady={conn.relayReady}
-          onStatus={(s) => s.failure && conn.relayFailed(s.failure)}
-        />
-      ) : null}
     </Surface>
   );
 }

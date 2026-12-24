@@ -88,6 +88,8 @@ export function useSessionConnect(
     keepAliveRef.current = setInterval(() => {
       if (sessionIdRef.current && AppState.currentState === "active") {
         transport.keepAlive?.(sessionIdRef.current).catch((error: any) => {
+          // Only an answer from the server ends it, a short network drop doesn't.
+          if (!error?.status) return;
           stopKeepAlive();
           const message =
             error?.message ||
