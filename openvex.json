@@ -2,8 +2,8 @@
   "@context": "https://openvex.dev/ns/v0.2.0",
   "@id": "https://github.com/Termix-SSH/Mobile/blob/main/openvex.json",
   "author": "Termix maintainers",
-  "timestamp": "2026-12-22T00:00:00Z",
-  "version": 1,
+  "timestamp": "2026-12-24T00:00:00Z",
+  "version": 2,
   "statements": [
     {
       "vulnerability": {
@@ -151,24 +151,6 @@
     },
     {
       "vulnerability": {
-        "name": "GHSA-mrhx-c7xc-m3w5"
-      },
-      "products": [
-        {
-          "@id": "pkg:github/Termix-SSH/Mobile",
-          "subcomponents": [
-            {
-              "@id": "pkg:npm/zod@4.6.7"
-            }
-          ]
-        }
-      ],
-      "status": "not_affected",
-      "justification": "vulnerable_code_cannot_be_controlled_by_adversary",
-      "impact_statement": "zod 3 is inside @expo/cli, a dev tool that only validates its own config. The app uses zod 4.6.7."
-    },
-    {
-      "vulnerability": {
         "name": "GHSA-pvqx-4ghw-x6gp"
       },
       "products": [
@@ -220,24 +202,6 @@
       "status": "not_affected",
       "justification": "vulnerable_code_not_in_execute_path",
       "impact_statement": "Only css-select inside react-native-svg uses it, for its CSS styling components. The app imports none of them."
-    },
-    {
-      "vulnerability": {
-        "name": "GHSA-rwwr-mcmf-whxp"
-      },
-      "products": [
-        {
-          "@id": "pkg:github/Termix-SSH/Mobile",
-          "subcomponents": [
-            {
-              "@id": "pkg:npm/plist@3.1.1"
-            }
-          ]
-        }
-      ],
-      "status": "not_affected",
-      "justification": "vulnerable_code_cannot_be_controlled_by_adversary",
-      "impact_statement": "Only Expo config plugins use it at build time, on project files we write. It is not in the app."
     },
     {
       "vulnerability": {
