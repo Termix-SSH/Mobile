@@ -792,7 +792,7 @@ internal class GhosttyTerminalView(context: Context) : View(context) {
   /** Text from the app's key row, with the sticky modifiers. */
   fun typeText(text: String) {
     if (handle == 0L || finished) return
-    ime.reset()
+    resetIme()
     sendText(text)
   }
 
@@ -803,7 +803,7 @@ internal class GhosttyTerminalView(context: Context) : View(context) {
     var meta = stickyMeta()
     if (shift) meta = meta or KeyEvent.META_SHIFT_ON or KeyEvent.META_SHIFT_LEFT_ON
     consumeSticky()
-    ime.reset()
+    resetIme()
     val bytes = encodeKey(keyCode, 1, meta, 0, null) ?: return
     if (bytes.isNotEmpty()) sendBytes(bytes)
   }
@@ -1236,7 +1236,7 @@ internal class GhosttyTerminalView(context: Context) : View(context) {
       if (handle == 0L) null else GhosttyVt.nativeEncodePaste(handle, bytes)
     } ?: return
     if (selectionMode) clearSelection() else actionMode?.finish()
-    ime.reset()
+    resetIme()
     sendBytes(encoded)
   }
 
@@ -1767,7 +1767,20 @@ internal class GhosttyTerminalView(context: Context) : View(context) {
   private fun syncImeSelection() {
     val imm = context.getSystemService(InputMethodManager::class.java) ?: return
     val before = ime.textBeforeCursor(IME_CONTEXT).length
-    imm.updateSelection(this, before, before, -1, -1)
+    // Without the composing range the keyboard thinks its word is gone and starts over.
+    val composing = ime.composingRange(IME_CONTEXT)
+    imm.updateSelection(this, before, before, composing?.first ?: -1, composing?.last ?: -1)
+  }
+
+  /** Forgets the line, and has the keyboard drop its open word or it types it again. */
+  private fun resetIme() {
+    val composing = ime.hasComposing()
+    ime.reset()
+    if (composing) {
+      context.getSystemService(InputMethodManager::class.java)?.restartInput(this)
+    } else {
+      syncImeSelection()
+    }
   }
 
   override fun onKeyDown(keyCode: Int, event: KeyEvent): Boolean {
@@ -1808,7 +1821,7 @@ internal class GhosttyTerminalView(context: Context) : View(context) {
         }
       }
     }
-    if (action == 1 && !KeyEvent.isModifierKey(event.keyCode)) ime.reset()
+    if (action == 1 && !KeyEvent.isModifierKey(event.keyCode)) resetIme()
     // Sticky key row modifiers apply to hardware keys too.
     val stickyMeta = if (action == 1) stickyMeta() else 0
     if (stickyMeta != 0) consumeSticky()
@@ -1858,8 +1871,12 @@ internal class GhosttyTerminalView(context: Context) : View(context) {
       return true
     }
 
-    // Re-composing an earlier word would need the shell's line; keep typing where we are.
-    override fun setComposingRegion(start: Int, end: Int): Boolean = true
+    // A suggestion for the word just typed replaces it, instead of landing after it.
+    override fun setComposingRegion(start: Int, end: Int): Boolean {
+      ime.composeRegion(start, end, IME_CONTEXT)
+      syncImeSelection()
+      return true
+    }
 
     override fun finishComposingText(): Boolean {
       apply(ime.finishComposing())

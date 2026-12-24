@@ -140,6 +140,7 @@
 - Single sign on works with servers since Termix 26.12.1, which said the app had to be updated
 - Auto-Tmux asks before it joins a session that is open somewhere else, and always when the host says to ask
 - A tapped address that wraps over several terminal rows opens whole, not only the part on that row
+- Android: Tab and the other keys of the key row no longer bring the word typed before them back, and a suggested word replaces the one you typed
 
 ## 2.1.0
 
