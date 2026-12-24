@@ -16,7 +16,6 @@ export type AppErrorCode =
   | "FEATURE_DISABLED"
   | "NO_SERVER"
   | "TRANSPORT_UNAVAILABLE"
-  | "SSL_CERTIFICATE_ERROR"
   | "UNKNOWN_ERROR";
 
 export class AppError extends Error {
