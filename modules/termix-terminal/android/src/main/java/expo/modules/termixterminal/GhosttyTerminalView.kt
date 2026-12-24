@@ -1020,9 +1020,12 @@ internal class GhosttyTerminalView(context: Context) : View(context) {
       if (handle == 0L) null else GhosttyVt.nativeHyperlinkAt(handle, col, row)
     }
     if (osc8 != null) return String(osc8, Charsets.UTF_8)
-    val text = rowText.getOrNull(row) ?: return null
-    val starts = rowCellStart.getOrNull(row) ?: return null
-    return LinkFinder.find(cellTexts(text, starts), col)
+    val screen = rowText.indices.map { i ->
+      val text = rowText[i]
+      val starts = rowCellStart.getOrNull(i)
+      if (text == null || starts == null) emptyList() else cellTexts(text, starts)
+    }
+    return LinkFinder.findInRows(screen, row, col)
   }
 
   private fun cellTexts(text: String, starts: IntArray): List<String> {

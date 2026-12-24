@@ -623,8 +623,8 @@ class TermixTerminalView: ExpoView {
           let text = session.readViewportText()
     else { return nil }
     let lines = text.components(separatedBy: "\n")
-    guard cell.row >= 0, cell.row < lines.count else { return nil }
-    return TermixLinkFinder.find(line: lines[cell.row], column: cell.column)
+    let columns = Int(terminalView.surface?.size()?.columns ?? 0)
+    return TermixLinkFinder.find(rows: lines, row: cell.row, column: cell.column, columns: columns)
   }
 
   fileprivate var hoverLink: String?

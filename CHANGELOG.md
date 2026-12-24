@@ -139,6 +139,7 @@
 - Files through the server stay connected. The session was closed again as soon as it opened
 - Single sign on works with servers since Termix 26.12.1, which said the app had to be updated
 - Auto-Tmux asks before it joins a session that is open somewhere else, and always when the host says to ask
+- A tapped address that wraps over several terminal rows opens whole, not only the part on that row
 
 ## 2.1.0
 

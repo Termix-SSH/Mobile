@@ -38,4 +38,33 @@ class LinkFinderTest {
     assertEquals("https://x.y", LinkFinder.find(cells, 3))
     assertNull(LinkFinder.find(cells, 1))
   }
+
+  private fun screen(width: Int, vararg lines: String) =
+    lines.map { line -> line.padEnd(width).map { it.toString() } }
+
+  @Test
+  fun followsALongAddressOverTheRows() {
+    val rows = screen(20, "$ echo https://a.b/c", "defghijklmnopqrstuvw", "?q=1 done")
+    val url = "https://a.b/cdefghijklmnopqrstuvw?q=1"
+    assertEquals(url, LinkFinder.findInRows(rows, 0, 10))
+    assertEquals(url, LinkFinder.findInRows(rows, 1, 5))
+    assertEquals(url, LinkFinder.findInRows(rows, 2, 3))
+    assertNull(LinkFinder.findInRows(rows, 2, 6))
+    assertNull(LinkFinder.findInRows(rows, 0, 2))
+    assertNull(LinkFinder.findInRows(rows, 3, 0))
+  }
+
+  @Test
+  fun anAddressEndsWhereTheRowDoes() {
+    assertEquals("http://a.b/c", LinkFinder.findInRows(screen(20, "http://a.b/c", "next"), 0, 3))
+    val two = screen(12, "http://a.b/c", "http://d.e/f")
+    assertEquals("http://a.b/c", LinkFinder.findInRows(two, 0, 3))
+    assertEquals("http://d.e/f", LinkFinder.findInRows(two, 1, 3))
+  }
+
+  @Test
+  fun aFrameAroundTheTextIsNotPartOfTheAddress() {
+    val rows = screen(14, "│http://a.b/c│", "│more         │")
+    assertEquals("http://a.b/c", LinkFinder.findInRows(rows, 0, 3))
+  }
 }
