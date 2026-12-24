@@ -2,7 +2,6 @@
 // view, touches and keys go straight back. No server and no web view.
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import {
-  Keyboard,
   PixelRatio,
   StyleSheet,
   TextInput,
@@ -23,6 +22,7 @@ import {
   SshError,
   type DisplayProtocol,
 } from "@/modules/termix-ssh";
+import { useKeyboard } from "@/contexts/KeyboardContext";
 import { useTheme } from "@/contexts/ThemeContext";
 import type { SSHHost } from "@/types";
 import {
@@ -115,8 +115,7 @@ export function NativeRemoteDesktop({
   const [held, setHeld] = useState(0);
   const [remoteClip, setRemoteClip] = useState<string | null>(null);
   const [showSettings, setShowSettings] = useState(false);
-  const [keyboardOpen, setKeyboardOpen] = useState(false);
-  const [keyboardHeight, setKeyboardHeight] = useState(0);
+  const { keyboardHeight, isKeyboardVisible } = useKeyboard();
   const [reconnecting, setReconnecting] = useState(false);
   const [frameId, setFrameId] = useState<string | null>(null);
 
@@ -138,21 +137,6 @@ export function NativeRemoteDesktop({
   useEffect(() => {
     containerRef.current = container;
   }, [container]);
-
-  useEffect(() => {
-    const show = Keyboard.addListener("keyboardDidShow", (e) => {
-      setKeyboardOpen(true);
-      setKeyboardHeight(e.endCoordinates.height);
-    });
-    const hide = Keyboard.addListener("keyboardDidHide", () => {
-      setKeyboardOpen(false);
-      setKeyboardHeight(0);
-    });
-    return () => {
-      show.remove();
-      hide.remove();
-    };
-  }, []);
 
   // The session area sits above the tab bar.
   const kbOverlap = Math.max(0, keyboardHeight - TOOL_ROW_HEIGHT - safeBottom);
@@ -627,7 +611,7 @@ export function NativeRemoteDesktop({
 
       {connected && (
         <RemoteKeyStrip
-          keyboardOpen={keyboardOpen}
+          keyboardOpen={isKeyboardVisible}
           onKeyboard={() => inputRef.current?.focus()}
           send={send}
           onSettings={() => setShowSettings(true)}

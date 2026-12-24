@@ -5,6 +5,9 @@ import { SshError } from "@/modules/termix-ssh";
 import { View } from "react-native";
 import { ConfirmProvider } from "@/ui";
 
+jest.mock("@/contexts/KeyboardContext", () => ({
+  useKeyboard: () => ({ keyboardHeight: 0, isKeyboardVisible: false }),
+}));
 jest.mock("@/contexts/ThemeContext", () => ({
   useThemeColor: () => () => "#000000",
   useTheme: () => ({ isDark: true }),

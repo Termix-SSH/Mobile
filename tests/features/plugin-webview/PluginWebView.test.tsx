@@ -1,3 +1,4 @@
+import { createRef, type Ref } from "react";
 import { act, fireEvent, render, screen } from "@testing-library/react-native";
 import type { AccountClient } from "@/core/api/AccountClient";
 import type { AppMessage } from "@/core/plugins/frame-protocol";
@@ -7,6 +8,7 @@ import { ConfirmProvider } from "@/ui";
 import {
   FOLD_REMEASURE_MS,
   PluginWebView,
+  type PluginWebViewHandle,
 } from "@/features/plugin-webview/PluginWebView";
 
 jest.mock("@/contexts/ThemeContext", () => ({
@@ -75,9 +77,10 @@ const client = {
   rootBase: () => "https://termix.example",
 } as unknown as AccountClient;
 
-const tree = (shown: FramePlugin) => (
+const tree = (shown: FramePlugin, web?: Ref<PluginWebViewHandle>) => (
   <ConfirmProvider>
     <PluginWebView
+      ref={web}
       client={client}
       plugin={shown}
       view={{ view: "alerts" }}
@@ -341,4 +344,22 @@ test("only listens to the server's own page", async () => {
   expect(foldsSent()).toEqual([]);
   await pageLoaded();
   expect(foldsSent()).toHaveLength(1);
+});
+
+test("a late answer to a step back is not taken for the next one", async () => {
+  await showReady();
+  const web = createRef<PluginWebViewHandle>();
+  await screen.rerender(tree(plugin, web));
+  expect(await web.current!.goBack()).toBe(false);
+
+  const second = web.current!.goBack();
+  await act(async () => {
+    fireEvent(screen.getByTestId("plugin-web"), "message", {
+      nativeEvent: {
+        url: "https://termix.example/",
+        data: JSON.stringify({ t: "back.result", handled: true }),
+      },
+    });
+  });
+  expect(await second).toBe(true);
 });

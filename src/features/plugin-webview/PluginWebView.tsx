@@ -361,7 +361,7 @@ export const PluginWebView = forwardRef<
                 },
           );
         },
-        onBackResult: (handled) => backWaiters.current.shift()?.(handled),
+        onBackResult: (handled) => backWaiters.current[0]?.(handled),
         log: (level, message) =>
           systemLogger[
             level === "error" ? "error" : level === "warn" ? "warn" : "info"
@@ -381,14 +381,16 @@ export const PluginWebView = forwardRef<
             resolve(false);
             return;
           }
-          let done = false;
+          const waiting = backWaiters.current;
           const finish = (handled: boolean) => {
-            if (done) return;
-            done = true;
+            clearTimeout(timer);
+            // A late answer must not go to the next step back.
+            const at = waiting.indexOf(finish);
+            if (at >= 0) waiting.splice(at, 1);
             resolve(handled);
           };
-          backWaiters.current.push(finish);
-          setTimeout(() => finish(false), 400);
+          const timer = setTimeout(() => finish(false), 400);
+          waiting.push(finish);
           send({ t: "back" });
         }),
       reload: () => {

@@ -1,11 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import {
-  Keyboard,
+  type LayoutChangeEvent,
   PixelRatio,
   StyleSheet,
   TextInput,
-  View,
 } from "react-native";
+import { useKeyboard } from "@/contexts/KeyboardContext";
 import { webFill, WebView, type WebViewHandle } from "@/ui/web-view";
 import { LOCAL_PAGE_ORIGINS, stayOnLocalPage } from "@/utils/webview";
 import { resolveRemoteDesktopSize } from "./remoteDesktopSize";
@@ -58,9 +58,8 @@ export function RemoteDesktop({
     h: number;
   } | null>(null);
   const availableSizeRef = useRef<{ w: number; h: number } | null>(null);
-  const containerRef = useRef<View>(null);
 
-  const handleContainerLayout = useCallback((e: any) => {
+  const handleContainerLayout = useCallback((e: LayoutChangeEvent) => {
     const { width: lw, height: lh } = e.nativeEvent.layout;
     const w = Math.round(lw);
     const h = Math.round(lh);
@@ -73,26 +72,7 @@ export function RemoteDesktop({
 
   const [mouseMode, setMouseMode] = useState<MouseMode>("touch");
   const [showSettingsSheet, setShowSettings] = useState(false);
-  const [isKeyboardOpen, setIsKeyboardOpen] = useState(false);
-  const [keyboardHeight, setKeyboardHeight] = useState(0);
-
-  // Track keyboard visibility - use the raw keyboard height minus the bottom
-  // margin that Sessions.tsx already applies (tab bar + safe area insets).
-  // We get the container's page position at show-time to compute exact overlap.
-  useEffect(() => {
-    const show = Keyboard.addListener("keyboardDidShow", (e) => {
-      setIsKeyboardOpen(true);
-      setKeyboardHeight(e.endCoordinates.height);
-    });
-    const hide = Keyboard.addListener("keyboardDidHide", () => {
-      setIsKeyboardOpen(false);
-      setKeyboardHeight(0);
-    });
-    return () => {
-      show.remove();
-      hide.remove();
-    };
-  }, []);
+  const { keyboardHeight, isKeyboardVisible } = useKeyboard();
 
   const {
     connectionState,
@@ -188,7 +168,6 @@ export function RemoteDesktop({
   return (
     <Surface
       collapsable={false}
-      ref={containerRef}
       pointerEvents={isVisible ? "auto" : "none"}
       style={[
         StyleSheet.absoluteFill,
@@ -295,7 +274,7 @@ export function RemoteDesktop({
 
       {canSendInput && (
         <RemoteKeyStrip
-          keyboardOpen={isKeyboardOpen}
+          keyboardOpen={isKeyboardVisible}
           onKeyboard={() => inputRef.current?.focus()}
           send={sendKeysyms}
           onSettings={() => setShowSettings(true)}
