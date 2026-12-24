@@ -77,7 +77,7 @@
 
 ### Fixed
 
-- Tapping a widget while App Lock is on opens the host after you unlock, instead of doing nothing
+- Tapping a widget while App Lock is on opens the host once you unlock
 - The Power widget works with Termix 27.1. It wakes hosts there, since 27.1 no longer turns them off
 - A password that points to a secret manager entry is no longer typed into a prompt or used as the password itself
 - Home shows no database error to people who are not an admin on the server

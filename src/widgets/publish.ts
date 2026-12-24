@@ -30,7 +30,7 @@ import {
 import { loadWidgetPreferences } from "./preferences";
 import { widgetPalette } from "./palette";
 import { resetPowerWidget } from "./power";
-import { clearSystem, publishSystem } from "./system";
+import { clearSystem, hideFromSearch, publishSystem } from "./system";
 import type { WidgetPalette, WidgetSnapshot } from "./types";
 
 /**
@@ -204,6 +204,7 @@ export async function republishWithPreferences(): Promise<void> {
       // and let the next refresh apply the change.
       if (!sourcePopulated) {
         await reloadWidgets();
+        await hideFromSearch();
         return;
       }
       await rebuild(true);

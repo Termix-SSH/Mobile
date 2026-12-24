@@ -114,6 +114,17 @@ export function buildSpotlightItems(
 let lastList: string | null = null;
 let lastItems: string | null = null;
 
+async function searchAllowed(): Promise<boolean> {
+  const prefs = await loadSystemPreferences();
+  return prefs.spotlight && namesAllowed(prefs, await appLockOn());
+}
+
+/** Takes hosts out of search when they may not be there any more. */
+export async function hideFromSearch(): Promise<void> {
+  if (!isSpotlightSupported || (await searchAllowed())) return;
+  if (await setSpotlightJson("[]")) lastItems = "[]";
+}
+
 /** Hands both to the phone. What is not in them any more is gone there too. */
 export async function publishSystem(
   source: SystemSource,
@@ -123,10 +134,10 @@ export async function publishSystem(
   if (list !== lastList && (await setSystemListJson(list))) lastList = list;
 
   if (!isSpotlightSupported) return;
-  const prefs = await loadSystemPreferences();
-  const on = prefs.spotlight && namesAllowed(prefs, await appLockOn());
   const items = JSON.stringify(
-    on ? buildSpotlightItems(source.hosts, widgets.showAddresses) : [],
+    (await searchAllowed())
+      ? buildSpotlightItems(source.hosts, widgets.showAddresses)
+      : [],
   );
   if (items !== lastItems && (await setSpotlightJson(items))) {
     lastItems = items;

@@ -103,6 +103,18 @@ test("the search switch and App Lock take hosts out, unless names were allowed",
   expect(found()).toEqual(["host1"]);
 });
 
+test("search empties at once, also before the hosts have loaded", async () => {
+  const m = load();
+  await m.storage.clear();
+  // From the run before this one.
+  phone.search = [{ title: "host1" }];
+  await m.publish.republishWithPreferences();
+  expect(found()).toEqual(["host1"]);
+  await m.storage.setItem("appLockEnabled", "true");
+  await m.publish.republishWithPreferences();
+  expect(found()).toEqual([]);
+});
+
 test("the pickers list every host and follow the widget settings", async () => {
   const m = load();
   await m.storage.clear();
