@@ -3,11 +3,7 @@ import { Linking, Platform, View } from "react-native";
 import { Spinner } from "@/ui/Spinner";
 import * as WebBrowser from "expo-web-browser";
 import { GlobeIcon, SyncIcon } from "@/ui/icons";
-import {
-  WebView,
-  type WebViewHandle,
-  type WebViewNavigation,
-} from "@/ui/web-view";
+import { WebView, type WebViewNavigation } from "@/ui/web-view";
 import { Button, IconButton, Pane, Text } from "@/ui";
 import { useWebTint } from "@/ui/web-tint";
 import { ScreenHeader } from "@/components/Screen";
@@ -73,14 +69,13 @@ export function BrowserStep({
 }) {
   const muted = useThemeColor()("fg-dim");
   const tint = useWebTint();
-  const webViewRef = useRef<WebViewHandle>(null);
   const [source, setSource] = useState<{ uri: string } | null>(null);
   const [url, setUrl] = useState("");
   const [authUrl, setAuthUrl] = useState<string | null>(null);
   const [opening, setOpening] = useState(false);
   const [finishing, setFinishing] = useState(false);
   const [incognito, setIncognito] = useState(false);
-  const [webViewKey, setWebViewKey] = useState(() => String(Date.now()));
+  const [webViewKey, setWebViewKey] = useState(0);
   const [proxyOpen, setProxyOpen] = useState(false);
   const pendingToken = useRef<string | null>(null);
   // Refs, since the auth session result and the link listener can both fire.
@@ -305,7 +300,7 @@ export function BrowserStep({
       setAuthUrl(target);
       setUrl(target);
       await openBrowser(target);
-    })();
+    })().catch(() => toast.error(t("link.browserStep.couldNotOpenTheSign2")));
     // Runs once per open.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -362,10 +357,7 @@ export function BrowserStep({
             <IconButton
               icon={SyncIcon}
               label={t("link.browserStep.reload")}
-              onPress={() => {
-                setWebViewKey(String(Date.now()));
-                webViewRef.current?.reload();
-              }}
+              onPress={() => setWebViewKey((key) => key + 1)}
             />
           ) : null
         }
@@ -397,7 +389,6 @@ export function BrowserStep({
       ) : source ? (
         <WebView
           key={webViewKey}
-          ref={webViewRef}
           source={source}
           userAgent={
             Platform.OS === "android"

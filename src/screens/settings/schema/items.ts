@@ -310,7 +310,6 @@ export const SETTINGS_ITEMS: SettingsItemDef[] = [
     when: (e) => e.appLock,
   },
 
-  // Notifications
   {
     id: "keep-screen-on",
     section: "terminal",
@@ -332,6 +331,7 @@ export const SETTINGS_ITEMS: SettingsItemDef[] = [
     icon: ZapIcon,
     Control: BackgroundSessionsControl,
   },
+  // Notifications
   {
     id: "push-notifications",
     section: "notifications",

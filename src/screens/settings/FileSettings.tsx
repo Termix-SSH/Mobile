@@ -8,6 +8,7 @@ import {
 } from "@/features/file-manager/settings";
 import { ChoiceRow, Switch, SettingRow, SectionCard } from "@/ui";
 import { deviceWord } from "@/utils/device-word";
+import { saveSetting } from "@/utils/save-setting";
 import { t } from "@/i18n";
 
 const num = (values: number[], unit = "") =>
@@ -16,7 +17,8 @@ const num = (values: number[], unit = "") =>
 export default function FileSettings() {
   const router = useRouter();
   const s = useFileSettings();
-  const set = (patch: Partial<Settings>) => void updateFileSettings(patch);
+  const set = (patch: Partial<Settings>) =>
+    saveSetting(updateFileSettings(patch));
   const toggle = (
     key: keyof Settings,
     label: string,

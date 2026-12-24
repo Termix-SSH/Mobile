@@ -48,6 +48,7 @@ import { CustomThemeSheet } from "./terminal/CustomThemeSheet";
 import { SettingsScreen } from "./SettingsScreen";
 import { SPACE } from "@/constants/tokens";
 import { deviceWord } from "@/utils/device-word";
+import { saveSetting } from "@/utils/save-setting";
 import { t } from "@/i18n";
 
 const TEXT_STEPS = [12, 14, 16, 18, 20, 24];
@@ -116,9 +117,7 @@ export default function TerminalCustomization() {
   );
 
   const save = (updates: Partial<TerminalConfig>) => {
-    updateConfig(updates).catch(() =>
-      toast.error(t("settings.terminalCustomization.couldNotSave")),
-    );
+    saveSetting(updateConfig(updates));
   };
 
   const handleCustomFontSize = () => {

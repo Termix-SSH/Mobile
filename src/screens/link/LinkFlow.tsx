@@ -229,7 +229,9 @@ export default function LinkFlow() {
       pendingId.current = null;
       await accounts.setActive(id);
     } catch (e) {
-      toast.error(toUserMessage(e, t("core.errors.somethingWentWrong")));
+      // Not linked after all, so closing drops it again.
+      linkedId.current = null;
+      toast.error(toUserMessage(e));
       setStep("signin");
       return;
     }

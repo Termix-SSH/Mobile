@@ -5,6 +5,7 @@ import { ChoiceRow, Switch, SettingRow, SettingsLinkRow } from "@/ui";
 import { KeyIcon } from "@/ui/icons";
 import { toast } from "@/utils/toast";
 import { PinSheet } from "./PinSheet";
+import { saveSetting } from "@/utils/save-setting";
 import { t } from "@/i18n";
 
 type Flow =
@@ -209,7 +210,7 @@ export function LockDelayControl() {
         value: String(d.ms),
         label: d.label,
       }))}
-      onChange={(v) => void lock.setDelayMs(Number(v))}
+      onChange={(v) => saveSetting(lock.setDelayMs(Number(v)))}
     />
   );
 }
@@ -223,7 +224,7 @@ export function HideSwitcherControl() {
     >
       <Switch
         checked={lock.hideInSwitcher}
-        onChange={(on) => void lock.setHideInSwitcher(on)}
+        onChange={(on) => saveSetting(lock.setHideInSwitcher(on))}
         accessibilityLabel={t(
           "settings.controls.securityControls.hideInAppSwitcher",
         )}

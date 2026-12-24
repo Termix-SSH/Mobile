@@ -342,16 +342,6 @@ ${VIEWPORT_SCRIPT}
           applyTransform();
           post({ type: 'zoomChange', zoom: 1 });
         },
-        sendWithModifiers: (keysym, mods) => {
-          const down = [];
-          if (mods.ctrl)  down.push(0xffe3);
-          if (mods.alt)   down.push(0xffe9);
-          if (mods.shift) down.push(0xffe1);
-          if (mods.win)   down.push(0xffeb);
-          down.push(keysym);
-          down.forEach((k) => client.sendKeyEvent(1, k));
-          down.slice().reverse().forEach((k) => client.sendKeyEvent(0, k));
-        },
       };
 
       client.onstatechange = (state) => {

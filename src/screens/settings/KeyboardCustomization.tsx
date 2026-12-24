@@ -19,6 +19,7 @@ import {
   useKeyPrefs,
   type KeySize,
 } from "@/features/terminal/keys/KeyPrefsContext";
+import { saveSetting } from "@/utils/save-setting";
 import { t } from "@/i18n";
 
 const SIZES: { value: KeySize; label: string }[] = [
@@ -66,8 +67,8 @@ export default function KeyboardCustomization() {
           </Pane>
           <KeyLayoutEditor
             layout={layout}
-            onChange={(next) => void setLayout(next).catch(() => {})}
-            onReset={() => void resetLayout().catch(() => {})}
+            onChange={(next) => saveSetting(setLayout(next))}
+            onReset={() => saveSetting(resetLayout())}
           />
         </View>
       ) : (
@@ -80,7 +81,7 @@ export default function KeyboardCustomization() {
               label={t("settings.keyboardCustomization.keySize")}
               value={settings.keySize}
               options={SIZES}
-              onChange={(keySize) => void updateSettings({ keySize })}
+              onChange={(keySize) => saveSetting(updateSettings({ keySize }))}
             />
             <SettingRow
               label={t("settings.keyboardCustomization.vibrateOnKeyPress")}
@@ -88,7 +89,7 @@ export default function KeyboardCustomization() {
               <Switch
                 checked={settings.hapticFeedback}
                 onChange={(hapticFeedback) =>
-                  void updateSettings({ hapticFeedback })
+                  saveSetting(updateSettings({ hapticFeedback }))
                 }
                 accessibilityLabel={t(
                   "settings.keyboardCustomization.vibrateOnKeyPress",
@@ -101,7 +102,9 @@ export default function KeyboardCustomization() {
               value={String(settings.keyRepeatInitialDelay)}
               options={DELAYS}
               onChange={(v) =>
-                void updateSettings({ keyRepeatInitialDelay: Number(v) })
+                saveSetting(
+                  updateSettings({ keyRepeatInitialDelay: Number(v) }),
+                )
               }
             />
             <ChoiceRow
@@ -109,7 +112,7 @@ export default function KeyboardCustomization() {
               value={String(settings.keyRepeatInterval)}
               options={INTERVALS}
               onChange={(v) =>
-                void updateSettings({ keyRepeatInterval: Number(v) })
+                saveSetting(updateSettings({ keyRepeatInterval: Number(v) }))
               }
             />
           </SectionCard>

@@ -16,6 +16,7 @@ import {
 import { toast } from "@/utils/toast";
 import { BackgroundSessionsSection } from "../BackgroundSessionsSection";
 import { deviceWord } from "@/utils/device-word";
+import { saveSetting } from "@/utils/save-setting";
 import { t } from "@/i18n";
 
 export function BackgroundSessionsControl() {
@@ -35,7 +36,7 @@ export function KeepScreenOnControl() {
     >
       <Switch
         checked={keepScreenOn}
-        onChange={(on) => void setUiPrefs({ keepScreenOn: on })}
+        onChange={(on) => saveSetting(setUiPrefs({ keepScreenOn: on }))}
         accessibilityLabel={t("settings.schema.items.keepScreenOn")}
       />
     </SettingRow>

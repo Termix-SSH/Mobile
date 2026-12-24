@@ -88,25 +88,32 @@ export default function SyncSettings() {
   const offKinds = new Set(server ? kindsOf(server.disabledTypes) : []);
   const reason = describeReason(status.reason ?? server?.lastError);
 
+  const tryTo = async (work: () => Promise<unknown>, failed?: string) => {
+    try {
+      await work();
+    } catch (error) {
+      toast.error(toUserMessage(error, failed));
+    }
+  };
+
   const syncNow = async () => {
     setBusy(true);
-    try {
+    await tryTo(async () => {
       await sync.syncNow(account.id, { full: true });
       if (sync.get(account.id).state === "off") {
         toast.error(t("settings.sync.signInToThisServer"));
       }
-    } finally {
-      setBusy(false);
-    }
+    });
+    setBusy(false);
   };
 
-  const toggleKind = async (kindId: string, on: boolean) => {
-    try {
-      await setKindEnabled(account.id, kindId, on);
-    } catch (error) {
-      toast.error(toUserMessage(error, t("settings.sync.couldNotChangeThat")));
-    }
-  };
+  const toggleKind = (kindId: string, on: boolean) =>
+    tryTo(
+      () => setKindEnabled(account.id, kindId, on),
+      t("settings.sync.couldNotChangeThat"),
+    );
+  const settle = (conflictId: number, pick: "server" | "mine") =>
+    void tryTo(() => resolveConflict(account.id, conflictId, pick));
 
   return (
     <SettingsScreen
@@ -212,26 +219,14 @@ export default function SyncSettings() {
                         <Button
                           variant="normal"
                           size="sm"
-                          onPress={() =>
-                            void resolveConflict(
-                              account.id,
-                              conflict.id,
-                              "server",
-                            )
-                          }
+                          onPress={() => settle(conflict.id, "server")}
                         >
                           {t("settings.sync.useServer")}
                         </Button>
                         <Button
                           variant="normal"
                           size="sm"
-                          onPress={() =>
-                            void resolveConflict(
-                              account.id,
-                              conflict.id,
-                              "mine",
-                            )
-                          }
+                          onPress={() => settle(conflict.id, "mine")}
                         >
                           {t("settings.sync.keepMine")}
                         </Button>
@@ -250,7 +245,9 @@ export default function SyncSettings() {
                   footer={
                     <Button
                       variant="normal"
-                      onPress={() => void retryRejected(account.id)}
+                      onPress={() =>
+                        void tryTo(() => retryRejected(account.id))
+                      }
                     >
                       {t("settings.sync.tryAgain")}
                     </Button>

@@ -1,3 +1,4 @@
+import { saveSetting } from "@/utils/save-setting";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, RefreshControl, ScrollView, View } from "react-native";
 import { useFocusEffect } from "expo-router";
@@ -46,11 +47,11 @@ import {
   saveHomeLayout,
   useHomeLayout,
   type HomeEntry,
+  type HomeLayout,
   type HomeSlot,
 } from "./layout";
 import { ServerReachBanner } from "./ServerReachBanner";
 import { t } from "@/i18n";
-import { toUserMessage } from "@/core/errors";
 import { toast } from "@/utils/toast";
 import { useHostWrites } from "@/screens/hosts/useHostWrites";
 
@@ -227,9 +228,12 @@ export default function Home() {
 
   const startEditing = () =>
     setEditing(placed.map((p) => ({ key: p.entry.key, hidden: p.hidden })));
-  const finishEditing = () => {
-    if (editing) void saveHomeLayout(account.id, mergeLayout(layout, editing));
+  const save = (next: HomeLayout | null) => {
     setEditing(null);
+    saveSetting(saveHomeLayout(account.id, next));
+  };
+  const finishEditing = () => {
+    if (editing) save(mergeLayout(layout, editing));
   };
   const resetLayout = async () => {
     const ok = await confirm({
@@ -237,13 +241,7 @@ export default function Home() {
       description: t("home.cardsGoBackToThe"),
       confirmLabel: t("home.reset"),
     });
-    if (!ok) return;
-    setEditing(null);
-    try {
-      await saveHomeLayout(account.id, null);
-    } catch (e) {
-      toast.error(toUserMessage(e));
-    }
+    if (ok) save(null);
   };
 
   // Preview shots open edit mode without a tap.

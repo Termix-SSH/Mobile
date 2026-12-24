@@ -46,6 +46,7 @@ import { listSections } from "@/features/snippets/group";
 import { useSnippetLibrary } from "@/features/snippets/useSnippetLibrary";
 import { useWindowInfo } from "@/utils/window-class";
 import { SPACE } from "@/constants/tokens";
+import { saveSetting } from "@/utils/save-setting";
 import { t } from "@/i18n";
 
 /** The list beside the open snippet on wide windows. */
@@ -288,9 +289,7 @@ export default function Snippets() {
           <Switch
             checked={!!config.confirmSnippetRun}
             onChange={(v) =>
-              void updateConfig({ confirmSnippetRun: v }).catch(() =>
-                toast.error(t("settings.terminalCustomization.couldNotSave")),
-              )
+              saveSetting(updateConfig({ confirmSnippetRun: v }))
             }
           />
         </SettingRow>

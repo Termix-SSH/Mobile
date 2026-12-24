@@ -10,6 +10,7 @@ import {
   openBatteryOptimizationSettings,
   openNotificationSettings,
 } from "@/modules/termix-session-service";
+import { saveSetting } from "@/utils/save-setting";
 import { t } from "@/i18n";
 
 interface Snapshot {
@@ -54,7 +55,7 @@ export function BackgroundSessionsSection({
             <Switch
               checked={state.enabled}
               onChange={(on) => {
-                void backgroundSessions.setEnabled(on).then(refresh);
+                saveSetting(backgroundSessions.setEnabled(on).finally(refresh));
               }}
               accessibilityLabel={t(
                 "settings.backgroundSessionsSection.keepSessionsRunning",

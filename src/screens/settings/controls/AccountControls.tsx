@@ -103,7 +103,16 @@ function AccountRow({
         if (server) {
           router.push(`/tabs/settings/Sync?account=${account.id}` as never);
         } else if (!active) {
-          void accounts.setActive(account.id);
+          accounts
+            .setActive(account.id)
+            .catch((e) =>
+              toast.error(
+                toUserMessage(
+                  e,
+                  t("accounts.accountSwitcher.couldNotSwitchAccount"),
+                ),
+              ),
+            );
         }
       }}
     />
@@ -154,6 +163,8 @@ export function ServerSessionControl() {
     try {
       await signOutClient(client);
       setAuthenticated(false);
+    } catch (e) {
+      toast.error(toUserMessage(e));
     } finally {
       setBusy(false);
     }
