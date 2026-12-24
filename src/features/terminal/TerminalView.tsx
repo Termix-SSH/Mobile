@@ -166,7 +166,11 @@ export const TerminalView = forwardRef<TerminalViewApi, Props>(
       [confirm],
     );
 
-    const handleCopy = useCallback((_text: string, fromProgram: boolean) => {
+    const handleCopy = useCallback((text: string, fromProgram: boolean) => {
+      if (!text) {
+        toast.error(t("terminal.xterm.xtermTerminalView.couldNotCopy"));
+        return;
+      }
       toast.success(
         fromProgram
           ? t("terminal.terminalView.copiedFromTheTerminal")

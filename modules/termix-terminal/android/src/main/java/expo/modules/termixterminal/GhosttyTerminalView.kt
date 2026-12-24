@@ -665,8 +665,7 @@ internal class GhosttyTerminalView(context: Context) : View(context) {
       val bytes = synchronized(vtLock) { if (handle == 0L) null else GhosttyVt.nativeTakeClipboard(handle) }
       if (bytes != null) {
         val text = String(bytes, Charsets.UTF_8)
-        setClipboard(text)
-        onCopied?.invoke(text, true)
+        if (setClipboard(text)) onCopied?.invoke(text, true)
       }
     }
   }
@@ -1198,12 +1197,15 @@ internal class GhosttyTerminalView(context: Context) : View(context) {
     }
   }
 
-  private fun setClipboard(text: String) {
-    val clipboard = context.getSystemService(ClipboardManager::class.java) ?: return
-    try {
+  /** False when nothing was copied: no text, or too much for the clipboard. */
+  private fun setClipboard(text: String): Boolean {
+    if (text.isEmpty()) return false
+    val clipboard = context.getSystemService(ClipboardManager::class.java) ?: return false
+    return try {
       clipboard.setPrimaryClip(ClipData.newPlainText("terminal", text))
+      true
     } catch (e: RuntimeException) {
-      // A clipboard too large for the binder; nothing to copy then.
+      false
     }
   }
 
@@ -1215,8 +1217,7 @@ internal class GhosttyTerminalView(context: Context) : View(context) {
     val text = String(bytes, Charsets.UTF_8)
     clearSelection()
     post {
-      setClipboard(text)
-      onCopied?.invoke(text, false)
+      onCopied?.invoke(if (setClipboard(text)) text else "", false)
       requestFocus()
     }
   }

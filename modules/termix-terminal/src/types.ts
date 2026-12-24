@@ -97,7 +97,7 @@ export interface TerminalViewProps {
   onScrollState?: (atBottom: boolean) => void;
   /** A tapped link, or Open link from the long press menu. */
   onLink?: (url: string) => void;
-  /** Text went to the clipboard, from the menu or a program. */
+  /** Text went to the clipboard, from the menu or a program. Empty when it could not. */
   onCopy?: (text: string, fromProgram: boolean) => void;
   /** Something needs a yes first. Answer with `answerClipboard`. */
   onClipboardRequest?: (request: ClipboardRequest) => void;
