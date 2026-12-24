@@ -92,8 +92,11 @@ test("saving to a folder asks once, keeps the layout and the name free", async (
       { path: "/doc/Termix/h/a.txt", relative: ["site", "css"] },
     ]),
   ).toBe(1);
-  expect(fs.__files.has("content://tree/Downloads/site/css/a (2).txt")).toBe(
-    true,
+  expect(fs.__files.get("content://tree/Downloads/site/css/a (2).txt")).toEqual(
+    new Uint8Array([7]),
+  );
+  expect([...fs.__files.keys()].filter((f) => f.includes("/cache/"))).toEqual(
+    [],
   );
 });
 

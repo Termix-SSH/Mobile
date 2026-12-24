@@ -54,10 +54,19 @@ export function fakeFileSystem() {
           : content,
       );
     }
-    async copy(target: File) {
+    async copy(to: File | Directory) {
       const data = files.get(this.uri);
       if (!data) throw new Error(`missing ${this.uri}`);
-      files.set(target.uri, data.slice());
+      const uri = to instanceof Directory ? `${to.uri}/${this.name}` : to.uri;
+      if (files.has(uri)) {
+        // Android deletes a picked folder's file before writing it, then fails.
+        if (uri.startsWith("content://")) {
+          files.delete(uri);
+          throw new Error(`Missing file for ${uri}`);
+        }
+        if (to instanceof Directory) throw new Error(`exists ${uri}`);
+      }
+      files.set(uri, data.slice());
     }
     open(mode: string) {
       const uri = this.uri;
