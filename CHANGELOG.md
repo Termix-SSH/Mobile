@@ -27,6 +27,7 @@
 - iPhone: find your hosts by name, address or tag in the phone's search
 - Settings, Look has an Outside the app card for the Live Activity and search. With App Lock on, both keep host names to themselves unless you allow them
 - Android: the session notification shows file transfers with a progress bar
+- Jump hosts sit with the protocol switches, so hosts that only use RDP, VNC or Telnet can set them too
 
 ### Changed
 

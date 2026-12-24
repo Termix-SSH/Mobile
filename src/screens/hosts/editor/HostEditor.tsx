@@ -621,6 +621,14 @@ export default function HostEditor({
           />
         </Field>
       ) : null}
+      {anyProtocol ? (
+        <JumpHostsField
+          value={form.jumpHosts}
+          onChange={(jumpHosts) => set({ jumpHosts })}
+          selfId={host?.id}
+          hosts={otherHosts}
+        />
+      ) : null}
     </>,
   );
 
@@ -636,25 +644,21 @@ export default function HostEditor({
         errors={shownErrors}
       />,
     );
-    addCard(
-      "ssh",
-      "SSH",
-      <>
-        <JumpHostsField
-          value={form.jumpHosts}
-          onChange={(jumpHosts) => set({ jumpHosts })}
-          selfId={host?.id}
-          hosts={otherHosts}
-        />
-        {featureToggles.length > 0 ? (
-          <View>
-            <Label>{tr("hosts.editor.hostEditor.features")}</Label>
-            {toggleRows(featureToggles, true)}
-          </View>
-        ) : null}
-        {byGroup("ssh").map(renderExtra)}
-      </>,
-    );
+    if (featureToggles.length > 0 || byGroup("ssh").length > 0) {
+      addCard(
+        "ssh",
+        "SSH",
+        <>
+          {featureToggles.length > 0 ? (
+            <View>
+              <Label>{tr("hosts.editor.hostEditor.features")}</Label>
+              {toggleRows(featureToggles, true)}
+            </View>
+          ) : null}
+          {byGroup("ssh").map(renderExtra)}
+        </>,
+      );
+    }
   }
   for (const section of byGroup("protocol")) {
     addCard(section.id, section.label, editorOf(section), section.icon);

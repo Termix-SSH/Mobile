@@ -5,6 +5,7 @@ const mockCreate = jest.fn(async (p: any) => ({ id: 9, ...p }));
 const mockOpenHost = jest.fn(async () => true);
 const mockRemove = jest.fn(async () => true);
 let mockWide = false;
+let mockToggles: any[] = [];
 const mockRepos = {
   credentials: { list: async () => [], get: async () => null },
   hosts: { list: async () => [], get: async () => null, create: mockCreate },
@@ -36,7 +37,7 @@ jest.mock("@/core/hosts/defaults/form", () => ({
 }));
 jest.mock("@/core/features", () => ({
   useHostEditorSections: () => [],
-  useHostToggles: () => [],
+  useHostToggles: () => mockToggles,
   useFeatureContext: () => ({ client: null }),
 }));
 jest.mock("@/screens/hosts/useOpenHost", () => ({
@@ -55,6 +56,7 @@ const open = (host: any = null) =>
 beforeEach(() => {
   jest.clearAllMocks();
   mockWide = false;
+  mockToggles = [];
 });
 
 test("errors show under their fields only after a save was tried", async () => {
@@ -83,8 +85,21 @@ test("a tablet shows one section picked from the list", async () => {
   mockWide = true;
   await open();
   expect(screen.queryByText("Jump hosts")).toBeNull();
-  await fireEvent.press(screen.getByLabelText("SSH"));
+  await fireEvent.press(screen.getByLabelText("Protocols"));
   expect(screen.getAllByText("Jump hosts").length).toBeGreaterThan(0);
+});
+
+test("a host without SSH still shows its jump hosts", async () => {
+  mockToggles = [
+    { key: "enableRdp", label: "RDP", group: "protocol" },
+    { key: "enableDocker", label: "Docker", group: "feature" },
+  ];
+  const host = { id: 1, name: "win", ip: "10.0.0.1", port: 22, tags: [] };
+  await open({ ...host, enableSsh: false, enableRdp: true, jumpHosts: [] });
+  expect(screen.getByText("Jump hosts")).toBeTruthy();
+  await screen.unmount();
+  await open({ ...host, enableSsh: false, enableRdp: false, jumpHosts: [] });
+  expect(screen.queryByText("Jump hosts")).toBeNull();
 });
 
 test("a port a link names wins over the default one", async () => {
