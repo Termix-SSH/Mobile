@@ -37,6 +37,13 @@ class TermixSessionServiceModule : Module() {
       )
     }
 
+    Function("showWithProgress") { title: String, lines: List<String>, actionLabel: String, channelName: String, progress: Int ->
+      SessionService.start(
+        context,
+        SessionService.Content(title, lines, actionLabel, channelName, progress)
+      )
+    }
+
     Function("hide") {
       SessionService.stop(context)
     }

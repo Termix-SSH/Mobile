@@ -422,7 +422,9 @@
       "connected": "Connected",
       "reconnecting": "Reconnecting",
       "failed": "Failed",
-      "closed": "Closed"
+      "closed": "Closed",
+      "transfersRunning_one": "{{count}} transfer",
+      "transfersRunning_other": "{{count}} transfers"
     },
     "companionPane": {
       "resizeThePanel": "Resize the {{title}} panel"

@@ -13,6 +13,14 @@ interface NativeSessionService {
     actionLabel: string,
     channelName: string,
   ): boolean;
+  /** Same with a bar: -1 is no transfer, -2 a transfer of unknown size. */
+  showWithProgress?(
+    title: string,
+    lines: string[],
+    actionLabel: string,
+    channelName: string,
+    progress: number,
+  ): boolean;
   hide(): void;
   showAlert?(
     id: number,
@@ -42,6 +50,8 @@ export interface ServiceContent {
   lines: string[];
   actionLabel: string;
   channelName: string;
+  /** Percent of the running file transfers, null while no size is known. */
+  progress?: number | null;
 }
 
 export const isSessionServiceAvailable = native?.isSupported === true;
@@ -50,6 +60,16 @@ export const isSessionServiceAvailable = native?.isSupported === true;
 export function showSessionService(content: ServiceContent): boolean {
   if (!native) return false;
   try {
+    if (native.showWithProgress) {
+      const { progress } = content;
+      return native.showWithProgress(
+        content.title,
+        content.lines,
+        content.actionLabel,
+        content.channelName,
+        progress === undefined ? -1 : (progress ?? -2),
+      );
+    }
     return native.show(
       content.title,
       content.lines,
