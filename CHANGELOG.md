@@ -100,6 +100,9 @@
 - On iPhone and iPad local data sits in a folder that phone backups leave out, and its size shows in Settings
 - Tablets: opening or closing a panel beside a tab no longer restarts the open terminals
 - iPhone: VoiceOver can reach the items in menus
+- A terminal through your server connects again after a drop when you typed the password for it
+- A change you save while the app syncs goes to the server right after, instead of up to 5 minutes later
+- With no connection the app says to check it, instead of only "Network Error"
 
 ## 2.1.0
 

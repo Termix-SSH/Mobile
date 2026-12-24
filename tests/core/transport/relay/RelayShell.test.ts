@@ -658,3 +658,44 @@ test("a tab that can't ask does not say it can, also when it attaches", async ()
   });
   asks.m.destroy();
 });
+
+test("a shell that needed a password still comes back after a drop", async () => {
+  const onDropped = jest.fn();
+  const { m, errors } = manager(fakeClient(), {
+    onDropped,
+    onTotpRequired: () => m.sendTotpResponse("secret", true),
+    onPostConnectionSetup: () => {},
+  });
+  await m.connect(80, 24);
+  const socket = FakeSocket.all[0];
+  socket.readyState = FakeSocket.OPEN;
+  (socket as any).onopen?.();
+  const say = (type: string) =>
+    socket.onmessage?.({ data: JSON.stringify({ type }) });
+  say("password_required");
+  expect(socket.sent.at(-1)).toEqual({
+    type: "password_response",
+    data: { code: "secret" },
+  });
+  say("connected");
+  socket.readyState = FakeSocket.CLOSED;
+  socket.onclose?.({ code: 1006 });
+  expect(onDropped).toHaveBeenCalledTimes(1);
+  expect(errors).toEqual([]);
+});
+
+test("a close while the password is still asked for is a failure", async () => {
+  const onDropped = jest.fn();
+  const { m, errors } = manager(fakeClient(), {
+    onDropped,
+    onTotpRequired: () => {},
+  });
+  await m.connect(80, 24);
+  const socket = FakeSocket.all[0];
+  socket.readyState = FakeSocket.OPEN;
+  (socket as any).onopen?.();
+  socket.onmessage?.({ data: JSON.stringify({ type: "password_required" }) });
+  socket.onclose?.({ code: 1006 });
+  expect(onDropped).not.toHaveBeenCalled();
+  expect(errors).toHaveLength(1);
+});
