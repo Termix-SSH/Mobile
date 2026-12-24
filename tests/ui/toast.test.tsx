@@ -1,6 +1,7 @@
 import { render } from "@testing-library/react-native";
 import { transferActivity } from "@/core/transfers";
 import { Toaster } from "@/ui";
+import { useRaiseToasts } from "@/ui/toast-floor";
 
 let mockProps: any;
 let mockWidth = 390;
@@ -37,6 +38,21 @@ test("one toast at a time, a step above the bottom bar", async () => {
   expect(mockProps.position).toBe("bottom-center");
   expect(mockProps.offset).toBe(34 + 52 + 8);
   expect(mockProps.toastOptions.style.boxShadow).toBe("token:shadow-menu");
+});
+
+test("it stays above the key row and tab bar of a session", async () => {
+  function Session({ bars }: { bars: number }) {
+    useRaiseToasts(bars);
+    return <Toaster />;
+  }
+  const view = await render(<Session bars={150} />);
+  expect(mockProps.offset).toBe(150 + 8);
+  await view.rerender(<Session bars={0} />);
+  expect(mockProps.offset).toBe(34 + 52 + 8);
+  await view.rerender(<Session bars={150} />);
+  await view.unmount();
+  await render(<Toaster />);
+  expect(mockProps.offset).toBe(34 + 52 + 8);
 });
 
 test("it leaves room for the transfer line of a phone", async () => {

@@ -2,7 +2,7 @@ import React, { useState, useRef } from "react";
 import { View, Keyboard, Platform } from "react-native";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { useRouter } from "expo-router";
+import { usePathname, useRouter } from "expo-router";
 import {
   type TerminalSession,
   useTerminalSessions,
@@ -16,7 +16,8 @@ import { SideList } from "@/screens/sessions/SideList";
 import { sessionStatus } from "@/core/sessions/status";
 import { ConnectionsPanel } from "@/screens/sessions/ConnectionsPanel";
 import { Screen } from "@/components/Screen";
-import { Surface } from "@/ui";
+import { Surface, TOOL_ROW_HEIGHT } from "@/ui";
+import { useRaiseToasts } from "@/ui/toast-floor";
 import { useBottomInset, useSideInsets } from "@/ui/bottom-inset";
 import { SessionMenu } from "@/screens/sessions/SessionMenu";
 import { shellLayout } from "@/screens/shell/layout";
@@ -159,6 +160,18 @@ export default function Sessions() {
     bottomInset,
     activeIsTerminal,
   });
+
+  // Messages would cover the tab bar and its Back button.
+  const barsShown =
+    usePathname() === "/sessions" &&
+    sessions.length > 0 &&
+    !keys.isRdpKeyboardOpen;
+  const underRoot = rootFrame ? height - rootFrame.y - rootFrame.height : 0;
+  useRaiseToasts(
+    barsShown
+      ? Math.max(0, underRoot) + bars.tabBarBottom + TOOL_ROW_HEIGHT
+      : 0,
+  );
 
   // Panels beside a tab (tablets), by session id.
   const isTablet = win.canSplit;

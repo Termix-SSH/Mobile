@@ -41,7 +41,7 @@
 - The app's text uses the phone's own font. The terminal, code and keys stay in the monospace one
 - Nothing in the app animates any more: views, toasts, switches, tabs and panels appear and go at once. The system's screen and sheet slides stay
 - With Reduce motion on, spinners are plain words and the terminal cursor stops blinking
-- Messages show at the bottom, one at a time
+- Messages show at the bottom, one at a time, above the tab bar and key row of a session
 - A new install follows the phone between dark and light
 - The themes you already use keep their names and take the 27.1 colors, and your accent color stays. The accent is now optional, each theme has its own
 - The terminal and plugin pages follow every app theme
