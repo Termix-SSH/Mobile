@@ -83,7 +83,7 @@
 
 ### Fixed
 
-- White text, like what you type in PowerShell, is readable in terminals with the light look
+- White, green, yellow and cyan text, like what you type in PowerShell, is readable in terminals with the light look
 - An API key with an end date that does not exist is refused. It was made without an end date
 - Searching Settings works in every language, not only in the Latin alphabet
 - Two-factor authentication says when its status could not be read, instead of showing it as off
