@@ -3,7 +3,7 @@ import { Linking } from "react-native";
 import * as Clipboard from "expo-clipboard";
 import { CopyIcon, LinkExternalIcon } from "@/ui/icons";
 import { Button, IconButton, Input, Sheet, SheetBody } from "@/ui";
-import { showToast } from "@/utils/toast";
+import { toast } from "@/utils/toast";
 import { t } from "@/i18n";
 
 interface TailscaleCheckDialogProps {
@@ -24,16 +24,16 @@ export function TailscaleCheckDialog({
   const handleCopy = useCallback(async () => {
     try {
       await Clipboard.setStringAsync(url);
-      showToast.success(t("dialogs.tailscaleCheckDialog.urlCopied"));
+      toast.success(t("dialogs.tailscaleCheckDialog.urlCopied"));
     } catch {
-      showToast.error(t("dialogs.tailscaleCheckDialog.failedToCopy"));
+      toast.error(t("dialogs.tailscaleCheckDialog.failedToCopy"));
     }
   }, [url]);
 
   const handleOpenBrowser = useCallback(() => {
     if (url) {
       Linking.openURL(url).catch(() =>
-        showToast.error(t("dialogs.tailscaleCheckDialog.couldNotOpenBrowser")),
+        toast.error(t("dialogs.tailscaleCheckDialog.couldNotOpenBrowser")),
       );
     }
   }, [url]);

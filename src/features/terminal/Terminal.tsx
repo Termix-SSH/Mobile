@@ -8,7 +8,7 @@ import {
 } from "react";
 import { View, useWindowDimensions } from "react-native";
 import { Surface } from "@/ui";
-import { showToast } from "@/utils/toast";
+import { toast } from "@/utils/toast";
 import { useTerminalCustomization } from "@/contexts/TerminalCustomizationContext";
 import { MOBILE_DEFAULT_TERMINAL_CONFIG } from "@/constants/terminal-config";
 import type { TerminalInputHandle } from "@/core/features/types";
@@ -214,7 +214,7 @@ const TerminalComponent = forwardRef<TerminalHandle, TerminalProps>(
       onTmuxSessions: offerRelaySessions,
       onDisconnected: (hostName) => {
         // The shell ended on purpose (exit, or the server ended it).
-        showToast.warning(t("terminal.disconnectedFrom", { hostName }));
+        toast.warning(t("terminal.disconnectedFrom", { hostName }));
         onClose?.();
       },
     });
@@ -371,7 +371,7 @@ const TerminalComponent = forwardRef<TerminalHandle, TerminalProps>(
                 onResize={handleResize}
                 onInput={(data) => connRef.current?.sendInput(data)}
                 onFailure={(message) => {
-                  showToast.error(message);
+                  toast.error(message);
                   onClose?.();
                 }}
               />

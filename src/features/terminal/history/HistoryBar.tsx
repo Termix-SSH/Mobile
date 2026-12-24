@@ -16,7 +16,7 @@ import {
 import { useLiveList, useSessionRepositories } from "@/core/data/hooks";
 import type { SideListProps } from "@/core/features/types";
 import { toUserMessage } from "@/core/errors";
-import { showToast } from "@/utils/toast";
+import { toast } from "@/utils/toast";
 import { filterHistory } from "./filter";
 import { t } from "@/i18n";
 
@@ -58,9 +58,9 @@ export default function HistoryBar({
     if (!ok) return;
     try {
       await history.clear(host);
-      showToast.success(t("terminal.history.historyBar.historyCleared"));
+      toast.success(t("terminal.history.historyBar.historyCleared"));
     } catch (e) {
-      showToast.error(
+      toast.error(
         toUserMessage(e, t("terminal.history.historyBar.couldNotClear")),
       );
     }
@@ -86,7 +86,7 @@ export default function HistoryBar({
       onPress: () => {
         onDone();
         void Clipboard.setStringAsync(command).then(() =>
-          showToast.success(t("terminal.history.historyBar.copied")),
+          toast.success(t("terminal.history.historyBar.copied")),
         );
       },
     },
@@ -101,7 +101,7 @@ export default function HistoryBar({
         history
           .remove(host, command)
           .catch((e) =>
-            showToast.error(
+            toast.error(
               toUserMessage(e, t("terminal.history.historyBar.couldNotDelete")),
             ),
           );

@@ -13,7 +13,7 @@ import {
   SheetBody,
   Text,
 } from "@/ui";
-import { showToast } from "@/utils/toast";
+import { toast } from "@/utils/toast";
 import { t } from "@/i18n";
 
 interface WarpgateDialogProps {
@@ -41,17 +41,17 @@ export function WarpgateDialog({
     try {
       await Clipboard.setStringAsync(url);
       setCopied(true);
-      showToast.success(t("dialogs.warpgateDialog.urlCopied"));
+      toast.success(t("dialogs.warpgateDialog.urlCopied"));
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      showToast.error(t("dialogs.warpgateDialog.failedToCopy"));
+      toast.error(t("dialogs.warpgateDialog.failedToCopy"));
     }
   }, [url]);
 
   const handleOpenBrowser = useCallback(() => {
     if (url)
       Linking.openURL(url).catch(() =>
-        showToast.error(t("dialogs.warpgateDialog.couldNotOpenBrowser")),
+        toast.error(t("dialogs.warpgateDialog.couldNotOpenBrowser")),
       );
   }, [url]);
 

@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from "@testing-library/react-native";
 import HistoryBar from "@/features/terminal/history/HistoryBar";
-import { showToast } from "@/utils/toast";
+import { toast } from "@/utils/toast";
 
 const mockCommands = Array.from({ length: 500 }, (_, i) => `command ${i}`);
 const mockClear = jest.fn(async () => {});
@@ -15,7 +15,7 @@ jest.mock("@/contexts/ThemeContext", () => ({
   useTheme: () => ({ isDark: true }),
 }));
 jest.mock("@/utils/toast", () => ({
-  showToast: { success: jest.fn(), error: jest.fn() },
+  toast: { success: jest.fn(), error: jest.fn() },
 }));
 jest.mock("@/ui/Confirm", () => ({
   useConfirm: () => jest.fn(async () => true),
@@ -47,6 +47,6 @@ test("a clear that fails says so", async () => {
   await act(async () => {
     fireEvent.press(screen.getByText("Clear"));
   });
-  expect(showToast.success).not.toHaveBeenCalled();
-  expect(showToast.error).toHaveBeenCalled();
+  expect(toast.success).not.toHaveBeenCalled();
+  expect(toast.error).toHaveBeenCalled();
 });

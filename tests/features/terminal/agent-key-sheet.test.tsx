@@ -1,6 +1,6 @@
 import { fireEvent, render, screen } from "@testing-library/react-native";
 import { AgentKeySheet } from "@/features/terminal/AgentKeySheet";
-import { showToast } from "@/utils/toast";
+import { toast } from "@/utils/toast";
 
 jest.mock("react-native-safe-area-context", () => ({
   useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
@@ -9,7 +9,7 @@ jest.mock("@/contexts/ThemeContext", () => ({
   useThemeColor: () => () => "#888",
   useTheme: () => ({ isDark: true }),
 }));
-jest.mock("@/utils/toast", () => ({ showToast: { info: jest.fn() } }));
+jest.mock("@/utils/toast", () => ({ toast: { info: jest.fn() } }));
 
 const question = {
   id: "q1",
@@ -56,7 +56,7 @@ test("a hidden tab says where to answer, once, and shows nothing itself", async 
   );
   expect(screen.queryByText("Allow once")).toBeNull();
   await rerender(<AgentKeySheet {...props} isVisible={false} hostName="nas" />);
-  expect(showToast.info).toHaveBeenCalledTimes(1);
+  expect(toast.info).toHaveBeenCalledTimes(1);
   await rerender(<AgentKeySheet {...props} isVisible />);
   expect(screen.getByText("Allow once")).toBeTruthy();
 });

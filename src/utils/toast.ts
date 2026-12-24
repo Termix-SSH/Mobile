@@ -30,12 +30,3 @@ export const toast = {
     return sonnerToast(m, { description });
   },
 };
-
-// Back-compat alias for existing call sites that import showToast.
-export const showToast = {
-  success: toast.success,
-  error: toast.error,
-  warning: toast.warning,
-  info: toast.info,
-  default: toast.message,
-};

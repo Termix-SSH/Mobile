@@ -25,7 +25,7 @@ import { utf8Decode } from "@/core/db/bytes";
 import { systemFontFamily } from "@/constants/fonts";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useConfirm } from "@/ui/Confirm";
-import { showToast } from "@/utils/toast";
+import { toast } from "@/utils/toast";
 import type { TerminalSettings } from "./settings";
 import {
   OutputBatcher,
@@ -144,7 +144,7 @@ export const TerminalView = forwardRef<TerminalViewApi, Props>(
     const handleLink = useCallback(
       async (url: string) => {
         if (!isOpenableLink(url)) {
-          showToast.warning(t("terminal.terminalView.onlyWebLinksCanOpen"));
+          toast.warning(t("terminal.terminalView.onlyWebLinksCanOpen"));
           return;
         }
         if (settings.linkPolicy !== "direct") {
@@ -152,7 +152,7 @@ export const TerminalView = forwardRef<TerminalViewApi, Props>(
           if (!ok) return;
         }
         Linking.openURL(url).catch(() =>
-          showToast.error(t("terminal.terminalView.couldNotOpenLink")),
+          toast.error(t("terminal.terminalView.couldNotOpenLink")),
         );
       },
       [confirm, settings.linkPolicy],
@@ -167,7 +167,7 @@ export const TerminalView = forwardRef<TerminalViewApi, Props>(
     );
 
     const handleCopy = useCallback((_text: string, fromProgram: boolean) => {
-      showToast.success(
+      toast.success(
         fromProgram
           ? t("terminal.terminalView.copiedFromTheTerminal")
           : t("terminal.terminalView.copied"),

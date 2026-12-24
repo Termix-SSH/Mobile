@@ -15,7 +15,7 @@ import type {
 } from "@/core/transport";
 import { t } from "@/i18n";
 import type { SSHHost, TerminalConfig } from "@/types";
-import { showToast } from "@/utils/toast";
+import { toast } from "@/utils/toast";
 import { XTERM_FALLBACK } from "./fallback";
 import {
   findStartupSnippet,
@@ -198,7 +198,7 @@ export function useShellStartup({
         .catch(() => null);
       if (found?.exitCode === 127) {
         if (await attachLocalScreen()) return;
-        showToast.info(t("terminal.tmuxNotInstalled"));
+        toast.info(t("terminal.tmuxNotInstalled"));
       } else if (found) {
         const sessions = parseSessions(found.stdout);
         const plan = planTmuxAttach(sessions.length);

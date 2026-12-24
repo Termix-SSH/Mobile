@@ -5,7 +5,7 @@ import type {
   AgentSignAnswer,
   AgentSignQuestion,
 } from "@/core/transport/types";
-import { showToast } from "@/utils/toast";
+import { toast } from "@/utils/toast";
 import { t } from "@/i18n";
 
 function usedFor(purpose: AgentSignQuestion["purpose"]): string {
@@ -48,7 +48,7 @@ export function AgentKeySheet({
   useEffect(() => {
     if (!id || isVisible || told.current === id) return;
     told.current = id;
-    showToast.info(t("terminal.agentKeySheet.waiting", { host: hostName }));
+    toast.info(t("terminal.agentKeySheet.waiting", { host: hostName }));
   }, [id, isVisible, hostName]);
 
   const answer = (value: AgentSignAnswer) => {

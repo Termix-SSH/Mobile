@@ -14,7 +14,7 @@ import { LOCAL_PAGE_ORIGINS, stayOnLocalPage } from "@/utils/webview";
 import { ChevronDownIcon } from "@/ui/icons";
 import * as Clipboard from "expo-clipboard";
 import * as Haptics from "expo-haptics";
-import { showToast } from "@/utils/toast";
+import { toast } from "@/utils/toast";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import type { TerminalConfig } from "@/types";
 import type { TerminalThemeColors } from "@/constants/terminal-themes";
@@ -176,9 +176,9 @@ export const XtermTerminalView = forwardRef<XtermTerminalApi, Props>(
       if (!selectedText) return;
       try {
         await Clipboard.setStringAsync(selectedText);
-        showToast.success(tr("terminal.terminalView.copied"));
+        toast.success(tr("terminal.terminalView.copied"));
       } catch {
-        showToast.error(tr("terminal.xterm.xtermTerminalView.couldNotCopy"));
+        toast.error(tr("terminal.xterm.xtermTerminalView.couldNotCopy"));
       }
       clearSelection();
     };
