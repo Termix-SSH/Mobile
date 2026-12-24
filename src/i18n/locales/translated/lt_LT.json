@@ -291,6 +291,14 @@
       "needsRootForThis": "{{hostName}} tam reikalauja root teisių.",
       "itIsKeptUntilYou": "Jis bus išsaugotas, kol uždarysite programą."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "Raktelio slaptafraza",
+      "passphrase": "Slaptafraza",
+      "unlock": "Atrakinti",
+      "thatPassphraseWasWrong": "Slaptafraza neteisinga.",
+      "theKeyForIsLocked": "„{{hostName}}“ SSH raktelis užrakintas.",
+      "itIsKeptUntilYou": "Slaptafraza išlieka, kol neuždarysite programos, ir niekada nėra saugoma."
+    },
     "run": {
       "theHostTookTooLong": "Serveris per ilgai neatsakė",
       "connectionLost": "Prarastas ryšys"
@@ -779,9 +787,14 @@
       "thisServerSHostsAre": "Šio serverio kompiuteriai nėra šiame {{deviceWord}}. Įjunkite sinchronizaciją serveryje, kad galėtumėte jungtis iš {{deviceWord}}.",
       "resolve": {
         "theSavedLoginIsNot": "Išsaugoti šio serverio prisijungimo duomenys nėra šiame {{deviceWord}}, todėl prisijungti gali tik serveris",
-        "theSavedLogin": "Išsaugoti prisijungimo duomenys"
+        "theSavedLogin": "Išsaugoti prisijungimo duomenys",
+        "cloudflareTunnel": "Cloudflare tunelis",
+        "thisHostIsBehindACloudflare": "Šis serveris yra už Cloudflare tunelio, kurį gali atidaryti tik Termix serveris. Susiekite vieną ir prisijunkite prie šio serverio per jį."
       },
-      "warpgateNeedsABrowser": "Warpgate prašo prisijungti per naršyklę, o {{deviceWord}} tai gali padaryti tik per terminalą. Norėdami tai atlikti, jungkitės prie šio hosto per Termix serverį."
+      "warpgateNeedsABrowser": "Warpgate prašo prisijungti per naršyklę, o {{deviceWord}} tai gali padaryti tik per terminalą. Norėdami tai atlikti, jungkitės prie šio hosto per Termix serverį.",
+      "passphrase": {
+        "theKeyIsLocked": "SSH raktelis užrakintas ir slaptafraza nepateikta"
+      }
     },
     "origin": {
       "canTConnect": "Nepavyko prisijungti.",

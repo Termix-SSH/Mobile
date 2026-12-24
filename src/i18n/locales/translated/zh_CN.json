@@ -291,6 +291,14 @@
       "needsRootForThis": "{{hostName}} 执行此操作需要 root 权限。",
       "itIsKeptUntilYou": "密码将保留至您关闭应用。"
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "密钥密码",
+      "passphrase": "密码",
+      "unlock": "解锁",
+      "thatPassphraseWasWrong": "密码错误。",
+      "theKeyForIsLocked": "{{hostName}} 的 SSH 密钥已锁定。",
+      "itIsKeptUntilYou": "密码仅在应用关闭前保留，绝不会保存。"
+    },
     "run": {
       "theHostTookTooLong": "主机响应超时",
       "connectionLost": "连接丢失"
@@ -755,9 +763,14 @@
       "thisServerSHostsAre": "此服务器的主机不在当前 {{deviceWord}} 上。请在服务器上开启同步功能，以便从 {{deviceWord}} 连接。",
       "resolve": {
         "theSavedLoginIsNot": "此主机的保存登录信息不在此 {{deviceWord}} 上，因此只有服务器可以登录",
-        "theSavedLogin": "已保存的登录信息"
+        "theSavedLogin": "已保存的登录信息",
+        "cloudflareTunnel": "Cloudflare Tunnel",
+        "thisHostIsBehindACloudflare": "此主机位于 Cloudflare Tunnel 之后，只有 Termix 服务器可以打开它。请链接一个服务器并通过它连接此主机。"
       },
-      "warpgateNeedsABrowser": "Warpgate 要求通过浏览器登录，而 {{deviceWord}} 仅在终端中支持此操作。请通过 Termix 服务器连接此主机以完成此操作。"
+      "warpgateNeedsABrowser": "Warpgate 要求通过浏览器登录，而 {{deviceWord}} 仅在终端中支持此操作。请通过 Termix 服务器连接此主机以完成此操作。",
+      "passphrase": {
+        "theKeyIsLocked": "SSH 密钥已锁定，且未提供密码"
+      }
     },
     "origin": {
       "canTConnect": "无法连接。",

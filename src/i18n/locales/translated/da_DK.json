@@ -291,6 +291,14 @@
       "needsRootForThis": "{{hostName}} kræver root-adgang til dette.",
       "itIsKeptUntilYou": "Den gemmes, indtil du lukker appen."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "Nøgleadgangskode",
+      "passphrase": "Adgangskode",
+      "unlock": "Lås op",
+      "thatPassphraseWasWrong": "Den adgangskode var forkert.",
+      "theKeyForIsLocked": "SSH-nøglen til {{hostName}} er låst.",
+      "itIsKeptUntilYou": "Adgangskoden gemmes, indtil du lukker appen, og gemmes aldrig."
+    },
     "run": {
       "theHostTookTooLong": "Værten svarede for langsomt",
       "connectionLost": "Forbindelsen er tabt"
@@ -763,9 +771,14 @@
       "thisServerSHostsAre": "Denne servers værter er ikke på denne {{deviceWord}}. Slå synkronisering til på serveren for at oprette forbindelse fra {{deviceWord}}.",
       "resolve": {
         "theSavedLoginIsNot": "Den gemte login for denne vært er ikke på denne {{deviceWord}}, så kun serveren kan logge ind",
-        "theSavedLogin": "De gemte loginoplysninger"
+        "theSavedLogin": "De gemte loginoplysninger",
+        "cloudflareTunnel": "Cloudflare-tunnel",
+        "thisHostIsBehindACloudflare": "Denne vært er bag en Cloudflare-tunnel, som kun en Termix-server kan åbne. Link en og forbind til denne vært gennem den."
       },
-      "warpgateNeedsABrowser": "Warpgate beder om en browserlogin, som {{deviceWord}} kun udfører i en terminal. Forbind til denne vært gennem en Termix-server for at gøre dette."
+      "warpgateNeedsABrowser": "Warpgate beder om en browserlogin, som {{deviceWord}} kun udfører i en terminal. Forbind til denne vært gennem en Termix-server for at gøre dette.",
+      "passphrase": {
+        "theKeyIsLocked": "SSH-nøglen er låst, og der blev ikke angivet nogen adgangskode"
+      }
     },
     "origin": {
       "canTConnect": "Kan ikke forbinde.",

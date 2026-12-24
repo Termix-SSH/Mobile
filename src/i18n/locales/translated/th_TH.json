@@ -291,6 +291,14 @@
       "needsRootForThis": "{{hostName}} ต้องการสิทธิ์ root สำหรับสิ่งนี้",
       "itIsKeptUntilYou": "จะถูกเก็บไว้จนกว่าคุณจะปิดแอป"
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "วลีผ่านของคีย์",
+      "passphrase": "วลีผ่าน",
+      "unlock": "ปลดล็อก",
+      "thatPassphraseWasWrong": "วลีผ่านนั้นไม่ถูกต้อง",
+      "theKeyForIsLocked": "คีย์ SSH สำหรับ {{hostName}} ถูกล็อกอยู่",
+      "itIsKeptUntilYou": "วลีผ่านจะถูกเก็บไว้จนกว่าคุณจะปิดแอป และจะไม่ถูกบันทึกไว้"
+    },
     "run": {
       "theHostTookTooLong": "โฮสต์ใช้เวลานานเกินไปในการตอบกลับ",
       "connectionLost": "การเชื่อมต่อขาดหาย"
@@ -755,9 +763,14 @@
       "thisServerSHostsAre": "โฮสต์ของเซิร์ฟเวอร์นี้ไม่ได้อยู่บน {{deviceWord}} นี้ เปิดใช้งานการซิงค์บนเซิร์ฟเวอร์เพื่อเชื่อมต่อจาก {{deviceWord}}",
       "resolve": {
         "theSavedLoginIsNot": "ข้อมูลการเข้าสู่ระบบที่บันทึกไว้สำหรับโฮสต์นี้ไม่ได้อยู่บน {{deviceWord}} นี้ ดังนั้นเฉพาะเซิร์ฟเวอร์เท่านั้นที่สามารถเข้าสู่ระบบได้",
-        "theSavedLogin": "ข้อมูลเข้าสู่ระบบที่บันทึกไว้"
+        "theSavedLogin": "ข้อมูลเข้าสู่ระบบที่บันทึกไว้",
+        "cloudflareTunnel": "Cloudflare Tunnel",
+        "thisHostIsBehindACloudflare": "โฮสต์นี้อยู่หลัง Cloudflare Tunnel ซึ่งเฉพาะเซิร์ฟเวอร์ Termix เท่านั้นที่สามารถเปิดได้ โปรดลิงก์เซิร์ฟเวอร์ Termix แล้วเชื่อมต่อโฮสต์นี้ผ่านเซิร์ฟเวอร์นั้น"
       },
-      "warpgateNeedsABrowser": "Warpgate ต้องการการเข้าสู่ระบบผ่านเบราว์เซอร์ ซึ่ง {{deviceWord}} นี้ทำได้เฉพาะในเทอร์มินัล เชื่อมต่อโฮสต์นี้ผ่านเซิร์ฟเวอร์ Termix เพื่อใช้งานนี้"
+      "warpgateNeedsABrowser": "Warpgate ต้องการการเข้าสู่ระบบผ่านเบราว์เซอร์ ซึ่ง {{deviceWord}} นี้ทำได้เฉพาะในเทอร์มินัล เชื่อมต่อโฮสต์นี้ผ่านเซิร์ฟเวอร์ Termix เพื่อใช้งานนี้",
+      "passphrase": {
+        "theKeyIsLocked": "คีย์ SSH ถูกล็อกและไม่ได้ระบุวลีผ่าน"
+      }
     },
     "origin": {
       "canTConnect": "ไม่สามารถเชื่อมต่อได้",

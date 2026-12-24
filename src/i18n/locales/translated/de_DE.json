@@ -291,6 +291,14 @@
       "needsRootForThis": "{{hostName}} erfordert für diese Aktion Root-Rechte.",
       "itIsKeptUntilYou": "Es wird gespeichert, bis Sie die App schließen."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "Schlüsselphrase",
+      "passphrase": "Passphrase",
+      "unlock": "Entsperren",
+      "thatPassphraseWasWrong": "Diese Passphrase war falsch.",
+      "theKeyForIsLocked": "Der SSH-Schlüssel für {{hostName}} ist gesperrt.",
+      "itIsKeptUntilYou": "Die Passphrase wird bis zum Schließen der App im Speicher gehalten und niemals gespeichert."
+    },
     "run": {
       "theHostTookTooLong": "Der Host hat zu lange gebraucht, um zu antworten.",
       "connectionLost": "Verbindung verloren"
@@ -763,9 +771,14 @@
       "thisServerSHostsAre": "Die Hosts dieses Servers befinden sich nicht auf diesem {{deviceWord}}. Aktivieren Sie die Synchronisierung auf dem Server, um von diesem {{deviceWord}} aus eine Verbindung herzustellen.",
       "resolve": {
         "theSavedLoginIsNot": "Die gespeicherte Anmeldung für diesen Host ist nicht auf diesem {{deviceWord}}, daher kann sich nur der Server anmelden",
-        "theSavedLogin": "Die gespeicherten Anmeldedaten"
+        "theSavedLogin": "Die gespeicherten Anmeldedaten",
+        "cloudflareTunnel": "Cloudflare Tunnel",
+        "thisHostIsBehindACloudflare": "Dieser Host liegt hinter einem Cloudflare Tunnel, den nur ein Termix-Server öffnen kann. Verknüpfen Sie einen und verbinden Sie diesen Host darüber."
       },
-      "warpgateNeedsABrowser": "Warpgate erfordert eine Browser-Anmeldung, die auf diesem {{deviceWord}} nur im Terminal möglich ist. Verbinden Sie diesen Host über einen Termix-Server."
+      "warpgateNeedsABrowser": "Warpgate erfordert eine Browser-Anmeldung, die auf diesem {{deviceWord}} nur im Terminal möglich ist. Verbinden Sie diesen Host über einen Termix-Server.",
+      "passphrase": {
+        "theKeyIsLocked": "Der SSH-Schlüssel ist gesperrt und es wurde keine Passphrase angegeben."
+      }
     },
     "origin": {
       "canTConnect": "Verbindung nicht möglich.",

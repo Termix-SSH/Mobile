@@ -291,6 +291,14 @@
       "needsRootForThis": "{{hostName}} šim darbībai prasa root tiesības.",
       "itIsKeptUntilYou": "Tā tiek saglabāta, līdz aizverat lietotni."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "Atslēgas parolas",
+      "passphrase": "Parola",
+      "unlock": "Atbloķēt",
+      "thatPassphraseWasWrong": "Šī parole bija nepareiza.",
+      "theKeyForIsLocked": "SSH atslēga priekš {{hostName}} ir aizslēgta.",
+      "itIsKeptUntilYou": "Parola tiek saglabāta, līdz aizverat lietotni, un tā nekad netiek saglabāta."
+    },
     "run": {
       "theHostTookTooLong": "Hosts atbildēja pārāk ilgi",
       "connectionLost": "Savienojums zaudēts"
@@ -771,9 +779,14 @@
       "thisServerSHostsAre": "Šī servera mezgli nav šajā {{deviceWord}}. Ieslēdziet sinhronizāciju serverī, lai varētu savienoties no {{deviceWord}}.",
       "resolve": {
         "theSavedLoginIsNot": "Šī hosta saglabātie pieteikšanās dati nav šajā {{deviceWord}}, tāpēc pieteikties var tikai serveris",
-        "theSavedLogin": "Saglabātie pieteikšanās dati"
+        "theSavedLogin": "Saglabātie pieteikšanās dati",
+        "cloudflareTunnel": "Cloudflare tunelis",
+        "thisHostIsBehindACloudflare": "Šis resursdators atrodas aiz Cloudflare tunelis, kuru var atvērt tikai Termix serveris. Savienojiet vienu un pieslēdzieties šim resursdatoram caur to."
       },
-      "warpgateNeedsABrowser": "Warpgate pieprasa pārlūkprogrammas pieteikšanos, ko {{deviceWord}} veic tikai terminālī. Pieslēdzieties šim resursdatam caur Termix serveri, lai to izdarītu."
+      "warpgateNeedsABrowser": "Warpgate pieprasa pārlūkprogrammas pieteikšanos, ko {{deviceWord}} veic tikai terminālī. Pieslēdzieties šim resursdatam caur Termix serveri, lai to izdarītu.",
+      "passphrase": {
+        "theKeyIsLocked": "SSH atslēga ir aizslēgta, un parole netika norādīta"
+      }
     },
     "origin": {
       "canTConnect": "Nevar izveidot savienojumu.",

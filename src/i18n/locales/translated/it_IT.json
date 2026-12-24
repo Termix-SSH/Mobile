@@ -291,6 +291,14 @@
       "needsRootForThis": "{{hostName}} richiede i privilegi root per questa operazione.",
       "itIsKeptUntilYou": "Viene mantenuta fino alla chiusura dell'app."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "Frase segreta della chiave",
+      "passphrase": "Frase segreta",
+      "unlock": "Sblocca",
+      "thatPassphraseWasWrong": "La frase segreta inserita non è corretta.",
+      "theKeyForIsLocked": "La chiave SSH per {{hostName}} è bloccata.",
+      "itIsKeptUntilYou": "La frase segreta viene mantenuta in memoria fino alla chiusura dell'app e non viene mai salvata."
+    },
     "run": {
       "theHostTookTooLong": "L'host ha impiegato troppo tempo per rispondere",
       "connectionLost": "Connessione persa"
@@ -771,9 +779,14 @@
       "thisServerSHostsAre": "Gli host di questo server non si trovano su questo {{deviceWord}}. Attiva la sincronizzazione sul server per connetterti da questo {{deviceWord}}.",
       "resolve": {
         "theSavedLoginIsNot": "Le credenziali salvate per questo host non si trovano su questo {{deviceWord}}, quindi solo il server può effettuare l'accesso",
-        "theSavedLogin": "Le credenziali salvate"
+        "theSavedLogin": "Le credenziali salvate",
+        "cloudflareTunnel": "Cloudflare Tunnel",
+        "thisHostIsBehindACloudflare": "Questo host si trova dietro un Cloudflare Tunnel, che solo un server Termix può aprire. Collega un server e connetti questo host tramite di esso."
       },
-      "warpgateNeedsABrowser": "Warpgate richiede un accesso tramite browser, che questo {{deviceWord}} esegue solo in un terminale. Connetti questo host tramite un server Termix per farlo."
+      "warpgateNeedsABrowser": "Warpgate richiede un accesso tramite browser, che questo {{deviceWord}} esegue solo in un terminale. Connetti questo host tramite un server Termix per farlo.",
+      "passphrase": {
+        "theKeyIsLocked": "La chiave SSH è bloccata e non è stata fornita alcuna frase segreta"
+      }
     },
     "origin": {
       "canTConnect": "Impossibile connettersi.",

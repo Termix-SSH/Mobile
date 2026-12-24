@@ -291,6 +291,14 @@
       "needsRootForThis": "{{hostName}} vajab selleks root-õigusi.",
       "itIsKeptUntilYou": "See säilib, kuni sulg rakenduse."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "Võtme parool",
+      "passphrase": "Parool",
+      "unlock": "Lukustuse eemaldamine",
+      "thatPassphraseWasWrong": "See parool oli vale.",
+      "theKeyForIsLocked": "SSH-võti hostile {{hostName}} on lukustatud.",
+      "itIsKeptUntilYou": "Parooli hoitakse mällu seni, kuni sulg rakenduse, ja seda ei salvestata kunagi."
+    },
     "run": {
       "theHostTookTooLong": "Seadme vastamine võttis liiga kaua aega",
       "connectionLost": "Ühendus katkes"
@@ -763,9 +771,14 @@
       "thisServerSHostsAre": "Selle serveri hostid ei ole sellel {{deviceWord}}. Ühendamiseks {{deviceWord}}-ilt lülitage serveril sisse sünkroonimine.",
       "resolve": {
         "theSavedLoginIsNot": "Selle peremeasarvuti salvestatud sisselogimisandmed ei ole sellel {{deviceWord}}, seega saab sisse logida ainult serveri kaudu",
-        "theSavedLogin": "Salvestatud sisselogimine"
+        "theSavedLogin": "Salvestatud sisselogimine",
+        "cloudflareTunnel": "Cloudflare'i tunnel",
+        "thisHostIsBehindACloudflare": "See host asub Cloudflare'i tunneli taga, mida saab avada ainult Termixi server. Ühenda üks server ja ühendu selle hostiga selle kaudu."
       },
-      "warpgateNeedsABrowser": "Warpgate küsib brauseri kaudu sisselogimist, mida {{deviceWord}} teeb ainult terminalis. Ühenda see host läbi Termixi serveri."
+      "warpgateNeedsABrowser": "Warpgate küsib brauseri kaudu sisselogimist, mida {{deviceWord}} teeb ainult terminalis. Ühenda see host läbi Termixi serveri.",
+      "passphrase": {
+        "theKeyIsLocked": "SSH-võti on lukustatud ja parooli ei ole sisestatud"
+      }
     },
     "origin": {
       "canTConnect": "Ühendust ei saa luua.",

@@ -291,6 +291,14 @@
       "needsRootForThis": "{{hostName}} изисква root достъп за това.",
       "itIsKeptUntilYou": "Тя се запазва, докато не затворите приложението."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "Парола за ключ",
+      "passphrase": "Парола",
+      "unlock": "Отключване",
+      "thatPassphraseWasWrong": "Паролата е грешна.",
+      "theKeyForIsLocked": "SSH ключът за {{hostName}} е заключен.",
+      "itIsKeptUntilYou": "Паролата се запазва, докато не затворите приложението, и никога не се съхранява."
+    },
     "run": {
       "theHostTookTooLong": "Хостът отне твърде много време, за да отговори",
       "connectionLost": "Връзката е прекъсната"
@@ -763,9 +771,14 @@
       "thisServerSHostsAre": "Хостове на този сървър не са налични на това {{deviceWord}}. Включете синхронизацията на сървъра, за да се свързвате от {{deviceWord}}.",
       "resolve": {
         "theSavedLoginIsNot": "Запазеното влизане за този хост не е на това {{deviceWord}}, така че само сървърът може да влезе",
-        "theSavedLogin": "Запазените данни за вход"
+        "theSavedLogin": "Запазените данни за вход",
+        "cloudflareTunnel": "Cloudflare Tunnel",
+        "thisHostIsBehindACloudflare": "Този хост е зад Cloudflare Tunnel, който може да бъде отворен само от Termix сървър. Свържете такъв и се свържете с този хост чрез него."
       },
-      "warpgateNeedsABrowser": "Warpgate изисква вход през браузър, който това {{deviceWord}} осъществява само в терминал. Свържете този хост през сървър на Termix за тази цел."
+      "warpgateNeedsABrowser": "Warpgate изисква вход през браузър, който това {{deviceWord}} осъществява само в терминал. Свържете този хост през сървър на Termix за тази цел.",
+      "passphrase": {
+        "theKeyIsLocked": "SSH ключът е заключен и не е предоставена парола"
+      }
     },
     "origin": {
       "canTConnect": "Не може да се свърже.",

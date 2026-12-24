@@ -291,6 +291,14 @@
       "needsRootForThis": "{{hostName}} precisa de root para isso.",
       "itIsKeptUntilYou": "Ela é mantida até você fechar o app."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "Senha da chave",
+      "passphrase": "Senha",
+      "unlock": "Desbloquear",
+      "thatPassphraseWasWrong": "Essa senha está incorreta.",
+      "theKeyForIsLocked": "A chave SSH para {{hostName}} está bloqueada.",
+      "itIsKeptUntilYou": "A senha é mantida até você fechar o aplicativo e nunca é salva."
+    },
     "run": {
       "theHostTookTooLong": "O host demorou muito para responder",
       "connectionLost": "Conexão perdida"
@@ -771,9 +779,14 @@
       "thisServerSHostsAre": "Os hosts deste servidor não estão neste {{deviceWord}}. Ative a sincronização no servidor para conectar-se a partir do {{deviceWord}}.",
       "resolve": {
         "theSavedLoginIsNot": "O login salvo para este host não está neste {{deviceWord}}, então apenas o servidor pode fazer login",
-        "theSavedLogin": "O login salvo"
+        "theSavedLogin": "O login salvo",
+        "cloudflareTunnel": "Túnel Cloudflare",
+        "thisHostIsBehindACloudflare": "Este host está atrás de um Túnel Cloudflare, que só um servidor Termix pode abrir. Vincule um e conecte este host através dele."
       },
-      "warpgateNeedsABrowser": "O Warpgate solicita um login via navegador, o que o {{deviceWord}} só faz em um terminal. Conecte este host através de um servidor Termix para isso."
+      "warpgateNeedsABrowser": "O Warpgate solicita um login via navegador, o que o {{deviceWord}} só faz em um terminal. Conecte este host através de um servidor Termix para isso.",
+      "passphrase": {
+        "theKeyIsLocked": "A chave SSH está bloqueada e nenhuma senha foi fornecida"
+      }
     },
     "origin": {
       "canTConnect": "Não é possível conectar.",

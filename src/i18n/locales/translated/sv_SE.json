@@ -291,6 +291,14 @@
       "needsRootForThis": "{{hostName}} kräver root för detta.",
       "itIsKeptUntilYou": "Det sparas tills du stänger appen."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "Nyckelns lösenfras",
+      "passphrase": "Lösenfras",
+      "unlock": "Lås upp",
+      "thatPassphraseWasWrong": "Lösenfrasen var felaktig.",
+      "theKeyForIsLocked": "SSH-nyckeln för {{hostName}} är låst.",
+      "itIsKeptUntilYou": "Lösenfrasen sparas tills du stänger appen och lagras aldrig."
+    },
     "run": {
       "theHostTookTooLong": "Värdmaskinen svarade för sent",
       "connectionLost": "Anslutningen tappades"
@@ -763,9 +771,14 @@
       "thisServerSHostsAre": "Denna servers värdar finns inte på denna {{deviceWord}}. Aktivera synkronisering på servern för att ansluta från {{deviceWord}}.",
       "resolve": {
         "theSavedLoginIsNot": "Den sparade inloggningen för denna värd finns inte på denna {{deviceWord}}, så endast servern kan logga in",
-        "theSavedLogin": "De sparade inloggningsuppgifterna"
+        "theSavedLogin": "De sparade inloggningsuppgifterna",
+        "cloudflareTunnel": "Cloudflare Tunnel",
+        "thisHostIsBehindACloudflare": "Denna värd ligger bakom en Cloudflare Tunnel, som endast en Termix-server kan öppna. Koppla till en och anslut till denna värd genom den."
       },
-      "warpgateNeedsABrowser": "Warpgate begär en inloggning via webbläsare, vilket {{deviceWord}} bara gör i en terminal. Anslut till denna värd via en Termix-server för detta."
+      "warpgateNeedsABrowser": "Warpgate begär en inloggning via webbläsare, vilket {{deviceWord}} bara gör i en terminal. Anslut till denna värd via en Termix-server för detta.",
+      "passphrase": {
+        "theKeyIsLocked": "SSH-nyckeln är låst och ingen lösenfras angavs"
+      }
     },
     "origin": {
       "canTConnect": "Kan inte ansluta.",

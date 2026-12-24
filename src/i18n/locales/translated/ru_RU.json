@@ -291,6 +291,14 @@
       "needsRootForThis": "Для этого на {{hostName}} требуются права root.",
       "itIsKeptUntilYou": "Он сохраняется до закрытия приложения."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "Фраза-пароль ключа",
+      "passphrase": "Фраза-пароль",
+      "unlock": "Разблокировать",
+      "thatPassphraseWasWrong": "Неверная фраза-пароль.",
+      "theKeyForIsLocked": "SSH-ключ для {{hostName}} заблокирован.",
+      "itIsKeptUntilYou": "Фраза-пароль хранится в памяти до закрытия приложения и никогда не сохраняется."
+    },
     "run": {
       "theHostTookTooLong": "Сервер слишком долго не отвечал.",
       "connectionLost": "Соединение потеряно."
@@ -779,9 +787,14 @@
       "thisServerSHostsAre": "Хосты этого сервера не находятся на этом {{deviceWord}}. Включите синхронизацию на сервере, чтобы подключаться с {{deviceWord}}.",
       "resolve": {
         "theSavedLoginIsNot": "Сохранённые данные входа для этого хоста отсутствуют на этом {{deviceWord}}, поэтому войти может только сервер",
-        "theSavedLogin": "Сохраненные учетные данные"
+        "theSavedLogin": "Сохраненные учетные данные",
+        "cloudflareTunnel": "Cloudflare Tunnel",
+        "thisHostIsBehindACloudflare": "Этот хост находится за Cloudflare Tunnel, который может открыть только сервер Termix. Свяжите его и подключитесь к этому хосту через него."
       },
-      "warpgateNeedsABrowser": "Warpgate запрашивает вход через браузер, который на {{deviceWord}} доступен только в терминале. Подключитесь к этому хосту через сервер Termix."
+      "warpgateNeedsABrowser": "Warpgate запрашивает вход через браузер, который на {{deviceWord}} доступен только в терминале. Подключитесь к этому хосту через сервер Termix.",
+      "passphrase": {
+        "theKeyIsLocked": "SSH-ключ заблокирован, фраза-пароль не указана"
+      }
     },
     "origin": {
       "canTConnect": "Не удалось подключиться.",

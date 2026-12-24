@@ -291,6 +291,14 @@
       "needsRootForThis": "{{hostName}} memerlukan root untuk ini.",
       "itIsKeptUntilYou": "Ini akan disimpan hingga Anda menutup aplikasi."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "Frasa sandi kunci",
+      "passphrase": "Frasa sandi",
+      "unlock": "Buka kunci",
+      "thatPassphraseWasWrong": "Frasa sandi tersebut salah.",
+      "theKeyForIsLocked": "Kunci SSH untuk {{hostName}} terkunci.",
+      "itIsKeptUntilYou": "Frasa sandi disimpan hingga Anda menutup aplikasi dan tidak pernah disimpan secara permanen."
+    },
     "run": {
       "theHostTookTooLong": "Host terlalu lama untuk merespons",
       "connectionLost": "Koneksi terputus"
@@ -755,9 +763,14 @@
       "thisServerSHostsAre": "Host dari server ini tidak ada di {{deviceWord}} ini. Aktifkan sinkronisasi di server untuk terhubung dari {{deviceWord}}.",
       "resolve": {
         "theSavedLoginIsNot": "Login yang disimpan untuk host ini tidak ada di {{deviceWord}} ini, jadi hanya server yang bisa masuk",
-        "theSavedLogin": "Login yang disimpan"
+        "theSavedLogin": "Login yang disimpan",
+        "cloudflareTunnel": "Cloudflare Tunnel",
+        "thisHostIsBehindACloudflare": "Host ini berada di balik Cloudflare Tunnel, yang hanya dapat dibuka oleh server Termix. Hubungkan satu server dan sambungkan host ini melaluinya."
       },
-      "warpgateNeedsABrowser": "Warpgate meminta masuk melalui browser, yang hanya dilakukan oleh {{deviceWord}} di terminal. Sambungkan host ini melalui server Termix untuk hal ini."
+      "warpgateNeedsABrowser": "Warpgate meminta masuk melalui browser, yang hanya dilakukan oleh {{deviceWord}} di terminal. Sambungkan host ini melalui server Termix untuk hal ini.",
+      "passphrase": {
+        "theKeyIsLocked": "Kunci SSH terkunci dan tidak ada frasa sandi yang diberikan"
+      }
     },
     "origin": {
       "canTConnect": "Tidak dapat terhubung.",

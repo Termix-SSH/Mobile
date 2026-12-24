@@ -291,6 +291,14 @@
       "needsRootForThis": "{{hostName}} requiere root para esto.",
       "itIsKeptUntilYou": "Se mantendrá hasta que cierres la aplicación."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "Frase de paso de la clave",
+      "passphrase": "Frase de paso",
+      "unlock": "Desbloquear",
+      "thatPassphraseWasWrong": "Esa frase de paso es incorrecta.",
+      "theKeyForIsLocked": "La clave SSH de {{hostName}} está bloqueada.",
+      "itIsKeptUntilYou": "La frase de paso se mantiene en memoria hasta que cierres la aplicación y nunca se guarda."
+    },
     "run": {
       "theHostTookTooLong": "El host tardó demasiado en responder",
       "connectionLost": "Conexión perdida"
@@ -771,9 +779,14 @@
       "thisServerSHostsAre": "Los hosts de este servidor no están en este {{deviceWord}}. Activa la sincronización en el servidor para conectarte desde el {{deviceWord}}.",
       "resolve": {
         "theSavedLoginIsNot": "El inicio de sesión guardado para este host no está en este {{deviceWord}}, por lo que solo el servidor puede iniciar sesión",
-        "theSavedLogin": "Las credenciales guardadas"
+        "theSavedLogin": "Las credenciales guardadas",
+        "cloudflareTunnel": "Túnel de Cloudflare",
+        "thisHostIsBehindACloudflare": "Este host está detrás de un túnel de Cloudflare, que solo puede abrir un servidor Termix. Enlaza uno y conecta este host a través de él."
       },
-      "warpgateNeedsABrowser": "Warpgate solicita un inicio de sesión en el navegador, que el {{deviceWord}} solo realiza en una terminal. Conecta este host a través de un servidor de Termix para ello."
+      "warpgateNeedsABrowser": "Warpgate solicita un inicio de sesión en el navegador, que el {{deviceWord}} solo realiza en una terminal. Conecta este host a través de un servidor de Termix para ello.",
+      "passphrase": {
+        "theKeyIsLocked": "La clave SSH está bloqueada y no se ha proporcionado ninguna frase de paso"
+      }
     },
     "origin": {
       "canTConnect": "No se puede conectar.",

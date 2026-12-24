@@ -291,6 +291,14 @@
       "needsRootForThis": "{{hostName}} necesită drepturi de root pentru aceasta.",
       "itIsKeptUntilYou": "Este reținută până închideți aplicația."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "Fraza de parolă pentru cheie",
+      "passphrase": "Fraza de parolă",
+      "unlock": "Deblocare",
+      "thatPassphraseWasWrong": "Această frază de parolă este incorectă.",
+      "theKeyForIsLocked": "Cheia SSH pentru {{hostName}} este blocată.",
+      "itIsKeptUntilYou": "Fraza de parolă este reținută până închideți aplicația și nu este niciodată salvată."
+    },
     "run": {
       "theHostTookTooLong": "Gazda a durat prea mult să răspundă",
       "connectionLost": "Conexiune pierdută"
@@ -771,9 +779,14 @@
       "thisServerSHostsAre": "Gazdele acestui server nu se află pe acest {{deviceWord}}. Activați sincronizarea pe server pentru a vă conecta de pe {{deviceWord}}.",
       "resolve": {
         "theSavedLoginIsNot": "Datele de autentificare salvate pentru această gazdă nu se află pe acest {{deviceWord}}, așa că doar serverul se poate autentifica",
-        "theSavedLogin": "Datele de autentificare salvate"
+        "theSavedLogin": "Datele de autentificare salvate",
+        "cloudflareTunnel": "Cloudflare Tunnel",
+        "thisHostIsBehindACloudflare": "Acest gazdă se află în spatele unui Cloudflare Tunnel, pe care doar un server Termix îl poate deschide. Conectați unul și conectați această gazdă prin intermediul său."
       },
-      "warpgateNeedsABrowser": "Warpgate solicită o autentificare prin browser, pe care {{deviceWord}} o efectuează doar într-un terminal. Conectați această gazdă prin intermediul unui server Termix pentru aceasta."
+      "warpgateNeedsABrowser": "Warpgate solicită o autentificare prin browser, pe care {{deviceWord}} o efectuează doar într-un terminal. Conectați această gazdă prin intermediul unui server Termix pentru aceasta.",
+      "passphrase": {
+        "theKeyIsLocked": "Cheia SSH este blocată și nu a fost furnizată nicio frază de parolă"
+      }
     },
     "origin": {
       "canTConnect": "Nu se poate conecta.",

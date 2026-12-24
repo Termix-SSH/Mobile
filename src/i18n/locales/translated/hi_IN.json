@@ -291,6 +291,14 @@
       "needsRootForThis": "{{hostName}} को इसके लिए root की आवश्यकता है।",
       "itIsKeptUntilYou": "यह तब तक सुरक्षित रहेगा जब तक आप ऐप बंद नहीं करते।"
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "की पासफ्रेज़",
+      "passphrase": "पासफ्रेज़",
+      "unlock": "लॉक खोलें",
+      "thatPassphraseWasWrong": "वह पासफ्रेज़ गलत थी।",
+      "theKeyForIsLocked": "{{hostName}} के लिए SSH की लॉक है।",
+      "itIsKeptUntilYou": "पासफ्रेज़ तब तक सुरक्षित रखी जाती है जब तक आप ऐप बंद नहीं करते, और कभी सहेजी नहीं जाती।"
+    },
     "run": {
       "theHostTookTooLong": "होस्ट का जवाब देने में बहुत समय लगा",
       "connectionLost": "कनेक्शन खो गया"
@@ -763,9 +771,14 @@
       "thisServerSHostsAre": "इस सर्वर के होस्ट इस {{deviceWord}} पर नहीं हैं। {{deviceWord}} से कनेक्ट करने के लिए सर्वर पर सिंक चालू करें।",
       "resolve": {
         "theSavedLoginIsNot": "इस होस्ट के लिए सेव लॉगिन इस {{deviceWord}} पर नहीं है, इसलिए केवल सर्वर ही साइन इन कर सकता है",
-        "theSavedLogin": "सहेजा गया लॉगिन"
+        "theSavedLogin": "सहेजा गया लॉगिन",
+        "cloudflareTunnel": "Cloudflare Tunnel",
+        "thisHostIsBehindACloudflare": "यह होस्ट Cloudflare Tunnel के पीछे है, जिसे केवल Termix सर्वर ही खोल सकता है। एक लिंक करें और इस होस्ट को उससे कनेक्ट करें।"
       },
-      "warpgateNeedsABrowser": "Warpgate ब्राउज़र साइन-इन के लिए कहता है, जो {{deviceWord}} केवल टर्मिनल में करता है। इसके लिए इस होस्ट को एक Termix सर्वर के माध्यम से कनेक्ट करें।"
+      "warpgateNeedsABrowser": "Warpgate ब्राउज़र साइन-इन के लिए कहता है, जो {{deviceWord}} केवल टर्मिनल में करता है। इसके लिए इस होस्ट को एक Termix सर्वर के माध्यम से कनेक्ट करें।",
+      "passphrase": {
+        "theKeyIsLocked": "SSH की लॉक है और कोई पासफ्रेज़ नहीं दी गई"
+      }
     },
     "origin": {
       "canTConnect": "कनेक्ट नहीं किया जा सकता।",

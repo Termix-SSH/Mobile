@@ -291,6 +291,14 @@
       "needsRootForThis": "{{hostName}} 需要 root 權限才能執行此操作。",
       "itIsKeptUntilYou": "密碼將保留至您關閉應用程式為止。"
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "金鑰密碼片語",
+      "passphrase": "密碼片語",
+      "unlock": "解鎖",
+      "thatPassphraseWasWrong": "密碼片語不正確。",
+      "theKeyForIsLocked": "{{hostName}} 的 SSH 金鑰已鎖定。",
+      "itIsKeptUntilYou": "密碼片語會保留至您關閉應用程式為止，且絕不會被儲存。"
+    },
     "run": {
       "theHostTookTooLong": "主機回應時間過長",
       "connectionLost": "連線中斷"
@@ -755,9 +763,14 @@
       "thisServerSHostsAre": "此伺服器的主機不在這個 {{deviceWord}} 上。請在伺服器上開啟同步功能，以便從 {{deviceWord}} 連線。",
       "resolve": {
         "theSavedLoginIsNot": "此主機的已儲存登入資訊不在這個 {{deviceWord}} 上，因此只有伺服器可以登入",
-        "theSavedLogin": "已儲存的登入資訊"
+        "theSavedLogin": "已儲存的登入資訊",
+        "cloudflareTunnel": "Cloudflare Tunnel",
+        "thisHostIsBehindACloudflare": "此主機位於 Cloudflare Tunnel 後方，僅能由 Termix 伺服器開啟。請連結一個伺服器，並透過它連線至此主機。"
       },
-      "warpgateNeedsABrowser": "Warpgate 要求使用瀏覽器登入，而 {{deviceWord}} 僅能在終端機中執行此操作。請透過 Termix 伺服器連線至此主機以完成此操作。"
+      "warpgateNeedsABrowser": "Warpgate 要求使用瀏覽器登入，而 {{deviceWord}} 僅能在終端機中執行此操作。請透過 Termix 伺服器連線至此主機以完成此操作。",
+      "passphrase": {
+        "theKeyIsLocked": "SSH 金鑰已鎖定，且未提供密碼片語"
+      }
     },
     "origin": {
       "canTConnect": "無法連線。",

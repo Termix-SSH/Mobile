@@ -291,6 +291,14 @@
       "needsRootForThis": "{{hostName}} ではこれに root 権限が必要です。",
       "itIsKeptUntilYou": "アプリを閉じるまで保持されます。"
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "鍵のパスフレーズ",
+      "passphrase": "パスフレーズ",
+      "unlock": "ロック解除",
+      "thatPassphraseWasWrong": "パスフレーズが間違っています。",
+      "theKeyForIsLocked": "{{hostName}} の SSH 鍵がロックされています。",
+      "itIsKeptUntilYou": "パスフレーズはアプリを閉じるまで保持され、保存されることはありません。"
+    },
     "run": {
       "theHostTookTooLong": "ホストからの応答に時間がかかりすぎました",
       "connectionLost": "接続が失われました"
@@ -755,9 +763,14 @@
       "thisServerSHostsAre": "このサーバーのホストはこの {{deviceWord}} にはありません。{{deviceWord}} から接続するには、サーバーで同期を有効にしてください。",
       "resolve": {
         "theSavedLoginIsNot": "このホストの保存されたログイン情報は、この {{deviceWord}} には存在しないため、サーバーでのみサインインできます",
-        "theSavedLogin": "保存されたログイン情報"
+        "theSavedLogin": "保存されたログイン情報",
+        "cloudflareTunnel": "Cloudflare Tunnel",
+        "thisHostIsBehindACloudflare": "このホストは Cloudflare Tunnel の背後にあり、Termix サーバーのみが開くことができます。Termix サーバーをリンクし、それを通じてこのホストに接続してください。"
       },
-      "warpgateNeedsABrowser": "Warpgate はブラウザ認証を要求しますが、{{deviceWord}} ではターミナル内でのみ実行できます。これを行うには、Termix サーバー経由でこのホストに接続してください。"
+      "warpgateNeedsABrowser": "Warpgate はブラウザ認証を要求しますが、{{deviceWord}} ではターミナル内でのみ実行できます。これを行うには、Termix サーバー経由でこのホストに接続してください。",
+      "passphrase": {
+        "theKeyIsLocked": "SSH 鍵がロックされており、パスフレーズが指定されていません"
+      }
     },
     "origin": {
       "canTConnect": "接続できません。",

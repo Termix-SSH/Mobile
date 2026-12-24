@@ -291,6 +291,14 @@
       "needsRootForThis": "{{hostName}} bu işlem için root yetkisi gerektiriyor.",
       "itIsKeptUntilYou": "Uygulamayı kapatana kadar saklanır."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "Anahtar şifresi",
+      "passphrase": "Şifre",
+      "unlock": "Kilidi aç",
+      "thatPassphraseWasWrong": "Bu şifre yanlış.",
+      "theKeyForIsLocked": "{{hostName}} için SSH anahtarı kilitli.",
+      "itIsKeptUntilYou": "Şifre, uygulamayı kapatana kadar tutulur ve asla kaydedilmez."
+    },
     "run": {
       "theHostTookTooLong": "Sunucunun yanıt vermesi çok uzun sürdü",
       "connectionLost": "Bağlantı kesildi"
@@ -763,9 +771,14 @@
       "thisServerSHostsAre": "Bu sunucunun ana bilgisayarları bu {{deviceWord}} üzerinde değil. {{deviceWord}} üzerinden bağlanmak için sunucuda senkronizasyonu açın.",
       "resolve": {
         "theSavedLoginIsNot": "Bu ana bilgisayar için kayıtlı giriş bu {{deviceWord}} üzerinde olmadığından, yalnızca sunucu giriş yapabilir",
-        "theSavedLogin": "Kayıtlı oturum bilgileri"
+        "theSavedLogin": "Kayıtlı oturum bilgileri",
+        "cloudflareTunnel": "Cloudflare Tunnel",
+        "thisHostIsBehindACloudflare": "Bu ana bilgisayar bir Cloudflare Tunnel arkasında ve yalnızca bir Termix sunucusu tarafından açılabilir. Bir tane bağlayın ve bu ana bilgisayara onun üzerinden bağlanın."
       },
-      "warpgateNeedsABrowser": "Warpgate tarayıcı üzerinden oturum açmayı ister, bu da {{deviceWord}} tarafından yalnızca bir terminalde yapılır. Bunun için bu ana bilgisayara bir Termix sunucusu üzerinden bağlanın."
+      "warpgateNeedsABrowser": "Warpgate tarayıcı üzerinden oturum açmayı ister, bu da {{deviceWord}} tarafından yalnızca bir terminalde yapılır. Bunun için bu ana bilgisayara bir Termix sunucusu üzerinden bağlanın.",
+      "passphrase": {
+        "theKeyIsLocked": "SSH anahtarı kilitli ve şifre verilmedi"
+      }
     },
     "origin": {
       "canTConnect": "Bağlanılamıyor.",

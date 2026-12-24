@@ -291,6 +291,14 @@
       "needsRootForThis": "A(z) {{hostName}} ehhez root jogosultságot igényel.",
       "itIsKeptUntilYou": "Addig megmarad, amíg nem zárja be az alkalmazást."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "Kulcs titokfráze",
+      "passphrase": "Titokfráze",
+      "unlock": "Feloldás",
+      "thatPassphraseWasWrong": "A megadott titokfráze helytelen.",
+      "theKeyForIsLocked": "A(z) {{hostName}} SSH-kulcsa zárolva van.",
+      "itIsKeptUntilYou": "A titokfrázist a alkalmazás bezárásáig tároljuk, és soha nem mentjük el."
+    },
     "run": {
       "theHostTookTooLong": "A host túl sokáig tartotta a választ",
       "connectionLost": "A kapcsolat megszakadt"
@@ -763,9 +771,14 @@
       "thisServerSHostsAre": "Ez a szerver hostjai nem találhatók meg ezen a(z) {{deviceWord}} eszközön. Kapcsolja be a szinkronizálást a szerveren, hogy csatlakozhasson a(z) {{deviceWord}} eszközről.",
       "resolve": {
         "theSavedLoginIsNot": "Ennek a hosztnak a mentett bejelentkezési adatai nincsenek ezen a {{deviceWord}} eszközön, így csak a szerver tud bejelentkezni.",
-        "theSavedLogin": "A mentett bejelentkezés"
+        "theSavedLogin": "A mentett bejelentkezés",
+        "cloudflareTunnel": "Cloudflare-alagút",
+        "thisHostIsBehindACloudflare": "Ez a gazdagép egy Cloudflare-alagút mögött található, amelyet csak egy Termix-szerver nyithat meg. Hozzon létre egyet, és csatlakozzon ehhez a gazdagéphez keresztül."
       },
-      "warpgateNeedsABrowser": "A Warpgate böngészős bejelentkezést kér, amelyet a(z) {{deviceWord}} csak terminálban tud végrehajtani. Csatlakozzon ehhez a gazdagéphez egy Termix szerveren keresztül ehhez."
+      "warpgateNeedsABrowser": "A Warpgate böngészős bejelentkezést kér, amelyet a(z) {{deviceWord}} csak terminálban tud végrehajtani. Csatlakozzon ehhez a gazdagéphez egy Termix szerveren keresztül ehhez.",
+      "passphrase": {
+        "theKeyIsLocked": "Az SSH-kulcs zárolva van, és nem adott meg titokfrázist"
+      }
     },
     "origin": {
       "canTConnect": "Nem lehet csatlakozni.",

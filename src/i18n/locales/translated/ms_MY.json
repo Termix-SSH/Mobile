@@ -291,6 +291,14 @@
       "needsRootForThis": "{{hostName}} memerlukan root untuk ini.",
       "itIsKeptUntilYou": "Ia disimpan sehingga anda menutup aplikasi."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "Frasa kunci",
+      "passphrase": "Frasa laluan",
+      "unlock": "Buka kunci",
+      "thatPassphraseWasWrong": "Frasa laluan itu salah.",
+      "theKeyForIsLocked": "Kunci SSH untuk {{hostName}} dikunci.",
+      "itIsKeptUntilYou": "Frasa laluan disimpan sehingga anda menutup aplikasi dan tidak pernah disimpan."
+    },
     "run": {
       "theHostTookTooLong": "Hos mengambil masa terlalu lama untuk menjawab",
       "connectionLost": "Sambungan terputus"
@@ -755,9 +763,14 @@
       "thisServerSHostsAre": "Hos pelayan ini tidak berada pada {{deviceWord}} ini. Aktifkan segerak pada pelayan untuk menyambung dari {{deviceWord}}.",
       "resolve": {
         "theSavedLoginIsNot": "Log masuk yang disimpan untuk hos ini tidak berada pada {{deviceWord}} ini, jadi hanya pelayan boleh log masuk",
-        "theSavedLogin": "Log masuk yang disimpan"
+        "theSavedLogin": "Log masuk yang disimpan",
+        "cloudflareTunnel": "Terowong Cloudflare",
+        "thisHostIsBehindACloudflare": "Hos ini berada di sebalik Terowong Cloudflare, yang hanya boleh dibuka oleh pelayan Termix. Pautkan satu dan sambungkan hos ini melalui terowong tersebut."
       },
-      "warpgateNeedsABrowser": "Warpgate meminta log masuk pelayar, yang hanya dilakukan oleh {{deviceWord}} dalam terminal. Sambungkan hos ini melalui pelayan Termix untuk ini."
+      "warpgateNeedsABrowser": "Warpgate meminta log masuk pelayar, yang hanya dilakukan oleh {{deviceWord}} dalam terminal. Sambungkan hos ini melalui pelayan Termix untuk ini.",
+      "passphrase": {
+        "theKeyIsLocked": "Kunci SSH dikunci dan tiada frasa laluan diberikan"
+      }
     },
     "origin": {
       "canTConnect": "Tidak dapat menyambung.",

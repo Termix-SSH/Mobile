@@ -291,6 +291,14 @@
       "needsRootForThis": "{{hostName}} zahtijeva root pristup za ovo.",
       "itIsKeptUntilYou": "Čuva se dok ne zatvorite aplikaciju."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "Lozinka ključa",
+      "passphrase": "Lozinka",
+      "unlock": "Otključaj",
+      "thatPassphraseWasWrong": "Lozinka je netočna.",
+      "theKeyForIsLocked": "SSH ključ za {{hostName}} je zaključan.",
+      "itIsKeptUntilYou": "Lozinka se zadržava dok ne zatvorite aplikaciju i nikada se ne sprema."
+    },
     "run": {
       "theHostTookTooLong": "Host je predugo odgovarao",
       "connectionLost": "Veza je prekinuta"
@@ -771,9 +779,14 @@
       "thisServerSHostsAre": "Poslužitelji s ovog poslužitelja nisu na ovom {{deviceWord}}. Uključite sinkronizaciju na poslužitelju kako biste se povezali s {{deviceWord}}.",
       "resolve": {
         "theSavedLoginIsNot": "Spremljena prijava za ovaj host nije na ovom {{deviceWord}}, pa se samo poslužitelj može prijaviti",
-        "theSavedLogin": "Spremljeni prijavni podaci"
+        "theSavedLogin": "Spremljeni prijavni podaci",
+        "cloudflareTunnel": "Cloudflare Tunnel",
+        "thisHostIsBehindACloudflare": "Ovaj host je iza Cloudflare Tunnela, koji može otvoriti samo Termix poslužitelj. Povežite ga i spajajte se na ovaj host putem njega."
       },
-      "warpgateNeedsABrowser": "Warpgate traži prijavu putem preglednika, što {{deviceWord}} može učiniti samo u terminalu. Povežite se s ovim hostom putem Termix poslužitelja."
+      "warpgateNeedsABrowser": "Warpgate traži prijavu putem preglednika, što {{deviceWord}} može učiniti samo u terminalu. Povežite se s ovim hostom putem Termix poslužitelja.",
+      "passphrase": {
+        "theKeyIsLocked": "SSH ključ je zaključan i nije navedena lozinka"
+      }
     },
     "origin": {
       "canTConnect": "Nije moguće povezati se.",

@@ -291,6 +291,14 @@
       "needsRootForThis": "{{hostName}} vaatii root-oikeudet tähän.",
       "itIsKeptUntilYou": "Se säilyy, kunnes suljet sovelluksen."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "Avaimen salasanalause",
+      "passphrase": "Salasanalause",
+      "unlock": "Avaa lukitus",
+      "thatPassphraseWasWrong": "Salasanalause oli väärä.",
+      "theKeyForIsLocked": "SSH-avain palvelimelle {{hostName}} on lukittu.",
+      "itIsKeptUntilYou": "Salasanalause säilyy muistissa, kunnes suljet sovelluksen. Sitä ei tallenneta."
+    },
     "run": {
       "theHostTookTooLong": "Palvelimen vastaus kesti liian kauan",
       "connectionLost": "Yhteys katkesi"
@@ -763,9 +771,14 @@
       "thisServerSHostsAre": "Tämän palvelimen isäntiä ei ole tässä {{deviceWord}}:ssa. Ota synkronointi käyttöön palvelimessa, jotta voit muodostaa yhteyden tästä {{deviceWord}}:sta.",
       "resolve": {
         "theSavedLoginIsNot": "Tämän isännän tallennettu kirjautuminen ei ole tällä {{deviceWord}}:lla, joten vain palvelin voi kirjautua sisään",
-        "theSavedLogin": "Tallennettu kirjautuminen"
+        "theSavedLogin": "Tallennettu kirjautuminen",
+        "cloudflareTunnel": "Cloudflare-tunneli",
+        "thisHostIsBehindACloudflare": "Tämä palvelin on Cloudflare-tunnelin takana, jota voi avata vain Termix-palvelin. Linkitä palvelin ja yhdistä tähän palvelimeen sen kautta."
       },
-      "warpgateNeedsABrowser": "Warpgate pyytää selaimen kirjautumista, jonka {{deviceWord}} osaa suorittaa vain terminaalissa. Yhdistä tähän isäntään Termix-palvelimen kautta tätä varten."
+      "warpgateNeedsABrowser": "Warpgate pyytää selaimen kirjautumista, jonka {{deviceWord}} osaa suorittaa vain terminaalissa. Yhdistä tähän isäntään Termix-palvelimen kautta tätä varten.",
+      "passphrase": {
+        "theKeyIsLocked": "SSH-avain on lukittu, eikä salasanalausetta ole annettu"
+      }
     },
     "origin": {
       "canTConnect": "Yhdistäminen ei onnistu.",

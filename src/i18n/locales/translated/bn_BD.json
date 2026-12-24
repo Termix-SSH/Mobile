@@ -291,6 +291,14 @@
       "needsRootForThis": "{{hostName}}-এর জন্য এটি রুট প্রয়োজন।",
       "itIsKeptUntilYou": "আপনি অ্যাপটি বন্ধ না করা পর্যন্ত এটি সংরক্ষিত থাকবে।"
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "কী পাসফ্রেজ",
+      "passphrase": "পাসফ্রেজ",
+      "unlock": "আনলক করুন",
+      "thatPassphraseWasWrong": "পাসফ্রেজটি ভুল ছিল।",
+      "theKeyForIsLocked": "{{hostName}} এর SSH কী লক করা আছে।",
+      "itIsKeptUntilYou": "পাসফ্রেজটি অ্যাপ বন্ধ না করা পর্যন্ত রাখা হয় এবং কখনো সংরক্ষণ করা হয় না।"
+    },
     "run": {
       "theHostTookTooLong": "হোস্টের উত্তর দিতে বেশি সময় লাগছে",
       "connectionLost": "কানেকশন হারিয়ে গেছে"
@@ -763,9 +771,14 @@
       "thisServerSHostsAre": "এই সার্ভারের হোস্টগুলো এই {{deviceWord}}-এ নেই। {{deviceWord}}-এর থেকে সংযোগ করতে সার্ভারে সিঙ্ক চালু করুন।",
       "resolve": {
         "theSavedLoginIsNot": "এই হোস্টের সেভ করা লগইন এই {{deviceWord}}-এ নেই, তাই শুধুমাত্র সার্ভার সাইন ইন করতে পারবে",
-        "theSavedLogin": "সংরক্ষিত লগইন"
+        "theSavedLogin": "সংরক্ষিত লগইন",
+        "cloudflareTunnel": "Cloudflare Tunnel",
+        "thisHostIsBehindACloudflare": "এই হোস্টটি একটি Cloudflare Tunnel এর পেছনে রয়েছে, যা শুধুমাত্র একটি Termix সার্ভার খুলতে পারে। একটি লিঙ্ক করুন এবং এর মাধ্যমে এই হোস্টের সাথে সংযোগ স্থাপন করুন।"
       },
-      "warpgateNeedsABrowser": "Warpgate ব্রাউজার সাইন-ইনের জন্য অনুরোধ করে, যা {{deviceWord}} শুধুমাত্র টার্মিনালে করে। এর জন্য একটি Termix সার্ভারের মাধ্যমে এই হোস্টের সাথে সংযোগ স্থাপন করুন।"
+      "warpgateNeedsABrowser": "Warpgate ব্রাউজার সাইন-ইনের জন্য অনুরোধ করে, যা {{deviceWord}} শুধুমাত্র টার্মিনালে করে। এর জন্য একটি Termix সার্ভারের মাধ্যমে এই হোস্টের সাথে সংযোগ স্থাপন করুন।",
+      "passphrase": {
+        "theKeyIsLocked": "SSH কী লক করা আছে এবং কোনো পাসফ্রেজ দেওয়া হয়নি"
+      }
     },
     "origin": {
       "canTConnect": "সংযোগ করা যাচ্ছে না।",

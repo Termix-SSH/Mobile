@@ -291,6 +291,14 @@
       "needsRootForThis": "{{hostName}} vereist root-toegang hiervoor.",
       "itIsKeptUntilYou": "Het wordt bewaard tot je de app sluit."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "Sleutelwachtwoord",
+      "passphrase": "Wachtwoord",
+      "unlock": "Ontgrendelen",
+      "thatPassphraseWasWrong": "Dat wachtwoord was onjuist.",
+      "theKeyForIsLocked": "De SSH-sleutel voor {{hostName}} is vergrendeld.",
+      "itIsKeptUntilYou": "Het wachtwoord wordt bewaard tot je de app sluit en wordt nooit opgeslagen."
+    },
     "run": {
       "theHostTookTooLong": "De host deed te lang over het antwoord",
       "connectionLost": "Verbinding verbroken"
@@ -763,9 +771,14 @@
       "thisServerSHostsAre": "De hosts van deze server staan niet op dit {{deviceWord}}. Schakel synchronisatie in op de server om vanaf dit {{deviceWord}} te verbinden.",
       "resolve": {
         "theSavedLoginIsNot": "De opgeslagen inloggegevens voor deze host staan niet op dit {{deviceWord}}, dus alleen de server kan inloggen",
-        "theSavedLogin": "De opgeslagen aanmelding"
+        "theSavedLogin": "De opgeslagen aanmelding",
+        "cloudflareTunnel": "Cloudflare Tunnel",
+        "thisHostIsBehindACloudflare": "Deze host zit achter een Cloudflare Tunnel, die alleen door een Termix-server geopend kan worden. Koppel er een en verbind deze host via die tunnel."
       },
-      "warpgateNeedsABrowser": "Warpgate vraagt om een browseraanmelding, wat het {{deviceWord}} alleen in een terminal doet. Verbind deze host via een Termix-server hiervoor."
+      "warpgateNeedsABrowser": "Warpgate vraagt om een browseraanmelding, wat het {{deviceWord}} alleen in een terminal doet. Verbind deze host via een Termix-server hiervoor.",
+      "passphrase": {
+        "theKeyIsLocked": "De SSH-sleutel is vergrendeld en er is geen wachtwoord opgegeven"
+      }
     },
     "origin": {
       "canTConnect": "Kan niet verbinden.",

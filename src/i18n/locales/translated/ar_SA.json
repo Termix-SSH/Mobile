@@ -291,6 +291,14 @@
       "needsRootForThis": "{{hostName}} يتطلب صلاحيات root لهذا.",
       "itIsKeptUntilYou": "يتم الاحتفاظ بها حتى تقوم بإغلاق التطبيق."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "عبارة مرور المفتاح",
+      "passphrase": "عبارة المرور",
+      "unlock": "فتح القفل",
+      "thatPassphraseWasWrong": "عبارة المرور غير صحيحة.",
+      "theKeyForIsLocked": "مفتاح SSH الخاص بـ {{hostName}} مقفل.",
+      "itIsKeptUntilYou": "يتم الاحتفاظ بعبارة المرور حتى إغلاق التطبيق، ولا يتم حفظها أبداً."
+    },
     "run": {
       "theHostTookTooLong": "استغرق المضيف وقتاً طويلاً للرد",
       "connectionLost": "فقدان الاتصال"
@@ -795,9 +803,14 @@
       "thisServerSHostsAre": "أجهزة هذا الخادم غير موجودة على هذا الـ{{deviceWord}}. فعّل التزامن على الخادم للاتصال من الـ{{deviceWord}}.",
       "resolve": {
         "theSavedLoginIsNot": "تسجيل الدخول المحفوظ لهذا المضيف غير موجود على هذا {{deviceWord}}، لذا لا يمكن تسجيل الدخول إلا عبر الخادم",
-        "theSavedLogin": "تسجيل الدخول المحفوظ"
+        "theSavedLogin": "تسجيل الدخول المحفوظ",
+        "cloudflareTunnel": "نفق Cloudflare",
+        "thisHostIsBehindACloudflare": "هذا المضيف خلف نفق Cloudflare، والذي لا يمكن فتحه إلا بواسطة خادم Termix. قم بربط واحد والاتصال بهذا المضيف من خلاله."
       },
-      "warpgateNeedsABrowser": "يطلب Warpgate تسجيل الدخول عبر المتصفح، والذي يقوم به {{deviceWord}} فقط في نافذة طرفية. اتصل بهذا المضيف عبر خادم Termix لهذا الغرض."
+      "warpgateNeedsABrowser": "يطلب Warpgate تسجيل الدخول عبر المتصفح، والذي يقوم به {{deviceWord}} فقط في نافذة طرفية. اتصل بهذا المضيف عبر خادم Termix لهذا الغرض.",
+      "passphrase": {
+        "theKeyIsLocked": "مفتاح SSH مقفل ولم يتم تقديم عبارة مرور"
+      }
     },
     "origin": {
       "canTConnect": "لا يمكن الاتصال.",

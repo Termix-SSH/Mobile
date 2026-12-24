@@ -291,6 +291,14 @@
       "needsRootForThis": "{{hostName}} nécessite les privilèges root pour cela.",
       "itIsKeptUntilYou": "Il est conservé jusqu'à la fermeture de l'application."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "Phrase de passe de la clé",
+      "passphrase": "Phrase de passe",
+      "unlock": "Déverrouiller",
+      "thatPassphraseWasWrong": "Cette phrase de passe est incorrecte.",
+      "theKeyForIsLocked": "La clé SSH pour {{hostName}} est verrouillée.",
+      "itIsKeptUntilYou": "La phrase de passe est conservée jusqu'à la fermeture de l'application et n'est jamais enregistrée."
+    },
     "run": {
       "theHostTookTooLong": "L'hôte a mis trop de temps à répondre",
       "connectionLost": "Connexion perdue"
@@ -771,9 +779,14 @@
       "thisServerSHostsAre": "Les hôtes de ce serveur ne sont pas sur cet {{deviceWord}}. Activez la synchronisation sur le serveur pour vous connecter depuis cet {{deviceWord}}.",
       "resolve": {
         "theSavedLoginIsNot": "La connexion enregistrée pour cet hôte n'est pas sur cet {{deviceWord}}, seul le serveur peut donc se connecter",
-        "theSavedLogin": "L'identifiant enregistré"
+        "theSavedLogin": "L'identifiant enregistré",
+        "cloudflareTunnel": "Tunnel Cloudflare",
+        "thisHostIsBehindACloudflare": "Cet hôte se trouve derrière un tunnel Cloudflare, que seul un serveur Termix peut ouvrir. Liez-en un et connectez cet hôte via ce tunnel."
       },
-      "warpgateNeedsABrowser": "Warpgate demande une authentification via un navigateur, ce que l'{{deviceWord}} ne fait que dans un terminal. Connectez cet hôte via un serveur Termix pour cela."
+      "warpgateNeedsABrowser": "Warpgate demande une authentification via un navigateur, ce que l'{{deviceWord}} ne fait que dans un terminal. Connectez cet hôte via un serveur Termix pour cela.",
+      "passphrase": {
+        "theKeyIsLocked": "La clé SSH est verrouillée et aucune phrase de passe n'a été fournie"
+      }
     },
     "origin": {
       "canTConnect": "Connexion impossible.",

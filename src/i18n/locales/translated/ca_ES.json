@@ -291,6 +291,14 @@
       "needsRootForThis": "{{hostName}} necessita root per a això.",
       "itIsKeptUntilYou": "Es manté fins que tanquis l'aplicació."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "Frase de pas de la clau",
+      "passphrase": "Frase de pas",
+      "unlock": "Desbloqueja",
+      "thatPassphraseWasWrong": "Aquesta frase de pas és incorrecta.",
+      "theKeyForIsLocked": "La clau SSH de {{hostName}} està bloquejada.",
+      "itIsKeptUntilYou": "La frase de pas es manté fins que tanqueu l'aplicació i mai es desa."
+    },
     "run": {
       "theHostTookTooLong": "L'amfitrió ha trigat massa a respondre",
       "connectionLost": "Connexió perduda"
@@ -771,9 +779,14 @@
       "thisServerSHostsAre": "Els amfitrions d'aquest servidor no es troben en aquest {{deviceWord}}. Activeu la sincronització al servidor per connectar-vos des del {{deviceWord}}.",
       "resolve": {
         "theSavedLoginIsNot": "L'accés desat per a aquest amfitrió no està en aquest {{deviceWord}}, per tant només el servidor pot connectar-se",
-        "theSavedLogin": "L'inici de sessió desat"
+        "theSavedLogin": "L'inici de sessió desat",
+        "cloudflareTunnel": "Túnel de Cloudflare",
+        "thisHostIsBehindACloudflare": "Aquest amfitrió està darrere d'un túnel de Cloudflare, que només pot obrir un servidor Termix. Enllaceu-ne un i connecteu aquest amfitrió a través d'ell."
       },
-      "warpgateNeedsABrowser": "Warpgate demana un inici de sessió amb el navegador, que aquest {{deviceWord}} només fa en un terminal. Connecta aquest amfitrió a través d'un servidor Termix per fer-ho."
+      "warpgateNeedsABrowser": "Warpgate demana un inici de sessió amb el navegador, que aquest {{deviceWord}} només fa en un terminal. Connecta aquest amfitrió a través d'un servidor Termix per fer-ho.",
+      "passphrase": {
+        "theKeyIsLocked": "La clau SSH està bloquejada i no s'ha proporcionat cap frase de pas"
+      }
     },
     "origin": {
       "canTConnect": "No es pot connectar.",

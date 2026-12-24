@@ -291,6 +291,14 @@
       "needsRootForThis": "{{hostName}} pro tuto akci vyžaduje oprávnění root.",
       "itIsKeptUntilYou": "Zůstane uložené, dokud aplikaci nezavřete."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "Heslo klíče",
+      "passphrase": "Heslo",
+      "unlock": "Odemknout",
+      "thatPassphraseWasWrong": "Zadané heslo je nesprávné.",
+      "theKeyForIsLocked": "SSH klíč pro {{hostName}} je uzamčen.",
+      "itIsKeptUntilYou": "Heslo je uloženo v paměti do zavření aplikace a nikdy se neukládá na disk."
+    },
     "run": {
       "theHostTookTooLong": "Hostitel odpovídal příliš dlouho.",
       "connectionLost": "Připojení ztraceno"
@@ -779,9 +787,14 @@
       "thisServerSHostsAre": "Hostitelé tohoto serveru nejsou na tomto {{deviceWord}}. Zapněte synchronizaci na serveru, abyste se mohli připojit z {{deviceWord}}.",
       "resolve": {
         "theSavedLoginIsNot": "Uložené přihlášení pro tohoto hostitele není na tomto {{deviceWord}}, takže se může přihlásit pouze server.",
-        "theSavedLogin": "Uložené přihlašovací údaje"
+        "theSavedLogin": "Uložené přihlašovací údaje",
+        "cloudflareTunnel": "Cloudflare Tunnel",
+        "thisHostIsBehindACloudflare": "Tento hostitel je za Cloudflare Tunnel, který může otevřít pouze Termix server. Propojte jej a připojte se k tomuto hostiteli přes něj."
       },
-      "warpgateNeedsABrowser": "Warpgate vyžaduje přihlášení v prohlížeči, které tento {{deviceWord}} provádí pouze v terminálu. Pro toto připojení připojte tohoto hostitele přes server Termix."
+      "warpgateNeedsABrowser": "Warpgate vyžaduje přihlášení v prohlížeči, které tento {{deviceWord}} provádí pouze v terminálu. Pro toto připojení připojte tohoto hostitele přes server Termix.",
+      "passphrase": {
+        "theKeyIsLocked": "SSH klíč je uzamčen a nebylo zadáno žádné heslo"
+      }
     },
     "origin": {
       "canTConnect": "Nelze připojit.",

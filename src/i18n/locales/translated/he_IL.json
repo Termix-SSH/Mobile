@@ -291,6 +291,14 @@
       "needsRootForThis": "{{hostName}} דורש הרשאות root לכך.",
       "itIsKeptUntilYou": "היא נשמרת עד לסגירת האפליקציה."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "מילת סיסמה של מפתח",
+      "passphrase": "מילת סיסמה",
+      "unlock": "שחרור נעילה",
+      "thatPassphraseWasWrong": "מילת הסיסמה שגויה.",
+      "theKeyForIsLocked": "מפתח ה-SSH עבור {{hostName}} נעול.",
+      "itIsKeptUntilYou": "מילת הסיסמה נשמרת עד לסגירת האפליקציה ואינה נשמרת לעולם."
+    },
     "run": {
       "theHostTookTooLong": "המארח לקח יותר מדי זמן להגיב",
       "connectionLost": "החיבור אבד"
@@ -771,9 +779,14 @@
       "thisServerSHostsAre": "המארחים של שרת זה אינם נמצאים ב-{{deviceWord}} זה. הפעל סנכרון בשרת כדי להתחבר מה-{{deviceWord}}.",
       "resolve": {
         "theSavedLoginIsNot": "ההתחברות השמורה למארח זה אינה נמצאת על ה-{{deviceWord}} הזה, ולכן רק השרת יכול להתחבר",
-        "theSavedLogin": "ההתחברות השמורה"
+        "theSavedLogin": "ההתחברות השמורה",
+        "cloudflareTunnel": "מנהרת Cloudflare",
+        "thisHostIsBehindACloudflare": "מארח זה נמצא מאחורי מנהרת Cloudflare, שרק שרת Termix יכול לפתוח. חבר שרת כזה וחבר למארח זה דרכו."
       },
-      "warpgateNeedsABrowser": "Warpgate מבקש התחברות בדפדפן, ש-{{deviceWord}} מבצע רק בטרמינל. חבר מארח זה דרך שרת Termix לכך."
+      "warpgateNeedsABrowser": "Warpgate מבקש התחברות בדפדפן, ש-{{deviceWord}} מבצע רק בטרמינל. חבר מארח זה דרך שרת Termix לכך.",
+      "passphrase": {
+        "theKeyIsLocked": "מפתח ה-SSH נעול ולא סופקה מילת סיסמה"
+      }
     },
     "origin": {
       "canTConnect": "לא ניתן להתחבר.",

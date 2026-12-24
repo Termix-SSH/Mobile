@@ -291,6 +291,14 @@
       "needsRootForThis": "{{hostName}} cần quyền root cho việc này.",
       "itIsKeptUntilYou": "Nó sẽ được giữ cho đến khi bạn đóng ứng dụng."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "Mật khẩu khóa",
+      "passphrase": "Mật khẩu",
+      "unlock": "Mở khóa",
+      "thatPassphraseWasWrong": "Mật khẩu không đúng.",
+      "theKeyForIsLocked": "Khóa SSH cho {{hostName}} đang bị khóa.",
+      "itIsKeptUntilYou": "Mật khẩu sẽ được giữ lại cho đến khi bạn đóng ứng dụng và không bao giờ được lưu."
+    },
     "run": {
       "theHostTookTooLong": "Máy chủ mất quá nhiều thời gian để phản hồi",
       "connectionLost": "Mất kết nối"
@@ -755,9 +763,14 @@
       "thisServerSHostsAre": "Các host của máy chủ này không có trên {{deviceWord}} này. Hãy bật đồng bộ hóa trên máy chủ để kết nối từ {{deviceWord}}.",
       "resolve": {
         "theSavedLoginIsNot": "Thông tin đăng nhập đã lưu cho host này không có trên {{deviceWord}} này, vì vậy chỉ có máy chủ mới có thể đăng nhập",
-        "theSavedLogin": "Thông tin đăng nhập đã lưu"
+        "theSavedLogin": "Thông tin đăng nhập đã lưu",
+        "cloudflareTunnel": "Cloudflare Tunnel",
+        "thisHostIsBehindACloudflare": "Máy chủ này nằm sau Cloudflare Tunnel, chỉ có thể mở bởi máy chủ Termix. Hãy liên kết một máy chủ và kết nối đến máy chủ này thông qua nó."
       },
-      "warpgateNeedsABrowser": "Warpgate yêu cầu đăng nhập qua trình duyệt, việc này {{deviceWord}} chỉ thực hiện được trong terminal. Hãy kết nối máy chủ này qua máy chủ Termix để thực hiện điều này."
+      "warpgateNeedsABrowser": "Warpgate yêu cầu đăng nhập qua trình duyệt, việc này {{deviceWord}} chỉ thực hiện được trong terminal. Hãy kết nối máy chủ này qua máy chủ Termix để thực hiện điều này.",
+      "passphrase": {
+        "theKeyIsLocked": "Khóa SSH đang bị khóa và không có mật khẩu nào được cung cấp"
+      }
     },
     "origin": {
       "canTConnect": "Không thể kết nối.",

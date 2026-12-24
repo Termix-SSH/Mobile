@@ -291,6 +291,14 @@
       "needsRootForThis": "{{hostName}} benodig root vir dit.",
       "itIsKeptUntilYou": "Dit word gehou totdat jy die program sluit."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "Sleutelwagwoord",
+      "passphrase": "Wagwoord",
+      "unlock": "Ontsluit",
+      "thatPassphraseWasWrong": "Daardie wagwoord was verkeerd.",
+      "theKeyForIsLocked": "Die SSH-sleutel vir {{hostName}} is gesluit.",
+      "itIsKeptUntilYou": "Die wagwoord word gehandhaaf totdat jy die program sluit en word nooit gestoor nie."
+    },
     "run": {
       "theHostTookTooLong": "Die gasheer het te lank geneem om te antwoord",
       "connectionLost": "Verbinding verlore"
@@ -763,9 +771,14 @@
       "thisServerSHostsAre": "Hierdie bediener se gasheer is nie op hierdie {{deviceWord}} nie. Skakel sinkronisering op die bediener aan om vanaf die {{deviceWord}} te verbind.",
       "resolve": {
         "theSavedLoginIsNot": "Die gestoorde aanmelding vir hierdie gasheer is nie op hierdie {{deviceWord}} nie, dus kan slegs die bediener aanmeld",
-        "theSavedLogin": "Die gestoorde aanmelding"
+        "theSavedLogin": "Die gestoorde aanmelding",
+        "cloudflareTunnel": "Cloudflare-tunnel",
+        "thisHostIsBehindACloudflare": "Hierdie gasheer is agter 'n Cloudflare-tunnel, wat slegs 'n Termix-bedienaar kan oopmaak. Koppel een en skakel hierdie gasheer daardeur."
       },
-      "warpgateNeedsABrowser": "Warpgate vra vir 'n blaaier-aanmelding, wat die {{deviceWord}} slegs in 'n terminaal doen. Verbind hierdie gasheer deur 'n Termix-bediener vir dit."
+      "warpgateNeedsABrowser": "Warpgate vra vir 'n blaaier-aanmelding, wat die {{deviceWord}} slegs in 'n terminaal doen. Verbind hierdie gasheer deur 'n Termix-bediener vir dit.",
+      "passphrase": {
+        "theKeyIsLocked": "Die SSH-sleutel is gesluit en geen wagwoord is gegee nie"
+      }
     },
     "origin": {
       "canTConnect": "Kan nie verbind nie.",
