@@ -113,6 +113,58 @@ function promptsFor(
   };
 }
 
+/** Added to the connect timeout for a server to say hello after TCP opens. */
+const HELLO_SECS = 4;
+
+/**
+ * With another way to go, gives up on a server that takes the connection and
+ * then stays silent, as a VPN that answers for every address makes it look.
+ * The host key is the first sign of life. After that the login has its time.
+ */
+async function untilHello<T>(
+  login: ResolvedLogin,
+  h: ChainHandlers,
+  prompts: SshPrompts,
+  open: (prompts: SshPrompts, signal?: AbortSignal) => Promise<T>,
+): Promise<T> {
+  if (!h.connectTimeoutSecs || login.authType === "tailscale") {
+    return open(prompts, h.signal);
+  }
+  const abort = new AbortController();
+  const stop = () => abort.abort();
+  if (h.signal?.aborted) stop();
+  h.signal?.addEventListener("abort", stop);
+  let silent = false;
+  const timer = setTimeout(
+    () => {
+      silent = true;
+      stop();
+    },
+    (h.connectTimeoutSecs + HELLO_SECS) * 1000,
+  );
+  try {
+    return await open(
+      {
+        ...prompts,
+        verifyHostKey: (key) => {
+          clearTimeout(timer);
+          return prompts.verifyHostKey(key);
+        },
+      },
+      abort.signal,
+    );
+  } catch (err) {
+    if (!silent || h.signal?.aborted) throw err;
+    throw new SshError(
+      "timeout",
+      t("transport.local.chain.theHostDidNotAnswer"),
+    );
+  } finally {
+    clearTimeout(timer);
+    h.signal?.removeEventListener("abort", stop);
+  }
+}
+
 /**
  * Logs in to every jump host of `host` in order. Telnet and remote desktops
  * dial their target through the last one.
@@ -124,7 +176,6 @@ export async function openJumps(
   h: ChainHandlers,
 ): Promise<SshSession[]> {
   const hops: SshSession[] = [];
-  const opts = { signal: h.signal };
   try {
     const total = jumpHostIds.length;
     for (const [index, id] of jumpHostIds.entries()) {
@@ -150,9 +201,11 @@ export async function openJumps(
             !!h.askPassphrase,
             (keyPassword) => {
               const { config } = applyOverrides(hopLogin, { keyPassword });
-              return prev
-                ? prev.connectVia(config, prompts, opts)
-                : connect(config, prompts, opts);
+              return untilHello(hopLogin, h, prompts, (p, signal) =>
+                prev
+                  ? prev.connectVia(config, p, { signal })
+                  : connect(config, p, { signal }),
+              );
             },
           ),
         );
@@ -183,7 +236,6 @@ export async function openChain(
   );
   h.onLogin?.(login);
   const hops = await openJumps(repo, host, login.jumpHostIds, h);
-  const opts = { signal: h.signal };
   try {
     const last = hops[hops.length - 1];
     const open = (l: ResolvedLogin) => {
@@ -194,9 +246,11 @@ export async function openChain(
         h.askPassphrase === "all",
         (keyPassword) => {
           const { config } = applyOverrides(l, { keyPassword });
-          return last
-            ? last.connectVia(config, prompts, opts)
-            : connect(config, prompts, opts);
+          return untilHello(l, h, prompts, (p, signal) =>
+            last
+              ? last.connectVia(config, p, { signal })
+              : connect(config, p, { signal }),
+          );
         },
       );
     };

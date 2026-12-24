@@ -747,7 +747,8 @@
         "thisHostUsesASecret": "The login for this host is kept in a secret manager, which only a Termix server can read. Link one and connect this host through it."
       },
       "chain": {
-        "aJumpHostOfThis": "A jump host of this host no longer exists."
+        "aJumpHostOfThis": "A jump host of this host no longer exists.",
+        "theHostDidNotAnswer": "The host took the connection but did not answer"
       },
       "localShell": {
         "theConnectionWasCut": "The connection was cut",

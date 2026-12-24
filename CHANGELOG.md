@@ -147,6 +147,7 @@
 - Terminals through your server connect again on iPhone behind some proxies, instead of closing with 1006
 - Starting a tunnel, files or another connection from the phone asks for the passphrase of a locked SSH key instead of failing
 - Hosts set to go through a Cloudflare Tunnel connect through your server instead of failing from the phone
+- Connecting falls back to your server sooner when a VPN on the phone takes the connection but the host never answers
 
 ## 2.1.0
 
