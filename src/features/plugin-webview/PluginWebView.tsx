@@ -40,6 +40,7 @@ import type { FramePlugin } from "@/core/plugins/webview";
 import { systemLogger } from "@/core/log/logger";
 import { Button, Cover, EmptyState, Surface, Text, useConfirm } from "@/ui";
 import { readLocalText } from "@/utils/localFile";
+import { sameOrigin } from "@/utils/origin";
 import { useWindowInfo } from "@/utils/window-class";
 import { PluginIcon } from "./PluginIcon";
 import { useForeignParts, type PartWebView } from "./ForeignParts";
@@ -411,7 +412,7 @@ export const PluginWebView = forwardRef<
 
     const onMessage = (event: WebViewMessageEvent) => {
       // Messages only count from the page the app loaded.
-      if (!event.nativeEvent.url?.startsWith(origin)) return;
+      if (!sameOrigin(event.nativeEvent.url, origin)) return;
       const message = parsePageMessage(event.nativeEvent.data);
       if (!message) return;
       if (message.t === "foreign.parts") {

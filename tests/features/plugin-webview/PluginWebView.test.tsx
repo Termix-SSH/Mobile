@@ -101,11 +101,11 @@ async function settle() {
 }
 
 /** The page says it is up. */
-async function pageLoaded() {
+async function pageLoaded(url = "https://termix.example/") {
   await act(async () => {
     fireEvent(screen.getByTestId("plugin-web"), "message", {
       nativeEvent: {
-        url: "https://termix.example/",
+        url,
         data: JSON.stringify({ t: "loaded", tabs: ["alerts"], panels: [] }),
       },
     });
@@ -325,4 +325,20 @@ test("a page that starts over gets the fold again", async () => {
   await pageLoaded();
   expect(foldsSent()).toHaveLength(2);
   expect(foldsSent()[1]).toEqual({ ...book, start: 88, end: 112 });
+});
+
+test("only listens to the server's own page", async () => {
+  mockFold = book;
+  bundleLoads();
+  await show();
+  for (const url of [
+    "https://termix.example.other.test/",
+    "https://termix.example:8443/",
+    "",
+  ]) {
+    await pageLoaded(url);
+  }
+  expect(foldsSent()).toEqual([]);
+  await pageLoaded();
+  expect(foldsSent()).toHaveLength(1);
 });
