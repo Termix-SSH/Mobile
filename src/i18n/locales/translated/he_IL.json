@@ -84,7 +84,9 @@
       "eachServerKeepsItsOwn": "כל שרת שומר את המארחים, האישורים וההגדרות שלו בנפרד על ה-{{deviceWord}} הזה.",
       "signedIn": "מחובר",
       "signedOut": "התנתק",
-      "syncedCopy": "עותק מסונכרן"
+      "syncedCopy": "עותק מסונכרן",
+      "syncing": "מסנכרן",
+      "offline": "לא מקוון"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "לא ניתן לשמור את ה-pin",
@@ -108,7 +110,9 @@
       "issuedBy": "הונפק על ידי: {{issuer}}",
       "validUntil": "תקף עד: {{value}}",
       "checkThatThisKeyMatches": "ודא שהמפתח הזה תואם לזה שבשרת שלך לפני שאתה נועץ אותו.",
-      "pasteTheBase64Sha256Of": "הדבק את ה-base64 sha256 של המפתח הציבורי של השרת, כמו ש-openssl מדפיס אותו."
+      "pasteTheBase64Sha256Of": "הדבק את ה-base64 sha256 של המפתח הציבורי של השרת, כמו ש-openssl מדפיס אותו.",
+      "key": "מפתח: {{pin}}",
+      "selfSigned": "חתימה עצמית"
     },
     "proxySettings": {
       "proxySettingsSaved": "הגדרות הפרוקסי נשמרו",
@@ -1622,7 +1626,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "הושלם",
       "rejected": "נדחה",
       "approvals": "אישורים",
       "nothingIsWaiting": "אין המתנה",
@@ -1674,7 +1677,6 @@
       "undo": "בטל",
       "cancelled": "בוטל",
       "itAlreadyFinished": "הפעלה זו כבר הסתיימה",
-      "done": "הושלם",
       "runHistory": "היסטוריית הפעלות",
       "nothingHasRunYet": "עדיין לא הופעל כלום",
       "dryRun": "הפעלת בדיקה",
@@ -1740,6 +1742,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "שם משתמש",
+      "usernameOptional": "שם משתמש (אופציונלי)",
       "password": "סיסמה",
       "unchangedIfBlank": "לא משתנה אם ריק",
       "port": "פורט",
@@ -1897,7 +1901,6 @@
       "mainPid": "PID ראשי",
       "activeSince": "פעיל מאז",
       "unitFile": "קובץ יחידה",
-      "notSet": "[לא הוגדר]",
       "description": "תיאור",
       "memory": "זיכרון",
       "restarts": "הפעלות מחדש",
@@ -2000,7 +2003,8 @@
       "thatIsNotAValid": "זהו לא קובץ JSON תקין",
       "theFileNeedsASnippets": "הקובץ צריך רשימת קטעי קוד או תיקיות",
       "snippetNameAndContentAre": "קטע קוד {{value}}: שם ותוכן הם חובה",
-      "folder": "תיקיה {{name}}: {{value}}"
+      "folder": "תיקיה {{name}}: {{value}}",
+      "summary": "{{imported}} נוספו, {{updated}} עודכנו, {{skipped}} הושמטו, {{failed}} נכשלו"
     }
   },
   "terminal": {
@@ -3912,7 +3916,8 @@
       "thatPassphraseDoesnTOpen": "משפט הססמה הזה לא פותח את המפתח הזה.",
       "thisDoesnTLookLike": "זה לא נראה כמו מפתח פרטי.",
       "loadedAndChangedItTo": "טען את {{name}} והמרת אותו לפורמט OpenSSH",
-      "loadedItNeedsItsPassphrase": "טען את {{name}}. נדרש משפט ססמה כדי להתחבר"
+      "loadedItNeedsItsPassphrase": "טען את {{name}}. נדרש משפט ססמה כדי להתחבר",
+      "loaded": "{{name}} נטען"
     },
     "ago": {
       "justNow": "עכשיו",

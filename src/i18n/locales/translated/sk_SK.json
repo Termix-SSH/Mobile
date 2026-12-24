@@ -84,7 +84,9 @@
       "eachServerKeepsItsOwn": "Každý server si na tomto {{deviceWord}} udržiava vlastné hosty, poverenia a nastavenia.",
       "signedIn": "Prihlásený",
       "signedOut": "Odhlásený",
-      "syncedCopy": "Synchronizovaná kópia"
+      "syncedCopy": "Synchronizovaná kópia",
+      "syncing": "Synchronizácia",
+      "offline": "Offline"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "Pin sa nepodarilo uložiť",
@@ -108,7 +110,9 @@
       "issuedBy": "Vydal: {{issuer}}",
       "validUntil": "Platné do: {{value}}",
       "checkThatThisKeyMatches": "Pred pripnutím skontrolujte, či tento kľúč zodpovedá tomu na vašom serveri.",
-      "pasteTheBase64Sha256Of": "Vložte base64 sha256 verejného kľúča serveru, tak ako ho vypíše openssl."
+      "pasteTheBase64Sha256Of": "Vložte base64 sha256 verejného kľúča serveru, tak ako ho vypíše openssl.",
+      "key": "Kľúč: {{pin}}",
+      "selfSigned": "Samopodpísaný"
     },
     "proxySettings": {
       "proxySettingsSaved": "Nastavenia proxy boli uložené",
@@ -1633,7 +1637,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "Hotovo",
       "rejected": "Odmietnuté",
       "approvals": "Schválenia",
       "nothingIsWaiting": "Nič nečaká",
@@ -1685,7 +1688,6 @@
       "undo": "Vrátiť späť",
       "cancelled": "Zrušené",
       "itAlreadyFinished": "Už to skončilo",
-      "done": "Hotovo",
       "runHistory": "História behov",
       "nothingHasRunYet": "Zatiaľ sa nič nespustilo",
       "dryRun": "Testovací beh",
@@ -1751,6 +1753,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "Meno používateľa",
+      "usernameOptional": "Meno používateľa (voliteľné)",
       "password": "Heslo",
       "unchangedIfBlank": "Ak je prázdne, nezmení sa",
       "port": "Port",
@@ -1908,7 +1912,6 @@
       "mainPid": "Hlavné PID",
       "activeSince": "Aktívne od",
       "unitFile": "Súbor jednotky",
-      "notSet": "[nenastavené]",
       "description": "Popis",
       "memory": "Pamäť",
       "restarts": "Reštarty",
@@ -2013,7 +2016,8 @@
       "thatIsNotAValid": "Toto nie je platný súbor JSON",
       "theFileNeedsASnippets": "Súbor musí obsahovať zoznam útržkov alebo priečinkov",
       "snippetNameAndContentAre": "Útržok {{value}}: názov a obsah sú povinné",
-      "folder": "Priečinok {{name}}: {{value}}"
+      "folder": "Priečinok {{name}}: {{value}}",
+      "summary": "{{imported}} pridaných, {{updated}} aktualizovaných, {{skipped}} preskočených, {{failed}} zlyhalých"
     }
   },
   "terminal": {
@@ -3942,7 +3946,8 @@
       "thatPassphraseDoesnTOpen": "Toto heslo neotvára tento kľúč.",
       "thisDoesnTLookLike": "Toto nevyzerá ako súkromný kľúč.",
       "loadedAndChangedItTo": "Načítaný {{name}} a zmenený na formát OpenSSH",
-      "loadedItNeedsItsPassphrase": "Načítaný {{name}}. Na pripojenie potrebuje svoje heslo"
+      "loadedItNeedsItsPassphrase": "Načítaný {{name}}. Na pripojenie potrebuje svoje heslo",
+      "loaded": "Načítaný {{name}}"
     },
     "ago": {
       "justNow": "práve teraz",

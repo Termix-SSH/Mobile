@@ -84,7 +84,9 @@
       "eachServerKeepsItsOwn": "每個伺服器都會在此 {{deviceWord}} 上保留其專屬的主機、憑證與設定。",
       "signedIn": "已登入",
       "signedOut": "已登出",
-      "syncedCopy": "已同步的副本"
+      "syncedCopy": "已同步的副本",
+      "syncing": "正在同步",
+      "offline": "離線"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "無法儲存憑證固定值",
@@ -108,7 +110,9 @@
       "issuedBy": "發行者：{{issuer}}",
       "validUntil": "有效期至：{{value}}",
       "checkThatThisKeyMatches": "固定前，請確認此金鑰與您伺服器上的金鑰相符。",
-      "pasteTheBase64Sha256Of": "貼上伺服器公鑰的 base64 sha256 雜湊值，格式如同 openssl 輸出的結果。"
+      "pasteTheBase64Sha256Of": "貼上伺服器公鑰的 base64 sha256 雜湊值，格式如同 openssl 輸出的結果。",
+      "key": "金鑰：{{pin}}",
+      "selfSigned": "自簽章"
     },
     "proxySettings": {
       "proxySettingsSaved": "已儲存代理伺服器設定",
@@ -1599,7 +1603,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "已完成",
       "rejected": "已拒絕",
       "approvals": "核准",
       "nothingIsWaiting": "沒有等待中的項目",
@@ -1651,7 +1654,6 @@
       "undo": "復原",
       "cancelled": "已取消",
       "itAlreadyFinished": "已完成",
-      "done": "已完成",
       "runHistory": "執行記錄",
       "nothingHasRunYet": "尚無執行記錄",
       "dryRun": "模擬執行",
@@ -1717,6 +1719,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "使用者名稱",
+      "usernameOptional": "使用者名稱（選填）",
       "password": "密碼",
       "unchangedIfBlank": "若留空則保持不變",
       "port": "連接埠",
@@ -1874,7 +1878,6 @@
       "mainPid": "主要 PID",
       "activeSince": "啟用時間",
       "unitFile": "單元檔案",
-      "notSet": "[未設定]",
       "description": "說明",
       "memory": "記憶體",
       "restarts": "重新啟動次數",
@@ -1973,7 +1976,8 @@
       "thatIsNotAValid": "這不是有效的 JSON 檔案",
       "theFileNeedsASnippets": "檔案需要包含程式碼片段或資料夾清單",
       "snippetNameAndContentAre": "程式碼片段 {{value}}：名稱與內容為必填",
-      "folder": "資料夾 {{name}}：{{value}}"
+      "folder": "資料夾 {{name}}：{{value}}",
+      "summary": "已新增 {{imported}} 個，已更新 {{updated}} 個，已略過 {{skipped}} 個，失敗 {{failed}} 個"
     }
   },
   "terminal": {
@@ -3851,7 +3855,8 @@
       "thatPassphraseDoesnTOpen": "該密碼片語無法開啟此金鑰。",
       "thisDoesnTLookLike": "這看起來不像私密金鑰。",
       "loadedAndChangedItTo": "已載入 {{name}} 並將其轉換為 OpenSSH 格式",
-      "loadedItNeedsItsPassphrase": "已載入 {{name}}。連線需要其密碼片語"
+      "loadedItNeedsItsPassphrase": "已載入 {{name}}。連線需要其密碼片語",
+      "loaded": "已載入 {{name}}"
     },
     "ago": {
       "justNow": "剛剛",

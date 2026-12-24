@@ -84,7 +84,9 @@
       "eachServerKeepsItsOwn": "Minden szerver a saját hosztjait, hitelesítő adatait és beállításait tárolja ezen a {{deviceWord}} eszközön.",
       "signedIn": "Bejelentkezve",
       "signedOut": "Kijelentkezve",
-      "syncedCopy": "Szinkronizált másolat"
+      "syncedCopy": "Szinkronizált másolat",
+      "syncing": "Szinkronizálás",
+      "offline": "Offline"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "Nem sikerült menteni a pin-t",
@@ -108,7 +110,9 @@
       "issuedBy": "Kibocsátó: {{issuer}}",
       "validUntil": "Érvényes: {{value}}-ig",
       "checkThatThisKeyMatches": "Ellenőrizze, hogy ez a kulcs megegyezik-e a szerverén lévővel, mielőtt megbízná.",
-      "pasteTheBase64Sha256Of": "Illessze be a szerver nyilvános kulcsának base64 sha256 hashjét, ahogy az openssl kiírja."
+      "pasteTheBase64Sha256Of": "Illessze be a szerver nyilvános kulcsának base64 sha256 hashjét, ahogy az openssl kiírja.",
+      "key": "Kulcs: {{pin}}",
+      "selfSigned": "Önaláírású"
     },
     "proxySettings": {
       "proxySettingsSaved": "Proxy beállítások mentve",
@@ -1611,7 +1615,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "Kész",
       "rejected": "Elutasítva",
       "approvals": "Jóváhagyások",
       "nothingIsWaiting": "Nincs várakozó elem",
@@ -1663,7 +1666,6 @@
       "undo": "Visszavonás",
       "cancelled": "Megszakítva",
       "itAlreadyFinished": "Már befejeződött",
-      "done": "Kész",
       "runHistory": "Futtatási előzmények",
       "nothingHasRunYet": "Még semmi sem futott",
       "dryRun": "Tesztfuttatás",
@@ -1729,6 +1731,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "Felhasználónév",
+      "usernameOptional": "Felhasználónév (opcionális)",
       "password": "Jelszó",
       "unchangedIfBlank": "Ha üres, változatlan marad",
       "port": "Port",
@@ -1886,7 +1890,6 @@
       "mainPid": "Fő PID",
       "activeSince": "Aktív óta",
       "unitFile": "Unit fájl",
-      "notSet": "[nincs beállítva]",
       "description": "Leírás",
       "memory": "Memória",
       "restarts": "Újraindítások",
@@ -1987,7 +1990,8 @@
       "thatIsNotAValid": "Ez nem érvényes JSON fájl",
       "theFileNeedsASnippets": "A fájlnak tartalmaznia kell egy kódvázlatok vagy mappák listát",
       "snippetNameAndContentAre": "{{value}} kódvázlat: a név és a tartalom kötelező",
-      "folder": "{{name}} mappa: {{value}}"
+      "folder": "{{name}} mappa: {{value}}",
+      "summary": "{{imported}} hozzáadva, {{updated}} frissítve, {{skipped}} kihagyva, {{failed}} sikertelen"
     }
   },
   "terminal": {
@@ -3882,7 +3886,8 @@
       "thatPassphraseDoesnTOpen": "Ez a jelszó nem nyitja meg ezt a kulcsot.",
       "thisDoesnTLookLike": "Ez nem úgy néz ki, mint egy privát kulcs.",
       "loadedAndChangedItTo": "Betöltve a {{name}} fájlt, és átalakítva OpenSSH formátumba",
-      "loadedItNeedsItsPassphrase": "Betöltve a {{name}} fájlt. A csatlakozáshoz meg kell adni a jelszavát"
+      "loadedItNeedsItsPassphrase": "Betöltve a {{name}} fájlt. A csatlakozáshoz meg kell adni a jelszavát",
+      "loaded": "{{name}} betöltve"
     },
     "ago": {
       "justNow": "épp most",

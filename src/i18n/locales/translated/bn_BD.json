@@ -84,7 +84,9 @@
       "eachServerKeepsItsOwn": "প্রতিটি সার্ভার এই {{deviceWord}}-এ তার নিজস্ব হোস্ট, ক্রেডেনশিয়াল এবং সেটিংস রাখে।",
       "signedIn": "সাইন ইন করা হয়েছে",
       "signedOut": "সাইন আউট করা হয়েছে",
-      "syncedCopy": "সিঙ্ক করা কপি"
+      "syncedCopy": "সিঙ্ক করা কপি",
+      "syncing": "সমন্বয় করা হচ্ছে",
+      "offline": "অফলাইন"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "পিনটি সংরক্ষণ করা যায়নি",
@@ -108,7 +110,9 @@
       "issuedBy": "ইস্যুকারী: {{issuer}}",
       "validUntil": "বৈধ পর্যন্ত: {{value}}",
       "checkThatThisKeyMatches": "পিন করার আগে নিশ্চিত হোন যে এই কীটি আপনার সার্ভারে থাকা কীটির সাথে মিলেছে।",
-      "pasteTheBase64Sha256Of": "সার্ভারের পাবলিক কী-এর base64 sha256 পেস্ট করুন, যেমন openssl প্রিন্ট করে।"
+      "pasteTheBase64Sha256Of": "সার্ভারের পাবলিক কী-এর base64 sha256 পেস্ট করুন, যেমন openssl প্রিন্ট করে।",
+      "key": "কী: {{pin}}",
+      "selfSigned": "স্ব-স্বাক্ষরিত"
     },
     "proxySettings": {
       "proxySettingsSaved": "প্রক্সি সেটিংস সংরক্ষণ করা হয়েছে",
@@ -1611,7 +1615,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "সম্পন্ন",
       "rejected": "প্রত্যাখ্যান করা হয়েছে",
       "approvals": "অনুমোদন",
       "nothingIsWaiting": "কিছুই অপেক্ষা করছে না",
@@ -1663,7 +1666,6 @@
       "undo": "পূর্বাবস্থায় ফেরান",
       "cancelled": "বাতিল করা হয়েছে",
       "itAlreadyFinished": "এটি ইতিমধ্যে সম্পন্ন হয়েছে",
-      "done": "সম্পন্ন",
       "runHistory": "চালানোর ইতিহাস",
       "nothingHasRunYet": "এখনো কিছু চালানো হয়নি",
       "dryRun": "ড্রাই রান",
@@ -1729,6 +1731,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "ব্যবহারকারীর নাম",
+      "usernameOptional": "ব্যবহারকারীর নাম (ঐচ্ছিক)",
       "password": "পাসওয়ার্ড",
       "unchangedIfBlank": "খালি থাকলে অপরিবর্তিত",
       "port": "পোর্ট",
@@ -1886,7 +1890,6 @@
       "mainPid": "প্রধান PID",
       "activeSince": "সক্রিয় থেকে",
       "unitFile": "ইউনিট ফাইল",
-      "notSet": "[সেট করা হয়নি]",
       "description": "বিবরণ",
       "memory": "মেমোরি",
       "restarts": "রিস্টার্ট",
@@ -1987,7 +1990,8 @@
       "thatIsNotAValid": "এটি একটি বৈধ JSON ফাইল নয়",
       "theFileNeedsASnippets": "ফাইলটির একটি স্নিপেট বা ফোল্ডার তালিকা প্রয়োজন",
       "snippetNameAndContentAre": "স্নিপেট {{value}}: নাম এবং কন্টেন্ট প্রয়োজন",
-      "folder": "ফোল্ডার {{name}}: {{value}}"
+      "folder": "ফোল্ডার {{name}}: {{value}}",
+      "summary": "{{imported}} যোগ করা হয়েছে, {{updated}} আপডেট করা হয়েছে, {{skipped}} বাদ দেওয়া হয়েছে, {{failed}} ব্যর্থ হয়েছে"
     }
   },
   "terminal": {
@@ -3882,7 +3886,8 @@
       "thatPassphraseDoesnTOpen": "এই পাসফ্রেজটি এই কীটি খোলে না।",
       "thisDoesnTLookLike": "এটি একটি প্রাইভেট কী মনে হচ্ছে না।",
       "loadedAndChangedItTo": "{{name}} লোড করা হয়েছে এবং এটি OpenSSH ফরম্যাটে পরিবর্তন করা হয়েছে",
-      "loadedItNeedsItsPassphrase": "{{name}} লোড করা হয়েছে। সংযোগ করতে এর পাসফ্রেজ প্রয়োজন"
+      "loadedItNeedsItsPassphrase": "{{name}} লোড করা হয়েছে। সংযোগ করতে এর পাসফ্রেজ প্রয়োজন",
+      "loaded": "{{name}} লোড করা হয়েছে"
     },
     "ago": {
       "justNow": "এইমাত্র",

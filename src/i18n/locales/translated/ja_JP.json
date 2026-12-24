@@ -84,7 +84,9 @@
       "eachServerKeepsItsOwn": "この {{deviceWord}} には、各サーバーのホスト、認証情報、設定が個別に保存されます。",
       "signedIn": "サインイン済み",
       "signedOut": "サインアウト済み",
-      "syncedCopy": "同期済みコピー"
+      "syncedCopy": "同期済みコピー",
+      "syncing": "同期中",
+      "offline": "オフライン"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "ピンを保存できませんでした",
@@ -108,7 +110,9 @@
       "issuedBy": "発行者: {{issuer}}",
       "validUntil": "有効期限: {{value}}",
       "checkThatThisKeyMatches": "ピン留めする前に、このキーがサーバー上のものと一致することを確認してください。",
-      "pasteTheBase64Sha256Of": "openssl が出力する形式のように、サーバーの公開鍵の base64 sha256 を貼り付けてください。"
+      "pasteTheBase64Sha256Of": "openssl が出力する形式のように、サーバーの公開鍵の base64 sha256 を貼り付けてください。",
+      "key": "キー: {{pin}}",
+      "selfSigned": "自己署名"
     },
     "proxySettings": {
       "proxySettingsSaved": "プロキシ設定を保存しました",
@@ -1600,7 +1604,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "完了",
       "rejected": "却下",
       "approvals": "承認",
       "nothingIsWaiting": "保留中のものはありません",
@@ -1652,7 +1655,6 @@
       "undo": "元に戻す",
       "cancelled": "キャンセル済み",
       "itAlreadyFinished": "すでに完了しています",
-      "done": "完了",
       "runHistory": "実行履歴",
       "nothingHasRunYet": "まだ実行されたものはありません",
       "dryRun": "ドライラン",
@@ -1718,6 +1720,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "ユーザー名",
+      "usernameOptional": "ユーザー名（オプション）",
       "password": "パスワード",
       "unchangedIfBlank": "空白の場合は変更なし",
       "port": "ポート",
@@ -1875,7 +1879,6 @@
       "mainPid": "メイン PID",
       "activeSince": "アクティブ開始時刻",
       "unitFile": "ユニットファイル",
-      "notSet": "[未設定]",
       "description": "説明",
       "memory": "メモリ",
       "restarts": "再起動回数",
@@ -1974,7 +1977,8 @@
       "thatIsNotAValid": "有効な JSON ファイルではありません",
       "theFileNeedsASnippets": "ファイルにはスニペットまたはフォルダのリストが必要です",
       "snippetNameAndContentAre": "スニペット {{value}}: 名前と内容は必須です",
-      "folder": "フォルダ {{name}}: {{value}}"
+      "folder": "フォルダ {{name}}: {{value}}",
+      "summary": "{{imported}} 件追加、{{updated}} 件更新、{{skipped}} 件スキップ、{{failed}} 件失敗"
     }
   },
   "terminal": {
@@ -3852,7 +3856,8 @@
       "thatPassphraseDoesnTOpen": "そのパスフレーズではこのキーを開けません。",
       "thisDoesnTLookLike": "これは秘密キーのように見えません。",
       "loadedAndChangedItTo": "{{name}} を読み込み、OpenSSH 形式に変換しました",
-      "loadedItNeedsItsPassphrase": "{{name}} を読み込みました。接続するにはパスフレーズが必要です"
+      "loadedItNeedsItsPassphrase": "{{name}} を読み込みました。接続するにはパスフレーズが必要です",
+      "loaded": "{{name}} を読み込みました"
     },
     "ago": {
       "justNow": "たった今",

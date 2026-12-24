@@ -84,7 +84,9 @@
       "eachServerKeepsItsOwn": "Всеки сървър пази собствените си хостове, идентификационни данни и настройки на това {{deviceWord}}.",
       "signedIn": "Вписан",
       "signedOut": "Излязъл от профила",
-      "syncedCopy": "Синхронизирано копие"
+      "syncedCopy": "Синхронизирано копие",
+      "syncing": "Синхронизиране",
+      "offline": "Извън линия"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "Неуспешно запазване на пина",
@@ -108,7 +110,9 @@
       "issuedBy": "Издаден от: {{issuer}}",
       "validUntil": "Валиден до: {{value}}",
       "checkThatThisKeyMatches": "Проверете дали този ключ съвпада с този на вашия сървър, преди да го фиксирате.",
-      "pasteTheBase64Sha256Of": "Поставете base64 sha256 стойността на публичния ключ на сървъра, както я отпечатва openssl."
+      "pasteTheBase64Sha256Of": "Поставете base64 sha256 стойността на публичния ключ на сървъра, както я отпечатва openssl.",
+      "key": "Ключ: {{pin}}",
+      "selfSigned": "Самосигниран"
     },
     "proxySettings": {
       "proxySettingsSaved": "Настройките на прокси са запазени",
@@ -1611,7 +1615,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "Завършено",
       "rejected": "Отхвърлено",
       "approvals": "Одобрения",
       "nothingIsWaiting": "Няма нищо в очакване",
@@ -1663,7 +1666,6 @@
       "undo": "Отмени",
       "cancelled": "Отменено",
       "itAlreadyFinished": "Вече е приключило",
-      "done": "Завършено",
       "runHistory": "История на изпълненията",
       "nothingHasRunYet": "Все още нищо не е изпълнено",
       "dryRun": "Тестване",
@@ -1729,6 +1731,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "Потребителско име",
+      "usernameOptional": "Потребителско име (по избор)",
       "password": "Парола",
       "unchangedIfBlank": "Не се променя, ако е празно",
       "port": "Порт",
@@ -1886,7 +1890,6 @@
       "mainPid": "Основен PID",
       "activeSince": "Активна от",
       "unitFile": "Файл на единицата",
-      "notSet": "[не е зададено]",
       "description": "Описание",
       "memory": "Памет",
       "restarts": "Рестартирания",
@@ -1987,7 +1990,8 @@
       "thatIsNotAValid": "Това не е валиден JSON файл",
       "theFileNeedsASnippets": "Файлът трябва да съдържа списък със снипети или папки",
       "snippetNameAndContentAre": "Снипет {{value}}: името и съдържанието са задължителни",
-      "folder": "Папка {{name}}: {{value}}"
+      "folder": "Папка {{name}}: {{value}}",
+      "summary": "{{imported}} добавени, {{updated}} актуализирани, {{skipped}} пропуснати, {{failed}} неуспешни"
     }
   },
   "terminal": {
@@ -3882,7 +3886,8 @@
       "thatPassphraseDoesnTOpen": "Тази парола не отваря този ключ.",
       "thisDoesnTLookLike": "Това не изглежда като частен ключ.",
       "loadedAndChangedItTo": "Зареден е {{name}} и е променен на формат OpenSSH",
-      "loadedItNeedsItsPassphrase": "Зареден е {{name}}. Нуждае се от паролата си, за да се свърже"
+      "loadedItNeedsItsPassphrase": "Зареден е {{name}}. Нуждае се от паролата си, за да се свърже",
+      "loaded": "Зареден {{name}}"
     },
     "ago": {
       "justNow": "току-що",

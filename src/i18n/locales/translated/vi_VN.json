@@ -84,7 +84,9 @@
       "eachServerKeepsItsOwn": "Mỗi máy chủ lưu trữ riêng các host, thông tin đăng nhập và cài đặt trên {{deviceWord}} này.",
       "signedIn": "Đã đăng nhập",
       "signedOut": "Đã đăng xuất",
-      "syncedCopy": "Bản sao đã đồng bộ"
+      "syncedCopy": "Bản sao đã đồng bộ",
+      "syncing": "Đang đồng bộ",
+      "offline": "Ngoại tuyến"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "Không thể lưu pin",
@@ -108,7 +110,9 @@
       "issuedBy": "Cấp bởi: {{issuer}}",
       "validUntil": "Hữu hiệu đến: {{value}}",
       "checkThatThisKeyMatches": "Kiểm tra xem khóa này có khớp với khóa trên máy chủ của bạn trước khi ghim nó.",
-      "pasteTheBase64Sha256Of": "Dán base64 sha256 của khóa công khai máy chủ, giống như openssl in ra."
+      "pasteTheBase64Sha256Of": "Dán base64 sha256 của khóa công khai máy chủ, giống như openssl in ra.",
+      "key": "Khóa: {{pin}}",
+      "selfSigned": "Chữ ký tự"
     },
     "proxySettings": {
       "proxySettingsSaved": "Đã lưu cài đặt proxy",
@@ -1600,7 +1604,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "Hoàn tất",
       "rejected": "Từ chối",
       "approvals": "Phê duyệt",
       "nothingIsWaiting": "Không có gì đang chờ",
@@ -1652,7 +1655,6 @@
       "undo": "Hoàn tác",
       "cancelled": "Đã hủy",
       "itAlreadyFinished": "Đã hoàn tất",
-      "done": "Hoàn tất",
       "runHistory": "Lịch sử chạy",
       "nothingHasRunYet": "Chưa có gì được chạy",
       "dryRun": "Chạy thử",
@@ -1718,6 +1720,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "Tên người dùng",
+      "usernameOptional": "Tên người dùng (tùy chọn)",
       "password": "Mật khẩu",
       "unchangedIfBlank": "Không thay đổi nếu để trống",
       "port": "Cổng",
@@ -1875,7 +1879,6 @@
       "mainPid": "PID chính",
       "activeSince": "Hoạt động từ",
       "unitFile": "Tệp đơn vị",
-      "notSet": "[chưa đặt]",
       "description": "Mô tả",
       "memory": "Bộ nhớ",
       "restarts": "Số lần khởi động lại",
@@ -1974,7 +1977,8 @@
       "thatIsNotAValid": "Đó không phải là tệp JSON hợp lệ",
       "theFileNeedsASnippets": "Tệp cần có danh sách snippets hoặc folders",
       "snippetNameAndContentAre": "Mảnh lệnh {{value}}: tên và nội dung là bắt buộc",
-      "folder": "Thư mục {{name}}: {{value}}"
+      "folder": "Thư mục {{name}}: {{value}}",
+      "summary": "{{imported}} đã thêm, {{updated}} đã cập nhật, {{skipped}} đã bỏ qua, {{failed}} đã thất bại"
     }
   },
   "terminal": {
@@ -3852,7 +3856,8 @@
       "thatPassphraseDoesnTOpen": "Mật khẩu đó không mở được khóa này.",
       "thisDoesnTLookLike": "Cái này trông không giống một khóa riêng tư.",
       "loadedAndChangedItTo": "Đã tải {{name}} và chuyển đổi sang định dạng OpenSSH",
-      "loadedItNeedsItsPassphrase": "Đã tải {{name}}. Cần mật khẩu để kết nối"
+      "loadedItNeedsItsPassphrase": "Đã tải {{name}}. Cần mật khẩu để kết nối",
+      "loaded": "Đã tải {{name}}"
     },
     "ago": {
       "justNow": "vừa xong",

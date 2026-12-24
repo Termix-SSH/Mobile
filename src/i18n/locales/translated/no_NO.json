@@ -84,7 +84,9 @@
       "eachServerKeepsItsOwn": "Hver server lagrer sine egne verts, legitimasjon og innstillinger på denne {{deviceWord}}.",
       "signedIn": "Logget inn",
       "signedOut": "Logget ut",
-      "syncedCopy": "Synkronisert kopi"
+      "syncedCopy": "Synkronisert kopi",
+      "syncing": "Synkroniserer",
+      "offline": "Frakoblet"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "Kunne ikke lagre pin-koden",
@@ -108,7 +110,9 @@
       "issuedBy": "Usted av: {{issuer}}",
       "validUntil": "Gyldig til: {{value}}",
       "checkThatThisKeyMatches": "Sjekk at denne nøkkelen matcher den på tjeneren din før du fester den.",
-      "pasteTheBase64Sha256Of": "Lim inn base64-sha256 av tjenerens offentlige nøkkel, slik openssl skriver den ut."
+      "pasteTheBase64Sha256Of": "Lim inn base64-sha256 av tjenerens offentlige nøkkel, slik openssl skriver den ut.",
+      "key": "Nøkkel: {{pin}}",
+      "selfSigned": "Selvsignert"
     },
     "proxySettings": {
       "proxySettingsSaved": "Proxy-innstillinger lagret",
@@ -1611,7 +1615,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "Ferdig",
       "rejected": "Avvist",
       "approvals": "Godkjenninger",
       "nothingIsWaiting": "Ingenting venter",
@@ -1663,7 +1666,6 @@
       "undo": "Angre",
       "cancelled": "Avbrutt",
       "itAlreadyFinished": "Den er allerede ferdig",
-      "done": "Ferdig",
       "runHistory": "Kjøringshistorikk",
       "nothingHasRunYet": "Ingenting har blitt kjørt ennå",
       "dryRun": "Tørkjøring",
@@ -1729,6 +1731,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "Brukernavn",
+      "usernameOptional": "Brukernavn (valgfritt)",
       "password": "Passord",
       "unchangedIfBlank": "Uendret hvis tomt",
       "port": "Port",
@@ -1886,7 +1890,6 @@
       "mainPid": "Hoved-PID",
       "activeSince": "Aktiv siden",
       "unitFile": "Enhetsfil",
-      "notSet": "[ikke angitt]",
       "description": "Beskrivelse",
       "memory": "Minne",
       "restarts": "Omstarter",
@@ -1987,7 +1990,8 @@
       "thatIsNotAValid": "Det er ikke en gyldig JSON-fil",
       "theFileNeedsASnippets": "Filen må inneholde en liste over snippets eller mapper",
       "snippetNameAndContentAre": "Snippet {{value}}: navn og innhold er påkrevd",
-      "folder": "Mappe {{name}}: {{value}}"
+      "folder": "Mappe {{name}}: {{value}}",
+      "summary": "{{imported}} lagt til, {{updated}} oppdatert, {{skipped}} hoppet over, {{failed}} mislyktes"
     }
   },
   "terminal": {
@@ -3882,7 +3886,8 @@
       "thatPassphraseDoesnTOpen": "Den passfrasen åpner ikke denne nøkkelen.",
       "thisDoesnTLookLike": "Dette ser ikke ut som en privat nøkkel.",
       "loadedAndChangedItTo": "Lastet inn {{name}} og konverterte den til OpenSSH-format",
-      "loadedItNeedsItsPassphrase": "Lastet inn {{name}}. Den trenger passfrasen sin for å koble til"
+      "loadedItNeedsItsPassphrase": "Lastet inn {{name}}. Den trenger passfrasen sin for å koble til",
+      "loaded": "Lastet inn {{name}}"
     },
     "ago": {
       "justNow": "akkurat nå",

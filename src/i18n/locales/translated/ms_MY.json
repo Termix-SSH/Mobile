@@ -84,7 +84,9 @@
       "eachServerKeepsItsOwn": "Setiap pelayan mengekalkan hos, kelayakan dan tetapannya sendiri pada {{deviceWord}} ini.",
       "signedIn": "Telah log masuk",
       "signedOut": "Log keluar",
-      "syncedCopy": "Salinan disegerakkan"
+      "syncedCopy": "Salinan disegerakkan",
+      "syncing": "Menyelaraskan",
+      "offline": "Luar talian"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "Tidak dapat menyimpan pin",
@@ -108,7 +110,9 @@
       "issuedBy": "Dikeluarkan oleh: {{issuer}}",
       "validUntil": "Sah sehingga: {{value}}",
       "checkThatThisKeyMatches": "Semak bahawa kunci ini sepadan dengan yang ada di pelayan anda sebelum meminya.",
-      "pasteTheBase64Sha256Of": "Tampal base64 sha256 bagi kunci awam pelayan, seperti yang dicetak oleh openssl."
+      "pasteTheBase64Sha256Of": "Tampal base64 sha256 bagi kunci awam pelayan, seperti yang dicetak oleh openssl.",
+      "key": "Kunci: {{pin}}",
+      "selfSigned": "Tandatangan sendiri"
     },
     "proxySettings": {
       "proxySettingsSaved": "Tetapan proksi disimpan",
@@ -1600,7 +1604,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "Selesai",
       "rejected": "Ditolak",
       "approvals": "Kelulusan",
       "nothingIsWaiting": "Tiada yang menunggu",
@@ -1652,7 +1655,6 @@
       "undo": "Nyahbuat",
       "cancelled": "Dibatalkan",
       "itAlreadyFinished": "Sudah selesai",
-      "done": "Selesai",
       "runHistory": "Sejarah pelaksanaan",
       "nothingHasRunYet": "Belum ada yang dijalankan",
       "dryRun": "Jalankan ujian",
@@ -1718,6 +1720,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "Nama pengguna",
+      "usernameOptional": "Nama pengguna (pilihan)",
       "password": "Kata laluan",
       "unchangedIfBlank": "Tidak berubah jika kosong",
       "port": "Port",
@@ -1875,7 +1879,6 @@
       "mainPid": "PID Utama",
       "activeSince": "Aktif sejak",
       "unitFile": "Fail unit",
-      "notSet": "[tidak ditetapkan]",
       "description": "Keterangan",
       "memory": "Memori",
       "restarts": "Mula Semula",
@@ -1974,7 +1977,8 @@
       "thatIsNotAValid": "Bukan fail JSON yang sah",
       "theFileNeedsASnippets": "Fail memerlukan senarai potongan atau folder",
       "snippetNameAndContentAre": "Potongan {{value}}: nama dan kandungan diperlukan",
-      "folder": "Folder {{name}}: {{value}}"
+      "folder": "Folder {{name}}: {{value}}",
+      "summary": "{{imported}} ditambah, {{updated}} dikemas kini, {{skipped}} dilangkau, {{failed}} gagal"
     }
   },
   "terminal": {
@@ -3852,7 +3856,8 @@
       "thatPassphraseDoesnTOpen": "Frasa laluan itu tidak membuka kunci ini.",
       "thisDoesnTLookLike": "Ini tidak kelihatan seperti kunci peribadi.",
       "loadedAndChangedItTo": "Memuatkan {{name}} dan mengubahnya kepada format OpenSSH",
-      "loadedItNeedsItsPassphrase": "Memuatkan {{name}}. Ia memerlukan frasa laluan untuk menyambung"
+      "loadedItNeedsItsPassphrase": "Memuatkan {{name}}. Ia memerlukan frasa laluan untuk menyambung",
+      "loaded": "{{name}} dimuatkan"
     },
     "ago": {
       "justNow": "baru sahaja",

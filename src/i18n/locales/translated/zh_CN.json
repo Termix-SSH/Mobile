@@ -84,7 +84,9 @@
       "eachServerKeepsItsOwn": "在此 {{deviceWord}} 上，每个服务器都保留其自己的主机、凭据和设置。",
       "signedIn": "已登录",
       "signedOut": "已退出登录",
-      "syncedCopy": "同步副本"
+      "syncedCopy": "同步副本",
+      "syncing": "同步中",
+      "offline": "离线"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "无法保存证书锁定",
@@ -108,7 +110,9 @@
       "issuedBy": "颁发者：{{issuer}}",
       "validUntil": "有效期至：{{value}}",
       "checkThatThisKeyMatches": "在锁定之前，请检查此密钥是否与服务器上的密钥匹配。",
-      "pasteTheBase64Sha256Of": "粘贴服务器公钥的 base64 sha256 哈希值，格式如 openssl 输出所示。"
+      "pasteTheBase64Sha256Of": "粘贴服务器公钥的 base64 sha256 哈希值，格式如 openssl 输出所示。",
+      "key": "密钥：{{pin}}",
+      "selfSigned": "自签名"
     },
     "proxySettings": {
       "proxySettingsSaved": "代理设置已保存",
@@ -1599,7 +1603,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "已完成",
       "rejected": "已拒绝",
       "approvals": "审批",
       "nothingIsWaiting": "没有等待处理的事项",
@@ -1651,7 +1654,6 @@
       "undo": "撤销",
       "cancelled": "已取消",
       "itAlreadyFinished": "已完成",
-      "done": "已完成",
       "runHistory": "运行历史",
       "nothingHasRunYet": "尚未运行任何操作",
       "dryRun": "试运行",
@@ -1717,6 +1719,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "用户名",
+      "usernameOptional": "用户名（可选）",
       "password": "密码",
       "unchangedIfBlank": "留空则保持不变",
       "port": "端口",
@@ -1874,7 +1878,6 @@
       "mainPid": "主进程 ID",
       "activeSince": "活跃于",
       "unitFile": "单元文件",
-      "notSet": "[未设置]",
       "description": "描述",
       "memory": "内存",
       "restarts": "重启次数",
@@ -1973,7 +1976,8 @@
       "thatIsNotAValid": "这不是有效的 JSON 文件",
       "theFileNeedsASnippets": "文件需要包含代码片段或文件夹列表",
       "snippetNameAndContentAre": "代码片段 {{value}}：名称和内容是必需的",
-      "folder": "文件夹 {{name}}：{{value}}"
+      "folder": "文件夹 {{name}}：{{value}}",
+      "summary": "已添加 {{imported}} 个，已更新 {{updated}} 个，已跳过 {{skipped}} 个，失败 {{failed}} 个"
     }
   },
   "terminal": {
@@ -3851,7 +3855,8 @@
       "thatPassphraseDoesnTOpen": "该密码短语无法打开此密钥。",
       "thisDoesnTLookLike": "这看起来不像私钥。",
       "loadedAndChangedItTo": "已加载 {{name}} 并将其转换为 OpenSSH 格式",
-      "loadedItNeedsItsPassphrase": "已加载 {{name}}。连接需要其密码短语"
+      "loadedItNeedsItsPassphrase": "已加载 {{name}}。连接需要其密码短语",
+      "loaded": "已加载 {{name}}"
     },
     "ago": {
       "justNow": "刚刚",

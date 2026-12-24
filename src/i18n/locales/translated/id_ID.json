@@ -84,7 +84,9 @@
       "eachServerKeepsItsOwn": "Setiap server menyimpan host, kredensial, dan pengaturannya sendiri di {{deviceWord}} ini.",
       "signedIn": "Sudah masuk",
       "signedOut": "Keluar",
-      "syncedCopy": "Salinan tersinkronisasi"
+      "syncedCopy": "Salinan tersinkronisasi",
+      "syncing": "Sinkronisasi",
+      "offline": "Luring"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "Tidak dapat menyimpan pin",
@@ -108,7 +110,9 @@
       "issuedBy": "Diterbitkan oleh: {{issuer}}",
       "validUntil": "Berlaku hingga: {{value}}",
       "checkThatThisKeyMatches": "Pastikan kunci ini cocok dengan yang ada di server Anda sebelum mem-pin-nya.",
-      "pasteTheBase64Sha256Of": "Tempelkan base64 sha256 dari kunci publik server, seperti yang dicetak oleh openssl."
+      "pasteTheBase64Sha256Of": "Tempelkan base64 sha256 dari kunci publik server, seperti yang dicetak oleh openssl.",
+      "key": "Kunci: {{pin}}",
+      "selfSigned": "Tanda tangan sendiri"
     },
     "proxySettings": {
       "proxySettingsSaved": "Pengaturan proxy disimpan",
@@ -1600,7 +1604,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "Selesai",
       "rejected": "Ditolak",
       "approvals": "Persetujuan",
       "nothingIsWaiting": "Tidak ada yang menunggu",
@@ -1652,7 +1655,6 @@
       "undo": "Batalkan",
       "cancelled": "Dibatalkan",
       "itAlreadyFinished": "Sudah selesai",
-      "done": "Selesai",
       "runHistory": "Riwayat eksekusi",
       "nothingHasRunYet": "Belum ada yang dijalankan",
       "dryRun": "Coba jalankan",
@@ -1718,6 +1720,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "Nama pengguna",
+      "usernameOptional": "Nama pengguna (opsional)",
       "password": "Kata sandi",
       "unchangedIfBlank": "Tidak berubah jika kosong",
       "port": "Port",
@@ -1875,7 +1879,6 @@
       "mainPid": "PID Utama",
       "activeSince": "Aktif sejak",
       "unitFile": "File unit",
-      "notSet": "[tidak diatur]",
       "description": "Deskripsi",
       "memory": "Memori",
       "restarts": "Mulai Ulang",
@@ -1974,7 +1977,8 @@
       "thatIsNotAValid": "Bukan file JSON yang valid",
       "theFileNeedsASnippets": "File tersebut memerlukan daftar snippets atau folder",
       "snippetNameAndContentAre": "Snippet {{value}}: nama dan konten wajib diisi",
-      "folder": "Folder {{name}}: {{value}}"
+      "folder": "Folder {{name}}: {{value}}",
+      "summary": "{{imported}} ditambahkan, {{updated}} diperbarui, {{skipped}} dilewati, {{failed}} gagal"
     }
   },
   "terminal": {
@@ -3852,7 +3856,8 @@
       "thatPassphraseDoesnTOpen": "Frasa sandi tersebut tidak dapat membuka kunci ini.",
       "thisDoesnTLookLike": "Ini tidak terlihat seperti kunci privat.",
       "loadedAndChangedItTo": "Memuat {{name}} dan mengubahnya ke format OpenSSH",
-      "loadedItNeedsItsPassphrase": "Memuat {{name}}. Dibutuhkan frasa sandi untuk terhubung"
+      "loadedItNeedsItsPassphrase": "Memuat {{name}}. Dibutuhkan frasa sandi untuk terhubung",
+      "loaded": "{{name}} dimuat"
     },
     "ago": {
       "justNow": "baru saja",

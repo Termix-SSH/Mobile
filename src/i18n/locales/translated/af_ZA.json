@@ -84,7 +84,9 @@
       "eachServerKeepsItsOwn": "Elke bediener hou sy eie gasheer, geloofsbriewe en instellings op hierdie {{deviceWord}}.",
       "signedIn": "Aangemeld",
       "signedOut": "Uitgelog",
-      "syncedCopy": "Geskikde kopie"
+      "syncedCopy": "Geskikde kopie",
+      "syncing": "Sinkroniseer",
+      "offline": "Vanlynlyn"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "Kon die pin nie stoor nie",
@@ -108,7 +110,9 @@
       "issuedBy": "Uitgereik deur: {{issuer}}",
       "validUntil": "Geldig tot: {{value}}",
       "checkThatThisKeyMatches": "Kontroleer dat hierdie sleutel ooreenstem met die een op jou bediener voordat jy dit pin.",
-      "pasteTheBase64Sha256Of": "Plak die base64 sha256 van die bediener se openbare sleutel, soos openssl dit druk."
+      "pasteTheBase64Sha256Of": "Plak die base64 sha256 van die bediener se openbare sleutel, soos openssl dit druk.",
+      "key": "Sleutel: {{pin}}",
+      "selfSigned": "Self-onderteken"
     },
     "proxySettings": {
       "proxySettingsSaved": "Proxy-instellings gestoor",
@@ -1611,7 +1615,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "Klaar",
       "rejected": "Verwerp",
       "approvals": "Goedkeurings",
       "nothingIsWaiting": "Niks wag nie",
@@ -1663,7 +1666,6 @@
       "undo": "Ongedaan maak",
       "cancelled": "Gekanselleer",
       "itAlreadyFinished": "Dit is reeds voltooi",
-      "done": "Klaar",
       "runHistory": "Uitvoergeskiedenis",
       "nothingHasRunYet": "Nog niks is uitgevoer nie",
       "dryRun": "Droë loop",
@@ -1729,6 +1731,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "Gebruikersnaam",
+      "usernameOptional": "Gebruikersnaam (opsioneel)",
       "password": "Wagwoord",
       "unchangedIfBlank": "Onveranderd as leeg",
       "port": "Poort",
@@ -1886,7 +1890,6 @@
       "mainPid": "Hoof-PID",
       "activeSince": "Aktief sedert",
       "unitFile": "Eenheidslêer",
-      "notSet": "[nie gestel nie]",
       "description": "Beskrywing",
       "memory": "Geheue",
       "restarts": "Herstarts",
@@ -1987,7 +1990,8 @@
       "thatIsNotAValid": "Dit is nie 'n geldige JSON-lêer nie",
       "theFileNeedsASnippets": "Die lêer benodig 'n sneppies- of gidse lys",
       "snippetNameAndContentAre": "Sneppie {{value}}: naam en inhoud is verpligtend",
-      "folder": "Gids {{name}}: {{value}}"
+      "folder": "Gids {{name}}: {{value}}",
+      "summary": "{{imported}} bygevoeg, {{updated}} opgedateer, {{skipped}} oorgeslaan, {{failed}} misluk"
     }
   },
   "terminal": {
@@ -3882,7 +3886,8 @@
       "thatPassphraseDoesnTOpen": "Daardie wagwoord open nie hierdie sleutel nie.",
       "thisDoesnTLookLike": "Dit lyk nie soos 'n privaat sleutel nie.",
       "loadedAndChangedItTo": "Het {{name}} gelaai en na OpenSSH-formaat verander",
-      "loadedItNeedsItsPassphrase": "Het {{name}} gelaai. Dit benodig sy wagwoord om te verbind"
+      "loadedItNeedsItsPassphrase": "Het {{name}} gelaai. Dit benodig sy wagwoord om te verbind",
+      "loaded": "{{name}} gelaai"
     },
     "ago": {
       "justNow": "net nou",

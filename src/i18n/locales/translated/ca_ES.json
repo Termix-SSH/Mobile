@@ -84,7 +84,9 @@
       "eachServerKeepsItsOwn": "Cada servidor manté els seus propis amfitrions, credencials i configuracions en aquest {{deviceWord}}.",
       "signedIn": "Sessió iniciada",
       "signedOut": "Sessió tancada",
-      "syncedCopy": "Còpia sincronitzada"
+      "syncedCopy": "Còpia sincronitzada",
+      "syncing": "Sincronitzant",
+      "offline": "Desconnectat"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "No s'ha pogut desar el pin",
@@ -108,7 +110,9 @@
       "issuedBy": "Emitit per: {{issuer}}",
       "validUntil": "Vàlid fins: {{value}}",
       "checkThatThisKeyMatches": "Comprova que aquesta clau coincideix amb la del teu servidor abans de fixar-la.",
-      "pasteTheBase64Sha256Of": "Enganxa el sha256 en base64 de la clau pública del servidor, com l'imprimeix openssl."
+      "pasteTheBase64Sha256Of": "Enganxa el sha256 en base64 de la clau pública del servidor, com l'imprimeix openssl.",
+      "key": "Clau: {{pin}}",
+      "selfSigned": "Autofirmat"
     },
     "proxySettings": {
       "proxySettingsSaved": "Configuració del proxy desada",
@@ -1622,7 +1626,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "Fet",
       "rejected": "Rebutjat",
       "approvals": "Aprovacions",
       "nothingIsWaiting": "No hi ha res en espera",
@@ -1674,7 +1677,6 @@
       "undo": "Desfer",
       "cancelled": "Cancel·lat",
       "itAlreadyFinished": "Ja ha acabat",
-      "done": "Fet",
       "runHistory": "Historial d'execucions",
       "nothingHasRunYet": "Encara no s'ha executat res",
       "dryRun": "Execució de prova",
@@ -1740,6 +1742,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "Nom d'usuari",
+      "usernameOptional": "Nom d'usuari (opcional)",
       "password": "Contrasenya",
       "unchangedIfBlank": "Sense canvis si està buit",
       "port": "Port",
@@ -1897,7 +1901,6 @@
       "mainPid": "PID principal",
       "activeSince": "Actiu des de",
       "unitFile": "Fitxer d'unitat",
-      "notSet": "[no configurat]",
       "description": "Descripció",
       "memory": "Memòria",
       "restarts": "Reinicis",
@@ -2000,7 +2003,8 @@
       "thatIsNotAValid": "Això no és un fitxer JSON vàlid",
       "theFileNeedsASnippets": "El fitxer necessita una llista de fragments o carpetes",
       "snippetNameAndContentAre": "Fragment {{value}}: el nom i el contingut són obligatoris",
-      "folder": "Carpeta {{name}}: {{value}}"
+      "folder": "Carpeta {{name}}: {{value}}",
+      "summary": "{{imported}} afegits, {{updated}} actualitzats, {{skipped}} omesos, {{failed}} fallits"
     }
   },
   "terminal": {
@@ -3912,7 +3916,8 @@
       "thatPassphraseDoesnTOpen": "Aquesta frase de contrasenya no obre aquesta clau.",
       "thisDoesnTLookLike": "Això no sembla una clau privada.",
       "loadedAndChangedItTo": "S'ha carregat {{name}} i s'ha canviat al format OpenSSH",
-      "loadedItNeedsItsPassphrase": "S'ha carregat {{name}}. Necessita la seva frase de contrasenya per connectar-se"
+      "loadedItNeedsItsPassphrase": "S'ha carregat {{name}}. Necessita la seva frase de contrasenya per connectar-se",
+      "loaded": "S'ha carregat {{name}}"
     },
     "ago": {
       "justNow": "ara mateix",

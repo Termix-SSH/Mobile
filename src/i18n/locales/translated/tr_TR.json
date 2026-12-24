@@ -84,7 +84,9 @@
       "eachServerKeepsItsOwn": "Her sunucu, bu {{deviceWord}} üzerinde kendi ana bilgisayarlarını, kimlik bilgilerini ve ayarlarını tutar.",
       "signedIn": "Giriş yapıldı",
       "signedOut": "Oturum kapatıldı",
-      "syncedCopy": "Senkronize kopya"
+      "syncedCopy": "Senkronize kopya",
+      "syncing": "Senkronize ediliyor",
+      "offline": "Çevrimdışı"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "Pin kaydedilemedi",
@@ -108,7 +110,9 @@
       "issuedBy": "Veren: {{issuer}}",
       "validUntil": "Geçerlilik süresi: {{value}}",
       "checkThatThisKeyMatches": "Sabitlemeden önce bu anahtarın sunucunuzdaki anahtarla eşleştiğini kontrol edin.",
-      "pasteTheBase64Sha256Of": "OpenSSL'in yazdığı gibi, sunucunun genel anahtarının base64 sha256 değerini yapıştırın."
+      "pasteTheBase64Sha256Of": "OpenSSL'in yazdığı gibi, sunucunun genel anahtarının base64 sha256 değerini yapıştırın.",
+      "key": "Anahtar: {{pin}}",
+      "selfSigned": "Kendi kendine imzalı"
     },
     "proxySettings": {
       "proxySettingsSaved": "Proxy ayarları kaydedildi",
@@ -1611,7 +1615,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "Tamamlandı",
       "rejected": "Reddedildi",
       "approvals": "Onaylar",
       "nothingIsWaiting": "Bekleyen bir şey yok",
@@ -1663,7 +1666,6 @@
       "undo": "Geri al",
       "cancelled": "İptal edildi",
       "itAlreadyFinished": "Zaten tamamlandı",
-      "done": "Tamamlandı",
       "runHistory": "Çalıştırma geçmişi",
       "nothingHasRunYet": "Henüz hiçbir şey çalıştırılmadı",
       "dryRun": "Kuru çalıştırma",
@@ -1729,6 +1731,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "Kullanıcı adı",
+      "usernameOptional": "Kullanıcı adı (isteğe bağlı)",
       "password": "Şifre",
       "unchangedIfBlank": "Boş bırakılırsa değişmez",
       "port": "Bağlantı noktası",
@@ -1886,7 +1890,6 @@
       "mainPid": "Ana PID",
       "activeSince": "Aktif başlangıç",
       "unitFile": "Birim dosyası",
-      "notSet": "[ayarlanmamış]",
       "description": "Açıklama",
       "memory": "Bellek",
       "restarts": "Yeniden Başlatmalar",
@@ -1987,7 +1990,8 @@
       "thatIsNotAValid": "Bu geçerli bir JSON dosyası değil",
       "theFileNeedsASnippets": "Dosyanın kod parçacıkları veya klasörler listesi içermesi gerekiyor",
       "snippetNameAndContentAre": "Kod parçacığı {{value}}: isim ve içerik gerekli",
-      "folder": "Klasör {{name}}: {{value}}"
+      "folder": "Klasör {{name}}: {{value}}",
+      "summary": "{{imported}} eklendi, {{updated}} güncellendi, {{skipped}} atlandı, {{failed}} başarısız oldu"
     }
   },
   "terminal": {
@@ -3882,7 +3886,8 @@
       "thatPassphraseDoesnTOpen": "Bu parola ifadesi bu anahtarı açmıyor.",
       "thisDoesnTLookLike": "Bu bir özel anahtar gibi görünmüyor.",
       "loadedAndChangedItTo": "{{name}} yüklendi ve OpenSSH formatına dönüştürüldü",
-      "loadedItNeedsItsPassphrase": "{{name}} yüklendi. Bağlanmak için parola ifadesi gerekiyor"
+      "loadedItNeedsItsPassphrase": "{{name}} yüklendi. Bağlanmak için parola ifadesi gerekiyor",
+      "loaded": "{{name}} yüklendi"
     },
     "ago": {
       "justNow": "az önce",

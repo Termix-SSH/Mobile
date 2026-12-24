@@ -84,7 +84,9 @@
       "eachServerKeepsItsOwn": "แต่ละเซิร์ฟเวอร์จะเก็บโฮสต์ ข้อมูลการเข้าสู่ระบบ และการตั้งค่าของตัวเองไว้บน {{deviceWord}} นี้",
       "signedIn": "เข้าสู่ระบบแล้ว",
       "signedOut": "ออกจากระบบแล้ว",
-      "syncedCopy": "สำเนาที่ซิงค์แล้ว"
+      "syncedCopy": "สำเนาที่ซิงค์แล้ว",
+      "syncing": "กำลังซิงค์",
+      "offline": "ออฟไลน์"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "ไม่สามารถบันทึกพินได้",
@@ -108,7 +110,9 @@
       "issuedBy": "ออกโดย: {{issuer}}",
       "validUntil": "ใช้ได้จนถึง: {{value}}",
       "checkThatThisKeyMatches": "ตรวจสอบว่าคีย์นี้ตรงกับคีย์บนเซิร์ฟเวอร์ของคุณก่อนปักหมุด",
-      "pasteTheBase64Sha256Of": "วาง base64 sha256 ของคีย์สาธารณะของเซิร์ฟเวอร์ เช่นเดียวกับที่ openssl แสดงผล"
+      "pasteTheBase64Sha256Of": "วาง base64 sha256 ของคีย์สาธารณะของเซิร์ฟเวอร์ เช่นเดียวกับที่ openssl แสดงผล",
+      "key": "คีย์: {{pin}}",
+      "selfSigned": "ลงนามด้วยตนเอง"
     },
     "proxySettings": {
       "proxySettingsSaved": "บันทึกการตั้งค่าพร็อกซีแล้ว",
@@ -1600,7 +1604,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "เสร็จสิ้น",
       "rejected": "ถูกปฏิเสธ",
       "approvals": "การอนุมัติ",
       "nothingIsWaiting": "ไม่มีอะไรรออยู่",
@@ -1652,7 +1655,6 @@
       "undo": "ย้อนกลับ",
       "cancelled": "ยกเลิกแล้ว",
       "itAlreadyFinished": "เสร็จสิ้นแล้ว",
-      "done": "เสร็จสิ้น",
       "runHistory": "ประวัติการดำเนินการ",
       "nothingHasRunYet": "ยังไม่มีอะไรถูกดำเนินการ",
       "dryRun": "จำลองการทำงาน",
@@ -1718,6 +1720,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "ชื่อผู้ใช้",
+      "usernameOptional": "ชื่อผู้ใช้ (ไม่บังคับ)",
       "password": "รหัสผ่าน",
       "unchangedIfBlank": "จะไม่เปลี่ยนแปลงหากเว้นว่าง",
       "port": "พอร์ต",
@@ -1875,7 +1879,6 @@
       "mainPid": "PID หลัก",
       "activeSince": "ใช้งานตั้งแต่",
       "unitFile": "ไฟล์ Unit",
-      "notSet": "[ไม่ได้ตั้งค่า]",
       "description": "คำอธิบาย",
       "memory": "หน่วยความจำ",
       "restarts": "จำนวนการรีสตาร์ท",
@@ -1974,7 +1977,8 @@
       "thatIsNotAValid": "那不是有效的 JSON 文件",
       "theFileNeedsASnippets": "ไฟล์ต้องมีรายการ snippets หรือโฟลเดอร์",
       "snippetNameAndContentAre": "Snippet {{value}}: ต้องมีชื่อและเนื้อหา",
-      "folder": "โฟลเดอร์ {{name}}: {{value}}"
+      "folder": "โฟลเดอร์ {{name}}: {{value}}",
+      "summary": "เพิ่ม {{imported}} รายการ, อัปเดต {{updated}} รายการ, ข้าม {{skipped}} รายการ, ล้มเหลว {{failed}} รายการ"
     }
   },
   "terminal": {
@@ -3852,7 +3856,8 @@
       "thatPassphraseDoesnTOpen": "รหัสผ่านนี้ไม่สามารถเปิดคีย์นี้ได้",
       "thisDoesnTLookLike": "สิ่งนี้ดูเหมือนไม่ใช่คีย์ส่วนตัว",
       "loadedAndChangedItTo": "โหลด {{name}} และแปลงเป็นรูปแบบ OpenSSH",
-      "loadedItNeedsItsPassphrase": "โหลด {{name}} แล้ว ต้องการรหัสผ่านเพื่อเชื่อมต่อ"
+      "loadedItNeedsItsPassphrase": "โหลด {{name}} แล้ว ต้องการรหัสผ่านเพื่อเชื่อมต่อ",
+      "loaded": "โหลด {{name}} เรียบร้อย"
     },
     "ago": {
       "justNow": "เมื่อสักครู่",

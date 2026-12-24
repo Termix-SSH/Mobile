@@ -84,7 +84,9 @@
       "eachServerKeepsItsOwn": "Κάθε διακομιστής διατηρεί τους δικούς του hosts, διαπιστευτήρια και ρυθμίσεις σε αυτήν την {{deviceWord}}.",
       "signedIn": "Συνδεδεμένος",
       "signedOut": "Αποσυνδέθηκε",
-      "syncedCopy": "Συγχρονισμένο αντίγραφο"
+      "syncedCopy": "Συγχρονισμένο αντίγραφο",
+      "syncing": "Συγχρονισμός",
+      "offline": "Εκτός σύνδεσης"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "Αδυναμία αποθήκευσης του pin",
@@ -108,7 +110,9 @@
       "issuedBy": "Εκδόθηκε από: {{issuer}}",
       "validUntil": "Ισχύει έως: {{value}}",
       "checkThatThisKeyMatches": "Ελέγξτε ότι αυτό το κλειδί ταιριάζει με αυτό στον διακομιστή σας πριν το ορίσετε ως pin.",
-      "pasteTheBase64Sha256Of": "Επικολλήστε το base64 sha256 του δημόσιου κλειδιού του διακομιστή, όπως το εμφανίζει η εντολή openssl."
+      "pasteTheBase64Sha256Of": "Επικολλήστε το base64 sha256 του δημόσιου κλειδιού του διακομιστή, όπως το εμφανίζει η εντολή openssl.",
+      "key": "Κλειδί: {{pin}}",
+      "selfSigned": "Αυτουπογεγραμμένο"
     },
     "proxySettings": {
       "proxySettingsSaved": "Οι ρυθμίσεις proxy αποθηκεύτηκαν",
@@ -1611,7 +1615,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "Ολοκληρώθηκε",
       "rejected": "Απορρίφθηκε",
       "approvals": "Εγκρίσεις",
       "nothingIsWaiting": "Κανένα σε αναμονή",
@@ -1663,7 +1666,6 @@
       "undo": "Αναίρεση",
       "cancelled": "Ακυρώθηκε",
       "itAlreadyFinished": "Έχει ήδη ολοκληρωθεί",
-      "done": "Ολοκληρώθηκε",
       "runHistory": "Ιστορικό εκτέλεσης",
       "nothingHasRunYet": "Δεν έχει εκτελεστεί τίποτα ακόμη",
       "dryRun": "Δοκιμαστική εκτέλεση",
@@ -1729,6 +1731,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "Όνομα χρήστη",
+      "usernameOptional": "Όνομα χρήστη (προαιρετικό)",
       "password": "Κωδικός πρόσβασης",
       "unchangedIfBlank": "Αμετάβλητο αν είναι κενό",
       "port": "Θύρα",
@@ -1886,7 +1890,6 @@
       "mainPid": "Κύριο PID",
       "activeSince": "Ενεργό από",
       "unitFile": "Αρχείο μονάδας",
-      "notSet": "[δεν έχει οριστεί]",
       "description": "Περιγραφή",
       "memory": "Μνήμη",
       "restarts": "Επανεκκινήσεις",
@@ -1987,7 +1990,8 @@
       "thatIsNotAValid": "Αυτό δεν είναι έγκυρο αρχείο JSON",
       "theFileNeedsASnippets": "Το αρχείο χρειάζεται μια λίστα αποσπασμάτων ή φακέλων",
       "snippetNameAndContentAre": "Απόσπασμα {{value}}: απαιτούνται όνομα και περιεχόμενο",
-      "folder": "Φάκελος {{name}}: {{value}}"
+      "folder": "Φάκελος {{name}}: {{value}}",
+      "summary": "{{imported}} προστέθηκαν, {{updated}} ενημερώθηκαν, {{skipped}} παραλείφθηκαν, {{failed}} απέτυχαν"
     }
   },
   "terminal": {
@@ -3882,7 +3886,8 @@
       "thatPassphraseDoesnTOpen": "Αυτή η φράση πρόσβασης δεν ανοίγει αυτό το κλειδί.",
       "thisDoesnTLookLike": "Αυτό δεν μοιάζει με ιδιωτικό κλειδί.",
       "loadedAndChangedItTo": "Φορτώθηκε το {{name}} και μετατράπηκε σε μορφή OpenSSH",
-      "loadedItNeedsItsPassphrase": "Φορτώθηκε το {{name}}. Χρειάζεται τη φράση πρόσβασής του για σύνδεση"
+      "loadedItNeedsItsPassphrase": "Φορτώθηκε το {{name}}. Χρειάζεται τη φράση πρόσβασής του για σύνδεση",
+      "loaded": "Φορτώθηκε το {{name}}"
     },
     "ago": {
       "justNow": "μόλις τώρα",

@@ -84,7 +84,9 @@
       "eachServerKeepsItsOwn": "Каждый сервер хранит свои хосты, учётные данные и настройки на этом {{deviceWord}}.",
       "signedIn": "Выполнен вход",
       "signedOut": "Выход выполнен",
-      "syncedCopy": "Синхронизированная копия"
+      "syncedCopy": "Синхронизированная копия",
+      "syncing": "Синхронизация",
+      "offline": "Не в сети"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "Не удалось сохранить пин",
@@ -108,7 +110,9 @@
       "issuedBy": "Выдано: {{issuer}}",
       "validUntil": "Действительно до: {{value}}",
       "checkThatThisKeyMatches": "Убедитесь, что этот ключ совпадает с ключом на вашем сервере, прежде чем закреплять его.",
-      "pasteTheBase64Sha256Of": "Вставьте base64 sha256 открытого ключа сервера, как выводит openssl."
+      "pasteTheBase64Sha256Of": "Вставьте base64 sha256 открытого ключа сервера, как выводит openssl.",
+      "key": "Ключ: {{pin}}",
+      "selfSigned": "Самоподписанный"
     },
     "proxySettings": {
       "proxySettingsSaved": "Настройки прокси сохранены",
@@ -1633,7 +1637,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "Готово",
       "rejected": "Отклонено",
       "approvals": "Утверждения",
       "nothingIsWaiting": "Ничего не ожидает",
@@ -1685,7 +1688,6 @@
       "undo": "Отменить",
       "cancelled": "Отменено",
       "itAlreadyFinished": "Уже завершено",
-      "done": "Готово",
       "runHistory": "История выполнения",
       "nothingHasRunYet": "Пока ничего не выполнялось",
       "dryRun": "Тестовый запуск",
@@ -1751,6 +1753,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "Имя пользователя",
+      "usernameOptional": "Имя пользователя (необязательно)",
       "password": "Пароль",
       "unchangedIfBlank": "Без изменений, если пусто",
       "port": "Порт",
@@ -1908,7 +1912,6 @@
       "mainPid": "Основной PID",
       "activeSince": "Активна с",
       "unitFile": "Файл юнита",
-      "notSet": "[не задано]",
       "description": "Описание",
       "memory": "Память",
       "restarts": "Перезапуски",
@@ -2013,7 +2016,8 @@
       "thatIsNotAValid": "Это недействительный JSON-файл",
       "theFileNeedsASnippets": "Файл должен содержать список сниппетов или папок",
       "snippetNameAndContentAre": "Сниппет {{value}}: имя и содержимое обязательны",
-      "folder": "Папка {{name}}: {{value}}"
+      "folder": "Папка {{name}}: {{value}}",
+      "summary": "{{imported}} добавлено, {{updated}} обновлено, {{skipped}} пропущено, {{failed}} не удалось"
     }
   },
   "terminal": {
@@ -3942,7 +3946,8 @@
       "thatPassphraseDoesnTOpen": "Эта парольная фраза не подходит для этого ключа.",
       "thisDoesnTLookLike": "Это не похоже на закрытый ключ.",
       "loadedAndChangedItTo": "Загружен {{name}}, преобразован в формат OpenSSH",
-      "loadedItNeedsItsPassphrase": "Загружен {{name}}. Для подключения требуется парольная фраза"
+      "loadedItNeedsItsPassphrase": "Загружен {{name}}. Для подключения требуется парольная фраза",
+      "loaded": "Загружено: {{name}}"
     },
     "ago": {
       "justNow": "только что",

@@ -84,7 +84,9 @@
       "eachServerKeepsItsOwn": "प्रत्येक सर्वर इस {{deviceWord}} पर अपने होस्ट, क्रेडेंशियल और सेटिंग्स को अलग से रखता है।",
       "signedIn": "साइन इन किया गया",
       "signedOut": "साइन आउट किया गया",
-      "syncedCopy": "सिंक की गई कॉपी"
+      "syncedCopy": "सिंक की गई कॉपी",
+      "syncing": "सिंक हो रहा है",
+      "offline": "ऑफ़लाइन"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "पिन सेव नहीं हो सकी",
@@ -108,7 +110,9 @@
       "issuedBy": "जारी करने वाला: {{issuer}}",
       "validUntil": "मान्यता अवधि: {{value}} तक",
       "checkThatThisKeyMatches": "पिन करने से पहले जांचें कि यह कुंजी आपके सर्वर पर मौजूद कुंजी से मेल खाती है।",
-      "pasteTheBase64Sha256Of": "सर्वर की पब्लिक कुंजी का base64 sha256 पेस्ट करें, जैसे कि openssl प्रिंट करता है।"
+      "pasteTheBase64Sha256Of": "सर्वर की पब्लिक कुंजी का base64 sha256 पेस्ट करें, जैसे कि openssl प्रिंट करता है।",
+      "key": "की: {{pin}}",
+      "selfSigned": "सेल्फ-साइनड"
     },
     "proxySettings": {
       "proxySettingsSaved": "प्रॉक्सी सेटिंग्स सेव हो गईं",
@@ -1611,7 +1615,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "पूर्ण",
       "rejected": "अस्वीकृत",
       "approvals": "अनुमोदन",
       "nothingIsWaiting": "कुछ भी प्रतीक्षा में नहीं है",
@@ -1663,7 +1666,6 @@
       "undo": "पूर्ववत करें",
       "cancelled": "रद्द किया गया",
       "itAlreadyFinished": "यह पहले ही समाप्त हो चुका है",
-      "done": "पूर्ण",
       "runHistory": "रन इतिहास",
       "nothingHasRunYet": "अभी तक कुछ भी नहीं चला",
       "dryRun": "ड्राई रन",
@@ -1729,6 +1731,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "यूज़रनेम",
+      "usernameOptional": "यूज़रनेम (वैकल्पिक)",
       "password": "पासवर्ड",
       "unchangedIfBlank": "खाली होने पर अपरिवर्तित",
       "port": "पोर्ट",
@@ -1886,7 +1890,6 @@
       "mainPid": "मुख्य PID",
       "activeSince": "सक्रिय तब से",
       "unitFile": "यूनिट फ़ाइल",
-      "notSet": "[सेट नहीं]",
       "description": "विवरण",
       "memory": "मेमोरी",
       "restarts": "रीस्टार्ट",
@@ -1987,7 +1990,8 @@
       "thatIsNotAValid": "यह एक मान्य JSON फ़ाइल नहीं है",
       "theFileNeedsASnippets": "फ़ाइल में स्निपेट्स या फ़ोल्डर्स की सूची की आवश्यकता है",
       "snippetNameAndContentAre": "स्निपेट {{value}}: नाम और सामग्री आवश्यक है",
-      "folder": "फ़ोल्डर {{name}}: {{value}}"
+      "folder": "फ़ोल्डर {{name}}: {{value}}",
+      "summary": "{{imported}} जोड़े गए, {{updated}} अपडेट किए गए, {{skipped}} छोड़े गए, {{failed}} विफल"
     }
   },
   "terminal": {
@@ -3882,7 +3886,8 @@
       "thatPassphraseDoesnTOpen": "वह पासफ्रेज़ इस कुंजी को खोल नहीं पा रहा है।",
       "thisDoesnTLookLike": "यह प्राइवेट कुंजी जैसा नहीं लगता।",
       "loadedAndChangedItTo": "{{name}} लोड किया और इसे OpenSSH फ़ॉर्मेट में बदल दिया",
-      "loadedItNeedsItsPassphrase": "{{name}} लोड किया। कनेक्ट करने के लिए इसका पासफ्रेज़ चाहिए"
+      "loadedItNeedsItsPassphrase": "{{name}} लोड किया। कनेक्ट करने के लिए इसका पासफ्रेज़ चाहिए",
+      "loaded": "{{name}} लोड किया गया"
     },
     "ago": {
       "justNow": "बस अभी",

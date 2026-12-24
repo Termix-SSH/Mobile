@@ -84,7 +84,9 @@
       "eachServerKeepsItsOwn": "Сваки сервер чува своје хостове, акредитиве и подешавања на овом {{deviceWord}}.",
       "signedIn": "Пријављен",
       "signedOut": "Одјављен",
-      "syncedCopy": "Синхронизована копија"
+      "syncedCopy": "Синхронизована копија",
+      "syncing": "Синхронизација",
+      "offline": "Офлајн"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "Није могуће сачувати пин",
@@ -108,7 +110,9 @@
       "issuedBy": "Издао: {{issuer}}",
       "validUntil": "Важи до: {{value}}",
       "checkThatThisKeyMatches": "Проверите да ли се овај кључ поклапа са оним на вашем серверу пре него што га запипинате.",
-      "pasteTheBase64Sha256Of": "Залепите base64 sha256 јавног кључа сервера, као што га openssl исписује."
+      "pasteTheBase64Sha256Of": "Залепите base64 sha256 јавног кључа сервера, као што га openssl исписује.",
+      "key": "Кључ: {{pin}}",
+      "selfSigned": "Самопотписан"
     },
     "proxySettings": {
       "proxySettingsSaved": "Подешавања проксија су сачувана",
@@ -1622,7 +1626,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "Завршено",
       "rejected": "Одбијено",
       "approvals": "Одобрења",
       "nothingIsWaiting": "Ништа не чека",
@@ -1674,7 +1677,6 @@
       "undo": "Поништи",
       "cancelled": "Отказано",
       "itAlreadyFinished": "Већ је завршено",
-      "done": "Завршено",
       "runHistory": "Историја покретања",
       "nothingHasRunYet": "Још ништа није покренуто",
       "dryRun": "Суво тестирање",
@@ -1740,6 +1742,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "Корисничко име",
+      "usernameOptional": "Корисничко име (опционо)",
       "password": "Лозинка",
       "unchangedIfBlank": "Немењено ако је празно",
       "port": "Порт",
@@ -1897,7 +1901,6 @@
       "mainPid": "Главни PID",
       "activeSince": "Активно од",
       "unitFile": "Јединична датотека",
-      "notSet": "[није постављено]",
       "description": "Опис",
       "memory": "Меморија",
       "restarts": "Рестартовања",
@@ -2000,7 +2003,8 @@
       "thatIsNotAValid": "То није исправна JSON датотека",
       "theFileNeedsASnippets": "Датотека мора да садржи листу исечака или фасцикли",
       "snippetNameAndContentAre": "Исечац {{value}}: назив и садржај су обавезни",
-      "folder": "Фасцикла {{name}}: {{value}}"
+      "folder": "Фасцикла {{name}}: {{value}}",
+      "summary": "{{imported}} додатих, {{updated}} ажурираних, {{skipped}} прескочених, {{failed}} неуспешних"
     }
   },
   "terminal": {
@@ -3912,7 +3916,8 @@
       "thatPassphraseDoesnTOpen": "Та лозинка не отвара овај кључ.",
       "thisDoesnTLookLike": "Ово не личи на приватни кључ.",
       "loadedAndChangedItTo": "Учитао {{name}} и променио га у OpenSSH формат",
-      "loadedItNeedsItsPassphrase": "Учитао {{name}}. Потребна му је лозинка за повезивање"
+      "loadedItNeedsItsPassphrase": "Учитао {{name}}. Потребна му је лозинка за повезивање",
+      "loaded": "Учитан {{name}}"
     },
     "ago": {
       "justNow": "управо сада",

@@ -84,7 +84,9 @@
       "eachServerKeepsItsOwn": "Kiekvienas serveris šiame {{deviceWord}} saugo savo serverius, prisijungimo duomenis ir nustatymus.",
       "signedIn": "Prisijungta",
       "signedOut": "Atsijungta",
-      "syncedCopy": "Sinchronizuota kopija"
+      "syncedCopy": "Sinchronizuota kopija",
+      "syncing": "Sinchronizuojama",
+      "offline": "Neprisijungęs"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "Nepavyko išsaugoti rakto",
@@ -108,7 +110,9 @@
       "issuedBy": "Išdavė: {{issuer}}",
       "validUntil": "Galioja iki: {{value}}",
       "checkThatThisKeyMatches": "Prieš fiksuodami įsitikinkite, kad šis raktas atitinka tą, kuris yra jūsų serveryje.",
-      "pasteTheBase64Sha256Of": "Įklijuokite serverio viešojo rakto base64 sha256 reikšmę, kaip ją rodo openssl."
+      "pasteTheBase64Sha256Of": "Įklijuokite serverio viešojo rakto base64 sha256 reikšmę, kaip ją rodo openssl.",
+      "key": "Raktas: {{pin}}",
+      "selfSigned": "Saviparašytas"
     },
     "proxySettings": {
       "proxySettingsSaved": "Tarpinio serverio nustatymai išsaugoti",
@@ -1633,7 +1637,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "Atlikta",
       "rejected": "Atmesta",
       "approvals": "Patvirtinimai",
       "nothingIsWaiting": "Nieko nebelaukiama",
@@ -1685,7 +1688,6 @@
       "undo": "Atšaukti",
       "cancelled": "Atšaukta",
       "itAlreadyFinished": "Jau baigta",
-      "done": "Atlikta",
       "runHistory": "Vykdomų veiksmų istorija",
       "nothingHasRunYet": "Dar niekas nebuvo vykdyta",
       "dryRun": "Bandomasis vykdymas",
@@ -1751,6 +1753,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "Vartotojo vardas",
+      "usernameOptional": "Vartotojo vardas (nebūtina)",
       "password": "Slaptažodis",
       "unchangedIfBlank": "Nepakeista, jei tuščia",
       "port": "Prievadas",
@@ -1908,7 +1912,6 @@
       "mainPid": "Pagrindinis PID",
       "activeSince": "Aktyvi nuo",
       "unitFile": "Vieneto failas",
-      "notSet": "[nenurodyta]",
       "description": "Aprašymas",
       "memory": "Atmintis",
       "restarts": "Paleidimai iš naujo",
@@ -2013,7 +2016,8 @@
       "thatIsNotAValid": "Tai nėra galiojantis JSON failas",
       "theFileNeedsASnippets": "Faile turi būti kodų fragmentų arba aplankų sąrašas",
       "snippetNameAndContentAre": "Kodų fragmentas „{{value}}“: būtinas pavadinimas ir turinys",
-      "folder": "Aplankas „{{name}}“: {{value}}"
+      "folder": "Aplankas „{{name}}“: {{value}}",
+      "summary": "Pridėta {{imported}}, atnaujinta {{updated}}, praleista {{skipped}}, nepavyko {{failed}}"
     }
   },
   "terminal": {
@@ -3942,7 +3946,8 @@
       "thatPassphraseDoesnTOpen": "Šis slaptažodis neatverčia šio rakto.",
       "thisDoesnTLookLike": "Tai neatrodo kaip privatus raktas.",
       "loadedAndChangedItTo": "Įkeltas „{{name}}“ ir pakeistas į OpenSSH formatą",
-      "loadedItNeedsItsPassphrase": "Įkeltas „{{name}}“. Prisijungimui reikia jo slaptažodžio"
+      "loadedItNeedsItsPassphrase": "Įkeltas „{{name}}“. Prisijungimui reikia jo slaptažodžio",
+      "loaded": "Įkeltas „{{name}}“"
     },
     "ago": {
       "justNow": "būtent dabar",

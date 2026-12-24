@@ -84,7 +84,9 @@
       "eachServerKeepsItsOwn": "Jeder Server speichert seine eigenen Hosts, Anmeldeinformationen und Einstellungen auf diesem {{deviceWord}}.",
       "signedIn": "Angemeldet",
       "signedOut": "Abgemeldet",
-      "syncedCopy": "Synchronisierte Kopie"
+      "syncedCopy": "Synchronisierte Kopie",
+      "syncing": "Synchronisiere",
+      "offline": "Offline"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "Der Pin konnte nicht gespeichert werden",
@@ -108,7 +110,9 @@
       "issuedBy": "Ausgestellt von: {{issuer}}",
       "validUntil": "Gültig bis: {{value}}",
       "checkThatThisKeyMatches": "Stelle sicher, dass dieser Schlüssel mit dem auf deinem Server übereinstimmt, bevor du ihn pinnt.",
-      "pasteTheBase64Sha256Of": "Füge den base64-sha256-Hash des öffentlichen Schlüssels des Servers ein, wie er von openssl ausgegeben wird."
+      "pasteTheBase64Sha256Of": "Füge den base64-sha256-Hash des öffentlichen Schlüssels des Servers ein, wie er von openssl ausgegeben wird.",
+      "key": "Schlüssel: {{pin}}",
+      "selfSigned": "Selbstsigniert"
     },
     "proxySettings": {
       "proxySettingsSaved": "Proxy-Einstellungen gespeichert",
@@ -1611,7 +1615,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "Fertig",
       "rejected": "Abgelehnt",
       "approvals": "Genehmigungen",
       "nothingIsWaiting": "Nichts wartet",
@@ -1663,7 +1666,6 @@
       "undo": "Rückgängig machen",
       "cancelled": "Abgebrochen",
       "itAlreadyFinished": "Sie ist bereits abgeschlossen",
-      "done": "Fertig",
       "runHistory": "Ausführungshistorie",
       "nothingHasRunYet": "Noch wurde nichts ausgeführt",
       "dryRun": "Trockenlauf",
@@ -1729,6 +1731,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "Benutzername",
+      "usernameOptional": "Benutzername (optional)",
       "password": "Passwort",
       "unchangedIfBlank": "Unverändert, wenn leer",
       "port": "Port",
@@ -1886,7 +1890,6 @@
       "mainPid": "Haupt-PID",
       "activeSince": "Aktiv seit",
       "unitFile": "Unit-Datei",
-      "notSet": "[nicht festgelegt]",
       "description": "Beschreibung",
       "memory": "Arbeitsspeicher",
       "restarts": "Neustarts",
@@ -1987,7 +1990,8 @@
       "thatIsNotAValid": "Das ist keine gültige JSON-Datei",
       "theFileNeedsASnippets": "Die Datei muss eine Liste mit Code-Schnipseln oder Ordnern enthalten",
       "snippetNameAndContentAre": "Code-Schnipsel {{value}}: Name und Inhalt sind erforderlich",
-      "folder": "Ordner {{name}}: {{value}}"
+      "folder": "Ordner {{name}}: {{value}}",
+      "summary": "{{imported}} hinzugefügt, {{updated}} aktualisiert, {{skipped}} übersprungen, {{failed}} fehlgeschlagen"
     }
   },
   "terminal": {
@@ -3882,7 +3886,8 @@
       "thatPassphraseDoesnTOpen": "Diese Passphrase öffnet diesen Schlüssel nicht.",
       "thisDoesnTLookLike": "Dies sieht nicht nach einem privaten Schlüssel aus.",
       "loadedAndChangedItTo": "{{name}} wurde geladen und in das OpenSSH-Format konvertiert",
-      "loadedItNeedsItsPassphrase": "{{name}} wurde geladen. Für die Verbindung wird die Passphrase benötigt"
+      "loadedItNeedsItsPassphrase": "{{name}} wurde geladen. Für die Verbindung wird die Passphrase benötigt",
+      "loaded": "{{name}} geladen"
     },
     "ago": {
       "justNow": "gerade eben",

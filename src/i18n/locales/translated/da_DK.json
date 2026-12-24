@@ -84,7 +84,9 @@
       "eachServerKeepsItsOwn": "Hver server gemmer sine egne værter, legitimationsoplysninger og indstillinger på denne {{deviceWord}}.",
       "signedIn": "Logget på",
       "signedOut": "Logget ud",
-      "syncedCopy": "Synkroniseret kopi"
+      "syncedCopy": "Synkroniseret kopi",
+      "syncing": "Synkroniserer",
+      "offline": "Offline"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "Kunne ikke gemme pin-koden",
@@ -108,7 +110,9 @@
       "issuedBy": "Udstedt af: {{issuer}}",
       "validUntil": "Gyldig indtil: {{value}}",
       "checkThatThisKeyMatches": "Tjek, at denne nøgle matcher den på din server, før du fastgør den.",
-      "pasteTheBase64Sha256Of": "Indsæt base64-sha256 af serverens offentlige nøgle, som openssl udskriver den."
+      "pasteTheBase64Sha256Of": "Indsæt base64-sha256 af serverens offentlige nøgle, som openssl udskriver den.",
+      "key": "Nøgle: {{pin}}",
+      "selfSigned": "Selvsigneret"
     },
     "proxySettings": {
       "proxySettingsSaved": "Proxy-indstillinger gemt",
@@ -1611,7 +1615,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "Færdig",
       "rejected": "Afvist",
       "approvals": "Godkendelser",
       "nothingIsWaiting": "Intet venter",
@@ -1663,7 +1666,6 @@
       "undo": "Fortryd",
       "cancelled": "Afbrydt",
       "itAlreadyFinished": "Den er allerede færdig",
-      "done": "Færdig",
       "runHistory": "Kørehistorik",
       "nothingHasRunYet": "Intet er kørt endnu",
       "dryRun": "Testkørsel",
@@ -1729,6 +1731,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "Brugernavn",
+      "usernameOptional": "Brugernavn (valgfrit)",
       "password": "Adgangskode",
       "unchangedIfBlank": "Uændret, hvis tomt",
       "port": "Port",
@@ -1886,7 +1890,6 @@
       "mainPid": "Hoved-PID",
       "activeSince": "Aktiv siden",
       "unitFile": "Enhedsfil",
-      "notSet": "[ikke indstillet]",
       "description": "Beskrivelse",
       "memory": "Hukommelse",
       "restarts": "Genstarte",
@@ -1987,7 +1990,8 @@
       "thatIsNotAValid": "Det er ikke en gyldig JSON-fil",
       "theFileNeedsASnippets": "Filen skal indeholde en liste over snippets eller mapper",
       "snippetNameAndContentAre": "Snippet {{value}}: navn og indhold er påkrævet",
-      "folder": "Mappe {{name}}: {{value}}"
+      "folder": "Mappe {{name}}: {{value}}",
+      "summary": "{{imported}} tilføjet, {{updated}} opdateret, {{skipped}} sprunget over, {{failed}} mislykket"
     }
   },
   "terminal": {
@@ -3882,7 +3886,8 @@
       "thatPassphraseDoesnTOpen": "Den adgangskode åbner ikke denne nøgle.",
       "thisDoesnTLookLike": "Dette ligner ikke en privat nøgle.",
       "loadedAndChangedItTo": "Indlæst {{name}} og ændret til OpenSSH-format",
-      "loadedItNeedsItsPassphrase": "Indlæst {{name}}. Den kræver adgangskode for at oprette forbindelse"
+      "loadedItNeedsItsPassphrase": "Indlæst {{name}}. Den kræver adgangskode for at oprette forbindelse",
+      "loaded": "{{name}} indlæst"
     },
     "ago": {
       "justNow": "lige nu",

@@ -84,7 +84,9 @@
       "eachServerKeepsItsOwn": "Vsak strežnik na tej napravi {{deviceWord}} hrani svoje gostitelje, poverilnice in nastavitve.",
       "signedIn": "Prijavljen",
       "signedOut": "Odjava",
-      "syncedCopy": "Usklajen kopija"
+      "syncedCopy": "Usklajen kopija",
+      "syncing": "Sinhroniziranje",
+      "offline": "Brez povezave"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "Koda ni bila shranjena",
@@ -108,7 +110,9 @@
       "issuedBy": "Izdal: {{issuer}}",
       "validUntil": "Veljavno do: {{value}}",
       "checkThatThisKeyMatches": "Preverite, ali se ta ključ ujema s ključem na vašem strežniku, preden ga zaklenete.",
-      "pasteTheBase64Sha256Of": "Prilepite base64 sha256 javnega ključa strežnika, kot ga npr. izpiše openssl."
+      "pasteTheBase64Sha256Of": "Prilepite base64 sha256 javnega ključa strežnika, kot ga npr. izpiše openssl.",
+      "key": "Ključ: {{pin}}",
+      "selfSigned": "Samopodpisan"
     },
     "proxySettings": {
       "proxySettingsSaved": "Nastavitve proxyja so shranjene",
@@ -1633,7 +1637,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "Končano",
       "rejected": "Zavrnjeno",
       "approvals": "Odobritve",
       "nothingIsWaiting": "Nič ne čaka",
@@ -1685,7 +1688,6 @@
       "undo": "Razveljavi",
       "cancelled": "Preklicano",
       "itAlreadyFinished": "Je že končano",
-      "done": "Končano",
       "runHistory": "Zgodovina izvajanja",
       "nothingHasRunYet": "Še ni bilo izvedenih dejanj",
       "dryRun": "Suho testiranje",
@@ -1751,6 +1753,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "Uporabniško ime",
+      "usernameOptional": "Uporabniško ime (izbirno)",
       "password": "Geslo",
       "unchangedIfBlank": "Neopazno, če je prazno",
       "port": "Vrata",
@@ -1908,7 +1912,6 @@
       "mainPid": "Glavni PID",
       "activeSince": "Aktiven od",
       "unitFile": "Datoteka enote",
-      "notSet": "[ni nastavljeno]",
       "description": "Opis",
       "memory": "Pomnilnik",
       "restarts": "Ponovni zagoni",
@@ -2013,7 +2016,8 @@
       "thatIsNotAValid": "To ni veljavna JSON datoteka",
       "theFileNeedsASnippets": "Datoteka mora vsebovati seznam utripkov ali map",
       "snippetNameAndContentAre": "Utripek {{value}}: ime in vsebina sta obvezna",
-      "folder": "Mapa {{name}}: {{value}}"
+      "folder": "Mapa {{name}}: {{value}}",
+      "summary": "{{imported}} dodanih, {{updated}} posodobljenih, {{skipped}} preskočenih, {{failed}} neuspešnih"
     }
   },
   "terminal": {
@@ -3942,7 +3946,8 @@
       "thatPassphraseDoesnTOpen": "To geslo ne odklene tega ključa.",
       "thisDoesnTLookLike": "To ne izgleda kot zasebni ključ.",
       "loadedAndChangedItTo": "Naloženo {{name}} in spremenjeno v format OpenSSH",
-      "loadedItNeedsItsPassphrase": "Naloženo {{name}}. Za povezavo potrebuje geslo"
+      "loadedItNeedsItsPassphrase": "Naloženo {{name}}. Za povezavo potrebuje geslo",
+      "loaded": "Naloženo {{name}}"
     },
     "ago": {
       "justNow": "pravkar",

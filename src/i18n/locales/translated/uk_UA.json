@@ -84,7 +84,9 @@
       "eachServerKeepsItsOwn": "Кожен сервер зберігає власні хости, облікові дані та налаштування на цьому {{deviceWord}}.",
       "signedIn": "Увійдено",
       "signedOut": "Вийшли",
-      "syncedCopy": "Синхронізована копія"
+      "syncedCopy": "Синхронізована копія",
+      "syncing": "Синхронізація",
+      "offline": "Не в мережі"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "Не вдалося зберегти пін",
@@ -108,7 +110,9 @@
       "issuedBy": "Видано від: {{issuer}}",
       "validUntil": "Дійсний до: {{value}}",
       "checkThatThisKeyMatches": "Перевірте, чи цей ключ збігається з тим, що на вашому сервері, перш ніж закріплювати його.",
-      "pasteTheBase64Sha256Of": "Вставте base64 sha256 відкритого ключа сервера, як його виводить openssl."
+      "pasteTheBase64Sha256Of": "Вставте base64 sha256 відкритого ключа сервера, як його виводить openssl.",
+      "key": "Ключ: {{pin}}",
+      "selfSigned": "Власноруч підписаний"
     },
     "proxySettings": {
       "proxySettingsSaved": "Налаштування проксі збережено",
@@ -1633,7 +1637,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "Готово",
       "rejected": "Відхилено",
       "approvals": "Затвердження",
       "nothingIsWaiting": "Нічого не очікує",
@@ -1685,7 +1688,6 @@
       "undo": "Скасувати",
       "cancelled": "Скасовано",
       "itAlreadyFinished": "Вже завершено",
-      "done": "Готово",
       "runHistory": "Історія запусків",
       "nothingHasRunYet": "Ще нічого не запускалося",
       "dryRun": "Тестовий запуск",
@@ -1751,6 +1753,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "Ім'я користувача",
+      "usernameOptional": "Ім'я користувача (необов'язково)",
       "password": "Пароль",
       "unchangedIfBlank": "Не змінюється, якщо порожнє",
       "port": "Порт",
@@ -1908,7 +1912,6 @@
       "mainPid": "Основний PID",
       "activeSince": "Активна з",
       "unitFile": "Файл одиниці",
-      "notSet": "[не встановлено]",
       "description": "Опис",
       "memory": "Пам'ять",
       "restarts": "Перезапуски",
@@ -2013,7 +2016,8 @@
       "thatIsNotAValid": "Це не є дійсним JSON-файлом",
       "theFileNeedsASnippets": "Файл має містити список сніпетів або папок",
       "snippetNameAndContentAre": "Сніпет {{value}}: назва та вміст обов'язкові",
-      "folder": "Папка {{name}}: {{value}}"
+      "folder": "Папка {{name}}: {{value}}",
+      "summary": "{{imported}} додано, {{updated}} оновлено, {{skipped}} пропущено, {{failed}} не вдалося"
     }
   },
   "terminal": {
@@ -3942,7 +3946,8 @@
       "thatPassphraseDoesnTOpen": "Ця парольна фраза не відкриває цей ключ.",
       "thisDoesnTLookLike": "Це не схоже на приватний ключ.",
       "loadedAndChangedItTo": "Завантажено {{name}} і змінено формат на OpenSSH",
-      "loadedItNeedsItsPassphrase": "Завантажено {{name}}. Для підключення потрібна парольна фраза"
+      "loadedItNeedsItsPassphrase": "Завантажено {{name}}. Для підключення потрібна парольна фраза",
+      "loaded": "Завантажено {{name}}"
     },
     "ago": {
       "justNow": "щойно",

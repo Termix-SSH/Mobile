@@ -84,7 +84,9 @@
       "eachServerKeepsItsOwn": "Fiecare server își păstrează propriile gazde, credentiale și setări pe acest {{deviceWord}}.",
       "signedIn": "forms",
       "signedOut": "Deconectat",
-      "syncedCopy": "Copie sincronizată"
+      "syncedCopy": "Copie sincronizată",
+      "syncing": "Sincronizare",
+      "offline": "Deconectat"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "Nu s-a putut salva pin-ul",
@@ -108,7 +110,9 @@
       "issuedBy": "Emitent: {{issuer}}",
       "validUntil": "Valabil până la: {{value}}",
       "checkThatThisKeyMatches": "Verifică dacă această cheie corespunde cu cea de pe server înainte de a o fixa.",
-      "pasteTheBase64Sha256Of": "Lipește hash-ul sha256 în format base64 al cheii publice a serverului, așa cum îl afișează openssl."
+      "pasteTheBase64Sha256Of": "Lipește hash-ul sha256 în format base64 al cheii publice a serverului, așa cum îl afișează openssl.",
+      "key": "Cheie: {{pin}}",
+      "selfSigned": "Auto-semnat"
     },
     "proxySettings": {
       "proxySettingsSaved": "Setările proxy au fost salvate",
@@ -1622,7 +1626,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "Finalizat",
       "rejected": "Respinse",
       "approvals": "Aprobari",
       "nothingIsWaiting": "Nu așteaptă nimic",
@@ -1674,7 +1677,6 @@
       "undo": "Anulează",
       "cancelled": "Anulată",
       "itAlreadyFinished": "S-a finalizat deja",
-      "done": "Finalizat",
       "runHistory": "Istoric execuții",
       "nothingHasRunYet": "Nimic nu a fost executat încă",
       "dryRun": "Execuție de test",
@@ -1740,6 +1742,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "Nume utilizator",
+      "usernameOptional": "Nume utilizator (opțional)",
       "password": "Parolă",
       "unchangedIfBlank": "Neschimbat dacă este gol",
       "port": "Port",
@@ -1897,7 +1901,6 @@
       "mainPid": "PID principal",
       "activeSince": "Activ din",
       "unitFile": "Fișier unitate",
-      "notSet": "[nesetat]",
       "description": "Descriere",
       "memory": "Memorie",
       "restarts": "Reporniri",
@@ -2000,7 +2003,8 @@
       "thatIsNotAValid": "Acesta nu este un fișier JSON valid",
       "theFileNeedsASnippets": "Fișierul necesită o listă de fragmente sau dosare",
       "snippetNameAndContentAre": "Fragment {{value}}: numele și conținutul sunt obligatorii",
-      "folder": "Dosar {{name}}: {{value}}"
+      "folder": "Dosar {{name}}: {{value}}",
+      "summary": "{{imported}} adăugat(e), {{updated}} actualizat(e), {{skipped}} ignorat(e), {{failed}} eșuat(e)"
     }
   },
   "terminal": {
@@ -3912,7 +3916,8 @@
       "thatPassphraseDoesnTOpen": "Această parolă nu deblochează această cheie.",
       "thisDoesnTLookLike": "Acesta nu pare a fi o cheie privată.",
       "loadedAndChangedItTo": "Am încărcat {{name}} și am convertit-o în format OpenSSH",
-      "loadedItNeedsItsPassphrase": "Am încărcat {{name}}. Are nevoie de parola ei pentru a se conecta"
+      "loadedItNeedsItsPassphrase": "Am încărcat {{name}}. Are nevoie de parola ei pentru a se conecta",
+      "loaded": "{{name}} încărcat"
     },
     "ago": {
       "justNow": "acum",

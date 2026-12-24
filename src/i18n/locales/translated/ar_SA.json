@@ -84,7 +84,9 @@
       "eachServerKeepsItsOwn": "تحتفظ كل خادم بقائمتها الخاصة من المضيفين، بيانات الاعتماد والإعدادات على هذا {{deviceWord}}.",
       "signedIn": "تم تسجيل الدخول",
       "signedOut": "تم تسجيل الخروج",
-      "syncedCopy": "نسخة متزامنة"
+      "syncedCopy": "نسخة متزامنة",
+      "syncing": "جارٍ المزامنة",
+      "offline": "غير متصل"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "تعذر حفظ الرمز",
@@ -108,7 +110,9 @@
       "issuedBy": "مصدرة من: {{issuer}}",
       "validUntil": "صالحة حتى: {{value}}",
       "checkThatThisKeyMatches": "تحقق من أن هذا المفتاح يطابق الموجود على خادمك قبل تثبيته.",
-      "pasteTheBase64Sha256Of": "الصق قيمة base64 sha256 للمفتاح العام للخادم، كما يطبعها openssl."
+      "pasteTheBase64Sha256Of": "الصق قيمة base64 sha256 للمفتاح العام للخادم، كما يطبعها openssl.",
+      "key": "المفتاح: {{pin}}",
+      "selfSigned": "مُوقَّع ذاتيًا"
     },
     "proxySettings": {
       "proxySettingsSaved": "تم حفظ إعدادات الوكيل",
@@ -1655,7 +1659,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "تم",
       "rejected": "مرفوض",
       "approvals": "الموافقات",
       "nothingIsWaiting": "لا يوجد شيء في الانتظار",
@@ -1707,7 +1710,6 @@
       "undo": "تراجع",
       "cancelled": "ملغي",
       "itAlreadyFinished": "لقد انتهى بالفعل",
-      "done": "تم",
       "runHistory": "سجل التنفيذ",
       "nothingHasRunYet": "لم يتم تنفيذ أي شيء بعد",
       "dryRun": "تشغيل تجريبي",
@@ -1773,6 +1775,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "اسم المستخدم",
+      "usernameOptional": "اسم المستخدم (اختياري)",
       "password": "كلمة المرور",
       "unchangedIfBlank": "يبقى دون تغيير إذا كان فارغاً",
       "port": "المنفذ",
@@ -1930,7 +1934,6 @@
       "mainPid": "معرف العملية الرئيسي",
       "activeSince": "نشط منذ",
       "unitFile": "ملف الوحدة",
-      "notSet": "[غير مضبوط]",
       "description": "الوصف",
       "memory": "الذاكرة",
       "restarts": "إعادة التشغيل",
@@ -2039,7 +2042,8 @@
       "thatIsNotAValid": "هذا ليس ملف JSON صالح",
       "theFileNeedsASnippets": "يحتاج الملف إلى قائمة بالمقتطفات أو المجلدات",
       "snippetNameAndContentAre": "المقتطف {{value}}: الاسم والمحتوى مطلوبان",
-      "folder": "المجلد {{name}}: {{value}}"
+      "folder": "المجلد {{name}}: {{value}}",
+      "summary": "تمت إضافة {{imported}}، وتحديث {{updated}}، وتخطي {{skipped}}، وفشل {{failed}}"
     }
   },
   "terminal": {
@@ -4002,7 +4006,8 @@
       "thatPassphraseDoesnTOpen": "هذه العبارة لا تفتح هذا المفتاح.",
       "thisDoesnTLookLike": "هذا لا يبدو كمفتاح خاص.",
       "loadedAndChangedItTo": "تم تحميل {{name}} وتغييره إلى تنسيق OpenSSH",
-      "loadedItNeedsItsPassphrase": "تم تحميل {{name}}. يحتاج إلى عبارة المرور للاتصال"
+      "loadedItNeedsItsPassphrase": "تم تحميل {{name}}. يحتاج إلى عبارة المرور للاتصال",
+      "loaded": "تم تحميل {{name}}"
     },
     "ago": {
       "justNow": "الآن",

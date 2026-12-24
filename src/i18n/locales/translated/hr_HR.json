@@ -84,7 +84,9 @@
       "eachServerKeepsItsOwn": "Svaki poslužitelj čuva svoje vlastite hostove, vjerodajnice i postavke na ovom {{deviceWord}}.",
       "signedIn": "Prijavljen",
       "signedOut": "Odjava",
-      "syncedCopy": "Sinkronizirana kopija"
+      "syncedCopy": "Sinkronizirana kopija",
+      "syncing": "Sinkroniziranje",
+      "offline": "Van mreže"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "Nije moguće spremiti pin",
@@ -108,7 +110,9 @@
       "issuedBy": "Izdano od: {{issuer}}",
       "validUntil": "Važeće do: {{value}}",
       "checkThatThisKeyMatches": "Provjeri odgovara li ovaj ključ onome na tvom poslužitelju prije nego ga fiksiraš.",
-      "pasteTheBase64Sha256Of": "Zalijepi base64 sha256 javnog ključa poslužitelja, onako kako ga openssl ispisuje."
+      "pasteTheBase64Sha256Of": "Zalijepi base64 sha256 javnog ključa poslužitelja, onako kako ga openssl ispisuje.",
+      "key": "Ključ: {{pin}}",
+      "selfSigned": "Samopotpisano"
     },
     "proxySettings": {
       "proxySettingsSaved": "Postavke proxyja su spremljene",
@@ -1622,7 +1626,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "Gotovo",
       "rejected": "Odbijeno",
       "approvals": "Odobrenja",
       "nothingIsWaiting": "Ništa ne čeka",
@@ -1674,7 +1677,6 @@
       "undo": "Poništi",
       "cancelled": "Otkazano",
       "itAlreadyFinished": "Već je završilo",
-      "done": "Gotovo",
       "runHistory": "Povijest pokretanja",
       "nothingHasRunYet": "Još ništa nije pokrenuto",
       "dryRun": "Probni pokretaj",
@@ -1740,6 +1742,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "Korisničko ime",
+      "usernameOptional": "Korisničko ime (opcionalno)",
       "password": "Lozinka",
       "unchangedIfBlank": "Nepromijenjeno ako je prazno",
       "port": "Port",
@@ -1897,7 +1901,6 @@
       "mainPid": "Glavni PID",
       "activeSince": "Aktivan od",
       "unitFile": "Datoteka jedinice",
-      "notSet": "[nije postavljeno]",
       "description": "Opis",
       "memory": "Memorija",
       "restarts": "Ponovna pokretanja",
@@ -2000,7 +2003,8 @@
       "thatIsNotAValid": "To nije valjana JSON datoteka",
       "theFileNeedsASnippets": "Datoteka mora sadržavati popis iscijecaka ili mapa",
       "snippetNameAndContentAre": "Iscijecak {{value}}: ime i sadržaj su obavezni",
-      "folder": "Mapa {{name}}: {{value}}"
+      "folder": "Mapa {{name}}: {{value}}",
+      "summary": "{{imported}} dodano, {{updated}} ažurirano, {{skipped}} preskočeno, {{failed}} neuspješno"
     }
   },
   "terminal": {
@@ -3912,7 +3916,8 @@
       "thatPassphraseDoesnTOpen": "Ta lozinka ne otvara ovaj ključ.",
       "thisDoesnTLookLike": "Ovo ne izgleda kao privatni ključ.",
       "loadedAndChangedItTo": "Učitano {{name}} i pretvoreno u OpenSSH format",
-      "loadedItNeedsItsPassphrase": "Učitano {{name}}. Potrebna je lozinka za povezivanje"
+      "loadedItNeedsItsPassphrase": "Učitano {{name}}. Potrebna je lozinka za povezivanje",
+      "loaded": "Učitano {{name}}"
     },
     "ago": {
       "justNow": "upravo sada",

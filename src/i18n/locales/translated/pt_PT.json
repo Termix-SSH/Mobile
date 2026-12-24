@@ -84,7 +84,9 @@
       "eachServerKeepsItsOwn": "Cada servidor mantém os seus próprios hosts, credenciais e definições neste {{deviceWord}}.",
       "signedIn": "Sessão iniciada",
       "signedOut": "Sessão terminada",
-      "syncedCopy": "Cópia sincronizada"
+      "syncedCopy": "Cópia sincronizada",
+      "syncing": "A sincronizar",
+      "offline": "Offline"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "Não foi possível guardar o pin",
@@ -108,7 +110,9 @@
       "issuedBy": "Emitido por: {{issuer}}",
       "validUntil": "Válido até: {{value}}",
       "checkThatThisKeyMatches": "Verifique se esta chave corresponde à do seu servidor antes de a fixar.",
-      "pasteTheBase64Sha256Of": "Cole o base64 sha256 da chave pública do servidor, como o openssl a imprime."
+      "pasteTheBase64Sha256Of": "Cole o base64 sha256 da chave pública do servidor, como o openssl a imprime.",
+      "key": "Chave: {{pin}}",
+      "selfSigned": "Auto-assinado"
     },
     "proxySettings": {
       "proxySettingsSaved": "Definições de proxy guardadas",
@@ -1622,7 +1626,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "Concluído",
       "rejected": "Rejeitado",
       "approvals": "Aprovações",
       "nothingIsWaiting": "Nada está à espera",
@@ -1674,7 +1677,6 @@
       "undo": "Desfazer",
       "cancelled": "Cancelado",
       "itAlreadyFinished": "Já terminou",
-      "done": "Concluído",
       "runHistory": "Histórico de execuções",
       "nothingHasRunYet": "Nada foi executado ainda",
       "dryRun": "Execução de teste",
@@ -1740,6 +1742,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "Nome de utilizador",
+      "usernameOptional": "Nome de utilizador (opcional)",
       "password": "Palavra-passe",
       "unchangedIfBlank": "Sem alterações se vazio",
       "port": "Porta",
@@ -1897,7 +1901,6 @@
       "mainPid": "PID principal",
       "activeSince": "Ativo desde",
       "unitFile": "Ficheiro de unidade",
-      "notSet": "[não definido]",
       "description": "Descrição",
       "memory": "Memória",
       "restarts": "Reinícios",
@@ -2000,7 +2003,8 @@
       "thatIsNotAValid": "Isto não é um ficheiro JSON válido",
       "theFileNeedsASnippets": "O ficheiro precisa de uma lista de snippets ou pastas",
       "snippetNameAndContentAre": "Snippet {{value}}: nome e conteúdo são obrigatórios",
-      "folder": "Pasta {{name}}: {{value}}"
+      "folder": "Pasta {{name}}: {{value}}",
+      "summary": "{{imported}} adicionados, {{updated}} atualizados, {{skipped}} ignorados, {{failed}} falharam"
     }
   },
   "terminal": {
@@ -3912,7 +3916,8 @@
       "thatPassphraseDoesnTOpen": "Essa frase de passe não desbloqueia esta chave.",
       "thisDoesnTLookLike": "Isto não parece ser uma chave privada.",
       "loadedAndChangedItTo": "Carregado {{name}} e convertido para o formato OpenSSH",
-      "loadedItNeedsItsPassphrase": "Carregado {{name}}. É necessária a sua frase de passe para ligar"
+      "loadedItNeedsItsPassphrase": "Carregado {{name}}. É necessária a sua frase de passe para ligar",
+      "loaded": "{{name}} carregado"
     },
     "ago": {
       "justNow": "agora mesmo",

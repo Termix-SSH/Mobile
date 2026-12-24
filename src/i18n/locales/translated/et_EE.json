@@ -84,7 +84,9 @@
       "eachServerKeepsItsOwn": "Iga server säilitab sellel {{deviceWord}} oma peremeasarvutid, sisselogimisandmed ja seaded.",
       "signedIn": "Sisselogitud",
       "signedOut": "Logitudud välja",
-      "syncedCopy": "Sünkroonitud koopia"
+      "syncedCopy": "Sünkroonitud koopia",
+      "syncing": "Sünkroonimine",
+      "offline": "Võrguühenduseta"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "Pinnit ei õnnestunud salvestada",
@@ -108,7 +110,9 @@
       "issuedBy": "Väljaandja: {{issuer}}",
       "validUntil": "Kehtiv kuni: {{value}}",
       "checkThatThisKeyMatches": "Veendu, et see võti ühtib sinu serveri omaga, enne kui selle kinnitad.",
-      "pasteTheBase64Sha256Of": "Kleepi serveri avaliku võtme base64 sha256 väärtus, nagu openssl seda kuvab."
+      "pasteTheBase64Sha256Of": "Kleepi serveri avaliku võtme base64 sha256 väärtus, nagu openssl seda kuvab.",
+      "key": "Võti: {{pin}}",
+      "selfSigned": "Isesertifitseeritud"
     },
     "proxySettings": {
       "proxySettingsSaved": "Proksiseaded salvestatud",
@@ -1611,7 +1615,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "Valmis",
       "rejected": "Tagasi lükatud",
       "approvals": "Kinnitused",
       "nothingIsWaiting": "Midagi ei oota",
@@ -1663,7 +1666,6 @@
       "undo": "Võta tagasi",
       "cancelled": "Tühistatud",
       "itAlreadyFinished": "See on juba lõpetatud",
-      "done": "Valmis",
       "runHistory": "Käivituse ajalugu",
       "nothingHasRunYet": "Midagi pole veel käivitatud",
       "dryRun": "Testkäik",
@@ -1729,6 +1731,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "Kasutajanimi",
+      "usernameOptional": "Kasutajanimi (valikuline)",
       "password": "Parool",
       "unchangedIfBlank": "Tühi jättes ei muutu",
       "port": "Port",
@@ -1886,7 +1890,6 @@
       "mainPid": "Põhiprotsessi ID",
       "activeSince": "Aktiivne alates",
       "unitFile": "Ühiku fail",
-      "notSet": "[määramata]",
       "description": "Kirjeldus",
       "memory": "Mälu",
       "restarts": "Taaskäivitused",
@@ -1987,7 +1990,8 @@
       "thatIsNotAValid": "See ei ole kehtiv JSON-fail",
       "theFileNeedsASnippets": "Failis peab olema koodilõikude või kaustade nimekiri",
       "snippetNameAndContentAre": "Koodilõik {{value}}: nimi ja sisu on kohustuslikud",
-      "folder": "Kaust {{name}}: {{value}}"
+      "folder": "Kaust {{name}}: {{value}}",
+      "summary": "{{imported}} lisatud, {{updated}} uuendatud, {{skipped}} vahele jäetud, {{failed}} ebaõnnestunud"
     }
   },
   "terminal": {
@@ -3882,7 +3886,8 @@
       "thatPassphraseDoesnTOpen": "See parool ei ava seda võtit.",
       "thisDoesnTLookLike": "See ei näe välja nagu privaatne võti.",
       "loadedAndChangedItTo": "Laadisin {{name}} ja muutsin selle OpenSSH vormingusse",
-      "loadedItNeedsItsPassphrase": "Laadisin {{name}}. Ühendumiseks on vaja selle parooli"
+      "loadedItNeedsItsPassphrase": "Laadisin {{name}}. Ühendumiseks on vaja selle parooli",
+      "loaded": "{{name}} laaditud"
     },
     "ago": {
       "justNow": "just nüüd",

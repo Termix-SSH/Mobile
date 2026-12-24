@@ -84,7 +84,9 @@
       "eachServerKeepsItsOwn": "Cada servidor mantiene sus propios hosts, credenciales y configuraciones en este {{deviceWord}}.",
       "signedIn": "Sesión iniciada",
       "signedOut": "Cierre de sesión",
-      "syncedCopy": "Copia sincronizada"
+      "syncedCopy": "Copia sincronizada",
+      "syncing": "Sincronizando",
+      "offline": "Sin conexión"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "No se ha podido guardar el pin",
@@ -108,7 +110,9 @@
       "issuedBy": "Emitido por: {{issuer}}",
       "validUntil": "Válido hasta: {{value}}",
       "checkThatThisKeyMatches": "Comprueba que esta clave coincide con la de tu servidor antes de fijarla.",
-      "pasteTheBase64Sha256Of": "Pega el hash sha256 en base64 de la clave pública del servidor, como lo imprime openssl."
+      "pasteTheBase64Sha256Of": "Pega el hash sha256 en base64 de la clave pública del servidor, como lo imprime openssl.",
+      "key": "Clave: {{pin}}",
+      "selfSigned": "Autofirmado"
     },
     "proxySettings": {
       "proxySettingsSaved": "Configuración del proxy guardada",
@@ -1622,7 +1626,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "Hecho",
       "rejected": "Rechazado",
       "approvals": "Aprobaciones",
       "nothingIsWaiting": "Nada está pendiente",
@@ -1674,7 +1677,6 @@
       "undo": "Deshacer",
       "cancelled": "Cancelado",
       "itAlreadyFinished": "Ya ha terminado",
-      "done": "Hecho",
       "runHistory": "Historial de ejecuciones",
       "nothingHasRunYet": "Aún no se ha ejecutado nada",
       "dryRun": "Ejecución de prueba",
@@ -1740,6 +1742,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "Nombre de usuario",
+      "usernameOptional": "Nombre de usuario (opcional)",
       "password": "Contraseña",
       "unchangedIfBlank": "Sin cambios si está vacío",
       "port": "Puerto",
@@ -1897,7 +1901,6 @@
       "mainPid": "PID principal",
       "activeSince": "Activo desde",
       "unitFile": "Archivo de unidad",
-      "notSet": "[no establecido]",
       "description": "Descripción",
       "memory": "Memoria",
       "restarts": "Reinicios",
@@ -2000,7 +2003,8 @@
       "thatIsNotAValid": "Ese no es un archivo JSON válido",
       "theFileNeedsASnippets": "El archivo necesita una lista de fragmentos o carpetas",
       "snippetNameAndContentAre": "Fragmento {{value}}: se requiere nombre y contenido",
-      "folder": "Carpeta {{name}}: {{value}}"
+      "folder": "Carpeta {{name}}: {{value}}",
+      "summary": "{{imported}} añadidos, {{updated}} actualizados, {{skipped}} omitidos, {{failed}} fallidos"
     }
   },
   "terminal": {
@@ -3912,7 +3916,8 @@
       "thatPassphraseDoesnTOpen": "Esa frase de paso no abre esta clave.",
       "thisDoesnTLookLike": "Esto no parece una clave privada.",
       "loadedAndChangedItTo": "Se ha cargado {{name}} y se ha convertido al formato OpenSSH",
-      "loadedItNeedsItsPassphrase": "Se ha cargado {{name}}. Necesita su frase de paso para conectarse"
+      "loadedItNeedsItsPassphrase": "Se ha cargado {{name}}. Necesita su frase de paso para conectarse",
+      "loaded": "{{name}} cargado"
     },
     "ago": {
       "justNow": "ahora mismo",

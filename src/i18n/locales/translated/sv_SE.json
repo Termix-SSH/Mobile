@@ -84,7 +84,9 @@
       "eachServerKeepsItsOwn": "Varje server har sina egna värdar, inloggningsuppgifter och inställningar på denna {{deviceWord}}.",
       "signedIn": "Inloggad",
       "signedOut": "Utloggad",
-      "syncedCopy": "Synkroniserad kopia"
+      "syncedCopy": "Synkroniserad kopia",
+      "syncing": "Synkroniserar",
+      "offline": "Nedkopplad"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "Kunde inte spara pinnen",
@@ -108,7 +110,9 @@
       "issuedBy": "Utfärdad av: {{issuer}}",
       "validUntil": "Giltig till: {{value}}",
       "checkThatThisKeyMatches": "Kontrollera att denna nyckel matchar den på din server innan du fäster den.",
-      "pasteTheBase64Sha256Of": "Klistra in base64-sha256 för serverns offentliga nyckel, som openssl skriver ut den."
+      "pasteTheBase64Sha256Of": "Klistra in base64-sha256 för serverns offentliga nyckel, som openssl skriver ut den.",
+      "key": "Nyckel: {{pin}}",
+      "selfSigned": "Självsignerad"
     },
     "proxySettings": {
       "proxySettingsSaved": "Proxyinställningar sparade",
@@ -1611,7 +1615,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "Klar",
       "rejected": "Avvisad",
       "approvals": "Godkännanden",
       "nothingIsWaiting": "Inget väntar",
@@ -1663,7 +1666,6 @@
       "undo": "Ångra",
       "cancelled": "Avbruten",
       "itAlreadyFinished": "Den är redan klar",
-      "done": "Klar",
       "runHistory": "Körhistorik",
       "nothingHasRunYet": "Inget har körts ännu",
       "dryRun": "Testkörning",
@@ -1729,6 +1731,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "Användarnamn",
+      "usernameOptional": "Användarnamn (valfritt)",
       "password": "Lösenord",
       "unchangedIfBlank": "Oförändrad om tomt",
       "port": "Port",
@@ -1886,7 +1890,6 @@
       "mainPid": "Huvud-PID",
       "activeSince": "Aktiv sedan",
       "unitFile": "Enhetsfil",
-      "notSet": "[inte inställt]",
       "description": "Beskrivning",
       "memory": "Minne",
       "restarts": "Omgstarter",
@@ -1987,7 +1990,8 @@
       "thatIsNotAValid": "Det är inte en giltig JSON-fil",
       "theFileNeedsASnippets": "Filen behöver en lista på snippets eller mappar",
       "snippetNameAndContentAre": "Snippet {{value}}: namn och innehåll krävs",
-      "folder": "Mapp {{name}}: {{value}}"
+      "folder": "Mapp {{name}}: {{value}}",
+      "summary": "{{imported}} tillagda, {{updated}} uppdaterade, {{skipped}} ignorerade, {{failed}} misslyckade"
     }
   },
   "terminal": {
@@ -3882,7 +3886,8 @@
       "thatPassphraseDoesnTOpen": "Den lösenfrasen öppnar inte den här nyckeln.",
       "thisDoesnTLookLike": "Detta ser inte ut som en privat nyckel.",
       "loadedAndChangedItTo": "Laddade {{name}} och konverterade den till OpenSSH-format",
-      "loadedItNeedsItsPassphrase": "Laddade {{name}}. Den behöver sin lösenfras för att ansluta"
+      "loadedItNeedsItsPassphrase": "Laddade {{name}}. Den behöver sin lösenfras för att ansluta",
+      "loaded": "{{name}} laddad"
     },
     "ago": {
       "justNow": "just nu",

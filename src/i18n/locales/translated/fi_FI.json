@@ -84,7 +84,9 @@
       "eachServerKeepsItsOwn": "Jokainen palvelin säilyttää omat isäntänsä, tunnistetietonsa ja asetuksensa tällä {{deviceWord}}:lla.",
       "signedIn": "Kirjautuneena sisään",
       "signedOut": "Kirjautunut ulos",
-      "syncedCopy": "Synkronoitu kopio"
+      "syncedCopy": "Synkronoitu kopio",
+      "syncing": "Synkronoidaan",
+      "offline": "Ei yhteyttä"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "Pin-koodia ei voitu tallentaa",
@@ -108,7 +110,9 @@
       "issuedBy": "Myöntäjä: {{issuer}}",
       "validUntil": "Voimassa asti: {{value}}",
       "checkThatThisKeyMatches": "Varmista, että tämä avain vastaa palvelimellasi olevaa ennen kiinnittämistä.",
-      "pasteTheBase64Sha256Of": "Liitä palvelimen julkisen avaimen base64 sha256 -muodossa, kuten openssl tulostaa sen."
+      "pasteTheBase64Sha256Of": "Liitä palvelimen julkisen avaimen base64 sha256 -muodossa, kuten openssl tulostaa sen.",
+      "key": "Avain: {{pin}}",
+      "selfSigned": "Itseallekirjoitettu"
     },
     "proxySettings": {
       "proxySettingsSaved": "Välityspalvelimen asetukset tallennettu",
@@ -1611,7 +1615,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "Valmis",
       "rejected": "Hylätty",
       "approvals": "Hyväksynnät",
       "nothingIsWaiting": "Mitään ei odota",
@@ -1663,7 +1666,6 @@
       "undo": "Peru",
       "cancelled": "Peruttu",
       "itAlreadyFinished": "Se on jo valmis",
-      "done": "Valmis",
       "runHistory": "Suoritushistoria",
       "nothingHasRunYet": "Mitään ei ole vielä suoritettu",
       "dryRun": "Kuivakäynti",
@@ -1729,6 +1731,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "Käyttäjänimi",
+      "usernameOptional": "Käyttäjänimi (valinnainen)",
       "password": "Salasana",
       "unchangedIfBlank": "Ei muutosta, jos tyhjä",
       "port": "Portti",
@@ -1886,7 +1890,6 @@
       "mainPid": "Pää-PID",
       "activeSince": "Aktiivinen alkaen",
       "unitFile": "Yksikkötiedosto",
-      "notSet": "[ei asetettu]",
       "description": "Kuvaus",
       "memory": "Muisti",
       "restarts": "Uudelleenkäynnistykset",
@@ -1987,7 +1990,8 @@
       "thatIsNotAValid": "Tämä ei ole kelvollinen JSON-tiedosto",
       "theFileNeedsASnippets": "Tiedostossa on oltava koodinpätkien tai kansioiden lista",
       "snippetNameAndContentAre": "Koodinpätkä {{value}}: nimi ja sisältö ovat pakollisia",
-      "folder": "Kansio {{name}}: {{value}}"
+      "folder": "Kansio {{name}}: {{value}}",
+      "summary": "{{imported}} lisätty, {{updated}} päivitetty, {{skipped}} ohitettu, {{failed}} epäonnistui"
     }
   },
   "terminal": {
@@ -3882,7 +3886,8 @@
       "thatPassphraseDoesnTOpen": "Tuo salasanake ei avaa tätä avainta.",
       "thisDoesnTLookLike": "Tämä ei näytä yksityiseltä avaimelta.",
       "loadedAndChangedItTo": "Ladattiin {{name}} ja muutettiin se OpenSSH-muotoon",
-      "loadedItNeedsItsPassphrase": "Ladattiin {{name}}. Yhteyden muodostamiseen tarvitaan sen salasanake"
+      "loadedItNeedsItsPassphrase": "Ladattiin {{name}}. Yhteyden muodostamiseen tarvitaan sen salasanake",
+      "loaded": "Ladattiin {{name}}"
     },
     "ago": {
       "justNow": "juuri nyt",

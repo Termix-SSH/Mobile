@@ -84,7 +84,9 @@
       "eachServerKeepsItsOwn": "Katrs serveris šajā {{deviceWord}} saglabā savus hostus, pieteikšanās datus un iestatījumus.",
       "signedIn": "Pieteicies",
       "signedOut": "Izrakstīts",
-      "syncedCopy": "Sinhronizēta kopija"
+      "syncedCopy": "Sinhronizēta kopija",
+      "syncing": "Sinhronizē",
+      "offline": "Bezsaistē"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "Neizdevās saglabāt atslēgu",
@@ -108,7 +110,9 @@
       "issuedBy": "Izsniedzējs: {{issuer}}",
       "validUntil": "Derīgs līdz: {{value}}",
       "checkThatThisKeyMatches": "Pirms iestatāt atslēgu, pārliecinieties, ka tā sakrīt ar to, kas ir jūsu serverī.",
-      "pasteTheBase64Sha256Of": "Ielīmējiet servera publiskās atslēgas base64 sha256 vērtību, tādu, kādu to izdrukā openssl."
+      "pasteTheBase64Sha256Of": "Ielīmējiet servera publiskās atslēgas base64 sha256 vērtību, tādu, kādu to izdrukā openssl.",
+      "key": "Atslēga: {{pin}}",
+      "selfSigned": "Pašparakstīts"
     },
     "proxySettings": {
       "proxySettingsSaved": "Starpservera iestatījumi saglabāti",
@@ -1622,7 +1626,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "Pabeigts",
       "rejected": "Noraidīts",
       "approvals": "Apstiprinājumi",
       "nothingIsWaiting": "Nekas negaida",
@@ -1674,7 +1677,6 @@
       "undo": "Atsaukt",
       "cancelled": "Atcelts",
       "itAlreadyFinished": "Tas jau ir pabeigts",
-      "done": "Pabeigts",
       "runHistory": "Palaist vēsture",
       "nothingHasRunYet": "Vēl nekas nav palaists",
       "dryRun": "Testa palaidšana",
@@ -1740,6 +1742,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "Lietotājvārds",
+      "usernameOptional": "Lietotājvārds (neobligāts)",
       "password": "Parole",
       "unchangedIfBlank": "Ja tukšs, netiek mainīts",
       "port": "Ports",
@@ -1897,7 +1901,6 @@
       "mainPid": "Galvenais PID",
       "activeSince": "Aktīvs kopš",
       "unitFile": "Vienības fails",
-      "notSet": "[nav iestatīts]",
       "description": "Apraksts",
       "memory": "Atmiņa",
       "restarts": "Pārlāpīšanas",
@@ -2000,7 +2003,8 @@
       "thatIsNotAValid": "Tas nav derīgs JSON fails",
       "theFileNeedsASnippets": "Failam ir nepieciešams koda fragmentu vai mapju saraksts",
       "snippetNameAndContentAre": "Koda fragments {{value}}: nosaukums un saturs ir obligāti",
-      "folder": "Mape {{name}}: {{value}}"
+      "folder": "Mape {{name}}: {{value}}",
+      "summary": "{{imported}} pievienoti, {{updated}} atjaunināti, {{skipped}} izlaisti, {{failed}} neizdevās"
     }
   },
   "terminal": {
@@ -3912,7 +3916,8 @@
       "thatPassphraseDoesnTOpen": "Šī parole neatbloķē šo atslēgu.",
       "thisDoesnTLookLike": "Šis neizskatās kā privātā atslēga.",
       "loadedAndChangedItTo": "Ielādēts {{name}} un pārvērsts OpenSSH formātā",
-      "loadedItNeedsItsPassphrase": "Ielādēts {{name}}. Savienojumam nepieciešama tā parolas frāze"
+      "loadedItNeedsItsPassphrase": "Ielādēts {{name}}. Savienojumam nepieciešama tā parolas frāze",
+      "loaded": "Ielādēts {{name}}"
     },
     "ago": {
       "justNow": "tikko",

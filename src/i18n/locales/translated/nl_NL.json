@@ -84,7 +84,9 @@
       "eachServerKeepsItsOwn": "Elke server bewaart zijn eigen hosts, referenties en instellingen op dit {{deviceWord}}.",
       "signedIn": "Aangemeld",
       "signedOut": "Uitgelogd",
-      "syncedCopy": "Gesynchroniseerde kopie"
+      "syncedCopy": "Gesynchroniseerde kopie",
+      "syncing": "Synchroniseren",
+      "offline": "Offline"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "Kon de pin niet opslaan",
@@ -108,7 +110,9 @@
       "issuedBy": "Uitgegeven door: {{issuer}}",
       "validUntil": "Geldig tot: {{value}}",
       "checkThatThisKeyMatches": "Controleer of deze sleutel overeenkomt met die op je server voordat je hem pind.",
-      "pasteTheBase64Sha256Of": "Plak de base64 sha256 van de openbare sleutel van de server, zoals openssl die afdrukt."
+      "pasteTheBase64Sha256Of": "Plak de base64 sha256 van de openbare sleutel van de server, zoals openssl die afdrukt.",
+      "key": "Sleutel: {{pin}}",
+      "selfSigned": "Zelfondertekend"
     },
     "proxySettings": {
       "proxySettingsSaved": "Proxy-instellingen opgeslagen",
@@ -1611,7 +1615,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "Klaar",
       "rejected": "Geweigerd",
       "approvals": "Goedkeuringen",
       "nothingIsWaiting": "Er wacht niets",
@@ -1663,7 +1666,6 @@
       "undo": "Ongedaan maken",
       "cancelled": "Geannuleerd",
       "itAlreadyFinished": "Het is al afgerond",
-      "done": "Klaar",
       "runHistory": "Uitvoeringsgeschiedenis",
       "nothingHasRunYet": "Er is nog niets uitgevoerd",
       "dryRun": "Proefrun",
@@ -1729,6 +1731,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "Gebruikersnaam",
+      "usernameOptional": "Gebruikersnaam (optioneel)",
       "password": "Wachtwoord",
       "unchangedIfBlank": "Ongewijzigd als leeg",
       "port": "Poort",
@@ -1886,7 +1890,6 @@
       "mainPid": "Hoofd-PID",
       "activeSince": "Actief sinds",
       "unitFile": "Unit-bestand",
-      "notSet": "[niet ingesteld]",
       "description": "Beschrijving",
       "memory": "Geheugen",
       "restarts": "Herstarts",
@@ -1987,7 +1990,8 @@
       "thatIsNotAValid": "Dit is geen geldig JSON-bestand",
       "theFileNeedsASnippets": "Het bestand moet een lijst met codefragmenten of mappen bevatten",
       "snippetNameAndContentAre": "Codefragment {{value}}: naam en inhoud zijn verplicht",
-      "folder": "Map {{name}}: {{value}}"
+      "folder": "Map {{name}}: {{value}}",
+      "summary": "{{imported}} toegevoegd, {{updated}} bijgewerkt, {{skipped}} overgeslagen, {{failed}} mislukt"
     }
   },
   "terminal": {
@@ -3882,7 +3886,8 @@
       "thatPassphraseDoesnTOpen": "Dit wachtwoord opent deze sleutel niet.",
       "thisDoesnTLookLike": "Dit lijkt geen privésleutel te zijn.",
       "loadedAndChangedItTo": "{{name}} geladen en omgezet naar OpenSSH-formaat",
-      "loadedItNeedsItsPassphrase": "{{name}} geladen. Het wachtwoord is nodig om verbinding te maken"
+      "loadedItNeedsItsPassphrase": "{{name}} geladen. Het wachtwoord is nodig om verbinding te maken",
+      "loaded": "{{name}} geladen"
     },
     "ago": {
       "justNow": "zojuist",
