@@ -7,7 +7,6 @@ import {
   buildHostTree,
   collectAllTags,
   collectFolderPaths,
-  collectMatchingFolderPaths,
   filterTreeByQuery,
   filtersActive,
   flattenTree,
@@ -104,23 +103,13 @@ export function useHostListView({
     expansionInitializedRef.current = true;
   }, [prefsLoaded, tree]);
 
-  // A search opens matching folders without changing the saved set.
-  const effectiveExpanded = useMemo(() => {
-    if (!q) return expandedPaths;
-    const next = new Set(expandedPaths);
-    collectMatchingFolderPaths(tree, q).forEach((p) => next.add(p));
-    return next;
-  }, [q, expandedPaths, tree]);
-
-  // A search shows every matching sub-host.
+  // A search opens every folder and host with a match, and saves nothing.
   const rows = useMemo(
     () =>
-      flattenTree(
-        visibleTree,
-        effectiveExpanded,
-        q ? NO_SELECTION : collapsedHosts,
-      ),
-    [visibleTree, effectiveExpanded, q, collapsedHosts],
+      q
+        ? flattenTree(visibleTree, new Set(collectFolderPaths(visibleTree)))
+        : flattenTree(visibleTree, expandedPaths, collapsedHosts),
+    [visibleTree, expandedPaths, q, collapsedHosts],
   );
 
   const toggleHost = useCallback((hostId: number) => {

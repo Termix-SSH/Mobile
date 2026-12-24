@@ -110,6 +110,12 @@
 - Closing a Files tab no longer leaves a login open on the host, and a dropped connection is opened again once instead of once per action
 - Text typed in the file editor while it saves stays marked as not saved
 - The file editor keeps the line ends of Windows files, and no longer opens files it would damage on save because they are not UTF-8
+- Saving a host on the phone no longer clears its SOCKS proxy, port knocking and status check settings on the server, and its color and icon reach the server
+- A copy of a host keeps its color, icon, sudo password, quick actions, SSH options and the settings of server plugins
+- A change made while the host list loads shows right away
+- Text typed in the host editor while the host still loads stays
+- The Connections list no longer asks the server every 5 seconds while another screen is open, and shows a terminal the phone opened itself as connected
+- Clearing or deleting command history says so when it fails
 
 ## 2.1.0
 

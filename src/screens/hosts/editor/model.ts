@@ -117,6 +117,17 @@ export function formFromHost(
   };
 }
 
+/** What just loaded, with the fields changed since `first` left as typed. */
+export function keepEdits<T extends object>(loaded: T, now: T, first: T): T {
+  const out = { ...loaded };
+  for (const key of Object.keys(now) as (keyof T)[]) {
+    if (JSON.stringify(now[key]) !== JSON.stringify(first[key])) {
+      out[key] = now[key];
+    }
+  }
+  return out;
+}
+
 /** Applies host defaults to a new host's form, keeping what the user typed. */
 export function applyFormDefaults(
   form: HostEditorForm,
@@ -337,7 +348,9 @@ export function payloadFromForm({
     vaultProfileId: usesCertProfile(auth) ? form.vaultProfileId : undefined,
     password: auth === "password" ? form.password : undefined,
     key: auth === "key" ? form.key : undefined,
-    keyPassword: auth === "key" ? form.keyPassword : undefined,
+    // A key that is not shown stays as it is, and so does its passphrase.
+    keyPassword:
+      auth === "key" && (form.key || !isEdit) ? form.keyPassword : undefined,
     credentialId: auth === "credential" ? form.credentialId : undefined,
     jumpHosts: form.jumpHosts.map((hostId): JumpHostData => ({ hostId })),
     enableSsh: form.enableSsh,

@@ -139,7 +139,7 @@ function Host({
       }}
       onPress={() => onPress(host)}
       onLongPress={menu}
-      accessibilityLabel={`${host.name}, ${status}`}
+      accessibilityLabel={`${host.name}, ${t(`shell.sidebar.${status}`)}`}
       accessibilityHint={
         selecting
           ? undefined

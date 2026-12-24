@@ -430,6 +430,7 @@
       "resizeThePanel": "Resize the {{title}} panel"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "Could not load the host of this tab, try again",
       "close": "Close",
       "closeAllTabs": "Close all {{count}} tabs?",
       "everySessionEnds": "Every session ends.",
@@ -2021,6 +2022,8 @@
         "typeWithoutRunning": "Type without running",
         "copy": "Copy",
         "delete": "Delete",
+        "couldNotClear": "Couldn't clear the history",
+        "couldNotDelete": "Couldn't delete the command",
         "historyCleared": "History cleared",
         "copied": "Copied"
       },
@@ -2755,6 +2758,7 @@
     "couldNotPinTheHost": "Could not pin the host",
     "deleted": "Deleted {{name}}",
     "failedToDeleteHost": "Failed to delete host",
+    "copyName": "{{name}} (copy)",
     "cloned": "Cloned {{name}}",
     "failedToCloneHost": "Failed to clone host",
     "reorderWorksWithTheDefault": "Reorder works with the Default sort and no search or filter",

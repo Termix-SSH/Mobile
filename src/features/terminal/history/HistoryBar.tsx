@@ -1,5 +1,5 @@
 import { useMemo, useState } from "react";
-import { ScrollView } from "react-native";
+import { FlatList } from "react-native";
 import * as Clipboard from "expo-clipboard";
 import { CopyIcon, PasteIcon, PlayIcon, TrashIcon } from "@/ui/icons";
 import {
@@ -15,6 +15,7 @@ import {
 } from "@/ui";
 import { useLiveList, useSessionRepositories } from "@/core/data/hooks";
 import type { SideListProps } from "@/core/features/types";
+import { toUserMessage } from "@/core/errors";
 import { showToast } from "@/utils/toast";
 import { filterHistory } from "./filter";
 import { t } from "@/i18n";
@@ -55,8 +56,14 @@ export default function HistoryBar({
       confirmLabel: t("terminal.history.historyBar.clear"),
     });
     if (!ok) return;
-    await history.clear(host).catch(() => {});
-    showToast.success(t("terminal.history.historyBar.historyCleared"));
+    try {
+      await history.clear(host);
+      showToast.success(t("terminal.history.historyBar.historyCleared"));
+    } catch (e) {
+      showToast.error(
+        toUserMessage(e, t("terminal.history.historyBar.couldNotClear")),
+      );
+    }
   };
 
   const menuFor = (command: string): MenuItem[] => [
@@ -90,7 +97,14 @@ export default function HistoryBar({
       destructive: true,
       separated: true,
       onPress: () => {
-        if (host) void history.remove(host, command).catch(() => {});
+        if (!host) return;
+        history
+          .remove(host, command)
+          .catch((e) =>
+            showToast.error(
+              toUserMessage(e, t("terminal.history.historyBar.couldNotDelete")),
+            ),
+          );
       },
     },
   ];
@@ -117,10 +131,13 @@ export default function HistoryBar({
       {list.loading ? (
         <LoadingState className="flex-1" />
       ) : (
-        <ScrollView className="flex-1" keyboardShouldPersistTaps="handled">
-          {shown.map((command) => (
+        <FlatList
+          className="flex-1"
+          keyboardShouldPersistTaps="handled"
+          data={shown}
+          keyExtractor={(command) => command}
+          renderItem={({ item: command }) => (
             <ListRow
-              key={command}
               title={
                 <Text
                   className="shrink font-mono text-normal"
@@ -135,8 +152,8 @@ export default function HistoryBar({
               )}
               menu={menuFor(command)}
             />
-          ))}
-          {shown.length === 0 ? (
+          )}
+          ListEmptyComponent={
             <EmptyState
               title={
                 query
@@ -149,8 +166,8 @@ export default function HistoryBar({
                   : t("terminal.history.historyBar.commandsYouRunOnThis")
               }
             />
-          ) : null}
-        </ScrollView>
+          }
+        />
       )}
     </>
   );

@@ -35,9 +35,11 @@ export function useHostWrites(repos: DataRepositories) {
   };
 
   const clone = async (host: SSHHost) => {
+    // Tunnels go along as tunnelConnections.
+    const { tunnels: _, ...pluginSettings } = host.pluginSettings ?? {};
     try {
       await repos.hosts.create({
-        name: `${host.name} (copy)`,
+        name: tr("hosts.copyName", { name: host.name }),
         ip: host.ip,
         port: host.port,
         username: host.username,
@@ -57,6 +59,8 @@ export function useHostWrites(repos: DataRepositories) {
         enableVnc: host.enableVnc,
         enableTelnet: host.enableTelnet,
         ...remoteFileFields(host),
+        // What features keep for a host, like its login profile.
+        pluginSettingsPatch: pluginSettings,
         enableTerminal: host.enableTerminal,
         enableTunnel: host.enableTunnel,
         enableFileManager: host.enableFileManager,
@@ -67,6 +71,12 @@ export function useHostWrites(repos: DataRepositories) {
         forceKeyboardInteractive: host.forceKeyboardInteractive,
         tunnelConnections: host.tunnelConnections ?? [],
         notes: host.notes,
+        color: host.color,
+        icon: host.icon,
+        macAddress: host.macAddress,
+        quickActions: host.quickActions,
+        sudoPassword: host.sudoPassword,
+        sshOptions: host.sshOptions,
         rdpUser: host.rdpUser,
         rdpPassword: host.rdpPassword,
         rdpDomain: host.rdpDomain,

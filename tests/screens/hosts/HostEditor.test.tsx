@@ -8,7 +8,11 @@ let mockWide = false;
 let mockToggles: any[] = [];
 const mockRepos = {
   credentials: { list: async () => [], get: async () => null },
-  hosts: { list: async () => [], get: async () => null, create: mockCreate },
+  hosts: {
+    list: async () => [],
+    get: async (_id: number): Promise<any> => null,
+    create: mockCreate,
+  },
   hostDefaults: undefined as any,
 };
 
@@ -118,4 +122,32 @@ test("a port a link names wins over the default one", async () => {
   expect(screen.getByDisplayValue("22")).toBeTruthy();
   expect(screen.queryByDisplayValue("2022")).toBeNull();
   expect(mockCreate).not.toHaveBeenCalled();
+});
+
+test("a name typed while the host loads stays", async () => {
+  let loaded: (host: any) => void = () => {};
+  jest
+    .spyOn(mockRepos.hosts, "get")
+    .mockReturnValueOnce(new Promise((resolve) => (loaded = resolve)));
+  const saved = { id: 1, name: "web", ip: "10.0.0.1", port: 22, tags: [] };
+  await open(saved);
+  await fireEvent.changeText(screen.getByDisplayValue("web"), "web 2");
+  await act(async () => loaded({ ...saved, ip: "10.0.0.2" }));
+  expect(screen.getByDisplayValue("web 2")).toBeTruthy();
+  expect(screen.getByDisplayValue("10.0.0.2")).toBeTruthy();
+});
+
+test("a test result of one host is gone when the next opens", async () => {
+  const at = { port: 22, tags: [], username: "", authType: "none" };
+  const editor = (host: any) => (
+    <HostEditor visible host={host} onClose={jest.fn()} onSaved={onSaved} />
+  );
+  const view = await render(editor({ id: 1, name: "a", ip: "", ...at }));
+  await act(async () => {
+    fireEvent.press(screen.getByText("Test"));
+  });
+  const failed = "Enter the host's address first.";
+  expect(screen.getAllByText(failed).length).toBeGreaterThan(0);
+  await view.rerender(editor({ id: 2, name: "b", ip: "10.0.0.2", ...at }));
+  expect(screen.queryAllByText(failed)).toEqual([]);
 });

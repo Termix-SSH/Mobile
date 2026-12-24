@@ -67,6 +67,7 @@ import {
   folderUnder,
   formErrors,
   formFromHost,
+  keepEdits,
   payloadFromForm,
   sortSections,
   visibleSections,
@@ -138,6 +139,9 @@ export default function HostEditor({
     [],
   );
 
+  const test = useConnectionTest(() => testTarget());
+  const resetTest = test.reset;
+
   // Open: load lists, the full host with its secrets, and the defaults.
   useEffect(() => {
     if (!visible) return;
@@ -158,7 +162,7 @@ export default function HostEditor({
     setTried(false);
     setPicked("host");
 
-    const fill = (source: Partial<SSHHost> | null) => {
+    const read = (source: Partial<SSHHost> | null) => {
       const next = formFromHost(source, toggles);
       const values: Record<string, HostFormValues> = {};
       for (const section of allSections) {
@@ -166,13 +170,14 @@ export default function HostEditor({
           (source as SSHHost | null) ?? null,
         );
       }
-      setForm(next);
-      setUnderHost(next.parentHostId != null);
-      setSectionValues(values);
       startForm.current = JSON.stringify(next);
       startValues.current = JSON.stringify(values);
-      return next;
+      return { form: next, values };
     };
+    const start = read(host ?? draft ?? null);
+    setForm(start.form);
+    setUnderHost(start.form.parentHostId != null);
+    setSectionValues(start.values);
 
     if (host) {
       setLoading(true);
@@ -185,32 +190,38 @@ export default function HostEditor({
           })
           .catch(() => {});
       }
-      fill(host);
       repos.hosts
         .get(host.id)
         .then((full) => {
           if (cancelled || !full) return;
           setFull(full);
           savedSudo.current = full.sudoPassword ?? "";
-          fill(full);
+          const loaded = read(full);
+          setForm((f) => keepEdits(loaded.form, f, start.form));
+          setSectionValues((now) =>
+            Object.fromEntries(
+              Object.entries(loaded.values).map(([id, values]) => [
+                id,
+                keepEdits(values, now[id] ?? {}, start.values[id] ?? {}),
+              ]),
+            ),
+          );
         })
         .catch(() => {})
         .finally(() => !cancelled && setLoading(false));
     } else {
-      const start = fill(draft ? { ...draft } : null);
+      const { folder, parentHostId } = start.form;
       if (repos.hostDefaults) {
         Promise.all([
           repos.hostDefaults.index(),
-          start.parentHostId != null ? repos.hosts.list() : [],
+          parentHostId != null ? repos.hosts.list() : [],
         ])
           .then(([index, list]) => {
             if (cancelled) return;
             defaultsIndex.current = index;
             const found = formDefaults(
               index,
-              start.parentHostId != null
-                ? folderUnder(list, start.parentHostId)
-                : start.folder,
+              parentHostId != null ? folderUnder(list, parentHostId) : folder,
             );
             setFilled(found);
             setForm((f) => {
@@ -226,6 +237,8 @@ export default function HostEditor({
     }
     return () => {
       cancelled = true;
+      // A test of this host is not one of the next.
+      resetTest();
     };
     // Sections and toggles are read once per open.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -360,7 +373,7 @@ export default function HostEditor({
     if (host && (await writes.remove(host))) onClose();
   };
 
-  const testTarget = async (): Promise<TestTarget | string> => {
+  async function testTarget(): Promise<TestTarget | string> {
     if (!form.ip.trim())
       return tr("hosts.editor.hostEditor.enterTheHostSAddress");
     if (!form.enableSsh) return tr("hosts.editor.hostEditor.turnOnSshToTest");
@@ -393,9 +406,7 @@ export default function HostEditor({
       certificate,
       jumpHostIds: form.jumpHosts,
     };
-  };
-
-  const test = useConnectionTest(testTarget);
+  }
 
   const editorOf = (section: HostEditorSectionDef) => {
     const Editor = section.editor.component;

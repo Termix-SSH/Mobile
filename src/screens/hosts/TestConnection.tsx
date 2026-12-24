@@ -29,21 +29,30 @@ export function useConnectionTest(
 
   useEffect(() => () => abort.current?.abort(), []);
 
-  const run = useCallback(async () => {
-    if (running) {
-      abort.current?.abort();
-      return;
-    }
+  /** Stops a running test and forgets the last result. */
+  const reset = useCallback(() => {
+    abort.current?.abort();
+    abort.current = null;
+    setRunning(false);
     setResult(undefined);
-    const target = await getTarget();
-    if (typeof target === "string") {
-      setResult({ ok: false, text: target });
+  }, []);
+
+  const run = useCallback(async () => {
+    if (abort.current) {
+      abort.current.abort();
       return;
     }
     const controller = new AbortController();
     abort.current = controller;
+    setResult(undefined);
     setRunning(true);
     try {
+      const target = await getTarget();
+      if (controller.signal.aborted) return;
+      if (typeof target === "string") {
+        setResult({ ok: false, text: target });
+        return;
+      }
       const outcome = await testOnDevice(repos.connect, target, {
         signal: controller.signal,
         askHostKey: (scenario, data) =>
@@ -59,12 +68,14 @@ export function useConnectionTest(
       });
       if (!controller.signal.aborted) setResult(outcome);
     } finally {
-      setRunning(false);
-      abort.current = null;
+      if (abort.current === controller) {
+        abort.current = null;
+        setRunning(false);
+      }
     }
-  }, [running, getTarget, repos.connect, confirm]);
+  }, [getTarget, repos.connect, confirm]);
 
-  return { running, result, run };
+  return { running, result, run, reset };
 }
 
 export type ConnectionTest = ReturnType<typeof useConnectionTest>;

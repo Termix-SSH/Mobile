@@ -2,6 +2,7 @@ import {
   DEFAULT_FILTERS,
   applyFilters,
   buildHostTree,
+  collectFolderPaths,
   filterTreeByQuery,
   flattenTree,
   folderCountMap,
@@ -267,4 +268,18 @@ describe("sub-hosts", () => {
     // A sub-host can't leave its parent by dragging.
     expect(move(4, 5)).toBeNull();
   });
+});
+
+test("opening every folder of a search shows each hit", () => {
+  const tree = buildHostTree([
+    host(1, { name: "db", folder: "Prod / East" }),
+    host(2, { name: "web", folder: "Prod / West" }),
+  ]);
+  const found = filterTreeByQuery(tree, "db");
+  const rows = flattenTree(found, new Set(collectFolderPaths(found)));
+  expect(rows.map((r) => (r.kind === "host" ? r.host.name : null))).toEqual([
+    null,
+    null,
+    "db",
+  ]);
 });

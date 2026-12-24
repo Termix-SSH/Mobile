@@ -43,13 +43,12 @@ export function toTerminalHostConfig(host: SSHHost) {
   };
 }
 
-/** The FTP, WebDAV and SMB setup of a host, for a copy of it. */
+/** The FTP, WebDAV and SMB switches and logins of a host, for a copy of it. */
 export function remoteFileFields(host: SSHHost): Partial<SSHHostData> {
   const saved = host.pluginSettings?.["file-manager"] ?? {};
-  const settings = Object.fromEntries(
-    Object.entries(saved).filter(([key]) => /^(ftp|webdav|smb)/.test(key)),
-  );
-  if (!Object.keys(settings).length) return {};
+  if (!Object.keys(saved).some((key) => /^(ftp|webdav|smb)/.test(key))) {
+    return {};
+  }
   const fileLogins: NonNullable<SSHHostData["fileLogins"]> = {};
   for (const id of ["ftp", "webdav", "smb"]) {
     const login = host.protocolAuth?.[id] as
@@ -65,7 +64,6 @@ export function remoteFileFields(host: SSHHost): Partial<SSHHostData> {
     enableFtp: host.enableFtp,
     enableWebdav: host.enableWebdav,
     enableSmb: host.enableSmb,
-    pluginSettingsPatch: { "file-manager": settings },
     fileLogins,
   };
 }

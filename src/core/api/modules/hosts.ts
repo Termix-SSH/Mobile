@@ -9,6 +9,39 @@ import type { SSHHost, SSHHostData } from "@/types/index";
 import type { HostBulkUpdate } from "@/core/data/types";
 import { t } from "@/i18n";
 
+/**
+ * What a host save clears on the server when it is left out, and the app has
+ * no fields for.
+ */
+const KEPT_FIELDS = [
+  "useSocks5",
+  "socks5Host",
+  "socks5Port",
+  "socks5Username",
+  "socks5ProxyChain",
+  "portKnockSequence",
+  "connectionOrigin",
+  "statusCheckEnabled",
+  "statusCheckInterval",
+  "shareSshAuth",
+];
+const FLAGS = new Set(["useSocks5", "statusCheckEnabled", "shareSshAuth"]);
+
+/** Those fields of a saved host, to send back as they are. */
+function keptFields(saved: Record<string, unknown>): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  for (const key of KEPT_FIELDS) {
+    const value = saved[key];
+    if (value === undefined || value === null) continue;
+    out[key] = FLAGS.has(key) ? Boolean(value) : value;
+  }
+  // The main protocol of a host without SSH.
+  if (saved.connectionType && saved.connectionType !== "ssh") {
+    out.connectionType = saved.connectionType;
+  }
+  return out;
+}
+
 export function createHostsApi(c: AccountClient) {
   function normalizeJumpHosts(value: unknown): { hostId: number }[] {
     const raw =
@@ -63,15 +96,21 @@ export function createHostsApi(c: AccountClient) {
   async function writePluginHostSettings(
     hostId: number,
     hostData: SSHHostData,
+    saved?: Record<string, unknown>,
   ): Promise<void> {
     if (c.apiGeneration !== "plugin" || !Number.isFinite(hostId)) return;
 
     // Only send what changed, so untouched keys keep following host defaults.
-    let current: Record<string, Record<string, unknown>> = {};
-    try {
-      const response = await c.http.host.get(`/db/host/${hostId}`);
-      current = response.data?.pluginSettings ?? {};
-    } catch {}
+    const host =
+      saved ??
+      (await c.http.host.get(`/db/host/${hostId}`).then(
+        (response) => response.data,
+        () => null,
+      ));
+    const current: Record<
+      string,
+      Record<string, unknown>
+    > = host?.pluginSettings ?? {};
     const same = (a: unknown, b: unknown) => {
       const parse = (v: unknown) => {
         if (typeof v !== "string") return v;
@@ -146,11 +185,11 @@ export function createHostsApi(c: AccountClient) {
   async function finishHostSave(
     saved: SSHHost,
     hostData: SSHHostData,
-    fallbackId?: number,
+    before?: { id: number; host: Record<string, unknown> },
   ): Promise<SSHHost> {
     if (c.apiGeneration !== "plugin") return saved;
-    const hostId = Number(saved?.id ?? fallbackId);
-    await writePluginHostSettings(hostId, hostData);
+    const hostId = Number(saved?.id ?? before?.id);
+    await writePluginHostSettings(hostId, hostData, before?.host);
     try {
       const response = await c.http.host.get(`/db/host/${hostId}`);
       return normalizeSSHHost(response.data);
@@ -214,6 +253,8 @@ export function createHostsApi(c: AccountClient) {
         : {}),
       tags: hostData.tags || [],
       pin: Boolean(hostData.pin),
+      ...(hostData.color !== undefined ? { color: hostData.color } : {}),
+      ...(hostData.icon !== undefined ? { icon: hostData.icon } : {}),
       authType: hostData.authType,
       password: hostData.authType === "password" ? hostData.password : null,
       key: hostData.authType === "key" ? hostData.key : null,
@@ -311,11 +352,17 @@ export function createHostsApi(c: AccountClient) {
     hostData: SSHHostData,
   ): Promise<SSHHost> {
     try {
-      const response = await c.http.host.put(
-        `/db/host/${hostId}`,
-        hostBody(hostData),
-      );
-      return await finishHostSave(response.data, hostData, hostId);
+      const { data: host } = await c.http.host.get(`/db/host/${hostId}`);
+      const kept = keptFields(host ?? {});
+      if (hostData.enableSsh) delete kept.connectionType;
+      const response = await c.http.host.put(`/db/host/${hostId}`, {
+        ...kept,
+        ...hostBody(hostData),
+      });
+      return await finishHostSave(response.data, hostData, {
+        id: hostId,
+        host: host ?? {},
+      });
     } catch (error) {
       c.fail(error, "update SSH host");
     }
