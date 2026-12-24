@@ -3125,7 +3125,8 @@
       "yyyyMmDd": "YYYY/MM/DD",
       "yearMonthDay": "年 / 月 / 日",
       "admin": "管理员",
-      "never": "从不"
+      "never": "从不",
+      "notADate": "这不是一个有效的日期"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "保持会话运行",
@@ -3242,7 +3243,8 @@
         "newPin": "新 PIN 码",
         "chooseANew4Digit": "选择一个新的 4 位 PIN 码。",
         "confirmNewPin": "确认新 PIN 码",
-        "enterTheNewPinAgain": "再次输入新 PIN 码。"
+        "enterTheNewPinAgain": "再次输入新 PIN 码。",
+        "setAPin": "设置 PIN 码"
       },
       "widgetsControl": {
         "homeScreenWidgets": "主屏幕小组件",
@@ -3590,7 +3592,8 @@
       "waitingToSync": "等待同步",
       "synced": "已同步",
       "syncing": "同步中",
-      "offline": "离线"
+      "offline": "离线",
+      "hoursAgo": "{{value}} 小时前"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3696,7 +3699,8 @@
       "n2faIsEnabled": "已启用双因素认证",
       "n2faIsNotEnabled": "未启用双因素认证",
       "code": "验证码",
-      "copySecret": "复制密钥"
+      "copySecret": "复制密钥",
+      "couldNotLoad": "无法检查双因素身份验证"
     },
     "language": {
       "label": "语言",
@@ -3850,7 +3854,10 @@
       "loadedItNeedsItsPassphrase": "已加载 {{name}}。连接需要其密码短语"
     },
     "ago": {
-      "justNow": "刚刚"
+      "justNow": "刚刚",
+      "minutesAgo": "{{value}} 分钟前",
+      "hoursAgo": "{{value}} 小时前",
+      "daysAgo": "{{value}} 天前"
     }
   },
   "widgets": {

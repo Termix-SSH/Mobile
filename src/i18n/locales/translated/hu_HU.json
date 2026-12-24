@@ -3149,7 +3149,8 @@
       "yyyyMmDd": "ÉÉÉÉ/HH/NN",
       "yearMonthDay": "Év / Hónap / Nap",
       "admin": "Adminisztrátor",
-      "never": "soha"
+      "never": "soha",
+      "notADate": "Ez nem dátum"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Munkamenetek futtatása háttérben",
@@ -3266,7 +3267,8 @@
         "newPin": "Új PIN-kód",
         "chooseANew4Digit": "Válasszon egy új 4 számjegyű PIN-kódot.",
         "confirmNewPin": "Új PIN-kód megerősítése",
-        "enterTheNewPinAgain": "Adja meg az új PIN-kódot újra."
+        "enterTheNewPinAgain": "Adja meg az új PIN-kódot újra.",
+        "setAPin": "PIN-kód beállítása"
       },
       "widgetsControl": {
         "homeScreenWidgets": "Főképernyő-eszköztárgyak",
@@ -3614,7 +3616,8 @@
       "waitingToSync": "Szinkronizálás várakozása",
       "synced": "Szinkronizálva",
       "syncing": "Szinkronizálás",
-      "offline": "Offline"
+      "offline": "Offline",
+      "hoursAgo": "{{value}} órája"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3720,7 +3723,8 @@
       "n2faIsEnabled": "A 2FA engedélyezve van",
       "n2faIsNotEnabled": "A 2FA nincs engedélyezve",
       "code": "Kód",
-      "copySecret": "Titok másolása"
+      "copySecret": "Titok másolása",
+      "couldNotLoad": "Nem sikerült ellenőrizni a kétfaktoros hitelesítést"
     },
     "language": {
       "label": "Nyelv",
@@ -3881,7 +3885,10 @@
       "loadedItNeedsItsPassphrase": "Betöltve a {{name}} fájlt. A csatlakozáshoz meg kell adni a jelszavát"
     },
     "ago": {
-      "justNow": "épp most"
+      "justNow": "épp most",
+      "minutesAgo": "{{value}} perce",
+      "hoursAgo": "{{value}} órája",
+      "daysAgo": "{{value}} napja"
     }
   },
   "widgets": {

@@ -3149,7 +3149,8 @@
       "yyyyMmDd": "ΕΕΕΕ/ΜΜ/ΗΗ",
       "yearMonthDay": "Έτος / Μήνας / Ημέρα",
       "admin": "Διαχειριστής",
-      "never": "ποτέ"
+      "never": "ποτέ",
+      "notADate": "Αυτό δεν είναι ημερομηνία"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Διατήρηση των συνεδριών ενεργών",
@@ -3266,7 +3267,8 @@
         "newPin": "Νέο PIN",
         "chooseANew4Digit": "Επιλέξτε ένα νέο PIN 4 ψηφίων.",
         "confirmNewPin": "Επιβεβαίωση νέου PIN",
-        "enterTheNewPinAgain": "Εισάγετε το νέο PIN ξανά."
+        "enterTheNewPinAgain": "Εισάγετε το νέο PIN ξανά.",
+        "setAPin": "Ορισμός PIN"
       },
       "widgetsControl": {
         "homeScreenWidgets": "Γεωργικά στοιχεία αρχικής οθόνης",
@@ -3614,7 +3616,8 @@
       "waitingToSync": "Αναμονή συγχρονισμού",
       "synced": "Συγχρονίστηκε",
       "syncing": "Συγχρονισμός",
-      "offline": "Εκτός σύνδεσης"
+      "offline": "Εκτός σύνδεσης",
+      "hoursAgo": "{{value}} ώρες πριν"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3720,7 +3723,8 @@
       "n2faIsEnabled": "Το 2FA είναι ενεργοποιημένο",
       "n2faIsNotEnabled": "Το 2FA δεν είναι ενεργοποιημένο",
       "code": "Κωδικός",
-      "copySecret": "Αντιγραφή μυστικού"
+      "copySecret": "Αντιγραφή μυστικού",
+      "couldNotLoad": "Αδυναμία ελέγχου της αυθεντικοποίησης δύο παραγόντων"
     },
     "language": {
       "label": "Γλώσσα",
@@ -3881,7 +3885,10 @@
       "loadedItNeedsItsPassphrase": "Φορτώθηκε το {{name}}. Χρειάζεται τη φράση πρόσβασής του για σύνδεση"
     },
     "ago": {
-      "justNow": "μόλις τώρα"
+      "justNow": "μόλις τώρα",
+      "minutesAgo": "{{value}} λεπτά πριν",
+      "hoursAgo": "{{value}} ώρες πριν",
+      "daysAgo": "{{value}} ημέρες πριν"
     }
   },
   "widgets": {

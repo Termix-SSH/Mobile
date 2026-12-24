@@ -3149,7 +3149,8 @@
       "yyyyMmDd": "ГГГГ/ММ/ДД",
       "yearMonthDay": "Година / Месец / Ден",
       "admin": "Администратор",
-      "never": "никога"
+      "never": "никога",
+      "notADate": "Това не е дата"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Поддържане на сесиите активни",
@@ -3266,7 +3267,8 @@
         "newPin": "Нов PIN код",
         "chooseANew4Digit": "Изберете нов 4-цифрен PIN код.",
         "confirmNewPin": "Потвърждаване на новия PIN код",
-        "enterTheNewPinAgain": "Въведете новия PIN код отново."
+        "enterTheNewPinAgain": "Въведете новия PIN код отново.",
+        "setAPin": "Задайте PIN код"
       },
       "widgetsControl": {
         "homeScreenWidgets": "Виджети на началния екран",
@@ -3614,7 +3616,8 @@
       "waitingToSync": "Изчакване за синхронизиране",
       "synced": "Синхронизирано",
       "syncing": "Синхронизиране",
-      "offline": "Извън линия"
+      "offline": "Извън линия",
+      "hoursAgo": "преди {{value}} ч"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3720,7 +3723,8 @@
       "n2faIsEnabled": "2FA е активиран",
       "n2faIsNotEnabled": "2FA не е активиран",
       "code": "Код",
-      "copySecret": "Копиране на тайна"
+      "copySecret": "Копиране на тайна",
+      "couldNotLoad": "Не можа да се провери автентикацията с два фактора"
     },
     "language": {
       "label": "Език",
@@ -3881,7 +3885,10 @@
       "loadedItNeedsItsPassphrase": "Зареден е {{name}}. Нуждае се от паролата си, за да се свърже"
     },
     "ago": {
-      "justNow": "току-що"
+      "justNow": "току-що",
+      "minutesAgo": "преди {{value}} мин",
+      "hoursAgo": "преди {{value}} ч",
+      "daysAgo": "преди {{value}} д"
     }
   },
   "widgets": {

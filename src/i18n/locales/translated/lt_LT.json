@@ -3195,7 +3195,8 @@
       "yyyyMmDd": "MMMM/MM/DD",
       "yearMonthDay": "Metai / Mėnuo / Diena",
       "admin": "Administratorius",
-      "never": "niekada"
+      "never": "niekada",
+      "notADate": "Tai nėra data"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Laikyti sesijas veikiančias",
@@ -3312,7 +3313,8 @@
         "newPin": "Naujas PIN kodas",
         "chooseANew4Digit": "Pasirinkite naują 4 skaitmenų PIN kodą.",
         "confirmNewPin": "Patvirtinti naują PIN kodą",
-        "enterTheNewPinAgain": "Įveskite naują PIN kodą dar kartą."
+        "enterTheNewPinAgain": "Įveskite naują PIN kodą dar kartą.",
+        "setAPin": "Nustatyti PIN kodą"
       },
       "widgetsControl": {
         "homeScreenWidgets": "Pradinio ekrano valdikliai",
@@ -3660,7 +3662,8 @@
       "waitingToSync": "Laukiama sinchronizavimo",
       "synced": "Sinchronizuota",
       "syncing": "Sinchronizuojama",
-      "offline": "Neprisijungęs"
+      "offline": "Neprisijungęs",
+      "hoursAgo": "Prieš {{value}} val."
     },
     "terminal": {
       "customThemeSheet": {
@@ -3766,7 +3769,8 @@
       "n2faIsEnabled": "2FA įjungta",
       "n2faIsNotEnabled": "2FA neįjungta",
       "code": "Kodas",
-      "copySecret": "Kopijuoti slaptažodį"
+      "copySecret": "Kopijuoti slaptažodį",
+      "couldNotLoad": "Nepavyko patikrinti dviejų faktorių autentifikavimo"
     },
     "language": {
       "label": "Kalba",
@@ -3941,7 +3945,10 @@
       "loadedItNeedsItsPassphrase": "Įkeltas „{{name}}“. Prisijungimui reikia jo slaptažodžio"
     },
     "ago": {
-      "justNow": "būtent dabar"
+      "justNow": "būtent dabar",
+      "minutesAgo": "Prieš {{value}} min.",
+      "hoursAgo": "Prieš {{value}} val.",
+      "daysAgo": "Prieš {{value}} d."
     }
   },
   "widgets": {

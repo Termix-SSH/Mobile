@@ -3195,7 +3195,8 @@
       "yyyyMmDd": "RR/MM/DD",
       "yearMonthDay": "Rok / Mesiac / Deň",
       "admin": "Administrátor",
-      "never": "nikdy"
+      "never": "nikdy",
+      "notADate": "Toto nie je dátum"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Ponechať relácie bežať",
@@ -3312,7 +3313,8 @@
         "newPin": "Nový PIN",
         "chooseANew4Digit": "Zvoľte nový 4-miestny PIN.",
         "confirmNewPin": "Potvrdiť nový PIN",
-        "enterTheNewPinAgain": "Zadajte nový PIN znova."
+        "enterTheNewPinAgain": "Zadajte nový PIN znova.",
+        "setAPin": "Nastaviť PIN"
       },
       "widgetsControl": {
         "homeScreenWidgets": "Widgety na domovskej obrazovke",
@@ -3660,7 +3662,8 @@
       "waitingToSync": "Čaká sa na synchronizáciu",
       "synced": "Synchronizované",
       "syncing": "Synchronizuje sa",
-      "offline": "Offline"
+      "offline": "Offline",
+      "hoursAgo": "pred {{value}} h"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3766,7 +3769,8 @@
       "n2faIsEnabled": "2FA je povolené",
       "n2faIsNotEnabled": "2FA nie je povolené",
       "code": "Kód",
-      "copySecret": "Kopírovať tajný kľúč"
+      "copySecret": "Kopírovať tajný kľúč",
+      "couldNotLoad": "Nepodarilo sa overiť dvojfázové overenie"
     },
     "language": {
       "label": "Jazyk",
@@ -3941,7 +3945,10 @@
       "loadedItNeedsItsPassphrase": "Načítaný {{name}}. Na pripojenie potrebuje svoje heslo"
     },
     "ago": {
-      "justNow": "práve teraz"
+      "justNow": "práve teraz",
+      "minutesAgo": "pred {{value}} min",
+      "hoursAgo": "pred {{value}} h",
+      "daysAgo": "pred {{value}} d"
     }
   },
   "widgets": {

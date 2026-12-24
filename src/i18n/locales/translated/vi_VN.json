@@ -3126,7 +3126,8 @@
       "yyyyMmDd": "NNNN/TT/Ng",
       "yearMonthDay": "Năm / Tháng / Ngày",
       "admin": "Quản trị viên",
-      "never": "không bao giờ"
+      "never": "không bao giờ",
+      "notADate": "Đó không phải là một ngày"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Giữ phiên chạy",
@@ -3243,7 +3244,8 @@
         "newPin": "Mã PIN mới",
         "chooseANew4Digit": "Chọn một mã PIN 4 chữ số mới.",
         "confirmNewPin": "Xác nhận mã PIN mới",
-        "enterTheNewPinAgain": "Nhập lại mã PIN mới."
+        "enterTheNewPinAgain": "Nhập lại mã PIN mới.",
+        "setAPin": "Đặt mã PIN"
       },
       "widgetsControl": {
         "homeScreenWidgets": "Widget màn hình chính",
@@ -3591,7 +3593,8 @@
       "waitingToSync": "Đang chờ đồng bộ",
       "synced": "Đã đồng bộ",
       "syncing": "Đang đồng bộ",
-      "offline": "Ngoại tuyến"
+      "offline": "Ngoại tuyến",
+      "hoursAgo": "{{value}} giờ trước"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3697,7 +3700,8 @@
       "n2faIsEnabled": "2FA đã bật",
       "n2faIsNotEnabled": "2FA chưa bật",
       "code": "Mã",
-      "copySecret": "Sao chép bí mật"
+      "copySecret": "Sao chép bí mật",
+      "couldNotLoad": "Không thể kiểm tra xác thực hai yếu tố"
     },
     "language": {
       "label": "Ngôn ngữ",
@@ -3851,7 +3855,10 @@
       "loadedItNeedsItsPassphrase": "Đã tải {{name}}. Cần mật khẩu để kết nối"
     },
     "ago": {
-      "justNow": "vừa xong"
+      "justNow": "vừa xong",
+      "minutesAgo": "{{value}} phút trước",
+      "hoursAgo": "{{value}} giờ trước",
+      "daysAgo": "{{value}} ngày trước"
     }
   },
   "widgets": {

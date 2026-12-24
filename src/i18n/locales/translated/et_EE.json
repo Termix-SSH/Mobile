@@ -3149,7 +3149,8 @@
       "yyyyMmDd": "AAAA/KK/PP",
       "yearMonthDay": "Aasta / Kuu / Päev",
       "admin": "Administraator",
-      "never": "mitte kunagi"
+      "never": "mitte kunagi",
+      "notADate": "See ei ole kuupäev"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Hoia sessioonid töötamas",
@@ -3266,7 +3267,8 @@
         "newPin": "Uus PIN-kood",
         "chooseANew4Digit": "Vali uus 4-numbriline PIN-kood.",
         "confirmNewPin": "Kinnita uus PIN-kood",
-        "enterTheNewPinAgain": "Sisesta uus PIN-kood uuesti."
+        "enterTheNewPinAgain": "Sisesta uus PIN-kood uuesti.",
+        "setAPin": "Määra PIN-kood"
       },
       "widgetsControl": {
         "homeScreenWidgets": "Avalehe vidinad",
@@ -3614,7 +3616,8 @@
       "waitingToSync": "Ootab sünkroonimist",
       "synced": "Sünkroonitud",
       "syncing": "Sünkroonimine",
-      "offline": "Võrguühenduseta"
+      "offline": "Võrguühenduseta",
+      "hoursAgo": "{{value}} t tagasi"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3720,7 +3723,8 @@
       "n2faIsEnabled": "2FA on lubatud",
       "n2faIsNotEnabled": "2FA ei ole lubatud",
       "code": "Kood",
-      "copySecret": "Kopeeri saladus"
+      "copySecret": "Kopeeri saladus",
+      "couldNotLoad": "Kaheastmelist autentimist ei õnnestunud kontrollida"
     },
     "language": {
       "label": "Keel",
@@ -3881,7 +3885,10 @@
       "loadedItNeedsItsPassphrase": "Laadisin {{name}}. Ühendumiseks on vaja selle parooli"
     },
     "ago": {
-      "justNow": "just nüüd"
+      "justNow": "just nüüd",
+      "minutesAgo": "{{value}} min tagasi",
+      "hoursAgo": "{{value}} t tagasi",
+      "daysAgo": "{{value}} p tagasi"
     }
   },
   "widgets": {

@@ -3149,7 +3149,8 @@
       "yyyyMmDd": "ÅÅÅÅ/MM/DD",
       "yearMonthDay": "År / Måned / Dag",
       "admin": "Administrator",
-      "never": "aldrig"
+      "never": "aldrig",
+      "notADate": "Det er ikke en dato"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Hold sessioner kørende",
@@ -3266,7 +3267,8 @@
         "newPin": "Ny PIN-kode",
         "chooseANew4Digit": "Vælg en ny 4-cifret PIN-kode.",
         "confirmNewPin": "Bekræft ny PIN-kode",
-        "enterTheNewPinAgain": "Indtast den nye PIN-kode igen."
+        "enterTheNewPinAgain": "Indtast den nye PIN-kode igen.",
+        "setAPin": "Indstil en PIN-kode"
       },
       "widgetsControl": {
         "homeScreenWidgets": "Hjemmeskærmswidgets",
@@ -3614,7 +3616,8 @@
       "waitingToSync": "Venter på synkronisering",
       "synced": "Synkroniseret",
       "syncing": "Synkroniserer",
-      "offline": "Offline"
+      "offline": "Offline",
+      "hoursAgo": "{{value}} t siden"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3720,7 +3723,8 @@
       "n2faIsEnabled": "2FA er aktiveret",
       "n2faIsNotEnabled": "2FA er ikke aktiveret",
       "code": "Kode",
-      "copySecret": "Kopiér hemmelighed"
+      "copySecret": "Kopiér hemmelighed",
+      "couldNotLoad": "Kunne ikke kontrollere to-faktor-godkendelse"
     },
     "language": {
       "label": "Sprog",
@@ -3881,7 +3885,10 @@
       "loadedItNeedsItsPassphrase": "Indlæst {{name}}. Den kræver adgangskode for at oprette forbindelse"
     },
     "ago": {
-      "justNow": "lige nu"
+      "justNow": "lige nu",
+      "minutesAgo": "{{value}} m siden",
+      "hoursAgo": "{{value}} t siden",
+      "daysAgo": "{{value}} d siden"
     }
   },
   "widgets": {

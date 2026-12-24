@@ -3149,7 +3149,8 @@
       "yyyyMmDd": "JJJJ/MM/DD",
       "yearMonthDay": "Jaar / Maand / Dag",
       "admin": "Beheerder",
-      "never": "nooit"
+      "never": "nooit",
+      "notADate": "Dat is geen datum"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Sessies actief houden",
@@ -3266,7 +3267,8 @@
         "newPin": "Nieuwe PIN",
         "chooseANew4Digit": "Kies een nieuwe 4-cijferige PIN.",
         "confirmNewPin": "Nieuwe PIN bevestigen",
-        "enterTheNewPinAgain": "Voer de nieuwe PIN opnieuw in."
+        "enterTheNewPinAgain": "Voer de nieuwe PIN opnieuw in.",
+        "setAPin": "PIN-code instellen"
       },
       "widgetsControl": {
         "homeScreenWidgets": "Widgets op het startscherm",
@@ -3614,7 +3616,8 @@
       "waitingToSync": "Wachten op synchronisatie",
       "synced": "Gesynchroniseerd",
       "syncing": "Synchroniseren",
-      "offline": "Offline"
+      "offline": "Offline",
+      "hoursAgo": "{{value}} u geleden"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3720,7 +3723,8 @@
       "n2faIsEnabled": "2FA is ingeschakeld",
       "n2faIsNotEnabled": "2FA is niet ingeschakeld",
       "code": "Code",
-      "copySecret": "Geheim kopiëren"
+      "copySecret": "Geheim kopiëren",
+      "couldNotLoad": "Kan tweefactorauthenticatie niet controleren"
     },
     "language": {
       "label": "Taal",
@@ -3881,7 +3885,10 @@
       "loadedItNeedsItsPassphrase": "{{name}} geladen. Het wachtwoord is nodig om verbinding te maken"
     },
     "ago": {
-      "justNow": "zojuist"
+      "justNow": "zojuist",
+      "minutesAgo": "{{value}} min geleden",
+      "hoursAgo": "{{value}} u geleden",
+      "daysAgo": "{{value}} d geleden"
     }
   },
   "widgets": {

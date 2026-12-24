@@ -3172,7 +3172,8 @@
       "yyyyMmDd": "GGGG/MM/DD",
       "yearMonthDay": "Gads / Mēnesis / Diena",
       "admin": "Administrators",
-      "never": "nekad"
+      "never": "nekad",
+      "notADate": "Tas nav datums"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Turpināt sesijas darbību",
@@ -3289,7 +3290,8 @@
         "newPin": "Jaunais PIN kods",
         "chooseANew4Digit": "Izvēlieties jaunu 4 ciparu PIN kodu.",
         "confirmNewPin": "Apstiprināt jauno PIN kodu",
-        "enterTheNewPinAgain": "Vēlreiz ievadiet jauno PIN kodu."
+        "enterTheNewPinAgain": "Vēlreiz ievadiet jauno PIN kodu.",
+        "setAPin": "Iestatīt PIN kodu"
       },
       "widgetsControl": {
         "homeScreenWidgets": "Sākuma ekrana logrīki",
@@ -3637,7 +3639,8 @@
       "waitingToSync": "Gaida sinhronizāciju",
       "synced": "Sinhronizēts",
       "syncing": "Sinhronizē",
-      "offline": "Bezsaistē"
+      "offline": "Bezsaistē",
+      "hoursAgo": "pirms {{value}} h"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3743,7 +3746,8 @@
       "n2faIsEnabled": "2FA ir iespējots",
       "n2faIsNotEnabled": "2FA nav iespējots",
       "code": "Kods",
-      "copySecret": "Kopēt noslēpumu"
+      "copySecret": "Kopēt noslēpumu",
+      "couldNotLoad": "Neizdevās pārbaudīt divu faktoru autentifikāciju"
     },
     "language": {
       "label": "Valoda",
@@ -3911,7 +3915,10 @@
       "loadedItNeedsItsPassphrase": "Ielādēts {{name}}. Savienojumam nepieciešama tā parolas frāze"
     },
     "ago": {
-      "justNow": "tikko"
+      "justNow": "tikko",
+      "minutesAgo": "pirms {{value}} min",
+      "hoursAgo": "pirms {{value}} h",
+      "daysAgo": "pirms {{value}} d"
     }
   },
   "widgets": {

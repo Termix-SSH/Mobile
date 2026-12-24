@@ -3149,7 +3149,8 @@
       "yyyyMmDd": "YYYY/MM/DD",
       "yearMonthDay": "Year / Month / Day",
       "admin": "प्रशासक",
-      "never": "कभी नहीं"
+      "never": "कभी नहीं",
+      "notADate": "यह कोई तारीख नहीं है"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Keep sessions running",
@@ -3266,7 +3267,8 @@
         "newPin": "नया PIN",
         "chooseANew4Digit": "नया 4 अंकों का PIN चुनें।",
         "confirmNewPin": "नए PIN की पुष्टि करें",
-        "enterTheNewPinAgain": "नया PIN फिर से दर्ज करें।"
+        "enterTheNewPinAgain": "नया PIN फिर से दर्ज करें।",
+        "setAPin": "पिन सेट करें"
       },
       "widgetsControl": {
         "homeScreenWidgets": "होम स्क्रीन विजेट",
@@ -3614,7 +3616,8 @@
       "waitingToSync": "सिंक होने का इंतज़ार",
       "synced": "सिंक हो गया",
       "syncing": "सिंक हो रहा है",
-      "offline": "ऑफ़लाइन"
+      "offline": "ऑफ़लाइन",
+      "hoursAgo": "{{value}} घंटे पहले"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3720,7 +3723,8 @@
       "n2faIsEnabled": "2FA सक्षम है",
       "n2faIsNotEnabled": "2FA सक्षम नहीं है",
       "code": "कोड",
-      "copySecret": "गुप्त कोड कॉपी करें"
+      "copySecret": "गुप्त कोड कॉपी करें",
+      "couldNotLoad": "दो-कारक प्रमाणीकरण की जांच नहीं हो सकी"
     },
     "language": {
       "label": "भाषा",
@@ -3881,7 +3885,10 @@
       "loadedItNeedsItsPassphrase": "{{name}} लोड किया। कनेक्ट करने के लिए इसका पासफ्रेज़ चाहिए"
     },
     "ago": {
-      "justNow": "बस अभी"
+      "justNow": "बस अभी",
+      "minutesAgo": "{{value}} मिनट पहले",
+      "hoursAgo": "{{value}} घंटे पहले",
+      "daysAgo": "{{value}} दिन पहले"
     }
   },
   "widgets": {

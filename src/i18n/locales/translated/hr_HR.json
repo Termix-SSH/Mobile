@@ -3172,7 +3172,8 @@
       "yyyyMmDd": "GGGG/MM/DD",
       "yearMonthDay": "Godina / Mjesec / Dan",
       "admin": "Administrator",
-      "never": "nikada"
+      "never": "nikada",
+      "notADate": "To nije datum"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Zadrži sesije aktivnima",
@@ -3289,7 +3290,8 @@
         "newPin": "Novi PIN",
         "chooseANew4Digit": "Odaberite novi PIN od 4 znamenke.",
         "confirmNewPin": "Potvrdi novi PIN",
-        "enterTheNewPinAgain": "Unesite novi PIN ponovno."
+        "enterTheNewPinAgain": "Unesite novi PIN ponovno.",
+        "setAPin": "Postavi PIN"
       },
       "widgetsControl": {
         "homeScreenWidgets": "Widgeti na početnom zaslonu",
@@ -3637,7 +3639,8 @@
       "waitingToSync": "Čeka se sinhronizacija",
       "synced": "Sinhronizirano",
       "syncing": "Sinhroniziranje",
-      "offline": "Van mreže"
+      "offline": "Van mreže",
+      "hoursAgo": "prije {{value}} h"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3743,7 +3746,8 @@
       "n2faIsEnabled": "2FA je omogućen",
       "n2faIsNotEnabled": "2FA nije omogućen",
       "code": "Kod",
-      "copySecret": "Kopiraj tajnu"
+      "copySecret": "Kopiraj tajnu",
+      "couldNotLoad": "Nije moguće provjeriti dvofaktorsku autentifikaciju"
     },
     "language": {
       "label": "Jezik",
@@ -3911,7 +3915,10 @@
       "loadedItNeedsItsPassphrase": "Učitano {{name}}. Potrebna je lozinka za povezivanje"
     },
     "ago": {
-      "justNow": "upravo sada"
+      "justNow": "upravo sada",
+      "minutesAgo": "prije {{value}} min",
+      "hoursAgo": "prije {{value}} h",
+      "daysAgo": "prije {{value}} d"
     }
   },
   "widgets": {

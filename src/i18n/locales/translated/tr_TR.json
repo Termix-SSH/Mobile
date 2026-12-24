@@ -3149,7 +3149,8 @@
       "yyyyMmDd": "YYYY/AA/GG",
       "yearMonthDay": "Yıl / Ay / Gün",
       "admin": "Yönetici",
-      "never": "asla"
+      "never": "asla",
+      "notADate": "Bu bir tarih değil"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Oturumları çalışır durumda tut",
@@ -3266,7 +3267,8 @@
         "newPin": "Yeni PIN kodu",
         "chooseANew4Digit": "Yeni bir 4 haneli PIN kodu seçin.",
         "confirmNewPin": "Yeni PIN kodunu onayla",
-        "enterTheNewPinAgain": "Yeni PIN kodunu tekrar girin."
+        "enterTheNewPinAgain": "Yeni PIN kodunu tekrar girin.",
+        "setAPin": "Bir PIN belirle"
       },
       "widgetsControl": {
         "homeScreenWidgets": "Ana ekran widget'ları",
@@ -3614,7 +3616,8 @@
       "waitingToSync": "Senkronizasyon bekleniyor",
       "synced": "Senkronize edildi",
       "syncing": "Senkronize ediliyor",
-      "offline": "Çevrimdışı"
+      "offline": "Çevrimdışı",
+      "hoursAgo": "{{value}} saat önce"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3720,7 +3723,8 @@
       "n2faIsEnabled": "2FA etkin",
       "n2faIsNotEnabled": "2FA etkin değil",
       "code": "Kod",
-      "copySecret": "Sırrı kopyala"
+      "copySecret": "Sırrı kopyala",
+      "couldNotLoad": "İki faktörlü kimlik doğrulama kontrol edilemedi"
     },
     "language": {
       "label": "Dil",
@@ -3881,7 +3885,10 @@
       "loadedItNeedsItsPassphrase": "{{name}} yüklendi. Bağlanmak için parola ifadesi gerekiyor"
     },
     "ago": {
-      "justNow": "az önce"
+      "justNow": "az önce",
+      "minutesAgo": "{{value}} dk önce",
+      "hoursAgo": "{{value}} saat önce",
+      "daysAgo": "{{value}} gün önce"
     }
   },
   "widgets": {

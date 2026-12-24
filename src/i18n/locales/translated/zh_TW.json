@@ -3125,7 +3125,8 @@
       "yyyyMmDd": "YYYY/MM/DD",
       "yearMonthDay": "年 / 月 / 日",
       "admin": "管理員",
-      "never": "永不"
+      "never": "永不",
+      "notADate": "這不是有效的日期"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "保持工作階段執行",
@@ -3242,7 +3243,8 @@
         "newPin": "新 PIN 碼",
         "chooseANew4Digit": "請選擇新的 4 位數 PIN 碼。",
         "confirmNewPin": "確認新 PIN 碼",
-        "enterTheNewPinAgain": "請再次輸入新的 PIN 碼。"
+        "enterTheNewPinAgain": "請再次輸入新的 PIN 碼。",
+        "setAPin": "設定 PIN 碼"
       },
       "widgetsControl": {
         "homeScreenWidgets": "主畫面小工具",
@@ -3590,7 +3592,8 @@
       "waitingToSync": "等待同步",
       "synced": "已同步",
       "syncing": "同步中",
-      "offline": "離線"
+      "offline": "離線",
+      "hoursAgo": "{{value}} 小時前"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3696,7 +3699,8 @@
       "n2faIsEnabled": "已啟用 2FA",
       "n2faIsNotEnabled": "未啟用 2FA",
       "code": "驗證碼",
-      "copySecret": "複製金鑰"
+      "copySecret": "複製金鑰",
+      "couldNotLoad": "無法檢查兩步驟驗證"
     },
     "language": {
       "label": "語言",
@@ -3850,7 +3854,10 @@
       "loadedItNeedsItsPassphrase": "已載入 {{name}}。連線需要其密碼片語"
     },
     "ago": {
-      "justNow": "剛剛"
+      "justNow": "剛剛",
+      "minutesAgo": "{{value}} 分鐘前",
+      "hoursAgo": "{{value}} 小時前",
+      "daysAgo": "{{value}} 天前"
     }
   },
   "widgets": {

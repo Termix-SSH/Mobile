@@ -3172,7 +3172,8 @@
       "yyyyMmDd": "YYYY/MM/DD",
       "yearMonthDay": "שנה / חודש / יום",
       "admin": "מנהל מערכת",
-      "never": "לעולם לא"
+      "never": "לעולם לא",
+      "notADate": "זה לא תאריך"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "שמור על הפעלת הפעלות ברקע",
@@ -3289,7 +3290,8 @@
         "newPin": "קוד PIN חדש",
         "chooseANew4Digit": "בחר קוד PIN חדש בן 4 ספרות.",
         "confirmNewPin": "אשר קוד PIN חדש",
-        "enterTheNewPinAgain": "הזן את קוד ה-PIN החדש שוב."
+        "enterTheNewPinAgain": "הזן את קוד ה-PIN החדש שוב.",
+        "setAPin": "הגדר קוד PIN"
       },
       "widgetsControl": {
         "homeScreenWidgets": "ווידג'טים למסך הבית",
@@ -3637,7 +3639,8 @@
       "waitingToSync": "ממתין לסנכרון",
       "synced": "סונכרן",
       "syncing": "מסנכרן",
-      "offline": "מנותק"
+      "offline": "מנותק",
+      "hoursAgo": "לפני {{value}} שעות"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3743,7 +3746,8 @@
       "n2faIsEnabled": "2FA מופעל",
       "n2faIsNotEnabled": "2FA אינו מופעל",
       "code": "קוד",
-      "copySecret": "העתק סוד"
+      "copySecret": "העתק סוד",
+      "couldNotLoad": "לא ניתן לבדוק אימות דו-שלבי"
     },
     "language": {
       "label": "שפה",
@@ -3911,7 +3915,10 @@
       "loadedItNeedsItsPassphrase": "טען את {{name}}. נדרש משפט ססמה כדי להתחבר"
     },
     "ago": {
-      "justNow": "עכשיו"
+      "justNow": "עכשיו",
+      "minutesAgo": "לפני {{value}} דקות",
+      "hoursAgo": "לפני {{value}} שעות",
+      "daysAgo": "לפני {{value}} ימים"
     }
   },
   "widgets": {

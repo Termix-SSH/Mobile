@@ -3195,7 +3195,8 @@
       "yyyyMmDd": "RRRR/MM/DD",
       "yearMonthDay": "Rok / Miesiąc / Dzień",
       "admin": "Administrator",
-      "never": "nigdy"
+      "never": "nigdy",
+      "notADate": "To nie jest data"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Utrzymuj sesje w działaniu",
@@ -3312,7 +3313,8 @@
         "newPin": "Nowy kod PIN",
         "chooseANew4Digit": "Wybierz nowy 4-cyfrowy kod PIN.",
         "confirmNewPin": "Potwierdź nowy kod PIN",
-        "enterTheNewPinAgain": "Wprowadź nowy kod PIN ponownie."
+        "enterTheNewPinAgain": "Wprowadź nowy kod PIN ponownie.",
+        "setAPin": "Ustaw kod PIN"
       },
       "widgetsControl": {
         "homeScreenWidgets": "Widżety ekranu głównego",
@@ -3660,7 +3662,8 @@
       "waitingToSync": "Oczekiwanie na synchronizację",
       "synced": "Zsynchronizowano",
       "syncing": "Synchronizowanie",
-      "offline": "Offline"
+      "offline": "Offline",
+      "hoursAgo": "{{value}} h temu"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3766,7 +3769,8 @@
       "n2faIsEnabled": "Uwierzytelnianie dwuskładnikowe jest włączone",
       "n2faIsNotEnabled": "Uwierzytelnianie dwuskładnikowe nie jest włączone",
       "code": "Kod",
-      "copySecret": "Kopiuj sekret"
+      "copySecret": "Kopiuj sekret",
+      "couldNotLoad": "Nie udało się sprawdzić uwierzytelniania dwuskładnikowego"
     },
     "language": {
       "label": "Język",
@@ -3941,7 +3945,10 @@
       "loadedItNeedsItsPassphrase": "Wczytano {{name}}. Do połączenia wymagane jest hasło"
     },
     "ago": {
-      "justNow": "właśnie teraz"
+      "justNow": "właśnie teraz",
+      "minutesAgo": "{{value}} min temu",
+      "hoursAgo": "{{value}} h temu",
+      "daysAgo": "{{value}} d temu"
     }
   },
   "widgets": {

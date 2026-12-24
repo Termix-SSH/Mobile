@@ -3172,7 +3172,8 @@
       "yyyyMmDd": "AAAA/LL/ZZ",
       "yearMonthDay": "An / Lună / Zi",
       "admin": "Administrator",
-      "never": "niciodată"
+      "never": "niciodată",
+      "notADate": "Acesta nu este o dată"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Păstrează sesiunile active",
@@ -3289,7 +3290,8 @@
         "newPin": "Cod PIN nou",
         "chooseANew4Digit": "Alege un nou cod PIN cu 4 cifre.",
         "confirmNewPin": "Confirmă noul cod PIN",
-        "enterTheNewPinAgain": "Introdu din nou noul cod PIN."
+        "enterTheNewPinAgain": "Introdu din nou noul cod PIN.",
+        "setAPin": "Setează un PIN"
       },
       "widgetsControl": {
         "homeScreenWidgets": "Widget-uri pe ecranul principal",
@@ -3637,7 +3639,8 @@
       "waitingToSync": "În așteptarea sincronizării",
       "synced": "Sincronizat",
       "syncing": "Se sincronizează",
-      "offline": "Deconectat"
+      "offline": "Deconectat",
+      "hoursAgo": "acum {{value}} h"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3743,7 +3746,8 @@
       "n2faIsEnabled": "2FA este activat",
       "n2faIsNotEnabled": "2FA nu este activat",
       "code": "Cod",
-      "copySecret": "Copiază secretul"
+      "copySecret": "Copiază secretul",
+      "couldNotLoad": "Nu s-a putut verifica autentificarea cu doi factori"
     },
     "language": {
       "label": "Limba",
@@ -3911,7 +3915,10 @@
       "loadedItNeedsItsPassphrase": "Am încărcat {{name}}. Are nevoie de parola ei pentru a se conecta"
     },
     "ago": {
-      "justNow": "acum"
+      "justNow": "acum",
+      "minutesAgo": "acum {{value}} min",
+      "hoursAgo": "acum {{value}} h",
+      "daysAgo": "acum {{value}} z"
     }
   },
   "widgets": {

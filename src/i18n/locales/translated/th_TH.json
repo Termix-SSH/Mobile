@@ -3126,7 +3126,8 @@
       "yyyyMmDd": "ปป/ดด/วว",
       "yearMonthDay": "ปี / เดือน / วัน",
       "admin": "ผู้ดูแลระบบ",
-      "never": "ไม่มีกำหนด"
+      "never": "ไม่มีกำหนด",
+      "notADate": "ไม่ใช่วันที่"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "ให้เซสชันทำงานต่อไป",
@@ -3243,7 +3244,8 @@
         "newPin": "PIN ใหม่",
         "chooseANew4Digit": "เลือก PIN ใหม่ 4 หลัก",
         "confirmNewPin": "ยืนยัน PIN ใหม่",
-        "enterTheNewPinAgain": "กรอก PIN ใหม่อีกครั้ง"
+        "enterTheNewPinAgain": "กรอก PIN ใหม่อีกครั้ง",
+        "setAPin": "ตั้งค่า PIN"
       },
       "widgetsControl": {
         "homeScreenWidgets": "วิดเจ็ตหน้าจอหลัก",
@@ -3591,7 +3593,8 @@
       "waitingToSync": "กำลังรอซิงค์",
       "synced": "ซิงค์แล้ว",
       "syncing": "กำลังซิงค์",
-      "offline": "ออฟไลน์"
+      "offline": "ออฟไลน์",
+      "hoursAgo": "{{value}} ชม.ที่แล้ว"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3697,7 +3700,8 @@
       "n2faIsEnabled": "เปิดใช้งาน 2FA แล้ว",
       "n2faIsNotEnabled": "ยังไม่เปิดใช้งาน 2FA",
       "code": "รหัส",
-      "copySecret": "คัดลอกคีย์ลับ"
+      "copySecret": "คัดลอกคีย์ลับ",
+      "couldNotLoad": "ไม่สามารถตรวจสอบการยืนยันตัวตนแบบสองปัจจัยได้"
     },
     "language": {
       "label": "ภาษา",
@@ -3851,7 +3855,10 @@
       "loadedItNeedsItsPassphrase": "โหลด {{name}} แล้ว ต้องการรหัสผ่านเพื่อเชื่อมต่อ"
     },
     "ago": {
-      "justNow": "เมื่อสักครู่"
+      "justNow": "เมื่อสักครู่",
+      "minutesAgo": "{{value}} นาทีที่แล้ว",
+      "hoursAgo": "{{value}} ชม.ที่แล้ว",
+      "daysAgo": "{{value}} วันที่แล้ว"
     }
   },
   "widgets": {

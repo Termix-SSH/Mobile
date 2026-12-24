@@ -3149,7 +3149,8 @@
       "yyyyMmDd": "VVKKPP",
       "yearMonthDay": "Vuosi / Kuukausi / Päivä",
       "admin": "Ylläpitäjä",
-      "never": "ei koskaan"
+      "never": "ei koskaan",
+      "notADate": "Se ei ole päivämäärä"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Pidä istunnot käynnissä",
@@ -3266,7 +3267,8 @@
         "newPin": "Uusi PIN-koodi",
         "chooseANew4Digit": "Valitse uusi 4-numeroinen PIN-koodi.",
         "confirmNewPin": "Vahvista uusi PIN-koodi",
-        "enterTheNewPinAgain": "Syötä uusi PIN-koodi uudelleen."
+        "enterTheNewPinAgain": "Syötä uusi PIN-koodi uudelleen.",
+        "setAPin": "Aseta PIN-koodi"
       },
       "widgetsControl": {
         "homeScreenWidgets": "Kotinäytön widgetit",
@@ -3614,7 +3616,8 @@
       "waitingToSync": "Odottaa synkronointia",
       "synced": "Synkronoitu",
       "syncing": "Synkronoidaan",
-      "offline": "Ei yhteyttä"
+      "offline": "Ei yhteyttä",
+      "hoursAgo": "{{value}} t sitten"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3720,7 +3723,8 @@
       "n2faIsEnabled": "2FA on käytössä",
       "n2faIsNotEnabled": "2FA ei ole käytössä",
       "code": "Koodi",
-      "copySecret": "Kopioi salaisuus"
+      "copySecret": "Kopioi salaisuus",
+      "couldNotLoad": "Kaksivaiheista todennusta ei voitu tarkistaa"
     },
     "language": {
       "label": "Kieli",
@@ -3881,7 +3885,10 @@
       "loadedItNeedsItsPassphrase": "Ladattiin {{name}}. Yhteyden muodostamiseen tarvitaan sen salasanake"
     },
     "ago": {
-      "justNow": "juuri nyt"
+      "justNow": "juuri nyt",
+      "minutesAgo": "{{value}} min sitten",
+      "hoursAgo": "{{value}} t sitten",
+      "daysAgo": "{{value}} pv sitten"
     }
   },
   "widgets": {

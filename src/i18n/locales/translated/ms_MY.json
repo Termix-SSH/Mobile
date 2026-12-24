@@ -3126,7 +3126,8 @@
       "yyyyMmDd": "TTTT/BB/HH",
       "yearMonthDay": "Tahun / Bulan / Hari",
       "admin": "Pentadbir",
-      "never": "tidak pernah"
+      "never": "tidak pernah",
+      "notADate": "Bukan tarikh"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Kekalkan sesi berjalan",
@@ -3243,7 +3244,8 @@
         "newPin": "PIN baru",
         "chooseANew4Digit": "Pilih PIN 4 digit yang baru.",
         "confirmNewPin": "Sahkan PIN baru",
-        "enterTheNewPinAgain": "Masukkan PIN baru sekali lagi."
+        "enterTheNewPinAgain": "Masukkan PIN baru sekali lagi.",
+        "setAPin": "Tetapkan PIN"
       },
       "widgetsControl": {
         "homeScreenWidgets": "Widget skrin utama",
@@ -3591,7 +3593,8 @@
       "waitingToSync": "Menunggu untuk disegerakkan",
       "synced": "Disegerakkan",
       "syncing": "Menyegerakkan",
-      "offline": "Luar talian"
+      "offline": "Luar talian",
+      "hoursAgo": "{{value}} jam lalu"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3697,7 +3700,8 @@
       "n2faIsEnabled": "2FA diaktifkan",
       "n2faIsNotEnabled": "2FA tidak diaktifkan",
       "code": "Kod",
-      "copySecret": "Salin rahsia"
+      "copySecret": "Salin rahsia",
+      "couldNotLoad": "Tidak dapat menyemak pengesahan dua faktor"
     },
     "language": {
       "label": "Bahasa",
@@ -3851,7 +3855,10 @@
       "loadedItNeedsItsPassphrase": "Memuatkan {{name}}. Ia memerlukan frasa laluan untuk menyambung"
     },
     "ago": {
-      "justNow": "baru sahaja"
+      "justNow": "baru sahaja",
+      "minutesAgo": "{{value}} minit lalu",
+      "hoursAgo": "{{value}} jam lalu",
+      "daysAgo": "{{value}} hari lalu"
     }
   },
   "widgets": {

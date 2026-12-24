@@ -3172,7 +3172,8 @@
       "yyyyMmDd": "AAAA/MM/JJ",
       "yearMonthDay": "Année / Mois / Jour",
       "admin": "Administrateur",
-      "never": "jamais"
+      "never": "jamais",
+      "notADate": "Ce n'est pas une date"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Garder les sessions actives",
@@ -3289,7 +3290,8 @@
         "newPin": "Nouveau code PIN",
         "chooseANew4Digit": "Choisissez un nouveau code PIN à 4 chiffres.",
         "confirmNewPin": "Confirmer le nouveau code PIN",
-        "enterTheNewPinAgain": "Entrez à nouveau le nouveau code PIN."
+        "enterTheNewPinAgain": "Entrez à nouveau le nouveau code PIN.",
+        "setAPin": "Définir un code PIN"
       },
       "widgetsControl": {
         "homeScreenWidgets": "Widgets de l'écran d'accueil",
@@ -3637,7 +3639,8 @@
       "waitingToSync": "En attente de synchronisation",
       "synced": "Synchronisé",
       "syncing": "Synchronisation en cours",
-      "offline": "Hors ligne"
+      "offline": "Hors ligne",
+      "hoursAgo": "il y a {{value}} h"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3743,7 +3746,8 @@
       "n2faIsEnabled": "L'authentification à deux facteurs est activée",
       "n2faIsNotEnabled": "L'authentification à deux facteurs n'est pas activée",
       "code": "Code",
-      "copySecret": "Copier le secret"
+      "copySecret": "Copier le secret",
+      "couldNotLoad": "Impossible de vérifier l'authentification à deux facteurs"
     },
     "language": {
       "label": "Langue",
@@ -3911,7 +3915,10 @@
       "loadedItNeedsItsPassphrase": "{{name}} chargé. Il a besoin de sa phrase de passe pour se connecter"
     },
     "ago": {
-      "justNow": "à l'instant"
+      "justNow": "à l'instant",
+      "minutesAgo": "il y a {{value}} min",
+      "hoursAgo": "il y a {{value}} h",
+      "daysAgo": "il y a {{value}} j"
     }
   },
   "widgets": {

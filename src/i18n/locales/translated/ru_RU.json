@@ -3195,7 +3195,8 @@
       "yyyyMmDd": "ГГГГ/ММ/ДД",
       "yearMonthDay": "Год / Месяц / День",
       "admin": "Администратор",
-      "never": "никогда"
+      "never": "никогда",
+      "notADate": "Это не дата"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Сохранять сессии активными",
@@ -3312,7 +3313,8 @@
         "newPin": "Новый PIN-код",
         "chooseANew4Digit": "Выберите новый 4-значный PIN-код.",
         "confirmNewPin": "Подтвердить новый PIN-код",
-        "enterTheNewPinAgain": "Введите новый PIN-код ещё раз."
+        "enterTheNewPinAgain": "Введите новый PIN-код ещё раз.",
+        "setAPin": "Установить PIN-код"
       },
       "widgetsControl": {
         "homeScreenWidgets": "Виджеты на главном экране",
@@ -3660,7 +3662,8 @@
       "waitingToSync": "Ожидание синхронизации",
       "synced": "Синхронизировано",
       "syncing": "Синхронизация",
-      "offline": "Не в сети"
+      "offline": "Не в сети",
+      "hoursAgo": "{{value}} ч. назад"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3766,7 +3769,8 @@
       "n2faIsEnabled": "2FA включена",
       "n2faIsNotEnabled": "2FA не включена",
       "code": "Код",
-      "copySecret": "Копировать секрет"
+      "copySecret": "Копировать секрет",
+      "couldNotLoad": "Не удалось проверить двухфакторную аутентификацию"
     },
     "language": {
       "label": "Язык",
@@ -3941,7 +3945,10 @@
       "loadedItNeedsItsPassphrase": "Загружен {{name}}. Для подключения требуется парольная фраза"
     },
     "ago": {
-      "justNow": "только что"
+      "justNow": "только что",
+      "minutesAgo": "{{value}} мин. назад",
+      "hoursAgo": "{{value}} ч. назад",
+      "daysAgo": "{{value}} дн. назад"
     }
   },
   "widgets": {

@@ -3195,7 +3195,8 @@
       "yyyyMmDd": "RRRR/MM/DD",
       "yearMonthDay": "Rok / Měsíc / Den",
       "admin": "Administrátor",
-      "never": "nikdy"
+      "never": "nikdy",
+      "notADate": "To není datum"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Ponechat relace spuštěné",
@@ -3312,7 +3313,8 @@
         "newPin": "Nový PIN",
         "chooseANew4Digit": "Vyberte nový 4místný PIN.",
         "confirmNewPin": "Potvrdit nový PIN",
-        "enterTheNewPinAgain": "Zadejte nový PIN znovu."
+        "enterTheNewPinAgain": "Zadejte nový PIN znovu.",
+        "setAPin": "Nastavit PIN"
       },
       "widgetsControl": {
         "homeScreenWidgets": "Widgety na domovské obrazovce",
@@ -3660,7 +3662,8 @@
       "waitingToSync": "Čeká na synchronizaci",
       "synced": "Synchronizováno",
       "syncing": "Synchronizuje se",
-      "offline": "Offline"
+      "offline": "Offline",
+      "hoursAgo": "před {{value}} h"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3766,7 +3769,8 @@
       "n2faIsEnabled": "2FA je povoleno",
       "n2faIsNotEnabled": "2FA není povoleno",
       "code": "Kód",
-      "copySecret": "Kopírovat tajný klíč"
+      "copySecret": "Kopírovat tajný klíč",
+      "couldNotLoad": "Nelze ověřit dvoufázové ověřování"
     },
     "language": {
       "label": "Jazyk",
@@ -3941,7 +3945,10 @@
       "loadedItNeedsItsPassphrase": "Načteno {{name}}. Pro připojení je potřeba jeho heslo"
     },
     "ago": {
-      "justNow": "právě teď"
+      "justNow": "právě teď",
+      "minutesAgo": "před {{value}} min",
+      "hoursAgo": "před {{value}} h",
+      "daysAgo": "před {{value}} dny"
     }
   },
   "widgets": {

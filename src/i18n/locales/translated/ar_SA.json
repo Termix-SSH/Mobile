@@ -3241,7 +3241,8 @@
       "yyyyMmDd": "YYYY/MM/DD",
       "yearMonthDay": "السنة / الشهر / اليوم",
       "admin": "مدير",
-      "never": "أبداً"
+      "never": "أبداً",
+      "notADate": "هذا ليس تاريخًا"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "إبقاء الجلسات تعمل",
@@ -3358,7 +3359,8 @@
         "newPin": "رمز PIN جديد",
         "chooseANew4Digit": "اختر رمز PIN جديد مكون من 4 أرقام.",
         "confirmNewPin": "تأكيد رمز PIN الجديد",
-        "enterTheNewPinAgain": "أدخل رمز PIN الجديد مرة أخرى."
+        "enterTheNewPinAgain": "أدخل رمز PIN الجديد مرة أخرى.",
+        "setAPin": "تعيين رمز PIN"
       },
       "widgetsControl": {
         "homeScreenWidgets": "أدوات الشاشة الرئيسية",
@@ -3706,7 +3708,8 @@
       "waitingToSync": "في انتظار المزامنة",
       "synced": "تمت المزامنة",
       "syncing": "جارٍ المزامنة",
-      "offline": "غير متصل"
+      "offline": "غير متصل",
+      "hoursAgo": "منذ {{value}} ساعة"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3812,7 +3815,8 @@
       "n2faIsEnabled": "المصادقة الثنائية مفعّلة",
       "n2faIsNotEnabled": "المصادقة الثنائية غير مفعّلة",
       "code": "الرمز",
-      "copySecret": "نسخ السرية"
+      "copySecret": "نسخ السرية",
+      "couldNotLoad": "تعذر التحقق من المصادقة الثنائية"
     },
     "language": {
       "label": "اللغة",
@@ -4001,7 +4005,10 @@
       "loadedItNeedsItsPassphrase": "تم تحميل {{name}}. يحتاج إلى عبارة المرور للاتصال"
     },
     "ago": {
-      "justNow": "الآن"
+      "justNow": "الآن",
+      "minutesAgo": "منذ {{value}} دقيقة",
+      "hoursAgo": "منذ {{value}} ساعة",
+      "daysAgo": "منذ {{value}} يوم"
     }
   },
   "widgets": {

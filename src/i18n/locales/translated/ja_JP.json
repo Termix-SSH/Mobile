@@ -3126,7 +3126,8 @@
       "yyyyMmDd": "YYYY/MM/DD",
       "yearMonthDay": "年 / 月 / 日",
       "admin": "管理者",
-      "never": "無期限"
+      "never": "無期限",
+      "notADate": "日付ではありません"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "セッションを維持する",
@@ -3243,7 +3244,8 @@
         "newPin": "新しいPIN",
         "chooseANew4Digit": "新しい4桁のPINを選択してください。",
         "confirmNewPin": "新しいPINを確認",
-        "enterTheNewPinAgain": "新しいPINを再度入力してください。"
+        "enterTheNewPinAgain": "新しいPINを再度入力してください。",
+        "setAPin": "PIN を設定"
       },
       "widgetsControl": {
         "homeScreenWidgets": "ホーム画面ウィジェット",
@@ -3591,7 +3593,8 @@
       "waitingToSync": "同期を待機中",
       "synced": "同期済み",
       "syncing": "同期中",
-      "offline": "オフライン"
+      "offline": "オフライン",
+      "hoursAgo": "{{value}} 時間前"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3697,7 +3700,8 @@
       "n2faIsEnabled": "2FAが有効です",
       "n2faIsNotEnabled": "2FAが無効です",
       "code": "コード",
-      "copySecret": "シークレットをコピー"
+      "copySecret": "シークレットをコピー",
+      "couldNotLoad": "二段階認証を確認できませんでした"
     },
     "language": {
       "label": "言語",
@@ -3851,7 +3855,10 @@
       "loadedItNeedsItsPassphrase": "{{name}} を読み込みました。接続するにはパスフレーズが必要です"
     },
     "ago": {
-      "justNow": "たった今"
+      "justNow": "たった今",
+      "minutesAgo": "{{value}} 分前",
+      "hoursAgo": "{{value}} 時間前",
+      "daysAgo": "{{value}} 日前"
     }
   },
   "widgets": {

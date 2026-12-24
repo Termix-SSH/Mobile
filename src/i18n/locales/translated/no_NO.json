@@ -3149,7 +3149,8 @@
       "yyyyMmDd": "ÅÅÅÅ/MM/DD",
       "yearMonthDay": "År / Måned / Dag",
       "admin": "Administrator",
-      "never": "aldri"
+      "never": "aldri",
+      "notADate": "Det er ikke en dato"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Hold økter i gang",
@@ -3266,7 +3267,8 @@
         "newPin": "Ny PIN-kode",
         "chooseANew4Digit": "Velg en ny 4-sifret PIN-kode.",
         "confirmNewPin": "Bekreft ny PIN-kode",
-        "enterTheNewPinAgain": "Skriv inn den nye PIN-koden på nytt."
+        "enterTheNewPinAgain": "Skriv inn den nye PIN-koden på nytt.",
+        "setAPin": "Angi en PIN-kode"
       },
       "widgetsControl": {
         "homeScreenWidgets": "Hjem-skjermwidgeter",
@@ -3614,7 +3616,8 @@
       "waitingToSync": "Venter på synkronisering",
       "synced": "Synkronisert",
       "syncing": "Synkroniserer",
-      "offline": "Frakoblet"
+      "offline": "Frakoblet",
+      "hoursAgo": "{{value}} t siden"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3720,7 +3723,8 @@
       "n2faIsEnabled": "2FA er aktivert",
       "n2faIsNotEnabled": "2FA er ikke aktivert",
       "code": "Kode",
-      "copySecret": "Kopier hemmelighet"
+      "copySecret": "Kopier hemmelighet",
+      "couldNotLoad": "Kunne ikke sjekke tofaktorautentisering"
     },
     "language": {
       "label": "Språk",
@@ -3881,7 +3885,10 @@
       "loadedItNeedsItsPassphrase": "Lastet inn {{name}}. Den trenger passfrasen sin for å koble til"
     },
     "ago": {
-      "justNow": "akkurat nå"
+      "justNow": "akkurat nå",
+      "minutesAgo": "{{value}} m siden",
+      "hoursAgo": "{{value}} t siden",
+      "daysAgo": "{{value}} d siden"
     }
   },
   "widgets": {

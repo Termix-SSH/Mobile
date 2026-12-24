@@ -3172,7 +3172,8 @@
       "yyyyMmDd": "AAAA/MM/DD",
       "yearMonthDay": "Ano / Mês / Dia",
       "admin": "Administrador",
-      "never": "nunca"
+      "never": "nunca",
+      "notADate": "Isso não é uma data"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Manter sessões em execução",
@@ -3289,7 +3290,8 @@
         "newPin": "Novo PIN",
         "chooseANew4Digit": "Escolha um novo PIN de 4 dígitos.",
         "confirmNewPin": "Confirmar novo PIN",
-        "enterTheNewPinAgain": "Introduza o novo PIN novamente."
+        "enterTheNewPinAgain": "Introduza o novo PIN novamente.",
+        "setAPin": "Definir um PIN"
       },
       "widgetsControl": {
         "homeScreenWidgets": "Widgets do ecrã inicial",
@@ -3637,7 +3639,8 @@
       "waitingToSync": "A aguardar sincronização",
       "synced": "Sincronizado",
       "syncing": "A sincronizar",
-      "offline": "Offline"
+      "offline": "Offline",
+      "hoursAgo": "há {{value}} h"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3743,7 +3746,8 @@
       "n2faIsEnabled": "2FA está ativado",
       "n2faIsNotEnabled": "2FA não está ativado",
       "code": "Código",
-      "copySecret": "Copiar segredo"
+      "copySecret": "Copiar segredo",
+      "couldNotLoad": "Não foi possível verificar a autenticação de dois fatores"
     },
     "language": {
       "label": "Idioma",
@@ -3911,7 +3915,10 @@
       "loadedItNeedsItsPassphrase": "Carregado {{name}}. É necessária a sua frase de passe para ligar"
     },
     "ago": {
-      "justNow": "agora mesmo"
+      "justNow": "agora mesmo",
+      "minutesAgo": "há {{value}} min",
+      "hoursAgo": "há {{value}} h",
+      "daysAgo": "há {{value}} d"
     }
   },
   "widgets": {

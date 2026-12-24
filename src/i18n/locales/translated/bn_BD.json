@@ -3149,7 +3149,8 @@
       "yyyyMmDd": "YYYY/MM/DD",
       "yearMonthDay": "Year / Month / Day",
       "admin": "অ্যাডমিন",
-      "never": "কখনোই নয়"
+      "never": "কখনোই নয়",
+      "notADate": "এটি একটি তারিখ নয়"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Keep sessions running",
@@ -3266,7 +3267,8 @@
         "newPin": "নতুন পিন",
         "chooseANew4Digit": "একটি নতুন ৪ সংখ্যার পিন বেছে নিন।",
         "confirmNewPin": "নতুন পিন নিশ্চিত করুন",
-        "enterTheNewPinAgain": "নতুন পিনটি আবার দিন।"
+        "enterTheNewPinAgain": "নতুন পিনটি আবার দিন।",
+        "setAPin": "একটি পিন সেট করুন"
       },
       "widgetsControl": {
         "homeScreenWidgets": "হোম স্ক্রিন উইজেট",
@@ -3614,7 +3616,8 @@
       "waitingToSync": "সিঙ্ক হওয়ার জন্য অপেক্ষা করছে",
       "synced": "সিঙ্ক করা হয়েছে",
       "syncing": "সিঙ্ক হচ্ছে",
-      "offline": "অফলাইন"
+      "offline": "অফলাইন",
+      "hoursAgo": "{{value}} ঘণ্টা আগে"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3720,7 +3723,8 @@
       "n2faIsEnabled": "২এফএ সক্রিয়",
       "n2faIsNotEnabled": "২এফএ সক্রিয় নয়",
       "code": "কোড",
-      "copySecret": "সিক্রেট কপি করুন"
+      "copySecret": "সিক্রেট কপি করুন",
+      "couldNotLoad": "দুই-ফ্যাক্টর প্রমাণীকরণ যাচাই করা যায়নি"
     },
     "language": {
       "label": "ভাষা",
@@ -3881,7 +3885,10 @@
       "loadedItNeedsItsPassphrase": "{{name}} লোড করা হয়েছে। সংযোগ করতে এর পাসফ্রেজ প্রয়োজন"
     },
     "ago": {
-      "justNow": "এইমাত্র"
+      "justNow": "এইমাত্র",
+      "minutesAgo": "{{value}} মিনিট আগে",
+      "hoursAgo": "{{value}} ঘণ্টা আগে",
+      "daysAgo": "{{value}} দিন আগে"
     }
   },
   "widgets": {

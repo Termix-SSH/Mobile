@@ -3195,7 +3195,8 @@
       "yyyyMmDd": "LLLL/MM/DD",
       "yearMonthDay": "Leto / Mesec / Dan",
       "admin": "Skrbnik",
-      "never": "nikoli"
+      "never": "nikoli",
+      "notADate": "To ni datum"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Ohrani seje aktivne",
@@ -3312,7 +3313,8 @@
         "newPin": "Nov PIN",
         "chooseANew4Digit": "Izberite nov 4-mestni PIN.",
         "confirmNewPin": "Potrdi nov PIN",
-        "enterTheNewPinAgain": "Vnesite nov PIN znova."
+        "enterTheNewPinAgain": "Vnesite nov PIN znova.",
+        "setAPin": "Nastavi PIN"
       },
       "widgetsControl": {
         "homeScreenWidgets": "Vidžeti na domači zaslon",
@@ -3660,7 +3662,8 @@
       "waitingToSync": "Čakanje na sinhronizacijo",
       "synced": "Sinhronizirano",
       "syncing": "Sinhroniziranje",
-      "offline": "Brez povezave"
+      "offline": "Brez povezave",
+      "hoursAgo": "pred {{value}} h"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3766,7 +3769,8 @@
       "n2faIsEnabled": "2FA je omogočen",
       "n2faIsNotEnabled": "2FA ni omogočen",
       "code": "Koda",
-      "copySecret": "Kopiraj skrivnost"
+      "copySecret": "Kopiraj skrivnost",
+      "couldNotLoad": "Preverjanje dvofaktorske overitve ni uspelo"
     },
     "language": {
       "label": "Jezik",
@@ -3941,7 +3945,10 @@
       "loadedItNeedsItsPassphrase": "Naloženo {{name}}. Za povezavo potrebuje geslo"
     },
     "ago": {
-      "justNow": "pravkar"
+      "justNow": "pravkar",
+      "minutesAgo": "pred {{value}} min",
+      "hoursAgo": "pred {{value}} h",
+      "daysAgo": "pred {{value}} d"
     }
   },
   "widgets": {

@@ -3172,7 +3172,8 @@
       "yyyyMmDd": "ГГГГ/ММ/ДД",
       "yearMonthDay": "Година / Месец / Дан",
       "admin": "Администратор",
-      "never": "никада"
+      "never": "никада",
+      "notADate": "То није датум"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Одржава сесије активним",
@@ -3289,7 +3290,8 @@
         "newPin": "Нови PIN",
         "chooseANew4Digit": "Изаберите нови 4-цифрени PIN.",
         "confirmNewPin": "Потврди нови PIN",
-        "enterTheNewPinAgain": "Унесите нови PIN поново."
+        "enterTheNewPinAgain": "Унесите нови PIN поново.",
+        "setAPin": "Подесите ПИН"
       },
       "widgetsControl": {
         "homeScreenWidgets": "Виджети на почетном екрану",
@@ -3637,7 +3639,8 @@
       "waitingToSync": "Чека се синхронизација",
       "synced": "Синхронизовано",
       "syncing": "Синхронизује се",
-      "offline": "Офлајн"
+      "offline": "Офлајн",
+      "hoursAgo": "Пре {{value}} сати"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3743,7 +3746,8 @@
       "n2faIsEnabled": "2FA је укључен",
       "n2faIsNotEnabled": "2FA није укључен",
       "code": "Код",
-      "copySecret": "Копирај тајну"
+      "copySecret": "Копирај тајну",
+      "couldNotLoad": "Није могуће проверити двостепено проверавање идентитета"
     },
     "language": {
       "label": "Језик",
@@ -3911,7 +3915,10 @@
       "loadedItNeedsItsPassphrase": "Учитао {{name}}. Потребна му је лозинка за повезивање"
     },
     "ago": {
-      "justNow": "управо сада"
+      "justNow": "управо сада",
+      "minutesAgo": "Пре {{value}} мин",
+      "hoursAgo": "Пре {{value}} сати",
+      "daysAgo": "Пре {{value}} дана"
     }
   },
   "widgets": {

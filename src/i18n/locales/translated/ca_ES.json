@@ -3172,7 +3172,8 @@
       "yyyyMmDd": "AAAA/MM/DD",
       "yearMonthDay": "Any / Mes / Dia",
       "admin": "Administrador",
-      "never": "mai"
+      "never": "mai",
+      "notADate": "Això no és una data"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Mantén les sessions actives",
@@ -3289,7 +3290,8 @@
         "newPin": "Nou PIN",
         "chooseANew4Digit": "Tria un nou PIN de 4 xifres.",
         "confirmNewPin": "Confirma el nou PIN",
-        "enterTheNewPinAgain": "Introdueix el nou PIN de nou."
+        "enterTheNewPinAgain": "Introdueix el nou PIN de nou.",
+        "setAPin": "Estableix un PIN"
       },
       "widgetsControl": {
         "homeScreenWidgets": "Gadgets de la pantalla d'inici",
@@ -3637,7 +3639,8 @@
       "waitingToSync": "Esperant sincronitzar",
       "synced": "Sincronitzat",
       "syncing": "Sincronitzant",
-      "offline": "Desconnectat"
+      "offline": "Desconnectat",
+      "hoursAgo": "Fa {{value}} h"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3743,7 +3746,8 @@
       "n2faIsEnabled": "L'autenticació de dos factors està activada",
       "n2faIsNotEnabled": "L'autenticació de dos factors no està activada",
       "code": "Codi",
-      "copySecret": "Copia el secret"
+      "copySecret": "Copia el secret",
+      "couldNotLoad": "No s'ha pogut verificar l'autenticació de dos factors"
     },
     "language": {
       "label": "Idioma",
@@ -3911,7 +3915,10 @@
       "loadedItNeedsItsPassphrase": "S'ha carregat {{name}}. Necessita la seva frase de contrasenya per connectar-se"
     },
     "ago": {
-      "justNow": "ara mateix"
+      "justNow": "ara mateix",
+      "minutesAgo": "Fa {{value}} min",
+      "hoursAgo": "Fa {{value}} h",
+      "daysAgo": "Fa {{value}} d"
     }
   },
   "widgets": {

@@ -3149,7 +3149,8 @@
       "yyyyMmDd": "JJJJ/MM/TT",
       "yearMonthDay": "Jahr / Monat / Tag",
       "admin": "Administrator",
-      "never": "nie"
+      "never": "nie",
+      "notADate": "Das ist kein Datum"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Sitzungen im Hintergrund behalten",
@@ -3266,7 +3267,8 @@
         "newPin": "Neue PIN",
         "chooseANew4Digit": "Wähle eine neue 4-stellige PIN.",
         "confirmNewPin": "Neue PIN bestätigen",
-        "enterTheNewPinAgain": "Gib die neue PIN erneut ein."
+        "enterTheNewPinAgain": "Gib die neue PIN erneut ein.",
+        "setAPin": "PIN festlegen"
       },
       "widgetsControl": {
         "homeScreenWidgets": "Startbildschirm-Widgets",
@@ -3614,7 +3616,8 @@
       "waitingToSync": "Warte auf Synchronisierung",
       "synced": "Synchronisiert",
       "syncing": "Synchronisiere",
-      "offline": "Offline"
+      "offline": "Offline",
+      "hoursAgo": "vor {{value}} Std."
     },
     "terminal": {
       "customThemeSheet": {
@@ -3720,7 +3723,8 @@
       "n2faIsEnabled": "2FA ist aktiviert",
       "n2faIsNotEnabled": "2FA ist nicht aktiviert",
       "code": "Code",
-      "copySecret": "Geheimnis kopieren"
+      "copySecret": "Geheimnis kopieren",
+      "couldNotLoad": "Zwei-Faktor-Authentifizierung konnte nicht überprüft werden"
     },
     "language": {
       "label": "Sprache",
@@ -3881,7 +3885,10 @@
       "loadedItNeedsItsPassphrase": "{{name}} wurde geladen. Für die Verbindung wird die Passphrase benötigt"
     },
     "ago": {
-      "justNow": "gerade eben"
+      "justNow": "gerade eben",
+      "minutesAgo": "vor {{value}} Min.",
+      "hoursAgo": "vor {{value}} Std.",
+      "daysAgo": "vor {{value}} Tagen"
     }
   },
   "widgets": {
