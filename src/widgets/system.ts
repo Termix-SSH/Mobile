@@ -112,7 +112,27 @@ export function buildSpotlightItems(
 }
 
 let lastList: string | null = null;
-let lastItems: string | null = null;
+/** What the phone's search should have. Only the newest is sent. */
+let wantedItems: string | null = null;
+let searchChain: Promise<void> = Promise.resolve();
+
+/**
+ * Not awaited by the widgets: iOS can take minutes to answer while it builds
+ * its index, and they would keep their old theme and hosts until then.
+ */
+function sendToSearch(items: string): void {
+  if (!isSpotlightSupported || items === wantedItems) return;
+  wantedItems = items;
+  searchChain = searchChain.then(async () => {
+    if (items !== wantedItems) return;
+    try {
+      await setSpotlightJson(items);
+    } catch {
+      // The next change sends it again.
+      if (items === wantedItems) wantedItems = null;
+    }
+  });
+}
 
 async function searchAllowed(): Promise<boolean> {
   const prefs = await loadSystemPreferences();
@@ -122,7 +142,7 @@ async function searchAllowed(): Promise<boolean> {
 /** Takes hosts out of search when they may not be there any more. */
 export async function hideFromSearch(): Promise<void> {
   if (!isSpotlightSupported || (await searchAllowed())) return;
-  if (await setSpotlightJson("[]")) lastItems = "[]";
+  sendToSearch("[]");
 }
 
 /** Hands both to the phone. What is not in them any more is gone there too. */
@@ -134,20 +154,18 @@ export async function publishSystem(
   if (list !== lastList && (await setSystemListJson(list))) lastList = list;
 
   if (!isSpotlightSupported) return;
-  const items = JSON.stringify(
-    (await searchAllowed())
-      ? buildSpotlightItems(source.hosts, widgets.showAddresses)
-      : [],
+  sendToSearch(
+    JSON.stringify(
+      (await searchAllowed())
+        ? buildSpotlightItems(source.hosts, widgets.showAddresses)
+        : [],
+    ),
   );
-  if (items !== lastItems && (await setSpotlightJson(items))) {
-    lastItems = items;
-  }
 }
 
 /** Signed out: nothing of the account stays with the phone. */
 export async function clearSystem(): Promise<void> {
   lastList = null;
-  lastItems = null;
+  sendToSearch("[]");
   await setSystemListJson(null);
-  await setSpotlightJson("[]");
 }
