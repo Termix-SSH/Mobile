@@ -1,4 +1,4 @@
-import { View, ScrollView } from "react-native";
+import { View } from "react-native";
 import { AlertIcon, SyncIcon, type IconComponent } from "@/ui/icons";
 import { Button, EmptyState, LoadingState, Surface } from "@/ui";
 import { ScreenHeader } from "@/components/Screen";
@@ -12,8 +12,8 @@ export type SessionFrameStatus = "loading" | "ready" | "error" | "empty";
 
 /**
  * SessionFrame - the standard chrome shared by every session type (file
- * manager, docker, stats, tunnel). Renders an optional header (title/subtitle +
- * trailing actions), a connection-log panel, and centralized loading / error /
+ * manager, docker, stats, tunnel). Renders an optional header (title and subtitle),
+ * a connection-log panel, and centralized loading / error /
  * empty states so each session type doesn't reinvent them.
  *
  * The terminal and remote-desktop canvases are full-bleed and manage their own
@@ -22,7 +22,6 @@ export type SessionFrameStatus = "loading" | "ready" | "error" | "empty";
 export function SessionFrame({
   title,
   subtitle,
-  headerActions,
   toolbar,
   status = "ready",
   loadingLabel = t("sessions.shared.execGate.connecting"),
@@ -37,12 +36,10 @@ export function SessionFrame({
   isConnected,
   hasConnectionError,
   onLogClear,
-  scroll = false,
   children,
 }: {
   title?: string;
   subtitle?: string;
-  headerActions?: React.ReactNode;
   toolbar?: React.ReactNode;
   status?: SessionFrameStatus;
   loadingLabel?: string;
@@ -59,23 +56,11 @@ export function SessionFrame({
   isConnected?: boolean;
   hasConnectionError?: boolean;
   onLogClear?: () => void;
-  scroll?: boolean;
   children?: React.ReactNode;
 }) {
-  const Body: any = scroll ? ScrollView : View;
-  const bodyProps = scroll
-    ? { contentContainerStyle: { flexGrow: 1 } }
-    : { className: "flex-1" };
-
   return (
     <Surface className="flex-1">
-      {title || headerActions ? (
-        <ScreenHeader
-          title={title}
-          subtitle={subtitle}
-          headerRight={headerActions}
-        />
-      ) : null}
+      {title ? <ScreenHeader title={title} subtitle={subtitle} /> : null}
 
       {toolbar}
 
@@ -127,7 +112,7 @@ export function SessionFrame({
           }
         />
       ) : (
-        <Body {...bodyProps}>{children}</Body>
+        <View className="flex-1">{children}</View>
       )}
     </Surface>
   );

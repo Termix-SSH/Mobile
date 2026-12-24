@@ -1,4 +1,4 @@
-import { Pressable, ScrollView, View, type DimensionValue } from "react-native";
+import { Pressable, View, type DimensionValue } from "react-native";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { ChevronDownIcon, ChevronRightIcon, ChevronUpIcon } from "@/ui/icons";
 import { StatusDot } from "./Badge";
@@ -148,14 +148,13 @@ export function TableHead<Id extends string>({
   );
 }
 
-/** Rows with columns under one head. Scrolls sideways when it must. */
+/** Rows with columns under one head. */
 export function Table<Row>({
   columns,
   rows,
   rowKey,
   onRowPress,
   selected,
-  minWidth,
   label,
 }: {
   columns: TableColumn<Row>[];
@@ -163,8 +162,6 @@ export function Table<Row>({
   rowKey: (row: Row) => string;
   onRowPress?: (row: Row) => void;
   selected?: string | null;
-  /** Below this the table scrolls sideways. */
-  minWidth?: number;
   /** What the table lists, for screen readers. */
   label: string;
 }) {
@@ -175,63 +172,52 @@ export function Table<Row>({
     alignItems:
       column.align === "right" ? ("flex-end" as const) : ("stretch" as const),
   });
-  const body = (
-    <View style={minWidth ? { minWidth, flexGrow: 1 } : undefined}>
-      <View className="min-h-table-head flex-row items-center gap-3 border-b border-line px-3">
-        {columns.map((c) => (
-          <View key={c.id} style={cell(c)}>
-            <Text numberOfLines={1} className="text-small text-fg-dim">
-              {c.label}
-            </Text>
-          </View>
-        ))}
-      </View>
-      {rows.map((row) => {
-        const id = rowKey(row);
-        const on = selected === id;
-        return (
-          <ListRow
-            key={id}
-            selected={on}
-            onPress={onRowPress ? () => onRowPress(row) : undefined}
-            className="pr-3"
-            title={
-              <View className="flex-1 flex-row items-center gap-3">
-                {columns.map((c) => {
-                  const value = c.render(row);
-                  return (
-                    <View key={c.id} style={cell(c)}>
-                      {typeof value === "string" ||
-                      typeof value === "number" ? (
-                        <Text
-                          numberOfLines={1}
-                          className={`text-normal ${on ? "text-selected-fg" : "text-fg"}`}
-                        >
-                          {value}
-                        </Text>
-                      ) : (
-                        value
-                      )}
-                    </View>
-                  );
-                })}
-              </View>
-            }
-          />
-        );
-      })}
-    </View>
-  );
   return (
     <List>
       <View accessibilityLabel={label}>
-        {minWidth ? (
-          <ScrollView horizontal contentContainerStyle={{ flexGrow: 1 }}>
-            {body}
-          </ScrollView>
-        ) : (
-          body
-        )}
+        <View className="min-h-table-head flex-row items-center gap-3 border-b border-line px-3">
+          {columns.map((c) => (
+            <View key={c.id} style={cell(c)}>
+              <Text numberOfLines={1} className="text-small text-fg-dim">
+                {c.label}
+              </Text>
+            </View>
+          ))}
+        </View>
+        {rows.map((row) => {
+          const id = rowKey(row);
+          const on = selected === id;
+          return (
+            <ListRow
+              key={id}
+              selected={on}
+              onPress={onRowPress ? () => onRowPress(row) : undefined}
+              className="pr-3"
+              title={
+                <View className="flex-1 flex-row items-center gap-3">
+                  {columns.map((c) => {
+                    const value = c.render(row);
+                    return (
+                      <View key={c.id} style={cell(c)}>
+                        {typeof value === "string" ||
+                        typeof value === "number" ? (
+                          <Text
+                            numberOfLines={1}
+                            className={`text-normal ${on ? "text-selected-fg" : "text-fg"}`}
+                          >
+                            {value}
+                          </Text>
+                        ) : (
+                          value
+                        )}
+                      </View>
+                    );
+                  })}
+                </View>
+              }
+            />
+          );
+        })}
       </View>
     </List>
   );

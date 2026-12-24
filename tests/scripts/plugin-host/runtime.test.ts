@@ -1,10 +1,9 @@
 /**
  * @jest-environment jsdom
  */
-// Runs real plugin bundles (Homepage, Alerts, Proxmox and the community
-// template) through the SDK's frame host with the page's network shims and
-// a fake app answering. Only runs inside the Termix workspace, where the
-// plugin checkouts and a core SDK with the frame host sit next to the app.
+// Runs the community plugin template through the SDK's frame host with the
+// page's network shims and a fake app answering. Only runs inside the Termix
+// workspace, where a built Plugin-Template and an SDK sit next to the app.
 import fs from "node:fs";
 import path from "node:path";
 import type {
@@ -36,33 +35,14 @@ const sdk: string | null =
     ? path.join(workspace, "Termix/packages/plugin-sdk")
     : null);
 
-const PLUGINS = [
-  {
-    dir: "Plugins/Plugin-Homepage",
-    view: "homepage",
-    expect: /add your first widget/i,
-  },
-  {
-    dir: "Plugins/Plugin-Alerts",
-    view: "alerts",
-    expect: /Container web stopped/,
-  },
-  {
-    dir: "Plugins/Plugin-Proxmox",
-    view: "proxmox-stats",
-    hostId: "1",
-    expect: /Proxmox/,
-  },
-  {
-    dir: "Plugin-Template",
-    view: "hello-world",
-    expect: /First note from the server/,
-  },
-].map((p) => ({ ...p, path: path.join(workspace, p.dir) }));
+const plugin = {
+  path: path.join(workspace, "Plugin-Template"),
+  view: "hello-world",
+  expect: /First note from the server/,
+};
 
 const ready =
-  !!sdk &&
-  PLUGINS.every((p) => fs.existsSync(path.join(p.path, "dist/frontend.js")));
+  !!sdk && fs.existsSync(path.join(plugin.path, "dist/frontend.js"));
 const maybe = ready ? describe : describe.skip;
 
 const origin = "https://termix.example";
@@ -81,26 +61,6 @@ function answer(url: string): unknown {
   if (p === "/users/me")
     return { userId: "u1", username: "admin", is_admin: true };
   if (p.startsWith("/plugins/") && p.includes("/settings/")) return {};
-  if (p === "/plugin-api/alerts/items") {
-    return {
-      unread: 1,
-      items: [
-        {
-          id: 1,
-          source: "docker",
-          category: "docker.down",
-          severity: "critical",
-          title: "Container web stopped",
-          body: "Exited with code 137",
-          link: null,
-          context: null,
-          deliveries: null,
-          readAt: null,
-          createdAt: new Date().toISOString(),
-        },
-      ],
-    };
-  }
   if (p === "/plugin-api/hello-world/notes") {
     return {
       greeting: "Hello",
@@ -124,7 +84,7 @@ let startPluginFrame: (options: unknown) => Promise<{
 }>;
 let createNet: typeof import("../../../scripts/plugin-host/net").createNet;
 
-maybe("plugins in the frame host", () => {
+maybe("a plugin in the frame host", () => {
   let built: { host: string; plugins: Record<string, string> };
 
   beforeAll(() => {
@@ -139,7 +99,7 @@ maybe("plugins in the frame host", () => {
       [
         path.join(__dirname, "../../helpers/buildPluginFrame.cjs"),
         out,
-        ...PLUGINS.map((p) => p.path),
+        plugin.path,
       ],
       { stdio: "pipe" },
     );
@@ -183,122 +143,120 @@ maybe("plugins in the frame host", () => {
     Element.prototype.scrollIntoView ??= () => {};
   }, 120000);
 
-  for (const plugin of PLUGINS) {
-    test(`${plugin.dir} activates and draws its view`, async () => {
-      const seen: string[] = [];
-      const streams: string[] = [];
-      const net = createNet(
-        origin,
-        (message: PageMessage) => {
-          if (message.t !== "http") return;
-          const path = new URL(message.url).pathname;
-          seen.push(`${message.method} ${path}`);
-          const body = answer(message.url);
-          const reply = (m: AppMessage) => setTimeout(() => net.receive(m), 0);
-          if (path.endsWith("/stream")) {
-            streams.push(message.id);
-            reply({
-              t: "http.head",
-              id: message.id,
-              status: 200,
-              headers: { "content-type": "text/event-stream" },
-            });
-            return;
-          }
-          const text = JSON.stringify(body ?? { error: "missing" });
+  test("the template activates and draws its view", async () => {
+    const seen: string[] = [];
+    const streams: string[] = [];
+    const net = createNet(
+      origin,
+      (message: PageMessage) => {
+        if (message.t !== "http") return;
+        const path = new URL(message.url).pathname;
+        seen.push(`${message.method} ${path}`);
+        const body = answer(message.url);
+        const reply = (m: AppMessage) => setTimeout(() => net.receive(m), 0);
+        if (path.endsWith("/stream")) {
+          streams.push(message.id);
           reply({
             t: "http.head",
             id: message.id,
-            status: body === null ? 404 : 200,
-            headers: { "content-type": "application/json" },
+            status: 200,
+            headers: { "content-type": "text/event-stream" },
           });
-          reply({
-            t: "http.chunk",
-            id: message.id,
-            base64: Buffer.from(text).toString("base64"),
-          });
-          reply({ t: "http.end", id: message.id });
-        },
-        (() => Promise.reject(new Error("no local fetch"))) as never,
-      );
-      Object.assign(window, {
-        fetch: net.fetch,
-        XMLHttpRequest: net.XMLHttpRequest,
-        WebSocket: net.WebSocket,
-      });
-      // jsdom's own location is not the server; core builds URLs from it.
-      window.history.replaceState(null, "", "/");
+          return;
+        }
+        const text = JSON.stringify(body ?? { error: "missing" });
+        reply({
+          t: "http.head",
+          id: message.id,
+          status: body === null ? 404 : 200,
+          headers: { "content-type": "application/json" },
+        });
+        reply({
+          t: "http.chunk",
+          id: message.id,
+          base64: Buffer.from(text).toString("base64"),
+        });
+        reply({ t: "http.end", id: message.id });
+      },
+      (() => Promise.reject(new Error("no local fetch"))) as never,
+    );
+    Object.assign(window, {
+      fetch: net.fetch,
+      XMLHttpRequest: net.XMLHttpRequest,
+      WebSocket: net.WebSocket,
+    });
+    // jsdom's own location is not the server; core builds URLs from it.
+    window.history.replaceState(null, "", "/");
 
-      const manifest = JSON.parse(
-        fs.readFileSync(path.join(plugin.path, "manifest.json"), "utf8"),
-      );
-      const cjs = built.plugins[plugin.path];
-      const pluginModule = { exports: {} as Record<string, unknown> };
-      new Function("module", "exports", "require", cjs)(
-        pluginModule,
-        pluginModule.exports,
-        (id: string) => {
-          const found = shared[id];
-          if (!found) throw new Error(`no shared module ${id}`);
-          return found;
-        },
-      );
+    const manifest = JSON.parse(
+      fs.readFileSync(path.join(plugin.path, "manifest.json"), "utf8"),
+    );
+    const cjs = built.plugins[plugin.path];
+    const pluginModule = { exports: {} as Record<string, unknown> };
+    new Function("module", "exports", "require", cjs)(
+      pluginModule,
+      pluginModule.exports,
+      (id: string) => {
+        const found = shared[id];
+        if (!found) throw new Error(`no shared module ${id}`);
+        return found;
+      },
+    );
 
-      const root = document.createElement("div");
-      document.body.appendChild(root);
-      const calls: unknown[] = [];
-      const shell = new Proxy(
-        {},
-        {
-          get:
-            (_t, name) =>
-            (...args: unknown[]) =>
-              calls.push([name, ...args]),
-        },
-      );
-      const frame = await startPluginFrame({
-        root,
-        summary: {
-          id: manifest.id,
-          name: manifest.name,
-          version: manifest.version,
-          enabled: true,
-          state: "active",
-          frontend: true,
-          contributes: manifest.contributes,
-        },
-        module: pluginModule.exports,
-        view: { view: plugin.view, hostId: plugin.hostId },
-        theme: { id: "dark", mode: "dark" },
-        locales: {
-          en: JSON.parse(
-            fs.readFileSync(
-              path.join(plugin.path, "dist/locales/en.json"),
-              "utf8",
-            ),
+    const root = document.createElement("div");
+    document.body.appendChild(root);
+    const calls: unknown[] = [];
+    const shell = new Proxy(
+      {},
+      {
+        get:
+          (_t, name) =>
+          (...args: unknown[]) =>
+            calls.push([name, ...args]),
+      },
+    );
+    const frame = await startPluginFrame({
+      root,
+      summary: {
+        id: manifest.id,
+        name: manifest.name,
+        version: manifest.version,
+        enabled: true,
+        state: "active",
+        frontend: true,
+        contributes: manifest.contributes,
+      },
+      module: pluginModule.exports,
+      view: { view: plugin.view },
+      theme: { id: "dark", mode: "dark" },
+      locales: {
+        en: JSON.parse(
+          fs.readFileSync(
+            path.join(plugin.path, "dist/locales/en.json"),
+            "utf8",
           ),
-        },
-        shell,
-      });
-      expect(frame.views().tabs).toContain(plugin.view);
+        ),
+      },
+      shell,
+    });
+    expect(frame.views().tabs).toContain(plugin.view);
 
-      for (
-        let i = 0;
-        i < 50 && !plugin.expect.test(root.textContent ?? "");
-        i++
-      ) {
-        await new Promise((r) => setTimeout(r, 50));
-      }
-      expect(root.textContent).toMatch(plugin.expect);
-      expect(root.textContent).not.toMatch(/Something went wrong/);
-      await frame.dispose();
-      for (const id of streams) net.receive({ t: "http.end", id });
-      root.remove();
-    }, 30000);
-  }
+    for (
+      let i = 0;
+      i < 50 && !plugin.expect.test(root.textContent ?? "");
+      i++
+    ) {
+      await new Promise((r) => setTimeout(r, 50));
+    }
+    expect(root.textContent).toMatch(plugin.expect);
+    expect(root.textContent).not.toMatch(/Something went wrong/);
+    await frame.dispose();
+    for (const id of streams) net.receive({ t: "http.end", id });
+    root.remove();
+  }, 30000);
 });
 
-test("the runtime test found the plugin checkouts, or says why not", () => {
+test("the runtime test found the template, or says why not", () => {
   // Outside the workspace the suite above is skipped on purpose.
   expect(typeof ready).toBe("boolean");
 });

@@ -11,10 +11,8 @@ import { t } from "@/i18n";
  * the disconnected state is consistent.
  */
 export function ConnectEmptyState({
-  title = t("components.connectEmptyState.noServerConnected"),
   message = t("components.connectEmptyState.connectToATermixServer"),
 }: {
-  title?: string;
   message?: string;
 }) {
   const { hasServerConfigured, openAuthFlow, openAccountSwitcher } =
@@ -25,7 +23,7 @@ export function ConnectEmptyState({
     <View className="flex-1 justify-center">
       <EmptyState
         icon={CloudOfflineIcon}
-        title={title}
+        title={t("components.connectEmptyState.noServerConnected")}
         hint={message}
         action={
           <View className="items-center gap-2">

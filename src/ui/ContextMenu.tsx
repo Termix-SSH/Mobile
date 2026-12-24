@@ -298,12 +298,10 @@ export function MenuButton({
   items,
   label,
   icon = KebabHorizontalIcon,
-  small,
 }: {
   items: MenuItem[];
   label: string;
   icon?: IconComponent;
-  small?: boolean;
 }) {
   const [at, setAt] = useState<{ x: number; y: number } | null>(null);
   return (
@@ -311,7 +309,6 @@ export function MenuButton({
       <IconButton
         icon={icon}
         label={label}
-        small={small}
         disabled={items.length === 0}
         onPress={(e) =>
           setAt({ x: e.nativeEvent.pageX, y: e.nativeEvent.pageY })

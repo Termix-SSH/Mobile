@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { Pressable, View } from "react-native";
+import { View } from "react-native";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import type { ExecTarget } from "@/core/exec";
 import type { FeatureIcon } from "@/core/features/types";
@@ -18,7 +18,6 @@ export function CardFrame({
   target,
   error,
   loading,
-  onPress,
   children,
 }: {
   title: string;
@@ -26,16 +25,13 @@ export function CardFrame({
   target: ExecTarget;
   error?: string;
   loading?: boolean;
-  onPress?: () => void;
   children?: ReactNode;
 }) {
   const color = useThemeColor();
   const reason =
     target.phase === "failed" ? target.failure.message : error || null;
-  // A plain View when there is nothing to press, so a parent can take the tap.
-  const Box = onPress ? Pressable : View;
   return (
-    <Box onPress={onPress} className="gap-2">
+    <View className="gap-2">
       <View className="flex-row items-center gap-2">
         <Icon color={color("fg-dim")} />
         <Text className="min-w-0 flex-1 text-small text-fg-dim">{title}</Text>
@@ -56,6 +52,6 @@ export function CardFrame({
       ) : (
         children
       )}
-    </Box>
+    </View>
   );
 }

@@ -211,7 +211,6 @@ export function createRelayBackend(
             entry.path,
             entry.type === "directory",
             hostId,
-            undefined,
             permanent,
           );
         } catch (error) {

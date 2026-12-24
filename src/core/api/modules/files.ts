@@ -170,7 +170,6 @@ function filesApi(c: AccountClient, protocol?: RemoteFilesProtocol) {
     path: string,
     content: string,
     hostId?: number,
-    userId?: string,
   ): Promise<any> {
     try {
       const response = await c.http.files.post(at("/writeFile"), {
@@ -178,7 +177,6 @@ function filesApi(c: AccountClient, protocol?: RemoteFilesProtocol) {
         path,
         content,
         hostId,
-        userId,
       });
 
       if (
@@ -201,7 +199,6 @@ function filesApi(c: AccountClient, protocol?: RemoteFilesProtocol) {
     fileName: string,
     content: string = "",
     hostId?: number,
-    userId?: string,
   ): Promise<any> {
     try {
       const response = await c.http.files.post(at("/createFile"), {
@@ -210,7 +207,6 @@ function filesApi(c: AccountClient, protocol?: RemoteFilesProtocol) {
         fileName,
         content,
         hostId,
-        userId,
       });
       return response.data;
     } catch (error) {
@@ -223,7 +219,6 @@ function filesApi(c: AccountClient, protocol?: RemoteFilesProtocol) {
     path: string,
     folderName: string,
     hostId?: number,
-    userId?: string,
   ): Promise<any> {
     try {
       const response = await c.http.files.post(at("/createFolder"), {
@@ -231,7 +226,6 @@ function filesApi(c: AccountClient, protocol?: RemoteFilesProtocol) {
         path,
         folderName,
         hostId,
-        userId,
       });
       return response.data;
     } catch (error) {
@@ -244,7 +238,6 @@ function filesApi(c: AccountClient, protocol?: RemoteFilesProtocol) {
     path: string,
     isDirectory: boolean,
     hostId?: number,
-    userId?: string,
     permanent?: boolean,
   ): Promise<any> {
     try {
@@ -254,7 +247,6 @@ function filesApi(c: AccountClient, protocol?: RemoteFilesProtocol) {
           path,
           isDirectory,
           hostId,
-          userId,
           permanent,
         },
       });
@@ -328,7 +320,6 @@ function filesApi(c: AccountClient, protocol?: RemoteFilesProtocol) {
     oldPath: string,
     newName: string,
     hostId?: number,
-    userId?: string,
   ): Promise<any> {
     try {
       const response = await c.http.files.put(at("/renameItem"), {
@@ -336,7 +327,6 @@ function filesApi(c: AccountClient, protocol?: RemoteFilesProtocol) {
         oldPath,
         newName,
         hostId,
-        userId,
       });
       return response.data;
     } catch (error) {
@@ -350,7 +340,6 @@ function filesApi(c: AccountClient, protocol?: RemoteFilesProtocol) {
     sourcePath: string,
     targetDir: string,
     hostId?: number,
-    userId?: string,
   ): Promise<any> {
     try {
       const response = await c.http.files.post(
@@ -360,7 +349,6 @@ function filesApi(c: AccountClient, protocol?: RemoteFilesProtocol) {
           sourcePath,
           targetDir,
           hostId,
-          userId,
         },
         {
           timeout: 60000,
@@ -378,7 +366,6 @@ function filesApi(c: AccountClient, protocol?: RemoteFilesProtocol) {
     oldPath: string,
     newPath: string,
     hostId?: number,
-    userId?: string,
   ): Promise<any> {
     try {
       const response = await c.http.files.put(
@@ -388,7 +375,6 @@ function filesApi(c: AccountClient, protocol?: RemoteFilesProtocol) {
           oldPath,
           newPath,
           hostId,
-          userId,
         },
         {
           timeout: 60000,
@@ -406,7 +392,6 @@ function filesApi(c: AccountClient, protocol?: RemoteFilesProtocol) {
     path: string,
     permissions: string,
     hostId?: number,
-    userId?: string,
   ): Promise<{ success: boolean; message: string }> {
     try {
       fileLogger.info("Changing SSH file permissions", {
@@ -415,7 +400,6 @@ function filesApi(c: AccountClient, protocol?: RemoteFilesProtocol) {
         path,
         permissions,
         hostId,
-        userId,
       });
 
       const response = await c.http.files.post(at("/changePermissions"), {
@@ -423,7 +407,6 @@ function filesApi(c: AccountClient, protocol?: RemoteFilesProtocol) {
         path,
         permissions,
         hostId,
-        userId,
       });
 
       fileLogger.success("SSH file permissions changed successfully", {

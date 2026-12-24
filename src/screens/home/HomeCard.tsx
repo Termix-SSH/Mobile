@@ -12,7 +12,6 @@ export function HomeCard({
   action,
   onAction,
   loading,
-  error,
   padded = false,
   children,
 }: {
@@ -24,7 +23,6 @@ export function HomeCard({
   action?: string;
   onAction?: () => void;
   loading?: boolean;
-  error?: string | null;
   /** Pads the body, for cards that aren't rows. */
   padded?: boolean;
   children?: ReactNode;
@@ -33,8 +31,8 @@ export function HomeCard({
     <Card
       title={title}
       icon={icon}
-      loading={loading && !error}
-      bodyClassName={error || padded ? "p-3" : ""}
+      loading={loading}
+      bodyClassName={padded ? "p-3" : ""}
       actions={
         <>
           {meta ? (
@@ -48,13 +46,7 @@ export function HomeCard({
         </>
       }
     >
-      {error ? (
-        <Text className="text-small text-fg-dim">{error}</Text>
-      ) : padded ? (
-        children
-      ) : (
-        <Rows>{children}</Rows>
-      )}
+      {padded ? children : <Rows>{children}</Rows>}
     </Card>
   );
 }

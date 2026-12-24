@@ -29,17 +29,12 @@ export function createTotpApi(c: AccountClient) {
     }
   }
 
-  async function disableTOTP(
-    password?: string,
-    totp_code?: string,
-  ): Promise<{ message: string }> {
+  async function disableTOTP(password?: string): Promise<{ message: string }> {
     try {
       // 2.9 only takes an authenticator code here.
       const response = await c.http.auth.post(
         "/users/totp/disable",
-        c.apiGeneration === "plugin"
-          ? { totp_code: totp_code ?? password }
-          : { password, totp_code },
+        c.apiGeneration === "plugin" ? { totp_code: password } : { password },
       );
       return response.data;
     } catch (error) {

@@ -7,18 +7,12 @@ import { useCornerPad } from "./corner-pad";
 import { Text } from "./Text";
 
 /** The one Back button every header uses. */
-export function BackButton({
-  onPress,
-  label = t("ui.viewHeader.back"),
-}: {
-  onPress: () => void;
-  label?: string;
-}) {
+export function BackButton({ onPress }: { onPress: () => void }) {
   return (
     <IconButton
       icon={ArrowLeftIcon}
       iconSize={SPACE[4] + SPACE[1]}
-      label={label}
+      label={t("ui.viewHeader.back")}
       onPress={onPress}
     />
   );
@@ -32,7 +26,6 @@ export function ViewHeader({
   title,
   subtitle,
   onBack,
-  left,
   icon,
   status,
   actions,
@@ -40,15 +33,13 @@ export function ViewHeader({
   title?: React.ReactNode;
   subtitle?: string;
   onBack?: () => void;
-  /** Drawn where Back would be. */
-  left?: React.ReactNode;
   icon?: React.ReactNode;
   /** A state badge at the right, with nothing to press. */
   status?: React.ReactNode;
   actions?: React.ReactNode;
 }) {
   const { onLayout, pad } = useCornerPad();
-  const start = onBack ? <BackButton onPress={onBack} /> : left;
+  const start = onBack ? <BackButton onPress={onBack} /> : null;
   return (
     <View
       onLayout={onLayout}

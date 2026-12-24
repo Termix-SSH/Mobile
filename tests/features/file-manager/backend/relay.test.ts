@@ -148,7 +148,6 @@ test("a full trash or other file system turns into TrashUnavailableError", async
     "/a",
     false,
     7,
-    undefined,
     true,
   );
 });

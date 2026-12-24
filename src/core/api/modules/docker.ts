@@ -101,13 +101,12 @@ export function createDockerApi(c: AccountClient) {
 
   async function getDockerContainers(
     sessionId: string,
-    all = true,
   ): Promise<DockerContainer[]> {
     try {
       const response = await dockerApi().get(
         `/docker/containers/${sessionId}`,
         {
-          params: { all },
+          params: { all: true },
         },
       );
       const data = response.data;
