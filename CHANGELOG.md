@@ -102,6 +102,9 @@
 - iPhone: VoiceOver can reach the items in menus
 - A terminal through your server connects again after a drop when you typed the password for it
 - A change you save while the app syncs goes to the server right after, instead of up to 5 minutes later
+- A Files or Docker tab closed while it still connects through the server no longer leaves its session open there
+- The folder picker and the service journal no longer show an older answer that came in late
+- Android: the open sessions list and the folder beside a terminal are not read while the app is in the background
 - With no connection the app says to check it, instead of only "Network Error"
 
 ## 2.1.0

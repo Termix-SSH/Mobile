@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import {
   useTerminalSessions,
   type TerminalSession,
@@ -6,6 +6,7 @@ import {
 import { displayTitle } from "@/contexts/session-tabs";
 import { activeClient, useActiveClient } from "@/core/accounts";
 import { useRepositories } from "@/core/data/hooks";
+import { usePoll } from "@/core/exec";
 import { sessionHandles } from "@/core/sessions/handles";
 import {
   isLive,
@@ -78,22 +79,16 @@ export function useDelay(sessionId: string | null): number | null {
   const [read, setRead] = useState<{ id: string; ms: number | null } | null>(
     null,
   );
-  useEffect(() => {
-    if (!sessionId) return;
-    let live = true;
-    const ask = async () => {
+  usePoll(
+    async (signal) => {
+      if (!sessionId) return;
       const ms = await Promise.resolve(
         sessionHandles.get(sessionId)?.delay?.() ?? null,
       ).catch(() => null);
-      if (live) setRead({ id: sessionId, ms });
-    };
-    void ask();
-    const timer = setInterval(() => void ask(), DELAY_MS);
-    return () => {
-      live = false;
-      clearInterval(timer);
-    };
-  }, [sessionId]);
+      if (!signal.aborted) setRead({ id: sessionId, ms });
+    },
+    { intervalMs: DELAY_MS, enabled: !!sessionId, restartKey: sessionId },
+  );
   return read && read.id === sessionId ? read.ms : null;
 }
 

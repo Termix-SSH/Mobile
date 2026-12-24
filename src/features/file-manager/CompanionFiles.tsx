@@ -6,6 +6,7 @@ import {
   TerminalIcon,
 } from "@/ui/icons";
 import { IconButton, Surface } from "@/ui";
+import { usePoll } from "@/core/exec";
 import type { CompanionProps } from "@/core/features/types";
 import { toast } from "@/utils/toast";
 import { shellQuote } from "./backend/paths";
@@ -41,15 +42,12 @@ export function CompanionFiles({
 
   // Read the folder once when first shown, then keep checking while following.
   useEffect(() => {
-    if (!isVisible) return;
-    void sync();
-    if (!follow) return;
-    const id = setInterval(
-      () => void sync(),
-      settings.companionSyncInterval * 1000,
-    );
-    return () => clearInterval(id);
-  }, [isVisible, follow, settings.companionSyncInterval, sync]);
+    if (isVisible && !follow) void sync();
+  }, [isVisible, follow, sync]);
+  usePoll(async () => void (await sync()), {
+    intervalMs: settings.companionSyncInterval * 1000,
+    enabled: isVisible && follow,
+  });
 
   const cdTerminal = () => {
     const handle = handleRef.current();

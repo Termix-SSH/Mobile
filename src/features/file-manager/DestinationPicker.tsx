@@ -15,6 +15,7 @@ import { Breadcrumbs } from "./list/Breadcrumbs";
 import { FileList } from "./list/FileList";
 import { isFolderLike } from "./list/FileRow";
 import { sortEntries } from "./utils/fileUtils";
+import { useLatest } from "@/utils/use-latest";
 import { t } from "@/i18n";
 
 const NONE: FileEntry[] = [];
@@ -43,15 +44,19 @@ export function DestinationPicker({
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  const begin = useLatest();
   const load = useCallback(
     async (target: string) => {
+      const live = begin();
       setLoading(true);
       setError(null);
       try {
         const res = await backend.list(target);
+        if (!live()) return;
         setPath(res.path);
         setFolders(sortEntries(res.files.filter(isFolderLike)));
       } catch (e) {
+        if (!live()) return;
         setError(
           toUserMessage(
             e,
@@ -59,10 +64,10 @@ export function DestinationPicker({
           ),
         );
       } finally {
-        setLoading(false);
+        if (live()) setLoading(false);
       }
     },
-    [backend],
+    [backend, begin],
   );
 
   useEffect(() => {

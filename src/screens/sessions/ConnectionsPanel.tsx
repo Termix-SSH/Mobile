@@ -1,4 +1,4 @@
-import { useEffect, useState, useCallback, useRef } from "react";
+import { useEffect, useState } from "react";
 import { RefreshControl, ScrollView } from "react-native";
 import { PlugIcon, TerminalIcon, LinkExternalIcon, XIcon } from "@/ui/icons";
 import { features, useFeatureContext } from "@/core/features";
@@ -17,6 +17,7 @@ import {
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { SSHHost } from "@/types";
 import { accounts, api } from "@/core/accounts";
+import { usePoll } from "@/core/exec";
 import type { ActiveSessionInfo, OpenTabRecord } from "@/core/api/types";
 import { t } from "@/i18n";
 
@@ -134,22 +135,15 @@ export function ConnectionsPanel({
   const [activeSessions, setActiveSessions] = useState<ActiveSessionInfo[]>([]);
   const [hosts, setHosts] = useState<SSHHost[]>([]);
   const [refreshing, setRefreshing] = useState(false);
-  const pollRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const refreshRef = useRef(refreshBackgroundTabs);
-  refreshRef.current = refreshBackgroundTabs;
 
-  const refresh = useCallback(async () => {
-    const client = accounts.activeClient();
-    if (!client) {
-      await refreshRef.current();
-      return;
-    }
+  const refresh = async () => {
     const [live] = await Promise.all([
-      client.api.openTabs.getActiveSessions(),
-      refreshRef.current(),
+      accounts.activeClient()?.api.openTabs.getActiveSessions() ?? [],
+      refreshBackgroundTabs(),
     ]);
     setActiveSessions(live);
-  }, []);
+  };
+  usePoll(refresh, { intervalMs: 5000 });
 
   useEffect(() => {
     accounts
@@ -160,16 +154,6 @@ export function ConnectionsPanel({
         setHosts(list);
       })
       .catch(() => {});
-  }, []);
-
-  useEffect(() => {
-    refresh();
-    pollRef.current = setInterval(refresh, 5000);
-    return () => {
-      if (pollRef.current) clearInterval(pollRef.current);
-    };
-    // refresh is stable (no deps); interval starts once and runs until unmount.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
 
   const sessionByInstance = new Map(

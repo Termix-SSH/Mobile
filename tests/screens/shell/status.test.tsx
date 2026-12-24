@@ -1,4 +1,5 @@
 import { act, fireEvent, render, screen } from "@testing-library/react-native";
+import { AppState } from "react-native";
 import { transferActivity } from "@/core/transfers";
 import { isRunning, type Running } from "@/screens/shell/running";
 import { StatusBar } from "@/screens/shell/StatusBar";
@@ -43,6 +44,10 @@ const NOTHING: Running = {
 };
 
 beforeEach(() => {
+  Object.defineProperty(AppState, "currentState", {
+    value: "active",
+    configurable: true,
+  });
   jest.clearAllMocks();
   mockSessions = [];
   mockPath = "/hosts";

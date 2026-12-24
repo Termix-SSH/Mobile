@@ -15,6 +15,7 @@ import { useBottomInset } from "@/ui/bottom-inset";
 import { SPACE } from "@/constants/tokens";
 import type { Follow, JournalEntry, ServicesBackend } from "./backend/types";
 import { errorText } from "./state";
+import { useLatest } from "@/utils/use-latest";
 import { t } from "@/i18n";
 
 type Level = "all" | "warnings" | "errors";
@@ -53,18 +54,20 @@ export function JournalView({
   const scrollRef = useRef<ScrollView>(null);
   const units = unit ? [unit] : [];
 
+  const begin = useLatest();
   const load = useCallback(async () => {
+    const live = begin();
     setEntries(null);
     setError("");
     try {
-      setEntries(
-        await backend.journal({
-          units,
-          priority: PRIORITY[level],
-          lines: LINES,
-        }),
-      );
+      const read = await backend.journal({
+        units,
+        priority: PRIORITY[level],
+        lines: LINES,
+      });
+      if (live()) setEntries(read);
     } catch (e) {
+      if (!live()) return;
       setError(errorText(e, t("services.journalView.couldNotReadTheJournal")));
       setEntries([]);
     }

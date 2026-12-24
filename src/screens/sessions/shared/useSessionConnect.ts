@@ -70,7 +70,6 @@ export function useSessionConnect(
   } | null>(null);
   const sessionIdRef = useRef<string>("");
   const keepAliveRef = useRef<ReturnType<typeof setInterval> | null>(null);
-  const overridesRef = useRef<SessionAuthOverrides>({});
   const onConnectedRef = useRef(onConnected);
   onConnectedRef.current = onConnected;
 
@@ -102,6 +101,8 @@ export function useSessionConnect(
   }, [transport, keepAliveMs, stopKeepAlive, log]);
 
   const markConnected = useCallback(async () => {
+    // Closed while a code was being checked.
+    if (!sessionIdRef.current) return;
     setState("connected");
     log.append({
       level: "success",
@@ -116,14 +117,14 @@ export function useSessionConnect(
       if (!host) return;
       setState("connecting");
       setErrorMessage("");
-      overridesRef.current = overrides;
+      const sessionId =
+        sessionIdRef.current || `${transport.prefix}-${host.id}-${Date.now()}`;
+      sessionIdRef.current = sessionId;
+      // The tab closed or started over while the server was still busy.
+      const gone = () => sessionIdRef.current !== sessionId;
       try {
         const userId = (await getCurrentUserId(client)) || undefined;
-        const sessionId =
-          sessionIdRef.current ||
-          `${transport.prefix}-${host.id}-${Date.now()}`;
-        sessionIdRef.current = sessionId;
-
+        if (gone()) return;
         log.append({
           level: "info",
           message: t("sessions.shared.useSessionConnect.connectingTo", {
@@ -136,6 +137,10 @@ export function useSessionConnect(
           userId,
           overrides,
         );
+        if (gone()) {
+          transport.disconnect?.(sessionId).catch(() => {});
+          return;
+        }
         log.ingest(extractConnectionLogs(result));
 
         // Servers have used both spellings over time, accept all of them.
@@ -180,6 +185,7 @@ export function useSessionConnect(
         }
         await markConnected();
       } catch (error: any) {
+        if (gone()) return;
         log.ingest(extractConnectionLogs(error));
         const signIn = signInFirstMessage(
           error?.response?.data?.requiresAuthInteraction,
@@ -208,12 +214,13 @@ export function useSessionConnect(
   );
 
   const connect = useCallback(() => {
+    if (sessionIdRef.current) {
+      transport.disconnect?.(sessionIdRef.current).catch(() => {});
+    }
     sessionIdRef.current = "";
     log.clear();
     return runConnect({});
-  }, [runConnect, log]);
-
-  const retry = useCallback(() => connect(), [connect]);
+  }, [runConnect, transport, log]);
 
   const submitTotp = useCallback(
     async (code: string) => {
@@ -306,7 +313,7 @@ export function useSessionConnect(
     logEntries: log.entries,
     logClear: log.clear,
     connect,
-    retry,
+    retry: connect,
     disconnect,
     // Auth dialog wiring
     submitTotp,
