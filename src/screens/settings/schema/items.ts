@@ -6,6 +6,7 @@ import {
   DatabaseIcon,
   CodeSquareIcon,
   KeyIcon,
+  LinkExternalIcon,
   CommandPaletteIcon,
   LockIcon,
   DeviceDesktopIcon,
@@ -19,6 +20,7 @@ import {
   ChangePasswordControl,
   DeleteAccountControl,
   ServerSessionControl,
+  WebAppControl,
 } from "../controls/AccountControls";
 import {
   AccentControl,
@@ -91,6 +93,18 @@ export const SETTINGS_ITEMS: SettingsItemDef[] = [
     order: 30,
     icon: KeyIcon,
     Control: ServerSessionControl,
+    when: (e) => e.hasServer,
+  },
+  {
+    id: "web-app",
+    card: "server",
+    section: "accounts",
+    label: t("settings.schema.items.webApp"),
+    description: t("settings.schema.items.webAppHint"),
+    keywords: ["browser", "admin", "users", "alert rules", "server settings"],
+    order: 35,
+    icon: LinkExternalIcon,
+    Control: WebAppControl,
     when: (e) => e.hasServer,
   },
   {
