@@ -1,0 +1,247 @@
+# The whole app on a release build, used as a person would, against a real SSH
+# host, a VNC screen and a Termix server. Running and adding flows: CONTRIBUTING.md.
+name: End to end
+
+on:
+  push:
+    branches: ["dev-*"]
+    paths:
+      - "app/**"
+      - "src/**"
+      - "!src/i18n/locales/translated/**"
+      - "modules/**"
+      - "plugins/**"
+      - "assets/**"
+      - "e2e/**"
+      - "package.json"
+      - "package-lock.json"
+      - "app.json"
+      - "app.config.js"
+      - "babel.config.js"
+      - "metro.config.js"
+      - "tailwind.config.js"
+      - "global.css"
+      - ".github/workflows/e2e.yml"
+  workflow_dispatch:
+    inputs:
+      server_image:
+        description: Termix server image the Android run signs in to
+        default: ghcr.io/termix-ssh/termix:dev-latest
+      core_ref:
+        description: Termix branch the iOS server is built from (newest dev branch if empty)
+        default: ""
+
+concurrency:
+  group: e2e-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions: {}
+
+env:
+  MAESTRO_VERSION: "2.14.0"
+  MAESTRO_SHA256: "8ec4d45b57d8fe1cabac5063fba93fe8badd1b0768a01918be2c192b28b96500"
+
+jobs:
+  android:
+    name: Android
+    runs-on: blacksmith-8vcpu-ubuntu-2404
+    permissions:
+      contents: read
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: ".nvmrc"
+          cache: npm
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "17"
+      - run: npm ci --ignore-scripts
+      - name: Prebuild
+        run: npx expo prebuild --platform android --no-install --clean
+      - name: Build the release APK (x86_64)
+        working-directory: android
+        run: >-
+          ./gradlew --console=plain :app:assembleRelease -PreactNativeArchitectures=x86_64
+          "-Dorg.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g"
+      - name: Install Maestro
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/maestro.zip" \
+            "https://github.com/mobile-dev-inc/Maestro/releases/download/cli-$MAESTRO_VERSION/maestro.zip"
+          echo "$MAESTRO_SHA256  $RUNNER_TEMP/maestro.zip" | sha256sum -c -
+          unzip -q "$RUNNER_TEMP/maestro.zip" -d "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/maestro/bin" >> "$GITHUB_PATH"
+      - name: Start the server and the SSH host
+        env:
+          TERMIX_IMAGE: ${{ inputs.server_image || 'ghcr.io/termix-ssh/termix:dev-latest' }}
+        run: |
+          docker compose -f e2e/world/compose.yaml up -d --build --wait
+          node e2e/world/seed.mjs
+      - name: Allow KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' \
+            | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run the flows
+        id: run
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
+        with:
+          api-level: 35
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          cores: 4
+          ram-size: 4096M
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim
+          script: node e2e/run.mjs --platform android --app android/app/build/outputs/apk/release/app-release.apk
+      - name: Keep the server logs
+        if: failure() || steps.run.outputs.flaky == 'true'
+        run: |
+          mkdir -p e2e/artifacts
+          docker compose -f e2e/world/compose.yaml logs --no-color > e2e/artifacts/server.log
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure() || steps.run.outputs.flaky == 'true'
+        with:
+          name: e2e-android
+          path: e2e/artifacts
+          retention-days: 7
+
+  ios:
+    name: iOS
+    runs-on: blacksmith-6vcpu-macos-latest
+    permissions:
+      contents: read
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: maxim-lobanov/setup-xcode@ed7a3b1fda3918c0306d1b724322adc0b8cc0a90 # v1.7.0
+        with:
+          xcode-version: "26"
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: ".nvmrc"
+          cache: npm
+      - run: npm ci --ignore-scripts
+      - name: Prebuild
+        run: npx expo prebuild --platform ios --clean
+      - name: Build for the simulator
+        working-directory: ios
+        # Ad hoc signed: an unsigned app has no entitlements, so SecureStore fails.
+        run: |
+          xcodebuild -workspace Termix.xcworkspace -scheme Termix -configuration Release \
+            -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
+            -derivedDataPath ../dd CODE_SIGN_IDENTITY=- CODE_SIGN_STYLE=Manual \
+            DEVELOPMENT_TEAM= PROVISIONING_PROFILE_SPECIFIER= build > ../xcodebuild.log 2>&1 \
+            || { grep -E "error:|BUILD FAILED" ../xcodebuild.log | sort -u | head -80; exit 1; }
+      - name: Find the server branch
+        id: core
+        env:
+          CORE_REF: ${{ inputs.core_ref }}
+        run: |
+          ref="$CORE_REF"
+          if [ -z "$ref" ]; then
+            ref=$(git ls-remote --heads https://github.com/Termix-SSH/Termix.git 'refs/heads/dev-*' \
+              | sed 's#.*refs/heads/##' | grep -E '^dev-[0-9]+\.[0-9]+\.[0-9]+$' | sort -V | tail -1)
+          fi
+          echo "ref=$ref" >> "$GITHUB_OUTPUT"
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: Termix-SSH/Termix
+          ref: ${{ steps.core.outputs.ref }}
+          path: core
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: "core/.nvmrc"
+      - name: Start the Termix server
+        working-directory: core
+        run: |
+          npm ci --ignore-scripts
+          npm run postinstall
+          npm rebuild better-sqlite3 node-pty
+          npm run build:backend:core
+          DATA_DIR="$RUNNER_TEMP/termix-data" nohup node dist/backend/backend/starter.js \
+            > "$RUNNER_TEMP/server.log" 2>&1 &
+      - name: Start an SSH host
+        # macOS runners have no Docker, so sshd runs here with its own user.
+        run: |
+          sudo sysadminctl -addUser e2e -password termix-pass -shell /bin/bash -home /Users/e2e
+          sudo mkdir -p /Users/e2e
+          sudo chown e2e:staff /Users/e2e
+          sudo dseditgroup -o edit -a e2e -t user com.apple.access_ssh || true
+          # A bare prompt: iOS only shows a test the first 512 characters on screen.
+          printf '%s\n' 'clear' "PS1='$ '" | sudo -u e2e tee /Users/e2e/.bash_profile > /dev/null
+          sudo -u e2e touch /Users/e2e/.hushlogin
+          mkdir -p "$RUNNER_TEMP/sshd"
+          cd "$RUNNER_TEMP/sshd"
+          ssh-keygen -q -t ed25519 -N '' -f host_ed25519
+          printf '%s\n' "Port 2222" "ListenAddress 127.0.0.1" "HostKey $PWD/host_ed25519" \
+            "AllowUsers e2e" "PasswordAuthentication yes" "KbdInteractiveAuthentication yes" \
+            "UsePAM yes" "PidFile $PWD/sshd.pid" "Subsystem sftp /usr/libexec/sftp-server" > config
+          sudo /usr/sbin/sshd -f "$PWD/config" -E "$PWD/sshd.log"
+      - name: Fill the server
+        env:
+          E2E_SERVER_URL: http://127.0.0.1:30001
+          E2E_SERVER_SSH_HOST: 127.0.0.1
+          E2E_SERVER_SSH_PORT: "2222"
+          E2E_SSH_USER: e2e
+        run: node e2e/world/seed.mjs
+      - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
+        with:
+          distribution: temurin
+          java-version: "17"
+      - name: Install Maestro
+        run: |
+          curl -fsSL -o "$RUNNER_TEMP/maestro.zip" \
+            "https://github.com/mobile-dev-inc/Maestro/releases/download/cli-$MAESTRO_VERSION/maestro.zip"
+          echo "$MAESTRO_SHA256  $RUNNER_TEMP/maestro.zip" | shasum -a 256 -c -
+          unzip -q "$RUNNER_TEMP/maestro.zip" -d "$RUNNER_TEMP"
+          echo "$RUNNER_TEMP/maestro/bin" >> "$GITHUB_PATH"
+      - name: Boot a simulator
+        run: |
+          udid=$(xcrun simctl list devices available -j | jq -r \
+            '[.devices | to_entries[] | select(.key | test("iOS")) | .value[]
+              | select(.name | test("^iPhone [0-9]+$"))] | last | .udid')
+          xcrun simctl boot "$udid"
+          xcrun simctl bootstatus "$udid" -b
+          # iOS offers to keep a typed password in a sheet a test cannot see or
+          # close. The first boot makes these files, the next one reads them.
+          xcrun simctl shutdown "$udid"
+          data="$HOME/Library/Developer/CoreSimulator/Devices/$udid/data"
+          for file in \
+            "$data/Library/UserConfigurationProfiles/EffectiveUserSettings.plist" \
+            "$data/Containers/Shared/SystemGroup/systemgroup.com.apple.configurationprofiles/Library/ConfigurationProfiles/UserSettings.plist"; do
+            plutil -replace restrictedBool.allowPasswordAutoFill.value -bool NO "$file"
+          done
+          xcrun simctl boot "$udid"
+          xcrun simctl bootstatus "$udid" -b
+          # The Files app makes "On My iPhone" the first time it opens.
+          xcrun simctl launch booted com.apple.DocumentsApp
+      - name: Run the flows
+        id: run
+        env:
+          E2E_SSH_USER: e2e
+          E2E_TARGET_SHELL: sudo -u e2e sh -c
+          E2E_TARGET_HOME: /Users/e2e
+        run: node e2e/run.mjs --platform ios --app dd/Build/Products/Release-iphonesimulator/Termix.app
+      - name: Keep the server logs
+        if: failure() || steps.run.outputs.flaky == 'true'
+        run: |
+          mkdir -p e2e/artifacts
+          cp "$RUNNER_TEMP/server.log" e2e/artifacts/server.log || true
+          sudo cp "$RUNNER_TEMP/sshd/sshd.log" e2e/artifacts/sshd.log || true
+          sudo chmod -R a+r e2e/artifacts
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: failure() || steps.run.outputs.flaky == 'true'
+        with:
+          name: e2e-ios
+          path: e2e/artifacts
+          retention-days: 7

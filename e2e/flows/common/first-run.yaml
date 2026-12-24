@@ -1,0 +1,6 @@
+# A fresh install, started without a server.
+appId: com.karmaa.termix
+---
+- runFlow: fresh.yaml
+- tapOn: "Use without a server"
+- tapOn: "No thanks"

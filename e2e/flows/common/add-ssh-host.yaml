@@ -1,0 +1,33 @@
+# A host with a password, added from the Home screen and opened.
+appId: com.karmaa.termix
+---
+- tapOn: "Add host"
+- tapOn:
+    id: "host-name"
+- inputText: "Local box"
+- tapOn:
+    id: "host-address"
+- inputText: ${SSH_HOST}
+- tapOn:
+    id: "host-port"
+- eraseText: 5
+- inputText: ${SSH_PORT}
+- runFlow: hide-keyboard.yaml
+- scrollUntilVisible:
+    element:
+      id: "host-username"
+    centerElement: true
+- tapOn:
+    id: "host-username"
+- eraseText: 20
+- inputText: ${SSH_USER}
+- runFlow: hide-keyboard.yaml
+- scrollUntilVisible:
+    element:
+      id: "host-password"
+    centerElement: true
+- tapOn:
+    id: "host-password"
+- inputText: ${SSH_PASSWORD}
+- runFlow: hide-keyboard.yaml
+- tapOn: "Save and connect"

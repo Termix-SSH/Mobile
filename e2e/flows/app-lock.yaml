@@ -1,0 +1,58 @@
+# Set a PIN, restart, and only the right PIN opens the app.
+appId: com.karmaa.termix
+onFlowStart:
+  - startRecording: video
+onFlowComplete:
+  - stopRecording
+---
+- runFlow: common/first-run.yaml
+- tapOn:
+    id: "tab-settings"
+# iOS reads a row as its name and description together.
+- scrollUntilVisible:
+    element: "Security.*"
+- tapOn: "Security.*"
+- tapOn:
+    id: "app-lock"
+- extendedWaitUntil:
+    visible: "Choose a 4 digit PIN."
+    timeout: 20000
+- tapOn: "2"
+- tapOn: "5"
+- tapOn: "8"
+- tapOn: "0"
+- extendedWaitUntil:
+    visible: "Enter the same PIN again."
+    timeout: 20000
+- tapOn: "2"
+- tapOn: "5"
+- tapOn: "8"
+- tapOn: "0"
+- extendedWaitUntil:
+    visible: "Change PIN"
+    timeout: 20000
+- stopApp
+- launchApp:
+    stopApp: false
+- extendedWaitUntil:
+    visible: "Enter your PIN to continue"
+    timeout: 60000
+- tapOn: "1"
+- tapOn: "1"
+- tapOn: "1"
+- tapOn: "1"
+# The pad takes no keys while it shakes off a wrong PIN.
+- extendedWaitUntil:
+    visible: "No such text"
+    timeout: 2000
+    optional: true
+- assertVisible: "Enter your PIN to continue"
+- tapOn: "2"
+- tapOn: "5"
+- tapOn: "8"
+- tapOn: "0"
+- extendedWaitUntil:
+    visible:
+      id: "tab-settings"
+    timeout: 30000
+- assertNotVisible: "Enter your PIN to continue"

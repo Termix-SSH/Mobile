@@ -1,0 +1,41 @@
+# Sign in to a Termix server, see its host and open a terminal through it.
+appId: com.karmaa.termix
+onFlowStart:
+  - startRecording: video
+onFlowComplete:
+  - stopRecording
+---
+- runFlow: common/fresh.yaml
+- tapOn: "Link a Termix server"
+- tapOn:
+    id: "link-address"
+- inputText: ${SERVER_URL}
+- pressKey: Enter
+- extendedWaitUntil:
+    visible:
+      id: "link-username"
+    timeout: 60000
+- tapOn:
+    id: "link-username"
+- inputText: ${SERVER_USER}
+- tapOn:
+    id: "link-password"
+- inputText: ${SERVER_PASSWORD}
+- pressKey: Enter
+- extendedWaitUntil:
+    visible: "No thanks"
+    timeout: 60000
+- tapOn: "No thanks"
+- tapOn:
+    id: "tab-hosts"
+- extendedWaitUntil:
+    visible: "Server box.*"
+    timeout: 60000
+- tapOn: "Server box.*"
+- runFlow: common/shell.yaml
+- tapOn: "Terminal"
+- inputText: "echo server-$((40+2)) | tee e2e-server.txt"
+- pressKey: Enter
+- extendedWaitUntil:
+    visible: "(?s).*server-42.*"
+    timeout: 30000
