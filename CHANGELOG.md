@@ -143,6 +143,7 @@
 - Android: Tab and the other keys of the key row no longer bring the word typed before them back, and a suggested word replaces the one you typed
 - Android: copying from the terminal says so when nothing reached the clipboard, instead of Copied
 - Text is no longer cut off at the top and bottom on an external display or in Samsung DeX
+- Android: labels no longer lose their last word on some phones and foldables
 - Moving to a split screen or another display on Android keeps the page you were on
 - Terminals through your server connect again on iPhone behind some proxies, instead of closing with 1006
 - Starting a tunnel, files or another connection from the phone asks for the passphrase of a locked SSH key instead of failing
