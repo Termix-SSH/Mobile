@@ -109,6 +109,7 @@ export function AppLockControl() {
         }
       >
         <Switch
+          testID="app-lock"
           checked={lock.enabled}
           onChange={onToggle}
           accessibilityLabel={t("settings.controls.securityControls.appLock")}

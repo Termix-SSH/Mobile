@@ -49,6 +49,7 @@ export function AddressStep({
           hint={t("link.smallSteps.likeTermixExampleComOr")}
         >
           <Input
+            testID="link-address"
             value={address}
             onChangeText={onAddress}
             placeholder="termix.example.com"

@@ -190,6 +190,7 @@ export function SignInStep({
           ) : null}
           <Field label={t("link.signInStep.username")}>
             <Input
+              testID="link-username"
               value={username}
               onChangeText={setUsername}
               placeholder="username"
@@ -203,6 +204,7 @@ export function SignInStep({
           </Field>
           <Field label={t("link.signInStep.password")}>
             <PasswordInput
+              testID="link-password"
               value={password}
               onChangeText={setPassword}
               editable={!busy}

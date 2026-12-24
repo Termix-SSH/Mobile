@@ -444,6 +444,7 @@ export default function HostEditor({
         last={last && i === list.length - 1}
       >
         <Switch
+          testID={`toggle-${t.key}`}
           checked={!!form.toggles[t.key]}
           accessibilityLabel={t.label}
           onChange={(v) => set({ toggles: { ...form.toggles, [t.key]: v } })}
@@ -483,6 +484,7 @@ export default function HostEditor({
           value={form.name}
           onChangeText={(name) => set({ name })}
           placeholder={tr("hosts.editor.hostEditor.myServer")}
+          testID="host-name"
         />
       </Field>
       <FieldRow>
@@ -494,6 +496,7 @@ export default function HostEditor({
             <Input
               value={form.ip}
               onChangeText={(ip) => set({ ip })}
+              testID="host-address"
               placeholder="192.168.1.10"
               autoCapitalize="none"
               autoCorrect={false}
@@ -510,6 +513,7 @@ export default function HostEditor({
               value={form.port}
               onChangeText={(v) => set({ port: digits(v) })}
               keyboardType="number-pad"
+              testID="host-port"
               placeholder="22"
             />
           </Field>
@@ -583,6 +587,7 @@ export default function HostEditor({
           last={protocolToggles.length === 0}
         >
           <Switch
+            testID="toggle-enableSsh"
             checked={form.enableSsh}
             accessibilityLabel="SSH"
             onChange={(enableSsh) => set({ enableSsh })}

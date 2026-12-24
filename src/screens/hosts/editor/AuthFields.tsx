@@ -65,6 +65,7 @@ export function AuthFields({
         }
       >
         <Input
+          testID="host-username"
           value={form.username}
           onChangeText={(username) => set({ username })}
           placeholder={
@@ -142,6 +143,7 @@ export function AuthFields({
           }
         >
           <PasswordInput
+            testID="host-password"
             value={form.password}
             onChangeText={(password) => set({ password })}
             placeholder={
