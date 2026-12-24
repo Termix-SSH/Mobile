@@ -18,7 +18,7 @@ import { useTheme, useThemeColor } from "@/contexts/ThemeContext";
 import { EyeClosedIcon, EyeIcon, SearchIcon, XIcon } from "@/ui/icons";
 import { t } from "@/i18n";
 import { IconButton } from "./Button";
-import { useFieldError, useFieldLabel } from "./Field";
+import { useFieldError, useFieldHelp, useFieldLabel } from "./Field";
 import { fontStyle, MAX_FONT_SCALE, Text, wantsMono } from "./Text";
 
 export type InputSize = "sm" | "default";
@@ -93,6 +93,7 @@ export const Input = forwardRef<TextInput, InputProps>(function Input(
   const [focused, setFocused] = useState(false);
   const fieldLabel = useFieldLabel();
   const fieldError = useFieldError();
+  const fieldHelp = useFieldHelp();
   const placeholderColor = useThemeColor()("fg-dim");
   const { isDark } = useTheme();
   const ownFamily = StyleSheet.flatten(style)?.fontFamily;
@@ -125,6 +126,7 @@ export const Input = forwardRef<TextInput, InputProps>(function Input(
         placeholderTextColor={placeholderColor}
         keyboardAppearance={isDark ? "dark" : "light"}
         accessibilityLabel={fieldLabel ?? undefined}
+        accessibilityHint={fieldHelp}
         maxFontSizeMultiplier={MAX_FONT_SCALE}
         className={`flex-1 ${editable === false ? "text-fg-dim" : "text-fg"} ${className ?? ""}`}
         style={[

@@ -50,30 +50,33 @@ export function ListGroup({
   const color = useThemeColor();
   const Chevron = open ? ChevronDownIcon : ChevronRightIcon;
   return (
-    <Pressable
-      disabled={!onToggle}
-      onPress={onToggle}
-      accessibilityRole={onToggle ? "button" : undefined}
-      accessibilityState={onToggle ? { expanded: !!open } : undefined}
-      // One element for a screen reader, unless it holds a button.
-      accessible={!!onToggle}
-      className={`flex-row items-center gap-2 border-b border-line bg-group px-3 ${onToggle ? "min-h-touch active:bg-hover" : "min-h-table-head"}`}
+    <View
+      className={`flex-row items-center border-b border-line bg-group ${onToggle ? "min-h-touch" : "min-h-table-head"}`}
     >
-      {onToggle ? <Chevron color={color("fg-dim")} /> : null}
-      {dot ? <StatusDot tone="off" color={dot} /> : null}
-      <Text
-        weight="strong"
-        numberOfLines={1}
-        accessibilityRole={onToggle ? undefined : "header"}
-        className="shrink text-small text-fg-dim"
+      <Pressable
+        disabled={!onToggle}
+        onPress={onToggle}
+        accessibilityRole={onToggle ? "button" : undefined}
+        accessibilityState={onToggle ? { expanded: !!open } : undefined}
+        accessible={!!onToggle}
+        className={`min-w-0 flex-1 flex-row items-center gap-2 px-3 ${onToggle ? "min-h-touch active:bg-hover" : ""}`}
       >
-        {children}
-      </Text>
-      {count === undefined ? null : (
-        <Text className="text-small text-fg-dim">{count}</Text>
-      )}
-      {action ? <View className="ml-auto">{action}</View> : null}
-    </Pressable>
+        {onToggle ? <Chevron color={color("fg-dim")} /> : null}
+        {dot ? <StatusDot tone="off" color={dot} /> : null}
+        <Text
+          weight="strong"
+          numberOfLines={1}
+          accessibilityRole={onToggle ? undefined : "header"}
+          className="shrink text-small text-fg-dim"
+        >
+          {children}
+        </Text>
+        {count === undefined ? null : (
+          <Text className="text-small text-fg-dim">{count}</Text>
+        )}
+      </Pressable>
+      {action ? <View className="pr-3">{action}</View> : null}
+    </View>
   );
 }
 

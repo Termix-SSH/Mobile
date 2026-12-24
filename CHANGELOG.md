@@ -33,6 +33,9 @@
 
 ### Changed
 
+- Screen readers reach every button inside a list row, read the error of a field after its name, and can close a tab
+- Hosts in reorder mode and the rows, groups and keys of the key editor can be moved with buttons too, not only by dragging
+- Messages stay for 8 seconds, so there is time to read them
 - A new design that matches the Termix 27.1 web app: its colors, thin lines, small corners, rows, cards, forms, menus and sheets
 - New icons: GitHub's Octicons, the same ones the web app uses
 - The app's text uses the phone's own font. The terminal, code and keys stay in the monospace one

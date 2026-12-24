@@ -8,6 +8,7 @@ import {
   folderCounts,
   folderLabel,
   reorderInFolder,
+  stepInFolder,
   sortHostTree,
 } from "@/screens/hosts/navigation/hostTree";
 import type { SSHHost } from "@/types";
@@ -134,6 +135,17 @@ describe("manual order and drag", () => {
     expect(move(3, 1)).toBeNull();
     // Dropped where it was.
     expect(move(4, 4)).toBeNull();
+  });
+
+  test("one step up or down does the same without a drag", () => {
+    const rows = flattenTree(tree, open);
+    expect(stepInFolder(rows, "h:1", -1)).toEqual([
+      { id: 3, sortOrder: 0 },
+      { id: 1, sortOrder: 1 },
+      { id: 2, sortOrder: 2 },
+    ]);
+    expect(stepInFolder(rows, "h:1", 1)).toBeNull();
+    expect(stepInFolder(rows, "h:3", -1)).toBeNull();
   });
 });
 

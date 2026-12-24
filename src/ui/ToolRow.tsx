@@ -116,6 +116,13 @@ export function ToolTab({
       accessibilityState={{ selected: active }}
       accessibilityLabel={spoken ?? label}
       accessibilityHint={hint}
+      // iOS can't reach the close button inside the tab.
+      accessibilityActions={
+        onClose ? [{ name: "close", label: closeLabel }] : undefined
+      }
+      onAccessibilityAction={(e) => {
+        if (e.nativeEvent.actionName === "close") onClose?.();
+      }}
       onPointerDown={
         onMenu
           ? (e) => {

@@ -107,7 +107,8 @@ export function Toaster() {
       }}
       richColors={false}
       closeButton
-      duration={4000}
+      // Time to read it, the same as the web app.
+      duration={8000}
     />
   );
 }

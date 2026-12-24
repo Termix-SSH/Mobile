@@ -26,6 +26,7 @@ import {
   folderCountMap,
   folderLabel,
   reorderInFolder,
+  stepInFolder,
   type GetHostStatus,
   type HostListRow,
 } from "./hostTree";
@@ -153,6 +154,15 @@ export function HostList({
           selecting={selecting}
           selected={selected.has(item.host.id)}
           onDrag={reorder ? drag : undefined}
+          onStep={
+            reorder
+              ? (by) => {
+                  const positions = stepInFolder(rows, item.key, by);
+                  if (positions) onReorder(positions);
+                  else onRefusedDrop();
+                }
+              : undefined
+          }
           dragging={isActive}
           badges={badges}
           rowData={rowData}
@@ -175,6 +185,9 @@ export function HostList({
       onToggleHost,
       prefs,
       reorder,
+      rows,
+      onReorder,
+      onRefusedDrop,
       selected,
       selecting,
     ],

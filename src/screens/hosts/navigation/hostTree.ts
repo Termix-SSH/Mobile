@@ -475,6 +475,23 @@ export function reorderInFolder(
   }));
 }
 
+/** The same as a drag of one place up or down inside the folder. */
+export function stepInFolder(
+  rows: HostListRow[],
+  key: string,
+  by: 1 | -1,
+): { id: number; sortOrder: number }[] | null {
+  const from = rows.findIndex((r) => r.key === key);
+  if (from < 0) return null;
+  for (let to = from + by; to >= 0 && to < rows.length; to += by) {
+    const after = [...rows];
+    after.splice(to, 0, ...after.splice(from, 1));
+    const positions = reorderInFolder(rows, after, key);
+    if (positions) return positions;
+  }
+  return null;
+}
+
 /** Collect every folder path in the tree (for default "expand all"). */
 export function collectFolderPaths(nodes: HostTreeNode[]): string[] {
   const paths: string[] = [];

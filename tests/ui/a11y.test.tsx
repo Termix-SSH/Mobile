@@ -5,6 +5,7 @@ import {
   Button,
   EmptyState,
   Field,
+  IconButton,
   Input,
   ListRow,
   PinPad,
@@ -115,6 +116,43 @@ test("a long press row offers the long press as an action", async () => {
     nativeEvent: { actionName: "longpress" },
   });
   expect(onLongPress).toHaveBeenCalled();
+});
+
+test("buttons inside a row stay reachable next to the row itself", async () => {
+  const onPress = jest.fn();
+  const onTrash = jest.fn();
+  await render(
+    <ListRow
+      title="web"
+      meta="10.0.0.1"
+      onPress={onPress}
+      end={
+        <IconButton
+          icon={(() => null) as never}
+          label="Delete"
+          onPress={onTrash}
+        />
+      }
+    />,
+  );
+  const [row, trash] = screen.getAllByRole("button");
+  // Two elements side by side, not one around the other.
+  expect(row.queryAll((n) => n === trash)).toHaveLength(0);
+  await fireEvent(row, "accessibilityTap");
+  expect(onPress).toHaveBeenCalledTimes(1);
+  await fireEvent.press(trash);
+  expect(onTrash).toHaveBeenCalledTimes(1);
+});
+
+test("a field reads its error after its name", async () => {
+  await render(
+    <Field label="Port" error="Too high">
+      <Input value="99999" />
+    </Field>,
+  );
+  expect(screen.getByLabelText("Port").props.accessibilityHint).toBe(
+    "Too high",
+  );
 });
 
 test("an empty state title is a header", async () => {

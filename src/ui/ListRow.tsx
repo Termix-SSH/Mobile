@@ -1,5 +1,11 @@
 import { useContext, useState } from "react";
-import { Pressable, View, type PressableProps } from "react-native";
+import {
+  Platform,
+  Pressable,
+  View,
+  type AccessibilityActionEvent,
+  type PressableProps,
+} from "react-native";
 import { KebabHorizontalIcon } from "@/ui/icons";
 import { t } from "@/i18n";
 import { StatusDot, type StatusTone } from "./Badge";
@@ -42,6 +48,9 @@ export function ListRow({
   onLongPress,
   className,
   children,
+  accessibilityLabel,
+  accessibilityHint,
+  accessibilityState,
   ...rest
 }: {
   title: React.ReactNode;
@@ -89,10 +98,34 @@ export function ListRow({
       : dimmed
         ? "text-fg-dim"
         : "text-fg";
+  // iOS reads a row as one element and hides every button in it. A row with
+  // more in it than text gives its name and tap to the text instead.
+  const split =
+    press && !!(leading || trailing || end || actions || children || hasMenu);
+  const spoken = {
+    accessibilityLabel,
+    accessibilityHint,
+    accessibilityRole: press ? ("button" as const) : undefined,
+    accessibilityState: { selected: !!selected, ...accessibilityState },
+    // A screen reader has no long press, so it gets a named action.
+    accessibilityActions: [
+      ...(split && onPress && Platform.OS === "android"
+        ? [{ name: "activate" }]
+        : []),
+      ...(more
+        ? [{ name: "longpress", label: t("ui.listRow.moreActions") }]
+        : []),
+    ],
+    onAccessibilityAction: (e: AccessibilityActionEvent) => {
+      if (e.nativeEvent.actionName === "longpress") more?.();
+      else if (e.nativeEvent.actionName === "activate") onPress?.();
+    },
+  };
   return (
     <>
       <Pressable
         {...rest}
+        {...(split ? { accessible: false } : spoken)}
         {...(onMenu
           ? {
               onPointerDown: (e) => {
@@ -112,21 +145,6 @@ export function ListRow({
             : undefined)
         }
         disabled={!press}
-        accessibilityRole={press ? "button" : undefined}
-        accessibilityState={{ selected: !!selected }}
-        // A screen reader has no long press, so it gets a named action.
-        accessibilityActions={
-          more
-            ? [{ name: "longpress", label: t("ui.listRow.moreActions") }]
-            : undefined
-        }
-        onAccessibilityAction={
-          more
-            ? (e) => {
-                if (e.nativeEvent.actionName === "longpress") more();
-              }
-            : undefined
-        }
         className={`${height} flex-row items-center gap-2 border-b border-line pl-3 pr-1 ${selected ? "bg-selected" : press ? "hover:bg-hover active:bg-hover" : ""} ${bleed} ${className ?? ""}`}
       >
         {leading ? <View className="shrink-0">{leading}</View> : null}
@@ -134,27 +152,33 @@ export function ListRow({
           <StatusDot tone={tone === "none" ? "off" : tone} color={color} />
         ) : null}
         <View className="min-w-0 flex-1 justify-center py-2">
-          <View className="min-w-0 flex-row items-center gap-2">
-            {icon ? <View className="shrink-0">{icon}</View> : null}
-            {typeof title === "string" ? (
-              <Text numberOfLines={1} className={`shrink text-normal ${ink}`}>
-                {title}
+          <View
+            {...(split
+              ? { accessible: true, onAccessibilityTap: onPress, ...spoken }
+              : null)}
+          >
+            <View className="min-w-0 flex-row items-center gap-2">
+              {icon ? <View className="shrink-0">{icon}</View> : null}
+              {typeof title === "string" ? (
+                <Text numberOfLines={1} className={`shrink text-normal ${ink}`}>
+                  {title}
+                </Text>
+              ) : (
+                title
+              )}
+              {badges}
+            </View>
+            {typeof meta === "string" ? (
+              <Text
+                numberOfLines={1}
+                className={`text-small ${selected ? "text-selected-fg" : "text-fg-dim"}`}
+              >
+                {meta}
               </Text>
             ) : (
-              title
+              (meta ?? null)
             )}
-            {badges}
           </View>
-          {typeof meta === "string" ? (
-            <Text
-              numberOfLines={1}
-              className={`text-small ${selected ? "text-selected-fg" : "text-fg-dim"}`}
-            >
-              {meta}
-            </Text>
-          ) : (
-            (meta ?? null)
-          )}
           {children}
           {actions ? (
             <View className="mt-1 flex-row flex-wrap items-center gap-1">
