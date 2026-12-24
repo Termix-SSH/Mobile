@@ -202,7 +202,8 @@ jobs:
         run: node e2e/world/seed.mjs
       - uses: actions/setup-java@d1374f8ac74474200d16ef8ecee22c7ae7a51880 # v6.3.0
         with:
-          distribution: temurin
+          # The Mac runners have no Java 17, and Temurin downloads fail when Adoptium is down.
+          distribution: corretto
           java-version: "17"
       - name: Install Maestro
         run: |
