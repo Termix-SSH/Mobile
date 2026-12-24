@@ -139,3 +139,34 @@ test("waits for the network and starts again when it is back", async () => {
   await flush();
   expect(r.getSnapshot().k.status).toBe("connected");
 });
+
+test("the network coming back during a login does not start a second one", async () => {
+  const s = fakeSession();
+  let finish!: (session: unknown) => void;
+  const open = jest.fn(() => new Promise<any>((r) => (finish = r)));
+  const r = new LocalTunnelRunner();
+  r.start(job(open));
+  r.notifyNetworkChanged({ connected: false });
+  r.notifyNetworkChanged({ connected: true });
+  expect(open).toHaveBeenCalledTimes(1);
+  finish(s.session);
+  await flush();
+  expect(r.getSnapshot().k.status).toBe("connected");
+});
+
+test("a login lost to a network change is tried again right away", async () => {
+  const s = fakeSession();
+  let fail!: (error: Error) => void;
+  const open = jest
+    .fn()
+    .mockImplementationOnce(() => new Promise((_, no) => (fail = no)))
+    .mockResolvedValue(s.session);
+  const r = new LocalTunnelRunner();
+  r.start(job(open, tunnel({ maxRetries: 0 })));
+  r.notifyNetworkChanged({ connected: false });
+  r.notifyNetworkChanged({ connected: true });
+  fail(new Error("reset"));
+  await flush();
+  expect(r.getSnapshot().k.status).toBe("connected");
+  expect(open).toHaveBeenCalledTimes(2);
+});
