@@ -928,7 +928,31 @@
       "failedToLoadLogs": "Failed to load logs",
       "failedToLoadStats": "Failed to load stats",
       "noOutput": "(no output)",
-      "io": "Traffic"
+      "io": "Traffic",
+      "details": "Details",
+      "container": "Container",
+      "image": "Image",
+      "id": "ID",
+      "command": "Command",
+      "user": "User",
+      "workingFolder": "Working folder",
+      "restartPolicy": "Restart policy",
+      "created": "Created",
+      "started": "Started",
+      "stopped": "Stopped",
+      "exitCode": "Exit code",
+      "restarts": "Restarts",
+      "problem": "Problem",
+      "ports": "Ports",
+      "anyPort": "Any free port",
+      "volumes": "Volumes",
+      "readOnly": "read only",
+      "networks": "Networks",
+      "environment": "Environment",
+      "showValues": "Show values",
+      "hideValues": "Hide values",
+      "labels": "Labels",
+      "failedToLoadDetails": "Failed to load details"
     },
     "docker": "Docker",
     "connectingToDocker": "Connecting to Docker...",
@@ -3165,7 +3189,8 @@
         "toReview": "{{count}} to review",
         "synced": "Synced",
         "syncing": "Syncing",
-        "offline": "Offline"
+        "offline": "Offline",
+        "openWebApp": "Open"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Share anonymous usage statistics",
@@ -3445,7 +3470,9 @@
         "keepScreenOn": "Keep the screen on",
         "keepScreenOnDescription": "While a session is open. Uses more battery",
         "outsideTheApp": "Outside the app",
-        "outsideTheAppHint": "Live Activity, search and Shortcuts"
+        "outsideTheAppHint": "Live Activity, search and Shortcuts",
+        "webApp": "Web app",
+        "webAppHint": "Users, alert rules, plugins and server settings"
       },
       "sections": {
         "accountsAndSync": "Accounts and sync",

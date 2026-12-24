@@ -183,6 +183,27 @@ export function showcaseDocker(
       blockWrite: "4.1kB",
       pids: "9",
     }),
+    details: async () => ({
+      Id: "9f2c41d07ab3",
+      Created: "2026-11-02T09:12:00Z",
+      State: { Running: true, StartedAt: "2026-12-01T06:00:00Z" },
+      Config: {
+        Image: "nginx:1.29",
+        Cmd: ["nginx", "-g", "daemon off;"],
+        Env: ["TZ=America/Chicago"],
+        Labels: { "com.docker.compose.project": "web" },
+      },
+      HostConfig: {
+        RestartPolicy: { Name: "unless-stopped" },
+        PortBindings: { "80/tcp": [{ HostPort: "8080" }] },
+      },
+      Mounts: [
+        { Type: "bind", Source: "/opt/web", Destination: "/usr/share/nginx" },
+      ],
+      NetworkSettings: {
+        Networks: { web_default: { IPAddress: "172.18.0.2" } },
+      },
+    }),
     logs: async () => LOGS,
     stacksEnabled: async () => stacksOn,
     stacks: async () => STACKS,

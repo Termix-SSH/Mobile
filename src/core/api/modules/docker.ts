@@ -1,3 +1,4 @@
+import type { ContainerInspect } from "@/features/docker/details";
 import { type AxiosInstance } from "axios";
 import type { AccountClient } from "../AccountClient";
 import type {
@@ -132,7 +133,7 @@ export function createDockerApi(c: AccountClient) {
   async function getDockerContainerDetail(
     sessionId: string,
     containerId: string,
-  ): Promise<any> {
+  ): Promise<ContainerInspect> {
     try {
       const response = await dockerApi().get(
         `/docker/containers/${sessionId}/${containerId}`,

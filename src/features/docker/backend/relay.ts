@@ -19,6 +19,7 @@ export function createRelayDockerBackend(
     containers: () => api.getDockerContainers(sessionId()),
     action: (id, action) => api.dockerContainerAction(sessionId(), id, action),
     stats: (id) => api.getDockerContainerStats(sessionId(), id),
+    details: (id) => api.getDockerContainerDetail(sessionId(), id),
     logs: (id, tail) => api.getDockerContainerLogs(sessionId(), id, tail),
     async stacksEnabled() {
       if (!hostStacksOn(host)) return false;

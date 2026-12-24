@@ -27,6 +27,8 @@
 - iPhone: find your hosts by name, address or tag in the phone's search
 - Settings, Look has an Outside the app card for the Live Activity and search. With App Lock on, both keep host names to themselves unless you allow them
 - Android: the session notification shows file transfers with a progress bar
+- Details of a Docker container: its command, ports, volumes, networks, labels and environment, with the values hidden until you ask
+- A Web app row in Accounts and sync opens the linked server in the browser, for users, alert rules, plugins and server settings
 - Jump hosts sit with the protocol switches, so hosts that only use RDP, VNC or Telnet can set them too
 
 ### Changed
