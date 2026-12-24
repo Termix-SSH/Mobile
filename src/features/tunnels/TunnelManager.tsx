@@ -165,7 +165,9 @@ export const TunnelManager = forwardRef<
               tr("tunnels.tunnelManager.thisBuildCanTOpen", { deviceWord }),
             );
           }
-          return local.openSession(toTerminalHostConfig(savedHost));
+          return local.openSession(toTerminalHostConfig(savedHost), {
+            askPassphrase: true,
+          });
         },
       });
     },

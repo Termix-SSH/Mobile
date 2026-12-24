@@ -167,6 +167,7 @@ export function useFileBackend(
         }
         return transport.openSession(toTerminalHostConfig(host), {
           connectTimeoutSecs: hasNext ? FALLBACK_TIMEOUT_SECS : undefined,
+          askPassphrase: true,
         });
       });
       try {

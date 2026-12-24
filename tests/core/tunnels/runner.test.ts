@@ -170,3 +170,22 @@ test("a login lost to a network change is tried again right away", async () => {
   expect(r.getSnapshot().k.status).toBe("connected");
   expect(open).toHaveBeenCalledTimes(2);
 });
+
+test("a cancelled key passphrase stops the tunnel instead of asking again", async () => {
+  jest.useFakeTimers();
+  try {
+    const open = jest.fn(async () => {
+      throw Object.assign(new Error("locked"), { code: "PASSPHRASE_NEEDED" });
+    });
+    const r = new LocalTunnelRunner();
+    r.start(job(open, tunnel({ maxRetries: 5 })));
+    await jest.advanceTimersByTimeAsync(120_000);
+    expect(open).toHaveBeenCalledTimes(1);
+    expect(r.getSnapshot().k).toMatchObject({
+      status: "failed",
+      reason: "locked",
+    });
+  } finally {
+    jest.useRealTimers();
+  }
+});

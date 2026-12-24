@@ -78,13 +78,15 @@ export function createLocalTransport(
     },
     async openSession(host, options = {}): Promise<HostSession> {
       if (reason()) throw refuse();
-      // Nobody to ask: only saved logins and a trusted (or first seen) host key.
+      // Only saved logins and a trusted (or first seen) host key. The one thing
+      // it may ask for is the passphrase of a locked key.
       const chain = await unattended((askKbd) =>
         openChain(repo(), host, null, {
           askHostKey: null,
           askKbd,
           signal: options.signal,
           connectTimeoutSecs: options.connectTimeoutSecs,
+          askPassphrase: options.askPassphrase ? "all" : undefined,
         }),
       );
       const { target } = chain;

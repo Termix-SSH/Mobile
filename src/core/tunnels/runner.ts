@@ -1,5 +1,7 @@
 import type { SshForward } from "@/modules/termix-ssh";
 import type { HostSession } from "@/core/transport/types";
+import type { AppError } from "@/core/errors";
+import { PASSPHRASE_NEEDED } from "@/core/transport/local/passphrase";
 import { reconnectDelay } from "@/core/transport/reconnect";
 import type { TunnelConnection, TunnelStatus } from "@/types";
 import { t as tr } from "@/i18n";
@@ -208,6 +210,10 @@ export class LocalTunnelRunner {
       entry.opening = false;
       this.release(entry);
       if (entry.again) return this.attempt(entry);
+      // Cancelled by the user, so don't ask again on a timer.
+      if ((err as AppError)?.code === PASSPHRASE_NEEDED) {
+        return this.giveUp(entry, (err as AppError).message);
+      }
       this.fail(
         entry,
         (err as Error)?.message || tr("tunnels.runner.couldNotOpenTheTunnel"),

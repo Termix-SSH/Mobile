@@ -2,6 +2,10 @@ import { SHELL_CWD_COMMAND } from "@/core/transport/local/shell-cwd";
 import type { HostConnectProfile } from "@/core/data/types";
 import { LocalShell, Utf8Stream } from "@/core/transport/local/LocalShell";
 import { createLocalTransport } from "@/core/transport/local";
+import {
+  forgetPassphrases,
+  setPassphrasePrompter,
+} from "@/core/transport/local/passphrase";
 import type { ShellOptions } from "@/core/transport/types";
 import { SshError, type SshPrompts } from "@/modules/termix-ssh";
 
@@ -624,4 +628,37 @@ test("files behind Warpgate say a server is needed", async () => {
   await expect(
     transport.openSession!({ id: 7, ip: "box.lan" } as any),
   ).rejects.toMatchObject({ code: "AUTH_NEEDS_SERVER" });
+});
+
+test("a session for a locked key asks for the passphrase and uses it", async () => {
+  const s = fakeSession();
+  mockConnect.mockImplementation(async (config: any) => {
+    if (config.passphrase !== "open sesame") {
+      throw new SshError("passphraseRequired", "locked");
+    }
+    return s;
+  });
+  const locked = profile({
+    authType: "key",
+    password: undefined,
+    key: "PRIVATE",
+  } as any);
+  const transport = createLocalTransport(
+    true,
+    () => ({ profile: async () => locked }) as any,
+  );
+  const ask = jest.fn(async () => "open sesame");
+  const restore = setPassphrasePrompter(ask);
+  try {
+    const host = { id: 7, ip: "box.lan" } as any;
+    await expect(transport.openSession!(host)).rejects.toMatchObject({
+      kind: "passphraseRequired",
+    });
+    expect(ask).not.toHaveBeenCalled();
+    await transport.openSession!(host, { askPassphrase: true });
+    expect(ask).toHaveBeenCalledWith({ hostName: "Box", retry: false });
+  } finally {
+    restore();
+    forgetPassphrases();
+  }
 });

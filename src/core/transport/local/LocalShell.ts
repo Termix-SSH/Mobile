@@ -227,6 +227,8 @@ export class LocalShell implements ShellChannel {
             ),
           signal: abort.signal,
           connectTimeoutSecs: this.options.connectTimeoutSecs,
+          // The host's own key asks in the terminal's dialog.
+          askPassphrase: "hops",
         },
       );
     } catch (err) {

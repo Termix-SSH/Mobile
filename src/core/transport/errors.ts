@@ -122,6 +122,12 @@ export function fromError(err: unknown): ConnectFailure {
           message: err.message,
           hint: t("transport.errors.connectThisHostThroughA"),
         };
+      case "PASSPHRASE_NEEDED":
+        return {
+          stage: "cancelled",
+          message: err.message,
+          hint: hintFor("cancelled", "local"),
+        };
       case "JUMP_HOST_MISSING":
         return {
           stage: "unavailable",

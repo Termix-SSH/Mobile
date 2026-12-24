@@ -14,6 +14,7 @@ import {
 } from "@/modules/termix-ssh";
 import type { TerminalHostConfig } from "../types";
 import { checkHostKey, type AskHostKey } from "./host-keys";
+import { withPassphrase } from "./passphrase";
 import { resolveLogin, tailscaleRetry, type ResolvedLogin } from "./resolve";
 import { t } from "@/i18n";
 
@@ -38,6 +39,8 @@ export interface ChainHandlers {
   signal?: AbortSignal;
   /** Overrides the connect timeout, except for Tailscale's browser check. */
   connectTimeoutSecs?: number;
+  /** Which locked keys may ask for their passphrase. None when left out. */
+  askPassphrase?: "hops" | "all";
 }
 
 /** Secrets typed into a dialog for this attempt, over what is saved. */
@@ -141,9 +144,17 @@ export async function openJumps(
       const prev = hops[hops.length - 1];
       try {
         hops.push(
-          prev
-            ? await prev.connectVia(hopLogin.config, prompts, opts)
-            : await connect(hopLogin.config, prompts, opts),
+          await withPassphrase(
+            hopLogin.config.privateKey,
+            hopLogin.name,
+            !!h.askPassphrase,
+            (keyPassword) => {
+              const { config } = applyOverrides(hopLogin, { keyPassword });
+              return prev
+                ? prev.connectVia(config, prompts, opts)
+                : connect(config, prompts, opts);
+            },
+          ),
         );
       } catch (err) {
         if (err instanceof SshError && err.kind !== "cancelled") {
@@ -177,9 +188,17 @@ export async function openChain(
     const last = hops[hops.length - 1];
     const open = (l: ResolvedLogin) => {
       const prompts = promptsFor(l, null, h, repo);
-      return last
-        ? last.connectVia(l.config, prompts, opts)
-        : connect(l.config, prompts, opts);
+      return withPassphrase(
+        l.config.privateKey,
+        l.name,
+        h.askPassphrase === "all",
+        (keyPassword) => {
+          const { config } = applyOverrides(l, { keyPassword });
+          return last
+            ? last.connectVia(config, prompts, opts)
+            : connect(config, prompts, opts);
+        },
+      );
     };
     try {
       return { target: await open(login), hops, login };

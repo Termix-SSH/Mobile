@@ -84,6 +84,7 @@ export async function resolveExecTarget(input: {
           throw new Error(t("exec.target.thisWayCanTRun"));
         return transport.openSession(toTerminalHostConfig(host), {
           connectTimeoutSecs: hasNext ? FALLBACK_TIMEOUT_SECS : undefined,
+          askPassphrase: input.connect !== false,
         });
       },
       savedSudoPassword: async () =>

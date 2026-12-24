@@ -291,6 +291,14 @@
       "needsRootForThis": "{{hostName}} needs root for this.",
       "itIsKeptUntilYou": "It is kept until you close the app."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "Key passphrase",
+      "passphrase": "Passphrase",
+      "unlock": "Unlock",
+      "thatPassphraseWasWrong": "That passphrase was wrong.",
+      "theKeyForIsLocked": "The SSH key for {{hostName}} is locked.",
+      "itIsKeptUntilYou": "The passphrase is kept until you close the app and is never saved."
+    },
     "run": {
       "theHostTookTooLong": "The host took too long to answer",
       "connectionLost": "Connection lost"
@@ -765,7 +773,10 @@
         "theSavedLoginIsNot": "The saved login for this host is not on this {{deviceWord}}, so only the server can sign in",
         "theSavedLogin": "The saved login"
       },
-      "warpgateNeedsABrowser": "Warpgate asks for a browser sign in, which the {{deviceWord}} only does in a terminal. Connect this host through a Termix server for this."
+      "warpgateNeedsABrowser": "Warpgate asks for a browser sign in, which the {{deviceWord}} only does in a terminal. Connect this host through a Termix server for this.",
+      "passphrase": {
+        "theKeyIsLocked": "The SSH key is locked and no passphrase was given"
+      }
     },
     "origin": {
       "canTConnect": "Can't connect.",

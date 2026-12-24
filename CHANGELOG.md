@@ -145,6 +145,7 @@
 - Text is no longer cut off at the top and bottom on an external display or in Samsung DeX
 - Moving to a split screen or another display on Android keeps the page you were on
 - Terminals through your server connect again on iPhone behind some proxies, instead of closing with 1006
+- Starting a tunnel, files or another connection from the phone asks for the passphrase of a locked SSH key instead of failing
 
 ## 2.1.0
 

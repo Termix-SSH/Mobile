@@ -26,6 +26,7 @@ import { Toaster } from "@/ui/Toast";
 import { ConfirmProvider } from "@/ui/Confirm";
 import { useReduceMotion } from "@/ui/motion";
 import { SudoPromptHost } from "@/screens/exec/SudoPromptHost";
+import { PassphrasePromptHost } from "@/screens/exec/PassphrasePromptHost";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { WindowSizeRoot } from "@/utils/window-class";
 import { useFonts } from "expo-font";
@@ -228,6 +229,7 @@ export default function RootLayout() {
                             <RootLayoutContent />
                           </ConfirmProvider>
                           <SudoPromptHost />
+                          <PassphrasePromptHost />
                           {/* Store shots never show toasts. */}
                           {SHOWCASE ? null : <Toaster />}
                         </KeyPrefsProvider>

@@ -227,7 +227,12 @@ export interface Transport {
    */
   openSession?(
     host: TerminalHostConfig,
-    options?: { signal?: AbortSignal; connectTimeoutSecs?: number },
+    options?: {
+      signal?: AbortSignal;
+      connectTimeoutSecs?: number;
+      /** The user is there, so a locked key may ask for its passphrase. */
+      askPassphrase?: boolean;
+    },
   ): Promise<HostSession>;
   /**
    * A VNC or RDP session the phone opens itself, through the host's jump

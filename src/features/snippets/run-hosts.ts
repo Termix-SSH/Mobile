@@ -148,7 +148,9 @@ export function accountBackend(accountId: string | null): RunBackend {
       const transport = phoneTransports.get(host.id);
       if (!transport?.openSession)
         throw new Error(tr("snippets.runHosts.thisCanTRunIt", { deviceWord }));
-      const session = await transport.openSession(toTerminalHostConfig(host));
+      const session = await transport.openSession(toTerminalHostConfig(host), {
+        askPassphrase: true,
+      });
       try {
         const res = await session.exec(command, { timeoutSecs: 60 });
         return {
