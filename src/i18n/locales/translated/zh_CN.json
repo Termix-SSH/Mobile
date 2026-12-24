@@ -2077,6 +2077,8 @@
         "cancel": "取消",
         "remove2": "移除",
         "dragToReorder": "拖拽以重新排序",
+        "moveUp": "上移",
+        "moveDown": "下移",
         "rowName": "行名称",
         "groupName": "组名称",
         "add": "添加",
@@ -2784,6 +2786,8 @@
         "opensTheTerminalHoldFor": "打开终端。长按查看更多。",
         "shared": "已共享",
         "drag": "拖动 {{name}}",
+        "moveUp": "将 {{name}} 上移",
+        "moveDown": "将 {{name}} 下移",
         "showSubHosts_other": "显示 {{name}} 的 {{count}} 个子主机",
         "hideSubHosts_other": "隐藏 {{name}} 的 {{count}} 个子主机",
         "menu": "{{name}} 的更多操作"

@@ -2078,6 +2078,8 @@
         "cancel": "Batal",
         "remove2": "Hapus",
         "dragToReorder": "Seret untuk mengurutkan ulang",
+        "moveUp": "Pindah ke atas",
+        "moveDown": "Pindah ke bawah",
         "rowName": "Nama baris",
         "groupName": "Nama grup",
         "add": "Tambah",
@@ -2785,6 +2787,8 @@
         "opensTheTerminalHoldFor": "Membuka terminal. Tahan untuk lebih banyak.",
         "shared": "Dibagikan",
         "drag": "Seret {{name}}",
+        "moveUp": "Pindahkan {{name}} ke atas",
+        "moveDown": "Pindahkan {{name}} ke bawah",
         "showSubHosts_other": "Tampilkan {{count}} sub-host dari {{name}}",
         "hideSubHosts_other": "Sembunyikan {{count}} sub-host dari {{name}}",
         "menu": "Lebih banyak tindakan untuk {{name}}"

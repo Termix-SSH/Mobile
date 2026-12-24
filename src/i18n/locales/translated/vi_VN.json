@@ -2078,6 +2078,8 @@
         "cancel": "Hủy",
         "remove2": "Xóa",
         "dragToReorder": "Kéo để sắp xếp lại",
+        "moveUp": "Di chuyển lên",
+        "moveDown": "Di chuyển xuống",
         "rowName": "Tên hàng",
         "groupName": "Tên nhóm",
         "add": "Thêm",
@@ -2785,6 +2787,8 @@
         "opensTheTerminalHoldFor": "Mở terminal. Nhấn giữ để xem thêm.",
         "shared": "Đã chia sẻ",
         "drag": "Kéo {{name}}",
+        "moveUp": "Di chuyển {{name}} lên",
+        "moveDown": "Di chuyển {{name}} xuống",
         "showSubHosts_other": "Hiển thị {{count}} host con của {{name}}",
         "hideSubHosts_other": "Ẩn {{count}} host con của {{name}}",
         "menu": "Thêm hành động cho {{name}}"

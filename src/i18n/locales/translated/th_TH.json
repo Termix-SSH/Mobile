@@ -2078,6 +2078,8 @@
         "cancel": "ยกเลิก",
         "remove2": "ลบ",
         "dragToReorder": "ลากเพื่อเรียงลำดับ",
+        "moveUp": "เลื่อนขึ้น",
+        "moveDown": "เลื่อนลง",
         "rowName": "ชื่อแถว",
         "groupName": "ชื่อกลุ่ม",
         "add": "เพิ่ม",
@@ -2785,6 +2787,8 @@
         "opensTheTerminalHoldFor": "เปิดเทอร์มินัล กดค้างไว้เพื่อดูเพิ่มเติม",
         "shared": "แชร์",
         "drag": "ลาก {{name}}",
+        "moveUp": "เลื่อน {{name}} ขึ้น",
+        "moveDown": "เลื่อน {{name}} ลง",
         "showSubHosts_other": "แสดง {{count}} โฮสต์ย่อยของ {{name}}",
         "hideSubHosts_other": "ซ่อน {{count}} โฮสต์ย่อยของ {{name}}",
         "menu": "การดำเนินการเพิ่มเติมสำหรับ {{name}}"

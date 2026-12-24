@@ -2077,6 +2077,8 @@
         "cancel": "取消",
         "remove2": "移除",
         "dragToReorder": "拖曳以重新排序",
+        "moveUp": "上移",
+        "moveDown": "下移",
         "rowName": "列名稱",
         "groupName": "群組名稱",
         "add": "新增",
@@ -2784,6 +2786,8 @@
         "opensTheTerminalHoldFor": "開啟終端機。長按以查看更多選項。",
         "shared": "已共用",
         "drag": "拖曳 {{name}}",
+        "moveUp": "將 {{name}} 上移",
+        "moveDown": "將 {{name}} 下移",
         "showSubHosts_other": "顯示 {{name}} 的 {{count}} 個子主機",
         "hideSubHosts_other": "隱藏 {{name}} 的 {{count}} 個子主機",
         "menu": "{{name}} 的更多操作"

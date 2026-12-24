@@ -2078,6 +2078,8 @@
         "cancel": "キャンセル",
         "remove2": "削除",
         "dragToReorder": "ドラッグして並べ替え",
+        "moveUp": "上に移動",
+        "moveDown": "下に移動",
         "rowName": "行名",
         "groupName": "グループ名",
         "add": "追加",
@@ -2785,6 +2787,8 @@
         "opensTheTerminalHoldFor": "ターミナルを開きます。長押しで詳細を表示。",
         "shared": "共有",
         "drag": "{{name}} をドラッグ",
+        "moveUp": "{{name}} を上に移動",
+        "moveDown": "{{name}} を下に移動",
         "showSubHosts_other": "{{name}} の {{count}} 件のサブホストを表示",
         "hideSubHosts_other": "{{name}} の {{count}} 件のサブホストを非表示",
         "menu": "{{name}} のその他の操作"

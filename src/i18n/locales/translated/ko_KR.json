@@ -2077,6 +2077,8 @@
         "cancel": "취소",
         "remove2": "제거",
         "dragToReorder": "드래그하여 순서 변경",
+        "moveUp": "위로 이동",
+        "moveDown": "아래로 이동",
         "rowName": "행 이름",
         "groupName": "그룹 이름",
         "add": "추가",
@@ -2784,6 +2786,8 @@
         "opensTheTerminalHoldFor": "터미널을 엽니다. 길게 누르면 더 많은 옵션을 볼 수 있습니다.",
         "shared": "공유됨",
         "drag": "{{name}} 드래그",
+        "moveUp": "{{name}} 위로 이동",
+        "moveDown": "{{name}} 아래로 이동",
         "showSubHosts_other": "{{name}}의 {{count}}개 하위 호스트 표시",
         "hideSubHosts_other": "{{name}}의 {{count}}개 하위 호스트 숨기기",
         "menu": "{{name}}의 기타 작업"
