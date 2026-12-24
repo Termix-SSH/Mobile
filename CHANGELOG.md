@@ -78,6 +78,7 @@
 ### Fixed
 
 - Android: saving a download to a folder you picked works. It failed for every file
+- A host key you refuse on a connection through your server says so, instead of telling you to check the username
 - Tapping a widget while App Lock is on opens the host once you unlock
 - The Power widget works with Termix 27.1. It wakes hosts there, since 27.1 no longer turns them off
 - A password that points to a secret manager entry is no longer typed into a prompt or used as the password itself

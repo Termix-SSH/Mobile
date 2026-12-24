@@ -158,9 +158,10 @@ export function fromRelayMessage(message: string): ConnectFailure {
     return make("server", t("transport.errors.signInToThisServer"));
   if (/only the web app|needs a sign-in/i.test(m))
     return make("unavailable", t("transport.errors.openThisHostInThe"));
+  // The server words a refused key as a failed login, so this goes first.
+  if (/host key|host denied/i.test(m)) return make("hostKey");
   if (/^authentication failed|permission denied|password/i.test(m))
     return make("auth");
-  if (/host key/i.test(m)) return make("hostKey");
   if (PROXY.test(m) && NETWORK.test(m)) return make("proxy");
   if (/server not responding|maximum reconnection|websocket/i.test(m))
     return make("server");
