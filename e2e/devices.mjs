@@ -1,13 +1,7 @@
 // What the runner needs from a phone: install the app, hand it a file, read a
 // file back and keep logs when something fails.
 import { execFileSync } from "node:child_process";
-import {
-  existsSync,
-  readdirSync,
-  readFileSync,
-  rmSync,
-  writeFileSync,
-} from "node:fs";
+import { readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { homedir } from "node:os";
 import path from "node:path";
 
@@ -81,7 +75,21 @@ export function ios() {
   const simctl = (...args) => run("xcrun", ["simctl", ...args]);
   const container = (app, kind) =>
     simctl("get_app_container", "booted", app, kind).trim();
-  // "On My iPhone" in the Files app: the one app group with this folder.
+  // "On My iPhone" in the Files app. iCloud and Photos have a folder of the
+  // same name, so the app group is found by its id.
+  const groupId = (group) => {
+    const plist = ".com.apple.mobile_container_manager.metadata.plist";
+    try {
+      return run("plutil", [
+        "-extract",
+        "MCMMetadataIdentifier",
+        "raw",
+        path.join(group, plist),
+      ]).trim();
+    } catch {
+      return "";
+    }
+  };
   const shared = () => {
     const udid = /\(([0-9A-F-]{36})\) \(Booted\)/.exec(
       simctl("list", "devices", "booted"),
@@ -92,11 +100,14 @@ export function ios() {
       udid ?? "",
       "data/Containers/Shared/AppGroup",
     );
-    const found = readdirSync(groups)
-      .map((id) => path.join(groups, id, "File Provider Storage"))
-      .find((folder) => existsSync(folder));
-    if (!found) throw new Error(`No Files folder under ${groups}`);
-    return found;
+    const local = readdirSync(groups)
+      .map((id) => path.join(groups, id))
+      .find(
+        (group) =>
+          groupId(group) === "group.com.apple.FileProvider.LocalStorage",
+      );
+    if (!local) throw new Error(`No Files folder under ${groups}`);
+    return path.join(local, "File Provider Storage");
   };
   let since = new Date();
   return {
