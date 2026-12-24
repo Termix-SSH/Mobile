@@ -538,7 +538,8 @@ export class AccountClient implements HttpOwner {
   /** A WebSocket to this server, with the certificate and proxy headers. */
   openSocket(url: string, protocols: string[] = []): SocketLike {
     const headers = { ...this.proxyHeaders(), "User-Agent": USER_AGENT };
-    if (this.usesNativeNetwork()) {
+    // React Native's own socket on iOS never gets through some HTTP/2 proxies.
+    if (this.usesNativeNetwork() || needsNativeRequests()) {
       return new NativeSocket(url, protocols, headers) as unknown as SocketLike;
     }
     const Socket = WebSocket as unknown as new (

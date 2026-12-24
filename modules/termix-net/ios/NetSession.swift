@@ -144,6 +144,8 @@ final class NetSession: NSObject, URLSessionDataDelegate, URLSessionWebSocketDel
         request.setValue(protocols.joined(separator: ", "), forHTTPHeaderField: "Sec-WebSocket-Protocol")
       }
       let task = session.webSocketTask(with: request)
+      // The default of 1 MB closes the socket on a large screen update.
+      task.maximumMessageSize = 64 * 1024 * 1024
       lock.lock()
       sockets[id] = task
       socketIds[task.taskIdentifier] = id

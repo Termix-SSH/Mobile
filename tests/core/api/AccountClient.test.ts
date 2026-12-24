@@ -362,6 +362,16 @@ test("on iOS with a certificate, relay sockets use the native socket", async () 
   expect(headers["X-Proxy"]).toBe("1");
 });
 
+test("on iOS relay sockets use the native socket without a certificate too", async () => {
+  const net = fakeNet({ nativeRequests: true });
+  const c = client();
+  expect(c.usesNativeNetwork()).toBe(false);
+  c.openSocket("wss://termix.example/plugin-ws/ssh-terminal/terminal", [
+    "termix.jwt.t",
+  ]);
+  expect(net.openSocket).toHaveBeenCalledTimes(1);
+});
+
 test("wipe removes every saved secret and the certificate", async () => {
   const net = fakeNet();
   const c = client();
