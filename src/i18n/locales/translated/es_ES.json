@@ -937,7 +937,31 @@
       "failedToLoadLogs": "Error al cargar los registros",
       "failedToLoadStats": "Error al cargar las estadísticas",
       "noOutput": "(sin salida)",
-      "io": "Tráfico"
+      "io": "Tráfico",
+      "details": "Detalles",
+      "container": "Contenedor",
+      "image": "Imagen",
+      "id": "ID",
+      "command": "Comando",
+      "user": "Usuario",
+      "workingFolder": "Carpeta de trabajo",
+      "restartPolicy": "Política de reinicio",
+      "created": "Creado",
+      "started": "Iniciado",
+      "stopped": "Detenido",
+      "exitCode": "Código de salida",
+      "restarts": "Reinicios",
+      "problem": "Problema",
+      "ports": "Puertos",
+      "anyPort": "Cualquier puerto libre",
+      "volumes": "Volúmenes",
+      "readOnly": "solo lectura",
+      "networks": "Redes",
+      "environment": "Entorno",
+      "showValues": "Mostrar valores",
+      "hideValues": "Ocultar valores",
+      "labels": "Etiquetas",
+      "failedToLoadDetails": "Error al cargar los detalles"
     },
     "docker": "Docker",
     "connectingToDocker": "Conectando con Docker...",
@@ -3187,7 +3211,8 @@
         "toReview": "{{count}} por revisar",
         "synced": "Sincronizado",
         "syncing": "Sincronizando",
-        "offline": "Sin conexión"
+        "offline": "Sin conexión",
+        "openWebApp": "Abrir"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Compartir estadísticas de uso anónimas",
@@ -3467,7 +3492,9 @@
         "keepScreenOn": "Mantener la pantalla encendida",
         "keepScreenOnDescription": "Mientras haya una sesión abierta. Consume más batería",
         "outsideTheApp": "Fuera de la app",
-        "outsideTheAppHint": "Actividad en vivo, búsqueda y atajos"
+        "outsideTheAppHint": "Actividad en vivo, búsqueda y atajos",
+        "webApp": "Aplicación web",
+        "webAppHint": "Usuarios, reglas de alerta, complementos y configuración del servidor"
       },
       "sections": {
         "accountsAndSync": "Cuentas y sincronización",

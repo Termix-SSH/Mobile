@@ -937,7 +937,31 @@
       "failedToLoadLogs": "Neizdevās ielādēt žurnālus",
       "failedToLoadStats": "Neizdevās ielādēt statistiku",
       "noOutput": "(nav izvades)",
-      "io": "Datplūsma"
+      "io": "Datplūsma",
+      "details": "Detalizēta informācija",
+      "container": "Konteiners",
+      "image": "Attēls",
+      "id": "ID",
+      "command": "Komanda",
+      "user": "Lietotājs",
+      "workingFolder": "Darba mape",
+      "restartPolicy": "Atsāknēšanas politika",
+      "created": "Izveidots",
+      "started": "Palaišanas laiks",
+      "stopped": "Apstādināts",
+      "exitCode": "Izejas kods",
+      "restarts": "Atsāknēšanas",
+      "problem": "Problēma",
+      "ports": "Porti",
+      "anyPort": "Jebkura brīva porta",
+      "volumes": "Sējumi",
+      "readOnly": "tikai lasāms",
+      "networks": "Tīkli",
+      "environment": "Vide",
+      "showValues": "Rādīt vērtības",
+      "hideValues": "Paslēpt vērtības",
+      "labels": "Etiķetes",
+      "failedToLoadDetails": "Neizdevās ielādēt detalizēto informāciju"
     },
     "docker": "Docker",
     "connectingToDocker": "Notiek savienojums ar Docker...",
@@ -3187,7 +3211,8 @@
         "toReview": "Jāpārbauda {{count}}",
         "synced": "Sinhronizēts",
         "syncing": "Notiek sinhronizācija",
-        "offline": "Bezsaistē"
+        "offline": "Bezsaistē",
+        "openWebApp": "Atvērt"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Kopīgot anonīmus lietošanas statistikas datus",
@@ -3467,7 +3492,9 @@
         "keepScreenOn": "Turēt ekrānu ieslēgtu",
         "keepScreenOnDescription": "Kamēr sesija ir atvērta. Patērē vairāk baterijas",
         "outsideTheApp": "Ārpus lietotnes",
-        "outsideTheAppHint": "Tiešraides aktivitāte, meklēšana un Īsinājumi"
+        "outsideTheAppHint": "Tiešraides aktivitāte, meklēšana un Īsinājumi",
+        "webApp": "Tīmekļa lietotne",
+        "webAppHint": "Lietotāji, brīdinājumu noteikumi, spraudņi un servera iestatījumi"
       },
       "sections": {
         "accountsAndSync": "Konti un sinhronizācija",

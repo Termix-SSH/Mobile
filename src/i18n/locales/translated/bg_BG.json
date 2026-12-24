@@ -928,7 +928,31 @@
       "failedToLoadLogs": "Грешка при зареждане на логовете",
       "failedToLoadStats": "Грешка при зареждане на статистиката",
       "noOutput": "(няма изход)",
-      "io": "Трафик"
+      "io": "Трафик",
+      "details": "Подробности",
+      "container": "Контейнер",
+      "image": "Образ",
+      "id": "ID",
+      "command": "Команда",
+      "user": "Потребител",
+      "workingFolder": "Работна директория",
+      "restartPolicy": "Политика за рестарт",
+      "created": "Създаден",
+      "started": "Стартиран",
+      "stopped": "Спрен",
+      "exitCode": "Код за изход",
+      "restarts": "Рестартирания",
+      "problem": "Проблем",
+      "ports": "Портове",
+      "anyPort": "Всеки свободен порт",
+      "volumes": "Томове",
+      "readOnly": "само за четене",
+      "networks": "Мрежи",
+      "environment": "Околна среда",
+      "showValues": "Покажи стойности",
+      "hideValues": "Скрий стойности",
+      "labels": "Етикети",
+      "failedToLoadDetails": "Грешка при зареждане на подробностите"
     },
     "docker": "Docker",
     "connectingToDocker": "Свързване с Docker...",
@@ -3164,7 +3188,8 @@
         "toReview": "за преглед: {{count}}",
         "synced": "Синхронизирано",
         "syncing": "Синхронизиране",
-        "offline": "Извън линия"
+        "offline": "Извън линия",
+        "openWebApp": "Отвори"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Споделяне на анонимна статистика за използване",
@@ -3444,7 +3469,9 @@
         "keepScreenOn": "Поддържане на екрана включен",
         "keepScreenOnDescription": "Докато сесията е отворена. Използва повече батерия",
         "outsideTheApp": "Извън приложението",
-        "outsideTheAppHint": "Live Activity, търсене и Shortcuts"
+        "outsideTheAppHint": "Live Activity, търсене и Shortcuts",
+        "webApp": "Уеб приложение",
+        "webAppHint": "Потребители, правила за известия, плъгини и настройки на сървъра"
       },
       "sections": {
         "accountsAndSync": "Акаунти и синхронизация",

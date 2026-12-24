@@ -928,7 +928,31 @@
       "failedToLoadLogs": "Logboeken konden niet worden geladen",
       "failedToLoadStats": "Statistieken konden niet worden geladen",
       "noOutput": "(geen uitvoer)",
-      "io": "Verkeer"
+      "io": "Verkeer",
+      "details": "Details",
+      "container": "Container",
+      "image": "Image",
+      "id": "ID",
+      "command": "Opdracht",
+      "user": "Gebruiker",
+      "workingFolder": "Werkmap",
+      "restartPolicy": "Herstartbeleid",
+      "created": "Aangemaakt",
+      "started": "Gestart",
+      "stopped": "Gestopt",
+      "exitCode": "Exitcode",
+      "restarts": "Herstarts",
+      "problem": "Probleem",
+      "ports": "Poorten",
+      "anyPort": "Een willekeurige vrije poort",
+      "volumes": "Volumes",
+      "readOnly": "alleen-lezen",
+      "networks": "Netwerken",
+      "environment": "Omgeving",
+      "showValues": "Waarden tonen",
+      "hideValues": "Waarden verbergen",
+      "labels": "Labels",
+      "failedToLoadDetails": "Details konden niet worden geladen"
     },
     "docker": "Docker",
     "connectingToDocker": "Verbinding maken met Docker...",
@@ -3164,7 +3188,8 @@
         "toReview": "{{count}} om te controleren",
         "synced": "Gesynchroniseerd",
         "syncing": "Synchroniseren",
-        "offline": "Offline"
+        "offline": "Offline",
+        "openWebApp": "Openen"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Anonieme gebruiksstatistieken delen",
@@ -3444,7 +3469,9 @@
         "keepScreenOn": "Scherm aan houden",
         "keepScreenOnDescription": "Terwijl een sessie open is. Verbruikt meer batterij",
         "outsideTheApp": "Buiten de app",
-        "outsideTheAppHint": "Live Activity, zoekopdrachten en Shortcuts"
+        "outsideTheAppHint": "Live Activity, zoekopdrachten en Shortcuts",
+        "webApp": "Webapp",
+        "webAppHint": "Gebruikers, waarschuwingsregels, plugins en serverinstellingen"
       },
       "sections": {
         "accountsAndSync": "Accounts en synchronisatie",

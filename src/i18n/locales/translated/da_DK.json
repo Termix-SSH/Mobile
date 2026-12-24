@@ -928,7 +928,31 @@
       "failedToLoadLogs": "Kunne ikke indlæse logfiler",
       "failedToLoadStats": "Kunne ikke indlæse statistik",
       "noOutput": "(ingen output)",
-      "io": "Trafik"
+      "io": "Trafik",
+      "details": "Detaljer",
+      "container": "Container",
+      "image": "Billede",
+      "id": "ID",
+      "command": "Kommando",
+      "user": "Bruger",
+      "workingFolder": "Arbejdsmappe",
+      "restartPolicy": "Genstartspolitik",
+      "created": "Oprettet",
+      "started": "Startet",
+      "stopped": "Stopet",
+      "exitCode": "Afslutningskode",
+      "restarts": "Genstarter",
+      "problem": "Problem",
+      "ports": "Porte",
+      "anyPort": "En hvilken som helst ledig port",
+      "volumes": "Volumener",
+      "readOnly": "skrivebeskyttet",
+      "networks": "Netværk",
+      "environment": "Miljø",
+      "showValues": "Vis værdier",
+      "hideValues": "Skjul værdier",
+      "labels": "Mærker",
+      "failedToLoadDetails": "Kunne ikke indlæse detaljer"
     },
     "docker": "Docker",
     "connectingToDocker": "Forbinder til Docker...",
@@ -3164,7 +3188,8 @@
         "toReview": "{{count}} til gennemgang",
         "synced": "Synkroniseret",
         "syncing": "Synkroniserer",
-        "offline": "Offline"
+        "offline": "Offline",
+        "openWebApp": "Åbn"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Del anonyme brugsstatistikker",
@@ -3444,7 +3469,9 @@
         "keepScreenOn": "Hold skærmen tændt",
         "keepScreenOnDescription": "Mens en session er åben. Bruger mere batteri",
         "outsideTheApp": "Uden for appen",
-        "outsideTheAppHint": "Live Activity, søgning og Genveje"
+        "outsideTheAppHint": "Live Activity, søgning og Genveje",
+        "webApp": "Webapp",
+        "webAppHint": "Brugere, alarmer, plugins og serverindstillinger"
       },
       "sections": {
         "accountsAndSync": "Konti og synkronisering",

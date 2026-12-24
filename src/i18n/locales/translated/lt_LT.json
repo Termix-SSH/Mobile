@@ -946,7 +946,31 @@
       "failedToLoadLogs": "Nepavyko įkelti žurnalų",
       "failedToLoadStats": "Nepavyko įkelti statistikos",
       "noOutput": "(išvesties nėra)",
-      "io": "Srautas"
+      "io": "Srautas",
+      "details": "Išsami informacija",
+      "container": "Konteineris",
+      "image": "Atvaizdis",
+      "id": "ID",
+      "command": "Komanda",
+      "user": "Naudotojas",
+      "workingFolder": "Darbo aplankas",
+      "restartPolicy": "Paleidimo iš naujo politika",
+      "created": "Sukurta",
+      "started": "Paleista",
+      "stopped": "Sustabdyta",
+      "exitCode": "Išėjimo kodas",
+      "restarts": "Paleidimai iš naujo",
+      "problem": "Problema",
+      "ports": "Prievadai",
+      "anyPort": "Bet kuri laisva prievada",
+      "volumes": "Tomes",
+      "readOnly": "tik skaitymui",
+      "networks": "Tinklai",
+      "environment": "Aplinka",
+      "showValues": "Rodyti reikšmes",
+      "hideValues": "Slėpti reikšmes",
+      "labels": "Etiketės",
+      "failedToLoadDetails": "Nepavyko įkelti išsamos informacijos"
     },
     "docker": "Docker",
     "connectingToDocker": "Jungiamasi prie Docker...",
@@ -3210,7 +3234,8 @@
         "toReview": "{{count}} reikia peržiūrėti",
         "synced": "Sinchronizuota",
         "syncing": "Sinchronizuojama",
-        "offline": "Neprisijungęs"
+        "offline": "Neprisijungęs",
+        "openWebApp": "Atidaryti"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Dalintis anoniminiais naudojimo statistikos duomenimis",
@@ -3490,7 +3515,9 @@
         "keepScreenOn": "Laikyti ekraną įjungtą",
         "keepScreenOnDescription": "Kai sesija atidaryta. Vartoja daugiau baterijos",
         "outsideTheApp": "Už programos ribų",
-        "outsideTheAppHint": "Tiesioginė veikla, paieška ir komandos"
+        "outsideTheAppHint": "Tiesioginė veikla, paieška ir komandos",
+        "webApp": "Web programėlė",
+        "webAppHint": "Naudotojai, įspėjimo taisyklės, įskiepiai ir serverio nustatymai"
       },
       "sections": {
         "accountsAndSync": "Paskyros ir sinchronizavimas",

@@ -928,7 +928,31 @@
       "failedToLoadLogs": "লগ লোড করা ব্যর্থ হয়েছে",
       "failedToLoadStats": "পরিসংখ্যান লোড করা ব্যর্থ হয়েছে",
       "noOutput": "(কোনো আউটপুট নেই)",
-      "io": "ট্রাফিক"
+      "io": "ট্রাফিক",
+      "details": "বিস্তারিত",
+      "container": "কন্টেইনার",
+      "image": "ইমেজ",
+      "id": "আইডি",
+      "command": "কমান্ড",
+      "user": "ব্যবহারকারী",
+      "workingFolder": "ওয়ার্কিং ফোল্ডার",
+      "restartPolicy": "রিস্টার্ট পলিসি",
+      "created": "তৈরি হয়েছে",
+      "started": "শুরু হয়েছে",
+      "stopped": "বন্ধ হয়েছে",
+      "exitCode": "এক্সিট কোড",
+      "restarts": "রিস্টার্ট",
+      "problem": "সমস্যা",
+      "ports": "পোর্ট",
+      "anyPort": "যেকোনো ফাঁকা পোর্ট",
+      "volumes": "ভলিউম",
+      "readOnly": "শুধুমাত্র পঠনযোগ্য",
+      "networks": "নেটওয়ার্ক",
+      "environment": "এনভায়রনমেন্ট",
+      "showValues": "মান দেখান",
+      "hideValues": "মান লুকান",
+      "labels": "লেবেল",
+      "failedToLoadDetails": "বিস্তারিত তথ্য লোড করতে ব্যর্থ হয়েছে"
     },
     "docker": "Docker",
     "connectingToDocker": "Docker-এ সংযুক্ত হচ্ছে...",
@@ -3164,7 +3188,8 @@
         "toReview": "পর্যালোচনার জন্য {{count}}",
         "synced": "সমন্বয় করা হয়েছে",
         "syncing": "সমন্বয় হচ্ছে",
-        "offline": "অফলাইন"
+        "offline": "অফলাইন",
+        "openWebApp": "খুলুন"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "অনামিক ব্যবহার পরিসংখ্যান শেয়ার করুন",
@@ -3444,7 +3469,9 @@
         "keepScreenOn": "স্ক্রিন চালু রাখুন",
         "keepScreenOnDescription": "যখন একটি সেশন খোলা থাকে। বেশি ব্যাটারি ব্যবহার করে",
         "outsideTheApp": "অ্যাপের বাইরে",
-        "outsideTheAppHint": "লাইভ অ্যাক্টিভিটি, সার্চ এবং শর্টকাট"
+        "outsideTheAppHint": "লাইভ অ্যাক্টিভিটি, সার্চ এবং শর্টকাট",
+        "webApp": "ওয়েব অ্যাপ",
+        "webAppHint": "ব্যবহারকারী, অ্যালার্ট নিয়ম, প্লাগইন এবং সার্ভার সেটিংস"
       },
       "sections": {
         "accountsAndSync": "অ্যাকাউন্ট এবং সিঙ্ক",

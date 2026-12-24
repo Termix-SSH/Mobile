@@ -937,7 +937,31 @@
       "failedToLoadLogs": "No s'han pogut carregar els registres",
       "failedToLoadStats": "No s'han pogut carregar les estadístiques",
       "noOutput": "(sense sortida)",
-      "io": "Tràfic"
+      "io": "Tràfic",
+      "details": "Detalls",
+      "container": "Contenidor",
+      "image": "Imatge",
+      "id": "ID",
+      "command": "Comanda",
+      "user": "Usuari",
+      "workingFolder": "Carpeta de treball",
+      "restartPolicy": "Política de reinici",
+      "created": "Creat",
+      "started": "Iniciat",
+      "stopped": "Aturat",
+      "exitCode": "Codi de sortida",
+      "restarts": "Reinicis",
+      "problem": "Problema",
+      "ports": "Ports",
+      "anyPort": "Qualsevol port lliure",
+      "volumes": "Volums",
+      "readOnly": "només lectura",
+      "networks": "Xarxes",
+      "environment": "Entorn",
+      "showValues": "Mostra valors",
+      "hideValues": "Amaga valors",
+      "labels": "Etiquetes",
+      "failedToLoadDetails": "No s'han pogut carregar els detalls"
     },
     "docker": "Docker",
     "connectingToDocker": "Connectant amb Docker...",
@@ -3187,7 +3211,8 @@
         "toReview": "{{count}} per revisar",
         "synced": "Sincronitzat",
         "syncing": "Sincronitzant",
-        "offline": "Desconnectat"
+        "offline": "Desconnectat",
+        "openWebApp": "Obre"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Compartir estadístiques d'ús anònimes",
@@ -3467,7 +3492,9 @@
         "keepScreenOn": "Mantenir la pantalla encesa",
         "keepScreenOnDescription": "Mentre hi hagi una sessió oberta. Consumeix més bateria",
         "outsideTheApp": "Fora de l'aplicació",
-        "outsideTheAppHint": "Activitat en directe, cerca i Dreceres"
+        "outsideTheAppHint": "Activitat en directe, cerca i Dreceres",
+        "webApp": "Aplicació web",
+        "webAppHint": "Usuaris, regles d'alerta, complements i configuració del servidor"
       },
       "sections": {
         "accountsAndSync": "Comptes i sincronització",

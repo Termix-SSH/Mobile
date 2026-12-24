@@ -928,7 +928,31 @@
       "failedToLoadLogs": "लॉग लोड करने में विफल",
       "failedToLoadStats": "सांख्यिकी लोड करने में विफल",
       "noOutput": "(कोई आउटपुट नहीं)",
-      "io": "ट्राफ़िक"
+      "io": "ट्राफ़िक",
+      "details": "विवरण",
+      "container": "कंटेनर",
+      "image": "इमेज",
+      "id": "ID",
+      "command": "कमांड",
+      "user": "उपयोगकर्ता",
+      "workingFolder": "कार्य फ़ोल्डर",
+      "restartPolicy": "रीस्टार्ट नीति",
+      "created": "निर्मित",
+      "started": "प्रारंभ किया गया",
+      "stopped": "रोका गया",
+      "exitCode": "एग्जिट कोड",
+      "restarts": "रीस्टार्ट",
+      "problem": "समस्या",
+      "ports": "पोर्ट",
+      "anyPort": "कोई भी खाली पोर्ट",
+      "volumes": "वॉल्यूम",
+      "readOnly": "केवल पठनीय",
+      "networks": "नेटवर्क",
+      "environment": "पर्यावरण",
+      "showValues": "मान दिखाएं",
+      "hideValues": "मान छिपाएं",
+      "labels": "लेबल",
+      "failedToLoadDetails": "विवरण लोड करने में विफल"
     },
     "docker": "Docker",
     "connectingToDocker": "Docker से कनेक्ट हो रहा है...",
@@ -3164,7 +3188,8 @@
         "toReview": "{{count}} की समीक्षा बाकी",
         "synced": "सिंक हो गया",
         "syncing": "सिंक हो रहा है",
-        "offline": "ऑफ़लाइन"
+        "offline": "ऑफ़लाइन",
+        "openWebApp": "खोलें"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "गोपनीय उपयोग सांख्यिकी साझा करें",
@@ -3444,7 +3469,9 @@
         "keepScreenOn": "स्क्रीन को चालू रखें",
         "keepScreenOnDescription": "जब तक एक सेशन खुला है। इससे अधिक बैटरी खपत होती है",
         "outsideTheApp": "ऐप के बाहर",
-        "outsideTheAppHint": "लाइव एक्टिविटी, खोज और शॉर्टकट"
+        "outsideTheAppHint": "लाइव एक्टिविटी, खोज और शॉर्टकट",
+        "webApp": "वेब ऐप",
+        "webAppHint": "उपयोगकर्ता, अलर्ट नियम, प्लगइन और सर्वर सेटिंग्स"
       },
       "sections": {
         "accountsAndSync": "खाते और सिंक",

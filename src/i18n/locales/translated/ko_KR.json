@@ -919,7 +919,31 @@
       "failedToLoadLogs": "로그 로드 실패",
       "failedToLoadStats": "통계 로드 실패",
       "noOutput": "(출력 없음)",
-      "io": "트래픽"
+      "io": "트래픽",
+      "details": "세부 정보",
+      "container": "컨테이너",
+      "image": "이미지",
+      "id": "ID",
+      "command": "명령어",
+      "user": "사용자",
+      "workingFolder": "작업 폴더",
+      "restartPolicy": "재시작 정책",
+      "created": "생성일",
+      "started": "시작일",
+      "stopped": "중지일",
+      "exitCode": "종료 코드",
+      "restarts": "재시작 횟수",
+      "problem": "문제",
+      "ports": "포트",
+      "anyPort": "사용 가능한 포트",
+      "volumes": "볼륨",
+      "readOnly": "읽기 전용",
+      "networks": "네트워크",
+      "environment": "환경 변수",
+      "showValues": "값 표시",
+      "hideValues": "값 숨기기",
+      "labels": "레이블",
+      "failedToLoadDetails": "세부 정보 로드 실패"
     },
     "docker": "Docker",
     "connectingToDocker": "Docker에 연결하는 중...",
@@ -3140,7 +3164,8 @@
         "toReview": "{{count}}개 검토 대기",
         "synced": "동기화됨",
         "syncing": "동기화 중",
-        "offline": "오프라인"
+        "offline": "오프라인",
+        "openWebApp": "열기"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "익명 사용 통계 공유",
@@ -3420,7 +3445,9 @@
         "keepScreenOn": "화면 켜기 유지",
         "keepScreenOnDescription": "세션이 열려 있는 동안 유지합니다. 배터리 소모가 더 많습니다",
         "outsideTheApp": "앱 외부",
-        "outsideTheAppHint": "라이브 액티비티, 검색 및 단축 명령"
+        "outsideTheAppHint": "라이브 액티비티, 검색 및 단축 명령",
+        "webApp": "웹 앱",
+        "webAppHint": "사용자, 알림 규칙, 플러그인 및 서버 설정"
       },
       "sections": {
         "accountsAndSync": "계정 및 동기화",

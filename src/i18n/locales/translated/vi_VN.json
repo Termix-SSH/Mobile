@@ -919,7 +919,31 @@
       "failedToLoadLogs": "Không thể tải nhật ký",
       "failedToLoadStats": "Không thể tải thống kê",
       "noOutput": "(không có đầu ra)",
-      "io": "Lưu lượng"
+      "io": "Lưu lượng",
+      "details": "Chi tiết",
+      "container": "Container",
+      "image": "Image",
+      "id": "ID",
+      "command": "Lệnh",
+      "user": "Người dùng",
+      "workingFolder": "Thư mục làm việc",
+      "restartPolicy": "Chính sách khởi động lại",
+      "created": "Đã tạo",
+      "started": "Đã khởi động",
+      "stopped": "Đã dừng",
+      "exitCode": "Mã thoát",
+      "restarts": "Số lần khởi động lại",
+      "problem": "Vấn đề",
+      "ports": "Cổng",
+      "anyPort": "Bất kỳ cổng trống nào",
+      "volumes": "Volumes",
+      "readOnly": "chỉ đọc",
+      "networks": "Mạng",
+      "environment": "Môi trường",
+      "showValues": "Hiển thị giá trị",
+      "hideValues": "Ẩn giá trị",
+      "labels": "Nhãn",
+      "failedToLoadDetails": "Không thể tải chi tiết"
     },
     "docker": "Docker",
     "connectingToDocker": "Đang kết nối với Docker...",
@@ -3141,7 +3165,8 @@
         "toReview": "{{count}} cần xem xét",
         "synced": "Đã đồng bộ",
         "syncing": "Đang đồng bộ",
-        "offline": "Ngoại tuyến"
+        "offline": "Ngoại tuyến",
+        "openWebApp": "Mở"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Chia sẻ thống kê sử dụng ẩn danh",
@@ -3421,7 +3446,9 @@
         "keepScreenOn": "Giữ màn hình sáng",
         "keepScreenOnDescription": "Khi phiên đang mở. Tiêu tốn nhiều pin hơn",
         "outsideTheApp": "Bên ngoài ứng dụng",
-        "outsideTheAppHint": "Hoạt động trực tiếp, tìm kiếm và Phép tắt"
+        "outsideTheAppHint": "Hoạt động trực tiếp, tìm kiếm và Phép tắt",
+        "webApp": "Ứng dụng web",
+        "webAppHint": "Người dùng, quy tắc cảnh báo, plugin và cài đặt máy chủ"
       },
       "sections": {
         "accountsAndSync": "Tài khoản và đồng bộ",

@@ -946,7 +946,31 @@
       "failedToLoadLogs": "Не удалось загрузить журналы",
       "failedToLoadStats": "Не удалось загрузить статистику",
       "noOutput": "(нет вывода)",
-      "io": "Трафик"
+      "io": "Трафик",
+      "details": "Сведения",
+      "container": "Контейнер",
+      "image": "Образ",
+      "id": "ID",
+      "command": "Команда",
+      "user": "Пользователь",
+      "workingFolder": "Рабочая папка",
+      "restartPolicy": "Политика перезапуска",
+      "created": "Создан",
+      "started": "Запущен",
+      "stopped": "Остановлен",
+      "exitCode": "Код выхода",
+      "restarts": "Перезапуски",
+      "problem": "Проблема",
+      "ports": "Порты",
+      "anyPort": "Любой свободный порт",
+      "volumes": "Тома",
+      "readOnly": "только для чтения",
+      "networks": "Сети",
+      "environment": "Переменные окружения",
+      "showValues": "Показать значения",
+      "hideValues": "Скрыть значения",
+      "labels": "Метки",
+      "failedToLoadDetails": "Не удалось загрузить сведения"
     },
     "docker": "Docker",
     "connectingToDocker": "Подключение к Docker...",
@@ -3210,7 +3234,8 @@
         "toReview": "{{count}} для проверки",
         "synced": "Синхронизировано",
         "syncing": "Синхронизация",
-        "offline": "Не в сети"
+        "offline": "Не в сети",
+        "openWebApp": "Открыть"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Отправлять анонимную статистику использования",
@@ -3490,7 +3515,9 @@
         "keepScreenOn": "Держать экран включенным",
         "keepScreenOnDescription": "Пока открыта сессия. Увеличивает расход батареи",
         "outsideTheApp": "За пределами приложения",
-        "outsideTheAppHint": "Live Activity, поиск и Сценарии"
+        "outsideTheAppHint": "Live Activity, поиск и Сценарии",
+        "webApp": "Веб-приложение",
+        "webAppHint": "Пользователи, правила оповещений, плагины и настройки сервера"
       },
       "sections": {
         "accountsAndSync": "Учетные записи и синхронизация",

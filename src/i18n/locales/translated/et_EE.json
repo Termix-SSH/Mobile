@@ -928,7 +928,31 @@
       "failedToLoadLogs": "Logide laadimine ebaõnnestus",
       "failedToLoadStats": "Statistika laadimine ebaõnnestus",
       "noOutput": "(väljundit pole)",
-      "io": "Liiklus"
+      "io": "Liiklus",
+      "details": "Üksikasjad",
+      "container": "Konteiner",
+      "image": "Pilt",
+      "id": "ID",
+      "command": "Käsk",
+      "user": "Kasutaja",
+      "workingFolder": "Töökaust",
+      "restartPolicy": "Taaskäivitamise reegel",
+      "created": "Loodud",
+      "started": "Käivitatud",
+      "stopped": "Peatatud",
+      "exitCode": "Väljumiskood",
+      "restarts": "Taaskäivitused",
+      "problem": "Probleem",
+      "ports": "Pordid",
+      "anyPort": "Suvaline vaba port",
+      "volumes": "Mahuühikud",
+      "readOnly": "kirjutuskaitsega",
+      "networks": "Võrgud",
+      "environment": "Keskkond",
+      "showValues": "Näita väärtusi",
+      "hideValues": "Peida väärtused",
+      "labels": "Sildid",
+      "failedToLoadDetails": "Üksikasjade laadimine ebaõnnestus"
     },
     "docker": "Docker",
     "connectingToDocker": "Ühenduse loomine Dockeriga...",
@@ -3164,7 +3188,8 @@
         "toReview": "{{count}} läbivaatamiseks",
         "synced": "Sünkroonitud",
         "syncing": "Sünkroonimine",
-        "offline": "Võrguühenduseta"
+        "offline": "Võrguühenduseta",
+        "openWebApp": "Ava"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Jaga anonüümseid kasutusstatistikaid",
@@ -3444,7 +3469,9 @@
         "keepScreenOn": "Hoia ekraan sisse lülitatuna",
         "keepScreenOnDescription": "Kui sessioon on avatud. Kasutab rohkem akut",
         "outsideTheApp": "Rakenduse väljaspool",
-        "outsideTheAppHint": "Live Activity, otsing ja Kiirjuhtimised"
+        "outsideTheAppHint": "Live Activity, otsing ja Kiirjuhtimised",
+        "webApp": "Veebirakendus",
+        "webAppHint": "Kasutajad, hoiatusreeglid, pluginad ja serveri seaded"
       },
       "sections": {
         "accountsAndSync": "Kontod ja sünkroonimine",

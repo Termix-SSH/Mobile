@@ -928,7 +928,31 @@
       "failedToLoadLogs": "A naplók betöltése sikertelen",
       "failedToLoadStats": "A statisztikák betöltése sikertelen",
       "noOutput": "(nincs kimenet)",
-      "io": "Forgalom"
+      "io": "Forgalom",
+      "details": "Részletek",
+      "container": "Konténer",
+      "image": "Kép",
+      "id": "Azonosító",
+      "command": "Parancs",
+      "user": "Felhasználó",
+      "workingFolder": "Munkakönyvtár",
+      "restartPolicy": "Újraindítási szabály",
+      "created": "Létrehozva",
+      "started": "Indítva",
+      "stopped": "Leállítva",
+      "exitCode": "Kilépési kód",
+      "restarts": "Újraindítások",
+      "problem": "Hiba",
+      "ports": "Portok",
+      "anyPort": "Bármely szabad port",
+      "volumes": "Kötetek",
+      "readOnly": "csak olvasható",
+      "networks": "Hálózatok",
+      "environment": "Környezet",
+      "showValues": "Értékek megjelenítése",
+      "hideValues": "Értékek elrejtése",
+      "labels": "Címkék",
+      "failedToLoadDetails": "A részletek betöltése sikertelen"
     },
     "docker": "Docker",
     "connectingToDocker": "Csatlakozás a Dockerhez...",
@@ -3164,7 +3188,8 @@
         "toReview": "{{count}} ellenőrzendő",
         "synced": "Szinkronizálva",
         "syncing": "Szinkronizálás",
-        "offline": "Offline"
+        "offline": "Offline",
+        "openWebApp": "Megnyitás"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Névtelen használati statisztikák megosztása",
@@ -3444,7 +3469,9 @@
         "keepScreenOn": "Képernyő bekapcsolva tartása",
         "keepScreenOnDescription": "Míg egy munkamenet nyitva van. Több akkumulátort fogyaszt",
         "outsideTheApp": "Az alkalmazáson kívül",
-        "outsideTheAppHint": "Élő tevékenység, keresés és gyorsparancsok"
+        "outsideTheAppHint": "Élő tevékenység, keresés és gyorsparancsok",
+        "webApp": "Webalkalmazás",
+        "webAppHint": "Felhasználók, értesítési szabályok, bővítmények és kiszolgálóbeállítások"
       },
       "sections": {
         "accountsAndSync": "Fiókok és szinkronizálás",

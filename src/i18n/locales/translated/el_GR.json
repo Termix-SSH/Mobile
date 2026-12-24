@@ -928,7 +928,31 @@
       "failedToLoadLogs": "Αποτυχία φόρτωσης καταγραφών",
       "failedToLoadStats": "Αποτυχία φόρτωσης στατιστικών",
       "noOutput": "(καμία έξοδος)",
-      "io": "Κίνηση"
+      "io": "Κίνηση",
+      "details": "Λεπτομέρειες",
+      "container": "Container",
+      "image": "Image",
+      "id": "ID",
+      "command": "Εντολή",
+      "user": "Χρήστης",
+      "workingFolder": "Φάκελος εργασίας",
+      "restartPolicy": "Πολιτική επανεκκίνησης",
+      "created": "Δημιουργήθηκε",
+      "started": "Έναρξη",
+      "stopped": "Διακοπή",
+      "exitCode": "Κώδικας εξόδου",
+      "restarts": "Επανεκκινήσεις",
+      "problem": "Πρόβλημα",
+      "ports": "Θύρες",
+      "anyPort": "Οποιαδήποτε ελεύθερη θύρα",
+      "volumes": "Volumes",
+      "readOnly": "μόνο για ανάγνωση",
+      "networks": "Δίκτυα",
+      "environment": "Περιβάλλον",
+      "showValues": "Εμφάνιση τιμών",
+      "hideValues": "Απόκρυψη τιμών",
+      "labels": "Ετικέτες",
+      "failedToLoadDetails": "Αποτυχία φόρτωσης λεπτομερειών"
     },
     "docker": "Docker",
     "connectingToDocker": "Σύνδεση με το Docker...",
@@ -3164,7 +3188,8 @@
         "toReview": "{{count}} προς έλεγχο",
         "synced": "Συγχρονίστηκε",
         "syncing": "Συγχρονισμός",
-        "offline": "Εκτός σύνδεσης"
+        "offline": "Εκτός σύνδεσης",
+        "openWebApp": "Άνοιγμα"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Κοινοποίηση ανώνυμων στατιστικών χρήσης",
@@ -3444,7 +3469,9 @@
         "keepScreenOn": "Διατήρηση της οθόνης ενεργής",
         "keepScreenOnDescription": "Ενώ μια συνεδρία είναι ανοιχτή. Καταναλώνει περισσότερη μπαταρία",
         "outsideTheApp": "Εκτός της εφαρμογής",
-        "outsideTheAppHint": "Live Activity, αναζήτηση και Shortcuts"
+        "outsideTheAppHint": "Live Activity, αναζήτηση και Shortcuts",
+        "webApp": "Web app",
+        "webAppHint": "Χρήστες, κανόνες ειδοποιήσεων, plugins και ρυθμίσεις διακομιστή"
       },
       "sections": {
         "accountsAndSync": "Λογαριασμοί και συγχρονισμός",

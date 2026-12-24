@@ -964,7 +964,31 @@
       "failedToLoadLogs": "فشل في تحميل السجلات",
       "failedToLoadStats": "فشل في تحميل الإحصائيات",
       "noOutput": "(لا يوجد إخراج)",
-      "io": "حركة المرور"
+      "io": "حركة المرور",
+      "details": "التفاصيل",
+      "container": "الحاوية",
+      "image": "الصورة",
+      "id": "المعرّف",
+      "command": "الأمر",
+      "user": "المستخدم",
+      "workingFolder": "مجلد العمل",
+      "restartPolicy": "سياسة إعادة التشغيل",
+      "created": "تاريخ الإنشاء",
+      "started": "تاريخ البدء",
+      "stopped": "تاريخ التوقف",
+      "exitCode": "رمز الخروج",
+      "restarts": "إعادة التشغيل",
+      "problem": "المشكلة",
+      "ports": "المنافذ",
+      "anyPort": "أي منفذ متاح",
+      "volumes": "الأحجام",
+      "readOnly": "للقراءة فقط",
+      "networks": "الشبكات",
+      "environment": "البيئة",
+      "showValues": "إظهار القيم",
+      "hideValues": "إخفاء القيم",
+      "labels": "التسميات",
+      "failedToLoadDetails": "فشل في تحميل التفاصيل"
     },
     "docker": "Docker",
     "connectingToDocker": "جارٍ الاتصال بـ Docker...",
@@ -3256,7 +3280,8 @@
         "toReview": "{{count}} للمراجعة",
         "synced": "تم المزامنة",
         "syncing": "جارٍ المزامنة",
-        "offline": "غير متصل"
+        "offline": "غير متصل",
+        "openWebApp": "فتح"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "مشاركة إحصائيات الاستخدام المجهولة",
@@ -3536,7 +3561,9 @@
         "keepScreenOn": "إبقاء الشاشة مضاءة",
         "keepScreenOnDescription": "بينما تكون الجلسة مفتوحة. يستخدم المزيد من البطارية",
         "outsideTheApp": "خارج التطبيق",
-        "outsideTheAppHint": "النشاط المباشر، البحث والاختصارات"
+        "outsideTheAppHint": "النشاط المباشر، البحث والاختصارات",
+        "webApp": "تطبيق ويب",
+        "webAppHint": "المستخدمون، وقواعد التنبيه، والإضافات، وإعدادات الخادم"
       },
       "sections": {
         "accountsAndSync": "الحسابات والمزامنة",

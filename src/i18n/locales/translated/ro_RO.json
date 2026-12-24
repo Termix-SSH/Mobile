@@ -937,7 +937,31 @@
       "failedToLoadLogs": "Nu s-au putut încărca jurnalele",
       "failedToLoadStats": "Nu s-au putut încărca statisticile",
       "noOutput": "(fără ieșire)",
-      "io": "Trafic"
+      "io": "Trafic",
+      "details": "Detalii",
+      "container": "Container",
+      "image": "Imagine",
+      "id": "ID",
+      "command": "Comandă",
+      "user": "Utilizator",
+      "workingFolder": "Dosar de lucru",
+      "restartPolicy": "Politica de repornire",
+      "created": "Creat",
+      "started": "Pornit",
+      "stopped": "Oprit",
+      "exitCode": "Cod de ieșire",
+      "restarts": "Reporniri",
+      "problem": "Problemă",
+      "ports": "Porturi",
+      "anyPort": "Orice port liber",
+      "volumes": "Volumuri",
+      "readOnly": "doar citire",
+      "networks": "Rețele",
+      "environment": "Mediu",
+      "showValues": "Afișare valori",
+      "hideValues": "Ascundere valori",
+      "labels": "Etichete",
+      "failedToLoadDetails": "Nu s-au putut încărca detaliile"
     },
     "docker": "Docker",
     "connectingToDocker": "Se conectează la Docker...",
@@ -3187,7 +3211,8 @@
         "toReview": "de verificat: {{count}}",
         "synced": "Sincronizat",
         "syncing": "Se sincronizează",
-        "offline": "Deconectat"
+        "offline": "Deconectat",
+        "openWebApp": "Deschidere"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Partajează statisticile anonime de utilizare",
@@ -3467,7 +3492,9 @@
         "keepScreenOn": "Păstrează ecranul pornit",
         "keepScreenOnDescription": "În timp ce o sesiune este deschisă. Consumă mai multă baterie",
         "outsideTheApp": "În afara aplicației",
-        "outsideTheAppHint": "Activitate în direct, căutare și Scurtături"
+        "outsideTheAppHint": "Activitate în direct, căutare și Scurtături",
+        "webApp": "Aplicație web",
+        "webAppHint": "Utilizatori, reguli de alertă, pluginuri și setări server"
       },
       "sections": {
         "accountsAndSync": "Conturi și sincronizare",

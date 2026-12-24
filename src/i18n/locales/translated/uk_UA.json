@@ -946,7 +946,31 @@
       "failedToLoadLogs": "Не вдалося завантажити журнали",
       "failedToLoadStats": "Не вдалося завантажити статистику",
       "noOutput": "(немає виводу)",
-      "io": "Трафік"
+      "io": "Трафік",
+      "details": "Деталі",
+      "container": "Контейнер",
+      "image": "Образ",
+      "id": "ID",
+      "command": "Команда",
+      "user": "Користувач",
+      "workingFolder": "Робоча тека",
+      "restartPolicy": "Політика перезапуску",
+      "created": "Створено",
+      "started": "Запущено",
+      "stopped": "Зупинено",
+      "exitCode": "Код виходу",
+      "restarts": "Перезапуски",
+      "problem": "Проблема",
+      "ports": "Порти",
+      "anyPort": "Будь-який вільний порт",
+      "volumes": "Томы",
+      "readOnly": "тільки для читання",
+      "networks": "Мережі",
+      "environment": "Змінні середовища",
+      "showValues": "Показати значення",
+      "hideValues": "Сховати значення",
+      "labels": "Мітки",
+      "failedToLoadDetails": "Не вдалося завантажити деталі"
     },
     "docker": "Docker",
     "connectingToDocker": "Підключення до Docker...",
@@ -3210,7 +3234,8 @@
         "toReview": "{{count}} для перевірки",
         "synced": "Синхронізовано",
         "syncing": "Синхронізація",
-        "offline": "Не в мережі"
+        "offline": "Не в мережі",
+        "openWebApp": "Відкрити"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Надсилати анонімну статистику використання",
@@ -3490,7 +3515,9 @@
         "keepScreenOn": "Тримати екран увімкненим",
         "keepScreenOnDescription": "Поки відкрита сесія. Споживає більше батареї",
         "outsideTheApp": "Поза додатком",
-        "outsideTheAppHint": "Live Activity, пошук та Команди"
+        "outsideTheAppHint": "Live Activity, пошук та Команди",
+        "webApp": "Веб-додаток",
+        "webAppHint": "Користувачі, правила сповіщень, плагіни та налаштування сервера"
       },
       "sections": {
         "accountsAndSync": "Облікові записи та синхронізація",

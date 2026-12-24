@@ -937,7 +937,31 @@
       "failedToLoadLogs": "Impossibile caricare i log",
       "failedToLoadStats": "Impossibile caricare le statistiche",
       "noOutput": "(nessun output)",
-      "io": "Traffico"
+      "io": "Traffico",
+      "details": "Dettagli",
+      "container": "Contenitore",
+      "image": "Immagine",
+      "id": "ID",
+      "command": "Comando",
+      "user": "Utente",
+      "workingFolder": "Cartella di lavoro",
+      "restartPolicy": "Politica di riavvio",
+      "created": "Creato",
+      "started": "Avviato",
+      "stopped": "Fermato",
+      "exitCode": "Codice di uscita",
+      "restarts": "Riavvii",
+      "problem": "Problema",
+      "ports": "Porte",
+      "anyPort": "Qualsiasi porta libera",
+      "volumes": "Volumi",
+      "readOnly": "sola lettura",
+      "networks": "Reti",
+      "environment": "Ambiente",
+      "showValues": "Mostra valori",
+      "hideValues": "Nascondi valori",
+      "labels": "Etichette",
+      "failedToLoadDetails": "Impossibile caricare i dettagli"
     },
     "docker": "Docker",
     "connectingToDocker": "Connessione a Docker...",
@@ -3187,7 +3211,8 @@
         "toReview": "{{count}} da verificare",
         "synced": "Sincronizzato",
         "syncing": "Sincronizzazione in corso",
-        "offline": "Offline"
+        "offline": "Offline",
+        "openWebApp": "Apri"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Condividi statistiche di utilizzo anonime",
@@ -3467,7 +3492,9 @@
         "keepScreenOn": "Mantieni lo schermo acceso",
         "keepScreenOnDescription": "Mentre una sessione è aperta. Consuma più batteria",
         "outsideTheApp": "Fuori dall'app",
-        "outsideTheAppHint": "Attività in tempo reale, ricerca e Scorciatoie"
+        "outsideTheAppHint": "Attività in tempo reale, ricerca e Scorciatoie",
+        "webApp": "App web",
+        "webAppHint": "Utenti, regole di avviso, plugin e impostazioni del server"
       },
       "sections": {
         "accountsAndSync": "Account e sincronizzazione",

@@ -946,7 +946,31 @@
       "failedToLoadLogs": "Nie udało się załadować dzienników",
       "failedToLoadStats": "Nie udało się załadować statystyk",
       "noOutput": "(brak wyjścia)",
-      "io": "Ruch sieciowy"
+      "io": "Ruch sieciowy",
+      "details": "Szczegóły",
+      "container": "Kontener",
+      "image": "Obraz",
+      "id": "ID",
+      "command": "Polecenie",
+      "user": "Użytkownik",
+      "workingFolder": "Katalog roboczy",
+      "restartPolicy": "Zasada restartu",
+      "created": "Utworzono",
+      "started": "Uruchomiono",
+      "stopped": "Zatrzymano",
+      "exitCode": "Kod wyjścia",
+      "restarts": "Restarty",
+      "problem": "Problem",
+      "ports": "Porty",
+      "anyPort": "Dowolny wolny port",
+      "volumes": "Woluminy",
+      "readOnly": "tylko do odczytu",
+      "networks": "Sieci",
+      "environment": "Środowisko",
+      "showValues": "Pokaż wartości",
+      "hideValues": "Ukryj wartości",
+      "labels": "Etykiety",
+      "failedToLoadDetails": "Nie udało się załadować szczegółów"
     },
     "docker": "Docker",
     "connectingToDocker": "Łączenie z Dockerem...",
@@ -3210,7 +3234,8 @@
         "toReview": "Do sprawdzenia: {{count}}",
         "synced": "Synchronizowano",
         "syncing": "Synchronizowanie",
-        "offline": "Offline"
+        "offline": "Offline",
+        "openWebApp": "Otwórz"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Udostępniaj anonimowe statystyki użycia",
@@ -3490,7 +3515,9 @@
         "keepScreenOn": "Utrzymuj ekran włączony",
         "keepScreenOnDescription": "Podczas gdy sesja jest otwarta. Zużywa więcej baterii",
         "outsideTheApp": "Na zewnątrz aplikacji",
-        "outsideTheAppHint": "Live Activity, wyszukiwarka i Skróty"
+        "outsideTheAppHint": "Live Activity, wyszukiwarka i Skróty",
+        "webApp": "Aplikacja internetowa",
+        "webAppHint": "Użytkownicy, reguły alertów, wtyczki i ustawienia serwera"
       },
       "sections": {
         "accountsAndSync": "Konta i synchronizacja",

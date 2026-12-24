@@ -937,7 +937,31 @@
       "failedToLoadLogs": "Falha ao carregar logs",
       "failedToLoadStats": "Falha ao carregar estatísticas",
       "noOutput": "(sem saída)",
-      "io": "Tráfego"
+      "io": "Tráfego",
+      "details": "Detalhes",
+      "container": "Contêiner",
+      "image": "Imagem",
+      "id": "ID",
+      "command": "Comando",
+      "user": "Usuário",
+      "workingFolder": "Pasta de trabalho",
+      "restartPolicy": "Política de reinicialização",
+      "created": "Criado em",
+      "started": "Iniciado em",
+      "stopped": "Parado em",
+      "exitCode": "Código de saída",
+      "restarts": "Reinicializações",
+      "problem": "Problema",
+      "ports": "Portas",
+      "anyPort": "Qualquer porta livre",
+      "volumes": "Volumes",
+      "readOnly": "somente leitura",
+      "networks": "Redes",
+      "environment": "Ambiente",
+      "showValues": "Mostrar valores",
+      "hideValues": "Ocultar valores",
+      "labels": "Rótulos",
+      "failedToLoadDetails": "Falha ao carregar detalhes"
     },
     "docker": "Docker",
     "connectingToDocker": "Conectando ao Docker...",
@@ -3187,7 +3211,8 @@
         "toReview": "{{count}} para revisar",
         "synced": "Sincronizado",
         "syncing": "Sincronizando",
-        "offline": "Offline"
+        "offline": "Offline",
+        "openWebApp": "Abrir"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Compartilhar estatísticas de uso anônimas",
@@ -3467,7 +3492,9 @@
         "keepScreenOn": "Manter a tela ligada",
         "keepScreenOnDescription": "Enquanto uma sessão estiver aberta. Consome mais bateria",
         "outsideTheApp": "Fora do app",
-        "outsideTheAppHint": "Atividade em tempo real, busca e Atalhos"
+        "outsideTheAppHint": "Atividade em tempo real, busca e Atalhos",
+        "webApp": "Aplicativo web",
+        "webAppHint": "Usuários, regras de alerta, plugins e configurações do servidor"
       },
       "sections": {
         "accountsAndSync": "Contas e sincronização",

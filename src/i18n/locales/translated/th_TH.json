@@ -919,7 +919,31 @@
       "failedToLoadLogs": "โหลดบันทึกเหตุการณ์ไม่สำเร็จ",
       "failedToLoadStats": "โหลดสถิติไม่สำเร็จ",
       "noOutput": "(ไม่มีผลลัพธ์)",
-      "io": "ปริมาณการรับ-ส่งข้อมูล"
+      "io": "ปริมาณการรับ-ส่งข้อมูล",
+      "details": "รายละเอียด",
+      "container": "คอนเทนเนอร์",
+      "image": "อิมเมจ",
+      "id": "ID",
+      "command": "คำสั่ง",
+      "user": "ผู้ใช้",
+      "workingFolder": "โฟลเดอร์ทำงาน",
+      "restartPolicy": "นโยบายการรีสตาร์ท",
+      "created": "สร้างเมื่อ",
+      "started": "เริ่มเมื่อ",
+      "stopped": "หยุดเมื่อ",
+      "exitCode": "รหัสการออก",
+      "restarts": "การรีสตาร์ท",
+      "problem": "ปัญหา",
+      "ports": "พอร์ต",
+      "anyPort": "พอร์ตว่างใดๆ",
+      "volumes": "วอลุ่ม",
+      "readOnly": "อ่านอย่างเดียว",
+      "networks": "เครือข่าย",
+      "environment": "สภาพแวดล้อม",
+      "showValues": "แสดงค่า",
+      "hideValues": "ซ่อนค่า",
+      "labels": "ป้ายกำกับ",
+      "failedToLoadDetails": "โหลดรายละเอียดไม่สำเร็จ"
     },
     "docker": "Docker",
     "connectingToDocker": "กำลังเชื่อมต่อกับ Docker...",
@@ -3141,7 +3165,8 @@
         "toReview": "{{count}} รายการที่ต้องตรวจสอบ",
         "synced": "ซิงค์แล้ว",
         "syncing": "กำลังซิงค์",
-        "offline": "ออฟไลน์"
+        "offline": "ออฟไลน์",
+        "openWebApp": "เปิด"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "แชร์สถิติการใช้งานแบบไม่ระบุตัวตน",
@@ -3421,7 +3446,9 @@
         "keepScreenOn": "เปิดหน้าจอไว้",
         "keepScreenOnDescription": "เมื่อเซสชันเปิดอยู่ ใช้แบตเตอรี่มากขึ้น",
         "outsideTheApp": "นอกแอป",
-        "outsideTheAppHint": "Live Activity, การค้นหา และ Shortcuts"
+        "outsideTheAppHint": "Live Activity, การค้นหา และ Shortcuts",
+        "webApp": "เว็บแอป",
+        "webAppHint": "ผู้ใช้ กฎการแจ้งเตือน ปลั๊กอิน และการตั้งค่าเซิร์ฟเวอร์"
       },
       "sections": {
         "accountsAndSync": "บัญชีและการซิงค์",

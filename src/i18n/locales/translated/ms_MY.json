@@ -919,7 +919,31 @@
       "failedToLoadLogs": "Gagal memuatkan log",
       "failedToLoadStats": "Gagal memuatkan statistik",
       "noOutput": "(tiada output)",
-      "io": "Lalu Lintas"
+      "io": "Lalu Lintas",
+      "details": "Butiran",
+      "container": "Kontena",
+      "image": "Imej",
+      "id": "ID",
+      "command": "Arahan",
+      "user": "Pengguna",
+      "workingFolder": "Folder kerja",
+      "restartPolicy": "Dasar mulakan semula",
+      "created": "Dicipta",
+      "started": "Dimulakan",
+      "stopped": "Dihentikan",
+      "exitCode": "Kod keluar",
+      "restarts": "Mulakan semula",
+      "problem": "Masalah",
+      "ports": "Port",
+      "anyPort": "Mana-mana port kosong",
+      "volumes": "Jilid",
+      "readOnly": "sahaja baca",
+      "networks": "Rangkaian",
+      "environment": "Persekitaran",
+      "showValues": "Paparkan nilai",
+      "hideValues": "Sembunyikan nilai",
+      "labels": "Label",
+      "failedToLoadDetails": "Gagal memuatkan butiran"
     },
     "docker": "Docker",
     "connectingToDocker": "Menyambung ke Docker...",
@@ -3141,7 +3165,8 @@
         "toReview": "{{count}} untuk semak",
         "synced": "Disegerakkan",
         "syncing": "Menyeragamkan",
-        "offline": "Luar talian"
+        "offline": "Luar talian",
+        "openWebApp": "Buka"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Kongsi statistik penggunaan tanpa nama",
@@ -3421,7 +3446,9 @@
         "keepScreenOn": "Kekalkan skrin hidup",
         "keepScreenOnDescription": "Sesiapa sesi dibuka. Menggunakan lebih banyak bateri",
         "outsideTheApp": "Di luar aplikasi",
-        "outsideTheAppHint": "Aktiviti Langsung, carian dan Pintasan"
+        "outsideTheAppHint": "Aktiviti Langsung, carian dan Pintasan",
+        "webApp": "Aplikasi web",
+        "webAppHint": "Pengguna, peraturan amaran, plugin dan tetapan pelayan"
       },
       "sections": {
         "accountsAndSync": "Akaun dan sinkronisasi",

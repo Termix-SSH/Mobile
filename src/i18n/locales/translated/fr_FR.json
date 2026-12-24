@@ -937,7 +937,31 @@
       "failedToLoadLogs": "Échec du chargement des journaux",
       "failedToLoadStats": "Échec du chargement des statistiques",
       "noOutput": "(aucune sortie)",
-      "io": "Trafic"
+      "io": "Trafic",
+      "details": "Détails",
+      "container": "Conteneur",
+      "image": "Image",
+      "id": "ID",
+      "command": "Commande",
+      "user": "Utilisateur",
+      "workingFolder": "Dossier de travail",
+      "restartPolicy": "Politique de redémarrage",
+      "created": "Créé",
+      "started": "Démarré",
+      "stopped": "Arrêté",
+      "exitCode": "Code de sortie",
+      "restarts": "Redémarrages",
+      "problem": "Problème",
+      "ports": "Ports",
+      "anyPort": "N'importe quel port libre",
+      "volumes": "Volumes",
+      "readOnly": "lecture seule",
+      "networks": "Réseaux",
+      "environment": "Environnement",
+      "showValues": "Afficher les valeurs",
+      "hideValues": "Masquer les valeurs",
+      "labels": "Étiquettes",
+      "failedToLoadDetails": "Échec du chargement des détails"
     },
     "docker": "Docker",
     "connectingToDocker": "Connexion à Docker...",
@@ -3187,7 +3211,8 @@
         "toReview": "{{count}} à vérifier",
         "synced": "Synchronisé",
         "syncing": "Synchronisation en cours",
-        "offline": "Hors ligne"
+        "offline": "Hors ligne",
+        "openWebApp": "Ouvrir"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Partager les statistiques d'utilisation anonymes",
@@ -3467,7 +3492,9 @@
         "keepScreenOn": "Garder l'écran allumé",
         "keepScreenOnDescription": "Tant qu'une session est ouverte. Consomme plus de batterie",
         "outsideTheApp": "En dehors de l'application",
-        "outsideTheAppHint": "Activité en direct, recherche et raccourcis"
+        "outsideTheAppHint": "Activité en direct, recherche et raccourcis",
+        "webApp": "Application Web",
+        "webAppHint": "Utilisateurs, règles d'alerte, plugins et paramètres du serveur"
       },
       "sections": {
         "accountsAndSync": "Comptes et synchronisation",

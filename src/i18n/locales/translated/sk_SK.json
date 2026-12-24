@@ -946,7 +946,31 @@
       "failedToLoadLogs": "Nepodarilo sa načítať logy",
       "failedToLoadStats": "Nepodarilo sa načítať štatistiky",
       "noOutput": "(žiadny výstup)",
-      "io": "Premietanie"
+      "io": "Premietanie",
+      "details": "Detaily",
+      "container": "Kontajner",
+      "image": "Obraz",
+      "id": "ID",
+      "command": "Príkaz",
+      "user": "Používateľ",
+      "workingFolder": "Pracovný priečinok",
+      "restartPolicy": "Pravidlá reštartu",
+      "created": "Vytvorené",
+      "started": "Spustené",
+      "stopped": "Zastavené",
+      "exitCode": "Ukončovací kód",
+      "restarts": "Reštarty",
+      "problem": "Problém",
+      "ports": "Porty",
+      "anyPort": "Ľubovoľný voľný port",
+      "volumes": "Zväzky",
+      "readOnly": "iba na čítanie",
+      "networks": "Sieťe",
+      "environment": "Prostredie",
+      "showValues": "Zobraziť hodnoty",
+      "hideValues": "Skryť hodnoty",
+      "labels": "Štítky",
+      "failedToLoadDetails": "Nepodarilo sa načítať detaily"
     },
     "docker": "Docker",
     "connectingToDocker": "Pripájanie k Dockeru...",
@@ -3210,7 +3234,8 @@
         "toReview": "Na preskúmanie: {{count}}",
         "synced": "Synchronizované",
         "syncing": "Synchronizuje sa",
-        "offline": "Offline"
+        "offline": "Offline",
+        "openWebApp": "Otvoriť"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Zdieľať anonymné štatistiky používania",
@@ -3490,7 +3515,9 @@
         "keepScreenOn": "Nechať obrazovku zapnutú",
         "keepScreenOnDescription": "Kým je relácia otvorená. Spotrebuje viac batérie",
         "outsideTheApp": "Mimo aplikácie",
-        "outsideTheAppHint": "Live Activity, vyhľadávanie a Skratky"
+        "outsideTheAppHint": "Live Activity, vyhľadávanie a Skratky",
+        "webApp": "Webová aplikácia",
+        "webAppHint": "Používatelia, pravidlá upozornení, pluginy a nastavenia servera"
       },
       "sections": {
         "accountsAndSync": "Účty a synchronizácia",

@@ -928,7 +928,31 @@
       "failedToLoadLogs": "Kunne ikke laste logger",
       "failedToLoadStats": "Kunne ikke laste statistikk",
       "noOutput": "(ingen output)",
-      "io": "Trafikk"
+      "io": "Trafikk",
+      "details": "Detaljer",
+      "container": "Container",
+      "image": "Bilde",
+      "id": "ID",
+      "command": "Kommando",
+      "user": "Bruker",
+      "workingFolder": "Arbeidsmappe",
+      "restartPolicy": "Omstartspolitikk",
+      "created": "Opprettet",
+      "started": "Startet",
+      "stopped": "Stoppet",
+      "exitCode": "Avslutningskode",
+      "restarts": "Omstarter",
+      "problem": "Problem",
+      "ports": "Porter",
+      "anyPort": "En hvilken som helst ledig port",
+      "volumes": "Volumer",
+      "readOnly": "skrivebeskyttet",
+      "networks": "Nettverk",
+      "environment": "Miljø",
+      "showValues": "Vis verdier",
+      "hideValues": "Skjul verdier",
+      "labels": "Etiketter",
+      "failedToLoadDetails": "Kunne ikke laste detaljer"
     },
     "docker": "Docker",
     "connectingToDocker": "Kobler til Docker...",
@@ -3164,7 +3188,8 @@
         "toReview": "{{count}} å gjennomgå",
         "synced": "Syncet",
         "syncing": "Synkroniserer",
-        "offline": "Frakoblet"
+        "offline": "Frakoblet",
+        "openWebApp": "Åpne"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Del anonyme bruksstatistikk",
@@ -3444,7 +3469,9 @@
         "keepScreenOn": "Hold skjermen på",
         "keepScreenOnDescription": "Mens en økt er åpen. Bruker mer batteri",
         "outsideTheApp": "Utenfor appen",
-        "outsideTheAppHint": "Live Activity, søk og Snarveier"
+        "outsideTheAppHint": "Live Activity, søk og Snarveier",
+        "webApp": "Nettapp",
+        "webAppHint": "Brukere, varsler, plugins og serverinnstillinger"
       },
       "sections": {
         "accountsAndSync": "Kontoer og synkronisering",

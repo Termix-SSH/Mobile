@@ -937,7 +937,31 @@
       "failedToLoadLogs": "Neuspješno učitavanje zapisnika",
       "failedToLoadStats": "Neuspješno učitavanje statistike",
       "noOutput": "(nema izlaza)",
-      "io": "Promet"
+      "io": "Promet",
+      "details": "Detalji",
+      "container": "Kontejner",
+      "image": "Slika",
+      "id": "ID",
+      "command": "Naredba",
+      "user": "Korisnik",
+      "workingFolder": "Radna mapa",
+      "restartPolicy": "Pravilo ponovnog pokretanja",
+      "created": "Stvoreno",
+      "started": "Pokrenuto",
+      "stopped": "Zaustavljeno",
+      "exitCode": "Izlazni kod",
+      "restarts": "Ponovna pokretanja",
+      "problem": "Problem",
+      "ports": "Portovi",
+      "anyPort": "Bilo koji slobodan port",
+      "volumes": "Volumeni",
+      "readOnly": "samo za čitanje",
+      "networks": "Mreže",
+      "environment": "Okoliš",
+      "showValues": "Prikaži vrijednosti",
+      "hideValues": "Sakrij vrijednosti",
+      "labels": "Oznake",
+      "failedToLoadDetails": "Neuspjelo učitavanje detalja"
     },
     "docker": "Docker",
     "connectingToDocker": "Povezivanje s Dockerom...",
@@ -3187,7 +3211,8 @@
         "toReview": "Preostalo za pregled: {{count}}",
         "synced": "Sinkronizirano",
         "syncing": "Sinkronizacija...",
-        "offline": "Van mreže"
+        "offline": "Van mreže",
+        "openWebApp": "Otvori"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Dijeli anonimne statistike korištenja",
@@ -3467,7 +3492,9 @@
         "keepScreenOn": "Zadrži ekran uključenim",
         "keepScreenOnDescription": "Dok je sesija otvorena. Troši više baterije",
         "outsideTheApp": "Izvan aplikacije",
-        "outsideTheAppHint": "Aktivna aktivnost, pretraživanje i Prečaci"
+        "outsideTheAppHint": "Aktivna aktivnost, pretraživanje i Prečaci",
+        "webApp": "Web aplikacija",
+        "webAppHint": "Korisnici, pravila upozorenja, dodaci i postavke poslužitelja"
       },
       "sections": {
         "accountsAndSync": "Računi i sinkronizacija",

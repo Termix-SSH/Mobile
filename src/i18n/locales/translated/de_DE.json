@@ -928,7 +928,31 @@
       "failedToLoadLogs": "Protokolle konnten nicht geladen werden",
       "failedToLoadStats": "Statistiken konnten nicht geladen werden",
       "noOutput": "(keine Ausgabe)",
-      "io": "Datenverkehr"
+      "io": "Datenverkehr",
+      "details": "Details",
+      "container": "Container",
+      "image": "Image",
+      "id": "ID",
+      "command": "Befehl",
+      "user": "Benutzer",
+      "workingFolder": "Arbeitsverzeichnis",
+      "restartPolicy": "Neustart-Richtlinie",
+      "created": "Erstellt",
+      "started": "Gestartet",
+      "stopped": "Gestoppt",
+      "exitCode": "Exit-Code",
+      "restarts": "Neustarts",
+      "problem": "Problem",
+      "ports": "Ports",
+      "anyPort": "Jeder freie Port",
+      "volumes": "Volumes",
+      "readOnly": "schreibgeschützt",
+      "networks": "Netzwerke",
+      "environment": "Umgebung",
+      "showValues": "Werte anzeigen",
+      "hideValues": "Werte ausblenden",
+      "labels": "Labels",
+      "failedToLoadDetails": "Details konnten nicht geladen werden"
     },
     "docker": "Docker",
     "connectingToDocker": "Verbindung zu Docker wird hergestellt...",
@@ -3164,7 +3188,8 @@
         "toReview": "Zu prüfen: {{count}}",
         "synced": "Synchronisiert",
         "syncing": "Synchronisiere",
-        "offline": "Offline"
+        "offline": "Offline",
+        "openWebApp": "Öffnen"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Anonyme Nutzungsstatistiken teilen",
@@ -3444,7 +3469,9 @@
         "keepScreenOn": "Bildschirm eingeschaltet lassen",
         "keepScreenOnDescription": "Während eine Sitzung offen ist. Verbraucht mehr Akku",
         "outsideTheApp": "Außerhalb der App",
-        "outsideTheAppHint": "Live-Aktivität, Suche und Shortcuts"
+        "outsideTheAppHint": "Live-Aktivität, Suche und Shortcuts",
+        "webApp": "Web-App",
+        "webAppHint": "Benutzer, Alarmregeln, Plugins und Servereinstellungen"
       },
       "sections": {
         "accountsAndSync": "Konten und Synchronisierung",

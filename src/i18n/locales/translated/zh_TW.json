@@ -918,7 +918,31 @@
       "failedToLoadLogs": "載入日誌失敗",
       "failedToLoadStats": "載入統計資料失敗",
       "noOutput": "（無輸出）",
-      "io": "流量"
+      "io": "流量",
+      "details": "詳細資訊",
+      "container": "容器",
+      "image": "映像",
+      "id": "ID",
+      "command": "指令",
+      "user": "使用者",
+      "workingFolder": "工作目錄",
+      "restartPolicy": "重新啟動策略",
+      "created": "建立時間",
+      "started": "啟動時間",
+      "stopped": "停止時間",
+      "exitCode": "退出代碼",
+      "restarts": "重新啟動次數",
+      "problem": "問題",
+      "ports": "連接埠",
+      "anyPort": "任意可用連接埠",
+      "volumes": "磁碟區",
+      "readOnly": "唯讀",
+      "networks": "網路",
+      "environment": "環境變數",
+      "showValues": "顯示值",
+      "hideValues": "隱藏值",
+      "labels": "標籤",
+      "failedToLoadDetails": "載入詳細資訊失敗"
     },
     "docker": "Docker",
     "connectingToDocker": "正在連線至 Docker...",
@@ -3140,7 +3164,8 @@
         "toReview": "{{count}} 項待檢視",
         "synced": "已同步",
         "syncing": "同步中",
-        "offline": "離線"
+        "offline": "離線",
+        "openWebApp": "開啟"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "分享匿名使用統計資料",
@@ -3420,7 +3445,9 @@
         "keepScreenOn": "保持螢幕開啟",
         "keepScreenOnDescription": "當工作階段開啟時。會消耗更多電量",
         "outsideTheApp": "App 外部",
-        "outsideTheAppHint": "即時活動、搜尋與快捷指令"
+        "outsideTheAppHint": "即時活動、搜尋與快捷指令",
+        "webApp": "網頁應用程式",
+        "webAppHint": "使用者、警示規則、外掛程式與伺服器設定"
       },
       "sections": {
         "accountsAndSync": "帳戶與同步",

@@ -946,7 +946,31 @@
       "failedToLoadLogs": "Nepodařilo se načíst protokoly",
       "failedToLoadStats": "Nepodařilo se načíst statistiky",
       "noOutput": "(žádný výstup)",
-      "io": "Provoz"
+      "io": "Provoz",
+      "details": "Podrobnosti",
+      "container": "Kontejner",
+      "image": "Obraz",
+      "id": "ID",
+      "command": "Příkaz",
+      "user": "Uživatel",
+      "workingFolder": "Pracovní složka",
+      "restartPolicy": "Pravidlo restartu",
+      "created": "Vytvořeno",
+      "started": "Spuštěno",
+      "stopped": "Zastaveno",
+      "exitCode": "Ukončovací kód",
+      "restarts": "Restarty",
+      "problem": "Problém",
+      "ports": "Porty",
+      "anyPort": "Jakýkoli volný port",
+      "volumes": "Svazky",
+      "readOnly": "jen pro čtení",
+      "networks": "Síť",
+      "environment": "Prostředí",
+      "showValues": "Zobrazit hodnoty",
+      "hideValues": "Skrýt hodnoty",
+      "labels": "Štítky",
+      "failedToLoadDetails": "Nepodařilo se načíst podrobnosti"
     },
     "docker": "Docker",
     "connectingToDocker": "Připojování k Dockeru...",
@@ -3210,7 +3234,8 @@
         "toReview": "{{count}} k ověření",
         "synced": "Synchronizováno",
         "syncing": "Synchronizace",
-        "offline": "Offline"
+        "offline": "Offline",
+        "openWebApp": "Otevřít"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Sdílet anonymní statistiky používání",
@@ -3490,7 +3515,9 @@
         "keepScreenOn": "Nechat obrazovku zapnutou",
         "keepScreenOnDescription": "Během otevřené relace. Spotřebovává více baterie",
         "outsideTheApp": "Mimo aplikaci",
-        "outsideTheAppHint": "Live Activity, vyhledávání a zkratky"
+        "outsideTheAppHint": "Live Activity, vyhledávání a zkratky",
+        "webApp": "Webová aplikace",
+        "webAppHint": "Uživatelé, pravidla upozornění, pluginy a nastavení serveru"
       },
       "sections": {
         "accountsAndSync": "Účty a synchronizace",

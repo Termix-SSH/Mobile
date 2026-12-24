@@ -928,7 +928,31 @@
       "failedToLoadLogs": "Kunde inte ladda loggar",
       "failedToLoadStats": "Kunde inte ladda statistik",
       "noOutput": "(ingen utdata)",
-      "io": "Trafik"
+      "io": "Trafik",
+      "details": "Detaljer",
+      "container": "Behållare",
+      "image": "Avbild",
+      "id": "ID",
+      "command": "Kommando",
+      "user": "Användare",
+      "workingFolder": "Arbetskatalog",
+      "restartPolicy": "Återstartspolicy",
+      "created": "Skapad",
+      "started": "Startad",
+      "stopped": "Stoppad",
+      "exitCode": "Avslutningskod",
+      "restarts": "Återstarter",
+      "problem": "Problem",
+      "ports": "Portar",
+      "anyPort": "Valfri ledig port",
+      "volumes": "Volym",
+      "readOnly": "skrivskyddad",
+      "networks": "Nätverk",
+      "environment": "Miljö",
+      "showValues": "Visa värden",
+      "hideValues": "Dölj värden",
+      "labels": "Etiketter",
+      "failedToLoadDetails": "Kunde inte läsa in detaljer"
     },
     "docker": "Docker",
     "connectingToDocker": "Ansluter till Docker...",
@@ -3164,7 +3188,8 @@
         "toReview": "{{count}} att granska",
         "synced": "Synkroniserad",
         "syncing": "Synkroniserar",
-        "offline": "Offline"
+        "offline": "Offline",
+        "openWebApp": "Öppna"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Dela anonyma användarstatistik",
@@ -3444,7 +3469,9 @@
         "keepScreenOn": "Håll skärmen på",
         "keepScreenOnDescription": "När en session är öppen. Använder mer batteri",
         "outsideTheApp": "Utanför appen",
-        "outsideTheAppHint": "Live Activity, sökning och Genvägar"
+        "outsideTheAppHint": "Live Activity, sökning och Genvägar",
+        "webApp": "Webbapp",
+        "webAppHint": "Användare, varningsregler, plugins och serverinställningar"
       },
       "sections": {
         "accountsAndSync": "Konton och synkronisering",

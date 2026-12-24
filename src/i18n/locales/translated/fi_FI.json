@@ -928,7 +928,31 @@
       "failedToLoadLogs": "Lokien lataaminen epäonnistui",
       "failedToLoadStats": "Tilastojen lataaminen epäonnistui",
       "noOutput": "(ei tulostetta)",
-      "io": "Liikenne"
+      "io": "Liikenne",
+      "details": "Tiedot",
+      "container": "Kontti",
+      "image": "Kuva",
+      "id": "Tunniste",
+      "command": "Komento",
+      "user": "Käyttäjä",
+      "workingFolder": "Työskentelykansio",
+      "restartPolicy": "Uudelleenkäynnistyskäytäntö",
+      "created": "Luotu",
+      "started": "Käynnistetty",
+      "stopped": "Pysäytetty",
+      "exitCode": "Poistumiskoodi",
+      "restarts": "Uudelleenkäynnistyksiä",
+      "problem": "Ongelma",
+      "ports": "Portit",
+      "anyPort": "Mikä tahansa vapaa portti",
+      "volumes": "Volyymit",
+      "readOnly": "vain luku",
+      "networks": "Verkot",
+      "environment": "Ympäristö",
+      "showValues": "Näytä arvot",
+      "hideValues": "Piilota arvot",
+      "labels": "Tunnisteet",
+      "failedToLoadDetails": "Tietojen lataaminen epäonnistui"
     },
     "docker": "Docker",
     "connectingToDocker": "Yhdistetään Dockeriin...",
@@ -3164,7 +3188,8 @@
         "toReview": "Tarkistettavana {{count}}",
         "synced": "Synkronoitu",
         "syncing": "Synkronoidaan",
-        "offline": "Ei verkossa"
+        "offline": "Ei verkossa",
+        "openWebApp": "Avaa"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Jaa anonyymejä käyttötilastoja",
@@ -3444,7 +3469,9 @@
         "keepScreenOn": "Pidä näyttö päällä",
         "keepScreenOnDescription": "Kun istunto on auki. Kuluttaa enemmän akkua",
         "outsideTheApp": "Sovelluksen ulkopuolella",
-        "outsideTheAppHint": "Live Activity, haku ja Pikatoiminnot"
+        "outsideTheAppHint": "Live Activity, haku ja Pikatoiminnot",
+        "webApp": "Verkkosovellus",
+        "webAppHint": "Käyttäjät, hälytyskäytännöt, lisäosat ja palvelimen asetukset"
       },
       "sections": {
         "accountsAndSync": "Tilit ja synkronointi",

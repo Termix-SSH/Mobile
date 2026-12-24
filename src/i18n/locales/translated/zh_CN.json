@@ -918,7 +918,31 @@
       "failedToLoadLogs": "加载日志失败",
       "failedToLoadStats": "加载统计信息失败",
       "noOutput": "（无输出）",
-      "io": "流量"
+      "io": "流量",
+      "details": "详细信息",
+      "container": "容器",
+      "image": "镜像",
+      "id": "ID",
+      "command": "命令",
+      "user": "用户",
+      "workingFolder": "工作目录",
+      "restartPolicy": "重启策略",
+      "created": "创建时间",
+      "started": "启动时间",
+      "stopped": "停止时间",
+      "exitCode": "退出码",
+      "restarts": "重启次数",
+      "problem": "问题",
+      "ports": "端口",
+      "anyPort": "任意可用端口",
+      "volumes": "卷",
+      "readOnly": "只读",
+      "networks": "网络",
+      "environment": "环境变量",
+      "showValues": "显示值",
+      "hideValues": "隐藏值",
+      "labels": "标签",
+      "failedToLoadDetails": "加载详细信息失败"
     },
     "docker": "Docker",
     "connectingToDocker": "正在连接 Docker...",
@@ -3140,7 +3164,8 @@
         "toReview": "{{count}} 项待审核",
         "synced": "已同步",
         "syncing": "同步中",
-        "offline": "离线"
+        "offline": "离线",
+        "openWebApp": "打开"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "分享匿名使用统计",
@@ -3420,7 +3445,9 @@
         "keepScreenOn": "保持屏幕常亮",
         "keepScreenOnDescription": "在会话打开时。这会消耗更多电量",
         "outsideTheApp": "应用外部",
-        "outsideTheAppHint": "实时活动、搜索和快捷指令"
+        "outsideTheAppHint": "实时活动、搜索和快捷指令",
+        "webApp": "Web 应用",
+        "webAppHint": "用户、告警规则、插件和服务器设置"
       },
       "sections": {
         "accountsAndSync": "账户与同步",

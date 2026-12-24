@@ -928,7 +928,31 @@
       "failedToLoadLogs": "Kon nie logboeke laai nie",
       "failedToLoadStats": "Kon nie statistieke laai nie",
       "noOutput": "(geen uitset nie)",
-      "io": "Verkeer"
+      "io": "Verkeer",
+      "details": "Besonderhede",
+      "container": "Houer",
+      "image": "Beeld",
+      "id": "ID",
+      "command": "Opdrag",
+      "user": "Gebruiker",
+      "workingFolder": "Werkmap",
+      "restartPolicy": "Herstartbeleid",
+      "created": "Geskep",
+      "started": "Gestart",
+      "stopped": "Gestop",
+      "exitCode": "Uitvoerkode",
+      "restarts": "Herstarts",
+      "problem": "Probleem",
+      "ports": "Hawe",
+      "anyPort": "Enige vrye hawe",
+      "volumes": "Volums",
+      "readOnly": "slegs-lees",
+      "networks": "Netwerke",
+      "environment": "Omgewing",
+      "showValues": "Wys waardes",
+      "hideValues": "Versteek waardes",
+      "labels": "Etikette",
+      "failedToLoadDetails": "Kon nie besonderhede laai nie"
     },
     "docker": "Docker",
     "connectingToDocker": "Maak verbinding met Docker...",
@@ -3164,7 +3188,8 @@
         "toReview": "{{count}} om te hersien",
         "synced": "Geskik",
         "syncing": "Sinkroniseer",
-        "offline": "Vanlyn"
+        "offline": "Vanlyn",
+        "openWebApp": "Maak oop"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Deel anonieme gebruiksstatistieke",
@@ -3444,7 +3469,9 @@
         "keepScreenOn": "Hou die skerm aan",
         "keepScreenOnDescription": "Terwyl 'n sessie oop is. Gebruik meer batterylewe",
         "outsideTheApp": "Buite die app",
-        "outsideTheAppHint": "Live Activity, soek en Kortpaaie"
+        "outsideTheAppHint": "Live Activity, soek en Kortpaaie",
+        "webApp": "Webtoepassing",
+        "webAppHint": "Gebruikers, waarskuwingreëls, plugins en bedienerinstellings"
       },
       "sections": {
         "accountsAndSync": "Rekeninge en sinkronisering",

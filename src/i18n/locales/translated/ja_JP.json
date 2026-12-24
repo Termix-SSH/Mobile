@@ -919,7 +919,31 @@
       "failedToLoadLogs": "ログの読み込みに失敗しました",
       "failedToLoadStats": "統計情報の読み込みに失敗しました",
       "noOutput": "(出力なし)",
-      "io": "トラフィック"
+      "io": "トラフィック",
+      "details": "詳細",
+      "container": "コンテナ",
+      "image": "イメージ",
+      "id": "ID",
+      "command": "コマンド",
+      "user": "ユーザー",
+      "workingFolder": "作業フォルダ",
+      "restartPolicy": "再起動ポリシー",
+      "created": "作成日時",
+      "started": "開始日時",
+      "stopped": "停止日時",
+      "exitCode": "終了コード",
+      "restarts": "再起動回数",
+      "problem": "問題",
+      "ports": "ポート",
+      "anyPort": "任意の空きポート",
+      "volumes": "ボリューム",
+      "readOnly": "読み取り専用",
+      "networks": "ネットワーク",
+      "environment": "環境変数",
+      "showValues": "値を表示",
+      "hideValues": "値を非表示",
+      "labels": "ラベル",
+      "failedToLoadDetails": "詳細の読み込みに失敗しました"
     },
     "docker": "Docker",
     "connectingToDocker": "Docker に接続しています...",
@@ -3141,7 +3165,8 @@
         "toReview": "{{count}} 件のレビューが必要",
         "synced": "同期済み",
         "syncing": "同期中",
-        "offline": "オフライン"
+        "offline": "オフライン",
+        "openWebApp": "開く"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "匿名の使用統計を共有する",
@@ -3421,7 +3446,9 @@
         "keepScreenOn": "画面をオンにする",
         "keepScreenOnDescription": "セッションが開いている間。バッテリー消費が増加します",
         "outsideTheApp": "アプリ外",
-        "outsideTheAppHint": "ライブアクティビティ、検索、ショートカット"
+        "outsideTheAppHint": "ライブアクティビティ、検索、ショートカット",
+        "webApp": "Web アプリ",
+        "webAppHint": "ユーザー、アラートルール、プラグイン、サーバー設定"
       },
       "sections": {
         "accountsAndSync": "アカウントと同期",

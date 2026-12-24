@@ -919,7 +919,31 @@
       "failedToLoadLogs": "Gagal memuat log",
       "failedToLoadStats": "Gagal memuat statistik",
       "noOutput": "(tidak ada output)",
-      "io": "Lalu Lintas"
+      "io": "Lalu Lintas",
+      "details": "Detail",
+      "container": "Kontainer",
+      "image": "Gambar",
+      "id": "ID",
+      "command": "Perintah",
+      "user": "Pengguna",
+      "workingFolder": "Folder kerja",
+      "restartPolicy": "Kebijakan restart",
+      "created": "Dibuat",
+      "started": "Dijalankan",
+      "stopped": "Dihentikan",
+      "exitCode": "Kode keluar",
+      "restarts": "Restart",
+      "problem": "Masalah",
+      "ports": "Port",
+      "anyPort": "Port bebas apa pun",
+      "volumes": "Volume",
+      "readOnly": "saja baca",
+      "networks": "Jaringan",
+      "environment": "Lingkungan",
+      "showValues": "Tampilkan nilai",
+      "hideValues": "Sembunyikan nilai",
+      "labels": "Label",
+      "failedToLoadDetails": "Gagal memuat detail"
     },
     "docker": "Docker",
     "connectingToDocker": "Menghubungkan ke Docker...",
@@ -3141,7 +3165,8 @@
         "toReview": "{{count}} untuk ditinjau",
         "synced": "Tersinkronisasi",
         "syncing": "Menyinkronkan",
-        "offline": "Luring"
+        "offline": "Luring",
+        "openWebApp": "Buka"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Bagikan statistik penggunaan anonim",
@@ -3421,7 +3446,9 @@
         "keepScreenOn": "Jaga layar tetap menyala",
         "keepScreenOnDescription": "Saat sesi terbuka. Menggunakan lebih banyak baterai",
         "outsideTheApp": "Di luar aplikasi",
-        "outsideTheAppHint": "Live Activity, pencarian, dan Shortcuts"
+        "outsideTheAppHint": "Live Activity, pencarian, dan Shortcuts",
+        "webApp": "Aplikasi web",
+        "webAppHint": "Pengguna, aturan peringatan, plugin, dan pengaturan server"
       },
       "sections": {
         "accountsAndSync": "Akun dan sinkronisasi",

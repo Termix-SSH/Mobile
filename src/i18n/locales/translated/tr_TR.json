@@ -928,7 +928,31 @@
       "failedToLoadLogs": "Günlükler yüklenemedi",
       "failedToLoadStats": "İstatistikler yüklenemedi",
       "noOutput": "(çıktı yok)",
-      "io": "Trafik"
+      "io": "Trafik",
+      "details": "Ayrıntılar",
+      "container": "Konteyner",
+      "image": "Görüntü",
+      "id": "Kimlik",
+      "command": "Komut",
+      "user": "Kullanıcı",
+      "workingFolder": "Çalışma klasörü",
+      "restartPolicy": "Yeniden başlatma ilkesi",
+      "created": "Oluşturulma",
+      "started": "Başlatılma",
+      "stopped": "Durdurulma",
+      "exitCode": "Çıkış kodu",
+      "restarts": "Yeniden başlatmalar",
+      "problem": "Sorun",
+      "ports": "Portlar",
+      "anyPort": "Herhangi bir boş port",
+      "volumes": "Depolama alanları",
+      "readOnly": "salt okunur",
+      "networks": "Ağlar",
+      "environment": "Ortam",
+      "showValues": "Değerleri göster",
+      "hideValues": "Değerleri gizle",
+      "labels": "Etiketler",
+      "failedToLoadDetails": "Ayrıntılar yüklenemedi"
     },
     "docker": "Docker",
     "connectingToDocker": "Docker'a bağlanılıyor...",
@@ -3164,7 +3188,8 @@
         "toReview": "{{count}} tane incelenecek",
         "synced": "Senkronize edildi",
         "syncing": "Senkronize ediliyor",
-        "offline": "Çevrimdışı"
+        "offline": "Çevrimdışı",
+        "openWebApp": "Aç"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Anonim kullanım istatistiklerini paylaş",
@@ -3444,7 +3469,9 @@
         "keepScreenOn": "Ekranı açık tut",
         "keepScreenOnDescription": "Bir oturum açıkken. Daha fazla pil kullanır",
         "outsideTheApp": "Uygulama dışında",
-        "outsideTheAppHint": "Canlı Etkinlik, arama ve Kısayollar"
+        "outsideTheAppHint": "Canlı Etkinlik, arama ve Kısayollar",
+        "webApp": "Web uygulaması",
+        "webAppHint": "Kullanıcılar, uyarı kuralları, eklentiler ve sunucu ayarları"
       },
       "sections": {
         "accountsAndSync": "Hesaplar ve senkronizasyon",

@@ -937,7 +937,31 @@
       "failedToLoadLogs": "Неуспешно учитавање лога",
       "failedToLoadStats": "Неуспешно учитавање статистике",
       "noOutput": "(нема излаза)",
-      "io": "Саобраћај"
+      "io": "Саобраћај",
+      "details": "Детаљи",
+      "container": "Контејнер",
+      "image": "Слика",
+      "id": "ИД",
+      "command": "Наредба",
+      "user": "Корисник",
+      "workingFolder": "Радни фолдер",
+      "restartPolicy": "Политика поновног покретања",
+      "created": "Направљено",
+      "started": "Покренуто",
+      "stopped": "Заустављено",
+      "exitCode": "Код излаза",
+      "restarts": "Поновна покретања",
+      "problem": "Проблем",
+      "ports": "Портови",
+      "anyPort": "Било који слободан порт",
+      "volumes": "Волуми",
+      "readOnly": "само за читање",
+      "networks": "Мреже",
+      "environment": "Окружење",
+      "showValues": "Прикажи вредности",
+      "hideValues": "Сакриј вредности",
+      "labels": "Ознаке",
+      "failedToLoadDetails": "Неуспешно учитавање детаља"
     },
     "docker": "Docker",
     "connectingToDocker": "Повезивање са Docker-ом...",
@@ -3187,7 +3211,8 @@
         "toReview": "{{count}} на преглед",
         "synced": "Синхронизовано",
         "syncing": "Синхронизација",
-        "offline": "Офлајн"
+        "offline": "Офлајн",
+        "openWebApp": "Отвори"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Дели анонимне статистике коришћења",
@@ -3467,7 +3492,9 @@
         "keepScreenOn": "Остави екран укљученим",
         "keepScreenOnDescription": "Док је сесија отворена. Користи више батерије",
         "outsideTheApp": "Иван апликације",
-        "outsideTheAppHint": "Live Activity, претрага и Скраћенице"
+        "outsideTheAppHint": "Live Activity, претрага и Скраћенице",
+        "webApp": "Веб апликација",
+        "webAppHint": "Корисници, правила обавештења, додаци и подешавања сервера"
       },
       "sections": {
         "accountsAndSync": "Налози и синхронизација",

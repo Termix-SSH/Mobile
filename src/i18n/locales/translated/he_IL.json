@@ -937,7 +937,31 @@
       "failedToLoadLogs": "טעינת היומנים נכשלה",
       "failedToLoadStats": "טעינת הסטטיסטיקות נכשלה",
       "noOutput": "(ללא פלט)",
-      "io": "תעבורה"
+      "io": "תעבורה",
+      "details": "פרטים",
+      "container": "מיכל",
+      "image": "דמות",
+      "id": "מזהה",
+      "command": "פקודה",
+      "user": "משתמש",
+      "workingFolder": "תיקיית עבודה",
+      "restartPolicy": "מדיניות הפעלה מחדש",
+      "created": "נוצר",
+      "started": "הופעל",
+      "stopped": "הופסק",
+      "exitCode": "קוד יציאה",
+      "restarts": "הפעלות מחדש",
+      "problem": "בעיה",
+      "ports": "יציאות",
+      "anyPort": "כל יציאה פנויה",
+      "volumes": "כרכים",
+      "readOnly": "לקריאה בלבד",
+      "networks": "רשתות",
+      "environment": "סביבה",
+      "showValues": "הצג ערכים",
+      "hideValues": "הסתר ערכים",
+      "labels": "תוויות",
+      "failedToLoadDetails": "טעינת הפרטים נכשלה"
     },
     "docker": "Docker",
     "connectingToDocker": "מתחבר ל-Docker...",
@@ -3187,7 +3211,8 @@
         "toReview": "לסקירה: {{count}}",
         "synced": "סונכרן",
         "syncing": "מתבצע סנכרון",
-        "offline": "לא מקוון"
+        "offline": "לא מקוון",
+        "openWebApp": "פתח"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "שתף סטטיסטיקות שימוש אנונימיות",
@@ -3467,7 +3492,9 @@
         "keepScreenOn": "שמור על המסך דלוק",
         "keepScreenOnDescription": "כאשר סשן פתוח. צורך יותר סוללה",
         "outsideTheApp": "מחוץ לאפליקציה",
-        "outsideTheAppHint": "פעילות חיה, חיפוש וקיצורי דרך"
+        "outsideTheAppHint": "פעילות חיה, חיפוש וקיצורי דרך",
+        "webApp": "אפליקציית רשת",
+        "webAppHint": "משתמשים, כללי התראה, תוספים והגדרות שרת"
       },
       "sections": {
         "accountsAndSync": "חשבונות וסנכרון",

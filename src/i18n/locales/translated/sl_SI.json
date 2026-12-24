@@ -946,7 +946,31 @@
       "failedToLoadLogs": "Nalaganje dnevnikov ni uspelo",
       "failedToLoadStats": "Nalaganje statistike ni uspelo",
       "noOutput": "(brez izpisa)",
-      "io": "Promet"
+      "io": "Promet",
+      "details": "Podrobnosti",
+      "container": "Posoda",
+      "image": "Slika",
+      "id": "ID",
+      "command": "Ukaz",
+      "user": "Uporabnik",
+      "workingFolder": "Delovna mapa",
+      "restartPolicy": "Pravilo za ponovni zagon",
+      "created": "Ustvarjeno",
+      "started": "Zažeto",
+      "stopped": "Ustavljeno",
+      "exitCode": "Izhodna koda",
+      "restarts": "Ponovni zagoni",
+      "problem": "Težava",
+      "ports": "Vrata",
+      "anyPort": "Poljubno prosto vrata",
+      "volumes": "Zvite",
+      "readOnly": "samo za branje",
+      "networks": "Omrežja",
+      "environment": "Okolje",
+      "showValues": "Prikaži vrednosti",
+      "hideValues": "Skrij vrednosti",
+      "labels": "Oznake",
+      "failedToLoadDetails": "Nalaganje podrobnosti ni uspelo"
     },
     "docker": "Docker",
     "connectingToDocker": "Povezovanje z Dockerjem...",
@@ -3210,7 +3234,8 @@
         "toReview": "{{count}} za pregled",
         "synced": "Sinhronizirano",
         "syncing": "Sinhroniziranje",
-        "offline": "Brez povezave"
+        "offline": "Brez povezave",
+        "openWebApp": "Odpri"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Deli anonimne statistike uporabe",
@@ -3490,7 +3515,9 @@
         "keepScreenOn": "Obdrži zaslon vklopljen",
         "keepScreenOnDescription": "Medtem ko je seja odprta. Porabi več baterije",
         "outsideTheApp": "Zunaj aplikacije",
-        "outsideTheAppHint": "Aktivna dejavnost, iskanje in bližnjice"
+        "outsideTheAppHint": "Aktivna dejavnost, iskanje in bližnjice",
+        "webApp": "Spletna aplikacija",
+        "webAppHint": "Uporabniki, pravila za opozorila, vtičniki in nastavitve strežnika"
       },
       "sections": {
         "accountsAndSync": "Računi in sinhronizacija",

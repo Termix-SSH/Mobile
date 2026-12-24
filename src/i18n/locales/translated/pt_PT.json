@@ -937,7 +937,31 @@
       "failedToLoadLogs": "Falha ao carregar registos",
       "failedToLoadStats": "Falha ao carregar estatísticas",
       "noOutput": "(sem saída)",
-      "io": "Tráfego"
+      "io": "Tráfego",
+      "details": "Detalhes",
+      "container": "Contentor",
+      "image": "Imagem",
+      "id": "ID",
+      "command": "Comando",
+      "user": "Utilizador",
+      "workingFolder": "Pasta de trabalho",
+      "restartPolicy": "Política de reinício",
+      "created": "Criado",
+      "started": "Iniciado",
+      "stopped": "Parado",
+      "exitCode": "Código de saída",
+      "restarts": "Reinícios",
+      "problem": "Problema",
+      "ports": "Portas",
+      "anyPort": "Qualquer porta livre",
+      "volumes": "Volumes",
+      "readOnly": "somente leitura",
+      "networks": "Redes",
+      "environment": "Ambiente",
+      "showValues": "Mostrar valores",
+      "hideValues": "Ocultar valores",
+      "labels": "Etiquetas",
+      "failedToLoadDetails": "Falha ao carregar detalhes"
     },
     "docker": "Docker",
     "connectingToDocker": "A ligar ao Docker...",
@@ -3187,7 +3211,8 @@
         "toReview": "{{count}} para rever",
         "synced": "Sincronizado",
         "syncing": "A sincronizar",
-        "offline": "Offline"
+        "offline": "Offline",
+        "openWebApp": "Abrir"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Partilhar estatísticas de utilização anónimas",
@@ -3467,7 +3492,9 @@
         "keepScreenOn": "Manter o ecrã ligado",
         "keepScreenOnDescription": "Enquanto uma sessão estiver aberta. Consome mais bateria",
         "outsideTheApp": "Fora da app",
-        "outsideTheAppHint": "Atividade em direto, pesquisa e Atalhos"
+        "outsideTheAppHint": "Atividade em direto, pesquisa e Atalhos",
+        "webApp": "Aplicação web",
+        "webAppHint": "Utilizadores, regras de alerta, plugins e definições do servidor"
       },
       "sections": {
         "accountsAndSync": "Contas e sincronização",
