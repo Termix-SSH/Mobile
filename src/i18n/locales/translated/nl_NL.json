@@ -2081,6 +2081,9 @@
         "row": "Rij",
         "keys": "Toetsen",
         "sendsAKeyCode": "Verzendt een toetscode",
+        "key": "Sleutel {{name}}",
+        "types": "Typen {{text}}",
+        "runs": "Uitvoeringen {{text}}",
         "stickyModifier": "Sticky-modifier",
         "appAction": "App-actie",
         "tmuxPrefixThen": "tmux-voorvoegsel, dan {{value}}"
@@ -3907,8 +3910,7 @@
       "loadingHosts": "Hosts laden…",
       "noHostsAvailable": "Geen hosts beschikbaar",
       "addAHostInTermix": "Voeg een host toe in Termix om snippets vanaf je startscherm uit te voeren.",
-      "lastUsed": "Laatst gebruikt",
-      "failedToRunSnippet": "Snippet uitvoeren mislukt"
+      "lastUsed": "Laatst gebruikt"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "Die snippet bestaat niet meer.",

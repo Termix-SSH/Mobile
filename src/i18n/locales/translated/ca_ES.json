@@ -2095,6 +2095,9 @@
         "row": "Fila",
         "keys": "Teclat",
         "sendsAKeyCode": "Envia un codi de tecla",
+        "key": "Clau {{name}}",
+        "types": "Tipus {{text}}",
+        "runs": "Execucions {{text}}",
         "stickyModifier": "Modificador enganxós",
         "appAction": "Acció de l'aplicació",
         "tmuxPrefixThen": "Prefix de tmux, després {{value}}"
@@ -3937,8 +3940,7 @@
       "loadingHosts": "Carregant servidors…",
       "noHostsAvailable": "No hi ha servidors disponibles",
       "addAHostInTermix": "Afegiu un servidor a Termix per executar fragments des de la pantalla d'inici.",
-      "lastUsed": "Última utilització",
-      "failedToRunSnippet": "No s'ha pogut executar el fragment"
+      "lastUsed": "Última utilització"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "Aquest fragment ja no existeix.",

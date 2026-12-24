@@ -2095,6 +2095,9 @@
         "row": "שורה",
         "keys": "מקשים",
         "sendsAKeyCode": "שולח קוד מקש",
+        "key": "מפתח {{name}}",
+        "types": "סוגים {{text}}",
+        "runs": "הרצות {{text}}",
         "stickyModifier": "משתנה דביק",
         "appAction": "פעולת אפליקציה",
         "tmuxPrefixThen": "קידומת tmux, ואז {{value}}"
@@ -3937,8 +3940,7 @@
       "loadingHosts": "טוען מארחים…",
       "noHostsAvailable": "אין מארחים זמינים",
       "addAHostInTermix": "הוסף מארח ב-Termix כדי להריץ קטעי קוד ממסך הבית שלך.",
-      "lastUsed": "שימוש אחרון",
-      "failedToRunSnippet": "הרצת קטע הקוד נכשלה"
+      "lastUsed": "שימוש אחרון"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "קטע הקוד הזה כבר לא קיים.",

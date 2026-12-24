@@ -2067,6 +2067,9 @@
         "row": "แถว",
         "keys": "ปุ่ม",
         "sendsAKeyCode": "ส่งรหัสปุ่ม",
+        "key": "คีย์ {{name}}",
+        "types": "ประเภท {{text}}",
+        "runs": "จำนวนครั้งที่ใช้งาน {{text}}",
         "stickyModifier": "ปุ่มปรับแต่งแบบค้าง",
         "appAction": "การกระทำของแอป",
         "tmuxPrefixThen": "tmux prefix แล้วตามด้วย {{value}}"
@@ -3877,8 +3880,7 @@
       "loadingHosts": "กำลังโหลดโฮสต์…",
       "noHostsAvailable": "ไม่มีโฮสต์พร้อมใช้งาน",
       "addAHostInTermix": "เพิ่มโฮสต์ใน Termix เพื่อรันสคริปต์จากหน้าจอหลักของคุณ",
-      "lastUsed": "ใช้งานล่าสุด",
-      "failedToRunSnippet": "ไม่สามารถรันสคริปต์ได้"
+      "lastUsed": "ใช้งานล่าสุด"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "สคริปต์นั้นไม่มีอีกต่อไป",

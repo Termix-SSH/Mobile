@@ -2109,6 +2109,9 @@
         "row": "Řádek",
         "keys": "Klávesy",
         "sendsAKeyCode": "Odesílá kód klávesy",
+        "key": "Klíč {{name}}",
+        "types": "Typy {{text}}",
+        "runs": "Spuštění {{text}}",
         "stickyModifier": "Přilnavý modifikátor",
         "appAction": "Akce aplikace",
         "tmuxPrefixThen": "tmux prefix, pak {{value}}"
@@ -3967,8 +3970,7 @@
       "loadingHosts": "Načítání hostitelů…",
       "noHostsAvailable": "Žádný hostitel není k dispozici",
       "addAHostInTermix": "Přidejte hostitele v Termix, abyste mohli spouštět úryvky z domovské obrazovky.",
-      "lastUsed": "Naposledy použito",
-      "failedToRunSnippet": "Nepodařilo se spustit úryvek"
+      "lastUsed": "Naposledy použito"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "Tento úryvek již neexistuje.",

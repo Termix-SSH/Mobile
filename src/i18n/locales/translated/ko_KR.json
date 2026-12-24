@@ -2066,6 +2066,9 @@
         "row": "행",
         "keys": "키",
         "sendsAKeyCode": "키 코드 전송",
+        "key": "{{name}} 키",
+        "types": "{{text}} 입력",
+        "runs": "{{text}} 실행",
         "stickyModifier": "점착 수정자",
         "appAction": "앱 동작",
         "tmuxPrefixThen": "tmux 접두사, 그 후 {{value}}"
@@ -3876,8 +3879,7 @@
       "loadingHosts": "호스트 로드 중…",
       "noHostsAvailable": "사용 가능한 호스트 없음",
       "addAHostInTermix": "홈 화면에서 스니펫을 실행하려면 Termix에 호스트를 추가하세요.",
-      "lastUsed": "마지막 사용",
-      "failedToRunSnippet": "스니펫 실행 실패"
+      "lastUsed": "마지막 사용"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "해당 스니펫은 더 이상 존재하지 않습니다.",

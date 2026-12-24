@@ -2081,6 +2081,9 @@
         "row": "সারি",
         "keys": "কী",
         "sendsAKeyCode": "একটি কী কোড পাঠায়",
+        "key": "কী {{name}}",
+        "types": "ধরন {{text}}",
+        "runs": "চালানো হয়েছে {{text}} বার",
         "stickyModifier": "স্টিকি মডিফায়ার",
         "appAction": "অ্যাপ অ্যাকশন",
         "tmuxPrefixThen": "tmux প্রিফিক্স, তারপর {{value}}"
@@ -3907,8 +3910,7 @@
       "loadingHosts": "হোস্ট লোড হচ্ছে…",
       "noHostsAvailable": "কোনো হোস্ট উপলব্ধ নেই",
       "addAHostInTermix": "আপনার হোম স্ক্রিন থেকে স্নিপেট চালানোর জন্য Termix-এ একটি হোস্ট যোগ করুন।",
-      "lastUsed": "সর্বশেষ ব্যবহৃত",
-      "failedToRunSnippet": "স্নিপেট চালানো ব্যর্থ হয়েছে"
+      "lastUsed": "সর্বশেষ ব্যবহৃত"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "সেই স্নিপেটটি আর বিদ্যমান নেই।",

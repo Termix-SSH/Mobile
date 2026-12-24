@@ -2081,6 +2081,9 @@
         "row": "पंक्ति",
         "keys": "कीज़",
         "sendsAKeyCode": "एक की कोड भेजता है",
+        "key": "कुंजी {{name}}",
+        "types": "प्रकार {{text}}",
+        "runs": "चलाए गए {{text}} बार",
         "stickyModifier": "स्टिकी मॉडिफ़ायर",
         "appAction": "ऐप एक्शन",
         "tmuxPrefixThen": "tmux प्रिफ़िक्स, फिर {{value}}"
@@ -3907,8 +3910,7 @@
       "loadingHosts": "होस्ट लोड हो रहे हैं…",
       "noHostsAvailable": "कोई होस्ट उपलब्ध नहीं",
       "addAHostInTermix": "अपने होम स्क्रीन से स्निपेट चलाने के लिए Termix में एक होस्ट जोड़ें।",
-      "lastUsed": "आखिरी बार उपयोग किया",
-      "failedToRunSnippet": "स्निपेट चलाने में विफल"
+      "lastUsed": "आखिरी बार उपयोग किया"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "वह स्निपेट अब मौजूद नहीं है।",

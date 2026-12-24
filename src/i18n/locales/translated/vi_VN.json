@@ -2067,6 +2067,9 @@
         "row": "Hàng",
         "keys": "Phím",
         "sendsAKeyCode": "Gửi mã phím",
+        "key": "Khóa {{name}}",
+        "types": "Loại {{text}}",
+        "runs": "Chạy {{text}}",
         "stickyModifier": "Phím sửa đổi dính",
         "appAction": "Hành động ứng dụng",
         "tmuxPrefixThen": "tiền tố tmux, sau đó {{value}}"
@@ -3877,8 +3880,7 @@
       "loadingHosts": "Đang tải máy chủ…",
       "noHostsAvailable": "Không có máy chủ nào khả dụng",
       "addAHostInTermix": "Thêm một máy chủ trong Termix để chạy đoạn lệnh từ màn hình chính.",
-      "lastUsed": "Lần sử dụng cuối",
-      "failedToRunSnippet": "Không thể chạy đoạn lệnh"
+      "lastUsed": "Lần sử dụng cuối"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "Đoạn lệnh đó không còn tồn tại.",

@@ -2095,6 +2095,9 @@
         "row": "Rând",
         "keys": "Taste",
         "sendsAKeyCode": "Trimite un cod de tastă",
+        "key": "Cheie {{name}}",
+        "types": "Tipuri {{text}}",
+        "runs": "Execuții {{text}}",
         "stickyModifier": "Modifier lipicios",
         "appAction": "Acțiune aplicație",
         "tmuxPrefixThen": "prefix tmux, apoi {{value}}"
@@ -3937,8 +3940,7 @@
       "loadingHosts": "Se încarcă gazdele…",
       "noHostsAvailable": "Nicio gazdă disponibilă",
       "addAHostInTermix": "Adaugă o gazdă în Termix pentru a rula fragmente de pe ecranul principal.",
-      "lastUsed": "Ultima utilizare",
-      "failedToRunSnippet": "Nu s-a putut rula fragmentul"
+      "lastUsed": "Ultima utilizare"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "Acest fragment nu mai există.",

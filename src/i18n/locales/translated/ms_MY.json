@@ -2067,6 +2067,9 @@
         "row": "Baris",
         "keys": "Kunci",
         "sendsAKeyCode": "Menghantar kod kunci",
+        "key": "Kunci {{name}}",
+        "types": "Jenis {{text}}",
+        "runs": "Jalankan {{text}}",
         "stickyModifier": "Pembetulan melekit",
         "appAction": "Tindakan aplikasi",
         "tmuxPrefixThen": "Awalan tmux, kemudian {{value}}"
@@ -3877,8 +3880,7 @@
       "loadingHosts": "Memuatkan hos…",
       "noHostsAvailable": "Tiada hos tersedia",
       "addAHostInTermix": "Tambah hos dalam Termix untuk menjalankan petikan dari skrin utama anda.",
-      "lastUsed": "Terakhir digunakan",
-      "failedToRunSnippet": "Gagal menjalankan petikan"
+      "lastUsed": "Terakhir digunakan"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "Petikan itu tidak wujud lagi.",

@@ -2109,6 +2109,9 @@
         "row": "Riadok",
         "keys": "Klávesy",
         "sendsAKeyCode": "Posiela kód klávesy",
+        "key": "Kľúč {{name}}",
+        "types": "Typy {{text}}",
+        "runs": "Spustenia {{text}}",
         "stickyModifier": "Lepká modifikátora",
         "appAction": "Akcia aplikácie",
         "tmuxPrefixThen": "tmux prefix, potom {{value}}"
@@ -3967,8 +3970,7 @@
       "loadingHosts": "Načítavanie hostiteľov…",
       "noHostsAvailable": "Žiadny hostiteľ nie je k dispozícii",
       "addAHostInTermix": "Pridajte hostiteľa v Termix, aby ste mohli spúšťať útržky z domovskej obrazovky.",
-      "lastUsed": "Naposledy použité",
-      "failedToRunSnippet": "Nepodarilo sa spustiť útržok"
+      "lastUsed": "Naposledy použité"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "Tento útržok už neexistuje.",

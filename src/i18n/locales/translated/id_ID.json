@@ -2067,6 +2067,9 @@
         "row": "Baris",
         "keys": "Tombol",
         "sendsAKeyCode": "Mengirim kode tombol",
+        "key": "Kunci {{name}}",
+        "types": "Jenis {{text}}",
+        "runs": "Jalankan {{text}}",
         "stickyModifier": "Modifikasi lengket",
         "appAction": "Tindakan aplikasi",
         "tmuxPrefixThen": "Awalan tmux, lalu {{value}}"
@@ -3877,8 +3880,7 @@
       "loadingHosts": "Memuat host…",
       "noHostsAvailable": "Tidak ada host tersedia",
       "addAHostInTermix": "Tambahkan host di Termix untuk menjalankan cuplikan dari layar beranda Anda.",
-      "lastUsed": "Terakhir digunakan",
-      "failedToRunSnippet": "Gagal menjalankan cuplikan"
+      "lastUsed": "Terakhir digunakan"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "Cuplikan tersebut tidak lagi ada.",

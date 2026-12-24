@@ -2109,6 +2109,9 @@
         "row": "Eilutė",
         "keys": "Klavišai",
         "sendsAKeyCode": "Siunčia klavišo kodą",
+        "key": "Raktas {{name}}",
+        "types": "Tipai {{text}}",
+        "runs": "Vykdoma {{text}}",
         "stickyModifier": "Lipnus modifikatorius",
         "appAction": "Programėlės veiksmas",
         "tmuxPrefixThen": "tmux prefiksas, tada {{value}}"
@@ -3967,8 +3970,7 @@
       "loadingHosts": "Įkeliami serveriai…",
       "noHostsAvailable": "Nėra prieinamų serverių",
       "addAHostInTermix": "Pridėkite serverį Termix, kad galėtumėte paleisti komandas iš pagrindinio ekrano.",
-      "lastUsed": "Paskutinį kartą naudota",
-      "failedToRunSnippet": "Nepavyko paleisti komandos"
+      "lastUsed": "Paskutinį kartą naudota"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "Šios komandos nebėra.",

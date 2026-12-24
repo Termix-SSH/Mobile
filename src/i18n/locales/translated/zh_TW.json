@@ -2066,6 +2066,9 @@
         "row": "列",
         "keys": "按鍵",
         "sendsAKeyCode": "傳送按鍵碼",
+        "key": "金鑰 {{name}}",
+        "types": "類型 {{text}}",
+        "runs": "執行次數 {{text}}",
         "stickyModifier": "黏著式修飾鍵",
         "appAction": "應用程式動作",
         "tmuxPrefixThen": "tmux 前綴，然後 {{value}}"
@@ -3876,8 +3879,7 @@
       "loadingHosts": "正在載入主機…",
       "noHostsAvailable": "沒有可用的主機",
       "addAHostInTermix": "在 Termix 中新增主機，即可從主畫面執行程式碼片段。",
-      "lastUsed": "上次使用",
-      "failedToRunSnippet": "執行程式碼片段失敗"
+      "lastUsed": "上次使用"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "該程式碼片段已不存在。",

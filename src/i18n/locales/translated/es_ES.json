@@ -2095,6 +2095,9 @@
         "row": "Fila",
         "keys": "Teclas",
         "sendsAKeyCode": "Envía un código de tecla",
+        "key": "Clave {{name}}",
+        "types": "Tipos {{text}}",
+        "runs": "Ejecuciones {{text}}",
         "stickyModifier": "Modificador fijo",
         "appAction": "Acción de la aplicación",
         "tmuxPrefixThen": "Prefijo de tmux, luego {{value}}"
@@ -3937,8 +3940,7 @@
       "loadingHosts": "Cargando hosts…",
       "noHostsAvailable": "No hay hosts disponibles",
       "addAHostInTermix": "Añade un host en Termix para ejecutar fragmentos desde tu pantalla de inicio.",
-      "lastUsed": "Último uso",
-      "failedToRunSnippet": "Error al ejecutar el fragmento"
+      "lastUsed": "Último uso"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "Ese fragmento ya no existe.",

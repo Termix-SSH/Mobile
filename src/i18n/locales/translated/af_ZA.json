@@ -2081,6 +2081,9 @@
         "row": "Ry",
         "keys": "Sleutels",
         "sendsAKeyCode": "Stuur 'n sleutelkode",
+        "key": "Sleutel {{name}}",
+        "types": "Tipes {{text}}",
+        "runs": "Uitvoerings {{text}}",
         "stickyModifier": "Klewerige wysiger",
         "appAction": "Toep-handeling",
         "tmuxPrefixThen": "tmux voorvoegsel, dan {{value}}"
@@ -3907,8 +3910,7 @@
       "loadingHosts": "Laai gashere…",
       "noHostsAvailable": "Geen gashere beskikbaar nie",
       "addAHostInTermix": "Voeg 'n gasheer by in Termix om fragmente vanaf jou tuisskerm uit te voer.",
-      "lastUsed": "Laaste gebruik",
-      "failedToRunSnippet": "Kon nie fragment uitvoer nie"
+      "lastUsed": "Laaste gebruik"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "Daardie fragment bestaan nie meer nie.",

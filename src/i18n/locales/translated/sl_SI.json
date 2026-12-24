@@ -2109,6 +2109,9 @@
         "row": "Vrstica",
         "keys": "Tipke",
         "sendsAKeyCode": "Pošlje kodo tipke",
+        "key": "Ključ {{name}}",
+        "types": "Vrste {{text}}",
+        "runs": "Zažene {{text}}",
         "stickyModifier": "Lepljivi modifikator",
         "appAction": "Akcija aplikacije",
         "tmuxPrefixThen": "tmux prefiks, nato {{value}}"
@@ -3967,8 +3970,7 @@
       "loadingHosts": "Nalaganje gostiteljev…",
       "noHostsAvailable": "Ni na voljo gostiteljev",
       "addAHostInTermix": "Dodajte gostitelja v Termix, da boste lahko izvajali odlomke s domačega zaslona.",
-      "lastUsed": "Zadnja uporaba",
-      "failedToRunSnippet": "Izvajanje odlomka je spodletelo"
+      "lastUsed": "Zadnja uporaba"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "Tega odlomka ni več.",

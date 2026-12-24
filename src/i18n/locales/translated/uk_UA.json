@@ -2109,6 +2109,9 @@
         "row": "Рядок",
         "keys": "Кнопки",
         "sendsAKeyCode": "Надсилає код клавіші",
+        "key": "Ключ {{name}}",
+        "types": "Типи {{text}}",
+        "runs": "Запуски {{text}}",
         "stickyModifier": "Ліпкий модифікатор",
         "appAction": "Дія додатка",
         "tmuxPrefixThen": "префікс tmux, потім {{value}}"
@@ -3967,8 +3970,7 @@
       "loadingHosts": "Завантаження хостів…",
       "noHostsAvailable": "Хости недоступні",
       "addAHostInTermix": "Додайте хост у Termix, щоб виконувати фрагменти з головного екрана.",
-      "lastUsed": "Востаннє використано",
-      "failedToRunSnippet": "Не вдалося виконати фрагмент"
+      "lastUsed": "Востаннє використано"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "Цього фрагмента більше не існує.",

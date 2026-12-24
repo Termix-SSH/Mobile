@@ -2109,6 +2109,9 @@
         "row": "Ряд",
         "keys": "Клавиши",
         "sendsAKeyCode": "Отправляет код клавиши",
+        "key": "Ключ {{name}}",
+        "types": "Типы {{text}}",
+        "runs": "Запуски {{text}}",
         "stickyModifier": "Липкий модификатор",
         "appAction": "Действие приложения",
         "tmuxPrefixThen": "Префикс tmux, затем {{value}}"
@@ -3967,8 +3970,7 @@
       "loadingHosts": "Загрузка хостов…",
       "noHostsAvailable": "Доступных хостов нет",
       "addAHostInTermix": "Добавьте хост в Termix, чтобы запускать сниппеты с домашнего экрана.",
-      "lastUsed": "Последнее использование",
-      "failedToRunSnippet": "Не удалось выполнить сниппет"
+      "lastUsed": "Последнее использование"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "Этот сниппет больше не существует.",

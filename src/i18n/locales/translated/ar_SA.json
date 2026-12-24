@@ -2137,6 +2137,9 @@
         "row": "الصف",
         "keys": "المفاتيح",
         "sendsAKeyCode": "إرسال رمز مفتاح",
+        "key": "المفتاح {{name}}",
+        "types": "أنواع {{text}}",
+        "runs": "تشغيل {{text}}",
         "stickyModifier": "معدّل لاصق",
         "appAction": "إجراء التطبيق",
         "tmuxPrefixThen": "بادئة tmux، ثم {{value}}"
@@ -4027,8 +4030,7 @@
       "loadingHosts": "جاري تحميل الخوادم…",
       "noHostsAvailable": "لا توجد خوادم متاحة",
       "addAHostInTermix": "أضف خادمًا في Termix لتشغيل المقاطع من الشاشة الرئيسية.",
-      "lastUsed": "آخر استخدام",
-      "failedToRunSnippet": "فشل في تشغيل المقطع"
+      "lastUsed": "آخر استخدام"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "هذا المقطع لم يعد موجودًا.",

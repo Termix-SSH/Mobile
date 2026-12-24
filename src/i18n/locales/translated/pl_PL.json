@@ -2109,6 +2109,9 @@
         "row": "Wiersz",
         "keys": "Klawisze",
         "sendsAKeyCode": "Wysyła kod klawisza",
+        "key": "Klucz {{name}}",
+        "types": "Typy {{text}}",
+        "runs": "Wykonania {{text}}",
         "stickyModifier": "Lepki modyfikator",
         "appAction": "Akcja aplikacji",
         "tmuxPrefixThen": "Prefiks tmux, a następnie {{value}}"
@@ -3967,8 +3970,7 @@
       "loadingHosts": "Wczytywanie hostów…",
       "noHostsAvailable": "Brak dostępnych hostów",
       "addAHostInTermix": "Dodaj hosta w Termix, aby uruchamiać fragmenty z ekranu głównego.",
-      "lastUsed": "Ostatnio używane",
-      "failedToRunSnippet": "Nie udało się uruchomić fragmentu"
+      "lastUsed": "Ostatnio używane"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "Ten fragment już nie istnieje.",

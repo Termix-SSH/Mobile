@@ -2095,6 +2095,9 @@
         "row": "Rinda",
         "keys": "Taustiņi",
         "sendsAKeyCode": "Nosūta taustiņa kodu",
+        "key": "Atslēga {{name}}",
+        "types": "Tipi {{text}}",
+        "runs": "Izpildes {{text}}",
         "stickyModifier": "Līpīgs modifikators",
         "appAction": "Lietotnes darbība",
         "tmuxPrefixThen": "tmux prefikss, tad {{value}}"
@@ -3937,8 +3940,7 @@
       "loadingHosts": "Lādē resursdatorus…",
       "noHostsAvailable": "Nav pieejamu resursdatoru",
       "addAHostInTermix": "Lai izpildītu fragmentus no sākuma ekrāna, pievienojiet resursdatoru Termix.",
-      "lastUsed": "Pēdējā izmantošana",
-      "failedToRunSnippet": "Neizdevās izpildīt fragmentu"
+      "lastUsed": "Pēdējā izmantošana"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "Šis fragments vairs neeksistē.",

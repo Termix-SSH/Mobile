@@ -2095,6 +2095,9 @@
         "row": "Redak",
         "keys": "Tipke",
         "sendsAKeyCode": "Šalje kod tipke",
+        "key": "Ključ {{name}}",
+        "types": "Vrste {{text}}",
+        "runs": "Izvršavanja {{text}}",
         "stickyModifier": "Ljepljivi modifikator",
         "appAction": "Akcija aplikacije",
         "tmuxPrefixThen": "tmux prefiks, zatim {{value}}"
@@ -3937,8 +3940,7 @@
       "loadingHosts": "Učitavanje poslužitelja…",
       "noHostsAvailable": "Nema dostupnih poslužitelja",
       "addAHostInTermix": "Dodaj poslužitelj u Termix da pokrećeš isječke s početnog ekrana.",
-      "lastUsed": "Zadnje korišteno",
-      "failedToRunSnippet": "Nije moguće pokrenuti isječak"
+      "lastUsed": "Zadnje korišteno"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "Taj isječak više ne postoji.",

@@ -2081,6 +2081,9 @@
         "row": "Ред",
         "keys": "Клавиши",
         "sendsAKeyCode": "Изпраща код на клавиш",
+        "key": "Ключ {{name}}",
+        "types": "Видове {{text}}",
+        "runs": "Изпълнения {{text}}",
         "stickyModifier": "Лепкав модификатор",
         "appAction": "Действие на приложението",
         "tmuxPrefixThen": "tmux префикс, след това {{value}}"
@@ -3907,8 +3910,7 @@
       "loadingHosts": "Зареждане на хостовете…",
       "noHostsAvailable": "Няма налични хостове",
       "addAHostInTermix": "Добавете хост в Termix, за да изпълнявате фрагменти от началния екран.",
-      "lastUsed": "Последно използван",
-      "failedToRunSnippet": "Неуспешно изпълнение на фрагмент"
+      "lastUsed": "Последно използван"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "Този фрагмент вече не съществува.",

@@ -2095,6 +2095,9 @@
         "row": "Ред",
         "keys": "Тастери",
         "sendsAKeyCode": "Шаље код тастера",
+        "key": "Кључ {{name}}",
+        "types": "Типови {{text}}",
+        "runs": "Извршења {{text}}",
         "stickyModifier": "Лепљиви модификатор",
         "appAction": "Акција апликације",
         "tmuxPrefixThen": "tmux префикс, затим {{value}}"
@@ -3937,8 +3940,7 @@
       "loadingHosts": "Учитавање хостова…",
       "noHostsAvailable": "Нема доступних хостова",
       "addAHostInTermix": "Додајте хост у Termix да бисте покретали фрагменте са почетног екрана.",
-      "lastUsed": "Последњи пут коришћено",
-      "failedToRunSnippet": "Није могуће покренути фрагмент"
+      "lastUsed": "Последњи пут коришћено"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "Тај фрагмент више не постоји.",

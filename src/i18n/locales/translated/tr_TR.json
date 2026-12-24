@@ -2081,6 +2081,9 @@
         "row": "Satır",
         "keys": "Tuşlar",
         "sendsAKeyCode": "Tuş kodu gönderir",
+        "key": "Anahtar {{name}}",
+        "types": "Türler {{text}}",
+        "runs": "Çalıştırma {{text}}",
         "stickyModifier": "Yapışkan değiştirici",
         "appAction": "Uygulama eylemi",
         "tmuxPrefixThen": "tmux öneki, ardından {{value}}"
@@ -3907,8 +3910,7 @@
       "loadingHosts": "Sunucular yükleniyor…",
       "noHostsAvailable": "Kullanılabilir sunucu yok",
       "addAHostInTermix": "Ana ekranınızdan komut parçalarını çalıştırmak için Termix'e bir sunucu ekleyin.",
-      "lastUsed": "Son kullanım",
-      "failedToRunSnippet": "Komut parçası çalıştırılamadı"
+      "lastUsed": "Son kullanım"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "Bu komut parçası artık mevcut değil.",

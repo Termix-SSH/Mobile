@@ -2095,6 +2095,9 @@
         "row": "Linha",
         "keys": "Teclas",
         "sendsAKeyCode": "Envia um código de tecla",
+        "key": "Chave {{name}}",
+        "types": "Tipos {{text}}",
+        "runs": "Execuções {{text}}",
         "stickyModifier": "Modificador fixo",
         "appAction": "Ação da aplicação",
         "tmuxPrefixThen": "Prefixo tmux, depois {{value}}"
@@ -3937,8 +3940,7 @@
       "loadingHosts": "A carregar servidores…",
       "noHostsAvailable": "Nenhum servidor disponível",
       "addAHostInTermix": "Adicione um servidor no Termix para executar snippets a partir do ecrã inicial.",
-      "lastUsed": "Última utilização",
-      "failedToRunSnippet": "Falha ao executar snippet"
+      "lastUsed": "Última utilização"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "Esse snippet já não existe.",

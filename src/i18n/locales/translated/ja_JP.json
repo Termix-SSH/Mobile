@@ -2067,6 +2067,9 @@
         "row": "行",
         "keys": "キー",
         "sendsAKeyCode": "キーコードを送信",
+        "key": "キー {{name}}",
+        "types": "タイプ {{text}}",
+        "runs": "実行回数 {{text}}",
         "stickyModifier": "スティッキー修飾キー",
         "appAction": "アプリアクション",
         "tmuxPrefixThen": "tmux プレフィックス、その後 {{value}}"
@@ -3877,8 +3880,7 @@
       "loadingHosts": "ホストを読み込んでいます…",
       "noHostsAvailable": "利用可能なホストがありません",
       "addAHostInTermix": "ホーム画面からスニペットを実行するには、Termix にホストを追加してください。",
-      "lastUsed": "最終使用",
-      "failedToRunSnippet": "スニペットの実行に失敗しました"
+      "lastUsed": "最終使用"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "そのスニペットはもう存在しません。",

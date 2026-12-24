@@ -2095,6 +2095,9 @@
         "row": "Riga",
         "keys": "Tasti",
         "sendsAKeyCode": "Invia un codice tasto",
+        "key": "Chiave {{name}}",
+        "types": "Tipi {{text}}",
+        "runs": "Esecuzioni {{text}}",
         "stickyModifier": "Modificatore sticky",
         "appAction": "Azione app",
         "tmuxPrefixThen": "Prefisso tmux, poi {{value}}"
@@ -3937,8 +3940,7 @@
       "loadingHosts": "Caricamento host…",
       "noHostsAvailable": "Nessun host disponibile",
       "addAHostInTermix": "Aggiungi un host in Termix per eseguire snippet dalla schermata home.",
-      "lastUsed": "Ultimo utilizzo",
-      "failedToRunSnippet": "Esecuzione snippet non riuscita"
+      "lastUsed": "Ultimo utilizzo"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "Questo snippet non esiste più.",

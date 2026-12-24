@@ -2081,6 +2081,9 @@
         "row": "Sor",
         "keys": "Billentyűk",
         "sendsAKeyCode": "Billentyűkód küldése",
+        "key": "Kulcs {{name}}",
+        "types": "Típusok {{text}}",
+        "runs": "Futtatások {{text}}",
         "stickyModifier": "Ragadós módosító",
         "appAction": "Alkalmazás művelet",
         "tmuxPrefixThen": "tmux prefix, majd {{value}}"
@@ -3907,8 +3910,7 @@
       "loadingHosts": "Hostok betöltése…",
       "noHostsAvailable": "Nincs elérhető host",
       "addAHostInTermix": "Adj hozzá egy hostot a Termixben, hogy a kódleteket a kezdőképernyőről futtasd.",
-      "lastUsed": "Utoljára használt",
-      "failedToRunSnippet": "Nem sikerült futtatni a kódletet"
+      "lastUsed": "Utoljára használt"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "Ez a kódlet már nem létezik.",

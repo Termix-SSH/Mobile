@@ -2081,6 +2081,9 @@
         "row": "Rad",
         "keys": "Taster",
         "sendsAKeyCode": "Sender en tastekode",
+        "key": "Nøkkel {{name}}",
+        "types": "Typer {{text}}",
+        "runs": "Kjøringer {{text}}",
         "stickyModifier": "Klistret modifikator",
         "appAction": "App-handling",
         "tmuxPrefixThen": "tmux-prefix, deretter {{value}}"
@@ -3907,8 +3910,7 @@
       "loadingHosts": "Laster inn verter…",
       "noHostsAvailable": "Ingen verter tilgjengelige",
       "addAHostInTermix": "Legg til en vert i Termix for å kjøre utdrag fra startsiden din.",
-      "lastUsed": "Sist brukt",
-      "failedToRunSnippet": "Kunne ikke kjøre utdraget"
+      "lastUsed": "Sist brukt"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "Utdraget finnes ikke lenger.",

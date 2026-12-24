@@ -2081,6 +2081,9 @@
         "row": "Rida",
         "keys": "Klahvid",
         "sendsAKeyCode": "Saadab klahvkoodi",
+        "key": "Võti {{name}}",
+        "types": "Tüübid {{text}}",
+        "runs": "Käivitused {{text}}",
         "stickyModifier": "Kleepuv modifikaator",
         "appAction": "Rakenduse tegevus",
         "tmuxPrefixThen": "tmux eesliide, siis {{value}}"
@@ -3907,8 +3910,7 @@
       "loadingHosts": "Laadin hoste…",
       "noHostsAvailable": "Hoste pole saadaval",
       "addAHostInTermix": "Lisa Termixis host, et käivitada lõike avalehelt.",
-      "lastUsed": "Viimati kasutatud",
-      "failedToRunSnippet": "Lõigu käivitamine ebaõnnestus"
+      "lastUsed": "Viimati kasutatud"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "Seda lõiku ei eksisteeri enam.",

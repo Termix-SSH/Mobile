@@ -2081,6 +2081,9 @@
         "row": "Rad",
         "keys": "Tangenter",
         "sendsAKeyCode": "Skickar en tangentkod",
+        "key": "Nyckel {{name}}",
+        "types": "Typer {{text}}",
+        "runs": "Körningar {{text}}",
         "stickyModifier": "Klistrig modifierare",
         "appAction": "Appåtgärd",
         "tmuxPrefixThen": "tmux-prefix, sedan {{value}}"
@@ -3907,8 +3910,7 @@
       "loadingHosts": "Laddar värdar…",
       "noHostsAvailable": "Inga värdar tillgängliga",
       "addAHostInTermix": "Lägg till en värd i Termix för att köra kodsnuttar från startsidan.",
-      "lastUsed": "Senast använd",
-      "failedToRunSnippet": "Misslyckades med att köra kodsnutt"
+      "lastUsed": "Senast använd"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "Den kodsnutten finns inte längre.",

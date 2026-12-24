@@ -2081,6 +2081,9 @@
         "row": "Rivi",
         "keys": "Näppäimet",
         "sendsAKeyCode": "Lähettää näppäinkoodin",
+        "key": "Avain {{name}}",
+        "types": "Tyypit {{text}}",
+        "runs": "Suorituksia {{text}}",
         "stickyModifier": "Tarttuva muokkausnäppäin",
         "appAction": "Sovellustoiminto",
         "tmuxPrefixThen": "tmux-etuliite, sitten {{value}}"
@@ -3907,8 +3910,7 @@
       "loadingHosts": "Ladataan palvelimia…",
       "noHostsAvailable": "Palvelimia ei saatavilla",
       "addAHostInTermix": "Lisää palvelin Termixiin, jotta voit suorittaa komentosnippettejä aloitusnäytöltä.",
-      "lastUsed": "Viimeksi käytetty",
-      "failedToRunSnippet": "Komentosnipetin suoritus epäonnistui"
+      "lastUsed": "Viimeksi käytetty"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "Tätä komentosnippetiä ei enää ole olemassa.",

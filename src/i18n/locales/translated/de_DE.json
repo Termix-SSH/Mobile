@@ -2081,6 +2081,9 @@
         "row": "Reihe",
         "keys": "Tasten",
         "sendsAKeyCode": "Sendet einen Tastencode",
+        "key": "Schlüssel {{name}}",
+        "types": "Typen {{text}}",
+        "runs": "Ausführungen {{text}}",
         "stickyModifier": "Haftender Modifikator",
         "appAction": "App-Aktion",
         "tmuxPrefixThen": "tmux-Präfix, dann {{value}}"
@@ -3907,8 +3910,7 @@
       "loadingHosts": "Hosts werden geladen…",
       "noHostsAvailable": "Keine Hosts verfügbar",
       "addAHostInTermix": "Füge einen Host in Termix hinzu, um Snippets vom Startbildschirm aus auszuführen.",
-      "lastUsed": "Zuletzt verwendet",
-      "failedToRunSnippet": "Snippet konnte nicht ausgeführt werden"
+      "lastUsed": "Zuletzt verwendet"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "Dieses Snippet existiert nicht mehr.",

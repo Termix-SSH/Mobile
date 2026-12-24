@@ -2081,6 +2081,9 @@
         "row": "Σειρά",
         "keys": "Πλήκτρα",
         "sendsAKeyCode": "Στέλνει κωδικό πλήκτρου",
+        "key": "Κλειδί {{name}}",
+        "types": "Τύποι {{text}}",
+        "runs": "Εκτελέσεις {{text}}",
         "stickyModifier": "Ενδεικτικό modifier",
         "appAction": "Ενέργεια εφαρμογής",
         "tmuxPrefixThen": "Πρόθεμα tmux, στη συνέχεια {{value}}"
@@ -3907,8 +3910,7 @@
       "loadingHosts": "Φόρτωση διακομιστών…",
       "noHostsAvailable": "Δεν υπάρχουν διαθέσιμοι διακομιστές",
       "addAHostInTermix": "Προσθέστε έναν διακομιστή στο Termix για να εκτελείτε αποσπάσματα από την αρχική οθόνη.",
-      "lastUsed": "Τελευταία χρήση",
-      "failedToRunSnippet": "Αποτυχία εκτέλεσης αποσπάσματος"
+      "lastUsed": "Τελευταία χρήση"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "Αυτό το απόσπασμα δεν υπάρχει πλέον.",

@@ -2066,6 +2066,9 @@
         "row": "行",
         "keys": "按键",
         "sendsAKeyCode": "发送按键代码",
+        "key": "密钥 {{name}}",
+        "types": "类型 {{text}}",
+        "runs": "运行次数 {{text}}",
         "stickyModifier": "粘滞修饰键",
         "appAction": "应用操作",
         "tmuxPrefixThen": "tmux 前缀，然后 {{value}}"
@@ -3876,8 +3879,7 @@
       "loadingHosts": "正在加载主机…",
       "noHostsAvailable": "没有可用的主机",
       "addAHostInTermix": "在 Termix 中添加主机，以便从主屏幕运行代码片段。",
-      "lastUsed": "上次使用",
-      "failedToRunSnippet": "运行代码片段失败"
+      "lastUsed": "上次使用"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "该代码片段已不存在。",

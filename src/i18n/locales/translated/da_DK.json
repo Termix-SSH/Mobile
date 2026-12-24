@@ -2081,6 +2081,9 @@
         "row": "Række",
         "keys": "Taster",
         "sendsAKeyCode": "Sender en tastekode",
+        "key": "Nøgle {{name}}",
+        "types": "Typer {{text}}",
+        "runs": "Kører {{text}}",
         "stickyModifier": "Sticky-modifikator",
         "appAction": "App-handling",
         "tmuxPrefixThen": "tmux-præfiks, derefter {{value}}"
@@ -3907,8 +3910,7 @@
       "loadingHosts": "Indlæser værter…",
       "noHostsAvailable": "Ingen værter tilgængelige",
       "addAHostInTermix": "Tilføj en vært i Termix for at køre uddrag fra din startskærm.",
-      "lastUsed": "Sidst brugt",
-      "failedToRunSnippet": "Kunne ikke køre uddrag"
+      "lastUsed": "Sidst brugt"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "Det uddrag findes ikke længere.",
