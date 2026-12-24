@@ -1,4 +1,4 @@
-// The Termix host file: what Plugin-Import-Export reads and writes, so a file
+// The Termix host file: what core's import and export reads and writes, so a file
 // from the web app imports here and the other way round.
 import type { Credential, SSHHost } from "@/types";
 import { t } from "@/i18n";

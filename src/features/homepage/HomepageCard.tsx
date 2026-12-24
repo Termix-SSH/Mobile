@@ -11,7 +11,7 @@ import { widgetType } from "./widgets";
 import { t } from "@/i18n";
 
 export const PLUGIN_ID = "homepage";
-/** The instance key of the plugin's own service links. */
+/** The instance key of the Homepage's own service links. */
 export const LINKS_INSTANCE = "links";
 
 const LINKS_ITEM: HomepageItem = {

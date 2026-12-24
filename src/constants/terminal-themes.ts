@@ -1,5 +1,5 @@
-// Copied from Plugin-SSH-Terminal src/frontend/look/terminal-themes.ts so the
-// phone shows the same terminal themes as Termix. A test checks the copy.
+// Copied from core's src/ui/features/ssh-terminal/look/theme-palettes.ts so the
+// phone has the same terminal themes. tests/core-copies.test.ts keeps them the same.
 
 export interface TerminalThemeColors {
   background: string;

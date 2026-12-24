@@ -1,7 +1,7 @@
 import { t } from "@/i18n";
 
 /**
- * Accounts mirror the desktop accounts in Plugin-Sync: "This device" works on
+ * Accounts mirror the desktop app's accounts: "This device" works on
  * its own, and each linked server is its own account with its own data.
  */
 export const LOCAL_ACCOUNT_ID = "local";

@@ -1,6 +1,6 @@
 import { plainStore } from "@/core/storage/kv";
 
-// Port of Plugin-File-Manager's lib/path-history.ts, kept per host on the phone.
+// Folders opened before, kept per host on the phone.
 
 export interface PathEntry {
   path: string;

@@ -1,25 +1,4 @@
-// Ported from Plugin-SSH-Terminal's useCommandTracker so the phone keeps
-// and skips the same commands as the web terminal.
-
-const SENSITIVE_PATTERNS = [
-  /\bpassw(or)?d\b/i,
-  /\bsecret\b/i,
-  /\btoken\b/i,
-  /\bapi.?key\b/i,
-  /\bPASS(WORD)?=/i,
-  /\bAWS_SECRET/i,
-  /\bmysql\b.*-p/i,
-  /\bsudo\s+-S\b/,
-  /\bhtpasswd\b/i,
-  /\bsshpass\b/i,
-  /\bcurl\b.*-u\s/i,
-  /\bexport\b.*(?:PASSWORD|SECRET|TOKEN|KEY)=/i,
-];
-
-/** Lines that look like they hold a secret are never saved. */
-export function isSensitiveCommand(command: string): boolean {
-  return SENSITIVE_PATTERNS.some((p) => p.test(command));
-}
+import { historySkipReason } from "@/core/command-secrets";
 
 type EscapeState = "none" | "esc" | "csi" | "ss3";
 
@@ -34,7 +13,7 @@ function nextEscapeState(state: EscapeState, code: number): EscapeState {
 }
 
 export interface TrackerOptions {
-  /** A line was submitted; `save` is false for lines that look secret. */
+  /** A line was submitted; `save` is false for one the history leaves out. */
   onSubmit: (line: string, save: boolean) => void;
   /** True while the terminal waits for a password, so the line is dropped. */
   isPasswordInput?: () => boolean;
@@ -42,8 +21,7 @@ export interface TrackerOptions {
 
 /**
  * Follows what is typed on the current shell line from the bytes sent to
- * the host. It can't see the shell's own editing, so it is a best guess,
- * like the web terminal's.
+ * the host. It can't see the shell's own editing, so it is a best guess.
  */
 export class CommandLineTracker {
   private line = "";
@@ -85,12 +63,12 @@ export class CommandLineTracker {
         continue;
       }
       if (code === 13 || code === 10) {
-        const command = next.trim();
+        const typed = next;
+        const command = typed.trim();
         next = "";
-        if (this.options.isPasswordInput?.()) continue;
-        if (command) this.last = command;
-        if (command)
-          this.options.onSubmit(command, !isSensitiveCommand(command));
+        if (!command || this.options.isPasswordInput?.()) continue;
+        this.last = command;
+        this.options.onSubmit(command, historySkipReason(typed) === null);
         continue;
       }
       if (code === 8 || code === 127) {

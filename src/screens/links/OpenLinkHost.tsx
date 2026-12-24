@@ -83,8 +83,9 @@ export function OpenLinkHost() {
           openTab("/(tabs)/hosts");
           return;
         }
-        if (link.type) navigateToSessions(host, link.type);
-        else navigateToSessions(host);
+        await (link.type
+          ? navigateToSessions(host, link.type)
+          : navigateToSessions(host));
       } catch {
         toast.error(t("links.openLinkHost.couldNotOpenThatHost"));
       }

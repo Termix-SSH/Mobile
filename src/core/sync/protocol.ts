@@ -1,5 +1,5 @@
 /**
- * Plugin-Sync's /sync/v2 protocol, as the server speaks it. See
+ * The /sync/v2 protocol, as the server speaks it. See
  * Termix/src/backend/features/sync (protocol.ts, server-routes.ts).
  */
 

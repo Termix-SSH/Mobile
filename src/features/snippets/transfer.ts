@@ -1,4 +1,4 @@
-// Snippet files, in the same JSON Plugin-Snippets exports and imports.
+// Snippet files, in the same JSON the web app exports and imports.
 import type { DataRepositories } from "@/core/data/types";
 import type { Snippet, SnippetFolder } from "@/types";
 import { t } from "@/i18n";

@@ -138,3 +138,23 @@ test("a prompt at the end of a big colored chunk is still seen", () => {
   w.feed("\x1b[32mlog line\x1b[0m\r\n".repeat(500) + "Password: ");
   expect(offers).toHaveLength(1);
 });
+
+test("a prompt that shows stars is still a password prompt", () => {
+  const { w } = watcher();
+  w.feed("[sudo] password for luke: ");
+  for (let i = 0; i < 8; i++) w.feed("*");
+  w.feed("\b \b");
+  expect(w.atPasswordPrompt()).toBe(true);
+  w.line("[sudo] password for luke: ********");
+  expect(w.atPasswordPrompt()).toBe(true);
+});
+
+test("typing after an offer is still at the prompt, an answered one is not", () => {
+  const { w, offers } = watcher();
+  w.feed("Password: ");
+  w.feed("*");
+  expect(offers).toHaveLength(1);
+  expect(w.atPasswordPrompt()).toBe(true);
+  w.feed("\r\nroot@box:~# ");
+  expect(w.atPasswordPrompt()).toBe(false);
+});

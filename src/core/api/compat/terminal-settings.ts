@@ -4,7 +4,7 @@ import type { TerminalConfig } from "@/types";
 /**
  * The ssh-terminal host settings the phone uses, mapped to and from the
  * `terminalConfig` shape the terminal reads. Same keys and types as
- * Plugin-SSH-Terminal's shared/terminal-settings.ts.
+ * core's src/types/ssh-terminal/terminal-settings.ts.
  */
 
 // Host only behavior, always taken from the host.

@@ -2082,6 +2082,9 @@
         "row": "Row",
         "keys": "Keys",
         "sendsAKeyCode": "Sends a key code",
+        "key": "Key {{name}}",
+        "types": "Types {{text}}",
+        "runs": "Runs {{text}}",
         "stickyModifier": "Sticky modifier",
         "appAction": "App action",
         "tmuxPrefixThen": "tmux prefix, then {{value}}"
