@@ -13,6 +13,11 @@ import {
   typedFactor,
   verifySecondFactor,
 } from "@/core/accounts/link/login";
+import {
+  currentChallenge,
+  endFlow,
+  startFlow,
+} from "@/core/accounts/link/flow";
 import { optionsFromMethods, readSignIn } from "@/core/accounts/link/methods";
 
 type Route = (init: RequestInit) => {
@@ -252,6 +257,24 @@ test("redirect logins get their address, old servers use the old route", async (
   expect(browserSignInUrl(client, "abc12345")).toBe(
     `https://t.example/?return_to=${encodeURIComponent(`${APP_CALLBACK_URL}/abc12345`)}`,
   );
+});
+
+test("redirect logins send the open sign in's challenge", async () => {
+  const flow = await startFlow();
+  const challenge = await currentChallenge();
+  expect(challenge).toMatch(/^[A-Za-z0-9_-]{43}$/);
+  const { client, seen } = fakeClient({
+    "/users/auth/oidc/start": json({ redirectUrl: "https://idp/x" }),
+  });
+  await redirectStartUrl(
+    client,
+    { kind: "redirect", methodId: "oidc", label: "SSO" },
+    flow,
+  );
+  const query = new URLSearchParams(seen[0].path.split("?")[1]);
+  expect(query.get("appCallbackUrl")).toBe(`${APP_CALLBACK_URL}/${flow}`);
+  expect(query.get("appChallenge")).toBe(challenge);
+  await endFlow();
 });
 
 test("the login page gets the app's challenge and sends back a code", async () => {

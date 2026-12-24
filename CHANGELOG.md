@@ -137,6 +137,7 @@
 - A termix-mobile://open link that can't open its host says so
 - English can be picked as the app's language on a phone set to another one
 - Files through the server stay connected. The session was closed again as soon as it opened
+- Single sign on works with servers since Termix 26.12.1, which said the app had to be updated
 
 ## 2.1.0
 
