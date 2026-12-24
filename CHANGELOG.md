@@ -93,6 +93,7 @@
 - On iPhone and iPad the keyboard is dark in a dark app theme and light in a light one
 - On iPhone and iPad local data sits in a folder that phone backups leave out, and its size shows in Settings
 - Tablets: opening or closing a panel beside a tab no longer restarts the open terminals
+- iPhone: VoiceOver can reach the items in menus
 
 ## 2.1.0
 

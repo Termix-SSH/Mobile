@@ -1,5 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { Modal, Pressable, ScrollView, View } from "react-native";
+import {
+  Modal,
+  Platform,
+  Pressable,
+  ScrollView,
+  StyleSheet,
+  View,
+} from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { CheckIcon, KebabHorizontalIcon, type IconComponent } from "@/ui/icons";
 import { useWindowInfo } from "@/utils/window-class";
@@ -22,6 +29,8 @@ export type MenuItem = {
   disabled?: boolean;
   /** Marked as the current choice. */
   checked?: boolean;
+  /** Opens a system screen, like the file picker or the share sheet. */
+  system?: boolean;
   /** Starts a new group, with a line above it. */
   separated?: boolean;
 };
@@ -201,6 +210,9 @@ export function ContextMenu({
   const win = useWindowInfo();
   const insets = useSafeAreaInsets();
   const open = at !== null;
+  // iOS drops a system screen opened while the menu's modal is still up, so
+  // such an item runs once the modal is gone.
+  const [waiting, setWaiting] = useState<MenuItem | null>(null);
   const closeRef = useRef(onClose);
   useEffect(() => {
     closeRef.current = onClose;
@@ -235,17 +247,26 @@ export function ContextMenu({
 
   return (
     <Modal
-      visible={open}
+      visible={open && !waiting}
+      onDismiss={() => {
+        if (!waiting) return;
+        setWaiting(null);
+        onClose();
+        waiting.onPress();
+      }}
       transparent
       animationType="none"
       onRequestClose={onClose}
       statusBarTranslucent
     >
-      <Pressable
-        style={{ flex: 1 }}
-        onPress={onClose}
-        accessibilityLabel={t("ui.contextMenu.closeMenu")}
-      >
+      <View style={{ flex: 1 }}>
+        {/* Beside the menu, not around it: iOS reads a pressable and all it
+            holds as one element, and the items can't be reached. */}
+        <Pressable
+          style={StyleSheet.absoluteFill}
+          onPress={onClose}
+          accessibilityLabel={t("ui.contextMenu.closeMenu")}
+        />
         <View
           style={{
             position: "absolute",
@@ -258,12 +279,16 @@ export function ContextMenu({
           <MenuPanel
             items={items}
             onPick={(item) => {
+              if (item.system && Platform.OS === "ios") {
+                setWaiting(item);
+                return;
+              }
               onClose();
               item.onPress();
             }}
           />
         </View>
-      </Pressable>
+      </View>
     </Modal>
   );
 }

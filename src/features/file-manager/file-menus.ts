@@ -68,6 +68,7 @@ export function itemMenu(
     },
     !folder && {
       id: "openWith",
+      system: true,
       icon: LinkExternalIcon,
       label: tr("fileManager.openWith"),
       onPress: () => on.openWith(entry),
@@ -82,6 +83,7 @@ export function itemMenu(
     },
     !folder && {
       id: "share",
+      system: true,
       icon: ShareAndroidIcon,
       label: tr("fileManager.share"),
       onPress: () => on.share(entry),
@@ -180,6 +182,7 @@ export function addMenu(on: {
     },
     {
       id: "upload",
+      system: true,
       icon: UploadIcon,
       label: tr("fileManager.uploadFiles"),
       onPress: on.upload,

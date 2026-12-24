@@ -1,5 +1,11 @@
-import { act, fireEvent, render, screen } from "@testing-library/react-native";
-import { Linking, StyleSheet, View } from "react-native";
+import {
+  act,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react-native";
+import { Linking, Modal, StyleSheet, View } from "react-native";
 import {
   ActionRow,
   AdvancedBlock,
@@ -376,6 +382,40 @@ describe("floats", () => {
     expect(
       JSON.stringify(screen.toJSON()).match(/w-4 shrink-0 items-center/g),
     ).toHaveLength(2);
+  });
+
+  it("menu items are beside the backdrop, and a system one waits", async () => {
+    const pick = jest.fn();
+    // The mock drops a hidden modal, so keep what it was last given.
+    let dismissed: (() => void) | undefined;
+    const proto = Modal.prototype as unknown as {
+      render: () => React.ReactNode;
+      props: { onDismiss?: () => void };
+    };
+    const original = proto.render;
+    const spy = jest.spyOn(proto, "render").mockImplementation(function (
+      this: typeof proto,
+    ) {
+      dismissed = this.props.onDismiss;
+      return original.call(this);
+    });
+    await render(
+      <MenuButton
+        label="add"
+        items={[{ id: "u", label: "Upload", system: true, onPress: pick }]}
+      />,
+    );
+    await fireEvent.press(screen.getByLabelText("add"), {
+      nativeEvent: { pageX: 10, pageY: 10 },
+    });
+    // iOS reads an element and all it holds as one.
+    const backdrop = screen.getByLabelText("Close menu");
+    expect(within(backdrop).queryByText("Upload")).toBeNull();
+    await fireEvent.press(screen.getByText("Upload"));
+    expect(pick).not.toHaveBeenCalled();
+    await act(async () => dismissed?.());
+    expect(pick).toHaveBeenCalledTimes(1);
+    spy.mockRestore();
   });
 
   it("a sheet and a popover close", async () => {
