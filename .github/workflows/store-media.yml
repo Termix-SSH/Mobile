@@ -135,7 +135,8 @@ jobs:
 
   android:
     name: Capture Android
-    if: inputs.media != 'video'
+    # The Live Activity is only on the iPhone (PREVIEW_IPHONE in store/devices.ts).
+    if: ${{ inputs.media != 'video' && inputs.only != 'live-activity' }}
     runs-on: blacksmith-8vcpu-ubuntu-2404
     permissions:
       contents: read
