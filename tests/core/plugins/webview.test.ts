@@ -5,7 +5,6 @@ import {
   framePlugin,
   framePlugins,
   hostAllows,
-  translate,
   viewLabel,
 } from "@/core/plugins/webview";
 
@@ -347,9 +346,6 @@ test("labels and strings", () => {
     ],
   };
   expect(viewLabel(two, two.views[0])).toBe("Proxmox stats");
-  expect(translate({ nav: { main: "Inbox" } }, "nav.main")).toBe("Inbox");
-  expect(translate({ nav: {} }, "nav.main")).toBeNull();
-  expect(translate(undefined, "nav.main")).toBeNull();
 });
 
 test("a web view plugin carries its engine.api check", () => {

@@ -217,17 +217,3 @@ export function viewLabel(plugin: FramePlugin, view: FrameView): string {
   const words = view.view.replace(/[-_]+/g, " ").trim();
   return words.charAt(0).toUpperCase() + words.slice(1);
 }
-
-/** Looks a key up in a plugin's locale file, nested by dots. */
-export function translate(
-  strings: Record<string, unknown> | undefined,
-  key: string | undefined,
-): string | null {
-  if (!strings || !key) return null;
-  let node: unknown = strings;
-  for (const part of key.split(".")) {
-    if (!node || typeof node !== "object") return null;
-    node = (node as Record<string, unknown>)[part];
-  }
-  return typeof node === "string" ? node : null;
-}

@@ -173,7 +173,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Sign in to Termix",
-      "faceUnlock": "face unlock"
+      "faceUnlock": "face unlock",
+      "fingerprint": "fingerprint"
     }
   },
   "api": {
@@ -196,7 +197,6 @@
       "conflictTheResourceAlreadyExists": "Conflict. The resource already exists or is in use.",
       "validationErrorPleaseCheckYour": "Validation error. Please check your input and try again.",
       "serverErrorOccurredPleaseTry": "Server error occurred. Please try again later.",
-      "sslCertificateVerificationFailed": "SSL certificate verification failed.",
       "networkErrorPleaseCheckYour": "Network error. Please check your connection and try again.",
       "failedTo": "Failed to {{operation}}",
       "unknownError": "Unknown error",
@@ -830,7 +830,8 @@
       "connected": "Connected",
       "retrying": "Retrying",
       "waiting": "Waiting",
-      "failed": "Failed"
+      "failed": "Failed",
+      "starting": "Starting"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "No tunnels yet. Add one to forward a port from the endpoint host to this host.",
@@ -1141,7 +1142,6 @@
       "discardChanges": "Discard changes?",
       "hasChangesThatAreNot": "{{name}} has changes that are not saved.",
       "discard": "Discard",
-      "readOnly": "{{path}} | read only",
       "find": "Find",
       "smallerText": "Smaller text",
       "biggerText": "Bigger text",
@@ -2299,7 +2299,9 @@
     "theServerSessionEndedThis": "The server session ended. This is a new shell.",
     "termixWasClosedSoThe": "Termix was closed, so the old shell ended. This is a new shell.",
     "theConnectionDroppedAndThe": "The connection dropped and the old shell ended. This is a new shell.",
-    "disconnectedFrom": "Disconnected from {{hostName}}"
+    "disconnectedFrom": "Disconnected from {{hostName}}",
+    "tmuxNotInstalled": "tmux is not installed on this host",
+    "noTmuxWindows": "No tmux windows found"
   },
   "totp": {
     "register": {

@@ -70,10 +70,16 @@ export function SnippetTransferSheet({
   };
 
   const copy = async () => {
-    const text = await exportText();
-    if (!text) return;
-    await Clipboard.setStringAsync(text);
-    toast.success(t("snippets.snippetTransferSheet.copiedToTheClipboard"));
+    try {
+      const text = await exportText();
+      if (!text) return;
+      await Clipboard.setStringAsync(text);
+      toast.success(t("snippets.snippetTransferSheet.copiedToTheClipboard"));
+    } catch (e: any) {
+      toast.error(
+        e?.message || t("snippets.snippetTransferSheet.couldNotMakeTheFile"),
+      );
+    }
   };
 
   const importText = async (text: string) => {

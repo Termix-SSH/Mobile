@@ -198,7 +198,7 @@ export function useShellStartup({
         .catch(() => null);
       if (found?.exitCode === 127) {
         if (await attachLocalScreen()) return;
-        showToast.info("tmux is not installed on this host");
+        showToast.info(t("terminal.tmuxNotInstalled"));
       } else if (found) {
         const sessions = parseSessions(found.stdout);
         const plan = planTmuxAttach(sessions.length);

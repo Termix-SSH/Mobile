@@ -64,12 +64,8 @@ const METRIC_KEEP_MS = 7 * 24 * 60 * 60_000;
 const notFound = (what: string) =>
   new AppError(tr("data.local.thatNoLongerExists", { what }), "NOT_FOUND");
 
-/** Shared copies come from the server and only their owner can change them. */
-/**
- * Refuses a parent host that is missing, shared, the host itself or one of
- * its own sub-hosts, like core's host-parent-validation.
- */
-function checkParent(d: LocalDb, hostId: number | null, parentHostId: number) {
+/** Every host's parent and owner, by id. */
+function parentLinks(d: LocalDb) {
   const links = d
     .select({
       id: hosts.id,
@@ -78,7 +74,18 @@ function checkParent(d: LocalDb, hostId: number | null, parentHostId: number) {
     })
     .from(hosts)
     .all();
-  const byId = new Map(links.map((link) => [link.id, link]));
+  return new Map(links.map((link) => [link.id, link]));
+}
+
+/**
+ * Refuses a parent host that is missing, shared, the host itself or one of
+ * its own sub-hosts, like core's host-parent-validation.
+ */
+function checkParent(
+  byId: ReturnType<typeof parentLinks>,
+  hostId: number | null,
+  parentHostId: number,
+) {
   const parent = byId.get(parentHostId);
   if (hostId !== null && parentHostId === hostId) {
     throw new AppError(tr("data.local.aHostCannotBeIts"), "VALIDATION_ERROR");
@@ -121,6 +128,7 @@ function defaultsFolder(
   );
 }
 
+/** Shared copies come from the server and only their owner can change them. */
 function refuseShared(row: { sharedSource: string | null }, what: string) {
   if (row.sharedSource) {
     throw new AppError(
@@ -178,15 +186,12 @@ export function localRepositories(
       subscribe: watch(hosts),
       list() {
         // The widget, Home and Hosts all reload on the same change; they
-        // share one read. Only a read still running is shared, so none is stale.
-        if (!hostList) {
-          hostList = (async () => {
-            const rows = (await db()).select().from(hosts).all();
-            return rows.map(hostFromRow);
-          })().finally(() => {
+        // share one read. A call after the rows were read starts a new one.
+        hostList ??= db()
+          .finally(() => {
             hostList = null;
-          });
-        }
+          })
+          .then((d) => d.select().from(hosts).all().map(hostFromRow));
         return hostList.then((list) => list.slice());
       },
       async get(id) {
@@ -200,7 +205,8 @@ export function localRepositories(
       async create(draft) {
         const d = await db();
         const base = hostToRow(draft, null);
-        if (base.parentHostId) checkParent(d, null, base.parentHostId);
+        if (base.parentHostId)
+          checkParent(parentLinks(d), null, base.parentHostId);
         const plan = planHostDefaults({
           columns: base,
           index: loadDefaultsIndex(d),
@@ -229,7 +235,7 @@ export function localRepositories(
         refuseShared(current, "host");
         const next = hostToRow(draft, current);
         if (next.parentHostId && next.parentHostId !== current.parentHostId) {
-          checkParent(d, id, next.parentHostId);
+          checkParent(parentLinks(d), id, next.parentHostId);
         }
         const plan = planHostDefaults({
           columns: next,
@@ -288,7 +294,8 @@ export function localRepositories(
         if (ids.length === 0) return;
         const d = await db();
         if (updates.parentHostId != null) {
-          for (const id of ids) checkParent(d, id, updates.parentHostId);
+          const links = parentLinks(d);
+          for (const id of ids) checkParent(links, id, updates.parentHostId);
           set.parentHostId = updates.parentHostId;
           set.folder = null;
         } else if (updates.parentHostId === null) {

@@ -31,6 +31,8 @@ import {
 import TunnelCard from "./TunnelCard";
 import { deviceWord } from "@/utils/device-word";
 import { t as tr } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
+import { showToast } from "@/utils/toast";
 
 export type TunnelManagerHandle = {
   refresh: () => void;
@@ -80,12 +82,16 @@ export const TunnelManager = forwardRef<
 
   const load = useCallback(async () => {
     if (!savedHost) return;
-    const [list, where] = await Promise.all([
-      loadTunnels(client, savedHost),
-      runOnFor(repos, savedHost, !!client),
-    ]);
-    setTunnels(list);
-    setRunOn(where);
+    try {
+      const [list, where] = await Promise.all([
+        loadTunnels(client, savedHost),
+        runOnFor(repos, savedHost, !!client),
+      ]);
+      setTunnels(list);
+      setRunOn(where);
+    } catch (e) {
+      showToast.error(toUserMessage(e));
+    }
   }, [client, repos, savedHost]);
 
   const fetchStatuses = useCallback(async () => {
@@ -337,7 +343,7 @@ export const TunnelManager = forwardRef<
 
   const refreshAll = async () => {
     setRefreshing(true);
-    await Promise.all([load(), fetchStatuses(), fetchHosts()]);
+    await Promise.allSettled([load(), fetchStatuses(), fetchHosts()]);
     setRefreshing(false);
   };
 

@@ -1,3 +1,4 @@
+import { toUserMessage } from "@/core/errors";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ScrollView, View } from "react-native";
 import { useRouter } from "expo-router";
@@ -51,8 +52,12 @@ export default function HostDefaults() {
 
   const load = useCallback(async () => {
     if (!store) return;
-    setIndex(await store.index());
-    setLogins(await repos.credentials.list().catch(() => []));
+    try {
+      setIndex(await store.index());
+      setLogins(await repos.credentials.list().catch(() => []));
+    } catch (e) {
+      toast.error(toUserMessage(e));
+    }
   }, [store, repos]);
 
   useEffect(() => {

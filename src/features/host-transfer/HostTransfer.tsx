@@ -100,10 +100,14 @@ export default function HostTransfer() {
   const copy = async () => {
     if (chosen.length === 0)
       return toast.error(t("hostTransfer.pickAtLeastOneHost"));
-    const content = await makeExport();
-    if (!content) return;
-    await Clipboard.setStringAsync(content);
-    toast.success(t("hostTransfer.copiedToTheClipboard"));
+    try {
+      const content = await makeExport();
+      if (!content) return;
+      await Clipboard.setStringAsync(content);
+      toast.success(t("hostTransfer.copiedToTheClipboard"));
+    } catch (e: any) {
+      toast.error(e?.message || t("hostTransfer.couldNotMakeTheFile"));
+    }
   };
 
   return (

@@ -1,5 +1,6 @@
 import { useCallback, useState, type RefObject } from "react";
 import type { HostConnection, TransportKind } from "@/core/transport";
+import { t } from "@/i18n";
 import { showToast } from "@/utils/toast";
 import { listWindowsCommand, parseWindows, type TmuxWindow } from "./tmux";
 
@@ -29,7 +30,7 @@ export function useTmuxWindows({
     const session = tmuxSessionRef.current;
     const mine = session ? all.filter((w) => w.session === session) : all;
     if (mine.length === 0) {
-      showToast.info("No tmux windows found");
+      showToast.info(t("terminal.noTmuxWindows"));
       return;
     }
     setTmuxWindows(mine);
