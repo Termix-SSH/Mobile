@@ -68,6 +68,12 @@ jobs:
         run: >-
           ./gradlew --console=plain :app:assembleRelease -PreactNativeArchitectures=x86_64
           "-Dorg.gradle.jvmargs=-Xmx6g -XX:MaxMetaspaceSize=1g"
+      # To run the flows against another server from your own machine.
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: e2e-apk
+          path: android/app/build/outputs/apk/release/app-release.apk
+          retention-days: 7
       - name: Install Maestro
         run: |
           curl -fsSL -o "$RUNNER_TEMP/maestro.zip" \
