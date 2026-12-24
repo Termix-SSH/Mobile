@@ -1,4 +1,8 @@
-const { withAndroidManifest, withInfoPlist } = require("@expo/config-plugins");
+const {
+  withAndroidManifest,
+  withInfoPlist,
+  withMainActivity,
+} = require("@expo/config-plugins");
 
 const EXTRA_CONFIG_CHANGES = ["smallestScreenSize", "layoutDirection"];
 
@@ -46,6 +50,44 @@ function optionalFeatures(manifest) {
   return manifest;
 }
 
+// React Native sizes text by the phone's own screen, so on another display (DeX,
+// an external monitor) letters were cut off. This hands it the screen the
+// window is on. It goes back to the phone's when the display turns, so that is
+// checked after each layout.
+const OWN_DISPLAY = `
+  private fun useOwnDisplay() {
+    com.facebook.react.uimanager.DisplayMetricsHolder.initDisplayMetrics(this)
+  }
+
+  private fun checkDisplay() {
+    val used = com.facebook.react.uimanager.DisplayMetricsHolder.getScreenDisplayMetrics().density
+    if (used != resources.displayMetrics.density) useOwnDisplay()
+  }
+
+  override fun onContentChanged() {
+    super.onContentChanged()
+    useOwnDisplay()
+    val root = window.decorView
+    root.viewTreeObserver.addOnGlobalLayoutListener { root.post { checkDisplay() } }
+  }
+
+  override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
+    super.onConfigurationChanged(newConfig)
+    useOwnDisplay()
+  }
+`;
+
+const ACTIVITY_START = "class MainActivity : ReactActivity() {\n";
+
+/** Makes the activity measure for the display its window is on. */
+function measureOwnDisplay(source) {
+  if (source.includes("useOwnDisplay")) return source;
+  if (!source.includes(ACTIVITY_START)) {
+    throw new Error("withLargeScreen: MainActivity looks different now");
+  }
+  return source.replace(ACTIVITY_START, ACTIVITY_START + OWN_DISPLAY);
+}
+
 /** Adds config change flags, keeping the others except density. */
 function mergeConfigChanges(current) {
   const parts = (current || "")
@@ -79,6 +121,11 @@ const withLargeScreen = (config) => {
     return config;
   });
 
+  config = withMainActivity(config, (config) => {
+    config.modResults.contents = measureOwnDisplay(config.modResults.contents);
+    return config;
+  });
+
   config = withInfoPlist(config, (config) => {
     config.modResults.UIRequiresFullScreen = false;
     config.modResults["UISupportedInterfaceOrientations~ipad"] =
@@ -91,4 +138,5 @@ const withLargeScreen = (config) => {
 
 module.exports = withLargeScreen;
 module.exports.mergeConfigChanges = mergeConfigChanges;
+module.exports.measureOwnDisplay = measureOwnDisplay;
 module.exports.optionalFeatures = optionalFeatures;

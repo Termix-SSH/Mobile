@@ -1,5 +1,6 @@
 const config = require("../../app.json").expo;
 const {
+  measureOwnDisplay,
   mergeConfigChanges,
   optionalFeatures,
 } = require("../../plugins/withLargeScreen");
@@ -69,4 +70,18 @@ test("implied hardware is optional, so devices without it still get the app", ()
       },
     ]);
   }
+});
+
+test("the activity measures for the display it is on", () => {
+  const source =
+    "class MainActivity : ReactActivity() {\n  override fun onCreate() {}\n}\n";
+  const out = measureOwnDisplay(source);
+  expect(out).toContain("initDisplayMetrics(this)");
+  expect(out).toContain("override fun onConfigurationChanged");
+  expect(out).toContain("override fun onCreate() {}");
+  expect(measureOwnDisplay(out)).toBe(out);
+});
+
+test("a template it does not know fails the build", () => {
+  expect(() => measureOwnDisplay("class Other {}")).toThrow("MainActivity");
 });
