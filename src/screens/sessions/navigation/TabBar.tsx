@@ -26,7 +26,6 @@ interface TabBarProps {
   activeSessionId: string | null;
   onTabPress: (sessionId: string) => void;
   onTabClose: (sessionId: string) => void;
-  onAddSession?: () => void;
   onToggleKeyboard?: () => void;
   isCustomKeyboardVisible: boolean;
   /** Shows or hides the keyboard on the active terminal. */
@@ -38,7 +37,6 @@ interface TabBarProps {
   keyboardIntentionallyHiddenRef: React.MutableRefObject<boolean>;
   activeSessionType?: SessionType;
   onShowConnections?: () => void;
-  hasBackgroundSessions?: boolean;
   /** Tapping the active tab opens its menu. */
   onTabMenu?: (sessionId: string) => void;
   onTabMove?: (sessionId: string, toIndex: number) => void;

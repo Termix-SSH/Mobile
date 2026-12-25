@@ -5,6 +5,7 @@ import type { SessionMenuContext } from "@/core/features/types";
 import { KeyLayoutEditor } from "./KeyLayoutEditor";
 import { useKeyLayout } from "./useKeyLayout";
 import { t } from "@/i18n";
+import { saveSetting } from "@/utils/save-setting";
 
 /** Key rows for one host. Changing anything gives the host its own copy. */
 export function HostKeyRowsView({
@@ -34,8 +35,8 @@ export function HostKeyRowsView({
       <View className="flex-1" style={{ paddingBottom: bottomInset }}>
         <KeyLayoutEditor
           layout={layout}
-          onChange={(next) => void setHostLayout(next).catch(() => {})}
-          onReset={() => void setHostLayout(null).catch(() => {})}
+          onChange={(next) => saveSetting(setHostLayout(next))}
+          onReset={() => saveSetting(setHostLayout(null))}
           resetLabel={t("terminal.keys.hostKeyRowsView.useTheAppSRows")}
         />
       </View>

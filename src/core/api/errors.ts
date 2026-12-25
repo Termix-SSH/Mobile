@@ -1,4 +1,4 @@
-import axios from "axios";
+import axios, { type AxiosError } from "axios";
 import { AppError } from "@/core/errors";
 import { apiLogger, authLogger, type LogContext } from "@/core/log/logger";
 import { t } from "@/i18n";
@@ -33,8 +33,120 @@ export function extractConnectionLogs(
   return Array.isArray(logs) ? logs : [];
 }
 
-function isJsonBody(data: unknown): boolean {
-  return !!data && typeof data === "object";
+/** What each status means to a person: code, text, and how it is logged. */
+const BY_STATUS: Record<number, { code: string; text: string; log: string }> = {
+  403: {
+    code: "ACCESS_DENIED",
+    text: t("api.errors.accessDeniedYouDoNot"),
+    log: "Access denied",
+  },
+  404: {
+    code: "NOT_FOUND",
+    text: t("api.errors.resourceNotFoundTheRequested"),
+    log: "Not found",
+  },
+  409: {
+    code: "CONFLICT",
+    text: t("api.errors.conflictTheResourceAlreadyExists"),
+    log: "Conflict",
+  },
+  422: {
+    code: "VALIDATION_ERROR",
+    text: t("api.errors.validationErrorPleaseCheckYour"),
+    log: "Validation error",
+  },
+};
+
+/** A 401 on one of these means the session itself is gone. */
+const SESSION_URLS = ["/db/host", "/users/me", "/login", "/websocket"];
+
+function fromAxios(
+  hooks: ErrorHooks,
+  error: AxiosError<any>,
+  context: LogContext,
+): ApiError {
+  const status = error.response?.status;
+  const data = error.response?.data;
+  const message = data?.error || error.message;
+  const url = error.config?.url || "UNKNOWN";
+  const method = error.config?.method?.toUpperCase() || "UNKNOWN";
+  const details: LogContext = {
+    ...context,
+    method,
+    url,
+    status,
+    errorCode: data?.code,
+    errorMessage: message,
+  };
+  const warn = (what: string, log = apiLogger) =>
+    log.warn(`${what}: ${method} ${url} - ${message}`, details);
+
+  if (status === 401) {
+    if (!data || typeof data !== "object") {
+      // A proxy in front of the server answered, not Termix. The session is
+      // fine, so never sign out over it.
+      warn("Proxy asked to sign in", authLogger);
+      return new ApiError(
+        t("api.errors.theProxyInFrontOf"),
+        401,
+        "PROXY_LOGIN",
+      );
+    }
+    warn("Auth failed", authLogger);
+    if (SESSION_URLS.some((part) => url.includes(part))) hooks.onAuthLost();
+    return new ApiError(
+      t("api.errors.authenticationRequiredPleaseLogIn"),
+      401,
+      "AUTH_REQUIRED",
+    );
+  }
+  if (status === 503 && data?.pluginId) {
+    warn("Feature disabled");
+    void hooks.refreshEnabledPlugins();
+    return new ApiError(
+      t("api.errors.thisFeatureIsTurnedOff"),
+      503,
+      "FEATURE_DISABLED",
+    );
+  }
+  if (status === 404 && data?.code === "UNSUPPORTED_ENDPOINT") {
+    warn("Unsupported endpoint");
+    return new ApiError(
+      t("api.errors.thisServerDoesNotSupport"),
+      404,
+      "UNSUPPORTED_ENDPOINT",
+    );
+  }
+  const known = status ? BY_STATUS[status] : undefined;
+  if (known) {
+    warn(known.log);
+    // The server's own words for a 422, like a size limit, when it sent some.
+    const text = (status === 422 && data?.error) || known.text;
+    return new ApiError(text, status, known.code);
+  }
+
+  apiLogger.error(`Failed: ${method} ${url} - ${message}`, error, details);
+  if (status && status >= 500) {
+    return new ApiError(
+      t("api.errors.serverErrorOccurredPleaseTry"),
+      status,
+      "SERVER_ERROR",
+    );
+  }
+  // What axios says when the request never got an answer.
+  if (message === "Network Error") {
+    return new ApiError(
+      t("api.errors.networkErrorPleaseCheckYour"),
+      undefined,
+      "NETWORK_ERROR",
+    );
+  }
+  return new ApiError(
+    message ||
+      t("api.errors.failedTo", { operation: String(context.errorOperation) }),
+    status,
+    data?.code,
+  );
 }
 
 export function handleApiError(
@@ -46,152 +158,8 @@ export function handleApiError(
     operation: "error_handling",
     errorOperation: operation,
   };
-
-  if (axios.isAxiosError(error)) {
-    const status = error.response?.status;
-    const message = error.response?.data?.error || error.message;
-    const code = error.response?.data?.code;
-    const url = error.config?.url || "UNKNOWN";
-    const method = error.config?.method?.toUpperCase() || "UNKNOWN";
-
-    const errorContext: LogContext = {
-      ...context,
-      method,
-      url,
-      status,
-      errorCode: code,
-      errorMessage: message,
-    };
-
-    if (status === 401 && !isJsonBody(error.response?.data)) {
-      // A proxy in front of the server answered, not Termix. The session is
-      // fine, so never sign out over it.
-      authLogger.warn(`Proxy asked to sign in: ${method} ${url}`, errorContext);
-      throw new ApiError(t("api.errors.theProxyInFrontOf"), 401, "PROXY_LOGIN");
-    } else if (status === 401) {
-      authLogger.warn(
-        `Auth failed: ${method} ${url} - ${message}`,
-        errorContext,
-      );
-
-      const isCriticalEndpoint =
-        url.includes("/db/host") ||
-        url.includes("/users/me") ||
-        url.includes("/login") ||
-        url.includes("/websocket");
-
-      if (isCriticalEndpoint) hooks.onAuthLost();
-
-      throw new ApiError(
-        t("api.errors.authenticationRequiredPleaseLogIn"),
-        401,
-        "AUTH_REQUIRED",
-      );
-    } else if (status === 403) {
-      authLogger.warn(`Access denied: ${method} ${url}`, errorContext);
-      throw new ApiError(
-        t("api.errors.accessDeniedYouDoNot"),
-        403,
-        "ACCESS_DENIED",
-      );
-    } else if (status === 503 && error.response?.data?.pluginId) {
-      apiLogger.warn(`Feature disabled: ${method} ${url}`, errorContext);
-      void hooks.refreshEnabledPlugins();
-      throw new ApiError(
-        t("api.errors.thisFeatureIsTurnedOff"),
-        503,
-        "FEATURE_DISABLED",
-      );
-    } else if (status === 404 && code === "UNSUPPORTED_ENDPOINT") {
-      apiLogger.warn(`Unsupported endpoint: ${method} ${url}`, errorContext);
-      throw new ApiError(
-        t("api.errors.thisServerDoesNotSupport"),
-        404,
-        "UNSUPPORTED_ENDPOINT",
-      );
-    } else if (status === 404) {
-      apiLogger.warn(`Not found: ${method} ${url}`, errorContext);
-      throw new ApiError(
-        t("api.errors.resourceNotFoundTheRequested"),
-        404,
-        "NOT_FOUND",
-      );
-    } else if (status === 409) {
-      apiLogger.warn(`Conflict: ${method} ${url}`, errorContext);
-      throw new ApiError(
-        t("api.errors.conflictTheResourceAlreadyExists"),
-        409,
-        "CONFLICT",
-      );
-    } else if (status === 422) {
-      apiLogger.warn(
-        `Validation error: ${method} ${url} - ${message}`,
-        errorContext,
-      );
-      throw new ApiError(
-        t("api.errors.validationErrorPleaseCheckYour"),
-        422,
-        "VALIDATION_ERROR",
-      );
-    } else if (status && status >= 500) {
-      apiLogger.error(
-        `Server error: ${method} ${url} - ${message}`,
-        error,
-        errorContext,
-      );
-      throw new ApiError(
-        t("api.errors.serverErrorOccurredPleaseTry"),
-        status,
-        "SERVER_ERROR",
-      );
-    } else if (status === 0) {
-      if (
-        url.startsWith("https://") &&
-        (message?.includes("Network request failed") ||
-          message?.includes("SSL") ||
-          message?.includes("certificate") ||
-          message?.includes("handshake") ||
-          message?.includes("untrusted"))
-      ) {
-        apiLogger.error(
-          `SSL certificate error: ${method} ${url} - ${message}`,
-          error,
-          errorContext,
-        );
-        throw new ApiError(
-          t("api.errors.sslCertificateVerificationFailed"),
-          0,
-          "SSL_CERTIFICATE_ERROR",
-        );
-      }
-
-      apiLogger.error(
-        `Network error: ${method} ${url} - ${message}`,
-        error,
-        errorContext,
-      );
-      throw new ApiError(
-        t("api.errors.networkErrorPleaseCheckYour"),
-        0,
-        "NETWORK_ERROR",
-      );
-    } else {
-      apiLogger.error(
-        `Request failed: ${method} ${url} - ${message}`,
-        error,
-        errorContext,
-      );
-      throw new ApiError(
-        message || t("api.errors.failedTo", { operation }),
-        status,
-        code,
-      );
-    }
-  }
-
-  if (error instanceof AppError) {
-    throw error;
-  }
+  if (axios.isAxiosError(error)) throw fromAxios(hooks, error, context);
+  if (error instanceof AppError) throw error;
 
   const errorMessage =
     error instanceof Error ? error.message : t("api.errors.unknownError");

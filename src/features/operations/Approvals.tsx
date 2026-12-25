@@ -9,13 +9,13 @@ import { MONO_FONT } from "@/constants/fonts";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import {
   decide,
-  errorText,
   listApprovals,
-  STATE_LABELS,
+  sayOutcome,
   useOperationsClient,
   type Approval,
 } from "./api";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 /**
  * Requests waiting for a person, with the exact input that would run.
@@ -38,7 +38,7 @@ export default function Approvals() {
       setItems(await listApprovals(client));
     } catch (error) {
       toast.error(
-        errorText(error, t("operations.approvals.couldNotLoadApprovals")),
+        toUserMessage(error, t("operations.approvals.couldNotLoadApprovals")),
       );
       setItems([]);
     }
@@ -53,15 +53,12 @@ export default function Approvals() {
     setBusy({ id: item.id, approve });
     try {
       const outcome = await decide(client, item.id, approve);
-      toast.success(
-        approve
-          ? (outcome.summary ??
-              STATE_LABELS[outcome.status] ??
-              t("operations.approvals.done"))
-          : t("operations.approvals.rejected"),
-      );
+      if (!approve) toast.success(t("operations.approvals.rejected"));
+      else sayOutcome(outcome);
     } catch (error) {
-      toast.error(errorText(error, t("operations.approvals.couldNotDecide")));
+      toast.error(
+        toUserMessage(error, t("operations.approvals.couldNotDecide")),
+      );
     } finally {
       setBusy(null);
       await load();

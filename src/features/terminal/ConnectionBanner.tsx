@@ -68,6 +68,7 @@ export function ConnectionBanner({
   const counting = state.status === "reconnecting" && state.nextAt !== null;
   useEffect(() => {
     if (!counting) return;
+    setNow(Date.now());
     const timer = setInterval(() => setNow(Date.now()), 250);
     return () => clearInterval(timer);
   }, [counting, state]);

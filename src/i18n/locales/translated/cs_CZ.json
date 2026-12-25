@@ -19,6 +19,12 @@
       "system": "Systémová",
       "light": "Světlá",
       "dark": "Tmavá",
+      "midnight": "Půlnoc",
+      "black": "Černá",
+      "githubDark": "GitHub tmavá",
+      "githubLight": "GitHub světlá",
+      "gruvboxLight": "Gruvbox světlá",
+      "solarizedLight": "Solarized světlá",
       "highContrastDark": "Tmavý s vysokým kontrastem",
       "highContrastLight": "Světlý s vysokým kontrastem",
       "colorblindDark": "Tmavý pro daltoniky",
@@ -84,7 +90,9 @@
       "eachServerKeepsItsOwn": "Každý server si na tomto {{deviceWord}} udržuje vlastní hostitele, přihlašovací údaje a nastavení.",
       "signedIn": "Přihlášen",
       "signedOut": "Odhlášeno",
-      "syncedCopy": "Synchronizovaná kopie"
+      "syncedCopy": "Synchronizovaná kopie",
+      "syncing": "Synchronizace",
+      "offline": "Offline"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "Nelze uložit pin",
@@ -108,7 +116,9 @@
       "issuedBy": "Vydáno od: {{issuer}}",
       "validUntil": "Platné do: {{value}}",
       "checkThatThisKeyMatches": "Před připnutím ověřte, že tento klíč odpovídá tomu na vašem serveru.",
-      "pasteTheBase64Sha256Of": "Vložte base64 sha256 veřejného klíče serveru, jak jej tiskne openssl."
+      "pasteTheBase64Sha256Of": "Vložte base64 sha256 veřejného klíče serveru, jak jej tiskne openssl.",
+      "key": "Klíč: {{pin}}",
+      "selfSigned": "Sebevydaný"
     },
     "proxySettings": {
       "proxySettingsSaved": "Nastavení proxy uloženo",
@@ -173,7 +183,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Přihlásit se do Termix",
-      "faceUnlock": "odemknutí obličejem"
+      "faceUnlock": "odemknutí obličejem",
+      "fingerprint": "otisk"
     }
   },
   "api": {
@@ -196,7 +207,6 @@
       "conflictTheResourceAlreadyExists": "Konflikt. Zdroj již existuje nebo je používán.",
       "validationErrorPleaseCheckYour": "Chyba ověření. Zkontrolujte svůj vstup a zkuste to znovu.",
       "serverErrorOccurredPleaseTry": "Došlo k chybě serveru. Zkuste to prosím později.",
-      "sslCertificateVerificationFailed": "Ověření SSL certifikátu selhalo.",
       "networkErrorPleaseCheckYour": "Síťová chyba. Zkontrolujte své připojení a zkuste to znovu.",
       "failedTo": "Operace {{operation}} selhala",
       "unknownError": "Neznámá chyba",
@@ -226,6 +236,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "Tento server nezobrazil klíč, ke kterému je pinován, takže stránka nebyla otevřena."
+    },
+    "sendFile": {
+      "tooBigForThisServer": "Soubory větší než {{size}} MB nelze odeslat na server s certifikátem klienta nebo pevně přiřazeným klíčem z tohoto {{deviceWord}}."
     }
   },
   "data": {
@@ -284,6 +297,14 @@
       "needsRootForThis": "{{hostName}} pro tuto akci vyžaduje oprávnění root.",
       "itIsKeptUntilYou": "Zůstane uložené, dokud aplikaci nezavřete."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "Heslo klíče",
+      "passphrase": "Heslo",
+      "unlock": "Odemknout",
+      "thatPassphraseWasWrong": "Zadané heslo je nesprávné.",
+      "theKeyForIsLocked": "SSH klíč pro {{hostName}} je uzamčen.",
+      "itIsKeptUntilYou": "Heslo je uloženo v paměti do zavření aplikace a nikdy se neukládá na disk."
+    },
     "run": {
       "theHostTookTooLong": "Hostitel odpovídal příliš dlouho.",
       "connectionLost": "Připojení ztraceno"
@@ -300,6 +321,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "Funkce {{id}} je již registrována."
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "Připojení přes server",
+      "theCanTDoIt": "Funkce {{title}} funguje pouze odtamtud, ne z tohoto {{deviceWord}}."
     }
   },
   "core": {
@@ -419,12 +444,17 @@
       "connected": "Připojeno",
       "reconnecting": "Znovu připojování",
       "failed": "Selhalo",
-      "closed": "Uzavřeno"
+      "closed": "Uzavřeno",
+      "transfersRunning_one": "{{count}} přenos",
+      "transfersRunning_few": "{{count}} přenosy",
+      "transfersRunning_many": "{{count}} přenosů",
+      "transfersRunning_other": "{{count}} přenosů"
     },
     "companionPane": {
       "resizeThePanel": "Změnit velikost panelu {{title}}"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "Nelze načíst hostitele této karty, zkuste to znovu",
       "close": "Zavřít",
       "closeAllTabs": "Zavřít všech {{count}} záložek?",
       "everySessionEnds": "Každá relace skončí.",
@@ -544,6 +574,14 @@
     },
     "sideList": {
       "title": "Úkazy a historie"
+    },
+    "liveActivity": {
+      "session": "Relace",
+      "transfers_one": "{{count}} přenos",
+      "transfers_few": "{{count}} přenosy",
+      "transfers_many": "{{count}} přenosů",
+      "transfers_other": "{{count}} přenosů",
+      "paused": "Pozastaveno. Otevřete Termix pro pokračování."
     }
   },
   "shortcuts": {
@@ -687,7 +725,8 @@
       "typedInputIsOver64": "Zadaný vstup přesahuje 64 KB, nejstarší část byla zahazena",
       "appInTheBackground": "Aplikace na pozadí",
       "appInTheForeground": "Aplikace v popředí",
-      "thisConnectionCanTRun": "Toto připojení nemůže spouštět příkazy"
+      "thisConnectionCanTRun": "Toto připojení nemůže spouštět příkazy",
+      "theServerSignsIn": "Funkce {{title}} funguje pouze přes server Termix, takže vytváří toto připojení"
     },
     "errors": {
       "checkTheAddressAndPort": "Zkontrolujte adresu a port a zda server může hostitele dosáhnout.",
@@ -719,15 +758,19 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "SSH agent",
-        "thisHostSignsInWith": "Tento hostitel se přihlašuje pomocí „{{authType}}“, což vyžaduje server Termix. Propojte jeden pro připojení.",
-        "thisHostUsesA1password": "Tento hostitel používá odkaz na 1Password, což vyžaduje server Termix s Secret Sources. Propojte jeden a připojte tohoto hostitele přes něj.",
+        "thisHostSignsInWith": "Tento hostitel používá přihlášení, které dokáže provést pouze server Termix. Propojte server a připojte se k tomuto hostiteli přes něj.",
         "signInWithFirstOpen": "Nejprve se přihlaste pomocí {{title}}. Otevřete jednou terminál k tomuto hostiteli a zkuste to znovu.",
         "theSignInAndThe": "přihlášení a certifikát jsou na serveru",
         "theHasNoSshAgent": "tento {{deviceWord}} nemá SSH agenta",
-        "needsATermixServerBecause": "{{title}} vyžaduje server Termix, protože {{why}}. Propojte jeden a připojte tohoto hostitele přes něj."
+        "needsATermixServerBecause": "{{title}} vyžaduje server Termix, protože {{why}}. Propojte jeden a připojte tohoto hostitele přes něj.",
+        "sshCertificate": "SSH certifikát",
+        "thisSignIn": "Toto přihlášení",
+        "aSecretManager": "Přihlášení prostřednictvím správce tajných klíčů",
+        "thisHostUsesASecret": "Přihlašovací údaje pro tohoto hostitele jsou uloženy ve správci tajných klíčů, který dokáže číst pouze server Termix. Propojte server a připojte se k tomuto hostiteli přes něj."
       },
       "chain": {
-        "aJumpHostOfThis": "Přeskočovací hostitel tohoto hostitele již neexistuje."
+        "aJumpHostOfThis": "Přeskočovací hostitel tohoto hostitele již neexistuje.",
+        "theHostDidNotAnswer": "Host přijal připojení, ale neodpověděl"
       },
       "localShell": {
         "theConnectionWasCut": "Připojení bylo přerušeno",
@@ -750,7 +793,14 @@
       "theHostsOnThisAre": "Hostitelé na tomto {{deviceWord}} ještě nejsou otevřeni.",
       "thisServerSHostsAre": "Hostitelé tohoto serveru nejsou na tomto {{deviceWord}}. Zapněte synchronizaci na serveru, abyste se mohli připojit z {{deviceWord}}.",
       "resolve": {
-        "theSavedLoginIsNot": "Uložené přihlášení pro tohoto hostitele není na tomto {{deviceWord}}, takže se může přihlásit pouze server."
+        "theSavedLoginIsNot": "Uložené přihlášení pro tohoto hostitele není na tomto {{deviceWord}}, takže se může přihlásit pouze server.",
+        "theSavedLogin": "Uložené přihlašovací údaje",
+        "cloudflareTunnel": "Cloudflare Tunnel",
+        "thisHostIsBehindACloudflare": "Tento hostitel je za Cloudflare Tunnel, který může otevřít pouze Termix server. Propojte jej a připojte se k tomuto hostiteli přes něj."
+      },
+      "warpgateNeedsABrowser": "Warpgate vyžaduje přihlášení v prohlížeči, které tento {{deviceWord}} provádí pouze v terminálu. Pro toto připojení připojte tohoto hostitele přes server Termix.",
+      "passphrase": {
+        "theKeyIsLocked": "SSH klíč je uzamčen a nebylo zadáno žádné heslo"
       }
     },
     "origin": {
@@ -773,7 +823,8 @@
       "needsToUseIt": "{{title}} vyžaduje {{what}}. {{how}} pro jeho použití.",
       "needsWhichThisHostCan": "{{title}} vyžaduje {{what}}, což tento hostitel momentálně nepodporuje.",
       "thisDevice": "Toto {{deviceWord}}",
-      "automatic": "Automaticky"
+      "automatic": "Automaticky",
+      "onlyWorksThroughTheServer": "Funkce {{title}} funguje pouze přes server Termix. {{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "Jste odhlášeni z tohoto serveru. Přihlaste se pro připojení přes něj.",
@@ -820,7 +871,8 @@
       "connected": "Připojeno",
       "retrying": "Opakování",
       "waiting": "Čekání",
-      "failed": "Selhalo"
+      "failed": "Selhalo",
+      "starting": "Spouštění"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Zatím žádné tunely. Přidejte jeden pro přeposílání portu z koncového hostitele na tento hostitel.",
@@ -920,7 +972,31 @@
       "failedToLoadLogs": "Nepodařilo se načíst protokoly",
       "failedToLoadStats": "Nepodařilo se načíst statistiky",
       "noOutput": "(žádný výstup)",
-      "io": "Provoz"
+      "io": "Provoz",
+      "details": "Podrobnosti",
+      "container": "Kontejner",
+      "image": "Obraz",
+      "id": "ID",
+      "command": "Příkaz",
+      "user": "Uživatel",
+      "workingFolder": "Pracovní složka",
+      "restartPolicy": "Pravidlo restartu",
+      "created": "Vytvořeno",
+      "started": "Spuštěno",
+      "stopped": "Zastaveno",
+      "exitCode": "Ukončovací kód",
+      "restarts": "Restarty",
+      "problem": "Problém",
+      "ports": "Porty",
+      "anyPort": "Jakýkoli volný port",
+      "volumes": "Svazky",
+      "readOnly": "jen pro čtení",
+      "networks": "Síť",
+      "environment": "Prostředí",
+      "showValues": "Zobrazit hodnoty",
+      "hideValues": "Skrýt hodnoty",
+      "labels": "Štítky",
+      "failedToLoadDetails": "Nepodařilo se načíst podrobnosti"
     },
     "docker": "Docker",
     "connectingToDocker": "Připojování k Dockeru...",
@@ -1029,7 +1105,9 @@
       "useFileBackend": {
         "canTConnect": "Nelze se připojit.",
         "couldNotSaveHowThis": "Nepodařilo se uložit způsob připojení tohoto hostitele",
-        "thisWayCanTOpen": "Tento způsob neumí otevírat soubory"
+        "thisWayCanTOpen": "Tento způsob neumí otevírat soubory",
+        "remoteRefused": "Nelze otevřít {{name}} přes {{protocol}}.",
+        "remoteRefusedHint": "Zkontrolujte adresu, port a přihlašovací údaje hostitele. K němu se připojuje server Termix, ne tento {{deviceWord}}."
       }
     },
     "destinationPicker": {
@@ -1107,7 +1185,6 @@
       "discardChanges": "Zahodit změny?",
       "hasChangesThatAreNot": "{{name}} má neuložené změny.",
       "discard": "Zahodit",
-      "readOnly": "{{path}} | pouze pro čtení",
       "find": "Hledat",
       "smallerText": "Menší text",
       "biggerText": "Větší text",
@@ -1169,7 +1246,10 @@
       "files": "Soubory",
       "browseEditAndMoveFiles": "Procházení, úprava a přesun souborů",
       "files2": "SOUBORY",
-      "fileManagerAndTransfers": "Správce souborů a přenosy"
+      "fileManagerAndTransfers": "Správce souborů a přenosy",
+      "filesOver": "Soubory přes {{protocol}}",
+      "filesThroughTheServer": "Soubory přes server Termix",
+      "needsAServer": "FTP, WebDAV a SMB fungují přes server Termix. Propojte server pro otevření těchto souborů."
     },
     "transfers": {
       "manager": {
@@ -1240,6 +1320,27 @@
       "home": "Domů",
       "root": "Kořen",
       "usedBefore": "Použito dříve"
+    },
+    "remoteSection": {
+      "security": "Šifrování",
+      "securityNone": "Žádné",
+      "securityExplicit": "Explicitní TLS (FTPS)",
+      "securityImplicit": "Implicitní TLS (FTPS)",
+      "useHttps": "Použít HTTPS",
+      "path": "Cesta",
+      "pathHint": "Kde se na serveru nachází WebDAV. Nechte prázdné pro kořenový adresář.",
+      "share": "Sdílená složka",
+      "shareHint": "Nechte prázdné pro výpis všech sdílených složek.",
+      "domain": "Doména",
+      "selfSigned": "Povolit samopodepsaný certifikát",
+      "selfSignedHint": "Přeskočí kontrolu certifikátu pro tohoto hostitele",
+      "port": "Port",
+      "savedLogin": "Přihlašuje se pomocí uložených přihlašovacích údajů vybraných v webové aplikaci.",
+      "noLogin": "Není vyžadováno přihlášení",
+      "username": "Uživatelské jméno",
+      "password": "Heslo",
+      "unchangedIfBlank": "Zůstane beze změny, pokud je prázdné",
+      "throughServer": "Tyto soubory otevírá server Termix, ne tento {{deviceWord}}."
     }
   },
   "homepage": {
@@ -1556,7 +1657,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "Hotovo",
       "rejected": "Zamítnuto",
       "approvals": "Schvalování",
       "nothingIsWaiting": "Nic nečeká",
@@ -1608,7 +1708,6 @@
       "undo": "Vrátit zpět",
       "cancelled": "Zrušeno",
       "itAlreadyFinished": "Už je hotovo",
-      "done": "Hotovo",
       "runHistory": "Historie spuštění",
       "nothingHasRunYet": "Zatím nic nebylo spuštěno",
       "dryRun": "Testovací spuštění",
@@ -1674,6 +1773,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "Uživatelské jméno",
+      "usernameOptional": "Uživatelské jméno (volitelné)",
       "password": "Heslo",
       "unchangedIfBlank": "Pokud je prázdné, zůstane beze změny",
       "port": "Port",
@@ -1831,7 +1932,6 @@
       "mainPid": "Hlavní PID",
       "activeSince": "Aktivní od",
       "unitFile": "Soubor jednotky",
-      "notSet": "[není nastaveno]",
       "description": "Popis",
       "memory": "Paměť",
       "restarts": "Restarty",
@@ -1936,7 +2036,8 @@
       "thatIsNotAValid": "To není platný soubor JSON",
       "theFileNeedsASnippets": "Soubor musí obsahovat seznam úkazů nebo složek",
       "snippetNameAndContentAre": "Úkaz {{value}}: název a obsah jsou povinné",
-      "folder": "Složka {{name}}: {{value}}"
+      "folder": "Složka {{name}}: {{value}}",
+      "summary": "{{imported}} přidáno, {{updated}} aktualizováno, {{skipped}} přeskočeno, {{failed}} selhalo"
     }
   },
   "terminal": {
@@ -1973,6 +2074,8 @@
         "typeWithoutRunning": "Napsat bez spuštění",
         "copy": "Kopírovat",
         "delete": "Smazat",
+        "couldNotClear": "Nelze vymazat historii",
+        "couldNotDelete": "Nelze smazat příkaz",
         "historyCleared": "Historie vymazána",
         "copied": "Zkopírováno"
       },
@@ -2026,6 +2129,9 @@
         "row": "Řádek",
         "keys": "Klávesy",
         "sendsAKeyCode": "Odesílá kód klávesy",
+        "key": "Klíč {{name}}",
+        "types": "Typy {{text}}",
+        "runs": "Spuštění {{text}}",
         "stickyModifier": "Přilnavý modifikátor",
         "appAction": "Akce aplikace",
         "tmuxPrefixThen": "tmux prefix, pak {{value}}"
@@ -2044,6 +2150,8 @@
         "cancel": "Zrušit",
         "remove2": "Odstranit",
         "dragToReorder": "Tažením změníte pořadí",
+        "moveUp": "Posunout nahoru",
+        "moveDown": "Posunout dolů",
         "rowName": "Název řádku",
         "groupName": "Název skupiny",
         "add": "Přidat",
@@ -2141,6 +2249,25 @@
       "asksNoMoreOnThis": "Na tomto {{deviceWord}} se již neptá. Vypněte to na kartě Terminál hostitele.",
       "notNow": "Nyní ne"
     },
+    "agentKeySheet": {
+      "title": "Povolit použití vašeho SSH klíče?",
+      "description": "{{host}} chce podepsat pomocí klíče, který jste mu předali.",
+      "key": "Klíč",
+      "usedFor": "Použito pro",
+      "login": "Přihlašování jako {{username}} na jiném serveru",
+      "hostKey": "Klíč tohoto serveru: {{key}}",
+      "data": "Podepisování dat pro {{namespace}}",
+      "unknown": "Neznámé, požadavek se nepodařilo přečíst",
+      "timeout_one": "Odmítnuto bez odpovědi za {{count}} sekundu.",
+      "timeout_few": "Odmítnuto bez odpovědi za {{count}} sekundy.",
+      "timeout_many": "Odmítnuto bez odpovědi za {{count}} sekund.",
+      "timeout_other": "Odmítnuto bez odpovědi za {{count}} sekund.",
+      "waiting": "{{host}} chce použít váš SSH klíč. Otevřete jeho terminál pro odpověď.",
+      "once": "Povolit jednou",
+      "session": "Povolit pro tuto relaci",
+      "sessionHint": "Neptá se znovu, dokud tato relace neskončí.",
+      "refuse": "Odmítnout"
+    },
     "register": {
       "terminal": "Terminál",
       "terminalAndKeepalive": "Terminál a keepalive",
@@ -2235,7 +2362,9 @@
     "theServerSessionEndedThis": "Relace na serveru skončila. Toto je nový shell.",
     "termixWasClosedSoThe": "Termix byl zavřen, takže starý shell skončil. Toto je nový shell.",
     "theConnectionDroppedAndThe": "Připojení bylo přerušeno a starý shell skončil. Toto je nový shell.",
-    "disconnectedFrom": "Odpojeno od {{hostName}}"
+    "disconnectedFrom": "Odpojeno od {{hostName}}",
+    "tmuxNotInstalled": "tmux není na tomto hostiteli nainstalován",
+    "noTmuxWindows": "Nebyla nalezena žádná tmux okna"
   },
   "totp": {
     "register": {
@@ -2439,7 +2568,9 @@
       "none": "Žádný",
       "signsInWithInYour": "Přihlašuje se pomocí {{title}} ve vašem prohlížeči prostřednictvím vašeho Termix serveru. Připojte tohoto hostitele přes server.",
       "needsATermixServerLink": "{{title}} vyžaduje Termix server. Propojte jeden pro použití tohoto přihlášení.",
-      "isOffOnThisServer": "{{title}} je na tomto serveru vypnuto. Tento hostitel si zachovává nastavení přihlášení."
+      "isOffOnThisServer": "{{title}} je na tomto serveru vypnuto. Tento hostitel si zachovává nastavení přihlášení.",
+      "sshCertificate": "SSH certifikát",
+      "certificateProfile": "Profil certifikátu"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "Nelze načíst přihlašovací údaje",
@@ -2554,7 +2685,8 @@
         "sudoPassword": "Heslo pro sudo",
         "typedIntoSudoPromptsWhen": "Zadáno do výzev sudo, když je to povoleno v sekci Terminál",
         "notSet": "Nenastaveno",
-        "thisServer": "tento server"
+        "thisServer": "tento server",
+        "lookedUpByTheServer": "Server toto vyhledá ve správci tajných klíčů"
       },
       "colorIconField": {
         "color": "Barva",
@@ -2690,6 +2822,7 @@
     "couldNotPinTheHost": "Nepodařilo se připnout hostitele",
     "deleted": "Smazáno {{name}}",
     "failedToDeleteHost": "Mazání hostitele selhalo",
+    "copyName": "{{name}} (kopie)",
     "cloned": "Klonováno {{name}}",
     "failedToCloneHost": "Klonování hostitele selhalo",
     "reorderWorksWithTheDefault": "Přeuspořádávání funguje s výchozím řazením a bez vyhledávání nebo filtru",
@@ -2744,6 +2877,8 @@
         "opensTheTerminalHoldFor": "Otevře terminál. Podržte pro více možností.",
         "shared": "Sdílený",
         "drag": "Tažení {{name}}",
+        "moveUp": "Posunout {{name}} nahoru",
+        "moveDown": "Posunout {{name}} dolů",
         "showSubHosts_one": "Zobrazit {{count}} podhostitele z {{name}}",
         "showSubHosts_few": "Zobrazit {{count}} podhostitelů z {{name}}",
         "showSubHosts_many": "Zobrazit {{count}} podhostitelů z {{name}}",
@@ -2831,7 +2966,11 @@
     "pinnedDone": "Připnuto",
     "unpinnedDone": "Odepnuto",
     "deletedDone": "Smazáno",
-    "filters": "Filtry a štítky"
+    "filters": "Filtry a štítky",
+    "scanAHostCode": "Skenovat kód hostitele",
+    "notAHostCode": "Toto není kód hostitele",
+    "filledFromALink": "Vyplněno z odkazu. Zkontrolujte jej před uložením",
+    "closeTheOpenFormFirst": "Nejprve zavřete otevřený formulář a poté znovu otevřete odkaz"
   },
   "link": {
     "accountSteps": {
@@ -2965,6 +3104,12 @@
       "couldNotOpenThatHost": "Nelze otevřít tohoto hostitele",
       "noHostWithIdOn": "Na účtu {{account}} neexistuje hostitel s id {{hostId}}.",
       "isnTLinkedInThe": "{{value}} ještě není v aplikaci propojen."
+    },
+    "hostLinks": {
+      "unreadable": "Tento odkaz nelze přečíst",
+      "connectTo": "Připojit se k {{name}}?",
+      "linkAsks": "Odkaz žádá o otevření {{protocol}} k {{target}}.",
+      "connect": "Připojit"
     }
   },
   "notifications": {
@@ -3077,7 +3222,8 @@
       "yyyyMmDd": "RRRR/MM/DD",
       "yearMonthDay": "Rok / Měsíc / Den",
       "admin": "Administrátor",
-      "never": "nikdy"
+      "never": "nikdy",
+      "notADate": "To není datum"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Ponechat relace spuštěné",
@@ -3126,7 +3272,8 @@
         "toReview": "{{count}} k ověření",
         "synced": "Synchronizováno",
         "syncing": "Synchronizace",
-        "offline": "Offline"
+        "offline": "Offline",
+        "openWebApp": "Otevřít"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Sdílet anonymní statistiky používání",
@@ -3193,7 +3340,8 @@
         "newPin": "Nový PIN",
         "chooseANew4Digit": "Vyberte nový 4místný PIN.",
         "confirmNewPin": "Potvrdit nový PIN",
-        "enterTheNewPinAgain": "Zadejte nový PIN znovu."
+        "enterTheNewPinAgain": "Zadejte nový PIN znovu.",
+        "setAPin": "Nastavit PIN"
       },
       "widgetsControl": {
         "homeScreenWidgets": "Widgety na domovské obrazovce",
@@ -3208,6 +3356,16 @@
         "showSavedCommandsOnThe": "Zobrazit uložené příkazy na domovské obrazovce",
         "showCommandPreview": "Zobrazit náhled příkazu",
         "showTheFirstLineOf": "Zobrazit první řádek každého příkazu"
+      },
+      "systemControl": {
+        "liveActivity": "Live Activity",
+        "liveActivityHint": "Otevřené relace a přenosy souborů na zamykací obrazovce a Dynamic Island",
+        "spotlight": "Hostitelé ve vyhledávání",
+        "spotlightHint": "Najděte hostitele podle názvu, adresy nebo štítku ve vyhledávání iPhone",
+        "namesWithLock": "Názvy hostitelů při zapnutém App Lock",
+        "namesWithLockHint": "Vypnuto skryje názvy na zamykací obrazovce a hostitele z vyhledávání",
+        "runsWithoutAsking": "Zkratky jej spouští bez dotazu",
+        "askAgain": "Zeptat se znovu"
       }
     },
     "fileSettings": {
@@ -3392,7 +3550,13 @@
         "logs": "Protokoly",
         "latestLinesFromThisRun": "Nejnovější řádky z tohoto spuštění, pro hlášení chyb",
         "pushNotifications": "Push notifikace",
-        "pushNotificationsDescription": "Upozornění z vašich serverů na tomto telefonu"
+        "pushNotificationsDescription": "Upozornění z vašich serverů na tomto telefonu",
+        "keepScreenOn": "Nechat obrazovku zapnutou",
+        "keepScreenOnDescription": "Během otevřené relace. Spotřebovává více baterie",
+        "outsideTheApp": "Mimo aplikaci",
+        "outsideTheAppHint": "Live Activity, vyhledávání a zkratky",
+        "webApp": "Webová aplikace",
+        "webAppHint": "Uživatelé, pravidla upozornění, pluginy a nastavení serveru"
       },
       "sections": {
         "accountsAndSync": "Účty a synchronizace",
@@ -3525,7 +3689,8 @@
       "waitingToSync": "Čeká na synchronizaci",
       "synced": "Synchronizováno",
       "syncing": "Synchronizuje se",
-      "offline": "Offline"
+      "offline": "Offline",
+      "hoursAgo": "před {{value}} h"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3631,7 +3796,8 @@
       "n2faIsEnabled": "2FA je povoleno",
       "n2faIsNotEnabled": "2FA není povoleno",
       "code": "Kód",
-      "copySecret": "Kopírovat tajný klíč"
+      "copySecret": "Kopírovat tajný klíč",
+      "couldNotLoad": "Nelze ověřit dvoufázové ověřování"
     },
     "language": {
       "label": "Jazyk",
@@ -3743,6 +3909,12 @@
     "unpinFromSidebar": "Odepnout z postranního panelu"
   },
   "ui": {
+    "longRows": {
+      "more_one": "Zobrazit {{count}} další",
+      "more_few": "Zobrazit {{count}} další",
+      "more_many": "Zobrazit {{count}} dalších",
+      "more_other": "Zobrazit {{count}} dalších"
+    },
     "spinner": {
       "loading": "Načítání"
     },
@@ -3797,10 +3969,14 @@
       "thatPassphraseDoesnTOpen": "Toto heslo tento klíč neotevře.",
       "thisDoesnTLookLike": "Toto nevypadá jako soukromý klíč.",
       "loadedAndChangedItTo": "Načteno {{name}} a převedeno do formátu OpenSSH",
-      "loadedItNeedsItsPassphrase": "Načteno {{name}}. Pro připojení je potřeba jeho heslo"
+      "loadedItNeedsItsPassphrase": "Načteno {{name}}. Pro připojení je potřeba jeho heslo",
+      "loaded": "Načteno {{name}}"
     },
     "ago": {
-      "justNow": "právě teď"
+      "justNow": "právě teď",
+      "minutesAgo": "před {{value}} min",
+      "hoursAgo": "před {{value}} h",
+      "daysAgo": "před {{value}} dny"
     }
   },
   "widgets": {
@@ -3814,14 +3990,23 @@
       "loadingHosts": "Načítání hostitelů…",
       "noHostsAvailable": "Žádný hostitel není k dispozici",
       "addAHostInTermix": "Přidejte hostitele v Termix, abyste mohli spouštět úryvky z domovské obrazovky.",
-      "lastUsed": "Naposledy použito",
-      "failedToRunSnippet": "Nepodařilo se spustit úryvek"
+      "lastUsed": "Naposledy použito"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "Tento úryvek již neexistuje.",
       "couldNotOpenThatSnippet": "Nelze otevřít tento úryvek.",
       "thatHostNoLongerExists": "Tento hostitel již neexistuje.",
       "couldNotOpenThatHost": "Tento hostitel se nepodařilo otevřít."
+    },
+    "systemRequests": {
+      "title": "Spustit „{{name}}“?",
+      "description": "Zkratka chce spustit na {{host}}.",
+      "runOnce": "Spustit jednou",
+      "always": "Vždy spustit tento snippet",
+      "alwaysHint": "Zkratky se nebudou ptát znovu, dokud se příkaz nezmění. Zrušit v Nastavení, Vzhled.",
+      "dontRun": "Nespouštět",
+      "notAllowed": "Spouštění nebylo povoleno.",
+      "asksForValues": "Tento snippet vyžaduje hodnoty. Spusťte jej místo toho v Termix."
     }
   },
   "app": {
@@ -3937,6 +4122,47 @@
       "noServers": "Propojte server pro získávání jeho upozornění zde.",
       "pushHint": "Upozornění jsou odesílána prostřednictvím Expo a Apple nebo Google, včetně jejich názvu a textu. Vyberte, která z nich chcete v pravidlech Alerts na serveru.",
       "pollHint": "Tato verze nemá služby Google, takže Termix kontroluje nová upozornění na pozadí přibližně každých 15 minut."
+    }
+  },
+  "sessionRecording": {
+    "title": "Nahrávky",
+    "description": "Prohlížejte nahrané relace ze svého serveru",
+    "types": {
+      "local": "Místní terminál",
+      "serial": "Sériový port"
+    },
+    "list": {
+      "noHost": "Žádný hostitel",
+      "live": "Živě",
+      "onHold": "Pozastaveno",
+      "hostNotOnServer": "Tento hostitel není na serveru",
+      "retry": "Zkusit znovu",
+      "noMatches": "Žádné nahrávky neodpovídají",
+      "empty": "Zatím žádné nahrávky",
+      "emptyHint": "Zapněte nahrávání pro hostitele v jeho nastavení ve webové aplikaci",
+      "search": "Hledat hostitele, osobu nebo typ",
+      "type": "Typ",
+      "anyType": "Jakýkoliv typ",
+      "started": "Začátek",
+      "anyTime": "Jakékoliv časové období",
+      "lastDays_one": "Poslední den",
+      "lastDays_few": "Posledních {{count}} dní",
+      "lastDays_many": "Posledních {{count}} dní",
+      "lastDays_other": "Posledních {{count}} dní",
+      "person": "Osoba",
+      "everyone": "Všichni",
+      "mine": "Pouze mé",
+      "more": "Zobrazit více",
+      "loadFailed": "Nepodařilo se načíst nahrávky"
+    },
+    "player": {
+      "loadFailed": "Nepodařilo se načíst tuto nahrávku",
+      "rustdesk": "Nahrávky RustDesk nelze přehrávat na telefonu. Sledujte je ve webové aplikaci",
+      "position": "Pozice",
+      "play": "Přehrát",
+      "pause": "Pozastavit",
+      "speed": "Rychlost {{value}}x",
+      "skipIdle": "Přeskočit nečinnost"
     }
   }
 }

@@ -49,13 +49,17 @@ export function withServerHistory(
       return local.list(host);
     },
     async add(host, command) {
-      await local.add(host, command);
       const remote = server(host);
-      if (remote) {
-        void remote.api
-          .saveCommandToHistory(remote.id, command)
-          .catch(() => {});
-      }
+      const known = remote ? (await local.list(host)).includes(command) : true;
+      await local.add(host, command);
+      if (!remote) return;
+      void remote.api
+        .saveCommandToHistory(remote.id, command)
+        .then(async ({ saved }) => {
+          // The server saw a secret in it, or keeps no history here.
+          if (!saved && !known) await local.remove(host, command);
+        })
+        .catch(() => {});
     },
     async remove(host, command) {
       await local.remove(host, command);

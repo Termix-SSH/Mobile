@@ -36,7 +36,8 @@ export function SelectionToolbar({
   onDone: () => void;
   onSelectAll: () => void;
   onDownload: () => void;
-  onCopyTo: () => void;
+  /** Only where the host can copy. */
+  onCopyTo?: () => void;
   onMoveTo: () => void;
   onDelete: () => void;
 }) {
@@ -62,12 +63,14 @@ export function SelectionToolbar({
             disabled={!count}
             onPress={onDownload}
           />
-          <IconButton
-            icon={CopyIcon}
-            label={tr("fileManager.copyTo")}
-            disabled={!count}
-            onPress={onCopyTo}
-          />
+          {onCopyTo ? (
+            <IconButton
+              icon={CopyIcon}
+              label={tr("fileManager.copyTo")}
+              disabled={!count}
+              onPress={onCopyTo}
+            />
+          ) : null}
           <IconButton
             icon={FileMovedIcon}
             label={tr("fileManager.moveTo")}

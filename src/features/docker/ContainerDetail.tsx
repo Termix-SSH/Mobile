@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { ScrollView, View } from "react-native";
 import * as Clipboard from "expo-clipboard";
 import {
@@ -23,6 +23,7 @@ import {
   Tabs,
   Text,
 } from "@/ui";
+import { useRowBox } from "@/ui/row";
 import { MONO_FONT } from "@/constants/fonts";
 import { toast } from "@/utils/toast";
 import { usePoll } from "@/core/exec";
@@ -30,12 +31,12 @@ import { cleanName, isRunning, stateLabel } from "./container";
 import { DockerConsole } from "./DockerConsole";
 import type { DockerContainerStats } from "@/types";
 import type { DockerBackend } from "./backend/types";
+import { containerFacts, type ContainerFacts, type Fact } from "./details";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
-type DetailTab = "logs" | "stats" | "console";
+type DetailTab = "logs" | "stats" | "console" | "details";
 
-const errorText = (e: unknown, fallback: string) =>
-  e instanceof Error && e.message ? e.message : fallback;
 /** "12.5%" as 12.5, or null. */
 const percentOf = (text: string | undefined): number | null => {
   const n = parseFloat(text ?? "");
@@ -132,6 +133,7 @@ export function ContainerDetail({
           { id: "logs", label: t("docker.containerDetail.logs") },
           { id: "stats", label: t("docker.containerDetail.stats") },
           { id: "console", label: t("docker.containerDetail.console") },
+          { id: "details", label: t("docker.containerDetail.details") },
         ]}
       />
 
@@ -140,6 +142,12 @@ export function ContainerDetail({
           <LogsTab backend={backend} container={container} />
         ) : tab === "stats" ? (
           <StatsTab backend={backend} container={container} running={running} />
+        ) : tab === "details" ? (
+          <DetailsTab
+            key={container.state}
+            backend={backend}
+            container={container}
+          />
         ) : (
           <DockerConsole
             target={backend.console()}
@@ -169,7 +177,9 @@ function LogsTab({
         setLogs(text || t("docker.containerDetail.noOutput"));
       } catch (e) {
         if (!signal.aborted)
-          setLogs(errorText(e, t("docker.containerDetail.failedToLoadLogs")));
+          setLogs(
+            toUserMessage(e, t("docker.containerDetail.failedToLoadLogs")),
+          );
       } finally {
         setLoading(false);
       }
@@ -226,7 +236,9 @@ function StatsTab({
         setError("");
       } catch (e) {
         if (!signal.aborted)
-          setError(errorText(e, t("docker.containerDetail.failedToLoadStats")));
+          setError(
+            toUserMessage(e, t("docker.containerDetail.failedToLoadStats")),
+          );
       }
     },
     [backend, container.id, running],
@@ -274,6 +286,94 @@ function StatsTab({
           last
         />
       </SectionCard>
+    </ScrollView>
+  );
+}
+
+/** A name with its value under it, for paths and labels too long for one line. */
+function LongRow({ label, value, last }: Fact & { last: boolean }) {
+  const box = useRowBox(last);
+  return (
+    <View className={box}>
+      <Text selectable className="text-small text-fg-dim">
+        {label}
+      </Text>
+      <Text selectable className="text-small" style={{ fontFamily: MONO_FONT }}>
+        {value || "-"}
+      </Text>
+    </View>
+  );
+}
+
+function DetailsTab({
+  backend,
+  container,
+}: {
+  backend: DockerBackend;
+  container: DockerContainer;
+}) {
+  const [facts, setFacts] = useState<ContainerFacts | null>(null);
+  const [error, setError] = useState("");
+  const [showEnv, setShowEnv] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    backend
+      .details(container.id)
+      .then((found) => {
+        if (!cancelled) setFacts(containerFacts(found));
+      })
+      .catch((e) => {
+        if (!cancelled)
+          setError(
+            toUserMessage(e, t("docker.containerDetail.failedToLoadDetails")),
+          );
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [backend, container.id]);
+
+  if (error) return <EmptyState className="flex-1" title={error} />;
+  if (!facts) return <LoadingState className="flex-1" />;
+
+  const card = (
+    title: string,
+    rows: Fact[],
+    long: boolean,
+    actions?: React.ReactNode,
+  ) =>
+    rows.length > 0 ? (
+      <SectionCard title={title} actions={actions}>
+        {rows.map((row, i) =>
+          long ? (
+            <LongRow key={i} {...row} last={i === rows.length - 1} />
+          ) : (
+            <DetailRow key={i} {...row} last={i === rows.length - 1} />
+          ),
+        )}
+      </SectionCard>
+    ) : null;
+
+  return (
+    <ScrollView contentContainerClassName="gap-3 p-3">
+      {card(t("docker.containerDetail.container"), facts.general, false)}
+      {card(t("docker.containerDetail.ports"), facts.ports, false)}
+      {card(t("docker.containerDetail.volumes"), facts.volumes, true)}
+      {card(t("docker.containerDetail.networks"), facts.networks, false)}
+      {card(
+        t("docker.containerDetail.environment"),
+        showEnv
+          ? facts.env
+          : facts.env.map((row) => ({ ...row, value: "••••••••" })),
+        true,
+        <Button variant="ghost" onPress={() => setShowEnv(!showEnv)}>
+          {showEnv
+            ? t("docker.containerDetail.hideValues")
+            : t("docker.containerDetail.showValues")}
+        </Button>,
+      )}
+      {card(t("docker.containerDetail.labels"), facts.labels, true)}
     </ScrollView>
   );
 }

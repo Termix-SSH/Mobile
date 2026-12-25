@@ -1,13 +1,6 @@
-import { Platform } from "react-native";
 import type { AccountClient } from "../AccountClient";
 import { ApiError } from "../errors";
-import { authLogger } from "@/core/log/logger";
-import type {
-  AuthResponse,
-  UserInfo,
-  UserCount,
-  OIDCAuthorize,
-} from "@/types/index";
+import type { AuthResponse, UserInfo, OIDCAuthorize } from "@/types/index";
 import { deviceWord } from "@/utils/device-word";
 import { t } from "@/i18n";
 
@@ -97,64 +90,6 @@ export function createAuthApi(c: AccountClient) {
     return (
       error instanceof Error && error.message.includes("Network request failed")
     );
-  }
-
-  /**
-   * Detects whether the server URL sits behind a reverse-proxy authentication
-   * gate (Cloudflare Access, Authelia, etc.) that intercepts requests and serves
-   * its own HTML login page instead of forwarding them to Termix. In that case a
-   * native login form cannot work - the user must authenticate to the proxy in a
-   * browser context (the WebView/SSO flow).
-   *
-   * Returns true when a known JSON endpoint responds with HTML (or otherwise
-   * non-JSON) content, which is the tell-tale sign of an interposing auth proxy.
-   */
-  async function isReverseProxyAuthGate(): Promise<boolean> {
-    const probe = async (base: string): Promise<boolean | null> => {
-      try {
-        const url = `${base.replace(/\/$/, "")}/users/registration-allowed`;
-        const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 5000);
-        let res: Response;
-        try {
-          res = await c.fetch(url, {
-            method: "GET",
-            signal: controller.signal,
-            headers: {
-              Accept: "application/json",
-              "User-Agent": `Termix-Mobile/${Platform.OS === "android" ? "Android" : "iOS"}`,
-            },
-          });
-        } finally {
-          clearTimeout(timeoutId);
-        }
-        const contentType = (
-          res.headers.get("content-type") || ""
-        ).toLowerCase();
-        const body = await res.text();
-        // A genuine Termix API endpoint returns JSON. An auth proxy returns its
-        // login HTML (often with a 200 or a redirect-resolved 200).
-        if (contentType.includes("application/json")) return false;
-        const looksHtml =
-          contentType.includes("text/html") ||
-          /^\s*<(?:!doctype|html)/i.test(body);
-        if (looksHtml) return true;
-        // Unknown content-type but valid JSON body → treat as real API.
-        try {
-          JSON.parse(body);
-          return false;
-        } catch {
-          return looksHtml ? true : null;
-        }
-      } catch {
-        return null;
-      }
-    };
-
-    const rootResult = await probe(c.rootBase());
-    if (rootResult !== null) return rootResult;
-    const sshResult = await probe(c.sshBase());
-    return sshResult === true;
   }
 
   async function loginWithFetch(
@@ -328,80 +263,6 @@ export function createAuthApi(c: AccountClient) {
     }
   }
 
-  async function unlockUserData(
-    password: string,
-  ): Promise<{ success: boolean; message: string }> {
-    try {
-      const response = await c.http.auth.post("/users/unlock-data", {
-        password,
-      });
-      return response.data;
-    } catch (error) {
-      c.fail(error, "unlock user data");
-    }
-  }
-
-  async function getRegistrationAllowed(): Promise<{ allowed: boolean }> {
-    try {
-      const response = await c.http.auth.get("/users/registration-allowed");
-      return response.data;
-    } catch (error: any) {
-      if (error?.response?.status === 404) {
-        try {
-          const alt = c.rawAxios({
-            baseURL: c.sshBase(),
-            headers: { "Content-Type": "application/json" },
-          });
-          const response = await alt.get("/users/registration-allowed");
-          return response.data;
-        } catch (e) {
-          c.fail(e, "check registration status");
-        }
-      }
-      c.fail(error, "check registration status");
-    }
-  }
-
-  async function getPasswordLoginAllowed(): Promise<{ allowed: boolean }> {
-    try {
-      const response = await c.http.auth.get("/users/password-login-allowed");
-      return response.data;
-    } catch (error) {
-      c.fail(error, "check password login status");
-    }
-  }
-
-  async function getOIDCConfig(): Promise<any> {
-    try {
-      const response = await c.http.auth.get("/users/oidc-config");
-      return response.data;
-    } catch (error: any) {
-      authLogger.warn("Failed to fetch OIDC config", {
-        operation: "get_oidc_config",
-        error: error.response?.data?.error || error.message,
-      });
-      return null;
-    }
-  }
-
-  async function getSetupRequired(): Promise<{ setup_required: boolean }> {
-    try {
-      const response = await c.http.auth.get("/users/setup-required");
-      return response.data;
-    } catch (error) {
-      c.fail(error, "check setup status");
-    }
-  }
-
-  async function getUserCount(): Promise<UserCount> {
-    try {
-      const response = await c.http.auth.get("/users/count");
-      return response.data;
-    } catch (error) {
-      c.fail(error, "fetch user count");
-    }
-  }
-
   async function initiatePasswordReset(username: string): Promise<any> {
     try {
       const response = await c.http.auth.post("/users/initiate-reset", {
@@ -458,62 +319,15 @@ export function createAuthApi(c: AccountClient) {
     }
   }
 
-  async function linkOIDCToPasswordAccount(
-    externalUserId: string,
-    targetUsername: string,
-  ): Promise<{ success: boolean; message: string }> {
-    try {
-      const response = await c.http.auth.post(
-        "/users/link-external-to-password",
-        {
-          externalUserId,
-          targetUsername,
-        },
-      );
-      return response.data;
-    } catch (error) {
-      c.fail(error, "link OIDC account to password account");
-      throw error;
-    }
-  }
-
-  async function unlinkOIDCFromPasswordAccount(
-    userId: string,
-  ): Promise<{ success: boolean; message: string }> {
-    try {
-      const response = await c.http.auth.post(
-        "/users/unlink-external-from-password",
-        {
-          userId,
-        },
-      );
-      return response.data;
-    } catch (error) {
-      c.fail(error, "unlink OIDC from password account");
-      throw error;
-    }
-  }
-
   return {
     registerUser,
     getMinPasswordLength,
-    isReverseProxyAuthGate,
     loginUser,
     logoutUser,
     getUserInfo,
-    unlockUserData,
-    getRegistrationAllowed,
-    getPasswordLoginAllowed,
-    getOIDCConfig,
-    getSetupRequired,
-    getUserCount,
     initiatePasswordReset,
     verifyPasswordResetCode,
     completePasswordReset,
     getOIDCAuthorizeUrl,
-    linkOIDCToPasswordAccount,
-    unlinkOIDCFromPasswordAccount,
   };
 }
-
-export type AuthApi = ReturnType<typeof createAuthApi>;

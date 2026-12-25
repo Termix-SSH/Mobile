@@ -19,6 +19,7 @@ describe("ui prefs", () => {
     expect(getUiPrefs()).toEqual({
       textSize: "default",
       density: "comfortable",
+      keepScreenOn: false,
     });
   });
 
@@ -31,11 +32,16 @@ describe("ui prefs", () => {
   });
 
   it("ignores values it does not know", async () => {
-    await plainStore.setJson("ui.prefs", { textSize: "huge", density: 4 });
+    await plainStore.setJson("ui.prefs", {
+      textSize: "huge",
+      density: 4,
+      keepScreenOn: "yes",
+    });
     await loadUiPrefs();
     expect(getUiPrefs()).toEqual({
       textSize: "default",
       density: "comfortable",
+      keepScreenOn: false,
     });
   });
 

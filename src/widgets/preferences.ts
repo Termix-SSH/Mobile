@@ -15,6 +15,14 @@ const STORAGE_KEY = "widgetPreferences";
 let cached: WidgetPreferences = DEFAULT_WIDGET_PREFERENCES;
 let loaded = false;
 let inFlight: Promise<WidgetPreferences> | null = null;
+const listeners = new Set<() => void>();
+
+export function onWidgetPreferences(listener: () => void): () => void {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
 
 /** Coerces unknown persisted JSON into a complete, valid preferences object. */
 function normalize(value: unknown): WidgetPreferences {
@@ -65,6 +73,7 @@ export async function saveWidgetPreferences(
   const next = normalize({ ...cached, ...patch });
   cached = next;
   loaded = true;
+  listeners.forEach((l) => l());
   try {
     await AsyncStorage.setItem(STORAGE_KEY, JSON.stringify(next));
   } catch {

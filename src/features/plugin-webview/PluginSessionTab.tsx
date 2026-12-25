@@ -1,7 +1,8 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { BackHandler, View } from "react-native";
 import { CloudOfflineIcon } from "@/ui/icons";
-import { useActiveClient } from "@/core/accounts";
+import { useClient } from "@/core/accounts";
+import { useSessionAccountId } from "@/core/accounts/session";
 import type { SessionTabProps } from "@/core/features/types";
 import type { FrameViewTarget, ShellCall } from "@/core/plugins/frame-protocol";
 import type { FramePlugin } from "@/core/plugins/webview";
@@ -20,7 +21,7 @@ export function PluginSessionTab({
   plugin,
   view,
 }: SessionTabProps & { plugin: FramePlugin; view: string }) {
-  const client = useActiveClient();
+  const client = useClient(useSessionAccountId());
   const { navigateToSessions } = useTerminalSessions();
   const web = useRef<PluginWebViewHandle>(null);
   const [target, setTarget] = useState<FrameViewTarget>({

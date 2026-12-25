@@ -38,7 +38,6 @@ jest.mock("@/utils/toast", () => ({
 jest.mock("@/features/operations/api", () => ({
   listApprovals: (...a: any[]) => mockList(...a),
   decide: (...a: any[]) => mockDecide(...(a as [])),
-  errorText: (_e: unknown, f: string) => f,
 }));
 jest.mock("@/core/features/hooks", () => ({
   useFeatureContext: () => ({ account: { id: "s1" }, client: null }),

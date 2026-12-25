@@ -1,0 +1,4 @@
+[[IgnoredVulns]]
+id = "RUSTSEC-2026-0374"
+ignoreUntil = 2027-04-01
+reason = "basic-toml is only used by the UniFFI binding generator on our own files. Unmaintained, no known hole."

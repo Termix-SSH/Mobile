@@ -1,5 +1,4 @@
 import type { AccountClient } from "../AccountClient";
-import { statsLogger } from "@/core/log/logger";
 import type {
   ServerStatus,
   ServerMetrics,
@@ -45,27 +44,6 @@ export function createMetricsApi(c: AccountClient) {
         }
       }
       c.fail(error, "fetch server statuses");
-    }
-  }
-
-  async function getServerStatusById(id: number): Promise<ServerStatus> {
-    try {
-      const response = await c.http.stats.get(`/status/${id}`);
-      return normalizeStatus(response.data);
-    } catch (error: any) {
-      if (error?.response?.status === 404 && c.apiGeneration === "legacy") {
-        try {
-          const alt = c.rawAxios({
-            baseURL: c.rootBase(),
-            headers: { "Content-Type": "application/json" },
-          });
-          const response = await alt.get(`/status/${id}`);
-          return response.data;
-        } catch (e) {
-          c.fail(e, "fetch server status");
-        }
-      }
-      c.fail(error, "fetch server status");
     }
   }
 
@@ -184,21 +162,6 @@ export function createMetricsApi(c: AccountClient) {
     }
   }
 
-  async function submitMetricsTOTP(
-    sessionId: string,
-    totpCode: string,
-  ): Promise<any> {
-    try {
-      const response = await c.http.stats.post("/metrics/connect-totp", {
-        sessionId,
-        totpCode,
-      });
-      return response.data;
-    } catch (error) {
-      c.fail(error, "submit metrics TOTP");
-    }
-  }
-
   /** Register this viewer so the backend keeps polling while the screen is open. Returns a viewerSessionId. */
   async function registerMetricsViewer(id: number): Promise<{
     success?: boolean;
@@ -236,28 +199,6 @@ export function createMetricsApi(c: AccountClient) {
       await c.http.stats.post("/metrics/heartbeat", { viewerSessionId });
     } catch {
       // Best-effort.
-    }
-  }
-
-  async function refreshServerPolling(): Promise<void> {
-    try {
-      await c.http.stats.post("/refresh");
-    } catch (error) {
-      statsLogger.warn("Failed to refresh server polling", {
-        operation: "refresh_polling",
-      });
-    }
-  }
-
-  async function notifyHostCreatedOrUpdated(hostId: number): Promise<void> {
-    // 2.9 picks up host changes on its own.
-    if (c.apiGeneration === "plugin") return;
-    try {
-      await c.http.stats.post("/host-updated", { hostId });
-    } catch (error) {
-      statsLogger.warn("Failed to notify stats server of host update", {
-        operation: "notify_host_updated",
-      });
     }
   }
 
@@ -315,21 +256,15 @@ export function createMetricsApi(c: AccountClient) {
     getMetricsSummary,
     getMetricsHistory,
     getAllServerStatuses,
-    getServerStatusById,
     getServerMetricsById,
     getLiveSample,
     startMetricsPolling,
     stopMetricsPolling,
-    submitMetricsTOTP,
     registerMetricsViewer,
     unregisterMetricsViewer,
     sendMetricsHeartbeat,
-    refreshServerPolling,
-    notifyHostCreatedOrUpdated,
   };
 }
-
-export type MetricsApi = ReturnType<typeof createMetricsApi>;
 
 /** Server timestamps come as "2026-10-24 12:00:00" in UTC, or ISO. */
 export function parseServerTime(value: unknown): number {

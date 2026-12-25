@@ -69,18 +69,10 @@ async function load(): Promise<Flow | null> {
 }
 
 /**
- * True when a callback belongs to the sign in that is open now. A match ends
- * the flow, so the same link can't sign in twice.
+ * The open sign in a callback belongs to, with its verifier, or null. A match
+ * ends the flow, so the same link can't sign in twice.
  */
 export async function takeFlow(
-  id: string | null,
-  now = Date.now(),
-): Promise<boolean> {
-  return !!(await takeFlowEntry(id, now));
-}
-
-/** Like takeFlow, but gives back the flow with its verifier. */
-export async function takeFlowEntry(
   id: string | null,
   now = Date.now(),
 ): Promise<{ verifier?: string } | null> {

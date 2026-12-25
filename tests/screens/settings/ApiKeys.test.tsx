@@ -33,13 +33,12 @@ jest.mock("@/utils/toast", () => ({
   toast: { success: jest.fn(), error: jest.fn() },
 }));
 
-beforeEach(phoneWindow);
-test("a new key's token is shown once in the same sheet", async () => {
-  mockApi.apiKeys.createApiKey.mockResolvedValue({
-    id: "k1",
-    name: "CI",
-    token: "tmx_secret_token",
-  });
+beforeEach(() => {
+  phoneWindow();
+  mockApi.apiKeys.createApiKey.mockReset();
+});
+
+async function openForm() {
   await render(
     <ConfirmProvider>
       <ApiKeys />
@@ -50,6 +49,34 @@ test("a new key's token is shown once in the same sheet", async () => {
     screen.getByPlaceholderText("e.g. CI pipeline"),
     "CI",
   );
+}
+
+test("a date that does not exist makes no key, not one that never ends", async () => {
+  await openForm();
+  const date = screen.getByPlaceholderText("YYYY/MM/DD");
+  await fireEvent.changeText(date, "20271340");
+  await fireEvent.press(screen.getByText("Create"));
+  expect(mockApi.apiKeys.createApiKey).not.toHaveBeenCalled();
+  expect(screen.getByText("That is not a date")).toBeTruthy();
+
+  mockApi.apiKeys.createApiKey.mockResolvedValue({ id: "k1", token: "tmx" });
+  await fireEvent.changeText(date, "20271130");
+  expect(screen.queryByText("That is not a date")).toBeNull();
+  await fireEvent.press(screen.getByText("Create"));
+  expect(mockApi.apiKeys.createApiKey).toHaveBeenCalledWith(
+    "CI",
+    "u1",
+    "2027-11-30T00:00:00.000Z",
+  );
+});
+
+test("a new key's token is shown once in the same sheet", async () => {
+  mockApi.apiKeys.createApiKey.mockResolvedValue({
+    id: "k1",
+    name: "CI",
+    token: "tmx_secret_token",
+  });
+  await openForm();
   await fireEvent.press(screen.getByText("Create"));
   expect(mockApi.apiKeys.createApiKey).toHaveBeenCalledWith(
     "CI",

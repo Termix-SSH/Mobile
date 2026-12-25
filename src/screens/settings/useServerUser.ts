@@ -5,14 +5,12 @@ import { useAppContext } from "@/contexts/AppContext";
 export interface ServerUser {
   username: string;
   isAdmin: boolean;
-  totpEnabled: boolean;
   version: string;
 }
 
 const NONE: ServerUser = {
   username: "",
   isAdmin: false,
-  totpEnabled: false,
   version: "",
 };
 
@@ -38,7 +36,6 @@ export function useServerUser(): ServerUser {
           ...prev,
           username: u.username ?? "",
           isAdmin: !!u.is_admin,
-          totpEnabled: !!u.totp_enabled,
         }));
       })
       .catch(() => {});

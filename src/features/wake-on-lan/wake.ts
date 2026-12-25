@@ -1,3 +1,4 @@
+import { toUserMessage } from "@/core/errors";
 import type { FeatureContext } from "@/core/features/types";
 import { toast } from "@/utils/toast";
 import { serverHostId } from "@/core/sync";
@@ -47,11 +48,7 @@ export async function sendWake(
     toast.success(t("wakeOnLan.wake.wakeOnLanSentTo", { name: host.name }));
     return true;
   } catch (e) {
-    toast.error(
-      e instanceof Error && e.message
-        ? e.message
-        : t("wakeOnLan.wake.failedToSendWakeOn"),
-    );
+    toast.error(toUserMessage(e, t("wakeOnLan.wake.failedToSendWakeOn")));
     return false;
   }
 }

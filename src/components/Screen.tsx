@@ -10,7 +10,6 @@ export function ScreenHeader({
   titleNode,
   subtitle,
   onBack,
-  headerLeft,
   headerRight,
   status,
 }: {
@@ -18,7 +17,6 @@ export function ScreenHeader({
   titleNode?: React.ReactNode;
   subtitle?: string;
   onBack?: () => void;
-  headerLeft?: React.ReactNode;
   /** A state badge at the right. */
   status?: React.ReactNode;
   headerRight?: React.ReactNode;
@@ -28,7 +26,6 @@ export function ScreenHeader({
       title={titleNode ?? title}
       subtitle={subtitle}
       onBack={onBack}
-      left={headerLeft}
       status={status}
       actions={headerRight}
     />
@@ -41,10 +38,8 @@ export function Screen({
   titleNode,
   subtitle,
   onBack,
-  headerLeft,
   headerRight,
   children,
-  scrollableHeader,
   keyboardAvoiding,
   overlay,
   topBar,
@@ -56,11 +51,8 @@ export function Screen({
   subtitle?: string;
   /** Shows a Back button on the left. */
   onBack?: () => void;
-  headerLeft?: React.ReactNode;
   headerRight?: React.ReactNode;
   children: React.ReactNode;
-  /** When true, the header is part of the scroll content (caller handles it). */
-  scrollableHeader?: boolean;
   /** Lift the body over the keyboard, for screens with text fields. */
   keyboardAvoiding?: boolean;
   /** Inline views drawn over the whole screen, header included. */
@@ -72,7 +64,7 @@ export function Screen({
 }) {
   const topInset = useTopInset();
   const side = useSideInsets();
-  const hasHeader = !!(title || titleNode) && !scrollableHeader;
+  const hasHeader = !!(title || titleNode);
   const body = <View className="flex-1 bg-content">{children}</View>;
 
   return (
@@ -92,7 +84,6 @@ export function Screen({
           titleNode={titleNode}
           subtitle={subtitle}
           onBack={onBack}
-          headerLeft={headerLeft}
           headerRight={headerRight}
         />
       ) : null}

@@ -5,7 +5,6 @@ import {
   framePlugin,
   framePlugins,
   hostAllows,
-  translate,
   viewLabel,
 } from "@/core/plugins/webview";
 
@@ -182,7 +181,14 @@ test("community plugins need mode webview, and its options apply", () => {
 });
 
 test("pages of plugins that 27.1 has built in still open on 26.12", () => {
-  for (const id of ["proxmox", "session-recording"]) {
+  for (const id of [
+    "acme-ssl",
+    "cloud-providers",
+    "proxmox",
+    "session-recording",
+    "session-sharing",
+    "wake-on-lan",
+  ]) {
     const page = framePlugin(plugin(id), new FeatureRegistry(), "phone");
     expect(page?.views).toHaveLength(1);
   }
@@ -340,9 +346,6 @@ test("labels and strings", () => {
     ],
   };
   expect(viewLabel(two, two.views[0])).toBe("Proxmox stats");
-  expect(translate({ nav: { main: "Inbox" } }, "nav.main")).toBe("Inbox");
-  expect(translate({ nav: {} }, "nav.main")).toBeNull();
-  expect(translate(undefined, "nav.main")).toBeNull();
 });
 
 test("a web view plugin carries its engine.api check", () => {

@@ -12,6 +12,7 @@
     "ios": {
       "appleTeamId": "2CPC5YZYFN",
       "supportsTablet": true,
+      "scheme": ["termix", "ssh", "rdp", "vnc"],
       "bundleIdentifier": "com.karmaa.termix",
       "entitlements": {
         "com.apple.developer.networking.multicast": true
@@ -40,6 +41,25 @@
         "backgroundColor": "#2b2d30"
       },
       "allowBackup": false,
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "data": [
+            { "scheme": "termix", "host": "add-host" },
+            { "scheme": "termix", "host": "host" }
+          ],
+          "category": ["BROWSABLE", "DEFAULT"]
+        },
+        {
+          "action": "VIEW",
+          "data": [
+            { "scheme": "ssh" },
+            { "scheme": "rdp" },
+            { "scheme": "vnc" }
+          ],
+          "category": ["BROWSABLE", "DEFAULT"]
+        }
+      ],
       "blockedPermissions": ["android.permission.READ_MEDIA_IMAGES"]
     },
     "web": {

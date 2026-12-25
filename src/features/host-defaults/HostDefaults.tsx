@@ -1,3 +1,4 @@
+import { toUserMessage } from "@/core/errors";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ScrollView, View } from "react-native";
 import { useRouter } from "expo-router";
@@ -51,8 +52,12 @@ export default function HostDefaults() {
 
   const load = useCallback(async () => {
     if (!store) return;
-    setIndex(await store.index());
-    setLogins(await repos.credentials.list().catch(() => []));
+    try {
+      setIndex(await store.index());
+      setLogins(await repos.credentials.list().catch(() => []));
+    } catch (e) {
+      toast.error(toUserMessage(e));
+    }
   }, [store, repos]);
 
   useEffect(() => {
@@ -73,14 +78,14 @@ export default function HostDefaults() {
     try {
       await store!.set(target, row.fullKey, value);
     } catch (e: any) {
-      toast.error(e?.message || t("hostDefaults.couldNotSaveTheDefault"));
+      toast.error(toUserMessage(e, t("hostDefaults.couldNotSaveTheDefault")));
     }
   };
   const reset = async (row: KeyRow) => {
     try {
       await store!.unset(target, row.fullKey);
     } catch (e: any) {
-      toast.error(e?.message || t("hostDefaults.couldNotResetTheDefault"));
+      toast.error(toUserMessage(e, t("hostDefaults.couldNotResetTheDefault")));
     }
   };
 

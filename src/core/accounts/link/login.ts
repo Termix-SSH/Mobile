@@ -4,6 +4,7 @@
  */
 import type { AccountClient } from "@/core/api/AccountClient";
 import { AppError } from "@/core/errors";
+import { currentChallenge } from "./flow";
 import type { SignInOption } from "./methods";
 import { t } from "@/i18n";
 
@@ -169,6 +170,9 @@ export async function redirectStartUrl(
   }
   const params = new URLSearchParams({ appCallbackUrl: callbackUrlFor(flow) });
   if (option.instanceId) params.set("instance", option.instanceId);
+  // Servers since 26.12.1 only hand the login back to an app that sends this.
+  const challenge = await currentChallenge();
+  if (challenge) params.set("appChallenge", challenge);
   const res = await client.fetch(
     `${client.rootBase()}/users/auth/${encodeURIComponent(option.methodId)}/start?${params.toString()}`,
     {

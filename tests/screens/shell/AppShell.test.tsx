@@ -21,7 +21,10 @@ jest.mock("@/utils/window-class", () => ({
       .requireActual("@/utils/window-class")
       .windowInfo(mockWin.width, mockWin.height),
 }));
-jest.mock("expo-router", () => ({ usePathname: () => "/hosts" }));
+jest.mock("expo-router", () => ({
+  usePathname: () => "/hosts",
+  useGlobalSearchParams: () => ({}),
+}));
 jest.mock("@/contexts/KeyboardContext", () => ({
   useKeyboard: () => ({ isKeyboardVisible: mockKeyboard }),
 }));

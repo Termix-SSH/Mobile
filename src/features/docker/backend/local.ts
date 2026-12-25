@@ -20,6 +20,7 @@ import type { ExecRunner, RunOptions } from "@/core/exec";
 import type { DockerContainer } from "@/types";
 import { showcaseDocker } from "@/showcase/backends";
 import { SHOWCASE } from "@/showcase/enabled";
+import { parseInspect } from "../details";
 import type { DockerBackend, DockerCheck } from "./types";
 import { t } from "@/i18n";
 
@@ -112,6 +113,10 @@ export function createLocalDockerBackend(
       return parseContainerStats(
         await cli(dockerArgs.stats(id), { signal, timeoutMs: 20_000 }),
       );
+    },
+
+    async details(id) {
+      return parseInspect(await cli(dockerArgs.inspect(id)));
     },
 
     async logs(id, tail, signal) {

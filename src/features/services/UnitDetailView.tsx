@@ -18,9 +18,10 @@ import {
 import { useBottomInset } from "@/ui/bottom-inset";
 import { SPACE } from "@/constants/tokens";
 import type { ServicesBackend, UnitDetail } from "./backend/types";
-import { errorText, stateTone } from "./state";
+import { stateTone } from "./state";
 import { useUnitActions } from "./useUnitActions";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 const SHOWN_PROPS: [string, string][] = [
   ["Description", t("services.unitDetailView.description")],
@@ -34,11 +35,7 @@ const SHOWN_PROPS: [string, string][] = [
 
 /** systemd prints bytes; "[not set]" and huge sentinels mean nothing. */
 export function propValue(key: string, raw: string | undefined): string | null {
-  if (
-    !raw ||
-    raw === t("services.unitDetailView.notSet") ||
-    (raw === "0" && key === "MainPID")
-  )
+  if (!raw || raw === "[not set]" || (raw === "0" && key === "MainPID"))
     return null;
   if (key === "MemoryCurrent") {
     const n = Number(raw);
@@ -73,7 +70,10 @@ export function UnitDetailView({
       } catch (e) {
         if (!signal?.aborted)
           setError(
-            errorText(e, t("services.unitDetailView.couldNotReadTheService")),
+            toUserMessage(
+              e,
+              t("services.unitDetailView.couldNotReadTheService"),
+            ),
           );
       }
     },

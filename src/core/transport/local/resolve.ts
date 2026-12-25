@@ -10,8 +10,7 @@ import type {
   SshProxyHop,
 } from "@/modules/termix-ssh";
 import type { TerminalHostConfig } from "../types";
-import { AppError } from "@/core/errors";
-import { assertDeviceAuth } from "./auth-support";
+import { assertDeviceAuth, NeedsServerError } from "./auth-support";
 import { deviceWord } from "@/utils/device-word";
 import { t } from "@/i18n";
 
@@ -121,6 +120,14 @@ export function resolveLogin(
   let authType: string = src.authType || "none";
 
   assertDeviceAuth(authType);
+  // Only the server speaks Cloudflare's tunnel. The host's own address leads
+  // nowhere, so dialing it from here can't work.
+  if (saved?.pluginSettings?.["ssh-terminal"]?.cloudflareTunnelEnabled) {
+    throw new NeedsServerError({
+      title: t("transport.local.resolve.cloudflareTunnel"),
+      message: t("transport.local.resolve.thisHostIsBehindACloudflare"),
+    });
+  }
 
   const cred = profile?.credential;
   if (src.credentialId && cred) {
@@ -133,14 +140,19 @@ export function resolveLogin(
       username = cred.username;
     }
   }
-  assertDeviceAuth(authType, password, key);
+  assertDeviceAuth(authType, username, password, key, keyPassword);
+  const proxies = proxiesOf(profile?.socks5);
+  assertDeviceAuth(
+    authType,
+    ...proxies.flatMap((p) => [p.username, p.password]),
+  );
   // The linked login did not come to this device (or came without its
   // secret), so only the server can sign in. Trying would just offer nothing.
   if (authType === "credential" && !key && !password) {
-    throw new AppError(
-      t("transport.local.resolve.theSavedLoginIsNot", { deviceWord }),
-      "AUTH_NEEDS_SERVER",
-    );
+    throw new NeedsServerError({
+      title: t("transport.local.resolve.theSavedLogin"),
+      message: t("transport.local.resolve.theSavedLoginIsNot", { deviceWord }),
+    });
   }
   // Like the server, a linked login decides the type by what it holds.
   if (authType === "credential") {
@@ -164,7 +176,7 @@ export function resolveLogin(
     connectTimeoutSecs: tailscale ? 60 : 20,
     keepaliveIntervalSecs: keepalive(options, 30),
     keepaliveCountMax: keepaliveCount(options, opts.jump ? 3 : 5),
-    proxies: proxiesOf(profile?.socks5),
+    proxies,
     portKnock: knocksOf(profile?.portKnock),
   };
   return {

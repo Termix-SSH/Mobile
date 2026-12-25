@@ -6,6 +6,7 @@ import { useConfirm } from "@/ui";
 import { isSshHost } from "@/utils/hosts";
 import { toast } from "@/utils/toast";
 import { t as tr } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 /** Most terminals one bulk open starts, so a big selection can't flood the phone. */
 export const BULK_OPEN_LIMIT = 8;
@@ -50,7 +51,7 @@ export function useHostSelection({
       );
       setSelected(null);
     } catch (e: any) {
-      toast.error(e?.message || tr("hosts.couldNotUpdateTheHosts"));
+      toast.error(toUserMessage(e, tr("hosts.couldNotUpdateTheHosts")));
     }
   };
 

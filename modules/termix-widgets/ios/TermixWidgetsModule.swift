@@ -1,6 +1,7 @@
 import ExpoModulesCore
 import Foundation
 import Security
+import UIKit
 import WidgetKit
 
 /**
@@ -17,8 +18,12 @@ public class TermixWidgetsModule: Module {
   /// Shared key. Must match `SharedStore.snapshotKey` in the widget target.
   private static let snapshotKey = "termix.widget.snapshot.v1"
 
+  private var observers: [NSObjectProtocol] = []
+
   public func definition() -> ModuleDefinition {
     Name("TermixWidgets")
+
+    Events("onRequest")
 
     Constants([
       "isSupported": TermixWidgetsModule.isSupported,
@@ -70,6 +75,57 @@ public class TermixWidgetsModule: Module {
       try TermixWidgetsModule.writePowerAccess([:])
       TermixWidgetsModule.reload()
     }
+
+    OnCreate {
+      let center = NotificationCenter.default
+      observers = [
+        center.addObserver(
+          forName: SystemBridge.requestNote, object: nil, queue: nil
+        ) { [weak self] _ in
+          self?.sendEvent("onRequest")
+        },
+        center.addObserver(
+          forName: UIApplication.willTerminateNotification, object: nil, queue: nil
+        ) { _ in
+          SessionActivity.endNow()
+        },
+      ]
+    }
+
+    OnDestroy {
+      observers.forEach { NotificationCenter.default.removeObserver($0) }
+      observers = []
+    }
+
+    AsyncFunction("setSystemList") { (json: String?) in
+      SystemBridge.setList(json, in: try TermixWidgetsModule.sharedDefaults())
+    }
+
+    AsyncFunction("setSpotlight") { (json: String) async throws in
+      let items = try JSONDecoder().decode([SpotlightIndex.Item].self, from: Data(json.utf8))
+      try await SpotlightIndex.replace(with: items)
+    }
+
+    Function("takeRequests") { () -> String in
+      SystemBridge.takeRequests(from: try TermixWidgetsModule.sharedDefaults())
+    }
+
+    Function("finishRequest") { (id: String, json: String) in
+      SystemBridge.finish(id, json: json)
+    }
+
+    // Promises, not async closures: those may start in any order.
+    AsyncFunction("showActivity") { (json: String, staleAt: Double, promise: Promise) in
+      SessionActivity.show(json, staleAt: staleAt) { promise.resolve($0) }
+    }
+
+    Function("activityNow") { () -> String? in
+      SessionActivity.now()
+    }
+
+    AsyncFunction("endActivity") { (promise: Promise) in
+      SessionActivity.end { promise.resolve() }
+    }
   }
 
   // MARK: - Power widget
@@ -80,7 +136,7 @@ public class TermixWidgetsModule: Module {
   private static let powerKeychainService = "termix.widget.power"
   private static let powerKeychainAccount = "access"
 
-  private static func sharedDefaults() throws -> UserDefaults {
+  static func sharedDefaults() throws -> UserDefaults {
     guard let groupId = appGroupId, let defaults = UserDefaults(suiteName: groupId) else {
       throw Exception(
         name: "ERR_TERMIX_WIDGETS_NO_APP_GROUP",

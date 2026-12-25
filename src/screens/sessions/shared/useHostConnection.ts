@@ -7,6 +7,7 @@ import {
 } from "react";
 import { useSessionAccountId } from "@/core/accounts/session";
 import { checkOpen, deviceDialOnly } from "@/core/features";
+import { noticeServerOnly } from "@/core/features/server-notice";
 import { sessionLifecycle } from "@/core/sessions/lifecycle";
 import {
   HostConnection,
@@ -93,7 +94,9 @@ export function useHostConnection(
             originRef.current,
           );
           plannedRef.current = check.plan.origin;
-          return opts.protocol === "telnet" ? deviceDialOnly(check) : check;
+          if (opts.protocol === "telnet") return deviceDialOnly(check);
+          noticeServerOnly(accountId, host, check.serverOnly);
+          return check;
         },
         protocol: opts.protocol,
         tabInstanceId: opts.tabInstanceId,
@@ -153,13 +156,13 @@ export function useHostConnection(
     if (state.fix) return state.fix;
     if (protocol === "telnet") return undefined;
     if (!SWITCHABLE.has(state.failure.stage)) return undefined;
-    const inputs = originInputs(accountId, isSsh);
+    const inputs = originInputs(accountId, isSsh, hostConfig);
     const failed = state.failure.origin;
     return (["server", "device"] as const).find((o) => {
       const first = planConnection(o, inputs).attempts[0];
       return first && first.kind !== failed;
     });
-  }, [state, accountId, isSsh, protocol, telnetFallback]);
+  }, [state, accountId, isSsh, protocol, telnetFallback, hostConfig]);
 
   /** Saves the origin on the host and connects that way. */
   const switchOrigin = useCallback(
@@ -185,6 +188,7 @@ export function useHostConnection(
     state,
     log: snapshot.log,
     pending: snapshot.pending,
+    agentQuestions: snapshot.agentQuestions,
     pendingHeld: snapshot.pendingHeld,
     switchTo,
     switchOrigin,

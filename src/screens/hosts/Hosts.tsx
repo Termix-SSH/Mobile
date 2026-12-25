@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import { RefreshControl, ScrollView, View } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import {
+  CodescanIcon,
   SortDescIcon,
   FilterIcon,
   GrabberIcon,
@@ -33,6 +34,11 @@ import { useHostWrites } from "@/screens/hosts/useHostWrites";
 import { useHostsData } from "@/screens/hosts/useHostsData";
 import { useOpenHost } from "@/screens/hosts/useOpenHost";
 import { MainScreen } from "@/screens/shell/MainScreen";
+import { canScanQr } from "@/core/distribution";
+import { takeHostForm, type HostFormRequest } from "@/core/links/host-form";
+import { readHostCode } from "@/core/links/host-code";
+import type { SessionLink } from "@/core/links/session-link";
+import { ScanSheet } from "@/features/host-transfer/ScanSheet";
 import type { SSHHost } from "@/types";
 import {
   AddButton,
@@ -50,6 +56,7 @@ import { useWindowInfo } from "@/utils/window-class";
 import { useStableCallback } from "@/utils/hooks";
 import { toast } from "@/utils/toast";
 import { t as tr } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 export { BULK_OPEN_LIMIT } from "@/screens/hosts/useHostSelection";
 
@@ -72,6 +79,8 @@ export default function Hosts() {
   const [formDraft, setFormDraft] = useState<Partial<SSHHost>>();
   const [formOpen, setFormOpen] = useState(false);
   const [quickConnectOpen, setQuickConnectOpen] = useState(false);
+  const [quickStart, setQuickStart] = useState<SessionLink>();
+  const [scanning, setScanning] = useState(false);
   const [credentialListOpen, setCredentialListOpen] = useState(false);
   const [reorder, setReorder] = useState(false);
 
@@ -85,6 +94,24 @@ export default function Hosts() {
     setFormHost(host);
     setFormDraft(undefined);
     setFormOpen(true);
+  }, []);
+
+  // From a link or a QR code: the form opens filled in, nothing is saved.
+  const openFilled = useCallback((request: HostFormRequest) => {
+    if (request.form === "quick") {
+      setQuickStart(request.link);
+      setQuickConnectOpen(true);
+      return;
+    }
+    setFormHost(null);
+    setFormDraft(request.draft);
+    setFormOpen(true);
+    toast.info(tr("hosts.filledFromALink"));
+  }, []);
+
+  const openQuickConnect = useCallback(() => {
+    setQuickStart(undefined);
+    setQuickConnectOpen(true);
   }, []);
 
   // The palette, Home and the sidebar link here with ?action=new, quick,
@@ -107,10 +134,27 @@ export default function Hosts() {
 
       if (host) setSheetHost(host);
     } else if (action === "new") openCreate();
-    else if (action === "quick") setQuickConnectOpen(true);
-    else if (action === "credentials") setCredentialListOpen(true);
+    else if (action === "quick") openQuickConnect();
+    else if (action === "link") {
+      const request = takeHostForm();
+      if (request && (formOpen || quickConnectOpen)) {
+        toast.error(tr("hosts.closeTheOpenFormFirst"));
+      } else if (request) openFilled(request);
+    } else if (action === "credentials") setCredentialListOpen(true);
     router.setParams({ action: undefined, id: undefined });
-  }, [action, id, hosts, data.loading, openCreate, openEdit, router]);
+  }, [
+    action,
+    id,
+    hosts,
+    data.loading,
+    formOpen,
+    quickConnectOpen,
+    openCreate,
+    openEdit,
+    openFilled,
+    openQuickConnect,
+    router,
+  ]);
 
   const view = useHostListView({
     hosts,
@@ -179,7 +223,7 @@ export default function Hosts() {
     try {
       await repos.hosts.reorder(positions);
     } catch (e: any) {
-      toast.error(e?.message || tr("hosts.couldNotSaveTheOrder"));
+      toast.error(toUserMessage(e, tr("hosts.couldNotSaveTheOrder")));
     }
   };
 
@@ -187,9 +231,7 @@ export default function Hosts() {
     hosts.length === 0 ? (
       <NoHosts
         onAddHost={openCreate}
-        onQuickConnect={
-          canQuickConnect ? () => setQuickConnectOpen(true) : undefined
-        }
+        onQuickConnect={canQuickConnect ? openQuickConnect : undefined}
       />
     ) : (
       <NoMatches
@@ -208,6 +250,16 @@ export default function Hosts() {
   );
 
   const menuItems = [
+    ...(canScanQr
+      ? [
+          {
+            id: "scan",
+            label: tr("hosts.scanAHostCode"),
+            icon: CodescanIcon,
+            onPress: () => setScanning(true),
+          },
+        ]
+      : []),
     {
       id: "select",
       label: tr("hosts.selectHosts"),
@@ -275,7 +327,7 @@ export default function Hosts() {
             <Button
               variant="normal"
               icon={<ZapIcon />}
-              onPress={() => setQuickConnectOpen(true)}
+              onPress={openQuickConnect}
             >
               {tr("hosts.quickConnect2")}
             </Button>
@@ -284,7 +336,7 @@ export default function Hosts() {
               icon={ZapIcon}
               variant="normal"
               label={tr("hosts.quickConnect2")}
-              onPress={() => setQuickConnectOpen(true)}
+              onPress={openQuickConnect}
             />
           )
         ) : null}
@@ -400,6 +452,19 @@ export default function Hosts() {
         onAddSubHost={openAddSubHost}
       />
 
+      {canScanQr ? (
+        <ScanSheet
+          visible={scanning}
+          onClose={() => setScanning(false)}
+          onScanned={(text) => {
+            setScanning(false);
+            const draft = readHostCode(text);
+            if (draft) openFilled({ form: "add", draft });
+            else toast.error(tr("hosts.notAHostCode"));
+          }}
+        />
+      ) : null}
+
       <ParentHostSheet
         visible={nesting}
         title={tr("hosts.moveUnderAHost")}
@@ -428,6 +493,7 @@ export default function Hosts() {
 
       <QuickConnect
         visible={quickConnectOpen}
+        start={quickStart}
         onClose={() => setQuickConnectOpen(false)}
       />
     </MainScreen>

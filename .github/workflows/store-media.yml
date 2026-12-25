@@ -94,7 +94,14 @@ jobs:
 
       # Unfolds the iPhone Duo simulator, which boots folded on its cover screen.
       - name: Install hinge
-        run: brew install artemnovichkov/tap/hinge
+        uses: artemnovichkov/hinge@ca8e26191a085807999f11224f4a858e8791bcac # v0.4.1
+        with:
+          # The capture script makes and boots its own simulators.
+          boot: false
+
+      # Makes the project of store/capture/lock-screen.
+      - name: Install xcodegen
+        run: brew install xcodegen
 
       - name: Simulators on hand
         run: xcrun simctl list devicetypes | grep -E "iPhone|iPad"
@@ -132,7 +139,8 @@ jobs:
 
   android:
     name: Capture Android
-    if: inputs.media != 'video'
+    # The Live Activity is only on the iPhone (PREVIEW_IPHONE in store/devices.ts).
+    if: ${{ inputs.media != 'video' && inputs.only != 'live-activity' }}
     runs-on: blacksmith-8vcpu-ubuntu-2404
     permissions:
       contents: read

@@ -117,7 +117,7 @@ test("move sends the full target path, chmod sends octal", async () => {
     "/tmp/a.txt",
     7,
   );
-  await backend.chmod("/home/u/a.txt", 0o100750);
+  await backend.chmod!("/home/u/a.txt", 0o100750);
   expect(files.changeSSHPermissions).toHaveBeenCalledWith(
     "sid",
     "/home/u/a.txt",
@@ -148,7 +148,6 @@ test("a full trash or other file system turns into TrashUnavailableError", async
     "/a",
     false,
     7,
-    undefined,
     true,
   );
 });

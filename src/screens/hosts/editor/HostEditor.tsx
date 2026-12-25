@@ -67,6 +67,7 @@ import {
   folderUnder,
   formErrors,
   formFromHost,
+  keepEdits,
   payloadFromForm,
   sortSections,
   visibleSections,
@@ -74,6 +75,7 @@ import {
 } from "./model";
 import { deviceWord } from "@/utils/device-word";
 import { t as tr } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 /** Narrower than this, a list beside the form leaves the form too little. */
 const SECTION_LIST_MIN_WIDTH = 700;
@@ -138,6 +140,9 @@ export default function HostEditor({
     [],
   );
 
+  const test = useConnectionTest(() => testTarget());
+  const resetTest = test.reset;
+
   // Open: load lists, the full host with its secrets, and the defaults.
   useEffect(() => {
     if (!visible) return;
@@ -158,7 +163,7 @@ export default function HostEditor({
     setTried(false);
     setPicked("host");
 
-    const fill = (source: Partial<SSHHost> | null) => {
+    const read = (source: Partial<SSHHost> | null) => {
       const next = formFromHost(source, toggles);
       const values: Record<string, HostFormValues> = {};
       for (const section of allSections) {
@@ -166,13 +171,14 @@ export default function HostEditor({
           (source as SSHHost | null) ?? null,
         );
       }
-      setForm(next);
-      setUnderHost(next.parentHostId != null);
-      setSectionValues(values);
       startForm.current = JSON.stringify(next);
       startValues.current = JSON.stringify(values);
-      return next;
+      return { form: next, values };
     };
+    const start = read(host ?? draft ?? null);
+    setForm(start.form);
+    setUnderHost(start.form.parentHostId != null);
+    setSectionValues(start.values);
 
     if (host) {
       setLoading(true);
@@ -185,36 +191,44 @@ export default function HostEditor({
           })
           .catch(() => {});
       }
-      fill(host);
       repos.hosts
         .get(host.id)
         .then((full) => {
           if (cancelled || !full) return;
           setFull(full);
           savedSudo.current = full.sudoPassword ?? "";
-          fill(full);
+          const loaded = read(full);
+          setForm((f) => keepEdits(loaded.form, f, start.form));
+          setSectionValues((now) =>
+            Object.fromEntries(
+              Object.entries(loaded.values).map(([id, values]) => [
+                id,
+                keepEdits(values, now[id] ?? {}, start.values[id] ?? {}),
+              ]),
+            ),
+          );
         })
         .catch(() => {})
         .finally(() => !cancelled && setLoading(false));
     } else {
-      const start = fill(draft ? { ...draft } : null);
+      const { folder, parentHostId } = start.form;
       if (repos.hostDefaults) {
         Promise.all([
           repos.hostDefaults.index(),
-          start.parentHostId != null ? repos.hosts.list() : [],
+          parentHostId != null ? repos.hosts.list() : [],
         ])
           .then(([index, list]) => {
             if (cancelled) return;
             defaultsIndex.current = index;
             const found = formDefaults(
               index,
-              start.parentHostId != null
-                ? folderUnder(list, start.parentHostId)
-                : start.folder,
+              parentHostId != null ? folderUnder(list, parentHostId) : folder,
             );
             setFilled(found);
             setForm((f) => {
               const next = applyFormDefaults(f, found, {});
+              // A port a link names stays, 22 too.
+              if (draft?.port) next.port = String(draft.port);
               startForm.current = JSON.stringify(next);
               return next;
             });
@@ -224,6 +238,8 @@ export default function HostEditor({
     }
     return () => {
       cancelled = true;
+      // A test of this host is not one of the next.
+      resetTest();
     };
     // Sections and toggles are read once per open.
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -347,7 +363,7 @@ export default function HostEditor({
       if (connect) await openHost(saved);
     } catch (e: any) {
       toast.error(
-        e?.message || tr("hosts.editor.hostEditor.couldNotSaveTheHost"),
+        toUserMessage(e, tr("hosts.editor.hostEditor.couldNotSaveTheHost")),
       );
     } finally {
       setSaving(null);
@@ -358,7 +374,7 @@ export default function HostEditor({
     if (host && (await writes.remove(host))) onClose();
   };
 
-  const testTarget = async (): Promise<TestTarget | string> => {
+  async function testTarget(): Promise<TestTarget | string> {
     if (!form.ip.trim())
       return tr("hosts.editor.hostEditor.enterTheHostSAddress");
     if (!form.enableSsh) return tr("hosts.editor.hostEditor.turnOnSshToTest");
@@ -391,9 +407,7 @@ export default function HostEditor({
       certificate,
       jumpHostIds: form.jumpHosts,
     };
-  };
-
-  const test = useConnectionTest(testTarget);
+  }
 
   const editorOf = (section: HostEditorSectionDef) => {
     const Editor = section.editor.component;
@@ -442,6 +456,7 @@ export default function HostEditor({
         last={last && i === list.length - 1}
       >
         <Switch
+          testID={`toggle-${t.key}`}
           checked={!!form.toggles[t.key]}
           accessibilityLabel={t.label}
           onChange={(v) => set({ toggles: { ...form.toggles, [t.key]: v } })}
@@ -481,6 +496,7 @@ export default function HostEditor({
           value={form.name}
           onChangeText={(name) => set({ name })}
           placeholder={tr("hosts.editor.hostEditor.myServer")}
+          testID="host-name"
         />
       </Field>
       <FieldRow>
@@ -492,6 +508,7 @@ export default function HostEditor({
             <Input
               value={form.ip}
               onChangeText={(ip) => set({ ip })}
+              testID="host-address"
               placeholder="192.168.1.10"
               autoCapitalize="none"
               autoCorrect={false}
@@ -508,6 +525,7 @@ export default function HostEditor({
               value={form.port}
               onChangeText={(v) => set({ port: digits(v) })}
               keyboardType="number-pad"
+              testID="host-port"
               placeholder="22"
             />
           </Field>
@@ -581,6 +599,7 @@ export default function HostEditor({
           last={protocolToggles.length === 0}
         >
           <Switch
+            testID="toggle-enableSsh"
             checked={form.enableSsh}
             accessibilityLabel="SSH"
             onChange={(enableSsh) => set({ enableSsh })}
@@ -595,8 +614,13 @@ export default function HostEditor({
         <Field
           label={tr("hosts.editor.hostEditor.connectFrom")}
           hint={
-            planConnection(connectFrom, originInputs(account.id, true)).blocked
-              ?.reason ?? ORIGIN_HELP[connectFrom]
+            planConnection(
+              connectFrom,
+              originInputs(account.id, true, {
+                id: host?.id ?? 0,
+                authType: form.enableSsh ? form.authType : "none",
+              }),
+            ).blocked?.reason ?? ORIGIN_HELP[connectFrom]
           }
         >
           <Segmented<ConnectionOrigin>
@@ -608,6 +632,14 @@ export default function HostEditor({
             }))}
           />
         </Field>
+      ) : null}
+      {anyProtocol ? (
+        <JumpHostsField
+          value={form.jumpHosts}
+          onChange={(jumpHosts) => set({ jumpHosts })}
+          selfId={host?.id}
+          hosts={otherHosts}
+        />
       ) : null}
     </>,
   );
@@ -624,25 +656,21 @@ export default function HostEditor({
         errors={shownErrors}
       />,
     );
-    addCard(
-      "ssh",
-      "SSH",
-      <>
-        <JumpHostsField
-          value={form.jumpHosts}
-          onChange={(jumpHosts) => set({ jumpHosts })}
-          selfId={host?.id}
-          hosts={otherHosts}
-        />
-        {featureToggles.length > 0 ? (
-          <View>
-            <Label>{tr("hosts.editor.hostEditor.features")}</Label>
-            {toggleRows(featureToggles, true)}
-          </View>
-        ) : null}
-        {byGroup("ssh").map(renderExtra)}
-      </>,
-    );
+    if (featureToggles.length > 0 || byGroup("ssh").length > 0) {
+      addCard(
+        "ssh",
+        "SSH",
+        <>
+          {featureToggles.length > 0 ? (
+            <View>
+              <Label>{tr("hosts.editor.hostEditor.features")}</Label>
+              {toggleRows(featureToggles, true)}
+            </View>
+          ) : null}
+          {byGroup("ssh").map(renderExtra)}
+        </>,
+      );
+    }
   }
   for (const section of byGroup("protocol")) {
     addCard(section.id, section.label, editorOf(section), section.icon);

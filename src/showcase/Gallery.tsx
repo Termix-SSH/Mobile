@@ -50,6 +50,7 @@ import {
   PasswordInput,
   PinPad,
   ProgressBar,
+  SeekBar,
   SearchBox,
   SectionCard,
   Segmented,
@@ -433,6 +434,13 @@ function Cards() {
         </Row>
         <ProgressBar label="Copying" percent={35} />
         <ProgressBar label="Working" percent={null} />
+        <SeekBar
+          label="Position"
+          position={20_000}
+          duration={60_000}
+          format={(ms) => `${ms / 1000} s`}
+          onSeek={() => {}}
+        />
         <DataValues
           values={[
             {

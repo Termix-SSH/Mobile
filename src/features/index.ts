@@ -1,6 +1,7 @@
 import { features, type FeatureRegistry } from "@/core/features";
 import { dockerFeature } from "./docker/register";
 import { fileManagerFeature } from "./file-manager/register";
+import { remoteFilesFeatures } from "./file-manager/remote-features";
 import { homepageFeature } from "./homepage/register";
 import { hostAccessFeature } from "./host-access/register";
 import { hostDefaultsFeature } from "./host-defaults/register";
@@ -15,6 +16,7 @@ import {
   vncFeature,
 } from "./remote-desktop/register";
 import { servicesFeature } from "./services/register";
+import { sessionRecordingFeature } from "./session-recording/register";
 import { snippetsFeature } from "./snippets/register";
 import { terminalFeature } from "./terminal/register";
 import { totpFeature } from "./totp/register";
@@ -24,6 +26,7 @@ import { wakeOnLanFeature } from "./wake-on-lan/register";
 export const BUILT_IN_FEATURES = [
   terminalFeature,
   fileManagerFeature,
+  ...remoteFilesFeatures,
   dockerFeature,
   servicesFeature,
   tunnelsFeature,
@@ -34,6 +37,7 @@ export const BUILT_IN_FEATURES = [
   telnetFeature,
   wakeOnLanFeature,
   operationsFeature,
+  sessionRecordingFeature,
   snippetsFeature,
   hostDefaultsFeature,
   hostTransferFeature,

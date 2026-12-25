@@ -19,6 +19,12 @@
       "system": "Sistem",
       "light": "Cerah",
       "dark": "Gelap",
+      "midnight": "Tengah Malam",
+      "black": "Hitam",
+      "githubDark": "GitHub gelap",
+      "githubLight": "GitHub cerah",
+      "gruvboxLight": "Gruvbox cerah",
+      "solarizedLight": "Solarized cerah",
       "highContrastDark": "Gelap kontras tinggi",
       "highContrastLight": "Terang kontras tinggi",
       "colorblindDark": "Gelap buta warna",
@@ -84,7 +90,9 @@
       "eachServerKeepsItsOwn": "Setiap pelayan mengekalkan hos, kelayakan dan tetapannya sendiri pada {{deviceWord}} ini.",
       "signedIn": "Telah log masuk",
       "signedOut": "Log keluar",
-      "syncedCopy": "Salinan disegerakkan"
+      "syncedCopy": "Salinan disegerakkan",
+      "syncing": "Menyelaraskan",
+      "offline": "Luar talian"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "Tidak dapat menyimpan pin",
@@ -108,7 +116,9 @@
       "issuedBy": "Dikeluarkan oleh: {{issuer}}",
       "validUntil": "Sah sehingga: {{value}}",
       "checkThatThisKeyMatches": "Semak bahawa kunci ini sepadan dengan yang ada di pelayan anda sebelum meminya.",
-      "pasteTheBase64Sha256Of": "Tampal base64 sha256 bagi kunci awam pelayan, seperti yang dicetak oleh openssl."
+      "pasteTheBase64Sha256Of": "Tampal base64 sha256 bagi kunci awam pelayan, seperti yang dicetak oleh openssl.",
+      "key": "Kunci: {{pin}}",
+      "selfSigned": "Tandatangan sendiri"
     },
     "proxySettings": {
       "proxySettingsSaved": "Tetapan proksi disimpan",
@@ -173,7 +183,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Log masuk ke Termix",
-      "faceUnlock": "buka kunci muka"
+      "faceUnlock": "buka kunci muka",
+      "fingerprint": "cap jari"
     }
   },
   "api": {
@@ -196,7 +207,6 @@
       "conflictTheResourceAlreadyExists": "Pertentangan. Sumber tersebut sudah wujud atau sedang digunakan.",
       "validationErrorPleaseCheckYour": "Ralat pengesahan. Sila semak input anda dan cuba lagi.",
       "serverErrorOccurredPleaseTry": "Ralat pelayan berlaku. Sila cuba lagi kemudian.",
-      "sslCertificateVerificationFailed": "Pengesahan sijil SSL gagal.",
       "networkErrorPleaseCheckYour": "Ralat rangkaian. Sila semak sambungan anda dan cuba lagi.",
       "failedTo": "Gagal untuk {{operation}}",
       "unknownError": "Ralat tidak diketahui",
@@ -226,6 +236,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "Pelayan ini tidak menunjukkan kunci yang dipin padanya, jadi halaman tidak dibuka."
+    },
+    "sendFile": {
+      "tooBigForThisServer": "Fail lebih besar daripada {{size}} MB tidak boleh dihantar ke pelayan dengan sijil klien atau kunci yang ditetapkan dari {{deviceWord}} ini."
     }
   },
   "data": {
@@ -284,6 +297,14 @@
       "needsRootForThis": "{{hostName}} memerlukan root untuk ini.",
       "itIsKeptUntilYou": "Ia disimpan sehingga anda menutup aplikasi."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "Frasa kunci",
+      "passphrase": "Frasa laluan",
+      "unlock": "Buka kunci",
+      "thatPassphraseWasWrong": "Frasa laluan itu salah.",
+      "theKeyForIsLocked": "Kunci SSH untuk {{hostName}} dikunci.",
+      "itIsKeptUntilYou": "Frasa laluan disimpan sehingga anda menutup aplikasi dan tidak pernah disimpan."
+    },
     "run": {
       "theHostTookTooLong": "Hos mengambil masa terlalu lama untuk menjawab",
       "connectionLost": "Sambungan terputus"
@@ -300,6 +321,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "Ciri {{id}} sudah didaftarkan"
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "Sambung melalui pelayan",
+      "theCanTDoIt": "{{title}} hanya berfungsi dari sana, bukan dari {{deviceWord}}."
     }
   },
   "core": {
@@ -413,12 +438,14 @@
       "connected": "Disambungkan",
       "reconnecting": "Menyambung semula",
       "failed": "Gagal",
-      "closed": "Ditutup"
+      "closed": "Ditutup",
+      "transfersRunning_other": "{{count}} pemindahan"
     },
     "companionPane": {
       "resizeThePanel": "Ubah saiz panel {{title}}"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "Tidak dapat memuatkan hos tab ini, cuba lagi",
       "close": "Tutup",
       "closeAllTabs": "Tutup semua {{count}} tab?",
       "everySessionEnds": "Setiap sesi akan tamat.",
@@ -538,6 +565,11 @@
     },
     "sideList": {
       "title": "Potongan dan sejarah"
+    },
+    "liveActivity": {
+      "session": "Sesi",
+      "transfers_other": "{{count}} pemindahan",
+      "paused": "Dijeda. Buka Termix untuk meneruskan"
     }
   },
   "shortcuts": {
@@ -669,7 +701,8 @@
       "typedInputIsOver64": "Input yang ditaip melebihi 64 KB, bahagian terlama telah dibuang",
       "appInTheBackground": "Aplikasi di latar belakang",
       "appInTheForeground": "Aplikasi di latar hadapan",
-      "thisConnectionCanTRun": "Sambungan ini tidak dapat menjalankan arahan"
+      "thisConnectionCanTRun": "Sambungan ini tidak dapat menjalankan arahan",
+      "theServerSignsIn": "{{title}} hanya berfungsi melalui pelayan Termix, jadi ia membuat sambungan ini"
     },
     "errors": {
       "checkTheAddressAndPort": "Semak alamat dan port, serta pastikan pelayan dapat mencapai hos.",
@@ -701,15 +734,19 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "Ejen SSH",
-        "thisHostSignsInWith": "Hos ini log masuk dengan \"{{authType}}\", yang memerlukan pelayan Termix. Pautkan satu untuk menyambung.",
-        "thisHostUsesA1password": "Hos ini menggunakan rujukan 1Password, yang memerlukan pelayan Termix dengan Secret Sources. Pautkan satu dan sambung hos ini melalui pelayan tersebut.",
+        "thisHostSignsInWith": "Hos ini menggunakan log masuk yang hanya boleh dilakukan oleh pelayan Termix. Pautkan satu dan sambungkan hos ini melalui pelayan tersebut.",
         "signInWithFirstOpen": "Log masuk dengan {{title}} dahulu. Buka terminal ke hos ini sekali, kemudian cuba lagi.",
         "theSignInAndThe": "log masuk dan sijil berada di pelayan",
         "theHasNoSshAgent": "{{deviceWord}} ini tiada ejen SSH",
-        "needsATermixServerBecause": "{{title}} memerlukan pelayan Termix kerana {{why}}. Pautkan satu dan sambung hos ini melalui pelayan tersebut."
+        "needsATermixServerBecause": "{{title}} memerlukan pelayan Termix kerana {{why}}. Pautkan satu dan sambung hos ini melalui pelayan tersebut.",
+        "sshCertificate": "Sijil SSH",
+        "thisSignIn": "Log masuk ini",
+        "aSecretManager": "Log masuk pengurus rahsia",
+        "thisHostUsesASecret": "Log masuk untuk hos ini disimpan dalam pengurus rahsia, yang hanya boleh dibaca oleh pelayan Termix. Pautkan satu dan sambungkan hos ini melalui pelayan tersebut."
       },
       "chain": {
-        "aJumpHostOfThis": "Hos lompat hos ini tidak lagi wujud."
+        "aJumpHostOfThis": "Hos lompat hos ini tidak lagi wujud.",
+        "theHostDidNotAnswer": "Hos menerima sambungan tetapi tidak memberikan respons"
       },
       "localShell": {
         "theConnectionWasCut": "Sambungan terputus",
@@ -732,7 +769,14 @@
       "theHostsOnThisAre": "Hos pada {{deviceWord}} ini belum dibuka.",
       "thisServerSHostsAre": "Hos pelayan ini tidak berada pada {{deviceWord}} ini. Aktifkan segerak pada pelayan untuk menyambung dari {{deviceWord}}.",
       "resolve": {
-        "theSavedLoginIsNot": "Log masuk yang disimpan untuk hos ini tidak berada pada {{deviceWord}} ini, jadi hanya pelayan boleh log masuk"
+        "theSavedLoginIsNot": "Log masuk yang disimpan untuk hos ini tidak berada pada {{deviceWord}} ini, jadi hanya pelayan boleh log masuk",
+        "theSavedLogin": "Log masuk yang disimpan",
+        "cloudflareTunnel": "Terowong Cloudflare",
+        "thisHostIsBehindACloudflare": "Hos ini berada di sebalik Terowong Cloudflare, yang hanya boleh dibuka oleh pelayan Termix. Pautkan satu dan sambungkan hos ini melalui terowong tersebut."
+      },
+      "warpgateNeedsABrowser": "Warpgate meminta log masuk pelayar, yang hanya dilakukan oleh {{deviceWord}} dalam terminal. Sambungkan hos ini melalui pelayan Termix untuk ini.",
+      "passphrase": {
+        "theKeyIsLocked": "Kunci SSH dikunci dan tiada frasa laluan diberikan"
       }
     },
     "origin": {
@@ -755,7 +799,8 @@
       "needsToUseIt": "{{title}} memerlukan {{what}}. {{how}} untuk menggunakannya.",
       "needsWhichThisHostCan": "{{title}} memerlukan {{what}}, yang tidak boleh digunakan oleh hos ini buat masa ini.",
       "thisDevice": "{{deviceWord}} ini",
-      "automatic": "Automatik"
+      "automatic": "Automatik",
+      "onlyWorksThroughTheServer": "{{title}} hanya berfungsi melalui pelayan Termix. {{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "Anda telah log keluar dari pelayan ini. Log masuk untuk menyambung melalui pelayan ini.",
@@ -802,7 +847,8 @@
       "connected": "Bersambung",
       "retrying": "Mencuba semula",
       "waiting": "Menunggu",
-      "failed": "Gagal"
+      "failed": "Gagal",
+      "starting": "Memulakan"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Tiada terowong lagi. Tambah satu untuk meneruskan port dari hos hujung ke hos ini.",
@@ -899,7 +945,31 @@
       "failedToLoadLogs": "Gagal memuatkan log",
       "failedToLoadStats": "Gagal memuatkan statistik",
       "noOutput": "(tiada output)",
-      "io": "Lalu Lintas"
+      "io": "Lalu Lintas",
+      "details": "Butiran",
+      "container": "Kontena",
+      "image": "Imej",
+      "id": "ID",
+      "command": "Arahan",
+      "user": "Pengguna",
+      "workingFolder": "Folder kerja",
+      "restartPolicy": "Dasar mulakan semula",
+      "created": "Dicipta",
+      "started": "Dimulakan",
+      "stopped": "Dihentikan",
+      "exitCode": "Kod keluar",
+      "restarts": "Mulakan semula",
+      "problem": "Masalah",
+      "ports": "Port",
+      "anyPort": "Mana-mana port kosong",
+      "volumes": "Jilid",
+      "readOnly": "sahaja baca",
+      "networks": "Rangkaian",
+      "environment": "Persekitaran",
+      "showValues": "Paparkan nilai",
+      "hideValues": "Sembunyikan nilai",
+      "labels": "Label",
+      "failedToLoadDetails": "Gagal memuatkan butiran"
     },
     "docker": "Docker",
     "connectingToDocker": "Menyambung ke Docker...",
@@ -1008,7 +1078,9 @@
       "useFileBackend": {
         "canTConnect": "Tidak dapat menyambung.",
         "couldNotSaveHowThis": "Tidak dapat menyimpan cara hos ini bersambung",
-        "thisWayCanTOpen": "Cara ini tidak boleh membuka fail"
+        "thisWayCanTOpen": "Cara ini tidak boleh membuka fail",
+        "remoteRefused": "Tidak dapat membuka {{name}} melalui {{protocol}}.",
+        "remoteRefusedHint": "Semak alamat, port dan log masuk hos. Pelayan Termix menyambung ke sana, bukan {{deviceWord}} ini."
       }
     },
     "destinationPicker": {
@@ -1086,7 +1158,6 @@
       "discardChanges": "Buang perubahan?",
       "hasChangesThatAreNot": "{{name}} mempunyai perubahan yang belum disimpan.",
       "discard": "Buang",
-      "readOnly": "{{path}} | baca sahaja",
       "find": "Cari",
       "smallerText": "Teks lebih kecil",
       "biggerText": "Teks lebih besar",
@@ -1148,7 +1219,10 @@
       "files": "Fail",
       "browseEditAndMoveFiles": "Layari, sunting dan alihkan fail",
       "files2": "FAIL",
-      "fileManagerAndTransfers": "Pengurus fail dan pemindahan"
+      "fileManagerAndTransfers": "Pengurus fail dan pemindahan",
+      "filesOver": "Fail melalui {{protocol}}",
+      "filesThroughTheServer": "Fail, melalui pelayan Termix",
+      "needsAServer": "FTP, WebDAV dan SMB berfungsi melalui pelayan Termix. Pautkan pelayan untuk membuka fail-fail ini."
     },
     "transfers": {
       "manager": {
@@ -1216,6 +1290,27 @@
       "home": "Rumah",
       "root": "Punca",
       "usedBefore": "Digunakan sebelum ini"
+    },
+    "remoteSection": {
+      "security": "Enkripsi",
+      "securityNone": "Tiada",
+      "securityExplicit": "TLS Eksplisit (FTPS)",
+      "securityImplicit": "TLS Implisit (FTPS)",
+      "useHttps": "Gunakan HTTPS",
+      "path": "Laluan",
+      "pathHint": "Di mana WebDAV berada di pelayan. Kosongkan untuk root.",
+      "share": "Kongsi",
+      "shareHint": "Kosongkan untuk menyenaraikan setiap kongsi.",
+      "domain": "Domain",
+      "selfSigned": "Benarkan sijil tandatangan sendiri",
+      "selfSignedHint": "Langkau pemeriksaan sijil untuk hos ini",
+      "port": "Port",
+      "savedLogin": "Log masuk dengan log masuk yang disimpan yang dipilih dalam aplikasi web.",
+      "noLogin": "Tiada log masuk diperlukan",
+      "username": "Nama pengguna",
+      "password": "Kata laluan",
+      "unchangedIfBlank": "Tidak berubah jika kosong",
+      "throughServer": "Pelayan Termix membuka fail-fail ini, bukan {{deviceWord}} ini."
     }
   },
   "homepage": {
@@ -1529,7 +1624,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "Selesai",
       "rejected": "Ditolak",
       "approvals": "Kelulusan",
       "nothingIsWaiting": "Tiada yang menunggu",
@@ -1581,7 +1675,6 @@
       "undo": "Nyahbuat",
       "cancelled": "Dibatalkan",
       "itAlreadyFinished": "Sudah selesai",
-      "done": "Selesai",
       "runHistory": "Sejarah pelaksanaan",
       "nothingHasRunYet": "Belum ada yang dijalankan",
       "dryRun": "Jalankan ujian",
@@ -1647,6 +1740,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "Nama pengguna",
+      "usernameOptional": "Nama pengguna (pilihan)",
       "password": "Kata laluan",
       "unchangedIfBlank": "Tidak berubah jika kosong",
       "port": "Port",
@@ -1804,7 +1899,6 @@
       "mainPid": "PID Utama",
       "activeSince": "Aktif sejak",
       "unitFile": "Fail unit",
-      "notSet": "[tidak ditetapkan]",
       "description": "Keterangan",
       "memory": "Memori",
       "restarts": "Mula Semula",
@@ -1903,7 +1997,8 @@
       "thatIsNotAValid": "Bukan fail JSON yang sah",
       "theFileNeedsASnippets": "Fail memerlukan senarai potongan atau folder",
       "snippetNameAndContentAre": "Potongan {{value}}: nama dan kandungan diperlukan",
-      "folder": "Folder {{name}}: {{value}}"
+      "folder": "Folder {{name}}: {{value}}",
+      "summary": "{{imported}} ditambah, {{updated}} dikemas kini, {{skipped}} dilangkau, {{failed}} gagal"
     }
   },
   "terminal": {
@@ -1937,6 +2032,8 @@
         "typeWithoutRunning": "Taip tanpa menjalankan",
         "copy": "Salin",
         "delete": "Padam",
+        "couldNotClear": "Tidak dapat membersihkan sejarah",
+        "couldNotDelete": "Tidak dapat memadam arahan",
         "historyCleared": "Sejarah dikosongkan",
         "copied": "Disalin"
       },
@@ -1990,6 +2087,9 @@
         "row": "Baris",
         "keys": "Kunci",
         "sendsAKeyCode": "Menghantar kod kunci",
+        "key": "Kunci {{name}}",
+        "types": "Jenis {{text}}",
+        "runs": "Jalankan {{text}}",
         "stickyModifier": "Pembetulan melekit",
         "appAction": "Tindakan aplikasi",
         "tmuxPrefixThen": "Awalan tmux, kemudian {{value}}"
@@ -2008,6 +2108,8 @@
         "cancel": "Batal",
         "remove2": "Buang",
         "dragToReorder": "Seret untuk menyusun semula",
+        "moveUp": "Pindah ke atas",
+        "moveDown": "Pindah ke bawah",
         "rowName": "Nama baris",
         "groupName": "Nama kumpulan",
         "add": "Tambah",
@@ -2105,6 +2207,22 @@
       "asksNoMoreOnThis": "Tidak akan bertanya lagi pada {{deviceWord}} ini. Matikannya dalam tab Terminal hos.",
       "notNow": "Bukan sekarang"
     },
+    "agentKeySheet": {
+      "title": "Benarkan penggunaan kunci SSH anda?",
+      "description": "{{host}} ingin menandatangani dengan kunci yang anda teruskan kepadanya.",
+      "key": "Kunci",
+      "usedFor": "Digunakan untuk",
+      "login": "Log masuk sebagai {{username}} pada pelayan lain",
+      "hostKey": "Kunci pelayan tersebut: {{key}}",
+      "data": "Menandatangani data untuk {{namespace}}",
+      "unknown": "Tidak diketahui, permintaan tidak dapat dibaca",
+      "timeout_other": "Ditolak tanpa jawapan dalam {{count}} saat.",
+      "waiting": "{{host}} ingin menggunakan kunci SSH anda. Buka terminalnya untuk menjawab.",
+      "once": "Benarkan sekali",
+      "session": "Benarkan untuk sesi ini",
+      "sessionHint": "Tidak akan bertanya lagi sehingga sesi ini tamat.",
+      "refuse": "Tolak"
+    },
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal dan keepalive",
@@ -2193,7 +2311,9 @@
     "theServerSessionEndedThis": "Sesi pelayan telah tamat. Ini adalah shell baru.",
     "termixWasClosedSoThe": "Termix telah ditutup, jadi shell lama telah tamat. Ini adalah shell baru.",
     "theConnectionDroppedAndThe": "Sambungan terputus dan shell lama telah tamat. Ini adalah shell baru.",
-    "disconnectedFrom": "Terputus dari {{hostName}}"
+    "disconnectedFrom": "Terputus dari {{hostName}}",
+    "tmuxNotInstalled": "tmux tidak dipasang pada hos ini",
+    "noTmuxWindows": "Tiada tetingkap tmux ditemui"
   },
   "totp": {
     "register": {
@@ -2397,7 +2517,9 @@
       "none": "Tiada",
       "signsInWithInYour": "Log masuk menggunakan {{title}} dalam pelayar anda melalui pelayan Termix. Sambungkan hos ini melalui pelayan.",
       "needsATermixServerLink": "{{title}} memerlukan pelayan Termix. Pautkan satu untuk menggunakan log masuk ini.",
-      "isOffOnThisServer": "{{title}} dimatikan pada pelayan ini. Hos ini mengekalkan tetapan log masuknya."
+      "isOffOnThisServer": "{{title}} dimatikan pada pelayan ini. Hos ini mengekalkan tetapan log masuknya.",
+      "sshCertificate": "Sijil SSH",
+      "certificateProfile": "Profil sijil"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "Tidak dapat memuatkan kelayakan",
@@ -2509,7 +2631,8 @@
         "sudoPassword": "Kata laluan sudo",
         "typedIntoSudoPromptsWhen": "Diketik ke dalam petikan sudo apabila bahagian Terminal mengaktifkannya",
         "notSet": "Tidak ditetapkan",
-        "thisServer": "pelayan ini"
+        "thisServer": "pelayan ini",
+        "lookedUpByTheServer": "Pelayan mencari ini dalam pengurus rahsia"
       },
       "colorIconField": {
         "color": "Warna",
@@ -2642,6 +2765,7 @@
     "couldNotPinTheHost": "Gagal mempin hos",
     "deleted": "{{name}} dipadam",
     "failedToDeleteHost": "Gagal memadam hos",
+    "copyName": "{{name}} (salinan)",
     "cloned": "{{name}} diklon",
     "failedToCloneHost": "Gagal mengklon hos",
     "reorderWorksWithTheDefault": "Susunan semula berfungsi dengan susunan Lalai dan tanpa carian atau penapis",
@@ -2696,6 +2820,8 @@
         "opensTheTerminalHoldFor": "Membuka terminal. Tahan untuk lebih banyak.",
         "shared": "Dikongsi",
         "drag": "Seret {{name}}",
+        "moveUp": "Pindah {{name}} ke atas",
+        "moveDown": "Pindah {{name}} ke bawah",
         "showSubHosts_other": "Paparkan {{count}} sub-hos {{name}}",
         "hideSubHosts_other": "Sembunyikan {{count}} sub-hos {{name}}",
         "menu": "Lebih tindakan untuk {{name}}"
@@ -2771,7 +2897,11 @@
     "pinnedDone": "Dipin",
     "unpinnedDone": "Dinyahpin",
     "deletedDone": "Dipadam",
-    "filters": "Penapis dan tag"
+    "filters": "Penapis dan tag",
+    "scanAHostCode": "Imbas kod hos",
+    "notAHostCode": "Ini bukan kod hos",
+    "filledFromALink": "Diisi dari pautan. Semak sebelum menyimpan",
+    "closeTheOpenFormFirst": "Tutup borang yang terbuka dahulu, kemudian buka pautan semula"
   },
   "link": {
     "accountSteps": {
@@ -2905,6 +3035,12 @@
       "couldNotOpenThatHost": "Tidak dapat membuka hos itu",
       "noHostWithIdOn": "Tiada hos dengan id {{hostId}} pada {{account}}.",
       "isnTLinkedInThe": "{{value}} belum dipautkan dalam aplikasi."
+    },
+    "hostLinks": {
+      "unreadable": "Tidak dapat membaca pautan itu",
+      "connectTo": "Sambung ke {{name}}?",
+      "linkAsks": "Pautan meminta untuk membuka {{protocol}} ke {{target}}.",
+      "connect": "Sambung"
     }
   },
   "notifications": {
@@ -3017,7 +3153,8 @@
       "yyyyMmDd": "TTTT/BB/HH",
       "yearMonthDay": "Tahun / Bulan / Hari",
       "admin": "Pentadbir",
-      "never": "tidak pernah"
+      "never": "tidak pernah",
+      "notADate": "Bukan tarikh"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Kekalkan sesi berjalan",
@@ -3066,7 +3203,8 @@
         "toReview": "{{count}} untuk semak",
         "synced": "Disegerakkan",
         "syncing": "Menyeragamkan",
-        "offline": "Luar talian"
+        "offline": "Luar talian",
+        "openWebApp": "Buka"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Kongsi statistik penggunaan tanpa nama",
@@ -3133,7 +3271,8 @@
         "newPin": "PIN baru",
         "chooseANew4Digit": "Pilih PIN 4 digit yang baru.",
         "confirmNewPin": "Sahkan PIN baru",
-        "enterTheNewPinAgain": "Masukkan PIN baru sekali lagi."
+        "enterTheNewPinAgain": "Masukkan PIN baru sekali lagi.",
+        "setAPin": "Tetapkan PIN"
       },
       "widgetsControl": {
         "homeScreenWidgets": "Widget skrin utama",
@@ -3148,6 +3287,16 @@
         "showSavedCommandsOnThe": "Paparkan arahan yang disimpan di skrin utama",
         "showCommandPreview": "Paparkan pratonton arahan",
         "showTheFirstLineOf": "Paparkan baris pertama setiap arahan"
+      },
+      "systemControl": {
+        "liveActivity": "Aktiviti Langsung",
+        "liveActivityHint": "Sesi terbuka dan pemindahan fail pada skrin kunci dan Dynamic Island",
+        "spotlight": "Hos dalam carian",
+        "spotlightHint": "Cari hos mengikut nama, alamat atau tag dalam carian iPhone",
+        "namesWithLock": "Nama hos dengan Kunci Aplikasi dihidupkan",
+        "namesWithLockHint": "Mati mengekalkan nama daripada skrin kunci dan hos daripada carian",
+        "runsWithoutAsking": "Pintasan menjalankannya tanpa bertanya",
+        "askAgain": "Tanya lagi"
       }
     },
     "fileSettings": {
@@ -3332,7 +3481,13 @@
         "logs": "Log",
         "latestLinesFromThisRun": "Baris terkini daripada larian ini, untuk laporan pepijat",
         "pushNotifications": "Pemberitahuan tolak",
-        "pushNotificationsDescription": "Amaran dari pelayan anda pada telefon ini"
+        "pushNotificationsDescription": "Amaran dari pelayan anda pada telefon ini",
+        "keepScreenOn": "Kekalkan skrin hidup",
+        "keepScreenOnDescription": "Sesiapa sesi dibuka. Menggunakan lebih banyak bateri",
+        "outsideTheApp": "Di luar aplikasi",
+        "outsideTheAppHint": "Aktiviti Langsung, carian dan Pintasan",
+        "webApp": "Aplikasi web",
+        "webAppHint": "Pengguna, peraturan amaran, plugin dan tetapan pelayan"
       },
       "sections": {
         "accountsAndSync": "Akaun dan sinkronisasi",
@@ -3465,7 +3620,8 @@
       "waitingToSync": "Menunggu untuk disegerakkan",
       "synced": "Disegerakkan",
       "syncing": "Menyegerakkan",
-      "offline": "Luar talian"
+      "offline": "Luar talian",
+      "hoursAgo": "{{value}} jam lalu"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3571,7 +3727,8 @@
       "n2faIsEnabled": "2FA diaktifkan",
       "n2faIsNotEnabled": "2FA tidak diaktifkan",
       "code": "Kod",
-      "copySecret": "Salin rahsia"
+      "copySecret": "Salin rahsia",
+      "couldNotLoad": "Tidak dapat menyemak pengesahan dua faktor"
     },
     "language": {
       "label": "Bahasa",
@@ -3665,6 +3822,9 @@
     "unpinFromSidebar": "Tanggalkan dari bar sisi"
   },
   "ui": {
+    "longRows": {
+      "more_other": "Tunjukkan {{count}} lagi"
+    },
     "spinner": {
       "loading": "Memuatkan"
     },
@@ -3719,10 +3879,14 @@
       "thatPassphraseDoesnTOpen": "Frasa laluan itu tidak membuka kunci ini.",
       "thisDoesnTLookLike": "Ini tidak kelihatan seperti kunci peribadi.",
       "loadedAndChangedItTo": "Memuatkan {{name}} dan mengubahnya kepada format OpenSSH",
-      "loadedItNeedsItsPassphrase": "Memuatkan {{name}}. Ia memerlukan frasa laluan untuk menyambung"
+      "loadedItNeedsItsPassphrase": "Memuatkan {{name}}. Ia memerlukan frasa laluan untuk menyambung",
+      "loaded": "{{name}} dimuatkan"
     },
     "ago": {
-      "justNow": "baru sahaja"
+      "justNow": "baru sahaja",
+      "minutesAgo": "{{value}} minit lalu",
+      "hoursAgo": "{{value}} jam lalu",
+      "daysAgo": "{{value}} hari lalu"
     }
   },
   "widgets": {
@@ -3736,14 +3900,23 @@
       "loadingHosts": "Memuatkan hos…",
       "noHostsAvailable": "Tiada hos tersedia",
       "addAHostInTermix": "Tambah hos dalam Termix untuk menjalankan petikan dari skrin utama anda.",
-      "lastUsed": "Terakhir digunakan",
-      "failedToRunSnippet": "Gagal menjalankan petikan"
+      "lastUsed": "Terakhir digunakan"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "Petikan itu tidak wujud lagi.",
       "couldNotOpenThatSnippet": "Tidak dapat membuka petikan itu.",
       "thatHostNoLongerExists": "Hos itu tidak wujud lagi.",
       "couldNotOpenThatHost": "Tidak dapat membuka hos tersebut."
+    },
+    "systemRequests": {
+      "title": "Jalankan \"{{name}}\"?",
+      "description": "Pintasan ingin menjalankannya pada {{host}}.",
+      "runOnce": "Jalankan sekali",
+      "always": "Sentiasa jalankan snippet ini",
+      "alwaysHint": "Pintasan tidak akan bertanya lagi sehingga arahan berubah. Batalkan dalam Tetapan, Lihat.",
+      "dontRun": "Jangan jalankan",
+      "notAllowed": "Ia tidak dibenarkan untuk dijalankan.",
+      "asksForValues": "Snippet ini meminta nilai. Jalankannya dalam Termix sebagai gantinya."
     }
   },
   "app": {
@@ -3853,6 +4026,44 @@
       "noServers": "Sambungkan pelayan untuk mendapatkan amaran di sini.",
       "pushHint": "Amaran dihantar melalui Expo dan Apple atau Google, dengan tajuk dan teksnya. Pilih yang mana dalam peraturan Alerts pada pelayan.",
       "pollHint": "Binaan ini tiada perkhidmatan Google, jadi Termix memeriksa amaran baharu di latar belakang, kira-kira setiap 15 minit."
+    }
+  },
+  "sessionRecording": {
+    "title": "Rakaman",
+    "description": "Tonton sesi yang dirakam dari pelayan anda",
+    "types": {
+      "local": "Terminal tempatan",
+      "serial": "Serial"
+    },
+    "list": {
+      "noHost": "Tiada hos",
+      "live": "Langsung",
+      "onHold": "Ditahan",
+      "hostNotOnServer": "Hos ini tidak berada di pelayan",
+      "retry": "Cuba lagi",
+      "noMatches": "Tiada rakanan yang sepadan",
+      "empty": "Belum ada rakaman",
+      "emptyHint": "Hidupkan rakaman untuk hos dalam tetapannya di aplikasi web",
+      "search": "Cari hos, orang atau jenis",
+      "type": "Jenis",
+      "anyType": "Sebarang jenis",
+      "started": "Dimulakan",
+      "anyTime": "Sebarang masa",
+      "lastDays_other": "{{count}} hari terakhir",
+      "person": "Orang",
+      "everyone": "Semua orang",
+      "mine": "Hanya milik saya",
+      "more": "Tunjukkan lebih",
+      "loadFailed": "Tidak dapat memuatkan rakaman"
+    },
+    "player": {
+      "loadFailed": "Tidak dapat memuatkan rakaman ini",
+      "rustdesk": "Rakaman RustDesk tidak boleh dimainkan di telefon. Tontonnya di aplikasi web",
+      "position": "Kedudukan",
+      "play": "Main",
+      "pause": "Jeda",
+      "speed": "Kelajuan {{value}}x",
+      "skipIdle": "Langkau masa tidak aktif"
     }
   }
 }

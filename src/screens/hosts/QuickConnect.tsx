@@ -20,7 +20,9 @@ import { toast } from "@/utils/toast";
 import { useRepositories } from "@/core/data/hooks";
 import { formDefaults } from "@/core/hosts/defaults/form";
 import { parseTarget, targetName } from "@/core/hosts/target";
+import type { SessionLink } from "@/core/links/session-link";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 type AuthType = "password" | "key";
 
@@ -31,9 +33,12 @@ type AuthType = "password" | "key";
  */
 export function QuickConnect({
   visible,
+  start,
   onClose,
 }: {
   visible: boolean;
+  /** Fills the form, from a link. */
+  start?: SessionLink;
   onClose: () => void;
 }) {
   const { navigateToSessions } = useTerminalSessions();
@@ -46,6 +51,18 @@ export function QuickConnect({
   const [save, setSave] = useState(false);
   const repos = useRepositories();
 
+  useEffect(() => {
+    if (!visible || !start) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setIp(start.address);
+    setPort(String(start.port ?? 22));
+    setUsername(start.username);
+    // A login typed for another host must not go to this one.
+    setPassword("");
+    setKey("");
+    setSave(false);
+  }, [visible, start]);
+
   // Start from the user's defaults, like a new host.
   useEffect(() => {
     if (!visible || !repos.hostDefaults) return;
@@ -56,13 +73,14 @@ export function QuickConnect({
         if (cancelled) return;
         const found = formDefaults(index, "");
         if (found.username) setUsername((u) => u || found.username!);
-        if (found.port) setPort((p) => (p === "22" ? String(found.port) : p));
+        if (found.port && !start)
+          setPort((p) => (p === "22" ? String(found.port) : p));
       })
       .catch(() => {});
     return () => {
       cancelled = true;
     };
-  }, [visible, repos]);
+  }, [visible, start, repos]);
 
   // user@host:port typed or pasted into the address splits into the fields.
   const changeAddress = (value: string) => {
@@ -128,7 +146,7 @@ export function QuickConnect({
         .then(() => toast.success(t("hosts.quickConnect.hostSaved")))
         .catch((e) =>
           toast.error(
-            e?.message || t("hosts.quickConnect.couldNotSaveTheHost"),
+            toUserMessage(e, t("hosts.quickConnect.couldNotSaveTheHost")),
           ),
         );
     }

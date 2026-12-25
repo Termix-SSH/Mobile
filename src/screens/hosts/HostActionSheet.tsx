@@ -1,3 +1,4 @@
+import { toUserMessage } from "@/core/errors";
 import { useEffect, useState } from "react";
 import { View } from "react-native";
 import * as Clipboard from "expo-clipboard";
@@ -120,7 +121,8 @@ export function HostActionSheet({
 
   const originNote =
     picksOrigin && origin
-      ? planConnection(origin, originInputs(accountId, true)).blocked?.reason
+      ? planConnection(origin, originInputs(accountId, true, host)).blocked
+          ?.reason
       : undefined;
 
   const runAction = async (action: HostActionDef) => {
@@ -139,7 +141,11 @@ export function HostActionSheet({
       },
       close: onClose,
     };
-    await action.run(host, actionCtx);
+    try {
+      await action.run(host, actionCtx);
+    } catch (error) {
+      toast.error(toUserMessage(error));
+    }
     if (!wasBlocked) onClose();
   };
 

@@ -50,6 +50,7 @@ import { hostStacksOn } from "./backend/stacks-setting";
 import type { DockerBackend, DockerCheck } from "./backend/types";
 import { deviceWord } from "@/utils/device-word";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 interface DockerProps {
   host: SSHHost;
@@ -58,9 +59,6 @@ interface DockerProps {
 
 type StatusFilter = "all" | "running" | "stopped";
 type Section = "containers" | "stacks";
-
-const errorText = (e: unknown, fallback: string) =>
-  e instanceof Error && e.message ? e.message : fallback;
 
 /** Docker for a host: over the phone's SSH, or the server's Docker plugin. */
 export function Docker({ host, isVisible }: DockerProps) {
@@ -209,7 +207,8 @@ export function DockerView({
   const [refreshing, setRefreshing] = useState(false);
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
-  const [selected, setSelected] = useState<DockerContainer | null>(null);
+  const [openId, setOpenId] = useState<string | null>(null);
+  const selected = containers.find((c) => c.id === openId);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [stacksOn, setStacksOn] = useState(false);
 
@@ -228,6 +227,8 @@ export function DockerView({
     };
   }, [backend]);
 
+  const failing = useRef(false);
+
   const load = useCallback(
     async (signal?: AbortSignal) => {
       try {
@@ -239,10 +240,16 @@ export function DockerView({
           if (!current.available) return;
         }
         setContainers(await backend.containers(signal));
+        failing.current = false;
       } catch (e) {
         if (signal?.aborted) return;
-        if (!check) setCheckError(errorText(e, t("docker.dockerDidNotAnswer")));
-        else toast.error(errorText(e, t("docker.failedToLoadContainers")));
+        if (!check) {
+          setCheckError(toUserMessage(e, t("docker.dockerDidNotAnswer")));
+        } else if (!signal || !failing.current) {
+          // Polling says it once, not every five seconds.
+          failing.current = true;
+          toast.error(toUserMessage(e, t("docker.failedToLoadContainers")));
+        }
       } finally {
         if (!signal?.aborted) setLoaded(true);
       }
@@ -290,7 +297,7 @@ export function DockerView({
         await load();
         return true;
       } catch (e) {
-        toast.error(errorText(e, t("docker.failedTo", { action })));
+        toast.error(toUserMessage(e, t("docker.failedTo", { action })));
         return false;
       } finally {
         setBusyId(null);
@@ -318,7 +325,7 @@ export function DockerView({
       <ContainerDetail
         backend={backend}
         container={selected}
-        onBack={() => setSelected(null)}
+        onBack={() => setOpenId(null)}
         onAction={runAction}
       />
     );
@@ -439,7 +446,7 @@ export function DockerView({
                 key={c.id}
                 container={c}
                 busy={busyId === c.id}
-                onPress={() => setSelected(c)}
+                onPress={() => setOpenId(c.id)}
                 onAction={(a) => void runAction(c, a)}
               />
             ))}

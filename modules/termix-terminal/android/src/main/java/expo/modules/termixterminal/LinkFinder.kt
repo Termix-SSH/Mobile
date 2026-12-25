@@ -5,9 +5,11 @@ package expo.modules.termixterminal
  */
 internal object LinkFinder {
   private val URL = Regex(
-    "(?:https?|ftp)://[^\\s<>\"'`{}|\\\\^]+|www\\.[^\\s<>\"'`{}|\\\\^]+",
+    "(?:https?|ftp)://[^\\s<>\"'`{}|\\\\^\u2500-\u259F]+|www\\.[^\\s<>\"'`{}|\\\\^\u2500-\u259F]+",
     RegexOption.IGNORE_CASE
   )
+
+  private val START = Regex("(?:https?|ftp)://|www\\.", RegexOption.IGNORE_CASE)
 
   // Punctuation that usually ends a sentence, not the address.
   private const val TRAILING = ".,;:!?'\")]}>"
@@ -40,6 +42,22 @@ internal object LinkFinder {
     }
     return null
   }
+
+  /** [find] on the screen, where a long address goes on over the rows below. */
+  fun findInRows(rows: List<List<String>>, row: Int, col: Int): String? {
+    if (row !in rows.indices || col !in rows[row].indices) return null
+    var first = row
+    while (first > 0 && continues(rows[first - 1], rows[first])) first--
+    var last = row
+    while (last + 1 < rows.size && continues(rows[last], rows[last + 1])) last++
+    val before = (first until row).sumOf { rows[it].size }
+    return find(rows.subList(first, last + 1).flatten(), before + col)
+  }
+
+  // A row filled to its last cell goes on in the next one, unless a new address starts there.
+  private fun continues(row: List<String>, next: List<String>): Boolean =
+    row.isNotEmpty() && next.isNotEmpty() && row.last() != " " && next.first().isNotBlank() &&
+      START.matchAt(next.joinToString(""), 0) == null
 
   /** [find] on plain text where every character is one column. */
   fun findInText(line: String, col: Int): String? = find(line.map { it.toString() }, col)

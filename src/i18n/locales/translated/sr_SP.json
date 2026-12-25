@@ -19,6 +19,12 @@
       "system": "Систем",
       "light": "Светла",
       "dark": "Тамна",
+      "midnight": "Поноћ",
+      "black": "Црна",
+      "githubDark": "GitHub тамна",
+      "githubLight": "GitHub светла",
+      "gruvboxLight": "Gruvbox светла",
+      "solarizedLight": "Solarized светла",
       "highContrastDark": "Тамна тема са високим контрастом",
       "highContrastLight": "Светла тема са високим контрастом",
       "colorblindDark": "Тамна тема за слепе на боје",
@@ -84,7 +90,9 @@
       "eachServerKeepsItsOwn": "Сваки сервер чува своје хостове, акредитиве и подешавања на овом {{deviceWord}}.",
       "signedIn": "Пријављен",
       "signedOut": "Одјављен",
-      "syncedCopy": "Синхронизована копија"
+      "syncedCopy": "Синхронизована копија",
+      "syncing": "Синхронизација",
+      "offline": "Офлајн"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "Није могуће сачувати пин",
@@ -108,7 +116,9 @@
       "issuedBy": "Издао: {{issuer}}",
       "validUntil": "Важи до: {{value}}",
       "checkThatThisKeyMatches": "Проверите да ли се овај кључ поклапа са оним на вашем серверу пре него што га запипинате.",
-      "pasteTheBase64Sha256Of": "Залепите base64 sha256 јавног кључа сервера, као што га openssl исписује."
+      "pasteTheBase64Sha256Of": "Залепите base64 sha256 јавног кључа сервера, као што га openssl исписује.",
+      "key": "Кључ: {{pin}}",
+      "selfSigned": "Самопотписан"
     },
     "proxySettings": {
       "proxySettingsSaved": "Подешавања проксија су сачувана",
@@ -173,7 +183,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Пријавите се у Termix",
-      "faceUnlock": "откључавање лицем"
+      "faceUnlock": "откључавање лицем",
+      "fingerprint": "отисак"
     }
   },
   "api": {
@@ -196,7 +207,6 @@
       "conflictTheResourceAlreadyExists": "Сукоб. Ресурс већ постоји или је у употреби.",
       "validationErrorPleaseCheckYour": "Грешка у ваљаности. Проверите унос и покушајте поново.",
       "serverErrorOccurredPleaseTry": "Дошло је до грешке на серверу. Покушајте поново касније.",
-      "sslCertificateVerificationFailed": "Верификација SSL сертификата није успела.",
       "networkErrorPleaseCheckYour": "Мрежна грешка. Проверите везу и покушајте поново.",
       "failedTo": "Није успело {{operation}}",
       "unknownError": "Непозната грешка",
@@ -226,6 +236,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "Овај сервер није приказао кључ на који је закључан, па страница није отворена."
+    },
+    "sendFile": {
+      "tooBigForThisServer": "Датотеке веће од {{size}} MB не могу се послати на сервер са клиентским сертификатом или фиксираним кључем са овог {{deviceWord}}."
     }
   },
   "data": {
@@ -284,6 +297,14 @@
       "needsRootForThis": "{{hostName}} захтева root приступ за ово.",
       "itIsKeptUntilYou": "Чува се док не затворите апликацију."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "Лозинка за кључ",
+      "passphrase": "Лозинка",
+      "unlock": "Откључај",
+      "thatPassphraseWasWrong": "Та лозинка је погрешна.",
+      "theKeyForIsLocked": "SSH кључ за {{hostName}} је закључан.",
+      "itIsKeptUntilYou": "Лозинка се чува док не затворите апликацију и никада се не чува."
+    },
     "run": {
       "theHostTookTooLong": "Хост је превише дуго одговарао",
       "connectionLost": "Веза је прекинута"
@@ -300,6 +321,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "Функција {{id}} је већ регистрована"
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "Повезивање кроз сервер",
+      "theCanTDoIt": "{{title}} ради само одатле, не са овог {{deviceWord}}."
     }
   },
   "core": {
@@ -417,12 +442,16 @@
       "connected": "Повезано",
       "reconnecting": "Поново повезивање",
       "failed": "Неуспешно",
-      "closed": "Затворено"
+      "closed": "Затворено",
+      "transfersRunning_one": "{{count}} пренос",
+      "transfersRunning_few": "{{count}} преноса",
+      "transfersRunning_other": "{{count}} преноса"
     },
     "companionPane": {
       "resizeThePanel": "Промените величину панела {{title}}"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "Није могуће учитати домаћина за овај картицу, покушајте поново",
       "close": "Затвори",
       "closeAllTabs": "Затворити свих {{count}} картица?",
       "everySessionEnds": "Свака сесија се завршава.",
@@ -542,6 +571,13 @@
     },
     "sideList": {
       "title": "Исечци и историја"
+    },
+    "liveActivity": {
+      "session": "Сесија",
+      "transfers_one": "{{count}} пренос",
+      "transfers_few": "{{count}} преноса",
+      "transfers_other": "{{count}} преноса",
+      "paused": "Паузирано. Отворите Termix да наставите"
     }
   },
   "shortcuts": {
@@ -681,7 +717,8 @@
       "typedInputIsOver64": "Унети текст је дужи од 64 KB, најстарији део је изостављен",
       "appInTheBackground": "Апликација у позадини",
       "appInTheForeground": "Апликација у предњем плану",
-      "thisConnectionCanTRun": "Ова веза не може да извршава команде"
+      "thisConnectionCanTRun": "Ова веза не може да извршава команде",
+      "theServerSignsIn": "{{title}} ради само кроз Termix сервер, па успоставља ову везу"
     },
     "errors": {
       "checkTheAddressAndPort": "Проверите адресу и порт, као и да ли сервер може да ступи у контакт са хостом.",
@@ -713,15 +750,19 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "SSH агент",
-        "thisHostSignsInWith": "Овај хост се пријављује помоћу „{{authType}}“, што захтева Termix сервер. Повежите један да бисте се повезали.",
-        "thisHostUsesA1password": "Овај хост користи 1Password референцу, што захтева Termix сервер са Secret Sources. Повежите један и повезајте овај хост преко њега.",
+        "thisHostSignsInWith": "Овај хост користи пријаву коју може извршити само Termix сервер. Повезите сервер и прикључите овај хост кроз њега.",
         "signInWithFirstOpen": "Прво се пријавите са {{title}}. Отворите терминал за овај хост једном, а затим покушајте поново.",
         "theSignInAndThe": "пријава и сертификат се налазе на серверу",
         "theHasNoSshAgent": "{{deviceWord}} нема SSH агент",
-        "needsATermixServerBecause": "{{title}} захтева Termix сервер јер {{why}}. Повежите један и повезајте овај хост преко њега."
+        "needsATermixServerBecause": "{{title}} захтева Termix сервер јер {{why}}. Повежите један и повезајте овај хост преко њега.",
+        "sshCertificate": "SSH сертификат",
+        "thisSignIn": "Ова пријава",
+        "aSecretManager": "Пријава управником тајни",
+        "thisHostUsesASecret": "Пријава за овај хост чува се у управнику тајни, који може да прочита само Termix сервер. Повезите сервер и прикључите овај хост кроз њега."
       },
       "chain": {
-        "aJumpHostOfThis": "Скок хост овог хоста више не постоји."
+        "aJumpHostOfThis": "Скок хост овог хоста више не постоји.",
+        "theHostDidNotAnswer": "Домаћин је прихватио везу, али није одговорио"
       },
       "localShell": {
         "theConnectionWasCut": "Веза је прекинута",
@@ -744,7 +785,14 @@
       "theHostsOnThisAre": "Хостови на овом {{deviceWord}} још нису отворени.",
       "thisServerSHostsAre": "Хостови овог сервера нису на овом {{deviceWord}}. Укључите синхронизацију на серверу да бисте се повезали са {{deviceWord}}.",
       "resolve": {
-        "theSavedLoginIsNot": "Сачувана пријава за овај хост није на овом {{deviceWord}}, па се само сервер може пријавити"
+        "theSavedLoginIsNot": "Сачувана пријава за овај хост није на овом {{deviceWord}}, па се само сервер може пријавити",
+        "theSavedLogin": "Сачувана пријава",
+        "cloudflareTunnel": "Cloudflare тунел",
+        "thisHostIsBehindACloudflare": "Овај хост је иза Cloudflare тунела, који може отворити само Termix сервер. Повезите један и повезите се са овим хостом кроз њега."
+      },
+      "warpgateNeedsABrowser": "Warpgate тражи пријаву кроз прегледач, што {{deviceWord}} ради само у терминалу. Прикључите овај хост кроз Termix сервер за ово.",
+      "passphrase": {
+        "theKeyIsLocked": "SSH кључ је закључан и није дата лозинка"
       }
     },
     "origin": {
@@ -767,7 +815,8 @@
       "needsToUseIt": "{{title}} захтева {{what}}. {{how}} да бисте га користили.",
       "needsWhichThisHostCan": "{{title}} захтева {{what}}, што овај хост тренутно не може да користи.",
       "thisDevice": "Овај {{deviceWord}}",
-      "automatic": "Аутоматски"
+      "automatic": "Аутоматски",
+      "onlyWorksThroughTheServer": "{{title}} ради само кроз Termix сервер. {{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "Одјављени сте са овог сервера. Пријавите се да бисте се повезали преко њега.",
@@ -814,7 +863,8 @@
       "connected": "Повезано",
       "retrying": "Покушај поново",
       "waiting": "Чекање",
-      "failed": "Неуспех"
+      "failed": "Неуспех",
+      "starting": "Покретање"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Још нема тунела. Додајте један да проследите порт са крајњег домаћина на овај домаћин.",
@@ -913,7 +963,31 @@
       "failedToLoadLogs": "Неуспешно учитавање лога",
       "failedToLoadStats": "Неуспешно учитавање статистике",
       "noOutput": "(нема излаза)",
-      "io": "Саобраћај"
+      "io": "Саобраћај",
+      "details": "Детаљи",
+      "container": "Контејнер",
+      "image": "Слика",
+      "id": "ИД",
+      "command": "Наредба",
+      "user": "Корисник",
+      "workingFolder": "Радни фолдер",
+      "restartPolicy": "Политика поновног покретања",
+      "created": "Направљено",
+      "started": "Покренуто",
+      "stopped": "Заустављено",
+      "exitCode": "Код излаза",
+      "restarts": "Поновна покретања",
+      "problem": "Проблем",
+      "ports": "Портови",
+      "anyPort": "Било који слободан порт",
+      "volumes": "Волуми",
+      "readOnly": "само за читање",
+      "networks": "Мреже",
+      "environment": "Окружење",
+      "showValues": "Прикажи вредности",
+      "hideValues": "Сакриј вредности",
+      "labels": "Ознаке",
+      "failedToLoadDetails": "Неуспешно учитавање детаља"
     },
     "docker": "Docker",
     "connectingToDocker": "Повезивање са Docker-ом...",
@@ -1022,7 +1096,9 @@
       "useFileBackend": {
         "canTConnect": "Не могу да се повежем.",
         "couldNotSaveHowThis": "Није могуће сачувати како се овај хост повезује",
-        "thisWayCanTOpen": "Овај начин не може да отвори фајлове"
+        "thisWayCanTOpen": "Овај начин не може да отвори фајлове",
+        "remoteRefused": "Није могуће отворити {{name}} преко {{protocol}}.",
+        "remoteRefusedHint": "Проверите адресу, порт и пријаву хоста. Termix сервер се повезује на њега, не овај {{deviceWord}}."
       }
     },
     "destinationPicker": {
@@ -1100,7 +1176,6 @@
       "discardChanges": "Одбацити промене?",
       "hasChangesThatAreNot": "{{name}} има непромењене промене.",
       "discard": "Одбаци",
-      "readOnly": "{{path}} | само за читање",
       "find": "Пронађи",
       "smallerText": "Мањи текст",
       "biggerText": "Већи текст",
@@ -1162,7 +1237,10 @@
       "files": "Датотеке",
       "browseEditAndMoveFiles": "Прегледај, уређуј и крећите датотеке",
       "files2": "ДАТОТЕКЕ",
-      "fileManagerAndTransfers": "Управник датотека и преноси"
+      "fileManagerAndTransfers": "Управник датотека и преноси",
+      "filesOver": "Датотеке преко {{protocol}}",
+      "filesThroughTheServer": "Датотеке, кроз Termix сервер",
+      "needsAServer": "FTP, WebDAV и SMB раде кроз Termix сервер. Повезите сервер да бисте отворили ове датотеке."
     },
     "transfers": {
       "manager": {
@@ -1232,6 +1310,27 @@
       "home": "Почетна",
       "root": "Корен",
       "usedBefore": "Коришћено раније"
+    },
+    "remoteSection": {
+      "security": "Шифровање",
+      "securityNone": "Ништа",
+      "securityExplicit": "Експлицитни TLS (FTPS)",
+      "securityImplicit": "Имплицитни TLS (FTPS)",
+      "useHttps": "Користи HTTPS",
+      "path": "Путања",
+      "pathHint": "Где се WebDAV налази на серверу. Оставите празно за корен.",
+      "share": "Дели",
+      "shareHint": "Оставите празно да бисте навели сваку делиницу.",
+      "domain": "Домен",
+      "selfSigned": "Дозволи само-потписани сертификат",
+      "selfSignedHint": "Прескаче проверу сертификата за овај хост",
+      "port": "Порт",
+      "savedLogin": "Пријављује се са сачуваном пријавом изабраном у веб апликацији.",
+      "noLogin": "Није потребна пријава",
+      "username": "Корисничко име",
+      "password": "Лозинка",
+      "unchangedIfBlank": "Немења се ако је празно",
+      "throughServer": "Termix сервер отвара ове датотеке, не овај {{deviceWord}}."
     }
   },
   "homepage": {
@@ -1547,7 +1646,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "Завршено",
       "rejected": "Одбијено",
       "approvals": "Одобрења",
       "nothingIsWaiting": "Ништа не чека",
@@ -1599,7 +1697,6 @@
       "undo": "Поништи",
       "cancelled": "Отказано",
       "itAlreadyFinished": "Већ је завршено",
-      "done": "Завршено",
       "runHistory": "Историја покретања",
       "nothingHasRunYet": "Још ништа није покренуто",
       "dryRun": "Суво тестирање",
@@ -1665,6 +1762,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "Корисничко име",
+      "usernameOptional": "Корисничко име (опционо)",
       "password": "Лозинка",
       "unchangedIfBlank": "Немењено ако је празно",
       "port": "Порт",
@@ -1822,7 +1921,6 @@
       "mainPid": "Главни PID",
       "activeSince": "Активно од",
       "unitFile": "Јединична датотека",
-      "notSet": "[није постављено]",
       "description": "Опис",
       "memory": "Меморија",
       "restarts": "Рестартовања",
@@ -1925,7 +2023,8 @@
       "thatIsNotAValid": "То није исправна JSON датотека",
       "theFileNeedsASnippets": "Датотека мора да садржи листу исечака или фасцикли",
       "snippetNameAndContentAre": "Исечац {{value}}: назив и садржај су обавезни",
-      "folder": "Фасцикла {{name}}: {{value}}"
+      "folder": "Фасцикла {{name}}: {{value}}",
+      "summary": "{{imported}} додатих, {{updated}} ажурираних, {{skipped}} прескочених, {{failed}} неуспешних"
     }
   },
   "terminal": {
@@ -1961,6 +2060,8 @@
         "typeWithoutRunning": "Унеси без покретања",
         "copy": "Копирај",
         "delete": "Обриши",
+        "couldNotClear": "Није могуће обрисати историју",
+        "couldNotDelete": "Није могуће обрисати наредбу",
         "historyCleared": "Историја је обрисана",
         "copied": "Копирано"
       },
@@ -2014,6 +2115,9 @@
         "row": "Ред",
         "keys": "Тастери",
         "sendsAKeyCode": "Шаље код тастера",
+        "key": "Кључ {{name}}",
+        "types": "Типови {{text}}",
+        "runs": "Извршења {{text}}",
         "stickyModifier": "Лепљиви модификатор",
         "appAction": "Акција апликације",
         "tmuxPrefixThen": "tmux префикс, затим {{value}}"
@@ -2032,6 +2136,8 @@
         "cancel": "Откажи",
         "remove2": "Уклони",
         "dragToReorder": "Превуци за промену реда",
+        "moveUp": "Помери нагоре",
+        "moveDown": "Помери надоле",
         "rowName": "Назив реда",
         "groupName": "Назив групе",
         "add": "Додај",
@@ -2129,6 +2235,24 @@
       "asksNoMoreOnThis": "Неће више питати на овом {{deviceWord}}. Искључите у картици Терминал хоста.",
       "notNow": "Не сад"
     },
+    "agentKeySheet": {
+      "title": "Дозволити употребу вашег SSH кључа?",
+      "description": "{{host}} жели да потпише податке кључем који сте му проследили.",
+      "key": "Кључ",
+      "usedFor": "Коришћен за",
+      "login": "Пријављивање као {{username}} на другом серверу",
+      "hostKey": "Кључ тог сервера: {{key}}",
+      "data": "Потписивање података за {{namespace}}",
+      "unknown": "Непознато, захтев се није могао прочитати",
+      "timeout_one": "Одбијено без одговора за {{count}} секунду.",
+      "timeout_few": "Одбијено без одговора за {{count}} секунде.",
+      "timeout_other": "Одбијено без одговора за {{count}} секунди.",
+      "waiting": "{{host}} жели да користи ваш SSH кључ. Отворите његов терминал да одговорите.",
+      "once": "Дозволи једном",
+      "session": "Дозволи за ову сесију",
+      "sessionHint": "Неће питати поново док се ова сесија не заврши.",
+      "refuse": "Одбиј"
+    },
     "register": {
       "terminal": "Терминал",
       "terminalAndKeepalive": "Терминал и keepalive",
@@ -2221,7 +2345,9 @@
     "theServerSessionEndedThis": "Серверска сесија је завршена. Ово је нови шел.",
     "termixWasClosedSoThe": "Termix је био затворен, па је стари шел завршен. Ово је нови шел.",
     "theConnectionDroppedAndThe": "Веза је прекинута и стари шел је завршен. Ово је нови шел.",
-    "disconnectedFrom": "Прекинуто повезивање са {{hostName}}"
+    "disconnectedFrom": "Прекинуто повезивање са {{hostName}}",
+    "tmuxNotInstalled": "tmux није инсталиран на овом домаћину",
+    "noTmuxWindows": "Није пронађен ниједан tmux прозор"
   },
   "totp": {
     "register": {
@@ -2425,7 +2551,9 @@
       "none": "Ништа",
       "signsInWithInYour": "Пријављује се са {{title}} у прегледачу кроз твој Termix сервер. Повези овог домаћина кроз сервер.",
       "needsATermixServerLink": "{{title}} захтева Termix сервер. Повези један да би користио ову пријаву.",
-      "isOffOnThisServer": "{{title}} је искључен на овом серверу. Овај домаћин задржава своју поставку пријаве."
+      "isOffOnThisServer": "{{title}} је искључен на овом серверу. Овај домаћин задржава своју поставку пријаве.",
+      "sshCertificate": "SSH сертификат",
+      "certificateProfile": "Профил сертификата"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "Не могу да учитам акредитиве",
@@ -2539,7 +2667,8 @@
         "sudoPassword": "Лозинка за sudo",
         "typedIntoSudoPromptsWhen": "Уноси се у sudo захтеве када секција Терминал то омогући",
         "notSet": "Није постављено",
-        "thisServer": "овај сервер"
+        "thisServer": "овај сервер",
+        "lookedUpByTheServer": "Сервер ово тражи у управнику тајни"
       },
       "colorIconField": {
         "color": "Боја",
@@ -2674,6 +2803,7 @@
     "couldNotPinTheHost": "Није могуће закачити хост",
     "deleted": "Обрисан {{name}}",
     "failedToDeleteHost": "Брисање хоста није успело",
+    "copyName": "{{name}} (копија)",
     "cloned": "Клониран {{name}}",
     "failedToCloneHost": "Клонирање хоста није успело",
     "reorderWorksWithTheDefault": "Преуређивање ради са подразумеваним сортирањем и без претраге или филтера",
@@ -2728,6 +2858,8 @@
         "opensTheTerminalHoldFor": "Отвара терминал. Држите за више.",
         "shared": "Заједнички",
         "drag": "Превуци {{name}}",
+        "moveUp": "Помери {{name}} нагоре",
+        "moveDown": "Помери {{name}} надоле",
         "showSubHosts_one": "Прикажи {{count}} под-хост од {{name}}",
         "showSubHosts_few": "Прикажи {{count}} под-хоста од {{name}}",
         "showSubHosts_other": "Прикажи {{count}} под-хостова од {{name}}",
@@ -2811,7 +2943,11 @@
     "pinnedDone": "Закачено",
     "unpinnedDone": "Откачено",
     "deletedDone": "Обрисано",
-    "filters": "Филтери и ознаке"
+    "filters": "Филтери и ознаке",
+    "scanAHostCode": "Скенирај код хоста",
+    "notAHostCode": "То није код хоста",
+    "filledFromALink": "Попуњено из везе. Проверите пре него што сачувате",
+    "closeTheOpenFormFirst": "Прво затворите отворени образац, па поново отворите везу"
   },
   "link": {
     "accountSteps": {
@@ -2945,6 +3081,12 @@
       "couldNotOpenThatHost": "Није могуће отворити тај хост",
       "noHostWithIdOn": "Нема хоста са id {{hostId}} на {{account}}.",
       "isnTLinkedInThe": "{{value}} још није повезан у апликацији."
+    },
+    "hostLinks": {
+      "unreadable": "Не могу да прочитам ту везу",
+      "connectTo": "Повезати се на {{name}}?",
+      "linkAsks": "Веза тражи да се отвори {{protocol}} ка {{target}}.",
+      "connect": "Повези"
     }
   },
   "notifications": {
@@ -3057,7 +3199,8 @@
       "yyyyMmDd": "ГГГГ/ММ/ДД",
       "yearMonthDay": "Година / Месец / Дан",
       "admin": "Администратор",
-      "never": "никада"
+      "never": "никада",
+      "notADate": "То није датум"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Одржава сесије активним",
@@ -3106,7 +3249,8 @@
         "toReview": "{{count}} на преглед",
         "synced": "Синхронизовано",
         "syncing": "Синхронизација",
-        "offline": "Офлајн"
+        "offline": "Офлајн",
+        "openWebApp": "Отвори"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Дели анонимне статистике коришћења",
@@ -3173,7 +3317,8 @@
         "newPin": "Нови PIN",
         "chooseANew4Digit": "Изаберите нови 4-цифрени PIN.",
         "confirmNewPin": "Потврди нови PIN",
-        "enterTheNewPinAgain": "Унесите нови PIN поново."
+        "enterTheNewPinAgain": "Унесите нови PIN поново.",
+        "setAPin": "Подесите ПИН"
       },
       "widgetsControl": {
         "homeScreenWidgets": "Виджети на почетном екрану",
@@ -3188,6 +3333,16 @@
         "showSavedCommandsOnThe": "Прикажи сачуване команде на почетном екрану",
         "showCommandPreview": "Прикажи преглед команде",
         "showTheFirstLineOf": "Прикажи прву линију сваке команде"
+      },
+      "systemControl": {
+        "liveActivity": "Live Activity",
+        "liveActivityHint": "Отворене сесије и преноси фајлова на екрану за закључавање и Dynamic Island-у",
+        "spotlight": "Домаћини у претрази",
+        "spotlightHint": "Пронађите домаћине по имену, адреси или ознаци у претрази на iPhone-у",
+        "namesWithLock": "Имена домаћина када је закључавање апликације укључено",
+        "namesWithLockHint": "Када је искључено, имена се не приказују на екрану за закључавање, а домаћини се не појављују у претрази",
+        "runsWithoutAsking": "Скраћенице га покрећу без питања",
+        "askAgain": "Питај поново"
       }
     },
     "fileSettings": {
@@ -3372,7 +3527,13 @@
         "logs": "Логи",
         "latestLinesFromThisRun": "Најновије линије из овог покretaња, за пријаве грешака",
         "pushNotifications": "Push обавештења",
-        "pushNotificationsDescription": "Аларми са твојих сервера на овом телефону"
+        "pushNotificationsDescription": "Аларми са твојих сервера на овом телефону",
+        "keepScreenOn": "Остави екран укљученим",
+        "keepScreenOnDescription": "Док је сесија отворена. Користи више батерије",
+        "outsideTheApp": "Иван апликације",
+        "outsideTheAppHint": "Live Activity, претрага и Скраћенице",
+        "webApp": "Веб апликација",
+        "webAppHint": "Корисници, правила обавештења, додаци и подешавања сервера"
       },
       "sections": {
         "accountsAndSync": "Налози и синхронизација",
@@ -3505,7 +3666,8 @@
       "waitingToSync": "Чека се синхронизација",
       "synced": "Синхронизовано",
       "syncing": "Синхронизује се",
-      "offline": "Офлајн"
+      "offline": "Офлајн",
+      "hoursAgo": "Пре {{value}} сати"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3611,7 +3773,8 @@
       "n2faIsEnabled": "2FA је укључен",
       "n2faIsNotEnabled": "2FA није укључен",
       "code": "Код",
-      "copySecret": "Копирај тајну"
+      "copySecret": "Копирај тајну",
+      "couldNotLoad": "Није могуће проверити двостепено проверавање идентитета"
     },
     "language": {
       "label": "Језик",
@@ -3717,6 +3880,11 @@
     "unpinFromSidebar": "Откачи са бочне траке"
   },
   "ui": {
+    "longRows": {
+      "more_one": "Прикажи још {{count}}",
+      "more_few": "Прикажи још {{count}}",
+      "more_other": "Прикажи још {{count}}"
+    },
     "spinner": {
       "loading": "Учитавање"
     },
@@ -3771,10 +3939,14 @@
       "thatPassphraseDoesnTOpen": "Та лозинка не отвара овај кључ.",
       "thisDoesnTLookLike": "Ово не личи на приватни кључ.",
       "loadedAndChangedItTo": "Учитао {{name}} и променио га у OpenSSH формат",
-      "loadedItNeedsItsPassphrase": "Учитао {{name}}. Потребна му је лозинка за повезивање"
+      "loadedItNeedsItsPassphrase": "Учитао {{name}}. Потребна му је лозинка за повезивање",
+      "loaded": "Учитан {{name}}"
     },
     "ago": {
-      "justNow": "управо сада"
+      "justNow": "управо сада",
+      "minutesAgo": "Пре {{value}} мин",
+      "hoursAgo": "Пре {{value}} сати",
+      "daysAgo": "Пре {{value}} дана"
     }
   },
   "widgets": {
@@ -3788,14 +3960,23 @@
       "loadingHosts": "Учитавање хостова…",
       "noHostsAvailable": "Нема доступних хостова",
       "addAHostInTermix": "Додајте хост у Termix да бисте покретали фрагменте са почетног екрана.",
-      "lastUsed": "Последњи пут коришћено",
-      "failedToRunSnippet": "Није могуће покренути фрагмент"
+      "lastUsed": "Последњи пут коришћено"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "Тај фрагмент више не постоји.",
       "couldNotOpenThatSnippet": "Није могуће отворити тај фрагмент.",
       "thatHostNoLongerExists": "Тај хост више не постоји.",
       "couldNotOpenThatHost": "Не могу отворити овог хоста."
+    },
+    "systemRequests": {
+      "title": "Покренути „{{name}}“?",
+      "description": "Скраћеница жели да га покрене на {{host}}.",
+      "runOnce": "Покрени једном",
+      "always": "Увек покрени овај фрагмент",
+      "alwaysHint": "Скраћенице неће питати поново док се команда не промени. Можете поништити у Подешавањима, Поглед.",
+      "dontRun": "Не покрени",
+      "notAllowed": "Није дозвољено покретање.",
+      "asksForValues": "Овај фрагмент тражи вредности. Покрените га у Termix-у."
     }
   },
   "app": {
@@ -3909,6 +4090,46 @@
       "noServers": "Повези сервер да би добио његове аларме овде.",
       "pushHint": "Аларми се шаљу кроз Expo и Apple или Google, са њиховим насловом и текстом. Изабери које у правилима Alerts на серверу.",
       "pollHint": "Ова верзија нема Google услуге, па Termix проверава нове аларме у позадини, око сваких 15 минута."
+    }
+  },
+  "sessionRecording": {
+    "title": "Снимања",
+    "description": "Гледајте снимљене сесије са вашег сервера",
+    "types": {
+      "local": "Локални терминал",
+      "serial": "Серијски"
+    },
+    "list": {
+      "noHost": "Без хоста",
+      "live": "Уживо",
+      "onHold": "На чекању",
+      "hostNotOnServer": "Овај хост није на серверу",
+      "retry": "Покушајте поново",
+      "noMatches": "Нема поклопних снимања",
+      "empty": "Још нема снимања",
+      "emptyHint": "Укључите снимање за хост у његовим подешавањима у веб апликацији",
+      "search": "Претрага хоста, особе или типа",
+      "type": "Тип",
+      "anyType": "Било који тип",
+      "started": "Почето",
+      "anyTime": "Било које време",
+      "lastDays_one": "Последњи дан",
+      "lastDays_few": "Последња {{count}} дана",
+      "lastDays_other": "Последњих {{count}} дана",
+      "person": "Особа",
+      "everyone": "Сви",
+      "mine": "Само моје",
+      "more": "Прикажи више",
+      "loadFailed": "Није могуће учитати снимке"
+    },
+    "player": {
+      "loadFailed": "Није могуће учитати овај снимак",
+      "rustdesk": "RustDesk снимци се не могу репродуковати на телефону. Гледајте их у веб апликацији",
+      "position": "Позиција",
+      "play": "Пусти",
+      "pause": "Паузирај",
+      "speed": "Брзина {{value}}x",
+      "skipIdle": "Прескочи неактивност"
     }
   }
 }

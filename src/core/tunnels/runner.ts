@@ -1,5 +1,7 @@
 import type { SshForward } from "@/modules/termix-ssh";
 import type { HostSession } from "@/core/transport/types";
+import type { AppError } from "@/core/errors";
+import { PASSPHRASE_NEEDED } from "@/core/transport/local/passphrase";
 import { reconnectDelay } from "@/core/transport/reconnect";
 import type { TunnelConnection, TunnelStatus } from "@/types";
 import { t as tr } from "@/i18n";
@@ -15,7 +17,7 @@ const STATE_TEXT: Record<string, string> = {
 };
 
 export const tunnelStateText = (state?: string) =>
-  STATE_TEXT[state ?? ""] ?? "Starting";
+  STATE_TEXT[state ?? ""] ?? tr("tunnels.runner.starting");
 
 export interface TunnelJob {
   /** Same name the Tunnels plugin would use, so both sides line up. */
@@ -33,6 +35,10 @@ interface Entry {
   timer: ReturnType<typeof setTimeout> | null;
   tries: number;
   stopped: boolean;
+  /** A login is on its way. */
+  opening: boolean;
+  /** The network came back during that login, so a failure tries again. */
+  again: boolean;
   unwatch: (() => void) | null;
 }
 
@@ -124,6 +130,8 @@ export class LocalTunnelRunner {
       timer: null,
       tries: 0,
       stopped: false,
+      opening: false,
+      again: false,
       unwatch: null,
     };
     this.entries.set(job.key, entry);
@@ -147,13 +155,6 @@ export class LocalTunnelRunner {
     [...this.entries.keys()].forEach((k) => this.stop(k));
   }
 
-  /** Stops the tunnels of a host, as when its session closes. */
-  stopHost(hostId: number) {
-    for (const e of [...this.entries.values()]) {
-      if (e.job.hostId === hostId) this.stop(e.job.key);
-    }
-  }
-
   private set(key: string, status: TunnelStatus) {
     this.statuses = { ...this.statuses, [key]: status };
     this.listeners.forEach((l) => l());
@@ -171,7 +172,7 @@ export class LocalTunnelRunner {
     session?.close().catch(() => {});
   }
 
-  private async attempt(entry: Entry) {
+  private async attempt(entry: Entry): Promise<void> {
     if (entry.stopped) return;
     const { key, tunnel } = entry.job;
     if (!this.online) {
@@ -188,6 +189,8 @@ export class LocalTunnelRunner {
       retryCount: entry.tries,
       maxRetries: tunnel.maxRetries,
     });
+    entry.opening = true;
+    entry.again = false;
     try {
       const session = await entry.job.open();
       if (entry.stopped) {
@@ -197,13 +200,20 @@ export class LocalTunnelRunner {
       entry.session = session;
       entry.forwards = await openForwards(session, tunnel);
       if (entry.stopped) return this.release(entry);
+      entry.opening = false;
       entry.tries = 0;
       entry.unwatch = session.ssh.onDisconnect((info) =>
         this.dropped(entry, info.reason),
       );
       this.set(key, { connected: true, status: "connected" });
     } catch (err) {
+      entry.opening = false;
       this.release(entry);
+      if (entry.again) return this.attempt(entry);
+      // Cancelled by the user, so don't ask again on a timer.
+      if ((err as AppError)?.code === PASSPHRASE_NEEDED) {
+        return this.giveUp(entry, (err as AppError).message);
+      }
       this.fail(
         entry,
         (err as Error)?.message || tr("tunnels.runner.couldNotOpenTheTunnel"),
@@ -303,7 +313,8 @@ export class LocalTunnelRunner {
     }
     if (was) return;
     for (const e of [...this.entries.values()]) {
-      if (!e.session && !e.timer) void this.attempt(e);
+      if (e.opening) e.again = true;
+      else if (!e.session && !e.timer) void this.attempt(e);
     }
   }
 

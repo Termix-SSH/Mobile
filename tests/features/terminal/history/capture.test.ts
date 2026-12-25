@@ -1,6 +1,5 @@
 import {
   CommandLineTracker,
-  isSensitiveCommand,
   suggestCommands,
 } from "@/features/terminal/history/capture";
 import { filterHistory } from "@/features/terminal/history/filter";
@@ -43,8 +42,23 @@ test("secret looking lines are flagged and password prompts dropped", () => {
   const pw = tracker(true);
   pw.t.track("hunter2\r");
   expect(pw.lines).toEqual([]);
-  expect(isSensitiveCommand("mysql -u root -pX")).toBe(true);
-  expect(isSensitiveCommand("git status")).toBe(false);
+});
+
+test("the history leaves out what the server would", () => {
+  const { t, lines } = tracker();
+  t.track(" ls\r");
+  t.track("mysql -u root -pX1\r");
+  t.track('curl -H "Authorization: Bearer abc12345" https://x\r');
+  t.track("mysql -u root -p\r");
+  t.track("git status\r");
+  expect(lines.map(([, save]) => save)).toEqual([
+    false,
+    false,
+    false,
+    true,
+    true,
+  ]);
+  expect(lines[0][0]).toBe("ls");
 });
 
 test("listeners hear line changes", () => {

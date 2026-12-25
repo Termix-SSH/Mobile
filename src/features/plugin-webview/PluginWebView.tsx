@@ -40,6 +40,7 @@ import type { FramePlugin } from "@/core/plugins/webview";
 import { systemLogger } from "@/core/log/logger";
 import { Button, Cover, EmptyState, Surface, Text, useConfirm } from "@/ui";
 import { readLocalText } from "@/utils/localFile";
+import { sameOrigin } from "@/utils/origin";
 import { useWindowInfo } from "@/utils/window-class";
 import { PluginIcon } from "./PluginIcon";
 import { useForeignParts, type PartWebView } from "./ForeignParts";
@@ -111,7 +112,7 @@ export const PluginWebView = forwardRef<
     ref,
   ) => {
     const color = useThemeColor();
-    const { appTheme, isDark } = useTheme();
+    const { appTheme } = useTheme();
     const confirm = useConfirm();
     const network = useNetworkState();
     const web = useRef<WebViewHandle>(null);
@@ -360,7 +361,7 @@ export const PluginWebView = forwardRef<
                 },
           );
         },
-        onBackResult: (handled) => backWaiters.current.shift()?.(handled),
+        onBackResult: (handled) => backWaiters.current[0]?.(handled),
         log: (level, message) =>
           systemLogger[
             level === "error" ? "error" : level === "warn" ? "warn" : "info"
@@ -380,14 +381,16 @@ export const PluginWebView = forwardRef<
             resolve(false);
             return;
           }
-          let done = false;
+          const waiting = backWaiters.current;
           const finish = (handled: boolean) => {
-            if (done) return;
-            done = true;
+            clearTimeout(timer);
+            // A late answer must not go to the next step back.
+            const at = waiting.indexOf(finish);
+            if (at >= 0) waiting.splice(at, 1);
             resolve(handled);
           };
-          backWaiters.current.push(finish);
-          setTimeout(() => finish(false), 400);
+          const timer = setTimeout(() => finish(false), 400);
+          waiting.push(finish);
           send({ t: "back" });
         }),
       reload: () => {
@@ -411,7 +414,7 @@ export const PluginWebView = forwardRef<
 
     const onMessage = (event: WebViewMessageEvent) => {
       // Messages only count from the page the app loaded.
-      if (!event.nativeEvent.url?.startsWith(origin)) return;
+      if (!sameOrigin(event.nativeEvent.url, origin)) return;
       const message = parsePageMessage(event.nativeEvent.data);
       if (!message) return;
       if (message.t === "foreign.parts") {

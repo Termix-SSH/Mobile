@@ -31,7 +31,11 @@ test("a 26.12 and a 27.1 server give the app the same features", async () => {
   // The 27.1 list has Homepage off.
   const homepage = { ...LIST_27_1[1], id: "homepage" };
   const now = await featuresOn([...LIST_27_1, homepage]);
-  expect(now.ids).toEqual(old.ids);
+  // What only 27.1 has.
+  const added = /^file-manager\.(ftp|webdav|smb)(\.editor)?$/;
+  expect(old.ids.filter((id) => added.test(id))).toEqual([]);
+  expect(now.ids.filter((id) => added.test(id))).toHaveLength(6);
+  expect(now.ids.filter((id) => !added.test(id))).toEqual(old.ids);
   for (const type of ["terminal", "filemanager", "docker", "stats", "tunnel"]) {
     expect([type, old.opens(type), now.opens(type)]).toEqual([
       type,

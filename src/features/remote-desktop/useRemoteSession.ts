@@ -75,8 +75,11 @@ export function useRemoteSession({
   const login = rdpLogin(host, resolvedProtocol);
   const cancelPrompt = () => setConnectionState("disconnected");
 
+  // Only the newest try counts, an older one may still answer.
+  const run = useRef(0);
   const connect = useCallback(
     async (credentials?: RdpCredentials) => {
+      const id = ++run.current;
       setWebSocketUrl(null);
       setErrorMessage(null);
       if (login.prompt && !credentials) {
@@ -92,6 +95,7 @@ export function useRemoteSession({
             protocol,
             credentials,
           );
+        if (id !== run.current) return;
         // Use measured layout size; fall back to ref if layout fired already
         const measured = availableSizeRef.current;
         const size = resolveRemoteDesktopSize(
@@ -110,6 +114,7 @@ export function useRemoteSession({
           ),
         );
       } catch (error) {
+        if (id !== run.current) return;
         setConnectionState("failed");
         setErrorMessage(
           error instanceof Error
@@ -279,7 +284,9 @@ export function useRemoteSession({
   useEffect(() => {
     const report = onStatusRef.current;
     if (!report) return;
-    if (autoReconnecting && connectionState !== "connected") {
+    const trying =
+      connectionState === "connecting" || connectionState === "idle";
+    if (autoReconnecting && trying) {
       report({
         state: "reconnecting",
         reason: tr("remoteDesktop.theRemoteDesktopDropped"),

@@ -1,8 +1,8 @@
-import React, { useState, useRef } from "react";
+import { useState, useRef } from "react";
 import { View, Keyboard, Platform } from "react-native";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { useRouter } from "expo-router";
+import { usePathname } from "expo-router";
 import {
   type TerminalSession,
   useTerminalSessions,
@@ -16,7 +16,8 @@ import { SideList } from "@/screens/sessions/SideList";
 import { sessionStatus } from "@/core/sessions/status";
 import { ConnectionsPanel } from "@/screens/sessions/ConnectionsPanel";
 import { Screen } from "@/components/Screen";
-import { Surface } from "@/ui";
+import { Surface, TOOL_ROW_HEIGHT } from "@/ui";
+import { useRaiseToasts } from "@/ui/toast-floor";
 import { useBottomInset, useSideInsets } from "@/ui/bottom-inset";
 import { SessionMenu } from "@/screens/sessions/SessionMenu";
 import { shellLayout } from "@/screens/shell/layout";
@@ -53,7 +54,6 @@ export default function Sessions() {
   const bottomInset = useBottomInset();
   // Tabs swap to a note when their plugin is turned off, and back.
   useRegistryVersion();
-  const router = useRouter();
   const win = useWindowInfo();
   const { height, isLandscape } = win;
   const isIPad = Platform.OS === "ios" && Platform.isPad;
@@ -61,7 +61,6 @@ export default function Sessions() {
     sessions,
     activeSessionId,
     addSession,
-    backgroundTabRecords,
     setActiveSession,
     removeSession,
     setBackendSessionId,
@@ -160,6 +159,18 @@ export default function Sessions() {
     activeIsTerminal,
   });
 
+  // Messages would cover the tab bar and its Back button.
+  const barsShown =
+    usePathname() === "/sessions" &&
+    sessions.length > 0 &&
+    !keys.isRdpKeyboardOpen;
+  const underRoot = rootFrame ? height - rootFrame.y - rootFrame.height : 0;
+  useRaiseToasts(
+    barsShown
+      ? Math.max(0, underRoot) + bars.tabBarBottom + TOOL_ROW_HEIGHT
+      : 0,
+  );
+
   // Panels beside a tab (tablets), by session id.
   const isTablet = win.canSplit;
   const companions = useCompanions({ sessions, isTablet, addSession });
@@ -176,10 +187,7 @@ export default function Sessions() {
     tabRefs,
     keys,
     sessionCount: sessions.length,
-    sessions,
     activeSessionId,
-    activeSessionType: activeSession?.type,
-    activeIsTerminal,
     isCustomKeyboardVisible,
     showConnectionsPanel,
     setShowConnectionsPanel,
@@ -199,14 +207,12 @@ export default function Sessions() {
     stepTab,
     handleTabClose,
     closeConnectionsPanel,
-    handleAddSession,
     handleToggleKeyboard,
   } = useTabActions({
     tabRefs,
     keys,
     sessions,
     activeSessionId,
-    activeSessionType: activeSession?.type,
     activeIsTerminal,
     isCustomKeyboardVisible,
     toggleCustomKeyboard,
@@ -216,7 +222,6 @@ export default function Sessions() {
     setSplitWith,
     setKeyboardIntentionallyHidden,
     setShowConnectionsPanel,
-    navigateToHosts: () => router.navigate("/hosts" as any),
     laptopNow: !!laptopFold,
   });
 
@@ -344,7 +349,6 @@ export default function Sessions() {
           activeSessionId={activeSessionId}
           activeIsTerminal={activeIsTerminal}
           isCustomKeyboardVisible={isCustomKeyboardVisible}
-          keyboardHidden={keyboardIntentionallyHiddenRef.current}
           keyboardIntentionallyHiddenRef={keyboardIntentionallyHiddenRef}
           rdpKeyboardOpen={keys.isRdpKeyboardOpen}
           onKeyCommand={handleKeyCommand}
@@ -353,7 +357,6 @@ export default function Sessions() {
             activeSessionId,
             onTabPress: handleTabPress,
             onTabClose: handleTabClose,
-            onAddSession: handleAddSession,
             onToggleKeyboard: handleToggleKeyboard,
             isCustomKeyboardVisible,
             onKeyboard: keyboard,
@@ -367,9 +370,6 @@ export default function Sessions() {
               keyboard("blur");
               setShowConnectionsPanel(true);
             },
-            hasBackgroundSessions: backgroundTabRecords.some(
-              (r) => !sessions.find((s) => s.instanceId === r.id),
-            ),
             onTabMenu: setMenuFor,
             onTabMove: moveSession,
             sidebar: layout.fitsSidebar

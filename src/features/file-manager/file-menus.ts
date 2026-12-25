@@ -35,14 +35,16 @@ export interface ItemMenuActions {
   share: (entry: FileEntry) => void;
   select: (entry: FileEntry) => void;
   rename: (entry: FileEntry) => void;
-  copyTo: (entry: FileEntry) => void;
+  /** Only where the host can copy, like `copy`. */
+  copyTo?: (entry: FileEntry) => void;
   moveTo: (entry: FileEntry) => void;
   cut: (entry: FileEntry) => void;
-  copy: (entry: FileEntry) => void;
+  copy?: (entry: FileEntry) => void;
   copyPath: (entry: FileEntry) => void;
   /** Only where the host can make links. */
   makeLink?: (entry: FileEntry) => void;
-  permissions: (entry: FileEntry) => void;
+  /** Only where files have permissions. */
+  permissions?: (entry: FileEntry) => void;
   properties: (entry: FileEntry) => void;
   remove: (entry: FileEntry) => void;
 }
@@ -66,6 +68,7 @@ export function itemMenu(
     },
     !folder && {
       id: "openWith",
+      system: true,
       icon: LinkExternalIcon,
       label: tr("fileManager.openWith"),
       onPress: () => on.openWith(entry),
@@ -80,6 +83,7 @@ export function itemMenu(
     },
     !folder && {
       id: "share",
+      system: true,
       icon: ShareAndroidIcon,
       label: tr("fileManager.share"),
       onPress: () => on.share(entry),
@@ -97,11 +101,11 @@ export function itemMenu(
       label: tr("fileManager.rename"),
       onPress: () => on.rename(entry),
     },
-    {
+    !!on.copyTo && {
       id: "copy",
       icon: CopyIcon,
       label: tr("fileManager.copyTo"),
-      onPress: () => on.copyTo(entry),
+      onPress: () => on.copyTo?.(entry),
     },
     {
       id: "move",
@@ -115,11 +119,11 @@ export function itemMenu(
       label: tr("fileManager.cut"),
       onPress: () => on.cut(entry),
     },
-    {
+    !!on.copy && {
       id: "clip",
       icon: CopyIcon,
       label: tr("fileManager.copy"),
-      onPress: () => on.copy(entry),
+      onPress: () => on.copy?.(entry),
     },
     {
       id: "path",
@@ -134,11 +138,11 @@ export function itemMenu(
       label: tr("fileManager.makeALinkHere"),
       onPress: () => on.makeLink?.(entry),
     },
-    {
+    !!on.permissions && {
       id: "perms",
       icon: LockIcon,
       label: tr("fileManager.permissions"),
-      onPress: () => on.permissions(entry),
+      onPress: () => on.permissions?.(entry),
     },
     {
       id: "props",
@@ -178,6 +182,7 @@ export function addMenu(on: {
     },
     {
       id: "upload",
+      system: true,
       icon: UploadIcon,
       label: tr("fileManager.uploadFiles"),
       onPress: on.upload,

@@ -69,6 +69,8 @@ function ServerPush({ account }: { account: ServerAccount }) {
           await updateAlertCheck();
           if (patch.enabled) await checkAlerts();
         }
+      } catch {
+        setState("error");
       } finally {
         setBusy(false);
       }

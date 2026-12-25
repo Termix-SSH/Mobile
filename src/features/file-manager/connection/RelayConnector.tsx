@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useSessionClient } from "@/core/accounts/session";
+import { withoutSecretRefs } from "@/core/secret-refs";
 import { isSynced } from "@/core/sync";
 import type { ConnectFailure } from "@/core/transport";
 import { AuthDialogs, useSessionConnect } from "@/screens/sessions/shared";
@@ -38,12 +39,13 @@ export function RelayConnector({
       prefix: "fm",
       connect: (
         sid: string,
-        h: SSHHost,
+        saved: SSHHost,
         userId: string | undefined,
         overrides: SessionAuthOverrides,
       ) => {
         // A synced copy holds phone ids and secrets. Sending them would stop the
         // server loading its own jump hosts, proxy and login for this host.
+        const h = withoutSecretRefs(saved);
         const synced = isSynced(client.accountId);
         return files.connectSSH(sid, {
           hostId: h.id,

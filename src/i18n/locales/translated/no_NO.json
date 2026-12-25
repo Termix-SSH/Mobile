@@ -19,6 +19,12 @@
       "system": "System",
       "light": "Lys",
       "dark": "Mørk",
+      "midnight": "Midnatt",
+      "black": "Svart",
+      "githubDark": "GitHub mørk",
+      "githubLight": "GitHub lys",
+      "gruvboxLight": "Gruvbox lys",
+      "solarizedLight": "Solarized lys",
       "highContrastDark": "Mørk med høy kontrast",
       "highContrastLight": "Lys med høy kontrast",
       "colorblindDark": "Mørk for fargeblinde",
@@ -84,7 +90,9 @@
       "eachServerKeepsItsOwn": "Hver server lagrer sine egne verts, legitimasjon og innstillinger på denne {{deviceWord}}.",
       "signedIn": "Logget inn",
       "signedOut": "Logget ut",
-      "syncedCopy": "Synkronisert kopi"
+      "syncedCopy": "Synkronisert kopi",
+      "syncing": "Synkroniserer",
+      "offline": "Frakoblet"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "Kunne ikke lagre pin-koden",
@@ -108,7 +116,9 @@
       "issuedBy": "Usted av: {{issuer}}",
       "validUntil": "Gyldig til: {{value}}",
       "checkThatThisKeyMatches": "Sjekk at denne nøkkelen matcher den på tjeneren din før du fester den.",
-      "pasteTheBase64Sha256Of": "Lim inn base64-sha256 av tjenerens offentlige nøkkel, slik openssl skriver den ut."
+      "pasteTheBase64Sha256Of": "Lim inn base64-sha256 av tjenerens offentlige nøkkel, slik openssl skriver den ut.",
+      "key": "Nøkkel: {{pin}}",
+      "selfSigned": "Selvsignert"
     },
     "proxySettings": {
       "proxySettingsSaved": "Proxy-innstillinger lagret",
@@ -173,7 +183,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Logg inn på Termix",
-      "faceUnlock": "ansiktsgjenkjenning"
+      "faceUnlock": "ansiktsgjenkjenning",
+      "fingerprint": "fingeravtrykk"
     }
   },
   "api": {
@@ -196,7 +207,6 @@
       "conflictTheResourceAlreadyExists": "Konflikt. Ressursen finnes allerede eller er i bruk.",
       "validationErrorPleaseCheckYour": "Valideringsfeil. Vennligst sjekk inndataene dine og prøv igjen.",
       "serverErrorOccurredPleaseTry": "Serverfeil oppstod. Vennligst prøv igjen senere.",
-      "sslCertificateVerificationFailed": "Verifisering av SSL-sertifikat mislyktes.",
       "networkErrorPleaseCheckYour": "Nettverksfeil. Vennligst sjekk tilkoblingen din og prøv igjen.",
       "failedTo": "Kunne ikke {{operation}}",
       "unknownError": "Ukjent feil",
@@ -226,6 +236,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "Denne serveren viste ikke nøkkelen den er festet til, så siden ble ikke åpnet."
+    },
+    "sendFile": {
+      "tooBigForThisServer": "Filer over {{size}} MB kan ikke sendes til en server med et klient sertifikat eller en fastsatt nøkkel fra denne {{deviceWord}}."
     }
   },
   "data": {
@@ -284,6 +297,14 @@
       "needsRootForThis": "{{hostName}} krever root for dette.",
       "itIsKeptUntilYou": "Det beholdes til du lukker appen."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "Nøkkelsetning",
+      "passphrase": "Setning",
+      "unlock": "Lås opp",
+      "thatPassphraseWasWrong": "Setningen var feil.",
+      "theKeyForIsLocked": "SSH-nøkkelen for {{hostName}} er låst.",
+      "itIsKeptUntilYou": "Setningen beholdes til du lukker appen og lagres aldri."
+    },
     "run": {
       "theHostTookTooLong": "Verteren svarte for sent",
       "connectionLost": "Tilkoblingen ble brutt"
@@ -300,6 +321,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "Funksjon {{id}} er allerede registrert"
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "Kobler til gjennom serveren",
+      "theCanTDoIt": "{{title}} fungerer bare derfra, ikke fra {{deviceWord}}."
     }
   },
   "core": {
@@ -415,12 +440,15 @@
       "connected": "Koblet til",
       "reconnecting": "Kobler til på nytt",
       "failed": "Mislyktes",
-      "closed": "Lukket"
+      "closed": "Lukket",
+      "transfersRunning_one": "{{count}} overføring",
+      "transfersRunning_other": "{{count}} overføringer"
     },
     "companionPane": {
       "resizeThePanel": "Endre størrelse på {{title}}-panelet"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "Kunne ikke laste verten for denne fanen, prøv igjen",
       "close": "Lukk",
       "closeAllTabs": "Lukk alle {{count}} faner?",
       "everySessionEnds": "Alle økter avsluttes.",
@@ -540,6 +568,12 @@
     },
     "sideList": {
       "title": "Snippets og historikk"
+    },
+    "liveActivity": {
+      "session": "Økt",
+      "transfers_one": "{{count}} overføring",
+      "transfers_other": "{{count}} overføringer",
+      "paused": "Satt på pause. Åpne Termix for å fortsette"
     }
   },
   "shortcuts": {
@@ -675,7 +709,8 @@
       "typedInputIsOver64": "Skrivent input er over 64 KB, den eldste delen ble droppet",
       "appInTheBackground": "Appen i bakgrunnen",
       "appInTheForeground": "Appen i forgrunnen",
-      "thisConnectionCanTRun": "Denne tilkoblingen kan ikke kjøre kommandoer"
+      "thisConnectionCanTRun": "Denne tilkoblingen kan ikke kjøre kommandoer",
+      "theServerSignsIn": "{{title}} fungerer bare gjennom Termix-serveren, så den oppretter denne tilkoblingen"
     },
     "errors": {
       "checkTheAddressAndPort": "Sjekk adressen og porten, og at serveren kan nå verten.",
@@ -707,15 +742,19 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "SSH-agent",
-        "thisHostSignsInWith": "Denne verten logger inn med \"{{authType}}\", som trenger en Termix-server. Koble til en for å koble til.",
-        "thisHostUsesA1password": "Denne verten bruker en 1Password-referanse, som trenger en Termix-server med Secret Sources. Koble til en og koble til denne verten gjennom den.",
+        "thisHostSignsInWith": "Denne verten bruker en pålogging som bare en Termix-server kan utføre. Koble til en server og koble til denne verten gjennom den.",
         "signInWithFirstOpen": "Logg inn med {{title}} først. Åpne en terminal til denne verten en gang, og prøv igjen.",
         "theSignInAndThe": "innloggingen og sertifikatet befinner seg på serveren",
         "theHasNoSshAgent": "{{deviceWord}} har ingen SSH-agent",
-        "needsATermixServerBecause": "{{title}} trenger en Termix-server fordi {{why}}. Koble til en og koble til denne verten gjennom den."
+        "needsATermixServerBecause": "{{title}} trenger en Termix-server fordi {{why}}. Koble til en og koble til denne verten gjennom den.",
+        "sshCertificate": "SSH-sertifikat",
+        "thisSignIn": "Denne påloggingen",
+        "aSecretManager": "En pålogging fra en hemmelighetsbehandler",
+        "thisHostUsesASecret": "Påloggingen for denne verten lagres i en hemmelighetsbehandler, som bare en Termix-server kan lese. Koble til en server og koble til denne verten gjennom den."
       },
       "chain": {
-        "aJumpHostOfThis": "En hoppvert for denne verten finnes ikke lenger."
+        "aJumpHostOfThis": "En hoppvert for denne verten finnes ikke lenger.",
+        "theHostDidNotAnswer": "Verten aksepterte tilkoblingen, men svarte ikke"
       },
       "localShell": {
         "theConnectionWasCut": "Tilkoblingen ble brutt",
@@ -738,7 +777,14 @@
       "theHostsOnThisAre": "Vertene på denne {{deviceWord}} er ikke åpne ennå.",
       "thisServerSHostsAre": "Verter på denne serveren er ikke tilgjengelig på denne {{deviceWord}}. Skru på synkronisering på serveren for å koble til fra {{deviceWord}}.",
       "resolve": {
-        "theSavedLoginIsNot": "Den lagrede påloggingen for denne verten er ikke på denne {{deviceWord}}, så bare serveren kan logge inn"
+        "theSavedLoginIsNot": "Den lagrede påloggingen for denne verten er ikke på denne {{deviceWord}}, så bare serveren kan logge inn",
+        "theSavedLogin": "Den lagrede påloggingen",
+        "cloudflareTunnel": "Cloudflare-tunnel",
+        "thisHostIsBehindACloudflare": "Denne verten er bak en Cloudflare-tunnel, som bare en Termix-tjener kan åpne. Koble til en og koble denne verten gjennom den."
+      },
+      "warpgateNeedsABrowser": "Warpgate ber om en pålogging i nettleseren, noe {{deviceWord}} bare gjør i en terminal. Koble til denne verten gjennom en Termix-server for dette.",
+      "passphrase": {
+        "theKeyIsLocked": "SSH-nøkkelen er låst, og ingen setning ble oppgitt"
       }
     },
     "origin": {
@@ -761,7 +807,8 @@
       "needsToUseIt": "{{title}} trenger {{what}}. {{how}} for å bruke den.",
       "needsWhichThisHostCan": "{{title}} trenger {{what}}, som denne verten ikke kan bruke akkurat nå.",
       "thisDevice": "Denne {{deviceWord}}en",
-      "automatic": "Automatisk"
+      "automatic": "Automatisk",
+      "onlyWorksThroughTheServer": "{{title}} fungerer bare gjennom Termix-serveren. {{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "Du er logget ut av denne serveren. Logg inn for å koble gjennom den.",
@@ -808,7 +855,8 @@
       "connected": "Tilkoblet",
       "retrying": "Prøver igjen",
       "waiting": "Venter",
-      "failed": "Mislyktes"
+      "failed": "Mislyktes",
+      "starting": "Starter"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Ingen tunneler ennå. Legg til en for å videresende en port fra sluttpunktsverten til denne verten.",
@@ -906,7 +954,31 @@
       "failedToLoadLogs": "Kunne ikke laste logger",
       "failedToLoadStats": "Kunne ikke laste statistikk",
       "noOutput": "(ingen output)",
-      "io": "Trafikk"
+      "io": "Trafikk",
+      "details": "Detaljer",
+      "container": "Container",
+      "image": "Bilde",
+      "id": "ID",
+      "command": "Kommando",
+      "user": "Bruker",
+      "workingFolder": "Arbeidsmappe",
+      "restartPolicy": "Omstartspolitikk",
+      "created": "Opprettet",
+      "started": "Startet",
+      "stopped": "Stoppet",
+      "exitCode": "Avslutningskode",
+      "restarts": "Omstarter",
+      "problem": "Problem",
+      "ports": "Porter",
+      "anyPort": "En hvilken som helst ledig port",
+      "volumes": "Volumer",
+      "readOnly": "skrivebeskyttet",
+      "networks": "Nettverk",
+      "environment": "Miljø",
+      "showValues": "Vis verdier",
+      "hideValues": "Skjul verdier",
+      "labels": "Etiketter",
+      "failedToLoadDetails": "Kunne ikke laste detaljer"
     },
     "docker": "Docker",
     "connectingToDocker": "Kobler til Docker...",
@@ -1015,7 +1087,9 @@
       "useFileBackend": {
         "canTConnect": "Kan ikke koble til.",
         "couldNotSaveHowThis": "Kunne ikke lagre hvordan denne verten kobles til",
-        "thisWayCanTOpen": "Denne metoden kan ikke åpne filer"
+        "thisWayCanTOpen": "Denne metoden kan ikke åpne filer",
+        "remoteRefused": "Kunne ikke åpne {{name}} over {{protocol}}.",
+        "remoteRefusedHint": "Sjekk adressen, porten og påloggingen til verten. Termix-serveren kobler til den, ikke denne {{deviceWord}}."
       }
     },
     "destinationPicker": {
@@ -1093,7 +1167,6 @@
       "discardChanges": "Forkast endringer?",
       "hasChangesThatAreNot": "{{name}} har endringer som ikke er lagret.",
       "discard": "Forkast",
-      "readOnly": "{{path}} | skrivebeskyttet",
       "find": "Søk",
       "smallerText": "Mindre tekst",
       "biggerText": "Større tekst",
@@ -1155,7 +1228,10 @@
       "files": "Filer",
       "browseEditAndMoveFiles": "Bla gjennom, rediger og flytt filer",
       "files2": "FILER",
-      "fileManagerAndTransfers": "Filbehandler og overføringer"
+      "fileManagerAndTransfers": "Filbehandler og overføringer",
+      "filesOver": "Filer over {{protocol}}",
+      "filesThroughTheServer": "Filer, gjennom Termix-serveren",
+      "needsAServer": "FTP, WebDAV og SMB fungerer gjennom en Termix-server. Koble til en server for å åpne disse filene."
     },
     "transfers": {
       "manager": {
@@ -1224,6 +1300,27 @@
       "home": "Hjem",
       "root": "Rot",
       "usedBefore": "Brukt tidligere"
+    },
+    "remoteSection": {
+      "security": "Kryptering",
+      "securityNone": "Ingen",
+      "securityExplicit": "Eksplisitt TLS (FTPS)",
+      "securityImplicit": "Implisitt TLS (FTPS)",
+      "useHttps": "Bruk HTTPS",
+      "path": "Sti",
+      "pathHint": "Hvor WebDAV befinner seg på serveren. La stå tomt for roten.",
+      "share": "Deling",
+      "shareHint": "La stå tomt for å liste alle delinger.",
+      "domain": "Domene",
+      "selfSigned": "Tillat et selvsignert sertifikat",
+      "selfSignedHint": "Hopper over sertifikatkontrollen for denne verten",
+      "port": "Port",
+      "savedLogin": "Logger på med en lagret pålogging valgt i webappen.",
+      "noLogin": "Ingen pålogging nødvendig",
+      "username": "Brukernavn",
+      "password": "Passord",
+      "unchangedIfBlank": "Uendret hvis tomt",
+      "throughServer": "Termix-serveren åpner disse filene, ikke denne {{deviceWord}}."
     }
   },
   "homepage": {
@@ -1538,7 +1635,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "Ferdig",
       "rejected": "Avvist",
       "approvals": "Godkjenninger",
       "nothingIsWaiting": "Ingenting venter",
@@ -1590,7 +1686,6 @@
       "undo": "Angre",
       "cancelled": "Avbrutt",
       "itAlreadyFinished": "Den er allerede ferdig",
-      "done": "Ferdig",
       "runHistory": "Kjøringshistorikk",
       "nothingHasRunYet": "Ingenting har blitt kjørt ennå",
       "dryRun": "Tørkjøring",
@@ -1656,6 +1751,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "Brukernavn",
+      "usernameOptional": "Brukernavn (valgfritt)",
       "password": "Passord",
       "unchangedIfBlank": "Uendret hvis tomt",
       "port": "Port",
@@ -1813,7 +1910,6 @@
       "mainPid": "Hoved-PID",
       "activeSince": "Aktiv siden",
       "unitFile": "Enhetsfil",
-      "notSet": "[ikke angitt]",
       "description": "Beskrivelse",
       "memory": "Minne",
       "restarts": "Omstarter",
@@ -1914,7 +2010,8 @@
       "thatIsNotAValid": "Det er ikke en gyldig JSON-fil",
       "theFileNeedsASnippets": "Filen må inneholde en liste over snippets eller mapper",
       "snippetNameAndContentAre": "Snippet {{value}}: navn og innhold er påkrevd",
-      "folder": "Mappe {{name}}: {{value}}"
+      "folder": "Mappe {{name}}: {{value}}",
+      "summary": "{{imported}} lagt til, {{updated}} oppdatert, {{skipped}} hoppet over, {{failed}} mislyktes"
     }
   },
   "terminal": {
@@ -1949,6 +2046,8 @@
         "typeWithoutRunning": "Skriv uten å kjøre",
         "copy": "Kopier",
         "delete": "Slett",
+        "couldNotClear": "Kunne ikke tømme historikken",
+        "couldNotDelete": "Kunne ikke slette kommandoen",
         "historyCleared": "Historikk tømt",
         "copied": "Kopiert"
       },
@@ -2002,6 +2101,9 @@
         "row": "Rad",
         "keys": "Taster",
         "sendsAKeyCode": "Sender en tastekode",
+        "key": "Nøkkel {{name}}",
+        "types": "Typer {{text}}",
+        "runs": "Kjøringer {{text}}",
         "stickyModifier": "Klistret modifikator",
         "appAction": "App-handling",
         "tmuxPrefixThen": "tmux-prefix, deretter {{value}}"
@@ -2020,6 +2122,8 @@
         "cancel": "Avbryt",
         "remove2": "Fjern",
         "dragToReorder": "Dra for å endre rekkefølge",
+        "moveUp": "Flytt opp",
+        "moveDown": "Flytt ned",
         "rowName": "Radnavn",
         "groupName": "Gruppenavn",
         "add": "Legg til",
@@ -2117,6 +2221,23 @@
       "asksNoMoreOnThis": "Spør ikke lenger på denne {{deviceWord}}. Slå det av i vertens Terminal-fane.",
       "notNow": "Ikke nå"
     },
+    "agentKeySheet": {
+      "title": "Tillat bruk av SSH-nøkkelen din?",
+      "description": "{{host}} vil signere med nøkkelen du har videresendt til den.",
+      "key": "Nøkkel",
+      "usedFor": "Brukes til",
+      "login": "Logger på som {{username}} på en annen tjener",
+      "hostKey": "Nøkkel for den tjeneren: {{key}}",
+      "data": "Signerer data for {{namespace}}",
+      "unknown": "Ukjent, forespørselen kunne ikke leses",
+      "timeout_one": "Avvist uten svar etter {{count}} sekund.",
+      "timeout_other": "Avvist uten svar etter {{count}} sekunder.",
+      "waiting": "{{host}} vil bruke SSH-nøkkelen din. Åpne terminalen for å svare.",
+      "once": "Tillat én gang",
+      "session": "Tillat for denne økten",
+      "sessionHint": "Spør ikke igjen før denne økten er over.",
+      "refuse": "Avvis"
+    },
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal og keepalive",
@@ -2207,7 +2328,9 @@
     "theServerSessionEndedThis": "Serverøkten ble avsluttet. Dette er en ny skal.",
     "termixWasClosedSoThe": "Termix ble lukket, så den gamle skalen ble avsluttet. Dette er en ny skal.",
     "theConnectionDroppedAndThe": "Tilkoblingen ble brutt og den gamle skalen ble avsluttet. Dette er en ny skal.",
-    "disconnectedFrom": "Frakoblet {{hostName}}"
+    "disconnectedFrom": "Frakoblet {{hostName}}",
+    "tmuxNotInstalled": "tmux er ikke installert på denne verten",
+    "noTmuxWindows": "Ingen tmux-vinduer funnet"
   },
   "totp": {
     "register": {
@@ -2411,7 +2534,9 @@
       "none": "Ingen",
       "signsInWithInYour": "Logger inn med {{title}} i nettleseren din gjennom Termix-serveren din. Koble til denne verten gjennom serveren.",
       "needsATermixServerLink": "{{title}} krever en Termix-server. Koble til en for å bruke denne påloggingen.",
-      "isOffOnThisServer": "{{title}} er slått av på denne serveren. Denne verten beholder påloggingsinnstillingen sin."
+      "isOffOnThisServer": "{{title}} er slått av på denne serveren. Denne verten beholder påloggingsinnstillingen sin.",
+      "sshCertificate": "SSH-sertifikat",
+      "certificateProfile": "Sertifikatprofil"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "Kunne ikke laste inn legitimasjon",
@@ -2524,7 +2649,8 @@
         "sudoPassword": "Sudo-passord",
         "typedIntoSudoPromptsWhen": "Skrives inn i sudo-forespørsler når Terminal-seksjonen slår den på",
         "notSet": "Ikke angitt",
-        "thisServer": "denne serveren"
+        "thisServer": "denne serveren",
+        "lookedUpByTheServer": "Serveren ser dette opp i en hemmelighetsbehandler"
       },
       "colorIconField": {
         "color": "Farge",
@@ -2658,6 +2784,7 @@
     "couldNotPinTheHost": "Kunne ikke feste verten",
     "deleted": "Slettet {{name}}",
     "failedToDeleteHost": "Kunne ikke slette verten",
+    "copyName": "{{name}} (kopier)",
     "cloned": "Klonet {{name}}",
     "failedToCloneHost": "Kunne ikke klonen verten",
     "reorderWorksWithTheDefault": "Omordning fungerer med standard sortering og uten søk eller filter",
@@ -2712,6 +2839,8 @@
         "opensTheTerminalHoldFor": "Åpner terminalen. Hold inne for mer.",
         "shared": "Delt",
         "drag": "Dra {{name}}",
+        "moveUp": "Flytt {{name}} opp",
+        "moveDown": "Flytt {{name}} ned",
         "showSubHosts_one": "Vis {{count}} undervert av {{name}}",
         "showSubHosts_other": "Vis {{count}} underverter av {{name}}",
         "hideSubHosts_one": "Skjul {{count}} undervert av {{name}}",
@@ -2791,7 +2920,11 @@
     "pinnedDone": "Festet",
     "unpinnedDone": "Løsnede",
     "deletedDone": "Slettet",
-    "filters": "Filtre og tagger"
+    "filters": "Filtre og tagger",
+    "scanAHostCode": "Skann en vertkode",
+    "notAHostCode": "Dette er ikke en vertkode",
+    "filledFromALink": "Utfylt fra en lenke. Sjekk den før du lagrer",
+    "closeTheOpenFormFirst": "Lukk det åpne skjemaet først, og åpne deretter lenken igjen"
   },
   "link": {
     "accountSteps": {
@@ -2925,6 +3058,12 @@
       "couldNotOpenThatHost": "Kunne ikke åpne den verten",
       "noHostWithIdOn": "Ingen vert med id {{hostId}} på {{account}}.",
       "isnTLinkedInThe": "{{value}} er ikke koblet til i appen ennå."
+    },
+    "hostLinks": {
+      "unreadable": "Kan ikke lese den lenken",
+      "connectTo": "Koble til {{name}}?",
+      "linkAsks": "En lenke ber om å åpne {{protocol}} til {{target}}.",
+      "connect": "Koble til"
     }
   },
   "notifications": {
@@ -3037,7 +3176,8 @@
       "yyyyMmDd": "ÅÅÅÅ/MM/DD",
       "yearMonthDay": "År / Måned / Dag",
       "admin": "Administrator",
-      "never": "aldri"
+      "never": "aldri",
+      "notADate": "Det er ikke en dato"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Hold økter i gang",
@@ -3086,7 +3226,8 @@
         "toReview": "{{count}} å gjennomgå",
         "synced": "Syncet",
         "syncing": "Synkroniserer",
-        "offline": "Frakoblet"
+        "offline": "Frakoblet",
+        "openWebApp": "Åpne"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Del anonyme bruksstatistikk",
@@ -3153,7 +3294,8 @@
         "newPin": "Ny PIN-kode",
         "chooseANew4Digit": "Velg en ny 4-sifret PIN-kode.",
         "confirmNewPin": "Bekreft ny PIN-kode",
-        "enterTheNewPinAgain": "Skriv inn den nye PIN-koden på nytt."
+        "enterTheNewPinAgain": "Skriv inn den nye PIN-koden på nytt.",
+        "setAPin": "Angi en PIN-kode"
       },
       "widgetsControl": {
         "homeScreenWidgets": "Hjem-skjermwidgeter",
@@ -3168,6 +3310,16 @@
         "showSavedCommandsOnThe": "Vis lagrede kommandoer på hjemmeskjermen",
         "showCommandPreview": "Vis forhåndsvisning av kommando",
         "showTheFirstLineOf": "Vis første linje i hver kommando"
+      },
+      "systemControl": {
+        "liveActivity": "Live Activity",
+        "liveActivityHint": "Åpne økter og filoverføringer på låseskjermen og Dynamic Island",
+        "spotlight": "Tjenere i søk",
+        "spotlightHint": "Finn tjenere etter navn, adresse eller etikett i iPhone-søket",
+        "namesWithLock": "Tjenernavn når App-lås er på",
+        "namesWithLockHint": "Når den er avskrudd, vises ikke navnene på låseskjermen, og tjenere vises ikke i søk",
+        "runsWithoutAsking": "Snarveier kjører den uten å spørre",
+        "askAgain": "Spør igjen"
       }
     },
     "fileSettings": {
@@ -3352,7 +3504,13 @@
         "logs": "Logger",
         "latestLinesFromThisRun": "Siste linjer fra denne kjøringen, for feilrapporter",
         "pushNotifications": "Push-varsler",
-        "pushNotificationsDescription": "Varsler fra serverene dine på denne telefonen"
+        "pushNotificationsDescription": "Varsler fra serverene dine på denne telefonen",
+        "keepScreenOn": "Hold skjermen på",
+        "keepScreenOnDescription": "Mens en økt er åpen. Bruker mer batteri",
+        "outsideTheApp": "Utenfor appen",
+        "outsideTheAppHint": "Live Activity, søk og Snarveier",
+        "webApp": "Nettapp",
+        "webAppHint": "Brukere, varsler, plugins og serverinnstillinger"
       },
       "sections": {
         "accountsAndSync": "Kontoer og synkronisering",
@@ -3485,7 +3643,8 @@
       "waitingToSync": "Venter på synkronisering",
       "synced": "Synkronisert",
       "syncing": "Synkroniserer",
-      "offline": "Frakoblet"
+      "offline": "Frakoblet",
+      "hoursAgo": "{{value}} t siden"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3591,7 +3750,8 @@
       "n2faIsEnabled": "2FA er aktivert",
       "n2faIsNotEnabled": "2FA er ikke aktivert",
       "code": "Kode",
-      "copySecret": "Kopier hemmelighet"
+      "copySecret": "Kopier hemmelighet",
+      "couldNotLoad": "Kunne ikke sjekke tofaktorautentisering"
     },
     "language": {
       "label": "Språk",
@@ -3691,6 +3851,10 @@
     "unpinFromSidebar": "Løsne fra sidefeltet"
   },
   "ui": {
+    "longRows": {
+      "more_one": "Vis {{count}} til",
+      "more_other": "Vis {{count}} til"
+    },
     "spinner": {
       "loading": "Laster"
     },
@@ -3745,10 +3909,14 @@
       "thatPassphraseDoesnTOpen": "Den passfrasen åpner ikke denne nøkkelen.",
       "thisDoesnTLookLike": "Dette ser ikke ut som en privat nøkkel.",
       "loadedAndChangedItTo": "Lastet inn {{name}} og konverterte den til OpenSSH-format",
-      "loadedItNeedsItsPassphrase": "Lastet inn {{name}}. Den trenger passfrasen sin for å koble til"
+      "loadedItNeedsItsPassphrase": "Lastet inn {{name}}. Den trenger passfrasen sin for å koble til",
+      "loaded": "Lastet inn {{name}}"
     },
     "ago": {
-      "justNow": "akkurat nå"
+      "justNow": "akkurat nå",
+      "minutesAgo": "{{value}} m siden",
+      "hoursAgo": "{{value}} t siden",
+      "daysAgo": "{{value}} d siden"
     }
   },
   "widgets": {
@@ -3762,14 +3930,23 @@
       "loadingHosts": "Laster inn verter…",
       "noHostsAvailable": "Ingen verter tilgjengelige",
       "addAHostInTermix": "Legg til en vert i Termix for å kjøre utdrag fra startsiden din.",
-      "lastUsed": "Sist brukt",
-      "failedToRunSnippet": "Kunne ikke kjøre utdraget"
+      "lastUsed": "Sist brukt"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "Utdraget finnes ikke lenger.",
       "couldNotOpenThatSnippet": "Kunne ikke åpne utdraget.",
       "thatHostNoLongerExists": "Verten finnes ikke lenger.",
       "couldNotOpenThatHost": "Kunne ikke åpne den verten."
+    },
+    "systemRequests": {
+      "title": "Kjør «{{name}}»?",
+      "description": "En snarvei vil kjøre den på {{host}}.",
+      "runOnce": "Kjør én gang",
+      "always": "Kjør alltid dette kommandoutdraget",
+      "alwaysHint": "Snarveier spør ikke igjen før kommandoen endres. Du kan reversere dette i Innstillinger, Se.",
+      "dontRun": "Ikke kjør",
+      "notAllowed": "Den fikk ikke tillatelse til å kjøre.",
+      "asksForValues": "Dette kommandoutdraget ber om verdier. Kjør det i Termix i stedet."
     }
   },
   "app": {
@@ -3881,6 +4058,45 @@
       "noServers": "Koble en server for å motta dens varsler her.",
       "pushHint": "Varsler sendes gjennom Expo og Apple eller Google, med deres tittel og tekst. Velg hvilke som skal sendes i Alerts-reglene på serveren.",
       "pollHint": "Denne versjonen har ingen Google-tjenester, så Termix sjekker etter nye varsler i bakgrunnen, omtrent hvert 15. minutt."
+    }
+  },
+  "sessionRecording": {
+    "title": "Opptak",
+    "description": "Se opptatte økter fra serveren din",
+    "types": {
+      "local": "Lokal terminal",
+      "serial": "Serie"
+    },
+    "list": {
+      "noHost": "Ingen vert",
+      "live": "Direkte",
+      "onHold": "På vent",
+      "hostNotOnServer": "Denne verten er ikke på serveren",
+      "retry": "Prøv igjen",
+      "noMatches": "Ingen opptak matcher",
+      "empty": "Ingen opptak ennå",
+      "emptyHint": "Skru på opptak for en vert i innstillingene i webappen",
+      "search": "Søk etter vert, person eller type",
+      "type": "Type",
+      "anyType": "Alle typer",
+      "started": "Startet",
+      "anyTime": "Alle tider",
+      "lastDays_one": "Siste dag",
+      "lastDays_other": "Siste {{count}} dager",
+      "person": "Person",
+      "everyone": "Alle",
+      "mine": "Bare mine",
+      "more": "Vis mer",
+      "loadFailed": "Kunne ikke laste inn opptakene"
+    },
+    "player": {
+      "loadFailed": "Kunne ikke laste inn dette opptaket",
+      "rustdesk": "RustDesk-opptak kan ikke avspilles på telefonen. Se det i webappen",
+      "position": "Posisjon",
+      "play": "Spill av",
+      "pause": "Pause",
+      "speed": "Hastighet {{value}}x",
+      "skipIdle": "Hopp over inaktivitet"
     }
   }
 }

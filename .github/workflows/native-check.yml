@@ -48,7 +48,7 @@ jobs:
         run: npx expo prebuild --platform android --no-install --clean
       - name: Kotlin unit tests
         working-directory: android
-        run: ./gradlew --console=plain :termix-pipe:testDebugUnitTest :termix-terminal:testDebugUnitTest :termix-display:testDebugUnitTest
+        run: ./gradlew --console=plain :termix-pipe:testDebugUnitTest :termix-terminal:testDebugUnitTest :termix-display:testDebugUnitTest :termix-widgets:testDebugUnitTest :termix-session-service:testDebugUnitTest
       - name: Build debug APK (x86_64)
         working-directory: android
         run: ./gradlew --console=plain :app:assembleDebug -PreactNativeArchitectures=x86_64
@@ -86,6 +86,17 @@ jobs:
             -sdk iphonesimulator -destination 'generic/platform=iOS Simulator' \
             -derivedDataPath ../dd CODE_SIGNING_ALLOWED=NO build > ../xcodebuild.log 2>&1 \
             || { grep -E "error:|BUILD FAILED" ../xcodebuild.log | sort -u | head -80; exit 1; }
+      # Shortcuts and Control Center only know the actions listed in these files.
+      - name: Check the Shortcuts actions
+        run: |
+          app=dd/Build/Products/Debug-iphonesimulator/Termix.app
+          for bundle in "$app" "$app/PlugIns/TermixWidgetsExtension.appex"; do
+            for action in ConnectHostIntent RunSnippetIntent OpenHostIntent; do
+              grep -q "$action" "$bundle/Metadata.appintents/extract.actionsdata" \
+                || { echo "::error::$action is missing in $bundle"; ls -R "$bundle/Metadata.appintents"; exit 1; }
+            done
+          done
+          grep -q "Connect to a Host" "$app/Metadata.appintents/extract.actionsdata"
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         if: failure()
         with:

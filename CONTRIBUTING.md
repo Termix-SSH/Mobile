@@ -124,6 +124,22 @@ reason in its log.
 
 Every new feature and every bug fix adds or updates a test.
 
+## End to end tests
+
+The flows in `e2e/flows` use the whole app on a release build, with [Maestro](https://maestro.dev). The `End to end` workflow runs them on an Android emulator and an iOS simulator when app code changes on a dev branch.
+
+To run them on Android you need Docker, Java 17, the Maestro version pinned in `.github/workflows/e2e.yml`, a running emulator and a release APK:
+
+```sh
+docker compose -f e2e/world/compose.yaml up -d --build --wait
+node e2e/world/seed.mjs
+node e2e/run.mjs --platform android --app path/to/app-release.apk
+```
+
+Add `--flow files` to run one flow. Screenshots, video and logs of a failure are in `e2e/artifacts`.
+
+To add a flow, write `e2e/flows/<name>.yaml`, then add it to `flows` in `e2e/checks.mjs`, with a check there for anything that must be true on the server. Find things by their text, and add a `testID` only when text is not enough.
+
 By contributing you agree that your work is licensed under Apache 2.0 and that you have the right to give it. How
 dependencies and scan findings are handled is in the [dependency policy](https://docs.termix.site/security/dependencies).
 
@@ -147,4 +163,4 @@ dependencies and scan findings are handled is in the [dependency policy](https:/
 
 ## Support
 
-Bugs and ideas for the mobile app go in [this repo](https://github.com/Termix-SSH/Mobile/issues/new/choose). Add as much detail as you can, in English if possible. You can also ask in the [Discord](https://discord.gg/jVQGdvHDrf) server.
+Bugs and feature requests for the mobile app go in [this repo](https://github.com/Termix-SSH/Mobile/issues/new/choose). Add as much detail as you can, in English if possible. You can also ask in the [Discord](https://discord.gg/jVQGdvHDrf) server.

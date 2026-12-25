@@ -19,9 +19,10 @@ import {
 } from "@/core/accounts/link/login";
 import { describeCounts, type OwnDataCounts } from "@/core/sync";
 import { toast } from "@/utils/toast";
-import { StepBody, TextLink, errorText } from "./AccountSteps";
+import { StepBody, TextLink } from "./AccountSteps";
 import { deviceWord } from "@/utils/device-word";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 export function AddressStep({
   address,
@@ -49,6 +50,7 @@ export function AddressStep({
           hint={t("link.smallSteps.likeTermixExampleComOr")}
         >
           <Input
+            testID="link-address"
             value={address}
             onChangeText={onAddress}
             placeholder="termix.example.com"
@@ -113,7 +115,7 @@ export function SecondFactorStep({
     try {
       onResult(await verifySecondFactor(client, step, factor, code));
     } catch (e) {
-      toast.error(errorText(e, t("link.smallSteps.thatCodeDidnTWork")));
+      toast.error(toUserMessage(e, t("link.smallSteps.thatCodeDidnTWork")));
     } finally {
       setBusy(false);
     }

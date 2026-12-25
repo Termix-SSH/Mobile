@@ -3,11 +3,7 @@ import { Linking, Platform, View } from "react-native";
 import { Spinner } from "@/ui/Spinner";
 import * as WebBrowser from "expo-web-browser";
 import { GlobeIcon, SyncIcon } from "@/ui/icons";
-import {
-  WebView,
-  type WebViewHandle,
-  type WebViewNavigation,
-} from "@/ui/web-view";
+import { WebView, type WebViewNavigation } from "@/ui/web-view";
 import { Button, IconButton, Pane, Text } from "@/ui";
 import { useWebTint } from "@/ui/web-tint";
 import { ScreenHeader } from "@/components/Screen";
@@ -25,7 +21,7 @@ import { consumeFreshWebSession } from "@/core/api/webSession";
 import {
   currentChallenge,
   startFlow,
-  takeFlowEntry,
+  takeFlow,
 } from "@/core/accounts/link/flow";
 import {
   APP_CALLBACK_URL,
@@ -51,13 +47,13 @@ export type BrowserMode =
   /** A login proxy sits in front, so the web app is opened in place. */
   | { kind: "proxy" };
 
+const FILL = { flex: 1 } as const;
+
 /**
  * Signs in through a browser. Redirect methods and the server's own page open
  * in the system browser's sign in sheet, which shares the phone's browser
  * login so SSO doesn't ask again. A login proxy opens the web app in place.
  */
-const FILL = { flex: 1 } as const;
-
 export function BrowserStep({
   client,
   mode,
@@ -73,14 +69,13 @@ export function BrowserStep({
 }) {
   const muted = useThemeColor()("fg-dim");
   const tint = useWebTint();
-  const webViewRef = useRef<WebViewHandle>(null);
   const [source, setSource] = useState<{ uri: string } | null>(null);
   const [url, setUrl] = useState("");
   const [authUrl, setAuthUrl] = useState<string | null>(null);
   const [opening, setOpening] = useState(false);
   const [finishing, setFinishing] = useState(false);
   const [incognito, setIncognito] = useState(false);
-  const [webViewKey, setWebViewKey] = useState(() => String(Date.now()));
+  const [webViewKey, setWebViewKey] = useState(0);
   const [proxyOpen, setProxyOpen] = useState(false);
   const pendingToken = useRef<string | null>(null);
   // Refs, since the auth session result and the link listener can both fire.
@@ -90,6 +85,8 @@ export function BrowserStep({
   // Set after a sign out, so the browser doesn't quietly sign the old user in.
   const fresh = useRef(false);
   const flowId = useRef<string | null>(null);
+  const cancelNote = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => clearTimeout(cancelNote.current ?? undefined), []);
 
   const finish = useCallback(
     async (token: string) => {
@@ -154,8 +151,9 @@ export function BrowserStep({
       // The same link can arrive from the session, the listener and the route.
       if (isOidcCallbackHandled(link)) return;
       markOidcCallbackHandled(link);
+      clearTimeout(cancelNote.current ?? undefined);
       // Only the sign in open now, and only once.
-      const taken = await takeFlowEntry(result.flow ?? null);
+      const taken = await takeFlow(result.flow ?? null);
       if (!taken) {
         toast.error(
           t("link.browserStep.signInFailed"),
@@ -213,7 +211,7 @@ export function BrowserStep({
           await handleCallback(result.url);
         } else if (browserCanceled(result.type)) {
           // On Android the callback can arrive as a link just after this.
-          setTimeout(() => {
+          cancelNote.current = setTimeout(() => {
             if (started.current) return;
             toast.info(
               t("link.browserStep.signInCanceled"),
@@ -302,7 +300,7 @@ export function BrowserStep({
       setAuthUrl(target);
       setUrl(target);
       await openBrowser(target);
-    })();
+    })().catch(() => toast.error(t("link.browserStep.couldNotOpenTheSign2")));
     // Runs once per open.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -359,10 +357,7 @@ export function BrowserStep({
             <IconButton
               icon={SyncIcon}
               label={t("link.browserStep.reload")}
-              onPress={() => {
-                setWebViewKey(String(Date.now()));
-                webViewRef.current?.reload();
-              }}
+              onPress={() => setWebViewKey((key) => key + 1)}
             />
           ) : null
         }
@@ -394,7 +389,6 @@ export function BrowserStep({
       ) : source ? (
         <WebView
           key={webViewKey}
-          ref={webViewRef}
           source={source}
           userAgent={
             Platform.OS === "android"

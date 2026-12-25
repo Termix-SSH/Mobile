@@ -81,5 +81,29 @@
         <action android:name="android.appwidget.action.APPWIDGET_CONFIGURE" />
       </intent-filter>
     </activity>
+
+    <!-- Quick Settings tile for one host. Only the system can bind it. -->
+    <service
+      android:name="expo.modules.termixwidgets.HostTileService"
+      android:exported="true"
+      android:icon="@drawable/termix_tile_icon"
+      android:label="@string/termix_tile_label"
+      android:permission="android.permission.BIND_QUICK_SETTINGS_TILE">
+      <intent-filter>
+        <action android:name="android.service.quicksettings.action.QS_TILE" />
+      </intent-filter>
+    </service>
+
+    <!-- Its host picker. A long press on the tile starts it from the system. -->
+    <activity
+      android:name="expo.modules.termixwidgets.TileConfigureActivity"
+      android:excludeFromRecents="true"
+      android:exported="true"
+      android:taskAffinity=""
+      android:theme="@android:style/Theme.DeviceDefault.Dialog.NoActionBar">
+      <intent-filter>
+        <action android:name="android.service.quicksettings.action.QS_TILE_PREFERENCES" />
+      </intent-filter>
+    </activity>
   </application>
 </manifest>

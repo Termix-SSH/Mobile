@@ -17,6 +17,7 @@ import { bottomBarHeight, shellLayout } from "@/screens/shell/layout";
 import { useSidebar } from "@/screens/shell/store";
 import { useFloatShadow } from "./float";
 import { fontStyle } from "./Text";
+import { useToastFloor } from "./toast-floor";
 
 /** Toasts stop growing wider than this on tablets and opened foldables. */
 const TOAST_MAX_WIDTH = 480;
@@ -56,9 +57,14 @@ export function Toaster() {
       : shell.fitsSidebar
         ? SIZES.statusBar
         : 0;
+  // The key row and tab bar of an open session.
+  const floor = useToastFloor();
   const offset =
-    Math.max(insets.bottom + bar, isKeyboardVisible ? keyboardHeight : 0) +
-    SPACE[2];
+    Math.max(
+      insets.bottom + bar,
+      isKeyboardVisible ? keyboardHeight : 0,
+      floor,
+    ) + SPACE[2];
 
   return (
     <SonnerToaster
@@ -107,7 +113,8 @@ export function Toaster() {
       }}
       richColors={false}
       closeButton
-      duration={4000}
+      // Time to read it, the same as the web app.
+      duration={8000}
     />
   );
 }

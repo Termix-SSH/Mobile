@@ -27,7 +27,6 @@ import {
 } from "@/ui";
 import {
   SHARE_LEVELS,
-  errorText,
   getHostAccess,
   getShareTargets,
   levelHint,
@@ -45,6 +44,7 @@ import {
 import { useBottomInset } from "@/ui/bottom-inset";
 import { SPACE } from "@/constants/tokens";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 const EXPIRY = [
   { value: "never", hours: 0 },
@@ -88,8 +88,11 @@ export default function HostAccess() {
   useEffect(() => {
     repos.hosts
       .get(Number(id))
-      .then(setHost)
-      .catch(() => setHost(null));
+      .then((found) => {
+        setHost(found);
+        if (!found) setError(t("hostAccess.couldNotLoad"));
+      })
+      .catch((e) => setError(toUserMessage(e, t("hostAccess.couldNotLoad"))));
   }, [id, repos]);
 
   const load = useCallback(async () => {
@@ -109,7 +112,7 @@ export default function HostAccess() {
       setRoles(targets.roles);
       setError("");
     } catch (e) {
-      setError(errorText(e, t("hostAccess.couldNotLoad")));
+      setError(toUserMessage(e, t("hostAccess.couldNotLoad")));
     }
   }, [client, host]);
 
@@ -146,7 +149,7 @@ export default function HostAccess() {
       toast.success(t("hostAccess.shared"));
       await load();
     } catch (e) {
-      toast.error(errorText(e, t("hostAccess.couldNotShare")));
+      toast.error(toUserMessage(e, t("hostAccess.couldNotShare")));
     } finally {
       setBusy(false);
     }
@@ -164,7 +167,7 @@ export default function HostAccess() {
       );
       toast.success(t("hostAccess.updated"));
     } catch (e) {
-      toast.error(errorText(e, t("hostAccess.couldNotUpdate")));
+      toast.error(toUserMessage(e, t("hostAccess.couldNotUpdate")));
     }
   };
 
@@ -183,7 +186,7 @@ export default function HostAccess() {
       setAccess((prev) => (prev ?? []).filter((r) => r.id !== record.id));
       toast.success(t("hostAccess.removed"));
     } catch (e) {
-      toast.error(errorText(e, t("hostAccess.couldNotRemove")));
+      toast.error(toUserMessage(e, t("hostAccess.couldNotRemove")));
     }
   };
 

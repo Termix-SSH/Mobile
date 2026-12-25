@@ -21,8 +21,6 @@ test("built in features are left out, on 27.1 and on 26.12", () => {
     "Credential Tools",
     "Operations Center",
     "Services",
-    "Session Sharing",
-    "Wake-on-LAN",
   ]);
   const before = lists(LIST_26_12);
   expect(before.community.map((r) => r.name)).toEqual(["Hello World"]);
@@ -30,9 +28,7 @@ test("built in features are left out, on 27.1 and on 26.12", () => {
     "Credential Tools",
     "Operations Center",
     "Services",
-    "Session Sharing",
     "Tailscale",
-    "Wake-on-LAN",
   ]);
   expect(pluginLists(null, registry, "phone")).toEqual({
     community: [],
@@ -52,9 +48,7 @@ test("frozen plugins open their own pages", () => {
     // The app has its own list of a host's actions.
     "operations-center": ["operations", "connect-ai"],
     "service-manager": ["service-manager"],
-    "session-sharing": ["collab"],
     tailscale: ["tailscale"],
-    "wake-on-lan": ["power"],
   });
 });
 

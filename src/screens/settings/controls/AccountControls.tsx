@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Linking } from "react-native";
 import { useRouter } from "expo-router";
 import { DeviceMobileIcon, ServerIcon, TrashIcon } from "@/ui/icons";
 import { useAppContext } from "@/contexts/AppContext";
@@ -102,7 +103,16 @@ function AccountRow({
         if (server) {
           router.push(`/tabs/settings/Sync?account=${account.id}` as never);
         } else if (!active) {
-          void accounts.setActive(account.id);
+          accounts
+            .setActive(account.id)
+            .catch((e) =>
+              toast.error(
+                toUserMessage(
+                  e,
+                  t("accounts.accountSwitcher.couldNotSwitchAccount"),
+                ),
+              ),
+            );
         }
       }}
     />
@@ -153,6 +163,8 @@ export function ServerSessionControl() {
     try {
       await signOutClient(client);
       setAuthenticated(false);
+    } catch (e) {
+      toast.error(toUserMessage(e));
     } finally {
       setBusy(false);
     }
@@ -325,5 +337,24 @@ export function DeleteAccountControl() {
         </SheetBody>
       </Sheet>
     </>
+  );
+}
+
+/** The linked server in the phone's browser, for what is only set there. */
+export function WebAppControl() {
+  const client = useActiveClient();
+  if (!client) return null;
+  return (
+    <SettingRow
+      label={t("settings.schema.items.webApp")}
+      description={t("settings.schema.items.webAppHint")}
+    >
+      <Button
+        variant="normal"
+        onPress={() => void Linking.openURL(client.serverUrl).catch(() => {})}
+      >
+        {t("settings.controls.accountControls.openWebApp")}
+      </Button>
+    </SettingRow>
   );
 }

@@ -2,7 +2,7 @@ import { useSyncExternalStore } from "react";
 import { plainStore } from "@/core/storage/kv";
 import type { SortBy } from "./utils/fileUtils";
 
-/** Phone settings for the file manager. Defaults follow Plugin-File-Manager. */
+/** Phone settings for the file manager. Defaults follow the web app. */
 export interface FileSettings {
   confirmBeforeTrash: boolean;
   /** Transfers at once, 1 to 4. */

@@ -2,6 +2,7 @@ import { render, screen } from "@testing-library/react-native";
 
 import { GpuWidget } from "@/features/host-metrics/widgets/GpuWidget";
 import { LoginStatsWidget } from "@/features/host-metrics/widgets/LoginStatsWidget";
+import { NetworkWidget } from "@/features/host-metrics/widgets/NetworkWidget";
 import { TemperatureWidget } from "@/features/host-metrics/widgets/TemperatureWidget";
 import type { ServerMetrics } from "@/types";
 
@@ -102,4 +103,25 @@ test("gpu shows each card with memory and power", async () => {
   expect(screen.getByText("RTX 4090")).toBeTruthy();
   expect(screen.getByText("2.0 / 24.0 GiB")).toBeTruthy();
   expect(screen.getByText("210 / 450 W")).toBeTruthy();
+});
+
+test("an interface is only called down when the host says so", async () => {
+  await render(
+    <NetworkWidget
+      metrics={
+        {
+          ...base,
+          network: {
+            interfaces: [
+              { name: "eth0", rx: "1 KB/s", tx: "2 KB/s" },
+              { name: "eth1", state: "DOWN" },
+              { name: "eth2", state: "UP" },
+            ],
+          },
+        } as ServerMetrics
+      }
+    />,
+  );
+  expect(screen.getAllByLabelText("Down")).toHaveLength(1);
+  expect(screen.getAllByLabelText("Up")).toHaveLength(1);
 });

@@ -165,9 +165,11 @@ export function useForeignParts(options: {
       const key = cacheKey(plugin.id, kind, id);
       let found = described.current.get(key);
       if (!found) {
-        found = probe(plugin.id).then(async (handle) =>
-          handle ? handle.describe(kind, id).catch(() => []) : [],
-        );
+        found = probe(plugin.id).then(async (handle) => {
+          if (handle) return handle.describe(kind, id).catch(() => []);
+          described.current.delete(key);
+          return [];
+        });
         described.current.set(key, found);
       }
       return found;
@@ -336,8 +338,9 @@ export function useForeignParts(options: {
     };
   }, []);
 
-  const pluginsById = useMemo(
-    () => new Map(plugins.map((plugin) => [plugin.id, plugin])),
+  // Made once: a web view loads again when its plugin object changes.
+  const partPlugins = useMemo(
+    () => new Map(plugins.map((plugin) => [plugin.id, partPlugin(plugin)])),
     [plugins],
   );
 
@@ -353,8 +356,7 @@ export function useForeignParts(options: {
       }
     >
       {probing.map((pluginId) => {
-        const source = pluginsById.get(pluginId);
-        const plugin = source ? partPlugin(source) : null;
+        const plugin = partPlugins.get(pluginId);
         if (!plugin) return null;
         return (
           <View
@@ -389,8 +391,7 @@ export function useForeignParts(options: {
       })}
       {[...views.current.values()].map((view) => {
         const split = splitPartKey(view.key);
-        const source = split ? pluginsById.get(split.pluginId) : undefined;
-        const plugin = source ? partPlugin(source) : null;
+        const plugin = split && partPlugins.get(split.pluginId);
         if (!split || !plugin) return null;
         const out = placePart(page, view.placement);
         const { rect, shown } = out;

@@ -1,3 +1,4 @@
+import { saveSetting } from "@/utils/save-setting";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, RefreshControl, ScrollView, View } from "react-native";
 import { useFocusEffect } from "expo-router";
@@ -46,10 +47,12 @@ import {
   saveHomeLayout,
   useHomeLayout,
   type HomeEntry,
+  type HomeLayout,
   type HomeSlot,
 } from "./layout";
 import { ServerReachBanner } from "./ServerReachBanner";
 import { t } from "@/i18n";
+import { useHostWrites } from "@/screens/hosts/useHostWrites";
 
 export { pinnedHosts } from "./cards";
 
@@ -210,7 +213,12 @@ export default function Home() {
     [hosts.data, hosts.loading, statuses, openHost, openHostAs],
   );
 
-  const toHosts = () => openTab("/(tabs)/hosts");
+  // The Hosts screen owns the editor.
+  const edit = (host: SSHHost) => {
+    setSheetHost(null);
+    openTab(`/(tabs)/hosts?action=edit&id=${host.id}`);
+  };
+  const writes = useHostWrites(repos);
   const refresh = () => {
     setRefreshing(true);
     setRefreshKey((k) => k + 1);
@@ -219,9 +227,12 @@ export default function Home() {
 
   const startEditing = () =>
     setEditing(placed.map((p) => ({ key: p.entry.key, hidden: p.hidden })));
-  const finishEditing = () => {
-    if (editing) void saveHomeLayout(account.id, mergeLayout(layout, editing));
+  const save = (next: HomeLayout | null) => {
     setEditing(null);
+    saveSetting(saveHomeLayout(account.id, next));
+  };
+  const finishEditing = () => {
+    if (editing) save(mergeLayout(layout, editing));
   };
   const resetLayout = async () => {
     const ok = await confirm({
@@ -229,9 +240,7 @@ export default function Home() {
       description: t("home.cardsGoBackToThe"),
       confirmLabel: t("home.reset"),
     });
-    if (!ok) return;
-    await saveHomeLayout(account.id, null);
-    setEditing(null);
+    if (ok) save(null);
   };
 
   // Preview shots open edit mode without a tap.
@@ -317,9 +326,10 @@ export default function Home() {
         status={sheetHost ? (statuses[sheetHost.id] ?? "unknown") : "unknown"}
         visible={sheetHost !== null}
         onClose={() => setSheetHost(null)}
-        onEdit={toHosts}
-        onClone={toHosts}
-        onDelete={toHosts}
+        onEdit={edit}
+        onClone={writes.clone}
+        onDelete={writes.remove}
+        onTogglePin={writes.togglePin}
       />
     </MainScreen>
   );

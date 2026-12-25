@@ -12,6 +12,7 @@ import { publishHostSnapshot } from "@/widgets";
 import { mapSettled } from "@/utils/limit";
 import { toast } from "@/utils/toast";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 /**
  * Hosts with their folders, statuses and metrics for the
@@ -33,6 +34,8 @@ export function useHostsData() {
   // not fetched yet, so a failed fetch never wipes what the widget has.
   const [snippets, setSnippets] = useState<Snippet[] | null>(null);
   const isRefreshingRef = useRef(false);
+  // Something changed while a load ran, so what it read may be old.
+  const againRef = useRef(false);
 
   // The phone checks hosts itself when no server reports status.
   const statusClient = activeClient();
@@ -100,7 +103,10 @@ export function useHostsData() {
   // "quiet" reloads after a change without showing a spinner.
   const fetchData = useCallback(
     async (mode: boolean | "quiet" = false) => {
-      if (isRefreshingRef.current) return;
+      if (isRefreshingRef.current) {
+        againRef.current = true;
+        return;
+      }
       try {
         isRefreshingRef.current = true;
         if (mode === true) setRefreshing(true);
@@ -113,12 +119,7 @@ export function useHostsData() {
         ]);
         if (hostsResult.status !== "fulfilled") throw hostsResult.reason;
 
-        const raw = hostsResult.value as unknown;
-        const hostList: SSHHost[] = Array.isArray(raw)
-          ? raw
-          : Array.isArray((raw as { hosts?: SSHHost[] })?.hosts)
-            ? (raw as { hosts: SSHHost[] }).hosts
-            : [];
+        const hostList = hostsResult.value;
         const statuses: Record<number, ServerStatus> = client
           ? await hostStatusesByLocalId<ServerStatus>(
               accounts.active().id,
@@ -138,11 +139,8 @@ export function useHostsData() {
         setHosts(hostList);
         setFolderColors(colors);
         setServerStatuses(statuses);
-        if (
-          snippetsResult.status === "fulfilled" &&
-          Array.isArray(snippetsResult.value)
-        ) {
-          setSnippets(snippetsResult.value as Snippet[]);
+        if (snippetsResult.status === "fulfilled") {
+          setSnippets(snippetsResult.value);
         }
         void fetchMetrics(hostList, statuses);
       } catch (error: any) {
@@ -152,16 +150,25 @@ export function useHostsData() {
           error?.message?.includes("Authentication required");
         if (!isAuth)
           toast.error(
-            error?.message || t("hosts.useHostsData.failedToLoadHosts"),
+            toUserMessage(error, t("hosts.useHostsData.failedToLoadHosts")),
           );
       } finally {
         setLoading(false);
         setRefreshing(false);
         isRefreshingRef.current = false;
+        if (againRef.current) {
+          againRef.current = false;
+          void fetchRef.current("quiet");
+        }
       }
     },
     [fetchMetrics, repos],
   );
+  // The account can change during a load; the next one reads the new one's.
+  const fetchRef = useRef(fetchData);
+  useEffect(() => {
+    fetchRef.current = fetchData;
+  }, [fetchData]);
 
   // Lists follow the store: sync and other screens write, this reloads.
   useEffect(() => {

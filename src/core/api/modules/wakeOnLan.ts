@@ -14,5 +14,3 @@ export function createWakeOnLanApi(c: AccountClient) {
 
   return { wakeHost };
 }
-
-export type WakeOnLanApi = ReturnType<typeof createWakeOnLanApi>;

@@ -9,6 +9,7 @@ import { buildExport, withJumpHosts } from "@/core/hosts/transfer/termix-json";
 import type { SSHHost } from "@/types";
 import { toast } from "@/utils/toast";
 import {
+  LongRows,
   Button,
   Checkbox,
   ListRow,
@@ -24,6 +25,7 @@ import { SPACE } from "@/constants/tokens";
 import { ImportPanel } from "./ImportPanel";
 import { deviceWord } from "@/utils/device-word";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 export default function HostTransfer() {
   const router = useRouter();
@@ -91,7 +93,7 @@ export default function HostTransfer() {
         dialogTitle: t("hostTransfer.saveYourTermixHosts"),
       });
     } catch (e: any) {
-      toast.error(e?.message || t("hostTransfer.couldNotMakeTheFile"));
+      toast.error(toUserMessage(e, t("hostTransfer.couldNotMakeTheFile")));
     } finally {
       setBusy(false);
     }
@@ -100,10 +102,14 @@ export default function HostTransfer() {
   const copy = async () => {
     if (chosen.length === 0)
       return toast.error(t("hostTransfer.pickAtLeastOneHost"));
-    const content = await makeExport();
-    if (!content) return;
-    await Clipboard.setStringAsync(content);
-    toast.success(t("hostTransfer.copiedToTheClipboard"));
+    try {
+      const content = await makeExport();
+      if (!content) return;
+      await Clipboard.setStringAsync(content);
+      toast.success(t("hostTransfer.copiedToTheClipboard"));
+    } catch (e: any) {
+      toast.error(toUserMessage(e, t("hostTransfer.couldNotMakeTheFile")));
+    }
   };
 
   return (
@@ -178,22 +184,23 @@ export default function HostTransfer() {
         title={t("hostTransfer.pickHosts")}
         scroll
       >
-        {hosts.map((h) => (
-          <ListRow
-            key={h.id}
-            title={h.name || h.ip}
-            meta={`${h.username ? `${h.username}@` : ""}${h.ip}:${h.port}`}
-            selected={picked.has(h.id)}
-            onPress={() => toggle(h.id)}
-            end={
-              <Checkbox
-                checked={picked.has(h.id)}
-                onChange={() => toggle(h.id)}
-                accessibilityLabel={h.name || h.ip}
-              />
-            }
-          />
-        ))}
+        <LongRows items={hosts}>
+          {(h) => (
+            <ListRow
+              title={h.name || h.ip}
+              meta={`${h.username ? `${h.username}@` : ""}${h.ip}:${h.port}`}
+              selected={picked.has(h.id)}
+              onPress={() => toggle(h.id)}
+              end={
+                <Checkbox
+                  checked={picked.has(h.id)}
+                  onChange={() => toggle(h.id)}
+                  accessibilityLabel={h.name || h.ip}
+                />
+              }
+            />
+          )}
+        </LongRows>
       </Sheet>
     </SettingsScreen>
   );

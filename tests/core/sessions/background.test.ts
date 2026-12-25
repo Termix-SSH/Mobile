@@ -1,11 +1,13 @@
 import { BackgroundSessions, serviceContent } from "@/core/sessions/background";
 import { SessionStatusStore } from "@/core/sessions/status";
+import { TransferActivity } from "@/core/transfers";
 import { plainStore } from "@/core/storage/kv";
 
 const flush = () => new Promise((r) => setTimeout(r, 0));
 
 function deps(platform = "android") {
   const status = new SessionStatusStore();
+  const transfers = new TransferActivity();
   let watcher: () => void = () => {};
   let disconnectAll: () => void = () => {};
   const lifecycle = {
@@ -39,6 +41,7 @@ function deps(platform = "android") {
       available: true,
       lifecycle,
       status,
+      transfers,
       service,
       askNotifications,
     },
@@ -167,4 +170,32 @@ test("tunnels alone keep the notification", () => {
     lines: ["box | Connected"],
   });
   expect(serviceContent([], {}, [])).toBeNull();
+});
+
+test("running file transfers get a line and a bar in the notification", () => {
+  const entry = {
+    sessionId: "a",
+    hostName: "nas",
+    active: 2,
+    failed: 0,
+    done: 50,
+    total: 200,
+    cancel: () => {},
+    clear: () => {},
+  };
+  const tabs = [{ id: "a", title: "nas" }];
+  const states = { a: { state: "connected" as const } };
+  expect(serviceContent(tabs, states, [], [entry])).toMatchObject({
+    title: "1 session open | 2 transfers",
+    lines: ["nas | 2 transfers | 25%", "nas | Connected"],
+    progress: 25,
+  });
+  // No size known yet: a bar without a number.
+  expect(
+    serviceContent(tabs, states, [], [{ ...entry, total: 0 }])?.progress,
+  ).toBeNull();
+  // Only failed ones left: no bar.
+  expect(
+    serviceContent(tabs, states, [], [{ ...entry, active: 0, failed: 1 }]),
+  ).not.toHaveProperty("progress");
 });

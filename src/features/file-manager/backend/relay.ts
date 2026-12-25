@@ -1,4 +1,5 @@
 import type { AccountClient } from "@/core/api/AccountClient";
+import type { RemoteFilesProtocol } from "@/core/api/modules/files";
 import { AppError } from "@/core/errors";
 import { openReader, openWriter } from "./local-io";
 import { mapLimit } from "@/utils/limit";
@@ -65,14 +66,68 @@ function isTrashConflict(error: unknown) {
   return error instanceof AppError && error.status === 409;
 }
 
-/** Files through the server's File Manager plugin, with its session id. */
+/** The server dropped the session: it was idle, or a transfer was cancelled. */
+const sessionLost = (error: unknown) =>
+  error instanceof AppError &&
+  error.status === 400 &&
+  /not established|session lost/i.test(error.message);
+
+/**
+ * Files over FTP, WebDAV or SMB. Only the server speaks these. It closes the
+ * session after a cancelled transfer, so a lost one is opened again once.
+ */
+export async function openRemoteBackend(
+  client: AccountClient,
+  protocol: RemoteFilesProtocol,
+  hostId: number,
+): Promise<FileBackend> {
+  const sid = `fm-${protocol}-${hostId}-${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`;
+  const files = client.api.files.remote(protocol);
+  const connect = () => files.connectRemote(sid, hostId);
+  await connect();
+  let opening: Promise<unknown> | null = null;
+  const kept = async <T>(work: () => Promise<T>): Promise<T> => {
+    try {
+      return await work();
+    } catch (error) {
+      if (!sessionLost(error)) throw error;
+      opening ??= connect().finally(() => (opening = null));
+      await opening;
+      return work();
+    }
+  };
+  const base = createRelayBackend(client, () => sid, hostId, files);
+  return {
+    ...base,
+    home: () => kept(() => base.home()),
+    list: (path) => kept(() => base.list(path)),
+    stat: (path) => kept(() => base.stat(path)),
+    mkdir: (dir, name) => kept(() => base.mkdir(dir, name)),
+    createFile: (dir, name) => kept(() => base.createFile(dir, name)),
+    rename: (path, name) => kept(() => base.rename(path, name)),
+    move: (path, dir) => kept(() => base.move(path, dir)),
+    remove: (entries) => kept(() => base.remove(entries, true)),
+    readText: (path, max) => kept(() => base.readText(path, max)),
+    writeText: (path, text) => kept(() => base.writeText(path, text)),
+    download: (remote, local, options) =>
+      kept(() => base.download(remote, local, options)),
+    upload: (local, dir, name, options) =>
+      kept(() => files.uploadWhole(sid, dir, name, local, options)),
+    // A stopped upload starts over, these protocols take the file in one go.
+    uploadedBytes: async () => 0,
+    copy: null,
+    chmod: null,
+    trash: null,
+  };
+}
+
+/** Files through the server's File Manager, with its session id. */
 export function createRelayBackend(
   client: AccountClient,
   sessionId: () => string,
   hostId: number,
+  files: Omit<AccountClient["api"]["files"], "remote"> = client.api.files,
 ): FileBackend {
-  const files = client.api.files;
-
   async function list(path: string) {
     const res = await files.listSSHFiles(sessionId(), path);
     const resolved = res.path || path;
@@ -156,7 +211,6 @@ export function createRelayBackend(
             entry.path,
             entry.type === "directory",
             hostId,
-            undefined,
             permanent,
           );
         } catch (error) {

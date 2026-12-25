@@ -41,6 +41,7 @@ import { SignInStep } from "./SignInStep";
 import { AddressStep, MergeStep, SecondFactorStep } from "./SmallSteps";
 import { deviceWord } from "@/utils/device-word";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 type Step =
   | "address"
@@ -168,7 +169,7 @@ export default function LinkFlow() {
       await check(await prepare(parsed.url));
     } catch (e: any) {
       setAddressError(
-        e?.message || t("link.linkFlow.couldNotReachThatServer2"),
+        toUserMessage(e, t("link.linkFlow.couldNotReachThatServer2")),
       );
       setStep("address");
     }
@@ -181,8 +182,14 @@ export default function LinkFlow() {
       return;
     }
     setAddress(parsed.url);
-    await prepare(parsed.url);
-    setProxyOpen(true);
+    try {
+      await prepare(parsed.url);
+      setProxyOpen(true);
+    } catch (e) {
+      setAddressError(
+        toUserMessage(e, t("link.linkFlow.couldNotReachThatServer2")),
+      );
+    }
   };
 
   // After a full sign in with a password, offer to keep it behind biometrics.
@@ -217,9 +224,17 @@ export default function LinkFlow() {
     if (!client) return;
     const id = client.accountId;
     linkedId.current = id;
-    await accounts.confirm(id);
-    pendingId.current = null;
-    await accounts.setActive(id);
+    try {
+      await accounts.confirm(id);
+      pendingId.current = null;
+      await accounts.setActive(id);
+    } catch (e) {
+      // Not linked after all, so closing drops it again.
+      linkedId.current = null;
+      toast.error(toUserMessage(e));
+      setStep("signin");
+      return;
+    }
     let outcome = null;
     try {
       outcome = await finishSignIn();

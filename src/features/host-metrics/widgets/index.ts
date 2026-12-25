@@ -10,4 +10,3 @@ export { FirewallWidget } from "./FirewallWidget";
 export { LoginStatsWidget } from "./LoginStatsWidget";
 export { TemperatureWidget } from "./TemperatureWidget";
 export { GpuWidget } from "./GpuWidget";
-export { WidgetCard } from "./WidgetCard";

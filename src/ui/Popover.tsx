@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Modal, Pressable, View } from "react-native";
+import { Modal, Pressable, StyleSheet, View } from "react-native";
 import { useWindowInfo } from "@/utils/window-class";
 import { areaAt } from "@/utils/fold";
 import { SIZES, SPACE } from "@/constants/tokens";
@@ -54,11 +54,13 @@ export function Popover({
       onRequestClose={onClose}
       statusBarTranslucent
     >
-      <Pressable
-        style={{ flex: 1 }}
-        onPress={onClose}
-        accessibilityLabel={t("ui.popover.close")}
-      >
+      <View style={{ flex: 1 }}>
+        {/* Beside the panel, not around it, so a screen reader reaches both. */}
+        <Pressable
+          style={StyleSheet.absoluteFill}
+          onPress={onClose}
+          accessibilityLabel={t("ui.popover.close")}
+        />
         {anchor ? (
           <View
             onLayout={(e) => setPanelWidth(e.nativeEvent.layout.width)}
@@ -74,7 +76,7 @@ export function Popover({
             {children}
           </View>
         ) : null}
-      </Pressable>
+      </View>
     </Modal>
   );
 }

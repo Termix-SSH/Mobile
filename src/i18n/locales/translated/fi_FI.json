@@ -19,6 +19,12 @@
       "system": "Järjestelmä",
       "light": "Vaalea",
       "dark": "Tumma",
+      "midnight": "Midnight",
+      "black": "Black",
+      "githubDark": "GitHub dark",
+      "githubLight": "GitHub light",
+      "gruvboxLight": "Gruvbox light",
+      "solarizedLight": "Solarized light",
       "highContrastDark": "Korkean kontrastin tumma",
       "highContrastLight": "Korkean kontrastin vaalea",
       "colorblindDark": "Värisokeille sopiva tumma",
@@ -84,7 +90,9 @@
       "eachServerKeepsItsOwn": "Jokainen palvelin säilyttää omat isäntänsä, tunnistetietonsa ja asetuksensa tällä {{deviceWord}}:lla.",
       "signedIn": "Kirjautuneena sisään",
       "signedOut": "Kirjautunut ulos",
-      "syncedCopy": "Synkronoitu kopio"
+      "syncedCopy": "Synkronoitu kopio",
+      "syncing": "Synkronoidaan",
+      "offline": "Ei yhteyttä"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "Pin-koodia ei voitu tallentaa",
@@ -108,7 +116,9 @@
       "issuedBy": "Myöntäjä: {{issuer}}",
       "validUntil": "Voimassa asti: {{value}}",
       "checkThatThisKeyMatches": "Varmista, että tämä avain vastaa palvelimellasi olevaa ennen kiinnittämistä.",
-      "pasteTheBase64Sha256Of": "Liitä palvelimen julkisen avaimen base64 sha256 -muodossa, kuten openssl tulostaa sen."
+      "pasteTheBase64Sha256Of": "Liitä palvelimen julkisen avaimen base64 sha256 -muodossa, kuten openssl tulostaa sen.",
+      "key": "Avain: {{pin}}",
+      "selfSigned": "Itseallekirjoitettu"
     },
     "proxySettings": {
       "proxySettingsSaved": "Välityspalvelimen asetukset tallennettu",
@@ -173,7 +183,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Kirjaudu Termixiin",
-      "faceUnlock": "kasvotunnistus"
+      "faceUnlock": "kasvotunnistus",
+      "fingerprint": "sormenjälki"
     }
   },
   "api": {
@@ -196,7 +207,6 @@
       "conflictTheResourceAlreadyExists": "Ristiriita. Resurssi on jo olemassa tai sitä käytetään.",
       "validationErrorPleaseCheckYour": "Vahvistusvirhe. Tarkista syöte ja yritä uudelleen.",
       "serverErrorOccurredPleaseTry": "Palvelinvirhe. Yritä myöhemmin uudelleen.",
-      "sslCertificateVerificationFailed": "SSL-sertifikaatin vahvistus epäonnistui.",
       "networkErrorPleaseCheckYour": "Verkkovirhe. Tarkista yhteys ja yritä uudelleen.",
       "failedTo": "Toiminto {{operation}} epäonnistui",
       "unknownError": "Tuntematon virhe",
@@ -226,6 +236,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "Tämä palvelin ei näyttönyt kiinnitettyä avaintaan, joten sivua ei avattu."
+    },
+    "sendFile": {
+      "tooBigForThisServer": "Tiedostoja, jotka ovat suurempia kuin {{size}} Mt, ei voi lähettää palvelimelle, jossa on asiakassertifikaatti tai kiinnitetty avain tältä {{deviceWord}}:ltä."
     }
   },
   "data": {
@@ -284,6 +297,14 @@
       "needsRootForThis": "{{hostName}} vaatii root-oikeudet tähän.",
       "itIsKeptUntilYou": "Se säilyy, kunnes suljet sovelluksen."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "Avaimen salasanalause",
+      "passphrase": "Salasanalause",
+      "unlock": "Avaa lukitus",
+      "thatPassphraseWasWrong": "Salasanalause oli väärä.",
+      "theKeyForIsLocked": "SSH-avain palvelimelle {{hostName}} on lukittu.",
+      "itIsKeptUntilYou": "Salasanalause säilyy muistissa, kunnes suljet sovelluksen. Sitä ei tallenneta."
+    },
     "run": {
       "theHostTookTooLong": "Palvelimen vastaus kesti liian kauan",
       "connectionLost": "Yhteys katkesi"
@@ -300,6 +321,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "Ominaisuus {{id}} on jo rekisteröity"
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "Yhdistetään palvelimen kautta",
+      "theCanTDoIt": "{{title}} toimii vain sieltä, ei {{deviceWord}}:ltä."
     }
   },
   "core": {
@@ -415,12 +440,15 @@
       "connected": "Yhdistetty",
       "reconnecting": "Uudelleen yhdistetään",
       "failed": "Epäonnistui",
-      "closed": "Suljettu"
+      "closed": "Suljettu",
+      "transfersRunning_one": "{{count}} siirto",
+      "transfersRunning_other": "{{count}} siirtoa"
     },
     "companionPane": {
       "resizeThePanel": "Muuta {{title}}-paneelin kokoa"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "Tämän välilehden isäntää ei voitu ladata, yritä uudelleen",
       "close": "Sulje",
       "closeAllTabs": "Suljetaanko kaikki {{count}} välilehteä?",
       "everySessionEnds": "Jokainen istunto päättyy.",
@@ -540,6 +568,12 @@
     },
     "sideList": {
       "title": "Koodinpätkät ja historia"
+    },
+    "liveActivity": {
+      "session": "Istunto",
+      "transfers_one": "{{count}} siirto",
+      "transfers_other": "{{count}} siirtoa",
+      "paused": "Keskeytetty. Avaa Termix jatkaaksesi"
     }
   },
   "shortcuts": {
@@ -675,7 +709,8 @@
       "typedInputIsOver64": "Kirjoitettu syöte ylittää 64 kt, vanhin osa hylättiin",
       "appInTheBackground": "Sovellus taustalla",
       "appInTheForeground": "Sovellus etualalla",
-      "thisConnectionCanTRun": "Tämä yhteys ei voi suorittaa komentoja"
+      "thisConnectionCanTRun": "Tämä yhteys ei voi suorittaa komentoja",
+      "theServerSignsIn": "{{title}} toimii vain Termix-palvelimen kautta, joten se muodostaa tämän yhteyden"
     },
     "errors": {
       "checkTheAddressAndPort": "Tarkista osoite ja portti sekä se, että palvelin pääsee yhteyteen isäntään.",
@@ -707,15 +742,19 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "SSH-agentti",
-        "thisHostSignsInWith": "Tämä isäntä kirjautuu sisään käyttäen \"{{authType}}\"-tapaa, joka vaatii Termix-palvelimen. Linkitä palvelin yhdistääksesi.",
-        "thisHostUsesA1password": "Tämä isäntä käyttää 1Password-viitettä, joka vaatii Termix-palvelimen, jossa on Secret Sources -ominaisuus. Linkitä palvelin ja yhdistä tähän isäntään sen kautta.",
+        "thisHostSignsInWith": "Tämä isäntä käyttää kirjautumistapaa, jota vain Termix-palvelin osaa suorittaa. Yhdistä palvelin ja yhdistä tähän isäntään sen kautta.",
         "signInWithFirstOpen": "Kirjaudu ensin sisään {{title}}-tilille. Avaa terminaali tähän isäntään kerran ja yritä sitten uudelleen.",
         "theSignInAndThe": "kirjautuminen ja varmenne sijaitsevat palvelimella",
         "theHasNoSshAgent": "{{deviceWord}}:ssä ei ole SSH-agenttia",
-        "needsATermixServerBecause": "{{title}} vaatii Termix-palvelimen, koska {{why}}. Linkitä palvelin ja yhdistä tähän isäntään sen kautta."
+        "needsATermixServerBecause": "{{title}} vaatii Termix-palvelimen, koska {{why}}. Linkitä palvelin ja yhdistä tähän isäntään sen kautta.",
+        "sshCertificate": "SSH-sertifikaatti",
+        "thisSignIn": "Tämä kirjautuminen",
+        "aSecretManager": "Salaisuuksien hallinnan kirjautuminen",
+        "thisHostUsesASecret": "Tämän isännän kirjautumistiedot säilytetään salaisuuksien hallinnassa, jota vain Termix-palvelin osaa lukea. Yhdistä palvelin ja yhdistä tähän isäntään sen kautta."
       },
       "chain": {
-        "aJumpHostOfThis": "Tämän isännän välittäjäisäntää ei enää ole olemassa."
+        "aJumpHostOfThis": "Tämän isännän välittäjäisäntää ei enää ole olemassa.",
+        "theHostDidNotAnswer": "Isäntä hyväksyi yhteyden, mutta ei vastannut"
       },
       "localShell": {
         "theConnectionWasCut": "Yhteys katkesi",
@@ -738,7 +777,14 @@
       "theHostsOnThisAre": "Tämän {{deviceWord}} isännät eivät ole vielä avoimia.",
       "thisServerSHostsAre": "Tämän palvelimen isäntiä ei ole tässä {{deviceWord}}:ssa. Ota synkronointi käyttöön palvelimessa, jotta voit muodostaa yhteyden tästä {{deviceWord}}:sta.",
       "resolve": {
-        "theSavedLoginIsNot": "Tämän isännän tallennettu kirjautuminen ei ole tällä {{deviceWord}}:lla, joten vain palvelin voi kirjautua sisään"
+        "theSavedLoginIsNot": "Tämän isännän tallennettu kirjautuminen ei ole tällä {{deviceWord}}:lla, joten vain palvelin voi kirjautua sisään",
+        "theSavedLogin": "Tallennettu kirjautuminen",
+        "cloudflareTunnel": "Cloudflare-tunneli",
+        "thisHostIsBehindACloudflare": "Tämä palvelin on Cloudflare-tunnelin takana, jota voi avata vain Termix-palvelin. Linkitä palvelin ja yhdistä tähän palvelimeen sen kautta."
+      },
+      "warpgateNeedsABrowser": "Warpgate pyytää selaimen kirjautumista, jonka {{deviceWord}} osaa suorittaa vain terminaalissa. Yhdistä tähän isäntään Termix-palvelimen kautta tätä varten.",
+      "passphrase": {
+        "theKeyIsLocked": "SSH-avain on lukittu, eikä salasanalausetta ole annettu"
       }
     },
     "origin": {
@@ -761,7 +807,8 @@
       "needsToUseIt": "{{title}} tarvitsee {{what}}:n. {{how}} käyttää sitä.",
       "needsWhichThisHostCan": "{{title}} tarvitsee {{what}}:n, jota tämä palvelin ei voi käyttää juuri nyt.",
       "thisDevice": "Tämä {{deviceWord}}",
-      "automatic": "Automaattinen"
+      "automatic": "Automaattinen",
+      "onlyWorksThroughTheServer": "{{title}} toimii vain Termix-palvelimen kautta. {{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "Olet kirjautunut ulos tästä palvelimesta. Kirjaudu sisään yhdistääksesi sen kautta.",
@@ -808,7 +855,8 @@
       "connected": "Yhdistetty",
       "retrying": "Yritetään uudelleen",
       "waiting": "Odottaa",
-      "failed": "Epäonnistui"
+      "failed": "Epäonnistui",
+      "starting": "Käynnistyy"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Ei tunnelia vielä. Lisää tunneli välittääksesi portin päätepisteenä toimivalta palvelimelta tälle palvelimelle.",
@@ -906,7 +954,31 @@
       "failedToLoadLogs": "Lokien lataaminen epäonnistui",
       "failedToLoadStats": "Tilastojen lataaminen epäonnistui",
       "noOutput": "(ei tulostetta)",
-      "io": "Liikenne"
+      "io": "Liikenne",
+      "details": "Tiedot",
+      "container": "Kontti",
+      "image": "Kuva",
+      "id": "Tunniste",
+      "command": "Komento",
+      "user": "Käyttäjä",
+      "workingFolder": "Työskentelykansio",
+      "restartPolicy": "Uudelleenkäynnistyskäytäntö",
+      "created": "Luotu",
+      "started": "Käynnistetty",
+      "stopped": "Pysäytetty",
+      "exitCode": "Poistumiskoodi",
+      "restarts": "Uudelleenkäynnistyksiä",
+      "problem": "Ongelma",
+      "ports": "Portit",
+      "anyPort": "Mikä tahansa vapaa portti",
+      "volumes": "Volyymit",
+      "readOnly": "vain luku",
+      "networks": "Verkot",
+      "environment": "Ympäristö",
+      "showValues": "Näytä arvot",
+      "hideValues": "Piilota arvot",
+      "labels": "Tunnisteet",
+      "failedToLoadDetails": "Tietojen lataaminen epäonnistui"
     },
     "docker": "Docker",
     "connectingToDocker": "Yhdistetään Dockeriin...",
@@ -1015,7 +1087,9 @@
       "useFileBackend": {
         "canTConnect": "Yhteyttä ei voi muodostaa.",
         "couldNotSaveHowThis": "Isäntäpalvelimen yhteystietojen tallentaminen epäonnistui",
-        "thisWayCanTOpen": "Tällä tavalla ei voi avata tiedostoja"
+        "thisWayCanTOpen": "Tällä tavalla ei voi avata tiedostoja",
+        "remoteRefused": "{{name}}:n avaaminen {{protocol}}:n kautta epäonnistui.",
+        "remoteRefusedHint": "Tarkista isännän osoite, portti ja kirjautumistiedot. Termix-palvelin yhdistää siihen, ei tämä {{deviceWord}}."
       }
     },
     "destinationPicker": {
@@ -1093,7 +1167,6 @@
       "discardChanges": "Hylätäänkö muutokset?",
       "hasChangesThatAreNot": "{{name}} sisältää tallentamattomia muutoksia.",
       "discard": "Hylkää",
-      "readOnly": "{{path}} | vain luku",
       "find": "Etsi",
       "smallerText": "Pienempi teksti",
       "biggerText": "Suurempi teksti",
@@ -1155,7 +1228,10 @@
       "files": "Tiedostot",
       "browseEditAndMoveFiles": "Selaa, muokkaa ja siirrä tiedostoja",
       "files2": "TIEDOSTOT",
-      "fileManagerAndTransfers": "Tiedostonhallinta ja siirrot"
+      "fileManagerAndTransfers": "Tiedostonhallinta ja siirrot",
+      "filesOver": "Tiedostot {{protocol}}:n kautta",
+      "filesThroughTheServer": "Tiedostot Termix-palvelimen kautta",
+      "needsAServer": "FTP, WebDAV ja SMB toimivat Termix-palvelimen kautta. Yhdistä palvelin näiden tiedostojen avaamiseksi."
     },
     "transfers": {
       "manager": {
@@ -1224,6 +1300,27 @@
       "home": "Koti",
       "root": "Juuri",
       "usedBefore": "Aiemmin käytetty"
+    },
+    "remoteSection": {
+      "security": "Salaus",
+      "securityNone": "Ei mitään",
+      "securityExplicit": "Nimenomainen TLS (FTPS)",
+      "securityImplicit": "Epäsuora TLS (FTPS)",
+      "useHttps": "Käytä HTTPS:ää",
+      "path": "Polku",
+      "pathHint": "Missä WebDAV sijaitsee palvelimella. Jätä tyhjäksi juurikansioon.",
+      "share": "Jakelu",
+      "shareHint": "Jätä tyhjäksi kaikkien jakelujen listaukseen.",
+      "domain": "Domain",
+      "selfSigned": "Salli itseallekirjoitettu sertifikaatti",
+      "selfSignedHint": "Ohittaa sertifikaattitarkistuksen tälle isännälle",
+      "port": "Portti",
+      "savedLogin": "Kirjautuu tallennetulla kirjautumisella, joka on valittu verkkosovelluksessa.",
+      "noLogin": "Kirjautuminen ei ole tarpeen",
+      "username": "Käyttäjänimi",
+      "password": "Salasana",
+      "unchangedIfBlank": "Ei muutu, jos tyhjä",
+      "throughServer": "Termix-palvelin avaa nämä tiedostot, ei tämä {{deviceWord}}."
     }
   },
   "homepage": {
@@ -1538,7 +1635,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "Valmis",
       "rejected": "Hylätty",
       "approvals": "Hyväksynnät",
       "nothingIsWaiting": "Mitään ei odota",
@@ -1590,7 +1686,6 @@
       "undo": "Peru",
       "cancelled": "Peruttu",
       "itAlreadyFinished": "Se on jo valmis",
-      "done": "Valmis",
       "runHistory": "Suoritushistoria",
       "nothingHasRunYet": "Mitään ei ole vielä suoritettu",
       "dryRun": "Kuivakäynti",
@@ -1656,6 +1751,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "Käyttäjänimi",
+      "usernameOptional": "Käyttäjänimi (valinnainen)",
       "password": "Salasana",
       "unchangedIfBlank": "Ei muutosta, jos tyhjä",
       "port": "Portti",
@@ -1813,7 +1910,6 @@
       "mainPid": "Pää-PID",
       "activeSince": "Aktiivinen alkaen",
       "unitFile": "Yksikkötiedosto",
-      "notSet": "[ei asetettu]",
       "description": "Kuvaus",
       "memory": "Muisti",
       "restarts": "Uudelleenkäynnistykset",
@@ -1914,7 +2010,8 @@
       "thatIsNotAValid": "Tämä ei ole kelvollinen JSON-tiedosto",
       "theFileNeedsASnippets": "Tiedostossa on oltava koodinpätkien tai kansioiden lista",
       "snippetNameAndContentAre": "Koodinpätkä {{value}}: nimi ja sisältö ovat pakollisia",
-      "folder": "Kansio {{name}}: {{value}}"
+      "folder": "Kansio {{name}}: {{value}}",
+      "summary": "{{imported}} lisätty, {{updated}} päivitetty, {{skipped}} ohitettu, {{failed}} epäonnistui"
     }
   },
   "terminal": {
@@ -1949,6 +2046,8 @@
         "typeWithoutRunning": "Kirjoita suorittamatta",
         "copy": "Kopioi",
         "delete": "Poista",
+        "couldNotClear": "Historiaa ei voitu tyhjentää",
+        "couldNotDelete": "Komentoa ei voitu poistaa",
         "historyCleared": "Historia tyhjennetty",
         "copied": "Kopioitu"
       },
@@ -2002,6 +2101,9 @@
         "row": "Rivi",
         "keys": "Näppäimet",
         "sendsAKeyCode": "Lähettää näppäinkoodin",
+        "key": "Avain {{name}}",
+        "types": "Tyypit {{text}}",
+        "runs": "Suorituksia {{text}}",
         "stickyModifier": "Tarttuva muokkausnäppäin",
         "appAction": "Sovellustoiminto",
         "tmuxPrefixThen": "tmux-etuliite, sitten {{value}}"
@@ -2020,6 +2122,8 @@
         "cancel": "Peruuta",
         "remove2": "Poista",
         "dragToReorder": "Vedä uudelleenjärjestääksesi",
+        "moveUp": "Siirrä ylös",
+        "moveDown": "Siirrä alas",
         "rowName": "Rivin nimi",
         "groupName": "Ryhmän nimi",
         "add": "Lisää",
@@ -2117,6 +2221,23 @@
       "asksNoMoreOnThis": "Ei enää kysytä tässä {{deviceWord}}. Voit poistaa sen käytöstä isäntäpalvelimen Pääte-välilehdeltä.",
       "notNow": "Ei nyt"
     },
+    "agentKeySheet": {
+      "title": "Sallitaanko SSH-avaimen käyttö?",
+      "description": "{{host}} haluaa allekirjoittaa avaimella, jonka olet välittänyt sille.",
+      "key": "Avain",
+      "usedFor": "Käytetään",
+      "login": "Kirjautuminen käyttäjänä {{username}} toiselle palvelimelle",
+      "hostKey": "Palvelimen avain: {{key}}",
+      "data": "Allekirjoitetaan dataa nimeavaruudelle {{namespace}}",
+      "unknown": "Tuntematon, pyyntöä ei voitu lukea",
+      "timeout_one": "Hylätty, koska vastausta ei tullut {{count}} sekunnissa.",
+      "timeout_other": "Hylätty, koska vastausta ei tullut {{count}} sekunnissa.",
+      "waiting": "{{host}} haluaa käyttää SSH-avaimesi. Avaa sen pääte vastaaksesi.",
+      "once": "Salli kerran",
+      "session": "Salli tälle istunnolle",
+      "sessionHint": "Ei kysy enää, kunnes istunto päättyy.",
+      "refuse": "Kiellä"
+    },
     "register": {
       "terminal": "Pääte",
       "terminalAndKeepalive": "Pääte ja keepalive",
@@ -2207,7 +2328,9 @@
     "theServerSessionEndedThis": "Palvelimen istunto päättyi. Tämä on uusi komentorivi.",
     "termixWasClosedSoThe": "Termix suljettiin, joten vanha komentorivi päättyi. Tämä on uusi komentorivi.",
     "theConnectionDroppedAndThe": "Yhteys katkesi ja vanha komentorivi päättyi. Tämä on uusi komentorivi.",
-    "disconnectedFrom": "Yhteys katkaistu palvelimelle {{hostName}}"
+    "disconnectedFrom": "Yhteys katkaistu palvelimelle {{hostName}}",
+    "tmuxNotInstalled": "tmux ei ole asennettu tähän isäntään",
+    "noTmuxWindows": "tmux-ikkunoita ei löytynyt"
   },
   "totp": {
     "register": {
@@ -2411,7 +2534,9 @@
       "none": "Ei mitään",
       "signsInWithInYour": "Kirjautuu sisään {{title}}:n kautta selaimessa Termix-palvelimesi välityksellä. Yhdistä tämä isäntäpalvelin palvelimen kautta.",
       "needsATermixServerLink": "{{title}} vaatii Termix-palvelimen. Liitä palvelin käyttääksesi tätä kirjautumistapaa.",
-      "isOffOnThisServer": "{{title}} on poissa käytöstä tässä palvelimessa. Tämä isäntäpalvelin säilyttää kirjautumisasetuksensa."
+      "isOffOnThisServer": "{{title}} on poissa käytöstä tässä palvelimessa. Tämä isäntäpalvelin säilyttää kirjautumisasetuksensa.",
+      "sshCertificate": "SSH-sertifikaatti",
+      "certificateProfile": "Sertifikaattiprofiili"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "Tunnuksia ei voitu ladata",
@@ -2524,7 +2649,8 @@
         "sudoPassword": "Sudo-salasana",
         "typedIntoSudoPromptsWhen": "Syötetään sudo-pyyntöihin, kun Terminaaliosio ottaa sen käyttöön",
         "notSet": "Ei asetettu",
-        "thisServer": "tämä palvelin"
+        "thisServer": "tämä palvelin",
+        "lookedUpByTheServer": "Palvelin hakee tämän salaisuuksien hallinnasta"
       },
       "colorIconField": {
         "color": "Väri",
@@ -2658,6 +2784,7 @@
     "couldNotPinTheHost": "Isäntäpalvelinta ei voitu kiinnittää",
     "deleted": "Poistettu {{name}}",
     "failedToDeleteHost": "Isäntäpalvelimen poistaminen epäonnistui",
+    "copyName": "{{name}} (kopio)",
     "cloned": "Kloonattu {{name}}",
     "failedToCloneHost": "Isäntäpalvelimen kloonaus epäonnistui",
     "reorderWorksWithTheDefault": "Uudelleenjärjestely toimii oletusjärjestyksellä ilman hakua tai suodatinta",
@@ -2712,6 +2839,8 @@
         "opensTheTerminalHoldFor": "Avaa terminaaliohjelma. Pidä painettuna nähdäksesi lisää.",
         "shared": "Jaettu",
         "drag": "Vedä {{name}}",
+        "moveUp": "Siirrä {{name}} ylös",
+        "moveDown": "Siirrä {{name}} alas",
         "showSubHosts_one": "Näytä {{count}} alaisäntä isännältä {{name}}",
         "showSubHosts_other": "Näytä {{count}} alaisäntää isännältä {{name}}",
         "hideSubHosts_one": "Piilota {{count}} alaisäntä isännältä {{name}}",
@@ -2791,7 +2920,11 @@
     "pinnedDone": "Kiinnitetty",
     "unpinnedDone": "Kiinnitys irrotettu",
     "deletedDone": "Poistettu",
-    "filters": "Suodattimet ja tunnisteet"
+    "filters": "Suodattimet ja tunnisteet",
+    "scanAHostCode": "Skannaa isäntäkoodi",
+    "notAHostCode": "Tämä ei ole isäntäkoodi",
+    "filledFromALink": "Täytetty linkistä. Tarkista ennen tallentamista",
+    "closeTheOpenFormFirst": "Sulje avoin lomake ensin, sitten avaa linkki uudelleen"
   },
   "link": {
     "accountSteps": {
@@ -2925,6 +3058,12 @@
       "couldNotOpenThatHost": "Isäntää ei voitu avata",
       "noHostWithIdOn": "Isäntää, jonka tunniste on {{hostId}}, ei ole tilillä {{account}}.",
       "isnTLinkedInThe": "{{value}}:ää ei ole vielä linkitetty sovellukseen."
+    },
+    "hostLinks": {
+      "unreadable": "Linkkiä ei voi lukea",
+      "connectTo": "Yhdistetäänko {{name}}:ään?",
+      "linkAsks": "Linkki pyytää avaamaan {{protocol}}:n kohteeseen {{target}}.",
+      "connect": "Yhdistä"
     }
   },
   "notifications": {
@@ -3037,7 +3176,8 @@
       "yyyyMmDd": "VVKKPP",
       "yearMonthDay": "Vuosi / Kuukausi / Päivä",
       "admin": "Ylläpitäjä",
-      "never": "ei koskaan"
+      "never": "ei koskaan",
+      "notADate": "Se ei ole päivämäärä"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Pidä istunnot käynnissä",
@@ -3086,7 +3226,8 @@
         "toReview": "Tarkistettavana {{count}}",
         "synced": "Synkronoitu",
         "syncing": "Synkronoidaan",
-        "offline": "Ei verkossa"
+        "offline": "Ei verkossa",
+        "openWebApp": "Avaa"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Jaa anonyymejä käyttötilastoja",
@@ -3153,7 +3294,8 @@
         "newPin": "Uusi PIN-koodi",
         "chooseANew4Digit": "Valitse uusi 4-numeroinen PIN-koodi.",
         "confirmNewPin": "Vahvista uusi PIN-koodi",
-        "enterTheNewPinAgain": "Syötä uusi PIN-koodi uudelleen."
+        "enterTheNewPinAgain": "Syötä uusi PIN-koodi uudelleen.",
+        "setAPin": "Aseta PIN-koodi"
       },
       "widgetsControl": {
         "homeScreenWidgets": "Kotinäytön widgetit",
@@ -3168,6 +3310,16 @@
         "showSavedCommandsOnThe": "Näytä tallennetut komennot kotinäytöllä",
         "showCommandPreview": "Näytä komennon esikatselu",
         "showTheFirstLineOf": "Näytä kunkin komennon ensimmäinen rivi"
+      },
+      "systemControl": {
+        "liveActivity": "Live Activity",
+        "liveActivityHint": "Avoinna olevat istunnot ja tiedonsiirrot lukitusnäytöllä ja Dynamic Islandissa",
+        "spotlight": "Palvelimet hakutuloksissa",
+        "spotlightHint": "Etsi palvelimia nimellä, osoitteella tai tunnisteella iPhonen hakutoiminnolla",
+        "namesWithLock": "Palvelinten nimet, kun sovelluksen lukitus on päällä",
+        "namesWithLockHint": "Kun pois päältä, nimet eivät näy lukitusnäytöllä ja palvelimia ei löydy hakutuloksista",
+        "runsWithoutAsking": "Pikatoiminnot suorittavat sen kysymättä",
+        "askAgain": "Kysy uudelleen"
       }
     },
     "fileSettings": {
@@ -3352,7 +3504,13 @@
         "logs": "Lokit",
         "latestLinesFromThisRun": "Viimeisimmät rivit tästä ajosta, virheraportteja varten",
         "pushNotifications": "Push-ilmoitukset",
-        "pushNotificationsDescription": "Palvelimesi hälytykset tällä puhelimella"
+        "pushNotificationsDescription": "Palvelimesi hälytykset tällä puhelimella",
+        "keepScreenOn": "Pidä näyttö päällä",
+        "keepScreenOnDescription": "Kun istunto on auki. Kuluttaa enemmän akkua",
+        "outsideTheApp": "Sovelluksen ulkopuolella",
+        "outsideTheAppHint": "Live Activity, haku ja Pikatoiminnot",
+        "webApp": "Verkkosovellus",
+        "webAppHint": "Käyttäjät, hälytyskäytännöt, lisäosat ja palvelimen asetukset"
       },
       "sections": {
         "accountsAndSync": "Tilit ja synkronointi",
@@ -3485,7 +3643,8 @@
       "waitingToSync": "Odottaa synkronointia",
       "synced": "Synkronoitu",
       "syncing": "Synkronoidaan",
-      "offline": "Ei yhteyttä"
+      "offline": "Ei yhteyttä",
+      "hoursAgo": "{{value}} t sitten"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3591,7 +3750,8 @@
       "n2faIsEnabled": "2FA on käytössä",
       "n2faIsNotEnabled": "2FA ei ole käytössä",
       "code": "Koodi",
-      "copySecret": "Kopioi salaisuus"
+      "copySecret": "Kopioi salaisuus",
+      "couldNotLoad": "Kaksivaiheista todennusta ei voitu tarkistaa"
     },
     "language": {
       "label": "Kieli",
@@ -3691,6 +3851,10 @@
     "unpinFromSidebar": "Irrota sivupalkista"
   },
   "ui": {
+    "longRows": {
+      "more_one": "Näytä {{count}} lisää",
+      "more_other": "Näytä {{count}} lisää"
+    },
     "spinner": {
       "loading": "Ladataan"
     },
@@ -3745,10 +3909,14 @@
       "thatPassphraseDoesnTOpen": "Tuo salasanake ei avaa tätä avainta.",
       "thisDoesnTLookLike": "Tämä ei näytä yksityiseltä avaimelta.",
       "loadedAndChangedItTo": "Ladattiin {{name}} ja muutettiin se OpenSSH-muotoon",
-      "loadedItNeedsItsPassphrase": "Ladattiin {{name}}. Yhteyden muodostamiseen tarvitaan sen salasanake"
+      "loadedItNeedsItsPassphrase": "Ladattiin {{name}}. Yhteyden muodostamiseen tarvitaan sen salasanake",
+      "loaded": "Ladattiin {{name}}"
     },
     "ago": {
-      "justNow": "juuri nyt"
+      "justNow": "juuri nyt",
+      "minutesAgo": "{{value}} min sitten",
+      "hoursAgo": "{{value}} t sitten",
+      "daysAgo": "{{value}} pv sitten"
     }
   },
   "widgets": {
@@ -3762,14 +3930,23 @@
       "loadingHosts": "Ladataan palvelimia…",
       "noHostsAvailable": "Palvelimia ei saatavilla",
       "addAHostInTermix": "Lisää palvelin Termixiin, jotta voit suorittaa komentosnippettejä aloitusnäytöltä.",
-      "lastUsed": "Viimeksi käytetty",
-      "failedToRunSnippet": "Komentosnipetin suoritus epäonnistui"
+      "lastUsed": "Viimeksi käytetty"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "Tätä komentosnippetiä ei enää ole olemassa.",
       "couldNotOpenThatSnippet": "Tätä komentosnippetiä ei voitu avata.",
       "thatHostNoLongerExists": "Tätä palvelinta ei enää ole olemassa.",
       "couldNotOpenThatHost": "Tätä isäntää ei voitu avata."
+    },
+    "systemRequests": {
+      "title": "Suoritetaanko \"{{name}}\"?",
+      "description": "Pikatoiminto haluaa suorittaa sen palvelimella {{host}}.",
+      "runOnce": "Suorita kerran",
+      "always": "Suorita tämä komentosnippit aina",
+      "alwaysHint": "Pikatoiminnot eivät kysy enää, ennen kuin komento muuttuu. Voit peruuttaa Asetukset-kohtaan, Näytä.",
+      "dontRun": "Älä suorita",
+      "notAllowed": "Suorittaminen ei ollut sallittua.",
+      "asksForValues": "Tämä komentosnippit pyytää arvoja. Suorita se Termixissä sen sijaan."
     }
   },
   "app": {
@@ -3881,6 +4058,45 @@
       "noServers": "Linkitä palvelin saadaksesi sen hälytykset tänne.",
       "pushHint": "Hälytykset lähetetään Expon ja Applen tai Googlen kautta niiden otsikolla ja tekstillä. Valitse, mitkä niistä näytetään palvelimen Alerts-säännöissä.",
       "pollHint": "Tässä rakennuksessa ei ole Google-palveluita, joten Termix tarkistaa uudet hälytykset taustalla noin 15 minuutin välein."
+    }
+  },
+  "sessionRecording": {
+    "title": "Nauhoitukset",
+    "description": "Katso nauhoitettuja istuntoja palvelimeltasi",
+    "types": {
+      "local": "Paikallinen terminaali",
+      "serial": "Sarjaliitäntä"
+    },
+    "list": {
+      "noHost": "Ei isäntää",
+      "live": "Suora lähetys",
+      "onHold": "Odottaa",
+      "hostNotOnServer": "Tämä isäntä ei ole palvelimella",
+      "retry": "Yritä uudelleen",
+      "noMatches": "Yhtään nauhoitusta ei vastaa",
+      "empty": "Ei vielä nauhoituksia",
+      "emptyHint": "Ota tallennus käyttöön isäntäkonfiguraatiossa verkkosovelluksessa",
+      "search": "Hae isäntäkonfiguraatiota, henkilöä tai tyyppiä",
+      "type": "Tyyppi",
+      "anyType": "Mikä tahansa tyyppi",
+      "started": "Aloitettu",
+      "anyTime": "Milloin tahansa",
+      "lastDays_one": "Viimeinen päivä",
+      "lastDays_other": "Viimeiset {{count}} päivää",
+      "person": "Henkilö",
+      "everyone": "Kaikki",
+      "mine": "Vain omat",
+      "more": "Näytä lisää",
+      "loadFailed": "Tallenteita ei voitu ladata"
+    },
+    "player": {
+      "loadFailed": "Tätä tallennetta ei voitu ladata",
+      "rustdesk": "RustDesk-tallenteita ei voi toistaa puhelimessa. Katso tallenne verkkosovelluksessa",
+      "position": "Aikajana",
+      "play": "Toista",
+      "pause": "Keskeytä",
+      "speed": "Nopeus {{value}}x",
+      "skipIdle": "Ohita tyhjät hetket"
     }
   }
 }

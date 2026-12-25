@@ -81,6 +81,7 @@ export function TabButtons({
     return (
       <TabButton
         key={name}
+        testID={`tab-${name}`}
         label={label}
         spoken={count ? t("shell.bottomBar.open", { label, count }) : undefined}
         icon={

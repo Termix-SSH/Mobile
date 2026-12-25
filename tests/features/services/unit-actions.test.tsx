@@ -2,6 +2,8 @@ import { act, renderHook } from "@testing-library/react-native";
 import type { ServicesBackend } from "@/features/services/backend/types";
 import { stateTone } from "@/features/services/state";
 import { useUnitActions } from "@/features/services/useUnitActions";
+import { ExecError } from "@/core/exec";
+import { toast } from "@/utils/toast";
 
 const mockConfirm = jest.fn();
 jest.mock("@/ui", () => ({ useConfirm: () => mockConfirm }));
@@ -33,6 +35,16 @@ test("stopping asks first and does nothing on no", async () => {
   await act(() => result.current.run("nginx.service", "stop"));
   expect(mockConfirm).toHaveBeenCalled();
   expect(action).not.toHaveBeenCalled();
+});
+
+test("a password prompt that was closed is no error, a refusal is", async () => {
+  const { action, result } = await setup();
+  action.mockRejectedValueOnce(new ExecError("cancelled", "Cancelled"));
+  await act(() => result.current.run("nginx.service", "start"));
+  expect(toast.error).not.toHaveBeenCalled();
+  action.mockRejectedValueOnce(new ExecError("sudo", "sudo said no"));
+  await act(() => result.current.run("nginx.service", "start"));
+  expect(toast.error).toHaveBeenCalledWith("sudo said no");
 });
 
 test("a unit's state picks its tone", () => {

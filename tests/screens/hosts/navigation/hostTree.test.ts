@@ -2,12 +2,14 @@ import {
   DEFAULT_FILTERS,
   applyFilters,
   buildHostTree,
+  collectFolderPaths,
   filterTreeByQuery,
   flattenTree,
   folderCountMap,
   folderCounts,
   folderLabel,
   reorderInFolder,
+  stepInFolder,
   sortHostTree,
 } from "@/screens/hosts/navigation/hostTree";
 import type { SSHHost } from "@/types";
@@ -135,6 +137,17 @@ describe("manual order and drag", () => {
     // Dropped where it was.
     expect(move(4, 4)).toBeNull();
   });
+
+  test("one step up or down does the same without a drag", () => {
+    const rows = flattenTree(tree, open);
+    expect(stepInFolder(rows, "h:1", -1)).toEqual([
+      { id: 3, sortOrder: 0 },
+      { id: 1, sortOrder: 1 },
+      { id: 2, sortOrder: 2 },
+    ]);
+    expect(stepInFolder(rows, "h:1", 1)).toBeNull();
+    expect(stepInFolder(rows, "h:3", -1)).toBeNull();
+  });
 });
 
 test("the folder count map matches counting each folder on its own", () => {
@@ -255,4 +268,18 @@ describe("sub-hosts", () => {
     // A sub-host can't leave its parent by dragging.
     expect(move(4, 5)).toBeNull();
   });
+});
+
+test("opening every folder of a search shows each hit", () => {
+  const tree = buildHostTree([
+    host(1, { name: "db", folder: "Prod / East" }),
+    host(2, { name: "web", folder: "Prod / West" }),
+  ]);
+  const found = filterTreeByQuery(tree, "db");
+  const rows = flattenTree(found, new Set(collectFolderPaths(found)));
+  expect(rows.map((r) => (r.kind === "host" ? r.host.name : null))).toEqual([
+    null,
+    null,
+    "db",
+  ]);
 });

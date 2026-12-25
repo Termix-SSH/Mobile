@@ -19,6 +19,12 @@
       "system": "Система",
       "light": "Светла",
       "dark": "Тъмна",
+      "midnight": "Midnight",
+      "black": "Black",
+      "githubDark": "GitHub тъмна",
+      "githubLight": "GitHub светла",
+      "gruvboxLight": "Gruvbox светла",
+      "solarizedLight": "Solarized светла",
       "highContrastDark": "Висок контраст, тъмна",
       "highContrastLight": "Висок контраст, светла",
       "colorblindDark": "За цветослепи, тъмна",
@@ -84,7 +90,9 @@
       "eachServerKeepsItsOwn": "Всеки сървър пази собствените си хостове, идентификационни данни и настройки на това {{deviceWord}}.",
       "signedIn": "Вписан",
       "signedOut": "Излязъл от профила",
-      "syncedCopy": "Синхронизирано копие"
+      "syncedCopy": "Синхронизирано копие",
+      "syncing": "Синхронизиране",
+      "offline": "Извън линия"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "Неуспешно запазване на пина",
@@ -108,7 +116,9 @@
       "issuedBy": "Издаден от: {{issuer}}",
       "validUntil": "Валиден до: {{value}}",
       "checkThatThisKeyMatches": "Проверете дали този ключ съвпада с този на вашия сървър, преди да го фиксирате.",
-      "pasteTheBase64Sha256Of": "Поставете base64 sha256 стойността на публичния ключ на сървъра, както я отпечатва openssl."
+      "pasteTheBase64Sha256Of": "Поставете base64 sha256 стойността на публичния ключ на сървъра, както я отпечатва openssl.",
+      "key": "Ключ: {{pin}}",
+      "selfSigned": "Самосигниран"
     },
     "proxySettings": {
       "proxySettingsSaved": "Настройките на прокси са запазени",
@@ -173,7 +183,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Вписване в Termix",
-      "faceUnlock": "отключване с лице"
+      "faceUnlock": "отключване с лице",
+      "fingerprint": "отпечатък"
     }
   },
   "api": {
@@ -196,7 +207,6 @@
       "conflictTheResourceAlreadyExists": "Конфликт. Ресурсът вече съществува или се използва.",
       "validationErrorPleaseCheckYour": "Грешка при валидирането. Моля, проверете въведените данни и опитайте отново.",
       "serverErrorOccurredPleaseTry": "Възникна грешка на сървъра. Моля, опитайте отново по-късно.",
-      "sslCertificateVerificationFailed": "Неуспешна проверка на SSL сертификата.",
       "networkErrorPleaseCheckYour": "Мрежова грешка. Моля, проверете връзката си и опитайте отново.",
       "failedTo": "Неуспешно извършване на {{operation}}",
       "unknownError": "Неизвестна грешка",
@@ -226,6 +236,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "Този сървър не показа ключа, към който е закрепен, така че страницата не беше отворена."
+    },
+    "sendFile": {
+      "tooBigForThisServer": "Файлове, по-големи от {{size}} MB, не могат да бъдат изпратени към сървър с клиентски сертификат или фиксиран ключ от това {{deviceWord}}."
     }
   },
   "data": {
@@ -284,6 +297,14 @@
       "needsRootForThis": "{{hostName}} изисква root достъп за това.",
       "itIsKeptUntilYou": "Тя се запазва, докато не затворите приложението."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "Парола за ключ",
+      "passphrase": "Парола",
+      "unlock": "Отключване",
+      "thatPassphraseWasWrong": "Паролата е грешна.",
+      "theKeyForIsLocked": "SSH ключът за {{hostName}} е заключен.",
+      "itIsKeptUntilYou": "Паролата се запазва, докато не затворите приложението, и никога не се съхранява."
+    },
     "run": {
       "theHostTookTooLong": "Хостът отне твърде много време, за да отговори",
       "connectionLost": "Връзката е прекъсната"
@@ -300,6 +321,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "Функцията {{id}} вече е регистрирана"
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "Свързване през сървъра",
+      "theCanTDoIt": "{{title}} работи само оттам, а не от това {{deviceWord}}."
     }
   },
   "core": {
@@ -415,12 +440,15 @@
       "connected": "Свързан",
       "reconnecting": "Повторно свързване",
       "failed": "Неуспешно",
-      "closed": "Затворен"
+      "closed": "Затворен",
+      "transfersRunning_one": "{{count}} трансфер",
+      "transfersRunning_other": "{{count}} трансфера"
     },
     "companionPane": {
       "resizeThePanel": "Промяна на размера на панела {{title}}"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "Не можахме да заредим хоста за този раздел. Опитайте отново",
       "close": "Затвори",
       "closeAllTabs": "Да се затворят всички {{count}} таба?",
       "everySessionEnds": "Всяка сесия приключва.",
@@ -540,6 +568,12 @@
     },
     "sideList": {
       "title": "Снипети и история"
+    },
+    "liveActivity": {
+      "session": "Сесия",
+      "transfers_one": "{{count}} трансфер",
+      "transfers_other": "{{count}} трансфера",
+      "paused": "На пауза. Отворете Termix, за да продължите"
     }
   },
   "shortcuts": {
@@ -675,7 +709,8 @@
       "typedInputIsOver64": "Въведеният текст е над 64 KB, най-старата част беше изпусната",
       "appInTheBackground": "Приложението е във фонов режим",
       "appInTheForeground": "Приложението е в преден план",
-      "thisConnectionCanTRun": "Тази връзка не може да изпълнява команди"
+      "thisConnectionCanTRun": "Тази връзка не може да изпълнява команди",
+      "theServerSignsIn": "{{title}} работи само през сървъра на Termix, затова се извършва това свързване"
     },
     "errors": {
       "checkTheAddressAndPort": "Проверете адреса и порта, както и дали сървърът може да достигне до хоста.",
@@ -707,15 +742,19 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "SSH агент",
-        "thisHostSignsInWith": "Този хост се вписва с \"{{authType}}\", което изисква Termix сървър. Свържете такъв, за да се свържете.",
-        "thisHostUsesA1password": "Този хост използва препратка към 1Password, което изисква Termix сървър с Secret Sources. Свържете такъв и свържете този хост чрез него.",
+        "thisHostSignsInWith": "Този хост използва вход, който само сървър на Termix може да осъществи. Свържете такъв и се свържете с този хост чрез него.",
         "signInWithFirstOpen": "Първо се впишете с {{title}}. Отворете терминал към този хост веднъж, след което опитайте отново.",
         "theSignInAndThe": "вписването и сертификатът се намират на сървъра",
         "theHasNoSshAgent": "{{deviceWord}} няма SSH агент",
-        "needsATermixServerBecause": "{{title}} изисква Termix сървър, защото {{why}}. Свържете такъв и свържете този хост чрез него."
+        "needsATermixServerBecause": "{{title}} изисква Termix сървър, защото {{why}}. Свържете такъв и свържете този хост чрез него.",
+        "sshCertificate": "SSH сертификат",
+        "thisSignIn": "Този вход",
+        "aSecretManager": "Вход чрез мениджър на тайни",
+        "thisHostUsesASecret": "Данните за вход за този хост се съхраняват в мениджър на тайни, който само сървър на Termix може да прочете. Свържете такъв и се свържете с този хост чрез него."
       },
       "chain": {
-        "aJumpHostOfThis": "Междинният хост на този хост вече не съществува."
+        "aJumpHostOfThis": "Междинният хост на този хост вече не съществува.",
+        "theHostDidNotAnswer": "Хостът прие връзката, но не отговори"
       },
       "localShell": {
         "theConnectionWasCut": "Връзката беше прекъсната",
@@ -738,7 +777,14 @@
       "theHostsOnThisAre": "Хостовете на това {{deviceWord}} все още не са отворени.",
       "thisServerSHostsAre": "Хостове на този сървър не са налични на това {{deviceWord}}. Включете синхронизацията на сървъра, за да се свързвате от {{deviceWord}}.",
       "resolve": {
-        "theSavedLoginIsNot": "Запазеното влизане за този хост не е на това {{deviceWord}}, така че само сървърът може да влезе"
+        "theSavedLoginIsNot": "Запазеното влизане за този хост не е на това {{deviceWord}}, така че само сървърът може да влезе",
+        "theSavedLogin": "Запазените данни за вход",
+        "cloudflareTunnel": "Cloudflare Tunnel",
+        "thisHostIsBehindACloudflare": "Този хост е зад Cloudflare Tunnel, който може да бъде отворен само от Termix сървър. Свържете такъв и се свържете с този хост чрез него."
+      },
+      "warpgateNeedsABrowser": "Warpgate изисква вход през браузър, който това {{deviceWord}} осъществява само в терминал. Свържете този хост през сървър на Termix за тази цел.",
+      "passphrase": {
+        "theKeyIsLocked": "SSH ключът е заключен и не е предоставена парола"
       }
     },
     "origin": {
@@ -761,7 +807,8 @@
       "needsToUseIt": "{{title}} изисква {{what}}. {{how}}, за да го използвате.",
       "needsWhichThisHostCan": "{{title}} изисква {{what}}, което този хост не може да използва в момента.",
       "thisDevice": "Това {{deviceWord}}",
-      "automatic": "Автоматично"
+      "automatic": "Автоматично",
+      "onlyWorksThroughTheServer": "{{title}} работи само през сървъра на Termix. {{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "Излезли сте от този сървър. Влезте, за да се свързвате през него.",
@@ -808,7 +855,8 @@
       "connected": "Свързан",
       "retrying": "Повторен опит",
       "waiting": "Изчакване",
-      "failed": "Неуспешно"
+      "failed": "Неуспешно",
+      "starting": "Стартиране"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Все още няма тунели. Добавете такъв, за да пренасочите порт от крайния хост към този хост.",
@@ -906,7 +954,31 @@
       "failedToLoadLogs": "Грешка при зареждане на логовете",
       "failedToLoadStats": "Грешка при зареждане на статистиката",
       "noOutput": "(няма изход)",
-      "io": "Трафик"
+      "io": "Трафик",
+      "details": "Подробности",
+      "container": "Контейнер",
+      "image": "Образ",
+      "id": "ID",
+      "command": "Команда",
+      "user": "Потребител",
+      "workingFolder": "Работна директория",
+      "restartPolicy": "Политика за рестарт",
+      "created": "Създаден",
+      "started": "Стартиран",
+      "stopped": "Спрен",
+      "exitCode": "Код за изход",
+      "restarts": "Рестартирания",
+      "problem": "Проблем",
+      "ports": "Портове",
+      "anyPort": "Всеки свободен порт",
+      "volumes": "Томове",
+      "readOnly": "само за четене",
+      "networks": "Мрежи",
+      "environment": "Околна среда",
+      "showValues": "Покажи стойности",
+      "hideValues": "Скрий стойности",
+      "labels": "Етикети",
+      "failedToLoadDetails": "Грешка при зареждане на подробностите"
     },
     "docker": "Docker",
     "connectingToDocker": "Свързване с Docker...",
@@ -1015,7 +1087,9 @@
       "useFileBackend": {
         "canTConnect": "Не може да се свърже.",
         "couldNotSaveHowThis": "Не може да се запази начинът, по който този хост се свързва",
-        "thisWayCanTOpen": "По този начин не може да се отварят файлове"
+        "thisWayCanTOpen": "По този начин не може да се отварят файлове",
+        "remoteRefused": "Не може да се отвори {{name}} чрез {{protocol}}.",
+        "remoteRefusedHint": "Проверете адреса, порта и данните за вход на хоста. Сървърът на Termix се свързва с него, а не това {{deviceWord}}."
       }
     },
     "destinationPicker": {
@@ -1093,7 +1167,6 @@
       "discardChanges": "Да се отхвърлят промените?",
       "hasChangesThatAreNot": "{{name}} има промени, които не са запазени.",
       "discard": "Отхвърли",
-      "readOnly": "{{path}} | само за четене",
       "find": "Търси",
       "smallerText": "По-малък текст",
       "biggerText": "По-голям текст",
@@ -1155,7 +1228,10 @@
       "files": "Файлове",
       "browseEditAndMoveFiles": "Преглеждай, редактирай и премествай файлове",
       "files2": "ФАЙЛОВЕ",
-      "fileManagerAndTransfers": "Файлов мениджър и трансфери"
+      "fileManagerAndTransfers": "Файлов мениджър и трансфери",
+      "filesOver": "Файлове чрез {{protocol}}",
+      "filesThroughTheServer": "Файлове, през сървъра на Termix",
+      "needsAServer": "FTP, WebDAV и SMB работят през сървър на Termix. Свържете сървър, за да отворите тези файлове."
     },
     "transfers": {
       "manager": {
@@ -1224,6 +1300,27 @@
       "home": "Домашна папка",
       "root": "Корен",
       "usedBefore": "Използвани преди"
+    },
+    "remoteSection": {
+      "security": "Шифроване",
+      "securityNone": "Няма",
+      "securityExplicit": "Изричен TLS (FTPS)",
+      "securityImplicit": "Неявен TLS (FTPS)",
+      "useHttps": "Използване на HTTPS",
+      "path": "Път",
+      "pathHint": "Къде се намира WebDAV на сървъра. Оставете празно за корена.",
+      "share": "Споделяне",
+      "shareHint": "Оставете празно, за да се изброят всички споделяния.",
+      "domain": "Домейн",
+      "selfSigned": "Разрешаване на самоподписан сертификат",
+      "selfSignedHint": "Пропуска проверката на сертификата за този хост",
+      "port": "Порт",
+      "savedLogin": "Вход с запазени данни, избрани в уеб приложението.",
+      "noLogin": "Не са необходими данни за вход",
+      "username": "Потребителско име",
+      "password": "Парола",
+      "unchangedIfBlank": "Не се променя, ако е празно",
+      "throughServer": "Сървърът на Termix отваря тези файлове, а не това {{deviceWord}}."
     }
   },
   "homepage": {
@@ -1538,7 +1635,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "Завършено",
       "rejected": "Отхвърлено",
       "approvals": "Одобрения",
       "nothingIsWaiting": "Няма нищо в очакване",
@@ -1590,7 +1686,6 @@
       "undo": "Отмени",
       "cancelled": "Отменено",
       "itAlreadyFinished": "Вече е приключило",
-      "done": "Завършено",
       "runHistory": "История на изпълненията",
       "nothingHasRunYet": "Все още нищо не е изпълнено",
       "dryRun": "Тестване",
@@ -1656,6 +1751,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "Потребителско име",
+      "usernameOptional": "Потребителско име (по избор)",
       "password": "Парола",
       "unchangedIfBlank": "Не се променя, ако е празно",
       "port": "Порт",
@@ -1813,7 +1910,6 @@
       "mainPid": "Основен PID",
       "activeSince": "Активна от",
       "unitFile": "Файл на единицата",
-      "notSet": "[не е зададено]",
       "description": "Описание",
       "memory": "Памет",
       "restarts": "Рестартирания",
@@ -1914,7 +2010,8 @@
       "thatIsNotAValid": "Това не е валиден JSON файл",
       "theFileNeedsASnippets": "Файлът трябва да съдържа списък със снипети или папки",
       "snippetNameAndContentAre": "Снипет {{value}}: името и съдържанието са задължителни",
-      "folder": "Папка {{name}}: {{value}}"
+      "folder": "Папка {{name}}: {{value}}",
+      "summary": "{{imported}} добавени, {{updated}} актуализирани, {{skipped}} пропуснати, {{failed}} неуспешни"
     }
   },
   "terminal": {
@@ -1949,6 +2046,8 @@
         "typeWithoutRunning": "Въвеждане без изпълнение",
         "copy": "Копиране",
         "delete": "Изтриване",
+        "couldNotClear": "Не можахме да изчистим историята",
+        "couldNotDelete": "Не можахме да изтрием командата",
         "historyCleared": "Историята е изчистена",
         "copied": "Копирано"
       },
@@ -2002,6 +2101,9 @@
         "row": "Ред",
         "keys": "Клавиши",
         "sendsAKeyCode": "Изпраща код на клавиш",
+        "key": "Ключ {{name}}",
+        "types": "Видове {{text}}",
+        "runs": "Изпълнения {{text}}",
         "stickyModifier": "Лепкав модификатор",
         "appAction": "Действие на приложението",
         "tmuxPrefixThen": "tmux префикс, след това {{value}}"
@@ -2020,6 +2122,8 @@
         "cancel": "Отказ",
         "remove2": "Премахване",
         "dragToReorder": "Плъзнете за преподреждане",
+        "moveUp": "Премести нагоре",
+        "moveDown": "Премести надолу",
         "rowName": "Име на реда",
         "groupName": "Име на групата",
         "add": "Добавяне",
@@ -2117,6 +2221,23 @@
       "asksNoMoreOnThis": "Вече няма да пита за това на това {{deviceWord}}. Можете да го изключите в раздела Терминал на хоста.",
       "notNow": "Не сега"
     },
+    "agentKeySheet": {
+      "title": "Разрешавате ли използването на вашия SSH ключ?",
+      "description": "{{host}} иска да подпише с ключа, който сте му препратили.",
+      "key": "Ключ",
+      "usedFor": "Използва се за",
+      "login": "Влизане като {{username}} на друг сървър",
+      "hostKey": "Ключ на този сървър: {{key}}",
+      "data": "Подписване на данни за {{namespace}}",
+      "unknown": "Неизвестно, заявката не може да бъде прочетена",
+      "timeout_one": "Отказано без отговор в рамките на {{count}} секунда.",
+      "timeout_other": "Отказано без отговор в рамките на {{count}} секунди.",
+      "waiting": "{{host}} иска да използва вашия SSH ключ. Отворете терминала му, за да отговорите.",
+      "once": "Разреши веднъж",
+      "session": "Разреши за тази сесия",
+      "sessionHint": "Няма да пита отново, докато сесията приключи.",
+      "refuse": "Откажи"
+    },
     "register": {
       "terminal": "Терминал",
       "terminalAndKeepalive": "Терминал и keepalive",
@@ -2207,7 +2328,9 @@
     "theServerSessionEndedThis": "Сесията на сървъра приключи. Това е нов шел.",
     "termixWasClosedSoThe": "Termix беше затворен, така че старият шел приключи. Това е нов шел.",
     "theConnectionDroppedAndThe": "Връзката прекъсна и старият шел приключи. Това е нов шел.",
-    "disconnectedFrom": "Прекъсната връзка с {{hostName}}"
+    "disconnectedFrom": "Прекъсната връзка с {{hostName}}",
+    "tmuxNotInstalled": "tmux не е инсталиран на този хост",
+    "noTmuxWindows": "Не са намерени tmux прозорци"
   },
   "totp": {
     "register": {
@@ -2411,7 +2534,9 @@
       "none": "Няма",
       "signsInWithInYour": "Вписва се с {{title}} в браузъра ви през Termix сървъра. Свържете този хост през сървъра.",
       "needsATermixServerLink": "{{title}} изисква Termix сървър. Свържете такъв, за да използвате това вписване.",
-      "isOffOnThisServer": "{{title}} е изключен на този сървър. Този хост запазва настройката си за вписване."
+      "isOffOnThisServer": "{{title}} е изключен на този сървър. Този хост запазва настройката си за вписване.",
+      "sshCertificate": "SSH сертификат",
+      "certificateProfile": "Профил на сертификат"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "Не може да се заредят идентификационните данни",
@@ -2524,7 +2649,8 @@
         "sudoPassword": "Парола за sudo",
         "typedIntoSudoPromptsWhen": "Въвежда се в промптите за sudo, когато секцията „Терминал“ е активирана",
         "notSet": "Не е зададено",
-        "thisServer": "този сървър"
+        "thisServer": "този сървър",
+        "lookedUpByTheServer": "Сървърът търси това в мениджър на тайни"
       },
       "colorIconField": {
         "color": "Цвят",
@@ -2658,6 +2784,7 @@
     "couldNotPinTheHost": "Неуспешно закачане на хоста",
     "deleted": "Изтрит {{name}}",
     "failedToDeleteHost": "Неуспешно изтриване на хост",
+    "copyName": "{{name}} (копия)",
     "cloned": "Клониран {{name}}",
     "failedToCloneHost": "Неуспешно клониране на хост",
     "reorderWorksWithTheDefault": "Преподреждането работи само при сортиране по подразбиране и без търсене или филтър",
@@ -2712,6 +2839,8 @@
         "opensTheTerminalHoldFor": "Отваря терминала. Дръжте за повече.",
         "shared": "Споделен",
         "drag": "Плъзгане на {{name}}",
+        "moveUp": "Премести {{name}} нагоре",
+        "moveDown": "Премести {{name}} надолу",
         "showSubHosts_one": "Показване на {{count}} подхост на {{name}}",
         "showSubHosts_other": "Показване на {{count}} подхоста на {{name}}",
         "hideSubHosts_one": "Скриване на {{count}} подхост на {{name}}",
@@ -2791,7 +2920,11 @@
     "pinnedDone": "Закачено",
     "unpinnedDone": "Откачено",
     "deletedDone": "Изтрито",
-    "filters": "Филтри и тагове"
+    "filters": "Филтри и тагове",
+    "scanAHostCode": "Сканиране на код на хост",
+    "notAHostCode": "Това не е код на хост",
+    "filledFromALink": "Попълнено от връзка. Проверете го, преди да запазите",
+    "closeTheOpenFormFirst": "Първо затворете отворената форма, след това отворете връзката отново"
   },
   "link": {
     "accountSteps": {
@@ -2925,6 +3058,12 @@
       "couldNotOpenThatHost": "Не може да се отвори този хост",
       "noHostWithIdOn": "Няма хост с id {{hostId}} на {{account}}.",
       "isnTLinkedInThe": "{{value}} все още не е свързан в приложението."
+    },
+    "hostLinks": {
+      "unreadable": "Не може да се прочете тази връзка",
+      "connectTo": "Да се свържете с {{name}}?",
+      "linkAsks": "Връзка иска да отвори {{protocol}} към {{target}}.",
+      "connect": "Свързване"
     }
   },
   "notifications": {
@@ -3037,7 +3176,8 @@
       "yyyyMmDd": "ГГГГ/ММ/ДД",
       "yearMonthDay": "Година / Месец / Ден",
       "admin": "Администратор",
-      "never": "никога"
+      "never": "никога",
+      "notADate": "Това не е дата"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Поддържане на сесиите активни",
@@ -3086,7 +3226,8 @@
         "toReview": "за преглед: {{count}}",
         "synced": "Синхронизирано",
         "syncing": "Синхронизиране",
-        "offline": "Извън линия"
+        "offline": "Извън линия",
+        "openWebApp": "Отвори"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Споделяне на анонимна статистика за използване",
@@ -3153,7 +3294,8 @@
         "newPin": "Нов PIN код",
         "chooseANew4Digit": "Изберете нов 4-цифрен PIN код.",
         "confirmNewPin": "Потвърждаване на новия PIN код",
-        "enterTheNewPinAgain": "Въведете новия PIN код отново."
+        "enterTheNewPinAgain": "Въведете новия PIN код отново.",
+        "setAPin": "Задайте PIN код"
       },
       "widgetsControl": {
         "homeScreenWidgets": "Виджети на началния екран",
@@ -3168,6 +3310,16 @@
         "showSavedCommandsOnThe": "Показване на запазените команди на началния екран",
         "showCommandPreview": "Показване на преглед на командата",
         "showTheFirstLineOf": "Показване на първия ред от всяка команда"
+      },
+      "systemControl": {
+        "liveActivity": "Live Activity",
+        "liveActivityHint": "Отворени сесии и файлови трансфери на екрана за заключване и Dynamic Island",
+        "spotlight": "Хостове в търсенето",
+        "spotlightHint": "Намиране на хостове по име, адрес или таг в търсенето на iPhone",
+        "namesWithLock": "Имена на хостове при включена App Lock",
+        "namesWithLockHint": "Изключването крие имената от екрана за заключване и хостовете от търсенето",
+        "runsWithoutAsking": "Shortcuts го стартират без питане",
+        "askAgain": "Питай отново"
       }
     },
     "fileSettings": {
@@ -3352,7 +3504,13 @@
         "logs": "Журнали",
         "latestLinesFromThisRun": "Последни редове от текущото изпълнение, за съобщения за грешки",
         "pushNotifications": "Push известия",
-        "pushNotificationsDescription": "Известия от вашите сървъри на този телефон"
+        "pushNotificationsDescription": "Известия от вашите сървъри на този телефон",
+        "keepScreenOn": "Поддържане на екрана включен",
+        "keepScreenOnDescription": "Докато сесията е отворена. Използва повече батерия",
+        "outsideTheApp": "Извън приложението",
+        "outsideTheAppHint": "Live Activity, търсене и Shortcuts",
+        "webApp": "Уеб приложение",
+        "webAppHint": "Потребители, правила за известия, плъгини и настройки на сървъра"
       },
       "sections": {
         "accountsAndSync": "Акаунти и синхронизация",
@@ -3485,7 +3643,8 @@
       "waitingToSync": "Изчакване за синхронизиране",
       "synced": "Синхронизирано",
       "syncing": "Синхронизиране",
-      "offline": "Извън линия"
+      "offline": "Извън линия",
+      "hoursAgo": "преди {{value}} ч"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3591,7 +3750,8 @@
       "n2faIsEnabled": "2FA е активиран",
       "n2faIsNotEnabled": "2FA не е активиран",
       "code": "Код",
-      "copySecret": "Копиране на тайна"
+      "copySecret": "Копиране на тайна",
+      "couldNotLoad": "Не можа да се провери автентикацията с два фактора"
     },
     "language": {
       "label": "Език",
@@ -3691,6 +3851,10 @@
     "unpinFromSidebar": "Откачи от страничната лента"
   },
   "ui": {
+    "longRows": {
+      "more_one": "Покажи още {{count}}",
+      "more_other": "Покажи още {{count}}"
+    },
     "spinner": {
       "loading": "Зареждане"
     },
@@ -3745,10 +3909,14 @@
       "thatPassphraseDoesnTOpen": "Тази парола не отваря този ключ.",
       "thisDoesnTLookLike": "Това не изглежда като частен ключ.",
       "loadedAndChangedItTo": "Зареден е {{name}} и е променен на формат OpenSSH",
-      "loadedItNeedsItsPassphrase": "Зареден е {{name}}. Нуждае се от паролата си, за да се свърже"
+      "loadedItNeedsItsPassphrase": "Зареден е {{name}}. Нуждае се от паролата си, за да се свърже",
+      "loaded": "Зареден {{name}}"
     },
     "ago": {
-      "justNow": "току-що"
+      "justNow": "току-що",
+      "minutesAgo": "преди {{value}} мин",
+      "hoursAgo": "преди {{value}} ч",
+      "daysAgo": "преди {{value}} д"
     }
   },
   "widgets": {
@@ -3762,14 +3930,23 @@
       "loadingHosts": "Зареждане на хостовете…",
       "noHostsAvailable": "Няма налични хостове",
       "addAHostInTermix": "Добавете хост в Termix, за да изпълнявате фрагменти от началния екран.",
-      "lastUsed": "Последно използван",
-      "failedToRunSnippet": "Неуспешно изпълнение на фрагмент"
+      "lastUsed": "Последно използван"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "Този фрагмент вече не съществува.",
       "couldNotOpenThatSnippet": "Не можахме да отворим този фрагмент.",
       "thatHostNoLongerExists": "Този хост вече не съществува.",
       "couldNotOpenThatHost": "Не може да се отвори този хост."
+    },
+    "systemRequests": {
+      "title": "Да се стартира \"{{name}}\"?",
+      "description": "Една shortcut иска да го стартира на {{host}}.",
+      "runOnce": "Стартирай веднъж",
+      "always": "Винаги стартирай този snippet",
+      "alwaysHint": "Shortcuts няма да пита отново, докато командата не се промени. Можете да го промените в Настройки, Раздел \"Външни\".",
+      "dontRun": "Не стартирай",
+      "notAllowed": "Не е разрешено да се стартира.",
+      "asksForValues": "Този snippet изисква стойности. Стартирайте го в Termix вместо това."
     }
   },
   "app": {
@@ -3881,6 +4058,45 @@
       "noServers": "Свържете сървър, за да получавате неговите известия тук.",
       "pushHint": "Известията се изпращат чрез Expo и Apple или Google, с техните заглавия и текст. Изберете кои от тях в правилата за Alerts на сървъра.",
       "pollHint": "Тази версия няма Google услуги, така че Termix проверява за нови известия във фонов режим, приблизително на всеки 15 минути."
+    }
+  },
+  "sessionRecording": {
+    "title": "Записи",
+    "description": "Гледайте записани сесии от вашия сървър",
+    "types": {
+      "local": "Локален терминал",
+      "serial": "Сериен"
+    },
+    "list": {
+      "noHost": "Няма хост",
+      "live": "На живо",
+      "onHold": "На изчакване",
+      "hostNotOnServer": "Този хост не е на сървъра",
+      "retry": "Опитайте отново",
+      "noMatches": "Няма съвпадащи записи",
+      "empty": "Все още няма записи",
+      "emptyHint": "Включете запис за хост в неговите настройки в уеб приложението",
+      "search": "Търсене на хост, потребител или тип",
+      "type": "Тип",
+      "anyType": "Всеки тип",
+      "started": "Стартиран",
+      "anyTime": "По всяко време",
+      "lastDays_one": "Последния ден",
+      "lastDays_other": "Последните {{count}} дни",
+      "person": "Потребител",
+      "everyone": "Всички",
+      "mine": "Само моите",
+      "more": "Покажи още",
+      "loadFailed": "Не можаха да се заредят записите"
+    },
+    "player": {
+      "loadFailed": "Не можа да се зареди този запис",
+      "rustdesk": "Записите от RustDesk не могат да се възпроизвеждат на телефона. Гледайте ги в уеб приложението",
+      "position": "Позиция",
+      "play": "Възпроизвеждане",
+      "pause": "Пауза",
+      "speed": "Скорост {{value}}x",
+      "skipIdle": "Пропускане на неактивни периоди"
     }
   }
 }

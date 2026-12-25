@@ -6,6 +6,7 @@ const TITLES: Record<SettingsCardId, string> = {
   theme: t("settings.schema.cards.theme"),
   text: t("settings.schema.cards.textAndLayout"),
   widgets: t("settings.schema.items.homeScreenWidgets"),
+  system: t("settings.schema.items.outsideTheApp"),
   usage: t("settings.schema.cards.usage"),
 };
 

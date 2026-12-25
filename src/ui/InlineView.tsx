@@ -22,21 +22,18 @@ export function InlineView({
   onClose,
   title,
   subtitle,
-  icon,
   actions,
   header,
   footer,
   onBeforeClose,
   scroll = true,
   bare = false,
-  safeTop,
   children,
 }: {
   open: boolean;
   onClose: () => void;
   title?: React.ReactNode;
   subtitle?: string;
-  icon?: React.ReactNode;
   /** Buttons on the right of the header. */
   actions?: React.ReactNode;
   /** In place of the whole header row, like a FormHeader. */
@@ -48,8 +45,6 @@ export function InlineView({
   scroll?: boolean;
   /** Draw children edge to edge, for views with their own layout. */
   bare?: boolean;
-  /** Pad for the status bar. By default only when the parent does not. */
-  safeTop?: boolean;
   children: React.ReactNode;
 }) {
   const { isWide } = useWindowInfo();
@@ -87,7 +82,7 @@ export function InlineView({
           StyleSheet.absoluteFill,
           {
             zIndex: 50,
-            paddingTop: (safeTop ?? true) ? topInset : 0,
+            paddingTop: topInset,
             paddingLeft: side.left,
             paddingRight: side.right,
           },
@@ -103,7 +98,6 @@ export function InlineView({
             <ViewHeader
               title={title}
               subtitle={subtitle}
-              icon={icon}
               onBack={() => void requestClose()}
               actions={actions}
             />

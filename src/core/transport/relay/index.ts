@@ -1,4 +1,5 @@
 import type { AccountClient } from "@/core/api/AccountClient";
+import { withoutSecretRefs } from "@/core/secret-refs";
 import { serverHostConfig } from "@/core/sync/host-ids";
 import type { Transport } from "../types";
 import { RelayShell } from "./RelayShell";
@@ -9,7 +10,7 @@ export function createRelayTransport(client: AccountClient): Transport {
   return {
     kind: "relay",
     // Whether the server runs a feature's plugin is checked by the registry.
-    provides: ["shell", "server", "guacd"],
+    provides: ["shell", "server", "display"],
     get available() {
       return client.isAuthenticated();
     },
@@ -23,7 +24,7 @@ export function createRelayTransport(client: AccountClient): Transport {
         ...options,
         client,
         prepareHostConfig: (config) =>
-          serverHostConfig(client.accountId, config),
+          serverHostConfig(client.accountId, withoutSecretRefs(config)),
       }),
   };
 }

@@ -98,4 +98,56 @@ class ImeShadowTest {
     assertFalse(ImeShadow.needsPreedit("hello", cjkKeyboard = false))
     assertFalse(ImeShadow.needsPreedit("héllo", cjkKeyboard = false))
   }
+
+  @Test
+  fun aSuggestionReplacesTheWordAtTheCursor() {
+    val ime = ImeShadow()
+    ime.commit("ls ")
+    ime.commit("donwloads")
+    ime.composeRegion(3, 12, 256)
+    assertTrue(ime.hasComposing())
+    assertEquals(3..12, ime.composingRange(256))
+    assertEquals(Edit(7, "wnloads"), ime.commit("downloads"))
+    assertEquals("ls downloads", ime.textBeforeCursor(256))
+  }
+
+  @Test
+  fun takingAWordBackAndLeavingItSendsNothing() {
+    val ime = ImeShadow()
+    ime.commit("cat")
+    ime.composeRegion(0, 3, 256)
+    assertEquals(Edit.NONE, ime.finishComposing())
+    assertEquals("cat", ime.textBeforeCursor(256))
+  }
+
+  @Test
+  fun aRegionCountsFromWhatTheKeyboardCanRead() {
+    val ime = ImeShadow()
+    ime.commit("0123456789")
+    // The keyboard sees "456789".
+    ime.composeRegion(4, 6, 6)
+    assertEquals(Edit(1, "x"), ime.commit("8x"))
+    assertEquals("012345678x", ime.textBeforeCursor(256))
+  }
+
+  @Test
+  fun aRegionAwayFromTheCursorIsLeftAlone() {
+    val ime = ImeShadow()
+    ime.commit("one two")
+    ime.composeRegion(0, 3, 256)
+    assertFalse(ime.hasComposing())
+    ime.reset()
+    ime.composeRegion(0, 3, 256)
+    assertFalse(ime.hasComposing())
+  }
+
+  @Test
+  fun aKeyFromTheKeyRowStartsANewWord() {
+    val ime = ImeShadow()
+    ime.setComposing("cd do", holdBack = false)
+    ime.reset()
+    assertFalse(ime.hasComposing())
+    assertEquals(null, ime.composingRange(256))
+    assertEquals(Edit(0, "x"), ime.setComposing("x", holdBack = false))
+  }
 }

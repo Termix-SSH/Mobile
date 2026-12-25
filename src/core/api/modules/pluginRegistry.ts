@@ -47,5 +47,3 @@ export function createPluginRegistryApi(c: AccountClient) {
 
   return { notes };
 }
-
-export type PluginRegistryApi = ReturnType<typeof createPluginRegistryApi>;

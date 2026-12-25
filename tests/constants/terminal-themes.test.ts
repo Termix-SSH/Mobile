@@ -1,18 +1,4 @@
-import fs from "node:fs";
-import path from "node:path";
 import { TERMINAL_THEMES } from "@/constants/terminal-themes";
-
-const plugin = path.join(
-  __dirname,
-  "../../../Plugins/Plugin-SSH-Terminal/src/frontend/look/terminal-themes.ts",
-);
-
-// Only the TERMINAL_THEMES literal, without spacing, so formatting can't differ.
-function themesBlock(source: string) {
-  const start = source.indexOf("export const TERMINAL_THEMES");
-  const end = source.indexOf("\n};\n", start);
-  return source.slice(start, end).replace(/\s+/g, "");
-}
 
 test("every theme has a name and all 16 colors", () => {
   for (const theme of Object.values(TERMINAL_THEMES)) {
@@ -42,13 +28,34 @@ test("every theme has a name and all 16 colors", () => {
   }
 });
 
-const ownTest = fs.existsSync(plugin) ? test : test.skip;
+test("white text is not white on the light background", () => {
+  const { background, white, brightWhite } = TERMINAL_THEMES.termixLight.colors;
+  expect(background).toBe("#ffffff");
+  // About 4.5 to 1 or better against the background.
+  for (const color of [white, brightWhite])
+    expect(parseInt(color!.slice(1, 3), 16)).toBeLessThan(0x78);
+});
 
-// The plugin sits next to the app in the workspace, not in CI.
-ownTest("the themes match Plugin-SSH-Terminal", () => {
-  const own = fs.readFileSync(
-    path.join(__dirname, "../../src/constants/terminal-themes.ts"),
-    "utf8",
-  );
-  expect(themesBlock(own)).toBe(themesBlock(fs.readFileSync(plugin, "utf8")));
+test("text colors are readable on the light background", () => {
+  const colors = TERMINAL_THEMES.termixLight.colors;
+  const luminance = (hex: string) => {
+    const [r, g, b] = [1, 3, 5].map((at) => {
+      const c = parseInt(hex.slice(at, at + 2), 16) / 255;
+      return c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+    });
+    return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+  };
+  for (const name of [
+    "Red",
+    "Green",
+    "Yellow",
+    "Blue",
+    "Magenta",
+    "Cyan",
+  ] as const)
+    for (const key of [
+      name.toLowerCase() as Lowercase<typeof name>,
+      `bright${name}`,
+    ] as const)
+      expect(1.05 / (luminance(colors[key]!) + 0.05)).toBeGreaterThan(3);
 });

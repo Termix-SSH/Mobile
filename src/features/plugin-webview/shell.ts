@@ -10,6 +10,7 @@ import { toast } from "@/utils/toast";
 import { openTab as openAppTab } from "@/screens/shell/navigate";
 import { deviceWord } from "@/utils/device-word";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 export interface FrameShellDeps {
   client: AccountClient;
@@ -96,19 +97,24 @@ export function handleShellCall(
     toast.error(t("pluginWebview.shell.theAppCanTOpen"));
   };
 
+  const failed = (e: unknown) => {
+    toast.error(toUserMessage(e, t("pluginWebview.shell.theAppCanTOpen")));
+  };
+
   switch (call) {
     case "openTab":
-      void openTab(args[0], args[1], args[2]);
+      openTab(args[0], args[1], args[2]).catch(failed);
       break;
     case "openSingletonTab":
       if (ownView(args[0])?.host === false) {
         openPluginScreen(client.accountId, plugin.id, String(args[0]));
       } else {
-        void openTab(null, args[0], args[1]);
+        openTab(null, args[0], args[1]).catch(failed);
       }
       break;
-    case "connectHost":
-      void findHost(client, args[0]).then((host) => {
+    case "connectHost": {
+      const open = async () => {
+        const host = await findHost(client, args[0]);
         if (!host) {
           toast.error(
             t("pluginWebview.shell.thatHostIsNotOn2", { deviceWord }),
@@ -119,9 +125,11 @@ export function handleShellCall(
           typeof args[1] === "string"
             ? features.sessionTabForServerType(args[1])?.tab.type
             : undefined;
-        void deps.navigateToSessions(host, appType);
-      });
+        await deps.navigateToSessions(host, appType);
+      };
+      open().catch(failed);
       break;
+    }
     case "closeTab":
       deps.close();
       break;

@@ -26,6 +26,7 @@ import { Toaster } from "@/ui/Toast";
 import { ConfirmProvider } from "@/ui/Confirm";
 import { useReduceMotion } from "@/ui/motion";
 import { SudoPromptHost } from "@/screens/exec/SudoPromptHost";
+import { PassphrasePromptHost } from "@/screens/exec/PassphrasePromptHost";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { WindowSizeRoot } from "@/utils/window-class";
 import { useFonts } from "expo-font";
@@ -34,6 +35,8 @@ import { FONT_MAP } from "@/constants/fonts";
 import "../global.css";
 import UpdateRequired from "@/screens/authentication/UpdateRequired";
 import {
+  SystemRequests,
+  useSystemFeatures,
   WidgetDeepLinkHost,
   usePowerWidgetSync,
   useWidgetSync,
@@ -44,6 +47,7 @@ import { registerBuiltInFeatures } from "@/features";
 import { usePluginFrameFeatures } from "@/features/plugin-webview/register";
 import { AccountSwitcher } from "@/screens/accounts/AccountSwitcher";
 import { ProxyGateHost } from "@/screens/accounts/ProxyGateHost";
+import { HostLinks } from "@/screens/links/HostLinks";
 import { OpenLinkHost } from "@/screens/links/OpenLinkHost";
 import { ShortcutSheet } from "@/screens/shortcuts/ShortcutSheet";
 import { useAppShortcuts } from "@/core/shortcuts/useAppShortcuts";
@@ -57,6 +61,7 @@ import "@/core/sync/background";
 // Same for the F-Droid alert check.
 import "@/core/push/poll";
 import { usePushNotifications } from "@/core/push/usePushNotifications";
+import { KeepScreenOn } from "@/screens/sessions/KeepScreenOn";
 import { t } from "@/i18n";
 
 registerBuiltInFeatures();
@@ -83,6 +88,7 @@ function RootLayoutContent() {
   usePluginFrameFeatures();
   useAppShortcuts();
   useWidgetSync();
+  useSystemFeatures();
   usePowerWidgetSync();
   usePushNotifications(!isLoading);
 
@@ -131,7 +137,10 @@ function RootLayoutContent() {
           sheet. Mounted here so it is active for the whole session, including
           cold starts from a widget. */}
       <WidgetDeepLinkHost />
+      <SystemRequests />
       <OpenLinkHost />
+      <HostLinks />
+      <KeepScreenOn />
       {SHOWCASE ? <ShowcaseHost /> : null}
       <CommandPalette />
       <ShortcutSheet />
@@ -220,6 +229,7 @@ export default function RootLayout() {
                             <RootLayoutContent />
                           </ConfirmProvider>
                           <SudoPromptHost />
+                          <PassphrasePromptHost />
                           {/* Store shots never show toasts. */}
                           {SHOWCASE ? null : <Toaster />}
                         </KeyPrefsProvider>

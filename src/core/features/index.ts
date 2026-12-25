@@ -1,9 +1,4 @@
 export * from "./types";
-export {
-  FeatureRegistry,
-  features,
-  isFeatureAvailable,
-  meets,
-} from "./registry";
+export { FeatureRegistry, features } from "./registry";
 export * from "./hooks";
-export { checkOpen, deviceDialOnly, type OpenCheck } from "./open-check";
+export { checkOpen, deviceDialOnly } from "./open-check";

@@ -58,6 +58,11 @@ export const EMPTY_FORM: HostEditorForm = {
   toggles: {},
 };
 
+/** Sign ins that pick one of the server's certificate profiles. */
+export function usesCertProfile(authType: string): boolean {
+  return authType === "ssh-cert" || authType === "vault";
+}
+
 function vaultProfileOf(source: Partial<SSHHost>): number | null {
   const id = Number(source.pluginSettings?.vault?.profileId);
   return Number.isFinite(id) && id > 0 ? id : null;
@@ -110,6 +115,17 @@ export function formFromHost(
       .filter((id) => Number.isFinite(id)),
     toggles: togglesFrom(toggles, source),
   };
+}
+
+/** What just loaded, with the fields changed since `first` left as typed. */
+export function keepEdits<T extends object>(loaded: T, now: T, first: T): T {
+  const out = { ...loaded };
+  for (const key of Object.keys(now) as (keyof T)[]) {
+    if (JSON.stringify(now[key]) !== JSON.stringify(first[key])) {
+      out[key] = now[key];
+    }
+  }
+  return out;
 }
 
 /** Applies host defaults to a new host's form, keeping what the user typed. */
@@ -185,6 +201,10 @@ const WEB_ONLY_PROTOCOLS: [feature: string, key: string][] = [
   ["remote-desktop", "enableRustdesk"],
   ["remote-desktop", "enableMoonlight"],
   ["web-endpoint", "enableWebUi"],
+  // The phone edits these only with a server that has them.
+  ["file-manager", "enableFtp"],
+  ["file-manager", "enableWebdav"],
+  ["file-manager", "enableSmb"],
 ];
 
 /** True when a saved host uses a protocol only the web app can edit. */
@@ -224,15 +244,6 @@ export function formErrors(
       errors.credential = tr("hosts.editor.model.pickACredential");
   }
   return errors;
-}
-
-/** The first thing stopping a save. */
-export function formError(
-  form: HostEditorForm,
-  toggles: HostToggleDef[],
-  host?: Pick<SSHHost, "pluginSettings"> | null,
-): string | null {
-  return Object.values(formErrors(form, toggles, host))[0] ?? null;
 }
 
 /** Whether a host can be a jump host for this one without a loop. */
@@ -334,10 +345,12 @@ export function payloadFromForm({
     color: form.color,
     icon: form.icon,
     authType: auth,
-    vaultProfileId: auth === "vault" ? form.vaultProfileId : undefined,
+    vaultProfileId: usesCertProfile(auth) ? form.vaultProfileId : undefined,
     password: auth === "password" ? form.password : undefined,
-    key: auth === "key" ? (form.key as never) : undefined,
-    keyPassword: auth === "key" ? form.keyPassword : undefined,
+    key: auth === "key" ? form.key : undefined,
+    // A key that is not shown stays as it is, and so does its passphrase.
+    keyPassword:
+      auth === "key" && (form.key || !isEdit) ? form.keyPassword : undefined,
     credentialId: auth === "credential" ? form.credentialId : undefined,
     jumpHosts: form.jumpHosts.map((hostId): JumpHostData => ({ hostId })),
     enableSsh: form.enableSsh,

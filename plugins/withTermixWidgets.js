@@ -1,4 +1,5 @@
 const {
+  IOSConfig,
   withDangerousMod,
   withEntitlementsPlist,
   withInfoPlist,
@@ -22,6 +23,8 @@ const path = require("path");
  *   3. adds the App Group to the main app and records its id in Info.plist
  *   4. creates the WidgetKit target, its build phases and build settings, and
  *      embeds the product in the app
+ *   5. adds the Shortcuts actions to the app target too, since iOS runs them
+ *      there, and turns on Live Activities
  *
  * Options (all optional):
  *   appGroupIdentifier  defaults to `group.<bundleId>.widgets`
@@ -38,13 +41,29 @@ const APP_GROUP_INFO_KEY = "TermixWidgetsAppGroup";
 const APP_GROUP_ENTITLEMENT = "com.apple.security.application-groups";
 const APP_GROUP_BUILD_SETTING = "TERMIX_WIDGETS_APP_GROUP";
 
-/** Where the widget sources live in the repo. */
-const WIDGET_SOURCE_DIR = path.join(
-  "modules",
-  "termix-widgets",
-  "ios",
-  "widget",
+/** Where the native sources live in the repo. */
+const MODULE_DIR = path.join("modules", "termix-widgets", "ios");
+/** `shared` is in the pod as well, `intents` in the app target as well. */
+const EXTENSION_SOURCE_DIRS = ["widget", "shared", "intents"].map((dir) =>
+  path.join(MODULE_DIR, dir),
 );
+const APP_SOURCE_DIRS = ["intents", "app"].map((dir) =>
+  path.join(MODULE_DIR, dir),
+);
+
+/** Paths of the files right in these folders. */
+function filesIn(projectRoot, dirs) {
+  return dirs.flatMap((dir) => {
+    const from = path.join(projectRoot, dir);
+    if (!fs.existsSync(from)) {
+      throw new Error(`[withTermixWidgets] Sources are missing at ${dir}.`);
+    }
+    return fs
+      .readdirSync(from)
+      .map((file) => path.join(from, file))
+      .filter((file) => fs.statSync(file).isFile());
+  });
+}
 
 function resolveOptions(config, props = {}) {
   const bundleIdentifier = config.ios?.bundleIdentifier;
@@ -70,22 +89,20 @@ const withWidgetSources = (config, options) =>
     "ios",
     async (config) => {
       const { platformProjectRoot, projectRoot } = config.modRequest;
-      const sourceDir = path.join(projectRoot, WIDGET_SOURCE_DIR);
       const targetDir = path.join(platformProjectRoot, options.targetName);
-
-      if (!fs.existsSync(sourceDir)) {
-        throw new Error(
-          `[withTermixWidgets] Widget sources are missing at ${WIDGET_SOURCE_DIR}.`,
-        );
-      }
+      const appDir = path.join(
+        platformProjectRoot,
+        config.modRequest.projectName,
+      );
 
       fs.mkdirSync(targetDir, { recursive: true });
-
-      for (const file of fs.readdirSync(sourceDir)) {
-        const from = path.join(sourceDir, file);
-        if (!fs.statSync(from).isFile()) continue;
-        fs.copyFileSync(from, path.join(targetDir, file));
-      }
+      const copy = (dirs, to) => {
+        for (const file of filesIn(projectRoot, dirs)) {
+          fs.copyFileSync(file, path.join(to, path.basename(file)));
+        }
+      };
+      copy(EXTENSION_SOURCE_DIRS, targetDir);
+      copy(APP_SOURCE_DIRS, appDir);
 
       // The extension's own entitlements: App Group membership is what lets it
       // read the snapshot the app writes.
@@ -129,6 +146,31 @@ const withAppGroupEntitlement = (config, options) =>
 const withAppGroupInfoPlist = (config, options) =>
   withInfoPlist(config, (config) => {
     config.modResults[APP_GROUP_INFO_KEY] = options.appGroupIdentifier;
+    config.modResults.NSSupportsLiveActivities = true;
+    return config;
+  });
+
+/** Compiles the Shortcuts actions into the app itself. */
+const withAppIntents = (config) =>
+  withXcodeProject(config, (config) => {
+    const project = config.modResults;
+    const { projectName, projectRoot } = config.modRequest;
+    const target = IOSConfig.XcodeUtils.getApplicationNativeTarget({
+      project,
+      projectName,
+    });
+    for (const file of filesIn(projectRoot, APP_SOURCE_DIRS)) {
+      const filepath = `${projectName}/${path.basename(file)}`;
+      if (project.hasFile(filepath)) continue;
+      config.modResults = IOSConfig.XcodeUtils.addBuildSourceFileToGroup({
+        filepath,
+        groupName: projectName,
+        project,
+        targetUuid: target.uuid,
+      });
+    }
+    // Xcode reads the actions out of a target only when it links this.
+    project.addFramework("AppIntents.framework", { target: target.uuid });
     return config;
   });
 
@@ -223,12 +265,11 @@ const withWidgetTarget = (config, options) =>
       return config;
     }
 
-    const sourceDir = path.join(
+    const swiftFiles = filesIn(
       config.modRequest.projectRoot,
-      WIDGET_SOURCE_DIR,
-    );
-    const swiftFiles = fs
-      .readdirSync(sourceDir)
+      EXTENSION_SOURCE_DIRS,
+    )
+      .map((file) => path.basename(file))
       .filter((file) => file.endsWith(".swift"))
       .sort();
 
@@ -341,6 +382,7 @@ const withTermixWidgets = (config, props = {}) => {
   config = withAppGroupInfoPlist(config, options);
   config = withWidgetSources(config, options);
   config = withWidgetTarget(config, options);
+  config = withAppIntents(config);
 
   return config;
 };

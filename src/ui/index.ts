@@ -44,6 +44,7 @@ export { Notice } from "./Notice";
 export { KeyCap, KEY_CAP, type KeyCapSize } from "./KeyCap";
 export { List, ListGroup, Table, TableHead, type TableColumn } from "./List";
 export { ListRow } from "./ListRow";
+export { LongRows } from "./LongRows";
 export type { ListRowTone } from "./ListRow";
 export {
   CountBadge,
@@ -73,6 +74,7 @@ export { PinPad, PIN_LENGTH } from "./PinPad";
 export { SettingsLinkRow } from "./SettingsLinkRow";
 export { Spinner, useDelayedBusy } from "./Spinner";
 export { Meter, meterTone, ProgressBar } from "./Meter";
+export { SeekBar } from "./SeekBar";
 export { DocsLink } from "./DocsLink";
 export { FLOAT, useFloatShadow } from "./float";
 export { Touchable } from "./Touchable";

@@ -17,7 +17,8 @@ Pod::Spec.new do |s|
     'SWIFT_COMPILATION_MODE' => 'wholemodule'
   }
 
-  # Only the module bridge is compiled into the app. Everything under `widget/`
-  # belongs to the WidgetKit extension target, which the config plugin creates.
-  s.source_files = '*.{h,m,mm,swift,hpp,cpp}'
+  # `widget/` belongs to the WidgetKit extension target, which the config plugin
+  # creates. The plugin also adds `shared/` and `intents/` to it, and `intents/`
+  # and `app/` to the app target.
+  s.source_files = '*.{h,m,mm,swift,hpp,cpp}', 'shared/*.swift'
 end

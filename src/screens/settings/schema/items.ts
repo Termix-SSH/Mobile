@@ -6,9 +6,11 @@ import {
   DatabaseIcon,
   CodeSquareIcon,
   KeyIcon,
+  LinkExternalIcon,
   CommandPaletteIcon,
   LockIcon,
   DeviceDesktopIcon,
+  DeviceMobileIcon,
   SyncIcon,
   TerminalIcon,
   StopwatchIcon,
@@ -18,6 +20,7 @@ import {
   ChangePasswordControl,
   DeleteAccountControl,
   ServerSessionControl,
+  WebAppControl,
 } from "../controls/AccountControls";
 import {
   AccentControl,
@@ -28,6 +31,7 @@ import {
 } from "../controls/AppearanceControls";
 import {
   BackgroundSessionsControl,
+  KeepScreenOnControl,
   ClearRecentControl,
   PrivacyNoteControl,
   VersionControl,
@@ -43,6 +47,7 @@ import {
   UsageResetIdControl,
   UsageStatsControl,
 } from "../controls/AnalyticsControls";
+import { SystemControl } from "../controls/SystemControl";
 import { WidgetsControl } from "../controls/WidgetsControl";
 import { PushNotificationsControl } from "../controls/PushControls";
 import type { SettingsItemDef } from "./types";
@@ -88,6 +93,18 @@ export const SETTINGS_ITEMS: SettingsItemDef[] = [
     order: 30,
     icon: KeyIcon,
     Control: ServerSessionControl,
+    when: (e) => e.hasServer,
+  },
+  {
+    id: "web-app",
+    card: "server",
+    section: "accounts",
+    label: t("settings.schema.items.webApp"),
+    description: t("settings.schema.items.webAppHint"),
+    keywords: ["browser", "admin", "users", "alert rules", "server settings"],
+    order: 35,
+    icon: LinkExternalIcon,
+    Control: WebAppControl,
     when: (e) => e.hasServer,
   },
   {
@@ -207,6 +224,26 @@ export const SETTINGS_ITEMS: SettingsItemDef[] = [
     Control: WidgetsControl,
     when: (e) => e.widgets,
   },
+  {
+    id: "outside-the-app",
+    card: "system",
+    section: "appearance",
+    label: t("settings.schema.items.outsideTheApp"),
+    description: t("settings.schema.items.outsideTheAppHint"),
+    keywords: [
+      "live activity",
+      "dynamic island",
+      "lock screen",
+      "spotlight",
+      "search",
+      "shortcuts",
+      "siri",
+    ],
+    order: 55,
+    icon: DeviceMobileIcon,
+    Control: SystemControl,
+    when: (e) => e.widgets && e.os === "ios",
+  },
 
   // Terminal and keyboard
   {
@@ -273,7 +310,16 @@ export const SETTINGS_ITEMS: SettingsItemDef[] = [
     when: (e) => e.appLock,
   },
 
-  // Notifications
+  {
+    id: "keep-screen-on",
+    section: "terminal",
+    label: t("settings.schema.items.keepScreenOn"),
+    description: t("settings.schema.items.keepScreenOnDescription"),
+    keywords: ["awake", "sleep", "display", "timeout"],
+    order: 15,
+    icon: StopwatchIcon,
+    Control: KeepScreenOnControl,
+  },
   {
     id: "background-sessions",
     ownCard: true,
@@ -285,6 +331,7 @@ export const SETTINGS_ITEMS: SettingsItemDef[] = [
     icon: ZapIcon,
     Control: BackgroundSessionsControl,
   },
+  // Notifications
   {
     id: "push-notifications",
     section: "notifications",

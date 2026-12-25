@@ -19,6 +19,12 @@
       "system": "Sistem",
       "light": "Deschis",
       "dark": "Întunecat",
+      "midnight": "Miezul nopții",
+      "black": "Negru",
+      "githubDark": "GitHub întunecat",
+      "githubLight": "GitHub deschis",
+      "gruvboxLight": "Gruvbox deschis",
+      "solarizedLight": "Solarized deschis",
       "highContrastDark": "Întunecat cu contrast ridicat",
       "highContrastLight": "Deschis cu contrast ridicat",
       "colorblindDark": "Întunecat pentru daltonism",
@@ -84,7 +90,9 @@
       "eachServerKeepsItsOwn": "Fiecare server își păstrează propriile gazde, credentiale și setări pe acest {{deviceWord}}.",
       "signedIn": "forms",
       "signedOut": "Deconectat",
-      "syncedCopy": "Copie sincronizată"
+      "syncedCopy": "Copie sincronizată",
+      "syncing": "Sincronizare",
+      "offline": "Deconectat"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "Nu s-a putut salva pin-ul",
@@ -108,7 +116,9 @@
       "issuedBy": "Emitent: {{issuer}}",
       "validUntil": "Valabil până la: {{value}}",
       "checkThatThisKeyMatches": "Verifică dacă această cheie corespunde cu cea de pe server înainte de a o fixa.",
-      "pasteTheBase64Sha256Of": "Lipește hash-ul sha256 în format base64 al cheii publice a serverului, așa cum îl afișează openssl."
+      "pasteTheBase64Sha256Of": "Lipește hash-ul sha256 în format base64 al cheii publice a serverului, așa cum îl afișează openssl.",
+      "key": "Cheie: {{pin}}",
+      "selfSigned": "Auto-semnat"
     },
     "proxySettings": {
       "proxySettingsSaved": "Setările proxy au fost salvate",
@@ -173,7 +183,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Autentificare în Termix",
-      "faceUnlock": "deblocare facială"
+      "faceUnlock": "deblocare facială",
+      "fingerprint": "amprentă"
     }
   },
   "api": {
@@ -196,7 +207,6 @@
       "conflictTheResourceAlreadyExists": "Conflict. Resursa există deja sau este în utilizare.",
       "validationErrorPleaseCheckYour": "Eroare de validare. Te rugăm să verifici intrarea și să încerci din nou.",
       "serverErrorOccurredPleaseTry": "A apărut o eroare de server. Te rugăm să încerci din nou mai târziu.",
-      "sslCertificateVerificationFailed": "Verificarea certificatului SSL a eșuat.",
       "networkErrorPleaseCheckYour": "Eroare de rețea. Te rugăm să verifici conexiunea și să încerci din nou.",
       "failedTo": "Eșec la {{operation}}",
       "unknownError": "Eroare necunoscută",
@@ -226,6 +236,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "Acest server nu a afișat cheia la care este fixat, așa că pagina nu a fost deschisă."
+    },
+    "sendFile": {
+      "tooBigForThisServer": "Fișierele mai mari de {{size}} MB nu pot fi trimise către un server cu un certificat client sau o cheie fixată din acest {{deviceWord}}."
     }
   },
   "data": {
@@ -284,6 +297,14 @@
       "needsRootForThis": "{{hostName}} necesită drepturi de root pentru aceasta.",
       "itIsKeptUntilYou": "Este reținută până închideți aplicația."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "Fraza de parolă pentru cheie",
+      "passphrase": "Fraza de parolă",
+      "unlock": "Deblocare",
+      "thatPassphraseWasWrong": "Această frază de parolă este incorectă.",
+      "theKeyForIsLocked": "Cheia SSH pentru {{hostName}} este blocată.",
+      "itIsKeptUntilYou": "Fraza de parolă este reținută până închideți aplicația și nu este niciodată salvată."
+    },
     "run": {
       "theHostTookTooLong": "Gazda a durat prea mult să răspundă",
       "connectionLost": "Conexiune pierdută"
@@ -300,6 +321,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "Funcția {{id}} este deja înregistrată"
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "Conectare prin intermediul serverului",
+      "theCanTDoIt": "{{title}} funcționează doar de acolo, nu din {{deviceWord}}."
     }
   },
   "core": {
@@ -417,12 +442,16 @@
       "connected": "Conectat",
       "reconnecting": "Se reconectează",
       "failed": "Eșuat",
-      "closed": "Închis"
+      "closed": "Închis",
+      "transfersRunning_one": "{{count}} transfer",
+      "transfersRunning_few": "{{count}} transferuri",
+      "transfersRunning_other": "{{count}} transferuri"
     },
     "companionPane": {
       "resizeThePanel": "Redimensionează panoul {{title}}"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "Nu s-a putut încărca gazda acestui tab, încercați din nou",
       "close": "Închide",
       "closeAllTabs": "Închizi toate cele {{count}} file?",
       "everySessionEnds": "Fiecare sesiune se încheie.",
@@ -542,6 +571,13 @@
     },
     "sideList": {
       "title": "Fragmente și istoric"
+    },
+    "liveActivity": {
+      "session": "Sesiune",
+      "transfers_one": "{{count}} transfer",
+      "transfers_few": "{{count}} transferuri",
+      "transfers_other": "{{count}} transferuri",
+      "paused": "În pauză. Deschide Termix pentru a continua"
     }
   },
   "shortcuts": {
@@ -681,7 +717,8 @@
       "typedInputIsOver64": "Intrarea tastată depășește 64 KB, cea mai veche parte a fost eliminată",
       "appInTheBackground": "Aplicația în fundal",
       "appInTheForeground": "Aplicația în prim-plan",
-      "thisConnectionCanTRun": "Această conexiune nu poate executa comenzi"
+      "thisConnectionCanTRun": "Această conexiune nu poate executa comenzi",
+      "theServerSignsIn": "{{title}} funcționează doar prin intermediul serverului Termix, așa că stabilește această conexiune"
     },
     "errors": {
       "checkTheAddressAndPort": "Verifică adresa și portul, și că serverul poate ajunge la gazdă.",
@@ -713,15 +750,19 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "Agent SSH",
-        "thisHostSignsInWith": "Această gazdă se autentifică cu „{{authType}}”, ceea ce necesită un server Termix. Asociază unul pentru a te conecta.",
-        "thisHostUsesA1password": "Această gazdă folosește o referință 1Password, ceea ce necesită un server Termix cu Secret Sources. Asociază unul și conectează această gazdă prin el.",
+        "thisHostSignsInWith": "Acest gazdă utilizează o metodă de autentificare pe care doar un server Termix o poate efectua. Conectați un server și conectați această gazdă prin intermediul acestuia.",
         "signInWithFirstOpen": "Autentifică-te mai întâi cu {{title}}. Deschide o dată un terminal către această gazdă, apoi încearcă din nou.",
         "theSignInAndThe": "autentificarea și certificatul se află pe server",
         "theHasNoSshAgent": "{{deviceWord}} nu are un agent SSH",
-        "needsATermixServerBecause": "{{title}} necesită un server Termix deoarece {{why}}. Asociază unul și conectează această gazdă prin el."
+        "needsATermixServerBecause": "{{title}} necesită un server Termix deoarece {{why}}. Asociază unul și conectează această gazdă prin el.",
+        "sshCertificate": "Certificat SSH",
+        "thisSignIn": "Această autentificare",
+        "aSecretManager": "O autentificare prin manager de secrete",
+        "thisHostUsesASecret": "Datele de autentificare pentru această gazdă sunt stocate într-un manager de secrete, pe care doar un server Termix le poate citi. Conectați un server și conectați această gazdă prin intermediul acestuia."
       },
       "chain": {
-        "aJumpHostOfThis": "O gazdă intermediară a acestei gazde nu mai există."
+        "aJumpHostOfThis": "O gazdă intermediară a acestei gazde nu mai există.",
+        "theHostDidNotAnswer": "Gazda a acceptat conexiunea, dar nu a răspuns"
       },
       "localShell": {
         "theConnectionWasCut": "Conexiunea a fost întreruptă",
@@ -744,7 +785,14 @@
       "theHostsOnThisAre": "Gazdele de pe acest {{deviceWord}} nu sunt încă deschise.",
       "thisServerSHostsAre": "Gazdele acestui server nu se află pe acest {{deviceWord}}. Activați sincronizarea pe server pentru a vă conecta de pe {{deviceWord}}.",
       "resolve": {
-        "theSavedLoginIsNot": "Datele de autentificare salvate pentru această gazdă nu se află pe acest {{deviceWord}}, așa că doar serverul se poate autentifica"
+        "theSavedLoginIsNot": "Datele de autentificare salvate pentru această gazdă nu se află pe acest {{deviceWord}}, așa că doar serverul se poate autentifica",
+        "theSavedLogin": "Datele de autentificare salvate",
+        "cloudflareTunnel": "Cloudflare Tunnel",
+        "thisHostIsBehindACloudflare": "Acest gazdă se află în spatele unui Cloudflare Tunnel, pe care doar un server Termix îl poate deschide. Conectați unul și conectați această gazdă prin intermediul său."
+      },
+      "warpgateNeedsABrowser": "Warpgate solicită o autentificare prin browser, pe care {{deviceWord}} o efectuează doar într-un terminal. Conectați această gazdă prin intermediul unui server Termix pentru aceasta.",
+      "passphrase": {
+        "theKeyIsLocked": "Cheia SSH este blocată și nu a fost furnizată nicio frază de parolă"
       }
     },
     "origin": {
@@ -767,7 +815,8 @@
       "needsToUseIt": "{{title}} are nevoie de {{what}}. {{how}} pentru a-l folosi.",
       "needsWhichThisHostCan": "{{title}} are nevoie de {{what}}, pe care această gazdă nu îl poate folosi momentan.",
       "thisDevice": "Acest {{deviceWord}}",
-      "automatic": "Automat"
+      "automatic": "Automat",
+      "onlyWorksThroughTheServer": "{{title}} funcționează doar prin intermediul serverului Termix. {{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "Ești deconectat de pe acest server. Conectează-te pentru a te conecta prin el.",
@@ -814,7 +863,8 @@
       "connected": "Conectat",
       "retrying": "Se reîncearcă",
       "waiting": "Se așteaptă",
-      "failed": "Eșuat"
+      "failed": "Eșuat",
+      "starting": "Se pornește"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Încă nu există tuneluri. Adaugă unul pentru a redirecționa un port de la gazda de capăt către această gazdă.",
@@ -913,7 +963,31 @@
       "failedToLoadLogs": "Nu s-au putut încărca jurnalele",
       "failedToLoadStats": "Nu s-au putut încărca statisticile",
       "noOutput": "(fără ieșire)",
-      "io": "Trafic"
+      "io": "Trafic",
+      "details": "Detalii",
+      "container": "Container",
+      "image": "Imagine",
+      "id": "ID",
+      "command": "Comandă",
+      "user": "Utilizator",
+      "workingFolder": "Dosar de lucru",
+      "restartPolicy": "Politica de repornire",
+      "created": "Creat",
+      "started": "Pornit",
+      "stopped": "Oprit",
+      "exitCode": "Cod de ieșire",
+      "restarts": "Reporniri",
+      "problem": "Problemă",
+      "ports": "Porturi",
+      "anyPort": "Orice port liber",
+      "volumes": "Volumuri",
+      "readOnly": "doar citire",
+      "networks": "Rețele",
+      "environment": "Mediu",
+      "showValues": "Afișare valori",
+      "hideValues": "Ascundere valori",
+      "labels": "Etichete",
+      "failedToLoadDetails": "Nu s-au putut încărca detaliile"
     },
     "docker": "Docker",
     "connectingToDocker": "Se conectează la Docker...",
@@ -1022,7 +1096,9 @@
       "useFileBackend": {
         "canTConnect": "Nu se poate conecta.",
         "couldNotSaveHowThis": "Nu s-a putut salva modul în care se conectează acest host",
-        "thisWayCanTOpen": "Această metodă nu poate deschide fișiere"
+        "thisWayCanTOpen": "Această metodă nu poate deschide fișiere",
+        "remoteRefused": "Nu s-a putut deschide {{name}} prin {{protocol}}.",
+        "remoteRefusedHint": "Verificați adresa, portul și datele de autentificare ale gazdei. Serverul Termix se conectează la aceasta, nu acest {{deviceWord}}."
       }
     },
     "destinationPicker": {
@@ -1100,7 +1176,6 @@
       "discardChanges": "Renunți la modificări?",
       "hasChangesThatAreNot": "{{name}} are modificări nesalvate.",
       "discard": "Renunță",
-      "readOnly": "{{path}} | doar citire",
       "find": "Caută",
       "smallerText": "Text mai mic",
       "biggerText": "Text mai mare",
@@ -1162,7 +1237,10 @@
       "files": "Fișiere",
       "browseEditAndMoveFiles": "Răsfoiește, editează și mută fișiere",
       "files2": "FIȘIERE",
-      "fileManagerAndTransfers": "Manager de fișiere și transferuri"
+      "fileManagerAndTransfers": "Manager de fișiere și transferuri",
+      "filesOver": "Fișiere prin {{protocol}}",
+      "filesThroughTheServer": "Fișiere, prin intermediul serverului Termix",
+      "needsAServer": "FTP, WebDAV și SMB funcționează prin intermediul unui server Termix. Conectați un server pentru a deschide aceste fișiere."
     },
     "transfers": {
       "manager": {
@@ -1232,6 +1310,27 @@
       "home": "Acasă",
       "root": "Rădăcină",
       "usedBefore": "Folosite anterior"
+    },
+    "remoteSection": {
+      "security": "Criptare",
+      "securityNone": "Niciuna",
+      "securityExplicit": "TLS explicit (FTPS)",
+      "securityImplicit": "TLS implicit (FTPS)",
+      "useHttps": "Folosește HTTPS",
+      "path": "Cale",
+      "pathHint": "Unde se află WebDAV pe server. Lăsați gol pentru rădăcină.",
+      "share": "Partajare",
+      "shareHint": "Lăsați gol pentru a lista toate partajările.",
+      "domain": "Domeniu",
+      "selfSigned": "Permite un certificat semnat automat",
+      "selfSignedHint": "Omite verificarea certificatului pentru această gazdă",
+      "port": "Port",
+      "savedLogin": "Se autentifică cu datele de autentificare salvate selectate în aplicația web.",
+      "noLogin": "Nu este necesară autentificarea",
+      "username": "Nume de utilizator",
+      "password": "Parolă",
+      "unchangedIfBlank": "Neschimbat dacă este gol",
+      "throughServer": "Serverul Termix deschide aceste fișiere, nu acest {{deviceWord}}."
     }
   },
   "homepage": {
@@ -1547,7 +1646,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "Finalizat",
       "rejected": "Respinse",
       "approvals": "Aprobari",
       "nothingIsWaiting": "Nu așteaptă nimic",
@@ -1599,7 +1697,6 @@
       "undo": "Anulează",
       "cancelled": "Anulată",
       "itAlreadyFinished": "S-a finalizat deja",
-      "done": "Finalizat",
       "runHistory": "Istoric execuții",
       "nothingHasRunYet": "Nimic nu a fost executat încă",
       "dryRun": "Execuție de test",
@@ -1665,6 +1762,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "Nume utilizator",
+      "usernameOptional": "Nume utilizator (opțional)",
       "password": "Parolă",
       "unchangedIfBlank": "Neschimbat dacă este gol",
       "port": "Port",
@@ -1822,7 +1921,6 @@
       "mainPid": "PID principal",
       "activeSince": "Activ din",
       "unitFile": "Fișier unitate",
-      "notSet": "[nesetat]",
       "description": "Descriere",
       "memory": "Memorie",
       "restarts": "Reporniri",
@@ -1925,7 +2023,8 @@
       "thatIsNotAValid": "Acesta nu este un fișier JSON valid",
       "theFileNeedsASnippets": "Fișierul necesită o listă de fragmente sau dosare",
       "snippetNameAndContentAre": "Fragment {{value}}: numele și conținutul sunt obligatorii",
-      "folder": "Dosar {{name}}: {{value}}"
+      "folder": "Dosar {{name}}: {{value}}",
+      "summary": "{{imported}} adăugat(e), {{updated}} actualizat(e), {{skipped}} ignorat(e), {{failed}} eșuat(e)"
     }
   },
   "terminal": {
@@ -1961,6 +2060,8 @@
         "typeWithoutRunning": "Tastează fără a executa",
         "copy": "Copiază",
         "delete": "Șterge",
+        "couldNotClear": "Nu s-a putut șterge istoricul",
+        "couldNotDelete": "Nu s-a putut șterge comanda",
         "historyCleared": "Istoricul a fost șters",
         "copied": "Copiat"
       },
@@ -2014,6 +2115,9 @@
         "row": "Rând",
         "keys": "Taste",
         "sendsAKeyCode": "Trimite un cod de tastă",
+        "key": "Cheie {{name}}",
+        "types": "Tipuri {{text}}",
+        "runs": "Execuții {{text}}",
         "stickyModifier": "Modifier lipicios",
         "appAction": "Acțiune aplicație",
         "tmuxPrefixThen": "prefix tmux, apoi {{value}}"
@@ -2032,6 +2136,8 @@
         "cancel": "Anulează",
         "remove2": "Șterge",
         "dragToReorder": "Trage pentru a rearanja",
+        "moveUp": "Mută în sus",
+        "moveDown": "Mută în jos",
         "rowName": "Numele rândului",
         "groupName": "Numele grupului",
         "add": "Adaugă",
@@ -2129,6 +2235,24 @@
       "asksNoMoreOnThis": "Nu va mai întreba pe acest {{deviceWord}}. Dezactivează-l în fila Terminal a host-ului.",
       "notNow": "Nu acum"
     },
+    "agentKeySheet": {
+      "title": "Permiți utilizarea cheii SSH?",
+      "description": "{{host}} dorește să semneze cu cheia pe care i-ai redirecționat-o.",
+      "key": "Cheie",
+      "usedFor": "Utilizat pentru",
+      "login": "Autentificare ca {{username}} pe un alt server",
+      "hostKey": "Cheia acelui server: {{key}}",
+      "data": "Semnarea datelor pentru {{namespace}}",
+      "unknown": "Necunoscut, cererea nu a putut fi citită",
+      "timeout_one": "Refuzat fără răspuns în {{count}} secundă.",
+      "timeout_few": "Refuzat fără răspuns în {{count}} secunde.",
+      "timeout_other": "Refuzat fără răspuns în {{count}} secunde.",
+      "waiting": "{{host}} dorește să utilizeze cheia SSH. Deschide terminalul său pentru a răspunde.",
+      "once": "Permite o dată",
+      "session": "Permite pentru această sesiune",
+      "sessionHint": "Nu va mai întreba până când sesiunea se încheie.",
+      "refuse": "Refuză"
+    },
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal și keepalive",
@@ -2221,7 +2345,9 @@
     "theServerSessionEndedThis": "Sesiunea serverului s-a încheiat. Acesta este un shell nou.",
     "termixWasClosedSoThe": "Termix a fost închis, așa că shell-ul vechi s-a încheiat. Acesta este un shell nou.",
     "theConnectionDroppedAndThe": "Conexiunea s-a întrerupt și shell-ul vechi s-a încheiat. Acesta este un shell nou.",
-    "disconnectedFrom": "Deconectat de la {{hostName}}"
+    "disconnectedFrom": "Deconectat de la {{hostName}}",
+    "tmuxNotInstalled": "tmux nu este instalat pe această gazdă",
+    "noTmuxWindows": "Nu s-au găsit ferestre tmux"
   },
   "totp": {
     "register": {
@@ -2425,7 +2551,9 @@
       "none": "Niciunul",
       "signsInWithInYour": "Autentifică-te cu {{title}} în browser prin serverul Termix. Conectează această gazdă prin server.",
       "needsATermixServerLink": "{{title}} necesită un server Termix. Asociază unul pentru a folosi această autentificare.",
-      "isOffOnThisServer": "{{title}} este dezactivat pe acest server. Această gazdă își păstrează setarea de autentificare."
+      "isOffOnThisServer": "{{title}} este dezactivat pe acest server. Această gazdă își păstrează setarea de autentificare.",
+      "sshCertificate": "Certificat SSH",
+      "certificateProfile": "Profil de certificat"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "Nu s-au putut încărca acreditările",
@@ -2539,7 +2667,8 @@
         "sudoPassword": "Parolă sudo",
         "typedIntoSudoPromptsWhen": "Se introduce în prompturile sudo când secțiunea Terminal activează această opțiune",
         "notSet": "Nesetată",
-        "thisServer": "acest server"
+        "thisServer": "acest server",
+        "lookedUpByTheServer": "Serverul caută acest lucru într-un manager de secrete"
       },
       "colorIconField": {
         "color": "Culoare",
@@ -2674,6 +2803,7 @@
     "couldNotPinTheHost": "Nu s-a putut fixa gazda",
     "deleted": "Am șters {{name}}",
     "failedToDeleteHost": "Ștergerea gazdei a eșuat",
+    "copyName": "{{name}} (copie)",
     "cloned": "Am clonat {{name}}",
     "failedToCloneHost": "Clonarea gazdei a eșuat",
     "reorderWorksWithTheDefault": "Reordonarea funcționează cu sortarea Implicită și fără căutare sau filtru",
@@ -2728,6 +2858,8 @@
         "opensTheTerminalHoldFor": "Deschide terminalul. Apasă lung pentru mai multe.",
         "shared": "Partajat",
         "drag": "Trage {{name}}",
+        "moveUp": "Mută {{name}} în sus",
+        "moveDown": "Mută {{name}} în jos",
         "showSubHosts_one": "Afișează {{count}} sub-host al lui {{name}}",
         "showSubHosts_few": "Afișează {{count}} sub-host-uri ale lui {{name}}",
         "showSubHosts_other": "Afișează {{count}} sub-host-uri ale lui {{name}}",
@@ -2811,7 +2943,11 @@
     "pinnedDone": "Fixat",
     "unpinnedDone": "Dezactivat fixarea",
     "deletedDone": "Șters",
-    "filters": "Filtre și etichete"
+    "filters": "Filtre și etichete",
+    "scanAHostCode": "Scanează un cod de gazdă",
+    "notAHostCode": "Acesta nu este un cod de gazdă",
+    "filledFromALink": "Completat dintr-un link. Verificați-l înainte de a salva",
+    "closeTheOpenFormFirst": "Închideți mai întâi formularul deschis, apoi deschideți din nou link-ul"
   },
   "link": {
     "accountSteps": {
@@ -2945,6 +3081,12 @@
       "couldNotOpenThatHost": "Nu s-a putut deschide această gazdă",
       "noHostWithIdOn": "Nicio gazdă cu id-ul {{hostId}} pe {{account}}.",
       "isnTLinkedInThe": "{{value}} nu este încă conectat în aplicație."
+    },
+    "hostLinks": {
+      "unreadable": "Nu se poate citi acel link",
+      "connectTo": "Conectare la {{name}}?",
+      "linkAsks": "Un link solicită deschiderea {{protocol}} către {{target}}.",
+      "connect": "Conectare"
     }
   },
   "notifications": {
@@ -3057,7 +3199,8 @@
       "yyyyMmDd": "AAAA/LL/ZZ",
       "yearMonthDay": "An / Lună / Zi",
       "admin": "Administrator",
-      "never": "niciodată"
+      "never": "niciodată",
+      "notADate": "Acesta nu este o dată"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Păstrează sesiunile active",
@@ -3106,7 +3249,8 @@
         "toReview": "de verificat: {{count}}",
         "synced": "Sincronizat",
         "syncing": "Se sincronizează",
-        "offline": "Deconectat"
+        "offline": "Deconectat",
+        "openWebApp": "Deschidere"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Partajează statisticile anonime de utilizare",
@@ -3173,7 +3317,8 @@
         "newPin": "Cod PIN nou",
         "chooseANew4Digit": "Alege un nou cod PIN cu 4 cifre.",
         "confirmNewPin": "Confirmă noul cod PIN",
-        "enterTheNewPinAgain": "Introdu din nou noul cod PIN."
+        "enterTheNewPinAgain": "Introdu din nou noul cod PIN.",
+        "setAPin": "Setează un PIN"
       },
       "widgetsControl": {
         "homeScreenWidgets": "Widget-uri pe ecranul principal",
@@ -3188,6 +3333,16 @@
         "showSavedCommandsOnThe": "Afișează comenzile salvate pe ecranul principal",
         "showCommandPreview": "Afișează previzualizarea comenzii",
         "showTheFirstLineOf": "Afișează prima linie a fiecărei comenzi"
+      },
+      "systemControl": {
+        "liveActivity": "Activitate în direct",
+        "liveActivityHint": "Sesiuni deschise și transferuri de fișiere pe ecranul de blocare și Dynamic Island",
+        "spotlight": "Gazde în căutare",
+        "spotlightHint": "Găsește gazde după nume, adresă sau etichetă în căutarea de pe iPhone",
+        "namesWithLock": "Numele gazdelor cu blocarea aplicației activată",
+        "namesWithLockHint": "Dezactivat păstrează numele afișate pe ecranul de blocare și gazdele excluse din căutare",
+        "runsWithoutAsking": "Scurtăturile îl execută fără să întrebe",
+        "askAgain": "Întreabă din nou"
       }
     },
     "fileSettings": {
@@ -3372,7 +3527,13 @@
         "logs": "Jurnale",
         "latestLinesFromThisRun": "Ultimele linii din această execuție, pentru rapoarte de erori",
         "pushNotifications": "Notificări push",
-        "pushNotificationsDescription": "Alerte de la serverele tale pe acest telefon"
+        "pushNotificationsDescription": "Alerte de la serverele tale pe acest telefon",
+        "keepScreenOn": "Păstrează ecranul pornit",
+        "keepScreenOnDescription": "În timp ce o sesiune este deschisă. Consumă mai multă baterie",
+        "outsideTheApp": "În afara aplicației",
+        "outsideTheAppHint": "Activitate în direct, căutare și Scurtături",
+        "webApp": "Aplicație web",
+        "webAppHint": "Utilizatori, reguli de alertă, pluginuri și setări server"
       },
       "sections": {
         "accountsAndSync": "Conturi și sincronizare",
@@ -3505,7 +3666,8 @@
       "waitingToSync": "În așteptarea sincronizării",
       "synced": "Sincronizat",
       "syncing": "Se sincronizează",
-      "offline": "Deconectat"
+      "offline": "Deconectat",
+      "hoursAgo": "acum {{value}} h"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3611,7 +3773,8 @@
       "n2faIsEnabled": "2FA este activat",
       "n2faIsNotEnabled": "2FA nu este activat",
       "code": "Cod",
-      "copySecret": "Copiază secretul"
+      "copySecret": "Copiază secretul",
+      "couldNotLoad": "Nu s-a putut verifica autentificarea cu doi factori"
     },
     "language": {
       "label": "Limba",
@@ -3717,6 +3880,11 @@
     "unpinFromSidebar": "Anulează fixarea din bara laterală"
   },
   "ui": {
+    "longRows": {
+      "more_one": "Afișează încă {{count}}",
+      "more_few": "Afișează încă {{count}}",
+      "more_other": "Afișează încă {{count}}"
+    },
     "spinner": {
       "loading": "Se încarcă"
     },
@@ -3771,10 +3939,14 @@
       "thatPassphraseDoesnTOpen": "Această parolă nu deblochează această cheie.",
       "thisDoesnTLookLike": "Acesta nu pare a fi o cheie privată.",
       "loadedAndChangedItTo": "Am încărcat {{name}} și am convertit-o în format OpenSSH",
-      "loadedItNeedsItsPassphrase": "Am încărcat {{name}}. Are nevoie de parola ei pentru a se conecta"
+      "loadedItNeedsItsPassphrase": "Am încărcat {{name}}. Are nevoie de parola ei pentru a se conecta",
+      "loaded": "{{name}} încărcat"
     },
     "ago": {
-      "justNow": "acum"
+      "justNow": "acum",
+      "minutesAgo": "acum {{value}} min",
+      "hoursAgo": "acum {{value}} h",
+      "daysAgo": "acum {{value}} z"
     }
   },
   "widgets": {
@@ -3788,14 +3960,23 @@
       "loadingHosts": "Se încarcă gazdele…",
       "noHostsAvailable": "Nicio gazdă disponibilă",
       "addAHostInTermix": "Adaugă o gazdă în Termix pentru a rula fragmente de pe ecranul principal.",
-      "lastUsed": "Ultima utilizare",
-      "failedToRunSnippet": "Nu s-a putut rula fragmentul"
+      "lastUsed": "Ultima utilizare"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "Acest fragment nu mai există.",
       "couldNotOpenThatSnippet": "Nu s-a putut deschide acest fragment.",
       "thatHostNoLongerExists": "Această gazdă nu mai există.",
       "couldNotOpenThatHost": "Nu s-a putut deschide gazda respectivă."
+    },
+    "systemRequests": {
+      "title": "Execuți „{{name}}”?",
+      "description": "O scurtătură dorește să o execute pe {{host}}.",
+      "runOnce": "Execută o dată",
+      "always": "Execută întotdeauna acest fragment",
+      "alwaysHint": "Scurtăturile nu vor mai întreba până când comanda se modifică. Poți reveni în Setări, Aspect.",
+      "dontRun": "Nu executa",
+      "notAllowed": "Nu a fost permisă execuția.",
+      "asksForValues": "Acest fragment solicită valori. Execută-l în Termix în schimb."
     }
   },
   "app": {
@@ -3909,6 +4090,46 @@
       "noServers": "Leagă un server pentru a-i primi alertele aici.",
       "pushHint": "Alertele sunt trimise prin Expo și Apple sau Google, cu titlul și textul lor. Alege care dintre ele în regulile Alerts de pe server.",
       "pollHint": "Această versiune nu are servicii Google, așa că Termix verifică alertele noi în fundal, la aproximativ 15 minute."
+    }
+  },
+  "sessionRecording": {
+    "title": "Înregistrări",
+    "description": "Vizualizați sesiunile înregistrate de pe serverul dvs.",
+    "types": {
+      "local": "Terminal local",
+      "serial": "Serial"
+    },
+    "list": {
+      "noHost": "Fără gazdă",
+      "live": "Live",
+      "onHold": "În așteptare",
+      "hostNotOnServer": "Această gazdă nu se află pe server",
+      "retry": "Încercați din nou",
+      "noMatches": "Nicio înregistrare nu se potrivește",
+      "empty": "Încă nu există înregistrări",
+      "emptyHint": "Activați înregistrarea pentru un gazdă în setările sale din aplicația web",
+      "search": "Caută gazdă, persoană sau tip",
+      "type": "Tip",
+      "anyType": "Orice tip",
+      "started": "Început",
+      "anyTime": "Oricând",
+      "lastDays_one": "Ultima zi",
+      "lastDays_few": "Ultimele {{count}} zile",
+      "lastDays_other": "Ultimele {{count}} zile",
+      "person": "Persoană",
+      "everyone": "Toți",
+      "mine": "Doar ale mele",
+      "more": "Afișează mai multe",
+      "loadFailed": "Nu s-au putut încărca înregistrările"
+    },
+    "player": {
+      "loadFailed": "Nu s-a putut încărca această înregistrare",
+      "rustdesk": "Înregistrările RustDesk nu pot fi redate pe telefon. Vizionează-le în aplicația web",
+      "position": "Poziție",
+      "play": "Redare",
+      "pause": "Pauză",
+      "speed": "Viteză {{value}}x",
+      "skipIdle": "Omite inactivitatea"
     }
   }
 }

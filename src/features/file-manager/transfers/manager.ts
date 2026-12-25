@@ -113,7 +113,8 @@ export class TransferManager {
 
   private pump() {
     for (const id of nextToStart(this.list, this.options.concurrency())) {
-      void this.run(id);
+      // Resumed before the paused try ended; its end pumps again.
+      if (!this.controllers.has(id)) void this.run(id);
     }
   }
 

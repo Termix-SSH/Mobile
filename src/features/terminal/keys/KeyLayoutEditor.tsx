@@ -7,6 +7,8 @@ import {
   CheckIcon,
   GrabberIcon,
   PencilIcon,
+  ChevronUpIcon,
+  ChevronDownIcon,
   TrashIcon,
   XIcon,
 } from "@/ui/icons";
@@ -187,6 +189,47 @@ export function KeyLayoutEditor({
     if (ok) run();
   };
 
+  /** The same as dragging the grip one place. */
+  const moveItems = (
+    index: number,
+    count: number,
+    move: (from: number, to: number) => void,
+  ) => [
+    {
+      id: "up",
+      label: t("terminal.keys.keyLayoutEditor.moveUp"),
+      icon: ChevronUpIcon,
+      disabled: index === 0,
+      onPress: () => move(index, index - 1),
+    },
+    {
+      id: "down",
+      label: t("terminal.keys.keyLayoutEditor.moveDown"),
+      icon: ChevronDownIcon,
+      disabled: index === count - 1,
+      onPress: () => move(index, index + 1),
+    },
+  ];
+  const moveRow = (from: number, to: number) =>
+    onChange(setRows(layout, reorder(layout.rows, from, to)));
+  const moveGroup = (from: number, to: number) =>
+    row &&
+    onChange(
+      updateRow(layout, row.id, (r) => ({
+        ...r,
+        groups: reorder(r.groups, from, to),
+      })),
+    );
+  const moveKey = (from: number, to: number) =>
+    row &&
+    group &&
+    onChange(
+      updateGroup(layout, row.id, group.id, (g) => ({
+        ...g,
+        keys: reorder(g.keys, from, to),
+      })),
+    );
+
   const rowMenu = (kind: "row" | "group", id: string, name: string) => [
     {
       id: "rename",
@@ -194,6 +237,17 @@ export function KeyLayoutEditor({
       icon: PencilIcon,
       onPress: () => setRenaming({ kind, id, value: name }),
     },
+    ...(kind === "row"
+      ? moveItems(
+          layout.rows.findIndex((r) => r.id === id),
+          layout.rows.length,
+          moveRow,
+        )
+      : moveItems(
+          row?.groups.findIndex((g) => g.id === id) ?? 0,
+          row?.groups.length ?? 0,
+          moveGroup,
+        )),
     {
       id: "remove",
       label: t("terminal.keys.keyLayoutEditor.remove2"),
@@ -384,6 +438,7 @@ export function KeyLayoutEditor({
           {describeAction(item.action)}
         </Text>
       }
+      menu={moveItems(getIndex() ?? 0, group?.keys.length ?? 0, moveKey)}
       end={
         <IconButton
           icon={TrashIcon}
@@ -412,9 +467,7 @@ export function KeyLayoutEditor({
         keyExtractor={(r) => r.id}
         renderItem={rowItem}
         extraData={renaming}
-        onDragEnd={({ from, to }) =>
-          onChange(setRows(layout, reorder(layout.rows, from, to)))
-        }
+        onDragEnd={({ from, to }) => moveRow(from, to)}
         ListFooterComponent={footer}
       />
     ) : level.kind === "groups" && row ? (
@@ -423,14 +476,7 @@ export function KeyLayoutEditor({
         keyExtractor={(g) => g.id}
         renderItem={groupItem}
         extraData={renaming}
-        onDragEnd={({ from, to }) =>
-          onChange(
-            updateRow(layout, row.id, (r) => ({
-              ...r,
-              groups: reorder(r.groups, from, to),
-            })),
-          )
-        }
+        onDragEnd={({ from, to }) => moveGroup(from, to)}
         ListFooterComponent={footer}
       />
     ) : row && group ? (
@@ -438,14 +484,7 @@ export function KeyLayoutEditor({
         data={group.keys}
         keyExtractor={(k, i) => `${k.id}-${i}`}
         renderItem={keyItem}
-        onDragEnd={({ from, to }) =>
-          onChange(
-            updateGroup(layout, row.id, group.id, (g) => ({
-              ...g,
-              keys: reorder(g.keys, from, to),
-            })),
-          )
-        }
+        onDragEnd={({ from, to }) => moveKey(from, to)}
         ListFooterComponent={footer}
       />
     ) : null;

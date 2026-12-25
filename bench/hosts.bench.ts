@@ -3,7 +3,6 @@ import {
   applyFilters,
   buildHostTree,
   collectFolderPaths,
-  collectMatchingFolderPaths,
   DEFAULT_FILTERS,
   filterTreeByQuery,
   flattenTree,
@@ -30,8 +29,7 @@ function statusFlip(query: string) {
   let nodes = applyFilters(tree, DEFAULT_FILTERS, getStatus);
   nodes = filterTreeByQuery(nodes, query);
   nodes = sortHostTree(nodes, "default", getStatus);
-  const expanded = new Set(collectFolderPaths(tree));
-  collectMatchingFolderPaths(tree, query).forEach((p) => expanded.add(p));
+  const expanded = new Set(collectFolderPaths(nodes));
   const rows = flattenTree(nodes, expanded);
   folderCountMap(
     rows.flatMap((r) => (r.kind === "folder" && r.depth === 0 ? [r.node] : [])),

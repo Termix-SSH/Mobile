@@ -3,6 +3,7 @@ import { useHostsData } from "@/screens/hosts/useHostsData";
 
 let mockFocus: (() => void) | null = null;
 let mockResolve: (() => void) | null = null;
+let mockChanged: (() => void) | null = null;
 const mockList = jest.fn(
   () =>
     new Promise<unknown[]>((resolve) => {
@@ -22,7 +23,13 @@ jest.mock("@/core/accounts", () => ({
   activeClient: () => null,
 }));
 const mockRepos = {
-  hosts: { list: () => mockList(), subscribe: () => () => {} },
+  hosts: {
+    list: () => mockList(),
+    subscribe: (fn: () => void) => {
+      mockChanged = fn;
+      return () => {};
+    },
+  },
   hostFolders: { list: async () => [], subscribe: () => () => {} },
   snippets: { list: async () => [], subscribe: () => () => {} },
 };
@@ -48,5 +55,18 @@ describe("useHostsData", () => {
     expect(result.current.loading).toBe(false);
     expect(result.current.hosts).toHaveLength(1);
     await act(async () => mockResolve!());
+  });
+
+  it("loads again when something changed while a load ran", async () => {
+    mockList.mockClear();
+    const { result } = await renderHook(() => useHostsData());
+    expect(mockList).toHaveBeenCalledTimes(1);
+    await act(async () => mockChanged!());
+    expect(mockList).toHaveBeenCalledTimes(1);
+    await act(async () => mockResolve!());
+    await waitFor(() => expect(mockList).toHaveBeenCalledTimes(2));
+    await act(async () => mockResolve!());
+    expect(result.current.hosts).toHaveLength(1);
+    expect(mockList).toHaveBeenCalledTimes(2);
   });
 });

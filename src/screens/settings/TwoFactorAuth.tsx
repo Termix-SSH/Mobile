@@ -4,6 +4,7 @@ import { useRouter } from "expo-router";
 import { CopyIcon } from "@/ui/icons";
 import * as Clipboard from "expo-clipboard";
 import {
+  EmptyState,
   Button,
   Field,
   IconButton,
@@ -20,6 +21,7 @@ import { toast } from "@/utils/toast";
 import { apiOf, useActiveClient } from "@/core/accounts";
 import { SettingsScreen } from "@/screens/settings/SettingsScreen";
 import { t as tr } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 const QR_SIZE = 200;
 
@@ -33,6 +35,7 @@ export default function TwoFactorAuth() {
 
   const [totpEnabled, setTotpEnabled] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
 
   // Setup flow
   const [phase, setPhase] = useState<TotpPhase>("idle");
@@ -51,7 +54,7 @@ export default function TwoFactorAuth() {
     apiOf(client)
       .auth.getUserInfo()
       .then((u) => setTotpEnabled(!!u.totp_enabled))
-      .catch(() => {})
+      .catch(() => setFailed(true))
       .finally(() => setLoading(false));
   }, [client]);
 
@@ -61,10 +64,11 @@ export default function TwoFactorAuth() {
       const res = await apiOf(client).totp.setupTOTP();
       setQrCode(res.qr_code);
       setSecret(res.secret);
+      setVerifyCode("");
       setPhase("setup");
     } catch (e: any) {
       toast.error(
-        e?.message ?? tr("settings.twoFactorAuth.failedToStart2faSetup"),
+        toUserMessage(e, tr("settings.twoFactorAuth.failedToStart2faSetup")),
       );
     } finally {
       setBusy(false);
@@ -84,7 +88,7 @@ export default function TwoFactorAuth() {
       );
     } catch (e: any) {
       toast.error(
-        e?.message ?? tr("settings.twoFactorAuth.invalidCodeTryAgain"),
+        toUserMessage(e, tr("settings.twoFactorAuth.invalidCodeTryAgain")),
       );
     } finally {
       setBusy(false);
@@ -103,7 +107,7 @@ export default function TwoFactorAuth() {
       );
     } catch (e: any) {
       toast.error(
-        e?.message ?? tr("settings.twoFactorAuth.failedToDisable2fa"),
+        toUserMessage(e, tr("settings.twoFactorAuth.failedToDisable2fa")),
       );
     } finally {
       setDisableBusy(false);
@@ -118,7 +122,7 @@ export default function TwoFactorAuth() {
       setPhase("backup");
     } catch (e: any) {
       toast.error(
-        e?.message ?? tr("settings.twoFactorAuth.failedToFetchBackupCodes"),
+        toUserMessage(e, tr("settings.twoFactorAuth.failedToFetchBackupCodes")),
       );
     } finally {
       setBusy(false);
@@ -149,6 +153,8 @@ export default function TwoFactorAuth() {
       >
         {loading ? (
           <LoadingState />
+        ) : failed ? (
+          <EmptyState title={tr("settings.twoFactorAuth.couldNotLoad")} />
         ) : phase === "setup" ? (
           <SectionCard
             title={tr("settings.twoFactorAuth.enable2fa")}

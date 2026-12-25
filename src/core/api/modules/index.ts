@@ -23,6 +23,7 @@ import { createApiKeysApi } from "./apiKeys";
 import { createPluginSettingsApi } from "./pluginSettings";
 import { createPluginRegistryApi } from "./pluginRegistry";
 import { createLookApi } from "./look";
+import { createRecordingsApi } from "./recordings";
 
 export function createModules(c: AccountClient) {
   return {
@@ -50,6 +51,7 @@ export function createModules(c: AccountClient) {
     pluginSettings: createPluginSettingsApi(c),
     pluginRegistry: createPluginRegistryApi(c),
     look: createLookApi(c),
+    recordings: createRecordingsApi(c),
   };
 }
 

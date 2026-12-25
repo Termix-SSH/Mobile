@@ -19,6 +19,12 @@
       "system": "Sistem",
       "light": "Açık",
       "dark": "Koyu",
+      "midnight": "Gece Yarısı",
+      "black": "Siyah",
+      "githubDark": "GitHub koyu",
+      "githubLight": "GitHub açık",
+      "gruvboxLight": "Gruvbox açık",
+      "solarizedLight": "Solarized açık",
       "highContrastDark": "Yüksek kontrastlı koyu",
       "highContrastLight": "Yüksek kontrastlı açık",
       "colorblindDark": "Renk körlüğüne uygun koyu",
@@ -84,7 +90,9 @@
       "eachServerKeepsItsOwn": "Her sunucu, bu {{deviceWord}} üzerinde kendi ana bilgisayarlarını, kimlik bilgilerini ve ayarlarını tutar.",
       "signedIn": "Giriş yapıldı",
       "signedOut": "Oturum kapatıldı",
-      "syncedCopy": "Senkronize kopya"
+      "syncedCopy": "Senkronize kopya",
+      "syncing": "Senkronize ediliyor",
+      "offline": "Çevrimdışı"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "Pin kaydedilemedi",
@@ -108,7 +116,9 @@
       "issuedBy": "Veren: {{issuer}}",
       "validUntil": "Geçerlilik süresi: {{value}}",
       "checkThatThisKeyMatches": "Sabitlemeden önce bu anahtarın sunucunuzdaki anahtarla eşleştiğini kontrol edin.",
-      "pasteTheBase64Sha256Of": "OpenSSL'in yazdığı gibi, sunucunun genel anahtarının base64 sha256 değerini yapıştırın."
+      "pasteTheBase64Sha256Of": "OpenSSL'in yazdığı gibi, sunucunun genel anahtarının base64 sha256 değerini yapıştırın.",
+      "key": "Anahtar: {{pin}}",
+      "selfSigned": "Kendi kendine imzalı"
     },
     "proxySettings": {
       "proxySettingsSaved": "Proxy ayarları kaydedildi",
@@ -173,7 +183,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Termix'e oturum aç",
-      "faceUnlock": "yüz kilidi açma"
+      "faceUnlock": "yüz kilidi açma",
+      "fingerprint": "parmak izi"
     }
   },
   "api": {
@@ -196,7 +207,6 @@
       "conflictTheResourceAlreadyExists": "Çakışma. Kaynak zaten mevcut veya kullanımda.",
       "validationErrorPleaseCheckYour": "Doğrulama hatası. Lütfen girdinizi kontrol edin ve tekrar deneyin.",
       "serverErrorOccurredPleaseTry": "Sunucu hatası oluştu. Lütfen daha sonra tekrar deneyin.",
-      "sslCertificateVerificationFailed": "SSL sertifikası doğrulaması başarısız oldu.",
       "networkErrorPleaseCheckYour": "Ağ hatası. Lütfen bağlantınızı kontrol edin ve tekrar deneyin.",
       "failedTo": "{{operation}} işlemi başarısız oldu",
       "unknownError": "Bilinmeyen hata",
@@ -226,6 +236,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "Bu sunucu sabitlendiği anahtarı göstermediğinden sayfa açılmadı."
+    },
+    "sendFile": {
+      "tooBigForThisServer": "Bu {{deviceWord}}'tan istemci sertifikası veya sabitlenmiş bir anahtarı olan bir sunucuya {{size}} MB'ın üzerindeki dosyalar gönderilemez."
     }
   },
   "data": {
@@ -284,6 +297,14 @@
       "needsRootForThis": "{{hostName}} bu işlem için root yetkisi gerektiriyor.",
       "itIsKeptUntilYou": "Uygulamayı kapatana kadar saklanır."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "Anahtar şifresi",
+      "passphrase": "Şifre",
+      "unlock": "Kilidi aç",
+      "thatPassphraseWasWrong": "Bu şifre yanlış.",
+      "theKeyForIsLocked": "{{hostName}} için SSH anahtarı kilitli.",
+      "itIsKeptUntilYou": "Şifre, uygulamayı kapatana kadar tutulur ve asla kaydedilmez."
+    },
     "run": {
       "theHostTookTooLong": "Sunucunun yanıt vermesi çok uzun sürdü",
       "connectionLost": "Bağlantı kesildi"
@@ -300,6 +321,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "{{id}} özelliği zaten kayıtlı"
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "Sunucu üzerinden bağlanılıyor",
+      "theCanTDoIt": "{{title}} yalnızca oradan çalışır, {{deviceWord}}'tan değil."
     }
   },
   "core": {
@@ -415,12 +440,15 @@
       "connected": "Bağlandı",
       "reconnecting": "Tekrar bağlanıyor",
       "failed": "Başarısız",
-      "closed": "Kapalı"
+      "closed": "Kapalı",
+      "transfersRunning_one": "{{count}} aktarım",
+      "transfersRunning_other": "{{count}} aktarım"
     },
     "companionPane": {
       "resizeThePanel": "{{title}} panelini yeniden boyutlandır"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "Bu sekmenin sunucusu yüklenemedi, lütfen tekrar deneyin",
       "close": "Kapat",
       "closeAllTabs": "Tüm {{count}} sekme kapatılsın mı?",
       "everySessionEnds": "Her oturum sona erer.",
@@ -540,6 +568,12 @@
     },
     "sideList": {
       "title": "Kısa komutlar ve geçmiş"
+    },
+    "liveActivity": {
+      "session": "Oturum",
+      "transfers_one": "{{count}} aktarım",
+      "transfers_other": "{{count}} aktarım",
+      "paused": "Duraklatıldı. Devam etmek için Termix'i açın"
     }
   },
   "shortcuts": {
@@ -675,7 +709,8 @@
       "typedInputIsOver64": "Yazılan girdi 64 KB'ı aşıyor, en eski kısım atıldı",
       "appInTheBackground": "Uygulama arka planda",
       "appInTheForeground": "Uygulama ön planda",
-      "thisConnectionCanTRun": "Bu bağlantı komut çalıştıramaz"
+      "thisConnectionCanTRun": "Bu bağlantı komut çalıştıramaz",
+      "theServerSignsIn": "{{title}} yalnızca Termix sunucusu üzerinden çalışır, bu yüzden bu bağlantıyı kurar"
     },
     "errors": {
       "checkTheAddressAndPort": "Adresi ve bağlantı noktasını kontrol edin ve sunucunun ana bilgisayara ulaşabildiğinden emin olun.",
@@ -707,15 +742,19 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "SSH aracı",
-        "thisHostSignsInWith": "Bu ana bilgisayar \"{{authType}}\" ile oturum açıyor, bu bir Termix sunucusu gerektirir. Bağlanmak için bir tane bağlayın.",
-        "thisHostUsesA1password": "Bu ana bilgisayar bir 1Password referansı kullanıyor, bu Gizli Kaynaklar olan bir Termix sunucusu gerektirir. Bir tane bağlayın ve bu ana bilgisayara onun üzerinden bağlanın.",
+        "thisHostSignsInWith": "Bu ana bilgisayar, yalnızca bir Termix sunucusunun yapabileceği bir oturum açma yöntemi kullanır. Bir sunucu bağlayın ve bu ana bilgisayara onun üzerinden bağlanın.",
         "signInWithFirstOpen": "Önce {{title}} ile oturum açın. Bu ana bilgisayara bir kez terminal açın, ardından tekrar deneyin.",
         "theSignInAndThe": "oturum açma ve sertifika sunucuda bulunur",
         "theHasNoSshAgent": "{{deviceWord}}'da SSH aracı yok",
-        "needsATermixServerBecause": "{{title}}, {{why}} nedeniyle bir Termix sunucusu gerektirir. Bir tane bağlayın ve bu ana bilgisayara onun üzerinden bağlanın."
+        "needsATermixServerBecause": "{{title}}, {{why}} nedeniyle bir Termix sunucusu gerektirir. Bir tane bağlayın ve bu ana bilgisayara onun üzerinden bağlanın.",
+        "sshCertificate": "SSH sertifikası",
+        "thisSignIn": "Bu oturum açma yöntemi",
+        "aSecretManager": "Bir gizli bilgi yöneticisi oturumu",
+        "thisHostUsesASecret": "Bu ana bilgisayarın oturum bilgileri, yalnızca bir Termix sunucusunun okuyabileceği bir gizli bilgi yöneticisinde saklanır. Bir sunucu bağlayın ve bu ana bilgisayara onun üzerinden bağlanın."
       },
       "chain": {
-        "aJumpHostOfThis": "Bu ana bilgisayarın bir atlayıcı ana bilgisayarı artık mevcut değil."
+        "aJumpHostOfThis": "Bu ana bilgisayarın bir atlayıcı ana bilgisayarı artık mevcut değil.",
+        "theHostDidNotAnswer": "Ana makine bağlantıyı kabul etti ancak yanıt vermedi"
       },
       "localShell": {
         "theConnectionWasCut": "Bağlantı kesildi",
@@ -738,7 +777,14 @@
       "theHostsOnThisAre": "Bu {{deviceWord}}'daki ana bilgisayarlar henüz açık değil.",
       "thisServerSHostsAre": "Bu sunucunun ana bilgisayarları bu {{deviceWord}} üzerinde değil. {{deviceWord}} üzerinden bağlanmak için sunucuda senkronizasyonu açın.",
       "resolve": {
-        "theSavedLoginIsNot": "Bu ana bilgisayar için kayıtlı giriş bu {{deviceWord}} üzerinde olmadığından, yalnızca sunucu giriş yapabilir"
+        "theSavedLoginIsNot": "Bu ana bilgisayar için kayıtlı giriş bu {{deviceWord}} üzerinde olmadığından, yalnızca sunucu giriş yapabilir",
+        "theSavedLogin": "Kayıtlı oturum bilgileri",
+        "cloudflareTunnel": "Cloudflare Tunnel",
+        "thisHostIsBehindACloudflare": "Bu ana bilgisayar bir Cloudflare Tunnel arkasında ve yalnızca bir Termix sunucusu tarafından açılabilir. Bir tane bağlayın ve bu ana bilgisayara onun üzerinden bağlanın."
+      },
+      "warpgateNeedsABrowser": "Warpgate tarayıcı üzerinden oturum açmayı ister, bu da {{deviceWord}} tarafından yalnızca bir terminalde yapılır. Bunun için bu ana bilgisayara bir Termix sunucusu üzerinden bağlanın.",
+      "passphrase": {
+        "theKeyIsLocked": "SSH anahtarı kilitli ve şifre verilmedi"
       }
     },
     "origin": {
@@ -761,7 +807,8 @@
       "needsToUseIt": "{{title}} için {{what}} gerekli. Kullanmak için {{how}}.",
       "needsWhichThisHostCan": "{{title}} için {{what}} gerekli, ancak bu sunucu şu anda bunu kullanamıyor.",
       "thisDevice": "Bu {{deviceWord}}",
-      "automatic": "Otomatik"
+      "automatic": "Otomatik",
+      "onlyWorksThroughTheServer": "{{title}} yalnızca Termix sunucusu üzerinden çalışır. {{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "Bu sunucudan çıkış yapılmış. Üzerinden bağlanmak için giriş yapın.",
@@ -808,7 +855,8 @@
       "connected": "Bağlandı",
       "retrying": "Yeniden deneniyor",
       "waiting": "Bekleniyor",
-      "failed": "Başarısız"
+      "failed": "Başarısız",
+      "starting": "Başlatılıyor"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Henüz tünel yok. Uç nokta sunucusundan bu sunucuya bir bağlantı noktası yönlendirmek için bir tünel ekleyin.",
@@ -906,7 +954,31 @@
       "failedToLoadLogs": "Günlükler yüklenemedi",
       "failedToLoadStats": "İstatistikler yüklenemedi",
       "noOutput": "(çıktı yok)",
-      "io": "Trafik"
+      "io": "Trafik",
+      "details": "Ayrıntılar",
+      "container": "Konteyner",
+      "image": "Görüntü",
+      "id": "Kimlik",
+      "command": "Komut",
+      "user": "Kullanıcı",
+      "workingFolder": "Çalışma klasörü",
+      "restartPolicy": "Yeniden başlatma ilkesi",
+      "created": "Oluşturulma",
+      "started": "Başlatılma",
+      "stopped": "Durdurulma",
+      "exitCode": "Çıkış kodu",
+      "restarts": "Yeniden başlatmalar",
+      "problem": "Sorun",
+      "ports": "Portlar",
+      "anyPort": "Herhangi bir boş port",
+      "volumes": "Depolama alanları",
+      "readOnly": "salt okunur",
+      "networks": "Ağlar",
+      "environment": "Ortam",
+      "showValues": "Değerleri göster",
+      "hideValues": "Değerleri gizle",
+      "labels": "Etiketler",
+      "failedToLoadDetails": "Ayrıntılar yüklenemedi"
     },
     "docker": "Docker",
     "connectingToDocker": "Docker'a bağlanılıyor...",
@@ -1015,7 +1087,9 @@
       "useFileBackend": {
         "canTConnect": "Bağlanılamıyor.",
         "couldNotSaveHowThis": "Bu ana makinenin nasıl bağlandığı kaydedilemedi",
-        "thisWayCanTOpen": "Bu yöntem dosyaları açamaz"
+        "thisWayCanTOpen": "Bu yöntem dosyaları açamaz",
+        "remoteRefused": "{{name}} dosyası {{protocol}} üzerinden açılamadı.",
+        "remoteRefusedHint": "Ana bilgisayarın adresini, bağlantı noktasını ve oturum bilgilerini kontrol edin. Termix sunucusu ona bağlanır, bu {{deviceWord}} değil."
       }
     },
     "destinationPicker": {
@@ -1093,7 +1167,6 @@
       "discardChanges": "Değişiklikler iptal edilsin mi?",
       "hasChangesThatAreNot": "{{name}} dosyasında kaydedilmemiş değişiklikler var.",
       "discard": "İptal Et",
-      "readOnly": "{{path}} | salt okunur",
       "find": "Bul",
       "smallerText": "Küçük yazı",
       "biggerText": "Büyük yazı",
@@ -1155,7 +1228,10 @@
       "files": "Dosyalar",
       "browseEditAndMoveFiles": "Dosyalara göz atın, düzenleyin ve taşıyın",
       "files2": "DOSYALAR",
-      "fileManagerAndTransfers": "Dosya yöneticisi ve aktarımlar"
+      "fileManagerAndTransfers": "Dosya yöneticisi ve aktarımlar",
+      "filesOver": "{{protocol}} üzerinden dosyalar",
+      "filesThroughTheServer": "Termix sunucusu üzerinden dosyalar",
+      "needsAServer": "FTP, WebDAV ve SMB bir Termix sunucusu üzerinden çalışır. Bu dosyaları açmak için bir sunucu bağlayın."
     },
     "transfers": {
       "manager": {
@@ -1224,6 +1300,27 @@
       "home": "Ana dizin",
       "root": "Kök dizin",
       "usedBefore": "Daha önce kullanıldı"
+    },
+    "remoteSection": {
+      "security": "Şifreleme",
+      "securityNone": "Yok",
+      "securityExplicit": "Açık TLS (FTPS)",
+      "securityImplicit": "Gizli TLS (FTPS)",
+      "useHttps": "HTTPS kullan",
+      "path": "Yol",
+      "pathHint": "WebDAV'ın sunucudaki konumu. Kök dizin için boş bırakın.",
+      "share": "Paylaşım",
+      "shareHint": "Tüm paylaşımları listelemek için boş bırakın.",
+      "domain": "Alan adı",
+      "selfSigned": "Kendi kendine imzalı sertifikaya izin ver",
+      "selfSignedHint": "Bu ana bilgisayar için sertifika kontrolünü atlar",
+      "port": "Bağlantı noktası",
+      "savedLogin": "Web uygulamasında seçilen kayıtlı bir oturum bilgisiyle oturum açar.",
+      "noLogin": "Oturum açma gerekmiyor",
+      "username": "Kullanıcı adı",
+      "password": "Şifre",
+      "unchangedIfBlank": "Boşsa değiştirilmez",
+      "throughServer": "Bu dosyaları Termix sunucusu açar, bu {{deviceWord}} değil."
     }
   },
   "homepage": {
@@ -1538,7 +1635,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "Tamamlandı",
       "rejected": "Reddedildi",
       "approvals": "Onaylar",
       "nothingIsWaiting": "Bekleyen bir şey yok",
@@ -1590,7 +1686,6 @@
       "undo": "Geri al",
       "cancelled": "İptal edildi",
       "itAlreadyFinished": "Zaten tamamlandı",
-      "done": "Tamamlandı",
       "runHistory": "Çalıştırma geçmişi",
       "nothingHasRunYet": "Henüz hiçbir şey çalıştırılmadı",
       "dryRun": "Kuru çalıştırma",
@@ -1656,6 +1751,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "Kullanıcı adı",
+      "usernameOptional": "Kullanıcı adı (isteğe bağlı)",
       "password": "Şifre",
       "unchangedIfBlank": "Boş bırakılırsa değişmez",
       "port": "Bağlantı noktası",
@@ -1813,7 +1910,6 @@
       "mainPid": "Ana PID",
       "activeSince": "Aktif başlangıç",
       "unitFile": "Birim dosyası",
-      "notSet": "[ayarlanmamış]",
       "description": "Açıklama",
       "memory": "Bellek",
       "restarts": "Yeniden Başlatmalar",
@@ -1914,7 +2010,8 @@
       "thatIsNotAValid": "Bu geçerli bir JSON dosyası değil",
       "theFileNeedsASnippets": "Dosyanın kod parçacıkları veya klasörler listesi içermesi gerekiyor",
       "snippetNameAndContentAre": "Kod parçacığı {{value}}: isim ve içerik gerekli",
-      "folder": "Klasör {{name}}: {{value}}"
+      "folder": "Klasör {{name}}: {{value}}",
+      "summary": "{{imported}} eklendi, {{updated}} güncellendi, {{skipped}} atlandı, {{failed}} başarısız oldu"
     }
   },
   "terminal": {
@@ -1949,6 +2046,8 @@
         "typeWithoutRunning": "Çalıştırmadan yaz",
         "copy": "Kopyala",
         "delete": "Sil",
+        "couldNotClear": "Geçmiş temizlenemedi",
+        "couldNotDelete": "Komut silinemedi",
         "historyCleared": "Geçmiş temizlendi",
         "copied": "Kopyalandı"
       },
@@ -2002,6 +2101,9 @@
         "row": "Satır",
         "keys": "Tuşlar",
         "sendsAKeyCode": "Tuş kodu gönderir",
+        "key": "Anahtar {{name}}",
+        "types": "Türler {{text}}",
+        "runs": "Çalıştırma {{text}}",
         "stickyModifier": "Yapışkan değiştirici",
         "appAction": "Uygulama eylemi",
         "tmuxPrefixThen": "tmux öneki, ardından {{value}}"
@@ -2020,6 +2122,8 @@
         "cancel": "İptal",
         "remove2": "Kaldır",
         "dragToReorder": "Sıralamayı değiştirmek için sürükleyin",
+        "moveUp": "Yukarı taşı",
+        "moveDown": "Aşağı taşı",
         "rowName": "Satır adı",
         "groupName": "Grup adı",
         "add": "Ekle",
@@ -2117,6 +2221,23 @@
       "asksNoMoreOnThis": "Bu {{deviceWord}} üzerinde artık sormayacak. Sunucunun Terminal sekmesinden kapatın.",
       "notNow": "Şimdi değil"
     },
+    "agentKeySheet": {
+      "title": "SSH anahtarınızın kullanmasına izin verilsin mi?",
+      "description": "{{host}}, ona iletmiş olduğunuz anahtarla imza atmak istiyor.",
+      "key": "Anahtar",
+      "usedFor": "Kullanım amacı",
+      "login": "Başka bir sunucuda {{username}} olarak giriş yapılıyor",
+      "hostKey": "O sunucunun anahtarı: {{key}}",
+      "data": "{{namespace}} için veri imzalanıyor",
+      "unknown": "Bilinmiyor, istek okunamadı",
+      "timeout_one": "{{count}} saniye içinde yanıt verilmedi, reddedildi.",
+      "timeout_other": "{{count}} saniye içinde yanıt verilmedi, reddedildi.",
+      "waiting": "{{host}}, SSH anahtarınızı kullanmak istiyor. Yanıtlamak için terminalini açın.",
+      "once": "Bir kez izin ver",
+      "session": "Bu oturum için izin ver",
+      "sessionHint": "Bu oturum sonlanana kadar tekrar sorulmaz.",
+      "refuse": "Reddet"
+    },
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal ve bağlantıyı canlı tutma",
@@ -2207,7 +2328,9 @@
     "theServerSessionEndedThis": "Sunucu oturumu sona erdi. Bu yeni bir kabuk.",
     "termixWasClosedSoThe": "Termix kapatıldığı için eski kabuk sona erdi. Bu yeni bir kabuk.",
     "theConnectionDroppedAndThe": "Bağlantı koptu ve eski kabuk sona erdi. Bu yeni bir kabuk.",
-    "disconnectedFrom": "{{hostName}} bağlantısı kesildi"
+    "disconnectedFrom": "{{hostName}} bağlantısı kesildi",
+    "tmuxNotInstalled": "tmux bu sunucuda yüklü değil",
+    "noTmuxWindows": "tmux penceresi bulunamadı"
   },
   "totp": {
     "register": {
@@ -2411,7 +2534,9 @@
       "none": "Yok",
       "signsInWithInYour": "Termix sunucunuz aracılığıyla tarayıcınızda {{title}} ile oturum açar. Bu ana bilgisayara sunucu üzerinden bağlanın.",
       "needsATermixServerLink": "{{title}} bir Termix sunucusu gerektirir. Bu oturum açmayı kullanmak için bir sunucu bağlayın.",
-      "isOffOnThisServer": "{{title}} bu sunucuda kapalı. Bu ana bilgisayar oturum açma ayarını korur."
+      "isOffOnThisServer": "{{title}} bu sunucuda kapalı. Bu ana bilgisayar oturum açma ayarını korur.",
+      "sshCertificate": "SSH sertifikası",
+      "certificateProfile": "Sertifika profili"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "Kimlik bilgileri yüklenemedi",
@@ -2524,7 +2649,8 @@
         "sudoPassword": "Sudo şifresi",
         "typedIntoSudoPromptsWhen": "Terminal bölümü bunu etkinleştirdiğinde sudo istemlerine yazılır",
         "notSet": "Ayarlanmadı",
-        "thisServer": "bu sunucu"
+        "thisServer": "bu sunucu",
+        "lookedUpByTheServer": "Sunucu bunu bir gizli bilgi yöneticisinde arar"
       },
       "colorIconField": {
         "color": "Renk",
@@ -2658,6 +2784,7 @@
     "couldNotPinTheHost": "Ana bilgisayar sabitlenemedi",
     "deleted": "{{name}} silindi",
     "failedToDeleteHost": "Ana bilgisayar silinemedi",
+    "copyName": "{{name}} (kopya)",
     "cloned": "{{name}} klonlandı",
     "failedToCloneHost": "Ana bilgisayar klonlanamadı",
     "reorderWorksWithTheDefault": "Sıralama, Varsayılan sıralama ve arama veya filtre yokken çalışır",
@@ -2712,6 +2839,8 @@
         "opensTheTerminalHoldFor": "Terminali açar. Daha fazla seçenek için basılı tutun.",
         "shared": "Paylaşılan",
         "drag": "{{name}} sürükle",
+        "moveUp": "{{name}} öğesini yukarı taşı",
+        "moveDown": "{{name}} öğesini aşağı taşı",
         "showSubHosts_one": "{{name}}'in {{count}} alt ana bilgisayarını göster",
         "showSubHosts_other": "{{name}}'in {{count}} alt ana bilgisayarını göster",
         "hideSubHosts_one": "{{name}}'in {{count}} alt ana bilgisayarını gizle",
@@ -2791,7 +2920,11 @@
     "pinnedDone": "Sabitlendi",
     "unpinnedDone": "Sabitleme kaldırıldı",
     "deletedDone": "Silindi",
-    "filters": "Filtreler ve etiketler"
+    "filters": "Filtreler ve etiketler",
+    "scanAHostCode": "Bir ana bilgisayar kodunu tara",
+    "notAHostCode": "Bu bir ana bilgisayar kodu değil",
+    "filledFromALink": "Bir bağlantıdan dolduruldu. Kaydetmeden önce kontrol edin",
+    "closeTheOpenFormFirst": "Önce açık formu kapatın, ardından bağlantıyı tekrar açın"
   },
   "link": {
     "accountSteps": {
@@ -2925,6 +3058,12 @@
       "couldNotOpenThatHost": "Bu ana bilgisayar açılamadı",
       "noHostWithIdOn": "{{account}} hesabında {{hostId}} kimliğine sahip bir ana bilgisayar yok.",
       "isnTLinkedInThe": "{{value}} henüz uygulamada bağlı değil."
+    },
+    "hostLinks": {
+      "unreadable": "Bu bağlantı okunamıyor",
+      "connectTo": "{{name}}'a bağlanılsın mı?",
+      "linkAsks": "Bir bağlantı, {{target}} için {{protocol}} açılmasını istiyor.",
+      "connect": "Bağlan"
     }
   },
   "notifications": {
@@ -3037,7 +3176,8 @@
       "yyyyMmDd": "YYYY/AA/GG",
       "yearMonthDay": "Yıl / Ay / Gün",
       "admin": "Yönetici",
-      "never": "asla"
+      "never": "asla",
+      "notADate": "Bu bir tarih değil"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Oturumları çalışır durumda tut",
@@ -3086,7 +3226,8 @@
         "toReview": "{{count}} tane incelenecek",
         "synced": "Senkronize edildi",
         "syncing": "Senkronize ediliyor",
-        "offline": "Çevrimdışı"
+        "offline": "Çevrimdışı",
+        "openWebApp": "Aç"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Anonim kullanım istatistiklerini paylaş",
@@ -3153,7 +3294,8 @@
         "newPin": "Yeni PIN kodu",
         "chooseANew4Digit": "Yeni bir 4 haneli PIN kodu seçin.",
         "confirmNewPin": "Yeni PIN kodunu onayla",
-        "enterTheNewPinAgain": "Yeni PIN kodunu tekrar girin."
+        "enterTheNewPinAgain": "Yeni PIN kodunu tekrar girin.",
+        "setAPin": "Bir PIN belirle"
       },
       "widgetsControl": {
         "homeScreenWidgets": "Ana ekran widget'ları",
@@ -3168,6 +3310,16 @@
         "showSavedCommandsOnThe": "Ana ekranda kaydedilmiş komutları göster",
         "showCommandPreview": "Komut önizlemesini göster",
         "showTheFirstLineOf": "Her komutun ilk satırını göster"
+      },
+      "systemControl": {
+        "liveActivity": "Canlı Etkinlik",
+        "liveActivityHint": "Kilit ekranında ve Dynamic Island'da açık oturumlar ve dosya aktarımları",
+        "spotlight": "Aramada sunucular",
+        "spotlightHint": "iPhone aramasında sunucuları isim, adres veya etikete göre bulun",
+        "namesWithLock": "Uygulama Kilidi açıkken sunucu isimleri",
+        "namesWithLockHint": "Kapalıyken isimler kilit ekranında gizlenir ve sunucular aramadan çıkar",
+        "runsWithoutAsking": "Kısayollar sorulmadan çalıştırır",
+        "askAgain": "Tekrar sor"
       }
     },
     "fileSettings": {
@@ -3352,7 +3504,13 @@
         "logs": "Günlükler",
         "latestLinesFromThisRun": "Hata raporları için bu çalışmadan en son satırlar",
         "pushNotifications": "Anlık bildirimler",
-        "pushNotificationsDescription": "Bu telefonda sunucularınızdan gelen uyarılar"
+        "pushNotificationsDescription": "Bu telefonda sunucularınızdan gelen uyarılar",
+        "keepScreenOn": "Ekranı açık tut",
+        "keepScreenOnDescription": "Bir oturum açıkken. Daha fazla pil kullanır",
+        "outsideTheApp": "Uygulama dışında",
+        "outsideTheAppHint": "Canlı Etkinlik, arama ve Kısayollar",
+        "webApp": "Web uygulaması",
+        "webAppHint": "Kullanıcılar, uyarı kuralları, eklentiler ve sunucu ayarları"
       },
       "sections": {
         "accountsAndSync": "Hesaplar ve senkronizasyon",
@@ -3485,7 +3643,8 @@
       "waitingToSync": "Senkronizasyon bekleniyor",
       "synced": "Senkronize edildi",
       "syncing": "Senkronize ediliyor",
-      "offline": "Çevrimdışı"
+      "offline": "Çevrimdışı",
+      "hoursAgo": "{{value}} saat önce"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3591,7 +3750,8 @@
       "n2faIsEnabled": "2FA etkin",
       "n2faIsNotEnabled": "2FA etkin değil",
       "code": "Kod",
-      "copySecret": "Sırrı kopyala"
+      "copySecret": "Sırrı kopyala",
+      "couldNotLoad": "İki faktörlü kimlik doğrulama kontrol edilemedi"
     },
     "language": {
       "label": "Dil",
@@ -3691,6 +3851,10 @@
     "unpinFromSidebar": "Kenar çubuğundan sabitlemeyi kaldır"
   },
   "ui": {
+    "longRows": {
+      "more_one": "{{count}} tane daha göster",
+      "more_other": "{{count}} tane daha göster"
+    },
     "spinner": {
       "loading": "Yükleniyor"
     },
@@ -3745,10 +3909,14 @@
       "thatPassphraseDoesnTOpen": "Bu parola ifadesi bu anahtarı açmıyor.",
       "thisDoesnTLookLike": "Bu bir özel anahtar gibi görünmüyor.",
       "loadedAndChangedItTo": "{{name}} yüklendi ve OpenSSH formatına dönüştürüldü",
-      "loadedItNeedsItsPassphrase": "{{name}} yüklendi. Bağlanmak için parola ifadesi gerekiyor"
+      "loadedItNeedsItsPassphrase": "{{name}} yüklendi. Bağlanmak için parola ifadesi gerekiyor",
+      "loaded": "{{name}} yüklendi"
     },
     "ago": {
-      "justNow": "az önce"
+      "justNow": "az önce",
+      "minutesAgo": "{{value}} dk önce",
+      "hoursAgo": "{{value}} saat önce",
+      "daysAgo": "{{value}} gün önce"
     }
   },
   "widgets": {
@@ -3762,14 +3930,23 @@
       "loadingHosts": "Sunucular yükleniyor…",
       "noHostsAvailable": "Kullanılabilir sunucu yok",
       "addAHostInTermix": "Ana ekranınızdan komut parçalarını çalıştırmak için Termix'e bir sunucu ekleyin.",
-      "lastUsed": "Son kullanım",
-      "failedToRunSnippet": "Komut parçası çalıştırılamadı"
+      "lastUsed": "Son kullanım"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "Bu komut parçası artık mevcut değil.",
       "couldNotOpenThatSnippet": "Bu komut parçası açılamadı.",
       "thatHostNoLongerExists": "Bu sunucu artık mevcut değil.",
       "couldNotOpenThatHost": "Bu ana bilgisayar açılamadı."
+    },
+    "systemRequests": {
+      "title": "\"{{name}}\" çalıştırılsın mı?",
+      "description": "Bir kısayol bunu {{host}} üzerinde çalıştırmak istiyor.",
+      "runOnce": "Bir kez çalıştır",
+      "always": "Bu komut parçasını her zaman çalıştır",
+      "alwaysHint": "Komut değişene kadar kısayollar tekrar sormaz. Ayarlar > Görünüm bölümünden geri alabilirsiniz.",
+      "dontRun": "Çalıştırma",
+      "notAllowed": "Çalıştırmasına izin verilmedi.",
+      "asksForValues": "Bu komut parçası değerler istiyor. Bunun yerine Termix'te çalıştırın."
     }
   },
   "app": {
@@ -3881,6 +4058,45 @@
       "noServers": "Uyarılarını burada almak için bir sunucu bağlayın.",
       "pushHint": "Uyarılar, başlık ve metinleriyle birlikte Expo ve Apple veya Google üzerinden gönderilir. Sunucudaki Alerts kurallarında hangilerinin gönderileceğini seçin.",
       "pollHint": "Bu derlemede Google hizmetleri yok, bu nedenle Termix arka planda yaklaşık her 15 dakikada bir yeni uyarıları kontrol eder."
+    }
+  },
+  "sessionRecording": {
+    "title": "Kayıtlar",
+    "description": "Sunucunuzdan kaydedilmiş oturumları izleyin",
+    "types": {
+      "local": "Yerel terminal",
+      "serial": "Seri"
+    },
+    "list": {
+      "noHost": "Ana bilgisayar yok",
+      "live": "Canlı",
+      "onHold": "Beklemede",
+      "hostNotOnServer": "Bu ana bilgisayar sunucuda değil",
+      "retry": "Tekrar dene",
+      "noMatches": "Eşleşen kayıt yok",
+      "empty": "Henüz kayıt yok",
+      "emptyHint": "Kaydı, web uygulamasındaki ayarlarından bir ana bilgisayar için açın",
+      "search": "Ana bilgisayar, kişi veya tür ara",
+      "type": "Tür",
+      "anyType": "Herhangi bir tür",
+      "started": "Başlangıç",
+      "anyTime": "Herhangi bir zaman",
+      "lastDays_one": "Son gün",
+      "lastDays_other": "Son {{count}} gün",
+      "person": "Kişi",
+      "everyone": "Herkes",
+      "mine": "Sadece benimkiler",
+      "more": "Daha fazla göster",
+      "loadFailed": "Kayıtlar yüklenemedi"
+    },
+    "player": {
+      "loadFailed": "Bu kayıt yüklenemedi",
+      "rustdesk": "RustDesk kayıtları telefonda oynatılamaz. Web uygulamasında izleyin",
+      "position": "Konum",
+      "play": "Oynat",
+      "pause": "Duraklat",
+      "speed": "Hız {{value}}x",
+      "skipIdle": "Boş zamanları atla"
     }
   }
 }

@@ -25,6 +25,8 @@ export interface FeatureRequirement {
   pluginApiOnly?: boolean;
   /** Termix 27.1+ serves it from its own routes, with no plugin. */
   inCore?: boolean;
+  /** Only Termix 27.1+ has it, whatever plugins an older server runs. */
+  builtInOnly?: boolean;
 }
 
 export interface FeatureContext {
@@ -140,6 +142,11 @@ export interface SessionTabDef {
   relayRequires?: FeatureRequirement;
   /** The phone opens this protocol itself, so hosts without SSH can still connect from the phone. */
   dialsDirectly?: boolean;
+  /**
+   * Set for tabs only a server can open, whatever the host's connection origin
+   * says. It is what shows on an account with no server.
+   */
+  throughServer?: string;
   // Each tab has its own handle type, so the ref stays loose here.
   component: ComponentType<SessionTabProps & { ref?: Ref<any> }>;
   /** The key row and keys panel of a `terminal-input` tab. */
@@ -153,8 +160,7 @@ export interface SessionTabDef {
 export interface SessionKeyRowProps {
   terminalRef: RefObject<TerminalInputHandle | null>;
   host?: SSHHost | null;
-  isVisible: boolean;
-  isKeyboardIntentionallyHidden?: boolean;
+  /** Room under the keys for the home indicator. */
   bottomInset?: number;
   /** Key row commands the screen handles, like opening a side list. */
   onCommand?: (id: string) => void;
@@ -163,10 +169,7 @@ export interface SessionKeyRowProps {
 /** The keys panel that stands in for the keyboard. */
 export interface SessionKeyPanelProps {
   terminalRef: RefObject<TerminalInputHandle | null>;
-  isVisible: boolean;
   keyboardHeight: number;
-  isKeyboardIntentionallyHidden?: boolean;
-  hostId?: number;
   host?: SSHHost;
   onCommand?: (id: string) => void;
   /** The key row's height, which the panel adds to its own so the tab bar never moves. */

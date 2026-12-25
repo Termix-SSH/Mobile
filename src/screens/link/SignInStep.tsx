@@ -17,8 +17,9 @@ import {
   type SavedLogin,
 } from "@/core/accounts/saved-login";
 import { toast } from "@/utils/toast";
-import { PASSWORD, StepBody, TextLink, errorText } from "./AccountSteps";
+import { PASSWORD, StepBody, TextLink } from "./AccountSteps";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 type FormOption = Extract<SignInOption, { kind: "password" | "form" }>;
 type RedirectOption = Extract<SignInOption, { kind: "redirect" }>;
@@ -109,7 +110,7 @@ export function SignInStep({
           t("link.signInStep.signInWithYourPassword"),
         );
       } else {
-        toast.error(errorText(e, t("link.signInStep.signInFailed")));
+        toast.error(toUserMessage(e, t("link.signInStep.signInFailed")));
       }
     } finally {
       setBusy(false);
@@ -152,7 +153,7 @@ export function SignInStep({
         onBrowser();
         return;
       }
-      toast.error(errorText(e, t("link.signInStep.signInFailed")));
+      toast.error(toUserMessage(e, t("link.signInStep.signInFailed")));
     } finally {
       setBusy(false);
     }
@@ -190,6 +191,7 @@ export function SignInStep({
           ) : null}
           <Field label={t("link.signInStep.username")}>
             <Input
+              testID="link-username"
               value={username}
               onChangeText={setUsername}
               placeholder="username"
@@ -203,6 +205,7 @@ export function SignInStep({
           </Field>
           <Field label={t("link.signInStep.password")}>
             <PasswordInput
+              testID="link-password"
               value={password}
               onChangeText={setPassword}
               editable={!busy}

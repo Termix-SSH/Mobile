@@ -1,3 +1,4 @@
+import type { ContainerInspect } from "@/features/docker/details";
 import { type AxiosInstance } from "axios";
 import type { AccountClient } from "../AccountClient";
 import type {
@@ -86,19 +87,6 @@ export function createDockerApi(c: AccountClient) {
     }
   }
 
-  async function dockerStatus(
-    sessionId: string,
-  ): Promise<{ connected: boolean }> {
-    try {
-      const response = await dockerApi().get("/docker/ssh/status", {
-        params: { sessionId },
-      });
-      return response.data || { connected: false };
-    } catch {
-      return { connected: false };
-    }
-  }
-
   /** Whether Docker is actually available on the connected host. */
   async function dockerValidate(
     sessionId: string,
@@ -113,13 +101,12 @@ export function createDockerApi(c: AccountClient) {
 
   async function getDockerContainers(
     sessionId: string,
-    all = true,
   ): Promise<DockerContainer[]> {
     try {
       const response = await dockerApi().get(
         `/docker/containers/${sessionId}`,
         {
-          params: { all },
+          params: { all: true },
         },
       );
       const data = response.data;
@@ -132,7 +119,7 @@ export function createDockerApi(c: AccountClient) {
   async function getDockerContainerDetail(
     sessionId: string,
     containerId: string,
-  ): Promise<any> {
+  ): Promise<ContainerInspect> {
     try {
       const response = await dockerApi().get(
         `/docker/containers/${sessionId}/${containerId}`,
@@ -252,7 +239,6 @@ export function createDockerApi(c: AccountClient) {
     dockerConnectBrowserSignIn,
     dockerKeepAlive,
     dockerDisconnect,
-    dockerStatus,
     dockerValidate,
     getDockerContainers,
     getDockerContainerDetail,
@@ -261,8 +247,6 @@ export function createDockerApi(c: AccountClient) {
     getDockerContainerLogs,
   };
 }
-
-export type DockerApi = ReturnType<typeof createDockerApi>;
 
 export interface DockerStackSummary {
   name: string;

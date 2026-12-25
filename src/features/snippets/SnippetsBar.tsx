@@ -15,7 +15,7 @@ import { useThemeColor } from "@/contexts/ThemeContext";
 import { useLiveList, useSessionRepositories } from "@/core/data/hooks";
 import type { SideListProps } from "@/core/features/types";
 import type { Snippet } from "@/types";
-import { showToast } from "@/utils/toast";
+import { toast } from "@/utils/toast";
 import { groupSnippets } from "./group";
 import { snippetMode } from "./run";
 import { useSnippetRunner } from "./useSnippetRunner";
@@ -78,7 +78,7 @@ export default function SnippetsBar({
       onPress: () => {
         onDone();
         void Clipboard.setStringAsync(s.content).then(() =>
-          showToast.success(t("snippets.snippetsBar.copied")),
+          toast.success(t("snippets.snippetsBar.copied")),
         );
       },
     },

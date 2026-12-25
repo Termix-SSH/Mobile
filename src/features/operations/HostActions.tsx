@@ -28,7 +28,6 @@ import {
 } from "@/ui";
 import {
   appliesTo,
-  errorText,
   getCatalog,
   getTargets,
   runAction,
@@ -38,6 +37,7 @@ import {
   type Outcome,
 } from "./api";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 type Values = Record<string, unknown>;
 
@@ -118,7 +118,7 @@ function ActionForm({
       }
     } catch (error) {
       toast.error(
-        errorText(error, t("operations.hostActions.theActionCouldNotRun")),
+        toUserMessage(error, t("operations.hostActions.theActionCouldNotRun")),
       );
     } finally {
       setBusy(null);
@@ -275,7 +275,9 @@ export default function HostActions() {
       setActions((await getCatalog(client)).actions);
       setError("");
     } catch (e) {
-      setError(errorText(e, t("operations.hostActions.couldNotLoadActions")));
+      setError(
+        toUserMessage(e, t("operations.hostActions.couldNotLoadActions")),
+      );
     }
   }, [client, host]);
 

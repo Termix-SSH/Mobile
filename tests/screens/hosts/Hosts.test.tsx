@@ -1,5 +1,7 @@
 import { act, fireEvent, render, screen } from "@testing-library/react-native";
 import Hosts from "@/screens/hosts/Hosts";
+import { requestHostForm } from "@/core/links/host-form";
+import { toast } from "@/utils/toast";
 
 const mockOpenHost = jest.fn(async () => true);
 const mockNavigate = jest.fn(async () => null);
@@ -8,16 +10,25 @@ const mockReorder = jest.fn(async () => {});
 const mockRemove = jest.fn(async () => {});
 const mockConfirm = jest.fn(async () => true);
 let mockHosts: any[] = [];
+let mockParams: Record<string, string> = {};
+let mockScan: ((text: string) => void) | null = null;
+const mockEditor = jest.fn();
 
 jest.mock("expo-router", () => ({
   useRouter: () => ({ push: jest.fn(), setParams: jest.fn() }),
-  useLocalSearchParams: () => ({}),
+  useLocalSearchParams: () => mockParams,
+}));
+jest.mock("@/features/host-transfer/ScanSheet", () => ({
+  ScanSheet: ({ visible, onScanned }: any) => {
+    mockScan = visible ? onScanned : null;
+    return null;
+  },
 }));
 jest.mock("react-native-safe-area-context", () => ({
   useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
 }));
 jest.mock("@/utils/toast", () => ({
-  toast: { success: jest.fn(), error: jest.fn() },
+  toast: { success: jest.fn(), error: jest.fn(), info: jest.fn() },
 }));
 jest.mock("@/screens/shell/MainScreen", () => ({
   MainScreen: ({ children, overlay }: any) => (
@@ -31,7 +42,10 @@ jest.mock("@/screens/home/ServerReachBanner", () => ({
   ServerReachBanner: () => null,
 }));
 jest.mock("@/screens/hosts/SyncBanner", () => ({ SyncBanner: () => null }));
-jest.mock("@/screens/hosts/editor/HostEditor", () => () => null);
+jest.mock("@/screens/hosts/editor/HostEditor", () => (props: any) => {
+  mockEditor(props);
+  return null;
+});
 jest.mock("@/screens/hosts/CredentialListModal", () => () => null);
 jest.mock("@/screens/hosts/QuickConnect", () => ({ QuickConnect: () => null }));
 jest.mock("@/screens/hosts/HostActionSheet", () => ({
@@ -114,6 +128,7 @@ const host = (id: number, name: string, extra: object = {}) =>
 
 beforeEach(() => {
   jest.clearAllMocks();
+  mockParams = {};
   mockHosts = [
     host(1, "web"),
     host(2, "db"),
@@ -171,4 +186,35 @@ test("no hosts guides to the first one", async () => {
   expect(screen.getByText("No hosts yet")).toBeTruthy();
   expect(screen.getAllByText("Add host").length).toBeGreaterThan(0);
   expect(screen.getByText("Link a server")).toBeTruthy();
+});
+
+test("a link opens the filled form, and saves nothing", async () => {
+  requestHostForm({ form: "add", draft: { ip: "new.lan" } });
+  mockParams = { action: "link" };
+  await render(<Hosts />);
+  expect(mockEditor).toHaveBeenLastCalledWith(
+    expect.objectContaining({
+      visible: true,
+      host: null,
+      draft: { ip: "new.lan" },
+    }),
+  );
+  expect(mockOpenHost).not.toHaveBeenCalled();
+});
+
+test("a scanned code fills the form, anything else is refused", async () => {
+  await render(<Hosts />);
+  const scan = async (text: string) => {
+    await fireEvent.press(screen.getByLabelText("More"));
+    await fireEvent.press(screen.getByText("Scan a host code"));
+    await act(async () => mockScan!(text));
+  };
+  await scan("https://example.com/");
+  expect(toast.error).toHaveBeenCalledWith("That is not a host code");
+  expect(mockEditor.mock.lastCall[0].visible).toBe(false);
+  await scan("https://termix.example/#add-host&v=1&address=qr.lan");
+  expect(mockEditor.mock.lastCall[0]).toMatchObject({
+    visible: true,
+    draft: { ip: "qr.lan" },
+  });
 });

@@ -2,6 +2,7 @@ import { useMemo, useState } from "react";
 import { View } from "react-native";
 import { ChevronDownIcon, XIcon } from "@/ui/icons";
 import {
+  LongRows,
   Button,
   Field,
   IconButton,
@@ -73,18 +74,19 @@ export function ParentHostSheet({
             {t("hosts.editor.parentHostField.noHostsToPickA")}
           </Text>
         ) : (
-          choices.map((h) => (
-            <SheetRow
-              key={h.id}
-              label={hostLabel(h)}
-              description={`${h.username ? `${h.username}@` : ""}${h.ip}:${h.port}`}
-              selected={h.id === selected}
-              onPress={() => {
-                setQuery("");
-                onPick(h.id);
-              }}
-            />
-          ))
+          <LongRows items={choices}>
+            {(h) => (
+              <SheetRow
+                label={hostLabel(h)}
+                description={`${h.username ? `${h.username}@` : ""}${h.ip}:${h.port}`}
+                selected={h.id === selected}
+                onPress={() => {
+                  setQuery("");
+                  onPick(h.id);
+                }}
+              />
+            )}
+          </LongRows>
         )}
       </SheetBody>
     </Sheet>

@@ -25,13 +25,7 @@ function groups(list: unknown[]) {
   return out;
 }
 
-const FROZEN = [
-  "session-sharing",
-  "wake-on-lan",
-  "service-manager",
-  "operations-center",
-  "credential-tools",
-];
+const FROZEN = ["service-manager", "operations-center", "credential-tools"];
 
 test("a 27.1 server says what is built in, the repository tells the rest", () => {
   for (const list of [LIST_27_1, asAdmin(LIST_27_1)]) {
@@ -56,6 +50,8 @@ test("a 26.12 server lists core features as plugins, and they count as built in"
       "sso",
       "sync",
       "tunnels",
+      "session-sharing",
+      "wake-on-lan",
     ]);
     expect(out.community).toEqual(["hello-world"]);
     // Its device page did not become part of Termix.
@@ -66,11 +62,14 @@ test("a 26.12 server lists core features as plugins, and they count as built in"
 test("a frozen plugin somebody took over is a community plugin", () => {
   const [adopted, manual] = parseServerPlugins([
     {
-      id: "wake-on-lan",
+      id: "service-manager",
       tier: "community",
-      repository: "https://github.com/Termix-SSH/Plugin-Wake-On-LAN",
+      repository: "https://github.com/Termix-SSH/Plugin-Service-Manager",
     },
-    { id: "wake-on-lan", repository: "https://github.com/someone/wake-on-lan" },
+    {
+      id: "service-manager",
+      repository: "https://github.com/someone/services",
+    },
   ])!;
   expect(pluginGroup(adopted)).toBe("community");
   expect(pluginGroup(manual)).toBe("community");

@@ -102,8 +102,45 @@ test("host saves send the parent host only when the form sets it", async () => {
   const c = await clientFor("legacy");
   await c.api.hosts.updateSSHHost(4, { ...base, parentHostId: 2 });
   await c.api.hosts.updateSSHHost(4, { ...base });
-  expect(seen[0].data).toMatchObject({ parentHostId: 2 });
-  expect(seen[1].data).not.toHaveProperty("parentHostId");
+  const saves = seen.filter((r) => r.method === "PUT");
+  expect(saves[0].data).toMatchObject({ parentHostId: 2 });
+  expect(saves[1].data).not.toHaveProperty("parentHostId");
+});
+
+test("a host save sends back what the app has no fields for", async () => {
+  const seen = fakeServer(() => ({
+    data: {
+      id: 4,
+      useSocks5: 1,
+      socks5Host: "proxy.lan",
+      socks5Port: 1080,
+      portKnockSequence: [{ port: 7000 }],
+      statusCheckInterval: 90,
+      connectionType: "telnet",
+      notes: "old",
+    },
+  }));
+  const c = await clientFor("legacy");
+  await c.api.hosts.updateSSHHost(4, {
+    ip: "10.0.0.1",
+    port: 22,
+    username: "root",
+    authType: "password",
+    enableSsh: true,
+    notes: "new",
+    color: "#3b82f6",
+  });
+  const save = seen.find((r) => r.method === "PUT")!;
+  expect(save.data).toMatchObject({
+    useSocks5: true,
+    socks5Host: "proxy.lan",
+    socks5Port: 1080,
+    portKnockSequence: [{ port: 7000 }],
+    statusCheckInterval: 90,
+    notes: "new",
+    color: "#3b82f6",
+  });
+  expect(save.data).not.toHaveProperty("connectionType");
 });
 
 test("a host list reads the parent host as a number", async () => {

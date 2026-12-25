@@ -1,7 +1,8 @@
 {
   "platforms": ["ios", "android"],
   "ios": {
-    "modules": ["TermixWidgetsModule"]
+    "modules": ["TermixWidgetsModule"],
+    "appDelegateSubscribers": ["TermixSpotlightSubscriber"]
   },
   "android": {
     "modules": ["expo.modules.termixwidgets.TermixWidgetsModule"]

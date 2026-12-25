@@ -6,6 +6,7 @@ import { CardFrame } from "@/screens/home/CardFrame";
 import { Text } from "@/ui";
 import { createLocalServicesBackend } from "./backend/local";
 import type { HostServices } from "./backend/types";
+import { toUserMessage } from "@/core/errors";
 import { t } from "@/i18n";
 
 /** Failed services on a pinned host. */
@@ -30,9 +31,7 @@ export function ServicesCard({ host, accountId, active }: DashboardCardProps) {
       } catch (e) {
         if (!signal.aborted) {
           setError(
-            e instanceof Error && e.message
-              ? e.message
-              : t("services.servicesCard.couldNotReadServices"),
+            toUserMessage(e, t("services.servicesCard.couldNotReadServices")),
           );
         }
       }

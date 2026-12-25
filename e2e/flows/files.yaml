@@ -1,0 +1,75 @@
+# Download, rename and upload a file. The runner checks both ends after.
+appId: com.karmaa.termix
+onFlowStart:
+  - startRecording: video
+onFlowComplete:
+  - stopRecording
+---
+- runFlow: common/first-run.yaml
+- runFlow: common/add-ssh-host.yaml
+- runFlow: common/shell.yaml
+- tapOn: "Back to hosts"
+# On iOS a whole row is one element, so menus open with a long press.
+- longPressOn: "Local box.*"
+- tapOn: "File manager"
+- extendedWaitUntil:
+    visible: "e2e-download.txt.*"
+    timeout: 60000
+- longPressOn: "e2e-download.txt.*"
+- tapOn: "Download"
+# Android saves downloads into a folder picked the first time.
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - scrollUntilVisible:
+          element: "Documents"
+      - tapOn: "Documents"
+      - tapOn: "(?i)use this folder"
+      - tapOn: "(?i)allow"
+- extendedWaitUntil:
+    visible: "e2e-rename.txt.*"
+    timeout: 30000
+- longPressOn: "e2e-rename.txt.*"
+- tapOn: "Rename"
+- tapOn: "Rename e2e-rename.txt"
+- eraseText: 40
+- inputText: "e2e-renamed.txt"
+- tapOn: "Rename"
+- extendedWaitUntil:
+    visible: "e2e-renamed.txt.*"
+    timeout: 30000
+- tapOn: "Add"
+- tapOn: "Upload files"
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - runFlow:
+          when:
+            notVisible: "e2e-upload.txt"
+          commands:
+            - tapOn: "Show roots"
+            - tapOn: "Downloads"
+      - tapOn: "e2e-upload.txt"
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - runFlow:
+          when:
+            notVisible: "e2e-upload.*"
+          commands:
+            - tapOn:
+                text: "Browse"
+                optional: true
+            - tapOn:
+                text: "On My iPhone"
+                optional: true
+      - tapOn: "e2e-upload.*"
+      - tapOn:
+          text: "Open"
+          optional: true
+- extendedWaitUntil:
+    visible: "e2e-upload.txt.*"
+    timeout: 60000

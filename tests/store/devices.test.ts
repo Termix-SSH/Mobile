@@ -4,6 +4,7 @@ import { SCENARIOS } from "@/showcase/scenarios";
 import {
   CAPTURES,
   PREVIEW,
+  PREVIEW_IPHONE,
   PREVIEW_LOOKS,
   PREVIEW_WIDE,
   SOURCES,
@@ -45,11 +46,16 @@ test("preview shoots every scenario there is", () => {
 test("preview shows each look on a phone and a tablet", () => {
   expect(PREVIEW_LOOKS.filter((look) => !isThemeId(look.theme))).toEqual([]);
   const by = (id: string) => previewCaptures(SOURCES.find((s) => s.id === id)!);
-  expect(by("android-tablet")).toHaveLength(PREVIEW.length * 4);
-  expect(by("android-phone")).toHaveLength(
-    (PREVIEW.length - PREVIEW_WIDE.length) * 4,
+  expect(by("android-tablet")).toHaveLength(
+    (PREVIEW.length - PREVIEW_IPHONE.length) * 4,
   );
-  expect(by("iphone-duo")).toHaveLength(PREVIEW.length * 2);
+  expect(by("android-phone")).toHaveLength(
+    (PREVIEW.length - PREVIEW_WIDE.length - PREVIEW_IPHONE.length) * 4,
+  );
+  expect(by("iphone-duo")).toHaveLength(
+    (PREVIEW.length - PREVIEW_IPHONE.length) * 2,
+  );
+  expect(by("iphone").map((c) => c.scenario)).toContain("live-activity");
   expect(by("android-phone")[2]).toEqual({
     id: "home-dracula",
     scenario: "home",

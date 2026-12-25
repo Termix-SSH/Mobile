@@ -19,6 +19,12 @@
       "system": "Stelsel",
       "light": "Lig",
       "dark": "Donker",
+      "midnight": "Middernag",
+      "black": "Swart",
+      "githubDark": "GitHub donker",
+      "githubLight": "GitHub lig",
+      "gruvboxLight": "Gruvbox lig",
+      "solarizedLight": "Solarized lig",
       "highContrastDark": "Hoë kontras donker",
       "highContrastLight": "Hoë kontras lig",
       "colorblindDark": "Kleurblynd donker",
@@ -84,7 +90,9 @@
       "eachServerKeepsItsOwn": "Elke bediener hou sy eie gasheer, geloofsbriewe en instellings op hierdie {{deviceWord}}.",
       "signedIn": "Aangemeld",
       "signedOut": "Uitgelog",
-      "syncedCopy": "Geskikde kopie"
+      "syncedCopy": "Geskikde kopie",
+      "syncing": "Sinkroniseer",
+      "offline": "Vanlynlyn"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "Kon die pin nie stoor nie",
@@ -108,7 +116,9 @@
       "issuedBy": "Uitgereik deur: {{issuer}}",
       "validUntil": "Geldig tot: {{value}}",
       "checkThatThisKeyMatches": "Kontroleer dat hierdie sleutel ooreenstem met die een op jou bediener voordat jy dit pin.",
-      "pasteTheBase64Sha256Of": "Plak die base64 sha256 van die bediener se openbare sleutel, soos openssl dit druk."
+      "pasteTheBase64Sha256Of": "Plak die base64 sha256 van die bediener se openbare sleutel, soos openssl dit druk.",
+      "key": "Sleutel: {{pin}}",
+      "selfSigned": "Self-onderteken"
     },
     "proxySettings": {
       "proxySettingsSaved": "Proxy-instellings gestoor",
@@ -173,7 +183,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Meld aan by Termix",
-      "faceUnlock": "gesig-ontsluiting"
+      "faceUnlock": "gesig-ontsluiting",
+      "fingerprint": "vingerafdruk"
     }
   },
   "api": {
@@ -196,7 +207,6 @@
       "conflictTheResourceAlreadyExists": "Konflik. Die hulpbron bestaan reeds of is in gebruik.",
       "validationErrorPleaseCheckYour": "Valideringsfout. Kontroleer asseblief jou invoer en probeer weer.",
       "serverErrorOccurredPleaseTry": "Bedienerfout het voorgekom. Probeer asseblief later weer.",
-      "sslCertificateVerificationFailed": "SSL-sertifikaatverifikasie het misluk.",
       "networkErrorPleaseCheckYour": "Netwerkfout. Kontroleer asseblief jou verbinding en probeer weer.",
       "failedTo": "Het misluk om {{operation}}",
       "unknownError": "Onbekende fout",
@@ -226,6 +236,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "Hierdie bediener het nie die sleutel getoon waaraan dit vasgepen is nie, dus is die bladsy nie oopgemaak nie."
+    },
+    "sendFile": {
+      "tooBigForThisServer": "Lêe groter as {{size}} MB kan nie na 'n bediener gestuur word met 'n kliëntsertifikaat of 'n vasgepen sleutel vanaf hierdie {{deviceWord}} nie."
     }
   },
   "data": {
@@ -284,6 +297,14 @@
       "needsRootForThis": "{{hostName}} benodig root vir dit.",
       "itIsKeptUntilYou": "Dit word gehou totdat jy die program sluit."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "Sleutelwagwoord",
+      "passphrase": "Wagwoord",
+      "unlock": "Ontsluit",
+      "thatPassphraseWasWrong": "Daardie wagwoord was verkeerd.",
+      "theKeyForIsLocked": "Die SSH-sleutel vir {{hostName}} is gesluit.",
+      "itIsKeptUntilYou": "Die wagwoord word gehandhaaf totdat jy die program sluit en word nooit gestoor nie."
+    },
     "run": {
       "theHostTookTooLong": "Die gasheer het te lank geneem om te antwoord",
       "connectionLost": "Verbinding verlore"
@@ -300,6 +321,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "Eienskap {{id}} is reeds geregistreer"
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "Verbind deur die bediener",
+      "theCanTDoIt": "{{title}} werk slegs vanaf daar, nie vanaf die {{deviceWord}} nie."
     }
   },
   "core": {
@@ -415,12 +440,15 @@
       "connected": "Gekoppel",
       "reconnecting": "Herkoppel tans",
       "failed": "Misluk",
-      "closed": "Gesluit"
+      "closed": "Gesluit",
+      "transfersRunning_one": "{{count}} oordrag",
+      "transfersRunning_other": "{{count}} oordragte"
     },
     "companionPane": {
       "resizeThePanel": "Verander die grootte van die {{title}}-paneel"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "Kon die gasheer van hierdie oortjie nie laai nie, probeer weer",
       "close": "Maak toe",
       "closeAllTabs": "Maak al {{count}} blaaie toe?",
       "everySessionEnds": "Elke sessie eindig.",
@@ -540,6 +568,12 @@
     },
     "sideList": {
       "title": "Sneppets en geskiedenis"
+    },
+    "liveActivity": {
+      "session": "Sessie",
+      "transfers_one": "{{count}} oordrag",
+      "transfers_other": "{{count}} oordragte",
+      "paused": "Gepouseer. Maak Termix oop om voort te gaan"
     }
   },
   "shortcuts": {
@@ -675,7 +709,8 @@
       "typedInputIsOver64": "Getik invoer is meer as 64 KB, die oudste deel is verlore",
       "appInTheBackground": "Program op die agtergrond",
       "appInTheForeground": "Program op die voorgrond",
-      "thisConnectionCanTRun": "Hierdie verbinding kan nie opdragte uitvoer nie"
+      "thisConnectionCanTRun": "Hierdie verbinding kan nie opdragte uitvoer nie",
+      "theServerSignsIn": "{{title}} werk slegs deur die Termix-bediener, so dit maak hierdie verbinding"
     },
     "errors": {
       "checkTheAddressAndPort": "Kontroleer die adres en poort, en dat die bediener die gasheer kan bereik.",
@@ -707,15 +742,19 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "SSH-agent",
-        "thisHostSignsInWith": "Hierdie gasheer meld aan met \"{{authType}}\", wat 'n Termix-bedriener benodig. Koppel een om te verbind.",
-        "thisHostUsesA1password": "Hierdie gasheer gebruik 'n 1Password-verwysing, wat 'n Termix-bedriener met Geheime Bronne benodig. Koppel een en verbind hierdie gasheer daardeur.",
+        "thisHostSignsInWith": "Hierdie gasheer gebruik 'n aanmelding wat slegs 'n Termix-bediener kan doen. Koppel een en verbind hierdie gasheer deur dit.",
         "signInWithFirstOpen": "Meld eers aan met {{title}}. Maak 'n terminaal na hierdie gasheer oop, en probeer dan weer.",
         "theSignInAndThe": "die aanmelding en die sertifikaat is op die bediener",
         "theHasNoSshAgent": "die {{deviceWord}} het geen SSH-agent nie",
-        "needsATermixServerBecause": "{{title}} benodig 'n Termix-bedriener omdat {{why}}. Koppel een en verbind hierdie gasheer daardeur."
+        "needsATermixServerBecause": "{{title}} benodig 'n Termix-bedriener omdat {{why}}. Koppel een en verbind hierdie gasheer daardeur.",
+        "sshCertificate": "SSH-sertifikaat",
+        "thisSignIn": "Hierdie aanmelding",
+        "aSecretManager": "'n Geheimebestuurder-aanmelding",
+        "thisHostUsesASecret": "Die aanmelding vir hierdie gasheer word in 'n geheimebestuurder gehou, wat slegs 'n Termix-bediener kan lees. Koppel een en verbind hierdie gasheer deur dit."
       },
       "chain": {
-        "aJumpHostOfThis": "'n Spring-gasheer van hierdie gasheer bestaan nie meer nie."
+        "aJumpHostOfThis": "'n Spring-gasheer van hierdie gasheer bestaan nie meer nie.",
+        "theHostDidNotAnswer": "Die gasheer het die verbinding aanvaar, maar het nie geantwoord nie"
       },
       "localShell": {
         "theConnectionWasCut": "Die verbinding is verbroken",
@@ -738,7 +777,14 @@
       "theHostsOnThisAre": "Die gasheers op hierdie {{deviceWord}} is nog nie oop nie.",
       "thisServerSHostsAre": "Hierdie bediener se gasheer is nie op hierdie {{deviceWord}} nie. Skakel sinkronisering op die bediener aan om vanaf die {{deviceWord}} te verbind.",
       "resolve": {
-        "theSavedLoginIsNot": "Die gestoorde aanmelding vir hierdie gasheer is nie op hierdie {{deviceWord}} nie, dus kan slegs die bediener aanmeld"
+        "theSavedLoginIsNot": "Die gestoorde aanmelding vir hierdie gasheer is nie op hierdie {{deviceWord}} nie, dus kan slegs die bediener aanmeld",
+        "theSavedLogin": "Die gestoorde aanmelding",
+        "cloudflareTunnel": "Cloudflare-tunnel",
+        "thisHostIsBehindACloudflare": "Hierdie gasheer is agter 'n Cloudflare-tunnel, wat slegs 'n Termix-bedienaar kan oopmaak. Koppel een en skakel hierdie gasheer daardeur."
+      },
+      "warpgateNeedsABrowser": "Warpgate vra vir 'n blaaier-aanmelding, wat die {{deviceWord}} slegs in 'n terminaal doen. Verbind hierdie gasheer deur 'n Termix-bediener vir dit.",
+      "passphrase": {
+        "theKeyIsLocked": "Die SSH-sleutel is gesluit en geen wagwoord is gegee nie"
       }
     },
     "origin": {
@@ -761,7 +807,8 @@
       "needsToUseIt": "{{title}} benodig {{what}}. {{how}} om dit te gebruik.",
       "needsWhichThisHostCan": "{{title}} benodig {{what}}, wat hierdie gasheer tans nie kan gebruik nie.",
       "thisDevice": "Hierdie {{deviceWord}}",
-      "automatic": "Outomaties"
+      "automatic": "Outomaties",
+      "onlyWorksThroughTheServer": "{{title}} werk slegs deur die Termix-bediener. {{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "Jy is uitgelog van hierdie bediener. Meld aan om daardeur aan te sluit.",
@@ -808,7 +855,8 @@
       "connected": "Aangesluit",
       "retrying": "Opnuut probeer",
       "waiting": "Wag",
-      "failed": "Misluk"
+      "failed": "Misluk",
+      "starting": "Begin"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Nog geen tonnels nie. Voeg een by om 'n poort van die eindpunt-host na hierdie host te vorentoe te stuur.",
@@ -906,7 +954,31 @@
       "failedToLoadLogs": "Kon nie logboeke laai nie",
       "failedToLoadStats": "Kon nie statistieke laai nie",
       "noOutput": "(geen uitset nie)",
-      "io": "Verkeer"
+      "io": "Verkeer",
+      "details": "Besonderhede",
+      "container": "Houer",
+      "image": "Beeld",
+      "id": "ID",
+      "command": "Opdrag",
+      "user": "Gebruiker",
+      "workingFolder": "Werkmap",
+      "restartPolicy": "Herstartbeleid",
+      "created": "Geskep",
+      "started": "Gestart",
+      "stopped": "Gestop",
+      "exitCode": "Uitvoerkode",
+      "restarts": "Herstarts",
+      "problem": "Probleem",
+      "ports": "Hawe",
+      "anyPort": "Enige vrye hawe",
+      "volumes": "Volums",
+      "readOnly": "slegs-lees",
+      "networks": "Netwerke",
+      "environment": "Omgewing",
+      "showValues": "Wys waardes",
+      "hideValues": "Versteek waardes",
+      "labels": "Etikette",
+      "failedToLoadDetails": "Kon nie besonderhede laai nie"
     },
     "docker": "Docker",
     "connectingToDocker": "Maak verbinding met Docker...",
@@ -1015,7 +1087,9 @@
       "useFileBackend": {
         "canTConnect": "Kan nie verbind nie.",
         "couldNotSaveHowThis": "Kon nie stoor hoe hierdie gasheer verbind nie",
-        "thisWayCanTOpen": "Hierdie manier kan nie lêers oopmaak nie"
+        "thisWayCanTOpen": "Hierdie manier kan nie lêers oopmaak nie",
+        "remoteRefused": "Kon nie {{name}} oopmaak oor {{protocol}} nie.",
+        "remoteRefusedHint": "Kontroleer die adres, poort en aanmelding van die gasheer. Die Termix-bediener verbind daaraan, nie hierdie {{deviceWord}} nie."
       }
     },
     "destinationPicker": {
@@ -1093,7 +1167,6 @@
       "discardChanges": "Verwerp veranderinge?",
       "hasChangesThatAreNot": "{{name}} het veranderinge wat nie gestoor is nie.",
       "discard": "Verwerp",
-      "readOnly": "{{path}} | lees slegs",
       "find": "Soek",
       "smallerText": "Kleiner teks",
       "biggerText": "Groter teks",
@@ -1155,7 +1228,10 @@
       "files": "Lêers",
       "browseEditAndMoveFiles": "Blader, redigeer en verskuif lêers",
       "files2": "LÊERS",
-      "fileManagerAndTransfers": "Lêerbestuurder en oordragte"
+      "fileManagerAndTransfers": "Lêerbestuurder en oordragte",
+      "filesOver": "Lêe oor {{protocol}}",
+      "filesThroughTheServer": "Lêe, deur die Termix-bediener",
+      "needsAServer": "FTP, WebDAV en SMB werk deur 'n Termix-bediener. Koppel 'n bediener om hierdie lêers oop te maak."
     },
     "transfers": {
       "manager": {
@@ -1224,6 +1300,27 @@
       "home": "Tuis",
       "root": "Wortel",
       "usedBefore": "Voorheen gebruik"
+    },
+    "remoteSection": {
+      "security": "Versleuteling",
+      "securityNone": "Geen",
+      "securityExplicit": "Eksplisiete TLS (FTPS)",
+      "securityImplicit": "Implisiete TLS (FTPS)",
+      "useHttps": "Gebruik HTTPS",
+      "path": "Pad",
+      "pathHint": "Waar WebDAV op die bediener woon. Laat leeg vir die wortel.",
+      "share": "Deel",
+      "shareHint": "Laat leeg om elke deel te lys.",
+      "domain": "Domein",
+      "selfSigned": "Staaf 'n self-ondertekende sertifikaat toe",
+      "selfSignedHint": "Slaan die sertifikaatkontrole oor vir hierdie gasheer",
+      "port": "Poort",
+      "savedLogin": "Meld aan met 'n gestoorde aanmelding gekies in die web-toepassing.",
+      "noLogin": "Geen aanmelding nodig nie",
+      "username": "Gebruikersnaam",
+      "password": "Wagwoord",
+      "unchangedIfBlank": "Onveranderd as leeg",
+      "throughServer": "Die Termix-bediener maak hierdie lêers oop, nie hierdie {{deviceWord}} nie."
     }
   },
   "homepage": {
@@ -1538,7 +1635,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "Klaar",
       "rejected": "Verwerp",
       "approvals": "Goedkeurings",
       "nothingIsWaiting": "Niks wag nie",
@@ -1590,7 +1686,6 @@
       "undo": "Ongedaan maak",
       "cancelled": "Gekanselleer",
       "itAlreadyFinished": "Dit is reeds voltooi",
-      "done": "Klaar",
       "runHistory": "Uitvoergeskiedenis",
       "nothingHasRunYet": "Nog niks is uitgevoer nie",
       "dryRun": "Droë loop",
@@ -1656,6 +1751,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "Gebruikersnaam",
+      "usernameOptional": "Gebruikersnaam (opsioneel)",
       "password": "Wagwoord",
       "unchangedIfBlank": "Onveranderd as leeg",
       "port": "Poort",
@@ -1813,7 +1910,6 @@
       "mainPid": "Hoof-PID",
       "activeSince": "Aktief sedert",
       "unitFile": "Eenheidslêer",
-      "notSet": "[nie gestel nie]",
       "description": "Beskrywing",
       "memory": "Geheue",
       "restarts": "Herstarts",
@@ -1914,7 +2010,8 @@
       "thatIsNotAValid": "Dit is nie 'n geldige JSON-lêer nie",
       "theFileNeedsASnippets": "Die lêer benodig 'n sneppies- of gidse lys",
       "snippetNameAndContentAre": "Sneppie {{value}}: naam en inhoud is verpligtend",
-      "folder": "Gids {{name}}: {{value}}"
+      "folder": "Gids {{name}}: {{value}}",
+      "summary": "{{imported}} bygevoeg, {{updated}} opgedateer, {{skipped}} oorgeslaan, {{failed}} misluk"
     }
   },
   "terminal": {
@@ -1949,6 +2046,8 @@
         "typeWithoutRunning": "Tik sonder om uit te voer",
         "copy": "Kopieer",
         "delete": "Verwyder",
+        "couldNotClear": "Kon die geskiedenis nie vee nie",
+        "couldNotDelete": "Kon die opdrag nie verwyder nie",
         "historyCleared": "Geskiedenis uitgevee",
         "copied": "Gekopieer"
       },
@@ -2002,6 +2101,9 @@
         "row": "Ry",
         "keys": "Sleutels",
         "sendsAKeyCode": "Stuur 'n sleutelkode",
+        "key": "Sleutel {{name}}",
+        "types": "Tipes {{text}}",
+        "runs": "Uitvoerings {{text}}",
         "stickyModifier": "Klewerige wysiger",
         "appAction": "Toep-handeling",
         "tmuxPrefixThen": "tmux voorvoegsel, dan {{value}}"
@@ -2020,6 +2122,8 @@
         "cancel": "Kanselleer",
         "remove2": "Verwyder",
         "dragToReorder": "Sleep om te herskik",
+        "moveUp": "Skuif op",
+        "moveDown": "Skuif af",
         "rowName": "Ry-naam",
         "groupName": "Groep-naam",
         "add": "Voeg by",
@@ -2117,6 +2221,23 @@
       "asksNoMoreOnThis": "Vra nie meer op hierdie {{deviceWord}} nie. Skakel dit af in die gasheer se Terminaal-oortjie.",
       "notNow": "Nie nou nie"
     },
+    "agentKeySheet": {
+      "title": "Toelaat dat jou SSH-sleutel gebruik word?",
+      "description": "{{host}} wil onderteken met die sleutel wat jy daaraan vorentoe gestuur het.",
+      "key": "Sleutel",
+      "usedFor": "Gebruik vir",
+      "login": "Aanmeld as {{username}} op ’n ander bediener",
+      "hostKey": "Sleutel van daardie bediener: {{key}}",
+      "data": "Onderteken data vir {{namespace}}",
+      "unknown": "Onbekend, die versoek kon nie gelees word nie",
+      "timeout_one": "Verwerp sonder ’n antwoord binne {{count}} sekonde.",
+      "timeout_other": "Verwerp sonder ’n antwoord binne {{count}} sekondes.",
+      "waiting": "{{host}} wil jou SSH-sleutel gebruik. Maak sy terminaal oop om te antwoord.",
+      "once": "Toelaat een keer",
+      "session": "Toelaat vir hierdie sessie",
+      "sessionHint": "Vra nie weer totdat hierdie sessie eindig nie.",
+      "refuse": "Weier"
+    },
     "register": {
       "terminal": "Terminaal",
       "terminalAndKeepalive": "Terminaal en keepalive",
@@ -2207,7 +2328,9 @@
     "theServerSessionEndedThis": "Die bedienerseisie het geëindig. Dit is 'n nuwe shell.",
     "termixWasClosedSoThe": "Termix is toe, dus het die ou shell geëindig. Dit is 'n nuwe shell.",
     "theConnectionDroppedAndThe": "Die verbinding is verbroken en die ou shell het geëindig. Dit is 'n nuwe shell.",
-    "disconnectedFrom": "Ontkoppel van {{hostName}}"
+    "disconnectedFrom": "Ontkoppel van {{hostName}}",
+    "tmuxNotInstalled": "tmux is nie op hierdie gasheer geïnstalleer nie",
+    "noTmuxWindows": "Geen tmux-vensters gevind nie"
   },
   "totp": {
     "register": {
@@ -2411,7 +2534,9 @@
       "none": "Geen",
       "signsInWithInYour": "Meld aan met {{title}} in jou blaaier deur jou Termix-bedriener. Verbind hierdie gasheer deur die bediener.",
       "needsATermixServerLink": "{{title}} benodig 'n Termix-bedriener. Koppel een om hierdie aanmelding te gebruik.",
-      "isOffOnThisServer": "{{title}} is af op hierdie bediener. Hierdie gasheer behou sy aanmeldinstelling."
+      "isOffOnThisServer": "{{title}} is af op hierdie bediener. Hierdie gasheer behou sy aanmeldinstelling.",
+      "sshCertificate": "SSH-sertifikaat",
+      "certificateProfile": "Sertifikaatprofiel"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "Kon nie geloofsbriewe laai nie",
@@ -2524,7 +2649,8 @@
         "sudoPassword": "Sudo-wagwoord",
         "typedIntoSudoPromptsWhen": "Getik in sudo-aanwysings wanneer die Terminaal-seksie dit inskakel",
         "notSet": "Nie gestel nie",
-        "thisServer": "hierdie bediener"
+        "thisServer": "hierdie bediener",
+        "lookedUpByTheServer": "Die bediener kyk dit op in 'n geheimebestuurder"
       },
       "colorIconField": {
         "color": "Kleur",
@@ -2658,6 +2784,7 @@
     "couldNotPinTheHost": "Kon nie die gasheer speld nie",
     "deleted": "Het {{name}} verwyder",
     "failedToDeleteHost": "Kon nie gasheer verwyder nie",
+    "copyName": "{{name}} (kopie)",
     "cloned": "Het {{name}} gekloon",
     "failedToCloneHost": "Kon nie gasheer kloon nie",
     "reorderWorksWithTheDefault": "Herrangskik werk met die Verstek sortering en geen soek of filter nie",
@@ -2712,6 +2839,8 @@
         "opensTheTerminalHoldFor": "Maak die terminaal oop. Hou vir meer.",
         "shared": "Gedeel",
         "drag": "Sleep {{name}}",
+        "moveUp": "Skuif {{name}} op",
+        "moveDown": "Skuif {{name}} af",
         "showSubHosts_one": "Wys {{count}} sub-gasheer van {{name}}",
         "showSubHosts_other": "Wys {{count}} sub-gasheer van {{name}}",
         "hideSubHosts_one": "Versteek {{count}} sub-gasheer van {{name}}",
@@ -2791,7 +2920,11 @@
     "pinnedDone": "Vasgespyld",
     "unpinnedDone": "Losgemaak",
     "deletedDone": "Verwyder",
-    "filters": "Filters en etikette"
+    "filters": "Filters en etikette",
+    "scanAHostCode": "Skandeer 'n gasheerkode",
+    "notAHostCode": "Dit is nie 'n gasheerkode nie",
+    "filledFromALink": "Invul vanaf 'n skakel. Kontroleer dit voordat jy stoor",
+    "closeTheOpenFormFirst": "Maak die oop vorm eers toe, en maak dan die skakel weer oop"
   },
   "link": {
     "accountSteps": {
@@ -2925,6 +3058,12 @@
       "couldNotOpenThatHost": "Kon nie daardie gasheer oopmaak nie",
       "noHostWithIdOn": "Geen gasheer met id {{hostId}} op {{account}} nie.",
       "isnTLinkedInThe": "{{value}} is nog nie in die app gekoppel nie."
+    },
+    "hostLinks": {
+      "unreadable": "Kan daardie skakel nie lees nie",
+      "connectTo": "Verbind na {{name}}?",
+      "linkAsks": "'n Skakel vra om {{protocol}} na {{target}} oop te maak.",
+      "connect": "Verbind"
     }
   },
   "notifications": {
@@ -3037,7 +3176,8 @@
       "yyyyMmDd": "JJJJ/MM/DD",
       "yearMonthDay": "Jaar / Maand / Dag",
       "admin": "Admin",
-      "never": "nooit"
+      "never": "nooit",
+      "notADate": "Dit is nie 'n datum nie"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Hou sessies aktief",
@@ -3086,7 +3226,8 @@
         "toReview": "{{count}} om te hersien",
         "synced": "Geskik",
         "syncing": "Sinkroniseer",
-        "offline": "Vanlyn"
+        "offline": "Vanlyn",
+        "openWebApp": "Maak oop"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Deel anonieme gebruiksstatistieke",
@@ -3153,7 +3294,8 @@
         "newPin": "Nuwe PIN",
         "chooseANew4Digit": "Kies 'n nuwe 4-syfer PIN.",
         "confirmNewPin": "Bevestig nuwe PIN",
-        "enterTheNewPinAgain": "Voer die nuwe PIN weer in."
+        "enterTheNewPinAgain": "Voer die nuwe PIN weer in.",
+        "setAPin": "Stel 'n PIN"
       },
       "widgetsControl": {
         "homeScreenWidgets": "Tuis-skerm widgets",
@@ -3168,6 +3310,16 @@
         "showSavedCommandsOnThe": "Wys opgeslate opdragte op die tuis-skerm",
         "showCommandPreview": "Wys opdrag voorskou",
         "showTheFirstLineOf": "Wys die eerste lyn van elke opdrag"
+      },
+      "systemControl": {
+        "liveActivity": "Live Activity",
+        "liveActivityHint": "Oop sessies en lêer-oordragte op die slotskerm en Dynamic Island",
+        "spotlight": "Bedieners in soek",
+        "spotlightHint": "Vind bedieners volgens naam, adres of etiket in die iPhone se soekfunksie",
+        "namesWithLock": "Bedienername met App Lock aan",
+        "namesWithLockHint": "Af hou name weg van die slotskerm en bedieners uit soek",
+        "runsWithoutAsking": "Kortpaaie draai dit sonder om te vra",
+        "askAgain": "Vra weer"
       }
     },
     "fileSettings": {
@@ -3352,7 +3504,13 @@
         "logs": "Logboeke",
         "latestLinesFromThisRun": "Nuutste reëls van hierdie loop, vir foutverslae",
         "pushNotifications": "Stootmeldings",
-        "pushNotificationsDescription": "Waarskuwings van jou bedieners op hierdie foon"
+        "pushNotificationsDescription": "Waarskuwings van jou bedieners op hierdie foon",
+        "keepScreenOn": "Hou die skerm aan",
+        "keepScreenOnDescription": "Terwyl 'n sessie oop is. Gebruik meer batterylewe",
+        "outsideTheApp": "Buite die app",
+        "outsideTheAppHint": "Live Activity, soek en Kortpaaie",
+        "webApp": "Webtoepassing",
+        "webAppHint": "Gebruikers, waarskuwingreëls, plugins en bedienerinstellings"
       },
       "sections": {
         "accountsAndSync": "Rekeninge en sinkronisering",
@@ -3485,7 +3643,8 @@
       "waitingToSync": "Wag om te sinkroniseer",
       "synced": "Gesinkroniseer",
       "syncing": "Besig om te sinkroniseer",
-      "offline": "Vanlyn"
+      "offline": "Vanlyn",
+      "hoursAgo": "{{value}} h gelede"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3591,7 +3750,8 @@
       "n2faIsEnabled": "2FA is geaktiveer",
       "n2faIsNotEnabled": "2FA is nie geaktiveer nie",
       "code": "Kode",
-      "copySecret": "Kopieer geheim"
+      "copySecret": "Kopieer geheim",
+      "couldNotLoad": "Kon nie tweefaktor-verifikasie kontroleer nie"
     },
     "language": {
       "label": "Taal",
@@ -3691,6 +3851,10 @@
     "unpinFromSidebar": "Haal pin van sybalk"
   },
   "ui": {
+    "longRows": {
+      "more_one": "Wys {{count}} meer",
+      "more_other": "Wys {{count}} meer"
+    },
     "spinner": {
       "loading": "Laai"
     },
@@ -3745,10 +3909,14 @@
       "thatPassphraseDoesnTOpen": "Daardie wagwoord open nie hierdie sleutel nie.",
       "thisDoesnTLookLike": "Dit lyk nie soos 'n privaat sleutel nie.",
       "loadedAndChangedItTo": "Het {{name}} gelaai en na OpenSSH-formaat verander",
-      "loadedItNeedsItsPassphrase": "Het {{name}} gelaai. Dit benodig sy wagwoord om te verbind"
+      "loadedItNeedsItsPassphrase": "Het {{name}} gelaai. Dit benodig sy wagwoord om te verbind",
+      "loaded": "{{name}} gelaai"
     },
     "ago": {
-      "justNow": "net nou"
+      "justNow": "net nou",
+      "minutesAgo": "{{value}}m gelede",
+      "hoursAgo": "{{value}}h gelede",
+      "daysAgo": "{{value}}d gelede"
     }
   },
   "widgets": {
@@ -3762,14 +3930,23 @@
       "loadingHosts": "Laai gashere…",
       "noHostsAvailable": "Geen gashere beskikbaar nie",
       "addAHostInTermix": "Voeg 'n gasheer by in Termix om fragmente vanaf jou tuisskerm uit te voer.",
-      "lastUsed": "Laaste gebruik",
-      "failedToRunSnippet": "Kon nie fragment uitvoer nie"
+      "lastUsed": "Laaste gebruik"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "Daardie fragment bestaan nie meer nie.",
       "couldNotOpenThatSnippet": "Kon nie daardie fragment oopmaak nie.",
       "thatHostNoLongerExists": "Daardie gasheer bestaan nie meer nie.",
       "couldNotOpenThatHost": "Kon nie daardie gasheer oopmaak nie."
+    },
+    "systemRequests": {
+      "title": "Draai \"{{name}}\"?",
+      "description": "’n Kortpad wil dit op {{host}} draai.",
+      "runOnce": "Draai een keer",
+      "always": "Draai altyd hierdie snippet",
+      "alwaysHint": "Kortpaaie sal nie weer vra totdat die opdrag verander nie. Herstel dit in Instellings, Kyk.",
+      "dontRun": "Moenie draai nie",
+      "notAllowed": "Dit is nie toegelaat om te draai nie.",
+      "asksForValues": "Hierdie snippet vra vir waardes. Draai dit in Termix in plaas daarvan."
     }
   },
   "app": {
@@ -3881,6 +4058,45 @@
       "noServers": "Koppel 'n bediener om sy waarskuwings hier te kry.",
       "pushHint": "Waarskuwings word deur Expo en Apple of Google gestuur, met hul titel en teks. Kies watter in die Waarskuwingsreëls op die bediener.",
       "pollHint": "Hierdie bou het geen Google-dienste nie, so Termix kyk in die agtergrond na nuwe waarskuwings, ongeveer elke 15 minute."
+    }
+  },
+  "sessionRecording": {
+    "title": "Opnames",
+    "description": "Kyk opgeneemde sessies vanaf jou bediener",
+    "types": {
+      "local": "Plaaslike terminaal",
+      "serial": "Reeks"
+    },
+    "list": {
+      "noHost": "Geen gasheer nie",
+      "live": "Lewend",
+      "onHold": "In wagpos",
+      "hostNotOnServer": "Hierdie gasheer is nie op die bediener nie",
+      "retry": "Probeer weer",
+      "noMatches": "Geen opnames pas nie",
+      "empty": "Nog geen opnames nie",
+      "emptyHint": "Skakel opname aan vir 'n gasheer in sy instellings in die webtoepassing",
+      "search": "Soek gasheer, persoon of tipe",
+      "type": "Tipe",
+      "anyType": "Enige tipe",
+      "started": "Begin",
+      "anyTime": "Enige tyd",
+      "lastDays_one": "Laaste dag",
+      "lastDays_other": "Laaste {{count}} dae",
+      "person": "Persoon",
+      "everyone": "Iedereen",
+      "mine": "Slegs myne",
+      "more": "Wys meer",
+      "loadFailed": "Kon nie die opnames laai nie"
+    },
+    "player": {
+      "loadFailed": "Kon nie hierdie opname laai nie",
+      "rustdesk": "RustDesk-opnames kan nie op die foon afspeel nie. Kyk daarna in die webtoepassing",
+      "position": "Posisie",
+      "play": "Speel",
+      "pause": "Pouseer",
+      "speed": "Spoed {{value}}x",
+      "skipIdle": "Slaan inaktiwiteit oor"
     }
   }
 }

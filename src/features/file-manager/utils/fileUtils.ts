@@ -1,4 +1,5 @@
 import { t } from "@/i18n";
+import { shortAgo } from "@/utils/ago";
 
 export function formatFileSize(bytes: number | undefined): string {
   if (!bytes || bytes === 0) return "0 B";
@@ -116,17 +117,12 @@ export function formatDate(
     typeof value === "number" ? new Date(value * 1000) : new Date(value);
   if (isNaN(date.getTime())) return typeof value === "string" ? value : "";
 
-  const diffMs = now.getTime() - date.getTime();
-  const diffMins = Math.floor(diffMs / 60000);
-  const diffHours = Math.floor(diffMs / 3600000);
-  const diffDays = Math.floor(diffMs / 86400000);
-
-  if (diffMs >= 0) {
-    if (diffMins < 1) return t("fileManager.utils.fileUtils.justNow");
-    if (diffMins < 60) return `${diffMins}m ago`;
-    if (diffHours < 24) return `${diffHours}h ago`;
-    if (diffDays < 7) return `${diffDays}d ago`;
+  const age = now.getTime() - date.getTime();
+  if (age >= 0 && age < 60_000) {
+    return t("fileManager.utils.fileUtils.justNow");
   }
+  const recent = shortAgo(age);
+  if (recent) return recent;
 
   return date.getFullYear() !== now.getFullYear()
     ? DATE_WITH_YEAR.format(date)
@@ -134,11 +130,11 @@ export function formatDate(
 }
 
 // Made once: building a formatter per row is what made long lists slow.
-const DATE_SHORT = new Intl.DateTimeFormat("en-US", {
+const DATE_SHORT = new Intl.DateTimeFormat(undefined, {
   month: "short",
   day: "numeric",
 });
-const DATE_WITH_YEAR = new Intl.DateTimeFormat("en-US", {
+const DATE_WITH_YEAR = new Intl.DateTimeFormat(undefined, {
   month: "short",
   day: "numeric",
   year: "numeric",

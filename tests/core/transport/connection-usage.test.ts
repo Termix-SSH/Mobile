@@ -13,8 +13,6 @@ jest.mock("@/core/analytics/usage", () => ({
   recordConnect: (...args: unknown[]) => mockRecord(...(args as [])),
 }));
 
-const flush = () => new Promise((r) => setTimeout(r, 0));
-
 /** A transport whose shells the test drives by hand. */
 function fakeTransport(kind: Transport["kind"]) {
   const shells: {

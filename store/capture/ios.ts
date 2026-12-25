@@ -1,4 +1,5 @@
 import { spawn } from "node:child_process";
+import { join } from "node:path";
 import type { Source } from "../devices";
 import { LogWatch, retry, run, showcaseUrl, sleep } from "./proc";
 import { cropFrom, type CaptureTarget, type TourResult } from "./types";
@@ -82,6 +83,25 @@ function screenshot(udid: string, file: string) {
   }
 }
 
+/** Only a UI test can swipe, so a tiny one does. Needs xcodegen. */
+function pullDownLockScreen(udid: string) {
+  const dir = join(import.meta.dirname, "lock-screen");
+  run("xcodegen", ["--spec", join(dir, "project.yml")], true);
+  run(
+    "xcodebuild",
+    [
+      "test",
+      "-project",
+      join(dir, "LockScreen.xcodeproj"),
+      "-scheme",
+      "LockScreen",
+      "-destination",
+      `id=${udid}`,
+    ],
+    true,
+  );
+}
+
 /** Creates (or reuses) and boots the simulator for a device. */
 function boot(device: Source): string {
   // A connected hardware keyboard keeps the on screen one hidden.
@@ -131,10 +151,9 @@ function boot(device: Source): string {
     "100",
   );
   if (device.foldable) {
-    // simctl can't fold a simulator; hinge (brew) drives the hinge like Device Hub.
-    // It gives up after 2 seconds, which a busy runner often needs more of.
-    retry(5, () => run("hinge", ["-d", udid, "open"]));
-    run("sleep", ["3"]);
+    // simctl can't fold a simulator; hinge (brew, 0.4.0+) drives the hinge like
+    // Device Hub. --wait returns once the inner screen is on, or fails.
+    retry(5, () => run("hinge", ["-d", udid, "open", "--wait"]));
   }
   return udid;
 }
@@ -180,6 +199,10 @@ export function iosTarget(device: Source, app: string): CaptureTarget {
         new RegExp(`SHOWCASE_READY ${capture.scenario}\\b.*`),
         90_000,
       );
+      if (capture.scenario === "live-activity") {
+        // simctl leaves the Dynamic Island out of its pictures.
+        pullDownLockScreen(udid);
+      }
       screenshot(udid, file);
       return cropFrom(ready);
     },

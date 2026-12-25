@@ -1,4 +1,4 @@
-import React, {
+import {
   useRef,
   useEffect,
   useState,
@@ -8,7 +8,7 @@ import React, {
 } from "react";
 import { View, useWindowDimensions } from "react-native";
 import { Surface } from "@/ui";
-import { showToast } from "@/utils/toast";
+import { toast } from "@/utils/toast";
 import { useTerminalCustomization } from "@/contexts/TerminalCustomizationContext";
 import { MOBILE_DEFAULT_TERMINAL_CONFIG } from "@/constants/terminal-config";
 import type { TerminalInputHandle } from "@/core/features/types";
@@ -91,7 +91,7 @@ const TerminalComponent = forwardRef<TerminalHandle, TerminalProps>(
     const repos = useSessionRepositories();
     const { appTheme } = useTheme();
     const { fontScale } = useWindowDimensions();
-    const { config, updateFontSize } = useTerminalCustomization();
+    const { config, updateConfig } = useTerminalCustomization();
     const nativeRef = useRef<TerminalViewApi>(null);
     const xtermRef = useRef<XtermTerminalApi>(null);
     const connRef = useRef<HostConnection | null>(null);
@@ -164,52 +164,60 @@ const TerminalComponent = forwardRef<TerminalHandle, TerminalProps>(
     // One pipe for the tab's life: reconnects and new views attach to it again.
     const [pipeId] = useState(() => `term-${PIPE_RUN}-${++pipeSeq}`);
 
-    const { conn, state, log, pending, pendingHeld, switchTo, switchOrigin } =
-      useHostConnection(host, hostConfig, {
-        type,
-        origin,
-        protocol,
-        onUseServer,
-        tabInstanceId,
-        initialSessionId,
-        restored,
-        pipeId: XTERM_FALLBACK ? undefined : pipeId,
-        onSessionIdChange,
-        onTransportResolved: (kind) => {
-          transportRef.current = kind;
-          onTransportResolved?.(kind);
-        },
-        onConnected: ({ fromBackground, isReattach }) => {
-          const firstTime = !connectedBefore.current;
-          connectedBefore.current = true;
-          // RelayShell clears before the server replays a reattached screen.
-          if (XTERM_FALLBACK) {
-            xtermRef.current?.notifyConnected(fromBackground, isReattach);
-          }
-          if (!firstTime) return;
-          if (client) {
-            client.api.homepage
-              .logActivity("terminal", hostConfig.id, hostConfig.name)
-              .catch(() => {});
-          } else {
-            repos.recentActivity
-              .add({ kind: "terminal", title: hostConfig.name })
-              .catch(() => {});
-          }
-        },
-        onData: (data) => {
-          watcherRef.current?.feed(data);
-          if (XTERM_FALLBACK) xtermRef.current?.write(data);
-          else nativeRef.current?.write(data);
-        },
-        onPostConnectionSetup: (info) => handlePostConnectionSetup(info),
-        onTmuxSessions: offerRelaySessions,
-        onDisconnected: (hostName) => {
-          // The shell ended on purpose (exit, or the server ended it).
-          showToast.warning(t("terminal.disconnectedFrom", { hostName }));
-          onClose?.();
-        },
-      });
+    const {
+      conn,
+      state,
+      log,
+      pending,
+      pendingHeld,
+      agentQuestions,
+      switchTo,
+      switchOrigin,
+    } = useHostConnection(host, hostConfig, {
+      type,
+      origin,
+      protocol,
+      onUseServer,
+      tabInstanceId,
+      initialSessionId,
+      restored,
+      pipeId: XTERM_FALLBACK ? undefined : pipeId,
+      onSessionIdChange,
+      onTransportResolved: (kind) => {
+        transportRef.current = kind;
+        onTransportResolved?.(kind);
+      },
+      onConnected: ({ fromBackground, isReattach }) => {
+        const firstTime = !connectedBefore.current;
+        connectedBefore.current = true;
+        // RelayShell clears before the server replays a reattached screen.
+        if (XTERM_FALLBACK) {
+          xtermRef.current?.notifyConnected(fromBackground, isReattach);
+        }
+        if (!firstTime) return;
+        if (client) {
+          client.api.homepage
+            .logActivity("terminal", hostConfig.id, hostConfig.name)
+            .catch(() => {});
+        } else {
+          repos.recentActivity
+            .add({ kind: "terminal", title: hostConfig.name })
+            .catch(() => {});
+        }
+      },
+      onData: (data) => {
+        watcherRef.current?.feed(data);
+        if (XTERM_FALLBACK) xtermRef.current?.write(data);
+        else nativeRef.current?.write(data);
+      },
+      onPostConnectionSetup: (info) => handlePostConnectionSetup(info),
+      onTmuxSessions: offerRelaySessions,
+      onDisconnected: (hostName) => {
+        // The shell ended on purpose (exit, or the server ended it).
+        toast.warning(t("terminal.disconnectedFrom", { hostName }));
+        onClose?.();
+      },
+    });
     connRef.current = conn;
 
     const onStatusRef = useRef(onStatus);
@@ -256,7 +264,7 @@ const TerminalComponent = forwardRef<TerminalHandle, TerminalProps>(
     }, [conn]);
 
     // Drop the keyboard so it never covers a prompt like the host key check.
-    const prompting = state.status === "prompt";
+    const prompting = state.status === "prompt" || agentQuestions.length > 0;
     useEffect(() => {
       if (prompting && isVisible) nativeRef.current?.blur();
     }, [prompting, isVisible]);
@@ -273,9 +281,10 @@ const TerminalComponent = forwardRef<TerminalHandle, TerminalProps>(
       (size: number) => {
         // The view reports the drawn size; keep the base size the user picked.
         const base = Math.round((size / Math.max(1, fontScale)) * 2) / 2;
-        if (base !== settings.fontSize) updateFontSize(base).catch(() => {});
+        if (base !== settings.fontSize)
+          updateConfig({ fontSize: base }).catch(() => {});
       },
-      [fontScale, settings.fontSize, updateFontSize],
+      [fontScale, settings.fontSize, updateConfig],
     );
 
     const {
@@ -309,9 +318,10 @@ const TerminalComponent = forwardRef<TerminalHandle, TerminalProps>(
           max: MAX_FONT_SIZE,
           reset: MOBILE_DEFAULT_TERMINAL_CONFIG.fontSize ?? 14,
         });
-        if (size !== settings.fontSize) updateFontSize(size).catch(() => {});
+        if (size !== settings.fontSize)
+          updateConfig({ fontSize: size }).catch(() => {});
       },
-      [onShortcut, settings.fontSize, updateFontSize],
+      [onShortcut, settings.fontSize, updateConfig],
     );
 
     const { keyTarget, handleModifiers } = useKeyTarget(nativeRef);
@@ -361,7 +371,7 @@ const TerminalComponent = forwardRef<TerminalHandle, TerminalProps>(
                 onResize={handleResize}
                 onInput={(data) => connRef.current?.sendInput(data)}
                 onFailure={(message) => {
-                  showToast.error(message);
+                  toast.error(message);
                   onClose?.();
                 }}
               />
@@ -478,6 +488,7 @@ const TerminalComponent = forwardRef<TerminalHandle, TerminalProps>(
           tmuxPrefix={tmuxPrefix}
           passwordFill={passwordFill}
           connectionLog={connectionLog}
+          agentQuestion={agentQuestions[0] ?? null}
         />
       </Surface>
     );

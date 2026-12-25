@@ -1,8 +1,10 @@
 import type { DataRepositories } from "@/core/data/types";
 import type { SSHHost } from "@/types";
 import { useConfirm } from "@/ui";
+import { remoteFileFields } from "@/utils/hosts";
 import { toast } from "@/utils/toast";
 import { t as tr } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 /** What a host's menu can change, with a toast about how it went. */
 export function useHostWrites(repos: DataRepositories) {
@@ -11,7 +13,7 @@ export function useHostWrites(repos: DataRepositories) {
     try {
       await repos.hosts.bulkUpdate([host.id], { pin: !host.pin });
     } catch (e: any) {
-      toast.error(e?.message || tr("hosts.couldNotPinTheHost"));
+      toast.error(toUserMessage(e, tr("hosts.couldNotPinTheHost")));
     }
   };
 
@@ -28,15 +30,17 @@ export function useHostWrites(repos: DataRepositories) {
       toast.success(tr("hosts.deleted", { name: host.name }));
       return true;
     } catch (e: any) {
-      toast.error(e?.message || tr("hosts.failedToDeleteHost"));
+      toast.error(toUserMessage(e, tr("hosts.failedToDeleteHost")));
       return false;
     }
   };
 
   const clone = async (host: SSHHost) => {
+    // Tunnels go along as tunnelConnections.
+    const { tunnels: _, ...pluginSettings } = host.pluginSettings ?? {};
     try {
       await repos.hosts.create({
-        name: `${host.name} (copy)`,
+        name: tr("hosts.copyName", { name: host.name }),
         ip: host.ip,
         port: host.port,
         username: host.username,
@@ -55,6 +59,9 @@ export function useHostWrites(repos: DataRepositories) {
         enableRdp: host.enableRdp,
         enableVnc: host.enableVnc,
         enableTelnet: host.enableTelnet,
+        ...remoteFileFields(host),
+        // What features keep for a host, like its login profile.
+        pluginSettingsPatch: pluginSettings,
         enableTerminal: host.enableTerminal,
         enableTunnel: host.enableTunnel,
         enableFileManager: host.enableFileManager,
@@ -65,6 +72,12 @@ export function useHostWrites(repos: DataRepositories) {
         forceKeyboardInteractive: host.forceKeyboardInteractive,
         tunnelConnections: host.tunnelConnections ?? [],
         notes: host.notes,
+        color: host.color,
+        icon: host.icon,
+        macAddress: host.macAddress,
+        quickActions: host.quickActions,
+        sudoPassword: host.sudoPassword,
+        sshOptions: host.sshOptions,
         rdpUser: host.rdpUser,
         rdpPassword: host.rdpPassword,
         rdpDomain: host.rdpDomain,
@@ -80,7 +93,7 @@ export function useHostWrites(repos: DataRepositories) {
       } as any);
       toast.success(tr("hosts.cloned", { name: host.name }));
     } catch (e: any) {
-      toast.error(e?.message || tr("hosts.failedToCloneHost"));
+      toast.error(toUserMessage(e, tr("hosts.failedToCloneHost")));
     }
   };
 

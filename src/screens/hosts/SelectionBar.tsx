@@ -44,14 +44,14 @@ export function SelectionBar({
     <Pane
       tone="frame"
       edge="top"
-      className="flex-row flex-wrap items-center gap-1 px-2 py-1"
+      className="flex-row flex-wrap items-center px-1 py-1"
     >
       <IconButton
         icon={XIcon}
         label={tr("hosts.stopSelecting")}
         onPress={onCancel}
       />
-      <Text weight="strong" className="flex-1 text-normal">
+      <Text weight="strong" className="flex-1 text-normal" numberOfLines={1}>
         {tr("hosts.selected", { count })}
       </Text>
       {actions.map(([label, icon, onPress, danger]) => (

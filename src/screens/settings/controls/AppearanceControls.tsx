@@ -24,6 +24,7 @@ import {
   Swatch,
   ThemePreview,
 } from "@/ui";
+import { saveSetting } from "@/utils/save-setting";
 import { savedLanguage, t } from "@/i18n";
 import { languageOptions, switchLanguage } from "@/i18n/options";
 
@@ -148,7 +149,7 @@ export function TextSizeControl() {
       )}
       value={textSize}
       options={TEXT_SIZES.map((s) => ({ value: s.id, label: s.label }))}
-      onChange={(v) => void setUiPrefs({ textSize: v })}
+      onChange={(v) => saveSetting(setUiPrefs({ textSize: v }))}
     />
   );
 }
@@ -161,7 +162,7 @@ export function DensityControl() {
       description={t("settings.controls.appearanceControls.howTallListRowsAnd")}
       value={density}
       options={DENSITIES.map((d) => ({ value: d.id, label: d.label }))}
-      onChange={(v) => void setUiPrefs({ density: v })}
+      onChange={(v) => saveSetting(setUiPrefs({ density: v }))}
     />
   );
 }

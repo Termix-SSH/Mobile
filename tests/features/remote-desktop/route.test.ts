@@ -6,7 +6,7 @@ const local = {
   openDisplay: jest.fn(),
 } as never;
 const oldLocal = { kind: "local", provides: ["shell", "tcp"] } as never;
-const relay = { kind: "relay", provides: ["shell", "guacd"] } as never;
+const relay = { kind: "relay", provides: ["shell", "display"] } as never;
 const plan = { origin: "auto" as const, attempts: [] };
 const both = ["vnc", "rdp"] as const;
 

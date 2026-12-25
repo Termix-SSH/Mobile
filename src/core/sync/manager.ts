@@ -63,6 +63,8 @@ interface Slot {
   again: boolean;
   /** A delayed pass asked for while one ran (backoff, poll). */
   later: number | null;
+  /** The engine is telling lists about rows it wrote, not the user. */
+  applying: boolean;
   /** syncNow callers waiting for the next pass to finish. */
   waiting: (() => void)[];
 }
@@ -293,11 +295,17 @@ export class SyncManager {
           })
           .catch(() => {});
       },
-      emit: (tables) => tables.forEach((t) => changes.emit(id, t)),
+      emit: (tables) => {
+        const slot = this.slots.get(id);
+        if (slot) slot.applying = true;
+        tables.forEach((t) => changes.emit(id, t));
+        if (slot) slot.applying = false;
+      },
     });
     const stopWatch = changes.subscribe(id, EDITABLE_TABLES, () => {
       const slot = this.slots.get(id);
-      if (slot && !slot.running) this.schedule(id, LOCAL_EDIT_DELAY_MS);
+      // An edit made while a pass runs goes out in one more right after it.
+      if (slot && !slot.applying) this.schedule(id, LOCAL_EDIT_DELAY_MS);
     });
     return {
       engine,
@@ -308,6 +316,7 @@ export class SyncManager {
       stopWatch,
       again: false,
       later: null,
+      applying: false,
       waiting: [],
     };
   }
@@ -385,6 +394,7 @@ export class SyncManager {
     try {
       await this.refreshSession(account);
       const summary = await slot.engine.pass();
+      if (this.slots.get(accountId) !== slot) return;
       slot.backoff = 0;
       const now = new Date().toISOString();
       await accounts.update(accountId, {
@@ -406,6 +416,8 @@ export class SyncManager {
       }
       void fillServerIds(accountId, 50, this.stores).catch(() => {});
     } catch (error) {
+      // The account was removed or signed out while the pass ran.
+      if (this.slots.get(accountId) !== slot) return;
       await this.fail(accountId, slot, error);
     }
   }

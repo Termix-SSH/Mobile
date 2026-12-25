@@ -59,13 +59,17 @@ function asList(value: unknown): TabEntry[] {
 
 /** Core pages an older server serves from its plugins, that a phone can show. */
 const FRAMED_CORE = new Set([
+  "acme-ssl",
   "alerts",
   "audit-tools",
+  "cloud-providers",
   "homepage",
   "login-security",
   "proxmox",
   "session-recording",
+  "session-sharing",
   "tailscale",
+  "wake-on-lan",
 ]);
 
 /** Team plugins that need a USB port or a second desktop window. */
@@ -212,18 +216,4 @@ export function viewLabel(plugin: FramePlugin, view: FrameView): string {
   if (plugin.views.length === 1) return plugin.name;
   const words = view.view.replace(/[-_]+/g, " ").trim();
   return words.charAt(0).toUpperCase() + words.slice(1);
-}
-
-/** Looks a key up in a plugin's locale file, nested by dots. */
-export function translate(
-  strings: Record<string, unknown> | undefined,
-  key: string | undefined,
-): string | null {
-  if (!strings || !key) return null;
-  let node: unknown = strings;
-  for (const part of key.split(".")) {
-    if (!node || typeof node !== "object") return null;
-    node = (node as Record<string, unknown>)[part];
-  }
-  return typeof node === "string" ? node : null;
 }

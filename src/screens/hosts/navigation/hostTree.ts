@@ -131,8 +131,7 @@ export function buildHostTree(
     nested.add(host.id);
   }
 
-  // Ensure empty (host-less) folders from metadata still appear is intentionally
-  // skipped - the list only shows folders that contain hosts, like the web.
+  // Only folders with hosts in them show, like on the web.
   for (const host of hosts) {
     if (nested.has(host.id)) continue;
     const node = nodes.get(host.id)!;
@@ -212,12 +211,6 @@ function hostMatchesQuery(host: SSHHost, query: string): boolean {
     (host.username ?? "").toLowerCase().includes(query) ||
     (host.tags ?? []).some((t) => t.toLowerCase().includes(query))
   );
-}
-
-/** True if any host under this folder or host matches the search query. */
-export function folderHasMatch(node: HostTreeNode, query: string): boolean {
-  if (!isFolder(node) && hostMatchesQuery(node.host, query)) return true;
-  return (node.children ?? []).some((child) => folderHasMatch(child, query));
 }
 
 /**
@@ -475,29 +468,30 @@ export function reorderInFolder(
   }));
 }
 
-/** Collect every folder path in the tree (for default "expand all"). */
+/** The same as a drag of one place up or down inside the folder. */
+export function stepInFolder(
+  rows: HostListRow[],
+  key: string,
+  by: 1 | -1,
+): { id: number; sortOrder: number }[] | null {
+  const from = rows.findIndex((r) => r.key === key);
+  if (from < 0) return null;
+  for (let to = from + by; to >= 0 && to < rows.length; to += by) {
+    const after = [...rows];
+    after.splice(to, 0, ...after.splice(from, 1));
+    const positions = reorderInFolder(rows, after, key);
+    if (positions) return positions;
+  }
+  return null;
+}
+
+/** Every folder path in the tree. */
 export function collectFolderPaths(nodes: HostTreeNode[]): string[] {
   const paths: string[] = [];
   for (const node of nodes) {
     if (isFolder(node)) {
       paths.push(node.path);
       paths.push(...collectFolderPaths(node.children));
-    }
-  }
-  return paths;
-}
-
-/** Collect paths of all folders that contain a query match (for auto-expand). */
-export function collectMatchingFolderPaths(
-  nodes: HostTreeNode[],
-  query: string,
-): string[] {
-  if (!query) return [];
-  const paths: string[] = [];
-  for (const node of nodes) {
-    if (isFolder(node) && folderHasMatch(node, query)) {
-      paths.push(node.path);
-      paths.push(...collectMatchingFolderPaths(node.children, query));
     }
   }
   return paths;

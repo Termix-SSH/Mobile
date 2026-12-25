@@ -24,14 +24,14 @@ function keyDetails(key: {
   notAfter: number | null;
   selfSigned: boolean | null;
 }): string {
-  const lines = [`Key: ${key.pin}`];
+  const lines = [t("accounts.certPinSettings.key", { pin: key.pin })];
   if (key.subject)
     lines.push(
       t("accounts.certPinSettings.issuedTo", { subject: key.subject }),
     );
   if (key.issuer)
     lines.push(t("accounts.certPinSettings.issuedBy", { issuer: key.issuer }));
-  if (key.selfSigned) lines.push("Self-signed");
+  if (key.selfSigned) lines.push(t("accounts.certPinSettings.selfSigned"));
   if (key.notAfter) {
     lines.push(
       t("accounts.certPinSettings.validUntil", {

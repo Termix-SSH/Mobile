@@ -75,7 +75,8 @@ data class PowerSnapshot(val updatedAt: Long, val devices: List<PowerDevice>) {
   }
 }
 
-data class PowerAccess(val base: String, val headers: Map<String, String>)
+/** `core` is Termix 27.1+, where waking is built in and has other paths. */
+data class PowerAccess(val base: String, val headers: Map<String, String>, val core: Boolean)
 
 /**
  * Power widget storage. The device list and what the widget did since the app
@@ -214,7 +215,7 @@ object PowerStore {
       root.optJSONObject("headers")?.let { h ->
         h.keys().forEach { name -> headers[name] = h.optString(name) }
       }
-      PowerAccess(root.getString("base"), headers)
+      PowerAccess(root.getString("base"), headers, root.optString("api") == "core")
     }.getOrNull()
   }
 

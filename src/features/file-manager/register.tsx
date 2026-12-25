@@ -8,6 +8,8 @@ import { CompanionFiles, FILES_TAB_TYPE } from "./CompanionFiles";
 import { FileManager, type FileManagerHandle } from "./FileManager";
 import { getFileSettings, updateFileSettings } from "./settings";
 import { filesHostSection } from "./host-section";
+import { asRemoteProtocol, firstRemoteProtocol, REMOTE_FILES } from "./remote";
+import { REMOTE_FILES_NEEDS, REMOTE_FILES_TAB } from "./remote-features";
 import { t } from "@/i18n";
 
 const FilesTab = forwardRef<FileManagerHandle, SessionTabProps>(
@@ -26,13 +28,17 @@ const FilesTab = forwardRef<FileManagerHandle, SessionTabProps>(
         />
       );
     }
+    const protocol =
+      asRemoteProtocol(session.remoteProtocol) ??
+      (isSshHost(session.host) ? undefined : firstRemoteProtocol(session.host));
     return (
       <FileManager
         ref={ref}
         host={session.host}
         sessionId={session.id}
-        type={session.type}
-        historyKey={`${accountId}:${session.host.id}`}
+        type={protocol ? REMOTE_FILES_TAB : session.type}
+        protocol={protocol}
+        historyKey={`${accountId}:${session.host.id}${protocol ? `:${protocol}` : ""}`}
         isVisible={isVisible}
         origin={session.origin}
         onClose={onClose}
@@ -41,6 +47,11 @@ const FilesTab = forwardRef<FileManagerHandle, SessionTabProps>(
   },
 );
 FilesTab.displayName = "FilesTab";
+
+const remoteLabel = (session: { remoteProtocol?: string }) => {
+  const protocol = asRemoteProtocol(session.remoteProtocol);
+  return protocol ? REMOTE_FILES[protocol].label : "Files";
+};
 
 const filesOn = (host: Parameters<typeof isSshHost>[0]) =>
   isSshHost(host) && !!host.enableFileManager;
@@ -61,6 +72,21 @@ export const fileManagerFeature: FeatureDef = {
       needsOneOf: [["sftp"], ["server"]],
       relayRequires: { plugin: "file-manager" },
       serverTabTypes: ["files", "sftp"],
+      activityType: () => "file_manager",
+      toServerTabType: () => "files",
+      capabilities: ["keyboard-cover"],
+      component: FilesTab,
+    },
+    {
+      type: REMOTE_FILES_TAB,
+      icon: FileDirectoryIcon,
+      titleSuffix: remoteLabel,
+      shortLabel: remoteLabel,
+      needs: ["server"],
+      relayRequires: REMOTE_FILES_NEEDS,
+      requires: () => REMOTE_FILES_NEEDS,
+      throughServer: t("fileManager.register.needsAServer"),
+      serverTabTypes: [],
       activityType: () => "file_manager",
       toServerTabType: () => "files",
       capabilities: ["keyboard-cover"],

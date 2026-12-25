@@ -135,6 +135,7 @@ export function TabButton({
   edge,
   minHeight,
   grow,
+  testID,
   onPress,
 }: {
   label: string;
@@ -149,6 +150,7 @@ export function TabButton({
   minHeight: number;
   /** Shares the room with the other tabs. */
   grow?: boolean;
+  testID?: string;
   onPress: () => void;
 }) {
   const mark = {
@@ -159,6 +161,7 @@ export function TabButton({
   const thick = CORNERS.control / 2;
   return (
     <Pressable
+      testID={testID}
       onPress={onPress}
       accessibilityRole="tab"
       accessibilityState={{ selected }}

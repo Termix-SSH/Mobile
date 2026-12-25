@@ -4,10 +4,19 @@ import Constants from "expo-constants";
 import { useAccounts } from "@/core/accounts";
 import { clearRecent } from "@/core/hosts/recent";
 import { getLatestGitHubRelease, isNewerVersion } from "@/core/updates";
-import { Button, SectionCard, SettingBlock, SettingRow, Text } from "@/ui";
+import { setUiPrefs, useUiPrefs } from "@/core/ui-prefs";
+import {
+  Button,
+  SectionCard,
+  SettingBlock,
+  SettingRow,
+  Switch,
+  Text,
+} from "@/ui";
 import { toast } from "@/utils/toast";
 import { BackgroundSessionsSection } from "../BackgroundSessionsSection";
 import { deviceWord } from "@/utils/device-word";
+import { saveSetting } from "@/utils/save-setting";
 import { t } from "@/i18n";
 
 export function BackgroundSessionsControl() {
@@ -15,6 +24,22 @@ export function BackgroundSessionsControl() {
     <SectionCard title={t("settings.schema.items.backgroundSessions")}>
       <BackgroundSessionsSection />
     </SectionCard>
+  );
+}
+
+export function KeepScreenOnControl() {
+  const { keepScreenOn } = useUiPrefs();
+  return (
+    <SettingRow
+      label={t("settings.schema.items.keepScreenOn")}
+      description={t("settings.schema.items.keepScreenOnDescription")}
+    >
+      <Switch
+        checked={keepScreenOn}
+        onChange={(on) => saveSetting(setUiPrefs({ keepScreenOn: on }))}
+        accessibilityLabel={t("settings.schema.items.keepScreenOn")}
+      />
+    </SettingRow>
   );
 }
 

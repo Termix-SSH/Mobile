@@ -45,7 +45,8 @@ const page = (script: string, background: string) => `<!doctype html>
 export interface EditorHandle {
   /** The text as it is in the editor now. */
   getText: () => Promise<string>;
-  markSaved: () => void;
+  /** `text` is what was saved; anything typed since stays unsaved. */
+  markSaved: (text: string) => void;
   openSearch: () => void;
 }
 
@@ -56,13 +57,12 @@ export const EditorView = forwardRef<
     text: string;
     name: string;
     path: string;
-    readOnly?: boolean;
     fontSize: number;
     wrap: boolean;
     onDirty: (dirty: boolean) => void;
     onSave: () => void;
   }
->(({ text, name, path, readOnly, fontSize, wrap, onDirty, onSave }, ref) => {
+>(({ text, name, path, fontSize, wrap, onDirty, onSave }, ref) => {
   const color = useThemeColor();
   const { isDark } = useTheme();
   const web = useRef<WebViewHandle>(null);
@@ -97,7 +97,7 @@ export const EditorView = forwardRef<
         waiting.current.push(resolve);
         send({ type: "getText" });
       }),
-    markSaved: () => send({ type: "markSaved" }),
+    markSaved: (saved) => send({ type: "markSaved", text: saved }),
     openSearch: () => send({ type: "search" }),
   }));
 
@@ -114,7 +114,6 @@ export const EditorView = forwardRef<
         type: "load",
         text,
         language: languageFor(name, path),
-        readOnly: !!readOnly,
         fontSize,
         wrap,
         theme: {

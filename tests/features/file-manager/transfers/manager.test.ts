@@ -158,3 +158,17 @@ test("cancel all leaves finished transfers alone", async () => {
   expect(backend.remove).not.toHaveBeenCalled();
   expect(m.getSnapshot()[0].state).toBe("done");
 });
+
+test("resuming before the paused try ended still allows a cancel", async () => {
+  const { backend, calls } = fakeBackend();
+  const m = new TransferManager(backend, { concurrency: () => 1 });
+  const [id] = m.add([input("a")]);
+  await flush();
+  m.pause(id);
+  m.resume(id);
+  await flush();
+  await flush();
+  expect(calls).toHaveLength(2);
+  m.cancel(id);
+  expect(calls[1].signal?.aborted).toBe(true);
+});

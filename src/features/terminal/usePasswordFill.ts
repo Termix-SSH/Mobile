@@ -1,9 +1,10 @@
 import { useCallback, useRef, useState, type RefObject } from "react";
 import type { useSessionRepositories } from "@/core/data/hooks";
+import { realSecret } from "@/core/secret-refs";
 import type { HostConnection } from "@/core/transport";
 import { t } from "@/i18n";
 import type { SSHHost } from "@/types";
-import { showToast } from "@/utils/toast";
+import { toast } from "@/utils/toast";
 import { PASSWORD_FILL_PREF, hostCanFill } from "./password-fill";
 import { PromptWatcher, pickPassword } from "./password-prompt";
 import type { FillChoice } from "./PasswordFillSheet";
@@ -32,12 +33,12 @@ export function usePasswordFill({
       const h = hostRef.current;
       const full = await repos.hosts.get(h.id).catch(() => null);
       const password = pickPassword(sudo, {
-        password: full?.password ?? h.password,
-        sudoPassword: full?.sudoPassword ?? h.sudoPassword,
+        password: realSecret(full?.password ?? h.password),
+        sudoPassword: realSecret(full?.sudoPassword ?? h.sudoPassword),
       });
       if (!password) {
         watcherRef.current?.settle(false);
-        showToast.warning(t("terminal.noSavedPasswordForThis"));
+        toast.warning(t("terminal.noSavedPasswordForThis"));
         return;
       }
       // Straight to the host, so it never reaches history.

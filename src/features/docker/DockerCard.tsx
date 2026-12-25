@@ -10,11 +10,7 @@ import { Stat } from "@/screens/home/HomeCard";
 import { Text } from "@/ui";
 import { createLocalDockerBackend } from "./backend/local";
 import { t } from "@/i18n";
-
-const errorText = (e: unknown) =>
-  e instanceof Error && e.message
-    ? e.message
-    : t("docker.dockerCard.dockerDidNotAnswer");
+import { toUserMessage } from "@/core/errors";
 
 /** Running, stopped and unhealthy containers on a pinned host. */
 export function DockerCard({ host, accountId, active }: DashboardCardProps) {
@@ -49,7 +45,8 @@ export function DockerCard({ host, accountId, active }: DashboardCardProps) {
         } else return;
         setError("");
       } catch (e) {
-        if (!signal.aborted) setError(errorText(e));
+        if (!signal.aborted)
+          setError(toUserMessage(e, t("docker.dockerCard.dockerDidNotAnswer")));
       }
     },
     [local, target, client],

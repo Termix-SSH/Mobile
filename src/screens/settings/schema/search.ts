@@ -9,7 +9,8 @@ function norm(text: string): string {
   return text
     .toLowerCase()
     .normalize("NFKD")
-    .replace(/[^a-z0-9 ]/g, " ");
+    .replace(/\p{M}/gu, "")
+    .replace(/[^\p{L}\p{N} ]/gu, " ");
 }
 
 /** 0 means no match. Every word of the query has to match somewhere. */

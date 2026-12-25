@@ -19,6 +19,12 @@
       "system": "系統",
       "light": "淺色",
       "dark": "深色",
+      "midnight": "午夜",
+      "black": "黑色",
+      "githubDark": "GitHub 深色",
+      "githubLight": "GitHub 淺色",
+      "gruvboxLight": "Gruvbox 淺色",
+      "solarizedLight": "Solarized 淺色",
       "highContrastDark": "高對比深色",
       "highContrastLight": "高對比淺色",
       "colorblindDark": "色盲友善深色",
@@ -84,7 +90,9 @@
       "eachServerKeepsItsOwn": "每個伺服器都會在此 {{deviceWord}} 上保留其專屬的主機、憑證與設定。",
       "signedIn": "已登入",
       "signedOut": "已登出",
-      "syncedCopy": "已同步的副本"
+      "syncedCopy": "已同步的副本",
+      "syncing": "正在同步",
+      "offline": "離線"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "無法儲存憑證固定值",
@@ -108,7 +116,9 @@
       "issuedBy": "發行者：{{issuer}}",
       "validUntil": "有效期至：{{value}}",
       "checkThatThisKeyMatches": "固定前，請確認此金鑰與您伺服器上的金鑰相符。",
-      "pasteTheBase64Sha256Of": "貼上伺服器公鑰的 base64 sha256 雜湊值，格式如同 openssl 輸出的結果。"
+      "pasteTheBase64Sha256Of": "貼上伺服器公鑰的 base64 sha256 雜湊值，格式如同 openssl 輸出的結果。",
+      "key": "金鑰：{{pin}}",
+      "selfSigned": "自簽章"
     },
     "proxySettings": {
       "proxySettingsSaved": "已儲存代理伺服器設定",
@@ -173,7 +183,8 @@
     },
     "savedLogin": {
       "signInToTermix": "登入 Termix",
-      "faceUnlock": "臉部解鎖"
+      "faceUnlock": "臉部解鎖",
+      "fingerprint": "指紋"
     }
   },
   "api": {
@@ -196,7 +207,6 @@
       "conflictTheResourceAlreadyExists": "衝突。資源已存在或正在使用中。",
       "validationErrorPleaseCheckYour": "驗證錯誤。請檢查您的輸入並重試。",
       "serverErrorOccurredPleaseTry": "發生伺服器錯誤。請稍後再試。",
-      "sslCertificateVerificationFailed": "SSL 憑證驗證失敗。",
       "networkErrorPleaseCheckYour": "網路錯誤。請檢查您的連線並重試。",
       "failedTo": "{{operation}} 失敗",
       "unknownError": "未知錯誤",
@@ -226,6 +236,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "此伺服器未顯示其固定的金鑰，因此未開啟頁面。"
+    },
+    "sendFile": {
+      "tooBigForThisServer": "無法從這個 {{deviceWord}} 將超過 {{size}} MB 的檔案傳送至使用用戶端憑證或固定金鑰的伺服器。"
     }
   },
   "data": {
@@ -284,6 +297,14 @@
       "needsRootForThis": "{{hostName}} 需要 root 權限才能執行此操作。",
       "itIsKeptUntilYou": "密碼將保留至您關閉應用程式為止。"
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "金鑰密碼片語",
+      "passphrase": "密碼片語",
+      "unlock": "解鎖",
+      "thatPassphraseWasWrong": "密碼片語不正確。",
+      "theKeyForIsLocked": "{{hostName}} 的 SSH 金鑰已鎖定。",
+      "itIsKeptUntilYou": "密碼片語會保留至您關閉應用程式為止，且絕不會被儲存。"
+    },
     "run": {
       "theHostTookTooLong": "主機回應時間過長",
       "connectionLost": "連線中斷"
@@ -300,6 +321,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "功能 {{id}} 已註冊"
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "透過伺服器連線",
+      "theCanTDoIt": "{{title}} 僅能在該處運作，無法在 {{deviceWord}} 上運作。"
     }
   },
   "core": {
@@ -413,12 +438,14 @@
       "connected": "已連線",
       "reconnecting": "重新連線中",
       "failed": "失敗",
-      "closed": "已關閉"
+      "closed": "已關閉",
+      "transfersRunning_other": "{{count}} 個傳輸"
     },
     "companionPane": {
       "resizeThePanel": "調整 {{title}} 面板大小"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "無法載入此分頁的主機，請重試",
       "close": "關閉",
       "closeAllTabs": "要關閉所有 {{count}} 個分頁嗎？",
       "everySessionEnds": "所有階段都會結束。",
@@ -538,6 +565,11 @@
     },
     "sideList": {
       "title": "程式碼片段與歷史記錄"
+    },
+    "liveActivity": {
+      "session": "工作階段",
+      "transfers_other": "{{count}} 個傳輸",
+      "paused": "已暫停。開啟 Termix 以繼續"
     }
   },
   "shortcuts": {
@@ -669,7 +701,8 @@
       "typedInputIsOver64": "輸入內容超過 64 KB，已遺失最早的部分",
       "appInTheBackground": "應用程式在背景執行",
       "appInTheForeground": "應用程式在前台執行",
-      "thisConnectionCanTRun": "此連線無法執行指令"
+      "thisConnectionCanTRun": "此連線無法執行指令",
+      "theServerSignsIn": "{{title}} 僅能透過 Termix 伺服器運作，因此會建立此連線"
     },
     "errors": {
       "checkTheAddressAndPort": "請檢查位址與通訊埠，並確認伺服器能連線至主機。",
@@ -701,15 +734,19 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "SSH agent",
-        "thisHostSignsInWith": "此主機使用「{{authType}}」登入，需要 Termix 伺服器。請連結一個伺服器以進行連線。",
-        "thisHostUsesA1password": "此主機使用 1Password 參考，需要具有 Secret Sources 功能的 Termix 伺服器。請連結一個伺服器，並透過它連線至此主機。",
+        "thisHostSignsInWith": "此主機使用的登入方式僅有 Termix 伺服器支援。請連結一台伺服器，並透過它連線至此主機。",
         "signInWithFirstOpen": "請先使用 {{title}} 登入。開啟一次至此主機的終端機，然後再試一次。",
         "theSignInAndThe": "登入與憑證位於伺服器上",
         "theHasNoSshAgent": "此 {{deviceWord}} 沒有 SSH agent",
-        "needsATermixServerBecause": "{{title}} 需要 Termix 伺服器，因為 {{why}}。請連結一個伺服器，並透過它連線至此主機。"
+        "needsATermixServerBecause": "{{title}} 需要 Termix 伺服器，因為 {{why}}。請連結一個伺服器，並透過它連線至此主機。",
+        "sshCertificate": "SSH 憑證",
+        "thisSignIn": "此登入方式",
+        "aSecretManager": "密碼管理員登入",
+        "thisHostUsesASecret": "此主機的登入資訊儲存於密碼管理員中，僅有 Termix 伺服器可讀取。請連結一台伺服器，並透過它連線至此主機。"
       },
       "chain": {
-        "aJumpHostOfThis": "此主機的跳板主機已不存在。"
+        "aJumpHostOfThis": "此主機的跳板主機已不存在。",
+        "theHostDidNotAnswer": "主機已接受連線，但未回應"
       },
       "localShell": {
         "theConnectionWasCut": "連線已中斷",
@@ -732,7 +769,14 @@
       "theHostsOnThisAre": "此 {{deviceWord}} 上的主機尚未開啟。",
       "thisServerSHostsAre": "此伺服器的主機不在這個 {{deviceWord}} 上。請在伺服器上開啟同步功能，以便從 {{deviceWord}} 連線。",
       "resolve": {
-        "theSavedLoginIsNot": "此主機的已儲存登入資訊不在這個 {{deviceWord}} 上，因此只有伺服器可以登入"
+        "theSavedLoginIsNot": "此主機的已儲存登入資訊不在這個 {{deviceWord}} 上，因此只有伺服器可以登入",
+        "theSavedLogin": "已儲存的登入資訊",
+        "cloudflareTunnel": "Cloudflare Tunnel",
+        "thisHostIsBehindACloudflare": "此主機位於 Cloudflare Tunnel 後方，僅能由 Termix 伺服器開啟。請連結一個伺服器，並透過它連線至此主機。"
+      },
+      "warpgateNeedsABrowser": "Warpgate 要求使用瀏覽器登入，而 {{deviceWord}} 僅能在終端機中執行此操作。請透過 Termix 伺服器連線至此主機以完成此操作。",
+      "passphrase": {
+        "theKeyIsLocked": "SSH 金鑰已鎖定，且未提供密碼片語"
       }
     },
     "origin": {
@@ -755,7 +799,8 @@
       "needsToUseIt": "{{title}} 需要 {{what}}。{{how}} 以使用它。",
       "needsWhichThisHostCan": "{{title}} 需要 {{what}}，但此主機目前無法使用。",
       "thisDevice": "此 {{deviceWord}}",
-      "automatic": "自動"
+      "automatic": "自動",
+      "onlyWorksThroughTheServer": "{{title}} 僅能透過 Termix 伺服器運作。{{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "您已登出此伺服器。請登入以透過它連線。",
@@ -801,7 +846,8 @@
       "connected": "已連線",
       "retrying": "重試中",
       "waiting": "等待中",
-      "failed": "失敗"
+      "failed": "失敗",
+      "starting": "正在啟動"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "尚無隧道。新增一個隧道，將端點主機的埠號轉發至此主機。",
@@ -898,7 +944,31 @@
       "failedToLoadLogs": "載入日誌失敗",
       "failedToLoadStats": "載入統計資料失敗",
       "noOutput": "（無輸出）",
-      "io": "流量"
+      "io": "流量",
+      "details": "詳細資訊",
+      "container": "容器",
+      "image": "映像",
+      "id": "ID",
+      "command": "指令",
+      "user": "使用者",
+      "workingFolder": "工作目錄",
+      "restartPolicy": "重新啟動策略",
+      "created": "建立時間",
+      "started": "啟動時間",
+      "stopped": "停止時間",
+      "exitCode": "退出代碼",
+      "restarts": "重新啟動次數",
+      "problem": "問題",
+      "ports": "連接埠",
+      "anyPort": "任意可用連接埠",
+      "volumes": "磁碟區",
+      "readOnly": "唯讀",
+      "networks": "網路",
+      "environment": "環境變數",
+      "showValues": "顯示值",
+      "hideValues": "隱藏值",
+      "labels": "標籤",
+      "failedToLoadDetails": "載入詳細資訊失敗"
     },
     "docker": "Docker",
     "connectingToDocker": "正在連線至 Docker...",
@@ -1007,7 +1077,9 @@
       "useFileBackend": {
         "canTConnect": "無法連線。",
         "couldNotSaveHowThis": "無法儲存此主機的連線方式",
-        "thisWayCanTOpen": "此方式無法開啟檔案"
+        "thisWayCanTOpen": "此方式無法開啟檔案",
+        "remoteRefused": "無法透過 {{protocol}} 開啟 {{name}}。",
+        "remoteRefusedHint": "請檢查主機的位址、埠號與登入資訊。是由 Termix 伺服器連線至該主機，而非這個 {{deviceWord}}。"
       }
     },
     "destinationPicker": {
@@ -1085,7 +1157,6 @@
       "discardChanges": "要捨棄變更嗎？",
       "hasChangesThatAreNot": "{{name}} 有未儲存的變更。",
       "discard": "捨棄",
-      "readOnly": "{{path}} | 唯讀",
       "find": "尋找",
       "smallerText": "縮小文字",
       "biggerText": "放大文字",
@@ -1147,7 +1218,10 @@
       "files": "檔案",
       "browseEditAndMoveFiles": "瀏覽、編輯與移動檔案",
       "files2": "檔案",
-      "fileManagerAndTransfers": "檔案管理器與傳輸"
+      "fileManagerAndTransfers": "檔案管理器與傳輸",
+      "filesOver": "透過 {{protocol}} 的檔案",
+      "filesThroughTheServer": "檔案（透過 Termix 伺服器）",
+      "needsAServer": "FTP、WebDAV 與 SMB 需透過 Termix 伺服器運作。請連結一台伺服器以開啟這些檔案。"
     },
     "transfers": {
       "manager": {
@@ -1215,6 +1289,27 @@
       "home": "主目錄",
       "root": "根目錄",
       "usedBefore": "曾使用過"
+    },
+    "remoteSection": {
+      "security": "加密",
+      "securityNone": "無",
+      "securityExplicit": "明確式 TLS (FTPS)",
+      "securityImplicit": "隱含式 TLS (FTPS)",
+      "useHttps": "使用 HTTPS",
+      "path": "路徑",
+      "pathHint": "WebDAV 在伺服器上的位置。留空表示根目錄。",
+      "share": "共用資源",
+      "shareHint": "留空以列出所有共用資源。",
+      "domain": "網域",
+      "selfSigned": "允許自我簽署憑證",
+      "selfSignedHint": "跳過此主機的憑證檢查",
+      "port": "埠號",
+      "savedLogin": "使用在網頁應用程式中選取的已儲存登入資訊進行登入。",
+      "noLogin": "無需登入",
+      "username": "使用者名稱",
+      "password": "密碼",
+      "unchangedIfBlank": "留空則保持不變",
+      "throughServer": "這些檔案由 Termix 伺服器開啟，而非這個 {{deviceWord}}。"
     }
   },
   "homepage": {
@@ -1528,7 +1623,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "已完成",
       "rejected": "已拒絕",
       "approvals": "核准",
       "nothingIsWaiting": "沒有等待中的項目",
@@ -1580,7 +1674,6 @@
       "undo": "復原",
       "cancelled": "已取消",
       "itAlreadyFinished": "已完成",
-      "done": "已完成",
       "runHistory": "執行記錄",
       "nothingHasRunYet": "尚無執行記錄",
       "dryRun": "模擬執行",
@@ -1646,6 +1739,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "使用者名稱",
+      "usernameOptional": "使用者名稱（選填）",
       "password": "密碼",
       "unchangedIfBlank": "若留空則保持不變",
       "port": "連接埠",
@@ -1803,7 +1898,6 @@
       "mainPid": "主要 PID",
       "activeSince": "啟用時間",
       "unitFile": "單元檔案",
-      "notSet": "[未設定]",
       "description": "說明",
       "memory": "記憶體",
       "restarts": "重新啟動次數",
@@ -1902,7 +1996,8 @@
       "thatIsNotAValid": "這不是有效的 JSON 檔案",
       "theFileNeedsASnippets": "檔案需要包含程式碼片段或資料夾清單",
       "snippetNameAndContentAre": "程式碼片段 {{value}}：名稱與內容為必填",
-      "folder": "資料夾 {{name}}：{{value}}"
+      "folder": "資料夾 {{name}}：{{value}}",
+      "summary": "已新增 {{imported}} 個，已更新 {{updated}} 個，已略過 {{skipped}} 個，失敗 {{failed}} 個"
     }
   },
   "terminal": {
@@ -1936,6 +2031,8 @@
         "typeWithoutRunning": "輸入但不執行",
         "copy": "複製",
         "delete": "刪除",
+        "couldNotClear": "無法清除歷史記錄",
+        "couldNotDelete": "無法刪除該命令",
         "historyCleared": "歷史記錄已清除",
         "copied": "已複製"
       },
@@ -1989,6 +2086,9 @@
         "row": "列",
         "keys": "按鍵",
         "sendsAKeyCode": "傳送按鍵碼",
+        "key": "金鑰 {{name}}",
+        "types": "類型 {{text}}",
+        "runs": "執行次數 {{text}}",
         "stickyModifier": "黏著式修飾鍵",
         "appAction": "應用程式動作",
         "tmuxPrefixThen": "tmux 前綴，然後 {{value}}"
@@ -2007,6 +2107,8 @@
         "cancel": "取消",
         "remove2": "移除",
         "dragToReorder": "拖曳以重新排序",
+        "moveUp": "上移",
+        "moveDown": "下移",
         "rowName": "列名稱",
         "groupName": "群組名稱",
         "add": "新增",
@@ -2104,6 +2206,22 @@
       "asksNoMoreOnThis": "在此 {{deviceWord}} 上不再詢問。可在該主機的「終端機」分頁中關閉此功能。",
       "notNow": "現在不要"
     },
+    "agentKeySheet": {
+      "title": "允許使用您的 SSH 金鑰嗎？",
+      "description": "{{host}} 想要使用您轉發給它的金鑰進行簽署。",
+      "key": "金鑰",
+      "usedFor": "用途",
+      "login": "以 {{username}} 身分登入另一台伺服器",
+      "hostKey": "該伺服器的金鑰：{{key}}",
+      "data": "為 {{namespace}} 簽署資料",
+      "unknown": "未知，無法讀取請求",
+      "timeout_other": "在 {{count}} 秒內未獲回應，已拒絕。",
+      "waiting": "{{host}} 想要使用您的 SSH 金鑰。請開啟其終端機以回應。",
+      "once": "僅允許一次",
+      "session": "允許本次工作階段",
+      "sessionHint": "直到本次工作階段結束前，不再詢問。",
+      "refuse": "拒絕"
+    },
     "register": {
       "terminal": "終端機",
       "terminalAndKeepalive": "終端機與保持連線",
@@ -2192,7 +2310,9 @@
     "theServerSessionEndedThis": "伺服器工作階段已結束。這是新的 Shell。",
     "termixWasClosedSoThe": "Termix 已關閉，因此舊的 Shell 已結束。這是新的 Shell。",
     "theConnectionDroppedAndThe": "連線中斷且舊的 Shell 已結束。這是新的 Shell。",
-    "disconnectedFrom": "已與 {{hostName}} 斷開連線"
+    "disconnectedFrom": "已與 {{hostName}} 斷開連線",
+    "tmuxNotInstalled": "此主機未安裝 tmux",
+    "noTmuxWindows": "找不到任何 tmux 視窗"
   },
   "totp": {
     "register": {
@@ -2396,7 +2516,9 @@
       "none": "無",
       "signsInWithInYour": "透過您的 Termix 伺服器，在瀏覽器中使用 {{title}} 登入。請透過伺服器連線至此主機。",
       "needsATermixServerLink": "{{title}} 需要 Termix 伺服器。請連結一個伺服器以使用此登入方式。",
-      "isOffOnThisServer": "此伺服器上的 {{title}} 已關閉。此主機將保留其登入設定。"
+      "isOffOnThisServer": "此伺服器上的 {{title}} 已關閉。此主機將保留其登入設定。",
+      "sshCertificate": "SSH 憑證",
+      "certificateProfile": "憑證設定檔"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "無法載入憑證",
@@ -2508,7 +2630,8 @@
         "sudoPassword": "Sudo 密碼",
         "typedIntoSudoPromptsWhen": "當終端機區段開啟此功能時，會輸入至 sudo 提示中",
         "notSet": "未設定",
-        "thisServer": "此伺服器"
+        "thisServer": "此伺服器",
+        "lookedUpByTheServer": "伺服器會在密碼管理員中查詢此資訊"
       },
       "colorIconField": {
         "color": "顏色",
@@ -2641,6 +2764,7 @@
     "couldNotPinTheHost": "無法固定主機",
     "deleted": "已刪除 {{name}}",
     "failedToDeleteHost": "刪除主機失敗",
+    "copyName": "{{name}}（副本）",
     "cloned": "已複製 {{name}}",
     "failedToCloneHost": "複製主機失敗",
     "reorderWorksWithTheDefault": "重新排序僅在預設排序且無搜尋或篩選時有效",
@@ -2695,6 +2819,8 @@
         "opensTheTerminalHoldFor": "開啟終端機。長按以查看更多選項。",
         "shared": "已共用",
         "drag": "拖曳 {{name}}",
+        "moveUp": "將 {{name}} 上移",
+        "moveDown": "將 {{name}} 下移",
         "showSubHosts_other": "顯示 {{name}} 的 {{count}} 個子主機",
         "hideSubHosts_other": "隱藏 {{name}} 的 {{count}} 個子主機",
         "menu": "{{name}} 的更多操作"
@@ -2770,7 +2896,11 @@
     "pinnedDone": "已釘選",
     "unpinnedDone": "已取消釘選",
     "deletedDone": "已刪除",
-    "filters": "篩選器與標籤"
+    "filters": "篩選器與標籤",
+    "scanAHostCode": "掃描主機代碼",
+    "notAHostCode": "這不是有效的主機代碼",
+    "filledFromALink": "已從連結填入內容。儲存前請確認無誤",
+    "closeTheOpenFormFirst": "請先關閉開啟中的表單，然後再次開啟連結"
   },
   "link": {
     "accountSteps": {
@@ -2904,6 +3034,12 @@
       "couldNotOpenThatHost": "無法開啟該主機",
       "noHostWithIdOn": "{{account}} 上沒有 ID 為 {{hostId}} 的主機。",
       "isnTLinkedInThe": "{{value}} 尚未在應用程式中連結。"
+    },
+    "hostLinks": {
+      "unreadable": "無法讀取該連結",
+      "connectTo": "要連線至 {{name}} 嗎？",
+      "linkAsks": "連結要求開啟至 {{target}} 的 {{protocol}}。",
+      "connect": "連線"
     }
   },
   "notifications": {
@@ -3016,7 +3152,8 @@
       "yyyyMmDd": "YYYY/MM/DD",
       "yearMonthDay": "年 / 月 / 日",
       "admin": "管理員",
-      "never": "永不"
+      "never": "永不",
+      "notADate": "這不是有效的日期"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "保持工作階段執行",
@@ -3065,7 +3202,8 @@
         "toReview": "{{count}} 項待檢視",
         "synced": "已同步",
         "syncing": "同步中",
-        "offline": "離線"
+        "offline": "離線",
+        "openWebApp": "開啟"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "分享匿名使用統計資料",
@@ -3132,7 +3270,8 @@
         "newPin": "新 PIN 碼",
         "chooseANew4Digit": "請選擇新的 4 位數 PIN 碼。",
         "confirmNewPin": "確認新 PIN 碼",
-        "enterTheNewPinAgain": "請再次輸入新的 PIN 碼。"
+        "enterTheNewPinAgain": "請再次輸入新的 PIN 碼。",
+        "setAPin": "設定 PIN 碼"
       },
       "widgetsControl": {
         "homeScreenWidgets": "主畫面小工具",
@@ -3147,6 +3286,16 @@
         "showSavedCommandsOnThe": "在主畫面上顯示已儲存的指令",
         "showCommandPreview": "顯示指令預覽",
         "showTheFirstLineOf": "顯示每個指令的第一行"
+      },
+      "systemControl": {
+        "liveActivity": "即時活動",
+        "liveActivityHint": "在鎖定畫面與動態島顯示開啟的工作階段與檔案傳輸",
+        "spotlight": "搜尋中的主機",
+        "spotlightHint": "在 iPhone 搜尋中透過名稱、位址或標籤尋找主機",
+        "namesWithLock": "開啟 App 鎖定時顯示主機名稱",
+        "namesWithLockHint": "關閉可避免主機名稱出現在鎖定畫面，並將主機排除於搜尋之外",
+        "runsWithoutAsking": "允許快捷指令未經詢問直接執行",
+        "askAgain": "再次詢問"
       }
     },
     "fileSettings": {
@@ -3331,7 +3480,13 @@
         "logs": "記錄",
         "latestLinesFromThisRun": "本次執行的最新記錄行，用於錯誤回報",
         "pushNotifications": "推送通知",
-        "pushNotificationsDescription": "來自您伺服器的此手機警示"
+        "pushNotificationsDescription": "來自您伺服器的此手機警示",
+        "keepScreenOn": "保持螢幕開啟",
+        "keepScreenOnDescription": "當工作階段開啟時。會消耗更多電量",
+        "outsideTheApp": "App 外部",
+        "outsideTheAppHint": "即時活動、搜尋與快捷指令",
+        "webApp": "網頁應用程式",
+        "webAppHint": "使用者、警示規則、外掛程式與伺服器設定"
       },
       "sections": {
         "accountsAndSync": "帳戶與同步",
@@ -3464,7 +3619,8 @@
       "waitingToSync": "等待同步",
       "synced": "已同步",
       "syncing": "同步中",
-      "offline": "離線"
+      "offline": "離線",
+      "hoursAgo": "{{value}} 小時前"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3570,7 +3726,8 @@
       "n2faIsEnabled": "已啟用 2FA",
       "n2faIsNotEnabled": "未啟用 2FA",
       "code": "驗證碼",
-      "copySecret": "複製金鑰"
+      "copySecret": "複製金鑰",
+      "couldNotLoad": "無法檢查兩步驟驗證"
     },
     "language": {
       "label": "語言",
@@ -3664,6 +3821,9 @@
     "unpinFromSidebar": "取消固定側邊欄"
   },
   "ui": {
+    "longRows": {
+      "more_other": "顯示更多 {{count}} 項"
+    },
     "spinner": {
       "loading": "載入中"
     },
@@ -3718,10 +3878,14 @@
       "thatPassphraseDoesnTOpen": "該密碼片語無法開啟此金鑰。",
       "thisDoesnTLookLike": "這看起來不像私密金鑰。",
       "loadedAndChangedItTo": "已載入 {{name}} 並將其轉換為 OpenSSH 格式",
-      "loadedItNeedsItsPassphrase": "已載入 {{name}}。連線需要其密碼片語"
+      "loadedItNeedsItsPassphrase": "已載入 {{name}}。連線需要其密碼片語",
+      "loaded": "已載入 {{name}}"
     },
     "ago": {
-      "justNow": "剛剛"
+      "justNow": "剛剛",
+      "minutesAgo": "{{value}} 分鐘前",
+      "hoursAgo": "{{value}} 小時前",
+      "daysAgo": "{{value}} 天前"
     }
   },
   "widgets": {
@@ -3735,14 +3899,23 @@
       "loadingHosts": "正在載入主機…",
       "noHostsAvailable": "沒有可用的主機",
       "addAHostInTermix": "在 Termix 中新增主機，即可從主畫面執行程式碼片段。",
-      "lastUsed": "上次使用",
-      "failedToRunSnippet": "執行程式碼片段失敗"
+      "lastUsed": "上次使用"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "該程式碼片段已不存在。",
       "couldNotOpenThatSnippet": "無法開啟該程式碼片段。",
       "thatHostNoLongerExists": "該主機已不存在。",
       "couldNotOpenThatHost": "無法開啟該主機。"
+    },
+    "systemRequests": {
+      "title": "執行「{{name}}」嗎？",
+      "description": "一個快捷指令想要在 {{host}} 上執行它。",
+      "runOnce": "執行一次",
+      "always": "一律執行此程式碼片段",
+      "alwaysHint": "除非指令變更，否則快捷指令不會再詢問。您可以在「設定」>「外觀」中撤銷此設定。",
+      "dontRun": "不執行",
+      "notAllowed": "未獲允許執行。",
+      "asksForValues": "此程式碼片段需要輸入值。請改為在 Termix 中執行。"
     }
   },
   "app": {
@@ -3852,6 +4025,44 @@
       "noServers": "連結伺服器以在此處接收其警示。",
       "pushHint": "警示會透過 Expo 以及 Apple 或 Google 傳送，並包含其標題與文字。您可以在伺服器的 Alerts 規則中選擇要接收的項目。",
       "pollHint": "此版本沒有 Google 服務，因此 Termix 會在背景檢查新的警示，大約每 15 分鐘一次。"
+    }
+  },
+  "sessionRecording": {
+    "title": "錄製內容",
+    "description": "觀看來自您伺服器的錄製工作階段",
+    "types": {
+      "local": "本機終端機",
+      "serial": "序列埠"
+    },
+    "list": {
+      "noHost": "無主機",
+      "live": "即時",
+      "onHold": "暫停中",
+      "hostNotOnServer": "此主機不在伺服器上",
+      "retry": "再試一次",
+      "noMatches": "沒有符合的錄製內容",
+      "empty": "尚無錄製檔案",
+      "emptyHint": "請在網頁版應用程式中，於主機設定開啟錄製功能",
+      "search": "搜尋主機、人員或類型",
+      "type": "類型",
+      "anyType": "所有類型",
+      "started": "開始時間",
+      "anyTime": "不限時間",
+      "lastDays_other": "最近 {{count}} 天",
+      "person": "人員",
+      "everyone": "所有人",
+      "mine": "僅我的",
+      "more": "顯示更多",
+      "loadFailed": "無法載入錄製檔案"
+    },
+    "player": {
+      "loadFailed": "無法載入此錄製檔案",
+      "rustdesk": "RustDesk 錄製檔案無法在手機上播放，請前往網頁版應用程式觀看",
+      "position": "位置",
+      "play": "播放",
+      "pause": "暫停",
+      "speed": "速度 {{value}}x",
+      "skipIdle": "跳過閒置"
     }
   }
 }

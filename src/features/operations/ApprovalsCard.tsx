@@ -8,8 +8,9 @@ import type { HomeCardProps } from "@/core/features/types";
 import { HomeCard } from "@/screens/home/HomeCard";
 import { Button, Pane, Text } from "@/ui";
 import { toast } from "@/utils/toast";
-import { decide, errorText, listApprovals, type Approval } from "./api";
+import { decide, listApprovals, type Approval } from "./api";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 const SHOWN = 3;
 const POLL_MS = 30_000;
@@ -53,7 +54,7 @@ export function ApprovalsCard({
       );
     } catch (error) {
       toast.error(
-        errorText(error, t("operations.approvalsCard.couldNotDecide")),
+        toUserMessage(error, t("operations.approvalsCard.couldNotDecide")),
       );
     } finally {
       setBusy(null);

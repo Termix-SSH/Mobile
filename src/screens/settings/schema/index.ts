@@ -14,11 +14,11 @@ import { buildSettingsGroups } from "./build";
 import type { SettingsEnv, SettingsGroup } from "./types";
 
 export * from "./types";
-export { buildSettingsGroups, linkToItem } from "./build";
-export { searchSettings, type SettingsHit } from "./search";
+export { buildSettingsGroups } from "./build";
+export { searchSettings } from "./search";
 export { SETTINGS_ITEMS } from "./items";
 export { SETTINGS_SECTIONS } from "./sections";
-export { directHref, sectionCards, type SettingsCard } from "./cards";
+export { directHref, sectionCards } from "./cards";
 
 /** The settings to show right now, grouped by section. */
 export function useSettingsGroups(): SettingsGroup[] {

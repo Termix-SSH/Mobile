@@ -19,6 +19,12 @@
       "system": "System",
       "light": "Light",
       "dark": "Dark",
+      "midnight": "Midnight",
+      "black": "Black",
+      "githubDark": "GitHub dark",
+      "githubLight": "GitHub light",
+      "gruvboxLight": "Gruvbox light",
+      "solarizedLight": "Solarized light",
       "highContrastDark": "High contrast dark",
       "highContrastLight": "High contrast light",
       "colorblindDark": "Colorblind dark",
@@ -84,7 +90,9 @@
       "eachServerKeepsItsOwn": "Each server keeps its own hosts, credentials and settings on this {{deviceWord}}.",
       "signedIn": "Signed in",
       "signedOut": "Signed out",
-      "syncedCopy": "Synced copy"
+      "syncedCopy": "Synced copy",
+      "syncing": "Syncing",
+      "offline": "Offline"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "Could not save the pin",
@@ -108,7 +116,9 @@
       "issuedBy": "Issued by: {{issuer}}",
       "validUntil": "Valid until: {{value}}",
       "checkThatThisKeyMatches": "Check that this key matches the one on your server before you pin it.",
-      "pasteTheBase64Sha256Of": "Paste the base64 sha256 of the server's public key, like openssl prints it."
+      "pasteTheBase64Sha256Of": "Paste the base64 sha256 of the server's public key, like openssl prints it.",
+      "key": "Key: {{pin}}",
+      "selfSigned": "Self-signed"
     },
     "proxySettings": {
       "proxySettingsSaved": "Proxy settings saved",
@@ -173,7 +183,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Sign in to Termix",
-      "faceUnlock": "face unlock"
+      "faceUnlock": "face unlock",
+      "fingerprint": "fingerprint"
     }
   },
   "api": {
@@ -196,7 +207,6 @@
       "conflictTheResourceAlreadyExists": "Conflict. The resource already exists or is in use.",
       "validationErrorPleaseCheckYour": "Validation error. Please check your input and try again.",
       "serverErrorOccurredPleaseTry": "Server error occurred. Please try again later.",
-      "sslCertificateVerificationFailed": "SSL certificate verification failed.",
       "networkErrorPleaseCheckYour": "Network error. Please check your connection and try again.",
       "failedTo": "Failed to {{operation}}",
       "unknownError": "Unknown error",
@@ -226,6 +236,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "This server did not show the key it is pinned to, so the page was not opened."
+    },
+    "sendFile": {
+      "tooBigForThisServer": "Files over {{size}} MB can't be sent to a server with a client certificate or a pinned key from this {{deviceWord}}."
     }
   },
   "data": {
@@ -284,6 +297,14 @@
       "needsRootForThis": "{{hostName}} needs root for this.",
       "itIsKeptUntilYou": "It is kept until you close the app."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "Key passphrase",
+      "passphrase": "Passphrase",
+      "unlock": "Unlock",
+      "thatPassphraseWasWrong": "That passphrase was wrong.",
+      "theKeyForIsLocked": "The SSH key for {{hostName}} is locked.",
+      "itIsKeptUntilYou": "The passphrase is kept until you close the app and is never saved."
+    },
     "run": {
       "theHostTookTooLong": "The host took too long to answer",
       "connectionLost": "Connection lost"
@@ -300,6 +321,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "Feature {{id}} is already registered"
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "Connecting through the server",
+      "theCanTDoIt": "{{title}} only works from there, not from the {{deviceWord}}."
     }
   },
   "core": {
@@ -415,12 +440,15 @@
       "connected": "Connected",
       "reconnecting": "Reconnecting",
       "failed": "Failed",
-      "closed": "Closed"
+      "closed": "Closed",
+      "transfersRunning_one": "{{count}} transfer",
+      "transfersRunning_other": "{{count}} transfers"
     },
     "companionPane": {
       "resizeThePanel": "Resize the {{title}} panel"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "Could not load the host of this tab, try again",
       "close": "Close",
       "closeAllTabs": "Close all {{count}} tabs?",
       "everySessionEnds": "Every session ends.",
@@ -540,6 +568,12 @@
     },
     "sideList": {
       "title": "Snippets and history"
+    },
+    "liveActivity": {
+      "session": "Session",
+      "transfers_one": "{{count}} transfer",
+      "transfers_other": "{{count}} transfers",
+      "paused": "Paused. Open Termix to go on"
     }
   },
   "shortcuts": {
@@ -675,7 +709,8 @@
       "typedInputIsOver64": "Typed input is over 64 KB, the oldest part was dropped",
       "appInTheBackground": "App in the background",
       "appInTheForeground": "App in the foreground",
-      "thisConnectionCanTRun": "This connection can't run commands"
+      "thisConnectionCanTRun": "This connection can't run commands",
+      "theServerSignsIn": "{{title}} only works through the Termix server, so it makes this connection"
     },
     "errors": {
       "checkTheAddressAndPort": "Check the address and port, and that the server can reach the host.",
@@ -707,15 +742,19 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "SSH agent",
-        "thisHostSignsInWith": "This host signs in with \"{{authType}}\", which needs a Termix server. Link one to connect.",
-        "thisHostUsesA1password": "This host uses a 1Password reference, which needs a Termix server with Secret Sources. Link one and connect this host through it.",
+        "thisHostSignsInWith": "This host uses a sign in only a Termix server can do. Link one and connect this host through it.",
         "signInWithFirstOpen": "Sign in with {{title}} first. Open a terminal to this host once, then try again.",
         "theSignInAndThe": "the sign in and the certificate live on the server",
         "theHasNoSshAgent": "the {{deviceWord}} has no SSH agent",
-        "needsATermixServerBecause": "{{title}} needs a Termix server because {{why}}. Link one and connect this host through it."
+        "needsATermixServerBecause": "{{title}} needs a Termix server because {{why}}. Link one and connect this host through it.",
+        "sshCertificate": "SSH certificate",
+        "thisSignIn": "This sign in",
+        "aSecretManager": "A secret manager login",
+        "thisHostUsesASecret": "The login for this host is kept in a secret manager, which only a Termix server can read. Link one and connect this host through it."
       },
       "chain": {
-        "aJumpHostOfThis": "A jump host of this host no longer exists."
+        "aJumpHostOfThis": "A jump host of this host no longer exists.",
+        "theHostDidNotAnswer": "The host took the connection but did not answer"
       },
       "localShell": {
         "theConnectionWasCut": "The connection was cut",
@@ -738,7 +777,14 @@
       "theHostsOnThisAre": "The hosts on this {{deviceWord}} are not open yet.",
       "thisServerSHostsAre": "This server's hosts are not on this {{deviceWord}}. Turn on sync on the server to connect from the {{deviceWord}}.",
       "resolve": {
-        "theSavedLoginIsNot": "The saved login for this host is not on this {{deviceWord}}, so only the server can sign in"
+        "theSavedLoginIsNot": "The saved login for this host is not on this {{deviceWord}}, so only the server can sign in",
+        "theSavedLogin": "The saved login",
+        "cloudflareTunnel": "Cloudflare Tunnel",
+        "thisHostIsBehindACloudflare": "This host is behind a Cloudflare Tunnel, which only a Termix server can open. Link one and connect this host through it."
+      },
+      "warpgateNeedsABrowser": "Warpgate asks for a browser sign in, which the {{deviceWord}} only does in a terminal. Connect this host through a Termix server for this.",
+      "passphrase": {
+        "theKeyIsLocked": "The SSH key is locked and no passphrase was given"
       }
     },
     "origin": {
@@ -761,7 +807,8 @@
       "needsToUseIt": "{{title}} needs {{what}}. {{how}} to use it.",
       "needsWhichThisHostCan": "{{title}} needs {{what}}, which this host can't use right now.",
       "thisDevice": "This {{deviceWord}}",
-      "automatic": "Automatic"
+      "automatic": "Automatic",
+      "onlyWorksThroughTheServer": "{{title}} only works through the Termix server. {{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "You are signed out of this server. Sign in to connect through it.",
@@ -808,7 +855,8 @@
       "connected": "Connected",
       "retrying": "Retrying",
       "waiting": "Waiting",
-      "failed": "Failed"
+      "failed": "Failed",
+      "starting": "Starting"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "No tunnels yet. Add one to forward a port from the endpoint host to this host.",
@@ -906,7 +954,31 @@
       "failedToLoadLogs": "Failed to load logs",
       "failedToLoadStats": "Failed to load stats",
       "noOutput": "(no output)",
-      "io": "Traffic"
+      "io": "Traffic",
+      "details": "Details",
+      "container": "Container",
+      "image": "Image",
+      "id": "ID",
+      "command": "Command",
+      "user": "User",
+      "workingFolder": "Working folder",
+      "restartPolicy": "Restart policy",
+      "created": "Created",
+      "started": "Started",
+      "stopped": "Stopped",
+      "exitCode": "Exit code",
+      "restarts": "Restarts",
+      "problem": "Problem",
+      "ports": "Ports",
+      "anyPort": "Any free port",
+      "volumes": "Volumes",
+      "readOnly": "read only",
+      "networks": "Networks",
+      "environment": "Environment",
+      "showValues": "Show values",
+      "hideValues": "Hide values",
+      "labels": "Labels",
+      "failedToLoadDetails": "Failed to load details"
     },
     "docker": "Docker",
     "connectingToDocker": "Connecting to Docker...",
@@ -1015,7 +1087,9 @@
       "useFileBackend": {
         "canTConnect": "Can't connect.",
         "couldNotSaveHowThis": "Could not save how this host connects",
-        "thisWayCanTOpen": "This way can't open files"
+        "thisWayCanTOpen": "This way can't open files",
+        "remoteRefused": "Could not open {{name}} over {{protocol}}.",
+        "remoteRefusedHint": "Check the address, port and login of the host. The Termix server connects to it, not this {{deviceWord}}."
       }
     },
     "destinationPicker": {
@@ -1093,7 +1167,6 @@
       "discardChanges": "Discard changes?",
       "hasChangesThatAreNot": "{{name}} has changes that are not saved.",
       "discard": "Discard",
-      "readOnly": "{{path}} | read only",
       "find": "Find",
       "smallerText": "Smaller text",
       "biggerText": "Bigger text",
@@ -1155,7 +1228,10 @@
       "files": "Files",
       "browseEditAndMoveFiles": "Browse, edit and move files",
       "files2": "FILES",
-      "fileManagerAndTransfers": "File manager and transfers"
+      "fileManagerAndTransfers": "File manager and transfers",
+      "filesOver": "Files over {{protocol}}",
+      "filesThroughTheServer": "Files, through the Termix server",
+      "needsAServer": "FTP, WebDAV and SMB work through a Termix server. Link a server to open these files."
     },
     "transfers": {
       "manager": {
@@ -1224,6 +1300,27 @@
       "home": "Home",
       "root": "Root",
       "usedBefore": "Used before"
+    },
+    "remoteSection": {
+      "security": "Encryption",
+      "securityNone": "None",
+      "securityExplicit": "Explicit TLS (FTPS)",
+      "securityImplicit": "Implicit TLS (FTPS)",
+      "useHttps": "Use HTTPS",
+      "path": "Path",
+      "pathHint": "Where WebDAV lives on the server. Leave empty for the root.",
+      "share": "Share",
+      "shareHint": "Leave empty to list every share.",
+      "domain": "Domain",
+      "selfSigned": "Allow a self signed certificate",
+      "selfSignedHint": "Skips the certificate check for this host",
+      "port": "Port",
+      "savedLogin": "Signs in with a saved login picked in the web app.",
+      "noLogin": "No login needed",
+      "username": "Username",
+      "password": "Password",
+      "unchangedIfBlank": "Unchanged if blank",
+      "throughServer": "The Termix server opens these files, not this {{deviceWord}}."
     }
   },
   "homepage": {
@@ -1538,7 +1635,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "Done",
       "rejected": "Rejected",
       "approvals": "Approvals",
       "nothingIsWaiting": "Nothing is waiting",
@@ -1590,7 +1686,6 @@
       "undo": "Undo",
       "cancelled": "Cancelled",
       "itAlreadyFinished": "It already finished",
-      "done": "Done",
       "runHistory": "Run history",
       "nothingHasRunYet": "Nothing has run yet",
       "dryRun": "Dry run",
@@ -1656,6 +1751,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "Username",
+      "usernameOptional": "Username (optional)",
       "password": "Password",
       "unchangedIfBlank": "Unchanged if blank",
       "port": "Port",
@@ -1813,7 +1910,6 @@
       "mainPid": "Main PID",
       "activeSince": "Active since",
       "unitFile": "Unit file",
-      "notSet": "[not set]",
       "description": "Description",
       "memory": "Memory",
       "restarts": "Restarts",
@@ -1914,7 +2010,8 @@
       "thatIsNotAValid": "That is not a valid JSON file",
       "theFileNeedsASnippets": "The file needs a snippets or folders list",
       "snippetNameAndContentAre": "Snippet {{value}}: name and content are required",
-      "folder": "Folder {{name}}: {{value}}"
+      "folder": "Folder {{name}}: {{value}}",
+      "summary": "{{imported}} added, {{updated}} updated, {{skipped}} skipped, {{failed}} failed"
     }
   },
   "terminal": {
@@ -1949,6 +2046,8 @@
         "typeWithoutRunning": "Type without running",
         "copy": "Copy",
         "delete": "Delete",
+        "couldNotClear": "Couldn't clear the history",
+        "couldNotDelete": "Couldn't delete the command",
         "historyCleared": "History cleared",
         "copied": "Copied"
       },
@@ -2003,6 +2102,9 @@
         "row": "Row",
         "keys": "Keys",
         "sendsAKeyCode": "Sends a key code",
+        "key": "Key {{name}}",
+        "types": "Types {{text}}",
+        "runs": "Runs {{text}}",
         "stickyModifier": "Sticky modifier",
         "appAction": "App action",
         "tmuxPrefixThen": "tmux prefix, then {{value}}"
@@ -2021,6 +2123,8 @@
         "cancel": "Cancel",
         "remove2": "Remove",
         "dragToReorder": "Drag to reorder",
+        "moveUp": "Move up",
+        "moveDown": "Move down",
         "rowName": "Row name",
         "groupName": "Group name",
         "add": "Add",
@@ -2118,6 +2222,23 @@
       "asksNoMoreOnThis": "Asks no more on this {{deviceWord}}. Turn it off in the host's Terminal tab.",
       "notNow": "Not now"
     },
+    "agentKeySheet": {
+      "title": "Allow use of your SSH key?",
+      "description": "{{host}} wants to sign with the key you forwarded to it.",
+      "key": "Key",
+      "usedFor": "Used for",
+      "login": "Signing in as {{username}} on another server",
+      "hostKey": "Key of that server: {{key}}",
+      "data": "Signing data for {{namespace}}",
+      "unknown": "Unknown, the request could not be read",
+      "timeout_one": "Refused without an answer in {{count}} second.",
+      "timeout_other": "Refused without an answer in {{count}} seconds.",
+      "waiting": "{{host}} wants to use your SSH key. Open its terminal to answer.",
+      "once": "Allow once",
+      "session": "Allow for this session",
+      "sessionHint": "Asks no more until this session ends.",
+      "refuse": "Refuse"
+    },
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal and keepalive",
@@ -2208,7 +2329,9 @@
     "theServerSessionEndedThis": "The server session ended. This is a new shell.",
     "termixWasClosedSoThe": "Termix was closed, so the old shell ended. This is a new shell.",
     "theConnectionDroppedAndThe": "The connection dropped and the old shell ended. This is a new shell.",
-    "disconnectedFrom": "Disconnected from {{hostName}}"
+    "disconnectedFrom": "Disconnected from {{hostName}}",
+    "tmuxNotInstalled": "tmux is not installed on this host",
+    "noTmuxWindows": "No tmux windows found"
   },
   "totp": {
     "register": {
@@ -2412,7 +2535,9 @@
       "none": "None",
       "signsInWithInYour": "Signs in with {{title}} in your browser through your Termix server. Connect this host through the server.",
       "needsATermixServerLink": "{{title}} needs a Termix server. Link one to use this sign in.",
-      "isOffOnThisServer": "{{title}} is off on this server. This host keeps its sign in setting."
+      "isOffOnThisServer": "{{title}} is off on this server. This host keeps its sign in setting.",
+      "sshCertificate": "SSH certificate",
+      "certificateProfile": "Certificate profile"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "Could not load credentials",
@@ -2525,7 +2650,8 @@
         "sudoPassword": "Sudo password",
         "typedIntoSudoPromptsWhen": "Typed into sudo prompts when the Terminal section turns that on",
         "notSet": "Not set",
-        "thisServer": "this server"
+        "thisServer": "this server",
+        "lookedUpByTheServer": "The server looks this up in a secret manager"
       },
       "colorIconField": {
         "color": "Color",
@@ -2659,6 +2785,7 @@
     "couldNotPinTheHost": "Could not pin the host",
     "deleted": "Deleted {{name}}",
     "failedToDeleteHost": "Failed to delete host",
+    "copyName": "{{name}} (copy)",
     "cloned": "Cloned {{name}}",
     "failedToCloneHost": "Failed to clone host",
     "reorderWorksWithTheDefault": "Reorder works with the Default sort and no search or filter",
@@ -2713,6 +2840,8 @@
         "opensTheTerminalHoldFor": "Opens the terminal. Hold for more.",
         "shared": "Shared",
         "drag": "Drag {{name}}",
+        "moveUp": "Move {{name}} up",
+        "moveDown": "Move {{name}} down",
         "showSubHosts_one": "Show {{count}} sub-host of {{name}}",
         "showSubHosts_other": "Show {{count}} sub-hosts of {{name}}",
         "hideSubHosts_one": "Hide {{count}} sub-host of {{name}}",
@@ -2792,7 +2921,11 @@
     "pinnedDone": "Pinned",
     "unpinnedDone": "Unpinned",
     "deletedDone": "Deleted",
-    "filters": "Filters and tags"
+    "filters": "Filters and tags",
+    "scanAHostCode": "Scan a host code",
+    "notAHostCode": "That is not a host code",
+    "filledFromALink": "Filled in from a link. Check it before you save",
+    "closeTheOpenFormFirst": "Close the open form first, then open the link again"
   },
   "link": {
     "accountSteps": {
@@ -2926,6 +3059,12 @@
       "couldNotOpenThatHost": "Could not open that host",
       "noHostWithIdOn": "No host with id {{hostId}} on {{account}}.",
       "isnTLinkedInThe": "{{value}} isn't linked in the app yet."
+    },
+    "hostLinks": {
+      "unreadable": "Can't read that link",
+      "connectTo": "Connect to {{name}}?",
+      "linkAsks": "A link asks to open {{protocol}} to {{target}}.",
+      "connect": "Connect"
     }
   },
   "notifications": {
@@ -3038,7 +3177,8 @@
       "yyyyMmDd": "YYYY/MM/DD",
       "yearMonthDay": "Year / Month / Day",
       "admin": "Admin",
-      "never": "never"
+      "never": "never",
+      "notADate": "That is not a date"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Keep sessions running",
@@ -3087,7 +3227,8 @@
         "toReview": "{{count}} to review",
         "synced": "Synced",
         "syncing": "Syncing",
-        "offline": "Offline"
+        "offline": "Offline",
+        "openWebApp": "Open"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Share anonymous usage statistics",
@@ -3154,7 +3295,8 @@
         "newPin": "New PIN",
         "chooseANew4Digit": "Choose a new 4 digit PIN.",
         "confirmNewPin": "Confirm new PIN",
-        "enterTheNewPinAgain": "Enter the new PIN again."
+        "enterTheNewPinAgain": "Enter the new PIN again.",
+        "setAPin": "Set a PIN"
       },
       "widgetsControl": {
         "homeScreenWidgets": "Home screen widgets",
@@ -3169,6 +3311,16 @@
         "showSavedCommandsOnThe": "Show saved commands on the home screen",
         "showCommandPreview": "Show command preview",
         "showTheFirstLineOf": "Show the first line of each command"
+      },
+      "systemControl": {
+        "liveActivity": "Live Activity",
+        "liveActivityHint": "Open sessions and file transfers on the lock screen and Dynamic Island",
+        "spotlight": "Hosts in search",
+        "spotlightHint": "Find hosts by name, address or tag in the iPhone's search",
+        "namesWithLock": "Host names with App Lock on",
+        "namesWithLockHint": "Off keeps names off the lock screen and hosts out of search",
+        "runsWithoutAsking": "Shortcuts run it without asking",
+        "askAgain": "Ask again"
       }
     },
     "fileSettings": {
@@ -3353,7 +3505,13 @@
         "logs": "Logs",
         "latestLinesFromThisRun": "Latest lines from this run, for bug reports",
         "pushNotifications": "Push notifications",
-        "pushNotificationsDescription": "Alerts from your servers on this phone"
+        "pushNotificationsDescription": "Alerts from your servers on this phone",
+        "keepScreenOn": "Keep the screen on",
+        "keepScreenOnDescription": "While a session is open. Uses more battery",
+        "outsideTheApp": "Outside the app",
+        "outsideTheAppHint": "Live Activity, search and Shortcuts",
+        "webApp": "Web app",
+        "webAppHint": "Users, alert rules, plugins and server settings"
       },
       "sections": {
         "accountsAndSync": "Accounts and sync",
@@ -3486,7 +3644,8 @@
       "waitingToSync": "Waiting to sync",
       "synced": "Synced",
       "syncing": "Syncing",
-      "offline": "Offline"
+      "offline": "Offline",
+      "hoursAgo": "{{value}} h ago"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3592,7 +3751,8 @@
       "n2faIsEnabled": "2FA is enabled",
       "n2faIsNotEnabled": "2FA is not enabled",
       "code": "Code",
-      "copySecret": "Copy secret"
+      "copySecret": "Copy secret",
+      "couldNotLoad": "Could not check two-factor authentication"
     },
     "language": {
       "label": "Language",
@@ -3692,6 +3852,10 @@
     "unpinFromSidebar": "Unpin from sidebar"
   },
   "ui": {
+    "longRows": {
+      "more_one": "Show {{count}} more",
+      "more_other": "Show {{count}} more"
+    },
     "spinner": {
       "loading": "Loading"
     },
@@ -3746,10 +3910,14 @@
       "thatPassphraseDoesnTOpen": "That passphrase doesn't open this key.",
       "thisDoesnTLookLike": "This doesn't look like a private key.",
       "loadedAndChangedItTo": "Loaded {{name}} and changed it to OpenSSH format",
-      "loadedItNeedsItsPassphrase": "Loaded {{name}}. It needs its passphrase to connect"
+      "loadedItNeedsItsPassphrase": "Loaded {{name}}. It needs its passphrase to connect",
+      "loaded": "Loaded {{name}}"
     },
     "ago": {
-      "justNow": "just now"
+      "justNow": "just now",
+      "minutesAgo": "{{value}}m ago",
+      "hoursAgo": "{{value}}h ago",
+      "daysAgo": "{{value}}d ago"
     }
   },
   "widgets": {
@@ -3763,14 +3931,23 @@
       "loadingHosts": "Loading hosts…",
       "noHostsAvailable": "No hosts available",
       "addAHostInTermix": "Add a host in Termix to run snippets from your home screen.",
-      "lastUsed": "Last used",
-      "failedToRunSnippet": "Failed to run snippet"
+      "lastUsed": "Last used"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "That snippet no longer exists.",
       "couldNotOpenThatSnippet": "Could not open that snippet.",
       "thatHostNoLongerExists": "That host no longer exists.",
       "couldNotOpenThatHost": "Could not open that host."
+    },
+    "systemRequests": {
+      "title": "Run \"{{name}}\"?",
+      "description": "A shortcut wants to run it on {{host}}.",
+      "runOnce": "Run once",
+      "always": "Always run this snippet",
+      "alwaysHint": "Shortcuts won't ask again until the command changes. Take it back in Settings, Look.",
+      "dontRun": "Don't run",
+      "notAllowed": "It was not allowed to run.",
+      "asksForValues": "This snippet asks for values. Run it in Termix instead."
     }
   },
   "app": {
@@ -3882,6 +4059,45 @@
       "noServers": "Link a server to get its alerts here.",
       "pushHint": "Alerts are sent through Expo and Apple or Google, with their title and text. Pick which ones in the Alerts rules on the server.",
       "pollHint": "This build has no Google services, so Termix checks for new alerts in the background, about every 15 minutes."
+    }
+  },
+  "sessionRecording": {
+    "title": "Recordings",
+    "description": "Watch recorded sessions from your server",
+    "types": {
+      "local": "Local terminal",
+      "serial": "Serial"
+    },
+    "list": {
+      "noHost": "No host",
+      "live": "Live",
+      "onHold": "On hold",
+      "hostNotOnServer": "This host is not on the server",
+      "retry": "Try again",
+      "noMatches": "No recordings match",
+      "empty": "No recordings yet",
+      "emptyHint": "Turn on recording for a host in its settings in the web app",
+      "search": "Search host, person or type",
+      "type": "Type",
+      "anyType": "Any type",
+      "started": "Started",
+      "anyTime": "Any time",
+      "lastDays_one": "Last day",
+      "lastDays_other": "Last {{count}} days",
+      "person": "Person",
+      "everyone": "Everyone",
+      "mine": "Only mine",
+      "more": "Show more",
+      "loadFailed": "Could not load the recordings"
+    },
+    "player": {
+      "loadFailed": "Could not load this recording",
+      "rustdesk": "RustDesk recordings can't play on the phone. Watch it in the web app",
+      "position": "Position",
+      "play": "Play",
+      "pause": "Pause",
+      "speed": "Speed {{value}}x",
+      "skipIdle": "Skip idle"
     }
   }
 }

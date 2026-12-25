@@ -37,3 +37,16 @@ test("the page title is not said again in the card", async () => {
   expect(await screen.findByText("Enable 2FA")).toBeTruthy();
   expect(screen.getAllByText("Two-factor authentication")).toHaveLength(1);
 });
+
+test("a status that can't be read does not say 2FA is off", async () => {
+  mockApi.auth.getUserInfo.mockRejectedValueOnce(new Error("offline"));
+  await render(
+    <ConfirmProvider>
+      <TwoFactorAuth />
+    </ConfirmProvider>,
+  );
+  expect(
+    await screen.findByText("Could not check two-factor authentication"),
+  ).toBeTruthy();
+  expect(screen.queryByText("Enable 2FA")).toBeNull();
+});

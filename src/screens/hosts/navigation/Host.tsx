@@ -3,6 +3,7 @@ import { Pressable, View } from "react-native";
 import {
   ChevronDownIcon,
   ChevronRightIcon,
+  ChevronUpIcon,
   GrabberIcon,
   KebabHorizontalIcon,
   PinFillIcon,
@@ -56,6 +57,8 @@ interface HostProps {
   selected?: boolean;
   /** Reorder is on: the grip starts a drag. */
   onDrag?: () => void;
+  /** Reorder without a drag: one place up or down. */
+  onStep?: (by: 1 | -1) => void;
   dragging?: boolean;
   /** Feature badges, read once by the list. */
   badges: HostBadgeDef[];
@@ -95,6 +98,7 @@ function Host({
   selecting = false,
   selected = false,
   onDrag,
+  onStep,
   dragging = false,
   badges,
   subHosts = 0,
@@ -135,7 +139,7 @@ function Host({
       }}
       onPress={() => onPress(host)}
       onLongPress={menu}
-      accessibilityLabel={`${host.name}, ${status}`}
+      accessibilityLabel={`${host.name}, ${t(`shell.sidebar.${status}`)}`}
       accessibilityHint={
         selecting
           ? undefined
@@ -180,6 +184,22 @@ function Host({
             >
               {String(subHosts)}
             </Button>
+          ) : null}
+          {onStep ? (
+            <>
+              <IconButton
+                small
+                icon={ChevronUpIcon}
+                label={t("hosts.navigation.host.moveUp", { name: host.name })}
+                onPress={() => onStep(-1)}
+              />
+              <IconButton
+                small
+                icon={ChevronDownIcon}
+                label={t("hosts.navigation.host.moveDown", { name: host.name })}
+                onPress={() => onStep(1)}
+              />
+            </>
           ) : null}
           {onDrag ? (
             <Pressable

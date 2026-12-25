@@ -19,7 +19,7 @@ import {
 import { Spinner } from "@/ui/Spinner";
 import { useBottomInset } from "@/ui/bottom-inset";
 import { SPACE } from "@/constants/tokens";
-import { errorText, stateTone } from "./state";
+import { stateTone } from "./state";
 import { useUnitActions } from "./useUnitActions";
 import { createLocalServicesBackend } from "./backend/local";
 import type {
@@ -31,6 +31,7 @@ import { JournalView } from "./JournalView";
 import { UnitDetailView } from "./UnitDetailView";
 import { deviceWord } from "@/utils/device-word";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 type Section = "services" | "journal";
 type Filter = "all" | "running" | "failed";
@@ -99,7 +100,7 @@ export function ServicesView({
         setError("");
       } catch (e) {
         if (!signal?.aborted)
-          setError(errorText(e, t("services.couldNotReadServices")));
+          setError(toUserMessage(e, t("services.couldNotReadServices")));
       }
     },
     [backend, status],
@@ -112,12 +113,12 @@ export function ServicesView({
   const refresh = async () => {
     setRefreshing(true);
     try {
-      setStatus(null);
       const s = await backend.status();
       setStatus(s);
       if (s.init !== "none") setUnits(await backend.units("service"));
+      setError("");
     } catch (e) {
-      setError(errorText(e, t("services.couldNotReadServices")));
+      setError(toUserMessage(e, t("services.couldNotReadServices")));
     } finally {
       setRefreshing(false);
     }

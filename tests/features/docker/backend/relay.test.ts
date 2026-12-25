@@ -6,6 +6,7 @@ function client() {
     getDockerContainers: jest.fn(async () => [{ id: "a" }]),
     dockerContainerAction: jest.fn(async () => {}),
     getDockerContainerStats: jest.fn(async () => ({ cpu: "1%" })),
+    getDockerContainerDetail: jest.fn(async () => ({ Id: "a" })),
     getDockerContainerLogs: jest.fn(async () => "log"),
     getDockerStacksEnabled: jest.fn(async () => true),
     getDockerStacks: jest.fn(async () => ({
@@ -37,6 +38,8 @@ test("every call uses the current docker session", async () => {
   expect(docker.getDockerContainers).toHaveBeenCalledWith("s1");
   expect(docker.dockerContainerAction).toHaveBeenCalledWith("s2", "a", "stop");
   expect(docker.getDockerContainerLogs).toHaveBeenCalledWith("s2", "a", 50);
+  expect(await backend.details("a")).toEqual({ Id: "a" });
+  expect(docker.getDockerContainerDetail).toHaveBeenCalledWith("s2", "a");
   expect(await backend.stacks()).toEqual([{ name: "web" }]);
   expect(await backend.stack({ name: "web" } as any)).toMatchObject({
     compose: "services: {}",

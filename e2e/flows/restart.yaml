@@ -1,0 +1,40 @@
+# Close the app with a shell open, start it again and use the terminal, then
+# turn the device.
+appId: com.karmaa.termix
+onFlowStart:
+  - startRecording: video
+onFlowComplete:
+  - stopRecording
+---
+- runFlow: common/first-run.yaml
+- runFlow: common/add-ssh-host.yaml
+- runFlow: common/shell.yaml
+- stopApp
+- launchApp:
+    stopApp: false
+- extendedWaitUntil:
+    visible: "Local box.*"
+    timeout: 60000
+- tapOn: "Local box.*"
+- extendedWaitUntil:
+    visible: "(?s).*Termix was closed.*"
+    timeout: 60000
+- setOrientation: LANDSCAPE_LEFT
+- tapOn: "Terminal"
+# The first tap on a sideways iPhone after a restart can leave the keyboard down.
+- runFlow:
+    when:
+      platform: iOS
+      visible: "Show keyboard"
+    commands:
+      - tapOn: "Show keyboard"
+- inputText: "echo turned-$((40+3)) | tee e2e-turned.txt"
+- pressKey: Enter
+- extendedWaitUntil:
+    visible: "(?s).*turned-43.*"
+    timeout: 30000
+- takeScreenshot: landscape
+- setOrientation: PORTRAIT
+- extendedWaitUntil:
+    visible: "(?s).*turned-43.*"
+    timeout: 30000

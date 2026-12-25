@@ -20,15 +20,16 @@ import { dateTime } from "@/utils/date-time";
 import { toast } from "@/utils/toast";
 import {
   cancelRun,
-  errorText,
   listRuns,
   runControl,
+  sayOutcome,
   STATE_LABELS,
   undoRun,
   useOperationsClient,
   type Run,
 } from "./api";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 const VARIANT: Record<string, BadgeVariant> = {
   success: "ok",
@@ -76,7 +77,9 @@ export default function RunHistory() {
       setRuns(await listRuns(client));
       setError("");
     } catch (e) {
-      setError(errorText(e, t("operations.runHistory.couldNotLoadHistory")));
+      setError(
+        toUserMessage(e, t("operations.runHistory.couldNotLoadHistory")),
+      );
     }
   }, [client]);
 
@@ -108,16 +111,11 @@ export default function RunHistory() {
         if (cancelled) toast.success(t("operations.runHistory.cancelled"));
         else toast.error(t("operations.runHistory.itAlreadyFinished"));
       } else {
-        const outcome = await undoRun(client, run.id);
-        toast.success(
-          outcome.summary ??
-            STATE_LABELS[outcome.status] ??
-            t("operations.runHistory.done"),
-        );
+        sayOutcome(await undoRun(client, run.id));
       }
     } catch (e) {
       toast.error(
-        errorText(
+        toUserMessage(
           e,
           kind === "cancel"
             ? t("operations.runHistory.couldNotCancel")

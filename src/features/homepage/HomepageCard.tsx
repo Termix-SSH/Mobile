@@ -11,7 +11,7 @@ import { widgetType } from "./widgets";
 import { t } from "@/i18n";
 
 export const PLUGIN_ID = "homepage";
-/** The instance key of the plugin's own service links. */
+/** The instance key of the Homepage's own service links. */
 export const LINKS_INSTANCE = "links";
 
 const LINKS_ITEM: HomepageItem = {
@@ -45,7 +45,7 @@ export function HomepageCard({
   useEffect(() => {
     if (!client || links) return;
     let live = true;
-    cachedItems(client, refreshKey > 0)
+    cachedItems(client, refreshKey)
       .then((items) => {
         if (live) setItem(items.find((i) => String(i.id) === instance) ?? null);
       })

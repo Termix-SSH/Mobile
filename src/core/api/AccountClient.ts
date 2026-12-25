@@ -113,11 +113,6 @@ const DATA_KEYS = [
 ];
 
 /**
- * Everything needed to talk to one Termix server as one user: base URLs,
- * session token, proxy headers, client certificate, which API generation the
- * server speaks and which plugins it runs. There is one per linked account.
- */
-/**
  * Pins of every account, by host. The native store keeps one list per host,
  * so it always gets the union: removing one account never unpins another
  * account on the same server.
@@ -148,6 +143,11 @@ function canEnforceNetwork(): boolean {
   return false;
 }
 
+/**
+ * Everything needed to talk to one Termix server as one user: base URLs,
+ * session token, proxy headers, client certificate, which API generation the
+ * server speaks and which plugins it runs. There is one per linked account.
+ */
 export class AccountClient implements HttpOwner {
   readonly accountId: string;
   readonly serverUrl: string;
@@ -538,7 +538,8 @@ export class AccountClient implements HttpOwner {
   /** A WebSocket to this server, with the certificate and proxy headers. */
   openSocket(url: string, protocols: string[] = []): SocketLike {
     const headers = { ...this.proxyHeaders(), "User-Agent": USER_AGENT };
-    if (this.usesNativeNetwork()) {
+    // React Native's own socket on iOS never gets through some HTTP/2 proxies.
+    if (this.usesNativeNetwork() || needsNativeRequests()) {
       return new NativeSocket(url, protocols, headers) as unknown as SocketLike;
     }
     const Socket = WebSocket as unknown as new (
@@ -719,9 +720,13 @@ export class AccountClient implements HttpOwner {
     protocol?: string;
     pluginApiOnly?: boolean;
     inCore?: boolean;
+    builtInOnly?: boolean;
   }): boolean {
-    if (this.apiGeneration !== "plugin") return !req.pluginApiOnly;
+    if (this.apiGeneration !== "plugin") {
+      return !req.pluginApiOnly && !req.builtInOnly;
+    }
     if (!this.enabledPlugins) return true;
+    if (req.builtInOnly && !this.hasBuiltInFeatures()) return false;
     if (req.inCore && this.hasBuiltInFeatures()) return true;
     const plugin = this.enabledPlugins.find((p) => p.id === req.plugin);
     if (!plugin) return false;
@@ -731,16 +736,17 @@ export class AccountClient implements HttpOwner {
     return true;
   }
 
-  /**
-   * True when the plugin is on. Pre 2.9 servers have everything built in,
-   * and before the list has loaded this says true, so nothing flickers off.
-   */
+  /** Whether the server keeps a list of saved tunnels. */
   supportsSavedTunnels(): boolean {
     if (this.apiGeneration !== "plugin") return false;
     if (!this.enabledPlugins) return true;
     return hasSavedTunnels(this.enabledPlugins.find((p) => p.id === "tunnels"));
   }
 
+  /**
+   * True when the plugin is on. Pre 2.9 servers have everything built in,
+   * and before the list has loaded this says true, so nothing flickers off.
+   */
   isPluginEnabled(pluginId: string): boolean {
     if (this.apiGeneration !== "plugin" || !this.enabledPlugins) return true;
     return this.enabledPlugins.some((p) => p.id === pluginId);
@@ -870,21 +876,17 @@ export class AccountClient implements HttpOwner {
         return false;
       }
     };
-    try {
-      const [statsRoot, statsSsh, authRoot, authSsh] = await Promise.all([
-        ok(this.rootBase(), "/status"),
-        ok(this.sshBase(), "/status"),
-        ok(this.rootBase(), "/users/registration-allowed"),
-        ok(this.sshBase(), "/users/registration-allowed"),
-      ]);
-      if (statsRoot)
-        this.http.stats = this.createHttp(this.rootBase(), "STATS");
-      else if (statsSsh)
-        this.http.stats = this.createHttp(this.sshBase(), "STATS");
-      if (authRoot) this.http.auth = this.createHttp(this.rootBase(), "AUTH");
-      else if (authSsh)
-        this.http.auth = this.createHttp(this.sshBase(), "AUTH");
-    } catch {}
+    const [statsRoot, statsSsh, authRoot, authSsh] = await Promise.all([
+      ok(this.rootBase(), "/status"),
+      ok(this.sshBase(), "/status"),
+      ok(this.rootBase(), "/users/registration-allowed"),
+      ok(this.sshBase(), "/users/registration-allowed"),
+    ]);
+    if (statsRoot) this.http.stats = this.createHttp(this.rootBase(), "STATS");
+    else if (statsSsh)
+      this.http.stats = this.createHttp(this.sshBase(), "STATS");
+    if (authRoot) this.http.auth = this.createHttp(this.rootBase(), "AUTH");
+    else if (authSsh) this.http.auth = this.createHttp(this.sshBase(), "AUTH");
   }
 
   // Sockets

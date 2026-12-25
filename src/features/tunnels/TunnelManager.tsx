@@ -12,7 +12,8 @@ import type { TunnelStatus, SSHHost, TunnelSessionProps } from "@/types";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { toast } from "@/utils/toast";
 import { toTerminalHostConfig } from "@/utils/hosts";
-import { SessionFrame, usePolling } from "@/screens/sessions/shared";
+import { usePoll } from "@/core/exec";
+import { SessionFrame } from "@/screens/sessions/shared";
 import { ActionRow, Button, List, Notice, Segmented } from "@/ui";
 import { useBottomInset } from "@/ui/bottom-inset";
 import { SPACE } from "@/constants/tokens";
@@ -31,6 +32,7 @@ import {
 import TunnelCard from "./TunnelCard";
 import { deviceWord } from "@/utils/device-word";
 import { t as tr } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 export type TunnelManagerHandle = {
   refresh: () => void;
@@ -80,12 +82,16 @@ export const TunnelManager = forwardRef<
 
   const load = useCallback(async () => {
     if (!savedHost) return;
-    const [list, where] = await Promise.all([
-      loadTunnels(client, savedHost),
-      runOnFor(repos, savedHost, !!client),
-    ]);
-    setTunnels(list);
-    setRunOn(where);
+    try {
+      const [list, where] = await Promise.all([
+        loadTunnels(client, savedHost),
+        runOnFor(repos, savedHost, !!client),
+      ]);
+      setTunnels(list);
+      setRunOn(where);
+    } catch (e) {
+      toast.error(toUserMessage(e));
+    }
   }, [client, repos, savedHost]);
 
   const fetchStatuses = useCallback(async () => {
@@ -99,33 +105,39 @@ export const TunnelManager = forwardRef<
       setError("");
     } catch (e: any) {
       setError(
-        e?.message || tr("tunnels.tunnelManager.failedToFetchTunnelStatuses"),
+        toUserMessage(
+          e,
+          tr("tunnels.tunnelManager.failedToFetchTunnelStatuses"),
+        ),
       );
       setStatus((s) => (s === "loading" ? "error" : s));
     }
   }, [client, onPhone]);
 
+  /** Servers before 2.9 want both hosts in the connect request. */
   const fetchHosts = useCallback(async () => {
-    if (!client || onPhone) return;
+    if (!client || onPhone || pluginApi) return;
     try {
       setAllHosts(await client.api.hosts.getSSHHosts());
     } catch {
       // Endpoint lookup is best-effort; connect will surface a clear error.
     }
-  }, [client, onPhone]);
+  }, [client, onPhone, pluginApi]);
 
   useEffect(() => {
     if (isVisible) void load();
   }, [isVisible, load]);
 
   useEffect(() => {
-    if (isVisible) {
-      fetchStatuses();
-      fetchHosts();
-    }
-  }, [isVisible, fetchStatuses, fetchHosts]);
+    if (!isVisible) return;
+    if (onPhone) setStatus("ready");
+    void fetchHosts();
+  }, [isVisible, onPhone, fetchHosts]);
 
-  usePolling(fetchStatuses, 4000, isVisible && !onPhone && status !== "error");
+  usePoll(fetchStatuses, {
+    intervalMs: 4000,
+    enabled: isVisible && !onPhone,
+  });
 
   useImperativeHandle(
     ref,
@@ -153,7 +165,9 @@ export const TunnelManager = forwardRef<
               tr("tunnels.tunnelManager.thisBuildCanTOpen", { deviceWord }),
             );
           }
-          return local.openSession(toTerminalHostConfig(savedHost));
+          return local.openSession(toTerminalHostConfig(savedHost), {
+            askPassphrase: true,
+          });
         },
       });
     },
@@ -314,7 +328,10 @@ export const TunnelManager = forwardRef<
         await fetchStatuses();
       } catch (e: any) {
         toast.error(
-          e?.message || tr("tunnels.tunnelManager.failedToTunnel", { action }),
+          toUserMessage(
+            e,
+            tr("tunnels.tunnelManager.failedToTunnel", { action }),
+          ),
         );
       } finally {
         setLoadingKeys((prev) => {
@@ -337,7 +354,7 @@ export const TunnelManager = forwardRef<
 
   const refreshAll = async () => {
     setRefreshing(true);
-    await Promise.all([load(), fetchStatuses(), fetchHosts()]);
+    await Promise.allSettled([load(), fetchStatuses(), fetchHosts()]);
     setRefreshing(false);
   };
 

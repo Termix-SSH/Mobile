@@ -4,13 +4,10 @@ import { Button, Field, Input, PasswordInput, Text } from "@/ui";
 import type { AccountClient } from "@/core/api/AccountClient";
 import { toast } from "@/utils/toast";
 import { t } from "@/i18n";
-
-export function errorText(e: any, fallback: string): string {
-  return e?.response?.data?.error || e?.message || fallback;
-}
+import { toUserMessage } from "@/core/errors";
 
 export const PASSWORD = {
-  placeholder: "Password",
+  placeholder: t("link.accountSteps.password"),
   importantForAutofill: "yes",
   returnKeyType: "go",
   autoComplete: "current-password",
@@ -86,7 +83,9 @@ export function SignupStep({
       await client.api.auth.loginUser(username.trim(), password);
       onSignedIn();
     } catch (e) {
-      toast.error(errorText(e, t("link.accountSteps.couldNotMakeTheAccount")));
+      toast.error(
+        toUserMessage(e, t("link.accountSteps.couldNotMakeTheAccount")),
+      );
     } finally {
       setBusy(false);
     }
@@ -173,7 +172,7 @@ export function ResetStep({
     try {
       await work();
     } catch (e) {
-      toast.error(errorText(e, fallback));
+      toast.error(toUserMessage(e, fallback));
     } finally {
       setBusy(false);
     }

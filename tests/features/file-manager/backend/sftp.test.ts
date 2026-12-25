@@ -74,7 +74,7 @@ test("owner names are looked up once per id", async () => {
 test("copy picks a free name and runs cp on the host", async () => {
   const { fs, exec, backend } = setup();
   fs.put("/home/u/a.txt", "1");
-  await backend.copy("/home/u/a.txt", "/home/u");
+  await backend.copy!("/home/u/a.txt", "/home/u");
   const cp = exec.mock.calls.map(([c]) => c).find((c) => c.startsWith("cp -a"));
   expect(cp).toMatch(
     /^cp -a '\/home\/u\/a\.txt' '\/home\/u\/a_copy_\d+\.txt'$/,
@@ -158,6 +158,9 @@ test("text reads spot binary files", async () => {
     size: 6,
   });
   expect((await backend.readText("/home/u/b.bin", 100)).text).toBeNull();
+  // Not UTF-8: saving it as text would change its other bytes
+  fs.files.set("/home/u/old.txt", new Uint8Array([104, 233, 108]));
+  expect((await backend.readText("/home/u/old.txt", 100)).text).toBeNull();
   await backend.writeText("/home/u/t.txt", "new");
   expect(new TextDecoder().decode(fs.files.get("/home/u/t.txt"))).toBe("new");
 });
@@ -189,7 +192,7 @@ test("a dropped connection opens a new session once", async () => {
 test("chmod, symlink and folder size", async () => {
   const { fs, backend } = setup();
   fs.put("/home/u/a", "1");
-  await backend.chmod("/home/u/a", 0o100755);
+  await backend.chmod!("/home/u/a", 0o100755);
   expect(fs.sftp.chmod).toHaveBeenCalledWith("/home/u/a", 0o755);
   await backend.symlink!("/home/u/l", "/home/u/a");
   expect(fs.links.get("/home/u/l")).toBe("/home/u/a");
@@ -203,4 +206,44 @@ test("helpers", () => {
   expect(
     typeOf({ isSymlink: false, isDir: false, permissions: 0o120777 } as never),
   ).toBe("link");
+});
+
+const dropped = () => new SshError("disconnected", "gone");
+
+test("calls that lose the same connection share one new login", async () => {
+  const { fs, session, open, backend } = setup();
+  await backend.home();
+  fs.sftp.realpath = jest
+    .fn()
+    .mockRejectedValueOnce(dropped())
+    .mockRejectedValueOnce(dropped())
+    .mockResolvedValue("/home/u") as never;
+  await Promise.all([backend.home(), backend.home()]);
+  expect(open).toHaveBeenCalledTimes(2);
+  expect(session.close).toHaveBeenCalledTimes(1);
+});
+
+test("a call cut off by closing the tab does not log in again", async () => {
+  const { fs, open, backend } = setup();
+  await backend.home();
+  let cut!: (error: Error) => void;
+  fs.sftp.realpath = jest.fn(
+    () => new Promise((_, reject) => (cut = reject)),
+  ) as never;
+  const pending = backend.home();
+  await new Promise((r) => setTimeout(r, 0));
+  backend.close();
+  cut(dropped());
+  await expect(pending).rejects.toThrow("gone");
+  expect(open).toHaveBeenCalledTimes(1);
+});
+
+test("a call after closing logs out once it is done", async () => {
+  const { session, open, backend } = setup();
+  await backend.home();
+  backend.close();
+  await backend.home();
+  expect(open).toHaveBeenCalledTimes(2);
+  await new Promise((r) => setTimeout(r, 0));
+  expect(session.close).toHaveBeenCalledTimes(2);
 });

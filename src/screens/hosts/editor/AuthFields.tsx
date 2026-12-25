@@ -18,6 +18,7 @@ import {
   useBrowserSignInTabs,
 } from "@/screens/hosts/BrowserSignIn";
 import { KeyInput } from "@/screens/hosts/keys/KeyInput";
+import { isSecretRef } from "@/core/secret-refs";
 import { serverAuthPlugin } from "@/core/transport/local/auth-support";
 import type { AuthType, Credential } from "@/types";
 import type { HostEditorForm } from "./model";
@@ -64,6 +65,7 @@ export function AuthFields({
         }
       >
         <Input
+          testID="host-username"
           value={form.username}
           onChangeText={(username) => set({ username })}
           placeholder={
@@ -132,8 +134,16 @@ export function AuthFields({
       ) : null}
 
       {form.authType === "password" ? (
-        <Field label={t("hosts.editor.authFields.password")}>
+        <Field
+          label={t("hosts.editor.authFields.password")}
+          hint={
+            isSecretRef(form.password)
+              ? t("hosts.editor.authFields.lookedUpByTheServer")
+              : undefined
+          }
+        >
           <PasswordInput
+            testID="host-password"
             value={form.password}
             onChangeText={(password) => set({ password })}
             placeholder={

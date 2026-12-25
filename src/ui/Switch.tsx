@@ -9,6 +9,7 @@ interface ToggleProps {
   onChange: (v: boolean) => void;
   disabled?: boolean;
   accessibilityLabel?: string;
+  testID?: string;
 }
 
 /** On or off, right away: the accent track when on. */
@@ -17,11 +18,13 @@ export function Switch({
   onChange,
   disabled,
   accessibilityLabel,
+  testID,
 }: ToggleProps) {
   const label = useFieldLabel();
   const color = useThemeColor();
   return (
     <Pressable
+      testID={testID}
       disabled={disabled}
       onPress={() => onChange(!checked)}
       hitSlop={hitSlopFor(SPACE[4])}

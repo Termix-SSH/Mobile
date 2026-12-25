@@ -119,12 +119,10 @@ export function LookIcon({
   name,
   color,
   size = 14,
-  fallback = ServerIcon,
 }: {
   name?: string | null;
   color: string;
   size?: number;
-  fallback?: IconComponent;
 }) {
-  return createElement(lookIcon(name) ?? fallback, { size, color });
+  return createElement(lookIcon(name) ?? ServerIcon, { size, color });
 }

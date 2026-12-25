@@ -1,14 +1,15 @@
-import { createContext, useContext, useMemo } from "react";
-import { View } from "react-native";
+import { createContext, useContext, useEffect, useMemo } from "react";
+import { AccessibilityInfo, Platform, View } from "react-native";
 import { AlertIcon } from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useWindowInfo } from "@/utils/window-class";
 import { Text } from "./Text";
 
-const FieldInfo = createContext<{ label: string | null; error: boolean }>({
-  label: null,
-  error: false,
-});
+const FieldInfo = createContext<{
+  label: string | null;
+  error: boolean;
+  help?: string;
+}>({ label: null, error: false });
 
 /** The label of the FormRow around a control, for its screen reader name. */
 export function useFieldLabel(): string | null {
@@ -20,6 +21,11 @@ export function useFieldError(): boolean {
   return useContext(FieldInfo).error;
 }
 
+/** The error or hint under a control, read after its name. */
+export function useFieldHelp(): string | undefined {
+  return useContext(FieldInfo).help;
+}
+
 /** A short line in the error color, under the thing it is about. */
 export function ErrorLine({
   children,
@@ -29,6 +35,11 @@ export function ErrorLine({
   className?: string;
 }) {
   const color = useThemeColor();
+  // Live regions are Android only.
+  useEffect(() => {
+    if (Platform.OS === "ios" && typeof children === "string")
+      AccessibilityInfo.announceForAccessibility(children);
+  }, [children]);
   return (
     <View className={`flex-row items-start gap-1 ${className ?? ""}`}>
       <AlertIcon color={color("error")} />
@@ -68,7 +79,12 @@ export function FormRow({
 }) {
   const wide = useWindowInfo().windowClass === "expanded" && !stacked;
   const failed = !!error;
-  const info = useMemo(() => ({ label, error: failed }), [label, failed]);
+  const text = error || hint;
+  const help = typeof text === "string" ? text : undefined;
+  const info = useMemo(
+    () => ({ label, error: failed, help }),
+    [label, failed, help],
+  );
   return (
     <View className={`${wide ? "flex-row gap-3" : "gap-1"} ${className ?? ""}`}>
       <View

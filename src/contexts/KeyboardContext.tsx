@@ -5,13 +5,11 @@ import { currentWindowSize } from "@/utils/window-class";
 interface KeyboardContextType {
   keyboardHeight: number;
   isKeyboardVisible: boolean;
-  showKeyboard: () => void;
 }
 
 const KeyboardContext = createContext<KeyboardContextType>({
   keyboardHeight: 0,
   isKeyboardVisible: false,
-  showKeyboard: () => {},
 });
 
 /** How much of the screen the keyboard covers, from the bottom. */
@@ -47,12 +45,6 @@ export const KeyboardProvider: React.FC<{ children: React.ReactNode }> = ({
   const [keyboardHeight, setKeyboardHeight] = useState(0);
   const [isKeyboardVisible, setIsKeyboardVisible] = useState(false);
 
-  const showKeyboard = () => {
-    if (Platform.OS === "android") {
-      setIsKeyboardVisible(true);
-    }
-  };
-
   useEffect(() => {
     const showEvent =
       Platform.OS === "ios" ? "keyboardWillChangeFrame" : "keyboardDidShow";
@@ -83,9 +75,7 @@ export const KeyboardProvider: React.FC<{ children: React.ReactNode }> = ({
   }, []);
 
   return (
-    <KeyboardContext.Provider
-      value={{ keyboardHeight, isKeyboardVisible, showKeyboard }}
-    >
+    <KeyboardContext.Provider value={{ keyboardHeight, isKeyboardVisible }}>
       {children}
     </KeyboardContext.Provider>
   );

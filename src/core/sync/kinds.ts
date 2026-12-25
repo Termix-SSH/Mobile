@@ -41,13 +41,6 @@ export const SYNC_KINDS: SyncKind[] = [
   },
 ];
 
-/** Every type of the given kinds. */
-export function typesOf(kindIds: string[]): string[] {
-  return SYNC_KINDS.filter((k) => kindIds.includes(k.id)).flatMap(
-    (k) => k.types,
-  );
-}
-
 /** The kinds that are fully switched off by these disabled types. */
 export function kindsOf(disabledTypes: string[]): string[] {
   return SYNC_KINDS.filter((k) =>
