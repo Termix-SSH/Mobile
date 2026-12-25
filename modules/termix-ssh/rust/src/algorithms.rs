@@ -3,7 +3,7 @@ use std::borrow::Cow;
 use russh::keys::{Algorithm, EcdsaCurve, HashAlg};
 use russh::{cipher, kex, mac, Preferred};
 
-// Same lists as core's buildSSHAlgorithms in src/backend/utils/ssh-algorithms.ts.
+// Same lists as core's buildSSHAlgorithms in src/backend/hosts/ssh-algorithms.ts.
 const KEX: &[kex::Name] = &[
     kex::MLKEM768X25519_SHA256,
     kex::CURVE25519,
