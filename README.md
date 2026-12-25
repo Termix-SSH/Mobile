@@ -170,7 +170,7 @@ For a paid sponsor spot, email [mail@termix.site](mailto:mail@termix.site).
 
 ## Support
 
-Report bugs or ideas for the app in this repo's [issues](https://github.com/Termix-SSH/Mobile/issues/new/choose). Problems with the Termix server go in the [Termix repo](https://github.com/Termix-SSH/Termix/issues/new/choose). Not sure which one? Just open it in Termix.
+Report bugs or feature requests for the app in this repo's [issues](https://github.com/Termix-SSH/Mobile/issues/new/choose). Problems with the Termix server go in the [Termix repo](https://github.com/Termix-SSH/Termix/issues/new/choose). Not sure which one? Just open it in Termix.
 
 Questions? Join the [Discord](https://discord.gg/jVQGdvHDrf) server.
 
