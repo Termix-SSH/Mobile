@@ -4,7 +4,7 @@
 
 ### Added
 
-- New app themes: high contrast, colorblind and the original Termix look, each in dark and light
+- New app themes: Midnight, Black, Ayu Dark, Everforest, GitHub, Kanagawa, Monokai, Night Owl, Rosé Pine, Synthwave '84, light versions of Catppuccin, Gruvbox, One and Solarized, and high contrast, colorblind and the original Termix look in dark and light
 - The app uses the theme and accent color you picked on the active account's server, your own theme file included. Picking one on the phone still wins, and "Same as" your server goes back
 - Tablets and an open iPhone Duo: a sidebar with search, your pinned pages and every host, with its open sessions under it. Hiding it leaves the tabs in a narrow column. It replaces the host list beside sessions
 - Tablets: a status bar with the host in front, its state and delay, and the connections, tunnels and file transfers that keep running. Tap one to go there or stop it

@@ -29,7 +29,9 @@ const IDS = Object.keys(BUILTIN_THEMES) as ConcreteThemeId[];
 const NAMES = Object.keys(THEME_VARS.dark).sort();
 
 test("system, dark, light and every core preset can be picked", () => {
-  expect(core.presets).toHaveLength(13);
+  expect(core.presets.map((p) => p.id)).toEqual(
+    expect.arrayContaining(["midnight", "black", "github-light", "nord"]),
+  );
   expect(THEMES).toEqual([
     "system",
     "dark",
