@@ -89,13 +89,15 @@ export function HostListSheets({
         title={tr("hosts.filters")}
         scroll
       >
-        {view.isFilterActive ? (
-          <SheetRow
-            icon={<XIcon color={color("accent")} />}
-            label={tr("hosts.clearAllFilters")}
-            onPress={view.clearFilters}
-          />
-        ) : null}
+        {/* Always there, so picking a filter does not push the rows down. */}
+        <SheetRow
+          icon={
+            <XIcon color={color(view.isFilterActive ? "accent" : "fg-dim")} />
+          }
+          label={tr("hosts.clearAllFilters")}
+          disabled={!view.isFilterActive}
+          onPress={view.clearFilters}
+        />
         {[
           ...view.filterGroups,
           ...(view.allTags.length
