@@ -154,6 +154,9 @@ export default function TabBar({
               : t("sessions.navigation.tabBar.showKeysPanel")
           }
           active={isCustomKeyboardVisible}
+          // Its filled look would else run the whole height of the row.
+          small
+          className="mx-2"
           focusable={false}
           onPress={() => onToggleKeyboard?.()}
         />
