@@ -83,7 +83,13 @@ export function Card({
       {loading ? (
         <LoadingState />
       ) : (
-        <View className={bodyClassName}>{children}</View>
+        // The footer's line lies on the last row's, so there is only one.
+        <View
+          className={bodyClassName}
+          style={footer ? { marginBottom: -LINE_WIDTH } : undefined}
+        >
+          {children}
+        </View>
       )}
       {footer ? (
         <View className="flex-row items-center gap-2 border-t border-line px-3 py-2">

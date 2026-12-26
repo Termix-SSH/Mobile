@@ -1,3 +1,4 @@
+import { LINE_WIDTH } from "@/constants/tokens";
 import { View } from "react-native";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { type IconComponent } from "@/ui/icons";
@@ -99,8 +100,12 @@ export function SectionCard({
             ) : null}
           </View>
         ) : null}
+        {/* The footer's line lies on the last row's, so there is only one. */}
         {children ? (
-          <View className={bodyClassName}>
+          <View
+            className={bodyClassName}
+            style={footer ? { marginBottom: -LINE_WIDTH } : undefined}
+          >
             <PaddedBox.Provider value={padded}>{children}</PaddedBox.Provider>
           </View>
         ) : null}
