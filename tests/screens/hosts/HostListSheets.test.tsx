@@ -6,6 +6,10 @@ jest.mock("@/contexts/ThemeContext", () => ({
   useThemeColor: () => () => "gray",
 }));
 
+jest.mock("react-native-safe-area-context", () => ({
+  useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
+}));
+
 const view = (isFilterActive: boolean) =>
   ({
     isFilterActive,
