@@ -42,16 +42,20 @@ export function ActionRow({
   children,
   end,
   fit,
+  tone = "content",
   className,
 }: {
   children?: React.ReactNode;
   end?: React.ReactNode;
   fit?: boolean;
+  /** "frame" inside a sheet, which is all one color. */
+  tone?: "content" | "frame";
   className?: string;
 }) {
   return (
     <Pane
       edge="bottom"
+      tone={tone}
       className={`flex-row items-center gap-2 px-3 py-1 ${className ?? ""}`}
     >
       {fit ? (

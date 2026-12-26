@@ -113,6 +113,7 @@ export default function HistoryBar({
     <>
       <ActionRow
         fit
+        tone="frame"
         end={
           list.data.length > 0 ? (
             <Button variant="normal" onPress={clearAll}>

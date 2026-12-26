@@ -86,7 +86,7 @@ export default function SnippetsBar({
 
   return (
     <>
-      <ActionRow fit>
+      <ActionRow fit tone="frame">
         <SearchBox
           containerClassName="flex-1"
           value={query}
