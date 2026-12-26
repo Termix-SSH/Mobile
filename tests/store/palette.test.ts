@@ -1,3 +1,4 @@
+import { SLIDES } from "../../store/captions";
 import { palette } from "../../store/render/palette";
 import { THEMES } from "@/constants/theme";
 import { THEME_SHOTS } from "../../store/devices";
@@ -17,4 +18,10 @@ test("the themes slide shows themes that exist", () => {
 
 test("an accent with no hash still works", () => {
   expect(palette("light", "4caf50").accent).toBe("#4caf50");
+});
+
+test("the themes slide has the right number of themes", () => {
+  const count = THEMES.filter((id) => id !== "system").length;
+  const slide = SLIDES.find((s) => s.id === "themes")!;
+  expect(slide.subtitle).toContain(`${count} themes`);
 });
