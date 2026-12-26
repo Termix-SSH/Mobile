@@ -83,6 +83,7 @@
 
 ### Fixed
 
+- Rows no longer end up on top of each other after dragging to reorder Home cards, hosts or keys
 - A failed connection shows what went wrong instead of the app's internal error text
 - White, green, yellow and cyan text, like what you type in PowerShell, is readable in terminals with the light look
 - An API key with an end date that does not exist is refused. It was made without an end date

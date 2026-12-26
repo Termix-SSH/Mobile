@@ -129,7 +129,14 @@ jest.mock("react-native-draggable-flatlist", () => {
     __esModule: true,
     ScaleDecorator: ({ children }: any) => children,
     default: ({ data, renderItem, keyExtractor, onDragEnd }: any) => {
-      mockDragEnd = onDragEnd;
+      // Moves the rows the list holds into this order of card keys.
+      mockDragEnd = ({ data: moved }: any) =>
+        onDragEnd({
+          data: moved.map((m: any) => ({
+            ...data.find((row: any) => row.item.key === m.key),
+            item: m,
+          })),
+        });
       return (
         <View>
           {data.map((item: any, index: number) => (

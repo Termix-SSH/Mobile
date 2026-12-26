@@ -5,9 +5,8 @@ import {
   type ListRenderItem,
   type RefreshControlProps,
 } from "react-native";
-import DraggableFlatList, {
-  type RenderItemParams,
-} from "react-native-draggable-flatlist";
+import { type RenderItemParams } from "react-native-draggable-flatlist";
+import { DragList } from "@/ui/DragList";
 import {
   ChevronDownIcon,
   ChevronRightIcon,
@@ -224,7 +223,7 @@ export function HostList({
   }
 
   return (
-    <DraggableFlatList
+    <DragList
       data={rows}
       keyExtractor={keyOf}
       renderItem={renderDraggable}

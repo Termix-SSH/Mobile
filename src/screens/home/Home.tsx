@@ -2,10 +2,11 @@ import { saveSetting } from "@/utils/save-setting";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, RefreshControl, ScrollView, View } from "react-native";
 import { useFocusEffect } from "expo-router";
-import DraggableFlatList, {
+import {
   ScaleDecorator,
   type RenderItemParams,
 } from "react-native-draggable-flatlist";
+import { DragList } from "@/ui/DragList";
 import { GrabberIcon, PencilIcon } from "@/ui/icons";
 import { SPACE } from "@/constants/tokens";
 import { useThemeColor } from "@/contexts/ThemeContext";
@@ -408,7 +409,7 @@ function EditHome({
         </Text>
       </Pane>
       <View className="flex-1">
-        <DraggableFlatList
+        <DragList
           data={slots.filter((s) => entries.has(s.key))}
           keyExtractor={(s) => s.key}
           renderItem={row}

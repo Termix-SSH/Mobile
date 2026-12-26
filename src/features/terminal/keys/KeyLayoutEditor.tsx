@@ -1,8 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { type TextInput, View } from "react-native";
-import DraggableFlatList, {
-  type RenderItemParams,
-} from "react-native-draggable-flatlist";
+import { type RenderItemParams } from "react-native-draggable-flatlist";
+import { DragList } from "@/ui/DragList";
 import {
   CheckIcon,
   GrabberIcon,
@@ -462,7 +461,7 @@ export function KeyLayoutEditor({
 
   const list =
     level.kind === "rows" ? (
-      <DraggableFlatList
+      <DragList
         data={layout.rows}
         keyExtractor={(r) => r.id}
         renderItem={rowItem}
@@ -471,7 +470,7 @@ export function KeyLayoutEditor({
         ListFooterComponent={footer}
       />
     ) : level.kind === "groups" && row ? (
-      <DraggableFlatList
+      <DragList
         data={row.groups}
         keyExtractor={(g) => g.id}
         renderItem={groupItem}
@@ -480,7 +479,7 @@ export function KeyLayoutEditor({
         ListFooterComponent={footer}
       />
     ) : row && group ? (
-      <DraggableFlatList
+      <DragList
         data={group.keys}
         keyExtractor={(k, i) => `${k.id}-${i}`}
         renderItem={keyItem}
