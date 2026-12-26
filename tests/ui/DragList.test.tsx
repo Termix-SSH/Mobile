@@ -8,6 +8,7 @@ interface Row {
 }
 let list: {
   data: Row[];
+  containerStyle: object[];
   onDragEnd: (result: { from: number; to: number; data: Row[] }) => void;
 };
 
@@ -39,4 +40,11 @@ it("gives every row a new key after a drop, even one that moved nothing", async 
   expect(list.data.map((row) => row.key)).not.toContain(before[0]);
   expect(list.data.map((row) => row.key)).not.toContain(before[1]);
   expect(screen.getByText("a")).toBeTruthy();
+});
+
+it("fills the space it is in, so it can scroll to its end", async () => {
+  await render(
+    <DragList data={["a"]} keyExtractor={(s) => s} renderItem={() => null} />,
+  );
+  expect(list.containerStyle[0]).toEqual({ flex: 1 });
 });

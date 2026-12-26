@@ -83,6 +83,7 @@
 
 ### Fixed
 
+- Add key, Add row and the last Home cards can be scrolled to without the list springing back
 - Picking a host filter no longer pushes the choices down
 - Rows no longer end up on top of each other after dragging to reorder Home cards, hosts or keys
 - A failed connection shows what went wrong instead of the app's internal error text

@@ -13,6 +13,7 @@ export function DragList<T>({
   keyExtractor,
   renderItem,
   onDragEnd,
+  containerStyle,
   ...props
 }: Omit<
   DraggableFlatListProps<T>,
@@ -37,6 +38,9 @@ export function DragList<T>({
   return (
     <DraggableFlatList
       {...(props as object)}
+      // Without a height the list grows past the screen and its scroll springs
+      // back.
+      containerStyle={[{ flex: 1 }, containerStyle]}
       data={rows}
       keyExtractor={(row) => row.key}
       renderItem={(params) => renderItem({ ...params, item: params.item.item })}

@@ -351,6 +351,7 @@ function EditHome({
   onReset: () => void;
 }) {
   const color = useThemeColor();
+  const bottom = useBottomInset();
   const muted = color("fg-dim");
 
   const row = ({ item, drag, isActive }: RenderItemParams<HomeSlot>) => {
@@ -413,6 +414,7 @@ function EditHome({
           data={slots.filter((s) => entries.has(s.key))}
           keyExtractor={(s) => s.key}
           renderItem={row}
+          contentContainerStyle={{ paddingBottom: bottom + SPACE[6] }}
           onDragEnd={({ data: moved }) => {
             const hiddenAway = slots.filter((s) => !entries.has(s.key));
             onChange([...moved, ...hiddenAway]);

@@ -49,6 +49,7 @@ export default function KeyboardCustomization() {
       title={t("settings.keyboardCustomization.keyboard")}
       subtitle={t("settings.keyboardCustomization.keyRowsAboveTheKeyboard")}
       onBack={() => router.back()}
+      keyboardAvoiding
     >
       <Tabs
         options={[
@@ -59,7 +60,7 @@ export default function KeyboardCustomization() {
         onChange={setTab}
       />
       {tab === "layout" ? (
-        <View className="flex-1">
+        <View className="flex-1" style={{ paddingBottom: bottom }}>
           <Pane edge="bottom" className="px-3 py-2">
             <Text className="text-small text-fg-dim">
               {t("settings.keyboardCustomization.aHostCanHaveIts")}
