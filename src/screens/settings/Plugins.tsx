@@ -264,6 +264,28 @@ export default function Plugins() {
     <SettingsScreen
       title={t("settings.plugins.plugins")}
       onBack={() => router.back()}
+      overlay={
+        <InlineView
+          open={!!opened}
+          onClose={() => setOpenId(null)}
+          title={opened?.name ?? ""}
+          subtitle={
+            frozen
+              ? t("settings.plugins.noLongerMaintained")
+              : t("settings.plugins.community")
+          }
+        >
+          {opened ? (
+            <Detail
+              row={opened}
+              frozen={!!frozen}
+              note={notes[opened.plugin.id]}
+              onPage={(view) => go({ view })}
+              onSettings={() => go({ settings: "1" })}
+            />
+          ) : null}
+        </InlineView>
+      }
     >
       {servers.length > 1 ? (
         <Tabs
@@ -329,27 +351,6 @@ export default function Plugins() {
           </>
         )}
       </ScrollView>
-
-      <InlineView
-        open={!!opened}
-        onClose={() => setOpenId(null)}
-        title={opened?.name ?? ""}
-        subtitle={
-          frozen
-            ? t("settings.plugins.noLongerMaintained")
-            : t("settings.plugins.community")
-        }
-      >
-        {opened ? (
-          <Detail
-            row={opened}
-            frozen={!!frozen}
-            note={notes[opened.plugin.id]}
-            onPage={(view) => go({ view })}
-            onSettings={() => go({ settings: "1" })}
-          />
-        ) : null}
-      </InlineView>
     </SettingsScreen>
   );
 }
