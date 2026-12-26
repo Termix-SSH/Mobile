@@ -77,6 +77,16 @@ export function rdpCertProblem(
   return { kind: m[1] === "NEW" ? "new" : "changed", fingerprint: m[2] };
 }
 
+/** Expo wraps a native error in its own text; keep only what the engine said. */
+function nativeMessage(message: string): string {
+  const cause = message.split("Caused by: ");
+  if (cause.length === 1) return message;
+  return cause[cause.length - 1]
+    .replace(/^[\w.$]*Exception: /, "")
+    .replace(/ \(at [^()]*:\d+\)\s*$/, "")
+    .trim();
+}
+
 /** Native errors arrive with codes like `SSH_AUTH`; turn them into SshError. */
 export function toSshError(err: unknown): SshError {
   if (err instanceof SshError) return err;
@@ -87,7 +97,7 @@ export function toSshError(err: unknown): SshError {
         (k) => k.toUpperCase() === code.slice(4).replace(/_/g, ""),
       )
     : undefined;
-  return new SshError(kind ?? "io", e?.message ?? String(err));
+  return new SshError(kind ?? "io", nativeMessage(e?.message ?? String(err)));
 }
 
 function native(): TermixSshNativeModule {

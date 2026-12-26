@@ -221,6 +221,23 @@ describe("termix-ssh login", () => {
     expect(ssh.toSshError(new Error("odd")).kind).toBe("io");
   });
 
+  it("drops the Expo wrapper from native error messages", () => {
+    const ssh = load();
+    const text = (message: string) =>
+      ssh.toSshError({ code: "SSH_AUTH", message }).message;
+    expect(
+      text(
+        "FunctionCallException: Calling the 'connect' function has failed (at ExpoModulesCore/ConcurrentFunctionDefinition.swift:88)\n→ Caused by: SshCodedException: server allows publickey, password (at TermixSsh/TermixSshModule.swift:12)",
+      ),
+    ).toBe("server allows publickey, password");
+    expect(
+      text(
+        "Call to function 'TermixSsh.connect' has been rejected.\n→ Caused by: expo.modules.termixssh.SshCodedException: server allows password",
+      ),
+    ).toBe("server allows password");
+    expect(text("plain (at home)")).toBe("plain (at home)");
+  });
+
   it("throws unavailable when the native module is missing", async () => {
     mockAvailable = false;
     const ssh = load();
