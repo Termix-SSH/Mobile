@@ -58,7 +58,8 @@ export default function KeyRowBar({
       }}
     >
       {multi ? (
-        <Pane edge="right" style={{ width: SIZES.touch + SPACE[1] }}>
+        // Wide enough for "Symbols", and the same for every row so keys stay put.
+        <Pane edge="right" style={{ width: SIZES.shortField }}>
           <Pressable
             onPress={() => setRowIndex((i) => (i + 1) % layout.rows.length)}
             onLongPress={() => setPicking(true)}
