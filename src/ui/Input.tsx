@@ -222,8 +222,8 @@ export function SearchOpener({
       onPress={onPress}
       accessibilityRole="button"
       accessibilityLabel={label}
-      hitSlop={hitSlopFor(SIZES.control)}
-      className={`min-w-0 flex-1 flex-row items-center gap-2 active:bg-hover ${BOX.sm} ${fieldBox({})}`}
+      hitSlop={hitSlopFor(SIZES.toolRow)}
+      className={`min-h-tool-row min-w-0 flex-1 flex-row items-center gap-2 px-3 active:bg-hover ${fieldBox({})}`}
     >
       <SearchIcon color={color("fg-dim")} />
       <Text numberOfLines={1} className="shrink text-normal text-fg-dim">
