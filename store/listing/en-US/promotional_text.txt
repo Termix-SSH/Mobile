@@ -1,0 +1,1 @@
+Manage every server from your phone, with or without a Termix server.

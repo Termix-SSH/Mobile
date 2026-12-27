@@ -29,7 +29,10 @@ const NOTES_MAX = 500;
 // Store Media folders and what each store calls them. fastlane tells Apple's
 // screenshots apart by size, and videos by the name in the file.
 const APPLE_SETS = ["iphone", "iphone-medium", "ipad", "iphone-duo"];
-const APPLE_VIDEOS = { iphone: "IPHONE_67", ipad: "IPAD_PRO_3GEN_129" };
+const APPLE_VIDEOS = {
+  iphone: ["IPHONE_67", "IPHONE_61"],
+  ipad: ["IPAD_PRO_3GEN_129"],
+};
 const PLAY_SETS = {
   phone: "phoneScreenshots",
   "tablet-7": "sevenInchScreenshots",
@@ -117,11 +120,12 @@ function build({ out, media, root = ROOT }) {
       const videos = files(dir, /\.(mp4|mov|m4v)$/);
       if (APPLE_VIDEOS[set] && !videos.length)
         problems.push(`no preview video for ${set}`);
-      for (const f of videos)
-        copy(
-          path.join(dir, f),
-          path.join(apple, "previews", LOCALE, `${APPLE_VIDEOS[set]}-${f}`),
-        );
+      for (const type of APPLE_VIDEOS[set] ?? [])
+        for (const f of videos)
+          copy(
+            path.join(dir, f),
+            path.join(apple, "previews", LOCALE, `${type}-${f}`),
+          );
     }
     for (const [set, folder] of Object.entries(PLAY_SETS)) {
       const dir = path.join(media, "android", set);

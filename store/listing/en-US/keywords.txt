@@ -1,0 +1,1 @@
+ssh,terminal,server,remote,devops,sysadmin,monitoring,sftp,docker,rdp,vnc,desktop,linux,homelab

@@ -4,7 +4,7 @@ name: Store Media
 # fake hosts, no network, dark theme. Android emulators capture the phone and
 # tablet shots for both stores, the iOS simulator captures the iPhone Duo shots
 # and the preview videos. store/render frames everything into the store-media
-# artifact; upload it to the stores by hand.
+# artifact, which a release run of app.yml uploads.
 # Preview shoots the PREVIEW list in store/devices.ts in dark and light instead,
 # to look at the UI. It renders nothing: open the store-raw artifacts.
 on:

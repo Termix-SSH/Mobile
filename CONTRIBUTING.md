@@ -89,7 +89,7 @@ html[data-termix-fold="vertical"] .columns {
 
 ## Store screenshots and previews
 
-The Store Media workflow makes the App Store and Google Play screenshots and the App Store previews. It builds the app with `EXPO_PUBLIC_SHOWCASE=1`, which fills This device with sample hosts and fakes every connection, so no server is needed. Android emulators capture each screen on a phone and a tablet, and those same shots are used for both stores. The iOS simulator captures the iPhone Duo shots and, when asked, the preview videos (that build takes about an hour). Each shot is cropped below the status bar and above the home bar, put in a device frame with a caption in the dark theme, and saved as a `store-media` artifact. Upload them to App Store Connect and Google Play by hand.
+The Store Media workflow makes the App Store and Google Play screenshots and the App Store previews. It builds the app with `EXPO_PUBLIC_SHOWCASE=1`, which fills This device with sample hosts and fakes every connection, so no server is needed. Android emulators capture each screen on a phone and a tablet, and those same shots are used for both stores. The iOS simulator captures the iPhone Duo shots and, when asked, the preview videos (that build takes about an hour). Each shot is cropped below the status bar and above the home bar, put in a device frame with a caption in the dark theme, and saved as a `store-media` artifact. A release run uploads them (see Releasing).
 
 The tooling lives in `store/`, a separate npm package:
 
@@ -107,6 +107,18 @@ npm run render -- --write-metadata                           # also fills fastla
 - App side: scenarios in `src/showcase/scenarios.ts`, sample data in `src/showcase/seed.ts`
 
 A new scenario needs an entry in `SCENARIOS`, a capture in `CAPTURES` and a slide in `SLIDES`.
+
+## Releasing
+
+The store text is in `store/listing/en-US`, and the update notes for both stores and F-Droid are in `fastlane/metadata/android/en-US/changelogs`. `npm test` checks that they fit.
+
+1. Run Store Media with `media=both` and look at the pictures.
+2. Run Build and Push App with `action=submit` and `channel=stable`, and the Store Media run id in `media_run`. It builds the app, fills in both stores, sends both to review and leaves a draft GitHub release with the files. `dry_run` checks everything and sends nothing.
+3. Store Release looks at both stores every 30 minutes. An approved version is held.
+4. Run Store Release with `action=go-live`. It releases the App Store version. Google Play needs a tap on Publish in Play Console, Publishing overview.
+5. Once both stores are live, Store Release publishes the GitHub release and updates the mobile links in the newest core release notes.
+
+`action=pull` in Store Release saves what the stores show now as an artifact.
 
 ## Translations
 
