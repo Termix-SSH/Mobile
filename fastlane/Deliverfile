@@ -1,0 +1,12 @@
+# Only for app.yml, which gives everything else as options. The App Store header
+# and search results pictures can't be set on the command line.
+art = ENV["STORE_ART"]
+if art && File.directory?(art)
+  creative_assets([
+    ["header.png", "PRODUCT_PAGE_HEADER_ASSET"],
+    ["search.png", "APP_STORE_SEARCH_RESULTS_ASSET"]
+  ].map do |file, type|
+    { locale: "en-US", path: File.join(art, file), placement_type: type, placement_group: "DEFAULT_PROFILE" }
+  end)
+  overwrite_creative_assets(true)
+end
