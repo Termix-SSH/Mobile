@@ -7,9 +7,6 @@ name: Store Release
 on:
   schedule:
     - cron: "7,37 * * * *"
-  push:
-    branches: [dev-2.2.0]
-    paths: [.github/workflows/store-release.yml]
   workflow_dispatch:
     inputs:
       action:
