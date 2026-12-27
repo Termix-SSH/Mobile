@@ -384,7 +384,7 @@ export const FileManager = forwardRef<
         {listError ? <Notice tone="error">{listError}</Notice> : null}
         <View className="flex-1 flex-row">
           {wide ? (
-            <Pane tone="frame" edge="right" style={{ width: SIZES.sidebar }}>
+            <Pane edge="right" style={{ width: SIZES.sidebar }}>
               <ScrollView className="flex-1">{places()}</ScrollView>
             </Pane>
           ) : null}
