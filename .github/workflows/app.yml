@@ -605,7 +605,10 @@ jobs:
             ARGS+=(--ipa "$RUNNER_TEMP/app/termix_ios.ipa")
           fi
           if [ "$DRY_RUN" = "true" ]; then
-            bundle exec fastlane deliver "${ARGS[@]}" --verify_only true
+            # Apple only checks a build. Text and pictures have no dry run there.
+            if [ "$ACTION" != "listing" ]; then
+              bundle exec fastlane deliver "${ARGS[@]}" --verify_only true
+            fi
             echo "Dry run, nothing was sent."
             exit 0
           fi
