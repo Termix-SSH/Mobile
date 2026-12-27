@@ -29,10 +29,77 @@ on:
         options:
           - stable
           - beta
+      media_run:
+        type: string
+        description: Submit stable only. Store Media run id to take new pictures from (empty keeps the ones in the stores)
+        default: ""
+      dry_run:
+        type: boolean
+        description: Submit stable only. Build and check with both stores, but send nothing
+        default: false
 
 permissions: {}
 
+# Two runs would fight over the same draft and store version.
+concurrency:
+  group: app-${{ inputs.action }}
+  cancel-in-progress: false
+
 jobs:
+  # Text and pictures for both stores, checked before anything is built.
+  listing:
+    name: Store listing
+    if: ${{ inputs.action == 'submit' && inputs.channel == 'stable' }}
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: read
+      actions: read
+    steps:
+      # Without managed publishing Google puts an approved build out at once,
+      # and its API doesn't say whether it is on. Set the variable after
+      # checking Play Console, Publishing overview.
+      - name: Check managed publishing
+        if: ${{ !inputs.dry_run && inputs.platform != 'apple' }}
+        env:
+          MANAGED: ${{ vars.PLAY_MANAGED_PUBLISHING }}
+        run: |
+          if [ "$MANAGED" != "on" ]; then
+            echo "Turn on managed publishing in Play Console, then set the repo variable PLAY_MANAGED_PUBLISHING to on."
+            exit 1
+          fi
+
+      - name: Setup repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: ".nvmrc"
+
+      - name: Get the pictures
+        if: ${{ inputs.media_run != '' }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MEDIA_RUN: ${{ inputs.media_run }}
+        run: gh run download "$MEDIA_RUN" --repo "$GITHUB_REPOSITORY" --name store-media --dir "$RUNNER_TEMP/media"
+
+      - name: Build the listing
+        env:
+          MEDIA_RUN: ${{ inputs.media_run }}
+        run: |
+          ARGS=()
+          if [ -n "$MEDIA_RUN" ]; then ARGS=(--media "$RUNNER_TEMP/media"); fi
+          node scripts/store/listing.cjs build --out "$RUNNER_TEMP/listing" "${ARGS[@]}"
+
+      - name: Keep the listing
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: store-listing
+          path: ${{ runner.temp }}/listing
+          retention-days: 30
+
   # Translates new and changed text first, like core's release. On a dev branch
   # the result is committed; every job below builds that commit and lays the
   # translated files on top, so a build never ships untranslated text.
@@ -105,8 +172,10 @@ jobs:
 
   release:
     name: Create the GitHub release
-    needs: [translate]
-    if: ${{ github.event.inputs.action == 'release' }}
+    needs: [translate, listing]
+    # A store submit makes the draft too. store-release.yml publishes that one
+    # when both stores are live.
+    if: ${{ !cancelled() && needs.translate.result == 'success' && (inputs.action == 'release' || (inputs.action == 'submit' && inputs.channel == 'stable' && !inputs.dry_run && needs.listing.result == 'success')) }}
     runs-on: blacksmith-2vcpu-ubuntu-2404
     # Drafts, uploads and publishes this repo's GitHub release.
     permissions:
@@ -180,9 +249,9 @@ jobs:
         run: gh release upload "$TAG" termix_sbom.cdx.json --repo "$GITHUB_REPOSITORY" --clobber
 
   build:
-    name: build-${{ matrix.platform }}
-    needs: [translate, release]
-    if: ${{ !cancelled() && needs.translate.result == 'success' && (needs.release.result == 'success' || needs.release.result == 'skipped') }}
+    name: build-${{ matrix.platform }}-${{ matrix.profile }}
+    needs: [translate, listing, release]
+    if: ${{ !cancelled() && needs.translate.result == 'success' && needs.listing.result != 'failure' && (needs.release.result == 'success' || needs.release.result == 'skipped') }}
     runs-on: ${{ matrix.platform == 'apple' && 'blacksmith-6vcpu-macos-27' || 'blacksmith-8vcpu-ubuntu-2404' }}
     # Holds the Expo and App Store keys, only for main and dev branches.
     environment: build
@@ -195,10 +264,13 @@ jobs:
       fail-fast: false
       matrix:
         platform: ${{ github.event.inputs.platform == 'both' && fromJSON('["apple", "android"]') || fromJSON(format('["{0}"]', github.event.inputs.platform)) }}
+        # production is for the stores, preview makes the files on GitHub.
+        profile: ${{ fromJSON(inputs.action != 'submit' && '["preview"]' || inputs.channel == 'stable' && '["production", "preview"]' || '["production"]') }}
     env:
       ACTION: ${{ inputs.action }}
       CHANNEL: ${{ inputs.channel }}
       PLATFORM: ${{ matrix.platform }}
+      PROFILE: ${{ matrix.profile }}
       EAS_PLATFORM: ${{ matrix.platform == 'apple' && 'ios' || matrix.platform }}
     steps:
       - name: Setup repo
@@ -264,12 +336,6 @@ jobs:
 
       - name: Build app
         run: |
-          if [ "$ACTION" = "submit" ]; then
-            PROFILE="production"
-          else
-            PROFILE="preview"
-          fi
-
           echo "Building for platform: $PLATFORM"
           echo "Using profile: $PROFILE"
 
@@ -375,18 +441,28 @@ jobs:
           echo "artifact_count=$ARTIFACT_COUNT" >> "$GITHUB_OUTPUT"
 
       - name: Upload Android AAB
-        if: ${{ github.event.inputs.action == 'submit' && matrix.platform == 'android' }}
+        if: ${{ matrix.profile == 'production' && matrix.platform == 'android' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: termix_android_aab
           path: build-artifacts/termix_android.aab
           retention-days: 30
-          if-no-files-found: warn
+          if-no-files-found: error
 
-      - name: Submit to App Store
-        if: ${{ github.event.inputs.action == 'submit' }}
+      - name: Upload the App Store IPA
+        if: ${{ matrix.profile == 'production' && matrix.platform == 'apple' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: termix_ios_store
+          path: build-artifacts/termix_ios.ipa
+          retention-days: 30
+          if-no-files-found: error
+
+      # Stable goes through the apple and google jobs below.
+      - name: Submit the beta
+        if: ${{ inputs.action == 'submit' && inputs.channel == 'beta' }}
         env:
-          SUBMIT_PROFILE: ${{ inputs.channel == 'beta' && 'beta' || 'production' }}
+          SUBMIT_PROFILE: beta
         run: |
           if [ "$PLATFORM" = "android" ]; then
             BUILD_FILE="build-artifacts/termix_android.aab"
@@ -428,13 +504,13 @@ jobs:
           if-no-files-found: error
 
       - name: Attest build provenance
-        if: ${{ github.event.inputs.action == 'release' }}
+        if: ${{ matrix.profile == 'preview' && needs.release.result == 'success' }}
         uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: build-artifacts/termix_${{ matrix.platform == 'android' && 'android.apk' || 'ios.ipa' }}
 
       - name: Upload to GitHub Release
-        if: ${{ github.event.inputs.action == 'release' }}
+        if: ${{ matrix.profile == 'preview' && needs.release.result == 'success' }}
         env:
           GH_TOKEN: ${{ github.token }}
           TAG: ${{ needs.release.outputs.tag }}
@@ -453,10 +529,150 @@ jobs:
           echo "Uploading $FILE to $TAG"
           gh release upload "$TAG" "$FILE" --repo "$GITHUB_REPOSITORY" --clobber
 
+  # Both stores wait for every build, so one never goes out alone.
+  apple:
+    name: App Store
+    needs: [listing, build]
+    if: ${{ !cancelled() && inputs.platform != 'android' && needs.listing.result == 'success' && needs.build.result == 'success' }}
+    runs-on: blacksmith-6vcpu-macos-27
+    environment: build
+    permissions:
+      contents: read
+    timeout-minutes: 120
+    env:
+      BUNDLE_GEMFILE: ${{ github.workspace }}/scripts/store/Gemfile
+      BUNDLE_FROZEN: "true"
+      FASTLANE_SKIP_UPDATE_CHECK: "1"
+      FASTLANE_OPT_OUT_USAGE: "1"
+    steps:
+      - name: Setup repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Get the build
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: termix_ios_store
+          path: ${{ runner.temp }}/app
+
+      - name: Get the listing
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: store-listing
+          path: ${{ runner.temp }}/listing
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        with:
+          ruby-version: "3.4"
+          bundler-cache: false
+
+      - name: Install fastlane
+        run: bundle install --jobs 4
+
+      # Approved is held until go live, so a new build of the same version has to
+      # wait until that is cancelled in App Store Connect.
+      - name: Send to App Review
+        env:
+          ASC_KEY_ID: ${{ secrets.EXPO_ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.EXPO_ASC_ISSUER_ID }}
+          ASC_KEY: ${{ secrets.EXPO_ASC_API_KEY_P8 }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          VERSION=$(node -p "require('./app.json').expo.version")
+          LISTING="$RUNNER_TEMP/listing/apple"
+          KEY="$RUNNER_TEMP/asc.json"
+          trap 'rm -f "$KEY"' EXIT
+          (umask 077; node -e '
+            const e = process.env;
+            process.stdout.write(JSON.stringify({ key_id: e.ASC_KEY_ID.trim(), issuer_id: e.ASC_ISSUER_ID.trim(), key: e.ASC_KEY, in_house: false }));
+          ' > "$KEY")
+
+          ARGS=(--ipa "$RUNNER_TEMP/app/termix_ios.ipa" --api_key_path "$KEY"
+            --app_identifier com.karmaa.termix --platform ios --app_version "$VERSION" --force true)
+          if [ "$DRY_RUN" = "true" ]; then
+            bundle exec fastlane deliver "${ARGS[@]}" --verify_only true
+            echo "Dry run, nothing was sent."
+            exit 0
+          fi
+          if [ -d "$LISTING/screenshots" ]; then
+            ARGS+=(--screenshots_path "$LISTING/screenshots" --overwrite_screenshots true
+              --app_previews_path "$LISTING/previews" --overwrite_preview_videos true)
+          else
+            ARGS+=(--skip_screenshots true)
+          fi
+          bundle exec fastlane deliver "${ARGS[@]}" \
+            --metadata_path "$LISTING/metadata" \
+            --reject_if_possible true \
+            --submit_for_review true \
+            --automatic_release false \
+            --precheck_include_in_app_purchases false \
+            --submission_information '{"export_compliance_uses_encryption": false}'
+
+  google:
+    name: Google Play
+    needs: [listing, build]
+    if: ${{ !cancelled() && inputs.platform != 'apple' && needs.listing.result == 'success' && needs.build.result == 'success' }}
+    runs-on: ubuntu-24.04
+    environment: build
+    permissions:
+      contents: read
+    timeout-minutes: 60
+    env:
+      BUNDLE_GEMFILE: ${{ github.workspace }}/scripts/store/Gemfile
+      BUNDLE_FROZEN: "true"
+      FASTLANE_SKIP_UPDATE_CHECK: "1"
+      FASTLANE_OPT_OUT_USAGE: "1"
+    steps:
+      - name: Setup repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Get the build
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: termix_android_aab
+          path: ${{ runner.temp }}/app
+
+      - name: Get the listing
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: store-listing
+          path: ${{ runner.temp }}/listing
+
+      - name: Setup Ruby
+        uses: ruby/setup-ruby@d04e0ade5751d863a3a446549819cebffb0a6973 # v1.349.0
+        with:
+          ruby-version: "3.4"
+          bundler-cache: false
+
+      - name: Install fastlane
+        run: bundle install --jobs 4
+
+      # One edit with the build, text and pictures, so it is one review.
+      # store-release.yml finds the release by its name.
+      - name: Send to Google Play
+        env:
+          SUPPLY_JSON_KEY_DATA: ${{ secrets.PLAY_KEY_JSON }}
+          DRY_RUN: ${{ inputs.dry_run }}
+        run: |
+          VERSION=$(node -p "require('./app.json').expo.version")
+          bundle exec fastlane supply \
+            --package_name com.karmaa.termix \
+            --aab "$RUNNER_TEMP/app/termix_android.aab" \
+            --version_name "$VERSION" \
+            --track production \
+            --release_status completed \
+            --metadata_path "$RUNNER_TEMP/listing/play" \
+            --rescue_changes_not_sent_for_review false \
+            --validate_only "$DRY_RUN"
+
   publish:
     name: Publish the GitHub release
     needs: [release, build]
-    if: ${{ github.event.inputs.action == 'release' }}
+    if: ${{ inputs.action == 'release' }}
     runs-on: blacksmith-2vcpu-ubuntu-2404
     # Drafts, uploads and publishes this repo's GitHub release.
     permissions:
