@@ -1,6 +1,6 @@
 import { ScrollView, View } from "react-native";
-import { Text } from "@/ui";
-import { useUiColors } from "@/contexts/ThemeContext";
+import { Label, Text } from "@/ui";
+import { SPACE } from "@/constants/tokens";
 import type { TerminalInputHandle } from "@/core/features/types";
 import type { SSHHost } from "@/types";
 import { useKeyPrefs } from "./KeyPrefsContext";
@@ -19,7 +19,6 @@ export default function KeyPanel({
   host?: SSHHost | null;
   onCommand?: (id: string) => void;
 }) {
-  const ui = useUiColors();
   const { settings } = useKeyPrefs();
   const { layout } = useKeyLayout(host);
   const pad = useKeyPad(terminalRef, {
@@ -30,19 +29,19 @@ export default function KeyPanel({
 
   return (
     <ScrollView
-      style={{ flex: 1, backgroundColor: ui.background }}
-      contentContainerStyle={{ padding: 8, gap: 10 }}
+      className="flex-1"
+      contentContainerStyle={{ padding: SPACE[3], gap: SPACE[3] }}
       keyboardShouldPersistTaps="handled"
       showsVerticalScrollIndicator={false}
     >
       {layout.rows.map((row) => (
-        <View key={row.id} style={{ gap: 6 }}>
+        <View key={row.id} className="gap-3">
           {row.groups.map((group) => (
-            <View key={group.id} style={{ gap: 4 }}>
-              <Text className="text-[10px] uppercase tracking-wider text-muted-foreground">
+            <View key={group.id} className="gap-1">
+              <Label className="text-small">
                 {group.label ? `${row.label} | ${group.label}` : row.label}
-              </Text>
-              <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 4 }}>
+              </Label>
+              <View className="flex-row flex-wrap gap-1">
                 {group.keys.map((key, i) => (
                   <KeyView
                     key={`${key.id}-${i}`}
@@ -57,7 +56,7 @@ export default function KeyPanel({
           ))}
         </View>
       ))}
-      <Text className="pb-2 text-center text-[10px] text-muted-foreground">
+      <Text className="text-center text-small text-fg-dim">
         {t("terminal.keys.keyPanel.changeKeysInSettingsKeyboard")}
       </Text>
     </ScrollView>

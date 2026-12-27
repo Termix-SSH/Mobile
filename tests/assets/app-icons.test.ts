@@ -75,7 +75,7 @@ const notWhite = (r: number, g: number, b: number, a: number) =>
 test("app.json uses the brand tile color everywhere", () => {
   expect(config.backgroundColor).toBe(spec.BRAND.tile);
   expect(config.android.adaptiveIcon.backgroundColor).toBe(spec.BRAND.tile);
-  expect(splash.backgroundColor).toBe(spec.BRAND.tile);
+  expect(splash.backgroundColor).toBe(spec.BRAND.lightTile);
   expect(splash.dark.backgroundColor).toBe(spec.BRAND.tile);
 });
 
@@ -93,7 +93,7 @@ test("app.json points at the generated images", () => {
   expect(config.android.adaptiveIcon.monochromeImage).toBe(
     want(spec.OUT.monochrome),
   );
-  expect(splash.image).toBe(want(spec.OUT.splash));
+  expect(splash.image).toBe(want(spec.OUT.splashLight));
   expect(splash.dark.image).toBe(want(spec.OUT.splash));
   expect(config.plugins).toContain("./plugins/withNotificationIcon.js");
 });
@@ -139,8 +139,22 @@ test("themed icon is a single color inside the safe circle", () => {
   expect(count(png, notWhite)).toBe(0);
 });
 
-test("splash icon fits the Android 12 circle", () => {
+test("splash icons fit the Android 12 circle", () => {
   expect(outsideSafeCircle(load(spec.OUT.splash))).toBe(0);
+  expect(outsideSafeCircle(load(spec.OUT.splashLight))).toBe(0);
+});
+
+test("the light splash mark has no white to vanish on its background", () => {
+  const png = load(spec.OUT.splashLight);
+  expect(count(png, (r, g, b, a) => a === 255 && r + g + b === 765)).toBe(0);
+});
+
+test("the logo source is drawn in core's accent", () => {
+  const logo = fs.readFileSync(
+    path.join(root, "assets/brand/logo.svg"),
+    "utf8",
+  );
+  expect(logo).toContain(`fill="${spec.BRAND.accent}"`);
 });
 
 test("notification icons exist for every density and are white", () => {

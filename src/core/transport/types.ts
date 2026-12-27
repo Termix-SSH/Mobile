@@ -23,12 +23,12 @@ export type TransportKind = "relay" | "local";
  * - `shell`: an interactive terminal
  * - `exec`, `sftp`: commands and files opened by the app itself
  * - `server`: the server's own routes (file manager, docker, metrics, ...)
- * - `guacd`: remote desktop through the server
+ * - `display`: remote desktop through the server
  * - `forward`: port forwards opened by the app itself (tunnels on the phone)
  * - `tcp`: plain connections the app opens itself (Telnet on the phone)
  */
 export type TransportCapability =
-  "shell" | "exec" | "sftp" | "server" | "guacd" | "forward" | "tcp";
+  "shell" | "exec" | "sftp" | "server" | "display" | "forward" | "tcp";
 
 export interface TerminalHostConfig {
   id: number;
@@ -76,6 +76,23 @@ export interface ShellDrop {
   reason: string;
 }
 
+/**
+ * The server wants to sign with the SSH key you forwarded to it. Refused when nobody
+ * answers in time.
+ */
+export interface AgentSignQuestion {
+  id: string;
+  seconds: number;
+  fingerprint: string;
+  keyName: string | null;
+  purpose:
+    | { kind: "login"; username: string; hostKey?: string }
+    | { kind: "data"; namespace: string }
+    | { kind: "unknown" };
+}
+
+export type AgentSignAnswer = "once" | "session" | "refuse";
+
 /** What a shell reports back. Prompts mirror what the server asks for today. */
 export interface ShellEvents {
   onStateChange: (state: ShellState, data?: Record<string, unknown>) => void;
@@ -114,6 +131,10 @@ export interface ShellEvents {
     stage?: string;
     message: string;
   }) => void;
+  /** A forwarded key is asked for; answer with `sendAgentAnswer`. */
+  onAgentSignRequest?: (question: AgentSignQuestion) => void;
+  /** Answered, timed out or gone, so the question can close. */
+  onAgentSignDone?: (id: string) => void;
   /** The server found several tmux sessions; answer with `attachTmux`. */
   onTmuxSessions?: (sessions: RelayTmuxSession[]) => void;
 }
@@ -167,6 +188,8 @@ export interface ShellChannel {
     rows: number,
   ): void;
   sendWarpgateContinue(): void;
+  /** Answers a question about a forwarded SSH key. Relay only. */
+  sendAgentAnswer?(id: string, answer: AgentSignAnswer): void;
   /** Runs a command next to the shell, on the same connection. Phone shells only. */
   exec?(command: string, timeoutSecs?: number): Promise<ShellExecResult>;
   /** The shell's working directory, or null when it can't tell. */
@@ -204,7 +227,12 @@ export interface Transport {
    */
   openSession?(
     host: TerminalHostConfig,
-    options?: { signal?: AbortSignal; connectTimeoutSecs?: number },
+    options?: {
+      signal?: AbortSignal;
+      connectTimeoutSecs?: number;
+      /** The user is there, so a locked key may ask for its passphrase. */
+      askPassphrase?: boolean;
+    },
   ): Promise<HostSession>;
   /**
    * A VNC or RDP session the phone opens itself, through the host's jump

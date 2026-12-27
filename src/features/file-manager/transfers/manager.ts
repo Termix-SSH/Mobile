@@ -3,6 +3,7 @@ import type { FileBackend } from "../backend/types";
 import { localSize, removeLocal } from "../backend/local-io";
 import { joinRemote } from "../backend/paths";
 import {
+  isActive,
   nextToStart,
   reduceTransfers,
   type Transfer,
@@ -73,15 +74,17 @@ export class TransferManager {
 
   cancel(id: string) {
     const t = this.find(id);
-    const wasRunning = t?.state === "running";
+    // Cleaning up after a finished upload would delete the file it sent.
+    if (!t || !isActive(t)) return;
+    const wasRunning = t.state === "running";
     this.stop(id, "cancel");
     this.dispatch({ type: "cancel", id });
     // A running one cleans up when its try ends.
-    if (t && !wasRunning) void this.cleanUp(t);
+    if (!wasRunning) void this.cleanUp(t);
   }
 
   cancelAll() {
-    for (const t of this.list) this.cancel(t.id);
+    for (const t of this.list) if (isActive(t)) this.cancel(t.id);
   }
 
   clear() {
@@ -110,7 +113,8 @@ export class TransferManager {
 
   private pump() {
     for (const id of nextToStart(this.list, this.options.concurrency())) {
-      void this.run(id);
+      // Resumed before the paused try ended; its end pumps again.
+      if (!this.controllers.has(id)) void this.run(id);
     }
   }
 

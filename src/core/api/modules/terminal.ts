@@ -1,5 +1,4 @@
 import type { AccountClient } from "../AccountClient";
-import { sshLogger } from "@/core/log/logger";
 
 export function createTerminalApi(c: AccountClient) {
   /** Per-host shell command history (deduped, newest first, max 500). */
@@ -24,11 +23,16 @@ export function createTerminalApi(c: AccountClient) {
   async function saveCommandToHistory(
     hostId: number,
     command: string,
-  ): Promise<void> {
+  ): Promise<{ saved: boolean }> {
     try {
-      await c.http.auth.post("/terminal/command_history", { hostId, command });
+      const { data } = await c.http.auth.post("/terminal/command_history", {
+        hostId,
+        command,
+      });
+      return { saved: data?.saved !== false };
     } catch {
       // History is best-effort; never block the terminal on it.
+      return { saved: true };
     }
   }
 
@@ -54,69 +58,10 @@ export function createTerminalApi(c: AccountClient) {
     }
   }
 
-  async function createTerminalWebSocket(): Promise<WebSocket | null> {
-    try {
-      const jwtToken = c.token();
-      if (!jwtToken || jwtToken.trim() === "") {
-        return null;
-      }
-
-      const wsUrl = c.terminalWebSocketUrl(jwtToken);
-      return c.openSocket(wsUrl, [`termix.jwt.${jwtToken}`]) as WebSocket;
-    } catch (error) {
-      return null;
-    }
-  }
-
-  function connectToTerminalHost(
-    ws: WebSocket,
-    hostConfig: any,
-    cols: number,
-    rows: number,
-  ): void {
-    if (ws.readyState === WebSocket.OPEN) {
-      const connectMessage = {
-        type: "connectToHost",
-        data: {
-          cols,
-          rows,
-          hostConfig,
-        },
-      };
-      ws.send(JSON.stringify(connectMessage));
-    } else {
-      sshLogger.warn(
-        "[connectToTerminalHost] WebSocket is not open, connect message dropped",
-        {
-          operation: "connect_to_host",
-          readyState: ws.readyState,
-        },
-      );
-    }
-  }
-
-  function sendTerminalInput(ws: WebSocket, input: string): void {
-    if (ws && ws.readyState === WebSocket.OPEN) {
-      ws.send(JSON.stringify({ type: "input", data: input }));
-    }
-  }
-
-  function sendTerminalResize(ws: WebSocket, cols: number, rows: number): void {
-    if (ws && ws.readyState === WebSocket.OPEN) {
-      ws.send(JSON.stringify({ type: "resize", data: { cols, rows } }));
-    }
-  }
-
   return {
     getCommandHistory,
     saveCommandToHistory,
     deleteCommandFromHistory,
     clearCommandHistory,
-    createTerminalWebSocket,
-    connectToTerminalHost,
-    sendTerminalInput,
-    sendTerminalResize,
   };
 }
-
-export type TerminalApi = ReturnType<typeof createTerminalApi>;

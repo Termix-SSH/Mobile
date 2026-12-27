@@ -1,6 +1,6 @@
 /**
  * One linked server's sync pass, ported from the desktop engine in
- * Plugins/Plugin-Sync/src/backend/engine.ts so both behave the same:
+ * Termix/src/backend/features/sync/engine.ts so both behave the same:
  *
  * - The first pass pulls everything, then pushes, so rows both sides already
  *   have match up instead of going back as edits.
@@ -122,23 +122,6 @@ export class SyncEngine {
     book.setState({
       lastSyncAt: (this.deps.now?.() ?? new Date()).toISOString(),
     });
-    return summary;
-  }
-
-  /** Sends local edits only, for a quick push after the user saves. */
-  async pushOnly(): Promise<PassSummary> {
-    const { db } = await this.deps.open();
-    const book = new SyncBook(db);
-    const summary: PassSummary = {
-      pulled: 0,
-      pushed: 0,
-      conflicts: 0,
-      rejected: 0,
-      first: false,
-      removed: 0,
-    };
-    if (book.state().knownTypes.length === 0) return summary;
-    await this.push(this.context(db, book), book, summary);
     return summary;
   }
 

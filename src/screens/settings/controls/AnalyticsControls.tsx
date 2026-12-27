@@ -8,7 +8,7 @@ import {
 } from "@/core/analytics";
 import {
   Button,
-  FakeSwitch,
+  Switch,
   SettingRow,
   Sheet,
   SheetBody,
@@ -27,7 +27,7 @@ export function UsageStatsControl() {
       )}
       description={t("settings.controls.analyticsControls.aShortReportOnceA")}
     >
-      <FakeSwitch
+      <Switch
         checked={consent === "on"}
         onChange={(on) => void answerConsent(on)}
         accessibilityLabel={t(
@@ -50,7 +50,7 @@ export function UsagePreviewControl() {
         )}
       >
         <Button
-          variant="muted"
+          variant="normal"
           size="sm"
           loading={busy}
           onPress={async () => {
@@ -80,7 +80,7 @@ export function UsagePreviewControl() {
       >
         <SheetBody>
           <ScrollView horizontal>
-            <Text selectable className="text-meta text-foreground">
+            <Text selectable className="text-small text-fg">
               {text}
             </Text>
           </ScrollView>
@@ -98,10 +98,9 @@ export function UsageResetIdControl() {
       description={t(
         "settings.controls.analyticsControls.futureReportsWillLookLike",
       )}
-      last
     >
       <Button
-        variant="muted"
+        variant="normal"
         size="sm"
         onPress={async () => {
           const ok = await confirm({

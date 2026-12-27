@@ -1,4 +1,5 @@
 import { TERMINAL_THEMES } from "@/constants/terminal-themes";
+import { BUILTIN_THEMES } from "@/constants/theme";
 import {
   nativeTheme,
   paletteOf,
@@ -7,57 +8,44 @@ import {
   terminalFont,
 } from "@/features/terminal/settings";
 
-const FAMILIES = [
-  "dark",
-  "light",
-  "dracula",
-  "catppuccin",
-  "nord",
-  "solarized",
-  "tokyo-night",
-  "one-dark",
-  "gruvbox",
-];
+const { dark, light } = BUILTIN_THEMES;
 
 describe("resolveTerminalColors", () => {
-  test("Termix Default takes the app theme's background in all nine families", () => {
-    const seen = new Set<string>();
-    for (const family of FAMILIES) {
-      const c = resolveTerminalColors("termix", family);
-      seen.add(c.background);
+  test("Termix Default takes each app theme's background and terminal scheme", () => {
+    for (const theme of Object.values(BUILTIN_THEMES)) {
+      const c = resolveTerminalColors("termix", theme);
+      expect(c.background).toBe(theme.tokens.content);
+      expect(c.foreground).toBe(theme.tokens.fg);
       expect(c.cursor).toBe(c.foreground);
       expect(c.cursorAccent).toBe(c.background);
+      expect(c.red).toBe(TERMINAL_THEMES[theme.terminal].colors.red);
     }
-    expect(seen.size).toBe(FAMILIES.length);
-  });
-
-  test("the light family uses the light palette, the rest the dark one", () => {
-    expect(resolveTerminalColors("termix", "light").red).toBe(
+    expect(resolveTerminalColors("termix", light).red).toBe(
       TERMINAL_THEMES.termixLight.colors.red,
     );
-    expect(resolveTerminalColors("termix", "nord").red).toBe(
-      TERMINAL_THEMES.termixDark.colors.red,
+    expect(resolveTerminalColors(undefined, BUILTIN_THEMES.dracula).red).toBe(
+      TERMINAL_THEMES.dracula.colors.red,
     );
   });
 
   test("a named theme ignores the app theme", () => {
-    expect(resolveTerminalColors("dracula", "light")).toEqual(
+    expect(resolveTerminalColors("dracula", light)).toEqual(
       TERMINAL_THEMES.dracula.colors,
     );
   });
 
   test("custom uses its colors, or the dark default without any", () => {
     const custom = { ...TERMINAL_THEMES.nord.colors, background: "#123456" };
-    expect(resolveTerminalColors("custom", "dark", custom).background).toBe(
+    expect(resolveTerminalColors("custom", dark, custom).background).toBe(
       "#123456",
     );
-    expect(resolveTerminalColors("custom", "dark", null)).toEqual(
+    expect(resolveTerminalColors("custom", dark, null)).toEqual(
       TERMINAL_THEMES.termixDark.colors,
     );
   });
 
   test("an unknown theme falls back to Termix Dark", () => {
-    expect(resolveTerminalColors("gone", "dark")).toEqual(
+    expect(resolveTerminalColors("gone", dark)).toEqual(
       TERMINAL_THEMES.termixDark.colors,
     );
   });
@@ -90,7 +78,7 @@ describe("resolveTerminalSettings", () => {
     const s = resolveTerminalSettings(
       { theme: "nord", fontSize: 13, cursorStyle: "block" },
       { theme: "dracula", fontSize: 20, cursorStyle: "bar" },
-      "dark",
+      dark,
     );
     expect(s.colors).toEqual(TERMINAL_THEMES.dracula.colors);
     expect(s.cursor.style).toBe("bar");
@@ -101,26 +89,26 @@ describe("resolveTerminalSettings", () => {
     const s = resolveTerminalSettings(
       { fontFamily: "JetBrainsMono NFM" },
       { fontFamily: "Fira Code" },
-      "dark",
+      dark,
     );
     expect(s.fontFamily).toBe("FiraCode Nerd Font Mono");
     expect(
-      resolveTerminalSettings({ fontFamily: "JetBrainsMono NFM" }, {}, "dark")
+      resolveTerminalSettings({ fontFamily: "JetBrainsMono NFM" }, {}, dark)
         .fontFamily,
     ).toBe("JetBrainsMono NFM");
   });
 
   test("large text grows the drawn size, capped", () => {
     expect(
-      resolveTerminalSettings({ fontSize: 14 }, undefined, "dark", 1.3)
+      resolveTerminalSettings({ fontSize: 14 }, undefined, dark, 1.3)
         .scaledFontSize,
     ).toBe(18);
     expect(
-      resolveTerminalSettings({ fontSize: 14 }, undefined, "dark", 3)
+      resolveTerminalSettings({ fontSize: 14 }, undefined, dark, 3)
         .scaledFontSize,
     ).toBe(22.5);
     expect(
-      resolveTerminalSettings({ fontSize: 14 }, undefined, "dark", 0.8)
+      resolveTerminalSettings({ fontSize: 14 }, undefined, dark, 0.8)
         .scaledFontSize,
     ).toBe(14);
   });
@@ -129,7 +117,7 @@ describe("resolveTerminalSettings", () => {
     const s = resolveTerminalSettings(
       { fontSize: 200, lineHeight: 9, scrollback: 5 },
       undefined,
-      "dark",
+      dark,
     );
     expect(s.fontSize).toBe(32);
     expect(s.lineHeight).toBe(2);
@@ -137,7 +125,7 @@ describe("resolveTerminalSettings", () => {
   });
 
   test("defaults when nothing is set", () => {
-    const s = resolveTerminalSettings({}, undefined, "dark");
+    const s = resolveTerminalSettings({}, undefined, dark);
     expect(s).toMatchObject({
       fontFamily: "CaskaydiaCove NFM",
       fontSize: 14,
@@ -151,36 +139,29 @@ describe("resolveTerminalSettings", () => {
 
   test("double tap sends Tab only when turned on", () => {
     expect(
-      resolveTerminalSettings({ doubleTapTab: true }, undefined, "dark")
+      resolveTerminalSettings({ doubleTapTab: true }, undefined, dark)
         .doubleTapTab,
     ).toBe(true);
   });
 
   test("links open directly only when asked", () => {
     expect(
-      resolveTerminalSettings(
-        { linkClickBehavior: "direct" },
-        undefined,
-        "dark",
-      ).linkPolicy,
+      resolveTerminalSettings({ linkClickBehavior: "direct" }, undefined, dark)
+        .linkPolicy,
     ).toBe("direct");
     expect(
-      resolveTerminalSettings(
-        { linkClickBehavior: "default" },
-        undefined,
-        "dark",
-      ).linkPolicy,
+      resolveTerminalSettings({ linkClickBehavior: "default" }, undefined, dark)
+        .linkPolicy,
     ).toBe("confirm");
   });
 
   test("ligatures are on unless the user turns them off, and a host can't change them", () => {
-    expect(resolveTerminalSettings({}, undefined, "dark").ligatures).toBe(true);
+    expect(resolveTerminalSettings({}, undefined, dark).ligatures).toBe(true);
     expect(
-      resolveTerminalSettings({ ligatures: false }, undefined, "dark")
-        .ligatures,
+      resolveTerminalSettings({ ligatures: false }, undefined, dark).ligatures,
     ).toBe(false);
     expect(
-      resolveTerminalSettings({}, { ligatures: false }, "dark").ligatures,
+      resolveTerminalSettings({}, { ligatures: false }, dark).ligatures,
     ).toBe(true);
   });
 });

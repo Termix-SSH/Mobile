@@ -1,10 +1,19 @@
 import { useState, useEffect, useCallback } from "react";
 import { View, Linking } from "react-native";
 import * as Clipboard from "expo-clipboard";
-import { Shield, Copy, Check, ExternalLink } from "lucide-react-native";
-import { Sheet, SheetBody, Button, Text, Input } from "@/ui";
-import { useThemeColor } from "@/contexts/ThemeContext";
-import { showToast } from "@/utils/toast";
+import { CopyIcon, CheckIcon, LinkExternalIcon } from "@/ui/icons";
+import {
+  Button,
+  Card,
+  Field,
+  IconButton,
+  Input,
+  Label,
+  Sheet,
+  SheetBody,
+  Text,
+} from "@/ui";
+import { toast } from "@/utils/toast";
 import { t } from "@/i18n";
 
 interface WarpgateDialogProps {
@@ -22,7 +31,6 @@ export function WarpgateDialog({
   onContinue,
   onCancel,
 }: WarpgateDialogProps) {
-  const color = useThemeColor();
   const [copied, setCopied] = useState(false);
 
   useEffect(() => {
@@ -33,17 +41,17 @@ export function WarpgateDialog({
     try {
       await Clipboard.setStringAsync(url);
       setCopied(true);
-      showToast.success(t("dialogs.warpgateDialog.urlCopied"));
+      toast.success(t("dialogs.warpgateDialog.urlCopied"));
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      showToast.error(t("dialogs.warpgateDialog.failedToCopy"));
+      toast.error(t("dialogs.warpgateDialog.failedToCopy"));
     }
   }, [url]);
 
   const handleOpenBrowser = useCallback(() => {
     if (url)
       Linking.openURL(url).catch(() =>
-        showToast.error(t("dialogs.warpgateDialog.couldNotOpenBrowser")),
+        toast.error(t("dialogs.warpgateDialog.couldNotOpenBrowser")),
       );
   }, [url]);
 
@@ -52,77 +60,55 @@ export function WarpgateDialog({
       scroll
       visible={visible}
       onClose={onCancel}
-      icon={<Shield size={18} color={color("accent-brand")} />}
       title={t("dialogs.warpgateDialog.warpgateAuthentication")}
       description={t("dialogs.warpgateDialog.authenticateViaTheWarpgatePortal")}
       footer={
-        <View className="flex-1 flex-row flex-wrap gap-2">
-          <Button variant="muted" onPress={onCancel} className="flex-1">
+        <>
+          <Button variant="normal" onPress={onCancel}>
             {t("dialogs.warpgateDialog.cancel")}
           </Button>
-          <Button
-            variant="muted"
-            onPress={handleOpenBrowser}
-            icon={<ExternalLink size={13} color={color("accent-brand")} />}
-            className="flex-1 border-accent-brand/40"
-            textClassName="text-accent-text"
-          >
-            {t("dialogs.warpgateDialog.openBrowser")}
-          </Button>
-          <Button variant="default" onPress={onContinue} className="flex-1">
+          <Button onPress={onContinue}>
             {t("dialogs.warpgateDialog.continue")}
           </Button>
-        </View>
+        </>
       }
     >
       <SheetBody>
-        {/* Security key - displayed prominently */}
-        <View className="mb-4">
-          <Text className="mb-1.5 text-xs uppercase tracking-wider text-muted-foreground">
-            {t("dialogs.warpgateDialog.securityKey")}
-          </Text>
-          <View className="items-center border border-accent-brand/30 bg-accent-brand/5 px-4 py-3">
-            <Text
-              className="text-2xl text-accent-text"
-              weight="bold"
-              style={{ letterSpacing: 4, fontFamily: "monospace" }}
-            >
+        <View className="gap-1">
+          <Label>{t("dialogs.warpgateDialog.securityKey")}</Label>
+          <Card className="items-center p-3">
+            <Text selectable weight="strong" className="font-mono text-title">
               {securityKey}
             </Text>
-          </View>
+          </Card>
         </View>
-
-        {/* Auth URL */}
-        <View>
-          <Text className="mb-1.5 text-xs uppercase tracking-wider text-muted-foreground">
-            {t("dialogs.warpgateDialog.authUrl")}
-          </Text>
+        <Field label={t("dialogs.warpgateDialog.authUrl")}>
           <Input
             value={url}
             editable={false}
             autoCapitalize="none"
+            className="font-mono"
             trailing={
-              <Button
-                variant={copied ? "default" : "ghost"}
-                size="icon"
-                accessibilityLabel={
+              <IconButton
+                small
+                icon={copied ? CheckIcon : CopyIcon}
+                label={
                   copied
                     ? t("dialogs.warpgateDialog.copied")
                     : t("dialogs.warpgateDialog.copy")
                 }
                 onPress={handleCopy}
-                className="h-8 w-8"
-              >
-                {copied ? (
-                  <Check size={14} color={color("accent-brand")} />
-                ) : (
-                  <Copy size={14} color={color("muted-foreground")} />
-                )}
-              </Button>
+              />
             }
-            style={{ fontSize: 11 }}
           />
-        </View>
+        </Field>
+        <Button
+          variant="normal"
+          onPress={handleOpenBrowser}
+          icon={<LinkExternalIcon />}
+        >
+          {t("dialogs.warpgateDialog.openBrowser")}
+        </Button>
       </SheetBody>
     </Sheet>
   );

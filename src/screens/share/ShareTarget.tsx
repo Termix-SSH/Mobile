@@ -1,9 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { ActivityIndicator, FlatList, Pressable, View } from "react-native";
+import { FlatList, View } from "react-native";
 import { useIncomingShare } from "expo-sharing";
-import { File as FileIcon, Server } from "lucide-react-native";
+import { FileIcon, ServerIcon } from "@/ui/icons";
 import { Screen } from "@/components/Screen";
-import { useUiColors } from "@/contexts/ThemeContext";
+import { useThemeColor } from "@/contexts/ThemeContext";
 import { useAccounts, accountLabel } from "@/core/accounts";
 import { SessionAccountProvider } from "@/core/accounts/session";
 import { useLiveList, useSessionRepositories } from "@/core/data/hooks";
@@ -15,7 +15,17 @@ import {
 import { FILES_TAB_TYPE } from "@/features/file-manager/CompanionFiles";
 import { formatFileSize } from "@/features/file-manager/utils/fileUtils";
 import type { SSHHost } from "@/types";
-import { Button, EmptyState, ListRow, Text, useConfirm } from "@/ui";
+import {
+  Button,
+  ChoiceChip,
+  EmptyState,
+  ErrorLine,
+  ListRow,
+  LoadingState,
+  Pane,
+  Text,
+  useConfirm,
+} from "@/ui";
 import { isSshHost } from "@/utils/hosts";
 import { toast } from "@/utils/toast";
 import { openTab } from "@/screens/shell/navigate";
@@ -23,12 +33,12 @@ import { toSharedFiles, type SharedFile } from "./incoming";
 import { t } from "@/i18n";
 
 function HostPicker({ onPick }: { onPick: (host: SSHHost) => void }) {
-  const colors = useUiColors();
+  const color = useThemeColor();
   const repos = useSessionRepositories();
   const hosts = useLiveList(repos.hosts, () => repos.hosts.list(), [repos]);
   const ssh = hosts.data.filter(isSshHost);
   if (hosts.loading && !ssh.length) {
-    return <ActivityIndicator color={colors.textMuted} className="mt-6" />;
+    return <LoadingState />;
   }
   return (
     <FlatList
@@ -36,16 +46,15 @@ function HostPicker({ onPick }: { onPick: (host: SSHHost) => void }) {
       keyExtractor={(h) => String(h.id)}
       ListEmptyComponent={
         <EmptyState
-          icon={Server}
+          icon={ServerIcon}
           title={t("share.shareTarget.noSshHostsHere")}
         />
       }
-      renderItem={({ item, index }) => (
+      renderItem={({ item }) => (
         <ListRow
-          index={index}
           title={item.name || item.ip}
           meta={`${item.username}@${item.ip}:${item.port}`}
-          icon={<Server size={15} color={colors.textMuted} />}
+          icon={<ServerIcon color={color("fg-dim")} />}
           onPress={() => onPick(item)}
         />
       )}
@@ -53,20 +62,25 @@ function HostPicker({ onPick }: { onPick: (host: SSHHost) => void }) {
   );
 }
 
+const NOTHING: SharedFile[] = [];
+
 /** Where files other apps share with Termix land: pick a host and a folder, then upload. */
-export default function ShareTarget() {
-  const colors = useUiColors();
+export default function ShareTarget({ shared }: { shared?: SharedFile[] }) {
   const { accounts, active } = useAccounts();
   const share = useIncomingShare();
-  const [files, setFiles] = useState<SharedFile[] | null>(null);
+  const [read, setFiles] = useState<SharedFile[] | null>(shared ?? null);
   const [accountId, setAccountId] = useState(active.id);
   const [host, setHost] = useState<SSHHost | null>(null);
   const [sent, setSent] = useState(false);
   const manager = useRef<FileManagerHandle>(null);
   const confirm = useConfirm();
 
+  // Opened with nothing shared, like after going back to it.
+  const none = !share.isResolving && !share.sharedPayloads.length;
+  const files = read ?? (none ? NOTHING : null);
+
   useEffect(() => {
-    if (share.isResolving || files) return;
+    if (share.isResolving || read) return;
     if (!share.resolvedSharedPayloads.length) return;
     toSharedFiles(share.resolvedSharedPayloads)
       .then(setFiles)
@@ -76,7 +90,7 @@ export default function ShareTarget() {
         );
         setFiles([]);
       });
-  }, [share.isResolving, share.resolvedSharedPayloads, files]);
+  }, [share.isResolving, share.resolvedSharedPayloads, read]);
 
   const total = useMemo(
     () => (files ?? []).reduce((n, f) => n + (f.size ?? 0), 0),
@@ -124,13 +138,12 @@ export default function ShareTarget() {
       onBack={back}
     >
       {!files ? (
-        <View className="flex-1 items-center justify-center gap-3">
-          <ActivityIndicator color={colors.brand} />
+        <View className="flex-1 items-center justify-center p-4">
           {share.error ? (
-            <Text className="text-sm text-destructive-text">
-              {toUserMessage(share.error)}
-            </Text>
-          ) : null}
+            <ErrorLine>{toUserMessage(share.error)}</ErrorLine>
+          ) : (
+            <LoadingState />
+          )}
         </View>
       ) : !files.length ? (
         <EmptyState
@@ -144,12 +157,12 @@ export default function ShareTarget() {
         />
       ) : (
         <SessionAccountProvider accountId={accountId}>
-          <View className="border-b border-border px-3 py-2">
+          <Pane edge="bottom" className="px-3 py-2">
             {files.slice(0, 3).map((f) => (
               <Text
                 key={f.path}
                 numberOfLines={1}
-                className="text-meta text-muted-foreground"
+                className="text-small text-fg-dim"
               >
                 {f.size != null
                   ? `${f.name} | ${formatFileSize(f.size)}`
@@ -157,29 +170,24 @@ export default function ShareTarget() {
               </Text>
             ))}
             {files.length > 3 ? (
-              <Text className="text-meta text-muted-foreground">
-                {`and ${files.length - 3} more`}
+              <Text className="text-small text-fg-dim">
+                {t("share.shareTarget.andMore", { count: files.length - 3 })}
               </Text>
             ) : null}
-          </View>
+          </Pane>
           {!host ? (
             <>
               {accounts.length > 1 ? (
-                <View className="flex-row flex-wrap gap-1.5 border-b border-border p-2">
+                <Pane edge="bottom" className="flex-row flex-wrap gap-2 p-3">
                   {accounts.map((a) => (
-                    <Pressable
+                    <ChoiceChip
                       key={a.id}
+                      label={accountLabel(a)}
+                      selected={a.id === accountId}
                       onPress={() => setAccountId(a.id)}
-                      accessibilityRole="button"
-                      accessibilityState={{ selected: a.id === accountId }}
-                      className={`border px-3 py-2 ${a.id === accountId ? "border-accent-brand bg-accent-brand/10" : "border-border"}`}
-                    >
-                      <Text className="text-xs text-foreground">
-                        {accountLabel(a)}
-                      </Text>
-                    </Pressable>
+                    />
                   ))}
-                </View>
+                </Pane>
               ) : null}
               <HostPicker key={accountId} onPick={setHost} />
             </>
@@ -192,18 +200,17 @@ export default function ShareTarget() {
                 isVisible
                 onClose={() => setHost(null)}
               />
-              <View className="flex-row gap-2 border-t border-border p-3">
-                <Button
-                  variant="muted"
-                  className="flex-1"
-                  onPress={() => void leave()}
-                >
+              <Pane
+                edge="top"
+                tone="frame"
+                className="flex-row justify-end gap-2 p-3"
+              >
+                <Button variant="ghost" onPress={() => void leave()}>
                   {sent
                     ? t("share.shareTarget.done")
                     : t("share.shareTarget.cancel")}
                 </Button>
                 <Button
-                  className="flex-1"
                   disabled={sent}
                   onPress={() => {
                     manager.current?.uploadLocal(
@@ -214,7 +221,7 @@ export default function ShareTarget() {
                 >
                   {t("share.shareTarget.uploadHere")}
                 </Button>
-              </View>
+              </Pane>
             </View>
           )}
         </SessionAccountProvider>

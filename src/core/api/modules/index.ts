@@ -1,5 +1,4 @@
 import type { AccountClient } from "../AccountClient";
-import { createTailscaleApi } from "./tailscale";
 import { createVaultApi } from "./vault";
 import { createHostsApi } from "./hosts";
 import { createRemoteDesktopApi } from "./remoteDesktop";
@@ -21,13 +20,13 @@ import { createOpenTabsApi } from "./openTabs";
 import { createDockerApi } from "./docker";
 import { createWakeOnLanApi } from "./wakeOnLan";
 import { createApiKeysApi } from "./apiKeys";
-import { createSessionSharingApi } from "./sessionSharing";
-import { createServicesApi } from "./services";
 import { createPluginSettingsApi } from "./pluginSettings";
+import { createPluginRegistryApi } from "./pluginRegistry";
+import { createLookApi } from "./look";
+import { createRecordingsApi } from "./recordings";
 
 export function createModules(c: AccountClient) {
   return {
-    tailscale: createTailscaleApi(c),
     vault: createVaultApi(c),
     hosts: createHostsApi(c),
     remoteDesktop: createRemoteDesktopApi(c),
@@ -49,9 +48,10 @@ export function createModules(c: AccountClient) {
     docker: createDockerApi(c),
     wakeOnLan: createWakeOnLanApi(c),
     apiKeys: createApiKeysApi(c),
-    sessionSharing: createSessionSharingApi(c),
-    services: createServicesApi(c),
     pluginSettings: createPluginSettingsApi(c),
+    pluginRegistry: createPluginRegistryApi(c),
+    look: createLookApi(c),
+    recordings: createRecordingsApi(c),
   };
 }
 

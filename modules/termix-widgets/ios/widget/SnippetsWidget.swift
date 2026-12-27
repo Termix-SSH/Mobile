@@ -95,20 +95,15 @@ struct SnippetsView: View {
 
   private var header: some View {
     HStack(spacing: 6) {
-      Rectangle()
-        .fill(accent)
-        .frame(width: 3, height: 11)
-
-      Text("SNIPPETS")
-        .font(Theme.label(9))
-        .tracking(1.4)
-        .foregroundColor(Theme.textPrimary)
+      Text("Snippets")
+        .font(Theme.text(9, weight: .semibold))
+        .foregroundColor(Theme.fg)
 
       Spacer(minLength: 4)
 
       Text("\(snapshot.snippets.count)")
-        .font(Theme.mono(9, weight: .medium))
-        .foregroundColor(Theme.textSecondary)
+        .font(Theme.text(9, weight: .medium))
+        .foregroundColor(Theme.dim)
     }
   }
 

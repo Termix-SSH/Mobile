@@ -1,16 +1,16 @@
 import { useCallback, useMemo, useState } from "react";
 import { View } from "react-native";
-import { Activity } from "lucide-react-native";
-import { useThemeColor } from "@/contexts/ThemeContext";
+import { PulseIcon } from "@/ui/icons";
 import { accounts, useClient } from "@/core/accounts";
 import { repositoriesFor } from "@/core/data/repositories";
 import { useCardTarget, usePoll } from "@/core/exec";
 import type { DashboardCardProps } from "@/core/features/types";
 import { CardFrame } from "@/screens/home/CardFrame";
-import { Text } from "@/ui";
+import { Stat } from "@/screens/home/HomeCard";
+import { Sparkline } from "@/ui";
 import { createLocalMetrics } from "./backend/local";
-import { Sparkline } from "./widgets/WidgetCard";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 interface Reading {
   cpu: number | null;
@@ -18,16 +18,10 @@ interface Reading {
   disk: number | null;
 }
 
-const errorText = (e: unknown) =>
-  e instanceof Error && e.message
-    ? e.message
-    : t("hostMetrics.metricsCard.couldNotReadMetrics");
-
 /** CPU, memory and disk of a pinned host, with the last hour of CPU. */
 export function MetricsCard({ host, accountId, active }: DashboardCardProps) {
   const target = useCardTarget(host, accountId, "stats", active);
   const client = useClient(accountId);
-  const color = useThemeColor();
   const [reading, setReading] = useState<Reading | null>(null);
   const [cpuHour, setCpuHour] = useState<number[]>([]);
   const [error, setError] = useState("");
@@ -66,7 +60,10 @@ export function MetricsCard({ host, accountId, active }: DashboardCardProps) {
         } else return;
         setError("");
       } catch (e) {
-        if (!signal.aborted) setError(errorText(e));
+        if (!signal.aborted)
+          setError(
+            toUserMessage(e, t("hostMetrics.metricsCard.couldNotReadMetrics")),
+          );
       }
     },
     [local, target, client, repos, host],
@@ -79,14 +76,14 @@ export function MetricsCard({ host, accountId, active }: DashboardCardProps) {
   return (
     <CardFrame
       title={t("hostMetrics.metricsCard.metrics")}
-      icon={Activity}
+      icon={PulseIcon}
       target={target}
       error={error}
       loading={!reading && !error}
     >
       {reading ? (
         <View className="gap-2">
-          <View className="flex-row gap-4">
+          <View className="flex-row gap-3">
             <Value
               label={t("hostMetrics.metricsCard.cpu")}
               value={reading.cpu}
@@ -101,12 +98,7 @@ export function MetricsCard({ host, accountId, active }: DashboardCardProps) {
             />
           </View>
           {cpuHour.length > 1 ? (
-            <Sparkline
-              data={cpuHour.slice(-60)}
-              stroke={color("accent-brand")}
-              max={100}
-              height={20}
-            />
+            <Sparkline data={cpuHour.slice(-60)} max={100} height={20} />
           ) : null}
         </View>
       ) : null}
@@ -115,18 +107,11 @@ export function MetricsCard({ host, accountId, active }: DashboardCardProps) {
 }
 
 function Value({ label, value }: { label: string; value: number | null }) {
-  const tone =
-    value === null
-      ? "text-muted-foreground"
-      : value >= 90
-        ? "text-destructive-text"
-        : "text-foreground";
   return (
-    <View>
-      <Text weight="bold" className={`text-lg ${tone}`}>
-        {value === null ? "-" : `${Math.round(value)}%`}
-      </Text>
-      <Text className="text-[10px] text-muted-foreground">{label}</Text>
-    </View>
+    <Stat
+      label={label}
+      value={value === null ? "-" : `${Math.round(value)}%`}
+      tone={value !== null && value >= 90 ? "bad" : undefined}
+    />
   );
 }

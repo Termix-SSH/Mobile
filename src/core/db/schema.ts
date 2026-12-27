@@ -2,8 +2,8 @@
  * The on device store. One database file per account, so there is no user id
  * column: the file is the account.
  *
- * Synced tables mirror the server's rows (Termix core schema.ts and the
- * Plugin-Snippets tables) column for column, so sync can map them one to one.
+ * Synced tables mirror the server's rows (Termix core's schema and its
+ * snippets tables) column for column, so sync can map them one to one.
  * Like the server, rows point at each other by local id. On the wire those
  * become syncIds (credentialId -> credentialSyncId, parentHostId ->
  * parentHostSyncId, jumpHosts[].hostId -> a host syncId), see core's
@@ -150,7 +150,7 @@ export const hosts = sqliteTable(
   ],
 );
 
-/** Plugin-Snippets: snippet_folders. */
+/** Core's snippet_folders. */
 export const snippetFolders = sqliteTable("snippet_folders", {
   id: integer("id").primaryKey({ autoIncrement: true }),
   syncId: text("sync_id").notNull().unique(),
@@ -160,7 +160,7 @@ export const snippetFolders = sqliteTable("snippet_folders", {
   ...timestamps,
 });
 
-/** Plugin-Snippets: snippets. `folder` is the folder's name, like the server. */
+/** Core's snippets. `folder` is the folder's name, like the server. */
 export const snippets = sqliteTable("snippets", {
   id: integer("id").primaryKey({ autoIncrement: true }),
   syncId: text("sync_id").notNull().unique(),

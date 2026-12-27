@@ -151,6 +151,39 @@ test("follow streams whole entries and stops on demand", async () => {
   expect(onEnd).not.toHaveBeenCalled();
 });
 
+test("follow says when the journal ends or can't open", async () => {
+  const fake = fakeRunner("systemd");
+  const backend = createLocalServicesBackend(fake.runner);
+  const onEntries = jest.fn();
+  const onEnd = jest.fn();
+  backend.follow({ units: [] }, onEntries, onEnd);
+  fake.emit("not a journal line\n");
+  expect(onEntries).not.toHaveBeenCalled();
+  fake.exit();
+  expect(onEnd).toHaveBeenCalledWith();
+
+  const stream = fake.runner.stream as jest.Mock;
+  stream.mockRejectedValueOnce(new Error("no channel"));
+  backend.follow({ units: [] }, onEntries, onEnd);
+  await new Promise((r) => setTimeout(r, 0));
+  expect(onEnd).toHaveBeenLastCalledWith("no channel");
+});
+
+test("stopping before the journal opened closes it once it does", async () => {
+  const fake = fakeRunner("systemd");
+  const backend = createLocalServicesBackend(fake.runner);
+  backend.follow({ units: [] }, jest.fn(), jest.fn()).stop();
+  expect(fake.close).not.toHaveBeenCalled();
+  await new Promise((r) => setTimeout(r, 0));
+  expect(fake.close).toHaveBeenCalledTimes(1);
+});
+
+test("an action that reports no state says unknown", async () => {
+  const { runner } = fakeRunner("systemd");
+  const backend = createLocalServicesBackend(runner);
+  expect(await backend.action("nginx.service", "stop")).toBe("unknown");
+});
+
 test("the line buffer keeps a cut line", () => {
   const buf = new LineBuffer();
   expect(buf.push("a\nb")).toEqual(["a"]);

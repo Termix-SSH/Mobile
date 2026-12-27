@@ -1,11 +1,11 @@
-import { LayoutGrid } from "lucide-react-native";
+import { AppsIcon } from "@/ui/icons";
 import type { FeatureContext, FeatureDef } from "@/core/features/types";
 import { cachedItems } from "./api";
 import { HomepageCard, LINKS_INSTANCE, PLUGIN_ID } from "./HomepageCard";
 import { SKIPPED_TYPES, widgetType } from "./widgets";
 import { t } from "@/i18n";
 
-/** One Home card per Homepage widget, then the plugin's service links. */
+/** One Home card per Homepage widget, then the service links. */
 export async function homepageInstances(ctx: FeatureContext) {
   if (!ctx.client) return [];
   const items = await cachedItems(ctx.client);
@@ -38,7 +38,7 @@ export const homepageFeature: FeatureDef = {
     {
       id: "homepage",
       title: t("homepage.register.homepage"),
-      icon: LayoutGrid,
+      icon: AppsIcon,
       order: 60,
       instances: homepageInstances,
       component: HomepageCard,

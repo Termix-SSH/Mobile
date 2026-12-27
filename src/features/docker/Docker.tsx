@@ -1,42 +1,47 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { ScrollView, RefreshControl } from "react-native";
+import { Spinner } from "@/ui/Spinner";
 import {
-  View,
-  ScrollView,
-  Pressable,
-  RefreshControl,
-  ActivityIndicator,
-} from "react-native";
-import {
-  Container as ContainerIcon,
-  Search,
-  RefreshCw,
-  Play,
-  Square,
-  RotateCcw,
-  Pause,
-  Trash2,
-  MoreVertical,
-  ShieldCheck,
-} from "lucide-react-native";
+  ContainerIcon,
+  SyncIcon,
+  PlayIcon,
+  SquareIcon,
+  PauseIcon,
+  TrashIcon,
+  ShieldCheckIcon,
+} from "@/ui/icons";
 import {
   SSHHost,
   DockerContainer,
   DockerContainerAction,
   SessionAuthOverrides,
 } from "@/types";
-import { Text, Input, Badge, Tabs, Button, useConfirm } from "@/ui";
+import {
+  ActionRow,
+  Badge,
+  Button,
+  List,
+  ListGroup,
+  ListRow,
+  SearchBox,
+  Segmented,
+  Tabs,
+  useConfirm,
+  type MenuItem,
+} from "@/ui";
+import { useBottomInset } from "@/ui/bottom-inset";
 import { useThemeColor } from "@/contexts/ThemeContext";
+import { SPACE } from "@/constants/tokens";
 import { toast } from "@/utils/toast";
 import { useExecTarget, usePoll, type ExecRunner } from "@/core/exec";
 import {
   SessionFrame,
   useSessionConnect,
   AuthDialogs,
-  ContextSheet,
   ExecGate,
-  type ContextAction,
 } from "@/screens/sessions/shared";
 import { useSessionClient } from "@/core/accounts/session";
+import { cleanName, isRunning, stateLabel } from "./container";
 import { ContainerDetail } from "./ContainerDetail";
 import { StacksView } from "./StacksView";
 import { createLocalDockerBackend } from "./backend/local";
@@ -45,6 +50,7 @@ import { hostStacksOn } from "./backend/stacks-setting";
 import type { DockerBackend, DockerCheck } from "./backend/types";
 import { deviceWord } from "@/utils/device-word";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 interface DockerProps {
   host: SSHHost;
@@ -53,17 +59,6 @@ interface DockerProps {
 
 type StatusFilter = "all" | "running" | "stopped";
 type Section = "containers" | "stacks";
-
-export function isRunning(c: DockerContainer): boolean {
-  return /^up|running/i.test(c.state || c.status || "");
-}
-
-export function cleanName(name: string): string {
-  return name.startsWith("/") ? name.slice(1) : name;
-}
-
-const errorText = (e: unknown, fallback: string) =>
-  e instanceof Error && e.message ? e.message : fallback;
 
 /** Docker for a host: over the phone's SSH, or the server's Docker plugin. */
 export function Docker({ host, isVisible }: DockerProps) {
@@ -202,6 +197,7 @@ export function DockerView({
   onUseSudo?: () => void;
 }) {
   const color = useThemeColor();
+  const bottom = useBottomInset();
   const confirm = useConfirm();
   const [section, setSection] = useState<Section>("containers");
   const [check, setCheck] = useState<DockerCheck | null>(null);
@@ -211,8 +207,8 @@ export function DockerView({
   const [refreshing, setRefreshing] = useState(false);
   const [query, setQuery] = useState("");
   const [statusFilter, setStatusFilter] = useState<StatusFilter>("all");
-  const [selected, setSelected] = useState<DockerContainer | null>(null);
-  const [menuFor, setMenuFor] = useState<DockerContainer | null>(null);
+  const [openId, setOpenId] = useState<string | null>(null);
+  const selected = containers.find((c) => c.id === openId);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [stacksOn, setStacksOn] = useState(false);
 
@@ -231,6 +227,8 @@ export function DockerView({
     };
   }, [backend]);
 
+  const failing = useRef(false);
+
   const load = useCallback(
     async (signal?: AbortSignal) => {
       try {
@@ -242,10 +240,16 @@ export function DockerView({
           if (!current.available) return;
         }
         setContainers(await backend.containers(signal));
+        failing.current = false;
       } catch (e) {
         if (signal?.aborted) return;
-        if (!check) setCheckError(errorText(e, t("docker.dockerDidNotAnswer")));
-        else toast.error(errorText(e, t("docker.failedToLoadContainers")));
+        if (!check) {
+          setCheckError(toUserMessage(e, t("docker.dockerDidNotAnswer")));
+        } else if (!signal || !failing.current) {
+          // Polling says it once, not every five seconds.
+          failing.current = true;
+          toast.error(toUserMessage(e, t("docker.failedToLoadContainers")));
+        }
       } finally {
         if (!signal?.aborted) setLoaded(true);
       }
@@ -293,7 +297,7 @@ export function DockerView({
         await load();
         return true;
       } catch (e) {
-        toast.error(errorText(e, t("docker.failedTo", { action })));
+        toast.error(toUserMessage(e, t("docker.failedTo", { action })));
         return false;
       } finally {
         setBusyId(null);
@@ -321,13 +325,15 @@ export function DockerView({
       <ContainerDetail
         backend={backend}
         container={selected}
-        onBack={() => setSelected(null)}
+        onBack={() => setOpenId(null)}
         onAction={runAction}
       />
     );
   }
 
   const unavailable = check && !check.available;
+  const needsSudo =
+    unavailable && check?.code === "PERMISSION_DENIED" && !!onUseSudo;
   const frameStatus = !loaded
     ? "loading"
     : checkError
@@ -338,191 +344,165 @@ export function DockerView({
           ? "empty"
           : "ready";
 
+  const listed = loaded && !unavailable && !checkError;
+
   return (
-    <>
-      <SessionFrame
-        title={host.name}
-        subtitle={
-          backend.via === "local"
-            ? t("docker.dockerThis", { deviceWord })
-            : t("docker.docker")
-        }
-        status={frameStatus}
-        loadingLabel={t("docker.lookingForDocker")}
-        errorMessage={checkError}
-        onRetry={checkError ? () => void refresh() : undefined}
-        emptyMessage={
-          unavailable
-            ? (check?.error ?? t("docker.dockerIsNotAvailableOn"))
-            : containers.length === 0
-              ? t("docker.noContainersFound")
-              : t("docker.noContainersMatchYourFilters")
-        }
-        emptyIcon={
-          unavailable && check?.code === "PERMISSION_DENIED" && onUseSudo ? (
-            <View className="items-center gap-3">
-              <ShieldCheck size={32} color={color("muted-foreground")} />
-              <Button size="sm" onPress={onUseSudo}>
-                {t("docker.useSudo")}
-              </Button>
-            </View>
-          ) : (
-            <ContainerIcon size={32} color={color("muted-foreground")} />
-          )
-        }
-        headerActions={
-          <Pressable
-            accessibilityRole="button"
-            accessibilityLabel={t("docker.refresh")}
-            onPress={refresh}
-            disabled={refreshing}
-            hitSlop={8}
-            className={`p-1.5 ${refreshing ? "opacity-40" : "active:bg-muted/40"}`}
-          >
-            {refreshing ? (
-              <ActivityIndicator size="small" color={color("accent-brand")} />
-            ) : (
-              <RefreshCw size={16} color={color("muted-foreground")} />
-            )}
-          </Pressable>
-        }
-        toolbar={
-          loaded && !unavailable && !checkError ? (
-            // The last strip's border sits on the frame's own bottom border.
-            <View style={{ marginBottom: -1 }}>
-              {stacksOn ? (
-                <Tabs<Section>
-                  value={section}
-                  onChange={setSection}
-                  options={[
-                    { id: "containers", label: t("docker.containers") },
-                    { id: "stacks", label: t("docker.stacks") },
-                  ]}
-                />
-              ) : null}
-              {section === "containers" ? (
-                <>
-                  <View className="px-3 py-2.5">
-                    <Input
-                      value={query}
-                      onChangeText={setQuery}
-                      placeholder={t("docker.searchContainers")}
-                      autoCapitalize="none"
-                      autoCorrect={false}
-                      leading={
-                        <Search size={15} color={color("muted-foreground")} />
-                      }
-                    />
-                  </View>
-                  <Tabs<StatusFilter>
+    <SessionFrame
+      title={host.name}
+      subtitle={
+        backend.via === "local"
+          ? t("docker.dockerThis", { deviceWord })
+          : t("docker.docker")
+      }
+      status={frameStatus}
+      loadingLabel={t("docker.lookingForDocker")}
+      errorMessage={checkError}
+      onRetry={checkError ? () => void refresh() : undefined}
+      emptyMessage={
+        unavailable
+          ? (check?.error ?? t("docker.dockerIsNotAvailableOn"))
+          : containers.length === 0
+            ? t("docker.noContainersFound")
+            : t("docker.noContainersMatchYourFilters")
+      }
+      emptyIcon={needsSudo ? ShieldCheckIcon : ContainerIcon}
+      emptyAction={
+        needsSudo ? (
+          <Button onPress={onUseSudo}>{t("docker.useSudo")}</Button>
+        ) : undefined
+      }
+      toolbar={
+        listed ? (
+          <>
+            {stacksOn ? (
+              <Tabs<Section>
+                value={section}
+                onChange={setSection}
+                options={[
+                  { id: "containers", label: t("docker.containers") },
+                  { id: "stacks", label: t("docker.stacks") },
+                ]}
+              />
+            ) : null}
+            {section === "containers" ? (
+              <>
+                <ActionRow fit>
+                  <Button
+                    variant="normal"
+                    icon={<SyncIcon />}
+                    loading={refreshing}
+                    onPress={() => void refresh()}
+                  >
+                    {t("docker.refresh")}
+                  </Button>
+                  <SearchBox
+                    value={query}
+                    onChangeText={setQuery}
+                    placeholder={t("docker.searchContainers")}
+                    containerClassName="min-w-0 flex-1"
+                  />
+                </ActionRow>
+                <ActionRow fit>
+                  <Segmented<StatusFilter>
                     value={statusFilter}
                     onChange={setStatusFilter}
+                    accessibilityLabel={t("docker.filter")}
+                    className="flex-1"
                     options={[
-                      { id: "all", label: t("docker.all") },
-                      { id: "running", label: t("docker.running") },
-                      { id: "stopped", label: t("docker.stopped") },
+                      { value: "all", label: t("docker.all") },
+                      { value: "running", label: t("docker.running") },
+                      { value: "stopped", label: t("docker.stopped") },
                     ]}
                   />
-                </>
-              ) : null}
-            </View>
-          ) : undefined
-        }
-      >
-        {section === "stacks" && stacksOn ? (
-          <StacksView backend={backend} />
-        ) : (
-          <ScrollView
-            className="flex-1"
-            contentContainerStyle={{
-              flexGrow: 1,
-              padding: 12,
-              gap: 8,
-              paddingBottom: 24,
-            }}
-            refreshControl={
-              <RefreshControl
-                refreshing={refreshing}
-                tintColor={color("muted-foreground")}
-                colors={[color("muted-foreground")]}
-                onRefresh={refresh}
-              />
-            }
-          >
+                </ActionRow>
+              </>
+            ) : null}
+          </>
+        ) : undefined
+      }
+    >
+      {section === "stacks" && stacksOn ? (
+        <StacksView backend={backend} />
+      ) : (
+        <ScrollView
+          className="flex-1"
+          contentContainerClassName="p-3"
+          contentContainerStyle={{ paddingBottom: bottom + SPACE[3] }}
+          refreshControl={
+            <RefreshControl
+              refreshing={refreshing}
+              tintColor={color("fg-dim")}
+              colors={[color("fg-dim")]}
+              onRefresh={refresh}
+            />
+          }
+        >
+          <List>
+            <ListGroup count={filtered.length}>
+              {t("docker.containers")}
+            </ListGroup>
             {filtered.map((c) => (
               <ContainerRow
                 key={c.id}
                 container={c}
                 busy={busyId === c.id}
-                onPress={() => setSelected(c)}
-                onMenu={() => setMenuFor(c)}
+                onPress={() => setOpenId(c.id)}
+                onAction={(a) => void runAction(c, a)}
               />
             ))}
-          </ScrollView>
-        )}
-      </SessionFrame>
-
-      <ContextSheet
-        visible={menuFor !== null}
-        onClose={() => setMenuFor(null)}
-        title={menuFor ? cleanName(menuFor.name) : undefined}
-        subtitle={menuFor?.image}
-        actions={buildActions(menuFor, color, (c, a) => void runAction(c, a))}
-      />
-    </>
+          </List>
+        </ScrollView>
+      )}
+    </SessionFrame>
   );
 }
 
-function buildActions(
-  c: DockerContainer | null,
-  color: ReturnType<typeof useThemeColor>,
-  run: (c: DockerContainer, a: DockerContainerAction) => void,
-): (ContextAction | null)[] {
-  if (!c) return [];
+/** What the row menu of a container offers in its current state. */
+function containerMenu(
+  c: DockerContainer,
+  run: (a: DockerContainerAction) => void,
+): MenuItem[] {
   const running = isRunning(c);
-  const fg = color("foreground");
   return [
     running
-      ? null
-      : {
-          key: "start",
-          icon: <Play size={18} color={color("accent-brand")} />,
-          label: t("docker.start"),
-          onPress: () => run(c, "start"),
-        },
-    running
       ? {
-          key: "stop",
-          icon: <Square size={18} color={fg} />,
+          id: "stop",
+          icon: SquareIcon,
           label: t("docker.stop2"),
-          onPress: () => run(c, "stop"),
+          onPress: () => run("stop"),
         }
-      : null,
+      : {
+          id: "start",
+          icon: PlayIcon,
+          label: t("docker.start"),
+          onPress: () => run("start"),
+        },
     {
-      key: "restart",
-      icon: <RotateCcw size={18} color={fg} />,
+      id: "restart",
+      icon: SyncIcon,
       label: t("docker.restart"),
-      onPress: () => run(c, "restart"),
+      onPress: () => run("restart"),
     },
     running
       ? {
-          key: "pause",
-          icon: <Pause size={18} color={fg} />,
+          id: "pause",
+          icon: PauseIcon,
           label: t("docker.pause"),
-          onPress: () => run(c, "pause"),
+          onPress: () => run("pause"),
         }
       : {
-          key: "unpause",
-          icon: <Play size={18} color={fg} />,
+          id: "unpause",
+          icon: PlayIcon,
           label: t("docker.unpause"),
-          onPress: () => run(c, "unpause"),
+          onPress: () => run("unpause"),
         },
     {
-      key: "remove",
-      icon: <Trash2 size={18} color={color("destructive")} />,
+      id: "remove",
+      icon: TrashIcon,
       label: t("docker.remove2"),
       destructive: true,
-      onPress: () => run(c, "remove"),
+      separated: true,
+      onPress: () => run("remove"),
     },
   ];
 }
@@ -531,61 +511,31 @@ function ContainerRow({
   container,
   busy,
   onPress,
-  onMenu,
+  onAction,
 }: {
   container: DockerContainer;
   busy: boolean;
   onPress: () => void;
-  onMenu: () => void;
+  onAction: (a: DockerContainerAction) => void;
 }) {
-  const color = useThemeColor();
   const running = isRunning(container);
   return (
-    <Pressable
-      onPress={onPress}
-      onLongPress={onMenu}
-      className="border border-border bg-card px-3 py-3 active:bg-muted/30"
-    >
-      <View className="flex-row items-center gap-2.5">
-        <View
-          style={{
-            backgroundColor: running
-              ? color("success")
-              : color("muted-foreground", 0.4),
-          }}
-          className="h-2.5 w-2.5 rounded-full"
-        />
-        <ContainerIcon size={15} color={color("muted-foreground")} />
-        <View className="min-w-0 flex-1">
-          <Text
-            weight="medium"
-            className="text-sm text-foreground"
-            numberOfLines={1}
-          >
-            {cleanName(container.name)}
-          </Text>
-          <Text className="text-[10px] text-muted-foreground" numberOfLines={1}>
-            {container.image}
-          </Text>
-        </View>
-        {busy ? (
-          <ActivityIndicator size="small" color={color("accent-brand")} />
+    <ListRow
+      title={cleanName(container.name)}
+      meta={container.image}
+      tone={running ? "ok" : "off"}
+      trailing={
+        busy ? (
+          <Spinner size="small" />
         ) : (
-          <Badge variant={running ? "success" : "muted"}>
-            {running ? "running" : container.state || "stopped"}
+          <Badge variant={running ? "ok" : "neutral"}>
+            {stateLabel(container)}
           </Badge>
-        )}
-        <Pressable
-          accessibilityRole="button"
-          accessibilityLabel={t("docker.moreActions")}
-          onPress={onMenu}
-          hitSlop={8}
-          disabled={busy}
-          className="pl-1"
-        >
-          <MoreVertical size={16} color={color("muted-foreground")} />
-        </Pressable>
-      </View>
-    </Pressable>
+        )
+      }
+      menu={busy ? undefined : containerMenu(container, onAction)}
+      menuLabel={t("docker.moreActions")}
+      onPress={onPress}
+    />
   );
 }

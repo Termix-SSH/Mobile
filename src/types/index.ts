@@ -79,6 +79,10 @@ export interface SSHHost {
   enableRdp?: boolean;
   enableVnc?: boolean;
   enableTelnet?: boolean;
+  /** Files through the server, 27.1+. */
+  enableFtp?: boolean;
+  enableWebdav?: boolean;
+  enableSmb?: boolean;
   enableDocker?: boolean;
   enableServices?: boolean;
   sshPort?: number;
@@ -136,7 +140,7 @@ export interface SSHHostData {
   pin?: boolean;
   authType: AuthType;
   password?: string;
-  key?: File | null;
+  key?: string | null;
   keyPassword?: string;
   keyType?: string;
   /** Undefined keeps the saved one, an empty string clears it. */
@@ -160,6 +164,10 @@ export interface SSHHostData {
   enableRdp?: boolean;
   enableVnc?: boolean;
   enableTelnet?: boolean;
+  /** Files through the server, 27.1+. */
+  enableFtp?: boolean;
+  enableWebdav?: boolean;
+  enableSmb?: boolean;
   enableDocker?: boolean;
   enableServices?: boolean;
   notes?: string;
@@ -168,6 +176,11 @@ export interface SSHHostData {
   macAddress?: string;
   /** Plugin host settings the editor changed directly, by plugin id. */
   pluginSettingsPatch?: Record<string, Record<string, unknown>>;
+  /** FTP, WebDAV and SMB logins the editor changed, by protocol. */
+  fileLogins?: Record<
+    string,
+    { authType: string; username: string; password: string }
+  >;
   /** Vault plugin profile for hosts that sign in with Vault. */
   vaultProfileId?: number | null;
   rdpUser?: string;
@@ -354,19 +367,6 @@ export interface Tab {
   dirty?: boolean;
 }
 
-export interface FileManagerFile {
-  name: string;
-  path: string;
-  type?: "file" | "directory";
-  isSSH?: boolean;
-  sshSessionId?: string;
-}
-
-export interface FileManagerShortcut {
-  name: string;
-  path: string;
-}
-
 // ============================================================================
 // TERMINAL CONFIGURATION TYPES
 // ============================================================================
@@ -418,6 +418,7 @@ export interface TerminalConfig {
   autoReconnect?: boolean;
   keepOpenOnExit?: boolean;
   autoTmux?: boolean;
+  autoTmuxAskWhenOne?: boolean;
   passwordPromptAutoFill?: boolean;
   enableCommandHistory?: boolean;
 }
@@ -488,6 +489,8 @@ export type AuthType =
   | "tailscale"
   // Sign ins the linked server runs in a browser.
   | "opkssh"
+  | "ssh-cert"
+  // Before 27.1, now both part of ssh-cert.
   | "stepca"
   | "vault";
 
@@ -522,32 +525,6 @@ export interface SnippetFolder {
   icon?: string;
   createdAt: string;
   updatedAt: string;
-}
-
-// ============================================================================
-// UTILITY TYPES
-// ============================================================================
-
-export type Optional<T, K extends keyof T> = Omit<T, K> & Partial<Pick<T, K>>;
-
-// ============================================================================
-// DATABASE EXPORT/IMPORT TYPES
-// ============================================================================
-
-export interface ExportSummary {
-  sshHostsImported: number;
-  sshCredentialsImported: number;
-  fileManagerItemsImported: number;
-  dismissedAlertsImported: number;
-  credentialUsageImported: number;
-  settingsImported: number;
-  skippedItems: number;
-  errors: string[];
-}
-
-export interface ImportResult {
-  success: boolean;
-  summary: ExportSummary;
 }
 
 // ============================================================================
@@ -845,24 +822,8 @@ export interface UserInfo {
   data_unlocked: boolean;
 }
 
-export interface UserCount {
-  count: number;
-}
-
 export interface OIDCAuthorize {
   auth_url: string;
-}
-
-// ============================================================================
-// FILE MANAGER OPERATION TYPES
-// ============================================================================
-
-export interface FileManagerOperation {
-  name: string;
-  path: string;
-  isSSH: boolean;
-  sshSessionId?: string;
-  hostId: number;
 }
 
 // ============================================================================

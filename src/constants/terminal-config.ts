@@ -28,3 +28,21 @@ export const MOBILE_DEFAULT_TERMINAL_CONFIG: Partial<TerminalConfig> = {
   optionAsMeta: false,
   doubleTapTab: false,
 };
+
+/**
+ * What a host's terminal look is on the server until someone sets it. A host
+ * value equal to one of these means the host never set it, so the phone's own
+ * setting is used instead.
+ */
+export const HOST_LOOK_DEFAULTS = {
+  theme: "termix",
+  cursorBlink: true,
+  cursorStyle: "bar",
+  fontSize: 14,
+  fontFamily: "Caskaydia Cove Nerd Font Mono",
+  scrollback: 10000,
+  letterSpacing: 0,
+  lineHeight: 1,
+  bellStyle: "none",
+  customThemeColors: null,
+} as const;

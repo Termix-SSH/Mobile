@@ -1,13 +1,14 @@
 import { useEffect, useState } from "react";
-import { View } from "react-native";
 import type { AccountClient } from "@/core/api/AccountClient";
 import {
   biometricName,
   clearSavedLogin,
   hasSavedLogin,
 } from "@/core/accounts/saved-login";
-import { FakeSwitch, SettingRow, Text } from "@/ui";
+import { SectionCard, SettingRow, Switch } from "@/ui";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
+import { toast } from "@/utils/toast";
 
 /** Shows the saved Face ID sign in for a server, with a switch to drop it. */
 export function SavedLoginRow({ client }: { client: AccountClient }) {
@@ -27,29 +28,23 @@ export function SavedLoginRow({ client }: { client: AccountClient }) {
 
   if (!name) return null;
   return (
-    <>
-      <View className="mb-2 mt-6">
-        <Text weight="medium" className="text-sm text-foreground">
-          {t("accounts.savedLoginRow.signIn")}
-        </Text>
-      </View>
-      <View className="border border-border bg-card px-3">
-        <SettingRow
-          label={t("accounts.savedLoginRow.signInWith", { name })}
-          description={t("accounts.savedLoginRow.whenThisServerSignsYou")}
-          last
-        >
-          <FakeSwitch
-            checked
-            onChange={() => {
-              void clearSavedLogin(client).then(() => setName(null));
-            }}
-            accessibilityLabel={t("accounts.savedLoginRow.signInWith", {
-              name,
-            })}
-          />
-        </SettingRow>
-      </View>
-    </>
+    <SectionCard title={t("accounts.savedLoginRow.signIn")}>
+      <SettingRow
+        label={t("accounts.savedLoginRow.signInWith", { name })}
+        description={t("accounts.savedLoginRow.whenThisServerSignsYou")}
+      >
+        <Switch
+          checked
+          onChange={() => {
+            void clearSavedLogin(client)
+              .then(() => setName(null))
+              .catch((e) => toast.error(toUserMessage(e)));
+          }}
+          accessibilityLabel={t("accounts.savedLoginRow.signInWith", {
+            name,
+          })}
+        />
+      </SettingRow>
+    </SectionCard>
   );
 }

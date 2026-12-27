@@ -129,14 +129,18 @@ export function customKey(
 export function describeAction(action: KeyAction): string {
   switch (action.type) {
     case "key":
-      return `Key ${action.name}`;
+      return t("terminal.keys.edit.key", { name: action.name });
     case "text":
-      return `Types ${JSON.stringify(action.text)}`;
+      return t("terminal.keys.edit.types", {
+        text: JSON.stringify(action.text),
+      });
     case "ctrl":
       return `Ctrl+${action.char.toUpperCase()}`;
     case "raw":
       return action.data.endsWith("\r")
-        ? `Runs ${JSON.stringify(action.data.slice(0, -1))}`
+        ? t("terminal.keys.edit.runs", {
+            text: JSON.stringify(action.data.slice(0, -1)),
+          })
         : t("terminal.keys.edit.sendsAKeyCode");
     case "modifier":
       return t("terminal.keys.edit.stickyModifier");

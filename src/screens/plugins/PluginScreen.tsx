@@ -1,12 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { BackHandler, Pressable, View } from "react-native";
+import { BackHandler, View } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Blocks, RotateCw } from "lucide-react-native";
+import { useBottomInset } from "@/ui/bottom-inset";
+import { PackageIcon, SyncIcon } from "@/ui/icons";
 import { useAccounts, useClient } from "@/core/accounts";
 import { features } from "@/core/features";
 import type { FrameViewTarget, ShellCall } from "@/core/plugins/frame-protocol";
-import { unavailableText } from "@/core/plugins/support";
+import { unavailableText } from "@/core/plugins/list";
 import { framePlugin, viewLabel } from "@/core/plugins/webview";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useTerminalSessions } from "@/contexts/TerminalSessionsContext";
@@ -17,7 +17,8 @@ import {
   type PluginWebViewHandle,
 } from "@/features/plugin-webview/PluginWebView";
 import { handleShellCall } from "@/features/plugin-webview/shell";
-import { EmptyState, Text } from "@/ui";
+import { SPACE } from "@/constants/tokens";
+import { EmptyState, IconButton, Text } from "@/ui";
 import { hasPluginSettings, PluginSettingsView } from "./PluginSettingsView";
 import { Screen } from "@/components/Screen";
 import { openTab } from "@/screens/shell/navigate";
@@ -29,9 +30,11 @@ export default function PluginScreen() {
     pluginId: string;
     view?: string;
     account?: string;
+    /** Opens its settings, for a plugin that has pages too. */
+    settings?: string;
   }>();
   const router = useRouter();
-  const insets = useSafeAreaInsets();
+  const bottomInset = useBottomInset();
   const color = useThemeColor();
   const { active } = useAccounts();
   const client = useClient(params.account ?? active.id);
@@ -59,10 +62,16 @@ export default function PluginScreen() {
   const view = target ?? (first ? { view: first.view } : null);
   const shown = plugin?.views.find((v) => v.view === view?.view);
 
+  // A page the plugin opened from its own goes back to where it started.
+  const opened = target !== null;
   const close = useCallback(() => {
+    if (opened) {
+      setTarget(null);
+      return;
+    }
     if (router.canGoBack()) router.back();
     else openTab("/(tabs)/home");
-  }, [router]);
+  }, [router, opened]);
 
   useEffect(() => {
     let handling = false;
@@ -96,7 +105,7 @@ export default function PluginScreen() {
     [client, plugin, navigateToSessions, close],
   );
 
-  const muted = color("muted-foreground");
+  const muted = color("fg-dim");
 
   return (
     <Screen
@@ -105,36 +114,35 @@ export default function PluginScreen() {
         <View className="flex-row items-center gap-2">
           <PluginIcon
             name={shown?.icon ?? plugin?.icon}
-            size={16}
+            size={SPACE[4]}
             color={muted}
           />
           <Text
-            weight="bold"
-            className="min-w-0 flex-1 text-title text-foreground"
+            weight="strong"
+            className="min-w-0 flex-1 text-large"
             numberOfLines={1}
           >
-            {plugin && shown
+            {plugin && shown && !params.settings
               ? viewLabel(plugin, shown)
               : (plugin?.name ?? entry?.name ?? "")}
           </Text>
         </View>
       }
       headerRight={
-        plugin ? (
-          <Pressable
+        plugin && !params.settings ? (
+          <IconButton
+            icon={SyncIcon}
+            label={t("plugins.pluginScreen.reload")}
             onPress={() => web.current?.reload()}
-            hitSlop={8}
-            accessibilityRole="button"
-            accessibilityLabel={t("plugins.pluginScreen.reload")}
-            className="h-9 w-9 items-center justify-center"
-          >
-            <RotateCw size={18} color={muted} />
-          </Pressable>
+          />
         ) : undefined
       }
     >
-      <View className="flex-1" style={{ paddingBottom: insets.bottom }}>
-        {client && !plugin && entry && hasPluginSettings(entry) ? (
+      <View className="flex-1" style={{ paddingBottom: bottomInset }}>
+        {client &&
+        entry &&
+        (!plugin || params.settings) &&
+        hasPluginSettings(entry) ? (
           <PluginSettingsView client={client} entry={entry} />
         ) : client && plugin && view ? (
           <PluginWebView
@@ -147,7 +155,7 @@ export default function PluginScreen() {
         ) : (
           <EmptyState
             className="flex-1"
-            icon={Blocks}
+            icon={PackageIcon}
             title={missing.title}
             hint={missing.hint}
           />

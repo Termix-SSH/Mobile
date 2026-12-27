@@ -1,14 +1,22 @@
 import { useCallback, useEffect, useState } from "react";
-import { ActivityIndicator, ScrollView, View } from "react-native";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { Play, Server as ServerIcon } from "lucide-react-native";
+import { PlayIcon, ServerIcon } from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
-import { Sheet, SheetRow, Text } from "@/ui";
+import {
+  EmptyState,
+  LoadingState,
+  LongRows,
+  Sheet,
+  SheetBody,
+  SheetRow,
+  Spinner,
+  Text,
+} from "@/ui";
 import { toast } from "@/utils/toast";
 import { systemLogger } from "@/core/log/logger";
 import type { SSHHost, Snippet } from "@/types";
-import { accounts, api } from "@/core/accounts";
-import { serverHostId, serverSnippetId } from "@/core/sync";
+import { accountBackend, runOnHost } from "@/features/snippets/run-hosts";
+import { hasSnippetInputs } from "@/features/snippets/variables";
 import { useRepositories } from "@/core/data/hooks";
 import { t } from "@/i18n";
 
@@ -80,51 +88,31 @@ export function RunSnippetSheet({ snippet, onClose }: RunSnippetSheetProps) {
     async (host: SSHHost) => {
       if (!snippet || runningHostId !== null) return;
 
-      setRunningHostId(host.id);
-      try {
-        // The phone's copy has its own ids; the server runs by its own.
-        const accountId = accounts.active().id;
-        const result = await api().snippets.executeSnippet(
-          await serverSnippetId(accountId, snippet),
-          await serverHostId(accountId, host),
-        );
-        AsyncStorage.setItem(LAST_HOST_KEY, String(host.id)).catch(() => {});
-
-        if (result?.success === false) {
-          toast.error(
-            result.error ||
-              t("widgets.runSnippetSheet.failedOn", {
-                name: snippet.name,
-                name2: host.name,
-              }),
-          );
-        } else {
-          // Show the first line of output when there is any - a bare "ran it"
-          // leaves the user guessing whether anything happened.
-          const preview = (result?.output ?? "").trim().split("\n")[0];
-          toast.success(
-            preview
-              ? t("widgets.runSnippetSheet.on", {
-                  name: snippet.name,
-                  name2: host.name,
-                  value: preview.slice(0, 80),
-                })
-              : t("widgets.runSnippetSheet.ranOn", {
-                  name: snippet.name,
-                  name2: host.name,
-                }),
-          );
-        }
-        onClose();
-      } catch (error) {
-        const message =
-          error instanceof Error
-            ? error.message
-            : t("widgets.runSnippetSheet.failedToRunSnippet");
-        toast.error(message);
-      } finally {
-        setRunningHostId(null);
+      if (hasSnippetInputs(snippet.content ?? "")) {
+        toast.error(t("widgets.systemRequests.asksForValues"));
+        return;
       }
+      setRunningHostId(host.id);
+      const names = { name: snippet.name, name2: host.name || host.ip };
+      const result = await runOnHost(accountBackend(null), snippet, host);
+      setRunningHostId(null);
+      if (!result.ok) {
+        toast.error(
+          result.error || t("widgets.runSnippetSheet.failedOn", names),
+        );
+        // It never started, so another host can be picked.
+        if (!result.via) return;
+      } else {
+        // The first line of output, so it is clear something happened.
+        const preview = result.output.trim().split("\n")[0].slice(0, 80);
+        toast.success(
+          preview
+            ? t("widgets.runSnippetSheet.on", { ...names, value: preview })
+            : t("widgets.runSnippetSheet.ranOn", names),
+        );
+      }
+      AsyncStorage.setItem(LAST_HOST_KEY, String(host.id)).catch(() => {});
+      onClose();
     },
     [snippet, runningHostId, onClose],
   );
@@ -138,6 +126,7 @@ export function RunSnippetSheet({ snippet, onClose }: RunSnippetSheetProps) {
 
   return (
     <Sheet
+      scroll
       visible={visible}
       onClose={runningHostId === null ? onClose : () => {}}
       title={
@@ -147,62 +136,50 @@ export function RunSnippetSheet({ snippet, onClose }: RunSnippetSheetProps) {
       }
     >
       {snippet?.content ? (
-        <View className="border-b border-border bg-card px-4 py-2.5">
+        <SheetBody>
           <Text
-            className="text-[11px] text-muted-foreground"
+            className="font-mono text-small text-fg-dim"
             numberOfLines={2}
             ellipsizeMode="tail"
           >
             {snippet.content.trim()}
           </Text>
-        </View>
+        </SheetBody>
       ) : null}
 
       {loading ? (
-        <View className="items-center gap-2 py-8">
-          <ActivityIndicator color={color("accent-brand")} />
-          <Text className="text-xs text-muted-foreground">
-            {t("widgets.runSnippetSheet.loadingHosts")}
-          </Text>
-        </View>
+        <LoadingState label={t("widgets.runSnippetSheet.loadingHosts")} />
       ) : ordered.length === 0 ? (
-        <View className="items-center gap-1 px-4 py-8">
-          <Text weight="medium" className="text-sm text-foreground">
-            {t("widgets.runSnippetSheet.noHostsAvailable")}
-          </Text>
-          <Text className="text-center text-[11px] text-muted-foreground">
-            {t("widgets.runSnippetSheet.addAHostInTermix")}
-          </Text>
-        </View>
+        <EmptyState
+          icon={ServerIcon}
+          title={t("widgets.runSnippetSheet.noHostsAvailable")}
+          hint={t("widgets.runSnippetSheet.addAHostInTermix")}
+        />
       ) : (
-        <ScrollView style={{ maxHeight: 340 }}>
-          {ordered.map((host) => (
+        <LongRows items={ordered}>
+          {(host) => (
             <SheetRow
-              key={host.id}
               icon={
                 runningHostId === host.id ? (
-                  <ActivityIndicator
-                    size="small"
-                    color={color("accent-brand")}
-                  />
+                  <Spinner size="small" />
                 ) : host.id === lastHostId ? (
-                  <Play size={16} color={color("accent-brand")} />
+                  <PlayIcon color={color("accent")} />
                 ) : (
-                  <ServerIcon size={16} color={color("muted-foreground")} />
+                  <ServerIcon color={color("fg-dim")} />
                 )
               }
               label={host.name || host.ip}
               onPress={() => run(host)}
               trailing={
-                <Text className="text-[10px] text-muted-foreground">
+                <Text className="text-small text-fg-dim">
                   {host.id === lastHostId
                     ? t("widgets.runSnippetSheet.lastUsed")
                     : host.ip}
                 </Text>
               }
             />
-          ))}
-        </ScrollView>
+          )}
+        </LongRows>
       )}
     </Sheet>
   );

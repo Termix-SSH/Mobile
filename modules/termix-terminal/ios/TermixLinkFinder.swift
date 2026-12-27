@@ -3,12 +3,36 @@ import Foundation
 /// Finds a web address under a tapped column. Same rules as LinkFinder.kt on Android.
 enum TermixLinkFinder {
   private static let pattern = try? NSRegularExpression(
-    pattern: #"(?:https?|ftp)://[^\s<>"'`{}|\\^]+|www\.[^\s<>"'`{}|\\^]+"#,
+    pattern: #"(?:https?|ftp)://[^\s<>"'`{}|\\^\u2500-\u259F]+|www\.[^\s<>"'`{}|\\^\u2500-\u259F]+"#,
     options: [.caseInsensitive]
   )
 
   // Punctuation that usually ends a sentence, not the address.
   private static let trailing = Set(".,;:!?'\")]}>")
+
+  /// `find` on the screen, where a long address goes on over the rows below.
+  static func find(rows: [String], row: Int, column: Int, columns: Int) -> String? {
+    guard rows.indices.contains(row) else { return nil }
+    var first = row
+    while first > 0, continues(rows[first - 1], rows[first], columns) { first -= 1 }
+    var last = row
+    while last + 1 < rows.count, continues(rows[last], rows[last + 1], columns) { last += 1 }
+    let before = rows[first ..< row].reduce(0) { $0 + width($1) }
+    return find(line: rows[first ... last].joined(), column: before + column)
+  }
+
+  // A row filled to its last column goes on in the next one, unless a new address starts there.
+  private static func continues(_ row: String, _ next: String, _ columns: Int) -> Bool {
+    guard columns > 0, width(row) >= columns, let end = row.last, let start = next.first,
+          !end.isWhitespace, !start.isWhitespace
+    else { return false }
+    let lower = next.lowercased()
+    return !["http://", "https://", "ftp://", "www."].contains { lower.hasPrefix($0) }
+  }
+
+  private static func width(_ line: String) -> Int {
+    line.reduce(0) { $0 + (isWide($1) ? 2 : 1) }
+  }
 
   static func find(line: String, column: Int) -> String? {
     guard let pattern else { return nil }

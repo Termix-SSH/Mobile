@@ -1,16 +1,22 @@
 import { createElement } from "react";
-import * as Lucide from "lucide-react-native";
-import { Blocks, type LucideIcon } from "lucide-react-native";
+import type { LucideIcon } from "lucide-react-native";
+import { LUCIDE_ICONS } from "./lucide-icons";
 
-const NOT_ICONS = new Set(["Icon", "LucideProvider", "createLucideIcon"]);
+function load(name: string): LucideIcon | undefined {
+  if (!Object.prototype.hasOwnProperty.call(LUCIDE_ICONS, name)) return;
+  const loaded = LUCIDE_ICONS[name]() as { default?: LucideIcon };
+  return loaded.default ?? (loaded as unknown as LucideIcon);
+}
 
-/** The Lucide icon a plugin's manifest names, or a plain block. */
+/**
+ * The Lucide icon a plugin's manifest names, or a plain block. Only that one
+ * icon is loaded.
+ */
 export function pluginIcon(name: string | undefined): LucideIcon {
-  if (!name || NOT_ICONS.has(name)) return Blocks;
-  return (
-    (Lucide as unknown as Record<string, LucideIcon | undefined>)[name] ??
-    Blocks
-  );
+  // Manifests may use the LucideBox or BoxIcon spelling.
+  const found =
+    name && (load(name) ?? load(name.replace(/^Lucide|Icon$/g, "")));
+  return found || load("Blocks")!;
 }
 
 export function PluginIcon({

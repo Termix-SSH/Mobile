@@ -44,6 +44,7 @@ describe("terminalConfigFromPluginSettings", () => {
   test("behavior always comes from the host, except a default link choice", () => {
     const config = terminalConfigFromPluginSettings({
       autoTmux: true,
+      autoTmuxAskWhenOne: true,
       sudoPasswordAutoFill: false,
       passwordPromptAutoFill: true,
       backspaceMode: "control-h",
@@ -52,6 +53,7 @@ describe("terminalConfigFromPluginSettings", () => {
     });
     expect(config).toEqual({
       autoTmux: true,
+      autoTmuxAskWhenOne: true,
       sudoPasswordAutoFill: false,
       passwordPromptAutoFill: true,
       backspaceMode: "control-h",

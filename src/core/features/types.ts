@@ -23,6 +23,10 @@ export interface FeatureRequirement {
   protocol?: string;
   /** Pre 2.9 servers don't have it built in. */
   pluginApiOnly?: boolean;
+  /** Termix 27.1+ serves it from its own routes, with no plugin. */
+  inCore?: boolean;
+  /** Only Termix 27.1+ has it, whatever plugins an older server runs. */
+  builtInOnly?: boolean;
 }
 
 export interface FeatureContext {
@@ -31,7 +35,7 @@ export interface FeatureContext {
   client: AccountClient | null;
 }
 
-/** Light icon type so features can use any lucide icon. */
+/** Light icon type for the icons of src/ui/icons. */
 export type FeatureIcon = ComponentType<{ size?: number; color?: string }>;
 
 // Session tabs
@@ -138,6 +142,11 @@ export interface SessionTabDef {
   relayRequires?: FeatureRequirement;
   /** The phone opens this protocol itself, so hosts without SSH can still connect from the phone. */
   dialsDirectly?: boolean;
+  /**
+   * Set for tabs only a server can open, whatever the host's connection origin
+   * says. It is what shows on an account with no server.
+   */
+  throughServer?: string;
   // Each tab has its own handle type, so the ref stays loose here.
   component: ComponentType<SessionTabProps & { ref?: Ref<any> }>;
   /** The key row and keys panel of a `terminal-input` tab. */
@@ -151,24 +160,19 @@ export interface SessionTabDef {
 export interface SessionKeyRowProps {
   terminalRef: RefObject<TerminalInputHandle | null>;
   host?: SSHHost | null;
-  isVisible: boolean;
-  isKeyboardIntentionallyHidden?: boolean;
+  /** Room under the keys for the home indicator. */
   bottomInset?: number;
-  /** Key row commands the screen handles, like opening a panel tab. */
+  /** Key row commands the screen handles, like opening a side list. */
   onCommand?: (id: string) => void;
 }
 
 /** The keys panel that stands in for the keyboard. */
 export interface SessionKeyPanelProps {
   terminalRef: RefObject<TerminalInputHandle | null>;
-  isVisible: boolean;
   keyboardHeight: number;
-  isKeyboardIntentionallyHidden?: boolean;
-  initialTab?: string;
-  hostId?: number;
   host?: SSHHost;
   onCommand?: (id: string) => void;
-  /** Height of the panel's tab strip, the key row's height so the tab bar never moves. */
+  /** The key row's height, which the panel adds to its own so the tab bar never moves. */
   barHeight?: number;
 }
 
@@ -368,6 +372,8 @@ export interface TerminalInputHandle {
   command?: (id: string) => boolean;
   /** The shell's working directory, or null when it can't tell. */
   getCwd?: () => Promise<string | null>;
+  /** How long the connection takes to answer, in ms. Null when unknown. */
+  delay?: () => Promise<number | null>;
 }
 
 // Companions
@@ -400,21 +406,21 @@ export interface CompanionDef {
   onResize?: (size: number) => void;
 }
 
-export interface KeyboardTabProps {
+export interface SideListProps {
   terminalRef: RefObject<TerminalInputHandle | null>;
-  hostId?: number;
-  /** The active tab's host, for snippet variables. */
+  /** The tab's host, for snippet variables. */
   host?: SSHHost;
-  isVisible: boolean;
-  height: number;
+  /** Closes the list, once something was picked. */
+  onDone: () => void;
 }
 
-/** A tab in the terminal keyboard toolbar. */
-export interface KeyboardTabDef {
+/** A list that types into a terminal, up from the bottom beside it. */
+export interface SideListDef {
   id: string;
   label: string;
+  icon: FeatureIcon;
   order: number;
-  component: ComponentType<KeyboardTabProps>;
+  component: ComponentType<SideListProps>;
 }
 
 /** What a tab menu item gets: the tab, its handle and how it connects. */
@@ -524,7 +530,7 @@ export interface FeatureDef {
   settingsLinks?: SettingsLinkDef[];
   quickActions?: QuickActionDef[];
   tools?: ToolDef[];
-  keyboardTabs?: KeyboardTabDef[];
+  sideLists?: SideListDef[];
   sessionMenuItems?: SessionMenuItemDef[];
   companions?: CompanionDef[];
   dashboardCards?: DashboardCardDef[];
@@ -540,8 +546,4 @@ export interface FeatureDef {
  * Capability names screens may ask about. They describe a spot in the UI,
  * not a plugin, so a different feature can fill one later.
  */
-export type Capability =
-  | "host.quickConnect"
-  | "hosts.discovery"
-  | "credentials.keyTools"
-  | "widgets.snippets";
+export type Capability = "host.quickConnect" | "widgets.snippets";

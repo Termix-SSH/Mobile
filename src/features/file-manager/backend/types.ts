@@ -51,7 +51,8 @@ export interface TrashApi {
 
 /**
  * One file manager, two ways to reach the files: the phone's own SFTP
- * connection, or the server's File Manager plugin.
+ * connection, or the server. Over FTP, WebDAV and SMB some of it is null and
+ * the screen hides it.
  */
 export interface FileBackend {
   kind: "sftp" | "relay";
@@ -62,11 +63,15 @@ export interface FileBackend {
   createFile(dir: string, name: string): Promise<void>;
   rename(path: string, newName: string): Promise<void>;
   move(path: string, toDir: string): Promise<void>;
-  /** Copies into `toDir`; a name that is taken gets a `_copy_` suffix like the web. */
-  copy(path: string, toDir: string): Promise<void>;
+  /**
+   * Copies into `toDir`; a name that is taken gets a `_copy_` suffix like the
+   * web. Null when this backend can't.
+   */
+  copy: ((path: string, toDir: string) => Promise<void>) | null;
   /** Moves to the trash, or deletes for good when `permanent`. */
   remove(entries: FileEntry[], permanent: boolean): Promise<void>;
-  chmod(path: string, mode: number): Promise<void>;
+  /** Null where files have no permissions, owner or group. */
+  chmod: ((path: string, mode: number) => Promise<void>) | null;
   /** Makes `path` a link to `target`. Null when this backend can't. */
   symlink: ((path: string, target: string) => Promise<void>) | null;
   /** Total size of a folder, when the host can tell. */

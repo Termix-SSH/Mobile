@@ -1,17 +1,17 @@
 import { useMemo, useState } from "react";
 import {
-  ArrowLeft,
-  ArrowRight,
-  Columns2,
-  CopyPlus,
-  Pencil,
-  X,
-  XSquare,
-} from "lucide-react-native";
+  ArrowLeftIcon,
+  ArrowRightIcon,
+  ColumnsIcon,
+  DuplicateIcon,
+  PencilIcon,
+  XIcon,
+  XCircleIcon,
+} from "@/ui/icons";
 import { PromptSheet, Sheet, SheetRow, useConfirm } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { accounts, useClient } from "@/core/accounts";
-import { features } from "@/core/features";
+import { features, useSideLists } from "@/core/features";
 import type {
   CompanionDef,
   SessionMenuContext,
@@ -44,6 +44,7 @@ export function SessionMenu({
   splitOn = false,
   onSplit,
   onCloseAll,
+  onSideList,
 }: {
   session: TerminalSession | null;
   index: number;
@@ -69,6 +70,8 @@ export function SessionMenu({
   /** Puts a tab beside this one, or null to end split view. */
   onSplit?: (sessionId: string | null) => void;
   onCloseAll?: () => void;
+  /** Opens snippets, history or another list over a terminal. */
+  onSideList?: (id: string) => void;
 }) {
   const color = useThemeColor();
   const client = useClient(session?.accountId ?? null);
@@ -91,9 +94,12 @@ export function SessionMenu({
     [ctx],
   );
 
-  const icon = (Icon: typeof Pencil) => (
-    <Icon size={16} color={color("foreground")} />
-  );
+  const icon = (Icon: typeof PencilIcon) => <Icon color={color("fg-dim")} />;
+  const lists = useSideLists();
+  const sideLists =
+    onSideList && features.sessionHas(session?.type, "terminal-input")
+      ? lists
+      : [];
   const pick = (fn: () => void) => () => {
     onClose();
     fn();
@@ -108,19 +114,19 @@ export function SessionMenu({
         scroll
       >
         <SheetRow
-          icon={icon(Pencil)}
+          icon={icon(PencilIcon)}
           label={t("sessions.sessionMenu.rename")}
           onPress={() => setRenaming(true)}
         />
         <SheetRow
-          icon={icon(CopyPlus)}
+          icon={icon(DuplicateIcon)}
           label={t("sessions.sessionMenu.newTabOnThisHost")}
           onPress={pick(onDuplicate)}
         />
         {companions.map((c) => (
           <SheetRow
             key={`companion-${c.id}`}
-            icon={icon(c.icon as typeof Pencil)}
+            icon={icon(c.icon as typeof PencilIcon)}
             label={
               companionAsTab
                 ? t("sessions.sessionMenu.here", { title: c.title })
@@ -133,21 +139,29 @@ export function SessionMenu({
         ))}
         {splitOn ? (
           <SheetRow
-            icon={icon(Columns2)}
+            icon={icon(ColumnsIcon)}
             label={t("sessions.sessionMenu.endSplitView")}
             onPress={pick(() => onSplit?.(null))}
           />
         ) : splitTargets.length > 0 && onSplit ? (
           <SheetRow
-            icon={icon(Columns2)}
+            icon={icon(ColumnsIcon)}
             label={t("sessions.sessionMenu.splitViewWith")}
             onPress={() => setPicking(true)}
           />
         ) : null}
+        {sideLists.map((list) => (
+          <SheetRow
+            key={`list-${list.id}`}
+            icon={icon(list.icon as typeof PencilIcon)}
+            label={list.label}
+            onPress={pick(() => onSideList?.(list.id))}
+          />
+        ))}
         {items.map((item) => (
           <SheetRow
             key={item.id}
-            icon={icon(item.icon as typeof Pencil)}
+            icon={icon(item.icon as typeof PencilIcon)}
             label={item.label}
             onPress={pick(() => {
               if (!ctx) return;
@@ -158,27 +172,27 @@ export function SessionMenu({
         ))}
         {index > 0 ? (
           <SheetRow
-            icon={icon(ArrowLeft)}
+            icon={icon(ArrowLeftIcon)}
             label={t("sessions.sessionMenu.moveLeft")}
             onPress={pick(() => onMove(index - 1))}
           />
         ) : null}
         {index < count - 1 ? (
           <SheetRow
-            icon={icon(ArrowRight)}
+            icon={icon(ArrowRightIcon)}
             label={t("sessions.sessionMenu.moveRight")}
             onPress={pick(() => onMove(index + 1))}
           />
         ) : null}
         <SheetRow
-          icon={<X size={16} color={color("destructive")} />}
+          icon={<XIcon color={color("error")} />}
           label={t("sessions.sessionMenu.closeTab")}
           destructive
           onPress={pick(onCloseTab)}
         />
         {onCloseAll && count > 1 ? (
           <SheetRow
-            icon={<XSquare size={16} color={color("destructive")} />}
+            icon={<XCircleIcon color={color("error")} />}
             label={t("sessions.sessionMenu.closeAllTabs")}
             destructive
             onPress={pick(async () => {

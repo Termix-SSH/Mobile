@@ -1,19 +1,16 @@
 import { useCallback, useMemo, useState } from "react";
 import { View } from "react-native";
-import { Container } from "lucide-react-native";
+import { ContainerIcon } from "@/ui/icons";
 import type { ContainerCounts } from "@termix-ssh/plugin-sdk/host-scripts";
 import { useClient } from "@/core/accounts";
 import { useCardTarget, usePoll } from "@/core/exec";
 import type { DashboardCardProps } from "@/core/features/types";
 import { CardFrame } from "@/screens/home/CardFrame";
+import { Stat } from "@/screens/home/HomeCard";
 import { Text } from "@/ui";
 import { createLocalDockerBackend } from "./backend/local";
 import { t } from "@/i18n";
-
-const errorText = (e: unknown) =>
-  e instanceof Error && e.message
-    ? e.message
-    : t("docker.dockerCard.dockerDidNotAnswer");
+import { toUserMessage } from "@/core/errors";
 
 /** Running, stopped and unhealthy containers on a pinned host. */
 export function DockerCard({ host, accountId, active }: DashboardCardProps) {
@@ -48,7 +45,8 @@ export function DockerCard({ host, accountId, active }: DashboardCardProps) {
         } else return;
         setError("");
       } catch (e) {
-        if (!signal.aborted) setError(errorText(e));
+        if (!signal.aborted)
+          setError(toUserMessage(e, t("docker.dockerCard.dockerDidNotAnswer")));
       }
     },
     [local, target, client],
@@ -61,46 +59,34 @@ export function DockerCard({ host, accountId, active }: DashboardCardProps) {
   return (
     <CardFrame
       title={t("docker.dockerCard.docker")}
-      icon={Container}
+      icon={ContainerIcon}
       target={target}
       error={error}
       loading={!counts && !error}
     >
       {counts ? (
-        <View className="flex-row gap-4">
-          <Count value={counts.running} label="running" />
-          <Count value={counts.stopped} label="stopped" />
+        <View className="flex-row gap-3">
+          <Stat
+            label={t("docker.dockerCard.running")}
+            value={String(counts.running)}
+          />
+          <Stat
+            label={t("docker.dockerCard.stopped")}
+            value={String(counts.stopped)}
+          />
           {counts.unhealthy ? (
-            <Count value={counts.unhealthy} label="unhealthy" warn />
+            <Stat
+              label={t("docker.dockerCard.unhealthy")}
+              value={String(counts.unhealthy)}
+              tone="bad"
+            />
           ) : null}
         </View>
       ) : (
-        <Text className="text-[11px] text-muted-foreground">
+        <Text className="text-small text-fg-dim">
           {t("docker.dockerCard.noContainers")}
         </Text>
       )}
     </CardFrame>
-  );
-}
-
-function Count({
-  value,
-  label,
-  warn,
-}: {
-  value: number;
-  label: string;
-  warn?: boolean;
-}) {
-  return (
-    <View>
-      <Text
-        weight="bold"
-        className={`text-lg ${warn ? "text-destructive-text" : "text-foreground"}`}
-      >
-        {value}
-      </Text>
-      <Text className="text-[10px] text-muted-foreground">{label}</Text>
-    </View>
   );
 }

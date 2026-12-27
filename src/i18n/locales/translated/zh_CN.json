@@ -16,21 +16,21 @@
   },
   "constants": {
     "theme": {
-      "orange": "橙色",
-      "blue": "蓝色",
-      "green": "绿色",
-      "purple": "紫色",
-      "pink": "粉色",
-      "cyan": "青色",
-      "red": "红色",
-      "yellow": "黄色",
-      "teal": "蓝绿色",
-      "indigo": "靛蓝色",
-      "rose": "玫瑰色",
-      "lime": "青柠色",
       "system": "系统",
       "light": "浅色",
-      "dark": "深色"
+      "dark": "深色",
+      "midnight": "午夜",
+      "black": "黑色",
+      "githubDark": "GitHub 深色",
+      "githubLight": "GitHub 浅色",
+      "gruvboxLight": "Gruvbox 浅色",
+      "solarizedLight": "Solarized 浅色",
+      "highContrastDark": "高对比度深色",
+      "highContrastLight": "高对比度浅色",
+      "colorblindDark": "色盲友好深色",
+      "colorblindLight": "色盲友好浅色",
+      "originalDark": "原始深色",
+      "originalLight": "原始浅色"
     }
   },
   "contexts": {
@@ -90,7 +90,9 @@
       "eachServerKeepsItsOwn": "在此 {{deviceWord}} 上，每个服务器都保留其自己的主机、凭据和设置。",
       "signedIn": "已登录",
       "signedOut": "已退出登录",
-      "syncedCopy": "同步副本"
+      "syncedCopy": "同步副本",
+      "syncing": "同步中",
+      "offline": "离线"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "无法保存证书锁定",
@@ -114,7 +116,9 @@
       "issuedBy": "颁发者：{{issuer}}",
       "validUntil": "有效期至：{{value}}",
       "checkThatThisKeyMatches": "在锁定之前，请检查此密钥是否与服务器上的密钥匹配。",
-      "pasteTheBase64Sha256Of": "粘贴服务器公钥的 base64 sha256 哈希值，格式如 openssl 输出所示。"
+      "pasteTheBase64Sha256Of": "粘贴服务器公钥的 base64 sha256 哈希值，格式如 openssl 输出所示。",
+      "key": "密钥：{{pin}}",
+      "selfSigned": "自签名"
     },
     "proxySettings": {
       "proxySettingsSaved": "代理设置已保存",
@@ -179,7 +183,8 @@
     },
     "savedLogin": {
       "signInToTermix": "登录 Termix",
-      "faceUnlock": "面容解锁"
+      "faceUnlock": "面容解锁",
+      "fingerprint": "指纹"
     }
   },
   "api": {
@@ -202,7 +207,6 @@
       "conflictTheResourceAlreadyExists": "冲突。资源已存在或正在使用中。",
       "validationErrorPleaseCheckYour": "验证错误。请检查您的输入并重试。",
       "serverErrorOccurredPleaseTry": "发生服务器错误。请稍后重试。",
-      "sslCertificateVerificationFailed": "SSL 证书验证失败。",
       "networkErrorPleaseCheckYour": "网络错误。请检查您的连接并重试。",
       "failedTo": "{{operation}} 失败",
       "unknownError": "未知错误",
@@ -232,6 +236,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "此服务器未显示其固定的密钥，因此未打开页面。"
+    },
+    "sendFile": {
+      "tooBigForThisServer": "无法从此 {{deviceWord}} 向使用客户端证书或固定密钥的服务器发送超过 {{size}} MB 的文件。"
     }
   },
   "data": {
@@ -290,6 +297,14 @@
       "needsRootForThis": "{{hostName}} 执行此操作需要 root 权限。",
       "itIsKeptUntilYou": "密码将保留至您关闭应用。"
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "密钥密码",
+      "passphrase": "密码",
+      "unlock": "解锁",
+      "thatPassphraseWasWrong": "密码错误。",
+      "theKeyForIsLocked": "{{hostName}} 的 SSH 密钥已锁定。",
+      "itIsKeptUntilYou": "密码仅在应用关闭前保留，绝不会保存。"
+    },
     "run": {
       "theHostTookTooLong": "主机响应超时",
       "connectionLost": "连接丢失"
@@ -306,6 +321,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "功能 {{id}} 已注册"
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "通过服务器连接",
+      "theCanTDoIt": "{{title}} 仅支持在服务器上运行，不支持在 {{deviceWord}} 上运行。"
     }
   },
   "core": {
@@ -317,7 +336,7 @@
       "port": "端口",
       "thePortAfterTheAddress": "地址后的端口",
       "hostIcon": "主机图标",
-      "theIconSetOnThe": "主机上设置的图标",
+      "theIconSetOnThe": "主机上设置的图标，或其操作系统徽标",
       "pinIcon": "固定图标",
       "marksPinnedHosts": "标记已固定的主机",
       "sharedBadge": "共享徽章",
@@ -329,7 +348,7 @@
       "cpuAndRam": "CPU 和 RAM",
       "liveUsageBarsOnOnline": "在线主机的实时使用率条",
       "statusColors": "状态颜色",
-      "greenBarWhenOnlineRed": "在线时显示绿色条，离线时显示红色条"
+      "greenBarWhenOnlineRed": "在线时显示绿点，离线时显示红点"
     },
     "uiPrefs": {
       "small": "小",
@@ -376,45 +395,10 @@
       "theAppDoesNotLet": "应用不允许插件使用此路由。",
       "thisBuildCanTReach": "此构建版本无法安全地连接到此服务器。"
     },
-    "support": {
-      "needsANewerVersionOf": "需要更新版本的应用",
-      "updateThePluginOnThe": "更新服务器上的插件",
-      "theAppHasItsOwn": "应用自带外观",
-      "notInTheAppYet": "尚未集成到应用中",
-      "linkAServerToUse": "关联服务器以使用",
-      "opensInTheAppFrom": "从服务器在应用中打开",
-      "runsOnTheServer": "在服务器上运行",
-      "throughTheServer": "通过服务器",
-      "inTheApp": "在应用中",
-      "webView": "网页视图",
-      "onTheServer": "在服务器上",
-      "appLook": "应用外观",
-      "notInTheApp": "不在应用中",
-      "safeMode": "安全模式",
-      "notRunning": "未运行",
-      "notInstalled": "未安装",
-      "notOnThisServer": "不在此服务器上",
-      "thePluginIsNotInstalled": "此服务器上未安装该插件。",
-      "turnedOffOnTheServer": "在服务器上已关闭",
-      "itOpensHereAgainWhen": "管理员开启后，它将再次在此处打开。",
-      "notRunningOnTheServer": "未在服务器上运行",
-      "theServerIsInSafe": "服务器处于安全模式，因此仅运行外观类插件。",
-      "thePluginDidNotStart": "插件未启动。管理员可以在“插件”中检查它。",
-      "thisPluginIsNotAvailable": "此插件不可用",
-      "itIsNotMadeFor": "它不是为应用制作的。",
-      "offOnThisServer": "在此服务器上已关闭",
-      "notRunningOnThisServer": "未在此服务器上运行",
-      "notOnThisServer2": "不在此服务器上",
-      "notInTheAppYet2": "尚未集成到应用中 | 在此服务器上",
-      "worksOnThis": "在此 {{deviceWord}} 上可用",
-      "andServer": "{{DeviceWord}} 和服务器",
-      "deviceOnly": "仅限 {{DeviceWord}} | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "重新加载"
     },
     "pluginSettings": {
-      "loading": "正在加载设置",
       "forEveryone": "对服务器上的所有人有效",
       "justForYou": "仅对您有效",
       "couldNotSave": "无法保存设置",
@@ -422,6 +406,23 @@
       "notANumber": "这不是一个数字",
       "atLeast": "必须为 {{min}} 或更大",
       "atMost": "必须为 {{max}} 或更小"
+    },
+    "list": {
+      "on": "已开启",
+      "off": "已关闭",
+      "safeMode": "安全模式",
+      "notRunning": "未运行",
+      "notOnThisServer": "此服务器上未安装",
+      "thePluginIsNotInstalled": "此插件未在此服务器上安装。",
+      "turnedOffOnTheServer": "已在服务器上关闭",
+      "itOpensHereAgainWhen": "管理员开启后，它将再次在此处打开。",
+      "notRunningOnTheServer": "未在服务器上运行",
+      "theServerIsInSafe": "服务器处于安全模式，因此其插件不会运行。",
+      "thePluginDidNotStart": "插件未能启动。管理员可以在“插件”中进行检查。",
+      "needsAnUpdate": "需要在服务器上更新",
+      "needsANewerApp": "需要更新应用程序版本",
+      "nothingToOpen": "此处无内容可打开",
+      "itHasNoPageFor": "此插件没有对应应用程序的页面。"
     }
   },
   "sessions": {
@@ -437,12 +438,14 @@
       "connected": "已连接",
       "reconnecting": "正在重新连接",
       "failed": "失败",
-      "closed": "已关闭"
+      "closed": "已关闭",
+      "transfersRunning_other": "{{count}} 个传输"
     },
     "companionPane": {
       "resizeThePanel": "调整 {{title}} 面板大小"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "无法加载此标签页的主机，请重试",
       "close": "关闭",
       "closeAllTabs": "关闭所有 {{count}} 个标签页？",
       "everySessionEnds": "所有会话都将结束。",
@@ -458,14 +461,12 @@
     },
     "missingTab": {
       "thisIsTurnedOffOn": "此功能在服务器上已关闭",
-      "comesBackHereWhenAn": "当管理员重新启用其插件时，{{title}} 将重新出现在这里。",
+      "comesBackHereWhenAn": "{{title}} 会在管理员重新启用它时回到这里。",
       "closeTab": "关闭标签页"
     },
     "navigation": {
       "tabBar": {
         "connections": "连接",
-        "hideHostList": "隐藏主机列表",
-        "showHostList": "显示主机列表",
         "backToHosts": "返回主机列表",
         "showKeyboard": "显示键盘",
         "hideKeyboard": "隐藏键盘",
@@ -502,7 +503,6 @@
       "renameTab": "重命名标签页",
       "leaveItEmptyToUse": "留空则使用主机名称。"
     },
-    "resizeHostList": "调整主机列表大小",
     "resizeSplitView": "调整分屏视图大小",
     "connections": "连接",
     "shared": {
@@ -512,18 +512,19 @@
         "cancel": "取消",
         "verify": "验证",
         "codeExpiresInSGet": "代码将在 {{totpCountdown}} 秒后过期，获取新代码",
-        "warpgateAuthentication": "Warpgate 认证",
+        "warpgateAuthentication": "Warpgate 登录",
         "confirmTheWarpgateAuthenticationUrl": "确认 Warpgate 认证 URL 和安全密钥。",
         "authenticate": "认证",
         "warpgateUrl": "Warpgate URL",
         "securityKeyOptional": "安全密钥（可选）",
-        "authenticationRequired": "需要认证",
+        "authenticationRequired": "需要登录",
         "thisHostNeedsCredentialsTo": "此主机需要凭据才能连接。",
         "connect": "连接",
         "password": "密码",
         "sshKey": "SSH 密钥",
         "pastePrivateKey": "粘贴私钥",
-        "keyPassphraseOptional": "密钥短语（可选）"
+        "keyPassphraseOptional": "密钥短语（可选）",
+        "secondsLeft": "{{totpCountdown}}秒后过期"
       },
       "connectionError": {
         "tryAgain": "重试",
@@ -544,7 +545,7 @@
       },
       "useConnectionLog": {
         "logsCopied": "日志已复制",
-        "connectionLog": "连接日志（{{count}}）",
+        "connectionLog": "连接日志 ({{count}})",
         "copyLog": "复制日志",
         "waitingForConnection": "等待连接…",
         "noLogEntries": "无日志条目"
@@ -561,6 +562,14 @@
         "warpgateAuthenticationFailed": "Warpgate 身份验证失败",
         "authenticationCancelled": "身份验证已取消"
       }
+    },
+    "sideList": {
+      "title": "代码片段与历史记录"
+    },
+    "liveActivity": {
+      "session": "会话",
+      "transfers_other": "{{count}} 个传输",
+      "paused": "已暂停。打开 Termix 以继续"
     }
   },
   "shortcuts": {
@@ -618,7 +627,7 @@
       "notATermixServer": "非 Termix 服务器",
       "theAddressDoesNotAnswer": "该地址的响应不符合 Termix 服务器的特征。",
       "syncIsOff": "同步已关闭",
-      "theSyncPluginIsOff": "此服务器上的同步插件已关闭。请联系管理员在插件中将其开启。",
+      "theSyncPluginIsOff": "此服务器上的同步功能已关闭。请联系管理员将其开启。",
       "differentUser": "用户不同",
       "youSignedInAsA": "您登录的用户与此服务器账户所属的用户不同。",
       "syncStopped": "同步已停止",
@@ -643,7 +652,7 @@
       "signedOut": "已退出登录",
       "theProxyAskedForIts": "代理要求输入其密码。",
       "theProxyWantsYouTo": "代理要求您登录。",
-      "theSyncPluginIsOff": "此服务器上的同步插件已关闭。",
+      "theSyncPluginIsOff": "此服务器上的同步功能已关闭。",
       "serverError": "服务器错误 {{status}}"
     },
     "manager": {
@@ -692,7 +701,8 @@
       "typedInputIsOver64": "输入内容超过 64 KB，已丢弃最早的部分",
       "appInTheBackground": "应用处于后台",
       "appInTheForeground": "应用处于前台",
-      "thisConnectionCanTRun": "此连接无法运行命令"
+      "thisConnectionCanTRun": "此连接无法运行命令",
+      "theServerSignsIn": "{{title}} 仅支持通过 Termix 服务器运行，因此会建立此连接"
     },
     "errors": {
       "checkTheAddressAndPort": "请检查地址和端口，并确保服务器能够访问该主机。",
@@ -724,15 +734,19 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "SSH agent",
-        "thisHostSignsInWith": "此主机使用“{{authType}}”登录，这需要 Termix 服务器。请关联一个服务器以进行连接。",
-        "thisHostUsesA1password": "此主机使用 1Password 引用，这需要带有 Secret Sources 功能的 Termix 服务器。请关联一个服务器并通过它连接此主机。",
+        "thisHostSignsInWith": "此主机使用的登录方式仅 Termix 服务器支持。请关联一个服务器并通过它连接此主机。",
         "signInWithFirstOpen": "请先使用 {{title}} 登录。打开一次到此主机的终端，然后重试。",
         "theSignInAndThe": "登录和证书位于服务器上",
         "theHasNoSshAgent": "此 {{deviceWord}} 没有 SSH agent",
-        "needsATermixServerBecause": "{{title}} 需要 Termix 服务器，因为 {{why}}。请关联一个服务器并通过它连接此主机。"
+        "needsATermixServerBecause": "{{title}} 需要 Termix 服务器，因为 {{why}}。请关联一个服务器并通过它连接此主机。",
+        "sshCertificate": "SSH 证书",
+        "thisSignIn": "此登录方式",
+        "aSecretManager": "密钥管理器登录",
+        "thisHostUsesASecret": "此主机的登录信息存储在密钥管理器中，仅 Termix 服务器可以读取。请关联一个服务器并通过它连接此主机。"
       },
       "chain": {
-        "aJumpHostOfThis": "此主机的一个跳板主机已不存在。"
+        "aJumpHostOfThis": "此主机的一个跳板主机已不存在。",
+        "theHostDidNotAnswer": "主机已接受连接，但未响应"
       },
       "localShell": {
         "theConnectionWasCut": "连接已中断",
@@ -753,9 +767,16 @@
       },
       "thisBuildHasNoSsh": "此版本没有 SSH 引擎。请使用应用商店中的应用，或关联 Termix 服务器以进行连接。",
       "theHostsOnThisAre": "此 {{deviceWord}} 上的主机尚未开放。",
-      "thisServerSHostsAre": "此服务器的主机不在本 {{deviceWord}} 上。请在服务器上启用 Sync 插件，以便从此 {{deviceWord}} 连接。",
+      "thisServerSHostsAre": "此服务器的主机不在当前 {{deviceWord}} 上。请在服务器上开启同步功能，以便从 {{deviceWord}} 连接。",
       "resolve": {
-        "theSavedLoginIsNot": "此主机的保存登录信息不在此 {{deviceWord}} 上，因此只有服务器可以登录"
+        "theSavedLoginIsNot": "此主机的保存登录信息不在此 {{deviceWord}} 上，因此只有服务器可以登录",
+        "theSavedLogin": "已保存的登录信息",
+        "cloudflareTunnel": "Cloudflare Tunnel",
+        "thisHostIsBehindACloudflare": "此主机位于 Cloudflare Tunnel 之后，只有 Termix 服务器可以打开它。请链接一个服务器并通过它连接此主机。"
+      },
+      "warpgateNeedsABrowser": "Warpgate 要求通过浏览器登录，而 {{deviceWord}} 仅在终端中支持此操作。请通过 Termix 服务器连接此主机以完成此操作。",
+      "passphrase": {
+        "theKeyIsLocked": "SSH 密钥已锁定，且未提供密码"
       }
     },
     "origin": {
@@ -778,7 +799,8 @@
       "needsToUseIt": "{{title}}需要{{what}}。{{how}}以使用它。",
       "needsWhichThisHostCan": "{{title}}需要{{what}}，但此主机目前无法使用。",
       "thisDevice": "此{{deviceWord}}",
-      "automatic": "自动"
+      "automatic": "自动",
+      "onlyWorksThroughTheServer": "{{title}} 仅支持通过 Termix 服务器运行。{{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "您已从此服务器注销。请登录以通过它连接。",
@@ -824,19 +846,8 @@
       "connected": "已连接",
       "retrying": "正在重试",
       "waiting": "等待中",
-      "failed": "失败"
-    },
-    "gateways": {
-      "error": "错误",
-      "gateways": "网关",
-      "gatewaysCanOnlyBeChanged": "网关只能在 Web 版 Termix 中更改。",
-      "noHandshake": "无握手",
-      "rulesMissing": "缺少规则",
-      "up": "运行中",
-      "pending": "等待中",
-      "applying": "应用中",
-      "down": "已断开",
-      "unreachable": "无法访问"
+      "failed": "失败",
+      "starting": "正在启动"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "暂无隧道。添加一个隧道，将端点主机的端口转发到当前主机。",
@@ -868,7 +879,6 @@
     "tunnelCard": {
       "localEndpointCopied": "本地端点已复制",
       "tunnel": "隧道 | {{sourcePort}}",
-      "portMapping": "端口映射",
       "connect": "连接",
       "disconnect": "断开连接",
       "cancel": "取消",
@@ -879,7 +889,8 @@
       "retrying": "重试中（{{value}}/{{value2}}）",
       "waitingS": "等待 {{value}} 秒",
       "waiting": "等待中",
-      "disconnected": "已断开"
+      "disconnected": "已断开",
+      "copyLocalEndpoint": "复制本地地址"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "正在启动端口 {{sourcePort}} 上的隧道",
@@ -897,17 +908,13 @@
       "failedToFetchTunnelStatuses": "获取隧道状态失败",
       "thisBuildCanTOpen": "此版本无法在 {{deviceWord}} 上打开隧道。",
       "sourceHostNotFound": "未找到源主机",
-      "endpointHostNotFound": "未找到端点主机：{{endpointHost}}"
+      "endpointHostNotFound": "未找到端点主机：{{endpointHost}}",
+      "refresh": "刷新"
     },
     "tunnelsCard": {
       "tunnels": "隧道",
       "tunnelCount_other": "{{count}} 个隧道",
       "runningOnServer": "{{connected}} 在服务器上运行"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "凭据工具"
     }
   },
   "docker": {
@@ -936,7 +943,32 @@
       "pids": "进程 ID",
       "failedToLoadLogs": "加载日志失败",
       "failedToLoadStats": "加载统计信息失败",
-      "noOutput": "（无输出）"
+      "noOutput": "（无输出）",
+      "io": "流量",
+      "details": "详细信息",
+      "container": "容器",
+      "image": "镜像",
+      "id": "ID",
+      "command": "命令",
+      "user": "用户",
+      "workingFolder": "工作目录",
+      "restartPolicy": "重启策略",
+      "created": "创建时间",
+      "started": "启动时间",
+      "stopped": "停止时间",
+      "exitCode": "退出码",
+      "restarts": "重启次数",
+      "problem": "问题",
+      "ports": "端口",
+      "anyPort": "任意可用端口",
+      "volumes": "卷",
+      "readOnly": "只读",
+      "networks": "网络",
+      "environment": "环境变量",
+      "showValues": "显示值",
+      "hideValues": "隐藏值",
+      "labels": "标签",
+      "failedToLoadDetails": "加载详细信息失败"
     },
     "docker": "Docker",
     "connectingToDocker": "正在连接 Docker...",
@@ -967,7 +999,10 @@
     "dockerCard": {
       "dockerDidNotAnswer": "Docker 无响应",
       "docker": "Docker",
-      "noContainers": "无容器"
+      "noContainers": "无容器",
+      "running": "运行中",
+      "stopped": "已停止",
+      "unhealthy": "不健康"
     },
     "dockerConsole": {
       "attachingTo": "正在连接到 {{name}}...",
@@ -1005,7 +1040,8 @@
     },
     "dockerDidNotAnswer": "Docker 无响应",
     "failedToLoadContainers": "加载容器失败",
-    "failedTo": "{{action}} 失败"
+    "failedTo": "{{action}} 失败",
+    "filter": "筛选"
   },
   "fileManager": {
     "backend": {
@@ -1035,15 +1071,15 @@
       "followTheTerminal": "跟随终端",
       "goToTheTerminalS": "前往终端所在文件夹",
       "cdTheTerminalHere": "将终端切换到此目录",
-      "folderHistory": "文件夹历史记录",
-      "mostUsedFirstThenRecent": "按使用频率排序，最近使用的排在后面",
-      "noFoldersYet": "暂无文件夹"
+      "folderHistory": "文件夹历史记录"
     },
     "connection": {
       "useFileBackend": {
         "canTConnect": "无法连接。",
         "couldNotSaveHowThis": "无法保存此主机的连接方式",
-        "thisWayCanTOpen": "此方式无法打开文件"
+        "thisWayCanTOpen": "此方式无法打开文件",
+        "remoteRefused": "无法通过 {{protocol}} 打开 {{name}}。",
+        "remoteRefusedHint": "请检查主机的地址、端口和登录信息。Termix 服务器将连接到它，而不是此 {{deviceWord}}。"
       }
     },
     "destinationPicker": {
@@ -1054,11 +1090,7 @@
     "couldNotOpenThisFolder": "无法打开此文件夹",
     "couldNotSaveToThe": "无法保存到文件夹",
     "failed": "{{label}} 失败",
-    "uploading": "正在上传 {{name}}",
-    "uploadingFiles": "正在上传 {{count}} 个文件",
-    "downloadingToFilesOnMy": "正在下载到“文件”应用中的“我的 iPhone” > “Termix”",
-    "downloading": "正在下载 {{name}}",
-    "downloadingFiles": "正在下载 {{count}} 个文件",
+    "downloadingToFilesOnMy": "下载文件将保存至“文件”App中的“我的 iPhone” > Termix",
     "openALargeFile": "要打开这个大文件吗？",
     "isBigForAEditor": "{{name}} 对于 {{deviceWord}} 编辑器来说太大了，可能会导致运行缓慢。",
     "open": "打开",
@@ -1098,9 +1130,7 @@
     "filterByName": "按名称筛选",
     "closeSearch": "关闭搜索",
     "search": "搜索",
-    "changeSort": "更改排序",
     "paste": "粘贴 {{count}} 项",
-    "upload": "上传",
     "transfers2": "传输",
     "more": "更多",
     "nothingMatches": "无匹配项",
@@ -1127,7 +1157,6 @@
       "discardChanges": "放弃更改？",
       "hasChangesThatAreNot": "{{name}} 有未保存的更改。",
       "discard": "放弃",
-      "readOnly": "{{path}} | 只读",
       "find": "查找",
       "smallerText": "缩小文字",
       "biggerText": "放大文字",
@@ -1145,14 +1174,17 @@
         "goTo": "前往 {{path}}"
       },
       "fileRow": {
-        "moreActions": "更多操作",
         "moreFor": "{{name}} 的更多操作"
       }
     },
     "permissionsDialog": {
       "permissions": "权限",
       "cancel": "取消",
-      "apply": "应用 ({{octal}})"
+      "apply": "应用 ({{octal}})",
+      "others": "其他用户",
+      "read": "读取",
+      "write": "写入",
+      "run": "执行"
     },
     "previewView": {
       "couldNotOpenIt": "无法打开",
@@ -1176,14 +1208,20 @@
       "notShownForFolders": "文件夹不显示此项",
       "file": "文件",
       "folder": "文件夹",
-      "link": "链接"
+      "link": "链接",
+      "counting": "正在统计...",
+      "unknown": "未知",
+      "sizeInBytes": "{{size}}（{{bytes}} 字节）"
     },
     "register": {
       "fileManager": "文件管理器",
       "files": "文件",
       "browseEditAndMoveFiles": "浏览、编辑和移动文件",
       "files2": "文件",
-      "fileManagerAndTransfers": "文件管理器与传输"
+      "fileManagerAndTransfers": "文件管理器与传输",
+      "filesOver": "通过 {{protocol}} 的文件",
+      "filesThroughTheServer": "文件，通过 Termix 服务器",
+      "needsAServer": "FTP、WebDAV 和 SMB 需通过 Termix 服务器运行。请关联一个服务器以打开这些文件。"
     },
     "transfers": {
       "manager": {
@@ -1204,7 +1242,8 @@
         "paused": "已暂停",
         "done": "已完成",
         "failed": "失败",
-        "cancelled": "已取消"
+        "cancelled": "已取消",
+        "doneOf": "{{done}} / {{total}}"
       }
     },
     "trashView": {
@@ -1219,8 +1258,8 @@
       "close": "关闭",
       "emptyTrash": "清空回收站",
       "trashIsEmpty": "回收站为空",
-      "restore": "恢复 {{name}}",
-      "deleteForGood": "永久删除 {{name}}"
+      "restore2": "恢复",
+      "deleteForGood2": "永久删除"
     },
     "utils": {
       "fileUtils": {
@@ -1234,15 +1273,51 @@
     "actions": {
       "hasMoreThanFilesDownload": "{{name}} 包含超过 {{limit}} 个文件。请下载较小的文件夹。"
     },
-    "downloadingToFilesOnMyIpad": "正在下载至“文件”App 中的“我的 iPad” > Termix",
+    "downloadingToFilesOnMyIpad": "下载文件将保存至“文件”App中的“我的 iPad” > Termix",
     "size": "大小",
-    "date": "日期"
+    "date": "日期",
+    "deleting": "正在删除",
+    "move": "移动",
+    "add": "添加",
+    "uploadFiles": "上传文件",
+    "sortByName": "按名称排序",
+    "sortBySize": "按大小排序",
+    "sortByDate": "按日期排序",
+    "selectedCount": "已选择 {{count}} 项",
+    "places": {
+      "places": "位置",
+      "home": "主目录",
+      "root": "根目录",
+      "usedBefore": "最近使用"
+    },
+    "remoteSection": {
+      "security": "加密",
+      "securityNone": "无",
+      "securityExplicit": "显式 TLS (FTPS)",
+      "securityImplicit": "隐式 TLS (FTPS)",
+      "useHttps": "使用 HTTPS",
+      "path": "路径",
+      "pathHint": "WebDAV 在服务器上的位置。留空表示根目录。",
+      "share": "共享",
+      "shareHint": "留空以列出所有共享。",
+      "domain": "域",
+      "selfSigned": "允许自签名证书",
+      "selfSignedHint": "跳过此主机的证书检查",
+      "port": "端口",
+      "savedLogin": "使用在 Web 应用中选择的已保存登录信息进行登录。",
+      "noLogin": "无需登录",
+      "username": "用户名",
+      "password": "密码",
+      "unchangedIfBlank": "留空则保持不变",
+      "throughServer": "Termix 服务器将打开这些文件，而不是此 {{deviceWord}}。"
+    }
   },
   "homepage": {
     "homepageCard": {
       "serviceLinks": "服务链接",
       "openInHomepage": "在 Homepage 中打开",
-      "thisWidgetOnlyShowsOn": "此小组件仅在全页视图中显示。"
+      "thisWidgetOnlyShowsOn": "此小组件仅在全页视图中显示。",
+      "open": "打开"
     },
     "register": {
       "serviceLinks": "服务链接",
@@ -1258,7 +1333,8 @@
         "noUrlSet": "未设置 URL。",
         "couldNotLoadTheData": "无法加载数据。",
         "noPictureSet": "未设置图片。",
-        "badResponse": "响应错误"
+        "badResponse": "响应错误",
+        "feelsLike": "体感 {{feels}}°"
       },
       "services": "服务",
       "service": "服务",
@@ -1303,14 +1379,17 @@
       },
       "time": {
         "noDateSet": "未设置日期。",
-        "timeIsUp": "时间到"
+        "timeIsUp": "时间到",
+        "days": "天",
+        "hours": "小时",
+        "min": "分钟",
+        "sec": "秒"
       }
     }
   },
   "hostDefaults": {
     "couldNotSaveTheDefault": "无法保存默认值",
     "couldNotResetTheDefault": "无法重置默认值",
-    "back": "返回",
     "hostDefaults": "主机默认设置",
     "newHostsStartFromThese": "新主机将基于这些设置创建",
     "managedOnTheServer": "在服务器上管理",
@@ -1352,7 +1431,9 @@
     "register": {
       "hostDefaults": "主机默认设置",
       "portUserAndOptionsFor": "新主机的端口、用户和选项"
-    }
+    },
+    "defaults": "默认设置",
+    "pluginSettings": "插件设置"
   },
   "hostMetrics": {
     "historyCard": {
@@ -1446,15 +1527,16 @@
       },
       "portsWidget": {
         "listeningPorts": "监听端口",
-        "noListeningPorts": "无监听端口"
+        "noListeningPorts": "无监听端口",
+        "port": "端口",
+        "process": "进程"
       },
       "processesWidget": {
-        "sortBy": "按 {{label}} 排序",
         "processes": "进程",
         "running": "{{value}} 个运行中 | {{total}}",
         "noProcessData": "无进程数据",
-        "cpu": "CPU%",
-        "mem": "内存%",
+        "cpu": "CPU %",
+        "mem": "内存 %",
         "command": "命令"
       },
       "systemWidget": {
@@ -1541,7 +1623,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "已完成",
       "rejected": "已拒绝",
       "approvals": "审批",
       "nothingIsWaiting": "没有等待处理的事项",
@@ -1570,7 +1651,7 @@
       "back": "返回",
       "actions": "操作",
       "noActionsForThisHost": "此主机没有可用操作",
-      "turnOnAPluginLike": "在服务器上为此主机启用 Docker 或 Services 等插件。",
+      "turnOnAPluginLike": "在服务器上为此主机启用 Docker 或 Services 之类的插件。",
       "destructive": "破坏性",
       "changes": "更改",
       "theActionCouldNotRun": "操作无法运行",
@@ -1593,14 +1674,18 @@
       "undo": "撤销",
       "cancelled": "已取消",
       "itAlreadyFinished": "已完成",
-      "done": "已完成",
       "runHistory": "运行历史",
       "nothingHasRunYet": "尚未运行任何操作",
       "dryRun": "试运行",
       "cancel": "取消",
       "couldNotLoadHistory": "无法加载历史记录",
       "couldNotCancel": "无法取消",
-      "couldNotUndo": "无法撤销"
+      "couldNotUndo": "无法撤销",
+      "action": "操作",
+      "host": "主机",
+      "result": "结果",
+      "when": "时间",
+      "state": "状态"
     },
     "api": {
       "needsApproval": "需要审批",
@@ -1654,6 +1739,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "用户名",
+      "usernameOptional": "用户名（可选）",
       "password": "密码",
       "unchangedIfBlank": "留空则保持不变",
       "port": "端口",
@@ -1697,7 +1784,6 @@
       "alt": "Alt",
       "shift": "Shift",
       "win": "Win",
-      "done": "完成",
       "keyboard": "键盘",
       "esc": "Esc",
       "tab": "Tab",
@@ -1708,13 +1794,12 @@
       "enter": "Enter",
       "fn": "Fn",
       "settings": "设置",
-      "remoteSettings": "远程设置",
+      "remoteSettings": "远程桌面设置",
       "mouseMode": "鼠标模式",
       "touch": "触控",
       "trackpad": "触控板",
       "tapWhereYouWantTo": "点击要单击的位置。长按右键单击，拖动以拖拽。",
       "dragToMoveThePointer": "拖动以移动指针。单击左键，双指点击右键，点击后拖动以拖拽。",
-      "zoomXPinchAnywhereTo": "缩放：{{value}}x。在任意位置捏合以缩放",
       "reset": "重置",
       "cancel": "取消",
       "connect": "连接",
@@ -1726,12 +1811,25 @@
       "upArrow": "上箭头",
       "downArrow": "下箭头",
       "rightArrow": "右箭头",
-      "rdpSignIn": "RDP 登录"
+      "rdpSignIn": "RDP 登录",
+      "hideKeyboard": "隐藏键盘",
+      "pgUp": "PgUp",
+      "pgDn": "PgDn",
+      "cad": "CAD",
+      "ctrlAltDel": "Ctrl+Alt+Del",
+      "pressWin": "按下 Win 键",
+      "leftButtonKey": "L",
+      "middleButtonKey": "M",
+      "rightButtonKey": "R",
+      "leftButton": "按住鼠标左键",
+      "middleButton": "按住鼠标中键",
+      "rightButton": "按住鼠标右键",
+      "zoom": "缩放：{{value}}x",
+      "pinchToZoom": "双指捏合以缩放"
     },
     "theRemoteDesktopDropped": "远程桌面已断开",
     "theyWillNotBeSaved": "{{errorMessage}} 它们不会被保存。",
     "enterCredentialsForTheyWill": "输入 {{title}} 的凭据。它们不会被保存。",
-    "connecting": "正在连接",
     "connectionFailed": "连接失败",
     "disconnected": "已断开连接",
     "reconnect": "重新连接",
@@ -1746,7 +1844,8 @@
     "theRemoteRefusedTheSaved": "远程端拒绝了保存的登录信息。请检查此主机上的 RDP 登录设置。",
     "remoteSessionFailed": "远程会话失败",
     "remoteSessionReturnedAnInvalid": "远程会话返回了无效消息",
-    "failedToLoadTheRemote": "加载远程桌面客户端失败"
+    "failedToLoadTheRemote": "加载远程桌面客户端失败",
+    "connectingTo": "正在连接 {{protocol}}"
   },
   "services": {
     "journalView": {
@@ -1759,7 +1858,9 @@
       "follow": "跟随",
       "nothingLogged": "无日志记录",
       "tryAnotherLevel": "尝试其他级别。",
-      "couldNotReadTheJournal": "无法读取日志"
+      "couldNotReadTheJournal": "无法读取日志",
+      "level": "级别",
+      "following": "正在跟踪日志"
     },
     "register": {
       "services": "服务",
@@ -1797,45 +1898,20 @@
       "mainPid": "主进程 ID",
       "activeSince": "活跃于",
       "unitFile": "单元文件",
-      "notSet": "[未设置]"
-    },
-    "backend": {
-      "relay": {
-        "notSignedIn": "未登录",
-        "followFailed": "跟随失败",
-        "connectionFailed": "连接失败"
-      }
+      "description": "描述",
+      "memory": "内存",
+      "restarts": "重启次数",
+      "details": "详细信息",
+      "status": "状态",
+      "stopName": "停止 {{name}}？",
+      "restartName": "重启 {{name}}？"
     },
     "couldNotReadServices": "无法读取服务",
     "services2": "服务{{where}}",
     "title": "服务",
-    "failedCount": "{{count}} 个失败"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "会话共享",
-      "shareLink": "分享链接"
-    },
-    "shareSessionView": {
-      "canWatch": "可观看",
-      "canType": "可输入",
-      "n1Hour": "1 小时",
-      "n8Hours": "8 小时",
-      "n1Day": "1 天",
-      "n7Days": "7 天",
-      "never": "永不过期",
-      "shareSession": "共享会话",
-      "anyoneWithTheLinkCan": "任何拥有链接的人都可以在此终端运行时打开它。您可以在 Termix 中撤销链接。",
-      "peopleWithTheLink": "拥有链接的人",
-      "expiresAfter": "过期时间",
-      "link": "链接",
-      "copy": "复制",
-      "share": "分享",
-      "makeLink": "生成链接",
-      "theServerGaveNoLink": "服务器未返回链接",
-      "couldNotMakeALink": "无法生成链接",
-      "linkCopied": "链接已复制"
-    }
+    "failedCount": "{{count}} 个失败",
+    "refresh": "刷新",
+    "filter": "筛选"
   },
   "snippets": {
     "group": {
@@ -1848,7 +1924,6 @@
     },
     "register": {
       "snippets": "代码片段",
-      "snippets2": "代码片段",
       "savedCommandsToRunOn": "保存的命令，可在任意主机上运行"
     },
     "runHosts": {
@@ -1867,7 +1942,9 @@
       "workedFailed": "{{value}} 成功，{{failed}} 失败",
       "runOn2": "运行于",
       "runOn_other": "在 {{count}} 个主机上运行 {{name}}？",
-      "hostsPicked_other": "已选择 {{count}} 个主机"
+      "hostsPicked_other": "已选择 {{count}} 个主机",
+      "phone": "手机",
+      "server": "服务器"
     },
     "snippetsBar": {
       "searchSnippets": "搜索代码片段",
@@ -1878,11 +1955,13 @@
       "addSnippetsInSettingsSnippets": "在“设置”>“代码片段”中添加代码片段",
       "run": "运行",
       "insertWithoutRunning": "插入而不运行",
-      "copy": "复制"
+      "copy": "复制",
+      "copied": "已复制"
     },
     "snippetsCard": {
       "snippets": "代码片段",
-      "run": "运行 {{name}}"
+      "run": "运行 {{name}}",
+      "all": "全部"
     },
     "snippetTransferSheet": {
       "thereAreNoSnippetsTo": "没有可导出的代码片段",
@@ -1917,33 +1996,8 @@
       "thatIsNotAValid": "这不是有效的 JSON 文件",
       "theFileNeedsASnippets": "文件需要包含代码片段或文件夹列表",
       "snippetNameAndContentAre": "代码片段 {{value}}：名称和内容是必需的",
-      "folder": "文件夹 {{name}}：{{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "正在加载 Tailscale 设备…",
-      "searchTailscaleDevices": "搜索 Tailscale 设备…",
-      "searchTailscaleDevices2": "搜索 Tailscale 设备",
-      "clearDeviceSearch": "清除设备搜索",
-      "refreshTailscaleDevices": "刷新 Tailscale 设备",
-      "device": "设备",
-      "noTailnetAddress": "无 tailnet 地址",
-      "tailscaleDevice": "Tailscale 设备",
-      "tailscaleDevices": "Tailscale 设备",
-      "addAHostThatConnects": "添加通过 Tailscale SSH 连接的主机。",
-      "username": "用户名",
-      "sshUsernameFor": "{{value}} 的 SSH 用户名",
-      "addHost": "添加主机",
-      "noTailscaleDevicesMatchYour": "没有 Tailscale 设备匹配您的搜索。",
-      "noTailscaleDevicesFound": "未找到 Tailscale 设备。",
-      "noTailscaleApiKeyIs": "此服务器上未配置 Tailscale API 密钥。请联系管理员添加。",
-      "youDoNotHavePermission": "您无权列出 Tailscale 设备。",
-      "couldNotLoadTailscaleDevices": "无法加载 Tailscale 设备。请刷新重试。",
-      "tailscaleIsUnavailableOnThis": "此服务器上的 Tailscale 不可用。"
+      "folder": "文件夹 {{name}}：{{value}}",
+      "summary": "已添加 {{imported}} 个，已更新 {{updated}} 个，已跳过 {{skipped}} 个，失败 {{failed}} 个"
     }
   },
   "terminal": {
@@ -1977,7 +2031,10 @@
         "typeWithoutRunning": "输入但不运行",
         "copy": "复制",
         "delete": "删除",
-        "historyCleared": "历史记录已清除"
+        "couldNotClear": "无法清除历史记录",
+        "couldNotDelete": "无法删除该命令",
+        "historyCleared": "历史记录已清除",
+        "copied": "已复制"
       },
       "suggestionStrip": {
         "use": "使用 {{command}}"
@@ -2024,16 +2081,14 @@
       "removeVariable": "移除变量",
       "addVariable": "添加变量"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "键盘"
-      }
-    },
     "keys": {
       "edit": {
         "row": "行",
         "keys": "按键",
         "sendsAKeyCode": "发送按键代码",
+        "key": "密钥 {{name}}",
+        "types": "类型 {{text}}",
+        "runs": "运行次数 {{text}}",
         "stickyModifier": "粘滞修饰键",
         "appAction": "应用操作",
         "tmuxPrefixThen": "tmux 前缀，然后 {{value}}"
@@ -2050,9 +2105,10 @@
       "keyLayoutEditor": {
         "ctrl": "Ctrl+{{value}}",
         "cancel": "取消",
-        "remove": "移除 {{what}}？",
         "remove2": "移除",
         "dragToReorder": "拖拽以重新排序",
+        "moveUp": "上移",
+        "moveDown": "下移",
         "rowName": "行名称",
         "groupName": "组名称",
         "add": "添加",
@@ -2076,7 +2132,19 @@
         "letter": "字母",
         "command": "命令",
         "text": "文本",
-        "resetToDefault": "恢复默认"
+        "resetToDefault": "恢复默认",
+        "removeRow": "要移除“{{name}}”行吗？",
+        "removeGroup": "要移除“{{name}}”组吗？",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "修饰键",
+          "ctrl": "Ctrl",
+          "actions": "操作",
+          "function": "功能键",
+          "keys": "按键",
+          "symbols": "符号",
+          "other": "其他"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "在“设置”>“键盘”中更改按键"
@@ -2138,6 +2206,22 @@
       "asksNoMoreOnThis": "在此 {{deviceWord}} 上不再询问。可在该主机的“终端”标签页中关闭此功能。",
       "notNow": "暂不"
     },
+    "agentKeySheet": {
+      "title": "允许使用您的 SSH 密钥吗？",
+      "description": "{{host}} 希望使用您转发给它的密钥进行签名。",
+      "key": "密钥",
+      "usedFor": "用途",
+      "login": "以 {{username}} 身份登录另一台服务器",
+      "hostKey": "该服务器的密钥：{{key}}",
+      "data": "为 {{namespace}} 签名数据",
+      "unknown": "未知，无法读取请求",
+      "timeout_other": "在 {{count}} 秒内未收到答复，已拒绝。",
+      "waiting": "{{host}} 希望使用您的 SSH 密钥。打开其终端以进行响应。",
+      "once": "仅允许一次",
+      "session": "允许本次会话",
+      "sessionHint": "在本次会话结束前不再询问。",
+      "refuse": "拒绝"
+    },
     "register": {
       "terminal": "终端",
       "terminalAndKeepalive": "终端与保活",
@@ -2153,7 +2237,10 @@
       "wholeWord": "全字匹配",
       "regularExpression": "正则表达式",
       "find": "查找",
-      "closeFind": "关闭查找"
+      "closeFind": "关闭查找",
+      "previous": "上一个",
+      "next": "下一个",
+      "hit": "{{index}} / {{total}}"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2188,7 +2275,8 @@
       "scrollToBottom": "滚动到底部",
       "onlyWebLinksCanOpen": "只能从终端打开网页链接",
       "couldNotOpenLink": "无法打开链接",
-      "copiedFromTheTerminal": "已从终端复制"
+      "copiedFromTheTerminal": "已从终端复制",
+      "copied": "已复制"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2222,7 +2310,9 @@
     "theServerSessionEndedThis": "服务器会话已结束。这是一个新的 Shell。",
     "termixWasClosedSoThe": "Termix 已关闭，因此旧的 Shell 已结束。这是一个新的 Shell。",
     "theConnectionDroppedAndThe": "连接已断开，旧的 Shell 已结束。这是一个新的 Shell。",
-    "disconnectedFrom": "已与 {{hostName}} 断开连接"
+    "disconnectedFrom": "已与 {{hostName}} 断开连接",
+    "tmuxNotInstalled": "此主机未安装 tmux",
+    "noTmuxWindows": "未找到 tmux 窗口"
   },
   "totp": {
     "register": {
@@ -2244,10 +2334,6 @@
       "wakeOnLanSentTo": "已向 {{name}} 发送 Wake-on-LAN",
       "failedToSendWakeOn": "发送 Wake-on-LAN 数据包失败",
       "noServer": "无服务器"
-    },
-    "wakeCard": {
-      "wakeOnLan": "Wake on LAN",
-      "wake": "唤醒 {{value}}"
     }
   },
   "analytics": {
@@ -2263,10 +2349,8 @@
   "authentication": {
     "updateRequired": {
       "loadingVersionInformation": "正在加载版本信息…",
-      "updateAvailable": "有可用更新",
-      "newVersionAvailable": "有新版本可用",
+      "updateAvailable": "可用更新",
       "aNewerVersionOfThe": "移动应用有新版本可用。在更新之前，某些功能可能无法正常工作。",
-      "versionInformation": "版本信息",
       "installed": "已安装",
       "latest": "最新",
       "unknown": "未知",
@@ -2290,23 +2374,23 @@
       "hostFingerprint": "主机指纹"
     },
     "passphraseDialog": {
-      "passphraseRequired": "需要密码短语",
+      "passphraseRequired": "需要输入密码短语",
       "enterThePassphraseForYour": "输入您 SSH 密钥的密码短语。",
       "cancel": "取消",
       "connect": "连接",
       "keyPassphrase": "密钥密码短语"
     },
     "sSHAuthDialog": {
-      "sshAuthenticationRequired": "需要 SSH 身份验证",
+      "sshAuthenticationRequired": "需要 SSH 登录",
       "cancel": "取消",
       "connect": "连接",
       "password": "密码",
       "sshKey": "SSH 密钥",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\n在此粘贴您的私钥...\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "密钥密码短语（可选）",
-      "keyboardInteractiveAuthIsNot": "键盘交互式身份验证不可用。请直接输入凭据。",
-      "authenticationFailedPleaseReEnter": "身份验证失败。请重新输入您的凭据。",
-      "connectionTimedOutPleaseTry": "连接超时。请使用您的凭据重试。"
+      "keyboardInteractiveAuthIsNot": "此主机无法自行请求登录信息。请在此处输入。",
+      "authenticationFailedPleaseReEnter": "登录失败。请重新输入。",
+      "connectionTimedOutPleaseTry": "连接超时。请使用您的登录信息重试。"
     },
     "tailscaleCheckDialog": {
       "tailscaleSshCheck": "Tailscale SSH 检查",
@@ -2324,19 +2408,19 @@
       "verify": "验证",
       "password": "密码",
       "pasteCode": "粘贴代码",
-      "passwordRequired": "需要密码",
-      "twoFactorAuthentication": "双因素认证",
+      "passwordRequired": "需要输入密码",
+      "twoFactorAuthentication": "双因素登录",
       "enterYourPasswordToContinue": "输入密码以继续。",
       "enterThe6DigitCode": "输入来自身份验证器应用的 6 位代码。"
     },
     "warpgateDialog": {
-      "warpgateAuthentication": "Warpgate 认证",
-      "authenticateViaTheWarpgatePortal": "通过 Warpgate 门户进行认证，然后点按继续。",
+      "warpgateAuthentication": "Warpgate 登录",
+      "authenticateViaTheWarpgatePortal": "请在 Warpgate 页面登录，然后点击继续。",
       "cancel": "取消",
       "openBrowser": "打开浏览器",
       "continue": "继续",
       "securityKey": "安全密钥",
-      "authUrl": "认证 URL",
+      "authUrl": "登录页面",
       "copied": "已复制",
       "copy": "复制",
       "urlCopied": "URL 已复制",
@@ -2356,7 +2440,8 @@
       },
       "alertsCard": {
         "notifications": "通知",
-        "seeAll": "查看全部"
+        "seeAll": "查看全部",
+        "unread": "{{count}} 条未读"
       },
       "server": "服务器",
       "openSessions": "打开的会话",
@@ -2394,17 +2479,20 @@
         "hosts": "主机",
         "online": "在线",
         "offline": "离线",
-        "logins": "登录"
+        "logins": "登录",
+        "updateAvailable": "有可用更新",
+        "healthy": "正常",
+        "error": "错误"
       },
       "sessionsCard": {
         "openSessions": "打开的会话",
-        "connected": "已连接"
+        "connected": "已连接",
+        "all": "全部"
       }
     },
     "resetHome": "重置主页？",
     "cardsGoBackToThe": "卡片将恢复为默认顺序和显示状态。",
     "reset": "重置",
-    "doneEditingHome": "主页编辑完成",
     "editHome": "编辑主页",
     "dragToReorder": "拖动 {{title}} 以重新排序",
     "show": "显示 {{title}}",
@@ -2428,16 +2516,16 @@
       "none": "无",
       "signsInWithInYour": "通过您的 Termix 服务器在浏览器中使用 {{title}} 登录。通过服务器连接此主机。",
       "needsATermixServerLink": "{{title}} 需要 Termix 服务器。链接一个服务器以使用此登录方式。",
-      "isOffOnThisServer": "此服务器上已关闭 {{title}}。此主机将保留其登录设置。"
+      "isOffOnThisServer": "此服务器上已关闭 {{title}}。此主机将保留其登录设置。",
+      "sshCertificate": "SSH 证书",
+      "certificateProfile": "证书配置文件"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "无法加载凭据",
       "deleted": "已删除“{{name}}”",
       "couldNotDeleteTheCredential": "无法删除凭据",
       "credentials": "凭据",
-      "add": "添加",
       "searchCredentials": "搜索凭据",
-      "clearSearch": "清除搜索",
       "loadingCredentials": "正在加载凭据...",
       "noCredentialsMatchYourSearch": "没有凭据符合您的搜索条件",
       "noCredentialsYet": "暂无凭据",
@@ -2446,9 +2534,9 @@
       "delete": "删除",
       "deleteCredential": "删除凭据",
       "willBePermanentlyDeletedHosts": "“{{name}}”将被永久删除。使用它的主机将丢失其保存的凭据。",
-      "cancel": "取消",
       "hostCount_other": "{{count}} 个主机",
-      "sshKey": "SSH 密钥"
+      "sshKey": "SSH 密钥",
+      "password": "密码"
     },
     "credentials": {
       "credentialEditor": {
@@ -2537,12 +2625,13 @@
         "connectsWithTailscaleSshNo": "使用 Tailscale SSH 连接。不保存密码或密钥。",
         "tailscaleIsNotOnFor": "{{value}} 未启用 Tailscale。此主机保留其 Tailscale 登录信息。",
         "unchangedIfBlank": "留空则不更改",
-        "noCredentialsYetTapThe": "暂无凭据。点击“主机”中的密钥图标添加一个。",
+        "noCredentialsYetTapThe": "暂无凭据。请在“更多”下的“凭据”中添加一个。",
         "useCredential": "使用凭据 {{name}}",
         "sudoPassword": "Sudo 密码",
         "typedIntoSudoPromptsWhen": "当终端部分开启此功能时，输入到 sudo 提示符中",
         "notSet": "未设置",
-        "thisServer": "此服务器"
+        "thisServer": "此服务器",
+        "lookedUpByTheServer": "服务器将在密钥管理器中查找此信息"
       },
       "colorIconField": {
         "color": "颜色",
@@ -2586,9 +2675,15 @@
         "terminalFilesAndMore": "终端、文件等",
         "connectFrom": "连接来源",
         "features": "功能",
-        "otherProtocols": "其他协议",
         "more": "更多",
-        "theTestRunsFromThis": "测试从此 {{deviceWord}} 运行。此主机通过服务器连接，因此即使 {{deviceWord}} 无法直接访问它，连接仍可能成功。"
+        "theTestRunsFromThis": "测试从此 {{deviceWord}} 运行。此主机通过服务器连接，因此即使 {{deviceWord}} 无法直接访问它，连接仍可能成功。",
+        "saveAndConnect": "保存并连接",
+        "delete": "删除",
+        "fixProblems_other": "修复 {{count}} 个问题",
+        "test": "测试",
+        "stopTest": "停止测试",
+        "authentication": "身份验证",
+        "sections": "编辑器分区"
       },
       "jumpHostsField": {
         "jumpHosts": "跳板主机",
@@ -2669,6 +2764,7 @@
     "couldNotPinTheHost": "无法置顶该主机",
     "deleted": "已删除 {{name}}",
     "failedToDeleteHost": "删除主机失败",
+    "copyName": "{{name}}（副本）",
     "cloned": "已克隆 {{name}}",
     "failedToCloneHost": "克隆主机失败",
     "reorderWorksWithTheDefault": "重新排序仅在默认排序且无搜索或筛选时生效",
@@ -2684,7 +2780,6 @@
     "dragAHostByIts": "拖动主机旁的把手，可在文件夹内移动它。",
     "done": "完成",
     "filterHosts": "筛选主机",
-    "clearFilterText": "清除筛选文本",
     "sortHosts": "排序主机",
     "removeFilter": "移除筛选条件 {{value}}",
     "loadingHosts": "正在加载主机…",
@@ -2693,16 +2788,13 @@
     "leaveItEmptyToTake": "留空可将主机移出文件夹。",
     "folderLikeProdWeb": "文件夹，例如 Prod / Web",
     "move": "移动",
-    "hosts": "主机",
     "selectHosts": "选择主机",
     "reorderHosts": "重新排序主机",
     "customizeList": "自定义列表",
     "chooseWhatEachHostRow": "选择每行主机显示的内容",
     "credentials2": "凭据",
-    "savedPasswordsAndKeys": "已保存的密码和密钥",
-    "tailscaleDevices": "Tailscale 设备",
     "refresh": "刷新",
-    "rowDensityFollowsSettingsAppearance": "行密度遵循“设置”中的“外观”选项。",
+    "rowDensityFollowsSettingsAppearance": "行密度遵循“设置”中的“外观”。",
     "clearAllFilters": "清除所有筛选条件",
     "tags": "标签",
     "stopSelecting": "停止选择",
@@ -2724,13 +2816,14 @@
     },
     "navigation": {
       "host": {
-        "open": "打开",
-        "moreActions": "更多操作",
         "opensTheTerminalHoldFor": "打开终端。长按查看更多。",
         "shared": "已共享",
         "drag": "拖动 {{name}}",
+        "moveUp": "将 {{name}} 上移",
+        "moveDown": "将 {{name}} 下移",
         "showSubHosts_other": "显示 {{name}} 的 {{count}} 个子主机",
-        "hideSubHosts_other": "隐藏 {{name}} 的 {{count}} 个子主机"
+        "hideSubHosts_other": "隐藏 {{name}} 的 {{count}} 个子主机",
+        "menu": "{{name}} 的更多操作"
       },
       "hostList": {
         "folderHosts": "文件夹 {{name}}，共 {{total}} 台主机"
@@ -2761,8 +2854,6 @@
       "thisHostSKeyChanged": "此主机的密钥已更改",
       "trustThisHost": "信任此主机？",
       "trust": "信任",
-      "stopTest": "停止测试",
-      "testConnection": "测试连接",
       "connecting": "正在连接..."
     },
     "useHostsData": {
@@ -2799,14 +2890,22 @@
     "movedOutOfFolders": "已移出文件夹",
     "movedUnder": "已移动到 {{value}} 下",
     "openTerminals": "打开终端",
-    "theHost": "该主机"
+    "theHost": "该主机",
+    "pin": "置顶",
+    "unpin": "取消置顶",
+    "pinnedDone": "已置顶",
+    "unpinnedDone": "已取消置顶",
+    "deletedDone": "已删除",
+    "filters": "筛选器和标签",
+    "scanAHostCode": "扫描主机代码",
+    "notAHostCode": "这不是有效的主机代码",
+    "filledFromALink": "已从链接填充。保存前请检查",
+    "closeTheOpenFormFirst": "请先关闭打开的表单，然后再次打开链接"
   },
   "link": {
     "accountSteps": {
-      "hidePassword": "隐藏密码",
-      "showPassword": "显示密码",
       "enterAUsernameAndPassword": "输入用户名和密码",
-      "useAtLeast6Characters": "密码至少使用 6 个字符",
+      "passwordTooShort": "密码至少需要 {{min}} 个字符",
       "thePasswordsDonTMatch": "密码不匹配",
       "makeTheAdminAccount": "创建管理员账户",
       "makeAnAccount": "创建账户",
@@ -2823,9 +2922,10 @@
       "enterTheResetCode": "输入重置码",
       "passwordChangedSignInWith": "密码已更改。现在使用新密码登录",
       "resetPassword": "重置密码",
-      "enterYourUsernameTheServer": "输入您的用户名。服务器会将重置码写入其日志。",
+      "enterYourUsernameTheServer": "请输入您的用户名。服务器将向您发送重置代码，如果无法发送邮件，则会将其写入日志。",
       "sendResetCode": "发送重置码",
       "enterThe6DigitCode": "输入服务器日志中的 6 位代码。",
+      "enterTheMailedCode": "如果该账户关联了电子邮件地址，6 位验证码将发送至该邮箱。否则，管理员可以在服务器日志中找到该代码。",
       "resetCode": "重置代码",
       "checkCode": "检查代码",
       "newPassword": "新密码",
@@ -2842,7 +2942,6 @@
       "couldNotOpenTheSign": "无法打开登录浏览器",
       "couldNotOpenTheSign2": "无法打开登录页面",
       "certificateProblem": "证书问题",
-      "back": "返回",
       "signIn": "登录",
       "reload": "重新加载",
       "finishSigningInInYour": "在浏览器中完成登录",
@@ -2935,6 +3034,12 @@
       "couldNotOpenThatHost": "无法打开该主机",
       "noHostWithIdOn": "{{account}} 上没有 ID 为 {{hostId}} 的主机。",
       "isnTLinkedInThe": "{{value}} 尚未在应用中链接。"
+    },
+    "hostLinks": {
+      "unreadable": "无法读取该链接",
+      "connectTo": "要连接到 {{name}} 吗？",
+      "linkAsks": "链接请求打开到 {{target}} 的 {{protocol}}。",
+      "connect": "连接"
     }
   },
   "notifications": {
@@ -2973,12 +3078,8 @@
   },
   "palette": {
     "commandPalette": {
-      "searchHostsSnippetsActions": "搜索主机、代码片段、操作",
-      "clearSearch": "清除搜索",
       "nothingMatches": "无匹配结果",
-      "typeToSearch": "输入以搜索",
-      "findAHostToConnect": "查找要连接的主机、代码片段、设置或操作。",
-      "suggested": "建议 | {{value}}"
+      "typeToSearch": "输入以搜索"
     },
     "usePaletteItems": {
       "runIn": "在 {{title}} 中运行",
@@ -2996,7 +3097,8 @@
       "hosts": "主机",
       "snippets": "代码片段",
       "actions": "操作",
-      "settings": "设置"
+      "settings": "设置",
+      "pages": "页面"
     }
   },
   "settings": {
@@ -3008,7 +3110,6 @@
       "failedToRevokeAllSessions": "撤销所有会话失败",
       "activeSessions": "活跃会话",
       "signOutAllOtherSessions": "退出所有其他会话",
-      "loading": "加载中…",
       "noActiveSessionsFound": "未找到活跃会话。",
       "unknownDevice": "未知设备",
       "lastActive": "上次活跃于 {{lastActiveAt}}",
@@ -3019,7 +3120,6 @@
       "revoke": "撤销",
       "revokeAllSessions": "撤销所有会话？",
       "thisWillSignOutEvery": "这将使所有设备退出登录。您在此设备上将保持登录状态。",
-      "cancel": "取消",
       "revokeAll": "全部撤销"
     },
     "apiKeys": {
@@ -3031,7 +3131,6 @@
       "failedToDeleteApiKey": "删除 API 密钥失败",
       "apiKeys": "API 密钥",
       "newApiKey": "新建 API 密钥",
-      "loading": "加载中…",
       "apiKeysAllowProgrammaticAccess": "API 密钥允许以编程方式访问 Termix。密钥仅显示一次，请妥善保存。",
       "noApiKeysYet": "暂无 API 密钥",
       "created": "创建于 {{createdAt}}",
@@ -3044,15 +3143,17 @@
       "apiKeyCopied": "API 密钥已复制",
       "copy": "复制",
       "done": "完成",
-      "cancel": "取消",
       "create": "创建",
       "name": "名称 *",
-      "eGCiPipeline": "例如：CI 流水线",
+      "eGCiPipeline": "例如 CI 流水线",
       "user": "用户 *",
       "noUsersAvailable": "没有可用用户。",
       "expiresAtOptional": "过期时间（可选）",
       "yyyyMmDd": "YYYY/MM/DD",
-      "yearMonthDay": "年 / 月 / 日"
+      "yearMonthDay": "年 / 月 / 日",
+      "admin": "管理员",
+      "never": "从不",
+      "notADate": "这不是一个有效的日期"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "保持会话运行",
@@ -3068,7 +3169,6 @@
       "lowPowerMode": "低电量模式",
       "batterySaver": "省电模式",
       "isOnTermixChecksConnections": "{{value}} 已开启。Termix 检查连接的频率较低，且重试重新连接的等待时间较长。",
-      "backgroundSessions": "后台会话",
       "iosStopsAppsSoonAfter": "iOS 在您离开应用后很快就会停止应用，因此会话无法在后台运行。当您返回时，它们会重新连接，tmux 或 screen 会从您离开的位置继续。"
     },
     "controls": {
@@ -3088,9 +3188,6 @@
         "passwordChanged": "密码已更改",
         "couldNotChangeThePassword": "无法更改密码",
         "changePassword": "更改密码",
-        "enterYourCurrentPasswordThen": "输入当前密码，然后选择新密码。",
-        "cancel": "取消",
-        "change": "更改",
         "currentPassword": "当前密码",
         "newPassword": "新密码",
         "accountDeleted": "账户已删除",
@@ -3105,7 +3202,8 @@
         "toReview": "{{count}} 项待审核",
         "synced": "已同步",
         "syncing": "同步中",
-        "offline": "离线"
+        "offline": "离线",
+        "openWebApp": "打开"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "分享匿名使用统计",
@@ -3123,8 +3221,9 @@
         "installIdReset": "安装 ID 已重置"
       },
       "appearanceControls": {
-        "theme": "主题",
         "accentColor": "强调色",
+        "sameAsServer": "与 {{server}} 相同",
+        "accentOfTheme": "主题自带",
         "textSize": "文字大小",
         "sizeOfTextAcrossThe": "应用内文字大小，不包括终端",
         "density": "密度",
@@ -3171,7 +3270,8 @@
         "newPin": "新 PIN 码",
         "chooseANew4Digit": "选择一个新的 4 位 PIN 码。",
         "confirmNewPin": "确认新 PIN 码",
-        "enterTheNewPinAgain": "再次输入新 PIN 码。"
+        "enterTheNewPinAgain": "再次输入新 PIN 码。",
+        "setAPin": "设置 PIN 码"
       },
       "widgetsControl": {
         "homeScreenWidgets": "主屏幕小组件",
@@ -3186,6 +3286,16 @@
         "showSavedCommandsOnThe": "在主屏幕上显示已保存的命令",
         "showCommandPreview": "显示命令预览",
         "showTheFirstLineOf": "显示每条命令的第一行"
+      },
+      "systemControl": {
+        "liveActivity": "实时活动",
+        "liveActivityHint": "在锁定屏幕和灵动岛上显示打开的会话和文件传输",
+        "spotlight": "在搜索中显示主机",
+        "spotlightHint": "在 iPhone 搜索中通过名称、地址或标签查找主机",
+        "namesWithLock": "启用应用锁时显示主机名",
+        "namesWithLockHint": "关闭后，主机名将不会显示在锁定屏幕上，主机也不会出现在搜索结果中",
+        "runsWithoutAsking": "快捷指令无需询问即可运行",
+        "askAgain": "再次询问"
       }
     },
     "fileSettings": {
@@ -3247,6 +3357,7 @@
       "credentials": "凭据",
       "snippets": "代码片段",
       "size": "大小",
+      "unknown": "未知",
       "dataVersion": "数据版本",
       "backup": "备份",
       "aBackupFileHoldsYour": "备份文件包含您的密码和密钥，并使用您选择的密码短语锁定。没有该密码短语，任何人都无法打开它。",
@@ -3273,29 +3384,28 @@
       "nothingHasBeenLogged": "尚未记录任何内容。"
     },
     "plugins": {
-      "worksOnThis": "在此 {{deviceWord}} 上运行",
-      "needsTheServer": "需要服务器",
-      "notInTheApp": "不在应用中",
-      "needsANewerVersionOf": "需要更新的应用版本",
-      "updateThePluginOnThe": "在服务器上更新插件",
-      "inTheApp": "在应用中",
-      "onThisServer": "在此服务器上",
-      "version": "版本",
-      "needsPluginApi": "需要插件 API",
-      "thisAppHas": "此应用具有",
-      "note": "注意",
-      "open": "打开",
-      "openFromAHostS": "从主机菜单中打开 {{name}}。",
       "plugins": "插件",
-      "everything": "全部",
-      "thisDeviceWorksWithNo": "此设备无需服务器即可工作。关联服务器以添加需要服务器的功能。",
-      "pluginsOnAndHowEach": "{{account}} 上的插件及其在应用中的显示方式。下拉以重新检查。",
-      "whatRunsOnThisAnd": "在此 {{deviceWord}} 上运行的内容以及通过 {{account}} 传输的内容。",
+      "managedOnTheWeb": "插件的安装、更新以及开启或关闭均在 Web 应用中管理。",
+      "community": "社区",
+      "noLongerMaintained": "不再维护",
+      "frozenAll": "Termix 团队已不再维护这些插件。它们仍可运行，但不会获得新功能。社区成员可能会接手维护。",
+      "frozenOne": "Termix 团队已不再维护此插件。它仍可运行，但不会获得新功能。",
+      "newMaintainer": "新维护者：{{developer}}",
+      "switchOnTheWeb": "管理员可以在 Web 应用中切换到他们的副本。",
+      "state": "状态",
+      "version": "版本",
+      "open": "打开",
+      "openPage": "打开 {{page}}",
+      "settings": "设置",
+      "openFromAHostS": "从主机的菜单中打开它。",
+      "noPageInTheApp": "此插件没有对应应用程序的页面。",
+      "noServerLinked": "未链接服务器",
+      "pluginsComeFromAServer": "插件来自 Termix 服务器。链接一个服务器以在此处查看其插件。",
+      "noPlugins": "无插件",
+      "addSomeOnTheWeb": "尚未有人为 {{account}} 添加插件。",
       "noPluginList": "无插件列表",
       "theServerDidNotSend": "服务器未发送其插件。下拉以重试。",
-      "serversOlderThan29": "2.9 之前的服务器版本内置了所有功能。",
-      "nothingToShow": "无内容显示",
-      "notSentByThisServer": "未由此服务器发送"
+      "serversOlderThan29": "2.9 之前的服务器版本内置了所有功能。"
     },
     "restoreBackup": {
       "replaceLocalData": "替换本地数据？",
@@ -3326,7 +3436,7 @@
         "deleteServerAccount": "删除服务器账户",
         "removeYourAccountFromThe": "从服务器移除您的账户",
         "theme": "主题",
-        "darkLightDraculaNordAnd": "深色、浅色、Dracula、Nord 等",
+        "systemDarkLightPresets": "系统、深色、浅色、高对比度、色盲友好等",
         "accentColor": "强调色",
         "textSize": "文字大小",
         "sizeOfTextAcrossThe": "应用内文字的大小",
@@ -3348,7 +3458,7 @@
         "backgroundSessions": "后台会话",
         "whatHappensToOpenSessions": "离开应用时已打开会话的处理方式",
         "serverAlerts": "服务器警报",
-        "alertsFromTheAlertsPlugin": "来自服务器上 Alerts 插件的警报",
+        "alertsFromTheAlertsPlugin": "来自您服务器的警报",
         "whatStaysOnThis": "保留在此 {{deviceWord}} 上的内容",
         "hostsCredentialsAndSnippetsAre": "主机、凭据和代码片段均加密存储于此",
         "recentHosts": "最近使用的主机",
@@ -3370,19 +3480,24 @@
         "logs": "日志",
         "latestLinesFromThisRun": "本次运行的最新日志行，用于提交错误报告",
         "pushNotifications": "推送通知",
-        "pushNotificationsDescription": "此手机上来自您服务器的警报"
+        "pushNotificationsDescription": "此手机上来自您服务器的警报",
+        "keepScreenOn": "保持屏幕常亮",
+        "keepScreenOnDescription": "在会话打开时。这会消耗更多电量",
+        "outsideTheApp": "应用外部",
+        "outsideTheAppHint": "实时活动、搜索和快捷指令",
+        "webApp": "Web 应用",
+        "webAppHint": "用户、告警规则、插件和服务器设置"
       },
       "sections": {
         "accountsAndSync": "账户与同步",
         "thisDeviceLinkedServersAnd": "本机、已链接的服务器及同步内容",
-        "appearance": "外观",
         "themeAccentTextSizeAnd": "语言、主题、强调色、文字大小与密度",
         "terminal": "终端",
         "fontColorsAndBackgroundSessions": "字体、颜色与后台会话",
         "keyboard": "键盘",
         "keyRowsAndShortcuts": "按键行与快捷键",
         "security": "安全",
-        "appLockFaceIdAnd": "应用锁、Face ID 与 PIN 码",
+        "appLockFaceIdAnd": "应用锁、Face ID 和 PIN 码",
         "notifications": "通知",
         "alertsFromYourServer": "来自服务器的警报",
         "privacyAndUsageStatistics": "隐私与使用统计",
@@ -3392,10 +3507,16 @@
         "backupAndData": "备份与数据",
         "backUpRestoreImportAnd": "备份、恢复、导入与导出",
         "aboutAndLogs": "关于与日志",
-        "versionAndLogsForBug": "版本与用于错误报告的日志"
+        "versionAndLogsForBug": "版本与用于错误报告的日志",
+        "look": "外观"
+      },
+      "cards": {
+        "server": "服务器",
+        "theme": "主题",
+        "textAndLayout": "文本与布局",
+        "usage": "使用统计"
       }
     },
-    "settings": "设置",
     "searchSettings": "搜索设置",
     "noSettingsMatch": "没有匹配的设置。",
     "termixMobileV": "Termix Mobile v{{appVersion}}",
@@ -3410,7 +3531,6 @@
       "failedToSaveSnippet": "保存代码片段失败",
       "snippetDeleted": "代码片段已删除",
       "failedToDeleteSnippet": "删除代码片段失败",
-      "folderNameIsRequired": "文件夹名称为必填项",
       "folderCreated": "文件夹已创建",
       "failedToCreateFolder": "创建文件夹失败",
       "folderDeleted": "文件夹已删除",
@@ -3420,9 +3540,7 @@
       "failedToSaveOrder": "保存顺序失败",
       "moveUp": "上移",
       "moveDown": "下移",
-      "runOnHosts": "在主机上运行 {{name}}",
       "copy": "复制 {{name}}",
-      "delete": "删除 {{name}}",
       "renameFolder": "重命名文件夹",
       "deleteFolder": "删除文件夹",
       "noSnippetsInThisFolder": "此文件夹中没有代码片段",
@@ -3430,7 +3548,6 @@
       "importAndExport": "导入与导出",
       "folder": "文件夹",
       "new": "新建",
-      "loading": "加载中…",
       "couldNotLoadSnippets": "无法加载代码片段",
       "checkTheConnectionToYour": "请检查与服务器的连接，然后重试。",
       "tryAgain": "重试",
@@ -3450,7 +3567,6 @@
       "descriptionOptional": "描述（可选）",
       "shortDescription": "简短描述",
       "folderOptional": "文件夹（可选）",
-      "selectFolder": "选择文件夹",
       "noFolder": "无文件夹",
       "targetHostsOptional": "目标主机（可选）",
       "none": "无",
@@ -3465,11 +3581,13 @@
       "deleteThisCannotBeUndone": "删除“{{name}}”？此操作无法撤销。",
       "renameFolder2": "重命名文件夹",
       "rename": "重命名",
-      "folderName": "文件夹名称",
       "eGSystem": "例如：系统",
       "newFolder": "新建文件夹",
       "deleteFolder2": "删除文件夹",
-      "deleteSnippetsInThisFolder": "删除“{{name}}”？该文件夹中的代码片段将变为未分类。"
+      "deleteSnippetsInThisFolder": "删除“{{name}}”？该文件夹中的代码片段将变为未分类。",
+      "details": "详细信息",
+      "description": "描述",
+      "pickASnippet": "选择一个代码片段"
     },
     "sync": {
       "notYet": "尚未同步",
@@ -3485,7 +3603,7 @@
       "syncNow": "立即同步",
       "fix": "修复",
       "thisServerReadsLiveAnd": "此服务器读取实时数据，不在 {{deviceWord}} 上保留副本。",
-      "turnOnTheSyncPlugin": "在服务器的插件页面中启用同步插件，然后在此处重新登录，以便在此 {{deviceWord}} 上保留副本。",
+      "turnOnTheSyncPlugin": "请在服务器上开启同步功能，然后在此处重新登录，以便在 {{deviceWord}} 上保留副本。",
       "whatSyncs": "同步内容",
       "turnedOffThatDataStays": "已关闭，该数据仅保留在此 {{deviceWord}} 上。",
       "conflicts": "冲突",
@@ -3495,16 +3613,14 @@
       "notSavedOnTheServer": "未保存到服务器",
       "theServerRefusedTheseChanges": "服务器拒绝了这些更改。它们将保留在此 {{deviceWord}} 上。",
       "tryAgain": "重试",
-      "proxy": "代理",
-      "onlyNeededWhenAReverse": "仅当服务器前有反向代理时才需要。",
-      "unlink": "取消链接",
       "unlinkThisServer": "取消链接此服务器",
       "minAgo": "{{value}} 分钟前",
       "signedOut": "已退出登录",
       "waitingToSync": "等待同步",
       "synced": "已同步",
       "syncing": "同步中",
-      "offline": "离线"
+      "offline": "离线",
+      "hoursAgo": "{{value}} 小时前"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3531,7 +3647,6 @@
         "brightWhite": "亮白色",
         "customTheme": "自定义主题",
         "colorsAsHexLike1e1e2e": "颜色使用十六进制格式，例如 #1e1e2e。",
-        "cancel": "取消",
         "save": "保存",
         "isNotAHexColor": "{{label}} 不是有效的十六进制颜色"
       }
@@ -3550,9 +3665,8 @@
       "theme": "主题",
       "custom": "自定义",
       "font": "字体",
-      "active": "活动状态",
       "sizeAndSpacing": "尺寸与间距",
-      "pinchTheTerminalToChange": "捏合终端也可调整尺寸。{{deviceWord}}设置中的大文本也会使其变大。",
+      "pinchTheTerminalToChange": "捏合终端也可调整大小。在 {{deviceWord}} 设置中使用大字体也会使其变大。",
       "custom2": "自定义 {{fontSize}}",
       "lineHeight": "行高",
       "letterSpacing": "字间距",
@@ -3576,12 +3690,11 @@
       "resetToDefault": "恢复默认设置",
       "fontSize": "字体大小",
       "aSizeFromTo": "大小范围为 {{MIN_FONT_SIZE}} 到 {{MAX_FONT_SIZE}}。",
-      "cancel": "取消",
       "apply": "应用",
       "resetTerminalSettings": "重置终端设置？",
       "themeFontSizeCursorBell": "主题、字体、大小、光标、提示音及其他设置将恢复为默认值。",
       "reset": "重置",
-      "followsAppTheme": "跟随应用主题"
+      "followsAppTheme": "应用主题"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "启动双因素认证设置失败",
@@ -3593,7 +3706,6 @@
       "secretCopied": "密钥已复制",
       "backupCodesCopied": "备用代码已复制",
       "twoFactorAuthentication": "双因素认证",
-      "loading": "加载中…",
       "scanThisQrCodeWith": "使用你的身份验证器应用（如 Google Authenticator、Authy 等）扫描此二维码，然后输入 6 位验证码以确认。",
       "verifyAmpEnable": "验证并启用",
       "cancel": "取消",
@@ -3612,7 +3724,10 @@
       "disable": "禁用",
       "yourPassword": "你的密码",
       "n2faIsEnabled": "已启用双因素认证",
-      "n2faIsNotEnabled": "未启用双因素认证"
+      "n2faIsNotEnabled": "未启用双因素认证",
+      "code": "验证码",
+      "copySecret": "复制密钥",
+      "couldNotLoad": "无法检查双因素身份验证"
     },
     "language": {
       "label": "语言",
@@ -3635,20 +3750,15 @@
       "uploadHere": "上传到此处",
       "uploadsStillGoing_other": "还有 {{count}} 个上传正在进行。离开将停止它们。",
       "filesSize_other": "{{count}} 个文件 | {{size}}",
-      "readingWhatWasShared": "正在读取共享内容"
+      "readingWhatWasShared": "正在读取共享内容",
+      "andMore": "以及其他 {{count}} 项"
     }
   },
   "shell": {
     "appHeader": {
-      "error": "错误",
-      "worksWithoutAServer": "无需服务器即可使用",
       "accountSwitch": "账户 {{account}}，切换",
-      "search": "搜索",
       "notificationsUnread": "通知，{{unread}} 条未读",
-      "notifications": "通知",
-      "signedIn": "已登录",
-      "signedOut": "已退出登录",
-      "copyOnThis": "在此 {{deviceWord}} 上复制"
+      "notifications": "通知"
     },
     "bottomBar": {
       "home": "首页",
@@ -3658,15 +3768,47 @@
       "settings": "设置",
       "open": "{{label}}，{{count}} 个已打开"
     },
-    "sideBar": {
-      "open": "{{label}}，{{count}} 个已打开"
+    "search": "搜索任何内容",
+    "sidebar": {
+      "pages": "页面",
+      "pinnedPages": "已固定的页面",
+      "allHosts": "所有主机",
+      "addHost": "添加主机",
+      "noFolder": "无文件夹",
+      "hide": "隐藏侧边栏",
+      "show": "显示侧边栏",
+      "close": "关闭 {{title}}",
+      "hideUnder": "隐藏 {{host}} 下的主机",
+      "showUnder": "显示 {{host}} 下的主机",
+      "online": "在线",
+      "offline": "离线",
+      "unknown": "未检查"
+    },
+    "status": {
+      "idle": "尚未连接",
+      "connecting": "正在连接",
+      "connected": "已连接",
+      "connectedDelay": "已连接，{{ms}} 毫秒",
+      "reconnecting": "正在重新连接",
+      "offline": "离线",
+      "failed": "失败",
+      "closed": "已关闭",
+      "files_other": "{{count}} 个文件",
+      "transfersFailed_other": "{{count}} 次传输失败",
+      "connections_other": "{{count}} 个已连接",
+      "tunnels_other": "{{count}} 个隧道已开启",
+      "disconnect": "断开 {{name}} 的连接",
+      "stopTunnel": "停止 {{name}} 上的隧道",
+      "stopTransfers": "停止 {{name}} 上的传输",
+      "clearFailed": "清除失败的传输",
+      "copyAddress": "复制地址",
+      "disconnectHost": "断开连接"
     }
   },
   "tools": {
     "hostPicker": {
       "pickAHost": "选择主机",
       "searchHosts": "搜索主机",
-      "clearSearch": "清除搜索",
       "noHostsMatch": "没有匹配的主机",
       "noHostsCanUseThis": "没有主机可以使用此功能",
       "turnItOnForA": "请在主机编辑器中为主机启用此功能。"
@@ -3674,9 +3816,17 @@
     "noToolsHereYet": "这里还没有工具",
     "onAHost": "在主机上",
     "saved": "已保存",
-    "fromYourServer": "来自您的服务器"
+    "fromYourServer": "来自您的服务器",
+    "pinToSidebar": "固定到侧边栏",
+    "unpinFromSidebar": "从侧边栏取消固定"
   },
   "ui": {
+    "longRows": {
+      "more_other": "显示更多 {{count}} 项"
+    },
+    "spinner": {
+      "loading": "加载中"
+    },
     "confirm": {
       "cancel": "取消",
       "delete": "删除",
@@ -3684,9 +3834,6 @@
     },
     "contextMenu": {
       "closeMenu": "关闭菜单"
-    },
-    "inlineView": {
-      "back": "返回"
     },
     "listRow": {
       "moreActions": "更多操作"
@@ -3699,10 +3846,30 @@
       "close": "关闭"
     },
     "promptSheet": {
-      "cancel": "取消"
+      "cancel": "取消",
+      "save": "保存"
     },
     "sheet": {
       "close": "关闭"
+    },
+    "advanced": {
+      "title": "高级"
+    },
+    "docsLink": {
+      "docs": "文档"
+    },
+    "input": {
+      "search": "搜索",
+      "clear": "清除",
+      "showPassword": "显示密码",
+      "hidePassword": "隐藏密码"
+    },
+    "select": {
+      "choose": "选择",
+      "noMatches": "无匹配项"
+    },
+    "viewHeader": {
+      "back": "返回"
     }
   },
   "utils": {
@@ -3711,10 +3878,14 @@
       "thatPassphraseDoesnTOpen": "该密码短语无法打开此密钥。",
       "thisDoesnTLookLike": "这看起来不像私钥。",
       "loadedAndChangedItTo": "已加载 {{name}} 并将其转换为 OpenSSH 格式",
-      "loadedItNeedsItsPassphrase": "已加载 {{name}}。连接需要其密码短语"
+      "loadedItNeedsItsPassphrase": "已加载 {{name}}。连接需要其密码短语",
+      "loaded": "已加载 {{name}}"
     },
     "ago": {
-      "justNow": "刚刚"
+      "justNow": "刚刚",
+      "minutesAgo": "{{value}} 分钟前",
+      "hoursAgo": "{{value}} 小时前",
+      "daysAgo": "{{value}} 天前"
     }
   },
   "widgets": {
@@ -3728,14 +3899,23 @@
       "loadingHosts": "正在加载主机…",
       "noHostsAvailable": "没有可用的主机",
       "addAHostInTermix": "在 Termix 中添加主机，以便从主屏幕运行代码片段。",
-      "lastUsed": "上次使用",
-      "failedToRunSnippet": "运行代码片段失败"
+      "lastUsed": "上次使用"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "该代码片段已不存在。",
       "couldNotOpenThatSnippet": "无法打开该代码片段。",
       "thatHostNoLongerExists": "该主机已不存在。",
       "couldNotOpenThatHost": "无法打开该主机。"
+    },
+    "systemRequests": {
+      "title": "运行“{{name}}”？",
+      "description": "一个快捷指令希望在 {{host}} 上运行它。",
+      "runOnce": "运行一次",
+      "always": "始终运行此代码片段",
+      "alwaysHint": "在命令更改之前，快捷指令将不再询问。您可以在“设置”中的“外观”里撤销此设置。",
+      "dontRun": "不运行",
+      "notAllowed": "不允许运行。",
+      "asksForValues": "此代码片段需要输入值。请在 Termix 中运行它。"
     }
   },
   "app": {
@@ -3839,12 +4019,50 @@
       "denied": "Termix 的通知已关闭。请在手机设置中将其开启。",
       "openSettings": "打开设置",
       "outdated": "此服务器需要 Alerts 1.4.0 或更高版本才能使用推送通知。请要求管理员更新插件。",
-      "unavailable": "登录到此服务器并开启 Alerts 插件以接收通知。",
+      "unavailable": "请登录此服务器，并确保已开启警报功能，以接收通知。",
       "error": "无法连接到服务器。Termix 将在下次打开应用时重试。",
       "notInThisBuild": "此构建版本无法显示通知。",
       "noServers": "链接服务器以在此处接收其警报。",
       "pushHint": "警报通过 Expo 以及 Apple 或 Google 发送，包含其标题和正文。请在服务器上的 Alerts 规则中选择要接收的警报。",
       "pollHint": "此构建版本没有 Google 服务，因此 Termix 会在后台检查新警报，大约每 15 分钟一次。"
+    }
+  },
+  "sessionRecording": {
+    "title": "录制",
+    "description": "查看来自您服务器的录制会话",
+    "types": {
+      "local": "本地终端",
+      "serial": "串口"
+    },
+    "list": {
+      "noHost": "无主机",
+      "live": "实时",
+      "onHold": "暂停",
+      "hostNotOnServer": "此主机不在服务器上",
+      "retry": "重试",
+      "noMatches": "没有匹配的录制",
+      "empty": "暂无录制",
+      "emptyHint": "在 Web 应用的主机设置中开启录制功能",
+      "search": "搜索主机、人员或类型",
+      "type": "类型",
+      "anyType": "所有类型",
+      "started": "开始时间",
+      "anyTime": "不限时间",
+      "lastDays_other": "最近 {{count}} 天",
+      "person": "人员",
+      "everyone": "所有人",
+      "mine": "仅我的",
+      "more": "显示更多",
+      "loadFailed": "无法加载录制列表"
+    },
+    "player": {
+      "loadFailed": "无法加载此录制",
+      "rustdesk": "RustDesk 录制无法在手机上播放，请在 Web 应用中查看",
+      "position": "位置",
+      "play": "播放",
+      "pause": "暂停",
+      "speed": "速度 {{value}}x",
+      "skipIdle": "跳过空闲"
     }
   }
 }

@@ -1,46 +1,67 @@
 import { View } from "react-native";
 import { Text } from "./Text";
 
-export type BadgeVariant =
-  "accent" | "muted" | "destructive" | "success" | "warning";
+export type BadgeVariant = "neutral" | "accent" | "ok" | "warn" | "error";
 
-const VARIANTS: Record<BadgeVariant, { box: string; text: string }> = {
-  accent: {
-    box: "bg-accent-brand/10 border-accent-brand/40",
-    text: "text-accent-text",
-  },
-  muted: { box: "bg-muted border-border", text: "text-muted-foreground" },
-  destructive: {
-    box: "bg-destructive/10 border-destructive/40",
-    text: "text-destructive-text",
-  },
-  success: {
-    box: "bg-green-500/10 border-green-500/40",
-    text: "text-green-500",
-  },
-  warning: {
-    box: "bg-warning/10 border-warning/40",
-    text: "text-warning-text",
-  },
+const TEXT: Record<BadgeVariant, string> = {
+  neutral: "text-fg-dim",
+  accent: "text-link",
+  ok: "text-ok",
+  warn: "text-warn",
+  error: "text-error",
 };
 
+/** A small pill. The state shows in the text color, never as a filled box. */
 export function Badge({
   children,
-  variant = "muted",
+  variant = "neutral",
   className,
 }: {
   children: React.ReactNode;
   variant?: BadgeVariant;
   className?: string;
 }) {
-  const v = VARIANTS[variant];
   return (
     <View
-      className={`self-start border px-1.5 py-0.5 ${v.box} ${className ?? ""}`}
+      className={`shrink-0 self-start rounded-pill border border-line bg-content px-2 ${className ?? ""}`}
     >
-      <Text weight="medium" className={`text-2xs ${v.text}`}>
+      <Text numberOfLines={1} className={`text-small ${TEXT[variant]}`}>
         {children}
       </Text>
     </View>
+  );
+}
+
+export type StatusTone = "ok" | "warn" | "error" | "accent" | "off";
+
+const DOT: Record<StatusTone, string> = {
+  ok: "bg-ok",
+  warn: "bg-warn",
+  error: "bg-error",
+  accent: "bg-accent",
+  off: "bg-fg-dim",
+};
+
+/** A dot in the color of a state. Name it when no text says the same. */
+export function StatusDot({
+  tone,
+  color,
+  label,
+  testID,
+}: {
+  tone: StatusTone;
+  /** A color of its own, like a folder's. */
+  color?: string;
+  label?: string;
+  testID?: string;
+}) {
+  return (
+    <View
+      testID={testID}
+      accessible={!!label}
+      accessibilityLabel={label}
+      className={`h-2 w-2 shrink-0 rounded-pill ${color ? "" : DOT[tone]}`}
+      style={color ? { backgroundColor: color } : undefined}
+    />
   );
 }

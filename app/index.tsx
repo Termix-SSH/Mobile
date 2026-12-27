@@ -1,5 +1,8 @@
-import { Redirect } from "expo-router";
+import { useCallback } from "react";
+import { useFocusEffect } from "expo-router";
+import { openLastPage } from "@/screens/shell/last-page";
 
 export default function Index() {
-  return <Redirect href="/(tabs)/home" />;
+  useFocusEffect(useCallback(() => openLastPage(), []));
+  return null;
 }

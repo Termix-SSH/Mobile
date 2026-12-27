@@ -1,24 +1,24 @@
 import type { ComponentType } from "react";
 import {
-  Bookmark,
-  Calendar,
-  Clock,
-  CloudSun,
-  Code,
-  Globe,
-  Image as ImageIcon,
-  LayoutGrid,
-  Link,
-  ListTree,
-  Radar,
-  Rss,
-  Search,
-  Server,
-  StickyNote,
-  Timer,
-  Type,
-  Zap,
-} from "lucide-react-native";
+  BookmarkIcon,
+  CalendarIcon,
+  ClockIcon,
+  SunIcon,
+  CodeIcon,
+  GlobeIcon,
+  ImageIcon,
+  AppsIcon,
+  LinkIcon,
+  ListUnorderedIcon,
+  BroadcastIcon,
+  RssIcon,
+  SearchIcon,
+  ServerIcon,
+  NoteIcon,
+  StopwatchIcon,
+  TypographyIcon,
+  ZapIcon,
+} from "@/ui/icons";
 import type { FeatureIcon } from "@/core/features/types";
 import {
   CustomApiWidget,
@@ -56,112 +56,112 @@ interface WidgetType {
 export const WIDGETS: Record<string, WidgetType> = {
   service_grid: {
     label: t("homepage.widgets.services"),
-    icon: LayoutGrid,
+    icon: AppsIcon,
     component: ServiceGridWidget,
   },
   service_link: {
     label: t("homepage.widgets.service"),
-    icon: Globe,
+    icon: GlobeIcon,
     component: ServiceLinkWidget,
   },
   dashboard_links: {
     label: t("homepage.widgets.serviceLinks"),
-    icon: Link,
+    icon: LinkIcon,
     component: ServiceLinksWidget,
   },
   service_links: {
     label: t("homepage.widgets.serviceLinks"),
-    icon: Link,
+    icon: LinkIcon,
     component: ServiceLinksWidget,
   },
   bookmark_list: {
     label: t("homepage.widgets.bookmarks"),
-    icon: Bookmark,
+    icon: BookmarkIcon,
     component: BookmarkListWidget,
   },
   link_tree: {
     label: t("homepage.widgets.links2"),
-    icon: ListTree,
+    icon: ListUnorderedIcon,
     component: LinkTreeWidget,
   },
   search_links: {
     label: t("homepage.widgets.search"),
-    icon: Search,
+    icon: SearchIcon,
     component: SearchLinksWidget,
   },
   search_bar: {
     label: t("homepage.widgets.search"),
-    icon: Search,
+    icon: SearchIcon,
     component: SearchBarWidget,
   },
   clock: {
     label: t("homepage.widgets.clock"),
-    icon: Clock,
+    icon: ClockIcon,
     component: ClockWidget,
   },
   countdown: {
     label: t("homepage.widgets.countdown"),
-    icon: Timer,
+    icon: StopwatchIcon,
     component: CountdownWidget,
   },
   calendar: {
     label: t("homepage.widgets.calendar"),
-    icon: Calendar,
+    icon: CalendarIcon,
     component: CalendarWidget,
   },
   notes: {
     label: t("homepage.widgets.notes"),
-    icon: StickyNote,
+    icon: NoteIcon,
     component: NotesWidget,
   },
   markdown_notes: {
     label: t("homepage.widgets.notes"),
-    icon: StickyNote,
+    icon: NoteIcon,
     component: NotesWidget,
   },
   text_banner: {
     label: t("homepage.widgets.banner"),
-    icon: Type,
+    icon: TypographyIcon,
     component: TextBannerWidget,
   },
   ping_status: {
     label: t("homepage.widgets.ping"),
-    icon: Radar,
+    icon: BroadcastIcon,
     component: PingStatusWidget,
   },
   host_status: {
     label: t("homepage.widgets.host"),
-    icon: Server,
+    icon: ServerIcon,
     component: HostStatusWidget,
   },
   host_grid: {
     label: t("homepage.widgets.hosts"),
-    icon: Server,
+    icon: ServerIcon,
     component: HostGridWidget,
   },
   quick_connect: {
     label: t("homepage.widgets.quickConnect"),
-    icon: Zap,
+    icon: ZapIcon,
     component: QuickConnectWidget,
   },
   ssh_quick_connect: {
     label: t("homepage.widgets.quickConnect"),
-    icon: Zap,
+    icon: ZapIcon,
     component: QuickConnectWidget,
   },
   rss_feed: {
     label: t("homepage.widgets.feed"),
-    icon: Rss,
+    icon: RssIcon,
     component: RssFeedWidget,
   },
   weather: {
     label: t("homepage.widgets.weather"),
-    icon: CloudSun,
+    icon: SunIcon,
     component: WeatherWidget,
   },
   custom_api: {
     label: t("homepage.widgets.customApi"),
-    icon: Code,
+    icon: CodeIcon,
     component: CustomApiWidget,
   },
   image_widget: {
@@ -176,6 +176,6 @@ export const SKIPPED_TYPES = new Set(["folder"]);
 
 export function widgetType(typeId: string): WidgetType {
   return (
-    WIDGETS[typeId] ?? { label: t("homepage.widgets.widget"), icon: LayoutGrid }
+    WIDGETS[typeId] ?? { label: t("homepage.widgets.widget"), icon: AppsIcon }
   );
 }

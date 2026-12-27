@@ -23,5 +23,3 @@ export function createRemoteDesktopApi(c: AccountClient) {
 
   return { getGuacamoleTokenFromHost };
 }
-
-export type RemoteDesktopApi = ReturnType<typeof createRemoteDesktopApi>;

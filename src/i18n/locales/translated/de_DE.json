@@ -16,21 +16,21 @@
   },
   "constants": {
     "theme": {
-      "orange": "Orange",
-      "blue": "Blau",
-      "green": "Grün",
-      "purple": "Lila",
-      "pink": "Rosa",
-      "cyan": "Cyan",
-      "red": "Rot",
-      "yellow": "Gelb",
-      "teal": "Petrol",
-      "indigo": "Indigo",
-      "rose": "Rose",
-      "lime": "Limette",
       "system": "System",
       "light": "Hell",
-      "dark": "Dunkel"
+      "dark": "Dunkel",
+      "midnight": "Mitternacht",
+      "black": "Schwarz",
+      "githubDark": "GitHub dunkel",
+      "githubLight": "GitHub hell",
+      "gruvboxLight": "Gruvbox hell",
+      "solarizedLight": "Solarized hell",
+      "highContrastDark": "Hochkontrast dunkel",
+      "highContrastLight": "Hochkontrast hell",
+      "colorblindDark": "Farbblind dunkel",
+      "colorblindLight": "Farbblind hell",
+      "originalDark": "Original dunkel",
+      "originalLight": "Original hell"
     }
   },
   "contexts": {
@@ -90,7 +90,9 @@
       "eachServerKeepsItsOwn": "Jeder Server speichert seine eigenen Hosts, Anmeldeinformationen und Einstellungen auf diesem {{deviceWord}}.",
       "signedIn": "Angemeldet",
       "signedOut": "Abgemeldet",
-      "syncedCopy": "Synchronisierte Kopie"
+      "syncedCopy": "Synchronisierte Kopie",
+      "syncing": "Synchronisiere",
+      "offline": "Offline"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "Der Pin konnte nicht gespeichert werden",
@@ -114,7 +116,9 @@
       "issuedBy": "Ausgestellt von: {{issuer}}",
       "validUntil": "Gültig bis: {{value}}",
       "checkThatThisKeyMatches": "Stelle sicher, dass dieser Schlüssel mit dem auf deinem Server übereinstimmt, bevor du ihn pinnt.",
-      "pasteTheBase64Sha256Of": "Füge den base64-sha256-Hash des öffentlichen Schlüssels des Servers ein, wie er von openssl ausgegeben wird."
+      "pasteTheBase64Sha256Of": "Füge den base64-sha256-Hash des öffentlichen Schlüssels des Servers ein, wie er von openssl ausgegeben wird.",
+      "key": "Schlüssel: {{pin}}",
+      "selfSigned": "Selbstsigniert"
     },
     "proxySettings": {
       "proxySettingsSaved": "Proxy-Einstellungen gespeichert",
@@ -179,7 +183,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Bei Termix anmelden",
-      "faceUnlock": "Gesichtsentriegelung"
+      "faceUnlock": "Gesichtsentriegelung",
+      "fingerprint": "Fingerabdruck"
     }
   },
   "api": {
@@ -202,7 +207,6 @@
       "conflictTheResourceAlreadyExists": "Konflikt. Die Ressource existiert bereits oder wird verwendet.",
       "validationErrorPleaseCheckYour": "Validierungsfehler. Bitte überprüfen Sie Ihre Eingabe und versuchen Sie es erneut.",
       "serverErrorOccurredPleaseTry": "Serverfehler aufgetreten. Bitte versuchen Sie es später erneut.",
-      "sslCertificateVerificationFailed": "SSL-Zertifikatsüberprüfung fehlgeschlagen.",
       "networkErrorPleaseCheckYour": "Netzwerkfehler. Bitte überprüfen Sie Ihre Verbindung und versuchen Sie es erneut.",
       "failedTo": "{{operation}} fehlgeschlagen",
       "unknownError": "Unbekannter Fehler",
@@ -232,6 +236,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "Dieser Server hat den festgelegten Schlüssel nicht angezeigt, daher wurde die Seite nicht geöffnet."
+    },
+    "sendFile": {
+      "tooBigForThisServer": "Dateien über {{size}} MB können von diesem {{deviceWord}} nicht an einen Server mit Client-Zertifikat oder festem Schlüssel gesendet werden."
     }
   },
   "data": {
@@ -290,6 +297,14 @@
       "needsRootForThis": "{{hostName}} erfordert für diese Aktion Root-Rechte.",
       "itIsKeptUntilYou": "Es wird gespeichert, bis Sie die App schließen."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "Schlüsselphrase",
+      "passphrase": "Passphrase",
+      "unlock": "Entsperren",
+      "thatPassphraseWasWrong": "Diese Passphrase war falsch.",
+      "theKeyForIsLocked": "Der SSH-Schlüssel für {{hostName}} ist gesperrt.",
+      "itIsKeptUntilYou": "Die Passphrase wird bis zum Schließen der App im Speicher gehalten und niemals gespeichert."
+    },
     "run": {
       "theHostTookTooLong": "Der Host hat zu lange gebraucht, um zu antworten.",
       "connectionLost": "Verbindung verloren"
@@ -306,6 +321,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "Feature {{id}} ist bereits registriert."
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "Verbindung über den Server",
+      "theCanTDoIt": "{{title}} funktioniert nur von dort, nicht von diesem {{deviceWord}}."
     }
   },
   "core": {
@@ -317,7 +336,7 @@
       "port": "Port",
       "thePortAfterTheAddress": "Der Port nach der Adresse",
       "hostIcon": "Host-Symbol",
-      "theIconSetOnThe": "Das auf dem Host eingestellte Symbol",
+      "theIconSetOnThe": "Das auf dem Host eingestellte Symbol oder sein Betriebssystem-Logo",
       "pinIcon": "Symbol anheften",
       "marksPinnedHosts": "Markiert angeheftete Hosts",
       "sharedBadge": "Freigabe-Badge",
@@ -329,7 +348,7 @@
       "cpuAndRam": "CPU und RAM",
       "liveUsageBarsOnOnline": "Live-Nutzungsleisten bei online-Hosts",
       "statusColors": "Statusfarben",
-      "greenBarWhenOnlineRed": "Grüne Leiste bei Online, rote bei Offline"
+      "greenBarWhenOnlineRed": "Grüner Punkt bei Online, roter bei Offline"
     },
     "uiPrefs": {
       "small": "Klein",
@@ -376,45 +395,10 @@
       "theAppDoesNotLet": "Die App erlaubt Plugins nicht, diese Route zu verwenden.",
       "thisBuildCanTReach": "Dieser Build kann diesen Server nicht sicher erreichen."
     },
-    "support": {
-      "needsANewerVersionOf": "Benötigt eine neuere Version der App",
-      "updateThePluginOnThe": "Plugin auf dem Server aktualisieren",
-      "theAppHasItsOwn": "Die App hat ihr eigenes Design",
-      "notInTheAppYet": "Noch nicht in der App",
-      "linkAServerToUse": "Verknüpfen Sie einen Server, um es zu verwenden",
-      "opensInTheAppFrom": "Wird in der App vom Server aus geöffnet",
-      "runsOnTheServer": "Läuft auf dem Server",
-      "throughTheServer": "Über den Server",
-      "inTheApp": "In der App",
-      "webView": "Webansicht",
-      "onTheServer": "Auf dem Server",
-      "appLook": "App-Design",
-      "notInTheApp": "Nicht in der App",
-      "safeMode": "Sicherer Modus",
-      "notRunning": "Nicht aktiv",
-      "notInstalled": "Nicht installiert",
-      "notOnThisServer": "Nicht auf diesem Server",
-      "thePluginIsNotInstalled": "Das Plugin ist auf diesem Server nicht installiert.",
-      "turnedOffOnTheServer": "Auf dem Server deaktiviert",
-      "itOpensHereAgainWhen": "Es wird hier wieder geöffnet, wenn ein Administrator es aktiviert.",
-      "notRunningOnTheServer": "Läuft nicht auf dem Server",
-      "theServerIsInSafe": "Der Server befindet sich im sicheren Modus, daher laufen nur Look-Plugins.",
-      "thePluginDidNotStart": "Das Plugin wurde nicht gestartet. Ein Administrator kann es unter Plugins überprüfen.",
-      "thisPluginIsNotAvailable": "Dieses Plugin ist nicht verfügbar",
-      "itIsNotMadeFor": "Es wurde nicht für die App entwickelt.",
-      "offOnThisServer": "auf diesem Server deaktiviert",
-      "notRunningOnThisServer": "läuft nicht auf diesem Server",
-      "notOnThisServer2": "nicht auf diesem Server",
-      "notInTheAppYet2": "Noch nicht in der App | auf diesem Server",
-      "worksOnThis": "Funktioniert auf diesem {{deviceWord}}",
-      "andServer": "{{DeviceWord}} und Server",
-      "deviceOnly": "Nur {{DeviceWord}} | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "Neu laden"
     },
     "pluginSettings": {
-      "loading": "Einstellungen werden geladen",
       "forEveryone": "Für alle auf dem Server",
       "justForYou": "Nur für dich",
       "couldNotSave": "Die Einstellung konnte nicht gespeichert werden",
@@ -422,6 +406,23 @@
       "notANumber": "Das ist keine Zahl",
       "atLeast": "Es muss {{min}} oder mehr sein",
       "atMost": "Es muss {{max}} oder weniger sein"
+    },
+    "list": {
+      "on": "An",
+      "off": "Aus",
+      "safeMode": "Sicherer Modus",
+      "notRunning": "Nicht ausgeführt",
+      "notOnThisServer": "Nicht auf diesem Server",
+      "thePluginIsNotInstalled": "Das Plugin ist auf diesem Server nicht installiert.",
+      "turnedOffOnTheServer": "Auf dem Server deaktiviert",
+      "itOpensHereAgainWhen": "Es wird hier wieder geöffnet, wenn ein Administrator es aktiviert.",
+      "notRunningOnTheServer": "Wird auf dem Server nicht ausgeführt",
+      "theServerIsInSafe": "Der Server befindet sich im sicheren Modus, daher werden seine Plugins nicht ausgeführt.",
+      "thePluginDidNotStart": "Das Plugin wurde nicht gestartet. Ein Administrator kann es unter Plugins überprüfen.",
+      "needsAnUpdate": "Benötigt ein Update auf dem Server",
+      "needsANewerApp": "Benötigt eine neuere Version der App",
+      "nothingToOpen": "Hier ist nichts zu öffnen",
+      "itHasNoPageFor": "Dieses Plugin hat keine Seite für die App."
     }
   },
   "sessions": {
@@ -439,12 +440,15 @@
       "connected": "Verbunden",
       "reconnecting": "Verbindung wird wiederhergestellt",
       "failed": "Fehlgeschlagen",
-      "closed": "Geschlossen"
+      "closed": "Geschlossen",
+      "transfersRunning_one": "{{count}} Übertragung",
+      "transfersRunning_other": "{{count}} Übertragungen"
     },
     "companionPane": {
       "resizeThePanel": "{{title}}-Panel anpassen"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "Der Host dieses Tabs konnte nicht geladen werden. Bitte versuchen Sie es erneut.",
       "close": "Schließen",
       "closeAllTabs": "Alle {{count}} Tabs schließen?",
       "everySessionEnds": "Jede Sitzung wird beendet.",
@@ -460,14 +464,12 @@
     },
     "missingTab": {
       "thisIsTurnedOffOn": "Dies ist auf dem Server deaktiviert",
-      "comesBackHereWhenAn": "{{title}} erscheint hier wieder, wenn ein Administrator das Plugin erneut aktiviert.",
+      "comesBackHereWhenAn": "{{title}} erscheint hier wieder, wenn ein Administrator es erneut aktiviert.",
       "closeTab": "Tab schließen"
     },
     "navigation": {
       "tabBar": {
         "connections": "Verbindungen",
-        "hideHostList": "Host-Liste ausblenden",
-        "showHostList": "Host-Liste anzeigen",
         "backToHosts": "Zurück zu den Hosts",
         "showKeyboard": "Tastatur anzeigen",
         "hideKeyboard": "Tastatur ausblenden",
@@ -504,7 +506,6 @@
       "renameTab": "Tab umbenennen",
       "leaveItEmptyToUse": "Lasse es leer, um den Namen des Hosts zu verwenden."
     },
-    "resizeHostList": "Host-Liste anpassen",
     "resizeSplitView": "Geteilte Ansicht anpassen",
     "connections": "Verbindungen",
     "shared": {
@@ -514,18 +515,19 @@
         "cancel": "Abbrechen",
         "verify": "Überprüfen",
         "codeExpiresInSGet": "Code läuft in {{totpCountdown}}s ab, neuen Code abrufen",
-        "warpgateAuthentication": "Warpgate-Authentifizierung",
+        "warpgateAuthentication": "Warpgate-Anmeldung",
         "confirmTheWarpgateAuthenticationUrl": "Bestätige die Warpgate-Authentifizierungs-URL und den Sicherheitsschlüssel.",
         "authenticate": "Authentifizieren",
         "warpgateUrl": "Warpgate-URL",
         "securityKeyOptional": "Sicherheitsschlüssel (optional)",
-        "authenticationRequired": "Authentifizierung erforderlich",
+        "authenticationRequired": "Anmeldung erforderlich",
         "thisHostNeedsCredentialsTo": "Für diesen Host sind Anmeldeinformationen erforderlich.",
         "connect": "Verbinden",
         "password": "Passwort",
         "sshKey": "SSH-Schlüssel",
         "pastePrivateKey": "Privaten Schlüssel einfügen",
-        "keyPassphraseOptional": "Schlüsselphrase (optional)"
+        "keyPassphraseOptional": "Schlüsselphrase (optional)",
+        "secondsLeft": "{{totpCountdown}}s übrig"
       },
       "connectionError": {
         "tryAgain": "Erneut versuchen",
@@ -563,6 +565,15 @@
         "warpgateAuthenticationFailed": "Warpgate-Authentifizierung fehlgeschlagen",
         "authenticationCancelled": "Authentifizierung abgebrochen"
       }
+    },
+    "sideList": {
+      "title": "Snippets und Verlauf"
+    },
+    "liveActivity": {
+      "session": "Sitzung",
+      "transfers_one": "{{count}} Übertragung",
+      "transfers_other": "{{count}} Übertragungen",
+      "paused": "Pausiert. Öffne Termix, um fortzufahren."
     }
   },
   "shortcuts": {
@@ -620,7 +631,7 @@
       "notATermixServer": "Kein Termix-Server",
       "theAddressDoesNotAnswer": "Die Adresse antwortet nicht wie ein Termix-Server.",
       "syncIsOff": "Synchronisierung ist deaktiviert",
-      "theSyncPluginIsOff": "Das Sync-Plugin ist auf diesem Server deaktiviert. Bitten Sie einen Administrator, es unter Plugins zu aktivieren.",
+      "theSyncPluginIsOff": "Die Synchronisierung ist auf diesem Server deaktiviert. Bitten Sie einen Administrator, sie zu aktivieren.",
       "differentUser": "Andere Benutzer",
       "youSignedInAsA": "Sie haben sich als anderer Benutzer angemeldet als dem, dem dieses Serverkonto gehört.",
       "syncStopped": "Synchronisierung gestoppt",
@@ -645,7 +656,7 @@
       "signedOut": "Abgemeldet",
       "theProxyAskedForIts": "Der Proxy hat nach seinem Passwort gefragt.",
       "theProxyWantsYouTo": "Der Proxy möchte, dass Sie sich anmelden.",
-      "theSyncPluginIsOff": "Das Sync-Plugin ist auf diesem Server deaktiviert.",
+      "theSyncPluginIsOff": "Die Synchronisierung ist auf diesem Server deaktiviert.",
       "serverError": "Serverfehler {{status}}"
     },
     "manager": {
@@ -698,7 +709,8 @@
       "typedInputIsOver64": "Die eingegebene Eingabe überschreitet 64 KB, der älteste Teil wurde verworfen",
       "appInTheBackground": "App im Hintergrund",
       "appInTheForeground": "App im Vordergrund",
-      "thisConnectionCanTRun": "Diese Verbindung kann keine Befehle ausführen"
+      "thisConnectionCanTRun": "Diese Verbindung kann keine Befehle ausführen",
+      "theServerSignsIn": "{{title}} funktioniert nur über den Termix-Server, daher wird diese Verbindung hergestellt"
     },
     "errors": {
       "checkTheAddressAndPort": "Überprüfen Sie die Adresse und den Port sowie, ob der Server den Host erreichen kann.",
@@ -730,15 +742,19 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "SSH-Agent",
-        "thisHostSignsInWith": "Dieser Host meldet sich mit \"{{authType}}\" an, was einen Termix-Server erfordert. Verknüpfen Sie einen, um die Verbindung herzustellen.",
-        "thisHostUsesA1password": "Dieser Host verwendet einen 1Password-Verweis, was einen Termix-Server mit Secret Sources erfordert. Verknüpfen Sie einen und verbinden Sie diesen Host darüber.",
+        "thisHostSignsInWith": "Dieser Host verwendet eine Authentifizierungsmethode, die nur ein Termix-Server durchführen kann. Verknüpfen Sie einen Server und verbinden Sie diesen Host über diesen.",
         "signInWithFirstOpen": "Melden Sie sich zuerst mit {{title}} an. Öffnen Sie einmal ein Terminal zu diesem Host und versuchen Sie es erneut.",
         "theSignInAndThe": "die Anmeldung und das Zertifikat befinden sich auf dem Server",
         "theHasNoSshAgent": "das {{deviceWord}} hat keinen SSH-Agenten",
-        "needsATermixServerBecause": "{{title}} benötigt einen Termix-Server, da {{why}}. Verknüpfen Sie einen und verbinden Sie diesen Host darüber."
+        "needsATermixServerBecause": "{{title}} benötigt einen Termix-Server, da {{why}}. Verknüpfen Sie einen und verbinden Sie diesen Host darüber.",
+        "sshCertificate": "SSH-Zertifikat",
+        "thisSignIn": "Diese Anmeldung",
+        "aSecretManager": "Anmeldung über einen Geheimnis-Manager",
+        "thisHostUsesASecret": "Die Anmeldedaten für diesen Host werden in einem Geheimnis-Manager gespeichert, auf den nur ein Termix-Server zugreifen kann. Verknüpfen Sie einen Server und verbinden Sie diesen Host über diesen."
       },
       "chain": {
-        "aJumpHostOfThis": "Ein Jump-Host dieses Hosts existiert nicht mehr."
+        "aJumpHostOfThis": "Ein Jump-Host dieses Hosts existiert nicht mehr.",
+        "theHostDidNotAnswer": "Der Host hat die Verbindung angenommen, aber nicht geantwortet"
       },
       "localShell": {
         "theConnectionWasCut": "Die Verbindung wurde unterbrochen",
@@ -759,9 +775,16 @@
       },
       "thisBuildHasNoSsh": "Diese Version hat keinen SSH-Engine. Verwenden Sie die App aus dem Store oder verknüpfen Sie einen Termix-Server, um die Verbindung herzustellen.",
       "theHostsOnThisAre": "Die Hosts auf diesem {{deviceWord}} sind noch nicht geöffnet.",
-      "thisServerSHostsAre": "Die Hosts dieses Servers sind nicht auf diesem {{deviceWord}}. Aktivieren Sie das Sync-Plugin auf dem Server, um von diesem {{deviceWord}} aus zu verbinden.",
+      "thisServerSHostsAre": "Die Hosts dieses Servers befinden sich nicht auf diesem {{deviceWord}}. Aktivieren Sie die Synchronisierung auf dem Server, um von diesem {{deviceWord}} aus eine Verbindung herzustellen.",
       "resolve": {
-        "theSavedLoginIsNot": "Die gespeicherte Anmeldung für diesen Host ist nicht auf diesem {{deviceWord}}, daher kann sich nur der Server anmelden"
+        "theSavedLoginIsNot": "Die gespeicherte Anmeldung für diesen Host ist nicht auf diesem {{deviceWord}}, daher kann sich nur der Server anmelden",
+        "theSavedLogin": "Die gespeicherten Anmeldedaten",
+        "cloudflareTunnel": "Cloudflare Tunnel",
+        "thisHostIsBehindACloudflare": "Dieser Host liegt hinter einem Cloudflare Tunnel, den nur ein Termix-Server öffnen kann. Verknüpfen Sie einen und verbinden Sie diesen Host darüber."
+      },
+      "warpgateNeedsABrowser": "Warpgate erfordert eine Browser-Anmeldung, die auf diesem {{deviceWord}} nur im Terminal möglich ist. Verbinden Sie diesen Host über einen Termix-Server.",
+      "passphrase": {
+        "theKeyIsLocked": "Der SSH-Schlüssel ist gesperrt und es wurde keine Passphrase angegeben."
       }
     },
     "origin": {
@@ -784,7 +807,8 @@
       "needsToUseIt": "{{title}} benötigt {{what}}. {{how}}, um es zu nutzen.",
       "needsWhichThisHostCan": "{{title}} benötigt {{what}}, was dieser Host derzeit nicht verwenden kann.",
       "thisDevice": "Dieses {{deviceWord}}",
-      "automatic": "Automatisch"
+      "automatic": "Automatisch",
+      "onlyWorksThroughTheServer": "{{title}} funktioniert nur über den Termix-Server. {{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "Du bist von diesem Server abgemeldet. Melde dich an, um dich darüber zu verbinden.",
@@ -831,19 +855,8 @@
       "connected": "Verbunden",
       "retrying": "Wiederhole",
       "waiting": "Warten",
-      "failed": "Fehlgeschlagen"
-    },
-    "gateways": {
-      "error": "Fehler",
-      "gateways": "Gateways",
-      "gatewaysCanOnlyBeChanged": "Gateways können nur in Termix im Web geändert werden.",
-      "noHandshake": "Kein Handshake",
-      "rulesMissing": "Regeln fehlen",
-      "up": "Aktiv",
-      "pending": "Ausstehend",
-      "applying": "Wird angewendet",
-      "down": "Ausgefallen",
-      "unreachable": "Nicht erreichbar"
+      "failed": "Fehlgeschlagen",
+      "starting": "Wird gestartet"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Noch keine Tunnel vorhanden. Fügen Sie einen hinzu, um einen Port vom Endpunkt-Host zu diesem Host weiterzuleiten.",
@@ -875,7 +888,6 @@
     "tunnelCard": {
       "localEndpointCopied": "Lokaler Endpunkt kopiert",
       "tunnel": "Tunnel | {{sourcePort}}",
-      "portMapping": "Port-Zuordnung",
       "connect": "Verbinden",
       "disconnect": "Trennen",
       "cancel": "Abbrechen",
@@ -886,7 +898,8 @@
       "retrying": "Wird wiederholt ({{value}}/{{value2}})",
       "waitingS": "Wartet {{value}}s",
       "waiting": "Warten",
-      "disconnected": "Getrennt"
+      "disconnected": "Getrennt",
+      "copyLocalEndpoint": "Lokale Adresse kopieren"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "Tunnel auf Port {{sourcePort}} wird gestartet",
@@ -904,18 +917,14 @@
       "failedToFetchTunnelStatuses": "Abrufen der Tunnel-Statusinformationen fehlgeschlagen",
       "thisBuildCanTOpen": "Diese Version kann keine Tunnel auf dem {{deviceWord}} öffnen.",
       "sourceHostNotFound": "Quell-Host nicht gefunden",
-      "endpointHostNotFound": "Endpunkt-Host nicht gefunden: {{endpointHost}}"
+      "endpointHostNotFound": "Endpunkt-Host nicht gefunden: {{endpointHost}}",
+      "refresh": "Aktualisieren"
     },
     "tunnelsCard": {
       "tunnels": "Tunnel",
       "tunnelCount_one": "{{count}} Tunnel",
       "tunnelCount_other": "{{count}} Tunnel",
       "runningOnServer": "{{connected}} läuft auf dem Server"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "Anmeldedaten-Tools"
     }
   },
   "docker": {
@@ -944,7 +953,32 @@
       "pids": "PIDs",
       "failedToLoadLogs": "Protokolle konnten nicht geladen werden",
       "failedToLoadStats": "Statistiken konnten nicht geladen werden",
-      "noOutput": "(keine Ausgabe)"
+      "noOutput": "(keine Ausgabe)",
+      "io": "Datenverkehr",
+      "details": "Details",
+      "container": "Container",
+      "image": "Image",
+      "id": "ID",
+      "command": "Befehl",
+      "user": "Benutzer",
+      "workingFolder": "Arbeitsverzeichnis",
+      "restartPolicy": "Neustart-Richtlinie",
+      "created": "Erstellt",
+      "started": "Gestartet",
+      "stopped": "Gestoppt",
+      "exitCode": "Exit-Code",
+      "restarts": "Neustarts",
+      "problem": "Problem",
+      "ports": "Ports",
+      "anyPort": "Jeder freie Port",
+      "volumes": "Volumes",
+      "readOnly": "schreibgeschützt",
+      "networks": "Netzwerke",
+      "environment": "Umgebung",
+      "showValues": "Werte anzeigen",
+      "hideValues": "Werte ausblenden",
+      "labels": "Labels",
+      "failedToLoadDetails": "Details konnten nicht geladen werden"
     },
     "docker": "Docker",
     "connectingToDocker": "Verbindung zu Docker wird hergestellt...",
@@ -975,7 +1009,10 @@
     "dockerCard": {
       "dockerDidNotAnswer": "Docker hat nicht geantwortet",
       "docker": "Docker",
-      "noContainers": "Keine Container"
+      "noContainers": "Keine Container",
+      "running": "Läuft",
+      "stopped": "Gestoppt",
+      "unhealthy": "Nicht gesund"
     },
     "dockerConsole": {
       "attachingTo": "Verbindung zu {{name}} wird hergestellt...",
@@ -1013,7 +1050,8 @@
     },
     "dockerDidNotAnswer": "Docker hat nicht geantwortet",
     "failedToLoadContainers": "Container konnten nicht geladen werden",
-    "failedTo": "{{action}} fehlgeschlagen"
+    "failedTo": "{{action}} fehlgeschlagen",
+    "filter": "Filter"
   },
   "fileManager": {
     "backend": {
@@ -1043,15 +1081,15 @@
       "followTheTerminal": "Terminal verfolgen",
       "goToTheTerminalS": "Zum Ordner des Terminals wechseln",
       "cdTheTerminalHere": "Terminal hierher wechseln (cd)",
-      "folderHistory": "Ordnerverlauf",
-      "mostUsedFirstThenRecent": "Zuerst am häufigsten genutzt, dann aktuellste",
-      "noFoldersYet": "Noch keine Ordner"
+      "folderHistory": "Ordnerverlauf"
     },
     "connection": {
       "useFileBackend": {
         "canTConnect": "Verbindung nicht möglich.",
         "couldNotSaveHowThis": "Verbindungseinstellungen für diesen Host konnten nicht gespeichert werden",
-        "thisWayCanTOpen": "Auf diese Weise können keine Dateien geöffnet werden"
+        "thisWayCanTOpen": "Auf diese Weise können keine Dateien geöffnet werden",
+        "remoteRefused": "{{name}} konnte über {{protocol}} nicht geöffnet werden.",
+        "remoteRefusedHint": "Überprüfen Sie die Adresse, den Port und die Anmeldedaten des Hosts. Der Termix-Server stellt die Verbindung her, nicht dieses {{deviceWord}}."
       }
     },
     "destinationPicker": {
@@ -1062,11 +1100,7 @@
     "couldNotOpenThisFolder": "Dieser Ordner konnte nicht geöffnet werden",
     "couldNotSaveToThe": "Speichern im Ordner fehlgeschlagen",
     "failed": "{{label}} fehlgeschlagen",
-    "uploading": "{{name}} wird hochgeladen",
-    "uploadingFiles": "Lade {{count}} Dateien hoch",
-    "downloadingToFilesOnMy": "Download in Dateien, Auf meinem iPhone, Termix",
-    "downloading": "{{name}} wird heruntergeladen",
-    "downloadingFiles": "Lade {{count}} Dateien herunter",
+    "downloadingToFilesOnMy": "Downloads landen in Dateien, Auf meinem iPhone, Termix",
     "openALargeFile": "Große Datei öffnen?",
     "isBigForAEditor": "{{name}} ist für einen {{deviceWord}}-Editor groß. Die Bearbeitung kann langsam sein.",
     "open": "Öffnen",
@@ -1106,9 +1140,7 @@
     "filterByName": "Nach Name filtern",
     "closeSearch": "Suche schließen",
     "search": "Suchen",
-    "changeSort": "Sortierung ändern",
     "paste": "Einfügen {{count}}",
-    "upload": "Hochladen",
     "transfers2": "Übertragungen",
     "more": "Mehr",
     "nothingMatches": "Keine Übereinstimmung",
@@ -1135,7 +1167,6 @@
       "discardChanges": "Änderungen verwerfen?",
       "hasChangesThatAreNot": "{{name}} hat nicht gespeicherte Änderungen.",
       "discard": "Verwerfen",
-      "readOnly": "{{path}} | schreibgeschützt",
       "find": "Suchen",
       "smallerText": "Kleinere Schrift",
       "biggerText": "Größere Schrift",
@@ -1153,14 +1184,17 @@
         "goTo": "Zu {{path}} wechseln"
       },
       "fileRow": {
-        "moreActions": "Weitere Aktionen",
         "moreFor": "Mehr für {{name}}"
       }
     },
     "permissionsDialog": {
       "permissions": "Berechtigungen",
       "cancel": "Abbrechen",
-      "apply": "Anwenden ({{octal}})"
+      "apply": "Anwenden ({{octal}})",
+      "others": "Andere",
+      "read": "Lesen",
+      "write": "Schreiben",
+      "run": "Ausführen"
     },
     "previewView": {
       "couldNotOpenIt": "Konnte nicht geöffnet werden",
@@ -1184,14 +1218,20 @@
       "notShownForFolders": "Wird für Ordner nicht angezeigt",
       "file": "Datei",
       "folder": "Ordner",
-      "link": "Verknüpfung"
+      "link": "Verknüpfung",
+      "counting": "Zähle...",
+      "unknown": "Unbekannt",
+      "sizeInBytes": "{{size}} ({{bytes}} Bytes)"
     },
     "register": {
       "fileManager": "Dateimanager",
       "files": "Dateien",
       "browseEditAndMoveFiles": "Dateien durchsuchen, bearbeiten und verschieben",
       "files2": "DATEIEN",
-      "fileManagerAndTransfers": "Dateimanager und Übertragungen"
+      "fileManagerAndTransfers": "Dateimanager und Übertragungen",
+      "filesOver": "Dateien über {{protocol}}",
+      "filesThroughTheServer": "Dateien über den Termix-Server",
+      "needsAServer": "FTP, WebDAV und SMB funktionieren über einen Termix-Server. Verknüpfen Sie einen Server, um diese Dateien zu öffnen."
     },
     "transfers": {
       "manager": {
@@ -1212,7 +1252,8 @@
         "paused": "Pausiert",
         "done": "Fertig",
         "failed": "Fehlgeschlagen",
-        "cancelled": "Abgebrochen"
+        "cancelled": "Abgebrochen",
+        "doneOf": "{{done}} von {{total}}"
       }
     },
     "trashView": {
@@ -1227,8 +1268,8 @@
       "close": "Schließen",
       "emptyTrash": "Papierkorb leeren",
       "trashIsEmpty": "Papierkorb ist leer",
-      "restore": "{{name}} wiederherstellen",
-      "deleteForGood": "{{name}} endgültig löschen"
+      "restore2": "Wiederherstellen",
+      "deleteForGood2": "Endgültig löschen"
     },
     "utils": {
       "fileUtils": {
@@ -1243,15 +1284,51 @@
     "actions": {
       "hasMoreThanFilesDownload": "{{name}} enthält mehr als {{limit}} Dateien. Lade kleinere Ordner herunter."
     },
-    "downloadingToFilesOnMyIpad": "Herunterladen nach Dateien, Auf meinem iPad, Termix",
+    "downloadingToFilesOnMyIpad": "Downloads landen in Dateien, Auf meinem iPad, Termix",
     "size": "Größe",
-    "date": "Datum"
+    "date": "Datum",
+    "deleting": "Löschen",
+    "move": "Verschieben",
+    "add": "Hinzufügen",
+    "uploadFiles": "Dateien hochladen",
+    "sortByName": "Nach Name sortieren",
+    "sortBySize": "Nach Größe sortieren",
+    "sortByDate": "Nach Datum sortieren",
+    "selectedCount": "{{count}} ausgewählt",
+    "places": {
+      "places": "Orte",
+      "home": "Home",
+      "root": "Root",
+      "usedBefore": "Zuvor verwendet"
+    },
+    "remoteSection": {
+      "security": "Verschlüsselung",
+      "securityNone": "Keine",
+      "securityExplicit": "Explizites TLS (FTPS)",
+      "securityImplicit": "Implizites TLS (FTPS)",
+      "useHttps": "HTTPS verwenden",
+      "path": "Pfad",
+      "pathHint": "Wo WebDAV auf dem Server liegt. Leer lassen für das Stammverzeichnis.",
+      "share": "Freigabe",
+      "shareHint": "Leer lassen, um alle Freigaben aufzulisten.",
+      "domain": "Domäne",
+      "selfSigned": "Selbstsigniertes Zertifikat zulassen",
+      "selfSignedHint": "Überspringt die Zertifikatsprüfung für diesen Host",
+      "port": "Port",
+      "savedLogin": "Meldet sich mit gespeicherten Anmeldedaten an, die in der Web-App ausgewählt wurden.",
+      "noLogin": "Keine Anmeldung erforderlich",
+      "username": "Benutzername",
+      "password": "Passwort",
+      "unchangedIfBlank": "Unverändert, wenn leer",
+      "throughServer": "Der Termix-Server öffnet diese Dateien, nicht dieses {{deviceWord}}."
+    }
   },
   "homepage": {
     "homepageCard": {
       "serviceLinks": "Service-Links",
       "openInHomepage": "In Homepage öffnen",
-      "thisWidgetOnlyShowsOn": "Dieses Widget wird nur auf der Vollansicht angezeigt."
+      "thisWidgetOnlyShowsOn": "Dieses Widget wird nur auf der Vollansicht angezeigt.",
+      "open": "Öffnen"
     },
     "register": {
       "serviceLinks": "Service-Links",
@@ -1267,7 +1344,8 @@
         "noUrlSet": "Keine URL eingerichtet.",
         "couldNotLoadTheData": "Daten konnten nicht geladen werden.",
         "noPictureSet": "Kein Bild eingerichtet.",
-        "badResponse": "fehlerhafte Antwort"
+        "badResponse": "fehlerhafte Antwort",
+        "feelsLike": "fühlt sich an wie {{feels}}°"
       },
       "services": "Dienste",
       "service": "Dienst",
@@ -1312,14 +1390,17 @@
       },
       "time": {
         "noDateSet": "Kein Datum festgelegt.",
-        "timeIsUp": "Zeit abgelaufen"
+        "timeIsUp": "Zeit abgelaufen",
+        "days": "Tage",
+        "hours": "Stunden",
+        "min": "Min",
+        "sec": "Sek"
       }
     }
   },
   "hostDefaults": {
     "couldNotSaveTheDefault": "Standard konnte nicht gespeichert werden",
     "couldNotResetTheDefault": "Standard konnte nicht zurückgesetzt werden",
-    "back": "Zurück",
     "hostDefaults": "Host-Standards",
     "newHostsStartFromThese": "Neue Hosts starten mit diesen",
     "managedOnTheServer": "Auf dem Server verwaltet",
@@ -1361,7 +1442,9 @@
     "register": {
       "hostDefaults": "Host-Standards",
       "portUserAndOptionsFor": "Port, Benutzer und Optionen für neue Hosts"
-    }
+    },
+    "defaults": "Standardeinstellungen",
+    "pluginSettings": "Plugin-Einstellungen"
   },
   "hostMetrics": {
     "historyCard": {
@@ -1455,16 +1538,17 @@
       },
       "portsWidget": {
         "listeningPorts": "Lauschende Ports",
-        "noListeningPorts": "Keine lauschenden Ports"
+        "noListeningPorts": "Keine lauschenden Ports",
+        "port": "Port",
+        "process": "Prozess"
       },
       "processesWidget": {
-        "sortBy": "Sortieren nach {{label}}",
         "processes": "Prozesse",
         "running": "{{value}} aktiv | {{total}}",
         "noProcessData": "Keine Prozessdaten",
         "cpu": "CPU %",
-        "mem": "RAM %",
-        "command": "BEFEHL"
+        "mem": "Speicher %",
+        "command": "Befehl"
       },
       "systemWidget": {
         "system": "System",
@@ -1551,7 +1635,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "Fertig",
       "rejected": "Abgelehnt",
       "approvals": "Genehmigungen",
       "nothingIsWaiting": "Nichts wartet",
@@ -1580,7 +1663,7 @@
       "back": "Zurück",
       "actions": "Aktionen",
       "noActionsForThisHost": "Keine Aktionen für diesen Host",
-      "turnOnAPluginLike": "Aktiviere auf dem Server ein Plugin wie Docker oder Dienste für diesen Host.",
+      "turnOnAPluginLike": "Aktivieren Sie für diesen Host auf dem Server Funktionen wie Docker oder Dienste.",
       "destructive": "Destruktiv",
       "changes": "Änderungen",
       "theActionCouldNotRun": "Die Aktion konnte nicht ausgeführt werden",
@@ -1603,14 +1686,18 @@
       "undo": "Rückgängig machen",
       "cancelled": "Abgebrochen",
       "itAlreadyFinished": "Sie ist bereits abgeschlossen",
-      "done": "Fertig",
       "runHistory": "Ausführungshistorie",
       "nothingHasRunYet": "Noch wurde nichts ausgeführt",
       "dryRun": "Trockenlauf",
       "cancel": "Abbrechen",
       "couldNotLoadHistory": "Historie konnte nicht geladen werden",
       "couldNotCancel": "Abbrechen fehlgeschlagen",
-      "couldNotUndo": "Rückgängig machen fehlgeschlagen"
+      "couldNotUndo": "Rückgängig machen fehlgeschlagen",
+      "action": "Aktion",
+      "host": "Host",
+      "result": "Ergebnis",
+      "when": "Zeitpunkt",
+      "state": "Status"
     },
     "api": {
       "needsApproval": "Benötigt Genehmigung",
@@ -1664,6 +1751,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "Benutzername",
+      "usernameOptional": "Benutzername (optional)",
       "password": "Passwort",
       "unchangedIfBlank": "Unverändert, wenn leer",
       "port": "Port",
@@ -1699,7 +1788,7 @@
       }
     },
     "register": {
-      "remoteDesktop": "Remote Desktop",
+      "remoteDesktop": "Remotedesktop",
       "telnet": "Telnet"
     },
     "remoteChrome": {
@@ -1707,7 +1796,6 @@
       "alt": "Alt",
       "shift": "Umschalt",
       "win": "Win",
-      "done": "Fertig",
       "keyboard": "Tastatur",
       "esc": "Esc",
       "tab": "Tab",
@@ -1718,13 +1806,12 @@
       "enter": "Eingabe",
       "fn": "Fn",
       "settings": "Einstellungen",
-      "remoteSettings": "Remote-Einstellungen",
+      "remoteSettings": "Einstellungen für Remote Desktop",
       "mouseMode": "Mausmodus",
       "touch": "Touch",
       "trackpad": "Trackpad",
       "tapWhereYouWantTo": "Tippen, um zu klicken. Halten für Rechtsklick, ziehen zum Ziehen.",
       "dragToMoveThePointer": "Ziehen, um den Zeiger zu bewegen. Tippen zum Klicken, Doppeltippen mit zwei Fingern für Rechtsklick, tippen und ziehen zum Ziehen.",
-      "zoomXPinchAnywhereTo": "Zoom: {{value}}x. Überall kneifen zum Zoomen",
       "reset": "Zurücksetzen",
       "cancel": "Abbrechen",
       "connect": "Verbinden",
@@ -1736,12 +1823,25 @@
       "upArrow": "Pfeil hoch",
       "downArrow": "Pfeil runter",
       "rightArrow": "Pfeil rechts",
-      "rdpSignIn": "RDP-Anmeldung"
+      "rdpSignIn": "RDP-Anmeldung",
+      "hideKeyboard": "Tastatur ausblenden",
+      "pgUp": "Bild↑",
+      "pgDn": "Bild↓",
+      "cad": "CAD",
+      "ctrlAltDel": "Strg+Alt+Entf",
+      "pressWin": "Win-Taste drücken",
+      "leftButtonKey": "L",
+      "middleButtonKey": "M",
+      "rightButtonKey": "R",
+      "leftButton": "Linke Maustaste gedrückt halten",
+      "middleButton": "Mittlere Maustaste gedrückt halten",
+      "rightButton": "Rechte Maustaste gedrückt halten",
+      "zoom": "Zoom: {{value}}x",
+      "pinchToZoom": "Zum Zoomen überall auseinanderziehen"
     },
     "theRemoteDesktopDropped": "Die Remote-Desktop-Verbindung wurde getrennt",
     "theyWillNotBeSaved": "{{errorMessage}} Sie werden nicht gespeichert.",
     "enterCredentialsForTheyWill": "Anmeldedaten für {{title}} eingeben. Sie werden nicht gespeichert.",
-    "connecting": "Verbinden",
     "connectionFailed": "Verbindung fehlgeschlagen",
     "disconnected": "Getrennt",
     "reconnect": "Erneut verbinden",
@@ -1756,7 +1856,8 @@
     "theRemoteRefusedTheSaved": "Der Remote-Host hat die gespeicherte Anmeldung abgelehnt. Überprüfen Sie die RDP-Anmeldung auf diesem Host.",
     "remoteSessionFailed": "Remote-Sitzung fehlgeschlagen",
     "remoteSessionReturnedAnInvalid": "Remote-Sitzung hat eine ungültige Nachricht zurückgegeben",
-    "failedToLoadTheRemote": "Remote-Desktop-Client konnte nicht geladen werden"
+    "failedToLoadTheRemote": "Remote-Desktop-Client konnte nicht geladen werden",
+    "connectingTo": "Verbindung zu {{protocol}} wird hergestellt"
   },
   "services": {
     "journalView": {
@@ -1769,7 +1870,9 @@
       "follow": "Folgen",
       "nothingLogged": "Nichts protokolliert",
       "tryAnotherLevel": "Versuchen Sie ein anderes Level.",
-      "couldNotReadTheJournal": "Journal konnte nicht gelesen werden"
+      "couldNotReadTheJournal": "Journal konnte nicht gelesen werden",
+      "level": "Stufe",
+      "following": "Journal wird verfolgt"
     },
     "register": {
       "services": "Dienste",
@@ -1807,45 +1910,20 @@
       "mainPid": "Haupt-PID",
       "activeSince": "Aktiv seit",
       "unitFile": "Unit-Datei",
-      "notSet": "[nicht festgelegt]"
-    },
-    "backend": {
-      "relay": {
-        "notSignedIn": "Nicht angemeldet",
-        "followFailed": "Folgen fehlgeschlagen",
-        "connectionFailed": "Verbindung fehlgeschlagen"
-      }
+      "description": "Beschreibung",
+      "memory": "Arbeitsspeicher",
+      "restarts": "Neustarts",
+      "details": "Details",
+      "status": "Status",
+      "stopName": "{{name}} stoppen?",
+      "restartName": "{{name}} neu starten?"
     },
     "couldNotReadServices": "Dienste konnten nicht gelesen werden",
     "services2": "Dienste{{where}}",
     "title": "Dienste",
-    "failedCount": "{{count}} fehlerhaft"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "Sitzungsfreigabe",
-      "shareLink": "Link teilen"
-    },
-    "shareSessionView": {
-      "canWatch": "Kann zuschauen",
-      "canType": "Kann tippen",
-      "n1Hour": "1 Stunde",
-      "n8Hours": "8 Stunden",
-      "n1Day": "1 Tag",
-      "n7Days": "7 Tage",
-      "never": "Nie",
-      "shareSession": "Sitzung teilen",
-      "anyoneWithTheLinkCan": "Jeder mit dem Link kann dieses Terminal öffnen, solange es läuft. Du kannst Links in Termix widerrufen.",
-      "peopleWithTheLink": "Personen mit dem Link",
-      "expiresAfter": "Läuft ab nach",
-      "link": "Link",
-      "copy": "Kopieren",
-      "share": "Teilen",
-      "makeLink": "Link erstellen",
-      "theServerGaveNoLink": "Der Server hat keinen Link zurückgegeben",
-      "couldNotMakeALink": "Link konnte nicht erstellt werden",
-      "linkCopied": "Link kopiert"
-    }
+    "failedCount": "{{count}} fehlerhaft",
+    "refresh": "Aktualisieren",
+    "filter": "Filter"
   },
   "snippets": {
     "group": {
@@ -1858,7 +1936,6 @@
     },
     "register": {
       "snippets": "Code-Schnipsel",
-      "snippets2": "CODE-SCHNIPSEL",
       "savedCommandsToRunOn": "Gespeicherte Befehle, die auf jedem Host ausgeführt werden können"
     },
     "runHosts": {
@@ -1879,7 +1956,9 @@
       "runOn_one": "{{name}} auf {{count}} Host ausführen?",
       "runOn_other": "{{name}} auf {{count}} Hosts ausführen?",
       "hostsPicked_one": "{{count}} Host ausgewählt",
-      "hostsPicked_other": "{{count}} Hosts ausgewählt"
+      "hostsPicked_other": "{{count}} Hosts ausgewählt",
+      "phone": "Telefon",
+      "server": "Server"
     },
     "snippetsBar": {
       "searchSnippets": "Code-Schnipsel durchsuchen",
@@ -1890,11 +1969,13 @@
       "addSnippetsInSettingsSnippets": "Code-Schnipsel in Einstellungen, Code-Schnipsel hinzufügen",
       "run": "Ausführen",
       "insertWithoutRunning": "Einfügen ohne Ausführen",
-      "copy": "Kopieren"
+      "copy": "Kopieren",
+      "copied": "Kopiert"
     },
     "snippetsCard": {
       "snippets": "Code-Schnipsel",
-      "run": "{{name}} ausführen"
+      "run": "{{name}} ausführen",
+      "all": "Alle"
     },
     "snippetTransferSheet": {
       "thereAreNoSnippetsTo": "Es gibt keine Code-Schnipsel zum Exportieren",
@@ -1929,33 +2010,8 @@
       "thatIsNotAValid": "Das ist keine gültige JSON-Datei",
       "theFileNeedsASnippets": "Die Datei muss eine Liste mit Code-Schnipseln oder Ordnern enthalten",
       "snippetNameAndContentAre": "Code-Schnipsel {{value}}: Name und Inhalt sind erforderlich",
-      "folder": "Ordner {{name}}: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "Tailscale-Geräte werden geladen…",
-      "searchTailscaleDevices": "Tailscale-Geräte durchsuchen…",
-      "searchTailscaleDevices2": "Tailscale-Geräte suchen",
-      "clearDeviceSearch": "Gerätesuche löschen",
-      "refreshTailscaleDevices": "Tailscale-Geräte aktualisieren",
-      "device": "Gerät",
-      "noTailnetAddress": "Keine Tailnet-Adresse",
-      "tailscaleDevice": "Tailscale-Gerät",
-      "tailscaleDevices": "Tailscale-Geräte",
-      "addAHostThatConnects": "Fügen Sie einen Host hinzu, der über Tailscale SSH verbunden ist.",
-      "username": "Benutzername",
-      "sshUsernameFor": "SSH-Benutzername für {{value}}",
-      "addHost": "Host hinzufügen",
-      "noTailscaleDevicesMatchYour": "Keine Tailscale-Geräte entsprechen Ihrer Suche.",
-      "noTailscaleDevicesFound": "Keine Tailscale-Geräte gefunden.",
-      "noTailscaleApiKeyIs": "Auf diesem Server ist kein Tailscale-API-Schlüssel konfiguriert. Bitten Sie einen Administrator, einen hinzuzufügen.",
-      "youDoNotHavePermission": "Sie haben keine Berechtigung, Tailscale-Geräte aufzulisten.",
-      "couldNotLoadTailscaleDevices": "Tailscale-Geräte konnten nicht geladen werden. Aktualisieren Sie die Seite, um es erneut zu versuchen.",
-      "tailscaleIsUnavailableOnThis": "Tailscale ist auf diesem Server nicht verfügbar."
+      "folder": "Ordner {{name}}: {{value}}",
+      "summary": "{{imported}} hinzugefügt, {{updated}} aktualisiert, {{skipped}} übersprungen, {{failed}} fehlgeschlagen"
     }
   },
   "terminal": {
@@ -1990,7 +2046,10 @@
         "typeWithoutRunning": "Eingeben, ohne auszuführen",
         "copy": "Kopieren",
         "delete": "Löschen",
-        "historyCleared": "Verlauf gelöscht"
+        "couldNotClear": "Verlauf konnte nicht gelöscht werden",
+        "couldNotDelete": "Befehl konnte nicht gelöscht werden",
+        "historyCleared": "Verlauf gelöscht",
+        "copied": "Kopiert"
       },
       "suggestionStrip": {
         "use": "{{command}} verwenden"
@@ -2037,16 +2096,14 @@
       "removeVariable": "Variable entfernen",
       "addVariable": "Variable hinzufügen"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "TASTATUR"
-      }
-    },
     "keys": {
       "edit": {
         "row": "Reihe",
         "keys": "Tasten",
         "sendsAKeyCode": "Sendet einen Tastencode",
+        "key": "Schlüssel {{name}}",
+        "types": "Typen {{text}}",
+        "runs": "Ausführungen {{text}}",
         "stickyModifier": "Haftender Modifikator",
         "appAction": "App-Aktion",
         "tmuxPrefixThen": "tmux-Präfix, dann {{value}}"
@@ -2063,9 +2120,10 @@
       "keyLayoutEditor": {
         "ctrl": "Strg+{{value}}",
         "cancel": "Abbrechen",
-        "remove": "{{what}} entfernen?",
         "remove2": "Entfernen",
         "dragToReorder": "Zum Neuordnen ziehen",
+        "moveUp": "Nach oben verschieben",
+        "moveDown": "Nach unten verschieben",
         "rowName": "Reihenname",
         "groupName": "Gruppenname",
         "add": "Hinzufügen",
@@ -2089,7 +2147,19 @@
         "letter": "Buchstabe",
         "command": "Befehl",
         "text": "Text",
-        "resetToDefault": "Auf Standard zurücksetzen"
+        "resetToDefault": "Auf Standard zurücksetzen",
+        "removeRow": "Zeile „{{name}}“ entfernen?",
+        "removeGroup": "Gruppe „{{name}}“ entfernen?",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "Modifikatoren",
+          "ctrl": "Strg",
+          "actions": "Aktionen",
+          "function": "Funktion",
+          "keys": "Tasten",
+          "symbols": "Symbole",
+          "other": "Andere"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "Tasten in Einstellungen, Tastatur ändern"
@@ -2151,10 +2221,27 @@
       "asksNoMoreOnThis": "Fragt auf diesem {{deviceWord}} nicht mehr nach. Deaktivieren Sie dies im Terminal-Tab des Hosts.",
       "notNow": "Nicht jetzt"
     },
+    "agentKeySheet": {
+      "title": "SSH-Schlüssel verwenden erlauben?",
+      "description": "{{host}} möchte mit dem Schlüssel signieren, den du an ihn weitergeleitet hast.",
+      "key": "Schlüssel",
+      "usedFor": "Verwendet für",
+      "login": "Anmeldung als {{username}} auf einem anderen Server",
+      "hostKey": "Schlüssel dieses Servers: {{key}}",
+      "data": "Daten für {{namespace}} signieren",
+      "unknown": "Unbekannt, die Anfrage konnte nicht gelesen werden",
+      "timeout_one": "Abgelehnt, da keine Antwort innerhalb von {{count}} Sekunde.",
+      "timeout_other": "Abgelehnt, da keine Antwort innerhalb von {{count}} Sekunden.",
+      "waiting": "{{host}} möchte deinen SSH-Schlüssel verwenden. Öffne das Terminal, um zu antworten.",
+      "once": "Einmal erlauben",
+      "session": "Für diese Sitzung erlauben",
+      "sessionHint": "Wird nicht erneut gefragt, bis diese Sitzung endet.",
+      "refuse": "Ablehnen"
+    },
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal und Keepalive",
-      "history": "VERLAUF",
+      "history": "Verlauf",
       "find": "Suchen",
       "tmuxWindows": "tmux-Fenster",
       "connectionLog": "Verbindungsprotokoll",
@@ -2166,7 +2253,10 @@
       "wholeWord": "Ganzes Wort",
       "regularExpression": "Regulärer Ausdruck",
       "find": "Suchen",
-      "closeFind": "Suche schließen"
+      "closeFind": "Suche schließen",
+      "previous": "Vorherige",
+      "next": "Nächste",
+      "hit": "{{index}} von {{total}}"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2201,7 +2291,8 @@
       "scrollToBottom": "Zum Ende scrollen",
       "onlyWebLinksCanOpen": "Nur Web-Links können aus dem Terminal geöffnet werden",
       "couldNotOpenLink": "Link konnte nicht geöffnet werden",
-      "copiedFromTheTerminal": "Aus dem Terminal kopiert"
+      "copiedFromTheTerminal": "Aus dem Terminal kopiert",
+      "copied": "Kopiert"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2237,7 +2328,9 @@
     "theServerSessionEndedThis": "Die Server-Sitzung wurde beendet. Dies ist eine neue Shell.",
     "termixWasClosedSoThe": "Termix wurde geschlossen, daher wurde die alte Shell beendet. Dies ist eine neue Shell.",
     "theConnectionDroppedAndThe": "Die Verbindung wurde unterbrochen und die alte Shell beendet. Dies ist eine neue Shell.",
-    "disconnectedFrom": "Verbindung mit {{hostName}} getrennt"
+    "disconnectedFrom": "Verbindung mit {{hostName}} getrennt",
+    "tmuxNotInstalled": "tmux ist auf diesem Host nicht installiert",
+    "noTmuxWindows": "Keine tmux-Fenster gefunden"
   },
   "totp": {
     "register": {
@@ -2259,10 +2352,6 @@
       "wakeOnLanSentTo": "Wake-on-LAN an {{name}} gesendet",
       "failedToSendWakeOn": "Senden des Wake-on-LAN-Pakets fehlgeschlagen",
       "noServer": "Kein Server"
-    },
-    "wakeCard": {
-      "wakeOnLan": "Wake on LAN",
-      "wake": "{{value}} starten"
     }
   },
   "analytics": {
@@ -2279,9 +2368,7 @@
     "updateRequired": {
       "loadingVersionInformation": "Versionsinformationen werden geladen…",
       "updateAvailable": "Update verfügbar",
-      "newVersionAvailable": "Neue Version verfügbar",
       "aNewerVersionOfThe": "Eine neuere Version der mobilen App ist verfügbar. Einige Funktionen funktionieren möglicherweise nicht korrekt, bis Sie ein Update durchführen.",
-      "versionInformation": "Versionsinformationen",
       "installed": "Installiert",
       "latest": "Neueste",
       "unknown": "Unbekannt",
@@ -2312,16 +2399,16 @@
       "keyPassphrase": "Schlüssel-Passphrase"
     },
     "sSHAuthDialog": {
-      "sshAuthenticationRequired": "SSH-Authentifizierung erforderlich",
+      "sshAuthenticationRequired": "SSH-Anmeldung erforderlich",
       "cancel": "Abbrechen",
       "connect": "Verbinden",
       "password": "Passwort",
       "sshKey": "SSH-Schlüssel",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\nFügen Sie Ihren privaten Schlüssel hier ein...\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "Schlüssel-Passphrase (optional)",
-      "keyboardInteractiveAuthIsNot": "Keyboard-interactive-Authentifizierung ist nicht verfügbar. Geben Sie die Anmeldeinformationen direkt ein.",
-      "authenticationFailedPleaseReEnter": "Authentifizierung fehlgeschlagen. Bitte geben Sie Ihre Anmeldeinformationen erneut ein.",
-      "connectionTimedOutPleaseTry": "Verbindungstimeout. Bitte versuchen Sie es erneut mit Ihren Anmeldeinformationen."
+      "keyboardInteractiveAuthIsNot": "Dieser Host kann keine Anmeldedaten anfordern. Geben Sie diese hier ein.",
+      "authenticationFailedPleaseReEnter": "Die Anmeldung ist fehlgeschlagen. Geben Sie die Daten erneut ein.",
+      "connectionTimedOutPleaseTry": "Die Verbindung wurde zeitüberschritten. Versuchen Sie es erneut mit Ihren Anmeldedaten."
     },
     "tailscaleCheckDialog": {
       "tailscaleSshCheck": "Tailscale SSH-Prüfung",
@@ -2340,18 +2427,18 @@
       "password": "Passwort",
       "pasteCode": "Code einfügen",
       "passwordRequired": "Passwort erforderlich",
-      "twoFactorAuthentication": "Zwei-Faktor-Authentifizierung",
+      "twoFactorAuthentication": "Zwei-Faktor-Anmeldung",
       "enterYourPasswordToContinue": "Geben Sie Ihr Passwort ein, um fortzufahren.",
       "enterThe6DigitCode": "Geben Sie den 6-stelligen Code aus Ihrer Authenticator-App ein."
     },
     "warpgateDialog": {
-      "warpgateAuthentication": "Warpgate-Authentifizierung",
-      "authenticateViaTheWarpgatePortal": "Authentifizieren Sie sich über das Warpgate-Portal und tippen Sie dann auf Weiter.",
+      "warpgateAuthentication": "Warpgate-Anmeldung",
+      "authenticateViaTheWarpgatePortal": "Melden Sie sich auf der Warpgate-Seite an und tippen Sie dann auf Weiter.",
       "cancel": "Abbrechen",
       "openBrowser": "Browser öffnen",
       "continue": "Weiter",
       "securityKey": "Sicherheitsschlüssel",
-      "authUrl": "Auth-URL",
+      "authUrl": "Anmeldeseite",
       "copied": "Kopiert",
       "copy": "Kopieren",
       "urlCopied": "URL kopiert",
@@ -2371,7 +2458,8 @@
       },
       "alertsCard": {
         "notifications": "Benachrichtigungen",
-        "seeAll": "Alle anzeigen"
+        "seeAll": "Alle anzeigen",
+        "unread": "{{count}} ungelesen"
       },
       "server": "Server",
       "openSessions": "Offene Sitzungen",
@@ -2409,17 +2497,20 @@
         "hosts": "Hosts",
         "online": "Online",
         "offline": "Offline",
-        "logins": "Anmeldungen"
+        "logins": "Anmeldungen",
+        "updateAvailable": "Update verfügbar",
+        "healthy": "Betriebsbereit",
+        "error": "Fehler"
       },
       "sessionsCard": {
         "openSessions": "Offene Sitzungen",
-        "connected": "Verbunden"
+        "connected": "Verbunden",
+        "all": "Alle"
       }
     },
     "resetHome": "Startseite zurücksetzen?",
     "cardsGoBackToThe": "Die Karten werden auf die Standardreihenfolge und die standardmäßig angezeigten Karten zurückgesetzt.",
     "reset": "Zurücksetzen",
-    "doneEditingHome": "Bearbeitung der Startseite abgeschlossen",
     "editHome": "Startseite bearbeiten",
     "dragToReorder": "{{title}} ziehen, um die Reihenfolge zu ändern",
     "show": "{{title}} anzeigen",
@@ -2443,16 +2534,16 @@
       "none": "Keine",
       "signsInWithInYour": "Meldet sich mit {{title}} in Ihrem Browser über Ihren Termix-Server an. Verbinden Sie diesen Host über den Server.",
       "needsATermixServerLink": "{{title}} benötigt einen Termix-Server. Verknüpfen Sie einen, um diese Anmeldung zu verwenden.",
-      "isOffOnThisServer": "{{title}} ist auf diesem Server deaktiviert. Dieser Host behält seine Anmeldeeinstellung bei."
+      "isOffOnThisServer": "{{title}} ist auf diesem Server deaktiviert. Dieser Host behält seine Anmeldeeinstellung bei.",
+      "sshCertificate": "SSH-Zertifikat",
+      "certificateProfile": "Zertifikatsprofil"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "Anmeldeinformationen konnten nicht geladen werden",
       "deleted": "\"{{name}}\" gelöscht",
       "couldNotDeleteTheCredential": "Anmeldeinformation konnte nicht gelöscht werden",
       "credentials": "Anmeldeinformationen",
-      "add": "Hinzufügen",
       "searchCredentials": "Anmeldeinformationen durchsuchen",
-      "clearSearch": "Suche löschen",
       "loadingCredentials": "Anmeldeinformationen werden geladen...",
       "noCredentialsMatchYourSearch": "Keine Anmeldeinformationen entsprechen Ihrer Suche",
       "noCredentialsYet": "Noch keine Anmeldeinformationen",
@@ -2461,10 +2552,10 @@
       "delete": "Löschen",
       "deleteCredential": "Anmeldeinformation löschen",
       "willBePermanentlyDeletedHosts": "\"{{name}}\" wird endgültig gelöscht. Hosts, die diese verwenden, verlieren ihre gespeicherten Anmeldeinformationen.",
-      "cancel": "Abbrechen",
       "hostCount_one": "{{count}} Host",
       "hostCount_other": "{{count}} Hosts",
-      "sshKey": "SSH-Schlüssel"
+      "sshKey": "SSH-Schlüssel",
+      "password": "Passwort"
     },
     "credentials": {
       "credentialEditor": {
@@ -2553,12 +2644,13 @@
         "connectsWithTailscaleSshNo": "Verbindet sich mit Tailscale SSH. Es wird kein Passwort oder Schlüssel gespeichert.",
         "tailscaleIsNotOnFor": "Tailscale ist für {{value}} nicht aktiv. Dieser Host behält seine Tailscale-Anmeldung.",
         "unchangedIfBlank": "Unverändert, wenn leer",
-        "noCredentialsYetTapThe": "Noch keine Anmeldeinformationen. Tippen Sie auf das Schlüsselsymbol in Hosts, um eine hinzuzufügen.",
+        "noCredentialsYetTapThe": "Noch keine Anmeldeinformationen vorhanden. Fügen Sie eine unter „Mehr“ > „Anmeldeinformationen“ hinzu.",
         "useCredential": "Anmeldeinformationen {{name}} verwenden",
         "sudoPassword": "Sudo-Passwort",
         "typedIntoSudoPromptsWhen": "Wird in Sudo-Aufforderungen eingegeben, wenn der Terminal-Bereich dies aktiviert",
         "notSet": "Nicht festgelegt",
-        "thisServer": "dieser Server"
+        "thisServer": "dieser Server",
+        "lookedUpByTheServer": "Der Server sucht dies in einem Geheimnis-Manager nach"
       },
       "colorIconField": {
         "color": "Farbe",
@@ -2602,9 +2694,16 @@
         "terminalFilesAndMore": "Terminal, Dateien und mehr",
         "connectFrom": "Verbinden von",
         "features": "Funktionen",
-        "otherProtocols": "Andere Protokolle",
         "more": "Mehr",
-        "theTestRunsFromThis": "Der Test wird von diesem {{deviceWord}} aus ausgeführt. Dieser Host verbindet sich über den Server, sodass er weiterhin funktioniert, wenn der {{deviceWord}} ihn nicht erreichen kann."
+        "theTestRunsFromThis": "Der Test wird von diesem {{deviceWord}} aus ausgeführt. Dieser Host verbindet sich über den Server, sodass er weiterhin funktioniert, wenn der {{deviceWord}} ihn nicht erreichen kann.",
+        "saveAndConnect": "Speichern und verbinden",
+        "delete": "Löschen",
+        "fixProblems_one": "{{count}} Problem beheben",
+        "fixProblems_other": "{{count}} Probleme beheben",
+        "test": "Testen",
+        "stopTest": "Test stoppen",
+        "authentication": "Authentifizierung",
+        "sections": "Editor-Bereiche"
       },
       "jumpHostsField": {
         "jumpHosts": "Jump-Hosts",
@@ -2657,7 +2756,7 @@
       "select": "Auswählen",
       "editHost": "Host bearbeiten",
       "copyAddress": "Adresse kopieren",
-      "addSubHost": "Unter-Host hinzufügen",
+      "addSubHost": "Unterhost hinzufügen",
       "cloneHost": "Host klonen",
       "deleteHost": "Host löschen",
       "connectThroughTheServer": "Über den Server verbinden",
@@ -2685,6 +2784,7 @@
     "couldNotPinTheHost": "Der Host konnte nicht angeheftet werden",
     "deleted": "{{name}} gelöscht",
     "failedToDeleteHost": "Host konnte nicht gelöscht werden",
+    "copyName": "{{name}} (Kopie)",
     "cloned": "{{name}} geklont",
     "failedToCloneHost": "Host konnte nicht geklont werden",
     "reorderWorksWithTheDefault": "Das Neuordnen funktioniert nur mit der Standardsortierung und ohne Suche oder Filter",
@@ -2700,7 +2800,6 @@
     "dragAHostByIts": "Ziehen Sie einen Host am Griff, um ihn innerhalb seines Ordners zu verschieben.",
     "done": "Fertig",
     "filterHosts": "Hosts filtern",
-    "clearFilterText": "Filtertext löschen",
     "sortHosts": "Hosts sortieren",
     "removeFilter": "Filter {{value}} entfernen",
     "loadingHosts": "Hosts werden geladen…",
@@ -2709,16 +2808,13 @@
     "leaveItEmptyToTake": "Leer lassen, um die Hosts aus Ordnern zu entfernen.",
     "folderLikeProdWeb": "Ordner, z. B. Prod / Web",
     "move": "Verschieben",
-    "hosts": "Hosts",
     "selectHosts": "Hosts auswählen",
     "reorderHosts": "Hosts neu anordnen",
     "customizeList": "Liste anpassen",
     "chooseWhatEachHostRow": "Wählen Sie aus, was jede Hostzeile anzeigt",
     "credentials2": "Anmeldeinformationen",
-    "savedPasswordsAndKeys": "Gespeicherte Passwörter und Schlüssel",
-    "tailscaleDevices": "Tailscale-Geräte",
     "refresh": "Aktualisieren",
-    "rowDensityFollowsSettingsAppearance": "Die Zeilendichte richtet sich nach Einstellungen, Erscheinungsbild.",
+    "rowDensityFollowsSettingsAppearance": "Die Zeilendichte richtet sich nach den Einstellungen unter Aussehen.",
     "clearAllFilters": "Alle Filter löschen",
     "tags": "Tags",
     "stopSelecting": "Auswahl beenden",
@@ -2740,15 +2836,16 @@
     },
     "navigation": {
       "host": {
-        "open": "Öffnen",
-        "moreActions": "Weitere Aktionen",
         "opensTheTerminalHoldFor": "Öffnet das Terminal. Gedrückt halten für mehr.",
         "shared": "Geteilt",
         "drag": "{{name}} ziehen",
+        "moveUp": "{{name}} nach oben verschieben",
+        "moveDown": "{{name}} nach unten verschieben",
         "showSubHosts_one": "{{count}} Unterhost von {{name}} anzeigen",
         "showSubHosts_other": "{{count}} Unterhosts von {{name}} anzeigen",
         "hideSubHosts_one": "{{count}} Unterhost von {{name}} ausblenden",
-        "hideSubHosts_other": "{{count}} Unterhosts von {{name}} ausblenden"
+        "hideSubHosts_other": "{{count}} Unterhosts von {{name}} ausblenden",
+        "menu": "Weitere Aktionen für {{name}}"
       },
       "hostList": {
         "folderHosts": "Ordner {{name}}, {{total}} Hosts"
@@ -2779,8 +2876,6 @@
       "thisHostSKeyChanged": "Der Schlüssel dieses Hosts hat sich geändert",
       "trustThisHost": "Diesem Host vertrauen?",
       "trust": "Vertrauen",
-      "stopTest": "Test stoppen",
-      "testConnection": "Verbindung testen",
       "connecting": "Verbindung wird hergestellt..."
     },
     "useHostsData": {
@@ -2819,14 +2914,22 @@
     "movedOutOfFolders": "Aus Ordnern entfernt",
     "movedUnder": "Unter {{value}} verschoben",
     "openTerminals": "Terminals öffnen",
-    "theHost": "der Host"
+    "theHost": "der Host",
+    "pin": "Anheften",
+    "unpin": "Loslösen",
+    "pinnedDone": "Angeheftet",
+    "unpinnedDone": "Losgelöst",
+    "deletedDone": "Gelöscht",
+    "filters": "Filter und Tags",
+    "scanAHostCode": "Host-Code scannen",
+    "notAHostCode": "Das ist kein Host-Code",
+    "filledFromALink": "Aus einem Link ausgefüllt. Bitte prüfen, bevor Sie speichern",
+    "closeTheOpenFormFirst": "Schließen Sie zuerst das offene Formular und öffnen Sie den Link erneut"
   },
   "link": {
     "accountSteps": {
-      "hidePassword": "Passwort ausblenden",
-      "showPassword": "Passwort anzeigen",
       "enterAUsernameAndPassword": "Benutzernamen und Passwort eingeben",
-      "useAtLeast6Characters": "Verwende mindestens 6 Zeichen für das Passwort",
+      "passwordTooShort": "Verwenden Sie mindestens {{min}} Zeichen für das Passwort",
       "thePasswordsDonTMatch": "Die Passwörter stimmen nicht überein",
       "makeTheAdminAccount": "Admin-Konto erstellen",
       "makeAnAccount": "Konto erstellen",
@@ -2843,9 +2946,10 @@
       "enterTheResetCode": "Reset-Code eingeben",
       "passwordChangedSignInWith": "Passwort geändert. Melde dich jetzt damit an.",
       "resetPassword": "Passwort zurücksetzen",
-      "enterYourUsernameTheServer": "Gib deinen Benutzernamen ein. Der Server schreibt einen Reset-Code in seine Logs.",
+      "enterYourUsernameTheServer": "Geben Sie Ihren Benutzernamen ein. Der Server sendet Ihnen einen Reset-Code per E-Mail oder schreibt ihn in die Protokolle, wenn keine E-Mail gesendet werden kann.",
       "sendResetCode": "Reset-Code senden",
       "enterThe6DigitCode": "Geben Sie den 6-stelligen Code aus den Server-Logs ein.",
+      "enterTheMailedCode": "Wenn das Konto eine E-Mail-Adresse hat, wird ein 6-stelliger Code dorthin gesendet. Andernfalls kann ein Administrator den Code in den Serverprotokollen finden.",
       "resetCode": "Code zurücksetzen",
       "checkCode": "Code prüfen",
       "newPassword": "Neues Passwort",
@@ -2862,7 +2966,6 @@
       "couldNotOpenTheSign": "Anmeldebrowser konnte nicht geöffnet werden",
       "couldNotOpenTheSign2": "Anmeldeseite konnte nicht geöffnet werden",
       "certificateProblem": "Zertifikatsproblem",
-      "back": "Zurück",
       "signIn": "Anmelden",
       "reload": "Neu laden",
       "finishSigningInInYour": "Anmeldung im Browser abschließen",
@@ -2913,7 +3016,7 @@
       "signIn": "Anmelden",
       "forgotPassword": "Passwort vergessen?",
       "makeAnAccount": "Konto erstellen",
-      "or": "ODER",
+      "or": "oder",
       "continueWith": "Weiter mit {{label}}",
       "signInWithAPasskey": "Mit Passkey oder Sicherheitsschlüssel anmelden",
       "opensYourServerAposS": "Öffnet die Anmeldeseite deines Servers im Browser. Face ID, Fingerabdruck, NFC und USB-Schlüssel funktionieren dort. Erfordert Termix 26.11.3 oder neuer.",
@@ -2955,6 +3058,12 @@
       "couldNotOpenThatHost": "Konnte diesen Host nicht öffnen",
       "noHostWithIdOn": "Kein Host mit der ID {{hostId}} auf {{account}}.",
       "isnTLinkedInThe": "{{value}} ist in der App noch nicht verknüpft."
+    },
+    "hostLinks": {
+      "unreadable": "Dieser Link kann nicht gelesen werden",
+      "connectTo": "Mit {{name}} verbinden?",
+      "linkAsks": "Ein Link möchte {{protocol}} zu {{target}} öffnen.",
+      "connect": "Verbinden"
     }
   },
   "notifications": {
@@ -2993,12 +3102,8 @@
   },
   "palette": {
     "commandPalette": {
-      "searchHostsSnippetsActions": "Hosts, Snippets, Aktionen suchen",
-      "clearSearch": "Suche löschen",
       "nothingMatches": "Keine Treffer",
-      "typeToSearch": "Zum Suchen eingeben",
-      "findAHostToConnect": "Finde einen Host zum Verbinden, ein Snippet, eine Einstellung oder eine Aktion.",
-      "suggested": "Vorgeschlagen | {{value}}"
+      "typeToSearch": "Zum Suchen eingeben"
     },
     "usePaletteItems": {
       "runIn": "In {{title}} ausführen",
@@ -3016,7 +3121,8 @@
       "hosts": "Hosts",
       "snippets": "Snippets",
       "actions": "Aktionen",
-      "settings": "Einstellungen"
+      "settings": "Einstellungen",
+      "pages": "Seiten"
     }
   },
   "settings": {
@@ -3028,7 +3134,6 @@
       "failedToRevokeAllSessions": "Alle Sitzungen konnten nicht widerrufen werden",
       "activeSessions": "Aktive Sitzungen",
       "signOutAllOtherSessions": "Alle anderen Sitzungen abmelden",
-      "loading": "Wird geladen…",
       "noActiveSessionsFound": "Keine aktiven Sitzungen gefunden.",
       "unknownDevice": "Unbekanntes Gerät",
       "lastActive": "Zuletzt aktiv am {{lastActiveAt}}",
@@ -3039,7 +3144,6 @@
       "revoke": "Widerrufen",
       "revokeAllSessions": "Alle Sitzungen widerrufen?",
       "thisWillSignOutEvery": "Dadurch werden alle Geräte abgemeldet. Auf diesem Gerät bleibst du angemeldet.",
-      "cancel": "Abbrechen",
       "revokeAll": "Alle widerrufen"
     },
     "apiKeys": {
@@ -3051,7 +3155,6 @@
       "failedToDeleteApiKey": "API-Schlüssel konnte nicht gelöscht werden",
       "apiKeys": "API-Schlüssel",
       "newApiKey": "Neuer API-Schlüssel",
-      "loading": "Wird geladen…",
       "apiKeysAllowProgrammaticAccess": "API-Schlüssel ermöglichen programmatischen Zugriff auf Termix. Der geheime Schlüssel wird nur einmal angezeigt, speichere ihn daher sicher.",
       "noApiKeysYet": "Noch keine API-Schlüssel",
       "created": "Erstellt am {{createdAt}}",
@@ -3064,15 +3167,17 @@
       "apiKeyCopied": "API-Schlüssel kopiert",
       "copy": "Kopieren",
       "done": "Fertig",
-      "cancel": "Abbrechen",
       "create": "Erstellen",
       "name": "Name *",
       "eGCiPipeline": "z. B. CI-Pipeline",
       "user": "Benutzer *",
       "noUsersAvailable": "Keine Benutzer verfügbar.",
-      "expiresAtOptional": "Ablaufdatum (optional)",
+      "expiresAtOptional": "Läuft ab am (optional)",
       "yyyyMmDd": "JJJJ/MM/TT",
-      "yearMonthDay": "Jahr / Monat / Tag"
+      "yearMonthDay": "Jahr / Monat / Tag",
+      "admin": "Administrator",
+      "never": "nie",
+      "notADate": "Das ist kein Datum"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Sitzungen im Hintergrund behalten",
@@ -3088,7 +3193,6 @@
       "lowPowerMode": "Stromsparmodus",
       "batterySaver": "Akku spare",
       "isOnTermixChecksConnections": "{{value}} ist aktiv. Termix prüft Verbindungen seltener und wartet länger zwischen Wiederherstellungsversuchen.",
-      "backgroundSessions": "Hintergrundsitzungen",
       "iosStopsAppsSoonAfter": "iOS stoppt Apps kurz nach dem Verlassen, sodass Sitzungen nicht im Hintergrund laufen können. Sie stellen die Verbindung wieder her, wenn Sie zurückkehren, und tmux oder screen setzt dort fort, wo Sie aufgehört haben."
     },
     "controls": {
@@ -3108,9 +3212,6 @@
         "passwordChanged": "Passwort geändert",
         "couldNotChangeThePassword": "Passwort konnte nicht geändert werden",
         "changePassword": "Passwort ändern",
-        "enterYourCurrentPasswordThen": "Geben Sie Ihr aktuelles Passwort ein und wählen Sie dann ein neues.",
-        "cancel": "Abbrechen",
-        "change": "Ändern",
         "currentPassword": "Aktuelles Passwort",
         "newPassword": "Neues Passwort",
         "accountDeleted": "Konto gelöscht",
@@ -3125,7 +3226,8 @@
         "toReview": "Zu prüfen: {{count}}",
         "synced": "Synchronisiert",
         "syncing": "Synchronisiere",
-        "offline": "Offline"
+        "offline": "Offline",
+        "openWebApp": "Öffnen"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Anonyme Nutzungsstatistiken teilen",
@@ -3143,8 +3245,9 @@
         "installIdReset": "Installations-ID zurückgesetzt"
       },
       "appearanceControls": {
-        "theme": "Design",
         "accentColor": "Akzentfarbe",
+        "sameAsServer": "Wie bei {{server}}",
+        "accentOfTheme": "Eigene des Designs",
         "textSize": "Textgröße",
         "sizeOfTextAcrossThe": "Größe des Texts in der gesamten App, nicht im Terminal",
         "density": "Dichte",
@@ -3191,7 +3294,8 @@
         "newPin": "Neue PIN",
         "chooseANew4Digit": "Wähle eine neue 4-stellige PIN.",
         "confirmNewPin": "Neue PIN bestätigen",
-        "enterTheNewPinAgain": "Gib die neue PIN erneut ein."
+        "enterTheNewPinAgain": "Gib die neue PIN erneut ein.",
+        "setAPin": "PIN festlegen"
       },
       "widgetsControl": {
         "homeScreenWidgets": "Startbildschirm-Widgets",
@@ -3206,6 +3310,16 @@
         "showSavedCommandsOnThe": "Gespeicherte Befehle auf dem Startbildschirm anzeigen",
         "showCommandPreview": "Befehlsvorschau anzeigen",
         "showTheFirstLineOf": "Die erste Zeile jedes Befehls anzeigen"
+      },
+      "systemControl": {
+        "liveActivity": "Live-Aktivität",
+        "liveActivityHint": "Offene Sitzungen und Dateiübertragungen auf dem Sperrbildschirm und der Dynamic Island anzeigen",
+        "spotlight": "Hosts in der Suche",
+        "spotlightHint": "Hosts nach Name, Adresse oder Tag in der iPhone-Suche finden",
+        "namesWithLock": "Hostnamen bei aktivem App-Lock",
+        "namesWithLockHint": "Deaktiviert: Namen werden nicht auf dem Sperrbildschirm angezeigt und Hosts nicht in der Suche",
+        "runsWithoutAsking": "Shortcuts führen es ohne Nachfrage aus",
+        "askAgain": "Erneut fragen"
       }
     },
     "fileSettings": {
@@ -3267,6 +3381,7 @@
       "credentials": "Anmeldeinformationen",
       "snippets": "Code-Schnipsel",
       "size": "Größe",
+      "unknown": "Unbekannt",
       "dataVersion": "Datenversion",
       "backup": "Sicherung",
       "aBackupFileHoldsYour": "Eine Sicherungsdatei enthält Ihre Passwörter und Schlüssel, die mit einer von Ihnen gewählten Passphrase gesichert sind. Niemand kann sie ohne diese Passphrase öffnen.",
@@ -3293,29 +3408,28 @@
       "nothingHasBeenLogged": "Es wurde noch nichts protokolliert."
     },
     "plugins": {
-      "worksOnThis": "Funktioniert auf diesem {{deviceWord}}",
-      "needsTheServer": "Benötigt den Server",
-      "notInTheApp": "Nicht in der App",
-      "needsANewerVersionOf": "Benötigt eine neuere Version der App",
-      "updateThePluginOnThe": "Plugin auf dem Server aktualisieren",
-      "inTheApp": "In der App",
-      "onThisServer": "Auf diesem Server",
-      "version": "Version",
-      "needsPluginApi": "Benötigt Plugin-API",
-      "thisAppHas": "Diese App hat",
-      "note": "Hinweis",
-      "open": "Öffnen",
-      "openFromAHostS": "{{name}} aus dem Menü eines Hosts öffnen.",
       "plugins": "Plugins",
-      "everything": "Alles",
-      "thisDeviceWorksWithNo": "Dieses Gerät funktioniert ohne Server. Verknüpfen Sie einen Server, um Funktionen hinzuzufügen, die einen benötigen.",
-      "pluginsOnAndHowEach": "Plugins auf {{account}} und wie sie in der App angezeigt werden. Nach unten ziehen, um erneut zu prüfen.",
-      "whatRunsOnThisAnd": "Was auf diesem {{deviceWord}} läuft und was über {{account}} geht.",
+      "managedOnTheWeb": "Plugins werden in der Web-App installiert, aktualisiert und aktiviert oder deaktiviert.",
+      "community": "Community",
+      "noLongerMaintained": "Nicht mehr gepflegt",
+      "frozenAll": "Das Termix-Team arbeitet nicht mehr an diesen Plugins. Sie funktionieren weiterhin, erhalten aber keine neuen Funktionen. Jemand aus der Community könnte die Pflege übernehmen.",
+      "frozenOne": "Das Termix-Team arbeitet nicht mehr an diesem Plugin. Es funktioniert weiterhin, erhält aber keine neuen Funktionen.",
+      "newMaintainer": "Neuer Betreuer: {{developer}}",
+      "switchOnTheWeb": "Ein Administrator kann in der Web-App auf deren Kopie wechseln.",
+      "state": "Status",
+      "version": "Version",
+      "open": "Öffnen",
+      "openPage": "{{page}} öffnen",
+      "settings": "Einstellungen",
+      "openFromAHostS": "Öffne es aus dem Menü eines Hosts.",
+      "noPageInTheApp": "Dieses Plugin hat keine Seite für die App.",
+      "noServerLinked": "Kein Server verknüpft",
+      "pluginsComeFromAServer": "Plugins stammen von einem Termix-Server. Verknüpfe einen, um seine Plugins hier zu sehen.",
+      "noPlugins": "Keine Plugins",
+      "addSomeOnTheWeb": "Niemand hat noch ein Plugin zu {{account}} hinzugefügt.",
       "noPluginList": "Keine Plugin-Liste",
       "theServerDidNotSend": "Der Server hat seine Plugins nicht gesendet. Nach unten ziehen, um es erneut zu versuchen.",
-      "serversOlderThan29": "Server älter als 2.9 haben alle Funktionen integriert.",
-      "nothingToShow": "Nichts anzuzeigen",
-      "notSentByThisServer": "Nicht von diesem Server gesendet"
+      "serversOlderThan29": "Server älter als 2.9 haben alle Funktionen integriert."
     },
     "restoreBackup": {
       "replaceLocalData": "Lokale Daten ersetzen?",
@@ -3346,7 +3460,7 @@
         "deleteServerAccount": "Serverkonto löschen",
         "removeYourAccountFromThe": "Ihr Konto vom Server entfernen",
         "theme": "Design",
-        "darkLightDraculaNordAnd": "Dunkel, Hell, Dracula, Nord und mehr",
+        "systemDarkLightPresets": "System, dunkel, hell, hochkontrast, farbblind und mehr",
         "accentColor": "Akzentfarbe",
         "textSize": "Textgröße",
         "sizeOfTextAcrossThe": "Textgröße in der gesamten App",
@@ -3368,7 +3482,7 @@
         "backgroundSessions": "Hintergrundsitzungen",
         "whatHappensToOpenSessions": "Was mit offenen Sitzungen passiert, wenn Sie die App verlassen",
         "serverAlerts": "Serverbenachrichtigungen",
-        "alertsFromTheAlertsPlugin": "Benachrichtigungen vom Alerts-Plugin auf Ihrem Server",
+        "alertsFromTheAlertsPlugin": "Benachrichtigungen von Ihrem Server",
         "whatStaysOnThis": "Was auf diesem {{deviceWord}} verbleibt",
         "hostsCredentialsAndSnippetsAre": "Hosts, Anmeldeinformationen und Snippets werden hier verschlüsselt gespeichert",
         "recentHosts": "Zuletzt verwendete Hosts",
@@ -3390,12 +3504,17 @@
         "logs": "Protokolle",
         "latestLinesFromThisRun": "Neueste Zeilen dieser Ausführung, für Fehlerberichte",
         "pushNotifications": "Push-Benachrichtigungen",
-        "pushNotificationsDescription": "Warnungen von deinen Servern auf diesem Telefon"
+        "pushNotificationsDescription": "Warnungen von deinen Servern auf diesem Telefon",
+        "keepScreenOn": "Bildschirm eingeschaltet lassen",
+        "keepScreenOnDescription": "Während eine Sitzung offen ist. Verbraucht mehr Akku",
+        "outsideTheApp": "Außerhalb der App",
+        "outsideTheAppHint": "Live-Aktivität, Suche und Shortcuts",
+        "webApp": "Web-App",
+        "webAppHint": "Benutzer, Alarmregeln, Plugins und Servereinstellungen"
       },
       "sections": {
         "accountsAndSync": "Konten und Synchronisierung",
         "thisDeviceLinkedServersAnd": "Dieses Gerät, verknüpfte Server und Synchronisierung",
-        "appearance": "Erscheinungsbild",
         "themeAccentTextSizeAnd": "Sprache, Thema, Akzentfarbe, Textgröße und Dichte",
         "terminal": "Terminal",
         "fontColorsAndBackgroundSessions": "Schriftart, Farben und Hintergrund-Sitzungen",
@@ -3412,10 +3531,16 @@
         "backupAndData": "Sicherung und Daten",
         "backUpRestoreImportAnd": "Sichern, Wiederherstellen, Importieren und Exportieren",
         "aboutAndLogs": "Über und Protokolle",
-        "versionAndLogsForBug": "Version und Protokolle für Fehlerberichte"
+        "versionAndLogsForBug": "Version und Protokolle für Fehlerberichte",
+        "look": "Erscheinungsbild"
+      },
+      "cards": {
+        "server": "Server",
+        "theme": "Design",
+        "textAndLayout": "Text und Layout",
+        "usage": "Nutzungsstatistiken"
       }
     },
-    "settings": "Einstellungen",
     "searchSettings": "Einstellungen durchsuchen",
     "noSettingsMatch": "Keine Einstellungen gefunden.",
     "termixMobileV": "Termix Mobile v{{appVersion}}",
@@ -3430,7 +3555,6 @@
       "failedToSaveSnippet": "Snippet konnte nicht gespeichert werden",
       "snippetDeleted": "Snippet gelöscht",
       "failedToDeleteSnippet": "Snippet konnte nicht gelöscht werden",
-      "folderNameIsRequired": "Ordnername ist erforderlich",
       "folderCreated": "Ordner erstellt",
       "failedToCreateFolder": "Ordner konnte nicht erstellt werden",
       "folderDeleted": "Ordner gelöscht",
@@ -3440,9 +3564,7 @@
       "failedToSaveOrder": "Reihenfolge konnte nicht gespeichert werden",
       "moveUp": "Nach oben verschieben",
       "moveDown": "Nach unten verschieben",
-      "runOnHosts": "{{name}} auf Hosts ausführen",
       "copy": "{{name}} kopieren",
-      "delete": "{{name}} löschen",
       "renameFolder": "Ordner umbenennen",
       "deleteFolder": "Ordner löschen",
       "noSnippetsInThisFolder": "Keine Snippets in diesem Ordner",
@@ -3450,7 +3572,6 @@
       "importAndExport": "Importieren und Exportieren",
       "folder": "Ordner",
       "new": "Neu",
-      "loading": "Wird geladen…",
       "couldNotLoadSnippets": "Snippets konnten nicht geladen werden",
       "checkTheConnectionToYour": "Überprüfen Sie die Verbindung zu Ihrem Server und versuchen Sie es erneut.",
       "tryAgain": "Erneut versuchen",
@@ -3470,7 +3591,6 @@
       "descriptionOptional": "Beschreibung (optional)",
       "shortDescription": "Kurze Beschreibung",
       "folderOptional": "Ordner (optional)",
-      "selectFolder": "Ordner auswählen",
       "noFolder": "Kein Ordner",
       "targetHostsOptional": "Zielhosts (optional)",
       "none": "Keine",
@@ -3485,11 +3605,13 @@
       "deleteThisCannotBeUndone": "„{{name}}“ löschen? Dies kann nicht rückgängig gemacht werden.",
       "renameFolder2": "Ordner umbenennen",
       "rename": "Umbenennen",
-      "folderName": "Ordnername",
       "eGSystem": "z. B. System",
       "newFolder": "Neuer Ordner",
       "deleteFolder2": "Ordner löschen",
-      "deleteSnippetsInThisFolder": "„{{name}}“ löschen? Die Snippets in diesem Ordner werden als „Ohne Kategorie“ angezeigt."
+      "deleteSnippetsInThisFolder": "„{{name}}“ löschen? Die Snippets in diesem Ordner werden als „Ohne Kategorie“ angezeigt.",
+      "details": "Details",
+      "description": "Beschreibung",
+      "pickASnippet": "Snippet auswählen"
     },
     "sync": {
       "notYet": "Noch nicht",
@@ -3505,7 +3627,7 @@
       "syncNow": "Jetzt synchronisieren",
       "fix": "Reparieren",
       "thisServerReadsLiveAnd": "Dieser Server liest live und speichert keine Kopie auf dem {{deviceWord}}.",
-      "turnOnTheSyncPlugin": "Aktivieren Sie das Sync-Plugin auf der Plugins-Seite des Servers und melden Sie sich hier erneut an, um eine Kopie auf diesem {{deviceWord}} zu speichern.",
+      "turnOnTheSyncPlugin": "Aktivieren Sie die Synchronisierung auf dem Server und melden Sie sich hier erneut an, um eine Kopie auf diesem {{deviceWord}} zu speichern.",
       "whatSyncs": "Was synchronisiert wird",
       "turnedOffThatDataStays": "Deaktiviert, diese Daten bleiben nur auf diesem {{deviceWord}}.",
       "conflicts": "Konflikte",
@@ -3515,16 +3637,14 @@
       "notSavedOnTheServer": "Nicht auf dem Server gespeichert",
       "theServerRefusedTheseChanges": "Der Server hat diese Änderungen abgelehnt. Sie bleiben auf diesem {{deviceWord}}.",
       "tryAgain": "Erneut versuchen",
-      "proxy": "Proxy",
-      "onlyNeededWhenAReverse": "Nur erforderlich, wenn ein Reverse-Proxy vor dem Server steht.",
-      "unlink": "Verknüpfung aufheben",
       "unlinkThisServer": "Verknüpfung mit diesem Server aufheben",
       "minAgo": "{{value}} Min. her",
       "signedOut": "Abgemeldet",
       "waitingToSync": "Warte auf Synchronisierung",
       "synced": "Synchronisiert",
       "syncing": "Synchronisiere",
-      "offline": "Offline"
+      "offline": "Offline",
+      "hoursAgo": "vor {{value}} Std."
     },
     "terminal": {
       "customThemeSheet": {
@@ -3551,7 +3671,6 @@
         "brightWhite": "Helles Weiß",
         "customTheme": "Benutzerdefiniertes Design",
         "colorsAsHexLike1e1e2e": "Farben als Hex-Wert, z. B. #1e1e2e.",
-        "cancel": "Abbrechen",
         "save": "Speichern",
         "isNotAHexColor": "{{label}} ist keine Hex-Farbe"
       }
@@ -3570,9 +3689,8 @@
       "theme": "Design",
       "custom": "Benutzerdefiniert",
       "font": "Schriftart",
-      "active": "Aktiv",
       "sizeAndSpacing": "Größe und Abstand",
-      "pinchTheTerminalToChange": "Ziehe am Terminal, um auch die Größe zu ändern. Große Schrift in deinen {{deviceWord}}Einstellungen macht sie größer.",
+      "pinchTheTerminalToChange": "Ziehen Sie die Terminal-Ecken, um auch die Größe zu ändern. Große Schrift in Ihren {{deviceWord}}-Einstellungen macht sie größer.",
       "custom2": "Benutzerdefiniert {{fontSize}}",
       "lineHeight": "Zeilenhöhe",
       "letterSpacing": "Buchstabenabstand",
@@ -3596,12 +3714,11 @@
       "resetToDefault": "Auf Standard zurücksetzen",
       "fontSize": "Schriftgröße",
       "aSizeFromTo": "Eine Größe von {{MIN_FONT_SIZE}} bis {{MAX_FONT_SIZE}}.",
-      "cancel": "Abbrechen",
       "apply": "Anwenden",
       "resetTerminalSettings": "Terminal-Einstellungen zurücksetzen?",
       "themeFontSizeCursorBell": "Thema, Schriftart, Größe, Cursor, Glocke und der Rest werden auf die Standardeinstellungen zurückgesetzt.",
       "reset": "Zurücksetzen",
-      "followsAppTheme": "Folgt dem App-Design"
+      "followsAppTheme": "App-Design"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "2FA-Einrichtung konnte nicht gestartet werden",
@@ -3613,7 +3730,6 @@
       "secretCopied": "Geheimnis kopiert",
       "backupCodesCopied": "Backup-Codes kopiert",
       "twoFactorAuthentication": "Zwei-Faktor-Authentifizierung",
-      "loading": "Wird geladen…",
       "scanThisQrCodeWith": "Scanne diesen QR-Code mit deiner Authenticator-App (Google Authenticator, Authy usw.) und gib dann den 6-stelligen Code zur Bestätigung ein.",
       "verifyAmpEnable": "Verifizieren und aktivieren",
       "cancel": "Abbrechen",
@@ -3632,7 +3748,10 @@
       "disable": "Deaktivieren",
       "yourPassword": "Dein Passwort",
       "n2faIsEnabled": "2FA ist aktiviert",
-      "n2faIsNotEnabled": "2FA ist nicht aktiviert"
+      "n2faIsNotEnabled": "2FA ist nicht aktiviert",
+      "code": "Code",
+      "copySecret": "Geheimnis kopieren",
+      "couldNotLoad": "Zwei-Faktor-Authentifizierung konnte nicht überprüft werden"
     },
     "language": {
       "label": "Sprache",
@@ -3657,20 +3776,15 @@
       "uploadsStillGoing_other": "{{count}} Uploads laufen noch. Beim Verlassen werden sie gestoppt.",
       "filesSize_one": "{{count}} Datei | {{size}}",
       "filesSize_other": "{{count}} Dateien | {{size}}",
-      "readingWhatWasShared": "Gelesene Freigaben werden verarbeitet"
+      "readingWhatWasShared": "Gelesene Freigaben werden verarbeitet",
+      "andMore": "und {{count}} weitere"
     }
   },
   "shell": {
     "appHeader": {
-      "error": "Fehler",
-      "worksWithoutAServer": "Funktioniert ohne Server",
       "accountSwitch": "Konto {{account}}, wechseln",
-      "search": "Suche",
       "notificationsUnread": "Benachrichtigungen, {{unread}} ungelesen",
-      "notifications": "Benachrichtigungen",
-      "signedIn": "Angemeldet",
-      "signedOut": "Abgemeldet",
-      "copyOnThis": "Auf diesem {{deviceWord}} kopieren"
+      "notifications": "Benachrichtigungen"
     },
     "bottomBar": {
       "home": "Startseite",
@@ -3680,15 +3794,51 @@
       "settings": "Einstellungen",
       "open": "{{label}}, {{count}} offen"
     },
-    "sideBar": {
-      "open": "{{label}}, {{count}} offen"
+    "search": "Finde alles",
+    "sidebar": {
+      "pages": "Seiten",
+      "pinnedPages": "Angeheftete Seiten",
+      "allHosts": "Alle Hosts",
+      "addHost": "Host hinzufügen",
+      "noFolder": "Kein Ordner",
+      "hide": "Seitenleiste ausblenden",
+      "show": "Seitenleiste anzeigen",
+      "close": "{{title}} schließen",
+      "hideUnder": "Hosts unter {{host}} ausblenden",
+      "showUnder": "Hosts unter {{host}} anzeigen",
+      "online": "online",
+      "offline": "offline",
+      "unknown": "nicht geprüft"
+    },
+    "status": {
+      "idle": "Noch nicht verbunden",
+      "connecting": "Verbindung wird hergestellt",
+      "connected": "Verbunden",
+      "connectedDelay": "Verbunden, {{ms}} ms",
+      "reconnecting": "Verbindung wird wiederhergestellt",
+      "offline": "Offline",
+      "failed": "Fehlgeschlagen",
+      "closed": "Geschlossen",
+      "files_one": "{{count}} Datei",
+      "files_other": "{{count}} Dateien",
+      "transfersFailed_one": "{{count}} Übertragung fehlgeschlagen",
+      "transfersFailed_other": "{{count}} Übertragungen fehlgeschlagen",
+      "connections_one": "{{count}} verbunden",
+      "connections_other": "{{count}} verbunden",
+      "tunnels_one": "{{count}} Tunnel aktiv",
+      "tunnels_other": "{{count}} Tunnel aktiv",
+      "disconnect": "{{name}} trennen",
+      "stopTunnel": "Tunnel auf {{name}} stoppen",
+      "stopTransfers": "Übertragungen auf {{name}} stoppen",
+      "clearFailed": "Fehlgeschlagene Übertragungen löschen",
+      "copyAddress": "Adresse kopieren",
+      "disconnectHost": "Verbindung trennen"
     }
   },
   "tools": {
     "hostPicker": {
       "pickAHost": "Host auswählen",
       "searchHosts": "Hosts durchsuchen",
-      "clearSearch": "Suche löschen",
       "noHostsMatch": "Keine passenden Hosts",
       "noHostsCanUseThis": "Kein Host kann dies verwenden",
       "turnItOnForA": "Aktiviere es für einen Host im Host-Editor."
@@ -3696,9 +3846,18 @@
     "noToolsHereYet": "Hier sind noch keine Tools vorhanden",
     "onAHost": "Auf einem Host",
     "saved": "Gespeichert",
-    "fromYourServer": "Von deinem Server"
+    "fromYourServer": "Von deinem Server",
+    "pinToSidebar": "An Seitenleiste anheften",
+    "unpinFromSidebar": "Von Seitenleiste lösen"
   },
   "ui": {
+    "longRows": {
+      "more_one": "{{count}} weitere anzeigen",
+      "more_other": "{{count}} weitere anzeigen"
+    },
+    "spinner": {
+      "loading": "Wird geladen"
+    },
     "confirm": {
       "cancel": "Abbrechen",
       "delete": "Löschen",
@@ -3706,9 +3865,6 @@
     },
     "contextMenu": {
       "closeMenu": "Menü schließen"
-    },
-    "inlineView": {
-      "back": "Zurück"
     },
     "listRow": {
       "moreActions": "Weitere Aktionen"
@@ -3721,10 +3877,30 @@
       "close": "Schließen"
     },
     "promptSheet": {
-      "cancel": "Abbrechen"
+      "cancel": "Abbrechen",
+      "save": "Speichern"
     },
     "sheet": {
       "close": "Schließen"
+    },
+    "advanced": {
+      "title": "Erweitert"
+    },
+    "docsLink": {
+      "docs": "Dokumentation"
+    },
+    "input": {
+      "search": "Suchen",
+      "clear": "Löschen",
+      "showPassword": "Passwort anzeigen",
+      "hidePassword": "Passwort ausblenden"
+    },
+    "select": {
+      "choose": "Auswählen",
+      "noMatches": "Keine Treffer"
+    },
+    "viewHeader": {
+      "back": "Zurück"
     }
   },
   "utils": {
@@ -3733,10 +3909,14 @@
       "thatPassphraseDoesnTOpen": "Diese Passphrase öffnet diesen Schlüssel nicht.",
       "thisDoesnTLookLike": "Dies sieht nicht nach einem privaten Schlüssel aus.",
       "loadedAndChangedItTo": "{{name}} wurde geladen und in das OpenSSH-Format konvertiert",
-      "loadedItNeedsItsPassphrase": "{{name}} wurde geladen. Für die Verbindung wird die Passphrase benötigt"
+      "loadedItNeedsItsPassphrase": "{{name}} wurde geladen. Für die Verbindung wird die Passphrase benötigt",
+      "loaded": "{{name}} geladen"
     },
     "ago": {
-      "justNow": "gerade eben"
+      "justNow": "gerade eben",
+      "minutesAgo": "vor {{value}} Min.",
+      "hoursAgo": "vor {{value}} Std.",
+      "daysAgo": "vor {{value}} Tagen"
     }
   },
   "widgets": {
@@ -3750,14 +3930,23 @@
       "loadingHosts": "Hosts werden geladen…",
       "noHostsAvailable": "Keine Hosts verfügbar",
       "addAHostInTermix": "Füge einen Host in Termix hinzu, um Snippets vom Startbildschirm aus auszuführen.",
-      "lastUsed": "Zuletzt verwendet",
-      "failedToRunSnippet": "Snippet konnte nicht ausgeführt werden"
+      "lastUsed": "Zuletzt verwendet"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "Dieses Snippet existiert nicht mehr.",
       "couldNotOpenThatSnippet": "Dieses Snippet konnte nicht geöffnet werden.",
       "thatHostNoLongerExists": "Dieser Host existiert nicht mehr.",
       "couldNotOpenThatHost": "Dieser Host konnte nicht geöffnet werden."
+    },
+    "systemRequests": {
+      "title": "\"{{name}}\" ausführen?",
+      "description": "Ein Shortcut möchte es auf {{host}} ausführen.",
+      "runOnce": "Einmal ausführen",
+      "always": "Diesen Snippet immer ausführen",
+      "alwaysHint": "Shortcuts fragen nicht erneut, bis sich der Befehl ändert. Kann in den Einstellungen unter „Suchen“ rückgängig gemacht werden.",
+      "dontRun": "Nicht ausführen",
+      "notAllowed": "Die Ausführung wurde nicht erlaubt.",
+      "asksForValues": "Dieser Snippet fragt nach Werten. Führe ihn stattdessen in Termix aus."
     }
   },
   "app": {
@@ -3863,12 +4052,51 @@
       "denied": "Benachrichtigungen sind für Termix deaktiviert. Aktiviere sie in den Telefoneinstellungen.",
       "openSettings": "Einstellungen öffnen",
       "outdated": "Dieser Server benötigt Alerts 1.4.0 oder neuer für Push-Benachrichtigungen. Bitte einen Administrator, das Plugin zu aktualisieren.",
-      "unavailable": "Melde dich bei diesem Server an und aktiviere das Alerts-Plugin, um Benachrichtigungen zu erhalten.",
+      "unavailable": "Melden Sie sich bei diesem Server an und stellen Sie sicher, dass Benachrichtigungen aktiviert sind, um Push-Benachrichtigungen zu erhalten.",
       "error": "Der Server konnte nicht erreicht werden. Termix versucht es beim nächsten Öffnen der App erneut.",
       "notInThisBuild": "Diese Version kann keine Benachrichtigungen anzeigen.",
       "noServers": "Verknüpfe einen Server, um dessen Warnungen hier zu erhalten.",
       "pushHint": "Warnungen werden über Expo sowie Apple oder Google mit deren Titel und Text gesendet. Wähle aus, welche in den Alerts-Regeln auf dem Server gesendet werden sollen.",
       "pollHint": "Diese Version hat keine Google-Dienste, daher prüft Termix im Hintergrund etwa alle 15 Minuten auf neue Warnungen."
+    }
+  },
+  "sessionRecording": {
+    "title": "Aufzeichnungen",
+    "description": "Aufgezeichnete Sitzungen von Ihrem Server ansehen",
+    "types": {
+      "local": "Lokales Terminal",
+      "serial": "Seriell"
+    },
+    "list": {
+      "noHost": "Kein Host",
+      "live": "Live",
+      "onHold": "Pausiert",
+      "hostNotOnServer": "Dieser Host ist nicht auf dem Server",
+      "retry": "Erneut versuchen",
+      "noMatches": "Keine passenden Aufzeichnungen",
+      "empty": "Noch keine Aufzeichnungen",
+      "emptyHint": "Aktivieren Sie die Aufzeichnung für einen Host in dessen Einstellungen in der Web-App",
+      "search": "Host, Person oder Typ suchen",
+      "type": "Typ",
+      "anyType": "Jeder Typ",
+      "started": "Gestartet",
+      "anyTime": "Jederzeit",
+      "lastDays_one": "Letzter Tag",
+      "lastDays_other": "Letzte {{count}} Tage",
+      "person": "Person",
+      "everyone": "Alle",
+      "mine": "Nur meine",
+      "more": "Mehr anzeigen",
+      "loadFailed": "Aufzeichnungen konnten nicht geladen werden"
+    },
+    "player": {
+      "loadFailed": "Diese Aufzeichnung konnte nicht geladen werden",
+      "rustdesk": "RustDesk-Aufzeichnungen können auf dem Telefon nicht abgespielt werden. Sehen Sie sie sich in der Web-App an",
+      "position": "Position",
+      "play": "Abspielen",
+      "pause": "Pause",
+      "speed": "Geschwindigkeit {{value}}x",
+      "skipIdle": "Leerlauf überspringen"
     }
   }
 }

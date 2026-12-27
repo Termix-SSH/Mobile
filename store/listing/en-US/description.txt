@@ -1,0 +1,57 @@
+Termix is a fast SSH client for your phone and tablet. It works on its own with no server needed, and you can link your Termix servers to sync everything and use their features.
+
+No Server Needed
+Hosts, logins and snippets are saved on your phone in an encrypted database, and every connection goes straight from the phone. Export a backup locked with a passphrase whenever you like.
+
+SSH Terminal
+A fast native terminal with smooth scrolling, text selection, links and mouse support. Open many sessions in tabs you can rename, drag, swipe between and split. Pick from many themes and fonts, pinch to zoom, and set it all per host. Extra key rows for Ctrl, arrows, symbols and tmux, with your own keys per host. Find in the terminal, attach to tmux, fill passwords and sudo prompts, and search your command history. Sessions keep running in the background, tabs come back after the app is closed, and a dropped connection reconnects without losing what you typed.
+
+File Manager
+Browse, edit and move files over SFTP, or FTP, WebDAV and SMB through your server. Upload and download with pause and resume, share files in from other apps, edit code with syntax highlighting, preview files, and keep a files panel next to the terminal.
+
+Host Metrics
+CPU, memory, disk, network, uptime and processes, with history so you can see what changed.
+
+Docker
+Containers, logs, stats and compose stacks. Start, stop and restart, or open a shell inside a container.
+
+Services
+Manage systemd and OpenRC services and read the journal with live follow.
+
+SSH Tunnels
+Local, remote and dynamic forwards that can start on their own.
+
+Snippets
+Save commands with variables and folders, and run them on many hosts at once.
+
+Remote Desktop
+RDP, VNC and Telnet straight from your phone.
+
+Hosts
+Folders with drag to reorder, colors and icons, jump hosts, host defaults, Quick Connect, Wake-on-LAN and host status. Import hosts from an SSH config or Termix file, add one from a link or QR code, and open ssh, rdp and vnc links from other apps. Make Ed25519 and ECDSA keys and convert PuTTY keys.
+
+Termix Servers
+Link one or more Termix servers and switch between them while your tabs keep running. Each server keeps an encrypted copy on your phone, synced both ways, so its hosts work offline too. Choose per host whether to connect from the phone or through the server. Share hosts with people and roles. Sign in with SSO, TOTP or passkeys, even behind a reverse proxy like Cloudflare Access, Authelia or Authentik. Log in to hosts with OPKSSH, SSH certificates or Warpgate, and play back session recordings. Pages like Homepage, Alerts and Proxmox open right inside the app. Install a server at https://docs.termix.site/install
+
+Notifications
+Get push alerts from your servers and pick how bad an alert has to be for each one. An inbox keeps them all with unread counts.
+
+Actions
+Run any action your server offers for a host, like restarting a container or service. Try a dry run first, answer approvals, and cancel or undo runs from the history.
+
+Home and Widgets
+Home is a dashboard of cards you can reorder and hide: open sessions, pinned and recent hosts, server health, Homepage widgets, approvals, snippets, Wake-on-LAN and tunnels. Home screen widgets open a host, run a snippet, check metrics or wake a machine without opening the app.
+
+Tablets and Keyboards
+Split view, a sidebar with your hosts and open sessions, a status bar, foldable support, resizable windows, keyboard shortcuts and trackpad support.
+
+Themes
+More than 30 themes, light and dark, with any accent color. The app can use the look you picked on your server, and there are high contrast and colorblind themes.
+
+App Lock
+Lock the app with Face ID, Touch ID or fingerprint, with a PIN as backup, and hide it in the app switcher.
+
+Languages
+Available in 41 languages.
+
+Free and open source.

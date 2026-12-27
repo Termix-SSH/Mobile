@@ -16,21 +16,21 @@
   },
   "constants": {
     "theme": {
-      "orange": "Πορτοκαλί",
-      "blue": "Μπλε",
-      "green": "Πράσινο",
-      "purple": "Μωβ",
-      "pink": "Ροζ",
-      "cyan": "Κυανό",
-      "red": "Κόκκινο",
-      "yellow": "Κίτρινο",
-      "teal": "Σμαραγδί",
-      "indigo": "Ινδικό",
-      "rose": "Ροζ",
-      "lime": "Λεμόνι",
       "system": "Σύστημα",
       "light": "Φωτεινό",
-      "dark": "Σκοτεινό"
+      "dark": "Σκοτεινό",
+      "midnight": "Μεσάνυχτα",
+      "black": "Μαύρο",
+      "githubDark": "GitHub σκούρο",
+      "githubLight": "GitHub ανοιχτό",
+      "gruvboxLight": "Gruvbox ανοιχτό",
+      "solarizedLight": "Solarized ανοιχτό",
+      "highContrastDark": "Σκοτεινό με υψηλή αντίθεση",
+      "highContrastLight": "Φωτεινό με υψηλή αντίθεση",
+      "colorblindDark": "Σκοτεινό για δυσχρωματοψία",
+      "colorblindLight": "Φωτεινό για δυσχρωματοψία",
+      "originalDark": "Αρχικό σκοτεινό",
+      "originalLight": "Αρχικό φωτεινό"
     }
   },
   "contexts": {
@@ -90,7 +90,9 @@
       "eachServerKeepsItsOwn": "Κάθε διακομιστής διατηρεί τους δικούς του hosts, διαπιστευτήρια και ρυθμίσεις σε αυτήν την {{deviceWord}}.",
       "signedIn": "Συνδεδεμένος",
       "signedOut": "Αποσυνδέθηκε",
-      "syncedCopy": "Συγχρονισμένο αντίγραφο"
+      "syncedCopy": "Συγχρονισμένο αντίγραφο",
+      "syncing": "Συγχρονισμός",
+      "offline": "Εκτός σύνδεσης"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "Αδυναμία αποθήκευσης του pin",
@@ -114,7 +116,9 @@
       "issuedBy": "Εκδόθηκε από: {{issuer}}",
       "validUntil": "Ισχύει έως: {{value}}",
       "checkThatThisKeyMatches": "Ελέγξτε ότι αυτό το κλειδί ταιριάζει με αυτό στον διακομιστή σας πριν το ορίσετε ως pin.",
-      "pasteTheBase64Sha256Of": "Επικολλήστε το base64 sha256 του δημόσιου κλειδιού του διακομιστή, όπως το εμφανίζει η εντολή openssl."
+      "pasteTheBase64Sha256Of": "Επικολλήστε το base64 sha256 του δημόσιου κλειδιού του διακομιστή, όπως το εμφανίζει η εντολή openssl.",
+      "key": "Κλειδί: {{pin}}",
+      "selfSigned": "Αυτουπογεγραμμένο"
     },
     "proxySettings": {
       "proxySettingsSaved": "Οι ρυθμίσεις proxy αποθηκεύτηκαν",
@@ -179,7 +183,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Σύνδεση στο Termix",
-      "faceUnlock": "αποκλείδωμα με πρόσωπο"
+      "faceUnlock": "αποκλείδωμα με πρόσωπο",
+      "fingerprint": "αποτύπωμα"
     }
   },
   "api": {
@@ -202,7 +207,6 @@
       "conflictTheResourceAlreadyExists": "Συγκρούση. Ο πόρος υπάρχει ήδη ή χρησιμοποιείται.",
       "validationErrorPleaseCheckYour": "Σφάλμα επικύρωσης. Παρακαλώ ελέγξτε τα δεδομένα εισόδου και προσπαθήστε ξανά.",
       "serverErrorOccurredPleaseTry": "Παρουσιάστηκε σφάλμα διακομιστή. Παρακαλώ προσπαθήστε ξανά αργότερα.",
-      "sslCertificateVerificationFailed": "Αποτυχία επαλήθευσης πιστοποιητικού SSL.",
       "networkErrorPleaseCheckYour": "Σφάλμα δικτύου. Παρακαλώ ελέγξτε τη σύνδεσή σας και προσπαθήστε ξανά.",
       "failedTo": "Αποτυχία {{operation}}",
       "unknownError": "Άγνωστο σφάλμα",
@@ -232,6 +236,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "Αυτός ο διακομιστής δεν έδειξε το key στο οποίο είναι κουμπωμένο, οπότε η σελίδα δεν ανοίχτηκε."
+    },
+    "sendFile": {
+      "tooBigForThisServer": "Αρχεία μεγαλύτερα από {{size}} MB δεν μπορούν να σταλούν σε έναν διακομιστή με πιστοποιητικό πελάτη ή σταθεροποιημένο κλειδί από αυτή τη {{deviceWord}}."
     }
   },
   "data": {
@@ -290,6 +297,14 @@
       "needsRootForThis": "Το {{hostName}} απαιτεί δικαιώματα root για αυτό.",
       "itIsKeptUntilYou": "Διατηρείται μέχρι να κλείσετε την εφαρμογή."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "Κωδικός πρόσβασης κλειδιού",
+      "passphrase": "Κωδικός πρόσβασης",
+      "unlock": "Ξεκλείδωμα",
+      "thatPassphraseWasWrong": "Ο κωδικός πρόσβασης ήταν λανθασμένος.",
+      "theKeyForIsLocked": "Το SSH κλειδί για το {{hostName}} είναι κλειδωμένο.",
+      "itIsKeptUntilYou": "Ο κωδικός πρόσβασης διατηρείται μέχρι να κλείσετε την εφαρμογή και δεν αποθηκεύεται ποτέ."
+    },
     "run": {
       "theHostTookTooLong": "Ο υπολογιστής πήρε πολύ χρόνο για να απαντήσει",
       "connectionLost": "Απώλεια σύνδεσης"
@@ -306,6 +321,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "Το χαρακτηριστικό {{id}} είναι ήδη καταχωρημένο"
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "Σύνδεση μέσω του διακομιστή",
+      "theCanTDoIt": "Το {{title}} λειτουργεί μόνο από εκεί, όχι από τη {{deviceWord}}."
     }
   },
   "core": {
@@ -317,7 +336,7 @@
       "port": "Θύρα",
       "thePortAfterTheAddress": "Η θύρα μετά τη διεύθυνση",
       "hostIcon": "Εικονίδιο υπολογιστή",
-      "theIconSetOnThe": "Το εικονίδιο που ορίστηκε στον υπολογιστή",
+      "theIconSetOnThe": "Το εικονίδιο που έχει οριστεί στον host, ή το λογότυπο του λειτουργικού συστήματός του",
       "pinIcon": "Στερεωμένο εικονίδιο",
       "marksPinnedHosts": "Σημαδιάζει τους στερεωμένους υπολογιστές",
       "sharedBadge": "Σήμα κοινοποίησης",
@@ -329,7 +348,7 @@
       "cpuAndRam": "CPU και RAM",
       "liveUsageBarsOnOnline": "Μπάρες χρήσης σε πραγματικό χρόνο για ενεργούς υπολογιστές",
       "statusColors": "Χρώματα κατάστασης",
-      "greenBarWhenOnlineRed": "Πράσινη μπάρα όταν είναι ενεργός, κόκκινη όταν είναι εκτός σύνδεσης"
+      "greenBarWhenOnlineRed": "Πράσινο κουμπί όταν είναι online, κόκκινο όταν είναι offline"
     },
     "uiPrefs": {
       "small": "Μικρό",
@@ -376,45 +395,10 @@
       "theAppDoesNotLet": "Η εφαρμογή δεν επιτρέπει στα plugins να χρησιμοποιούν αυτή τη διαδρομή.",
       "thisBuildCanTReach": "Αυτή η έκδοση δεν μπορεί να επικοινωνήσει με αυτόν τον διακομιστή με ασφάλεια."
     },
-    "support": {
-      "needsANewerVersionOf": "Απαιτείται νεότερη έκδοση της εφαρμογής",
-      "updateThePluginOnThe": "Ενημέρωση του plugin στον διακομιστή",
-      "theAppHasItsOwn": "Η εφαρμογή έχει τη δική της εμφάνιση",
-      "notInTheAppYet": "Δεν είναι ακόμη διαθέσιμο στην εφαρμογή",
-      "linkAServerToUse": "Συνδέστε έναν διακομιστή για να το χρησιμοποιήσετε",
-      "opensInTheAppFrom": "Ανοίγει στην εφαρμογή από τον διακομιστή",
-      "runsOnTheServer": "Εκτελείται στον διακομιστή",
-      "throughTheServer": "Μέσω του διακομιστή",
-      "inTheApp": "Στην εφαρμογή",
-      "webView": "Web view",
-      "onTheServer": "Στον διακομιστή",
-      "appLook": "Εμφάνιση εφαρμογής",
-      "notInTheApp": "Δεν είναι στην εφαρμογή",
-      "safeMode": "Ασφαλής λειτουργία",
-      "notRunning": "Δεν εκτελείται",
-      "notInstalled": "Δεν είναι εγκατεστημένο",
-      "notOnThisServer": "Δεν υπάρχει σε αυτόν τον διακομιστή",
-      "thePluginIsNotInstalled": "Το plugin δεν είναι εγκατεστημένο σε αυτόν τον διακομιστή.",
-      "turnedOffOnTheServer": "Απενεργοποιημένο στον διακομιστή",
-      "itOpensHereAgainWhen": "Θα ανοίξει ξανά εδώ όταν ένας διαχειριστής το ενεργοποιήσει.",
-      "notRunningOnTheServer": "Δεν εκτελείται στον διακομιστή",
-      "theServerIsInSafe": "Ο διακομιστής βρίσκεται σε ασφαλή λειτουργία, οπότε εκτελούνται μόνο plugins εμφάνισης.",
-      "thePluginDidNotStart": "Το plugin δεν ξεκίνησε. Ένας διαχειριστής μπορεί να το ελέγξει στα Plugins.",
-      "thisPluginIsNotAvailable": "Αυτό το plugin δεν είναι διαθέσιμο",
-      "itIsNotMadeFor": "Δεν έχει δημιουργηθεί για την εφαρμογή.",
-      "offOnThisServer": "απενεργοποιημένο σε αυτόν τον διακομιστή",
-      "notRunningOnThisServer": "δεν εκτελείται σε αυτόν τον διακομιστή",
-      "notOnThisServer2": "δεν υπάρχει σε αυτόν τον διακομιστή",
-      "notInTheAppYet2": "Δεν είναι ακόμη διαθέσιμο στην εφαρμογή | σε αυτόν τον διακομιστή",
-      "worksOnThis": "Λειτουργεί σε αυτή την {{deviceWord}}",
-      "andServer": "{{DeviceWord}} και διακομιστής",
-      "deviceOnly": "Μόνο {{DeviceWord}} | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "Ανανέωση"
     },
     "pluginSettings": {
-      "loading": "Φόρτωση ρυθμίσεων",
       "forEveryone": "Για όλους στον διακομιστή",
       "justForYou": "Μόνο για εσάς",
       "couldNotSave": "Αδυναμία αποθήκευσης της ρύθμισης",
@@ -422,6 +406,23 @@
       "notANumber": "Αυτό δεν είναι αριθμός",
       "atLeast": "Πρέπει να είναι {{min}} ή περισσότερο",
       "atMost": "Πρέπει να είναι {{max}} ή λιγότερο"
+    },
+    "list": {
+      "on": "Ενεργό",
+      "off": "Ανενεργό",
+      "safeMode": "Ασφαλής λειτουργία",
+      "notRunning": "Δεν εκτελείται",
+      "notOnThisServer": "Δεν υπάρχει σε αυτόν τον διακομιστή",
+      "thePluginIsNotInstalled": "Το πρόσθετο δεν είναι εγκατεστημένο σε αυτόν τον διακομιστή.",
+      "turnedOffOnTheServer": "Απενεργοποιημένο στον διακομιστή",
+      "itOpensHereAgainWhen": "Θα ανοίξει ξανά εδώ όταν ένας διαχειριστής το ενεργοποιήσει.",
+      "notRunningOnTheServer": "Δεν εκτελείται στον διακομιστή",
+      "theServerIsInSafe": "Ο διακομιστής βρίσκεται σε ασφαλή λειτουργία, οπότε τα πρόσθετά του δεν εκτελούνται.",
+      "thePluginDidNotStart": "Το πρόσθετο δεν ξεκίνησε. Ένας διαχειριστής μπορεί να το ελέγξει στην ενότητα Προσθέτων.",
+      "needsAnUpdate": "Απαιτείται ενημέρωση στον διακομιστή",
+      "needsANewerApp": "Απαιτείται νεότερη έκδοση της εφαρμογής",
+      "nothingToOpen": "Δεν υπάρχει κάτι να ανοίξει εδώ",
+      "itHasNoPageFor": "Αυτό το πρόσθετο δεν έχει σελίδα για την εφαρμογή."
     }
   },
   "sessions": {
@@ -439,12 +440,15 @@
       "connected": "Συνδεδεμένο",
       "reconnecting": "Επανασύνδεση",
       "failed": "Αποτυχία",
-      "closed": "Κλειστό"
+      "closed": "Κλειστό",
+      "transfersRunning_one": "{{count}} μεταφορά",
+      "transfersRunning_other": "{{count}} μεταφορές"
     },
     "companionPane": {
       "resizeThePanel": "Αλλαγή μεγέθους του πίνακα {{title}}"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "Δεν ήταν δυνατή η φόρτωση του host για αυτήν την καρτέλα, δοκιμάστε ξανά",
       "close": "Κλείσιμο",
       "closeAllTabs": "Κλείσιμο όλων των {{count}} καρτελών;",
       "everySessionEnds": "Κάθε συνεδρία τερματίζεται.",
@@ -460,14 +464,12 @@
     },
     "missingTab": {
       "thisIsTurnedOffOn": "Αυτό είναι απενεργοποιημένο στον διακομιστή",
-      "comesBackHereWhenAn": "Το {{title}} θα εμφανιστεί ξανά εδώ όταν ένας διαχειριστής ενεργοποιήσει ξανά το πρόσθετό του.",
+      "comesBackHereWhenAn": "Το {{title}} θα εμφανιστεί ξανά εδώ όταν ένας διαχειριστής το ενεργοποιήσει.",
       "closeTab": "Κλείσιμο καρτέλας"
     },
     "navigation": {
       "tabBar": {
         "connections": "Συνδέσεις",
-        "hideHostList": "Απόκρυψη λίστας υπολογιστών",
-        "showHostList": "Εμφάνιση λίστας υπολογιστών",
         "backToHosts": "Επιστροφή στους υπολογιστές",
         "showKeyboard": "Εμφάνιση πληκτρολογίου",
         "hideKeyboard": "Απόκρυψη πληκτρολογίου",
@@ -504,7 +506,6 @@
       "renameTab": "Μετονομασία καρτέλας",
       "leaveItEmptyToUse": "Αφήστε το κενό για να χρησιμοποιηθεί το όνομα του υπολογιστή."
     },
-    "resizeHostList": "Αλλαγή μεγέθους λίστας υπολογιστών",
     "resizeSplitView": "Αλλαγή μεγέθους διαιρεμένης προβολής",
     "connections": "Συνδέσεις",
     "shared": {
@@ -514,18 +515,19 @@
         "cancel": "Ακύρωση",
         "verify": "Επαλήθευση",
         "codeExpiresInSGet": "Ο κωδικός λήγει σε {{totpCountdown}} δευτ., αποκτήστε έναν νέο κωδικό",
-        "warpgateAuthentication": "Επαλήθευση Warpgate",
+        "warpgateAuthentication": "Σύνδεση στο Warpgate",
         "confirmTheWarpgateAuthenticationUrl": "Επιβεβαιώστε το URL επαλήθευσης Warpgate και το κλειδί ασφαλείας.",
         "authenticate": "Επαλήθευση",
         "warpgateUrl": "URL Warpgate",
         "securityKeyOptional": "Κλειδί ασφαλείας (προαιρετικό)",
-        "authenticationRequired": "Απαιτείται Επαλήθευση",
+        "authenticationRequired": "Απαιτείται σύνδεση",
         "thisHostNeedsCredentialsTo": "Αυτός ο υπολογιστής απαιτεί διαπιστευτήρια για σύνδεση.",
         "connect": "Σύνδεση",
         "password": "Κωδικός πρόσβασης",
         "sshKey": "Κλειδί SSH",
         "pastePrivateKey": "Επικόλληση ιδιωτικού κλειδιού",
-        "keyPassphraseOptional": "Φράση κλειδιού (προαιρετικό)"
+        "keyPassphraseOptional": "Φράση κλειδιού (προαιρετικό)",
+        "secondsLeft": "{{totpCountdown}}s left"
       },
       "connectionError": {
         "tryAgain": "Δοκιμή ξανά",
@@ -546,7 +548,7 @@
       },
       "useConnectionLog": {
         "logsCopied": "Τα αρχεία καταγραφής αντιγράφηκαν",
-        "connectionLog": "Αρχείο καταγραφής σύνδεσης ({{count}})",
+        "connectionLog": "Καταγραφή σύνδεσης ({{count}})",
         "copyLog": "Αντιγραφή αρχείου καταγραφής",
         "waitingForConnection": "Αναμονή σύνδεσης…",
         "noLogEntries": "Δεν υπάρχουν καταχωρίσεις αρχείου καταγραφής"
@@ -563,6 +565,15 @@
         "warpgateAuthenticationFailed": "Αποτυχία ελέγχου ταυτότητας Warpgate",
         "authenticationCancelled": "Ο έλεγχος ταυτότητας ακυρώθηκε"
       }
+    },
+    "sideList": {
+      "title": "Αποσπάσματα και ιστορικό"
+    },
+    "liveActivity": {
+      "session": "Συνεδρία",
+      "transfers_one": "{{count}} μεταφορά",
+      "transfers_other": "{{count}} μεταφορές",
+      "paused": "Παύση. Ανοίξτε το Termix για να συνεχίσετε"
     }
   },
   "shortcuts": {
@@ -620,7 +631,7 @@
       "notATermixServer": "Δεν είναι διακομιστής Termix",
       "theAddressDoesNotAnswer": "Η διεύθυνση δεν ανταποκρίνεται όπως θα έπρεπε ένας διακομιστής Termix.",
       "syncIsOff": "Ο συγχρονισμός είναι απενεργοποιημένος",
-      "theSyncPluginIsOff": "Το πρόσθετο Sync είναι απενεργοποιημένο σε αυτόν τον διακομιστή. Ζητήστε από έναν διαχειριστή να το ενεργοποιήσει στα Προσθέματα.",
+      "theSyncPluginIsOff": "Η συγχρονισμός είναι απενεργοποιημένος σε αυτόν τον διακομιστή. Ζητήστε από έναν διαχειριστή να τον ενεργοποιήσει.",
       "differentUser": "Διαφορετικός χρήστης",
       "youSignedInAsA": "Συνδεθήκατε ως διαφορετικός χρήστης από αυτόν που ανήκει σε αυτόν τον λογαριασμό διακομιστή.",
       "syncStopped": "Ο συγχρονισμός σταμάτησε",
@@ -645,7 +656,7 @@
       "signedOut": "Αποσυνδεθήκατε",
       "theProxyAskedForIts": "Ο proxy ζήτησε τον κωδικό πρόσβασής του.",
       "theProxyWantsYouTo": "Ο proxy θέλει να συνδεθείτε.",
-      "theSyncPluginIsOff": "Το πρόσθετο Sync είναι απενεργοποιημένο σε αυτόν τον διακομιστή.",
+      "theSyncPluginIsOff": "Η συγχρονισμός είναι απενεργοποιημένος σε αυτόν τον διακομιστή.",
       "serverError": "Σφάλμα διακομιστή {{status}}"
     },
     "manager": {
@@ -698,7 +709,8 @@
       "typedInputIsOver64": "Η πληκτρολογημένη είσοδος ξεπερνά τα 64 KB· το παλαιότερο μέρος παραλείφθηκε",
       "appInTheBackground": "Η εφαρμογή βρίσκεται στο παρασκήνιο",
       "appInTheForeground": "Η εφαρμογή βρίσκεται στο προσκήνιο",
-      "thisConnectionCanTRun": "Αυτή η σύνδεση δεν μπορεί να εκτελέσει εντολές"
+      "thisConnectionCanTRun": "Αυτή η σύνδεση δεν μπορεί να εκτελέσει εντολές",
+      "theServerSignsIn": "Το {{title}} λειτουργεί μόνο μέσω του διακομιστή Termix, γι' αυτό δημιουργεί αυτή τη σύνδεση"
     },
     "errors": {
       "checkTheAddressAndPort": "Ελέγξτε τη διεύθυνση και τη θύρα, καθώς και ότι ο διακομιστής μπορεί να φτάσει το host.",
@@ -730,15 +742,19 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "SSH agent",
-        "thisHostSignsInWith": "Αυτό το host συνδέεται με «{{authType}}», το οποίο απαιτεί διακομιστή Termix. Συνδέστε έναν για να προχωρήσετε.",
-        "thisHostUsesA1password": "Αυτό το host χρησιμοποιεί αναφορά 1Password, η οποία απαιτεί διακομιστή Termix με Secret Sources. Συνδέστε έναν και συνδεθείτε σε αυτό το host μέσω αυτού.",
+        "thisHostSignsInWith": "Αυτός ο υπολογιστής χρησιμοποιεί μια μέθοδο εισόδου που μπορεί να εκτελέσει μόνο ένας διακομιστής Termix. Συνδέστε έναν διακομιστή και συνδεθείτε σε αυτόν τον υπολογιστή μέσω του.",
         "signInWithFirstOpen": "Συνδεθείτε πρώτα με {{title}}. Ανοίξτε μια κονσόλα σε αυτό το host μία φορά και προσπαθήστε ξανά.",
         "theSignInAndThe": "η σύνδεση και το πιστοποιητικό βρίσκονται στον διακομιστή",
         "theHasNoSshAgent": "η {{deviceWord}} δεν έχει SSH agent",
-        "needsATermixServerBecause": "Το {{title}} απαιτεί διακομιστή Termix επειδή {{why}}. Συνδέστε έναν και συνδεθείτε σε αυτό το host μέσω αυτού."
+        "needsATermixServerBecause": "Το {{title}} απαιτεί διακομιστή Termix επειδή {{why}}. Συνδέστε έναν και συνδεθείτε σε αυτό το host μέσω αυτού.",
+        "sshCertificate": "Πιστοποιητικό SSH",
+        "thisSignIn": "Αυτή η είσοδος",
+        "aSecretManager": "Είσοδος διαχειριστή μυστικών",
+        "thisHostUsesASecret": "Τα στοιχεία εισόδου για αυτόν τον υπολογιστή φυλάσσονται σε έναν διαχειριστή μυστικών, τον οποίο μπορεί να διαβάσει μόνο ένας διακομιστής Termix. Συνδέστε έναν διακομιστή και συνδεθείτε σε αυτόν τον υπολογιστή μέσω του."
       },
       "chain": {
-        "aJumpHostOfThis": "Ένας jump host αυτού του host δεν υπάρχει πλέον."
+        "aJumpHostOfThis": "Ένας jump host αυτού του host δεν υπάρχει πλέον.",
+        "theHostDidNotAnswer": "Ο υπολογιστής δέχτηκε τη σύνδεση αλλά δεν απάντησε"
       },
       "localShell": {
         "theConnectionWasCut": "Η σύνδεση διακόπηκε",
@@ -759,9 +775,16 @@
       },
       "thisBuildHasNoSsh": "Αυτή η έκδοση δεν διαθέτει μηχανισμό SSH. Χρησιμοποιήστε την εφαρμογή από το κατάστημα ή συνδέστε έναν διακομιστή Termix για να συνδεθείτε.",
       "theHostsOnThisAre": "Τα hosts σε αυτή την {{deviceWord}} δεν είναι ακόμη διαθέσιμα.",
-      "thisServerSHostsAre": "Τα hosts αυτού του διακομιστή δεν βρίσκονται σε αυτή την {{deviceWord}}. Ενεργοποιήστε το πρόσθετο Sync στον διακομιστή για να συνδεθείτε από την {{deviceWord}}.",
+      "thisServerSHostsAre": "Οι hosts αυτού του διακομιστή δεν βρίσκονται σε αυτή την {{deviceWord}}. Ενεργοποιήστε τη συγχρονισμό στον διακομιστή για να συνδεθείτε από την {{deviceWord}}.",
       "resolve": {
-        "theSavedLoginIsNot": "Η αποθηκευμένη σύνδεση για αυτόν τον host δεν βρίσκεται σε αυτήν την {{deviceWord}}, οπότε μόνο ο διακομιστής μπορεί να συνδεθεί"
+        "theSavedLoginIsNot": "Η αποθηκευμένη σύνδεση για αυτόν τον host δεν βρίσκεται σε αυτήν την {{deviceWord}}, οπότε μόνο ο διακομιστής μπορεί να συνδεθεί",
+        "theSavedLogin": "Η αποθηκευμένη είσοδος",
+        "cloudflareTunnel": "Cloudflare Tunnel",
+        "thisHostIsBehindACloudflare": "Αυτός ο υπολογιστής βρίσκεται πίσω από ένα Cloudflare Tunnel, το οποίο μπορεί να ανοίξει μόνο ένας διακομιστής Termix. Συνδέστε έναν και συνδεθείτε σε αυτόν τον υπολογιστή μέσω αυτού."
+      },
+      "warpgateNeedsABrowser": "Το Warpgate ζητάει είσοδο μέσω προγράμματος περιήγησης, κάτι που η {{deviceWord}} κάνει μόνο σε ένα τερματικό. Συνδεθείτε σε αυτόν τον υπολογιστή μέσω ενός διακομιστή Termix για αυτό.",
+      "passphrase": {
+        "theKeyIsLocked": "Το SSH κλειδί είναι κλειδωμένο και δεν δόθηκε κωδικός πρόσβασης"
       }
     },
     "origin": {
@@ -784,7 +807,8 @@
       "needsToUseIt": "Το {{title}} χρειάζεται {{what}}. {{how}} για να το χρησιμοποιήσετε.",
       "needsWhichThisHostCan": "Το {{title}} χρειάζεται {{what}}, το οποίο δεν μπορεί να χρησιμοποιήσει αυτός ο host αυτή τη στιγμή.",
       "thisDevice": "Αυτή η {{deviceWord}}",
-      "automatic": "Αυτόματο"
+      "automatic": "Αυτόματο",
+      "onlyWorksThroughTheServer": "Το {{title}} λειτουργεί μόνο μέσω του διακομιστή Termix. {{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "Έχετε αποσυνδεθεί από αυτόν τον server. Συνδεθείτε για να περάσετε από αυτόν.",
@@ -831,19 +855,8 @@
       "connected": "Συνδεδεμένο",
       "retrying": "Επανάληψη",
       "waiting": "Αναμονή",
-      "failed": "Αποτυχία"
-    },
-    "gateways": {
-      "error": "Σφάλμα",
-      "gateways": "Πύλες",
-      "gatewaysCanOnlyBeChanged": "Οι πύλες μπορούν να αλλάξουν μόνο στο Termix στο web.",
-      "noHandshake": "Χωρίς χειραψία",
-      "rulesMissing": "Λείπουν κανόνες",
-      "up": "Ενεργό",
-      "pending": "Περίμενε",
-      "applying": "Εφαρμογή",
-      "down": "Κατεβασμένο",
-      "unreachable": "Μη προσβάσιμο"
+      "failed": "Αποτυχία",
+      "starting": "Έναρξη"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Δεν υπάρχουν σήραγγες ακόμα. Προσθέστε μία για να προωθήσετε μια θύρα από τον τελικό υπολογιστή σε αυτόν τον υπολογιστή.",
@@ -875,7 +888,6 @@
     "tunnelCard": {
       "localEndpointCopied": "Τοπικό άκρο αντιγράφηκε",
       "tunnel": "Σήραγγα | {{sourcePort}}",
-      "portMapping": "Αντιστοίχιση Θύρας",
       "connect": "Σύνδεση",
       "disconnect": "Αποσύνδεση",
       "cancel": "Ακύρωση",
@@ -886,7 +898,8 @@
       "retrying": "Επανάληψη ({{value}}/{{value2}})",
       "waitingS": "Περιμένει {{value}}δ",
       "waiting": "Περιμένει",
-      "disconnected": "Αποσυνδεδεμένο"
+      "disconnected": "Αποσυνδεδεμένο",
+      "copyLocalEndpoint": "Αντιγραφή τοπικής διεύθυνσης"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "Έναρξη σήραγγας στη θύρα {{sourcePort}}",
@@ -904,18 +917,14 @@
       "failedToFetchTunnelStatuses": "Αποτυχία ανάκτησης καταστάσεων σηράγγων",
       "thisBuildCanTOpen": "Αυτή η έκδοση δεν μπορεί να ανοίξει σήραγγες στην {{deviceWord}}.",
       "sourceHostNotFound": "Δεν βρέθηκε πηγή υπολογιστή",
-      "endpointHostNotFound": "Δεν βρέθηκε τελικός υπολογιστής: {{endpointHost}}"
+      "endpointHostNotFound": "Δεν βρέθηκε τελικός υπολογιστής: {{endpointHost}}",
+      "refresh": "Ανανέωση"
     },
     "tunnelsCard": {
       "tunnels": "Σήραγγες",
       "tunnelCount_one": "{{count}} σήραγγα",
       "tunnelCount_other": "{{count}} σήραγγες",
       "runningOnServer": "{{connected}} εκτελούνται στον διακομιστή"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "Εργαλεία Στοιχείων Επαλήθευσης"
     }
   },
   "docker": {
@@ -944,7 +953,32 @@
       "pids": "PIDs",
       "failedToLoadLogs": "Αποτυχία φόρτωσης καταγραφών",
       "failedToLoadStats": "Αποτυχία φόρτωσης στατιστικών",
-      "noOutput": "(καμία έξοδος)"
+      "noOutput": "(καμία έξοδος)",
+      "io": "Κίνηση",
+      "details": "Λεπτομέρειες",
+      "container": "Container",
+      "image": "Image",
+      "id": "ID",
+      "command": "Εντολή",
+      "user": "Χρήστης",
+      "workingFolder": "Φάκελος εργασίας",
+      "restartPolicy": "Πολιτική επανεκκίνησης",
+      "created": "Δημιουργήθηκε",
+      "started": "Έναρξη",
+      "stopped": "Διακοπή",
+      "exitCode": "Κώδικας εξόδου",
+      "restarts": "Επανεκκινήσεις",
+      "problem": "Πρόβλημα",
+      "ports": "Θύρες",
+      "anyPort": "Οποιαδήποτε ελεύθερη θύρα",
+      "volumes": "Volumes",
+      "readOnly": "μόνο για ανάγνωση",
+      "networks": "Δίκτυα",
+      "environment": "Περιβάλλον",
+      "showValues": "Εμφάνιση τιμών",
+      "hideValues": "Απόκρυψη τιμών",
+      "labels": "Ετικέτες",
+      "failedToLoadDetails": "Αποτυχία φόρτωσης λεπτομερειών"
     },
     "docker": "Docker",
     "connectingToDocker": "Σύνδεση με το Docker...",
@@ -975,7 +1009,10 @@
     "dockerCard": {
       "dockerDidNotAnswer": "Το Docker δεν απάντησε",
       "docker": "Docker",
-      "noContainers": "Κανένα περιβάλλον εκτέλεσης"
+      "noContainers": "Κανένα περιβάλλον εκτέλεσης",
+      "running": "Εν λειτουργία",
+      "stopped": "Σταματημένο",
+      "unhealthy": "Μη υγιές"
     },
     "dockerConsole": {
       "attachingTo": "Σύνδεση με το {{name}}...",
@@ -1013,7 +1050,8 @@
     },
     "dockerDidNotAnswer": "Το Docker δεν απάντησε",
     "failedToLoadContainers": "Αποτυχία φόρτωσης containers",
-    "failedTo": "Αποτυχία {{action}}"
+    "failedTo": "Αποτυχία {{action}}",
+    "filter": "Φίλτρο"
   },
   "fileManager": {
     "backend": {
@@ -1043,15 +1081,15 @@
       "followTheTerminal": "Παρακολούθηση της κονσόλας",
       "goToTheTerminalS": "Μετάβαση στον φάκελο της κονσόλας",
       "cdTheTerminalHere": "cd την κονσόλα εδώ",
-      "folderHistory": "Ιστορικό φακέλων",
-      "mostUsedFirstThenRecent": "Πρώτα τα πιο χρησιμοποιημένα, μετά τα πρόσφατα",
-      "noFoldersYet": "Δεν υπάρχουν φάκελοι ακόμα"
+      "folderHistory": "Ιστορικό φακέλων"
     },
     "connection": {
       "useFileBackend": {
         "canTConnect": "Αδυναμία σύνδεσης.",
         "couldNotSaveHowThis": "Αδυναμία αποθήκευσης του τρόπου σύνδεσης αυτού του host",
-        "thisWayCanTOpen": "Αυτός ο τρόπος δεν μπορεί να ανοίξει αρχεία"
+        "thisWayCanTOpen": "Αυτός ο τρόπος δεν μπορεί να ανοίξει αρχεία",
+        "remoteRefused": "Δεν ήταν δυνατός ο ανοίγμα του {{name}} μέσω {{protocol}}.",
+        "remoteRefusedHint": "Ελέγξτε τη διεύθυνση, τη θύρα και τα στοιχεία εισόδου του υπολογιστή. Ο διακομιστής Termix συνδέεται μαζί του, όχι αυτή η {{deviceWord}}."
       }
     },
     "destinationPicker": {
@@ -1062,11 +1100,7 @@
     "couldNotOpenThisFolder": "Αδυναμία ανοίγματος αυτού του φακέλου",
     "couldNotSaveToThe": "Αδυναμία αποθήκευσης στον φάκελο",
     "failed": "Αποτυχία {{label}}",
-    "uploading": "Μεταφόρτωση {{name}}",
-    "uploadingFiles": "Μεταφόρτωση {{count}} αρχείων",
-    "downloadingToFilesOnMy": "Λήψη στα Files, On My iPhone, Termix",
-    "downloading": "Λήψη {{name}}",
-    "downloadingFiles": "Λήψη {{count}} αρχείων",
+    "downloadingToFilesOnMy": "Τα αρχεία λήψης αποθηκεύονται στο Αρχεία, Στην iPhone μου, Termix",
     "openALargeFile": "Άνοιγμα μεγάλου αρχείου;",
     "isBigForAEditor": "Το {{name}} είναι μεγάλο για έναν {{deviceWord}} editor. Μπορεί να είναι αργό.",
     "open": "Άνοιγμα",
@@ -1106,9 +1140,7 @@
     "filterByName": "Φιλτράρισμα ανά όνομα",
     "closeSearch": "Κλείσιμο αναζήτησης",
     "search": "Αναζήτηση",
-    "changeSort": "Αλλαγή ταξινόμησης",
     "paste": "Επικόλληση {{count}}",
-    "upload": "Ανέβασμα",
     "transfers2": "Μεταφορές",
     "more": "Περισσότερα",
     "nothingMatches": "Κανένα αποτέλεσμα",
@@ -1135,7 +1167,6 @@
       "discardChanges": "Απόρριψη αλλαγών;",
       "hasChangesThatAreNot": "{{name}} έχει αλλαγές που δεν έχουν αποθηκευτεί.",
       "discard": "Απόρριψη",
-      "readOnly": "{{path}} | μόνο για ανάγνωση",
       "find": "Εύρεση",
       "smallerText": "Μικρότερο κείμενο",
       "biggerText": "Μεγαλύτερο κείμενο",
@@ -1153,14 +1184,17 @@
         "goTo": "Μετάβαση στο {{path}}"
       },
       "fileRow": {
-        "moreActions": "Περισσότερες ενέργειες",
         "moreFor": "Περισσότερα για το {{name}}"
       }
     },
     "permissionsDialog": {
       "permissions": "Άδειες",
       "cancel": "Ακύρωση",
-      "apply": "Εφαρμογή ({{octal}})"
+      "apply": "Εφαρμογή ({{octal}})",
+      "others": "Άλλοι",
+      "read": "Ανάγνωση",
+      "write": "Εγγραφή",
+      "run": "Εκτέλεση"
     },
     "previewView": {
       "couldNotOpenIt": "Αδυναμία ανοίγματος",
@@ -1184,14 +1218,20 @@
       "notShownForFolders": "Δεν εμφανίζεται για φακέλους",
       "file": "Αρχείο",
       "folder": "Φάκελος",
-      "link": "Σύνδεσμος"
+      "link": "Σύνδεσμος",
+      "counting": "Μετράει...",
+      "unknown": "Άγνωστο",
+      "sizeInBytes": "{{size}} ({{bytes}} bytes)"
     },
     "register": {
       "fileManager": "Διαχειριστής αρχείων",
       "files": "Αρχεία",
       "browseEditAndMoveFiles": "Περιήγηση, επεξεργασία και μετακίνηση αρχείων",
       "files2": "ΑΡΧΕΙΑ",
-      "fileManagerAndTransfers": "Διαχειριστής αρχείων και μεταφορές"
+      "fileManagerAndTransfers": "Διαχειριστής αρχείων και μεταφορές",
+      "filesOver": "Αρχεία μέσω {{protocol}}",
+      "filesThroughTheServer": "Αρχεία, μέσω του διακομιστή Termix",
+      "needsAServer": "Τα FTP, WebDAV και SMB λειτουργούν μέσω ενός διακομιστή Termix. Συνδέστε έναν διακομιστή για να ανοίξετε αυτά τα αρχεία."
     },
     "transfers": {
       "manager": {
@@ -1212,7 +1252,8 @@
         "paused": "Σε παύση",
         "done": "Ολοκληρώθηκε",
         "failed": "Απέτυχε",
-        "cancelled": "Ακυρώθηκε"
+        "cancelled": "Ακυρώθηκε",
+        "doneOf": "{{done}} από {{total}}"
       }
     },
     "trashView": {
@@ -1225,10 +1266,10 @@
       "trash": "Κάδος απορριμμάτων",
       "itemsAreRemovedAfterDays": "Τα αντικείμενα διαγράφονται μετά από {{retentionDays}} ημέρες",
       "close": "Κλείσιμο",
-      "emptyTrash": "Άδειασμα κάδου",
+      "emptyTrash": "Άδειασμα κάδου απορριμμάτων",
       "trashIsEmpty": "Ο κάδος απορριμμάτων είναι άδειος",
-      "restore": "Επαναφορά του {{name}}",
-      "deleteForGood": "Οριστική διαγραφή του {{name}}"
+      "restore2": "Επαναφορά",
+      "deleteForGood2": "Οριστική διαγραφή"
     },
     "utils": {
       "fileUtils": {
@@ -1243,15 +1284,51 @@
     "actions": {
       "hasMoreThanFilesDownload": "Το {{name}} περιέχει περισσότερα από {{limit}} αρχεία. Κατεβάστε μικρότερους φακέλους."
     },
-    "downloadingToFilesOnMyIpad": "Κατεβάστε στο Files, On My iPad, Termix",
+    "downloadingToFilesOnMyIpad": "Τα αρχεία λήψης αποθηκεύονται στο Αρχεία, Στην iPad μου, Termix",
     "size": "Μέγεθος",
-    "date": "Ημερομηνία"
+    "date": "Ημερομηνία",
+    "deleting": "Διαγραφή",
+    "move": "Μετακίνηση",
+    "add": "Προσθήκη",
+    "uploadFiles": "Ανέβασμα αρχείων",
+    "sortByName": "Ταξινόμηση κατά όνομα",
+    "sortBySize": "Ταξινόμηση κατά μέγεθος",
+    "sortByDate": "Ταξινόμηση κατά ημερομηνία",
+    "selectedCount": "{{count}} επιλεγμένα",
+    "places": {
+      "places": "Θέσεις",
+      "home": "Αρχική",
+      "root": "Ρίζα",
+      "usedBefore": "Χρησιμοποιήθηκαν πριν"
+    },
+    "remoteSection": {
+      "security": "Κρυπτογράφηση",
+      "securityNone": "Καμία",
+      "securityExplicit": "Ρητή TLS (FTPS)",
+      "securityImplicit": "Ενδογενής TLS (FTPS)",
+      "useHttps": "Χρήση HTTPS",
+      "path": "Διαδρομή",
+      "pathHint": "Πού βρίσκεται το WebDAV στον διακομιστή. Αφήστε κενό για τη ρίζα.",
+      "share": "Κοινόχρηστο",
+      "shareHint": "Αφήστε κενό για να εμφανιστούν όλα τα κοινόχρηστα.",
+      "domain": "Δομή",
+      "selfSigned": "Επιτρέψτε αυτουπογεγραμμένο πιστοποιητικό",
+      "selfSignedHint": "Παράλειψη του ελέγχου πιστοποιητικού για αυτόν τον υπολογιστή",
+      "port": "Θύρα",
+      "savedLogin": "Είσοδος με αποθηκευμένα στοιχεία που επιλέχθηκαν στην εφαρμογή web.",
+      "noLogin": "Δεν απαιτείται είσοδος",
+      "username": "Όνομα χρήστη",
+      "password": "Κωδικός πρόσβασης",
+      "unchangedIfBlank": "Αμετάβλητο αν είναι κενό",
+      "throughServer": "Ο διακομιστής Termix ανοίγει αυτά τα αρχεία, όχι αυτή η {{deviceWord}}."
+    }
   },
   "homepage": {
     "homepageCard": {
       "serviceLinks": "Σύνδεσμοι υπηρεσιών",
       "openInHomepage": "Άνοιγμα στην Αρχική σελίδα",
-      "thisWidgetOnlyShowsOn": "Αυτό το widget εμφανίζεται μόνο στην πλήρη σελίδα."
+      "thisWidgetOnlyShowsOn": "Αυτό το widget εμφανίζεται μόνο στην πλήρη σελίδα.",
+      "open": "Άνοιγμα"
     },
     "register": {
       "serviceLinks": "Σύνδεσμοι υπηρεσιών",
@@ -1267,7 +1344,8 @@
         "noUrlSet": "Δεν έχει οριστεί URL.",
         "couldNotLoadTheData": "Αδυναμία φόρτωσης των δεδομένων.",
         "noPictureSet": "Δεν έχει οριστεί εικόνα.",
-        "badResponse": "λάθος απάντηση"
+        "badResponse": "λάθος απάντηση",
+        "feelsLike": "αίσθηση {{feels}}°"
       },
       "services": "Υπηρεσίες",
       "service": "Υπηρεσία",
@@ -1312,14 +1390,17 @@
       },
       "time": {
         "noDateSet": "Δεν έχει οριστεί ημερομηνία.",
-        "timeIsUp": "Ο χρόνος έληξε"
+        "timeIsUp": "Ο χρόνος έληξε",
+        "days": "ημέρες",
+        "hours": "ώρες",
+        "min": "λεπτά",
+        "sec": "δευτ."
       }
     }
   },
   "hostDefaults": {
     "couldNotSaveTheDefault": "Δεν ήταν δυνατή η αποθήκευση της προεπιλογής",
     "couldNotResetTheDefault": "Δεν ήταν δυνατή η επαναφορά της προεπιλογής",
-    "back": "Πίσω",
     "hostDefaults": "Προεπιλογές host",
     "newHostsStartFromThese": "Τα νέα hosts ξεκινούν από αυτές",
     "managedOnTheServer": "Διαχειρίζεται από τον server",
@@ -1361,7 +1442,9 @@
     "register": {
       "hostDefaults": "Προεπιλογές host",
       "portUserAndOptionsFor": "Θύρα, χρήστης και επιλογές για νέα hosts"
-    }
+    },
+    "defaults": "Προεπιλογές",
+    "pluginSettings": "Ρυθμίσεις πρόσθετων"
   },
   "hostMetrics": {
     "historyCard": {
@@ -1383,15 +1466,15 @@
     "register": {
       "enableMetrics": "Ενεργοποίηση μετρήσεων",
       "cpuMemoryDiskAndNetwork": "CPU, μνήμη, δίσκος και δίκτυο μέσω SSH",
-      "hostMetrics": "Μετρήσεις Host",
+      "hostMetrics": "Μετρήσεις εξυπηρετητή",
       "cpu": "CPU",
       "ram": "RAM",
       "metrics": "Μετρήσεις",
       "cpuMemoryDiskAndNetwork2": "CPU, μνήμη, δίσκος και δίκτυο"
     },
     "serverStats": {
-      "hostMetricsThis": "Μετρήσεις Host | αυτό το {{deviceWord}}",
-      "hostMetrics": "Μετρήσεις Host",
+      "hostMetricsThis": "Μετρήσεις εξυπηρετητή | αυτή η {{deviceWord}}",
+      "hostMetrics": "Μετρήσεις εξυπηρετητή",
       "ran": "Τρέχεται {{name}}",
       "loadingMetrics": "Φόρτωση μετρήσεων...",
       "couldNotReadMetricsFrom": "Αδυναμία ανάγνωσης μετρήσεων από αυτό το host",
@@ -1454,17 +1537,18 @@
         "down": "Κατέβασμα"
       },
       "portsWidget": {
-        "listeningPorts": "Θύρες ακρόασης",
-        "noListeningPorts": "Χωρίς θύρες ακρόασης"
+        "listeningPorts": "Θύρες σε αναμονή",
+        "noListeningPorts": "Χωρίς θύρες ακρόασης",
+        "port": "Θύρα",
+        "process": "Διαδικασία"
       },
       "processesWidget": {
-        "sortBy": "Ταξινόμηση κατά {{label}}",
         "processes": "Διαδικασίες",
         "running": "{{value}} σε εκτέλεση | {{total}}",
         "noProcessData": "Δεν υπάρχουν δεδομένα διαδικασιών",
-        "cpu": "CPU%",
-        "mem": "Μνήμη%",
-        "command": "ΕΝΤΟΛΗ"
+        "cpu": "CPU %",
+        "mem": "Μνήμη %",
+        "command": "Εντολή"
       },
       "systemWidget": {
         "system": "Σύστημα",
@@ -1551,7 +1635,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "Ολοκληρώθηκε",
       "rejected": "Απορρίφθηκε",
       "approvals": "Εγκρίσεις",
       "nothingIsWaiting": "Κανένα σε αναμονή",
@@ -1580,7 +1663,7 @@
       "back": "Πίσω",
       "actions": "Ενέργειες",
       "noActionsForThisHost": "Καμία ενέργεια για αυτόν τον host",
-      "turnOnAPluginLike": "Ενεργοποιήστε ένα plugin όπως το Docker ή τα Services για αυτόν τον host στον server.",
+      "turnOnAPluginLike": "Ενεργοποιήστε κάτι όπως το Docker ή τις Υπηρεσίες για αυτόν τον host στον διακομιστή.",
       "destructive": "Καταστροφικό",
       "changes": "Αλλαγές",
       "theActionCouldNotRun": "Η ενέργεια δεν μπόρεσε να εκτελεστεί",
@@ -1603,14 +1686,18 @@
       "undo": "Αναίρεση",
       "cancelled": "Ακυρώθηκε",
       "itAlreadyFinished": "Έχει ήδη ολοκληρωθεί",
-      "done": "Ολοκληρώθηκε",
       "runHistory": "Ιστορικό εκτέλεσης",
       "nothingHasRunYet": "Δεν έχει εκτελεστεί τίποτα ακόμη",
       "dryRun": "Δοκιμαστική εκτέλεση",
       "cancel": "Ακύρωση",
       "couldNotLoadHistory": "Αδυναμία φόρτωσης ιστορικού",
       "couldNotCancel": "Αδυναμία ακύρωσης",
-      "couldNotUndo": "Αδυναμία αναιρέσεως"
+      "couldNotUndo": "Αδυναμία αναιρέσεως",
+      "action": "Ενέργεια",
+      "host": "Κεντρικός υπολογιστής",
+      "result": "Αποτέλεσμα",
+      "when": "Πότε",
+      "state": "Κατάσταση"
     },
     "api": {
       "needsApproval": "Απαιτείται έγκριση",
@@ -1664,6 +1751,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "Όνομα χρήστη",
+      "usernameOptional": "Όνομα χρήστη (προαιρετικό)",
       "password": "Κωδικός πρόσβασης",
       "unchangedIfBlank": "Αμετάβλητο αν είναι κενό",
       "port": "Θύρα",
@@ -1707,7 +1796,6 @@
       "alt": "Alt",
       "shift": "Shift",
       "win": "Win",
-      "done": "Τέλος",
       "keyboard": "Πληκτρολόγιο",
       "esc": "Esc",
       "tab": "Tab",
@@ -1718,13 +1806,12 @@
       "enter": "Enter",
       "fn": "Fn",
       "settings": "Ρυθμίσεις",
-      "remoteSettings": "Απομακρυσμένες Ρυθμίσεις",
-      "mouseMode": "Λειτουργία Ποντικιού",
+      "remoteSettings": "Ρυθμίσεις απομακρυσμένης επιφάνειας εργασίας",
+      "mouseMode": "Λειτουργία ποντικιού",
       "touch": "Αφής",
       "trackpad": "Trackpad",
       "tapWhereYouWantTo": "Πατήστε όπου θέλετε να κάνετε κλικ. Κρατήστε πατημένο για δεξί κλικ, σύρετε για να μετακινήσετε.",
       "dragToMoveThePointer": "Σύρετε για να μετακινήσετε τον δείκτη. Πατήστε για κλικ, διπλό πάτημα με δύο δάχτυλα για δεξί κλικ, πατήστε και σύρετε για να μετακινήσετε.",
-      "zoomXPinchAnywhereTo": "Μεγέθυνση: {{value}}x. Κάντε pinch οπουδήποτε για μεγέθυνση",
       "reset": "Επαναφορά",
       "cancel": "Ακύρωση",
       "connect": "Σύνδεση",
@@ -1736,12 +1823,25 @@
       "upArrow": "Βέλος πάνω",
       "downArrow": "Βέλος κάτω",
       "rightArrow": "Βέλος δεξιά",
-      "rdpSignIn": "Σύνδεση RDP"
+      "rdpSignIn": "Σύνδεση RDP",
+      "hideKeyboard": "Απόκρυψη πληκτρολογίου",
+      "pgUp": "PgUp",
+      "pgDn": "PgDn",
+      "cad": "CAD",
+      "ctrlAltDel": "Ctrl+Alt+Del",
+      "pressWin": "Πατήστε το πλήκτρο Win",
+      "leftButtonKey": "L",
+      "middleButtonKey": "M",
+      "rightButtonKey": "R",
+      "leftButton": "Κρατήστε πατημένο το αριστερό κουμπί του ποντικιού",
+      "middleButton": "Κρατήστε πατημένο το μεσαίο κουμπί του ποντικιού",
+      "rightButton": "Κρατήστε πατημένο το δεξί κουμπί του ποντικιού",
+      "zoom": "Μεγέθυνση: {{value}}x",
+      "pinchToZoom": "Κάντε ζουμ με το δάχτυλο οπουδήποτε"
     },
     "theRemoteDesktopDropped": "Η απομακρυσμένη επιφάνεια εργασίας αποσυνδέθηκε",
     "theyWillNotBeSaved": "{{errorMessage}} Δεν θα αποθηκευτούν.",
     "enterCredentialsForTheyWill": "Εισάγετε τα διαπιστευτήρια για {{title}}. Δεν θα αποθηκευτούν.",
-    "connecting": "Σύνδεση σε εξέλιξη",
     "connectionFailed": "Αποτυχία σύνδεσης",
     "disconnected": "Αποσυνδεδεμένο",
     "reconnect": "Επανασύνδεση",
@@ -1756,7 +1856,8 @@
     "theRemoteRefusedTheSaved": "Το απομακρυσμένο σύστημα απέρριψε τα αποθηκευμένα στοιχεία σύνδεσης. Ελέγξτε τη σύνδεση RDP σε αυτόν τον host.",
     "remoteSessionFailed": "Αποτυχία απομακρυσμένης συνεδρίας",
     "remoteSessionReturnedAnInvalid": "Η απομακρυσμένη συνεδρία επέστρεψε μη έγκυρο μήνυμα",
-    "failedToLoadTheRemote": "Αποτυχία φόρτωσης του πελάτη απομακρυσμένης επιφάνειας εργασίας"
+    "failedToLoadTheRemote": "Αποτυχία φόρτωσης του πελάτη απομακρυσμένης επιφάνειας εργασίας",
+    "connectingTo": "Σύνδεση {{protocol}}"
   },
   "services": {
     "journalView": {
@@ -1769,7 +1870,9 @@
       "follow": "Ακολούθησε",
       "nothingLogged": "Κανένα καταγεγραμμένο",
       "tryAnotherLevel": "Δοκιμάστε άλλο επίπεδο.",
-      "couldNotReadTheJournal": "Αδυναμία ανάγνωσης του journal"
+      "couldNotReadTheJournal": "Αδυναμία ανάγνωσης του journal",
+      "level": "Επίπεδο",
+      "following": "Ακολούθηση ημερολογίου"
     },
     "register": {
       "services": "Υπηρεσίες",
@@ -1807,45 +1910,20 @@
       "mainPid": "Κύριο PID",
       "activeSince": "Ενεργό από",
       "unitFile": "Αρχείο μονάδας",
-      "notSet": "[δεν έχει οριστεί]"
-    },
-    "backend": {
-      "relay": {
-        "notSignedIn": "Μη συνδεδεμένος",
-        "followFailed": "Αποτυχία παρακολούθησης",
-        "connectionFailed": "Αποτυχία σύνδεσης"
-      }
+      "description": "Περιγραφή",
+      "memory": "Μνήμη",
+      "restarts": "Επανεκκινήσεις",
+      "details": "Λεπτομέρειες",
+      "status": "Κατάσταση",
+      "stopName": "Διακοπή του {{name}};",
+      "restartName": "Επανεκκίνηση του {{name}};"
     },
     "couldNotReadServices": "Αδυναμία ανάγνωσης υπηρεσιών",
     "services2": "Υπηρεσίες{{where}}",
     "title": "Υπηρεσίες",
-    "failedCount": "{{count}} αποτυχίες"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "Κοινοποίηση συνεδρίας",
-      "shareLink": "Κοινοποίηση συνδέσμου"
-    },
-    "shareSessionView": {
-      "canWatch": "Μπορεί να παρακολουθεί",
-      "canType": "Μπορεί να πληκτρολογεί",
-      "n1Hour": "1 ώρα",
-      "n8Hours": "8 ώρες",
-      "n1Day": "1 ημέρα",
-      "n7Days": "7 ημέρες",
-      "never": "Ποτέ",
-      "shareSession": "Κοινοποίηση συνεδρίας",
-      "anyoneWithTheLinkCan": "Οποιοσδήποτε διαθέτει τον σύνδεσμο μπορεί να ανοίξει αυτόν τον τερματικό όσο είναι ενεργός. Μπορείτε να ανακαλέσετε τους συνδέσμους στο Termix.",
-      "peopleWithTheLink": "Άτομα με τον σύνδεσμο",
-      "expiresAfter": "Λήγει μετά από",
-      "link": "Σύνδεσμος",
-      "copy": "Αντιγραφή",
-      "share": "Κοινοποίηση",
-      "makeLink": "Δημιουργία συνδέσμου",
-      "theServerGaveNoLink": "Ο διακομιστής δεν επέστρεψε κανέναν σύνδεσμο",
-      "couldNotMakeALink": "Αδυναμία δημιουργίας συνδέσμου",
-      "linkCopied": "Ο σύνδεσμος αντιγράφηκε"
-    }
+    "failedCount": "{{count}} αποτυχίες",
+    "refresh": "Ανανέωση",
+    "filter": "Φίλτρο"
   },
   "snippets": {
     "group": {
@@ -1858,7 +1936,6 @@
     },
     "register": {
       "snippets": "Αποσπάσματα",
-      "snippets2": "ΑΠΟΣΠΑΣΜΑΤΑ",
       "savedCommandsToRunOn": "Αποθηκευμένες εντολές για εκτέλεση σε οποιοδήποτε host"
     },
     "runHosts": {
@@ -1879,7 +1956,9 @@
       "runOn_one": "Εκτέλεση του {{name}} σε {{count}} host;",
       "runOn_other": "Εκτέλεση του {{name}} σε {{count}} hosts;",
       "hostsPicked_one": "{{count}} host επιλέχθηκε",
-      "hostsPicked_other": "{{count}} hosts επιλέχθηκαν"
+      "hostsPicked_other": "{{count}} hosts επιλέχθηκαν",
+      "phone": "Τηλέφωνο",
+      "server": "Διακομιστής"
     },
     "snippetsBar": {
       "searchSnippets": "Αναζήτηση αποσπασμάτων",
@@ -1890,11 +1969,13 @@
       "addSnippetsInSettingsSnippets": "Προσθέστε αποσπάσματα στις Ρυθμίσεις, Αποσπάσματα",
       "run": "Εκτέλεση",
       "insertWithoutRunning": "Εισαγωγή χωρίς εκτέλεση",
-      "copy": "Αντιγραφή"
+      "copy": "Αντιγραφή",
+      "copied": "Αντιγράφηκε"
     },
     "snippetsCard": {
       "snippets": "Αποσπάσματα",
-      "run": "Εκτέλεση {{name}}"
+      "run": "Εκτέλεση {{name}}",
+      "all": "Όλα"
     },
     "snippetTransferSheet": {
       "thereAreNoSnippetsTo": "Δεν υπάρχουν αποσπάσματα για εξαγωγή",
@@ -1929,33 +2010,8 @@
       "thatIsNotAValid": "Αυτό δεν είναι έγκυρο αρχείο JSON",
       "theFileNeedsASnippets": "Το αρχείο χρειάζεται μια λίστα αποσπασμάτων ή φακέλων",
       "snippetNameAndContentAre": "Απόσπασμα {{value}}: απαιτούνται όνομα και περιεχόμενο",
-      "folder": "Φάκελος {{name}}: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "Φόρτωση συσκευών Tailscale…",
-      "searchTailscaleDevices": "Αναζήτηση συσκευών Tailscale…",
-      "searchTailscaleDevices2": "Αναζήτηση συσκευών Tailscale",
-      "clearDeviceSearch": "Εκκαθάριση αναζήτησης συσκευών",
-      "refreshTailscaleDevices": "Ανανέωση συσκευών Tailscale",
-      "device": "Συσκευή",
-      "noTailnetAddress": "Δεν υπάρχει διεύθυνση tailnet",
-      "tailscaleDevice": "Συσκευή Tailscale",
-      "tailscaleDevices": "Συσκευές Tailscale",
-      "addAHostThatConnects": "Προσθέστε έναν host που συνδέεται μέσω Tailscale SSH.",
-      "username": "Όνομα χρήστη",
-      "sshUsernameFor": "Όνομα χρήστη SSH για {{value}}",
-      "addHost": "Προσθήκη host",
-      "noTailscaleDevicesMatchYour": "Καμία συσκευή Tailscale δεν ταιριάζει με την αναζήτησή σας.",
-      "noTailscaleDevicesFound": "Δεν βρέθηκαν συσκευές Tailscale.",
-      "noTailscaleApiKeyIs": "Δεν έχει οριστεί κλειδί API Tailscale σε αυτόν τον server. Ζητήστε από έναν διαχειριστή να προσθέσει ένα.",
-      "youDoNotHavePermission": "Δεν έχετε άδεια για να δείτε τη λίστα των συσκευών Tailscale.",
-      "couldNotLoadTailscaleDevices": "Αδυναμία φόρτωσης των συσκευών Tailscale. Ανανεώστε για να δοκιμάσετε ξανά.",
-      "tailscaleIsUnavailableOnThis": "Το Tailscale δεν είναι διαθέσιμο σε αυτόν τον server."
+      "folder": "Φάκελος {{name}}: {{value}}",
+      "summary": "{{imported}} προστέθηκαν, {{updated}} ενημερώθηκαν, {{skipped}} παραλείφθηκαν, {{failed}} απέτυχαν"
     }
   },
   "terminal": {
@@ -1990,7 +2046,10 @@
         "typeWithoutRunning": "Πληκτρολόγηση χωρίς εκτέλεση",
         "copy": "Αντιγραφή",
         "delete": "Διαγραφή",
-        "historyCleared": "Το ιστορικό εκκαθαρίστηκε"
+        "couldNotClear": "Δεν ήταν δυνατός ο καθαρισμός του ιστορικού",
+        "couldNotDelete": "Δεν ήταν δυνατή η διαγραφή της εντολής",
+        "historyCleared": "Το ιστορικό εκκαθαρίστηκε",
+        "copied": "Αντιγράφηκε"
       },
       "suggestionStrip": {
         "use": "Χρήση {{command}}"
@@ -2037,16 +2096,14 @@
       "removeVariable": "Αφαίρεση μεταβλητής",
       "addVariable": "Προσθήκη μεταβλητής"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "ΠΛΗΚΤΡΟΛΟΓΙΟ"
-      }
-    },
     "keys": {
       "edit": {
         "row": "Σειρά",
         "keys": "Πλήκτρα",
         "sendsAKeyCode": "Στέλνει κωδικό πλήκτρου",
+        "key": "Κλειδί {{name}}",
+        "types": "Τύποι {{text}}",
+        "runs": "Εκτελέσεις {{text}}",
         "stickyModifier": "Ενδεικτικό modifier",
         "appAction": "Ενέργεια εφαρμογής",
         "tmuxPrefixThen": "Πρόθεμα tmux, στη συνέχεια {{value}}"
@@ -2063,9 +2120,10 @@
       "keyLayoutEditor": {
         "ctrl": "Ctrl+{{value}}",
         "cancel": "Ακύρωση",
-        "remove": "Αφαίρεση {{what}};",
         "remove2": "Αφαίρεση",
         "dragToReorder": "Σύρετε για αναδιάταξη",
+        "moveUp": "Μετακίνηση προς τα πάνω",
+        "moveDown": "Μετακίνηση προς τα κάτω",
         "rowName": "Όνομα σειράς",
         "groupName": "Όνομα ομάδας",
         "add": "Προσθήκη",
@@ -2089,7 +2147,19 @@
         "letter": "Γράμμα",
         "command": "Εντολή",
         "text": "Κείμενο",
-        "resetToDefault": "Επαναφορά στις προεπιλογές"
+        "resetToDefault": "Επαναφορά στις προεπιλογές",
+        "removeRow": "Να αφαιρεθεί η γραμμή {{name}};",
+        "removeGroup": "Να αφαιρεθεί η ομάδα {{name}};",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "Τροποποιητές",
+          "ctrl": "Ctrl",
+          "actions": "Ενέργειες",
+          "function": "Λειτουργία",
+          "keys": "Πλήκτρα",
+          "symbols": "Σύμβολα",
+          "other": "Άλλα"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "Αλλαγή πλήκτρων στις Ρυθμίσεις, Πληκτρολόγιο"
@@ -2151,10 +2221,27 @@
       "asksNoMoreOnThis": "Δεν θα ζητηθεί ξανά σε αυτή τη {{deviceWord}}. Απενεργοποιήστε το στην καρτέλα Terminal του υπολογιστή.",
       "notNow": "Όχι τώρα"
     },
+    "agentKeySheet": {
+      "title": "Να επιτραπεί η χρήση του SSH κλειδιού σας;",
+      "description": "Το {{host}} θέλει να υπογράψει με το κλειδί που του προώθησατε.",
+      "key": "Κλειδί",
+      "usedFor": "Χρησιμοποιείται για",
+      "login": "Σύνδεση ως {{username}} σε έναν άλλο διακομιστή",
+      "hostKey": "Κλειδί αυτού του διακομιστή: {{key}}",
+      "data": "Υπογραφή δεδομένων για {{namespace}}",
+      "unknown": "Άγνωστο, το αίτημα δεν μπόρεσε να διαβαστεί",
+      "timeout_one": "Αρνήθηκε χωρίς απάντηση σε {{count}} δευτερόλεπτο.",
+      "timeout_other": "Αρνήθηκε χωρίς απάντηση σε {{count}} δευτερόλεπτα.",
+      "waiting": "Το {{host}} θέλει να χρησιμοποιήσει το SSH κλειδί σας. Ανοίξτε τον τερματικό του για να απαντήσετε.",
+      "once": "Επιτρέψτε μία φορά",
+      "session": "Επιτρέψτε για αυτή τη συνεδρία",
+      "sessionHint": "Δεν θα ζητηθεί ξανά μέχρι να λήξει η συνεδρία.",
+      "refuse": "Απόρριψη"
+    },
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal και keepalive",
-      "history": "ΙΣΤΟΡΙΚΟ",
+      "history": "Ιστορικό",
       "find": "Εύρεση",
       "tmuxWindows": "παράθυρα tmux",
       "connectionLog": "Καταγραφή σύνδεσης",
@@ -2166,7 +2253,10 @@
       "wholeWord": "Ολόκληρη λέξη",
       "regularExpression": "Κανονική έκφραση",
       "find": "Εύρεση",
-      "closeFind": "Κλείσιμο εύρεσης"
+      "closeFind": "Κλείσιμο εύρεσης",
+      "previous": "Προηγούμενο",
+      "next": "Επόμενο",
+      "hit": "{{index}} από {{total}}"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2201,7 +2291,8 @@
       "scrollToBottom": "Κύλιση στο κάτω μέρος",
       "onlyWebLinksCanOpen": "Μόνο οι συνδέσεις ιστού μπορούν να ανοίξουν από το τερματικό",
       "couldNotOpenLink": "Αδυναμία ανοίγματος συνδέσμου",
-      "copiedFromTheTerminal": "Αντιγράφηκε από το τερματικό"
+      "copiedFromTheTerminal": "Αντιγράφηκε από το τερματικό",
+      "copied": "Αντιγράφηκε"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2237,7 +2328,9 @@
     "theServerSessionEndedThis": "Η συνεδρία του διακομιστή τερματίστηκε. Αυτό είναι ένα νέο shell.",
     "termixWasClosedSoThe": "Το Termix έκλεισε, οπότε το παλιό shell τερματίστηκε. Αυτό είναι ένα νέο shell.",
     "theConnectionDroppedAndThe": "Η σύνδεση διακόπηκε και το παλιό shell τερματίστηκε. Αυτό είναι ένα νέο shell.",
-    "disconnectedFrom": "Αποσυνδέθηκε από {{hostName}}"
+    "disconnectedFrom": "Αποσυνδέθηκε από {{hostName}}",
+    "tmuxNotInstalled": "Το tmux δεν είναι εγκατεστημένο σε αυτό το host",
+    "noTmuxWindows": "Δεν βρέθηκαν παράθυρα tmux"
   },
   "totp": {
     "register": {
@@ -2259,10 +2352,6 @@
       "wakeOnLanSentTo": "Το Wake-on-LAN στάλθηκε στο {{name}}",
       "failedToSendWakeOn": "Αποτυχία αποστολής πακέτου Wake-on-LAN",
       "noServer": "Χωρίς server"
-    },
-    "wakeCard": {
-      "wakeOnLan": "Ενεργοποίηση μέσω LAN",
-      "wake": "Ενεργοποίηση του {{value}}"
     }
   },
   "analytics": {
@@ -2278,15 +2367,13 @@
   "authentication": {
     "updateRequired": {
       "loadingVersionInformation": "Φόρτωση πληροφοριών έκδοσης…",
-      "updateAvailable": "Διαθέσιμη Ενημέρωση",
-      "newVersionAvailable": "Διαθέσιμη νέα έκδοση",
+      "updateAvailable": "Διαθέσιμη ενημέρωση",
       "aNewerVersionOfThe": "Μια νεότερη έκδοση της εφαρμογής κινητού είναι διαθέσιμη. Ορισμένες λειτουργίες ενδέχεται να μην λειτουργούν σωστά μέχρι να κάνετε ενημέρωση.",
-      "versionInformation": "Πληροφορίες Έκδοσης",
       "installed": "Εγκατεστημένη",
       "latest": "Τελευταία",
       "unknown": "Άγνωστη",
       "tag": "Ετικέτα",
-      "continueAnyway": "Συνέχεια Παρόλα Αυτά"
+      "continueAnyway": "Συνέχεια ούτως ή άλλως"
     }
   },
   "dialogs": {
@@ -2305,30 +2392,30 @@
       "hostFingerprint": "Fingerprint host"
     },
     "passphraseDialog": {
-      "passphraseRequired": "Απαιτείται Κωδικός Πρόσβασης",
+      "passphraseRequired": "Απαιτείται κωδικός πρόσβασης",
       "enterThePassphraseForYour": "Εισάγετε τον κωδικό πρόσβασης για το SSH κλειδί σας.",
       "cancel": "Ακύρωση",
       "connect": "Σύνδεση",
       "keyPassphrase": "Κωδικός πρόσβασης κλειδιού"
     },
     "sSHAuthDialog": {
-      "sshAuthenticationRequired": "Απαιτείται Επαλήθευση SSH",
+      "sshAuthenticationRequired": "Απαιτείται σύνδεση SSH",
       "cancel": "Ακύρωση",
       "connect": "Σύνδεση",
       "password": "Κωδικός",
-      "sshKey": "SSH Κλειδί",
+      "sshKey": "Κλειδί SSH",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\nΕπικολλήστε το ιδιωτικό σας κλειδί εδώ...\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "Κωδικός πρόσβασης κλειδιού (προαιρετικό)",
-      "keyboardInteractiveAuthIsNot": "Η διαδραστική επαλήθευση πληκτρολογίου δεν είναι διαθέσιμη. Εισάγετε τα διαπιστευτήρια απευθείας.",
-      "authenticationFailedPleaseReEnter": "Η επαλήθευση απέτυχε. Εισάγετε ξανά τα διαπιστευτήριά σας.",
-      "connectionTimedOutPleaseTry": "Λήξη χρόνου σύνδεσης. Δοκιμάστε ξανά με τα διαπιστευτήριά σας."
+      "keyboardInteractiveAuthIsNot": "Αυτός ο υπολογιστής δεν μπορεί να ζητήσει σύνδεση μόνος του. Εισάγετέ την εδώ.",
+      "authenticationFailedPleaseReEnter": "Η σύνδεση απέτυχε. Δοκιμάστε ξανά.",
+      "connectionTimedOutPleaseTry": "Λήξη χρόνου σύνδεσης. Δοκιμάστε ξανά με τα στοιχεία σας."
     },
     "tailscaleCheckDialog": {
       "tailscaleSshCheck": "Έλεγχος SSH Tailscale",
       "completeTheTailscaleSshCheck": "Ολοκληρώστε τον έλεγχο SSH Tailscale στον περιηγητή σας για να συνεχίσετε.",
       "cancel": "Ακύρωση",
       "copyUrl": "Αντιγραφή URL",
-      "openBrowser": "Άνοιγμα Περιηγητή",
+      "openBrowser": "Άνοιγμα προγράμματος περιήγησης",
       "urlCopied": "Το URL αντιγράφηκε",
       "failedToCopy": "Αποτυχία αντιγραφής",
       "couldNotOpenBrowser": "Αδυναμία ανοίγματος του περιηγητή"
@@ -2340,18 +2427,18 @@
       "password": "Κωδικός πρόσβασης",
       "pasteCode": "Επικόλληση κωδικού",
       "passwordRequired": "Απαιτείται κωδικός πρόσβασης",
-      "twoFactorAuthentication": "Επαλήθευση δύο παραγόντων",
+      "twoFactorAuthentication": "Σύνδεση δύο παραγόντων",
       "enterYourPasswordToContinue": "Εισάγετε τον κωδικό πρόσβασης για να συνεχίσετε.",
       "enterThe6DigitCode": "Εισάγετε τον 6ψήφιο κωδικό από την εφαρμογή ελέγχου ταυτότητας."
     },
     "warpgateDialog": {
-      "warpgateAuthentication": "Επαλήθευση Warpgate",
-      "authenticateViaTheWarpgatePortal": "Επαληθεύστε μέσω του portal του Warpgate και στη συνέχεια πατήστε Συνέχεια.",
+      "warpgateAuthentication": "Σύνδεση Warpgate",
+      "authenticateViaTheWarpgatePortal": "Συνδεθείτε στη σελίδα Warpgate και στη συνέχεια πατήστε Συνέχεια.",
       "cancel": "Ακύρωση",
-      "openBrowser": "Άνοιγμα περιηγητή",
+      "openBrowser": "Άνοιγμα προγράμματος περιήγησης",
       "continue": "Συνέχεια",
       "securityKey": "Κλειδί ασφαλείας",
-      "authUrl": "URL ελέγχου ταυτότητας",
+      "authUrl": "Σελίδα σύνδεσης",
       "copied": "Αντιγράφηκε",
       "copy": "Αντιγραφή",
       "urlCopied": "Το URL αντιγράφηκε",
@@ -2371,7 +2458,8 @@
       },
       "alertsCard": {
         "notifications": "Ειδοποιήσεις",
-        "seeAll": "Προβολή όλων"
+        "seeAll": "Προβολή όλων",
+        "unread": "{{count}} μη αναγνωσμένα"
       },
       "server": "Διακομιστής",
       "openSessions": "Ανοιχτές συνεδρίες",
@@ -2409,17 +2497,20 @@
         "hosts": "Διακομιστές",
         "online": "Σε σύνδεση",
         "offline": "Εκτός σύνδεσης",
-        "logins": "Συνδέσεις"
+        "logins": "Συνδέσεις",
+        "updateAvailable": "Διαθέσιμη ενημέρωση",
+        "healthy": "Υγιές",
+        "error": "Σφάλμα"
       },
       "sessionsCard": {
         "openSessions": "Ανοιχτές συνεδρίες",
-        "connected": "Συνδεδεμένο"
+        "connected": "Συνδεδεμένο",
+        "all": "Όλα"
       }
     },
     "resetHome": "Επαναφορά Αρχικής Σελίδας;",
     "cardsGoBackToThe": "Οι κάρτες επιστρέφουν στην προεπιλεγμένη σειρά και στις κάρτες που εμφανίζονται.",
     "reset": "Επαναφορά",
-    "doneEditingHome": "Ολοκληρώθηκε η επεξεργασία της Αρχικής Σελίδας",
     "editHome": "Επεξεργασία Αρχικής Σελίδας",
     "dragToReorder": "Σύρετε το {{title}} για αναδιάταξη",
     "show": "Εμφάνιση {{title}}",
@@ -2443,16 +2534,16 @@
       "none": "Κανένα",
       "signsInWithInYour": "Συνδέεται με το {{title}} στον περιηγητή σας μέσω του διακομιστή Termix. Συνδέστε αυτόν τον host μέσω του διακομιστή.",
       "needsATermixServerLink": "Το {{title}} απαιτεί διακομιστή Termix. Συνδέστε έναν για να χρησιμοποιήσετε αυτήν τη σύνδεση.",
-      "isOffOnThisServer": "Το {{title}} είναι απενεργοποιημένο σε αυτόν τον διακομιστή. Αυτός ο host διατηρεί τη ρύθμιση σύνδεσής του."
+      "isOffOnThisServer": "Το {{title}} είναι απενεργοποιημένο σε αυτόν τον διακομιστή. Αυτός ο host διατηρεί τη ρύθμιση σύνδεσής του.",
+      "sshCertificate": "Πιστοποιητικό SSH",
+      "certificateProfile": "Προφίλ πιστοποιητικού"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "Αδυναμία φόρτωσης διαπιστευτηρίων",
       "deleted": "Διαγράφηκε το \"{{name}}\"",
       "couldNotDeleteTheCredential": "Αδυναμία διαγραφής του διαπιστευτηρίου",
       "credentials": "Διαπιστευτήρια",
-      "add": "Προσθήκη",
       "searchCredentials": "Αναζήτηση διαπιστευτηρίων",
-      "clearSearch": "Εκκαθάριση αναζήτησης",
       "loadingCredentials": "Φόρτωση διαπιστευτηρίων...",
       "noCredentialsMatchYourSearch": "Κανένα διαπιστευτήριο δεν ταιριάζει με την αναζήτησή σας",
       "noCredentialsYet": "Δεν υπάρχουν ακόμη διαπιστευτήρια",
@@ -2461,10 +2552,10 @@
       "delete": "Διαγραφή",
       "deleteCredential": "Διαγραφή διαπιστευτηρίου",
       "willBePermanentlyDeletedHosts": "Το \"{{name}}\" θα διαγραφεί οριστικά. Οι hosts που το χρησιμοποιούν θα χάσουν τα αποθηκευμένα διαπιστευτήριά τους.",
-      "cancel": "Ακύρωση",
       "hostCount_one": "{{count}} host",
       "hostCount_other": "{{count}} hosts",
-      "sshKey": "Κλειδί SSH"
+      "sshKey": "Κλειδί SSH",
+      "password": "Κωδικός πρόσβασης"
     },
     "credentials": {
       "credentialEditor": {
@@ -2553,12 +2644,13 @@
         "connectsWithTailscaleSshNo": "Συνδέεται με Tailscale SSH. Δεν αποθηκεύεται κωδικός πρόσβασης ή κλειδί.",
         "tailscaleIsNotOnFor": "Το Tailscale δεν είναι ενεργό για το {{value}}. Αυτός ο διακομιστής διατηρεί τη σύνδεσή του στο Tailscale.",
         "unchangedIfBlank": "Αμετάβλητο αν είναι κενό",
-        "noCredentialsYetTapThe": "Δεν υπάρχουν ακόμη στοιχεία σύνδεσης. Πατήστε το εικονίδιο κλειδιού στους Διακομιστές για να προσθέσετε ένα.",
+        "noCredentialsYetTapThe": "Δεν υπάρχουν ακόμη διαπιστευτήρια. Προσθέστε ένα στην ενότητα Περισσότερα, στη συνέχεια Διαπιστευτήρια.",
         "useCredential": "Χρήση διαπιστευτηρίου {{name}}",
         "sudoPassword": "Κωδικός sudo",
         "typedIntoSudoPromptsWhen": "Πληκτρολογείται στα prompts του sudo όταν η ενότητα Terminal το ενεργοποιεί",
         "notSet": "Δεν έχει οριστεί",
-        "thisServer": "αυτός ο server"
+        "thisServer": "αυτός ο server",
+        "lookedUpByTheServer": "Ο διακομιστής το αναζητά σε έναν διαχειριστή μυστικών"
       },
       "colorIconField": {
         "color": "Χρώμα",
@@ -2602,9 +2694,16 @@
         "terminalFilesAndMore": "Τερματικό, αρχεία και άλλα",
         "connectFrom": "Σύνδεση από",
         "features": "Χαρακτηριστικά",
-        "otherProtocols": "Άλλα πρωτόκολλα",
         "more": "Περισσότερα",
-        "theTestRunsFromThis": "Η δοκιμή εκτελείται από αυτή τη {{deviceWord}}. Αυτός ο host συνδέεται μέσω του server, οπότε μπορεί να λειτουργεί ακόμα και όταν η {{deviceWord}} δεν μπορεί να τον φτάσει."
+        "theTestRunsFromThis": "Η δοκιμή εκτελείται από αυτή τη {{deviceWord}}. Αυτός ο host συνδέεται μέσω του server, οπότε μπορεί να λειτουργεί ακόμα και όταν η {{deviceWord}} δεν μπορεί να τον φτάσει.",
+        "saveAndConnect": "Αποθήκευση και σύνδεση",
+        "delete": "Διαγραφή",
+        "fixProblems_one": "Διόρθωση {{count}} προβλήματος",
+        "fixProblems_other": "Διόρθωση {{count}} προβλημάτων",
+        "test": "Δοκιμή",
+        "stopTest": "Διακοπή δοκιμής",
+        "authentication": "Επαλήθευση",
+        "sections": "Ενότητες επεξεργαστή"
       },
       "jumpHostsField": {
         "jumpHosts": "Jump hosts",
@@ -2655,11 +2754,11 @@
       "unpin": "Αποσύνδεση",
       "pinToHome": "Καρφίτσωμα στην Αρχική",
       "select": "Επιλογή",
-      "editHost": "Επεξεργασία Host",
-      "copyAddress": "Αντιγραφή Διεύθυνσης",
-      "addSubHost": "Προσθήκη Υπο-host",
-      "cloneHost": "Αντιγραφή Host",
-      "deleteHost": "Διαγραφή Host",
+      "editHost": "Επεξεργασία host",
+      "copyAddress": "Αντιγραφή διεύθυνσης",
+      "addSubHost": "Προσθήκη υπο-host",
+      "cloneHost": "Αντιγραφή host",
+      "deleteHost": "Διαγραφή host",
       "connectThroughTheServer": "Σύνδεση μέσω του server",
       "connectFromThis": "Σύνδεση από αυτή τη {{deviceWord}}"
     },
@@ -2685,6 +2784,7 @@
     "couldNotPinTheHost": "Αδυναμία καρφίτσωμα του host",
     "deleted": "Διαγράφηκε το {{name}}",
     "failedToDeleteHost": "Αποτυχία διαγραφής host",
+    "copyName": "{{name}} (αντίγραφο)",
     "cloned": "Αντιγράφηκε το {{name}}",
     "failedToCloneHost": "Αποτυχία αντιγραφής host",
     "reorderWorksWithTheDefault": "Η αναδιάταξη λειτουργεί με την προεπιλεγμένη ταξινόμηση και χωρίς αναζήτηση ή φίλτρο",
@@ -2700,7 +2800,6 @@
     "dragAHostByIts": "Σύρετε έναν host από τη λαβή του για να τον μετακινήσετε μέσα στο φάκελό του.",
     "done": "Τέλος",
     "filterHosts": "Φιλτράρισμα hosts",
-    "clearFilterText": "Εκκαθάριση κειμένου φίλτρου",
     "sortHosts": "Ταξινόμηση hosts",
     "removeFilter": "Αφαίρεση φίλτρου {{value}}",
     "loadingHosts": "Φόρτωση hosts…",
@@ -2709,14 +2808,11 @@
     "leaveItEmptyToTake": "Αφήστε το κενό για να βγάλετε τους hosts από φακέλους.",
     "folderLikeProdWeb": "Φάκελος, όπως Prod / Web",
     "move": "Μετακίνηση",
-    "hosts": "Hosts",
     "selectHosts": "Επιλογή hosts",
     "reorderHosts": "Επαναταξινόμηση hosts",
     "customizeList": "Προσαρμογή λίστας",
     "chooseWhatEachHostRow": "Επιλέξτε τι εμφανίζει κάθε γραμμή host",
     "credentials2": "Στοιχεία σύνδεσης",
-    "savedPasswordsAndKeys": "Αποθηκευμένοι κωδικοί και κλειδιά",
-    "tailscaleDevices": "Συσκευές Tailscale",
     "refresh": "Ανανέωση",
     "rowDensityFollowsSettingsAppearance": "Η πυκνότητα γραμμών ακολουθεί τις Ρυθμίσεις, Εμφάνιση.",
     "clearAllFilters": "Εκκαθάριση όλων των φίλτρων",
@@ -2740,15 +2836,16 @@
     },
     "navigation": {
       "host": {
-        "open": "Άνοιγμα",
-        "moreActions": "Περισσότερες ενέργειες",
         "opensTheTerminalHoldFor": "Ανοίγει το terminal. Πατήστε παρατεταμένα για περισσότερα.",
         "shared": "Κοινόχρηστο",
         "drag": "Σύρετε το {{name}}",
+        "moveUp": "Μετακίνηση του {{name}} προς τα πάνω",
+        "moveDown": "Μετακίνηση του {{name}} προς τα κάτω",
         "showSubHosts_one": "Εμφάνιση {{count}} υπο-host του {{name}}",
         "showSubHosts_other": "Εμφάνιση {{count}} υπο-hosts του {{name}}",
         "hideSubHosts_one": "Απόκρυψη {{count}} υπο-host του {{name}}",
-        "hideSubHosts_other": "Απόκρυψη {{count}} υπο-hosts του {{name}}"
+        "hideSubHosts_other": "Απόκρυψη {{count}} υπο-hosts του {{name}}",
+        "menu": "Περισσότερες ενέργειες για {{name}}"
       },
       "hostList": {
         "folderHosts": "Φάκελος {{name}}, {{total}} hosts"
@@ -2779,8 +2876,6 @@
       "thisHostSKeyChanged": "Το κλειδί αυτού του host άλλαξε",
       "trustThisHost": "Να εμπιστευτείτε αυτόν τον host;",
       "trust": "Εμπιστοσύνη",
-      "stopTest": "Διακοπή δοκιμής",
-      "testConnection": "Δοκιμή σύνδεσης",
       "connecting": "Σύνδεση..."
     },
     "useHostsData": {
@@ -2819,14 +2914,22 @@
     "movedOutOfFolders": "Μετακινήθηκε εκτός φακέλων",
     "movedUnder": "Μετακινήθηκε κάτω από {{value}}",
     "openTerminals": "Ανοιχτά τερματικά",
-    "theHost": "ο host"
+    "theHost": "ο host",
+    "pin": "Καρφίτσωμα",
+    "unpin": "Αποκαρφίτσωμα",
+    "pinnedDone": "Καρφίτσωμα",
+    "unpinnedDone": "Αποκαρφίτσωμα",
+    "deletedDone": "Διαγραφή",
+    "filters": "Φίλτρα και ετικέτες",
+    "scanAHostCode": "Σάρωση κωδικού υπολογιστή",
+    "notAHostCode": "Αυτό δεν είναι κωδικός υπολογιστή",
+    "filledFromALink": "Συμπληρώθηκε από έναν σύνδεσμο. Ελέγξτε το πριν αποθηκεύσετε",
+    "closeTheOpenFormFirst": "Κλείστε πρώτα το ανοιχτό φόρμα, μετά ανοίξτε ξανά τον σύνδεσμο"
   },
   "link": {
     "accountSteps": {
-      "hidePassword": "Απόκρυψη κωδικού πρόσβασης",
-      "showPassword": "Εμφάνιση κωδικού πρόσβασης",
       "enterAUsernameAndPassword": "Εισαγάγετε όνομα χρήστη και κωδικό πρόσβασης",
-      "useAtLeast6Characters": "Χρησιμοποιήστε τουλάχιστον 6 χαρακτήρες για τον κωδικό πρόσβασης",
+      "passwordTooShort": "Χρησιμοποιήστε τουλάχιστον {{min}} χαρακτήρες για τον κωδικό πρόσβασης",
       "thePasswordsDonTMatch": "Οι κωδικοί πρόσβασης δεν ταιριάζουν",
       "makeTheAdminAccount": "Δημιουργία λογαριασμού διαχειριστή",
       "makeAnAccount": "Δημιουργία λογαριασμού",
@@ -2843,9 +2946,10 @@
       "enterTheResetCode": "Εισαγάγετε τον κωδικό επαναφοράς",
       "passwordChangedSignInWith": "Ο κωδικός πρόσβασης άλλαξε. Συνδεθείτε με αυτόν τώρα",
       "resetPassword": "Επαναφορά κωδικού πρόσβασης",
-      "enterYourUsernameTheServer": "Εισαγάγετε το όνομα χρήστη σας. Ο server γράφει έναν κωδικό επαναφοράς στα αρχεία καταγραφής του.",
+      "enterYourUsernameTheServer": "Εισάγετε το όνομα χρήστη σας. Ο διακομιστής θα σας στείλει έναν κωδικό επαναφοράς μέσω email ή θα τον καταγράψει στα αρχεία καταγραφής του αν δεν μπορεί να στείλει email.",
       "sendResetCode": "Αποστολή κωδικού επαναφοράς",
       "enterThe6DigitCode": "Εισάγετε τον 6ψήφιο κωδικό από τα αρχεία καταγραφής του διακομιστή.",
+      "enterTheMailedCode": "Αν ο λογαριασμός έχει διεύθυνση email, ένας κωδικός 6 ψηφίων είναι ήδη στο δρόμο του προς εκείνη. Αν όχι, ένας διαχειριστής μπορεί να τον βρει στα αρχεία καταγραφής του διακομιστή.",
       "resetCode": "Επαναφορά κωδικού",
       "checkCode": "Έλεγχος κωδικού",
       "newPassword": "Νέος κωδικός πρόσβασης",
@@ -2862,7 +2966,6 @@
       "couldNotOpenTheSign": "Δεν ήταν δυνατό το άνοιγμα του προγράμματος περιήγησης για είσοδο",
       "couldNotOpenTheSign2": "Δεν ήταν δυνατή η άνοιγμα της σελίδας εισόδου",
       "certificateProblem": "Πρόβλημα με το πιστοποιητικό",
-      "back": "Πίσω",
       "signIn": "Είσοδος",
       "reload": "Ανανέωση",
       "finishSigningInInYour": "Ολοκληρώστε την είσοδο στο πρόγραμμα περιήγησης",
@@ -2913,7 +3016,7 @@
       "signIn": "Είσοδος",
       "forgotPassword": "Ξεχάσατε τον κωδικό;",
       "makeAnAccount": "Δημιουργία λογαριασμού",
-      "or": "Ή",
+      "or": "ή",
       "continueWith": "Συνέχεια με {{label}}",
       "signInWithAPasskey": "Σύνδεση με passkey ή κλειδί ασφαλείας",
       "opensYourServerAposS": "Ανοίγει τη σελίδα σύνδεσης του διακομιστή σας στον browser. Το Face ID, το αποτύπωμα δακτύλου, το NFC και τα USB κλειδιά λειτουργούν όλα εκεί. Απαιτείται Termix 26.11.3 ή νεότερη έκδοση.",
@@ -2955,6 +3058,12 @@
       "couldNotOpenThatHost": "Δεν ήταν δυνατός ο άνοιγμα αυτού του host",
       "noHostWithIdOn": "Δεν υπάρχει host με id {{hostId}} στο {{account}}.",
       "isnTLinkedInThe": "Το {{value}} δεν έχει συνδεθεί ακόμα στην εφαρμογή."
+    },
+    "hostLinks": {
+      "unreadable": "Δεν είναι δυνατή η ανάγνωση αυτού του συνδέσμου",
+      "connectTo": "Σύνδεση στο {{name}};",
+      "linkAsks": "Ένας σύνδεσμος ζητάει να ανοίξει {{protocol}} στο {{target}}.",
+      "connect": "Σύνδεση"
     }
   },
   "notifications": {
@@ -2993,12 +3102,8 @@
   },
   "palette": {
     "commandPalette": {
-      "searchHostsSnippetsActions": "Αναζήτηση διακομιστών, αποσπασμάτων, ενεργειών",
-      "clearSearch": "Εκκαθάριση αναζήτησης",
       "nothingMatches": "Κανένα αποτέλεσμα",
-      "typeToSearch": "Πληκτρολογήστε για αναζήτηση",
-      "findAHostToConnect": "Βρείτε έναν διακομιστή για σύνδεση, ένα απόσπασμα, μια ρύθμιση ή μια ενέργεια.",
-      "suggested": "Προτεινόμενο | {{value}}"
+      "typeToSearch": "Πληκτρολογήστε για αναζήτηση"
     },
     "usePaletteItems": {
       "runIn": "Εκτέλεση στο {{title}}",
@@ -3016,7 +3121,8 @@
       "hosts": "Διακομιστές",
       "snippets": "Αποσπάσματα",
       "actions": "Ενέργειες",
-      "settings": "Ρυθμίσεις"
+      "settings": "Ρυθμίσεις",
+      "pages": "Σελίδες"
     }
   },
   "settings": {
@@ -3028,7 +3134,6 @@
       "failedToRevokeAllSessions": "Αποτυχία ακύρωσης όλων των συνεδριών",
       "activeSessions": "Ενεργές συνεδρίες",
       "signOutAllOtherSessions": "Αποσύνδεση από όλες τις άλλες συνεδρίες",
-      "loading": "Φόρτωση…",
       "noActiveSessionsFound": "Δεν βρέθηκαν ενεργές συνεδρίες.",
       "unknownDevice": "Άγνωστη συσκευή",
       "lastActive": "Τελευταία δραστηριότητα {{lastActiveAt}}",
@@ -3039,7 +3144,6 @@
       "revoke": "Ακύρωση",
       "revokeAllSessions": "Ακύρωση όλων των συνεδριών;",
       "thisWillSignOutEvery": "Αυτό θα αποσυνδέσει κάθε συσκευή. Θα παραμείνετε συνδεδεμένοι σε αυτήν τη συσκευή.",
-      "cancel": "Ακύρωση",
       "revokeAll": "Ακύρωση όλων"
     },
     "apiKeys": {
@@ -3051,7 +3155,6 @@
       "failedToDeleteApiKey": "Αποτυχία διαγραφής κλειδιού API",
       "apiKeys": "Κλειδιά API",
       "newApiKey": "Νέο κλειδί API",
-      "loading": "Φόρτωση…",
       "apiKeysAllowProgrammaticAccess": "Τα κλειδιά API επιτρέπουν προγραμματισμένη πρόσβαση στο Termix. Το μυστικό εμφανίζεται μόνο μία φορά, οπότε αποθηκεύστε το με ασφάλεια.",
       "noApiKeysYet": "Δεν υπάρχουν ακόμη κλειδιά API",
       "created": "Δημιουργήθηκε {{createdAt}}",
@@ -3059,20 +3162,22 @@
       "expires": "Λήγει {{expiresAt}}",
       "delete": "Διαγραφή {{name}}",
       "keyCreatedCopyItNow": "Δημιουργήθηκε κλειδί. Αντιγράψτε το τώρα",
-      "newApiKey2": "Νέο API Key",
+      "newApiKey2": "Νέο κλειδί API",
       "thisTokenWonTBe": "Αυτό το token δεν θα εμφανιστεί ξανά.",
       "apiKeyCopied": "Το API key αντιγράφηκε",
       "copy": "Αντιγραφή",
       "done": "Τέλος",
-      "cancel": "Ακύρωση",
       "create": "Δημιουργία",
       "name": "Όνομα *",
-      "eGCiPipeline": "π.χ. CI Pipeline",
+      "eGCiPipeline": "π.χ. γραμμή CI",
       "user": "Χρήστης *",
       "noUsersAvailable": "Δεν υπάρχουν διαθέσιμοι χρήστες.",
       "expiresAtOptional": "Λήξη (προαιρετικό)",
       "yyyyMmDd": "ΕΕΕΕ/ΜΜ/ΗΗ",
-      "yearMonthDay": "Έτος / Μήνας / Ημέρα"
+      "yearMonthDay": "Έτος / Μήνας / Ημέρα",
+      "admin": "Διαχειριστής",
+      "never": "ποτέ",
+      "notADate": "Αυτό δεν είναι ημερομηνία"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Διατήρηση των συνεδριών ενεργών",
@@ -3088,7 +3193,6 @@
       "lowPowerMode": "Λειτουργία χαμηλής κατανάλωσης",
       "batterySaver": "Εξοικονόμηση μπαταρίας",
       "isOnTermixChecksConnections": "Το {{value}} είναι ενεργό. Το Termix ελέγχει τις συνδέσεις λιγότερο συχνά και περιμένει περισσότερο μεταξύ των προσπαθειών επανασύνδεσης.",
-      "backgroundSessions": "Συνεδρίες στο παρασκήνιο",
       "iosStopsAppsSoonAfter": "Το iOS σταματά τις εφαρμογές σύντομα μετά την απομάκρυνσή σας, οπότε οι συνεδρίες δεν μπορούν να εκτελούνται στο παρασκήνιο. Θα επανασυνδεθούν όταν επιστρέψετε, και το tmux ή το screen θα συνεχίσουν από εκεί που σταματήσατε."
     },
     "controls": {
@@ -3108,9 +3212,6 @@
         "passwordChanged": "Η κωδικός άλλαξε",
         "couldNotChangeThePassword": "Δεν ήταν δυνατή η αλλαγή του κωδικού",
         "changePassword": "Αλλαγή κωδικού",
-        "enterYourCurrentPasswordThen": "Εισάγετε τον τρέχοντα κωδικό σας και στη συνέχεια επιλέξτε έναν νέο.",
-        "cancel": "Ακύρωση",
-        "change": "Αλλαγή",
         "currentPassword": "Τρέχων κωδικός",
         "newPassword": "Νέος κωδικός",
         "accountDeleted": "Ο λογαριασμός διαγράφηκε",
@@ -3125,7 +3226,8 @@
         "toReview": "{{count}} προς έλεγχο",
         "synced": "Συγχρονίστηκε",
         "syncing": "Συγχρονισμός",
-        "offline": "Εκτός σύνδεσης"
+        "offline": "Εκτός σύνδεσης",
+        "openWebApp": "Άνοιγμα"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Κοινοποίηση ανώνυμων στατιστικών χρήσης",
@@ -3143,8 +3245,9 @@
         "installIdReset": "Επαναφορά ID εγκατάστασης"
       },
       "appearanceControls": {
-        "theme": "Θέμα",
         "accentColor": "Χρώμα έμφασης",
+        "sameAsServer": "Ίδιο με το {{server}}",
+        "accentOfTheme": "Το δικό του θέματος",
         "textSize": "Μέγεθος κειμένου",
         "sizeOfTextAcrossThe": "Μέγεθος κειμένου σε όλη την εφαρμογή, όχι στον τερματικό",
         "density": "Πυκνότητα",
@@ -3169,11 +3272,11 @@
       },
       "securityControls": {
         "thePinsDoNotMatch": "Τα PIN δεν ταιριάζουν",
-        "appLockIsOn": "Η κλείδωση εφαρμογής είναι ενεργή",
-        "turnOffAppLock": "Απενεργοποίηση κλείδωσης εφαρμογής",
+        "appLockIsOn": "Το κλείδωμα εφαρμογής είναι ενεργό",
+        "turnOffAppLock": "Απενεργοποίηση κλειδώματος εφαρμογής",
         "enterYourPinToConfirm": "Εισάγετε το PIN σας για επιβεβαίωση.",
-        "appLockIsOff": "Η κλείδωση εφαρμογής είναι απενεργοποιημένη",
-        "appLock": "Κλείδωση εφαρμογής",
+        "appLockIsOff": "Το κλείδωμα εφαρμογής είναι ανενεργό",
+        "appLock": "Κλείδωμα εφαρμογής",
         "askForFaceIdTouch": "Ζήτηση Face ID, Touch ID ή PIN για άνοιγμα της εφαρμογής",
         "askForAPinTo": "Ζήτηση PIN για άνοιγμα της εφαρμογής",
         "pinChanged": "Το PIN άλλαξε",
@@ -3191,7 +3294,8 @@
         "newPin": "Νέο PIN",
         "chooseANew4Digit": "Επιλέξτε ένα νέο PIN 4 ψηφίων.",
         "confirmNewPin": "Επιβεβαίωση νέου PIN",
-        "enterTheNewPinAgain": "Εισάγετε το νέο PIN ξανά."
+        "enterTheNewPinAgain": "Εισάγετε το νέο PIN ξανά.",
+        "setAPin": "Ορισμός PIN"
       },
       "widgetsControl": {
         "homeScreenWidgets": "Γεωργικά στοιχεία αρχικής οθόνης",
@@ -3206,6 +3310,16 @@
         "showSavedCommandsOnThe": "Εμφάνιση αποθηκευμένων εντολών στην αρχική οθόνη",
         "showCommandPreview": "Εμφάνιση προεπισκόπησης εντολής",
         "showTheFirstLineOf": "Εμφάνιση της πρώτης γραμμής κάθε εντολής"
+      },
+      "systemControl": {
+        "liveActivity": "Live Activity",
+        "liveActivityHint": "Ενεργές συνεδρίες και μεταφορές αρχείων στην οθόνη κλειδώματος και το Dynamic Island",
+        "spotlight": "Διακομιστές στην αναζήτηση",
+        "spotlightHint": "Βρείτε διακομιστές με όνομα, διεύθυνση ή ετικέτα στην αναζήτηση του iPhone",
+        "namesWithLock": "Ονόματα διακομιστών με ενεργοποιημένο το App Lock",
+        "namesWithLockHint": "Η απενεργοποίηση κρύβει τα ονόματα από την οθόνη κλειδώματος και τους διακομιστές από την αναζήτηση",
+        "runsWithoutAsking": "Τα Shortcuts το εκτελούν χωρίς ερώτηση",
+        "askAgain": "Ρώτα ξανά"
       }
     },
     "fileSettings": {
@@ -3267,6 +3381,7 @@
       "credentials": "Στοιχεία σύνδεσης",
       "snippets": "Αποσπάσματα",
       "size": "Μέγεθος",
+      "unknown": "Άγνωστο",
       "dataVersion": "Έκδοση δεδομένων",
       "backup": "Αντίγραφο ασφαλείας",
       "aBackupFileHoldsYour": "Ένα αρχείο αντίγραφου ασφαλείας περιέχει τους κωδικούς πρόσβασης και τα κλειδιά σας, κλειδωμένα με μια φράση πρόσβασης που επιλέγετε. Κανείς δεν μπορεί να το ανοίξει χωρίς αυτήν τη φράση πρόσβασης.",
@@ -3293,29 +3408,28 @@
       "nothingHasBeenLogged": "Δεν έχει καταγραφεί τίποτα."
     },
     "plugins": {
-      "worksOnThis": "Λειτουργεί σε αυτήν την {{deviceWord}}",
-      "needsTheServer": "Απαιτείται ο διακομιστής",
-      "notInTheApp": "Δεν υπάρχει στην εφαρμογή",
-      "needsANewerVersionOf": "Απαιτείται νεότερη έκδοση της εφαρμογής",
-      "updateThePluginOnThe": "Ενημέρωση του plugin στον διακομιστή",
-      "inTheApp": "Στην εφαρμογή",
-      "onThisServer": "Σε αυτόν τον διακομιστή",
-      "version": "Έκδοση",
-      "needsPluginApi": "Απαιτείται API plugin",
-      "thisAppHas": "Αυτή η εφαρμογή έχει",
-      "note": "Σημείωση",
-      "open": "Άνοιγμα",
-      "openFromAHostS": "Ανοίξτε το {{name}} από το μενού ενός host.",
       "plugins": "Plugins",
-      "everything": "Όλα",
-      "thisDeviceWorksWithNo": "Αυτή η συσκευή λειτουργεί χωρίς διακομιστή. Συνδέστε έναν διακομιστή για να προσθέσετε ό,τι τον απαιτεί.",
-      "pluginsOnAndHowEach": "Plugins στο {{account}} και πώς εμφανίζεται το καθένα στην εφαρμογή. Τραβήξτε προς τα κάτω για να ελέγξετε ξανά.",
-      "whatRunsOnThisAnd": "Τι τρέχει σε αυτήν την {{deviceWord}} και τι περνάει μέσω του {{account}}.",
+      "managedOnTheWeb": "Τα πρόσθετα εγκαθίστανται, ενημερώνονται και ενεργοποιούνται ή απενεργοποιούνται στην εφαρμογή ιστού.",
+      "community": "Κοινότητα",
+      "noLongerMaintained": "Δεν συντηρείται πλέον",
+      "frozenAll": "Η ομάδα του Termix δεν εργάζεται πλέον σε αυτά τα πρόσθετα. Συνεχίζουν να λειτουργούν, αλλά δεν λαμβάνουν νέες λειτουργίες. Κάποιος από την κοινότητα μπορεί να αναλάβει τη συντήρησή τους.",
+      "frozenOne": "Η ομάδα του Termix δεν εργάζεται πλέον σε αυτό το πρόσθετο. Συνεχίζει να λειτουργεί, αλλά δεν λαμβάνει νέες λειτουργίες.",
+      "newMaintainer": "Νέος συντηρητής: {{developer}}",
+      "switchOnTheWeb": "Ένας διαχειριστής μπορεί να μεταβεί στην αντίγραφή τους στην εφαρμογή ιστού.",
+      "state": "Κατάσταση",
+      "version": "Έκδοση",
+      "open": "Άνοιγμα",
+      "openPage": "Άνοιγμα {{page}}",
+      "settings": "Ρυθμίσεις",
+      "openFromAHostS": "Ανοίξτε το από το μενού ενός υπολογιστή.",
+      "noPageInTheApp": "Αυτό το πρόσθετο δεν έχει σελίδα για την εφαρμογή.",
+      "noServerLinked": "Δεν συνδέθηκε κανένας διακομιστής",
+      "pluginsComeFromAServer": "Τα πρόσθετα προέρχονται από έναν διακομιστή Termix. Συνδέστε έναν για να δείτε τα πρόσθετά του εδώ.",
+      "noPlugins": "Δεν υπάρχουν πρόσθετα",
+      "addSomeOnTheWeb": "Κανείς δεν έχει προσθέσει ακόμη πρόσθετο στο {{account}}.",
       "noPluginList": "Δεν υπάρχει λίστα plugins",
       "theServerDidNotSend": "Ο διακομιστής δεν έστειλε τα plugins του. Τραβήξτε προς τα κάτω για να δοκιμάσετε ξανά.",
-      "serversOlderThan29": "Οι διακομιστές παλαιότεροι από την 2.9 έχουν όλες τις λειτουργίες ενσωματωμένες.",
-      "nothingToShow": "Δεν υπάρχει κάτι προς εμφάνιση",
-      "notSentByThisServer": "Δεν στάλθηκε από αυτόν τον διακομιστή"
+      "serversOlderThan29": "Οι διακομιστές παλαιότεροι από την 2.9 έχουν όλες τις λειτουργίες ενσωματωμένες."
     },
     "restoreBackup": {
       "replaceLocalData": "Αντικατάσταση τοπικών δεδομένων;",
@@ -3346,7 +3460,7 @@
         "deleteServerAccount": "Διαγραφή λογαριασμού διακομιστή",
         "removeYourAccountFromThe": "Αφαίρεση του λογαριασμού σας από τον διακομιστή",
         "theme": "Θέμα",
-        "darkLightDraculaNordAnd": "Σκοτεινό, ανοιχτό, Dracula, Nord και άλλα",
+        "systemDarkLightPresets": "Σύστημα, σκοτεινό, φωτεινό, υψηλή αντίθεση, δυσχρωματοψία και άλλα",
         "accentColor": "Χρώμα έμφασης",
         "textSize": "Μέγεθος κειμένου",
         "sizeOfTextAcrossThe": "Μέγεθος κειμένου σε όλη την εφαρμογή",
@@ -3368,7 +3482,7 @@
         "backgroundSessions": "Συνεδρίες στο παρασκήνιο",
         "whatHappensToOpenSessions": "Τι συμβαίνει στις ανοιχτές συνεδρίες όταν απομακρύνεστε από την εφαρμογή",
         "serverAlerts": "Ειδοποιήσεις διακομιστή",
-        "alertsFromTheAlertsPlugin": "Ειδοποιήσεις από το πρόσθετο Alerts στον διακομιστή σας",
+        "alertsFromTheAlertsPlugin": "Ειδοποιήσεις από τον διακομιστή σας",
         "whatStaysOnThis": "Τι παραμένει σε αυτή την {{deviceWord}}",
         "hostsCredentialsAndSnippetsAre": "Οι διακομιστές, τα διαπιστευτήρια και τα αποσπάσματα αποθηκεύονται κρυπτογραφημένα εδώ",
         "recentHosts": "Πρόσφατοι διακομιστές",
@@ -3390,12 +3504,17 @@
         "logs": "Αρχεία καταγραφής",
         "latestLinesFromThisRun": "Τελευταίες γραμμές από αυτή την εκτέλεση, για αναφορές σφαλμάτων",
         "pushNotifications": "Ειδοποιήσεις push",
-        "pushNotificationsDescription": "Ειδοποιήσεις από τους διακομιστές σας σε αυτό το τηλέφωνο"
+        "pushNotificationsDescription": "Ειδοποιήσεις από τους διακομιστές σας σε αυτό το τηλέφωνο",
+        "keepScreenOn": "Διατήρηση της οθόνης ενεργής",
+        "keepScreenOnDescription": "Ενώ μια συνεδρία είναι ανοιχτή. Καταναλώνει περισσότερη μπαταρία",
+        "outsideTheApp": "Εκτός της εφαρμογής",
+        "outsideTheAppHint": "Live Activity, αναζήτηση και Shortcuts",
+        "webApp": "Web app",
+        "webAppHint": "Χρήστες, κανόνες ειδοποιήσεων, plugins και ρυθμίσεις διακομιστή"
       },
       "sections": {
         "accountsAndSync": "Λογαριασμοί και συγχρονισμός",
         "thisDeviceLinkedServersAnd": "Αυτό το device, συνδεδεμένοι servers και τι συγχρονίζεται",
-        "appearance": "Εμφάνιση",
         "themeAccentTextSizeAnd": "Γλώσσα, θέμα, χρώμα έμφασης, μέγεθος κειμένου και πυκνότητα",
         "terminal": "Τερματικό",
         "fontColorsAndBackgroundSessions": "Γραμματοσειρά, χρώματα και συνεδρίες στο παρασκήνιο",
@@ -3412,10 +3531,16 @@
         "backupAndData": "Αντίγραφα ασφαλείας και δεδομένα",
         "backUpRestoreImportAnd": "Αντίγραφα ασφαλείας, αποκατάσταση, εισαγωγή και εξαγωγή",
         "aboutAndLogs": "Σχετικά και αρχεία καταγραφής",
-        "versionAndLogsForBug": "Έκδοση και αρχεία καταγραφής για αναφορές σφαλμάτων"
+        "versionAndLogsForBug": "Έκδοση και αρχεία καταγραφής για αναφορές σφαλμάτων",
+        "look": "Εμφάνιση"
+      },
+      "cards": {
+        "server": "Διακομιστής",
+        "theme": "Θέμα",
+        "textAndLayout": "Κείμενο και διάταξη",
+        "usage": "Στατιστικά χρήσης"
       }
     },
-    "settings": "Ρυθμίσεις",
     "searchSettings": "Αναζήτηση ρυθμίσεων",
     "noSettingsMatch": "Δεν βρέθηκαν αντίστοιχες ρυθμίσεις.",
     "termixMobileV": "Termix Mobile v{{appVersion}}",
@@ -3430,7 +3555,6 @@
       "failedToSaveSnippet": "Αποτυχία αποθήκευσης snippet",
       "snippetDeleted": "Το snippet διαγράφηκε",
       "failedToDeleteSnippet": "Αποτυχία διαγραφής snippet",
-      "folderNameIsRequired": "Το όνομα του φακέλου είναι υποχρεωτικό",
       "folderCreated": "Δημιουργήθηκε φάκελος",
       "failedToCreateFolder": "Αποτυχία δημιουργίας φακέλου",
       "folderDeleted": "Ο φάκελος διαγράφηκε",
@@ -3440,9 +3564,7 @@
       "failedToSaveOrder": "Αποτυχία αποθήκευσης σειράς",
       "moveUp": "Μετακίνηση επάνω",
       "moveDown": "Μετακίνηση κάτω",
-      "runOnHosts": "Εκτέλεση {{name}} σε hosts",
       "copy": "Αντιγραφή {{name}}",
-      "delete": "Διαγραφή {{name}}",
       "renameFolder": "Μετονομασία φακέλου",
       "deleteFolder": "Διαγραφή φακέλου",
       "noSnippetsInThisFolder": "Δεν υπάρχουν snippets σε αυτόν τον φάκελο",
@@ -3450,7 +3572,6 @@
       "importAndExport": "Εισαγωγή και εξαγωγή",
       "folder": "Φάκελος",
       "new": "Νέο",
-      "loading": "Φόρτωση…",
       "couldNotLoadSnippets": "Αδυναμία φόρτωσης snippets",
       "checkTheConnectionToYour": "Ελέγξτε τη σύνδεση με τον server σας και προσπαθήστε ξανά.",
       "tryAgain": "Προσπαθήστε ξανά",
@@ -3459,8 +3580,8 @@
       "createSnippet": "Δημιουργία snippet",
       "askBeforeRunning": "Ρώτα πριν την εκτέλεση",
       "confirmBeforeASnippetRuns": "Επιβεβαίωση πριν εκτελεστεί ένα snippet στον τερματικό",
-      "editSnippet": "Επεξεργασία Snippet",
-      "newSnippet": "Νέο Snippet",
+      "editSnippet": "Επεξεργασία αποσπάσματος",
+      "newSnippet": "Νέο απόσπασμα",
       "cancel": "Ακύρωση",
       "save": "Αποθήκευση",
       "create": "Δημιουργία",
@@ -3470,7 +3591,6 @@
       "descriptionOptional": "Περιγραφή (προαιρετικά)",
       "shortDescription": "Σύντομη περιγραφή",
       "folderOptional": "Φάκελος (προαιρετικά)",
-      "selectFolder": "Επιλογή φακέλου",
       "noFolder": "Χωρίς φάκελο",
       "targetHostsOptional": "Στόχοι hosts (προαιρετικά)",
       "none": "Κανένας",
@@ -3481,15 +3601,17 @@
       "edit": "Επεξεργασία",
       "runOnHosts2": "Εκτέλεση σε hosts",
       "delete2": "Διαγραφή",
-      "deleteSnippet": "Διαγραφή Snippet",
+      "deleteSnippet": "Διαγραφή αποσπάσματος",
       "deleteThisCannotBeUndone": "Διαγραφή του «{{name}}»; Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.",
-      "renameFolder2": "Μετονομασία Φακέλου",
+      "renameFolder2": "Μετονομασία φακέλου",
       "rename": "Μετονομασία",
-      "folderName": "Όνομα φακέλου",
       "eGSystem": "π.χ. Σύστημα",
-      "newFolder": "Νέος Φάκελος",
-      "deleteFolder2": "Διαγραφή Φακέλου",
-      "deleteSnippetsInThisFolder": "Διαγραφή του «{{name}}»; Τα snippets σε αυτόν τον φάκελο θα γίνουν μη κατηγοριοποιημένα."
+      "newFolder": "Νέος φάκελος",
+      "deleteFolder2": "Διαγραφή φακέλου",
+      "deleteSnippetsInThisFolder": "Διαγραφή του «{{name}}»; Τα snippets σε αυτόν τον φάκελο θα γίνουν μη κατηγοριοποιημένα.",
+      "details": "Λεπτομέρειες",
+      "description": "Περιγραφή",
+      "pickASnippet": "Επιλέξτε ένα απόσπασμα"
     },
     "sync": {
       "notYet": "Όχι ακόμα",
@@ -3505,7 +3627,7 @@
       "syncNow": "Συγχρονισμός τώρα",
       "fix": "Διόρθωση",
       "thisServerReadsLiveAnd": "Αυτός ο server διαβάζει ζωντανά και δεν διατηρεί αντίγραφο σε αυτή την {{deviceWord}}.",
-      "turnOnTheSyncPlugin": "Ενεργοποιήστε το πρόσθετο Sync στη σελίδα Προσθέτων του server και στη συνέχεια συνδεθείτε ξανά εδώ για να διατηρήσετε αντίγραφο σε αυτή την {{deviceWord}}.",
+      "turnOnTheSyncPlugin": "Ενεργοποιήστε τη συγχρονισμό στον διακομιστή, και στη συνέχεια συνδεθείτε ξανά εδώ για να διατηρήσετε ένα αντίγραφο σε αυτή την {{deviceWord}}.",
       "whatSyncs": "Τι συγχρονίζεται",
       "turnedOffThatDataStays": "Ανενεργό, αυτά τα δεδομένα παραμένουν μόνο σε αυτή την {{deviceWord}}.",
       "conflicts": "Συγκρούσεις",
@@ -3515,16 +3637,14 @@
       "notSavedOnTheServer": "Δεν αποθηκεύτηκε στον server",
       "theServerRefusedTheseChanges": "Ο server απέρριψε αυτές τις αλλαγές. Παραμένουν σε αυτή την {{deviceWord}}.",
       "tryAgain": "Δοκιμάστε ξανά",
-      "proxy": "Proxy",
-      "onlyNeededWhenAReverse": "Απαιτείται μόνο όταν υπάρχει reverse proxy μπροστά από τον server.",
-      "unlink": "Αποσύνδεση",
       "unlinkThisServer": "Αποσύνδεση αυτού του server",
       "minAgo": "{{value}} λεπτά πριν",
       "signedOut": "Αποσυνδέθηκε",
       "waitingToSync": "Αναμονή συγχρονισμού",
       "synced": "Συγχρονίστηκε",
       "syncing": "Συγχρονισμός",
-      "offline": "Εκτός σύνδεσης"
+      "offline": "Εκτός σύνδεσης",
+      "hoursAgo": "{{value}} ώρες πριν"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3551,7 +3671,6 @@
         "brightWhite": "Φωτεινό λευκό",
         "customTheme": "Προσαρμοσμένο θέμα",
         "colorsAsHexLike1e1e2e": "Χρώματα σε hex, όπως #1e1e2e.",
-        "cancel": "Ακύρωση",
         "save": "Αποθήκευση",
         "isNotAHexColor": "Το {{label}} δεν είναι χρώμα hex"
       }
@@ -3570,9 +3689,8 @@
       "theme": "Θέμα",
       "custom": "Προσαρμοσμένο",
       "font": "Γραμματοσειρά",
-      "active": "Ενεργό",
       "sizeAndSpacing": "Μέγεθος και διάστημα",
-      "pinchTheTerminalToChange": "Ζουμάρτε το τερματικό για να αλλάξετε και το μέγεθος. Μεγάλο κείμενο στις ρυθμίσεις της συσκευής {{deviceWord}} το κάνει μεγαλύτερο.",
+      "pinchTheTerminalToChange": "Σύρτε με δύο δάχτυλα τον τερματικό για να αλλάξετε επίσης το μέγεθος. Το μεγάλο κείμενο στις ρυθμίσεις της συσκευής {{deviceWord}} το κάνει μεγαλύτερο.",
       "custom2": "Προσαρμοσμένο {{fontSize}}",
       "lineHeight": "Ύψος γραμμής",
       "letterSpacing": "Διάστημα χαρακτήρων",
@@ -3596,12 +3714,11 @@
       "resetToDefault": "Επαναφορά στις προεπιλογές",
       "fontSize": "Μέγεθος γραμματοσειράς",
       "aSizeFromTo": "Μέγεθος από {{MIN_FONT_SIZE}} έως {{MAX_FONT_SIZE}}.",
-      "cancel": "Ακύρωση",
       "apply": "Εφαρμογή",
       "resetTerminalSettings": "Επαναφορά ρυθμίσεων τερματικού;",
       "themeFontSizeCursorBell": "Το θέμα, η γραμματοσειρά, το μέγεθος, το курсор, το κουδούνι και τα υπόλοιπα επιστρέφουν στις προεπιλογές.",
       "reset": "Επαναφορά",
-      "followsAppTheme": "Ακολουθεί το θέμα της εφαρμογής"
+      "followsAppTheme": "Θέμα εφαρμογής"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "Αποτυχία εκκίνησης ρύθμισης 2FA",
@@ -3613,7 +3730,6 @@
       "secretCopied": "Το μυστικό αντιγράφηκε",
       "backupCodesCopied": "Οι κωδικοί επείγοντος αντιγράφηκαν",
       "twoFactorAuthentication": "Διπλή έλεγχος ταυτότητας",
-      "loading": "Φόρτωση…",
       "scanThisQrCodeWith": "Σαρώστε αυτόν τον κωδικό QR με την εφαρμογή ελέγχου ταυτότητας (Google Authenticator, Authy, κ.λπ.), στη συνέχεια εισάγετε τον 6ψήφιο κωδικό για επιβεβαίωση.",
       "verifyAmpEnable": "Επαλήθευση και ενεργοποίηση",
       "cancel": "Ακύρωση",
@@ -3626,13 +3742,16 @@
       "viewBackupCodes": "Προβολή κωδικών επείγοντος",
       "disable2fa": "Απενεργοποίηση 2FA",
       "enable2fa": "Ενεργοποίηση 2FA",
-      "disableTwoFactorAuthentication": "Απενεργοποίηση διπλής έλεγχος ταυτότητας",
+      "disableTwoFactorAuthentication": "Απενεργοποίηση επαλήθευσης δύο παραγόντων",
       "enterACodeFromYour": "Εισάγετε έναν κωδικό από την εφαρμογή ελέγχου ταυτότητας για επιβεβαίωση. Μπορείτε να ενεργοποιήσετε ξανά το 2FA ανά πάσα στιγμή.",
       "enterYourPasswordToConfirm": "Εισάγετε τον κωδικό πρόσβασης για επιβεβαίωση. Μπορείτε να ενεργοποιήσετε ξανά το 2FA ανά πάσα στιγμή.",
       "disable": "Απενεργοποίηση",
       "yourPassword": "Ο κωδικός πρόσβασης",
       "n2faIsEnabled": "Το 2FA είναι ενεργοποιημένο",
-      "n2faIsNotEnabled": "Το 2FA δεν είναι ενεργοποιημένο"
+      "n2faIsNotEnabled": "Το 2FA δεν είναι ενεργοποιημένο",
+      "code": "Κωδικός",
+      "copySecret": "Αντιγραφή μυστικού",
+      "couldNotLoad": "Αδυναμία ελέγχου της αυθεντικοποίησης δύο παραγόντων"
     },
     "language": {
       "label": "Γλώσσα",
@@ -3657,20 +3776,15 @@
       "uploadsStillGoing_other": "{{count}} μεταφορτώσεις συνεχίζονται. Η έξοδος θα τις σταματήσει.",
       "filesSize_one": "{{count}} αρχείο | {{size}}",
       "filesSize_other": "{{count}} αρχεία | {{size}}",
-      "readingWhatWasShared": "Ανάγνωση του κοινού περιεχομένου"
+      "readingWhatWasShared": "Ανάγνωση του κοινού περιεχομένου",
+      "andMore": "και {{count}} ακόμη"
     }
   },
   "shell": {
     "appHeader": {
-      "error": "Σφάλμα",
-      "worksWithoutAServer": "Λειτουργεί χωρίς διακομιστή",
       "accountSwitch": "Λογαριασμός {{account}}, εναλλαγή",
-      "search": "Αναζήτηση",
       "notificationsUnread": "Ειδοποιήσεις, {{unread}} μη αναγνωσμένες",
-      "notifications": "Ειδοποιήσεις",
-      "signedIn": "Συνδεδεμένος",
-      "signedOut": "Αποσυνδεδεμένος",
-      "copyOnThis": "Αντιγραφή σε αυτή τη {{deviceWord}}"
+      "notifications": "Ειδοποιήσεις"
     },
     "bottomBar": {
       "home": "Αρχική",
@@ -3680,15 +3794,51 @@
       "settings": "Ρυθμίσεις",
       "open": "{{label}}, {{count}} ανοιχτά"
     },
-    "sideBar": {
-      "open": "{{label}}, {{count}} ανοιχτά"
+    "search": "Βρείτε οτιδήποτε",
+    "sidebar": {
+      "pages": "Σελίδες",
+      "pinnedPages": "Στερεωμένες σελίδες",
+      "allHosts": "Όλοι οι hosts",
+      "addHost": "Προσθήκη host",
+      "noFolder": "Χωρίς φάκελο",
+      "hide": "Απόκρυψη της πλευρικής γραμμής",
+      "show": "Εμφάνιση της πλευρικής γραμμής",
+      "close": "Κλείσιμο {{title}}",
+      "hideUnder": "Απόκρυψη των hosts κάτω από το {{host}}",
+      "showUnder": "Εμφάνιση των hosts κάτω από το {{host}}",
+      "online": "σε σύνδεση",
+      "offline": "εκτός σύνδεσης",
+      "unknown": "δεν έχει ελεγχθεί"
+    },
+    "status": {
+      "idle": "Δεν έχει συνδεθεί ακόμη",
+      "connecting": "Σύνδεση",
+      "connected": "Συνδεδεμένο",
+      "connectedDelay": "Συνδεδεμένο, {{ms}} ms",
+      "reconnecting": "Επανασύνδεση",
+      "offline": "Εκτός σύνδεσης",
+      "failed": "Αποτυχία",
+      "closed": "Κλειστό",
+      "files_one": "{{count}} αρχείο",
+      "files_other": "{{count}} αρχεία",
+      "transfersFailed_one": "{{count}} μεταφορά απέτυχε",
+      "transfersFailed_other": "{{count}} μεταφορές απέτυχαν",
+      "connections_one": "{{count}} συνδεδεμένο",
+      "connections_other": "{{count}} συνδεδεμένα",
+      "tunnels_one": "{{count}} tunnel ενεργό",
+      "tunnels_other": "{{count}} tunnels ενεργά",
+      "disconnect": "Αποσύνδεση {{name}}",
+      "stopTunnel": "Διακοπή του tunnel στο {{name}}",
+      "stopTransfers": "Διακοπή των μεταφορών στο {{name}}",
+      "clearFailed": "Εκκαθάριση αποτυχημένων μεταφορών",
+      "copyAddress": "Αντιγραφή διεύθυνσης",
+      "disconnectHost": "Αποσύνδεση"
     }
   },
   "tools": {
     "hostPicker": {
       "pickAHost": "Επιλέξτε έναν διακομιστή",
       "searchHosts": "Αναζήτηση διακομιστών",
-      "clearSearch": "Εκκαθάριση αναζήτησης",
       "noHostsMatch": "Δεν βρέθηκαν ταιριάσματα διακομιστών",
       "noHostsCanUseThis": "Κανένας διακομιστής δεν μπορεί να το χρησιμοποιήσει",
       "turnItOnForA": "Ενεργοποιήστε το για έναν διακομιστή στο επεξεργαστή διακομιστών."
@@ -3696,9 +3846,18 @@
     "noToolsHereYet": "Δεν υπάρχουν ακόμη εργαλεία εδώ",
     "onAHost": "Σε διακομιστή",
     "saved": "Αποθηκεύτηκε",
-    "fromYourServer": "Από τον διακομιστή σας"
+    "fromYourServer": "Από τον διακομιστή σας",
+    "pinToSidebar": "Καρφίτσωμα στη πλευρική γραμμή",
+    "unpinFromSidebar": "Αποκαρφίτσωμα από τη πλευρική γραμμή"
   },
   "ui": {
+    "longRows": {
+      "more_one": "Εμφάνιση {{count}} ακόμη",
+      "more_other": "Εμφάνιση {{count}} ακόμη"
+    },
+    "spinner": {
+      "loading": "Φόρτωση"
+    },
     "confirm": {
       "cancel": "Ακύρωση",
       "delete": "Διαγραφή",
@@ -3706,9 +3865,6 @@
     },
     "contextMenu": {
       "closeMenu": "Κλείσιμο μενού"
-    },
-    "inlineView": {
-      "back": "Πίσω"
     },
     "listRow": {
       "moreActions": "Περισσότερες ενέργειες"
@@ -3721,10 +3877,30 @@
       "close": "Κλείσιμο"
     },
     "promptSheet": {
-      "cancel": "Ακύρωση"
+      "cancel": "Ακύρωση",
+      "save": "Αποθήκευση"
     },
     "sheet": {
       "close": "Κλείσιμο"
+    },
+    "advanced": {
+      "title": "Προχωρημένα"
+    },
+    "docsLink": {
+      "docs": "Τεκμηρίωση"
+    },
+    "input": {
+      "search": "Αναζήτηση",
+      "clear": "Εκκαθάριση",
+      "showPassword": "Εμφάνιση κωδικού",
+      "hidePassword": "Απόκρυψη κωδικού"
+    },
+    "select": {
+      "choose": "Επιλογή",
+      "noMatches": "Δεν βρέθηκαν αποτελέσματα"
+    },
+    "viewHeader": {
+      "back": "Πίσω"
     }
   },
   "utils": {
@@ -3733,10 +3909,14 @@
       "thatPassphraseDoesnTOpen": "Αυτή η φράση πρόσβασης δεν ανοίγει αυτό το κλειδί.",
       "thisDoesnTLookLike": "Αυτό δεν μοιάζει με ιδιωτικό κλειδί.",
       "loadedAndChangedItTo": "Φορτώθηκε το {{name}} και μετατράπηκε σε μορφή OpenSSH",
-      "loadedItNeedsItsPassphrase": "Φορτώθηκε το {{name}}. Χρειάζεται τη φράση πρόσβασής του για σύνδεση"
+      "loadedItNeedsItsPassphrase": "Φορτώθηκε το {{name}}. Χρειάζεται τη φράση πρόσβασής του για σύνδεση",
+      "loaded": "Φορτώθηκε το {{name}}"
     },
     "ago": {
-      "justNow": "μόλις τώρα"
+      "justNow": "μόλις τώρα",
+      "minutesAgo": "{{value}} λεπτά πριν",
+      "hoursAgo": "{{value}} ώρες πριν",
+      "daysAgo": "{{value}} ημέρες πριν"
     }
   },
   "widgets": {
@@ -3750,14 +3930,23 @@
       "loadingHosts": "Φόρτωση διακομιστών…",
       "noHostsAvailable": "Δεν υπάρχουν διαθέσιμοι διακομιστές",
       "addAHostInTermix": "Προσθέστε έναν διακομιστή στο Termix για να εκτελείτε αποσπάσματα από την αρχική οθόνη.",
-      "lastUsed": "Τελευταία χρήση",
-      "failedToRunSnippet": "Αποτυχία εκτέλεσης αποσπάσματος"
+      "lastUsed": "Τελευταία χρήση"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "Αυτό το απόσπασμα δεν υπάρχει πλέον.",
       "couldNotOpenThatSnippet": "Δεν ήταν δυνατή η άνοιγμα αυτού του αποσπάσματος.",
       "thatHostNoLongerExists": "Αυτός ο διακομιστής δεν υπάρχει πλέον.",
       "couldNotOpenThatHost": "Δεν ήταν δυνατή η άνοιγμα αυτού του host."
+    },
+    "systemRequests": {
+      "title": "Να εκτελεστεί το \"{{name}}\";",
+      "description": "Ένα shortcut θέλει να το εκτελέσει στο {{host}}.",
+      "runOnce": "Εκτέλεση μία φορά",
+      "always": "Να εκτελείται πάντα αυτό το snippet",
+      "alwaysHint": "Τα Shortcuts δεν θα ζητήσουν ξανά μέχρι να αλλάξει η εντολή. Αλλάξτε το στις Ρυθμίσεις, Εμφάνιση.",
+      "dontRun": "Μην εκτελέσεις",
+      "notAllowed": "Δεν επιτράπηκε η εκτέλεσή του.",
+      "asksForValues": "Αυτό το snippet ζητά τιμές. Εκτελέστε το στο Termix αντί για αυτό."
     }
   },
   "app": {
@@ -3863,12 +4052,51 @@
       "denied": "Οι ειδοποιήσεις είναι απενεργοποιημένες για το Termix. Ενεργοποιήστε τις στις ρυθμίσεις του τηλεφώνου.",
       "openSettings": "Άνοιγμα ρυθμίσεων",
       "outdated": "Αυτός ο διακομιστής χρειάζεται την έκδοση Alerts 1.4.0 ή νεότερη για ειδοποιήσεις push. Ζητήστε από έναν διαχειριστή να ενημερώσει το plugin.",
-      "unavailable": "Συνδεθείτε σε αυτόν τον διακομιστή και ενεργοποιήστε το plugin Alerts για να λαμβάνετε ειδοποιήσεις.",
+      "unavailable": "Συνδεθείτε σε αυτόν τον διακομιστή και βεβαιωθείτε ότι έχει ενεργοποιημένες τις ειδοποιήσεις για να λαμβάνετε ειδοποιήσεις.",
       "error": "Αδυναμία επικοινωνίας με τον διακομιστή. Το Termix θα ξαναπροσπαθήσει την επόμενη φορά που θα ανοίξει η εφαρμογή.",
       "notInThisBuild": "Αυτή η έκδοση δεν μπορεί να εμφανίσει ειδοποιήσεις.",
       "noServers": "Συνδέστε έναν διακομιστή για να λάβετε τις ειδοποιήσεις του εδώ.",
       "pushHint": "Οι ειδοποιήσεις στέλνονται μέσω Expo και Apple ή Google, με τον τίτλο και το κείμενό τους. Επιλέξτε ποιες στις κανόνες Alerts στον διακομιστή.",
       "pollHint": "Αυτή η έκδοση δεν έχει υπηρεσίες Google, οπότε το Termix ελέγχει για νέες ειδοποιήσεις στο παρασκήνιο, περίπου κάθε 15 λεπτά."
+    }
+  },
+  "sessionRecording": {
+    "title": "Εγγραφές",
+    "description": "Παρακολουθήστε εγγεγραμμένες συνεδρίες από τον διακομιστή σας",
+    "types": {
+      "local": "Τοπικό τερματικό",
+      "serial": "Σειριακό"
+    },
+    "list": {
+      "noHost": "Κανένας υπολογιστής",
+      "live": "Ζωντανά",
+      "onHold": "Σε αναμονή",
+      "hostNotOnServer": "Αυτός ο υπολογιστής δεν βρίσκεται στον διακομιστή",
+      "retry": "Δοκιμάστε ξανά",
+      "noMatches": "Κανένα εγγραφή δεν ταιριάζει",
+      "empty": "Δεν υπάρχουν ακόμη εγγραφές",
+      "emptyHint": "Ενεργοποιήστε την εγγραφή για έναν υπολογιστή στις ρυθμίσεις του στην εφαρμογή ιστού",
+      "search": "Αναζήτηση υπολογιστή, χρήστη ή τύπου",
+      "type": "Τύπος",
+      "anyType": "Οποιοσδήποτε τύπος",
+      "started": "Έναρξη",
+      "anyTime": "Οποιαδήποτε στιγμή",
+      "lastDays_one": "Τελευταία ημέρα",
+      "lastDays_other": "Τελευταίες {{count}} ημέρες",
+      "person": "Χρήστης",
+      "everyone": "Όλοι",
+      "mine": "Μόνο τα δικά μου",
+      "more": "Εμφάνιση περισσότερων",
+      "loadFailed": "Αδυναμία φόρτωσης των εγγραφών"
+    },
+    "player": {
+      "loadFailed": "Αδυναμία φόρτωσης αυτής της εγγραφής",
+      "rustdesk": "Οι εγγραφές RustDesk δεν μπορούν να αναπαραχθούν στο κινητό. Δείτε τις στην εφαρμογή ιστού",
+      "position": "Θέση",
+      "play": "Αναπαραγωγή",
+      "pause": "Παύση",
+      "speed": "Ταχύτητα {{value}}x",
+      "skipIdle": "Παράλειψη αδράνειας"
     }
   }
 }

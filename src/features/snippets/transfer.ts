@@ -1,4 +1,4 @@
-// Snippet files, in the same JSON Plugin-Snippets exports and imports.
+// Snippet files, in the same JSON the web app exports and imports.
 import type { DataRepositories } from "@/core/data/types";
 import type { Snippet, SnippetFolder } from "@/types";
 import { t } from "@/i18n";
@@ -196,5 +196,10 @@ export async function importSnippetFile(
 }
 
 export function snippetImportSummary(r: SnippetImportResult): string {
-  return `${r.imported} added, ${r.updated} updated, ${r.skipped} skipped, ${r.failed} failed`;
+  return t("snippets.transfer.summary", {
+    imported: r.imported,
+    updated: r.updated,
+    skipped: r.skipped,
+    failed: r.failed,
+  });
 }

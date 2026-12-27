@@ -1,19 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  ActivityIndicator,
-  Linking,
-  Platform,
-  Pressable,
-  View,
-} from "react-native";
+import { Linking, Platform, View } from "react-native";
+import { Spinner } from "@/ui/Spinner";
 import * as WebBrowser from "expo-web-browser";
-import { ArrowLeft, Globe, RefreshCw } from "lucide-react-native";
-import {
-  WebView,
-  type WebViewHandle,
-  type WebViewNavigation,
-} from "@/ui/web-view";
-import { Button, Text } from "@/ui";
+import { GlobeIcon, SyncIcon } from "@/ui/icons";
+import { WebView, type WebViewNavigation } from "@/ui/web-view";
+import { Button, IconButton, Pane, Text } from "@/ui";
+import { useWebTint } from "@/ui/web-tint";
+import { ScreenHeader } from "@/components/Screen";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { toast } from "@/utils/toast";
 import { PIN_REFUSED_TEXT, pinnedServerOk } from "@/core/api/pin-preflight";
@@ -28,7 +21,7 @@ import { consumeFreshWebSession } from "@/core/api/webSession";
 import {
   currentChallenge,
   startFlow,
-  takeFlowEntry,
+  takeFlow,
 } from "@/core/accounts/link/flow";
 import {
   APP_CALLBACK_URL,
@@ -54,6 +47,8 @@ export type BrowserMode =
   /** A login proxy sits in front, so the web app is opened in place. */
   | { kind: "proxy" };
 
+const FILL = { flex: 1 } as const;
+
 /**
  * Signs in through a browser. Redirect methods and the server's own page open
  * in the system browser's sign in sheet, which shares the phone's browser
@@ -72,17 +67,15 @@ export function BrowserStep({
   onSignedIn: () => void;
   onSecondFactor: (step: SecondFactorStep) => void;
 }) {
-  const color = useThemeColor();
-  const bg = color("background");
-  const accent = color("accent-brand");
-  const webViewRef = useRef<WebViewHandle>(null);
+  const muted = useThemeColor()("fg-dim");
+  const tint = useWebTint();
   const [source, setSource] = useState<{ uri: string } | null>(null);
   const [url, setUrl] = useState("");
   const [authUrl, setAuthUrl] = useState<string | null>(null);
   const [opening, setOpening] = useState(false);
   const [finishing, setFinishing] = useState(false);
   const [incognito, setIncognito] = useState(false);
-  const [webViewKey, setWebViewKey] = useState(() => String(Date.now()));
+  const [webViewKey, setWebViewKey] = useState(0);
   const [proxyOpen, setProxyOpen] = useState(false);
   const pendingToken = useRef<string | null>(null);
   // Refs, since the auth session result and the link listener can both fire.
@@ -92,6 +85,8 @@ export function BrowserStep({
   // Set after a sign out, so the browser doesn't quietly sign the old user in.
   const fresh = useRef(false);
   const flowId = useRef<string | null>(null);
+  const cancelNote = useRef<ReturnType<typeof setTimeout> | null>(null);
+  useEffect(() => () => clearTimeout(cancelNote.current ?? undefined), []);
 
   const finish = useCallback(
     async (token: string) => {
@@ -156,8 +151,9 @@ export function BrowserStep({
       // The same link can arrive from the session, the listener and the route.
       if (isOidcCallbackHandled(link)) return;
       markOidcCallbackHandled(link);
+      clearTimeout(cancelNote.current ?? undefined);
       // Only the sign in open now, and only once.
-      const taken = await takeFlowEntry(result.flow ?? null);
+      const taken = await takeFlow(result.flow ?? null);
       if (!taken) {
         toast.error(
           t("link.browserStep.signInFailed"),
@@ -215,7 +211,7 @@ export function BrowserStep({
           await handleCallback(result.url);
         } else if (browserCanceled(result.type)) {
           // On Android the callback can arrive as a link just after this.
-          setTimeout(() => {
+          cancelNote.current = setTimeout(() => {
             if (started.current) return;
             toast.info(
               t("link.browserStep.signInCanceled"),
@@ -304,7 +300,7 @@ export function BrowserStep({
       setAuthUrl(target);
       setUrl(target);
       await openBrowser(target);
-    })();
+    })().catch(() => toast.error(t("link.browserStep.couldNotOpenTheSign2")));
     // Runs once per open.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
@@ -351,85 +347,63 @@ export function BrowserStep({
   };
 
   return (
-    <View className="flex-1 bg-background">
-      <View className="flex-row items-center justify-between border-b border-border px-1.5">
-        <Pressable
-          onPress={onBack}
-          hitSlop={6}
-          accessibilityRole="button"
-          accessibilityLabel={t("link.browserStep.back")}
-          className="h-11 flex-row items-center gap-1.5 px-2 active:bg-muted"
-        >
-          <ArrowLeft size={20} color={color("foreground")} />
-          <Text weight="medium" className="text-sm text-foreground">
-            {t("link.browserStep.signIn")}
-          </Text>
-        </Pressable>
-        <Text
-          className="mx-2 flex-1 text-center text-meta text-muted-foreground"
-          numberOfLines={1}
-        >
-          {url.replace(/^https?:\/\//, "")}
-        </Text>
-        {source ? (
-          <Pressable
-            onPress={() => {
-              setWebViewKey(String(Date.now()));
-              webViewRef.current?.reload();
-            }}
-            hitSlop={6}
-            accessibilityRole="button"
-            accessibilityLabel={t("link.browserStep.reload")}
-            className="h-11 w-11 items-center justify-center active:bg-muted"
-          >
-            <RefreshCw size={17} color={color("foreground")} />
-          </Pressable>
-        ) : (
-          <View className="w-11" />
-        )}
-      </View>
+    <Pane className="flex-1">
+      <ScreenHeader
+        title={t("link.browserStep.signIn")}
+        subtitle={url.replace(/^https?:\/\//, "")}
+        onBack={onBack}
+        headerRight={
+          source ? (
+            <IconButton
+              icon={SyncIcon}
+              label={t("link.browserStep.reload")}
+              onPress={() => setWebViewKey((key) => key + 1)}
+            />
+          ) : null
+        }
+      />
 
       {authUrl ? (
-        <View className="flex-1 items-center justify-center px-6">
-          <Globe size={38} color={accent} />
-          <Text weight="medium" className="mt-4 text-lg text-foreground">
-            {t("link.browserStep.finishSigningInInYour")}
-          </Text>
-          <Text className="mt-2 text-center text-sm leading-5 text-muted-foreground">
-            {mode.kind === "browser"
-              ? t("link.browserStep.useAnySignInYour")
-              : t("link.browserStep.theAppPicksUpOnce")}
-          </Text>
-          <Button
-            size="lg"
-            className="mt-6 w-full max-w-xs"
-            loading={opening || finishing}
-            onPress={() => openBrowser(authUrl)}
-          >
-            {finishing
-              ? t("link.browserStep.signingIn")
-              : t("link.browserStep.openBrowserAgain")}
-          </Button>
+        <View className="flex-1 items-center justify-center p-4">
+          <View className="w-full max-w-form-width items-center gap-3">
+            <GlobeIcon color={muted} />
+            <Text weight="strong" className="text-center text-large">
+              {t("link.browserStep.finishSigningInInYour")}
+            </Text>
+            <Text className="text-center text-normal text-fg-dim">
+              {mode.kind === "browser"
+                ? t("link.browserStep.useAnySignInYour")
+                : t("link.browserStep.theAppPicksUpOnce")}
+            </Text>
+            <Button
+              className="self-stretch"
+              loading={opening || finishing}
+              onPress={() => openBrowser(authUrl)}
+            >
+              {finishing
+                ? t("link.browserStep.signingIn")
+                : t("link.browserStep.openBrowserAgain")}
+            </Button>
+          </View>
         </View>
       ) : source ? (
         <WebView
           key={webViewKey}
-          ref={webViewRef}
           source={source}
           userAgent={
             Platform.OS === "android"
               ? "Termix-Mobile/Android"
               : "Termix-Mobile/iOS"
           }
-          style={{ flex: 1, backgroundColor: bg }}
-          containerStyle={{ backgroundColor: bg }}
+          style={[FILL, tint.style]}
+          containerStyle={tint.style}
           onNavigationStateChange={onNav}
           onShouldStartLoadWithRequest={onRequest}
           onMessage={onMessage}
           onError={onError}
           injectedJavaScript={TOKEN_HANDOFF_SCRIPT}
           injectedJavaScriptBeforeContentLoaded={`
-            document.documentElement.style.backgroundColor = '${bg}';
+            document.documentElement.style.backgroundColor = '${tint.color}';
             true;
           `}
           incognito={incognito}
@@ -451,16 +425,16 @@ export function BrowserStep({
           })}
           renderLoading={() => (
             <View
-              style={{ backgroundColor: bg }}
+              style={tint.style}
               className="absolute inset-0 items-center justify-center"
             >
-              <ActivityIndicator size="large" color={accent} />
+              <Spinner />
             </View>
           )}
         />
       ) : (
         <View className="flex-1 items-center justify-center">
-          <ActivityIndicator size="large" color={accent} />
+          <Spinner />
         </View>
       )}
       <ProxySignIn
@@ -473,6 +447,6 @@ export function BrowserStep({
           if (token) void finish(token);
         }}
       />
-    </View>
+    </Pane>
   );
 }

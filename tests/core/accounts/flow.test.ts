@@ -6,7 +6,6 @@ import {
   endFlow,
   startFlow,
   takeFlow,
-  takeFlowEntry,
 } from "@/core/accounts/link/flow";
 import { callbackUrlFor, parseCallback } from "@/core/accounts/link/login";
 import recorded from "../../fixtures/oidc/callbacks.json";
@@ -40,20 +39,20 @@ test("the server keeps the flow id in every answer", () => {
 test("a callback signs in only for the open flow, and only once", async () => {
   const id = await startFlow();
   const link = `${callbackUrlFor(id)}?success=true&token=t`;
-  expect(await takeFlow("someoneelse0000")).toBe(false);
-  expect(await takeFlow(null)).toBe(false);
-  expect(await takeFlow(parseCallback(link)!.flow!)).toBe(true);
-  expect(await takeFlow(parseCallback(link)!.flow!)).toBe(false);
+  expect(await takeFlow("someoneelse0000")).toBeNull();
+  expect(await takeFlow(null)).toBeNull();
+  expect(await takeFlow(parseCallback(link)!.flow!)).toBeTruthy();
+  expect(await takeFlow(parseCallback(link)!.flow!)).toBeNull();
 });
 
 test("an old flow runs out", async () => {
   const id = await startFlow();
-  expect(await takeFlow(id, Date.now() + 16 * 60 * 1000)).toBe(false);
+  expect(await takeFlow(id, Date.now() + 16 * 60 * 1000)).toBeNull();
 });
 
 test("servers before 2.9 send no id, which only a plain flow takes", async () => {
   await startFlow(true);
-  expect(await takeFlow(null)).toBe(true);
+  expect(await takeFlow(null)).toBeTruthy();
 });
 
 test("the flow survives the app being closed while the browser is open", async () => {
@@ -64,7 +63,7 @@ test("the flow survives the app being closed while the browser is open", async (
   const store = require("@react-native-async-storage/async-storage");
   await (store.default ?? store).setItem("signInFlow", stored);
   const again = require("@/core/accounts/link/flow");
-  expect(await again.takeFlow(id)).toBe(true);
+  expect(await again.takeFlow(id)).toBeTruthy();
 });
 
 test("links that only start like the callback are not ours", () => {
@@ -80,11 +79,11 @@ test("each flow keeps a verifier whose hash is the page's challenge", async () =
   const id = await startFlow();
   const challenge = await currentChallenge();
   expect(challenge).toMatch(/^[A-Za-z0-9_-]{43}$/);
-  const taken = await takeFlowEntry(id);
+  const taken = await takeFlow(id);
   expect(taken?.verifier).toMatch(/^[A-Za-z0-9_-]{43}$/);
   expect(
     createHash("sha256").update(taken!.verifier!).digest("base64url"),
   ).toBe(challenge);
   expect(await challengeFor(taken!.verifier!)).toBe(challenge);
-  expect(await takeFlowEntry(id)).toBeNull();
+  expect(await takeFlow(id)).toBeNull();
 });

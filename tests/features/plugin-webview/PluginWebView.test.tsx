@@ -1,3 +1,4 @@
+import { createRef, type Ref } from "react";
 import { act, fireEvent, render, screen } from "@testing-library/react-native";
 import type { AccountClient } from "@/core/api/AccountClient";
 import type { AppMessage } from "@/core/plugins/frame-protocol";
@@ -7,26 +8,15 @@ import { ConfirmProvider } from "@/ui";
 import {
   FOLD_REMEASURE_MS,
   PluginWebView,
+  type PluginWebViewHandle,
 } from "@/features/plugin-webview/PluginWebView";
-
-const COLORS = {
-  background: "#000000",
-  surface: "#000000",
-  card: "#000000",
-  muted: "#000000",
-  active: "#000000",
-  border: "#000000",
-  text: "#ffffff",
-  textMuted: "#888888",
-  textFaint: "#444444",
-  brand: "#ff8800",
-  terminal: "#000000",
-};
 
 jest.mock("@/contexts/ThemeContext", () => ({
   useThemeColor: () => () => "#000000",
-  useUiColors: () => COLORS,
-  useTheme: () => ({ isDark: true, resolvedTheme: "dark", accent: "#f59145" }),
+  useTheme: () => ({
+    isDark: true,
+    appTheme: jest.requireActual("@/constants/theme").BUILTIN_THEMES.dark,
+  }),
 }));
 jest.mock("react-native-safe-area-context", () => ({
   ...jest.requireActual("react-native-safe-area-context"),
@@ -87,9 +77,10 @@ const client = {
   rootBase: () => "https://termix.example",
 } as unknown as AccountClient;
 
-const tree = (shown: FramePlugin) => (
+const tree = (shown: FramePlugin, web?: Ref<PluginWebViewHandle>) => (
   <ConfirmProvider>
     <PluginWebView
+      ref={web}
       client={client}
       plugin={shown}
       view={{ view: "alerts" }}
@@ -113,11 +104,11 @@ async function settle() {
 }
 
 /** The page says it is up. */
-async function pageLoaded() {
+async function pageLoaded(url = "https://termix.example/") {
   await act(async () => {
     fireEvent(screen.getByTestId("plugin-web"), "message", {
       nativeEvent: {
-        url: "https://termix.example/",
+        url,
         data: JSON.stringify({ t: "loaded", tabs: ["alerts"], panels: [] }),
       },
     });
@@ -337,4 +328,38 @@ test("a page that starts over gets the fold again", async () => {
   await pageLoaded();
   expect(foldsSent()).toHaveLength(2);
   expect(foldsSent()[1]).toEqual({ ...book, start: 88, end: 112 });
+});
+
+test("only listens to the server's own page", async () => {
+  mockFold = book;
+  bundleLoads();
+  await show();
+  for (const url of [
+    "https://termix.example.other.test/",
+    "https://termix.example:8443/",
+    "",
+  ]) {
+    await pageLoaded(url);
+  }
+  expect(foldsSent()).toEqual([]);
+  await pageLoaded();
+  expect(foldsSent()).toHaveLength(1);
+});
+
+test("a late answer to a step back is not taken for the next one", async () => {
+  await showReady();
+  const web = createRef<PluginWebViewHandle>();
+  await screen.rerender(tree(plugin, web));
+  expect(await web.current!.goBack()).toBe(false);
+
+  const second = web.current!.goBack();
+  await act(async () => {
+    fireEvent(screen.getByTestId("plugin-web"), "message", {
+      nativeEvent: {
+        url: "https://termix.example/",
+        data: JSON.stringify({ t: "back.result", handled: true }),
+      },
+    });
+  });
+  expect(await second).toBe(true);
 });

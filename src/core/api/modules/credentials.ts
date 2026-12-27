@@ -52,26 +52,6 @@ export function createCredentialsApi(c: AccountClient) {
     }
   }
 
-  async function getCredentialHosts(credentialId: number): Promise<any> {
-    try {
-      const response = await c.http.auth.get(
-        `/credentials/${credentialId}/hosts`,
-      );
-      return response.data;
-    } catch (error) {
-      c.fail(error, "fetch credential hosts");
-    }
-  }
-
-  async function getCredentialFolders(): Promise<any> {
-    try {
-      const response = await c.http.auth.get("/credentials/folders");
-      return response.data;
-    } catch (error) {
-      c.fail(error, "fetch credential folders");
-    }
-  }
-
   // Get SSH host with resolved credentials
   const HOST_SECRET_FIELDS = [
     "password",
@@ -113,67 +93,12 @@ export function createCredentialsApi(c: AccountClient) {
     }
   }
 
-  // Apply credential to SSH host
-  async function applyCredentialToHost(
-    hostId: number,
-    credentialId: number,
-  ): Promise<any> {
-    try {
-      const response = await c.http.host.post(
-        `/db/host/${hostId}/apply-credential`,
-        { credentialId },
-      );
-      return response.data;
-    } catch (error) {
-      c.fail(error, "apply credential to host");
-    }
-  }
-
-  // Migrate host to managed credential
-  async function migrateHostToCredential(
-    hostId: number,
-    credentialName: string,
-  ): Promise<any> {
-    try {
-      const response = await c.http.host.post(
-        `/db/host/${hostId}/migrate-to-credential`,
-        { credentialName },
-      );
-      return response.data;
-    } catch (error) {
-      c.fail(error, "migrate host to credential");
-    }
-  }
-
-  async function renameCredentialFolder(
-    oldName: string,
-    newName: string,
-  ): Promise<any> {
-    try {
-      const response = await c.http.auth.put("/credentials/folders/rename", {
-        oldName,
-        newName,
-      });
-      return response.data;
-    } catch (error) {
-      c.fail(error, "rename credential folder");
-      throw error;
-    }
-  }
-
   return {
     getCredentials,
     getCredentialDetails,
     createCredential,
     updateCredential,
     deleteCredential,
-    getCredentialHosts,
-    getCredentialFolders,
     getSSHHostWithCredentials,
-    applyCredentialToHost,
-    migrateHostToCredential,
-    renameCredentialFolder,
   };
 }
-
-export type CredentialsApi = ReturnType<typeof createCredentialsApi>;

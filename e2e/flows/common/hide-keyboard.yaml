@@ -1,0 +1,14 @@
+# Closes the keyboard, so it covers nothing the next step taps.
+appId: com.karmaa.termix
+---
+- runFlow:
+    when:
+      platform: Android
+    commands:
+      - hideKeyboard
+# Maestro's hideKeyboard is unreliable on iOS. Return leaves a one line field.
+- runFlow:
+    when:
+      platform: iOS
+    commands:
+      - pressKey: Enter

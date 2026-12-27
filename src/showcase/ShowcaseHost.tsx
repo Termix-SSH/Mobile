@@ -1,26 +1,47 @@
-import { useEffect, useRef } from "react";
-import { PixelRatio } from "react-native";
+import { useEffect, useRef, useState } from "react";
+import { PixelRatio, StyleSheet, View } from "react-native";
 import { useRootNavigationState } from "expo-router";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 import { useAppContext } from "@/contexts/AppContext";
 import { useTerminalSessions } from "@/contexts/TerminalSessionsContext";
 import { useTheme } from "@/contexts/ThemeContext";
+import { THEME_ACCENT } from "@/core/look/look-store";
 import { LOCAL_ACCOUNT_ID } from "@/core/accounts/types";
 import { setConsent } from "@/core/analytics/consent";
 import { repositoriesFor } from "@/core/data/repositories";
 import { localStores } from "@/core/db/stores";
 import { markOnboardingDone } from "@/core/onboarding";
+import { setUiPrefs } from "@/core/ui-prefs";
 import { FrameMonitor } from "@/modules/termix-frame-monitor";
+import { LockScreen } from "@/components/LockScreen";
+import Welcome from "@/screens/onboarding/Welcome";
+import ShareTarget from "@/screens/share/ShareTarget";
 import type { SSHHost } from "@/types";
+import UpdateRequired from "@/screens/authentication/UpdateRequired";
+import { DEFAULT_SIDEBAR, updateSidebar } from "@/screens/shell/store";
+import { showStacks } from "./backends";
 import { SHOWCASE } from "./enabled";
+import { onShowcaseRequest, type ShowcaseRequests } from "./requests";
 import { findScenario, tour, type ShowcaseControl } from "./scenarios";
 import { seedShowcase } from "./seed";
+import {
+  linkShowcaseServer,
+  removeShowcaseServer,
+  showcaseServerHost,
+} from "./server";
 import { setFirstCommand } from "./shell";
+import { TapRoot } from "./tap";
 import { parseShowcaseUrl } from "./url";
 
 const wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms));
 /** Time for lists, charts and the terminal to draw before the shot. */
 const SETTLE_MS = 3000;
+
+/** What another app shares in the shot of the page for it. */
+const SHARED = [
+  { path: "file:///backup.tar.gz", name: "backup.tar.gz", size: 48_234_496 },
+  { path: "file:///notes.txt", name: "notes.txt", size: 2_140 },
+];
 
 /** The capture scripts wait for these lines in the device log. */
 function log(line: string) {
@@ -51,6 +72,8 @@ export function ShowcaseHost() {
   const latest = useRef({ app, theme, tabs, insets });
   latest.current = { app, theme, tabs, insets };
   const started = useRef(false);
+  const [cover, setCover] = useState<ShowcaseRequests["cover"] | null>(null);
+  useEffect(() => onShowcaseRequest("cover", setCover), []);
 
   useEffect(() => {
     if (!SHOWCASE || started.current || !nav?.key || app.isLoading) return;
@@ -67,10 +90,12 @@ export function ShowcaseHost() {
     };
     const run = async () => {
       const t0 = Date.now();
+      // Left by the screenshot before this one.
+      await removeShowcaseServer();
       await setConsent("off");
       await markOnboardingDone();
       latest.current.theme.setTheme(launch.theme);
-      latest.current.theme.setAccent(launch.accent);
+      latest.current.theme.setAccent(launch.accent ?? THEME_ACCENT);
       if (latest.current.app.welcomeVisible) {
         latest.current.app.finishWelcome("standalone");
       }
@@ -84,6 +109,10 @@ export function ShowcaseHost() {
       );
       const hosts = await seedShowcase(repos);
       latest.current.tabs.closeAllSessions();
+      // Kept from the scenario before this one.
+      updateSidebar(DEFAULT_SIDEBAR);
+      await setUiPrefs({ textSize: "default" });
+      showStacks(false);
       setFirstCommand("fastfetch");
       await wait(500);
 
@@ -101,7 +130,12 @@ export function ShowcaseHost() {
         },
         sessionIds: () => latest.current.tabs.sessions.map((s) => s.id),
         activate: (id) => latest.current.tabs.setActiveSession(id),
+        closeAll: () => latest.current.tabs.closeAllSessions(),
         wait,
+        server: linkShowcaseServer,
+        serverHost: showcaseServerHost,
+        accountSwitcher: () => latest.current.app.openAccountSwitcher(),
+        linkServer: () => latest.current.app.openAuthFlow("server"),
         mark: (name) => log(`MARK ${name} ${Date.now() - t0}`),
       };
 
@@ -123,5 +157,20 @@ export function ShowcaseHost() {
     run().catch((e) => log(`FAILED ${e instanceof Error ? e.message : e}`));
   }, [nav?.key, app.isLoading]);
 
-  return null;
+  if (!cover) return <TapRoot />;
+  return (
+    // The same layer the app draws these on, but with nothing to sign in to.
+    <View style={StyleSheet.absoluteFill} className="z-50">
+      <TapRoot />
+      {cover === "welcome" ? (
+        <Welcome onDone={() => setCover(null)} />
+      ) : cover === "update" ? (
+        <UpdateRequired />
+      ) : cover === "share" ? (
+        <ShareTarget shared={SHARED} />
+      ) : (
+        <LockScreen onVerifyPin={async () => false} />
+      )}
+    </View>
+  );
 }

@@ -70,6 +70,10 @@ test("relay messages map to what went wrong", () => {
     ["No server URL found. Link the server again.", "server"],
     ["Authentication failed: Permission denied", "auth"],
     ["Host key changed but no handler is registered", "hostKey"],
+    [
+      "Authentication failed: SSH error: Host denied (verification failed)",
+      "hostKey",
+    ],
     ["Connection timeout - server not responding", "server"],
     ["Maximum reconnection attempts reached", "server"],
     ["SSH connection failed: connect ECONNREFUSED 10.0.0.5:22", "network"],

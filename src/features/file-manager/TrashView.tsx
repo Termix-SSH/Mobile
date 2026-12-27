@@ -1,22 +1,15 @@
 import { useCallback, useEffect, useState } from "react";
-import { View, Pressable, ActivityIndicator } from "react-native";
-import {
-  Trash2,
-  RotateCcw,
-  Folder as FolderIcon,
-  File as FileIcon,
-} from "lucide-react-native";
-import { Sheet, SheetBody, Button, Text } from "@/ui";
+import { View } from "react-native";
+import { SyncIcon, TrashIcon } from "@/ui/icons";
+import { Button, EmptyState, ListRow, LoadingState, Sheet } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { toast } from "@/utils/toast";
-import {
-  formatFileSize,
-  formatDate,
-  getFileIconColor,
-} from "./utils/fileUtils";
+import { FileTypeIcon } from "./list/FileRow";
+import { formatDate, formatFileSize } from "./utils/fileUtils";
 import type { TrashItem } from "@/core/api/types";
 import type { TrashApi } from "./backend/types";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 /**
  * Deleted files go to the host's trash rather than away, so this lists them
@@ -46,7 +39,9 @@ export function TrashView({
       setItems(res.items);
       setRetentionDays(res.retentionDays);
     } catch (e: any) {
-      toast.error(e?.message || t("fileManager.trashView.failedToLoadTrash"));
+      toast.error(
+        toUserMessage(e, t("fileManager.trashView.failedToLoadTrash")),
+      );
     } finally {
       setLoading(false);
     }
@@ -64,7 +59,7 @@ export function TrashView({
       setItems((prev) => prev.filter((i) => i.id !== item.id));
       onRestored();
     } catch (e: any) {
-      toast.error(e?.message || t("fileManager.trashView.failedToRestore"));
+      toast.error(toUserMessage(e, t("fileManager.trashView.failedToRestore")));
     } finally {
       setBusyId(null);
     }
@@ -76,7 +71,7 @@ export function TrashView({
       await trash.remove(item.id);
       setItems((prev) => prev.filter((i) => i.id !== item.id));
     } catch (e: any) {
-      toast.error(e?.message || t("fileManager.trashView.failedToDelete"));
+      toast.error(toUserMessage(e, t("fileManager.trashView.failedToDelete")));
     } finally {
       setBusyId(null);
     }
@@ -89,7 +84,9 @@ export function TrashView({
       setItems([]);
       toast.success(t("fileManager.trashView.trashEmptied"));
     } catch (e: any) {
-      toast.error(e?.message || t("fileManager.trashView.failedToEmptyTrash"));
+      toast.error(
+        toUserMessage(e, t("fileManager.trashView.failedToEmptyTrash")),
+      );
     } finally {
       setLoading(false);
     }
@@ -108,15 +105,15 @@ export function TrashView({
             })
           : undefined
       }
-      icon={<Trash2 size={18} color={color("foreground")} />}
+      icon={<TrashIcon color={color("fg-dim")} />}
       footer={
-        <View style={{ flexDirection: "row", gap: 8 }}>
-          <Button variant="ghost" size="sm" onPress={onClose}>
+        <View className="flex-row gap-2">
+          <Button variant="normal" className="flex-1" onPress={onClose}>
             {t("fileManager.trashView.close")}
           </Button>
           <Button
-            variant="destructive"
-            size="sm"
+            variant="danger"
+            className="flex-1"
             disabled={items.length === 0 || loading}
             onPress={empty}
           >
@@ -125,82 +122,56 @@ export function TrashView({
         </View>
       }
     >
-      <SheetBody>
-        {loading ? (
-          <View style={{ paddingVertical: 24, alignItems: "center" }}>
-            <ActivityIndicator color={color("muted-foreground")} />
-          </View>
-        ) : items.length === 0 ? (
-          <Text className="py-6 text-center text-sm text-muted-foreground">
-            {t("fileManager.trashView.trashIsEmpty")}
-          </Text>
-        ) : (
-          <View>
-            {items.map((item) => (
-              <View
-                key={item.id}
-                style={{
-                  flexDirection: "row",
-                  alignItems: "center",
-                  gap: 10,
-                  paddingVertical: 10,
-                }}
-              >
-                {item.isDirectory ? (
-                  <FolderIcon
-                    size={18}
-                    color={getFileIconColor(item.name, "directory")}
-                  />
-                ) : (
-                  <FileIcon
-                    size={18}
-                    color={getFileIconColor(item.name, "file")}
-                  />
-                )}
-                <View style={{ flex: 1 }}>
-                  <Text className="text-sm" numberOfLines={1}>
-                    {item.name}
-                  </Text>
-                  <Text
-                    className="text-xs text-muted-foreground"
-                    numberOfLines={1}
-                  >
-                    {item.originalPath}
-                  </Text>
-                  <Text className="text-xs text-muted-foreground">
-                    {formatDate(item.deletedAt)}
-                    {item.isDirectory ? "" : ` | ${formatFileSize(item.size)}`}
-                  </Text>
-                </View>
-                <Pressable
-                  accessibilityRole="button"
-                  accessibilityLabel={t("fileManager.trashView.restore", {
-                    name: item.name,
-                  })}
-                  onPress={() => restore(item)}
-                  disabled={busyId === item.id}
-                  hitSlop={6}
-                  className="border border-border p-2 active:bg-muted/40"
-                >
-                  <RotateCcw size={15} color={color("foreground")} />
-                </Pressable>
-                <Pressable
-                  accessibilityRole="button"
-                  accessibilityLabel={t("fileManager.trashView.deleteForGood", {
-                    name: item.name,
-                  })}
-                  onPress={() => purge(item)}
-                  disabled={busyId === item.id}
-                  hitSlop={6}
-                  className="border border-destructive/40 p-2 active:bg-destructive/10"
-                >
-                  <Trash2 size={15} color={color("destructive")} />
-                </Pressable>
-              </View>
-            ))}
-          </View>
-        )}
-      </SheetBody>
+      {loading ? (
+        <LoadingState />
+      ) : items.length === 0 ? (
+        <EmptyState
+          icon={TrashIcon}
+          title={t("fileManager.trashView.trashIsEmpty")}
+        />
+      ) : (
+        items.map((item) => (
+          <ListRow
+            key={item.id}
+            dimmed={busyId === item.id}
+            leading={
+              <FileTypeIcon
+                type={item.isDirectory ? "directory" : "file"}
+                color={color(item.isDirectory ? "accent" : "fg-dim")}
+              />
+            }
+            title={item.name}
+            meta={[
+              item.originalPath,
+              formatDate(item.deletedAt),
+              item.isDirectory ? "" : formatFileSize(item.size),
+            ]
+              .filter(Boolean)
+              .join(" | ")}
+            menuLabel={t("fileManager.list.fileRow.moreFor", {
+              name: item.name,
+            })}
+            menu={[
+              {
+                id: "restore",
+                icon: SyncIcon,
+                label: t("fileManager.trashView.restore2"),
+                disabled: busyId === item.id,
+                onPress: () => void restore(item),
+              },
+              {
+                id: "delete",
+                separated: true,
+                destructive: true,
+                icon: TrashIcon,
+                label: t("fileManager.trashView.deleteForGood2"),
+                disabled: busyId === item.id,
+                onPress: () => void purge(item),
+              },
+            ]}
+          />
+        ))
+      )}
     </Sheet>
   );
 }

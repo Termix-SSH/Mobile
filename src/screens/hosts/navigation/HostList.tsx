@@ -1,25 +1,31 @@
 import { memo, useCallback, useMemo } from "react";
 import {
   FlatList,
-  Pressable,
   View,
   type ListRenderItem,
   type RefreshControlProps,
 } from "react-native";
-import DraggableFlatList, {
-  type RenderItemParams,
-} from "react-native-draggable-flatlist";
-import { ChevronRight, Folder as FolderIcon } from "lucide-react-native";
+import { type RenderItemParams } from "react-native-draggable-flatlist";
+import { DragList } from "@/ui/DragList";
+import {
+  ChevronDownIcon,
+  ChevronRightIcon,
+  FileDirectoryFillIcon,
+  FileDirectoryIcon,
+} from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
+import { SPACE } from "@/constants/tokens";
 import { useHostBadges, useHostRowData } from "@/core/features";
 import { useHostListPrefs } from "@/core/host-list-prefs";
 import { useUiPrefs } from "@/core/ui-prefs";
 import type { SSHHost } from "@/types";
-import { Text } from "@/ui";
+import { NavRow } from "@/ui";
 import Host, { type HostMetrics } from "./Host";
 import {
   folderCountMap,
+  folderLabel,
   reorderInFolder,
+  stepInFolder,
   type GetHostStatus,
   type HostListRow,
 } from "./hostTree";
@@ -27,62 +33,40 @@ import { t } from "@/i18n";
 
 const FolderRow = memo(function FolderRow({
   row,
-  striped,
   total,
   online,
   onToggle,
 }: {
   row: Extract<HostListRow, { kind: "folder" }>;
-  striped: boolean;
   total: number;
   online: number;
   onToggle: (path: string) => void;
 }) {
   const color = useThemeColor();
-  const muted = color("muted-foreground");
-  const accent = color("accent-brand");
   const { node, open } = row;
+  const FolderShape = node.color ? FileDirectoryFillIcon : FileDirectoryIcon;
+  const Chevron = open ? ChevronDownIcon : ChevronRightIcon;
   return (
-    <Pressable
+    <NavRow
+      group
+      depth={row.depth}
+      label={folderLabel(node.name)}
+      note={online > 0 ? `${online}/${total}` : `0/${total}`}
+      icon={
+        <View className="flex-row items-center gap-1">
+          <Chevron color={color("fg-dim")} />
+          <FolderShape
+            color={node.color ?? color(open ? "accent" : "fg-dim")}
+          />
+        </View>
+      }
       onPress={() => onToggle(node.path)}
-      accessibilityRole="button"
       accessibilityLabel={t("hosts.navigation.hostList.folderHosts", {
-        name: node.name,
+        name: folderLabel(node.name),
         total,
       })}
       accessibilityState={{ expanded: open }}
-      style={{ marginLeft: row.depth * 14 }}
-      className={`flex-row items-center gap-2 px-2 py-2 hover:bg-muted/30 active:bg-muted/40 ${
-        striped ? "bg-muted/20" : ""
-      }`}
-    >
-      <View
-        style={{ transform: [{ rotate: open ? "90deg" : "0deg" }] }}
-        className="shrink-0"
-      >
-        <ChevronRight size={13} color={color("muted-foreground", 0.6)} />
-      </View>
-      <FolderIcon
-        size={14}
-        color={node.color ?? (open ? accent : muted)}
-        fill={node.color ? node.color : "transparent"}
-      />
-      <Text
-        weight="bold"
-        className="flex-1 text-[13px] text-foreground/80"
-        numberOfLines={1}
-      >
-        {node.name}
-      </Text>
-      <Text className="text-[10px]">
-        {online > 0 ? (
-          <Text className="text-[10px] text-accent-text" weight="bold">
-            {online}
-          </Text>
-        ) : null}
-        <Text className="text-[10px] text-muted-foreground">/{total}</Text>
-      </Text>
-    </Pressable>
+    />
   );
 });
 
@@ -99,7 +83,7 @@ export function HostList({
   onToggleFolder,
   onToggleHost,
   onHostPress,
-  onHostLongPress,
+  onHostMenu,
   selecting,
   selected,
   reorder,
@@ -116,7 +100,8 @@ export function HostList({
   /** Shows or hides a host's sub-hosts. */
   onToggleHost: (hostId: number) => void;
   onHostPress: (host: SSHHost) => void;
-  onHostLongPress: (host: SSHHost) => void;
+  /** The row's button, a long press or a right click. */
+  onHostMenu: (host: SSHHost) => void;
   selecting: boolean;
   selected: Set<number>;
   reorder: boolean;
@@ -143,14 +128,12 @@ export function HostList({
   );
 
   const renderRow = useCallback(
-    (item: HostListRow, index: number, drag?: () => void, isActive = false) => {
-      const striped = index % 2 === 1;
+    (item: HostListRow, drag?: () => void, isActive = false) => {
       if (item.kind === "folder") {
         const c = counts.get(item.node.path);
         return (
           <FolderRow
             row={item}
-            striped={striped}
             total={c?.total ?? 0}
             online={c?.online ?? 0}
             onToggle={onToggleFolder}
@@ -165,12 +148,20 @@ export function HostList({
           metrics={getHostMetrics(item.host.id)}
           prefs={prefs}
           compact={compact}
-          striped={striped}
           onPress={onHostPress}
-          onLongPress={selecting || reorder ? undefined : onHostLongPress}
+          onMenu={selecting || reorder ? undefined : onHostMenu}
           selecting={selecting}
           selected={selected.has(item.host.id)}
           onDrag={reorder ? drag : undefined}
+          onStep={
+            reorder
+              ? (by) => {
+                  const positions = stepInFolder(rows, item.key, by);
+                  if (positions) onReorder(positions);
+                  else onRefusedDrop();
+                }
+              : undefined
+          }
           dragging={isActive}
           badges={badges}
           rowData={rowData}
@@ -187,24 +178,27 @@ export function HostList({
       counts,
       getHostMetrics,
       getHostStatus,
-      onHostLongPress,
+      onHostMenu,
       onHostPress,
       onToggleFolder,
       onToggleHost,
       prefs,
       reorder,
+      rows,
+      onReorder,
+      onRefusedDrop,
       selected,
       selecting,
     ],
   );
 
   const renderDraggable = useCallback(
-    ({ item, drag, isActive, getIndex }: RenderItemParams<HostListRow>) =>
-      renderRow(item, getIndex() ?? 0, drag, isActive),
+    ({ item, drag, isActive }: RenderItemParams<HostListRow>) =>
+      renderRow(item, drag, isActive),
     [renderRow],
   );
   const renderItem = useCallback<ListRenderItem<HostListRow>>(
-    ({ item, index }) => renderRow(item, index),
+    ({ item }) => renderRow(item),
     [renderRow],
   );
 
@@ -216,7 +210,7 @@ export function HostList({
         keyExtractor={keyOf}
         renderItem={renderItem}
         style={{ flex: 1 }}
-        contentContainerStyle={{ paddingHorizontal: 12, paddingBottom: 96 }}
+        contentContainerStyle={{ paddingBottom: SPACE[6] * 3 }}
         showsVerticalScrollIndicator={false}
         refreshControl={refreshControl}
         ListHeaderComponent={header}
@@ -229,12 +223,12 @@ export function HostList({
   }
 
   return (
-    <DraggableFlatList
+    <DragList
       data={rows}
       keyExtractor={keyOf}
       renderItem={renderDraggable}
       containerStyle={{ flex: 1 }}
-      contentContainerStyle={{ paddingHorizontal: 12, paddingBottom: 96 }}
+      contentContainerStyle={{ paddingBottom: SPACE[6] * 3 }}
       showsVerticalScrollIndicator={false}
 
       ListHeaderComponent={header}

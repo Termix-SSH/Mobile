@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { View } from "react-native";
 import { Sheet, SheetBody } from "./Sheet";
 import { Button } from "./Button";
-import { Input } from "./Input";
+import { Input, PasswordInput } from "./Input";
 import { t } from "@/i18n";
 
 /** Asks for one line of text, like core's pane prompt. */
@@ -12,7 +12,7 @@ export function PromptSheet({
   description,
   placeholder,
   defaultValue = "",
-  confirmLabel = "Save",
+  confirmLabel = t("ui.promptSheet.save"),
   secureTextEntry,
   loading,
   validate,
@@ -43,6 +43,7 @@ export function PromptSheet({
     if (valid && !loading) onSubmit(value);
   };
 
+  const Box = secureTextEntry ? PasswordInput : Input;
   return (
     <Sheet
       visible={visible}
@@ -51,7 +52,7 @@ export function PromptSheet({
       description={description}
       footer={
         <View className="flex-row gap-2">
-          <Button variant="muted" className="flex-1" onPress={onCancel}>
+          <Button variant="normal" className="flex-1" onPress={onCancel}>
             {t("ui.promptSheet.cancel")}
           </Button>
           <Button
@@ -66,11 +67,11 @@ export function PromptSheet({
       }
     >
       <SheetBody>
-        <Input
+        <Box
           value={value}
           onChangeText={setValue}
           placeholder={placeholder}
-          secureTextEntry={secureTextEntry}
+          accessibilityLabel={title}
           autoFocus
           autoCapitalize="none"
           autoCorrect={false}

@@ -156,6 +156,26 @@ function subDir(root: Directory, parts: string[]): Directory {
 }
 
 /**
+ * Copies `source` into a picked folder as `name`. The target has to be the
+ * folder: Android's copy deletes an existing target file and then fails.
+ */
+async function copyInto(dir: Directory, source: File, name: string) {
+  if (name === source.name) {
+    await source.copy(dir);
+    return;
+  }
+  const staging = new Directory(Paths.cache, "termix-save", `${Date.now()}`);
+  staging.create({ intermediates: true, idempotent: true });
+  try {
+    const staged = new File(staging, name);
+    await source.copy(staged);
+    await staged.copy(dir);
+  } finally {
+    staging.delete();
+  }
+}
+
+/**
  * Android: copies downloaded files into a folder the user picked once (any
  * folder, SD card or cloud app), keeping their folder layout. Returns how many
  * were saved, or null when no folder was picked.
@@ -170,15 +190,12 @@ export async function saveToFolder(
   for (const item of files) {
     const source = new File(fileUri(item.path));
     const dir = subDir(root, item.relative.map(safeName));
-    const taken = new Set(
-      dir
-        .list()
-        .filter((e) => e instanceof File)
-        .map((e) => e.name),
+    const taken = new Set(dir.list().map((e) => e.name));
+    await copyInto(
+      dir,
+      source,
+      freeName(source.name, (n) => taken.has(n)),
     );
-    const name = freeName(source.name, (n) => taken.has(n));
-    const target = dir.createFile(name, mimeFor(name));
-    await source.copy(target, { overwrite: true });
     saved++;
   }
   return saved;

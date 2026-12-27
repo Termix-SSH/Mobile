@@ -76,14 +76,14 @@ function hostStatus(
   return status === "online" || status === "offline" ? status : "unknown";
 }
 
-function hostDisplayName(host: SSHHost): string {
+export function hostDisplayName(host: SSHHost): string {
   const name = (host.name ?? "").trim();
   if (name) return name;
   const ip = (host.ip ?? "").trim();
   return ip || `Host ${host.id}`;
 }
 
-function hostSubtitle(host: SSHHost, showAddresses: boolean): string {
+export function hostSubtitle(host: SSHHost, showAddresses: boolean): string {
   // Empty rather than a "Hidden" placeholder: tiles fall back to the folder
   // name, which reads better than a column of identical labels.
   if (!showAddresses) return "";

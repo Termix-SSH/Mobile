@@ -1,5 +1,7 @@
 import { FeatureRegistry } from "@/core/features/registry";
+import { parseServerPlugins } from "@/core/api/compat/server-features";
 import { BUILT_IN_FEATURES, registerBuiltInFeatures } from "@/features";
+import { wakeOnLan } from "../helpers/plugin-lists";
 
 function registry() {
   const r = new FeatureRegistry();
@@ -33,6 +35,7 @@ test("every session type is owned by exactly one feature", () => {
       "docker",
       "filemanager",
       "remoteDesktop",
+      "remotefiles",
       "services",
       "stats",
       "telnet",
@@ -68,11 +71,15 @@ test("host actions keep the old order", () => {
   expect(ids("manage")).toEqual([
     "wake-on-lan.wake",
     "host-access",
+    "session-recording.host",
     "share-host",
   ]);
   expect(ids("connect")).toEqual([
     "terminal.open",
     "file-manager.open",
+    "file-manager.ftp.open",
+    "file-manager.webdav.open",
+    "file-manager.smb.open",
     "docker.open",
     "services.open",
     "tunnels.open",
@@ -87,7 +94,14 @@ test("host editor switches keep the old order and features add sections", () => 
   const toggles = registry().hostToggles(legacyServer);
   expect(
     toggles.filter((t) => t.group === "protocol").map((t) => t.key),
-  ).toEqual(["enableRdp", "enableVnc", "enableTelnet"]);
+  ).toEqual([
+    "enableRdp",
+    "enableVnc",
+    "enableTelnet",
+    "enableFtp",
+    "enableWebdav",
+    "enableSmb",
+  ]);
   expect(
     toggles.filter((t) => t.group === "feature").map((t) => t.key),
   ).toEqual([
@@ -113,8 +127,29 @@ test("host editor switches keep the old order and features add sections", () => 
   );
 });
 
-test("Tailscale discovery is off on older servers", () => {
-  expect(registry().hasCapability("hosts.discovery", legacyServer)).toBe(false);
+test("a server's plugin sends its own MAC address field, the app has it elsewhere", () => {
+  const ids = (ctx: any) =>
+    registry()
+      .hostEditorSections(ctx)
+      .map((s) => s.id);
+  const local = { account: { id: "local", kind: "local" }, client: null };
+  const server = {
+    account: { id: "s", kind: "server" },
+    client: {
+      supports: () => true,
+      isPluginApi: () => true,
+      serverPlugins: parseServerPlugins([wakeOnLan]),
+    },
+  };
+  expect(ids(local)).toContain("wake-on-lan");
+  expect(ids(server)).not.toContain("wake-on-lan");
+  expect(ids(server)).toContain("plugin:wake-on-lan");
+});
+
+test("services only run over the phone's SSH", () => {
+  const r = registry();
+  expect(r.sessionNeeds("services")).toEqual([["exec"]]);
+  expect(r.sessionTabForServerType("service-manager")).toBeNull();
 });
 
 test("This device gets the features that run on the phone, and no server only ones", () => {
@@ -126,6 +161,9 @@ test("This device gets the features that run on the phone, and no server only on
   expect(r.available(ctx).map((f) => f.id)).toEqual([
     "terminal",
     "file-manager",
+    "file-manager.ftp",
+    "file-manager.webdav",
+    "file-manager.smb",
     "docker",
     "service-manager",
     "tunnels",
@@ -139,7 +177,7 @@ test("This device gets the features that run on the phone, and no server only on
     "host-defaults",
     "host-transfer",
   ]);
-  expect(r.keyboardTabs(ctx).map((t) => t.id)).toEqual(["snippets", "history"]);
+  expect(r.sideLists(ctx).map((t) => t.id)).toEqual(["snippets", "history"]);
   expect(r.canOpen("terminal", {}, ctx)).toBe(true);
   expect(r.canOpen("filemanager", {}, ctx)).toBe(true);
   expect(r.canOpen("docker", {}, ctx)).toBe(true);
@@ -184,7 +222,7 @@ test("files work over SFTP or the server, and sit beside terminals", () => {
   );
 });
 
-test("terminal tabs get find, tmux, key rows, and a share link through the server", () => {
+test("terminal tabs get find, tmux, and key rows, on the phone or through the server", () => {
   const r = registry();
   const server = {
     account: { id: "s", kind: "server" } as any,
@@ -203,7 +241,6 @@ test("terminal tabs get find, tmux, key rows, and a share link through the serve
     "terminal.tmuxWindows",
     "terminal.connectionLog",
     "terminal.keyRows",
-    "session-sharing.link",
   ]);
   expect(
     r

@@ -1,11 +1,12 @@
 import {
   checkNeeds,
-  originInputs,
   planConnection,
   planFor,
   type ConnectionOrigin,
   type ConnectionPlan,
+  type LoginHost,
   type NeedsResult,
+  type ServerOnly,
 } from "@/core/transport";
 import { accounts } from "@/core/accounts";
 import { features } from "./registry";
@@ -14,6 +15,8 @@ import { t as tr } from "@/i18n";
 
 export interface OpenCheck extends NeedsResult {
   plan: ConnectionPlan;
+  /** The server is used because the phone can't sign in to this host. */
+  serverOnly?: ServerOnly;
 }
 
 /**
@@ -22,16 +25,26 @@ export interface OpenCheck extends NeedsResult {
  */
 export async function checkOpen(
   accountId: string | null,
-  host: { id: number; connectFrom?: string },
+  host: LoginHost & { connectFrom?: string },
   isSsh: boolean,
   type: string,
   origin?: ConnectionOrigin,
 ): Promise<OpenCheck> {
-  const deviceOk = isSsh || !!features.sessionTab(type)?.dialsDirectly;
-  const plan = await planFor(accountId, host, deviceOk, origin);
-  const inputs = originInputs(accountId, deviceOk);
+  const tab = features.sessionTab(type);
+  const direct = !!tab?.dialsDirectly;
+  const only = tab?.throughServer;
+  const { inputs, ...plan } = await planFor(
+    accountId,
+    host,
+    !only && (isSsh || direct),
+    only ? "server" : origin,
+    !direct && !only,
+  );
+  if (only && inputs.accountKind === "local") {
+    return { attempts: [], blocked: { reason: only }, plan };
+  }
   const title = features.sessionFeature(type)?.title ?? "This";
-  const relayRequires = features.sessionTab(type)?.relayRequires;
+  const relayRequires = tab?.relayRequires;
   const client =
     relayRequires && inputs.accountKind === "server"
       ? accounts.client(accountId ?? accounts.active().id)
@@ -44,7 +57,7 @@ export async function checkOpen(
     (o) => planConnection(o, inputs),
     { relayOk },
   );
-  return { ...result, plan };
+  return { ...result, plan, serverOnly: plan.serverOnly };
 }
 
 /**

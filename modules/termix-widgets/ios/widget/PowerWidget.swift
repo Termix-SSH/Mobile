@@ -221,10 +221,10 @@ import WidgetKit
 
     private var statusColor: Color {
       switch entry.status {
-      case .online: return Theme.online
-      case .offline, .failed: return Theme.offline
+      case .online: return Theme.ok
+      case .offline, .failed: return Theme.error
       case .waking, .stopping: return accent
-      case .unknown: return Theme.unknown
+      case .unknown: return Theme.dim
       }
     }
 
@@ -258,29 +258,27 @@ import WidgetKit
     private func content(_ device: PowerDevice) -> some View {
       VStack(alignment: .leading, spacing: 0) {
         HStack(spacing: 6) {
-          Rectangle().fill(accent).frame(width: 3, height: 11)
-          Text("POWER")
-            .font(Theme.label(9))
-            .tracking(1.4)
-            .foregroundColor(Theme.textPrimary)
+          Text("Power")
+            .font(Theme.text(9, weight: .semibold))
+            .foregroundColor(Theme.fg)
           Spacer(minLength: 4)
           Image(systemName: "power")
             .font(.system(size: 13, weight: .bold))
-            .foregroundColor(entry.armed ? Theme.offline : statusColor)
+            .foregroundColor(entry.armed ? Theme.error : statusColor)
         }
 
         Spacer(minLength: 6)
 
         Text(device.name)
-          .font(Theme.mono(15, weight: .bold))
-          .foregroundColor(Theme.textPrimary)
+          .font(Theme.text(15, weight: .bold))
+          .foregroundColor(Theme.fg)
           .lineLimit(2)
           .minimumScaleFactor(0.7)
 
         if !device.address.isEmpty {
           Text(device.address)
             .font(Theme.mono(10))
-            .foregroundColor(Theme.textTertiary)
+            .foregroundColor(Theme.dim)
             .lineLimit(1)
             .padding(.top, 2)
         }
@@ -288,8 +286,7 @@ import WidgetKit
         HStack(spacing: 5) {
           Circle().fill(statusColor).frame(width: 7, height: 7)
           Text(entry.status.label)
-            .font(Theme.label(10))
-            .tracking(0.9)
+            .font(Theme.text(10, weight: .semibold))
             .foregroundColor(statusColor)
             .lineLimit(1)
         }
@@ -298,8 +295,8 @@ import WidgetKit
         Spacer(minLength: 4)
 
         Text(hint)
-          .font(Theme.mono(9, weight: .medium))
-          .foregroundColor(entry.armed || entry.notice != nil ? Theme.offline : Theme.textSecondary)
+          .font(Theme.text(9, weight: .medium))
+          .foregroundColor(entry.armed || entry.notice != nil ? Theme.error : Theme.dim)
           .lineLimit(2)
           .minimumScaleFactor(0.8)
       }
@@ -312,19 +309,17 @@ import WidgetKit
     private var empty: some View {
       VStack(alignment: .leading, spacing: 6) {
         HStack(spacing: 6) {
-          Rectangle().fill(accent).frame(width: 3, height: 11)
-          Text("POWER")
-            .font(Theme.label(9))
-            .tracking(1.4)
-            .foregroundColor(Theme.textPrimary)
+          Text("Power")
+            .font(Theme.text(9, weight: .semibold))
+            .foregroundColor(Theme.fg)
         }
         Spacer(minLength: 4)
         Text("No machine")
-          .font(Theme.mono(13, weight: .bold))
-          .foregroundColor(Theme.textPrimary)
+          .font(Theme.text(13, weight: .bold))
+          .foregroundColor(Theme.fg)
         Text("Turn on Power for a host, open Termix, then edit this widget.")
-          .font(Theme.mono(9))
-          .foregroundColor(Theme.textTertiary)
+          .font(Theme.text(9))
+          .foregroundColor(Theme.dim)
           .lineLimit(4)
       }
       .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)

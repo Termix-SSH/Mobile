@@ -1,31 +1,36 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Pressable, type TextInput, View } from "react-native";
-import DraggableFlatList, {
-  ScaleDecorator,
-  type RenderItemParams,
-} from "react-native-draggable-flatlist";
+import { type TextInput, View } from "react-native";
+import { type RenderItemParams } from "react-native-draggable-flatlist";
+import { DragList } from "@/ui/DragList";
 import {
-  ArrowLeft,
-  Check,
-  ChevronRight,
-  GripVertical,
-  Pencil,
-  Plus,
-  Trash2,
-  X,
-} from "lucide-react-native";
+  CheckIcon,
+  GrabberIcon,
+  PencilIcon,
+  ChevronUpIcon,
+  ChevronDownIcon,
+  TrashIcon,
+  XIcon,
+} from "@/ui/icons";
 import {
+  AddButton,
+  BackButton,
   Button,
+  Card,
   ChoiceRow,
+  Field,
+  IconButton,
   Input,
+  KeyCap,
   Label,
+  ListRow,
+  Pane,
+  Segmented,
   Sheet,
   SheetBody,
   Tabs,
   Text,
   useConfirm,
 } from "@/ui";
-import { useThemeColor } from "@/contexts/ThemeContext";
 import {
   addGroup,
   addKey,
@@ -50,14 +55,17 @@ const PREFIXES = ["b", "a", "s", "q", "x", "space"].map((v) => ({
 
 function paletteSection(key: KeyDef): string {
   const { action, id } = key;
-  if (action.type === "tmux" || id.startsWith("tmux")) return "tmux";
-  if (action.type === "modifier") return "Modifiers";
-  if (action.type === "ctrl") return "Ctrl";
-  if (action.type === "command") return "Actions";
-  if (action.type === "key" && /^F\d+$/.test(action.name)) return "Function";
-  if (action.type === "key") return "Keys";
-  if (action.type === "text") return "Symbols";
-  return "Other";
+  const section = (() => {
+    if (action.type === "tmux" || id.startsWith("tmux")) return "tmux";
+    if (action.type === "modifier") return "modifiers";
+    if (action.type === "ctrl") return "ctrl";
+    if (action.type === "command") return "actions";
+    if (action.type === "key" && /^F\d+$/.test(action.name)) return "function";
+    if (action.type === "key") return "keys";
+    if (action.type === "text") return "symbols";
+    return "other";
+  })();
+  return t(`terminal.keys.keyLayoutEditor.sections.${section}`);
 }
 
 type Level =
@@ -81,7 +89,6 @@ function NameField({
   onSubmit: (value: string) => void;
   onCancel: () => void;
 }) {
-  const color = useThemeColor();
   const [value, setValue] = useState(initial);
   const input = useRef<TextInput>(null);
   useEffect(() => {
@@ -92,32 +99,48 @@ function NameField({
     if (value.trim()) onSubmit(value.trim());
   };
   return (
-    <View className="flex-row items-center gap-2 border-b border-border bg-card px-3 py-2">
+    <Pane
+      edge="bottom"
+      tone="frame"
+      className="flex-row items-center gap-2 px-3 py-2"
+    >
       <Input
         ref={input}
         containerClassName="flex-1"
         value={value}
         onChangeText={setValue}
         placeholder={placeholder}
+        accessibilityLabel={placeholder}
         autoCorrect={false}
         returnKeyType="done"
         onSubmitEditing={submit}
       />
-      <Button
-        size="icon-field"
-        accessibilityLabel={confirmLabel}
+      <IconButton
+        variant="primary"
+        icon={CheckIcon}
+        label={confirmLabel}
         disabled={!value.trim()}
         onPress={submit}
-        icon={<Check size={16} />}
       />
-      <Button
-        size="icon-field"
-        variant="muted"
-        accessibilityLabel={t("terminal.keys.keyLayoutEditor.cancel")}
+      <IconButton
+        icon={XIcon}
+        label={t("terminal.keys.keyLayoutEditor.cancel")}
         onPress={onCancel}
-        icon={<X size={16} color={color("muted-foreground")} />}
       />
-    </View>
+    </Pane>
+  );
+}
+
+/** Hold and drag to move a row. */
+function Grip({ drag }: { drag: () => void }) {
+  return (
+    <IconButton
+      className="-ml-2"
+      icon={GrabberIcon}
+      label={t("terminal.keys.keyLayoutEditor.dragToReorder")}
+      onLongPress={drag}
+      delayLongPress={150}
+    />
   );
 }
 
@@ -136,7 +159,6 @@ export function KeyLayoutEditor({
   onReset: () => void;
   resetLabel?: string;
 }) {
-  const color = useThemeColor();
   const confirm = useConfirm();
   const [wanted, setLevel] = useState<Level>({ kind: "rows" });
   const [renaming, setRenaming] = useState<Renaming>(null);
@@ -158,65 +180,123 @@ export function KeyLayoutEditor({
       ? { kind: "groups", rowId: row.id }
       : wanted;
 
-  const remove = async (what: string, run: () => void) => {
+  const remove = async (title: string, run: () => void) => {
     const ok = await confirm({
-      title: t("terminal.keys.keyLayoutEditor.remove", { what }),
+      title,
       confirmLabel: t("terminal.keys.keyLayoutEditor.remove2"),
     });
     if (ok) run();
   };
 
-  const Grip = ({ drag }: { drag: () => void }) => (
-    <Pressable
-      onLongPress={drag}
-      delayLongPress={150}
-      accessibilityLabel={t("terminal.keys.keyLayoutEditor.dragToReorder")}
-      className="h-11 w-10 items-center justify-center"
-    >
-      <GripVertical size={16} color={color("muted-foreground")} />
-    </Pressable>
-  );
+  /** The same as dragging the grip one place. */
+  const moveItems = (
+    index: number,
+    count: number,
+    move: (from: number, to: number) => void,
+  ) => [
+    {
+      id: "up",
+      label: t("terminal.keys.keyLayoutEditor.moveUp"),
+      icon: ChevronUpIcon,
+      disabled: index === 0,
+      onPress: () => move(index, index - 1),
+    },
+    {
+      id: "down",
+      label: t("terminal.keys.keyLayoutEditor.moveDown"),
+      icon: ChevronDownIcon,
+      disabled: index === count - 1,
+      onPress: () => move(index, index + 1),
+    },
+  ];
+  const moveRow = (from: number, to: number) =>
+    onChange(setRows(layout, reorder(layout.rows, from, to)));
+  const moveGroup = (from: number, to: number) =>
+    row &&
+    onChange(
+      updateRow(layout, row.id, (r) => ({
+        ...r,
+        groups: reorder(r.groups, from, to),
+      })),
+    );
+  const moveKey = (from: number, to: number) =>
+    row &&
+    group &&
+    onChange(
+      updateGroup(layout, row.id, group.id, (g) => ({
+        ...g,
+        keys: reorder(g.keys, from, to),
+      })),
+    );
 
-  const IconButton = ({
-    icon,
-    label,
-    onPress,
-  }: {
-    icon: React.ReactNode;
-    label: string;
-    onPress: () => void;
-  }) => (
-    <Pressable
-      onPress={onPress}
-      hitSlop={6}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      className="h-11 w-10 items-center justify-center"
-    >
-      {icon}
-    </Pressable>
-  );
+  const rowMenu = (kind: "row" | "group", id: string, name: string) => [
+    {
+      id: "rename",
+      label: t("terminal.keys.keyLayoutEditor.rename"),
+      icon: PencilIcon,
+      onPress: () => setRenaming({ kind, id, value: name }),
+    },
+    ...(kind === "row"
+      ? moveItems(
+          layout.rows.findIndex((r) => r.id === id),
+          layout.rows.length,
+          moveRow,
+        )
+      : moveItems(
+          row?.groups.findIndex((g) => g.id === id) ?? 0,
+          row?.groups.length ?? 0,
+          moveGroup,
+        )),
+    {
+      id: "remove",
+      label: t("terminal.keys.keyLayoutEditor.remove2"),
+      icon: TrashIcon,
+      destructive: true,
+      onPress: () =>
+        void remove(
+          t(
+            kind === "row"
+              ? "terminal.keys.keyLayoutEditor.removeRow"
+              : "terminal.keys.keyLayoutEditor.removeGroup",
+            { name },
+          ),
+          () =>
+            onChange(
+              kind === "row"
+                ? updateRow(layout, id, () => null)
+                : updateGroup(layout, row!.id, id, () => null),
+            ),
+        ),
+    },
+  ];
 
   const header =
     level.kind === "rows" ? null : (
-      <Pressable
-        onPress={() =>
-          setLevel(
-            level.kind === "keys"
-              ? { kind: "groups", rowId: level.rowId }
-              : { kind: "rows" },
-          )
-        }
-        accessibilityRole="button"
-        className="min-h-11 flex-row items-center gap-2 border-b border-border px-3"
+      <Pane
+        edge="bottom"
+        tone="frame"
+        className="min-h-touch flex-row items-center gap-1 px-1"
       >
-        <ArrowLeft size={16} color={color("foreground")} />
-        <Text weight="medium" className="text-row text-foreground">
+        <BackButton
+          onPress={() =>
+            setLevel(
+              level.kind === "keys"
+                ? { kind: "groups", rowId: level.rowId }
+                : { kind: "rows" },
+            )
+          }
+        />
+        <Text
+          weight="strong"
+          numberOfLines={1}
+          accessibilityRole="header"
+          className="shrink text-normal"
+        >
           {level.kind === "keys"
             ? `${row?.label} | ${group?.label}`
             : row?.label}
         </Text>
-      </Pressable>
+      </Pane>
     );
 
   const addKind = level.kind === "rows" ? "row" : "group";
@@ -241,29 +321,21 @@ export function KeyLayoutEditor({
           }}
         />
       ) : null}
-      <View className="gap-3 p-3">
+      <View className="items-start gap-3 p-3">
         {level.kind === "keys" ? (
-          <Button
-            variant="muted"
-            icon={<Plus size={14} />}
-            onPress={() => setPicking(true)}
-          >
+          <AddButton variant="normal" onPress={() => setPicking(true)}>
             {t("terminal.keys.keyLayoutEditor.addKey")}
-          </Button>
+          </AddButton>
         ) : !adding ? (
-          <Button
-            variant="muted"
-            icon={<Plus size={14} />}
-            onPress={() => setAdding(addKind)}
-          >
+          <AddButton variant="normal" onPress={() => setAdding(addKind)}>
             {level.kind === "rows"
               ? t("terminal.keys.keyLayoutEditor.addRow")
               : t("terminal.keys.keyLayoutEditor.addGroup")}
-          </Button>
+          </AddButton>
         ) : null}
         {level.kind === "rows" ? (
           <>
-            <View className="border-y border-border">
+            <Card className="self-stretch px-3">
               <ChoiceRow
                 label={t("terminal.keys.keyLayoutEditor.tmuxPrefix")}
                 value={layout.tmuxPrefix === " " ? "space" : layout.tmuxPrefix}
@@ -273,8 +345,8 @@ export function KeyLayoutEditor({
                 }
                 last
               />
-            </View>
-            <Button variant="ghost" onPress={onReset}>
+            </Card>
+            <Button variant="normal" onPress={onReset}>
               {resetLabel}
             </Button>
           </>
@@ -313,42 +385,16 @@ export function KeyLayoutEditor({
     isActive,
   }: RenderItemParams<KeyLayout["rows"][number]>) =>
     renameField("row", item.id) ?? (
-      <ScaleDecorator>
-        <View
-          className={`flex-row items-center border-b border-border ${isActive ? "bg-muted" : "bg-card"}`}
-        >
-          <Grip drag={drag} />
-          <Pressable
-            className="min-h-11 flex-1 justify-center"
-            onPress={() => setLevel({ kind: "groups", rowId: item.id })}
-          >
-            <Text className="text-row text-foreground">{item.label}</Text>
-            <Text className="text-meta text-muted-foreground">
-              {t("terminal.keys.keyLayoutEditor.keys", {
-                value: item.groups.reduce((n, g) => n + g.keys.length, 0),
-              })}
-            </Text>
-          </Pressable>
-          <IconButton
-            label={t("terminal.keys.keyLayoutEditor.rename")}
-            icon={<Pencil size={14} color={color("muted-foreground")} />}
-            onPress={() =>
-              setRenaming({ kind: "row", id: item.id, value: item.label })
-            }
-          />
-          <IconButton
-            label={t("terminal.keys.keyLayoutEditor.remove2")}
-            icon={<Trash2 size={14} color={color("destructive")} />}
-            onPress={() =>
-              remove(`the ${item.label} row`, () =>
-                onChange(updateRow(layout, item.id, () => null)),
-              )
-            }
-          />
-          <ChevronRight size={14} color={color("muted-foreground")} />
-          <View className="w-2" />
-        </View>
-      </ScaleDecorator>
+      <ListRow
+        selected={isActive}
+        leading={<Grip drag={drag} />}
+        title={item.label}
+        meta={t("terminal.keys.keyLayoutEditor.keys", {
+          value: item.groups.reduce((n, g) => n + g.keys.length, 0),
+        })}
+        menu={rowMenu("row", item.id, item.label)}
+        onPress={() => setLevel({ kind: "groups", rowId: item.id })}
+      />
     );
 
   const groupItem = ({
@@ -357,44 +403,19 @@ export function KeyLayoutEditor({
     isActive,
   }: RenderItemParams<KeyLayout["rows"][number]["groups"][number]>) =>
     renameField("group", item.id) ?? (
-      <ScaleDecorator>
-        <View
-          className={`flex-row items-center border-b border-border ${isActive ? "bg-muted" : "bg-card"}`}
-        >
-          <Grip drag={drag} />
-          <Pressable
-            className="min-h-11 flex-1 justify-center"
-            onPress={() =>
-              row && setLevel({ kind: "keys", rowId: row.id, groupId: item.id })
-            }
-          >
-            <Text className="text-row text-foreground">{item.label}</Text>
-            <Text className="text-meta text-muted-foreground" numberOfLines={1}>
-              {item.keys.map((k) => k.label).join("  ") ||
-                t("terminal.keys.keyLayoutEditor.noKeys")}
-            </Text>
-          </Pressable>
-          <IconButton
-            label={t("terminal.keys.keyLayoutEditor.rename")}
-            icon={<Pencil size={14} color={color("muted-foreground")} />}
-            onPress={() =>
-              setRenaming({ kind: "group", id: item.id, value: item.label })
-            }
-          />
-          <IconButton
-            label={t("terminal.keys.keyLayoutEditor.remove2")}
-            icon={<Trash2 size={14} color={color("destructive")} />}
-            onPress={() =>
-              row &&
-              remove(`the ${item.label} group`, () =>
-                onChange(updateGroup(layout, row.id, item.id, () => null)),
-              )
-            }
-          />
-          <ChevronRight size={14} color={color("muted-foreground")} />
-          <View className="w-2" />
-        </View>
-      </ScaleDecorator>
+      <ListRow
+        selected={isActive}
+        leading={<Grip drag={drag} />}
+        title={item.label}
+        meta={
+          item.keys.map((k) => k.label).join("  ") ||
+          t("terminal.keys.keyLayoutEditor.noKeys")
+        }
+        menu={rowMenu("group", item.id, item.label)}
+        onPress={() =>
+          row && setLevel({ kind: "keys", rowId: row.id, groupId: item.id })
+        }
+      />
     );
 
   const keyItem = ({
@@ -403,29 +424,26 @@ export function KeyLayoutEditor({
     isActive,
     getIndex,
   }: RenderItemParams<KeyDef>) => (
-    <ScaleDecorator>
-      <View
-        className={`flex-row items-center border-b border-border ${isActive ? "bg-muted" : "bg-card"}`}
-      >
-        <Grip drag={drag} />
-        <View className="min-h-11 flex-1 flex-row items-center gap-2.5">
-          <View className="min-w-9 items-center border border-border bg-muted px-2 py-1">
-            <Text weight="medium" className="text-xs text-foreground">
-              {item.label}
-            </Text>
-          </View>
-          <Text
-            className="flex-1 text-meta text-muted-foreground"
-            numberOfLines={1}
-          >
-            {describeAction(item.action)}
-          </Text>
+    <ListRow
+      selected={isActive}
+      leading={<Grip drag={drag} />}
+      title={
+        <View pointerEvents="none">
+          <KeyCap size="small" label={item.label} accessible={false} />
         </View>
+      }
+      badges={
+        <Text className="shrink text-small text-fg-dim" numberOfLines={1}>
+          {describeAction(item.action)}
+        </Text>
+      }
+      menu={moveItems(getIndex() ?? 0, group?.keys.length ?? 0, moveKey)}
+      end={
         <IconButton
+          icon={TrashIcon}
           label={t("terminal.keys.keyLayoutEditor.remove3", {
             label: item.label,
           })}
-          icon={<Trash2 size={14} color={color("destructive")} />}
           onPress={() =>
             row &&
             group &&
@@ -437,51 +455,35 @@ export function KeyLayoutEditor({
             )
           }
         />
-      </View>
-    </ScaleDecorator>
+      }
+    />
   );
 
   const list =
     level.kind === "rows" ? (
-      <DraggableFlatList
+      <DragList
         data={layout.rows}
         keyExtractor={(r) => r.id}
         renderItem={rowItem}
         extraData={renaming}
-        onDragEnd={({ from, to }) =>
-          onChange(setRows(layout, reorder(layout.rows, from, to)))
-        }
+        onDragEnd={({ from, to }) => moveRow(from, to)}
         ListFooterComponent={footer}
       />
     ) : level.kind === "groups" && row ? (
-      <DraggableFlatList
+      <DragList
         data={row.groups}
         keyExtractor={(g) => g.id}
         renderItem={groupItem}
         extraData={renaming}
-        onDragEnd={({ from, to }) =>
-          onChange(
-            updateRow(layout, row.id, (r) => ({
-              ...r,
-              groups: reorder(r.groups, from, to),
-            })),
-          )
-        }
+        onDragEnd={({ from, to }) => moveGroup(from, to)}
         ListFooterComponent={footer}
       />
     ) : row && group ? (
-      <DraggableFlatList
+      <DragList
         data={group.keys}
         keyExtractor={(k, i) => `${k.id}-${i}`}
         renderItem={keyItem}
-        onDragEnd={({ from, to }) =>
-          onChange(
-            updateGroup(layout, row.id, group.id, (g) => ({
-              ...g,
-              keys: reorder(g.keys, from, to),
-            })),
-          )
-        }
+        onDragEnd={({ from, to }) => moveKey(from, to)}
         ListFooterComponent={footer}
       />
     ) : null;
@@ -543,22 +545,19 @@ function KeyPicker({
       {tab === "keys" ? (
         <View className="gap-3 p-3">
           {sections.map(([name, keys]) => (
-            <View key={name} className="gap-1.5">
+            <View key={name} className="gap-2">
               <Label>{name}</Label>
-              <View className="flex-row flex-wrap gap-1.5">
+              <View className="flex-row flex-wrap gap-1">
                 {keys.map((key) => (
-                  <Pressable
+                  <KeyCap
                     key={key.id}
+                    size="large"
+                    label={key.label}
+                    spoken={t("terminal.keys.keyLayoutEditor.add2", {
+                      label: key.label,
+                    })}
                     onPress={() => onPick(key)}
-                    accessibilityRole="button"
-                    accessibilityLabel={t(
-                      "terminal.keys.keyLayoutEditor.add2",
-                      { label: key.label },
-                    )}
-                    className="min-h-11 min-w-11 items-center justify-center border border-border bg-muted px-2 active:bg-accent-brand/20"
-                  >
-                    <Text className="text-xs text-foreground">{key.label}</Text>
-                  </Pressable>
+                  />
                 ))}
               </View>
             </View>
@@ -566,37 +565,40 @@ function KeyPicker({
         </View>
       ) : (
         <SheetBody>
-          <Tabs<CustomKind>
+          <Segmented<CustomKind>
             options={[
               {
-                id: "text",
+                value: "text",
                 label: t("terminal.keys.keyLayoutEditor.typeText"),
               },
               {
-                id: "command",
+                value: "command",
                 label: t("terminal.keys.keyLayoutEditor.runCommand"),
               },
-              { id: "ctrl", label: t("terminal.keys.keyLayoutEditor.ctrlKey") },
+              {
+                value: "ctrl",
+                label: t("terminal.keys.keyLayoutEditor.ctrlKey"),
+              },
             ]}
             value={kind}
             onChange={setKind}
           />
-          <View className="gap-1.5">
-            <Label>{t("terminal.keys.keyLayoutEditor.label")}</Label>
+          <Field label={t("terminal.keys.keyLayoutEditor.label")}>
             <Input
               value={label}
               onChangeText={setLabel}
               placeholder={t("terminal.keys.keyLayoutEditor.optional")}
             />
-          </View>
-          <View className="gap-1.5">
-            <Label>
-              {kind === "ctrl"
+          </Field>
+          <Field
+            label={
+              kind === "ctrl"
                 ? t("terminal.keys.keyLayoutEditor.letter")
                 : kind === "command"
                   ? t("terminal.keys.keyLayoutEditor.command")
-                  : t("terminal.keys.keyLayoutEditor.text")}
-            </Label>
+                  : t("terminal.keys.keyLayoutEditor.text")
+            }
+          >
             <Input
               value={value}
               onChangeText={setValue}
@@ -607,8 +609,8 @@ function KeyPicker({
                 kind === "ctrl" ? "c" : kind === "command" ? "htop" : "git "
               }
             />
-          </View>
-          <Button
+          </Field>
+          <AddButton
             disabled={!custom}
             onPress={() => {
               if (!custom) return;
@@ -617,10 +619,9 @@ function KeyPicker({
               setValue("");
               onClose();
             }}
-            icon={<Plus size={14} />}
           >
             {t("terminal.keys.keyLayoutEditor.addKey")}
-          </Button>
+          </AddButton>
         </SheetBody>
       )}
     </Sheet>

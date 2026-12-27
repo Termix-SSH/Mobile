@@ -208,5 +208,3 @@ export function createKeyVault(
     },
   };
 }
-
-export type KeyVault = ReturnType<typeof createKeyVault>;

@@ -8,8 +8,7 @@ jest.mock("react-native-safe-area-context", () => ({
 }));
 jest.mock("@/contexts/ThemeContext", () => ({
   useThemeColor: () => () => "#888",
-  useUiColors: () => ({ brand: "#888" }),
-  useTheme: () => ({ resolvedTheme: "dark" }),
+  useTheme: () => ({ isDark: true }),
 }));
 jest.mock("@/ui/Confirm", () => ({
   useConfirm: () => mockConfirm,
@@ -19,8 +18,13 @@ jest.mock("@/core/accounts", () => ({
   accounts: { find: () => null, active: () => ({ id: "local" }) },
   useClient: () => null,
 }));
+let mockLists: any[] = [];
 jest.mock("@/core/features", () => ({
-  features: { sessionMenuItems: () => [] },
+  features: {
+    sessionMenuItems: () => [],
+    sessionHas: (type: string) => type === "terminal",
+  },
+  useSideLists: () => mockLists,
 }));
 
 const tab = (id: string, title: string) =>
@@ -82,4 +86,24 @@ test("close all asks first", async () => {
   });
   expect(mockConfirm).toHaveBeenCalled();
   expect(onCloseAll).toHaveBeenCalled();
+});
+
+test("a terminal tab opens its side lists, other tabs have none", async () => {
+  mockLists = [{ id: "snippets", label: "Snippets", icon: () => null }];
+  const onSideList = jest.fn();
+  const { rerender } = await render(
+    <SessionMenu {...base} session={tab("a", "web")} onSideList={onSideList} />,
+  );
+  await fireEvent.press(screen.getByText("Snippets"));
+  expect(onSideList).toHaveBeenCalledWith("snippets");
+
+  await rerender(
+    <SessionMenu
+      {...base}
+      session={{ ...tab("b", "files"), type: "file-manager" }}
+      onSideList={onSideList}
+    />,
+  );
+  expect(screen.queryByText("Snippets")).toBeNull();
+  mockLists = [];
 });

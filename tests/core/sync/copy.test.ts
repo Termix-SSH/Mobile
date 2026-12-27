@@ -1,7 +1,7 @@
 import { credentials, hosts, snippets } from "@/core/db/schema";
 import { copyData, hasOwnData } from "@/core/sync/copy";
 import { hashRow } from "@/core/sync/hash";
-import { kindsOf, typesOf } from "@/core/sync/kinds";
+import { kindsOf } from "@/core/sync/kinds";
 import { describeReason, isSessionEnded } from "@/core/sync/reasons";
 import { resetStorage } from "../../helpers/http";
 import { testStores } from "../../helpers/db";
@@ -124,8 +124,7 @@ test("a row hashes the same whatever the key order or JSON spacing", () => {
   expect(hashRow({ a: 1 })).not.toBe(hashRow({ a: 2 }));
 });
 
-test("kinds map to entity types both ways", () => {
-  expect(typesOf(["snippets"])).toEqual(["snippets", "snippetFolders"]);
+test("a kind is off when all its types are", () => {
   expect(kindsOf(["snippets", "snippetFolders", "hosts"])).toEqual([
     "snippets",
   ]);

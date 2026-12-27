@@ -3,6 +3,8 @@ import { useSessionAccountId } from "@/core/accounts/session";
 import { useSessionRepositories } from "@/core/data/hooks";
 import type { DataRepositories } from "@/core/data/types";
 import { checkOpen } from "@/core/features/open-check";
+import { noticeServerOnly } from "@/core/features/server-notice";
+import { realSecret } from "@/core/secret-refs";
 import { asServerHost, isSynced } from "@/core/sync";
 import {
   fromError,
@@ -59,6 +61,10 @@ export async function resolveExecTarget(input: {
       fix: check.blocked?.fix,
     };
   }
+  // Cards connect on their own, so only a tab says it.
+  if (input.connect !== false) {
+    noticeServerOnly(accountId, host, check.serverOnly);
+  }
   let last: ConnectFailure | null = null;
   for (const [i, transport] of check.attempts.entries()) {
     const hasNext = i < check.attempts.length - 1;
@@ -78,11 +84,14 @@ export async function resolveExecTarget(input: {
           throw new Error(t("exec.target.thisWayCanTRun"));
         return transport.openSession(toTerminalHostConfig(host), {
           connectTimeoutSecs: hasNext ? FALLBACK_TIMEOUT_SECS : undefined,
+          askPassphrase: input.connect !== false,
         });
       },
       savedSudoPassword: async () =>
-        (await input.repos?.hosts.get(host.id))?.sudoPassword ??
-        host.sudoPassword,
+        realSecret(
+          (await input.repos?.hosts.get(host.id))?.sudoPassword ??
+            host.sudoPassword,
+        ),
     });
     if (input.connect === false) return { phase: "local", runner };
     try {

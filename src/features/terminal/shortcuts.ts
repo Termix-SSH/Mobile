@@ -1,21 +1,6 @@
 import { Platform } from "react-native";
 import { t } from "@/i18n";
 
-/**
- * App shortcuts on hardware keyboards. The native terminal reports these ids
- * and keeps the keys from the shell; everything else still reaches it.
- */
-export type ShortcutId =
-  | "newTab"
-  | "closeTab"
-  | "nextTab"
-  | "prevTab"
-  | "find"
-  | "fontBigger"
-  | "fontSmaller"
-  | "fontReset"
-  | `tab${1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9}`;
-
 /** Shortcuts the tab handles itself; the rest go to the sessions screen. */
 export const TERMINAL_SHORTCUTS = new Set<string>([
   "find",

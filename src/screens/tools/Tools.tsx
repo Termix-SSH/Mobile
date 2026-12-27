@@ -1,8 +1,7 @@
 import { useMemo, useState } from "react";
-import { ScrollView, View } from "react-native";
+import { ScrollView } from "react-native";
 import { useRouter } from "expo-router";
-import { ChevronRight, Wrench } from "lucide-react-native";
-import { Screen } from "@/components/Screen";
+import { ChevronRightIcon, PinIcon, ToolsIcon } from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useTerminalSessions } from "@/contexts/TerminalSessionsContext";
 import { useLiveList, useRepositories } from "@/core/data/hooks";
@@ -12,48 +11,40 @@ import {
   type FeatureIcon,
   type ToolDef,
 } from "@/core/features";
-import {
-  AccountButton,
-  NotificationsButton,
-  SearchButton,
-} from "@/screens/shell/AppHeader";
-import { EmptyState, ListRow, Text, Section as UiSection } from "@/ui";
+import { shellLayout } from "@/screens/shell/layout";
+import { MainScreen } from "@/screens/shell/MainScreen";
+import { togglePin, useSidebar } from "@/screens/shell/store";
+import { EmptyState, ListGroup, ListRow, type MenuItem } from "@/ui";
+import { useBottomInset } from "@/ui/bottom-inset";
+import { useWindowInfo } from "@/utils/window-class";
 import { HostPicker } from "./HostPicker";
 import { t as tr } from "@/i18n";
 
-function Section({ title, children }: { title: string; children: any }) {
-  return (
-    <UiSection title={title} bodyClassName="">
-      {children}
-    </UiSection>
-  );
-}
-
 function Row({
-  index,
   icon: Icon,
   label,
   description,
+  menu,
   onPress,
 }: {
-  index: number;
   icon: FeatureIcon;
   label: string;
   description?: string;
+  menu?: MenuItem[];
   onPress: () => void;
 }) {
   const color = useThemeColor();
   return (
     <ListRow
-      index={index}
       title={label}
-      icon={<Icon size={16} color={color("muted-foreground")} />}
-      meta={
-        description ? (
-          <Text className="text-meta text-muted-foreground">{description}</Text>
-        ) : undefined
+      icon={<Icon size={16} color={color("fg-dim")} />}
+      meta={description}
+      trailing={
+        menu ? undefined : (
+          <ChevronRightIcon size={16} color={color("fg-dim")} />
+        )
       }
-      trailing={<ChevronRight size={16} color={color("muted-foreground")} />}
+      menu={menu}
       onPress={onPress}
     />
   );
@@ -68,6 +59,23 @@ export default function Tools() {
   const hosts = useLiveList(repos.hosts, () => repos.hosts.list(), [repos]);
   const { navigateToSessions } = useTerminalSessions();
   const [picking, setPicking] = useState<ToolDef | null>(null);
+  const bottom = useBottomInset();
+  const prefs = useSidebar();
+  // Only a screen with room for the sidebar can pin to it.
+  const sidebar = shellLayout(useWindowInfo(), prefs.hidden).nav !== "bottom";
+
+  const pinMenu = (tool: ToolDef): MenuItem[] | undefined => {
+    if (!sidebar) return undefined;
+    const pinned = prefs.pinned.includes(tool.id);
+    return [
+      {
+        id: "pin",
+        label: pinned ? tr("tools.unpinFromSidebar") : tr("tools.pinToSidebar"),
+        icon: PinIcon,
+        onPress: () => togglePin(tool.id),
+      },
+    ];
+  };
 
   const onHost = tools.filter((t) => t.tabType);
   const screens = tools.filter((t) => !t.tabType && t.href);
@@ -86,57 +94,49 @@ export default function Tools() {
     onHost.length === 0 && screens.length === 0 && quick.actions.length === 0;
 
   return (
-    <Screen
-      titleNode={<AccountButton />}
-      headerRight={
-        <View className="flex-row items-center gap-1">
-          <NotificationsButton />
-          <SearchButton />
-        </View>
-      }
-    >
+    <MainScreen>
       {empty ? (
-        <EmptyState icon={Wrench} title={tr("tools.noToolsHereYet")} />
+        <EmptyState icon={ToolsIcon} title={tr("tools.noToolsHereYet")} />
       ) : (
-        <ScrollView
-          contentContainerStyle={{ padding: 12, gap: 16, paddingBottom: 48 }}
-        >
+        <ScrollView contentContainerStyle={{ paddingBottom: bottom }}>
           {onHost.length ? (
-            <Section title={tr("tools.onAHost")}>
-              {onHost.map((tool, i) => (
+            <>
+              <ListGroup>{tr("tools.onAHost")}</ListGroup>
+              {onHost.map((tool) => (
                 <Row
                   key={tool.id}
-                  index={i}
                   {...tool}
+                  menu={pinMenu(tool)}
                   onPress={() => open(tool)}
                 />
               ))}
-            </Section>
+            </>
           ) : null}
           {screens.length ? (
-            <Section title={tr("tools.saved")}>
-              {screens.map((tool, i) => (
+            <>
+              <ListGroup>{tr("tools.saved")}</ListGroup>
+              {screens.map((tool) => (
                 <Row
                   key={tool.id}
-                  index={i}
                   {...tool}
+                  menu={pinMenu(tool)}
                   onPress={() => open(tool)}
                 />
               ))}
-            </Section>
+            </>
           ) : null}
           {quick.actions.length ? (
-            <Section title={tr("tools.fromYourServer")}>
-              {quick.actions.map((action, i) => (
+            <>
+              <ListGroup>{tr("tools.fromYourServer")}</ListGroup>
+              {quick.actions.map((action) => (
                 <Row
                   key={action.id}
-                  index={i}
                   icon={action.icon}
                   label={action.label}
                   onPress={() => action.run(quick.ctx)}
                 />
               ))}
-            </Section>
+            </>
           ) : null}
         </ScrollView>
       )}
@@ -151,6 +151,6 @@ export default function Tools() {
           if (tool?.tabType) void navigateToSessions(host, tool.tabType);
         }}
       />
-    </Screen>
+    </MainScreen>
   );
 }

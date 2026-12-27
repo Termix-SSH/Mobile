@@ -364,3 +364,39 @@ test("a failed pass to a server whose key no longer matches its pin says so", as
   expect(find()).toMatchObject({ status: "error", lastError: "pin_mismatch" });
   clearFakeNet();
 });
+
+test("an edit made while a pass runs goes out right after it", async () => {
+  manager.start();
+  await manager.syncNow(account.id);
+  const { db: d } = await localStores.openForSync(account.id);
+  const handle = (server as any).handle.bind(server);
+  let saved = false;
+  (server as any).handle = (req: any) => {
+    // The user saves while the pass reads the feed.
+    if (req.url.endsWith("/changes") && !saved) {
+      saved = true;
+      d.update(snippets).set({ content: "late" }).run();
+      changes.emit(account.id, "snippets");
+    }
+    return handle(req);
+  };
+  await manager.syncNow(account.id);
+  await new Promise((r) => setTimeout(r, 200));
+  expect(server.pushes.flat().map((op) => op.row?.content)).toEqual(["late"]);
+});
+
+test("an account removed during a pass leaves nothing behind", async () => {
+  manager.start();
+  await manager.syncNow(account.id);
+  const handle = (server as any).handle.bind(server);
+  let removed: Promise<void> | null = null;
+  (server as any).handle = (req: any) => {
+    removed ??= accounts.remove(account.id);
+    return handle(req);
+  };
+  await manager.syncNow(account.id);
+  await removed;
+  await new Promise((r) => setTimeout(r, 50));
+  expect(accounts.find(account.id)).toBeNull();
+  expect(manager.get(account.id).state).not.toBe("error");
+});

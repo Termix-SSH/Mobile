@@ -40,5 +40,3 @@ export function createApiKeysApi(c: AccountClient) {
 
   return { getApiKeys, createApiKey, deleteApiKey };
 }
-
-export type ApiKeysApi = ReturnType<typeof createApiKeysApi>;

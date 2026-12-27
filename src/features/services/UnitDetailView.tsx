@@ -1,37 +1,41 @@
 import { useCallback, useState } from "react";
 import { ScreenHeader } from "@/components/Screen";
-import { ActivityIndicator, Pressable, ScrollView, View } from "react-native";
-import { Play, RotateCcw, ScrollText, Square } from "lucide-react-native";
+import { ScrollView } from "react-native";
+import { PlayIcon, SyncIcon, LogIcon, SquareIcon } from "@/ui/icons";
 import { MONO_FONT } from "@/constants/fonts";
-import { useThemeColor } from "@/contexts/ThemeContext";
 import { usePoll } from "@/core/exec";
-import { Badge, Text, useConfirm } from "@/ui";
-import { toast } from "@/utils/toast";
-import type {
-  ServiceAction,
-  ServicesBackend,
-  UnitDetail,
-} from "./backend/types";
-import { errorText, stateTone } from "./Services";
+import {
+  ActionRow,
+  Badge,
+  Button,
+  DetailRow,
+  EmptyState,
+  LoadingState,
+  SectionCard,
+  Surface,
+  Text,
+} from "@/ui";
+import { useBottomInset } from "@/ui/bottom-inset";
+import { SPACE } from "@/constants/tokens";
+import type { ServicesBackend, UnitDetail } from "./backend/types";
+import { stateTone } from "./state";
+import { useUnitActions } from "./useUnitActions";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 const SHOWN_PROPS: [string, string][] = [
-  ["Description", "Description"],
+  ["Description", t("services.unitDetailView.description")],
   ["UnitFileState", t("services.unitDetailView.startsAtBoot")],
   ["MainPID", t("services.unitDetailView.mainPid")],
-  ["MemoryCurrent", "Memory"],
+  ["MemoryCurrent", t("services.unitDetailView.memory")],
   ["ActiveEnterTimestamp", t("services.unitDetailView.activeSince")],
-  ["NRestarts", "Restarts"],
+  ["NRestarts", t("services.unitDetailView.restarts")],
   ["FragmentPath", t("services.unitDetailView.unitFile")],
 ];
 
 /** systemd prints bytes; "[not set]" and huge sentinels mean nothing. */
 export function propValue(key: string, raw: string | undefined): string | null {
-  if (
-    !raw ||
-    raw === t("services.unitDetailView.notSet") ||
-    (raw === "0" && key === "MainPID")
-  )
+  if (!raw || raw === "[not set]" || (raw === "0" && key === "MainPID"))
     return null;
   if (key === "MemoryCurrent") {
     const n = Number(raw);
@@ -46,21 +50,17 @@ export function propValue(key: string, raw: string | undefined): string | null {
 export function UnitDetailView({
   backend,
   name,
-  readOnly,
   onBack,
   onJournal,
 }: {
   backend: ServicesBackend;
   name: string;
-  readOnly: boolean;
   onBack: () => void;
   onJournal: (unit: string) => void;
 }) {
-  const color = useThemeColor();
-  const confirm = useConfirm();
+  const bottom = useBottomInset();
   const [detail, setDetail] = useState<UnitDetail | null>(null);
   const [error, setError] = useState("");
-  const [busy, setBusy] = useState<ServiceAction | null>(null);
 
   const load = useCallback(
     async (signal?: AbortSignal) => {
@@ -70,7 +70,10 @@ export function UnitDetailView({
       } catch (e) {
         if (!signal?.aborted)
           setError(
-            errorText(e, t("services.unitDetailView.couldNotReadTheService")),
+            toUserMessage(
+              e,
+              t("services.unitDetailView.couldNotReadTheService"),
+            ),
           );
       }
     },
@@ -78,44 +81,15 @@ export function UnitDetailView({
   );
   usePoll(load, { intervalMs: 5000 });
 
-  const run = async (action: ServiceAction) => {
-    if (action !== "start") {
-      const ok = await confirm({
-        title: `${action === "stop" ? "Stop" : "Restart"} ${name}?`,
-        description:
-          action === "stop"
-            ? t("services.unitDetailView.itStaysStoppedUntilIt")
-            : t("services.unitDetailView.itStopsForAMoment"),
-        confirmLabel:
-          action === "stop"
-            ? t("services.unitDetailView.stop")
-            : t("services.unitDetailView.restart"),
-      });
-      if (!ok) return;
-    }
-    setBusy(action);
-    try {
-      const state = await backend.action(name, action);
-      toast.success(t("services.unitDetailView.is", { name, state }));
-      await load();
-    } catch (e) {
-      const message = errorText(
-        e,
-        t("services.unitDetailView.couldNot", { action, name }),
-      );
-      if (message !== "Cancelled") toast.error(message);
-    } finally {
-      setBusy(null);
-    }
-  };
+  const { busy, run } = useUnitActions(backend, load);
 
   const active = detail?.props.ActiveState ?? "";
   return (
-    <View className="flex-1 bg-background">
+    <Surface className="flex-1">
       <ScreenHeader
         title={name}
         onBack={onBack}
-        headerRight={
+        status={
           active ? (
             <Badge variant={stateTone(active)}>
               {active === "active" ? detail?.props.SubState || active : active}
@@ -124,104 +98,77 @@ export function UnitDetailView({
         }
       />
 
-      <View className="flex-row flex-wrap gap-1.5 border-b border-border px-3 py-2">
-        {!readOnly ? (
-          <>
-            <Chip
-              icon={<Play size={13} color={color("accent-brand")} />}
-              label={t("services.unitDetailView.start")}
-              busy={busy === "start"}
-              onPress={() => void run("start")}
-            />
-            <Chip
-              icon={<Square size={13} color={color("foreground")} />}
-              label={t("services.unitDetailView.stop")}
-              busy={busy === "stop"}
-              onPress={() => void run("stop")}
-            />
-            <Chip
-              icon={<RotateCcw size={13} color={color("foreground")} />}
-              label={t("services.unitDetailView.restart")}
-              busy={busy === "restart"}
-              onPress={() => void run("restart")}
-            />
-          </>
-        ) : null}
-        <Chip
-          icon={<ScrollText size={13} color={color("foreground")} />}
-          label={t("services.unitDetailView.journal")}
+      <ActionRow>
+        {active === "active" ? (
+          <Button
+            variant="normal"
+            icon={<SquareIcon />}
+            loading={busy?.action === "stop"}
+            disabled={!!busy}
+            onPress={() => void run(name, "stop")}
+          >
+            {t("services.unitDetailView.stop")}
+          </Button>
+        ) : (
+          <Button
+            icon={<PlayIcon />}
+            loading={busy?.action === "start"}
+            disabled={!!busy}
+            onPress={() => void run(name, "start")}
+          >
+            {t("services.unitDetailView.start")}
+          </Button>
+        )}
+        <Button
+          variant="normal"
+          icon={<SyncIcon />}
+          loading={busy?.action === "restart"}
+          disabled={!!busy}
+          onPress={() => void run(name, "restart")}
+        >
+          {t("services.unitDetailView.restart")}
+        </Button>
+        <Button
+          variant="ghost"
+          icon={<LogIcon />}
           onPress={() => onJournal(name)}
-        />
-      </View>
+        >
+          {t("services.unitDetailView.journal")}
+        </Button>
+      </ActionRow>
 
       {error && !detail ? (
-        <Text className="p-4 text-sm text-destructive-text">{error}</Text>
+        <EmptyState className="flex-1" title={error} />
       ) : !detail ? (
-        <View className="flex-1 items-center justify-center">
-          <ActivityIndicator color={color("accent-brand")} />
-        </View>
+        <LoadingState className="flex-1" />
       ) : (
         <ScrollView
-          contentContainerStyle={{ padding: 12, gap: 8, paddingBottom: 24 }}
+          contentContainerClassName="gap-3 p-3"
+          contentContainerStyle={{ paddingBottom: bottom + SPACE[3] }}
         >
-          {SHOWN_PROPS.map(([key, label]) => {
-            const value = propValue(key, detail.props[key]);
-            if (!value) return null;
-            return (
-              <View
-                key={key}
-                className="flex-row gap-3 border-b border-border pb-1.5"
-              >
-                <Text className="w-28 text-[11px] text-muted-foreground">
-                  {label}
-                </Text>
-                <Text selectable className="flex-1 text-[11px] text-foreground">
-                  {value}
-                </Text>
-              </View>
-            );
-          })}
+          <SectionCard title={t("services.unitDetailView.details")}>
+            {SHOWN_PROPS.map(([key, label]) => {
+              const value = propValue(key, detail.props[key]);
+              if (!value) return null;
+              return <DetailRow key={key} label={label} value={value} />;
+            })}
+          </SectionCard>
           {detail.status ? (
-            <View className="border border-border bg-card p-3">
+            <SectionCard
+              title={t("services.unitDetailView.status")}
+              bodyClassName="p-3"
+            >
               <Text
                 selectable
-                className="text-[11px] text-muted-foreground"
+                className="text-small text-fg-dim"
                 style={{ fontFamily: MONO_FONT }}
               >
                 {detail.status}
               </Text>
-            </View>
+            </SectionCard>
           ) : null}
         </ScrollView>
       )}
-    </View>
-  );
-}
-
-function Chip({
-  icon,
-  label,
-  busy,
-  onPress,
-}: {
-  icon: React.ReactNode;
-  label: string;
-  busy?: boolean;
-  onPress: () => void;
-}) {
-  const color = useThemeColor();
-  return (
-    <Pressable
-      onPress={onPress}
-      disabled={busy}
-      className="flex-row items-center gap-1 border border-border px-2.5 py-1.5 active:opacity-80"
-    >
-      {busy ? (
-        <ActivityIndicator size="small" color={color("accent-brand")} />
-      ) : (
-        icon
-      )}
-      <Text className="text-[11px] text-muted-foreground">{label}</Text>
-    </Pressable>
+    </Surface>
   );
 }

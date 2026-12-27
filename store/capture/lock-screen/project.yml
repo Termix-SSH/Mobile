@@ -1,0 +1,21 @@
+# Pulls down the lock screen of a simulator, which simctl can't do.
+name: LockScreen
+options:
+  bundleIdPrefix: site.termix.capture
+  deploymentTarget:
+    iOS: "17.0"
+targets:
+  LockScreen:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [LockScreen.swift]
+    settings:
+      GENERATE_INFOPLIST_FILE: YES
+      CODE_SIGN_IDENTITY: "-"
+schemes:
+  LockScreen:
+    build:
+      targets:
+        LockScreen: [test]
+    test:
+      targets: [LockScreen]

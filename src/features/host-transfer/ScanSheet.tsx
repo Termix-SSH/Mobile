@@ -1,8 +1,11 @@
 import { useEffect, useRef } from "react";
-import { View } from "react-native";
+import { useWindowDimensions, View } from "react-native";
 import { CameraView, useCameraPermissions } from "expo-camera";
 import { Button, Sheet, SheetBody, Text } from "@/ui";
+import { SPACE } from "@/constants/tokens";
 import { t } from "@/i18n";
+
+const CAMERA = 420;
 
 /** Scans one QR code and hands its text back. */
 export function ScanSheet({
@@ -15,6 +18,9 @@ export function ScanSheet({
   onScanned: (text: string) => void;
 }) {
   const [permission, request] = useCameraPermissions();
+  const { width, height } = useWindowDimensions();
+  // The sheet is wider than it may be tall on a tablet or sideways.
+  const side = Math.min(CAMERA, height / 2, width - 2 * SPACE[3]);
   const done = useRef(false);
   useEffect(() => {
     if (visible) done.current = false;
@@ -30,7 +36,7 @@ export function ScanSheet({
       <SheetBody>
         {!permission ? null : !permission.granted ? (
           <View className="gap-3">
-            <Text className="text-meta text-muted-foreground">
+            <Text className="text-small text-fg-dim">
               {t("hostTransfer.scanSheet.termixNeedsTheCameraTo")}
             </Text>
             <Button onPress={() => void request()}>
@@ -38,7 +44,11 @@ export function ScanSheet({
             </Button>
           </View>
         ) : (
-          <View className="aspect-square w-full overflow-hidden border border-border">
+          <View
+            testID="scan-camera"
+            className="self-center overflow-hidden rounded-control"
+            style={{ width: side, height: side }}
+          >
             <CameraView
               style={{ flex: 1 }}
               facing="back"

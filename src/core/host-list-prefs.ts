@@ -134,6 +134,15 @@ function subscribe(l: () => void) {
   };
 }
 
+/** The dot for a host: the accent color, or green and red when picked. */
+export function hostTone(
+  status: "online" | "offline" | "unknown" | undefined,
+  statusColors: boolean,
+): "ok" | "error" | "accent" | "off" {
+  if (status === "online") return statusColors ? "ok" : "accent";
+  return status === "offline" && statusColors ? "error" : "off";
+}
+
 export function useHostListPrefs(): HostListPrefs {
   return useSyncExternalStore(subscribe, getHostListPrefs, getHostListPrefs);
 }

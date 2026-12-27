@@ -1,19 +1,17 @@
 import type { ReactNode } from "react";
-import { ActivityIndicator, Pressable, View } from "react-native";
-import { ChevronRight } from "lucide-react-native";
-import { useThemeColor } from "@/contexts/ThemeContext";
+import { View } from "react-native";
 import type { FeatureIcon } from "@/core/features/types";
-import { Text } from "@/ui";
+import { hostTone, useHostListPrefs } from "@/core/host-list-prefs";
+import { Button, Card, Rows, StatusDot, Text } from "@/ui";
 
-/** The box every Home dashboard card draws in. */
+/** The card every Home dashboard card draws in. */
 export function HomeCard({
   title,
-  icon: Icon,
+  icon,
   meta,
   action,
   onAction,
   loading,
-  error,
   padded = false,
   children,
 }: {
@@ -25,52 +23,31 @@ export function HomeCard({
   action?: string;
   onAction?: () => void;
   loading?: boolean;
-  error?: string | null;
   /** Pads the body, for cards that aren't rows. */
   padded?: boolean;
   children?: ReactNode;
 }) {
-  const color = useThemeColor();
-  const muted = color("muted-foreground");
   return (
-    <View className="border border-border bg-card">
-      <View className="flex-row items-center gap-2 border-b border-border px-3 py-2">
-        <Icon size={13} color={muted} />
-        <Text
-          className="flex-1 text-[10px] uppercase tracking-[1px] text-muted-foreground"
-          numberOfLines={1}
-        >
-          {title}
-        </Text>
-        {meta ? (
-          <Text className="text-[10px] text-muted-foreground">{meta}</Text>
-        ) : null}
-        {action && onAction ? (
-          <Pressable
-            onPress={onAction}
-            accessibilityRole="button"
-            hitSlop={8}
-            className="flex-row items-center gap-0.5 active:opacity-60"
-          >
-            <Text className="text-[11px] text-accent-brand">{action}</Text>
-            <ChevronRight size={12} color={color("accent-brand")} />
-          </Pressable>
-        ) : null}
-      </View>
-      {error ? (
-        <Text className="px-3 py-2.5 text-[11px] text-muted-foreground">
-          {error}
-        </Text>
-      ) : loading ? (
-        <View className="items-center py-4">
-          <ActivityIndicator size="small" color={color("accent-brand")} />
-        </View>
-      ) : padded ? (
-        <View className="px-3 py-2.5">{children}</View>
-      ) : (
-        children
-      )}
-    </View>
+    <Card
+      title={title}
+      icon={icon}
+      loading={loading}
+      bodyClassName={padded ? "p-3" : ""}
+      actions={
+        <>
+          {meta ? (
+            <Text className="pr-2 text-small text-fg-dim">{meta}</Text>
+          ) : null}
+          {action && onAction ? (
+            <Button size="sm" variant="link" onPress={onAction}>
+              {action}
+            </Button>
+          ) : null}
+        </>
+      }
+    >
+      {padded ? children : <Rows>{children}</Rows>}
+    </Card>
   );
 }
 
@@ -84,22 +61,14 @@ export function Stat({
   value: string;
   tone?: "good" | "bad";
 }) {
-  const valueClass =
-    tone === "good"
-      ? "text-success-text"
-      : tone === "bad"
-        ? "text-destructive-text"
-        : "text-foreground";
+  const ink =
+    tone === "good" ? "text-ok" : tone === "bad" ? "text-error" : "text-fg";
   return (
-    <View className="min-w-[30%] flex-1 gap-0.5">
-      <Text className="text-[10px] uppercase tracking-[1px] text-muted-foreground">
+    <View className="min-w-0 flex-1">
+      <Text className="text-small text-fg-dim" numberOfLines={1}>
         {label}
       </Text>
-      <Text
-        weight="bold"
-        className={`text-base ${valueClass}`}
-        numberOfLines={1}
-      >
+      <Text weight="strong" className={`text-large ${ink}`} numberOfLines={1}>
         {value}
       </Text>
     </View>
@@ -108,11 +77,6 @@ export function Stat({
 
 /** A small round status mark. */
 export function Dot({ state }: { state: "online" | "offline" | "unknown" }) {
-  const cls =
-    state === "online"
-      ? "bg-success"
-      : state === "offline"
-        ? "bg-destructive"
-        : "bg-muted-foreground/40";
-  return <View className={`h-2 w-2 rounded-full ${cls}`} />;
+  const { statusColors } = useHostListPrefs();
+  return <StatusDot tone={hostTone(state, statusColors)} />;
 }

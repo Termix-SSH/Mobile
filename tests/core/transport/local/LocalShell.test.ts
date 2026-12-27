@@ -2,6 +2,10 @@ import { SHELL_CWD_COMMAND } from "@/core/transport/local/shell-cwd";
 import type { HostConnectProfile } from "@/core/data/types";
 import { LocalShell, Utf8Stream } from "@/core/transport/local/LocalShell";
 import { createLocalTransport } from "@/core/transport/local";
+import {
+  forgetPassphrases,
+  setPassphrasePrompter,
+} from "@/core/transport/local/passphrase";
 import type { ShellOptions } from "@/core/transport/types";
 import { SshError, type SshPrompts } from "@/modules/termix-ssh";
 
@@ -581,4 +585,80 @@ describe("tailscale ssh", () => {
       password: "termix",
     });
   });
+});
+
+const warpgateRound = {
+  name: "Warpgate authentication",
+  instructions: "Open https://wg.example/login/1\nSecurity key: A B 1 2",
+  prompts: [{ prompt: "Press Enter when done: ", echo: true }],
+} as any;
+
+test("a Warpgate round waits for the browser, then goes on", async () => {
+  const s = fakeSession();
+  let answers: string[] | null = null;
+  mockConnect.mockImplementation(async (_c: unknown, p: SshPrompts) => {
+    answers = await p.keyboardInteractive!(warpgateRound);
+    return s;
+  });
+  const onWarpgateAuthRequired = jest.fn();
+  const { shell, events } = setup(undefined, { onWarpgateAuthRequired });
+  const done = shell.connect(80, 24);
+  await flush();
+  expect(onWarpgateAuthRequired).toHaveBeenCalledWith(
+    "https://wg.example/login/1",
+    "A B 1 2",
+  );
+  expect(events.onTotpRequired).not.toHaveBeenCalled();
+  shell.sendWarpgateContinue();
+  await done;
+  expect(answers).toEqual([""]);
+  shell.destroy();
+});
+
+test("files behind Warpgate say a server is needed", async () => {
+  mockConnect.mockImplementation(async (_c: unknown, p: SshPrompts) => {
+    if ((await p.keyboardInteractive!(warpgateRound)) === null)
+      throw new SshError("authCancelled", "cancelled");
+    return fakeSession();
+  });
+  const transport = createLocalTransport(
+    true,
+    () => ({ profile: async () => profile() }) as any,
+  );
+  await expect(
+    transport.openSession!({ id: 7, ip: "box.lan" } as any),
+  ).rejects.toMatchObject({ code: "AUTH_NEEDS_SERVER" });
+});
+
+test("a session for a locked key asks for the passphrase and uses it", async () => {
+  const s = fakeSession();
+  mockConnect.mockImplementation(async (config: any) => {
+    if (config.passphrase !== "open sesame") {
+      throw new SshError("passphraseRequired", "locked");
+    }
+    return s;
+  });
+  const locked = profile({
+    authType: "key",
+    password: undefined,
+    key: "PRIVATE",
+  } as any);
+  const transport = createLocalTransport(
+    true,
+    () => ({ profile: async () => locked }) as any,
+  );
+  const ask = jest.fn(async () => "open sesame");
+  const restore = setPassphrasePrompter(ask);
+  try {
+    const host = { id: 7, ip: "box.lan" } as any;
+    await expect(transport.openSession!(host)).rejects.toMatchObject({
+      kind: "passphraseRequired",
+    });
+    expect(ask).not.toHaveBeenCalled();
+    await transport.openSession!(host, { askPassphrase: true });
+    expect(ask).toHaveBeenCalledWith({ hostName: "Box", retry: false });
+  } finally {
+    restore();
+    forgetPassphrases();
+  }
 });

@@ -2,16 +2,17 @@
   "expo": {
     "name": "Termix",
     "slug": "termix",
-    "version": "2.1.0",
+    "version": "2.2.0",
     "orientation": "default",
     "icon": "./assets/images/icon.png",
     "scheme": "termix-mobile",
     "githubUrl": "https://github.com/Termix-SSH/Mobile",
-    "backgroundColor": "#141513",
+    "backgroundColor": "#2b2d30",
     "userInterfaceStyle": "automatic",
     "ios": {
       "appleTeamId": "2CPC5YZYFN",
       "supportsTablet": true,
+      "scheme": ["termix", "ssh", "rdp", "vnc"],
       "bundleIdentifier": "com.karmaa.termix",
       "entitlements": {
         "com.apple.developer.networking.multicast": true
@@ -33,13 +34,32 @@
     },
     "android": {
       "package": "com.karmaa.termix",
-      "versionCode": 20100,
+      "versionCode": 20200,
       "adaptiveIcon": {
         "foregroundImage": "./assets/images/adaptive-icon.png",
         "monochromeImage": "./assets/images/adaptive-monochrome.png",
-        "backgroundColor": "#141513"
+        "backgroundColor": "#2b2d30"
       },
       "allowBackup": false,
+      "intentFilters": [
+        {
+          "action": "VIEW",
+          "data": [
+            { "scheme": "termix", "host": "add-host" },
+            { "scheme": "termix", "host": "host" }
+          ],
+          "category": ["BROWSABLE", "DEFAULT"]
+        },
+        {
+          "action": "VIEW",
+          "data": [
+            { "scheme": "ssh" },
+            { "scheme": "rdp" },
+            { "scheme": "vnc" }
+          ],
+          "category": ["BROWSABLE", "DEFAULT"]
+        }
+      ],
       "blockedPermissions": ["android.permission.READ_MEDIA_IMAGES"]
     },
     "web": {
@@ -71,12 +91,12 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#141513",
-          "image": "./assets/images/splash-icon.png",
+          "backgroundColor": "#f7f8fa",
+          "image": "./assets/images/splash-icon-light.png",
           "imageWidth": 200,
           "dark": {
             "image": "./assets/images/splash-icon.png",
-            "backgroundColor": "#141513"
+            "backgroundColor": "#2b2d30"
           }
         }
       ],
@@ -102,6 +122,7 @@
       "./plugins/withWebViewPins.js",
       "./plugins/withTermixWidgets.js",
       "./plugins/withLargeScreen.js",
+      "./plugins/withTextMeasure.js",
       "./plugins/withGradleMemory.js",
       "./plugins/withPodDeploymentTarget.js",
       "./plugins/withNotificationIcon.js",

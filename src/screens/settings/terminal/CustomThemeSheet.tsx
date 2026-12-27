@@ -1,8 +1,16 @@
 import { useEffect, useState } from "react";
 import { View } from "react-native";
-import { Button, Input, Sheet, SheetBody, Text } from "@/ui";
+import {
+  Button,
+  ColorSquare,
+  ErrorLine,
+  Input,
+  Sheet,
+  SheetBody,
+  TerminalPreview,
+  Text,
+} from "@/ui";
 import type { TerminalThemeColors } from "@/constants/terminal-themes";
-import { TerminalPreview } from "./TerminalPreview";
 import { t } from "@/i18n";
 
 const FIELDS: { key: keyof TerminalThemeColors; label: string }[] = [
@@ -118,63 +126,48 @@ export function CustomThemeSheet({
         "settings.terminal.customThemeSheet.colorsAsHexLike1e1e2e",
       )}
       footer={
-        <>
-          <Button variant="ghost" size="sm" onPress={onClose}>
-            {t("settings.terminal.customThemeSheet.cancel")}
-          </Button>
-          <Button
-            variant="default"
-            size="sm"
-            onPress={() => {
-              if (!checked.ok) {
-                setError(
-                  t("settings.terminal.customThemeSheet.isNotAHexColor", {
-                    label: checked.label,
-                  }),
-                );
-                return;
-              }
-              onSave(checked.colors);
-            }}
-          >
-            {t("settings.terminal.customThemeSheet.save")}
-          </Button>
-        </>
+        <Button
+          onPress={() => {
+            if (!checked.ok) {
+              setError(
+                t("settings.terminal.customThemeSheet.isNotAHexColor", {
+                  label: checked.label,
+                }),
+              );
+              return;
+            }
+            onSave(checked.colors);
+          }}
+        >
+          {t("settings.terminal.customThemeSheet.save")}
+        </Button>
       }
     >
       <SheetBody>
         <TerminalPreview colors={preview} fontFamily={fontFamily} />
-        {error ? (
-          <Text className="mt-2 text-meta text-destructive-text">{error}</Text>
-        ) : null}
+        {error ? <ErrorLine className="mt-2">{error}</ErrorLine> : null}
         <View className="mt-3 gap-2">
           {FIELDS.map((field) => (
             <View key={field.key} className="flex-row items-center gap-3">
-              <View
-                style={{
-                  width: 20,
-                  height: 20,
-                  borderWidth: 1,
-                  borderColor: "#888",
-                  backgroundColor: HEX.test(draft[field.key] ?? "")
+              <ColorSquare
+                color={
+                  HEX.test(draft[field.key] ?? "")
                     ? draft[field.key]
-                    : "transparent",
-                }}
+                    : undefined
+                }
               />
-              <Text className="w-32 text-row text-foreground">
-                {field.label}
-              </Text>
-              <View className="flex-1">
-                <Input
-                  value={draft[field.key] ?? ""}
-                  onChangeText={(v) =>
-                    setDraft((d) => ({ ...d, [field.key]: v }))
-                  }
-                  autoCapitalize="none"
-                  autoCorrect={false}
-                  placeholder="#000000"
-                />
-              </View>
+              <Text className="min-w-0 flex-1 text-normal">{field.label}</Text>
+              <Input
+                containerClassName="flex-1"
+                value={draft[field.key] ?? ""}
+                onChangeText={(v) =>
+                  setDraft((d) => ({ ...d, [field.key]: v }))
+                }
+                accessibilityLabel={field.label}
+                autoCapitalize="none"
+                autoCorrect={false}
+                placeholder={initial[field.key]}
+              />
             </View>
           ))}
         </View>

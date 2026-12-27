@@ -14,14 +14,15 @@ import org.json.JSONObject
 import java.net.HttpURLConnection
 import java.net.URL
 
-/** Calls the Wake-on-LAN plugin with the access the app saved. */
+/** Calls Wake-on-LAN on the server with the access the app saved. */
 object PowerClient {
   class PowerException(message: String) : Exception(message)
 
-  private fun open(context: Context, device: PowerDevice, path: String, method: String): HttpURLConnection {
-    val access = PowerStore.access(context, device.accountId)
-      ?: throw PowerException("Open Termix")
-    val connection = URL("${access.base}/plugin-api/wake-on-lan$path").openConnection() as HttpURLConnection
+  private fun access(context: Context, device: PowerDevice): PowerAccess =
+    PowerStore.access(context, device.accountId) ?: throw PowerException("Open Termix")
+
+  private fun open(access: PowerAccess, path: String, method: String): HttpURLConnection {
+    val connection = URL("${access.base}$path").openConnection() as HttpURLConnection
     connection.requestMethod = method
     connection.connectTimeout = 8000
     connection.readTimeout = 8000
@@ -33,10 +34,17 @@ object PowerClient {
 
   /** Live status of one device, or null when the server can't be reached. */
   fun status(context: Context, device: PowerDevice): PowerStatus? = runCatching {
-    val connection = open(context, device, "/status", "GET")
+    val access = access(context, device)
+    val path = if (access.core) "/host/status?hostIds=${device.hostId}" else "/plugin-api/wake-on-lan/status"
+    val connection = open(access, path, "GET")
     try {
       if (connection.responseCode != 200) return null
       val body = JSONObject(connection.inputStream.bufferedReader().use { it.readText() })
+      if (access.core) {
+        // "reachable" is a host that answers but refuses the saved login.
+        val raw = body.optJSONObject(device.hostId.toString())?.optString("status") ?: return null
+        return PowerStatus.from(if (raw == "reachable") "online" else raw)
+      }
       val rows = body.optJSONArray("statuses") ?: return null
       (0 until rows.length())
         .mapNotNull { rows.optJSONObject(it) }
@@ -49,7 +57,11 @@ object PowerClient {
 
   /** Sends "wake" or "shutdown". Throws with a short message on failure. */
   fun send(context: Context, device: PowerDevice, action: String) {
-    val connection = open(context, device, "/devices/${device.hostId}/$action", "POST")
+    val access = access(context, device)
+    if (access.core && action != "wake") throw PowerException("No shutdown access")
+    val path = if (access.core) "/plugin-api/wake-on-lan/host/${device.hostId}/wake"
+    else "/plugin-api/wake-on-lan/devices/${device.hostId}/$action"
+    val connection = open(access, path, "POST")
     try {
       connection.doOutput = true
       connection.setRequestProperty("Content-Type", "application/json")
@@ -196,18 +208,17 @@ class PowerWidgetProvider : AppWidgetProvider() {
     private fun render(context: Context, manager: AppWidgetManager, appWidgetId: Int) {
       val main = SnapshotStore.read(context)
       val chrome = WidgetTheme.chrome(context, main.theme)
-      val accent = WidgetTheme.parseAccent(main.accent)
+      val accent = WidgetTheme.parseAccent(context, main.accent)
       val views = RemoteViews(context.packageName, R.layout.termix_widget_power)
       views.setInt(R.id.termix_power_root, "setBackgroundResource", chrome.background)
-      views.setInt(R.id.termix_power_accent, "setBackgroundColor", accent)
-      views.setTextColor(R.id.termix_power_wordmark, chrome.textPrimary)
+      views.setTextColor(R.id.termix_power_wordmark, chrome.fg)
 
       val device = PowerStore.deviceFor(context, appWidgetId)
       if (device == null) {
         views.setViewVisibility(R.id.termix_power_body, View.GONE)
         views.setViewVisibility(R.id.termix_power_empty, View.VISIBLE)
-        views.setTextColor(R.id.termix_power_empty_title, chrome.textPrimary)
-        views.setTextColor(R.id.termix_power_empty_message, chrome.textTertiary)
+        views.setTextColor(R.id.termix_power_empty_title, chrome.fg)
+        views.setTextColor(R.id.termix_power_empty_message, chrome.dim)
         views.setOnClickPendingIntent(
           R.id.termix_power_root,
           WidgetLinks.openApp(context, appWidgetId, WidgetSnapshot.FALLBACK_URI)
@@ -221,10 +232,10 @@ class PowerWidgetProvider : AppWidgetProvider() {
       val armed = PowerStore.armedUntil(context, device.key) > now
       val notice = PowerStore.notice(context, device.key)?.first
       val color = when (status) {
-        PowerStatus.ONLINE -> WidgetTheme.ONLINE
-        PowerStatus.OFFLINE, PowerStatus.FAILED -> WidgetTheme.OFFLINE
+        PowerStatus.ONLINE -> chrome.ok
+        PowerStatus.OFFLINE, PowerStatus.FAILED -> chrome.error
         PowerStatus.WAKING, PowerStatus.STOPPING -> accent
-        PowerStatus.UNKNOWN -> WidgetTheme.UNKNOWN
+        PowerStatus.UNKNOWN -> chrome.dim
       }
       val hint = when {
         notice != null -> notice
@@ -237,11 +248,11 @@ class PowerWidgetProvider : AppWidgetProvider() {
 
       views.setViewVisibility(R.id.termix_power_body, View.VISIBLE)
       views.setViewVisibility(R.id.termix_power_empty, View.GONE)
-      views.setInt(R.id.termix_power_icon, "setColorFilter", if (armed) WidgetTheme.OFFLINE else color)
+      views.setInt(R.id.termix_power_icon, "setColorFilter", if (armed) chrome.error else color)
       views.setTextViewText(R.id.termix_power_name, device.name)
-      views.setTextColor(R.id.termix_power_name, chrome.textPrimary)
+      views.setTextColor(R.id.termix_power_name, chrome.fg)
       views.setTextViewText(R.id.termix_power_address, device.address)
-      views.setTextColor(R.id.termix_power_address, chrome.textTertiary)
+      views.setTextColor(R.id.termix_power_address, chrome.dim)
       views.setViewVisibility(
         R.id.termix_power_address,
         if (device.address.isEmpty()) View.GONE else View.VISIBLE
@@ -252,7 +263,7 @@ class PowerWidgetProvider : AppWidgetProvider() {
       views.setTextViewText(R.id.termix_power_hint, hint)
       views.setTextColor(
         R.id.termix_power_hint,
-        if (armed || notice != null) WidgetTheme.OFFLINE else chrome.textSecondary
+        if (armed || notice != null) chrome.error else chrome.dim
       )
       views.setContentDescription(
         R.id.termix_power_root,

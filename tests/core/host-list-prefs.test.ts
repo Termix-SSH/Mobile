@@ -1,6 +1,7 @@
 import {
   DEFAULT_HOST_LIST_PREFS,
   getHostListPrefs,
+  hostTone,
   loadHostListPrefs,
   resetHostListPrefs,
   setHostListPrefs,
@@ -14,6 +15,14 @@ beforeEach(async () => {
 });
 
 describe("host list prefs", () => {
+  it("draws every host dot in the accent, or green and red when picked", () => {
+    expect(hostTone("online", false)).toBe("accent");
+    expect(hostTone("offline", false)).toBe("off");
+    expect(hostTone("online", true)).toBe("ok");
+    expect(hostTone("offline", true)).toBe("error");
+    expect(hostTone("unknown", true)).toBe("off");
+  });
+
   it("starts with the defaults", async () => {
     await loadHostListPrefs();
     expect(getHostListPrefs()).toEqual(DEFAULT_HOST_LIST_PREFS);

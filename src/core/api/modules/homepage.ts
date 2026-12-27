@@ -59,5 +59,3 @@ export function createHomepageApi(c: AccountClient) {
 
   return { getUptime, getRecentActivity, logActivity, resetRecentActivity };
 }
-
-export type HomepageApi = ReturnType<typeof createHomepageApi>;

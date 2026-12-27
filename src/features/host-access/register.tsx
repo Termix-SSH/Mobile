@@ -1,5 +1,5 @@
 import { router } from "expo-router";
-import { Users } from "lucide-react-native";
+import { PeopleIcon } from "@/ui/icons";
 import type { FeatureDef } from "@/core/features/types";
 import { t } from "@/i18n";
 
@@ -13,7 +13,7 @@ export const hostAccessFeature: FeatureDef = {
     {
       id: "host-access",
       label: t("hostAccess.action"),
-      icon: Users,
+      icon: PeopleIcon,
       group: "manage",
       order: 55,
       // Owners, and people the host was shared with at manage level.

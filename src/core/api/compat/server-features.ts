@@ -47,12 +47,28 @@ export interface ServerPlugin {
   userSettings?: HostSettingField[];
   /** What its manifest declares. The server only tells admins. */
   capabilities?: string[];
+  /** Part of Termix itself (27.1+), not a plugin anyone installed. */
+  builtIn?: boolean;
+  /** Needs an update before it runs on this server. */
+  needsUpdate?: boolean;
+  /** The manifest's repository. */
+  repository?: string;
+  /** Where it was installed from: official, community, custom... Admins only. */
+  tier?: string;
+  registryId?: string;
+  /** Why it did not start. Admins only. */
+  lastError?: string;
 }
 
 function parseFrame(p: any): PluginFrameInfo | undefined {
   // Server entries say `frontend`, cached ones keep the parsed `frame`.
   const raw = p.frame ?? (p.frontend === true ? p : null);
   if (!raw || typeof raw !== "object") return undefined;
+  // Built in features say they have a frontend, but only the ones with a
+  // cache key serve a page a phone can load.
+  if (p.builtIn === true && typeof raw.assetVersion !== "string") {
+    return undefined;
+  }
   const contributes =
     raw.contributes && typeof raw.contributes === "object"
       ? (raw.contributes as Record<string, unknown>)
@@ -106,6 +122,16 @@ export function parseServerPlugins(list: unknown): ServerPlugin[] | null {
       if (typeof p.name === "string" && p.name) out.name = p.name;
       if (protocols) out.protocols = protocols;
       if (typeof p.version === "string") out.version = p.version;
+      if (p.builtIn === true) out.builtIn = true;
+      if (p.needsUpdate === true) out.needsUpdate = true;
+      for (const key of [
+        "repository",
+        "tier",
+        "registryId",
+        "lastError",
+      ] as const) {
+        if (typeof p[key] === "string" && p[key]) out[key] = p[key];
+      }
       if (Array.isArray(p.capabilities)) {
         out.capabilities = p.capabilities.filter(
           (c: unknown): c is string => typeof c === "string",

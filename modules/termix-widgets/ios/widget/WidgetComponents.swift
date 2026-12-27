@@ -6,7 +6,7 @@ import WidgetKit
  stay visually identical as either evolves.
  */
 
-/// Status dot with a soft halo - reads at a glance without needing a legend.
+/// Status dot - reads at a glance without needing a legend.
 struct StatusDot: View {
   let status: HostStatus
   var size: CGFloat = 6
@@ -16,10 +16,6 @@ struct StatusDot: View {
     return Circle()
       .fill(color)
       .frame(width: size, height: size)
-      .overlay(
-        Circle()
-          .stroke(color.opacity(0.28), lineWidth: size * 0.55)
-      )
   }
 }
 
@@ -31,14 +27,9 @@ struct WidgetHeader: View {
 
   var body: some View {
     HStack(spacing: 6) {
-      Rectangle()
-        .fill(accent)
-        .frame(width: 3, height: 11)
-
-      Text("TERMIX")
-        .font(Theme.label(9))
-        .tracking(1.4)
-        .foregroundColor(Theme.textPrimary)
+      Text("Termix")
+        .font(Theme.text(9, weight: .semibold))
+        .foregroundColor(Theme.fg)
 
       Spacer(minLength: 4)
 
@@ -46,8 +37,8 @@ struct WidgetHeader: View {
         HStack(spacing: 4) {
           StatusDot(status: .online, size: 5)
           Text("\(snapshot.summary.online)/\(snapshot.summary.total)")
-            .font(Theme.mono(9, weight: .medium))
-            .foregroundColor(Theme.textSecondary)
+            .font(Theme.text(9, weight: .medium))
+            .foregroundColor(Theme.dim)
         }
       }
     }
@@ -64,20 +55,19 @@ struct MetricBar: View {
     VStack(alignment: .leading, spacing: 3) {
       HStack(spacing: 3) {
         Text(label)
-          .font(Theme.label(8))
-          .tracking(0.6)
-          .foregroundColor(Theme.textTertiary)
+          .font(Theme.text(8, weight: .semibold))
+          .foregroundColor(Theme.dim)
         Spacer(minLength: 2)
         Text(percent.map { "\($0)%" } ?? "--")
-          .font(Theme.mono(8, weight: .medium))
-          .foregroundColor(percent == nil ? Theme.textTertiary : Theme.textSecondary)
+          .font(Theme.text(8, weight: .medium))
+          .foregroundColor(percent == nil ? Theme.dim : Theme.dim)
       }
 
       // The track is always drawn, so the row keeps its shape even before a
       // reading arrives. GeometryReader sits inside a fixed-height frame so it
       // has a definite size to measure against.
       Rectangle()
-        .fill(Theme.borderStrong.opacity(0.55))
+        .fill(Theme.line)
         .frame(height: 3)
         .overlay(alignment: .leading) {
           GeometryReader { geometry in
@@ -107,14 +97,14 @@ struct HostTile: View {
         HStack(spacing: 5) {
           StatusDot(status: host.status)
           Text(host.name)
-            .font(Theme.mono(11, weight: .semibold))
-            .foregroundColor(Theme.textPrimary)
+            .font(Theme.text(11, weight: .semibold))
+            .foregroundColor(Theme.fg)
             .lineLimit(1)
             .truncationMode(.tail)
           Spacer(minLength: 0)
           if host.pinned {
             Rectangle()
-              .fill(accent.opacity(0.9))
+              .fill(accent)
               .frame(width: 3, height: 3)
           }
         }
@@ -122,7 +112,7 @@ struct HostTile: View {
         if showsSubtitle {
           Text(host.subtitle.isEmpty ? host.folder : host.subtitle)
             .font(Theme.mono(9))
-            .foregroundColor(Theme.textTertiary)
+            .foregroundColor(Theme.dim)
             .lineLimit(1)
             .truncationMode(.middle)
         }
@@ -130,10 +120,7 @@ struct HostTile: View {
       .padding(.horizontal, 7)
       .padding(.vertical, 6)
       .frame(maxWidth: .infinity, alignment: .leading)
-      .termixCard(
-        fill: host.status == .online ? Theme.cardRaised : Theme.card,
-        border: host.status == .online ? accent.opacity(0.30) : Theme.border
-      )
+      .termixCard()
     }
     .widgetLinkReset()
     .unredacted()
@@ -176,8 +163,8 @@ struct HostMetricRow: View {
       HStack(spacing: 8) {
         StatusDot(status: host.status)
         Text(host.name)
-          .font(Theme.mono(11, weight: .semibold))
-          .foregroundColor(Theme.textPrimary)
+          .font(Theme.text(11, weight: .semibold))
+          .foregroundColor(Theme.fg)
           .lineLimit(1)
           .truncationMode(.tail)
         Spacer(minLength: 4)
@@ -188,9 +175,8 @@ struct HostMetricRow: View {
             .frame(width: 46)
         } else {
           Text(host.stateLabel)
-            .font(Theme.label(8))
-            .tracking(0.8)
-            .foregroundColor(Theme.textTertiary)
+            .font(Theme.text(8, weight: .semibold))
+            .foregroundColor(Theme.dim)
         }
       }
     } else {
@@ -198,14 +184,14 @@ struct HostMetricRow: View {
         HStack(spacing: 5) {
           StatusDot(status: host.status)
           Text(host.name)
-            .font(Theme.mono(11, weight: .semibold))
-            .foregroundColor(Theme.textPrimary)
+            .font(Theme.text(11, weight: .semibold))
+            .foregroundColor(Theme.fg)
             .lineLimit(1)
           Spacer(minLength: 4)
           if showsSubtitle && !host.subtitle.isEmpty {
             Text(host.subtitle)
               .font(Theme.mono(8))
-              .foregroundColor(Theme.textTertiary)
+              .foregroundColor(Theme.dim)
               .lineLimit(1)
               .truncationMode(.middle)
           }
@@ -220,9 +206,8 @@ struct HostMetricRow: View {
           }
         } else {
           Text(host.stateLabel)
-            .font(Theme.label(8))
-            .tracking(0.8)
-            .foregroundColor(Theme.textTertiary)
+            .font(Theme.text(8, weight: .semibold))
+            .foregroundColor(Theme.dim)
         }
       }
     }
@@ -263,19 +248,18 @@ struct EmptyStateView: View {
       WidgetHeader(snapshot: snapshot, accent: accent, showsSummary: false)
       Spacer(minLength: 0)
       Text(title)
-        .font(Theme.mono(compact ? 12 : 13, weight: .semibold))
-        .foregroundColor(Theme.textPrimary)
+        .font(Theme.text(compact ? 12 : 13, weight: .semibold))
+        .foregroundColor(Theme.fg)
       if !compact {
         Text(message)
-          .font(Theme.mono(9))
-          .foregroundColor(Theme.textTertiary)
+          .font(Theme.text(9))
+          .foregroundColor(Theme.dim)
           .lineLimit(3)
           .minimumScaleFactor(0.9)
       }
       Spacer(minLength: 0)
-      Text("OPEN TERMIX")
-        .font(Theme.label(8))
-        .tracking(1)
+      Text("Open Termix")
+        .font(Theme.text(8, weight: .semibold))
         .foregroundColor(accent)
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
@@ -298,8 +282,8 @@ struct SnippetTile: View {
             .font(Theme.mono(10, weight: .bold))
             .foregroundColor(accent)
           Text(snippet.name)
-            .font(Theme.mono(11, weight: .semibold))
-            .foregroundColor(Theme.textPrimary)
+            .font(Theme.text(11, weight: .semibold))
+            .foregroundColor(Theme.fg)
             .lineLimit(1)
             .truncationMode(.tail)
           Spacer(minLength: 0)
@@ -308,7 +292,7 @@ struct SnippetTile: View {
         if showsPreview && !snippet.preview.isEmpty {
           Text(snippet.preview)
             .font(Theme.mono(9))
-            .foregroundColor(Theme.textTertiary)
+            .foregroundColor(Theme.dim)
             .lineLimit(1)
             .truncationMode(.tail)
         }
@@ -334,8 +318,8 @@ struct WidgetFooter: View {
     HStack(spacing: 4) {
       Spacer(minLength: 0)
       Text(relativeAge(from: snapshot.updatedDate))
-        .font(Theme.mono(8))
-        .foregroundColor(Theme.textTertiary)
+        .font(Theme.text(8))
+        .foregroundColor(Theme.dim)
     }
   }
 }

@@ -16,21 +16,21 @@
   },
   "constants": {
     "theme": {
-      "orange": "Помаранчевий",
-      "blue": "Синій",
-      "green": "Зелений",
-      "purple": "Фіолетовий",
-      "pink": "Рожевий",
-      "cyan": "Бірюзовий",
-      "red": "Червоний",
-      "yellow": "Жовтий",
-      "teal": "Темно-бірюзовий",
-      "indigo": "Індиго",
-      "rose": "Рожево-червоний",
-      "lime": "Лаймовий",
       "system": "Системна",
       "light": "Світла",
-      "dark": "Темна"
+      "dark": "Темна",
+      "midnight": "Північ",
+      "black": "Чорний",
+      "githubDark": "GitHub темний",
+      "githubLight": "GitHub світлий",
+      "gruvboxLight": "Gruvbox світлий",
+      "solarizedLight": "Solarized світлий",
+      "highContrastDark": "Темна тема з високим контрастом",
+      "highContrastLight": "Світла тема з високим контрастом",
+      "colorblindDark": "Темна тема для дальтоніків",
+      "colorblindLight": "Світла тема для дальтоніків",
+      "originalDark": "Оригінальна темна",
+      "originalLight": "Оригінальна світла"
     }
   },
   "contexts": {
@@ -90,7 +90,9 @@
       "eachServerKeepsItsOwn": "Кожен сервер зберігає власні хости, облікові дані та налаштування на цьому {{deviceWord}}.",
       "signedIn": "Увійдено",
       "signedOut": "Вийшли",
-      "syncedCopy": "Синхронізована копія"
+      "syncedCopy": "Синхронізована копія",
+      "syncing": "Синхронізація",
+      "offline": "Не в мережі"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "Не вдалося зберегти пін",
@@ -114,7 +116,9 @@
       "issuedBy": "Видано від: {{issuer}}",
       "validUntil": "Дійсний до: {{value}}",
       "checkThatThisKeyMatches": "Перевірте, чи цей ключ збігається з тим, що на вашому сервері, перш ніж закріплювати його.",
-      "pasteTheBase64Sha256Of": "Вставте base64 sha256 відкритого ключа сервера, як його виводить openssl."
+      "pasteTheBase64Sha256Of": "Вставте base64 sha256 відкритого ключа сервера, як його виводить openssl.",
+      "key": "Ключ: {{pin}}",
+      "selfSigned": "Власноруч підписаний"
     },
     "proxySettings": {
       "proxySettingsSaved": "Налаштування проксі збережено",
@@ -179,7 +183,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Увійти в Termix",
-      "faceUnlock": "розблокування обличчям"
+      "faceUnlock": "розблокування обличчям",
+      "fingerprint": "відбиток"
     }
   },
   "api": {
@@ -202,7 +207,6 @@
       "conflictTheResourceAlreadyExists": "Конфлікт. Ресурс вже існує або використовується.",
       "validationErrorPleaseCheckYour": "Помилка валідації. Будь ласка, перевірте введені дані та спробуйте ще раз.",
       "serverErrorOccurredPleaseTry": "Сталася помилка сервера. Будь ласка, спробуйте пізніше.",
-      "sslCertificateVerificationFailed": "Не вдалося перевірити сертифікат SSL.",
       "networkErrorPleaseCheckYour": "Помилка мережі. Будь ласка, перевірте з'єднання та спробуйте ще раз.",
       "failedTo": "Не вдалося виконати {{operation}}",
       "unknownError": "Невідома помилка",
@@ -232,6 +236,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "Цей сервер не показав ключ, до якого він закріплений, тому сторінку не відкрито."
+    },
+    "sendFile": {
+      "tooBigForThisServer": "Файли розміром понад {{size}} МБ не можна надіслати на сервер із клієнтським сертифікатом або закріпленим ключем з цього {{deviceWord}}."
     }
   },
   "data": {
@@ -290,6 +297,14 @@
       "needsRootForThis": "{{hostName}} потребує прав root для цього.",
       "itIsKeptUntilYou": "Він зберігається, доки ви не закриєте додаток."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "Пароль ключа",
+      "passphrase": "Пароль",
+      "unlock": "Розблокувати",
+      "thatPassphraseWasWrong": "Цей пароль невірний.",
+      "theKeyForIsLocked": "SSH-ключ для {{hostName}} заблоковано.",
+      "itIsKeptUntilYou": "Пароль зберігається, поки ви не закриєте програму, і ніколи не зберігається на диску."
+    },
     "run": {
       "theHostTookTooLong": "Хост занадто довго не відповідав",
       "connectionLost": "З'єднання втрачено"
@@ -306,6 +321,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "Функцію {{id}} вже зареєстровано"
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "Підключення через сервер",
+      "theCanTDoIt": "{{title}} працює лише звідти, а не з {{deviceWord}}."
     }
   },
   "core": {
@@ -317,7 +336,7 @@
       "port": "Порт",
       "thePortAfterTheAddress": "Порт після адреси",
       "hostIcon": "Іконка хоста",
-      "theIconSetOnThe": "Іконка, встановлена на хості",
+      "theIconSetOnThe": "Іконка, встановлена на хості, або логотип його ОС",
       "pinIcon": "Закріпити іконку",
       "marksPinnedHosts": "Позначає закріплені хости",
       "sharedBadge": "Значок спільного доступу",
@@ -329,7 +348,7 @@
       "cpuAndRam": "CPU та RAM",
       "liveUsageBarsOnOnline": "Живі індикатори використання для онлайн-хостів",
       "statusColors": "Кольори статусу",
-      "greenBarWhenOnlineRed": "Зелений індикатор, коли онлайн, червоний — коли офлайн"
+      "greenBarWhenOnlineRed": "Зелена крапка, коли онлайн, червона — коли офлайн"
     },
     "uiPrefs": {
       "small": "Маленький",
@@ -376,45 +395,10 @@
       "theAppDoesNotLet": "Застосунок не дозволяє плагінам використовувати цей маршрут.",
       "thisBuildCanTReach": "Ця збірка не може безпечно підключитися до цього сервера."
     },
-    "support": {
-      "needsANewerVersionOf": "Потребує новішої версії застосунку",
-      "updateThePluginOnThe": "Оновити плагін на сервері",
-      "theAppHasItsOwn": "Застосунок має власний вигляд",
-      "notInTheAppYet": "Ще немає в застосунку",
-      "linkAServerToUse": "Підключіть сервер, щоб використовувати його",
-      "opensInTheAppFrom": "Відкривається в застосунку з сервера",
-      "runsOnTheServer": "Працює на сервері",
-      "throughTheServer": "Через сервер",
-      "inTheApp": "В застосунку",
-      "webView": "Веб-перегляд",
-      "onTheServer": "На сервері",
-      "appLook": "Вигляд застосунку",
-      "notInTheApp": "Немає в застосунку",
-      "safeMode": "Безпечний режим",
-      "notRunning": "Не працює",
-      "notInstalled": "Не встановлено",
-      "notOnThisServer": "Немає на цьому сервері",
-      "thePluginIsNotInstalled": "Плагін не встановлено на цьому сервері.",
-      "turnedOffOnTheServer": "Вимкнено на сервері",
-      "itOpensHereAgainWhen": "Він знову відкриється тут, коли адміністратор увімкне його.",
-      "notRunningOnTheServer": "Не працює на сервері",
-      "theServerIsInSafe": "Сервер у безпечному режимі, тому працюють лише плагіни вигляду.",
-      "thePluginDidNotStart": "Плагін не запустився. Адміністратор може перевірити його в розділі Плагіни.",
-      "thisPluginIsNotAvailable": "Цей плагін недоступний",
-      "itIsNotMadeFor": "Він не призначений для застосунку.",
-      "offOnThisServer": "вимкнено на цьому сервері",
-      "notRunningOnThisServer": "не працює на цьому сервері",
-      "notOnThisServer2": "немає на цьому сервері",
-      "notInTheAppYet2": "Ще немає в застосунку | на цьому сервері",
-      "worksOnThis": "Працює на цьому {{deviceWord}}",
-      "andServer": "{{DeviceWord}} і сервер",
-      "deviceOnly": "Лише {{DeviceWord}} | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "Оновити"
     },
     "pluginSettings": {
-      "loading": "Завантаження налаштувань",
       "forEveryone": "Для всіх на сервері",
       "justForYou": "Тільки для вас",
       "couldNotSave": "Не вдалося зберегти налаштування",
@@ -422,6 +406,23 @@
       "notANumber": "Це не число",
       "atLeast": "Має бути {{min}} або більше",
       "atMost": "Має бути {{max}} або менше"
+    },
+    "list": {
+      "on": "Увімкнено",
+      "off": "Вимкнено",
+      "safeMode": "Безпечний режим",
+      "notRunning": "Не запущено",
+      "notOnThisServer": "Немає на цьому сервері",
+      "thePluginIsNotInstalled": "Плагін не встановлено на цьому сервері.",
+      "turnedOffOnTheServer": "Вимкнено на сервері",
+      "itOpensHereAgainWhen": "Він знову відкриється тут, коли адміністратор увімкне його.",
+      "notRunningOnTheServer": "Не запущено на сервері",
+      "theServerIsInSafe": "Сервер у безпечному режимі, тому його плагіни не працюють.",
+      "thePluginDidNotStart": "Плагін не запустився. Адміністратор може перевірити його в розділі Плагіни.",
+      "needsAnUpdate": "Потрібне оновлення на сервері",
+      "needsANewerApp": "Потрібна новіша версія додатка",
+      "nothingToOpen": "Тут немає нічого для відкриття",
+      "itHasNoPageFor": "Цей плагін не має сторінки для додатка."
     }
   },
   "sessions": {
@@ -443,12 +444,17 @@
       "connected": "Підключено",
       "reconnecting": "Перепідключення",
       "failed": "Не вдалося",
-      "closed": "Закрито"
+      "closed": "Закрито",
+      "transfersRunning_one": "{{count}} передача",
+      "transfersRunning_few": "{{count}} передачі",
+      "transfersRunning_many": "{{count}} передач",
+      "transfersRunning_other": "{{count}} передач"
     },
     "companionPane": {
       "resizeThePanel": "Змінити розмір панелі {{title}}"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "Не вдалося завантажити хост цієї вкладки, спробуйте ще раз",
       "close": "Закрити",
       "closeAllTabs": "Закрити всі {{count}} вкладки?",
       "everySessionEnds": "Кожна сесія завершується.",
@@ -464,14 +470,12 @@
     },
     "missingTab": {
       "thisIsTurnedOffOn": "Це вимкнено на сервері",
-      "comesBackHereWhenAn": "{{title}} з'явиться тут знову, коли адміністратор увімкне плагін.",
+      "comesBackHereWhenAn": "{{title}} з’явиться тут знову, коли адміністратор увімкне його.",
       "closeTab": "Закрити вкладку"
     },
     "navigation": {
       "tabBar": {
         "connections": "З'єднання",
-        "hideHostList": "Сховати список хостів",
-        "showHostList": "Показати список хостів",
         "backToHosts": "Назад до хостів",
         "showKeyboard": "Показати клавіатуру",
         "hideKeyboard": "Сховати клавіатуру",
@@ -508,28 +512,28 @@
       "renameTab": "Перейменувати вкладку",
       "leaveItEmptyToUse": "Залиште порожнім, щоб використовувати назву хоста."
     },
-    "resizeHostList": "Змінити розмір списку хостів",
     "resizeSplitView": "Змінити розмір розділеного перегляду",
     "connections": "З'єднання",
     "shared": {
       "authDialogs": {
-        "twoFactorAuthentication": "Двофакторна автентифікація",
+        "twoFactorAuthentication": "Двофакторна аутентифікація",
         "enterThe6DigitCode": "Введіть 6-значний код із вашого додатка для автентифікації.",
         "cancel": "Скасувати",
         "verify": "Перевірити",
         "codeExpiresInSGet": "Код дійсний ще {{totpCountdown}} с, отримати новий код",
-        "warpgateAuthentication": "Автентифікація Warpgate",
+        "warpgateAuthentication": "Вхід через Warpgate",
         "confirmTheWarpgateAuthenticationUrl": "Підтвердіть URL-адресу автентифікації Warpgate та ключ безпеки.",
         "authenticate": "Автентифікувати",
         "warpgateUrl": "URL-адреса Warpgate",
         "securityKeyOptional": "Ключ безпеки (необов'язково)",
-        "authenticationRequired": "Потрібна автентифікація",
+        "authenticationRequired": "Потрібен вхід",
         "thisHostNeedsCredentialsTo": "Для підключення до цього хоста потрібні облікові дані.",
         "connect": "Підключитися",
         "password": "Пароль",
         "sshKey": "SSH-ключ",
         "pastePrivateKey": "Вставити приватний ключ",
-        "keyPassphraseOptional": "Гасло ключа (необов’язково)"
+        "keyPassphraseOptional": "Гасло ключа (необов’язково)",
+        "secondsLeft": "{{totpCountdown}} с залишилось"
       },
       "connectionError": {
         "tryAgain": "Спробувати ще раз",
@@ -550,7 +554,7 @@
       },
       "useConnectionLog": {
         "logsCopied": "Журнал скопійовано",
-        "connectionLog": "Журнал підключення ({{count}})",
+        "connectionLog": "Журнал з’єднань ({{count}})",
         "copyLog": "Копіювати журнал",
         "waitingForConnection": "Очікування підключення…",
         "noLogEntries": "Немає записів у журналі"
@@ -567,6 +571,17 @@
         "warpgateAuthenticationFailed": "Помилка автентифікації Warpgate",
         "authenticationCancelled": "Автентифікацію скасовано"
       }
+    },
+    "sideList": {
+      "title": "Сніпети та історія"
+    },
+    "liveActivity": {
+      "session": "Сесія",
+      "transfers_one": "{{count}} передача",
+      "transfers_few": "{{count}} передачі",
+      "transfers_many": "{{count}} передач",
+      "transfers_other": "{{count}} передач",
+      "paused": "Пауза. Відкрийте Termix, щоб продовжити"
     }
   },
   "shortcuts": {
@@ -624,7 +639,7 @@
       "notATermixServer": "Це не сервер Termix",
       "theAddressDoesNotAnswer": "За цією адресою не відповідає сервер Termix.",
       "syncIsOff": "Синхронізацію вимкнено",
-      "theSyncPluginIsOff": "Плагін Sync вимкнено на цьому сервері. Попросіть адміністратора увімкнути його в розділі Плагіни.",
+      "theSyncPluginIsOff": "Синхронізацію вимкнено на цьому сервері. Попросіть адміністратора увімкнути її.",
       "differentUser": "Інший користувач",
       "youSignedInAsA": "Ви увійшли як інший користувач, ніж той, якому належить цей обліковий запис сервера.",
       "syncStopped": "Синхронізацію зупинено",
@@ -649,7 +664,7 @@
       "signedOut": "Вийшли з системи",
       "theProxyAskedForIts": "Проксі запитує свій пароль.",
       "theProxyWantsYouTo": "Проксі просить вас увійти в систему.",
-      "theSyncPluginIsOff": "Плагін Sync вимкнено на цьому сервері.",
+      "theSyncPluginIsOff": "Синхронізацію вимкнено на цьому сервері.",
       "serverError": "Помилка сервера {{status}}"
     },
     "manager": {
@@ -710,7 +725,8 @@
       "typedInputIsOver64": "Введений текст перевищує 64 КБ, найстаріша частина була викинута",
       "appInTheBackground": "Додаток у фоновому режимі",
       "appInTheForeground": "Додаток на передньому плані",
-      "thisConnectionCanTRun": "Це з’єднання не може виконувати команди"
+      "thisConnectionCanTRun": "Це з’єднання не може виконувати команди",
+      "theServerSignsIn": "{{title}} працює лише через сервер Termix, тому встановлює це з'єднання"
     },
     "errors": {
       "checkTheAddressAndPort": "Перевірте адресу та порт, а також чи може сервер досягти хоста.",
@@ -742,15 +758,19 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "SSH-агент",
-        "thisHostSignsInWith": "Цей хост використовує вхід через «{{authType}}», для чого потрібен сервер Termix. Підключіть його для встановлення з’єднання.",
-        "thisHostUsesA1password": "Цей хост використовує посилання на 1Password, для чого потрібен сервер Termix із Secret Sources. Підключіть сервер і підключіться до цього хоста через нього.",
+        "thisHostSignsInWith": "Цей хост використовує метод входу, який може виконати лише сервер Termix. Підключіть сервер і підключайтеся до цього хоста через нього.",
         "signInWithFirstOpen": "Спочатку увійдіть через {{title}}. Відкрийте термінал до цього хоста один раз, а потім спробуйте ще раз.",
         "theSignInAndThe": "дані входу та сертифікат зберігаються на сервері",
         "theHasNoSshAgent": "на цьому {{deviceWord}} немає SSH-агента",
-        "needsATermixServerBecause": "{{title}} потребує сервера Termix, оскільки {{why}}. Підключіть сервер і підключіться до цього хоста через нього."
+        "needsATermixServerBecause": "{{title}} потребує сервера Termix, оскільки {{why}}. Підключіть сервер і підключіться до цього хоста через нього.",
+        "sshCertificate": "SSH-сертифікат",
+        "thisSignIn": "Цей метод входу",
+        "aSecretManager": "Вхід через менеджер секретів",
+        "thisHostUsesASecret": "Облікові дані для цього хоста зберігаються в менеджері секретів, який може читати лише сервер Termix. Підключіть сервер і підключайтеся до цього хоста через нього."
       },
       "chain": {
-        "aJumpHostOfThis": "Проміжний хост для цього хоста більше не існує."
+        "aJumpHostOfThis": "Проміжний хост для цього хоста більше не існує.",
+        "theHostDidNotAnswer": "Хост прийняв з’єднання, але не відповів"
       },
       "localShell": {
         "theConnectionWasCut": "З’єднання розірвано",
@@ -771,9 +791,16 @@
       },
       "thisBuildHasNoSsh": "Ця збірка не має SSH-рушія. Використовуйте додаток зі магазину або підключіть сервер Termix для встановлення з’єднання.",
       "theHostsOnThisAre": "Хости на цьому {{deviceWord}} ще не відкриті.",
-      "thisServerSHostsAre": "Хости цього сервера не доступні на цьому {{deviceWord}}. Увімкніть плагін Sync на сервері, щоб підключатися з {{deviceWord}}.",
+      "thisServerSHostsAre": "Хости цього сервера не знаходяться на цьому {{deviceWord}}. Увімкніть синхронізацію на сервері, щоб підключатися з {{deviceWord}}.",
       "resolve": {
-        "theSavedLoginIsNot": "Збережені облікові дані для цього хоста відсутні на цьому {{deviceWord}}, тому вхід можливий лише через сервер"
+        "theSavedLoginIsNot": "Збережені облікові дані для цього хоста відсутні на цьому {{deviceWord}}, тому вхід можливий лише через сервер",
+        "theSavedLogin": "Збережені облікові дані",
+        "cloudflareTunnel": "Cloudflare Tunnel",
+        "thisHostIsBehindACloudflare": "Цей хост знаходиться за Cloudflare Tunnel, який може відкрити лише сервер Termix. Підключіть один і підключіться до цього хоста через нього."
+      },
+      "warpgateNeedsABrowser": "Warpgate вимагає входу через браузер, що на {{deviceWord}} можливо лише в терміналі. Підключіть цей хост через сервер Termix.",
+      "passphrase": {
+        "theKeyIsLocked": "SSH-ключ заблоковано, і пароль не вказано"
       }
     },
     "origin": {
@@ -796,7 +823,8 @@
       "needsToUseIt": "{{title}} потребує {{what}}. {{how}}, щоб ним скористатися.",
       "needsWhichThisHostCan": "{{title}} потребує {{what}}, який цей хост зараз не може використовувати.",
       "thisDevice": "Цей {{deviceWord}}",
-      "automatic": "Автоматично"
+      "automatic": "Автоматично",
+      "onlyWorksThroughTheServer": "{{title}} працює лише через сервер Termix. {{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "Ви вийшли з цього сервера. Увійдіть, щоб підключатися через нього.",
@@ -843,19 +871,8 @@
       "connected": "Підключено",
       "retrying": "Повторна спроба",
       "waiting": "Очікування",
-      "failed": "Не вдалося"
-    },
-    "gateways": {
-      "error": "Помилка",
-      "gateways": "Шлюзи",
-      "gatewaysCanOnlyBeChanged": "Шлюзи можна змінювати лише в Termix у браузері.",
-      "noHandshake": "Відсутнє рукостискання",
-      "rulesMissing": "Відсутні правила",
-      "up": "Активний",
-      "pending": "Очікування",
-      "applying": "Застосування",
-      "down": "Неактивний",
-      "unreachable": "Недоступний"
+      "failed": "Не вдалося",
+      "starting": "Запуск"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Тунелів ще немає. Додайте один, щоб переслати порт з кінцевого хоста на цей хост.",
@@ -887,7 +904,6 @@
     "tunnelCard": {
       "localEndpointCopied": "Локальну кінцеву точку скопійовано",
       "tunnel": "Тунель | {{sourcePort}}",
-      "portMapping": "Відображення портів",
       "connect": "Підключитися",
       "disconnect": "Відключитися",
       "cancel": "Скасувати",
@@ -898,7 +914,8 @@
       "retrying": "Повторна спроба ({{value}}/{{value2}})",
       "waitingS": "Очікування {{value}} с",
       "waiting": "Очікування",
-      "disconnected": "Відключено"
+      "disconnected": "Відключено",
+      "copyLocalEndpoint": "Копіювати локальну адресу"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "Запуск тунелю на порту {{sourcePort}}",
@@ -916,7 +933,8 @@
       "failedToFetchTunnelStatuses": "Не вдалося отримати статуси тунелів",
       "thisBuildCanTOpen": "Ця збірка не може відкривати тунелі на {{deviceWord}}.",
       "sourceHostNotFound": "Хост джерела не знайдено",
-      "endpointHostNotFound": "Кінцевий хост не знайдено: {{endpointHost}}"
+      "endpointHostNotFound": "Кінцевий хост не знайдено: {{endpointHost}}",
+      "refresh": "Оновити"
     },
     "tunnelsCard": {
       "tunnels": "Тунелі",
@@ -925,11 +943,6 @@
       "tunnelCount_many": "{{count}} тунелів",
       "tunnelCount_other": "{{count}} тунелів",
       "runningOnServer": "{{connected}} працює на сервері"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "Інструменти облікових даних"
     }
   },
   "docker": {
@@ -958,7 +971,32 @@
       "pids": "PIDs",
       "failedToLoadLogs": "Не вдалося завантажити журнали",
       "failedToLoadStats": "Не вдалося завантажити статистику",
-      "noOutput": "(немає виводу)"
+      "noOutput": "(немає виводу)",
+      "io": "Трафік",
+      "details": "Деталі",
+      "container": "Контейнер",
+      "image": "Образ",
+      "id": "ID",
+      "command": "Команда",
+      "user": "Користувач",
+      "workingFolder": "Робоча тека",
+      "restartPolicy": "Політика перезапуску",
+      "created": "Створено",
+      "started": "Запущено",
+      "stopped": "Зупинено",
+      "exitCode": "Код виходу",
+      "restarts": "Перезапуски",
+      "problem": "Проблема",
+      "ports": "Порти",
+      "anyPort": "Будь-який вільний порт",
+      "volumes": "Томы",
+      "readOnly": "тільки для читання",
+      "networks": "Мережі",
+      "environment": "Змінні середовища",
+      "showValues": "Показати значення",
+      "hideValues": "Сховати значення",
+      "labels": "Мітки",
+      "failedToLoadDetails": "Не вдалося завантажити деталі"
     },
     "docker": "Docker",
     "connectingToDocker": "Підключення до Docker...",
@@ -989,7 +1027,10 @@
     "dockerCard": {
       "dockerDidNotAnswer": "Docker не відповідає",
       "docker": "Docker",
-      "noContainers": "Немає контейнерів"
+      "noContainers": "Немає контейнерів",
+      "running": "Працює",
+      "stopped": "Зупинено",
+      "unhealthy": "Нестабільний"
     },
     "dockerConsole": {
       "attachingTo": "Підключення до {{name}}...",
@@ -1027,7 +1068,8 @@
     },
     "dockerDidNotAnswer": "Docker не відповідає",
     "failedToLoadContainers": "Не вдалося завантажити контейнери",
-    "failedTo": "Не вдалося {{action}}"
+    "failedTo": "Не вдалося {{action}}",
+    "filter": "Фільтр"
   },
   "fileManager": {
     "backend": {
@@ -1057,15 +1099,15 @@
       "followTheTerminal": "Слідкувати за терміналом",
       "goToTheTerminalS": "Перейти до папки терміналу",
       "cdTheTerminalHere": "Перейти в терміналі сюди",
-      "folderHistory": "Історія папок",
-      "mostUsedFirstThenRecent": "Спочатку найчастіші, потім останні",
-      "noFoldersYet": "Ще немає папок"
+      "folderHistory": "Історія папок"
     },
     "connection": {
       "useFileBackend": {
         "canTConnect": "Не вдалося підключитися.",
         "couldNotSaveHowThis": "Не вдалося зберегти налаштування підключення цього хоста",
-        "thisWayCanTOpen": "Цей спосіб не підтримує відкриття файлів"
+        "thisWayCanTOpen": "Цей спосіб не підтримує відкриття файлів",
+        "remoteRefused": "Не вдалося відкрити {{name}} через {{protocol}}.",
+        "remoteRefusedHint": "Перевірте адресу, порт та облікові дані хоста. До нього підключається сервер Termix, а не цей {{deviceWord}}."
       }
     },
     "destinationPicker": {
@@ -1076,11 +1118,7 @@
     "couldNotOpenThisFolder": "Не вдалося відкрити цю папку",
     "couldNotSaveToThe": "Не вдалося зберегти в папку",
     "failed": "{{label}} не вдалося",
-    "uploading": "Завантаження {{name}}",
-    "uploadingFiles": "Завантаження {{count}} файлів",
-    "downloadingToFilesOnMy": "Завантаження в «Файли», «На моєму iPhone», Termix",
-    "downloading": "Завантаження {{name}}",
-    "downloadingFiles": "Завантаження {{count}} файлів",
+    "downloadingToFilesOnMy": "Завантаження зберігаються в «Файли», «На моєму iPhone», Termix",
     "openALargeFile": "Відкрити великий файл?",
     "isBigForAEditor": "{{name}} — великий файл для редактора на {{deviceWord}}. Це може працювати повільно.",
     "open": "Відкрити",
@@ -1120,9 +1158,7 @@
     "filterByName": "Фільтр за назвою",
     "closeSearch": "Закрити пошук",
     "search": "Пошук",
-    "changeSort": "Змінити сортування",
     "paste": "Вставити {{count}}",
-    "upload": "Завантажити",
     "transfers2": "Передачі",
     "more": "Більше",
     "nothingMatches": "Нічого не знайдено",
@@ -1149,7 +1185,6 @@
       "discardChanges": "Відмінити зміни?",
       "hasChangesThatAreNot": "{{name}} має незбережені зміни.",
       "discard": "Відмінити",
-      "readOnly": "{{path}} | тільки для читання",
       "find": "Знайти",
       "smallerText": "Зменшити текст",
       "biggerText": "Збільшити текст",
@@ -1167,14 +1202,17 @@
         "goTo": "Перейти до {{path}}"
       },
       "fileRow": {
-        "moreActions": "Більше дій",
         "moreFor": "Більше для {{name}}"
       }
     },
     "permissionsDialog": {
       "permissions": "Дозволи",
       "cancel": "Скасувати",
-      "apply": "Застосувати ({{octal}})"
+      "apply": "Застосувати ({{octal}})",
+      "others": "Інші",
+      "read": "Читання",
+      "write": "Запис",
+      "run": "Виконання"
     },
     "previewView": {
       "couldNotOpenIt": "Не вдалося відкрити",
@@ -1198,14 +1236,20 @@
       "notShownForFolders": "Не відображається для тек",
       "file": "Файл",
       "folder": "Тека",
-      "link": "Посилання"
+      "link": "Посилання",
+      "counting": "Підрахунок...",
+      "unknown": "Невідомо",
+      "sizeInBytes": "{{size}} ({{bytes}} байт)"
     },
     "register": {
       "fileManager": "Файловий менеджер",
       "files": "Файли",
       "browseEditAndMoveFiles": "Перегляд, редагування та переміщення файлів",
       "files2": "ФАЙЛИ",
-      "fileManagerAndTransfers": "Файловий менеджер та передачі"
+      "fileManagerAndTransfers": "Файловий менеджер та передачі",
+      "filesOver": "Файли через {{protocol}}",
+      "filesThroughTheServer": "Файли через сервер Termix",
+      "needsAServer": "FTP, WebDAV та SMB працюють через сервер Termix. Підключіть сервер, щоб відкривати ці файли."
     },
     "transfers": {
       "manager": {
@@ -1226,7 +1270,8 @@
         "paused": "Призупинено",
         "done": "Готово",
         "failed": "Не вдалося",
-        "cancelled": "Скасовано"
+        "cancelled": "Скасовано",
+        "doneOf": "{{done}} з {{total}}"
       }
     },
     "trashView": {
@@ -1241,8 +1286,8 @@
       "close": "Закрити",
       "emptyTrash": "Очистити кошик",
       "trashIsEmpty": "Кошик порожній",
-      "restore": "Відновити {{name}}",
-      "deleteForGood": "Видалити {{name}} назавжди"
+      "restore2": "Відновити",
+      "deleteForGood2": "Видалити назавжди"
     },
     "utils": {
       "fileUtils": {
@@ -1259,15 +1304,51 @@
     "actions": {
       "hasMoreThanFilesDownload": "У {{name}} більше ніж {{limit}} файлів. Завантажуйте менші папки."
     },
-    "downloadingToFilesOnMyIpad": "Завантаження в «Файли», «На моєму iPad», Termix",
+    "downloadingToFilesOnMyIpad": "Завантаження зберігаються в «Файли», «На моєму iPad», Termix",
     "size": "Розмір",
-    "date": "Дата"
+    "date": "Дата",
+    "deleting": "Видалення",
+    "move": "Перемістити",
+    "add": "Додати",
+    "uploadFiles": "Завантажити файли",
+    "sortByName": "Сортувати за назвою",
+    "sortBySize": "Сортувати за розміром",
+    "sortByDate": "Сортувати за датою",
+    "selectedCount": "Вибрано: {{count}}",
+    "places": {
+      "places": "Місця",
+      "home": "Домівка",
+      "root": "Корінь",
+      "usedBefore": "Використовувалося раніше"
+    },
+    "remoteSection": {
+      "security": "Шифрування",
+      "securityNone": "Немає",
+      "securityExplicit": "Явний TLS (FTPS)",
+      "securityImplicit": "Неявний TLS (FTPS)",
+      "useHttps": "Використовувати HTTPS",
+      "path": "Шлях",
+      "pathHint": "Де розташований WebDAV на сервері. Залиште порожнім для кореневого каталогу.",
+      "share": "Ресурс",
+      "shareHint": "Залиште порожнім, щоб перелічити всі ресурси.",
+      "domain": "Домен",
+      "selfSigned": "Дозволити самопідписаний сертифікат",
+      "selfSignedHint": "Пропускає перевірку сертифіката для цього хоста",
+      "port": "Порт",
+      "savedLogin": "Вхід за збереженими обліковими даними, вибраними в веб-додатку.",
+      "noLogin": "Вхід не потрібен",
+      "username": "Ім'я користувача",
+      "password": "Пароль",
+      "unchangedIfBlank": "Не змінюється, якщо порожньо",
+      "throughServer": "Ці файли відкриває сервер Termix, а не цей {{deviceWord}}."
+    }
   },
   "homepage": {
     "homepageCard": {
       "serviceLinks": "Посилання на сервіси",
       "openInHomepage": "Відкрити на головній сторінці",
-      "thisWidgetOnlyShowsOn": "Цей віджет відображається лише на повній сторінці."
+      "thisWidgetOnlyShowsOn": "Цей віджет відображається лише на повній сторінці.",
+      "open": "Відкрити"
     },
     "register": {
       "serviceLinks": "Посилання на сервіси",
@@ -1283,7 +1364,8 @@
         "noUrlSet": "URL не вказано.",
         "couldNotLoadTheData": "Не вдалося завантажити дані.",
         "noPictureSet": "Зображення не вказано.",
-        "badResponse": "помилкова відповідь"
+        "badResponse": "помилкова відповідь",
+        "feelsLike": "відчувається як {{feels}}°"
       },
       "services": "Сервіси",
       "service": "Сервіс",
@@ -1328,14 +1410,17 @@
       },
       "time": {
         "noDateSet": "Дату не вказано.",
-        "timeIsUp": "Час вийшов"
+        "timeIsUp": "Час вийшов",
+        "days": "днів",
+        "hours": "годин",
+        "min": "хв",
+        "sec": "сек"
       }
     }
   },
   "hostDefaults": {
     "couldNotSaveTheDefault": "Не вдалося зберегти значення за замовчуванням",
     "couldNotResetTheDefault": "Не вдалося скинути значення за замовчуванням",
-    "back": "Назад",
     "hostDefaults": "Параметри хостів за замовчуванням",
     "newHostsStartFromThese": "Нові хости створюються з цих параметрів",
     "managedOnTheServer": "Керується на сервері",
@@ -1377,7 +1462,9 @@
     "register": {
       "hostDefaults": "Параметри хостів за замовчуванням",
       "portUserAndOptionsFor": "Порт, користувач та параметри для нових хостів"
-    }
+    },
+    "defaults": "За замовчуванням",
+    "pluginSettings": "Налаштування плагінів"
   },
   "hostMetrics": {
     "historyCard": {
@@ -1471,16 +1558,17 @@
       },
       "portsWidget": {
         "listeningPorts": "Порти, що слухають",
-        "noListeningPorts": "Немає портів, що слухають"
+        "noListeningPorts": "Немає портів, що слухають",
+        "port": "Порт",
+        "process": "Процес"
       },
       "processesWidget": {
-        "sortBy": "Сортувати за {{label}}",
         "processes": "Процеси",
         "running": "{{value}} запущено | {{total}}",
         "noProcessData": "Немає даних про процеси",
-        "cpu": "CPU%",
-        "mem": "MEM%",
-        "command": "КОМАНДА"
+        "cpu": "CPU %",
+        "mem": "Пам'ять %",
+        "command": "Команда"
       },
       "systemWidget": {
         "system": "Система",
@@ -1569,7 +1657,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "Готово",
       "rejected": "Відхилено",
       "approvals": "Затвердження",
       "nothingIsWaiting": "Нічого не очікує",
@@ -1598,7 +1685,7 @@
       "back": "Назад",
       "actions": "Дії",
       "noActionsForThisHost": "Немає дій для цього хоста",
-      "turnOnAPluginLike": "Увімкніть плагін, наприклад Docker або Services, для цього хоста на сервері.",
+      "turnOnAPluginLike": "Увімкніть для цього хоста на сервері такі функції, як Docker або Послуги.",
       "destructive": "Деструктивні",
       "changes": "Зміни",
       "theActionCouldNotRun": "Дію не вдалося виконати",
@@ -1621,14 +1708,18 @@
       "undo": "Скасувати",
       "cancelled": "Скасовано",
       "itAlreadyFinished": "Вже завершено",
-      "done": "Готово",
       "runHistory": "Історія запусків",
       "nothingHasRunYet": "Ще нічого не запускалося",
       "dryRun": "Тестовий запуск",
       "cancel": "Скасувати",
       "couldNotLoadHistory": "Не вдалося завантажити історію",
       "couldNotCancel": "Не вдалося скасувати",
-      "couldNotUndo": "Не вдалося скасувати"
+      "couldNotUndo": "Не вдалося скасувати",
+      "action": "Дія",
+      "host": "Хост",
+      "result": "Результат",
+      "when": "Коли",
+      "state": "Стан"
     },
     "api": {
       "needsApproval": "Потребує затвердження",
@@ -1682,6 +1773,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "Ім'я користувача",
+      "usernameOptional": "Ім'я користувача (необов'язково)",
       "password": "Пароль",
       "unchangedIfBlank": "Не змінюється, якщо порожнє",
       "port": "Порт",
@@ -1725,7 +1818,6 @@
       "alt": "Alt",
       "shift": "Shift",
       "win": "Win",
-      "done": "Готово",
       "keyboard": "Клавіатура",
       "esc": "Esc",
       "tab": "Tab",
@@ -1736,13 +1828,12 @@
       "enter": "Enter",
       "fn": "Fn",
       "settings": "Налаштування",
-      "remoteSettings": "Віддалені налаштування",
+      "remoteSettings": "Налаштування віддаленого робочого столу",
       "mouseMode": "Режим миші",
       "touch": "Сенсорний",
       "trackpad": "Тачпад",
       "tapWhereYouWantTo": "Торкніться там, де хочете клацнути. Утримуйте для правого клацання, перетягуйте для перетягування.",
       "dragToMoveThePointer": "Перетягуйте, щоб перемістити вказівник. Торкніться для клацання, торкніться двома пальцями для правого клацання, торкніться та перетягніть для перетягування.",
-      "zoomXPinchAnywhereTo": "Масштаб: {{value}}x. Щипок будь-де для масштабування",
       "reset": "Скинути",
       "cancel": "Скасувати",
       "connect": "Підключитися",
@@ -1754,12 +1845,25 @@
       "upArrow": "Стрілка вгору",
       "downArrow": "Стрілка вниз",
       "rightArrow": "Стрілка вправо",
-      "rdpSignIn": "Вхід через RDP"
+      "rdpSignIn": "Вхід через RDP",
+      "hideKeyboard": "Сховати клавіатуру",
+      "pgUp": "PgUp",
+      "pgDn": "PgDn",
+      "cad": "CAD",
+      "ctrlAltDel": "Ctrl+Alt+Del",
+      "pressWin": "Натисніть клавішу Win",
+      "leftButtonKey": "Л",
+      "middleButtonKey": "С",
+      "rightButtonKey": "П",
+      "leftButton": "Утримуйте ліву кнопку миші",
+      "middleButton": "Утримуйте середню кнопку миші",
+      "rightButton": "Утримуйте праву кнопку миші",
+      "zoom": "Масштаб: {{value}}x",
+      "pinchToZoom": "Розтягніть пальцями будь-де, щоб змінити масштаб"
     },
     "theRemoteDesktopDropped": "З'єднання з віддаленим робочим столом втрачено",
     "theyWillNotBeSaved": "{{errorMessage}} Вони не будуть збережені.",
     "enterCredentialsForTheyWill": "Введіть облікові дані для {{title}}. Вони не будуть збережені.",
-    "connecting": "Підключення",
     "connectionFailed": "Помилка підключення",
     "disconnected": "Відключено",
     "reconnect": "Підключитися знову",
@@ -1774,7 +1878,8 @@
     "theRemoteRefusedTheSaved": "Віддалений сервер відхилив збережені облікові дані. Перевірте вхід RDP на цьому хості.",
     "remoteSessionFailed": "Помилка віддаленої сесії",
     "remoteSessionReturnedAnInvalid": "Віддалена сесія повернула невірне повідомлення",
-    "failedToLoadTheRemote": "Не вдалося завантажити клієнт віддаленого робочого столу"
+    "failedToLoadTheRemote": "Не вдалося завантажити клієнт віддаленого робочого столу",
+    "connectingTo": "Підключення {{protocol}}"
   },
   "services": {
     "journalView": {
@@ -1787,7 +1892,9 @@
       "follow": "Слідкувати",
       "nothingLogged": "Нічого не записано",
       "tryAnotherLevel": "Спробуйте інший рівень.",
-      "couldNotReadTheJournal": "Не вдалося прочитати журнал"
+      "couldNotReadTheJournal": "Не вдалося прочитати журнал",
+      "level": "Рівень",
+      "following": "Перегляд журналу в реальному часі"
     },
     "register": {
       "services": "Служби",
@@ -1825,45 +1932,20 @@
       "mainPid": "Основний PID",
       "activeSince": "Активна з",
       "unitFile": "Файл одиниці",
-      "notSet": "[не встановлено]"
-    },
-    "backend": {
-      "relay": {
-        "notSignedIn": "Не авторизовано",
-        "followFailed": "Не вдалося відстежувати",
-        "connectionFailed": "Помилка підключення"
-      }
+      "description": "Опис",
+      "memory": "Пам'ять",
+      "restarts": "Перезапуски",
+      "details": "Деталі",
+      "status": "Статус",
+      "stopName": "Зупинити {{name}}?",
+      "restartName": "Перезапустити {{name}}?"
     },
     "couldNotReadServices": "Не вдалося зчитати служби",
     "services2": "Служби{{where}}",
     "title": "Служби",
-    "failedCount": "{{count}} невдалих"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "Спільний доступ до сесії",
-      "shareLink": "Поділитися посиланням"
-    },
-    "shareSessionView": {
-      "canWatch": "Може переглядати",
-      "canType": "Може вводити",
-      "n1Hour": "1 година",
-      "n8Hours": "8 годин",
-      "n1Day": "1 день",
-      "n7Days": "7 днів",
-      "never": "Ніколи",
-      "shareSession": "Поділитися сесією",
-      "anyoneWithTheLinkCan": "Будь-хто з посиланням може відкрити цей термінал, поки він працює. Ви можете скасувати посилання в Termix.",
-      "peopleWithTheLink": "Люди з посиланням",
-      "expiresAfter": "Термін дії закінчується через",
-      "link": "Посилання",
-      "copy": "Копіювати",
-      "share": "Поділитися",
-      "makeLink": "Створити посилання",
-      "theServerGaveNoLink": "Сервер не надав посилання",
-      "couldNotMakeALink": "Не вдалося створити посилання",
-      "linkCopied": "Посилання скопійовано"
-    }
+    "failedCount": "{{count}} невдалих",
+    "refresh": "Оновити",
+    "filter": "Фільтр"
   },
   "snippets": {
     "group": {
@@ -1876,7 +1958,6 @@
     },
     "register": {
       "snippets": "Сніпети",
-      "snippets2": "СНІПЕТИ",
       "savedCommandsToRunOn": "Збережені команди для виконання на будь-якому хості"
     },
     "runHosts": {
@@ -1901,7 +1982,9 @@
       "hostsPicked_one": "Обрано {{count}} хост",
       "hostsPicked_few": "Обрано {{count}} хости",
       "hostsPicked_many": "Обрано {{count}} хостів",
-      "hostsPicked_other": "Обрано {{count}} хостів"
+      "hostsPicked_other": "Обрано {{count}} хостів",
+      "phone": "Телефон",
+      "server": "Сервер"
     },
     "snippetsBar": {
       "searchSnippets": "Пошук сніпетів",
@@ -1912,11 +1995,13 @@
       "addSnippetsInSettingsSnippets": "Додайте сніпети в Налаштуваннях, Сніпети",
       "run": "Виконати",
       "insertWithoutRunning": "Вставити без виконання",
-      "copy": "Копіювати"
+      "copy": "Копіювати",
+      "copied": "Скопійовано"
     },
     "snippetsCard": {
       "snippets": "Сніпети",
-      "run": "Виконати {{name}}"
+      "run": "Виконати {{name}}",
+      "all": "Усі"
     },
     "snippetTransferSheet": {
       "thereAreNoSnippetsTo": "Немає сніпетів для експорту",
@@ -1951,33 +2036,8 @@
       "thatIsNotAValid": "Це не є дійсним JSON-файлом",
       "theFileNeedsASnippets": "Файл має містити список сніпетів або папок",
       "snippetNameAndContentAre": "Сніпет {{value}}: назва та вміст обов'язкові",
-      "folder": "Папка {{name}}: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "Завантаження пристроїв Tailscale…",
-      "searchTailscaleDevices": "Пошук пристроїв Tailscale…",
-      "searchTailscaleDevices2": "Пошук пристроїв Tailscale",
-      "clearDeviceSearch": "Очистити пошук пристроїв",
-      "refreshTailscaleDevices": "Оновити пристрої Tailscale",
-      "device": "Пристрій",
-      "noTailnetAddress": "Немає адреси tailnet",
-      "tailscaleDevice": "Пристрій Tailscale",
-      "tailscaleDevices": "Пристрої Tailscale",
-      "addAHostThatConnects": "Додайте хост, який підключається через Tailscale SSH.",
-      "username": "Ім'я користувача",
-      "sshUsernameFor": "Ім'я користувача SSH для {{value}}",
-      "addHost": "Додати хост",
-      "noTailscaleDevicesMatchYour": "Не знайдено пристроїв Tailscale, що відповідають пошуку.",
-      "noTailscaleDevicesFound": "Не знайдено пристроїв Tailscale.",
-      "noTailscaleApiKeyIs": "На цьому сервері не налаштовано ключ API Tailscale. Зверніться до адміністратора, щоб додати його.",
-      "youDoNotHavePermission": "У вас немає дозволу на перегляд списку пристроїв Tailscale.",
-      "couldNotLoadTailscaleDevices": "Не вдалося завантажити пристрої Tailscale. Оновіть сторінку, щоб спробувати ще раз.",
-      "tailscaleIsUnavailableOnThis": "Tailscale недоступний на цьому сервері."
+      "folder": "Папка {{name}}: {{value}}",
+      "summary": "{{imported}} додано, {{updated}} оновлено, {{skipped}} пропущено, {{failed}} не вдалося"
     }
   },
   "terminal": {
@@ -2014,7 +2074,10 @@
         "typeWithoutRunning": "Ввести без запуску",
         "copy": "Копіювати",
         "delete": "Видалити",
-        "historyCleared": "Історію очищено"
+        "couldNotClear": "Не вдалося очистити історію",
+        "couldNotDelete": "Не вдалося видалити команду",
+        "historyCleared": "Історію очищено",
+        "copied": "Скопійовано"
       },
       "suggestionStrip": {
         "use": "Використати {{command}}"
@@ -2061,16 +2124,14 @@
       "removeVariable": "Видалити змінну",
       "addVariable": "Додати змінну"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "КЛАВІАТУРА"
-      }
-    },
     "keys": {
       "edit": {
         "row": "Рядок",
         "keys": "Кнопки",
         "sendsAKeyCode": "Надсилає код клавіші",
+        "key": "Ключ {{name}}",
+        "types": "Типи {{text}}",
+        "runs": "Запуски {{text}}",
         "stickyModifier": "Ліпкий модифікатор",
         "appAction": "Дія додатка",
         "tmuxPrefixThen": "префікс tmux, потім {{value}}"
@@ -2087,9 +2148,10 @@
       "keyLayoutEditor": {
         "ctrl": "Ctrl+{{value}}",
         "cancel": "Скасувати",
-        "remove": "Видалити {{what}}?",
         "remove2": "Видалити",
         "dragToReorder": "Перетягніть, щоб змінити порядок",
+        "moveUp": "Перемістити вгору",
+        "moveDown": "Перемістити вниз",
         "rowName": "Назва рядка",
         "groupName": "Назва групи",
         "add": "Додати",
@@ -2113,7 +2175,19 @@
         "letter": "Літера",
         "command": "Команда",
         "text": "Текст",
-        "resetToDefault": "Скинути до типових"
+        "resetToDefault": "Скинути до типових",
+        "removeRow": "Видалити рядок «{{name}}»?",
+        "removeGroup": "Видалити групу «{{name}}»?",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "Модифікатори",
+          "ctrl": "Ctrl",
+          "actions": "Дії",
+          "function": "Функціональні",
+          "keys": "Клавіші",
+          "symbols": "Символи",
+          "other": "Інше"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "Змінити клавіші в Налаштуваннях, Клавіатура"
@@ -2175,10 +2249,29 @@
       "asksNoMoreOnThis": "Більше не запитуватиме на цьому {{deviceWord}}. Вимкніть це на вкладці Термінал хоста.",
       "notNow": "Не зараз"
     },
+    "agentKeySheet": {
+      "title": "Дозволити використання вашого SSH-ключа?",
+      "description": "{{host}} хоче підписати дані ключем, який ви переслали на нього.",
+      "key": "Ключ",
+      "usedFor": "Використовується для",
+      "login": "Увійти як {{username}} на іншому сервері",
+      "hostKey": "Ключ цього сервера: {{key}}",
+      "data": "Підпис даних для {{namespace}}",
+      "unknown": "Невідомо, запит не вдалося прочитати",
+      "timeout_one": "Відхилено без відповіді через {{count}} секунду.",
+      "timeout_few": "Відхилено без відповіді через {{count}} секунди.",
+      "timeout_many": "Відхилено без відповіді через {{count}} секунд.",
+      "timeout_other": "Відхилено без відповіді через {{count}} секунд.",
+      "waiting": "{{host}} хоче використати ваш SSH-ключ. Відкрийте його термінал, щоб відповісти.",
+      "once": "Дозволити один раз",
+      "session": "Дозволити для цієї сесії",
+      "sessionHint": "Більше не запитуватиме, доки триває ця сесія.",
+      "refuse": "Відхилити"
+    },
     "register": {
       "terminal": "Термінал",
       "terminalAndKeepalive": "Термінал та keepalive",
-      "history": "ІСТОРІЯ",
+      "history": "Історія",
       "find": "Знайти",
       "tmuxWindows": "вікна tmux",
       "connectionLog": "Журнал підключення",
@@ -2190,7 +2283,10 @@
       "wholeWord": "Ціле слово",
       "regularExpression": "Регулярний вираз",
       "find": "Знайти",
-      "closeFind": "Закрити пошук"
+      "closeFind": "Закрити пошук",
+      "previous": "Попередній",
+      "next": "Наступний",
+      "hit": "{{index}} з {{total}}"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2225,7 +2321,8 @@
       "scrollToBottom": "Прокрутити вниз",
       "onlyWebLinksCanOpen": "З терміналу можна відкривати лише веб-посилання",
       "couldNotOpenLink": "Не вдалося відкрити посилання",
-      "copiedFromTheTerminal": "Скопійовано з терміналу"
+      "copiedFromTheTerminal": "Скопійовано з терміналу",
+      "copied": "Скопійовано"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2265,7 +2362,9 @@
     "theServerSessionEndedThis": "Сеанс на сервері завершено. Це нова оболонка.",
     "termixWasClosedSoThe": "Termix було закрито, тому стару оболонку завершено. Це нова оболонка.",
     "theConnectionDroppedAndThe": "З'єднання втрачено, і стару оболонку завершено. Це нова оболонка.",
-    "disconnectedFrom": "Відключено від {{hostName}}"
+    "disconnectedFrom": "Відключено від {{hostName}}",
+    "tmuxNotInstalled": "tmux не встановлено на цьому хості",
+    "noTmuxWindows": "Вікон tmux не знайдено"
   },
   "totp": {
     "register": {
@@ -2287,10 +2386,6 @@
       "wakeOnLanSentTo": "Сигнал Wake-on-LAN надіслано до {{name}}",
       "failedToSendWakeOn": "Не вдалося надіслати пакет Wake-on-LAN",
       "noServer": "Сервер відсутній"
-    },
-    "wakeCard": {
-      "wakeOnLan": "Пробудження по мережі",
-      "wake": "Пробудити {{value}}"
     }
   },
   "analytics": {
@@ -2307,9 +2402,7 @@
     "updateRequired": {
       "loadingVersionInformation": "Завантаження інформації про версію…",
       "updateAvailable": "Доступне оновлення",
-      "newVersionAvailable": "Доступна нова версія",
       "aNewerVersionOfThe": "Доступна новіша версія мобільної програми. Деякі функції можуть працювати некоректно, доки ви не оновите програму.",
-      "versionInformation": "Інформація про версію",
       "installed": "Встановлено",
       "latest": "Остання",
       "unknown": "Невідомо",
@@ -2340,16 +2433,16 @@
       "keyPassphrase": "Пароль ключа"
     },
     "sSHAuthDialog": {
-      "sshAuthenticationRequired": "Потрібна автентифікація SSH",
+      "sshAuthenticationRequired": "Потрібен вхід через SSH",
       "cancel": "Скасувати",
       "connect": "Підключитися",
       "password": "Пароль",
       "sshKey": "SSH-ключ",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\nВставте ваш приватний ключ сюди...\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "Пароль ключа (необов'язково)",
-      "keyboardInteractiveAuthIsNot": "Інтерактивна автентифікація з клавіатури недоступна. Введіть облікові дані безпосередньо.",
-      "authenticationFailedPleaseReEnter": "Автентифікація не вдалася. Будь ласка, введіть облікові дані ще раз.",
-      "connectionTimedOutPleaseTry": "Час очікування з'єднання вичерпано. Будь ласка, спробуйте ще раз, ввівши облікові дані."
+      "keyboardInteractiveAuthIsNot": "Цей хост не може самостійно запитувати дані для входу. Введіть їх тут.",
+      "authenticationFailedPleaseReEnter": "Вхід не вдалося виконати. Спробуйте ще раз.",
+      "connectionTimedOutPleaseTry": "Час з’єднання вичерпано. Спробуйте знову ввести дані для входу."
     },
     "tailscaleCheckDialog": {
       "tailscaleSshCheck": "Перевірка SSH Tailscale",
@@ -2368,18 +2461,18 @@
       "password": "Пароль",
       "pasteCode": "Вставити код",
       "passwordRequired": "Потрібен пароль",
-      "twoFactorAuthentication": "Двофакторна аутентифікація",
+      "twoFactorAuthentication": "Двофакторний вхід",
       "enterYourPasswordToContinue": "Введіть пароль, щоб продовжити.",
       "enterThe6DigitCode": "Введіть 6-значний код із вашого додатка для аутентифікації."
     },
     "warpgateDialog": {
-      "warpgateAuthentication": "Аутентифікація Warpgate",
-      "authenticateViaTheWarpgatePortal": "Пройдіть аутентифікацію через портал Warpgate, а потім натисніть «Продовжити».",
+      "warpgateAuthentication": "Вхід через Warpgate",
+      "authenticateViaTheWarpgatePortal": "Увійдіть на сторінці Warpgate, а потім натисніть «Продовжити».",
       "cancel": "Скасувати",
       "openBrowser": "Відкрити браузер",
       "continue": "Продовжити",
       "securityKey": "Ключ безпеки",
-      "authUrl": "URL аутентифікації",
+      "authUrl": "Сторінка входу",
       "copied": "Скопійовано",
       "copy": "Копіювати",
       "urlCopied": "URL скопійовано",
@@ -2399,7 +2492,8 @@
       },
       "alertsCard": {
         "notifications": "Сповіщення",
-        "seeAll": "Переглянути всі"
+        "seeAll": "Переглянути всі",
+        "unread": "{{count}} непрочитаних"
       },
       "server": "Сервер",
       "openSessions": "Активні сесії",
@@ -2437,17 +2531,20 @@
         "hosts": "Хости",
         "online": "Онлайн",
         "offline": "Офлайн",
-        "logins": "Входи"
+        "logins": "Входи",
+        "updateAvailable": "Доступне оновлення",
+        "healthy": "Стабільний",
+        "error": "Помилка"
       },
       "sessionsCard": {
         "openSessions": "Активні сесії",
-        "connected": "Підключено"
+        "connected": "Підключено",
+        "all": "Усі"
       }
     },
     "resetHome": "Скинути головну сторінку?",
     "cardsGoBackToThe": "Картки повернуться до початкового порядку та набору.",
     "reset": "Скинути",
-    "doneEditingHome": "Редагування головної сторінки завершено",
     "editHome": "Редагувати головну сторінку",
     "dragToReorder": "Перетягніть {{title}}, щоб змінити порядок",
     "show": "Показати {{title}}",
@@ -2471,16 +2568,16 @@
       "none": "Немає",
       "signsInWithInYour": "Увійти через {{title}} у браузері через ваш сервер Termix. Підключайте цей хост через сервер.",
       "needsATermixServerLink": "Для {{title}} потрібен сервер Termix. Підключіть його, щоб використовувати цей метод входу.",
-      "isOffOnThisServer": "{{title}} вимкнено на цьому сервері. Цей хост збереже свої налаштування входу."
+      "isOffOnThisServer": "{{title}} вимкнено на цьому сервері. Цей хост збереже свої налаштування входу.",
+      "sshCertificate": "SSH-сертифікат",
+      "certificateProfile": "Профіль сертифіката"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "Не вдалося завантажити облікові дані",
       "deleted": "Видалено «{{name}}»",
       "couldNotDeleteTheCredential": "Не вдалося видалити облікові дані",
       "credentials": "Облікові дані",
-      "add": "Додати",
       "searchCredentials": "Пошук облікових даних",
-      "clearSearch": "Очистити пошук",
       "loadingCredentials": "Завантаження облікових даних...",
       "noCredentialsMatchYourSearch": "Не знайдено облікових даних за вашим запитом",
       "noCredentialsYet": "Облікових даних ще немає",
@@ -2489,12 +2586,12 @@
       "delete": "Видалити",
       "deleteCredential": "Видалити облікові дані",
       "willBePermanentlyDeletedHosts": "«{{name}}» буде видалено назавжди. Хости, які використовують ці дані, втратять збережені облікові дані.",
-      "cancel": "Скасувати",
       "hostCount_one": "{{count}} хост",
       "hostCount_few": "{{count}} хости",
       "hostCount_many": "{{count}} хостів",
       "hostCount_other": "{{count}} хостів",
-      "sshKey": "SSH-ключ"
+      "sshKey": "SSH-ключ",
+      "password": "Пароль"
     },
     "credentials": {
       "credentialEditor": {
@@ -2583,12 +2680,13 @@
         "connectsWithTailscaleSshNo": "Підключається через Tailscale SSH. Пароль або ключ не зберігаються.",
         "tailscaleIsNotOnFor": "Tailscale не увімкнено для {{value}}. Цей хост зберігає свої облікові дані Tailscale.",
         "unchangedIfBlank": "Не змінюється, якщо порожнє",
-        "noCredentialsYetTapThe": "Облікових даних ще немає. Натисніть значок ключа в розділі «Хости», щоб додати.",
+        "noCredentialsYetTapThe": "Облікових даних ще немає. Додайте їх у розділі «Більше», потім «Облікові дані».",
         "useCredential": "Використовувати облікові дані {{name}}",
         "sudoPassword": "Пароль sudo",
         "typedIntoSudoPromptsWhen": "Вводиться у запити sudo, коли розділ Термінал увімкнено",
         "notSet": "Не встановлено",
-        "thisServer": "цей сервер"
+        "thisServer": "цей сервер",
+        "lookedUpByTheServer": "Сервер шукає це в менеджері секретів"
       },
       "colorIconField": {
         "color": "Колір",
@@ -2632,9 +2730,18 @@
         "terminalFilesAndMore": "Термінал, файли та інше",
         "connectFrom": "Підключатися з",
         "features": "Можливості",
-        "otherProtocols": "Інші протоколи",
         "more": "Більше",
-        "theTestRunsFromThis": "Перевірка виконується з цього {{deviceWord}}. Цей хост підключається через сервер, тому він може працювати навіть тоді, коли {{deviceWord}} не може досягти його напряму."
+        "theTestRunsFromThis": "Перевірка виконується з цього {{deviceWord}}. Цей хост підключається через сервер, тому він може працювати навіть тоді, коли {{deviceWord}} не може досягти його напряму.",
+        "saveAndConnect": "Зберегти та підключитися",
+        "delete": "Видалити",
+        "fixProblems_one": "Виправити {{count}} проблему",
+        "fixProblems_few": "Виправити {{count}} проблеми",
+        "fixProblems_many": "Виправити {{count}} проблем",
+        "fixProblems_other": "Виправити {{count}} проблем",
+        "test": "Перевірка",
+        "stopTest": "Зупинити перевірку",
+        "authentication": "Автентифікація",
+        "sections": "Розділи редактора"
       },
       "jumpHostsField": {
         "jumpHosts": "Проміжні хости",
@@ -2715,6 +2822,7 @@
     "couldNotPinTheHost": "Не вдалося закріпити хост",
     "deleted": "Видалено {{name}}",
     "failedToDeleteHost": "Не вдалося видалити хост",
+    "copyName": "{{name}} (копія)",
     "cloned": "Клонувано {{name}}",
     "failedToCloneHost": "Не вдалося клонувати хост",
     "reorderWorksWithTheDefault": "Перестановка працює лише за сортуванням «За замовчуванням» без пошуку чи фільтрів",
@@ -2730,7 +2838,6 @@
     "dragAHostByIts": "Перетягуйте хост за маркер, щоб перемістити його всередині папки.",
     "done": "Готово",
     "filterHosts": "Фільтрувати хости",
-    "clearFilterText": "Очистити текст фільтра",
     "sortHosts": "Сортувати хости",
     "removeFilter": "Видалити фільтр {{value}}",
     "loadingHosts": "Завантаження хостів…",
@@ -2739,16 +2846,13 @@
     "leaveItEmptyToTake": "Залиште порожнім, щоб вивести хости з папок.",
     "folderLikeProdWeb": "Папка, наприклад Prod / Web",
     "move": "Перемістити",
-    "hosts": "Хости",
     "selectHosts": "Вибрати хости",
     "reorderHosts": "Переставити хости",
     "customizeList": "Налаштувати список",
     "chooseWhatEachHostRow": "Оберіть, що відображатиметься в рядку кожного хоста",
     "credentials2": "Облікові дані",
-    "savedPasswordsAndKeys": "Збережені паролі та ключі",
-    "tailscaleDevices": "Пристрої Tailscale",
     "refresh": "Оновити",
-    "rowDensityFollowsSettingsAppearance": "Густота рядків відповідає налаштуванням «Зовнішній вигляд».",
+    "rowDensityFollowsSettingsAppearance": "Густота рядків відповідає налаштуванням «Вигляд».",
     "clearAllFilters": "Очистити всі фільтри",
     "tags": "Теги",
     "stopSelecting": "Зупинити вибір",
@@ -2770,11 +2874,11 @@
     },
     "navigation": {
       "host": {
-        "open": "Відкрити",
-        "moreActions": "Більше дій",
         "opensTheTerminalHoldFor": "Відкриває термінал. Утримуйте для інших дій.",
         "shared": "Спільний доступ",
         "drag": "Перетягнути {{name}}",
+        "moveUp": "Перемістити {{name}} вгору",
+        "moveDown": "Перемістити {{name}} вниз",
         "showSubHosts_one": "Показати {{count}} підхост {{name}}",
         "showSubHosts_few": "Показати {{count}} підхости {{name}}",
         "showSubHosts_many": "Показати {{count}} підхостів {{name}}",
@@ -2782,7 +2886,8 @@
         "hideSubHosts_one": "Сховати {{count}} підхост {{name}}",
         "hideSubHosts_few": "Сховати {{count}} підхости {{name}}",
         "hideSubHosts_many": "Сховати {{count}} підхостів {{name}}",
-        "hideSubHosts_other": "Сховати {{count}} підхостів {{name}}"
+        "hideSubHosts_other": "Сховати {{count}} підхостів {{name}}",
+        "menu": "Більше дій для {{name}}"
       },
       "hostList": {
         "folderHosts": "Папка {{name}}, {{total}} хостів"
@@ -2813,8 +2918,6 @@
       "thisHostSKeyChanged": "Ключ цього хоста змінився",
       "trustThisHost": "Довіряти цьому хосту?",
       "trust": "Довіряти",
-      "stopTest": "Зупинити тест",
-      "testConnection": "Тестувати з'єднання",
       "connecting": "Підключення..."
     },
     "useHostsData": {
@@ -2857,14 +2960,22 @@
     "movedOutOfFolders": "Переміщено з папок",
     "movedUnder": "Переміщено під {{value}}",
     "openTerminals": "Відкриті термінали",
-    "theHost": "хост"
+    "theHost": "хост",
+    "pin": "Закріпити",
+    "unpin": "Відкріпити",
+    "pinnedDone": "Закріплено",
+    "unpinnedDone": "Відкріплено",
+    "deletedDone": "Видалено",
+    "filters": "Фільтри та теги",
+    "scanAHostCode": "Сканувати код хоста",
+    "notAHostCode": "Це не код хоста",
+    "filledFromALink": "Заповнено з посилання. Перевірте перед збереженням",
+    "closeTheOpenFormFirst": "Спочатку закрийте відкриту форму, потім відкрийте посилання знову"
   },
   "link": {
     "accountSteps": {
-      "hidePassword": "Приховати пароль",
-      "showPassword": "Показати пароль",
       "enterAUsernameAndPassword": "Введіть ім'я користувача та пароль",
-      "useAtLeast6Characters": "Використовуйте щонайменше 6 символів для пароля",
+      "passwordTooShort": "Використовуйте щонайменше {{min}} символів для пароля",
       "thePasswordsDonTMatch": "Паролі не збігаються",
       "makeTheAdminAccount": "Створити обліковий запис адміністратора",
       "makeAnAccount": "Створити обліковий запис",
@@ -2881,9 +2992,10 @@
       "enterTheResetCode": "Введіть код скидання",
       "passwordChangedSignInWith": "Пароль змінено. Увійдіть з ним зараз",
       "resetPassword": "Скинути пароль",
-      "enterYourUsernameTheServer": "Введіть ваше ім'я користувача. Сервер запише код скидання у свої журнали.",
+      "enterYourUsernameTheServer": "Введіть своє ім'я користувача. Сервер надішле вам код скидання електронною поштою або запише його у журнали, якщо не зможе надіслати листа.",
       "sendResetCode": "Надіслати код скидання",
       "enterThe6DigitCode": "Введіть 6-значний код із журналів сервера.",
+      "enterTheMailedCode": "Якщо до облікового запису прив'язано електронну пошту, туди вже йде шестизначний код. Якщо ні, адміністратор може знайти його в журналах сервера.",
       "resetCode": "Скинути код",
       "checkCode": "Перевірити код",
       "newPassword": "Новий пароль",
@@ -2900,7 +3012,6 @@
       "couldNotOpenTheSign": "Не вдалося відкрити браузер для входу",
       "couldNotOpenTheSign2": "Не вдалося відкрити сторінку входу",
       "certificateProblem": "Проблема з сертифікатом",
-      "back": "Назад",
       "signIn": "Увійти",
       "reload": "Оновити",
       "finishSigningInInYour": "Завершіть вхід у браузері",
@@ -2951,7 +3062,7 @@
       "signIn": "Увійти",
       "forgotPassword": "Забули пароль?",
       "makeAnAccount": "Створити обліковий запис",
-      "or": "АБО",
+      "or": "або",
       "continueWith": "Продовжити через {{label}}",
       "signInWithAPasskey": "Увійти за допомогою Passkey або ключа безпеки",
       "opensYourServerAposS": "Відкриває сторінку входу на вашому сервері в браузері. Там працюють Face ID, відбиток пальця, NFC та USB-ключі. Потрібна Termix версії 26.11.3 або новішої.",
@@ -2993,6 +3104,12 @@
       "couldNotOpenThatHost": "Не вдалося відкрити цей хост",
       "noHostWithIdOn": "Хоста з id {{hostId}} немає на {{account}}.",
       "isnTLinkedInThe": "{{value}} ще не прив'язано в додатку."
+    },
+    "hostLinks": {
+      "unreadable": "Не вдається прочитати це посилання",
+      "connectTo": "Підключитися до {{name}}?",
+      "linkAsks": "Посилання пропонує відкрити {{protocol}} до {{target}}.",
+      "connect": "Підключитися"
     }
   },
   "notifications": {
@@ -3031,12 +3148,8 @@
   },
   "palette": {
     "commandPalette": {
-      "searchHostsSnippetsActions": "Пошук хостів, фрагментів, дій",
-      "clearSearch": "Очистити пошук",
       "nothingMatches": "Нічого не знайдено",
-      "typeToSearch": "Введіть для пошуку",
-      "findAHostToConnect": "Знайдіть хост для підключення, фрагмент, налаштування або дію.",
-      "suggested": "Рекомендовано | {{value}}"
+      "typeToSearch": "Введіть для пошуку"
     },
     "usePaletteItems": {
       "runIn": "Запустити в {{title}}",
@@ -3054,7 +3167,8 @@
       "hosts": "Хости",
       "snippets": "Фрагменти",
       "actions": "Дії",
-      "settings": "Налаштування"
+      "settings": "Налаштування",
+      "pages": "Сторінки"
     }
   },
   "settings": {
@@ -3066,7 +3180,6 @@
       "failedToRevokeAllSessions": "Не вдалося скасувати всі сесії",
       "activeSessions": "Активні сесії",
       "signOutAllOtherSessions": "Вийти з усіх інших сесій",
-      "loading": "Завантаження…",
       "noActiveSessionsFound": "Активних сесій не знайдено.",
       "unknownDevice": "Невідомий пристрій",
       "lastActive": "Остання активність {{lastActiveAt}}",
@@ -3077,7 +3190,6 @@
       "revoke": "Скасувати",
       "revokeAllSessions": "Скасувати всі сесії?",
       "thisWillSignOutEvery": "Це призведе до виходу з усіх пристроїв. Ви залишитеся ввійшли на цьому пристрої.",
-      "cancel": "Скасувати",
       "revokeAll": "Скасувати всі"
     },
     "apiKeys": {
@@ -3089,7 +3201,6 @@
       "failedToDeleteApiKey": "Не вдалося видалити API-ключ",
       "apiKeys": "API-ключі",
       "newApiKey": "Новий API-ключ",
-      "loading": "Завантаження…",
       "apiKeysAllowProgrammaticAccess": "API-ключі дозволяють програмний доступ до Termix. Секретний ключ показується лише один раз, тому збережіть його надійно.",
       "noApiKeysYet": "Ще немає API-ключів",
       "created": "Створено {{createdAt}}",
@@ -3097,20 +3208,22 @@
       "expires": "Діє до {{expiresAt}}",
       "delete": "Видалити {{name}}",
       "keyCreatedCopyItNow": "Ключ створено. Скопіюйте його зараз",
-      "newApiKey2": "Новий ключ API",
+      "newApiKey2": "Новий API-ключ",
       "thisTokenWonTBe": "Цей токен більше не буде показано.",
       "apiKeyCopied": "Ключ API скопійовано",
       "copy": "Копіювати",
       "done": "Готово",
-      "cancel": "Скасувати",
       "create": "Створити",
       "name": "Назва *",
-      "eGCiPipeline": "напр. CI Pipeline",
+      "eGCiPipeline": "напр. CI-конвеєр",
       "user": "Користувач *",
       "noUsersAvailable": "Немає доступних користувачів.",
-      "expiresAtOptional": "Термін дії (необов'язково)",
+      "expiresAtOptional": "Термін дії (необов’язково)",
       "yyyyMmDd": "РРРР/ММ/ДД",
-      "yearMonthDay": "Рік / Місяць / День"
+      "yearMonthDay": "Рік / Місяць / День",
+      "admin": "Адміністратор",
+      "never": "ніколи",
+      "notADate": "Це не дата"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Залишати сесії активними",
@@ -3126,7 +3239,6 @@
       "lowPowerMode": "Режим енергозбереження",
       "batterySaver": "Економія батареї",
       "isOnTermixChecksConnections": "{{value}} увімкнено. Termix перевіряє з’єднання рідше і довше чекає між спробами перепідключення.",
-      "backgroundSessions": "Фонові сесії",
       "iosStopsAppsSoonAfter": "iOS зупиняє додатки незабаром після виходу з них, тому сесії не можуть працювати у фоновому режимі. Вони перепідключаються, коли ви повертаєтеся, а tmux або screen відновлюють роботу з того місця, де ви зупинилися."
     },
     "controls": {
@@ -3146,9 +3258,6 @@
         "passwordChanged": "Пароль змінено",
         "couldNotChangeThePassword": "Не вдалося змінити пароль",
         "changePassword": "Змінити пароль",
-        "enterYourCurrentPasswordThen": "Введіть поточний пароль, а потім оберіть новий.",
-        "cancel": "Скасувати",
-        "change": "Змінити",
         "currentPassword": "Поточний пароль",
         "newPassword": "Новий пароль",
         "accountDeleted": "Обліковий запис видалено",
@@ -3163,7 +3272,8 @@
         "toReview": "{{count}} для перевірки",
         "synced": "Синхронізовано",
         "syncing": "Синхронізація",
-        "offline": "Не в мережі"
+        "offline": "Не в мережі",
+        "openWebApp": "Відкрити"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Надсилати анонімну статистику використання",
@@ -3181,8 +3291,9 @@
         "installIdReset": "ID встановлення скинуто"
       },
       "appearanceControls": {
-        "theme": "Тема",
         "accentColor": "Акцентний колір",
+        "sameAsServer": "Як у {{server}}",
+        "accentOfTheme": "Акцент теми",
         "textSize": "Розмір тексту",
         "sizeOfTextAcrossThe": "Розмір тексту в додатку, а не в терміналі",
         "density": "Щільність",
@@ -3207,11 +3318,11 @@
       },
       "securityControls": {
         "thePinsDoNotMatch": "PIN-коди не збігаються",
-        "appLockIsOn": "Блокування додатку увімкнено",
-        "turnOffAppLock": "Вимкнути блокування додатку",
+        "appLockIsOn": "Блокування додатка увімкнено",
+        "turnOffAppLock": "Вимкнути блокування додатка",
         "enterYourPinToConfirm": "Введіть PIN-код для підтвердження.",
-        "appLockIsOff": "Блокування додатку вимкнено",
-        "appLock": "Блокування додатку",
+        "appLockIsOff": "Блокування додатка вимкнено",
+        "appLock": "Блокування додатка",
         "askForFaceIdTouch": "Вимагати Face ID, Touch ID або PIN-код для відкриття додатку",
         "askForAPinTo": "Вимагати PIN-код для відкриття додатку",
         "pinChanged": "PIN-код змінено",
@@ -3229,7 +3340,8 @@
         "newPin": "Новий PIN-код",
         "chooseANew4Digit": "Оберіть новий 4-значний PIN-код.",
         "confirmNewPin": "Підтвердити новий PIN-код",
-        "enterTheNewPinAgain": "Введіть новий PIN-код ще раз."
+        "enterTheNewPinAgain": "Введіть новий PIN-код ще раз.",
+        "setAPin": "Встановити PIN-код"
       },
       "widgetsControl": {
         "homeScreenWidgets": "Віджети головного екрана",
@@ -3244,6 +3356,16 @@
         "showSavedCommandsOnThe": "Показувати збережені команди на головному екрані",
         "showCommandPreview": "Показувати попередній перегляд команди",
         "showTheFirstLineOf": "Показувати перший рядок кожної команди"
+      },
+      "systemControl": {
+        "liveActivity": "Live Activity",
+        "liveActivityHint": "Відкриті сесії та передачі файлів на екрані блокування та Dynamic Island",
+        "spotlight": "Хости в пошуку",
+        "spotlightHint": "Знаходити хости за назвою, адресою або тегом у пошуку iPhone",
+        "namesWithLock": "Назви хостів при увімкненому блокуванні додатка",
+        "namesWithLockHint": "Якщо вимкнено, назви не відображатимуться на екрані блокування, а хости не з’являтимуться в пошуку",
+        "runsWithoutAsking": "Команди запускають його без запиту",
+        "askAgain": "Запитати знову"
       }
     },
     "fileSettings": {
@@ -3305,6 +3427,7 @@
       "credentials": "Облікові дані",
       "snippets": "Сніпети",
       "size": "Розмір",
+      "unknown": "Невідомо",
       "dataVersion": "Версія даних",
       "backup": "Резервне копіювання",
       "aBackupFileHoldsYour": "Файл резервної копії містить ваші паролі та ключі, захищені парою, яку ви обираєте. Ніхто не зможе відкрити його без цієї пароля.",
@@ -3331,29 +3454,28 @@
       "nothingHasBeenLogged": "Нічого не записано в журнал."
     },
     "plugins": {
-      "worksOnThis": "Працює на цьому пристрої {{deviceWord}}",
-      "needsTheServer": "Потребує сервер",
-      "notInTheApp": "Немає в додатку",
-      "needsANewerVersionOf": "Потребує новішої версії додатка",
-      "updateThePluginOnThe": "Оновіть плагін на сервері",
-      "inTheApp": "В додатку",
-      "onThisServer": "На цьому сервері",
-      "version": "Версія",
-      "needsPluginApi": "Потребує API плагіна",
-      "thisAppHas": "Цей додаток має",
-      "note": "Примітка",
-      "open": "Відкрити",
-      "openFromAHostS": "Відкрийте {{name}} з меню хоста.",
       "plugins": "Плагіни",
-      "everything": "Все",
-      "thisDeviceWorksWithNo": "Цей пристрій працює без сервера. Підключіть сервер, щоб додати функції, які його потребують.",
-      "pluginsOnAndHowEach": "Плагіни для {{account}} і як кожен з них відображається в додатку. Прокрутіть вниз, щоб перевірити ще раз.",
-      "whatRunsOnThisAnd": "Що працює на цьому пристрої {{deviceWord}} і що йде через {{account}}.",
+      "managedOnTheWeb": "Плагіни встановлюються, оновлюються та вмикаються або вимикаються у веб-додатку.",
+      "community": "Спільнота",
+      "noLongerMaintained": "Більше не підтримується",
+      "frozenAll": "Команда Termix більше не працює над цими плагінами. Вони досі працюють, але не отримують нових функцій. Хтось із спільноти може взяти їх підтримку.",
+      "frozenOne": "Команда Termix більше не працює над цим плагіном. Він досі працює, але не отримує нових функцій.",
+      "newMaintainer": "Новий підтримувач: {{developer}}",
+      "switchOnTheWeb": "Адміністратор може перемкнутися на їхню копію у веб-додатку.",
+      "state": "Стан",
+      "version": "Версія",
+      "open": "Відкрити",
+      "openPage": "Відкрити {{page}}",
+      "settings": "Налаштування",
+      "openFromAHostS": "Відкрийте його з меню хоста.",
+      "noPageInTheApp": "Цей плагін не має сторінки для додатка.",
+      "noServerLinked": "Сервер не підключено",
+      "pluginsComeFromAServer": "Плагіни надходять із сервера Termix. Підключіть один, щоб побачити його плагіни тут.",
+      "noPlugins": "Плагінів немає",
+      "addSomeOnTheWeb": "Ніхто ще не додав плагін до {{account}}.",
       "noPluginList": "Списку плагінів немає",
       "theServerDidNotSend": "Сервер не надіслав свої плагіни. Прокрутіть вниз, щоб спробувати ще раз.",
-      "serversOlderThan29": "Сервери старші за версію 2.9 мають усі функції вбудованими.",
-      "nothingToShow": "Немає що показати",
-      "notSentByThisServer": "Не надіслано цим сервером"
+      "serversOlderThan29": "Сервери старші за версію 2.9 мають усі функції вбудованими."
     },
     "restoreBackup": {
       "replaceLocalData": "Замінити локальні дані?",
@@ -3384,7 +3506,7 @@
         "deleteServerAccount": "Видалити обліковий запис сервера",
         "removeYourAccountFromThe": "Видалити ваш обліковий запис з сервера",
         "theme": "Тема",
-        "darkLightDraculaNordAnd": "Темна, світла, Dracula, Nord та інші",
+        "systemDarkLightPresets": "Системна, темна, світла, високий контраст, для дальтоніків тощо",
         "accentColor": "Акцентний колір",
         "textSize": "Розмір тексту",
         "sizeOfTextAcrossThe": "Розмір тексту в усьому додатку",
@@ -3406,7 +3528,7 @@
         "backgroundSessions": "Фонові сесії",
         "whatHappensToOpenSessions": "Що відбувається з відкритими сесіями, коли ви виходите з додатка",
         "serverAlerts": "Сповіщення сервера",
-        "alertsFromTheAlertsPlugin": "Сповіщення від плагіна Alerts на вашому сервері",
+        "alertsFromTheAlertsPlugin": "Сповіщення від вашого сервера",
         "whatStaysOnThis": "Що зберігається на цьому {{deviceWord}}",
         "hostsCredentialsAndSnippetsAre": "Хости, облікові дані та фрагменти зберігаються тут у зашифрованому вигляді",
         "recentHosts": "Недавні хости",
@@ -3428,19 +3550,24 @@
         "logs": "Журнали",
         "latestLinesFromThisRun": "Останні рядки з цього запуску, для звітів про помилки",
         "pushNotifications": "Push-сповіщення",
-        "pushNotificationsDescription": "Сповіщення від ваших серверів на цьому телефоні"
+        "pushNotificationsDescription": "Сповіщення від ваших серверів на цьому телефоні",
+        "keepScreenOn": "Тримати екран увімкненим",
+        "keepScreenOnDescription": "Поки відкрита сесія. Споживає більше батареї",
+        "outsideTheApp": "Поза додатком",
+        "outsideTheAppHint": "Live Activity, пошук та Команди",
+        "webApp": "Веб-додаток",
+        "webAppHint": "Користувачі, правила сповіщень, плагіни та налаштування сервера"
       },
       "sections": {
         "accountsAndSync": "Облікові записи та синхронізація",
         "thisDeviceLinkedServersAnd": "Цей пристрій, пов'язані сервери та синхронізація",
-        "appearance": "Зовнішній вигляд",
         "themeAccentTextSizeAnd": "Мова, тема, акцент, розмір тексту та щільність",
         "terminal": "Термінал",
         "fontColorsAndBackgroundSessions": "Шрифт, кольори та фонові сесії",
         "keyboard": "Клавіатура",
         "keyRowsAndShortcuts": "Рядки клавіш та скорочення",
         "security": "Безпека",
-        "appLockFaceIdAnd": "Блокування додатка, Face ID та PIN-код",
+        "appLockFaceIdAnd": "Блокування додатка, Face ID та PIN",
         "notifications": "Сповіщення",
         "alertsFromYourServer": "Сповіщення від вашого сервера",
         "privacyAndUsageStatistics": "Конфіденційність та статистика використання",
@@ -3450,10 +3577,16 @@
         "backupAndData": "Резервне копіювання та дані",
         "backUpRestoreImportAnd": "Резервне копіювання, відновлення, імпорт та експорт",
         "aboutAndLogs": "Про додаток та журнали",
-        "versionAndLogsForBug": "Версія та журнали для звітів про помилки"
+        "versionAndLogsForBug": "Версія та журнали для звітів про помилки",
+        "look": "Зовнішній вигляд"
+      },
+      "cards": {
+        "server": "Сервер",
+        "theme": "Тема",
+        "textAndLayout": "Текст та розмітка",
+        "usage": "Статистика використання"
       }
     },
-    "settings": "Налаштування",
     "searchSettings": "Пошук налаштувань",
     "noSettingsMatch": "Налаштувань не знайдено.",
     "termixMobileV": "Termix Mobile v{{appVersion}}",
@@ -3468,7 +3601,6 @@
       "failedToSaveSnippet": "Не вдалося зберегти фрагмент",
       "snippetDeleted": "Фрагмент видалено",
       "failedToDeleteSnippet": "Не вдалося видалити фрагмент",
-      "folderNameIsRequired": "Назва папки є обов'язковою",
       "folderCreated": "Папку створено",
       "failedToCreateFolder": "Не вдалося створити папку",
       "folderDeleted": "Папку видалено",
@@ -3478,9 +3610,7 @@
       "failedToSaveOrder": "Не вдалося зберегти порядок",
       "moveUp": "Перемістити вгору",
       "moveDown": "Перемістити вниз",
-      "runOnHosts": "Запустити {{name}} на хостах",
       "copy": "Копіювати {{name}}",
-      "delete": "Видалити {{name}}",
       "renameFolder": "Перейменувати папку",
       "deleteFolder": "Видалити папку",
       "noSnippetsInThisFolder": "У цій папці немає фрагментів",
@@ -3488,7 +3618,6 @@
       "importAndExport": "Імпорт та експорт",
       "folder": "Папка",
       "new": "Новий",
-      "loading": "Завантаження…",
       "couldNotLoadSnippets": "Не вдалося завантажити фрагменти",
       "checkTheConnectionToYour": "Перевірте з'єднання з вашим сервером і спробуйте ще раз.",
       "tryAgain": "Спробувати ще раз",
@@ -3508,7 +3637,6 @@
       "descriptionOptional": "Опис (необов’язково)",
       "shortDescription": "Короткий опис",
       "folderOptional": "Тека (необов’язково)",
-      "selectFolder": "Обрати теку",
       "noFolder": "Без теки",
       "targetHostsOptional": "Цільові хости (необов’язково)",
       "none": "Немає",
@@ -3521,13 +3649,15 @@
       "delete2": "Видалити",
       "deleteSnippet": "Видалити фрагмент",
       "deleteThisCannotBeUndone": "Видалити «{{name}}»? Цю дію неможливо скасувати.",
-      "renameFolder2": "Перейменувати теку",
+      "renameFolder2": "Перейменувати папку",
       "rename": "Перейменувати",
-      "folderName": "Назва теки",
       "eGSystem": "напр. Система",
-      "newFolder": "Нова тека",
-      "deleteFolder2": "Видалити теку",
-      "deleteSnippetsInThisFolder": "Видалити «{{name}}»? Фрагменти в цій теці стануть некатегоризованими."
+      "newFolder": "Нова папка",
+      "deleteFolder2": "Видалити папку",
+      "deleteSnippetsInThisFolder": "Видалити «{{name}}»? Фрагменти в цій теці стануть некатегоризованими.",
+      "details": "Деталі",
+      "description": "Опис",
+      "pickASnippet": "Оберіть фрагмент"
     },
     "sync": {
       "notYet": "Ще ні",
@@ -3543,7 +3673,7 @@
       "syncNow": "Синхронізувати зараз",
       "fix": "Виправити",
       "thisServerReadsLiveAnd": "Цей сервер працює в режимі реального часу і не зберігає копію на {{deviceWord}}.",
-      "turnOnTheSyncPlugin": "Увімкніть плагін Sync на сторінці плагінів сервера, а потім увійдіть знову, щоб зберегти копію на цьому {{deviceWord}}.",
+      "turnOnTheSyncPlugin": "Увімкніть синхронізацію на сервері, а потім увійдіть тут знову, щоб зберегти копію на цьому {{deviceWord}}.",
       "whatSyncs": "Що синхронізується",
       "turnedOffThatDataStays": "Вимкнено, ці дані залишаться лише на цьому {{deviceWord}}.",
       "conflicts": "Конфлікти",
@@ -3553,16 +3683,14 @@
       "notSavedOnTheServer": "Не збережено на сервері",
       "theServerRefusedTheseChanges": "Сервер відхилив ці зміни. Вони залишаться на цьому {{deviceWord}}.",
       "tryAgain": "Спробувати ще раз",
-      "proxy": "Проксі",
-      "onlyNeededWhenAReverse": "Потрібно лише, якщо перед сервером стоїть зворотний проксі.",
-      "unlink": "Від’єднати",
       "unlinkThisServer": "Від’єднати цей сервер",
       "minAgo": "{{value}} хв. тому",
       "signedOut": "Вийшли",
       "waitingToSync": "Очікування синхронізації",
       "synced": "Синхронізовано",
       "syncing": "Синхронізація",
-      "offline": "Не в мережі"
+      "offline": "Не в мережі",
+      "hoursAgo": "{{value}} год тому"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3589,7 +3717,6 @@
         "brightWhite": "Яскраво-білий",
         "customTheme": "Користувацька тема",
         "colorsAsHexLike1e1e2e": "Кольори у шістнадцятковому форматі, наприклад #1e1e2e.",
-        "cancel": "Скасувати",
         "save": "Зберегти",
         "isNotAHexColor": "{{label}} не є шістнадцятковим кольором"
       }
@@ -3608,9 +3735,8 @@
       "theme": "Тема",
       "custom": "Користувацька",
       "font": "Шрифт",
-      "active": "Активний",
       "sizeAndSpacing": "Розмір та інтервали",
-      "pinchTheTerminalToChange": "Щоб змінити розмір, також можна скористатися жестом щипка на терміналі. Великий текст у налаштуваннях {{deviceWord}} також збільшить його.",
+      "pinchTheTerminalToChange": "Щоб також змінити розмір терміналу, скористайтеся жестом щипка. Якщо у налаштуваннях вашого {{deviceWord}} встановлено великий шрифт, текст буде більшим.",
       "custom2": "Користувацький {{fontSize}}",
       "lineHeight": "Висота рядка",
       "letterSpacing": "Інтервал між літерами",
@@ -3634,12 +3760,11 @@
       "resetToDefault": "Скинути до типових",
       "fontSize": "Розмір шрифту",
       "aSizeFromTo": "Розмір від {{MIN_FONT_SIZE}} до {{MAX_FONT_SIZE}}.",
-      "cancel": "Скасувати",
       "apply": "Застосувати",
       "resetTerminalSettings": "Скинути налаштування терміналу?",
       "themeFontSizeCursorBell": "Тему, шрифт, розмір, курсор, сигнал дзвінка та інші параметри буде скинуто до типових.",
       "reset": "Скинути",
-      "followsAppTheme": "Слідувати за темою додатка"
+      "followsAppTheme": "Тема додатка"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "Не вдалося запустити налаштування 2FA",
@@ -3651,7 +3776,6 @@
       "secretCopied": "Секрет скопійовано",
       "backupCodesCopied": "Резервні коди скопійовано",
       "twoFactorAuthentication": "Двофакторна аутентифікація",
-      "loading": "Завантаження…",
       "scanThisQrCodeWith": "Відскануйте цей QR-код у додатку для аутентифікації (Google Authenticator, Authy тощо), а потім введіть 6-значний код для підтвердження.",
       "verifyAmpEnable": "Перевірити та увімкнути",
       "cancel": "Скасувати",
@@ -3670,7 +3794,10 @@
       "disable": "Вимкнути",
       "yourPassword": "Ваш пароль",
       "n2faIsEnabled": "2FA ввімкнено",
-      "n2faIsNotEnabled": "2FA не ввімкнено"
+      "n2faIsNotEnabled": "2FA не ввімкнено",
+      "code": "Код",
+      "copySecret": "Копіювати секрет",
+      "couldNotLoad": "Не вдалося перевірити двофакторну аутентифікацію"
     },
     "language": {
       "label": "Мова",
@@ -3699,20 +3826,15 @@
       "filesSize_few": "{{count}} файли | {{size}}",
       "filesSize_many": "{{count}} файлів | {{size}}",
       "filesSize_other": "{{count}} файлів | {{size}}",
-      "readingWhatWasShared": "Читання спільного доступу"
+      "readingWhatWasShared": "Читання спільного доступу",
+      "andMore": "та ще {{count}}"
     }
   },
   "shell": {
     "appHeader": {
-      "error": "Помилка",
-      "worksWithoutAServer": "Працює без сервера",
       "accountSwitch": "Обліковий запис {{account}}, перемкнути",
-      "search": "Пошук",
       "notificationsUnread": "Сповіщення, {{unread}} непрочитаних",
-      "notifications": "Сповіщення",
-      "signedIn": "Увійдено",
-      "signedOut": "Вийдено",
-      "copyOnThis": "Копіювати на цей {{deviceWord}}"
+      "notifications": "Сповіщення"
     },
     "bottomBar": {
       "home": "Головна",
@@ -3722,15 +3844,59 @@
       "settings": "Налаштування",
       "open": "{{label}}, {{count}} відкрито"
     },
-    "sideBar": {
-      "open": "{{label}}, {{count}} відкрито"
+    "search": "Знайти будь-що",
+    "sidebar": {
+      "pages": "Сторінки",
+      "pinnedPages": "Закріплені сторінки",
+      "allHosts": "Усі хости",
+      "addHost": "Додати хост",
+      "noFolder": "Без папки",
+      "hide": "Сховати бічну панель",
+      "show": "Показати бічну панель",
+      "close": "Закрити {{title}}",
+      "hideUnder": "Сховати хости під {{host}}",
+      "showUnder": "Показати хости під {{host}}",
+      "online": "онлайн",
+      "offline": "офлайн",
+      "unknown": "не перевірено"
+    },
+    "status": {
+      "idle": "Ще не підключено",
+      "connecting": "Підключення",
+      "connected": "Підключено",
+      "connectedDelay": "Підключено, {{ms}} мс",
+      "reconnecting": "Перепідключення",
+      "offline": "Офлайн",
+      "failed": "Не вдалося",
+      "closed": "Закрито",
+      "files_one": "{{count}} файл",
+      "files_few": "{{count}} файли",
+      "files_many": "{{count}} файлів",
+      "files_other": "{{count}} файлів",
+      "transfersFailed_one": "{{count}} передача не вдалася",
+      "transfersFailed_few": "{{count}} передачі не вдалися",
+      "transfersFailed_many": "{{count}} передач не вдалося",
+      "transfersFailed_other": "{{count}} передач не вдалося",
+      "connections_one": "{{count}} підключено",
+      "connections_few": "{{count}} підключено",
+      "connections_many": "{{count}} підключено",
+      "connections_other": "{{count}} підключено",
+      "tunnels_one": "{{count}} тунель активний",
+      "tunnels_few": "{{count}} тунелі активні",
+      "tunnels_many": "{{count}} тунелів активних",
+      "tunnels_other": "{{count}} тунелів активних",
+      "disconnect": "Від'єднати {{name}}",
+      "stopTunnel": "Зупинити тунель на {{name}}",
+      "stopTransfers": "Зупинити передачі на {{name}}",
+      "clearFailed": "Очистити невдалі передачі",
+      "copyAddress": "Копіювати адресу",
+      "disconnectHost": "Від'єднатися"
     }
   },
   "tools": {
     "hostPicker": {
       "pickAHost": "Оберіть хост",
       "searchHosts": "Пошук хостів",
-      "clearSearch": "Очистити пошук",
       "noHostsMatch": "Не знайдено відповідних хостів",
       "noHostsCanUseThis": "Жоден хост не може цього використовувати",
       "turnItOnForA": "Увімкніть це для хоста в редакторі хоста."
@@ -3738,9 +3904,20 @@
     "noToolsHereYet": "Інструментів поки немає",
     "onAHost": "На хості",
     "saved": "Збережено",
-    "fromYourServer": "З вашого сервера"
+    "fromYourServer": "З вашого сервера",
+    "pinToSidebar": "Закріпити на бічній панелі",
+    "unpinFromSidebar": "Відкріпити від бічної панелі"
   },
   "ui": {
+    "longRows": {
+      "more_one": "Показати ще {{count}}",
+      "more_few": "Показати ще {{count}}",
+      "more_many": "Показати ще {{count}}",
+      "more_other": "Показати ще {{count}}"
+    },
+    "spinner": {
+      "loading": "Завантаження"
+    },
     "confirm": {
       "cancel": "Скасувати",
       "delete": "Видалити",
@@ -3748,9 +3925,6 @@
     },
     "contextMenu": {
       "closeMenu": "Закрити меню"
-    },
-    "inlineView": {
-      "back": "Назад"
     },
     "listRow": {
       "moreActions": "Більше дій"
@@ -3763,10 +3937,30 @@
       "close": "Закрити"
     },
     "promptSheet": {
-      "cancel": "Скасувати"
+      "cancel": "Скасувати",
+      "save": "Зберегти"
     },
     "sheet": {
       "close": "Закрити"
+    },
+    "advanced": {
+      "title": "Розширені"
+    },
+    "docsLink": {
+      "docs": "Документація"
+    },
+    "input": {
+      "search": "Пошук",
+      "clear": "Очистити",
+      "showPassword": "Показати пароль",
+      "hidePassword": "Сховати пароль"
+    },
+    "select": {
+      "choose": "Обрати",
+      "noMatches": "Нічого не знайдено"
+    },
+    "viewHeader": {
+      "back": "Назад"
     }
   },
   "utils": {
@@ -3775,10 +3969,14 @@
       "thatPassphraseDoesnTOpen": "Ця парольна фраза не відкриває цей ключ.",
       "thisDoesnTLookLike": "Це не схоже на приватний ключ.",
       "loadedAndChangedItTo": "Завантажено {{name}} і змінено формат на OpenSSH",
-      "loadedItNeedsItsPassphrase": "Завантажено {{name}}. Для підключення потрібна парольна фраза"
+      "loadedItNeedsItsPassphrase": "Завантажено {{name}}. Для підключення потрібна парольна фраза",
+      "loaded": "Завантажено {{name}}"
     },
     "ago": {
-      "justNow": "щойно"
+      "justNow": "щойно",
+      "minutesAgo": "{{value}} хв тому",
+      "hoursAgo": "{{value}} год тому",
+      "daysAgo": "{{value}} дн тому"
     }
   },
   "widgets": {
@@ -3792,14 +3990,23 @@
       "loadingHosts": "Завантаження хостів…",
       "noHostsAvailable": "Хости недоступні",
       "addAHostInTermix": "Додайте хост у Termix, щоб виконувати фрагменти з головного екрана.",
-      "lastUsed": "Востаннє використано",
-      "failedToRunSnippet": "Не вдалося виконати фрагмент"
+      "lastUsed": "Востаннє використано"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "Цього фрагмента більше не існує.",
       "couldNotOpenThatSnippet": "Не вдалося відкрити цей фрагмент.",
       "thatHostNoLongerExists": "Цього хоста більше не існує.",
       "couldNotOpenThatHost": "Не вдалося відкрити цей хост."
+    },
+    "systemRequests": {
+      "title": "Запустити «{{name}}»?",
+      "description": "Команда хоче запустити його на {{host}}.",
+      "runOnce": "Запустити один раз",
+      "always": "Завжди запускати цей фрагмент",
+      "alwaysHint": "Команди більше не запитуватимуть, доки команда не зміниться. Можна скасувати в Налаштуваннях, Розділ «Зовнішній доступ».",
+      "dontRun": "Не запускати",
+      "notAllowed": "Запуск не дозволено.",
+      "asksForValues": "Цей фрагмент запитує значення. Запустіть його в Termix."
     }
   },
   "app": {
@@ -3909,12 +4116,53 @@
       "denied": "Сповіщення для Termix вимкнено. Увімкніть їх у налаштуваннях телефону.",
       "openSettings": "Відкрити налаштування",
       "outdated": "Цей сервер потребує плагіна Alerts версії 1.4.0 або новішої для push-сповіщень. Попросіть адміністратора оновити плагін.",
-      "unavailable": "Увійдіть на цей сервер і увімкніть плагін Alerts, щоб отримувати сповіщення.",
+      "unavailable": "Увійдіть на цей сервер і переконайтеся, що сповіщення увімкнено, щоб отримувати повідомлення.",
       "error": "Не вдалося зв'язатися з сервером. Termix спробує знову при наступному відкритті додатка.",
       "notInThisBuild": "Ця збірка не підтримує сповіщення.",
       "noServers": "Пов'яжіть сервер, щоб отримувати його сповіщення тут.",
       "pushHint": "Сповіщення надсилаються через Expo та Apple або Google, із заголовком і текстом. Оберіть, які саме, у правилах Alerts на сервері.",
       "pollHint": "Ця збірка не має сервісів Google, тому Termix перевіряє нові сповіщення у фоновому режимі приблизно кожні 15 хвилин."
+    }
+  },
+  "sessionRecording": {
+    "title": "Записи",
+    "description": "Перегляд записаних сесій з вашого сервера",
+    "types": {
+      "local": "Локальний термінал",
+      "serial": "Серійний"
+    },
+    "list": {
+      "noHost": "Без хоста",
+      "live": "Наживо",
+      "onHold": "На паузі",
+      "hostNotOnServer": "Цей хост не знаходиться на сервері",
+      "retry": "Спробувати ще раз",
+      "noMatches": "Немає збігів серед записів",
+      "empty": "Ще немає записів",
+      "emptyHint": "Увімкніть запис для хоста в його налаштуваннях у веб-додатку",
+      "search": "Пошук хоста, користувача або типу",
+      "type": "Тип",
+      "anyType": "Будь-який тип",
+      "started": "Початок",
+      "anyTime": "Будь-який час",
+      "lastDays_one": "Останній день",
+      "lastDays_few": "Останні {{count}} дні",
+      "lastDays_many": "Останніх {{count}} днів",
+      "lastDays_other": "Останніх {{count}} днів",
+      "person": "Користувач",
+      "everyone": "Усі",
+      "mine": "Тільки мої",
+      "more": "Показати більше",
+      "loadFailed": "Не вдалося завантажити записи"
+    },
+    "player": {
+      "loadFailed": "Не вдалося завантажити цей запис",
+      "rustdesk": "Записи RustDesk не можна переглядати на телефоні. Перегляньте їх у веб-додатку",
+      "position": "Позиція",
+      "play": "Відтворити",
+      "pause": "Пауза",
+      "speed": "Швидкість {{value}}x",
+      "skipIdle": "Пропустити простій"
     }
   }
 }

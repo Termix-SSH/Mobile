@@ -1,4 +1,4 @@
-// A small OpenSSH config reader for host import. Like Plugin-Import-Export
+// A small OpenSSH config reader for host import. Like core's import
 // it reads Host, HostName, User, Port, IdentityFile and ProxyJump, and skips
 // wildcard patterns. Unlike it, a Host line with several names makes several
 // hosts and a Host with no HostName connects to its own name, as ssh does.

@@ -109,12 +109,12 @@ private class HostCollectionFactory(
     val chrome = WidgetTheme.chrome(context, snapshot.theme)
     val views = RemoteViews(context.packageName, R.layout.termix_widget_item_loading)
     views.setInt(R.id.termix_item_loading_root, "setBackgroundResource", chrome.card)
-    views.setTextColor(R.id.termix_item_loading_text, chrome.textTertiary)
+    views.setTextColor(R.id.termix_item_loading_text, chrome.dim)
     return views
   }
 
   override fun getViewAt(position: Int): RemoteViews {
-    val accent = WidgetTheme.parseAccent(snapshot.accent)
+    val accent = WidgetTheme.parseAccent(context, snapshot.accent)
 
     if (kind == HostCollectionService.KIND_SNIPPETS) {
       val snippet = snippets.getOrNull(position)
@@ -140,12 +140,16 @@ private class HostCollectionFactory(
     val views = RemoteViews(context.packageName, R.layout.termix_widget_item_quick)
 
     views.setTextViewText(R.id.termix_item_name, host.name)
-    views.setInt(R.id.termix_item_dot, "setColorFilter", WidgetTheme.statusColor(host.status))
-    views.setContentDescription(R.id.termix_item_root, describe(host))
     val chrome = WidgetTheme.chrome(context, snapshot.theme)
+    views.setInt(
+      R.id.termix_item_dot,
+      "setColorFilter",
+      WidgetTheme.statusColor(chrome, host.status)
+    )
+    views.setContentDescription(R.id.termix_item_root, describe(host))
     views.setInt(R.id.termix_item_root, "setBackgroundResource", chrome.card)
-    views.setTextColor(R.id.termix_item_name, chrome.textPrimary)
-    views.setTextColor(R.id.termix_item_subtitle, chrome.textTertiary)
+    views.setTextColor(R.id.termix_item_name, chrome.fg)
+    views.setTextColor(R.id.termix_item_subtitle, chrome.dim)
 
     val subtitle = host.subtitle.ifEmpty { host.folder }
     views.setTextViewText(R.id.termix_item_subtitle, subtitle)
@@ -172,8 +176,8 @@ private class HostCollectionFactory(
     views.setTextColor(R.id.termix_item_caret, accent)
     val chrome = WidgetTheme.chrome(context, snapshot.theme)
     views.setInt(R.id.termix_item_root, "setBackgroundResource", chrome.card)
-    views.setTextColor(R.id.termix_item_name, chrome.textPrimary)
-    views.setTextColor(R.id.termix_item_preview, chrome.textTertiary)
+    views.setTextColor(R.id.termix_item_name, chrome.fg)
+    views.setTextColor(R.id.termix_item_preview, chrome.dim)
     views.setTextViewText(R.id.termix_item_name, snippet.name)
     views.setTextViewText(R.id.termix_item_preview, snippet.preview)
     views.setViewVisibility(
@@ -193,15 +197,19 @@ private class HostCollectionFactory(
     val views = RemoteViews(context.packageName, R.layout.termix_widget_item_status)
 
     views.setTextViewText(R.id.termix_item_name, host.name)
-    views.setInt(R.id.termix_item_dot, "setColorFilter", WidgetTheme.statusColor(host.status))
-    views.setContentDescription(R.id.termix_item_root, describe(host))
     val chrome = WidgetTheme.chrome(context, snapshot.theme)
+    views.setInt(
+      R.id.termix_item_dot,
+      "setColorFilter",
+      WidgetTheme.statusColor(chrome, host.status)
+    )
+    views.setContentDescription(R.id.termix_item_root, describe(host))
     views.setInt(R.id.termix_item_root, "setBackgroundResource", chrome.card)
-    views.setTextColor(R.id.termix_item_name, chrome.textPrimary)
-    views.setTextColor(R.id.termix_item_subtitle, chrome.textTertiary)
-    views.setTextColor(R.id.termix_item_offline, chrome.textTertiary)
-    views.setTextColor(R.id.termix_item_cpu_label, chrome.textTertiary)
-    views.setTextColor(R.id.termix_item_mem_label, chrome.textTertiary)
+    views.setTextColor(R.id.termix_item_name, chrome.fg)
+    views.setTextColor(R.id.termix_item_subtitle, chrome.dim)
+    views.setTextColor(R.id.termix_item_offline, chrome.dim)
+    views.setTextColor(R.id.termix_item_cpu_label, chrome.dim)
+    views.setTextColor(R.id.termix_item_mem_label, chrome.dim)
     views.setTextViewText(R.id.termix_item_subtitle, host.subtitle)
     views.setViewVisibility(
       R.id.termix_item_subtitle,
@@ -241,9 +249,9 @@ private class HostCollectionFactory(
       views.setTextViewText(
         R.id.termix_item_offline,
         when (host.status) {
-          HostStatus.OFFLINE -> "OFFLINE"
-          HostStatus.ONLINE -> "NO DATA"
-          HostStatus.UNKNOWN -> "CHECKING"
+          HostStatus.OFFLINE -> "Offline"
+          HostStatus.ONLINE -> "No data"
+          HostStatus.UNKNOWN -> "Checking"
         }
       )
     }
@@ -258,7 +266,7 @@ private class HostCollectionFactory(
    * Every alternative needs an API-gated call - `setProgressTintList` is API 31+
    * and reflective width/tint setters are only honoured for methods annotated
    * `@RemotableViewMethod`. Coloured spans on a plain TextView work on every
-   * supported version and match the terminal aesthetic.
+   * supported version and look like the app's meters.
    */
   private fun bindMetric(
     views: RemoteViews,
@@ -271,13 +279,13 @@ private class HostCollectionFactory(
     views.setTextViewText(valueId, percent?.let { "$it%" } ?: "--")
     views.setTextColor(
       valueId,
-      if (percent == null) chrome.textTertiary else chrome.textSecondary
+      if (percent == null) chrome.dim else chrome.dim
     )
-    views.setTextViewText(barId, meter(percent, accent, chrome.track))
+    views.setTextViewText(barId, meter(chrome, percent, accent))
   }
 
   /** Builds "███░░░░░░░" with the filled run tinted by load. */
-  private fun meter(percent: Int?, accent: Int, track: Int): CharSequence {
+  private fun meter(chrome: Chrome, percent: Int?, accent: Int): CharSequence {
     // A non-zero reading always lights at least one cell, so "1%" never looks
     // identical to "no data".
     val filled = when {
@@ -295,7 +303,7 @@ private class HostCollectionFactory(
 
     if (filled > 0 && percent != null) {
       text.setSpan(
-        ForegroundColorSpan(WidgetTheme.loadColor(percent, accent)),
+        ForegroundColorSpan(WidgetTheme.loadColor(chrome, percent, accent)),
         0,
         filled,
         Spanned.SPAN_EXCLUSIVE_EXCLUSIVE
@@ -303,7 +311,7 @@ private class HostCollectionFactory(
     }
     if (filled < meterCells) {
       text.setSpan(
-        ForegroundColorSpan(track),
+        ForegroundColorSpan(chrome.line),
         filled,
         meterCells,
         Spanned.SPAN_EXCLUSIVE_EXCLUSIVE

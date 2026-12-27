@@ -4,7 +4,7 @@ import { utf8Decode, type SshSftp } from "@/modules/termix-ssh";
 import { joinRemote, remoteName } from "./paths";
 import { t } from "@/i18n";
 
-// The same layout as Plugin-File-Manager's trash-service.ts, so the web app
+// The same layout as core's file-manager/trash-service.ts, so the web app
 // and the phone see one trash per host user.
 
 const TRASH_DIR = ".termix-trash";

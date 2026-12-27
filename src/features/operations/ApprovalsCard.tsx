@@ -1,15 +1,16 @@
 import { useCallback, useState } from "react";
 import { View } from "react-native";
 import { router } from "expo-router";
-import { ShieldCheck } from "lucide-react-native";
+import { ShieldCheckIcon } from "@/ui/icons";
 import { useClient } from "@/core/accounts";
 import { usePoll } from "@/core/exec";
 import type { HomeCardProps } from "@/core/features/types";
 import { HomeCard } from "@/screens/home/HomeCard";
-import { Button, Text } from "@/ui";
+import { Button, Pane, Text } from "@/ui";
 import { toast } from "@/utils/toast";
-import { decide, errorText, listApprovals, type Approval } from "./api";
+import { decide, listApprovals, type Approval } from "./api";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 const SHOWN = 3;
 const POLL_MS = 30_000;
@@ -53,7 +54,7 @@ export function ApprovalsCard({
       );
     } catch (error) {
       toast.error(
-        errorText(error, t("operations.approvalsCard.couldNotDecide")),
+        toUserMessage(error, t("operations.approvalsCard.couldNotDecide")),
       );
     } finally {
       setBusy(null);
@@ -64,46 +65,47 @@ export function ApprovalsCard({
   return (
     <HomeCard
       title={t("operations.approvalsCard.waitingForApproval")}
-      icon={ShieldCheck}
+      icon={ShieldCheckIcon}
       meta={String(items.length)}
       action={t("operations.approvalsCard.seeAll")}
       onAction={() => router.push("/tabs/settings/Approvals" as never)}
-      padded
     >
-      <View className="gap-3">
-        {items.slice(0, SHOWN).map((item) => (
-          <View key={item.id} className="gap-1.5">
-            <Text className="text-sm text-foreground" numberOfLines={1}>
+      {items.slice(0, SHOWN).map((item, index) => (
+        <Pane
+          key={item.id}
+          tone="frame"
+          edge={index ? "top" : undefined}
+          className="gap-2 p-3"
+        >
+          <View>
+            <Text className="text-normal" numberOfLines={1}>
               {item.run.actionId}
             </Text>
-            <Text
-              className="text-[11px] text-muted-foreground"
-              numberOfLines={2}
-            >
+            <Text className="text-small text-fg-dim" numberOfLines={2}>
               {[item.run.hostName, item.run.username, item.reason]
                 .filter(Boolean)
                 .join(" | ")}
             </Text>
-            <View className="flex-row gap-2">
-              <Button
-                size="sm"
-                disabled={busy === item.id}
-                onPress={() => void answer(item, true)}
-              >
-                {t("operations.approvalsCard.approve")}
-              </Button>
-              <Button
-                size="sm"
-                variant="muted"
-                disabled={busy === item.id}
-                onPress={() => void answer(item, false)}
-              >
-                {t("operations.approvalsCard.reject")}
-              </Button>
-            </View>
           </View>
-        ))}
-      </View>
+          <View className="flex-row gap-2">
+            <Button
+              size="sm"
+              disabled={busy === item.id}
+              onPress={() => void answer(item, true)}
+            >
+              {t("operations.approvalsCard.approve")}
+            </Button>
+            <Button
+              size="sm"
+              variant="normal"
+              disabled={busy === item.id}
+              onPress={() => void answer(item, false)}
+            >
+              {t("operations.approvalsCard.reject")}
+            </Button>
+          </View>
+        </Pane>
+      ))}
     </HomeCard>
   );
 }

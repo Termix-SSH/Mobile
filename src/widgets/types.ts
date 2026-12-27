@@ -83,18 +83,22 @@ export interface WidgetSummary {
   unknown: number;
 }
 
-/** App theme colors as #rrggbb, so widgets match the theme the user picked. */
+/**
+ * The app theme's tokens a widget draws with, colors as #rrggbb. The accent is
+ * on the snapshot.
+ */
 export interface WidgetPalette {
   id: string;
   isDark: boolean;
-  background: string;
-  surface: string;
-  card: string;
-  raised: string;
-  border: string;
-  text: string;
-  textSecondary: string;
-  textTertiary: string;
+  content: string;
+  frame: string;
+  line: string;
+  fg: string;
+  dim: string;
+  ok: string;
+  warn: string;
+  error: string;
+  radiusCard: number;
 }
 
 export interface WidgetSnapshot {

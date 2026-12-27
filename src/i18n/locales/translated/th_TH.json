@@ -16,21 +16,21 @@
   },
   "constants": {
     "theme": {
-      "orange": "ส้ม",
-      "blue": "น้ำเงิน",
-      "green": "เขียว",
-      "purple": "ม่วง",
-      "pink": "ชมพู",
-      "cyan": "ฟ้าอมเขียว",
-      "red": "แดง",
-      "yellow": "เหลือง",
-      "teal": "เขียวอมฟ้า",
-      "indigo": "น้ำเงินเข้ม",
-      "rose": "กุหลาบ",
-      "lime": "มะนาว",
       "system": "ระบบ",
       "light": "สว่าง",
-      "dark": "มืด"
+      "dark": "มืด",
+      "midnight": "เที่ยงคืน",
+      "black": "ดำ",
+      "githubDark": "GitHub แบบมืด",
+      "githubLight": "GitHub แบบสว่าง",
+      "gruvboxLight": "Gruvbox แบบสว่าง",
+      "solarizedLight": "Solarized แบบสว่าง",
+      "highContrastDark": "มืด คอนทราสต์สูง",
+      "highContrastLight": "สว่าง คอนทราสต์สูง",
+      "colorblindDark": "มืด สำหรับผู้บกพร่องทางสี",
+      "colorblindLight": "สว่าง สำหรับผู้บกพร่องทางสี",
+      "originalDark": "มืด แบบดั้งเดิม",
+      "originalLight": "สว่าง แบบดั้งเดิม"
     }
   },
   "contexts": {
@@ -90,7 +90,9 @@
       "eachServerKeepsItsOwn": "แต่ละเซิร์ฟเวอร์จะเก็บโฮสต์ ข้อมูลการเข้าสู่ระบบ และการตั้งค่าของตัวเองไว้บน {{deviceWord}} นี้",
       "signedIn": "เข้าสู่ระบบแล้ว",
       "signedOut": "ออกจากระบบแล้ว",
-      "syncedCopy": "สำเนาที่ซิงค์แล้ว"
+      "syncedCopy": "สำเนาที่ซิงค์แล้ว",
+      "syncing": "กำลังซิงค์",
+      "offline": "ออฟไลน์"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "ไม่สามารถบันทึกพินได้",
@@ -114,7 +116,9 @@
       "issuedBy": "ออกโดย: {{issuer}}",
       "validUntil": "ใช้ได้จนถึง: {{value}}",
       "checkThatThisKeyMatches": "ตรวจสอบว่าคีย์นี้ตรงกับคีย์บนเซิร์ฟเวอร์ของคุณก่อนปักหมุด",
-      "pasteTheBase64Sha256Of": "วาง base64 sha256 ของคีย์สาธารณะของเซิร์ฟเวอร์ เช่นเดียวกับที่ openssl แสดงผล"
+      "pasteTheBase64Sha256Of": "วาง base64 sha256 ของคีย์สาธารณะของเซิร์ฟเวอร์ เช่นเดียวกับที่ openssl แสดงผล",
+      "key": "คีย์: {{pin}}",
+      "selfSigned": "ลงนามด้วยตนเอง"
     },
     "proxySettings": {
       "proxySettingsSaved": "บันทึกการตั้งค่าพร็อกซีแล้ว",
@@ -179,7 +183,8 @@
     },
     "savedLogin": {
       "signInToTermix": "เข้าสู่ระบบ Termix",
-      "faceUnlock": "ปลดล็อกด้วยใบหน้า"
+      "faceUnlock": "ปลดล็อกด้วยใบหน้า",
+      "fingerprint": "ลายนิ้วมือ"
     }
   },
   "api": {
@@ -202,7 +207,6 @@
       "conflictTheResourceAlreadyExists": "มีความขัดแย้ง ทรัพยากรนี้มีอยู่แล้วหรือกำลังถูกใช้งาน",
       "validationErrorPleaseCheckYour": "ข้อผิดพลาดในการตรวจสอบ กรุณาตรวจสอบข้อมูลที่คุณป้อนและลองอีกครั้ง",
       "serverErrorOccurredPleaseTry": "เกิดข้อผิดพลาดบนเซิร์ฟเวอร์ กรุณาลองอีกครั้งในภายหลัง",
-      "sslCertificateVerificationFailed": "การตรวจสอบใบรับรอง SSL ล้มเหลว",
       "networkErrorPleaseCheckYour": "ข้อผิดพลาดเครือข่าย กรุณาตรวจสอบการเชื่อมต่อของคุณและลองอีกครั้ง",
       "failedTo": "ล้มเหลวในการ {{operation}}",
       "unknownError": "ข้อผิดพลาดที่ไม่ทราบสาเหตุ",
@@ -232,6 +236,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "เซิร์ฟเวอร์นี้ไม่ได้แสดงคีย์ที่ปักหมุดไว้ ดังนั้นหน้าเว็บจึงไม่ถูกเปิดขึ้น"
+    },
+    "sendFile": {
+      "tooBigForThisServer": "ไม่สามารถส่งไฟล์ขนาดใหญ่กว่า {{size}} MB ไปยังเซิร์ฟเวอร์ที่ใช้ใบรับรองไคลเอนต์หรือคีย์ที่ปักหมุดจาก {{deviceWord}} นี้ได้"
     }
   },
   "data": {
@@ -290,6 +297,14 @@
       "needsRootForThis": "{{hostName}} ต้องการสิทธิ์ root สำหรับสิ่งนี้",
       "itIsKeptUntilYou": "จะถูกเก็บไว้จนกว่าคุณจะปิดแอป"
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "วลีผ่านของคีย์",
+      "passphrase": "วลีผ่าน",
+      "unlock": "ปลดล็อก",
+      "thatPassphraseWasWrong": "วลีผ่านนั้นไม่ถูกต้อง",
+      "theKeyForIsLocked": "คีย์ SSH สำหรับ {{hostName}} ถูกล็อกอยู่",
+      "itIsKeptUntilYou": "วลีผ่านจะถูกเก็บไว้จนกว่าคุณจะปิดแอป และจะไม่ถูกบันทึกไว้"
+    },
     "run": {
       "theHostTookTooLong": "โฮสต์ใช้เวลานานเกินไปในการตอบกลับ",
       "connectionLost": "การเชื่อมต่อขาดหาย"
@@ -306,6 +321,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "ฟีเจอร์ {{id}} ถูกลงทะเบียนไว้แล้ว"
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "กำลังเชื่อมต่อผ่านเซิร์ฟเวอร์",
+      "theCanTDoIt": "{{title}} ใช้งานได้จากที่นั่นเท่านั้น ไม่ใช่จาก {{deviceWord}}"
     }
   },
   "core": {
@@ -317,7 +336,7 @@
       "port": "พอร์ต",
       "thePortAfterTheAddress": "พอร์ตที่อยู่หลังที่อยู่",
       "hostIcon": "ไอคอนโฮสต์",
-      "theIconSetOnThe": "ไอคอนที่ตั้งบนโฮสต์",
+      "theIconSetOnThe": "ไอคอนที่ตั้งบนโฮสต์ หรือโลโก้ระบบปฏิบัติการ",
       "pinIcon": "ไอคอนปักหมุด",
       "marksPinnedHosts": "แสดงโฮสต์ที่ปักหมุด",
       "sharedBadge": "ป้ายแชร์",
@@ -329,7 +348,7 @@
       "cpuAndRam": "CPU และ RAM",
       "liveUsageBarsOnOnline": "แถบการใช้งานแบบเรียลไทม์บนโฮสต์ออนไลน์",
       "statusColors": "สีสถานะ",
-      "greenBarWhenOnlineRed": "แถบสีเขียวเมื่อออนไลน์ สีแดงเมื่อออฟไลน์"
+      "greenBarWhenOnlineRed": "จุดสีเขียวเมื่อออนไลน์ สีแดงเมื่อออฟไลน์"
     },
     "uiPrefs": {
       "small": "เล็ก",
@@ -376,45 +395,10 @@
       "theAppDoesNotLet": "แอปไม่อนุญาตให้ปลั๊กอินใช้เส้นทางนี้",
       "thisBuildCanTReach": "เวอร์ชันนี้ไม่สามารถเข้าถึงเซิร์ฟเวอร์นี้ได้อย่างปลอดภัย"
     },
-    "support": {
-      "needsANewerVersionOf": "ต้องการเวอร์ชันใหม่ของแอป",
-      "updateThePluginOnThe": "อัปเดตปลั๊กอินบนเซิร์ฟเวอร์",
-      "theAppHasItsOwn": "แอปมีรูปแบบของตัวเอง",
-      "notInTheAppYet": "ยังไม่มีในแอป",
-      "linkAServerToUse": "เชื่อมโยงเซิร์ฟเวอร์เพื่อใช้งาน",
-      "opensInTheAppFrom": "เปิดในแอปจากเซิร์ฟเวอร์",
-      "runsOnTheServer": "ทำงานบนเซิร์ฟเวอร์",
-      "throughTheServer": "ผ่านเซิร์ฟเวอร์",
-      "inTheApp": "ในแอป",
-      "webView": "มุมมองเว็บ",
-      "onTheServer": "บนเซิร์ฟเวอร์",
-      "appLook": "รูปแบบแอป",
-      "notInTheApp": "ไม่มีในแอป",
-      "safeMode": "โหมดปลอดภัย",
-      "notRunning": "ไม่ได้ทำงาน",
-      "notInstalled": "ไม่ได้ติดตั้ง",
-      "notOnThisServer": "ไม่มีบนเซิร์ฟเวอร์นี้",
-      "thePluginIsNotInstalled": "ไม่ได้ติดตั้งปลั๊กอินบนเซิร์ฟเวอร์นี้",
-      "turnedOffOnTheServer": "ปิดใช้งานบนเซิร์ฟเวอร์",
-      "itOpensHereAgainWhen": "จะเปิดที่นี่อีกครั้งเมื่อผู้ดูแลระบบเปิดใช้งาน",
-      "notRunningOnTheServer": "ไม่ได้ทำงานบนเซิร์ฟเวอร์",
-      "theServerIsInSafe": "เซิร์ฟเวอร์อยู่ในโหมดปลอดภัย ดังนั้นเฉพาะปลั๊กอินรูปแบบเท่านั้นที่ทำงาน",
-      "thePluginDidNotStart": "ปลั๊กอินไม่เริ่มต้น ผู้ดูแลระบบสามารถตรวจสอบได้ในปลั๊กอิน",
-      "thisPluginIsNotAvailable": "ปลั๊กอินนี้ไม่พร้อมใช้งาน",
-      "itIsNotMadeFor": "ไม่ได้สร้างสำหรับแอป",
-      "offOnThisServer": "ปิดใช้งานบนเซิร์ฟเวอร์นี้",
-      "notRunningOnThisServer": "ไม่ได้ทำงานบนเซิร์ฟเวอร์นี้",
-      "notOnThisServer2": "ไม่มีบนเซิร์ฟเวอร์นี้",
-      "notInTheAppYet2": "ยังไม่มีในแอป | บนเซิร์ฟเวอร์นี้",
-      "worksOnThis": "ใช้งานได้บน {{deviceWord}} นี้",
-      "andServer": "{{DeviceWord}} และเซิร์ฟเวอร์",
-      "deviceOnly": "เฉพาะ {{DeviceWord}} | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "โหลดใหม่"
     },
     "pluginSettings": {
-      "loading": "กำลังโหลดการตั้งค่า",
       "forEveryone": "สำหรับทุกคนบนเซิร์ฟเวอร์",
       "justForYou": "เฉพาะคุณเท่านั้น",
       "couldNotSave": "ไม่สามารถบันทึกการตั้งค่าได้",
@@ -422,6 +406,23 @@
       "notANumber": "นี่ไม่ใช่ตัวเลข",
       "atLeast": "ต้องเป็น {{min}} ขึ้นไป",
       "atMost": "ต้องไม่เกิน {{max}}"
+    },
+    "list": {
+      "on": "เปิดใช้งาน",
+      "off": "ปิดใช้งาน",
+      "safeMode": "โหมดปลอดภัย",
+      "notRunning": "ไม่ทำงาน",
+      "notOnThisServer": "ไม่มีในเซิร์ฟเวอร์นี้",
+      "thePluginIsNotInstalled": "ปลั๊กอินนี้ไม่ได้ติดตั้งบนเซิร์ฟเวอร์นี้",
+      "turnedOffOnTheServer": "ปิดใช้งานบนเซิร์ฟเวอร์",
+      "itOpensHereAgainWhen": "จะเปิดใช้งานที่นี่อีกครั้งเมื่อผู้ดูแลระบบเปิดใช้งาน",
+      "notRunningOnTheServer": "ไม่ทำงานบนเซิร์ฟเวอร์",
+      "theServerIsInSafe": "เซิร์ฟเวอร์อยู่ในโหมดปลอดภัย ดังนั้นปลั๊กอินจึงไม่ทำงาน",
+      "thePluginDidNotStart": "ปลั๊กอินเริ่มทำงานไม่สำเร็จ ผู้ดูแลระบบสามารถตรวจสอบได้ที่ส่วนปลั๊กอิน",
+      "needsAnUpdate": "ต้องการอัปเดตบนเซิร์ฟเวอร์",
+      "needsANewerApp": "ต้องการเวอร์ชันใหม่ของแอป",
+      "nothingToOpen": "ไม่มีอะไรให้เปิดที่นี่",
+      "itHasNoPageFor": "ปลั๊กอินนี้ไม่มีหน้าสำหรับแอป"
     }
   },
   "sessions": {
@@ -437,12 +438,14 @@
       "connected": "เชื่อมต่อแล้ว",
       "reconnecting": "กำลังเชื่อมต่อใหม่",
       "failed": "ล้มเหลว",
-      "closed": "ปิดแล้ว"
+      "closed": "ปิดแล้ว",
+      "transfersRunning_other": "{{count}} การถ่ายโอน"
     },
     "companionPane": {
       "resizeThePanel": "ปรับขนาดแผง {{title}}"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "ไม่สามารถโหลดโฮสต์ของแท็บนี้ได้ โปรดลองอีกครั้ง",
       "close": "ปิด",
       "closeAllTabs": "ปิดแท็บทั้งหมด {{count}} แท็บหรือไม่?",
       "everySessionEnds": "ทุกเซสชันจะสิ้นสุด",
@@ -458,14 +461,12 @@
     },
     "missingTab": {
       "thisIsTurnedOffOn": "ถูกปิดใช้งานบนเซิร์ฟเวอร์",
-      "comesBackHereWhenAn": "{{title}} จะกลับมาที่นี่เมื่อผู้ดูแลระบบเปิดปลั๊กอินอีกครั้ง",
+      "comesBackHereWhenAn": "{{title}} จะกลับมาที่นี่เมื่อผู้ดูแลระบบเปิดใช้งานอีกครั้ง",
       "closeTab": "ปิดแท็บ"
     },
     "navigation": {
       "tabBar": {
         "connections": "การเชื่อมต่อ",
-        "hideHostList": "ซ่อนรายการโฮสต์",
-        "showHostList": "แสดงรายการโฮสต์",
         "backToHosts": "กลับไปยังโฮสต์",
         "showKeyboard": "แสดงแป้นพิมพ์",
         "hideKeyboard": "ซ่อนแป้นพิมพ์",
@@ -502,28 +503,28 @@
       "renameTab": "เปลี่ยนชื่อแท็บ",
       "leaveItEmptyToUse": "เว้นว่างไว้เพื่อใช้ชื่อโฮสต์"
     },
-    "resizeHostList": "ปรับขนาดรายการโฮสต์",
     "resizeSplitView": "ปรับขนาดมุมมองแยก",
     "connections": "การเชื่อมต่อ",
     "shared": {
       "authDialogs": {
-        "twoFactorAuthentication": "การตรวจสอบสิทธิ์สองปัจจัย",
+        "twoFactorAuthentication": "การยืนยันตัวตนสองขั้นตอน",
         "enterThe6DigitCode": "ป้อนรหัส 6 หลักจากแอปตรวจสอบสิทธิ์ของคุณ",
         "cancel": "ยกเลิก",
         "verify": "ตรวจสอบ",
         "codeExpiresInSGet": "รหัสหมดอายุใน {{totpCountdown}} วินาที รับรหัสใหม่",
-        "warpgateAuthentication": "การตรวจสอบสิทธิ์ Warpgate",
+        "warpgateAuthentication": "เข้าสู่ระบบ Warpgate",
         "confirmTheWarpgateAuthenticationUrl": "ยืนยัน URL การตรวจสอบสิทธิ์ Warpgate และคีย์ความปลอดภัย",
         "authenticate": "ตรวจสอบสิทธิ์",
         "warpgateUrl": "URL Warpgate",
         "securityKeyOptional": "คีย์ความปลอดภัย (ไม่บังคับ)",
-        "authenticationRequired": "จำเป็นต้องตรวจสอบสิทธิ์",
+        "authenticationRequired": "จำเป็นต้องเข้าสู่ระบบ",
         "thisHostNeedsCredentialsTo": "โฮสต์นี้ต้องการข้อมูลประจำตัวเพื่อเชื่อมต่อ",
         "connect": "เชื่อมต่อ",
         "password": "รหัสผ่าน",
-        "sshKey": "คีย์ SSH",
+        "sshKey": "SSH key",
         "pastePrivateKey": "วางคีย์ส่วนตัว",
-        "keyPassphraseOptional": "รหัสผ่านของคีย์ (ไม่บังคับ)"
+        "keyPassphraseOptional": "รหัสผ่านของคีย์ (ไม่บังคับ)",
+        "secondsLeft": "{{totpCountdown}} วินาที"
       },
       "connectionError": {
         "tryAgain": "ลองอีกครั้ง",
@@ -561,6 +562,14 @@
         "warpgateAuthenticationFailed": "การตรวจสอบสิทธิ์ผ่าน Warpgate ล้มเหลว",
         "authenticationCancelled": "ยกเลิกการตรวจสอบสิทธิ์"
       }
+    },
+    "sideList": {
+      "title": "Snippets และประวัติ"
+    },
+    "liveActivity": {
+      "session": "เซสชัน",
+      "transfers_other": "{{count}} การถ่ายโอน",
+      "paused": "หยุดชั่วคราว เปิด Termix เพื่อดำเนินการต่อ"
     }
   },
   "shortcuts": {
@@ -618,7 +627,7 @@
       "notATermixServer": "ไม่ใช่เซิร์ฟเวอร์ Termix",
       "theAddressDoesNotAnswer": "ที่อยู่นี้ไม่ตอบกลับเหมือนเซิร์ฟเวอร์ Termix",
       "syncIsOff": "ปิดซิงค์อยู่",
-      "theSyncPluginIsOff": "ปลั๊กอินซิงค์ถูกปิดอยู่บนเซิร์ฟเวอร์นี้ ให้ผู้ดูแลระบบเปิดใช้งานในเมนูปลั๊กอิน",
+      "theSyncPluginIsOff": "การซิงค์ถูกปิดใช้งานบนเซิร์ฟเวอร์นี้ ให้ติดต่อผู้ดูแลระบบเพื่อเปิดใช้งาน",
       "differentUser": "ผู้ใช้คนละคนกัน",
       "youSignedInAsA": "คุณเข้าสู่ระบบด้วยผู้ใช้ที่แตกต่างจากบัญชีของเซิร์ฟเวอร์นี้",
       "syncStopped": "ซิงค์หยุดทำงาน",
@@ -643,7 +652,7 @@
       "signedOut": "ออกจากระบบแล้ว",
       "theProxyAskedForIts": "พร็อกซีขอรหัสผ่าน",
       "theProxyWantsYouTo": "พร็อกซีต้องการให้คุณเข้าสู่ระบบ",
-      "theSyncPluginIsOff": "ปลั๊กอินซิงค์ถูกปิดอยู่บนเซิร์ฟเวอร์นี้",
+      "theSyncPluginIsOff": "การซิงค์ถูกปิดใช้งานบนเซิร์ฟเวอร์นี้",
       "serverError": "ข้อผิดพลาดของเซิร์ฟเวอร์ {{status}}"
     },
     "manager": {
@@ -692,7 +701,8 @@
       "typedInputIsOver64": "ข้อมูลป้อนเข้าที่พิมพ์ยาวเกิน 64 KB ส่วนที่เก่าที่สุดถูกละเลย",
       "appInTheBackground": "แอปทำงานในพื้นหลัง",
       "appInTheForeground": "แอปทำงานในพื้นหน้า",
-      "thisConnectionCanTRun": "การเชื่อมต่อนี้ไม่สามารถรันคำสั่งได้"
+      "thisConnectionCanTRun": "การเชื่อมต่อนี้ไม่สามารถรันคำสั่งได้",
+      "theServerSignsIn": "{{title}} ใช้งานได้ผ่านเซิร์ฟเวอร์ Termix เท่านั้น จึงสร้างการเชื่อมต่อนี้"
     },
     "errors": {
       "checkTheAddressAndPort": "ตรวจสอบที่อยู่และพอร์ต รวมถึงตรวจสอบว่าเซิร์ฟเวอร์สามารถเข้าถึงโฮสต์ได้",
@@ -724,15 +734,19 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "SSH agent",
-        "thisHostSignsInWith": "โฮสต์นี้เข้าสู่ระบบด้วย \"{{authType}}\" ซึ่งต้องใช้เซิร์ฟเวอร์ Termix กรุณาเชื่อมโยงเซิร์ฟเวอร์เพื่อเชื่อมต่อ",
-        "thisHostUsesA1password": "โฮสต์นี้ใช้การอ้างอิงจาก 1Password ซึ่งต้องใช้เซิร์ฟเวอร์ Termix ที่มี Secret Sources กรุณาเชื่อมโยงเซิร์ฟเวอร์และเชื่อมต่อกับโฮสต์นี้ผ่านเซิร์ฟเวอร์นั้น",
+        "thisHostSignsInWith": "โฮสต์นี้ใช้การเข้าสู่ระบบที่เฉพาะเซิร์ฟเวอร์ Termix เท่านั้นทำได้ เชื่อมต่อเซิร์ฟเวอร์แล้วเชื่อมต่อโฮสต์นี้ผ่านเซิร์ฟเวอร์นั้น",
         "signInWithFirstOpen": "กรุณาเข้าสู่ระบบด้วย {{title}} ก่อน เปิดเทอร์มินัลไปยังโฮสต์นี้หนึ่งครั้ง แล้วลองอีกครั้ง",
         "theSignInAndThe": "การเข้าสู่ระบบและใบรับรองอยู่บนเซิร์ฟเวอร์",
         "theHasNoSshAgent": "{{deviceWord}} นี้ไม่มี SSH agent",
-        "needsATermixServerBecause": "{{title}} ต้องการเซิร์ฟเวอร์ Termix เนื่องจาก {{why}} กรุณาเชื่อมโยงเซิร์ฟเวอร์และเชื่อมต่อกับโฮสต์นี้ผ่านเซิร์ฟเวอร์นั้น"
+        "needsATermixServerBecause": "{{title}} ต้องการเซิร์ฟเวอร์ Termix เนื่องจาก {{why}} กรุณาเชื่อมโยงเซิร์ฟเวอร์และเชื่อมต่อกับโฮสต์นี้ผ่านเซิร์ฟเวอร์นั้น",
+        "sshCertificate": "ใบรับรอง SSH",
+        "thisSignIn": "การเข้าสู่ระบบนี้",
+        "aSecretManager": "การเข้าสู่ระบบผ่านตัวจัดการความลับ",
+        "thisHostUsesASecret": "ข้อมูลเข้าสู่ระบบของโฮสต์นี้ถูกเก็บไว้ในตัวจัดการความลับ ซึ่งเฉพาะเซิร์ฟเวอร์ Termix เท่านั้นอ่านได้ เชื่อมต่อเซิร์ฟเวอร์แล้วเชื่อมต่อโฮสต์นี้ผ่านเซิร์ฟเวอร์นั้น"
       },
       "chain": {
-        "aJumpHostOfThis": "โฮสต์กระโดดของโฮสต์นี้ไม่ได้อีกต่อไป"
+        "aJumpHostOfThis": "โฮสต์กระโดดของโฮสต์นี้ไม่ได้อีกต่อไป",
+        "theHostDidNotAnswer": "โฮสต์ยอมรับการเชื่อมต่อแต่ไม่มีการตอบกลับ"
       },
       "localShell": {
         "theConnectionWasCut": "การเชื่อมต่อถูกตัด",
@@ -753,9 +767,16 @@
       },
       "thisBuildHasNoSsh": "เวอร์ชันนี้ไม่มีเอนจิน SSH กรุณาใช้แอปจากสโตร์ หรือเชื่อมโยงเซิร์ฟเวอร์ Termix เพื่อเชื่อมต่อ",
       "theHostsOnThisAre": "โฮสต์บน {{deviceWord}} นี้อาจยังไม่พร้อมใช้งาน",
-      "thisServerSHostsAre": "โฮสต์ของเซิร์ฟเวอร์นี้ไม่ได้อยู่บน {{deviceWord}} นี้ เปิดใช้งานปลั๊กอิน Sync บนเซิร์ฟเวอร์เพื่อเชื่อมต่อจาก {{deviceWord}}",
+      "thisServerSHostsAre": "โฮสต์ของเซิร์ฟเวอร์นี้ไม่ได้อยู่บน {{deviceWord}} นี้ เปิดใช้งานการซิงค์บนเซิร์ฟเวอร์เพื่อเชื่อมต่อจาก {{deviceWord}}",
       "resolve": {
-        "theSavedLoginIsNot": "ข้อมูลการเข้าสู่ระบบที่บันทึกไว้สำหรับโฮสต์นี้ไม่ได้อยู่บน {{deviceWord}} นี้ ดังนั้นเฉพาะเซิร์ฟเวอร์เท่านั้นที่สามารถเข้าสู่ระบบได้"
+        "theSavedLoginIsNot": "ข้อมูลการเข้าสู่ระบบที่บันทึกไว้สำหรับโฮสต์นี้ไม่ได้อยู่บน {{deviceWord}} นี้ ดังนั้นเฉพาะเซิร์ฟเวอร์เท่านั้นที่สามารถเข้าสู่ระบบได้",
+        "theSavedLogin": "ข้อมูลเข้าสู่ระบบที่บันทึกไว้",
+        "cloudflareTunnel": "Cloudflare Tunnel",
+        "thisHostIsBehindACloudflare": "โฮสต์นี้อยู่หลัง Cloudflare Tunnel ซึ่งเฉพาะเซิร์ฟเวอร์ Termix เท่านั้นที่สามารถเปิดได้ โปรดลิงก์เซิร์ฟเวอร์ Termix แล้วเชื่อมต่อโฮสต์นี้ผ่านเซิร์ฟเวอร์นั้น"
+      },
+      "warpgateNeedsABrowser": "Warpgate ต้องการการเข้าสู่ระบบผ่านเบราว์เซอร์ ซึ่ง {{deviceWord}} นี้ทำได้เฉพาะในเทอร์มินัล เชื่อมต่อโฮสต์นี้ผ่านเซิร์ฟเวอร์ Termix เพื่อใช้งานนี้",
+      "passphrase": {
+        "theKeyIsLocked": "คีย์ SSH ถูกล็อกและไม่ได้ระบุวลีผ่าน"
       }
     },
     "origin": {
@@ -778,7 +799,8 @@
       "needsToUseIt": "{{title}} ต้องการ {{what}} {{how}} เพื่อใช้งาน",
       "needsWhichThisHostCan": "{{title}} ต้องการ {{what}} ซึ่งโฮสต์นี้ไม่สามารถใช้งานได้ตอนนี้",
       "thisDevice": "{{deviceWord}} นี้",
-      "automatic": "อัตโนมัติ"
+      "automatic": "อัตโนมัติ",
+      "onlyWorksThroughTheServer": "{{title}} ใช้งานได้ผ่านเซิร์ฟเวอร์ Termix เท่านั้น {{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "คุณออกจากระบบเซิร์ฟเวอร์นี้แล้ว เข้าสู่ระบบเพื่อเชื่อมต่อผ่านเซิร์ฟเวอร์",
@@ -825,19 +847,8 @@
       "connected": "เชื่อมต่อแล้ว",
       "retrying": "กำลังลองใหม่",
       "waiting": "กำลังรอ",
-      "failed": "ล้มเหลว"
-    },
-    "gateways": {
-      "error": "ข้อผิดพลาด",
-      "gateways": "เกตเวย์",
-      "gatewaysCanOnlyBeChanged": "เกตเวย์สามารถเปลี่ยนแปลงได้เฉพาะใน Termix บนเว็บ",
-      "noHandshake": "ไม่มีการจับมือ",
-      "rulesMissing": "ขาดกฎ",
-      "up": "ออนไลน์",
-      "pending": "รอดำเนินการ",
-      "applying": "กำลังดำเนินการ",
-      "down": "ปิด",
-      "unreachable": "ไม่สามารถเข้าถึงได้"
+      "failed": "ล้มเหลว",
+      "starting": "กำลังเริ่มต้น"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "ยังไม่มี tunnel เพิ่ม tunnel เพื่อ forward port จาก endpoint host ไปยัง host นี้",
@@ -869,7 +880,6 @@
     "tunnelCard": {
       "localEndpointCopied": "คัดลอก local endpoint แล้ว",
       "tunnel": "Tunnel | {{sourcePort}}",
-      "portMapping": "การแมป Port",
       "connect": "เชื่อมต่อ",
       "disconnect": "ตัดการเชื่อมต่อ",
       "cancel": "ยกเลิก",
@@ -880,7 +890,8 @@
       "retrying": "กำลังลองใหม่ ({{value}}/{{value2}})",
       "waitingS": "รอ {{value}} วินาที",
       "waiting": "กำลังรอ",
-      "disconnected": "ตัดการเชื่อมต่อแล้ว"
+      "disconnected": "ตัดการเชื่อมต่อแล้ว",
+      "copyLocalEndpoint": "คัดลอกที่อยู่ท้องถิ่น"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "กำลังเริ่ม tunnel บน port {{sourcePort}}",
@@ -898,17 +909,13 @@
       "failedToFetchTunnelStatuses": "ไม่สามารถดึงสถานะ tunnel ได้",
       "thisBuildCanTOpen": "เวอร์ชันนี้ไม่สามารถเปิด tunnel บน {{deviceWord}} ได้",
       "sourceHostNotFound": "ไม่พบ source host",
-      "endpointHostNotFound": "ไม่พบ endpoint host: {{endpointHost}}"
+      "endpointHostNotFound": "ไม่พบ endpoint host: {{endpointHost}}",
+      "refresh": "รีเฟรช"
     },
     "tunnelsCard": {
       "tunnels": "Tunnels",
       "tunnelCount_other": "{{count}} tunnels",
       "runningOnServer": "{{connected}} รันบนเซิร์ฟเวอร์"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "เครื่องมือจัดการข้อมูลรับรอง"
     }
   },
   "docker": {
@@ -937,7 +944,32 @@
       "pids": "PIDs",
       "failedToLoadLogs": "โหลดบันทึกเหตุการณ์ไม่สำเร็จ",
       "failedToLoadStats": "โหลดสถิติไม่สำเร็จ",
-      "noOutput": "(ไม่มีผลลัพธ์)"
+      "noOutput": "(ไม่มีผลลัพธ์)",
+      "io": "ปริมาณการรับ-ส่งข้อมูล",
+      "details": "รายละเอียด",
+      "container": "คอนเทนเนอร์",
+      "image": "อิมเมจ",
+      "id": "ID",
+      "command": "คำสั่ง",
+      "user": "ผู้ใช้",
+      "workingFolder": "โฟลเดอร์ทำงาน",
+      "restartPolicy": "นโยบายการรีสตาร์ท",
+      "created": "สร้างเมื่อ",
+      "started": "เริ่มเมื่อ",
+      "stopped": "หยุดเมื่อ",
+      "exitCode": "รหัสการออก",
+      "restarts": "การรีสตาร์ท",
+      "problem": "ปัญหา",
+      "ports": "พอร์ต",
+      "anyPort": "พอร์ตว่างใดๆ",
+      "volumes": "วอลุ่ม",
+      "readOnly": "อ่านอย่างเดียว",
+      "networks": "เครือข่าย",
+      "environment": "สภาพแวดล้อม",
+      "showValues": "แสดงค่า",
+      "hideValues": "ซ่อนค่า",
+      "labels": "ป้ายกำกับ",
+      "failedToLoadDetails": "โหลดรายละเอียดไม่สำเร็จ"
     },
     "docker": "Docker",
     "connectingToDocker": "กำลังเชื่อมต่อกับ Docker...",
@@ -968,7 +1000,10 @@
     "dockerCard": {
       "dockerDidNotAnswer": "Docker ไม่มีการตอบกลับ",
       "docker": "Docker",
-      "noContainers": "ไม่มีคอนเทนเนอร์"
+      "noContainers": "ไม่มีคอนเทนเนอร์",
+      "running": "กำลังทำงาน",
+      "stopped": "หยุดทำงาน",
+      "unhealthy": "ไม่เสถียร"
     },
     "dockerConsole": {
       "attachingTo": "กำลังเชื่อมต่อกับ {{name}}...",
@@ -1006,7 +1041,8 @@
     },
     "dockerDidNotAnswer": "Docker ไม่มีการตอบกลับ",
     "failedToLoadContainers": "ไม่สามารถโหลดคอนเทนเนอร์ได้",
-    "failedTo": "ไม่สามารถ {{action}} ได้"
+    "failedTo": "ไม่สามารถ {{action}} ได้",
+    "filter": "ตัวกรอง"
   },
   "fileManager": {
     "backend": {
@@ -1036,15 +1072,15 @@
       "followTheTerminal": "ติดตามเทอร์มินัล",
       "goToTheTerminalS": "ไปที่โฟลเดอร์ของเทอร์มินัล",
       "cdTheTerminalHere": "เปลี่ยนไดเรกทอรีของเทอร์มินัลมาที่นี่",
-      "folderHistory": "ประวัติโฟลเดอร์",
-      "mostUsedFirstThenRecent": "ใช้บ่อยที่สุดก่อน แล้วตามด้วยล่าสุด",
-      "noFoldersYet": "ยังไม่มีโฟลเดอร์"
+      "folderHistory": "ประวัติโฟลเดอร์"
     },
     "connection": {
       "useFileBackend": {
         "canTConnect": "ไม่สามารถเชื่อมต่อได้",
         "couldNotSaveHowThis": "ไม่สามารถบันทึกวิธีการเชื่อมต่อของโฮสต์นี้ได้",
-        "thisWayCanTOpen": "วิธีนี้ไม่สามารถเปิดไฟล์ได้"
+        "thisWayCanTOpen": "วิธีนี้ไม่สามารถเปิดไฟล์ได้",
+        "remoteRefused": "ไม่สามารถเปิด {{name}} ผ่าน {{protocol}} ได้",
+        "remoteRefusedHint": "ตรวจสอบที่อยู่ พอร์ต และข้อมูลเข้าสู่ระบบของโฮสต์ เซิร์ฟเวอร์ Termix จะเชื่อมต่อกับโฮสต์นั้น ไม่ใช่ {{deviceWord}} นี้"
       }
     },
     "destinationPicker": {
@@ -1055,11 +1091,7 @@
     "couldNotOpenThisFolder": "ไม่สามารถเปิดโฟลเดอร์นี้ได้",
     "couldNotSaveToThe": "ไม่สามารถบันทึกไปยังโฟลเดอร์ได้",
     "failed": "{{label}} ล้มเหลว",
-    "uploading": "กำลังอัปโหลด {{name}}",
-    "uploadingFiles": "กำลังอัปโหลดไฟล์ {{count}} ไฟล์",
-    "downloadingToFilesOnMy": "กำลังดาวน์โหลดไปยัง ไฟล์, บน iPhone ของฉัน, Termix",
-    "downloading": "กำลังดาวน์โหลด {{name}}",
-    "downloadingFiles": "กำลังดาวน์โหลดไฟล์ {{count}} ไฟล์",
+    "downloadingToFilesOnMy": "ดาวน์โหลดจะอยู่ใน Files, On My iPhone, Termix",
     "openALargeFile": "เปิดไฟล์ขนาดใหญ่?",
     "isBigForAEditor": "{{name}} มีขนาดใหญ่สำหรับโปรแกรมแก้ไขบน {{deviceWord}} อาจทำงานช้า",
     "open": "เปิด",
@@ -1099,9 +1131,7 @@
     "filterByName": "กรองตามชื่อ",
     "closeSearch": "ปิดการค้นหา",
     "search": "ค้นหา",
-    "changeSort": "เปลี่ยนการเรียงลำดับ",
     "paste": "วาง {{count}} รายการ",
-    "upload": "อัปโหลด",
     "transfers2": "การถ่ายโอน",
     "more": "เพิ่มเติม",
     "nothingMatches": "ไม่พบผลลัพธ์ที่ตรงกัน",
@@ -1128,7 +1158,6 @@
       "discardChanges": "ยกเลิกการเปลี่ยนแปลงหรือไม่?",
       "hasChangesThatAreNot": "{{name}} มีการเปลี่ยนแปลงที่ยังไม่ได้บันทึก",
       "discard": "ยกเลิกการเปลี่ยนแปลง",
-      "readOnly": "{{path}} | อ่านอย่างเดียว",
       "find": "ค้นหา",
       "smallerText": "ตัวเลขน้อยลง",
       "biggerText": "ตัวเลขน้อยขึ้น",
@@ -1146,14 +1175,17 @@
         "goTo": "ไปที่ {{path}}"
       },
       "fileRow": {
-        "moreActions": "การดำเนินการเพิ่มเติม",
         "moreFor": "เพิ่มเติมสำหรับ {{name}}"
       }
     },
     "permissionsDialog": {
       "permissions": "สิทธิ์",
       "cancel": "ยกเลิก",
-      "apply": "นำไปใช้ ({{octal}})"
+      "apply": "นำไปใช้ ({{octal}})",
+      "others": "อื่นๆ",
+      "read": "อ่าน",
+      "write": "เขียน",
+      "run": "เรียกใช้"
     },
     "previewView": {
       "couldNotOpenIt": "ไม่สามารถเปิดได้",
@@ -1177,14 +1209,20 @@
       "notShownForFolders": "ไม่แสดงสำหรับโฟลเดอร์",
       "file": "ไฟล์",
       "folder": "โฟลเดอร์",
-      "link": "ลิงก์"
+      "link": "ลิงก์",
+      "counting": "กำลังนับ...",
+      "unknown": "ไม่ทราบ",
+      "sizeInBytes": "{{size}} ({{bytes}} ไบต์)"
     },
     "register": {
       "fileManager": "ตัวจัดการไฟล์",
       "files": "ไฟล์",
       "browseEditAndMoveFiles": "เรียกดู แก้ไข และย้ายไฟล์",
       "files2": "ไฟล์",
-      "fileManagerAndTransfers": "ตัวจัดการไฟล์และการถ่ายโอน"
+      "fileManagerAndTransfers": "ตัวจัดการไฟล์และการถ่ายโอน",
+      "filesOver": "ไฟล์ผ่าน {{protocol}}",
+      "filesThroughTheServer": "ไฟล์ ผ่านเซิร์ฟเวอร์ Termix",
+      "needsAServer": "FTP, WebDAV และ SMB ใช้งานได้ผ่านเซิร์ฟเวอร์ Termix เชื่อมต่อเซิร์ฟเวอร์เพื่อเปิดไฟล์เหล่านี้"
     },
     "transfers": {
       "manager": {
@@ -1205,7 +1243,8 @@
         "paused": "หยุดชั่วคราว",
         "done": "เสร็จสิ้น",
         "failed": "ล้มเหลว",
-        "cancelled": "ยกเลิกแล้ว"
+        "cancelled": "ยกเลิกแล้ว",
+        "doneOf": "{{done}} จาก {{total}}"
       }
     },
     "trashView": {
@@ -1220,8 +1259,8 @@
       "close": "ปิด",
       "emptyTrash": "ล้างถังขยะ",
       "trashIsEmpty": "ถังขยะว่างเปล่า",
-      "restore": "กู้คืน {{name}}",
-      "deleteForGood": "ลบ {{name}} ถาวร"
+      "restore2": "กู้คืน",
+      "deleteForGood2": "ลบถาวร"
     },
     "utils": {
       "fileUtils": {
@@ -1235,15 +1274,51 @@
     "actions": {
       "hasMoreThanFilesDownload": "{{name}} มีไฟล์มากกว่า {{limit}} ไฟล์ โปรดดาวน์โหลดโฟลเดอร์ที่มีขนาดเล็กกว่า"
     },
-    "downloadingToFilesOnMyIpad": "กำลังดาวน์โหลดไปยัง ไฟล์, บน iPad ของฉัน, Termix",
+    "downloadingToFilesOnMyIpad": "ดาวน์โหลดจะอยู่ใน Files, On My iPad, Termix",
     "size": "ขนาด",
-    "date": "วันที่"
+    "date": "วันที่",
+    "deleting": "กำลังลบ",
+    "move": "ย้าย",
+    "add": "เพิ่ม",
+    "uploadFiles": "อัปโหลดไฟล์",
+    "sortByName": "เรียงตามชื่อ",
+    "sortBySize": "เรียงตามขนาด",
+    "sortByDate": "เรียงตามวันที่",
+    "selectedCount": "เลือก {{count}} รายการ",
+    "places": {
+      "places": "ตำแหน่ง",
+      "home": "โฮม",
+      "root": "รูท",
+      "usedBefore": "เคยใช้งาน"
+    },
+    "remoteSection": {
+      "security": "การเข้ารหัส",
+      "securityNone": "ไม่มี",
+      "securityExplicit": "TLS แบบชัดเจน (FTPS)",
+      "securityImplicit": "TLS แบบนัย (FTPS)",
+      "useHttps": "ใช้ HTTPS",
+      "path": "เส้นทาง",
+      "pathHint": "ตำแหน่งของ WebDAV บนเซิร์ฟเวอร์ เว้นว่างไว้เพื่อใช้รูท",
+      "share": "แชร์",
+      "shareHint": "เว้นว่างไว้เพื่อแสดงรายการแชร์ทั้งหมด",
+      "domain": "โดเมน",
+      "selfSigned": "อนุญาตใบรับรองที่ลงนามเอง",
+      "selfSignedHint": "ข้ามการตรวจสอบใบรับรองสำหรับโฮสต์นี้",
+      "port": "พอร์ต",
+      "savedLogin": "เข้าสู่ระบบด้วยข้อมูลเข้าสู่ระบบที่บันทึกไว้ซึ่งเลือกในเว็บแอป",
+      "noLogin": "ไม่ต้องเข้าสู่ระบบ",
+      "username": "ชื่อผู้ใช้",
+      "password": "รหัสผ่าน",
+      "unchangedIfBlank": "ไม่เปลี่ยนแปลงหากเว้นว่าง",
+      "throughServer": "เซิร์ฟเวอร์ Termix จะเปิดไฟล์เหล่านี้ ไม่ใช่ {{deviceWord}} นี้"
+    }
   },
   "homepage": {
     "homepageCard": {
       "serviceLinks": "ลิงก์บริการ",
       "openInHomepage": "เปิดในหน้าแรก",
-      "thisWidgetOnlyShowsOn": "วิดเจ็ตนี้จะแสดงเฉพาะบนหน้าเต็มเท่านั้น"
+      "thisWidgetOnlyShowsOn": "วิดเจ็ตนี้จะแสดงเฉพาะบนหน้าเต็มเท่านั้น",
+      "open": "เปิด"
     },
     "register": {
       "serviceLinks": "ลิงก์บริการ",
@@ -1259,7 +1334,8 @@
         "noUrlSet": "ไม่ได้ตั้งค่า URL",
         "couldNotLoadTheData": "ไม่สามารถโหลดข้อมูลได้",
         "noPictureSet": "ไม่ได้ตั้งค่ารูปภาพ",
-        "badResponse": "การตอบกลับไม่ถูกต้อง"
+        "badResponse": "การตอบกลับไม่ถูกต้อง",
+        "feelsLike": "สัมผัส {{feels}}°"
       },
       "services": "บริการ",
       "service": "บริการ",
@@ -1304,14 +1380,17 @@
       },
       "time": {
         "noDateSet": "ยังไม่ได้ตั้งวันที่",
-        "timeIsUp": "หมดเวลาแล้ว"
+        "timeIsUp": "หมดเวลาแล้ว",
+        "days": "วัน",
+        "hours": "ชั่วโมง",
+        "min": "นาที",
+        "sec": "วินาที"
       }
     }
   },
   "hostDefaults": {
     "couldNotSaveTheDefault": "ไม่สามารถบันทึกค่าเริ่มต้นได้",
     "couldNotResetTheDefault": "ไม่สามารถรีเซ็ตค่าเริ่มต้นได้",
-    "back": "ย้อนกลับ",
     "hostDefaults": "ค่าเริ่มต้นของโฮสต์",
     "newHostsStartFromThese": "โฮสต์ใหม่จะใช้ค่าเหล่านี้",
     "managedOnTheServer": "จัดการบนเซิร์ฟเวอร์",
@@ -1353,7 +1432,9 @@
     "register": {
       "hostDefaults": "ค่าเริ่มต้นของโฮสต์",
       "portUserAndOptionsFor": "พอร์ต ผู้ใช้ และตัวเลือกสำหรับโฮสต์ใหม่"
-    }
+    },
+    "defaults": "ค่าเริ่มต้น",
+    "pluginSettings": "การตั้งค่าปลั๊กอิน"
   },
   "hostMetrics": {
     "historyCard": {
@@ -1375,15 +1456,15 @@
     "register": {
       "enableMetrics": "เปิดใช้งานเมตริก",
       "cpuMemoryDiskAndNetwork": "CPU, หน่วยความจำ, ดิสก์ และเครือข่ายผ่าน SSH",
-      "hostMetrics": "เมตริกโฮสต์",
+      "hostMetrics": "สถิติโฮสต์",
       "cpu": "CPU",
       "ram": "RAM",
       "metrics": "เมตริก",
       "cpuMemoryDiskAndNetwork2": "CPU, หน่วยความจำ, ดิสก์ และเครือข่าย"
     },
     "serverStats": {
-      "hostMetricsThis": "เมตริกโฮสต์ | {{deviceWord}} นี้",
-      "hostMetrics": "เมตริกโฮสต์",
+      "hostMetricsThis": "สถิติโฮสต์ | {{deviceWord}} นี้",
+      "hostMetrics": "สถิติโฮสต์",
       "ran": "รัน {{name}}",
       "loadingMetrics": "กำลังโหลดเมตริก...",
       "couldNotReadMetricsFrom": "ไม่สามารถอ่านเมตริกจากโฮสต์นี้ได้",
@@ -1447,15 +1528,16 @@
       },
       "portsWidget": {
         "listeningPorts": "พอร์ตที่รับฟัง",
-        "noListeningPorts": "ไม่มีพอร์ตที่รับฟัง"
+        "noListeningPorts": "ไม่มีพอร์ตที่รับฟัง",
+        "port": "พอร์ต",
+        "process": "กระบวนการ"
       },
       "processesWidget": {
-        "sortBy": "เรียงตาม {{label}}",
         "processes": "กระบวนการ",
         "running": "{{value}} กำลังทำงาน | {{total}}",
         "noProcessData": "ไม่มีข้อมูลกระบวนการ",
-        "cpu": "CPU%",
-        "mem": "MEM%",
+        "cpu": "CPU %",
+        "mem": "Mem %",
         "command": "คำสั่ง"
       },
       "systemWidget": {
@@ -1542,7 +1624,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "เสร็จสิ้น",
       "rejected": "ถูกปฏิเสธ",
       "approvals": "การอนุมัติ",
       "nothingIsWaiting": "ไม่มีอะไรรออยู่",
@@ -1571,7 +1652,7 @@
       "back": "ย้อนกลับ",
       "actions": "การดำเนินการ",
       "noActionsForThisHost": "ไม่มีการดำเนินการสำหรับโฮสต์นี้",
-      "turnOnAPluginLike": "เปิดใช้งานปลั๊กอิน เช่น Docker หรือ Services สำหรับโฮสต์นี้บนเซิร์ฟเวอร์",
+      "turnOnAPluginLike": "เปิดใช้งานฟีเจอร์เช่น Docker หรือ Services สำหรับโฮสต์นี้บนเซิร์ฟเวอร์",
       "destructive": "ทำลายล้าง",
       "changes": "การเปลี่ยนแปลง",
       "theActionCouldNotRun": "ไม่สามารถดำเนินการได้",
@@ -1594,14 +1675,18 @@
       "undo": "ย้อนกลับ",
       "cancelled": "ยกเลิกแล้ว",
       "itAlreadyFinished": "เสร็จสิ้นแล้ว",
-      "done": "เสร็จสิ้น",
       "runHistory": "ประวัติการดำเนินการ",
       "nothingHasRunYet": "ยังไม่มีอะไรถูกดำเนินการ",
       "dryRun": "จำลองการทำงาน",
       "cancel": "ยกเลิก",
       "couldNotLoadHistory": "ไม่สามารถโหลดประวัติได้",
       "couldNotCancel": "ไม่สามารถยกเลิกได้",
-      "couldNotUndo": "ไม่สามารถย้อนกลับได้"
+      "couldNotUndo": "ไม่สามารถย้อนกลับได้",
+      "action": "การดำเนินการ",
+      "host": "โฮสต์",
+      "result": "ผลลัพธ์",
+      "when": "เมื่อไหร่",
+      "state": "สถานะ"
     },
     "api": {
       "needsApproval": "ต้องการการอนุมัติ",
@@ -1655,6 +1740,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "ชื่อผู้ใช้",
+      "usernameOptional": "ชื่อผู้ใช้ (ไม่บังคับ)",
       "password": "รหัสผ่าน",
       "unchangedIfBlank": "จะไม่เปลี่ยนแปลงหากเว้นว่าง",
       "port": "พอร์ต",
@@ -1690,7 +1777,7 @@
       }
     },
     "register": {
-      "remoteDesktop": "เดสก์ท็อปร่มระยะไกล",
+      "remoteDesktop": "เดสก์ท็อปรีโมต",
       "telnet": "Telnet"
     },
     "remoteChrome": {
@@ -1698,7 +1785,6 @@
       "alt": "Alt",
       "shift": "Shift",
       "win": "Win",
-      "done": "เสร็จสิ้น",
       "keyboard": "คีย์บอร์ด",
       "esc": "Esc",
       "tab": "Tab",
@@ -1709,13 +1795,12 @@
       "enter": "Enter",
       "fn": "Fn",
       "settings": "การตั้งค่า",
-      "remoteSettings": "การตั้งค่าระยะไกล",
+      "remoteSettings": "การตั้งค่าเดสก์ท็อปรีโมท",
       "mouseMode": "โหมดเมาส์",
       "touch": "สัมผัส",
       "trackpad": "แทร็คแพด",
       "tapWhereYouWantTo": "แตะที่ตำแหน่งที่ต้องการคลิก กดค้างไว้เพื่อคลิกขวา ลากเพื่อลาก",
       "dragToMoveThePointer": "ลากเพื่อเลื่อนเคอร์เซอร์ แตะเพื่อคลิก แตะสองนิ้วเพื่อคลิกขวา แตะแล้วลากเพื่อลาก",
-      "zoomXPinchAnywhereTo": "ซูม: {{value}}x แตะสองนิ้วเพื่อซูม",
       "reset": "รีเซ็ต",
       "cancel": "ยกเลิก",
       "connect": "เชื่อมต่อ",
@@ -1727,12 +1812,25 @@
       "upArrow": "ลูกศรขึ้น",
       "downArrow": "ลูกศรลง",
       "rightArrow": "ลูกศรขวา",
-      "rdpSignIn": "เข้าสู่ระบบ RDP"
+      "rdpSignIn": "เข้าสู่ระบบ RDP",
+      "hideKeyboard": "ซ่อนคีย์บอร์ด",
+      "pgUp": "PgUp",
+      "pgDn": "PgDn",
+      "cad": "CAD",
+      "ctrlAltDel": "Ctrl+Alt+Del",
+      "pressWin": "กดปุ่ม Win",
+      "leftButtonKey": "L",
+      "middleButtonKey": "M",
+      "rightButtonKey": "R",
+      "leftButton": "กดปุ่มซ้ายของเมาส์ค้างไว้",
+      "middleButton": "กดปุ่มกลางของเมาส์ค้างไว้",
+      "rightButton": "กดปุ่มขวาของเมาส์ค้างไว้",
+      "zoom": "ซูม: {{value}}x",
+      "pinchToZoom": "บีบเพื่อซูมได้ทุกที่"
     },
     "theRemoteDesktopDropped": "การเชื่อมต่อเดสก์ท็อประยะไกลถูกตัดขาด",
     "theyWillNotBeSaved": "{{errorMessage}} ข้อมูลจะไม่ถูกบันทึก",
     "enterCredentialsForTheyWill": "ใส่ข้อมูลเข้าสู่ระบบสำหรับ {{title}} ข้อมูลจะไม่ถูกบันทึก",
-    "connecting": "กำลังเชื่อมต่อ",
     "connectionFailed": "การเชื่อมต่อล้มเหลว",
     "disconnected": "การเชื่อมต่อถูกตัดขาด",
     "reconnect": "เชื่อมต่อใหม่",
@@ -1747,7 +1845,8 @@
     "theRemoteRefusedTheSaved": "ฝั่งระยะไกลปฏิเสธข้อมูลเข้าสู่ระบบที่บันทึกไว้ ตรวจสอบข้อมูลเข้าสู่ระบบ RDP บนโฮสต์นี้",
     "remoteSessionFailed": "เซสชันระยะไกลล้มเหลว",
     "remoteSessionReturnedAnInvalid": "เซสชันระยะไกลส่งข้อความที่ไม่ถูกต้องกลับมา",
-    "failedToLoadTheRemote": "ไม่สามารถโหลดไคลเอนต์เดสก์ท็อประยะไกลได้"
+    "failedToLoadTheRemote": "ไม่สามารถโหลดไคลเอนต์เดสก์ท็อประยะไกลได้",
+    "connectingTo": "กำลังเชื่อมต่อ {{protocol}}"
   },
   "services": {
     "journalView": {
@@ -1760,7 +1859,9 @@
       "follow": "ติดตาม",
       "nothingLogged": "ไม่มีบันทึก",
       "tryAnotherLevel": "ลองระดับอื่น",
-      "couldNotReadTheJournal": "ไม่สามารถอ่านบันทึกได้"
+      "couldNotReadTheJournal": "ไม่สามารถอ่านบันทึกได้",
+      "level": "ระดับ",
+      "following": "กำลังติดตามบันทึก"
     },
     "register": {
       "services": "บริการ",
@@ -1798,45 +1899,20 @@
       "mainPid": "PID หลัก",
       "activeSince": "ใช้งานตั้งแต่",
       "unitFile": "ไฟล์ Unit",
-      "notSet": "[ไม่ได้ตั้งค่า]"
-    },
-    "backend": {
-      "relay": {
-        "notSignedIn": "ไม่ได้เข้าสู่ระบบ",
-        "followFailed": "ติดตามล้มเหลว",
-        "connectionFailed": "การเชื่อมต่อล้มเหลว"
-      }
+      "description": "คำอธิบาย",
+      "memory": "หน่วยความจำ",
+      "restarts": "จำนวนการรีสตาร์ท",
+      "details": "รายละเอียด",
+      "status": "สถานะ",
+      "stopName": "หยุด {{name}} หรือไม่",
+      "restartName": "รีสตาร์ท {{name}} หรือไม่"
     },
     "couldNotReadServices": "ไม่สามารถอ่านบริการได้",
     "services2": "บริการ{{where}}",
     "title": "บริการ",
-    "failedCount": "{{count}} ล้มเหลว"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "การแชร์เซสชัน",
-      "shareLink": "แชร์ลิงก์"
-    },
-    "shareSessionView": {
-      "canWatch": "สามารถดูได้",
-      "canType": "สามารถพิมพ์ได้",
-      "n1Hour": "1 ชั่วโมง",
-      "n8Hours": "8 ชั่วโมง",
-      "n1Day": "1 วัน",
-      "n7Days": "7 วัน",
-      "never": "ไม่มีกำหนด",
-      "shareSession": "แชร์เซสชัน",
-      "anyoneWithTheLinkCan": "ทุกคนที่มีลิงก์สามารถเปิดเทอร์มินัลนี้ได้ในขณะที่กำลังทำงาน คุณสามารถเพิกถอนลิงก์ได้ใน Termix",
-      "peopleWithTheLink": "ผู้ที่มีลิงก์",
-      "expiresAfter": "หมดอายุหลังจาก",
-      "link": "ลิงก์",
-      "copy": "คัดลอก",
-      "share": "แชร์",
-      "makeLink": "สร้างลิงก์",
-      "theServerGaveNoLink": "เซิร์ฟเวอร์ไม่ได้ให้ลิงก์",
-      "couldNotMakeALink": "ไม่สามารถสร้างลิงก์ได้",
-      "linkCopied": "คัดลอกลิงก์แล้ว"
-    }
+    "failedCount": "{{count}} ล้มเหลว",
+    "refresh": "รีเฟรช",
+    "filter": "ตัวกรอง"
   },
   "snippets": {
     "group": {
@@ -1849,7 +1925,6 @@
     },
     "register": {
       "snippets": "Snippets",
-      "snippets2": "SNIPPETS",
       "savedCommandsToRunOn": "คำสั่งที่บันทึกไว้เพื่อรันบนโฮสต์ใดก็ได้"
     },
     "runHosts": {
@@ -1868,7 +1943,9 @@
       "workedFailed": "{{value}} สำเร็จ, {{failed}} ล้มเหลว",
       "runOn2": "รันบน",
       "runOn_other": "รัน {{name}} บน {{count}} โฮสต์?",
-      "hostsPicked_other": "เลือก {{count}} โฮสต์แล้ว"
+      "hostsPicked_other": "เลือก {{count}} โฮสต์แล้ว",
+      "phone": "โทรศัพท์",
+      "server": "เซิร์ฟเวอร์"
     },
     "snippetsBar": {
       "searchSnippets": "ค้นหา snippets",
@@ -1879,11 +1956,13 @@
       "addSnippetsInSettingsSnippets": "เพิ่ม snippets ใน การตั้งค่า, Snippets",
       "run": "รัน",
       "insertWithoutRunning": "แทรกโดยไม่รัน",
-      "copy": "คัดลอก"
+      "copy": "คัดลอก",
+      "copied": "คัดลอกแล้ว"
     },
     "snippetsCard": {
       "snippets": "Snippets",
-      "run": "รัน {{name}}"
+      "run": "รัน {{name}}",
+      "all": "ทั้งหมด"
     },
     "snippetTransferSheet": {
       "thereAreNoSnippetsTo": "ไม่มี snippets สำหรับส่งออก",
@@ -1918,33 +1997,8 @@
       "thatIsNotAValid": "那不是有效的 JSON 文件",
       "theFileNeedsASnippets": "ไฟล์ต้องมีรายการ snippets หรือโฟลเดอร์",
       "snippetNameAndContentAre": "Snippet {{value}}: ต้องมีชื่อและเนื้อหา",
-      "folder": "โฟลเดอร์ {{name}}: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "กำลังโหลดอุปกรณ์ Tailscale…",
-      "searchTailscaleDevices": "ค้นหาอุปกรณ์ Tailscale…",
-      "searchTailscaleDevices2": "ค้นหาอุปกรณ์ Tailscale",
-      "clearDeviceSearch": "ล้างการค้นหาอุปกรณ์",
-      "refreshTailscaleDevices": "รีเฟรชอุปกรณ์ Tailscale",
-      "device": "อุปกรณ์",
-      "noTailnetAddress": "ไม่มีที่อยู่ tailnet",
-      "tailscaleDevice": "อุปกรณ์ Tailscale",
-      "tailscaleDevices": "อุปกรณ์ Tailscale",
-      "addAHostThatConnects": "เพิ่มโฮสต์ที่เชื่อมต่อผ่าน Tailscale SSH",
-      "username": "ชื่อผู้ใช้",
-      "sshUsernameFor": "ชื่อผู้ใช้ SSH สำหรับ {{value}}",
-      "addHost": "เพิ่มโฮสต์",
-      "noTailscaleDevicesMatchYour": "ไม่พบอุปกรณ์ Tailscale ที่ตรงกับคำค้นหาของคุณ",
-      "noTailscaleDevicesFound": "ไม่พบอุปกรณ์ Tailscale",
-      "noTailscaleApiKeyIs": "ยังไม่ได้กำหนดค่าคีย์ API ของ Tailscale บนเซิร์ฟเวอร์นี้ โปรดติดต่อผู้ดูแลระบบเพื่อเพิ่มคีย์",
-      "youDoNotHavePermission": "คุณไม่มีสิทธิ์ในการแสดงรายการอุปกรณ์ Tailscale",
-      "couldNotLoadTailscaleDevices": "ไม่สามารถโหลดอุปกรณ์ Tailscale ได้ กรุณารีเฟรชเพื่อลองอีกครั้ง",
-      "tailscaleIsUnavailableOnThis": "Tailscale ไม่พร้อมใช้งานบนเซิร์ฟเวอร์นี้"
+      "folder": "โฟลเดอร์ {{name}}: {{value}}",
+      "summary": "เพิ่ม {{imported}} รายการ, อัปเดต {{updated}} รายการ, ข้าม {{skipped}} รายการ, ล้มเหลว {{failed}} รายการ"
     }
   },
   "terminal": {
@@ -1978,7 +2032,10 @@
         "typeWithoutRunning": "พิมพ์โดยไม่รัน",
         "copy": "คัดลอก",
         "delete": "ลบ",
-        "historyCleared": "ล้างประวัติแล้ว"
+        "couldNotClear": "ไม่สามารถล้างประวัติได้",
+        "couldNotDelete": "ไม่สามารถลบคำสั่งได้",
+        "historyCleared": "ล้างประวัติแล้ว",
+        "copied": "คัดลอกแล้ว"
       },
       "suggestionStrip": {
         "use": "ใช้ {{command}}"
@@ -2025,16 +2082,14 @@
       "removeVariable": "ลบตัวแปร",
       "addVariable": "เพิ่มตัวแปร"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "คีย์บอร์ด"
-      }
-    },
     "keys": {
       "edit": {
         "row": "แถว",
         "keys": "ปุ่ม",
         "sendsAKeyCode": "ส่งรหัสปุ่ม",
+        "key": "คีย์ {{name}}",
+        "types": "ประเภท {{text}}",
+        "runs": "จำนวนครั้งที่ใช้งาน {{text}}",
         "stickyModifier": "ปุ่มปรับแต่งแบบค้าง",
         "appAction": "การกระทำของแอป",
         "tmuxPrefixThen": "tmux prefix แล้วตามด้วย {{value}}"
@@ -2051,9 +2106,10 @@
       "keyLayoutEditor": {
         "ctrl": "Ctrl+{{value}}",
         "cancel": "ยกเลิก",
-        "remove": "ลบ {{what}} หรือไม่?",
         "remove2": "ลบ",
         "dragToReorder": "ลากเพื่อเรียงลำดับ",
+        "moveUp": "เลื่อนขึ้น",
+        "moveDown": "เลื่อนลง",
         "rowName": "ชื่อแถว",
         "groupName": "ชื่อกลุ่ม",
         "add": "เพิ่ม",
@@ -2077,7 +2133,19 @@
         "letter": "ตัวอักษร",
         "command": "คำสั่ง",
         "text": "ข้อความ",
-        "resetToDefault": "รีเซ็ตเป็นค่าเริ่มต้น"
+        "resetToDefault": "รีเซ็ตเป็นค่าเริ่มต้น",
+        "removeRow": "ลบแถว {{name}} หรือไม่?",
+        "removeGroup": "ลบกลุ่ม {{name}} หรือไม่?",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "ตัวปรับแก้",
+          "ctrl": "Ctrl",
+          "actions": "การกระทำ",
+          "function": "ฟังก์ชัน",
+          "keys": "ปุ่ม",
+          "symbols": "สัญลักษณ์",
+          "other": "อื่นๆ"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "เปลี่ยนปุ่มใน การตั้งค่า > คีย์บอร์ด"
@@ -2139,10 +2207,26 @@
       "asksNoMoreOnThis": "จะไม่ถามอีกใน {{deviceWord}} นี้ ปิดการตั้งค่านี้ในแท็บ Terminal ของโฮสต์",
       "notNow": "ไม่ตอนนี้"
     },
+    "agentKeySheet": {
+      "title": "อนุญาตให้ใช้คีย์ SSH ของคุณหรือไม่?",
+      "description": "{{host}} ต้องการลงนามด้วยคีย์ที่คุณส่งต่อให้",
+      "key": "คีย์",
+      "usedFor": "ใช้สำหรับ",
+      "login": "กำลังลงชื่อเข้าใช้ในฐานะ {{username}} บนเซิร์ฟเวอร์อื่น",
+      "hostKey": "คีย์ของเซิร์ฟเวอร์นั้น: {{key}}",
+      "data": "กำลังลงนามข้อมูลสำหรับ {{namespace}}",
+      "unknown": "ไม่ทราบ ไม่สามารถอ่านคำขอได้",
+      "timeout_other": "ปฏิเสธเนื่องจากไม่ได้รับคำตอบภายใน {{count}} วินาที",
+      "waiting": "{{host}} ต้องการใช้คีย์ SSH ของคุณ เปิดเทอร์มินัลของมันเพื่อตอบกลับ",
+      "once": "อนุญาตครั้งเดียว",
+      "session": "อนุญาตสำหรับเซสชันนี้",
+      "sessionHint": "จะไม่ถามอีกจนกว่าเซสชันนี้จะสิ้นสุด",
+      "refuse": "ปฏิเสธ"
+    },
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal และ keepalive",
-      "history": "HISTORY",
+      "history": "ประวัติ",
       "find": "ค้นหา",
       "tmuxWindows": "หน้าต่าง tmux",
       "connectionLog": "บันทึกการเชื่อมต่อ",
@@ -2154,7 +2238,10 @@
       "wholeWord": "คำทั้งหมด",
       "regularExpression": "นิพจน์ปกติ",
       "find": "ค้นหา",
-      "closeFind": "ปิดการค้นหา"
+      "closeFind": "ปิดการค้นหา",
+      "previous": "ก่อนหน้า",
+      "next": "ถัดไป",
+      "hit": "{{index}} จาก {{total}}"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2189,7 +2276,8 @@
       "scrollToBottom": "เลื่อนลงล่างสุด",
       "onlyWebLinksCanOpen": "สามารถเปิดเฉพาะลิงก์เว็บจากเทอร์มินัลได้",
       "couldNotOpenLink": "ไม่สามารถเปิดลิงก์ได้",
-      "copiedFromTheTerminal": "คัดลอกจากเทอร์มินัลแล้ว"
+      "copiedFromTheTerminal": "คัดลอกจากเทอร์มินัลแล้ว",
+      "copied": "คัดลอกแล้ว"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2223,11 +2311,13 @@
     "theServerSessionEndedThis": "เซสชันเซิร์ฟเวอร์สิ้นสุดลง นี่คือเชลล์ใหม่",
     "termixWasClosedSoThe": "Termix ถูกปิด ทำให้เชลล์เก่าสิ้นสุดลง นี่คือเชลล์ใหม่",
     "theConnectionDroppedAndThe": "การเชื่อมต่อขาดและเชลล์เก่าสิ้นสุดลง นี่คือเชลล์ใหม่",
-    "disconnectedFrom": "ตัดการเชื่อมต่อจาก {{hostName}}"
+    "disconnectedFrom": "ตัดการเชื่อมต่อจาก {{hostName}}",
+    "tmuxNotInstalled": "ไม่พบ tmux ติดตั้งบนโฮสต์นี้",
+    "noTmuxWindows": "ไม่พบหน้าต่าง tmux"
   },
   "totp": {
     "register": {
-      "twoFactorAuthentication": "การตรวจสอบสิทธิ์สองปัจจัย",
+      "twoFactorAuthentication": "การยืนยันตัวตนสองขั้นตอน",
       "codesFromAnAuthenticatorApp": "รหัสจากแอป Authenticator สำหรับบัญชีเซิร์ฟเวอร์ของคุณ"
     }
   },
@@ -2245,10 +2335,6 @@
       "wakeOnLanSentTo": "ส่ง Wake-on-LAN ไปยัง {{name}} แล้ว",
       "failedToSendWakeOn": "ส่งแพ็กเก็ต Wake-on-LAN ไม่สำเร็จ",
       "noServer": "ไม่มีเซิร์ฟเวอร์"
-    },
-    "wakeCard": {
-      "wakeOnLan": "Wake on LAN",
-      "wake": "ปลุก {{value}}"
     }
   },
   "analytics": {
@@ -2265,9 +2351,7 @@
     "updateRequired": {
       "loadingVersionInformation": "กำลังโหลดข้อมูลเวอร์ชัน…",
       "updateAvailable": "มีอัปเดตพร้อมใช้งาน",
-      "newVersionAvailable": "มีเวอร์ชันใหม่พร้อมใช้งาน",
       "aNewerVersionOfThe": "มีเวอร์ชันใหม่ของแอปมือถือพร้อมใช้งาน ฟีเจอร์บางอย่างอาจทำงานไม่ถูกต้องจนกว่าคุณจะอัปเดต",
-      "versionInformation": "ข้อมูลเวอร์ชัน",
       "installed": "ติดตั้งแล้ว",
       "latest": "ล่าสุด",
       "unknown": "ไม่ทราบ",
@@ -2291,23 +2375,23 @@
       "hostFingerprint": "ลายนิ้วมือโฮสต์"
     },
     "passphraseDialog": {
-      "passphraseRequired": "จำเป็นต้องใส่รหัสผ่านคีย์",
+      "passphraseRequired": "จำเป็นต้องใส่รหัสผ่าน",
       "enterThePassphraseForYour": "ใส่รหัสผ่านคีย์สำหรับคีย์ SSH ของคุณ",
       "cancel": "ยกเลิก",
       "connect": "เชื่อมต่อ",
       "keyPassphrase": "รหัสผ่านคีย์"
     },
     "sSHAuthDialog": {
-      "sshAuthenticationRequired": "จำเป็นต้องตรวจสอบสิทธิ์ SSH",
+      "sshAuthenticationRequired": "จำเป็นต้องเข้าสู่ระบบ SSH",
       "cancel": "ยกเลิก",
       "connect": "เชื่อมต่อ",
       "password": "รหัสผ่าน",
       "sshKey": "คีย์ SSH",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\nวางคีย์ส่วนตัวของคุณที่นี่...\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "รหัสผ่านคีย์ (ไม่บังคับ)",
-      "keyboardInteractiveAuthIsNot": "การตรวจสอบสิทธิ์แบบ Keyboard-interactive ไม่พร้อมใช้งาน กรุณาใส่ข้อมูลเข้าสู่ระบบโดยตรง",
-      "authenticationFailedPleaseReEnter": "การตรวจสอบสิทธิ์ล้มเหลว กรุณาใส่ข้อมูลเข้าสู่ระบบอีกครั้ง",
-      "connectionTimedOutPleaseTry": "การเชื่อมต่อหมดเวลา กรุณาลองอีกครั้งด้วยข้อมูลเข้าสู่ระบบของคุณ"
+      "keyboardInteractiveAuthIsNot": "โฮสต์นี้ไม่สามารถขอข้อมูลเข้าสู่ระบบได้เอง กรุณากรอกข้อมูลที่นี่",
+      "authenticationFailedPleaseReEnter": "การเข้าสู่ระบบล้มเหลว กรุณาลองกรอกอีกครั้ง",
+      "connectionTimedOutPleaseTry": "การเชื่อมต่อหมดเวลา กรุณาลองเข้าสู่ระบบอีกครั้ง"
     },
     "tailscaleCheckDialog": {
       "tailscaleSshCheck": "การตรวจสอบ Tailscale SSH",
@@ -2325,19 +2409,19 @@
       "verify": "ยืนยัน",
       "password": "รหัสผ่าน",
       "pasteCode": "วางรหัส",
-      "passwordRequired": "จำเป็นต้องใช้รหัสผ่าน",
-      "twoFactorAuthentication": "การยืนยันตัวตนแบบสองปัจจัย",
+      "passwordRequired": "จำเป็นต้องใส่รหัสผ่าน",
+      "twoFactorAuthentication": "การเข้าสู่ระบบสองขั้นตอน",
       "enterYourPasswordToContinue": "ป้อนรหัสผ่านของคุณเพื่อดำเนินการต่อ",
       "enterThe6DigitCode": "ป้อนรหัส 6 หลักจากแอปยืนยันตัวตนของคุณ"
     },
     "warpgateDialog": {
-      "warpgateAuthentication": "การยืนยันตัวตน Warpgate",
-      "authenticateViaTheWarpgatePortal": "ยืนยันตัวตนผ่านหน้าเว็บ Warpgate แล้วแตะดำเนินการต่อ",
+      "warpgateAuthentication": "การเข้าสู่ระบบ Warpgate",
+      "authenticateViaTheWarpgatePortal": "เข้าสู่ระบบที่หน้า Warpgate แล้วแตะดำเนินการต่อ",
       "cancel": "ยกเลิก",
       "openBrowser": "เปิดเบราว์เซอร์",
       "continue": "ดำเนินการต่อ",
       "securityKey": "คีย์ความปลอดภัย",
-      "authUrl": "URL ยืนยันตัวตน",
+      "authUrl": "หน้าเข้าสู่ระบบ",
       "copied": "คัดลอกแล้ว",
       "copy": "คัดลอก",
       "urlCopied": "คัดลอก URL แล้ว",
@@ -2357,7 +2441,8 @@
       },
       "alertsCard": {
         "notifications": "การแจ้งเตือน",
-        "seeAll": "ดูทั้งหมด"
+        "seeAll": "ดูทั้งหมด",
+        "unread": "{{count}} รายการที่ยังไม่อ่าน"
       },
       "server": "เซิร์ฟเวอร์",
       "openSessions": "เซสชันที่เปิดอยู่",
@@ -2395,17 +2480,20 @@
         "hosts": "โฮสต์",
         "online": "ออนไลน์",
         "offline": "ออฟไลน์",
-        "logins": "การเข้าสู่ระบบ"
+        "logins": "การเข้าสู่ระบบ",
+        "updateAvailable": "มีอัปเดตพร้อมใช้งาน",
+        "healthy": "เสถียร",
+        "error": "เกิดข้อผิดพลาด"
       },
       "sessionsCard": {
         "openSessions": "เซสชันที่เปิดอยู่",
-        "connected": "เชื่อมต่อแล้ว"
+        "connected": "เชื่อมต่อแล้ว",
+        "all": "ทั้งหมด"
       }
     },
     "resetHome": "รีเซ็ตหน้าหลักหรือไม่",
     "cardsGoBackToThe": "การ์ดจะกลับไปยังลำดับเริ่มต้นและการ์ดที่แสดง",
     "reset": "รีเซ็ต",
-    "doneEditingHome": "เสร็จสิ้นการแก้ไขหน้าหลัก",
     "editHome": "แก้ไขหน้าหลัก",
     "dragToReorder": "ลาก {{title}} เพื่อเรียงลำดับใหม่",
     "show": "แสดง {{title}}",
@@ -2429,16 +2517,16 @@
       "none": "ไม่มี",
       "signsInWithInYour": "เข้าสู่ระบบด้วย {{title}} ในเบราว์เซอร์ผ่านเซิร์ฟเวอร์ Termix ของคุณ เชื่อมต่อโฮสต์นี้ผ่านเซิร์ฟเวอร์",
       "needsATermixServerLink": "{{title}} ต้องการเซิร์ฟเวอร์ Termix เชื่อมต่อหนึ่งเพื่อใช้การเข้าสู่ระบบนี้",
-      "isOffOnThisServer": "{{title}} ถูกปิดใช้งานบนเซิร์ฟเวอร์นี้ โฮสต์นี้จะคงการตั้งค่าการเข้าสู่ระบบไว้"
+      "isOffOnThisServer": "{{title}} ถูกปิดใช้งานบนเซิร์ฟเวอร์นี้ โฮสต์นี้จะคงการตั้งค่าการเข้าสู่ระบบไว้",
+      "sshCertificate": "ใบรับรอง SSH",
+      "certificateProfile": "โปรไฟล์ใบรับรอง"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "ไม่สามารถโหลดข้อมูลประจำตัวได้",
       "deleted": "ลบ \"{{name}}\" แล้ว",
       "couldNotDeleteTheCredential": "ไม่สามารถลบข้อมูลประจำตัวได้",
       "credentials": "ข้อมูลประจำตัว",
-      "add": "เพิ่ม",
       "searchCredentials": "ค้นหาข้อมูลประจำตัว",
-      "clearSearch": "ล้างการค้นหา",
       "loadingCredentials": "กำลังโหลดข้อมูลประจำตัว...",
       "noCredentialsMatchYourSearch": "ไม่มีข้อมูลประจำตัวที่ตรงกับการค้นหาของคุณ",
       "noCredentialsYet": "ยังไม่มีข้อมูลประจำตัว",
@@ -2447,9 +2535,9 @@
       "delete": "ลบ",
       "deleteCredential": "ลบข้อมูลประจำตัว",
       "willBePermanentlyDeletedHosts": "\"{{name}}\" จะถูกลบอย่างถาวร โฮสต์ที่ใช้ข้อมูลนี้จะสูญเสียข้อมูลประจำตัวที่บันทึกไว้",
-      "cancel": "ยกเลิก",
       "hostCount_other": "{{count}} โฮสต์",
-      "sshKey": "คีย์ SSH"
+      "sshKey": "คีย์ SSH",
+      "password": "รหัสผ่าน"
     },
     "credentials": {
       "credentialEditor": {
@@ -2538,12 +2626,13 @@
         "connectsWithTailscaleSshNo": "เชื่อมต่อด้วย Tailscale SSH ไม่เก็บรหัสผ่านหรือคีย์",
         "tailscaleIsNotOnFor": "Tailscale ไม่ได้เปิดใช้งานสำหรับ {{value}} โฮสต์นี้จะเก็บข้อมูลการลงชื่อเข้าใช้ Tailscale ไว้",
         "unchangedIfBlank": "จะไม่เปลี่ยนแปลงหากเว้นว่าง",
-        "noCredentialsYetTapThe": "ยังไม่มีข้อมูลรับรอง แตะไอคอนคีย์ในโฮสต์เพื่อเพิ่ม",
+        "noCredentialsYetTapThe": "ยังไม่มีข้อมูลเข้าสู่ระบบ เพิ่มได้ที่เมนูเพิ่มเติม แล้วเลือกข้อมูลเข้าสู่ระบบ",
         "useCredential": "ใช้ข้อมูลรับรอง {{name}}",
         "sudoPassword": "รหัสผ่าน sudo",
         "typedIntoSudoPromptsWhen": "ป้อนลงในช่องขอสิทธิ์ sudo เมื่อส่วนเทอร์มินัลเปิดใช้งานไว้",
         "notSet": "ไม่ได้ตั้งค่า",
-        "thisServer": "เซิร์ฟเวอร์นี้"
+        "thisServer": "เซิร์ฟเวอร์นี้",
+        "lookedUpByTheServer": "เซิร์ฟเวอร์จะค้นหาข้อมูลนี้ในตัวจัดการความลับ"
       },
       "colorIconField": {
         "color": "สี",
@@ -2587,9 +2676,15 @@
         "terminalFilesAndMore": "เทอร์มินัล ไฟล์ และอื่นๆ",
         "connectFrom": "เชื่อมต่อจาก",
         "features": "ฟีเจอร์",
-        "otherProtocols": "โปรโตคอลอื่นๆ",
         "more": "เพิ่มเติม",
-        "theTestRunsFromThis": "การทดสอบจะทำงานจาก {{deviceWord}} นี้ โฮสต์นี้เชื่อมต่อผ่านเซิร์ฟเวอร์ ดังนั้นจึงยังคงใช้งานได้แม้ว่า {{deviceWord}} จะไม่สามารถเข้าถึงได้"
+        "theTestRunsFromThis": "การทดสอบจะทำงานจาก {{deviceWord}} นี้ โฮสต์นี้เชื่อมต่อผ่านเซิร์ฟเวอร์ ดังนั้นจึงยังคงใช้งานได้แม้ว่า {{deviceWord}} จะไม่สามารถเข้าถึงได้",
+        "saveAndConnect": "บันทึกและเชื่อมต่อ",
+        "delete": "ลบ",
+        "fixProblems_other": "แก้ไข {{count}} ปัญหา",
+        "test": "ทดสอบ",
+        "stopTest": "หยุดการทดสอบ",
+        "authentication": "การตรวจสอบสิทธิ์",
+        "sections": "ส่วนต่างๆ ของตัวแก้ไข"
       },
       "jumpHostsField": {
         "jumpHosts": "Jump hosts",
@@ -2670,6 +2765,7 @@
     "couldNotPinTheHost": "ไม่สามารถปักหมุดโฮสต์ได้",
     "deleted": "ลบ {{name}} แล้ว",
     "failedToDeleteHost": "ลบโฮสต์ไม่สำเร็จ",
+    "copyName": "{{name}} (สำเนา)",
     "cloned": "โคลน {{name}} แล้ว",
     "failedToCloneHost": "โคลนโฮสต์ไม่สำเร็จ",
     "reorderWorksWithTheDefault": "การเรียงลำดับใหม่ทำงานได้เฉพาะกับการเรียงลำดับแบบค่าเริ่มต้น โดยไม่มีการค้นหาหรือตัวกรอง",
@@ -2685,7 +2781,6 @@
     "dragAHostByIts": "ลากโฮสต์ที่จุดจับเพื่อเคลื่อนย้ายภายในโฟลเดอร์",
     "done": "เสร็จสิ้น",
     "filterHosts": "กรองโฮสต์",
-    "clearFilterText": "ล้างข้อความกรอง",
     "sortHosts": "เรียงลำดับโฮสต์",
     "removeFilter": "ลบตัวกรอง {{value}}",
     "loadingHosts": "กำลังโหลดโฮสต์…",
@@ -2694,16 +2789,13 @@
     "leaveItEmptyToTake": "เว้นว่างไว้เพื่อเอาโฮสต์ออกจากโฟลเดอร์",
     "folderLikeProdWeb": "โฟลเดอร์ เช่น Prod / Web",
     "move": "ย้าย",
-    "hosts": "โฮสต์",
     "selectHosts": "เลือกโฮสต์",
     "reorderHosts": "จัดลำดับโฮสต์ใหม่",
     "customizeList": "ปรับแต่งรายการ",
     "chooseWhatEachHostRow": "เลือกสิ่งที่แต่ละแถวของโฮสต์แสดง",
     "credentials2": "ข้อมูลรับรอง",
-    "savedPasswordsAndKeys": "รหัสผ่านและคีย์ที่บันทึกไว้",
-    "tailscaleDevices": "อุปกรณ์ Tailscale",
     "refresh": "รีเฟรช",
-    "rowDensityFollowsSettingsAppearance": "ความหนาแน่นของแถวจะตามการตั้งค่า, ธีม",
+    "rowDensityFollowsSettingsAppearance": "ความหนาแน่นของแถวจะปรับตามการตั้งค่า > ธีม",
     "clearAllFilters": "ล้างตัวกรองทั้งหมด",
     "tags": "แท็ก",
     "stopSelecting": "หยุดการเลือก",
@@ -2725,13 +2817,14 @@
     },
     "navigation": {
       "host": {
-        "open": "เปิด",
-        "moreActions": "การดำเนินการเพิ่มเติม",
         "opensTheTerminalHoldFor": "เปิดเทอร์มินัล กดค้างไว้เพื่อดูเพิ่มเติม",
         "shared": "แชร์",
         "drag": "ลาก {{name}}",
+        "moveUp": "เลื่อน {{name}} ขึ้น",
+        "moveDown": "เลื่อน {{name}} ลง",
         "showSubHosts_other": "แสดง {{count}} โฮสต์ย่อยของ {{name}}",
-        "hideSubHosts_other": "ซ่อน {{count}} โฮสต์ย่อยของ {{name}}"
+        "hideSubHosts_other": "ซ่อน {{count}} โฮสต์ย่อยของ {{name}}",
+        "menu": "การดำเนินการเพิ่มเติมสำหรับ {{name}}"
       },
       "hostList": {
         "folderHosts": "โฟลเดอร์ {{name}}, {{total}} โฮสต์"
@@ -2762,8 +2855,6 @@
       "thisHostSKeyChanged": "此主机的密钥已更改",
       "trustThisHost": "信任此主机？",
       "trust": "信任",
-      "stopTest": "停止测试",
-      "testConnection": "测试连接",
       "connecting": "正在连接..."
     },
     "useHostsData": {
@@ -2800,14 +2891,22 @@
     "movedOutOfFolders": "已移出文件夹",
     "movedUnder": "已移动到 {{value}} 下",
     "openTerminals": "打开终端",
-    "theHost": "主机"
+    "theHost": "主机",
+    "pin": "ปักหมุด",
+    "unpin": "ยกเลิกปักหมุด",
+    "pinnedDone": "ปักหมุดแล้ว",
+    "unpinnedDone": "ยกเลิกปักหมุดแล้ว",
+    "deletedDone": "ลบแล้ว",
+    "filters": "ตัวกรองและแท็ก",
+    "scanAHostCode": "สแกนรหัสโฮสต์",
+    "notAHostCode": "นี่ไม่ใช่รหัสโฮสต์",
+    "filledFromALink": "กรอกข้อมูลจากลิงก์ ตรวจสอบก่อนบันทึก",
+    "closeTheOpenFormFirst": "ปิดฟอร์มที่เปิดอยู่ก่อน แล้วเปิดลิงก์อีกครั้ง"
   },
   "link": {
     "accountSteps": {
-      "hidePassword": "隐藏密码",
-      "showPassword": "显示密码",
       "enterAUsernameAndPassword": "输入用户名和密码",
-      "useAtLeast6Characters": "密码至少使用 6 个字符",
+      "passwordTooShort": "ใช้รหัสผ่านอย่างน้อย {{min}} ตัวอักษร",
       "thePasswordsDonTMatch": "密码不匹配",
       "makeTheAdminAccount": "创建管理员账户",
       "makeAnAccount": "创建账户",
@@ -2824,9 +2923,10 @@
       "enterTheResetCode": "输入重置代码",
       "passwordChangedSignInWith": "密码已更改。现在使用它登录",
       "resetPassword": "重置密码",
-      "enterYourUsernameTheServer": "输入您的用户名。服务器会将重置代码写入其日志。",
+      "enterYourUsernameTheServer": "กรอกชื่อผู้ใช้ของคุณ เซิร์ฟเวอร์จะส่งรหัสรีเซ็ตไปยังอีเมลของคุณ หรือบันทึกลงในล็อกหากไม่สามารถส่งอีเมลได้",
       "sendResetCode": "发送重置代码",
       "enterThe6DigitCode": "ป้อนรหัส 6 หลักจากบันทึกของเซิร์ฟเวอร์",
+      "enterTheMailedCode": "หากบัญชีมีที่อยู่อีเมล รหัส 6 หลักจะถูกส่งไปยังที่นั่น หากไม่มี ผู้ดูแลระบบสามารถค้นหาคำตอบในล็อกของเซิร์ฟเวอร์ได้",
       "resetCode": "รีเซ็ตรหัส",
       "checkCode": "ตรวจสอบรหัส",
       "newPassword": "รหัสผ่านใหม่",
@@ -2843,7 +2943,6 @@
       "couldNotOpenTheSign": "ไม่สามารถเปิดเบราว์เซอร์สำหรับเข้าสู่ระบบได้",
       "couldNotOpenTheSign2": "ไม่สามารถเปิดหน้าเข้าสู่ระบบได้",
       "certificateProblem": "ปัญหาเกี่ยวกับใบรับรอง",
-      "back": "ย้อนกลับ",
       "signIn": "เข้าสู่ระบบ",
       "reload": "โหลดใหม่",
       "finishSigningInInYour": "ดำเนินการเข้าสู่ระบบให้เสร็จสิ้นในเบราว์เซอร์ของคุณ",
@@ -2936,6 +3035,12 @@
       "couldNotOpenThatHost": "ไม่สามารถเปิดโฮสต์นั้นได้",
       "noHostWithIdOn": "ไม่พบโฮสต์ที่มี id {{hostId}} บน {{account}}",
       "isnTLinkedInThe": "{{value}} ยังไม่ได้ลิงก์ในแอป"
+    },
+    "hostLinks": {
+      "unreadable": "ไม่สามารถอ่านลิงก์นั้นได้",
+      "connectTo": "เชื่อมต่อกับ {{name}} หรือไม่?",
+      "linkAsks": "ลิงก์ขอเปิด {{protocol}} ไปยัง {{target}}",
+      "connect": "เชื่อมต่อ"
     }
   },
   "notifications": {
@@ -2974,12 +3079,8 @@
   },
   "palette": {
     "commandPalette": {
-      "searchHostsSnippetsActions": "ค้นหาโฮสต์ สคริปต์ การดำเนินการ",
-      "clearSearch": "ล้างการค้นหา",
       "nothingMatches": "ไม่พบผลลัพธ์ที่ตรงกัน",
-      "typeToSearch": "พิมพ์เพื่อค้นหา",
-      "findAHostToConnect": "ค้นหาโฮสต์เพื่อเชื่อมต่อ สคริปต์ การตั้งค่า หรือการดำเนินการ",
-      "suggested": "แนะนำ | {{value}}"
+      "typeToSearch": "พิมพ์เพื่อค้นหา"
     },
     "usePaletteItems": {
       "runIn": "เรียกใช้ใน {{title}}",
@@ -2997,7 +3098,8 @@
       "hosts": "โฮสต์",
       "snippets": "สคริปต์",
       "actions": "การดำเนินการ",
-      "settings": "การตั้งค่า"
+      "settings": "การตั้งค่า",
+      "pages": "หน้า"
     }
   },
   "settings": {
@@ -3009,7 +3111,6 @@
       "failedToRevokeAllSessions": "ไม่สามารถยกเลิกเซสชันทั้งหมดได้",
       "activeSessions": "เซสชันที่ใช้งานอยู่",
       "signOutAllOtherSessions": "ออกจากระบบในเซสชันอื่นๆ ทั้งหมด",
-      "loading": "กำลังโหลด…",
       "noActiveSessionsFound": "ไม่พบเซสชันที่ใช้งานอยู่",
       "unknownDevice": "อุปกรณ์ที่ไม่รู้จัก",
       "lastActive": "ใช้งานล่าสุดเมื่อ {{lastActiveAt}}",
@@ -3020,7 +3121,6 @@
       "revoke": "ยกเลิก",
       "revokeAllSessions": "ยกเลิกเซสชันทั้งหมด?",
       "thisWillSignOutEvery": "การดำเนินการนี้จะออกจากระบบบนอุปกรณ์ทุกเครื่อง คุณยังคงเข้าสู่ระบบบนอุปกรณ์นี้",
-      "cancel": "ยกเลิก",
       "revokeAll": "ยกเลิกทั้งหมด"
     },
     "apiKeys": {
@@ -3032,7 +3132,6 @@
       "failedToDeleteApiKey": "ไม่สามารถลบคีย์ API ได้",
       "apiKeys": "คีย์ API",
       "newApiKey": "คีย์ API ใหม่",
-      "loading": "กำลังโหลด…",
       "apiKeysAllowProgrammaticAccess": "คีย์ API อนุญาตให้เข้าถึง Termix ผ่านโปรแกรม รหัสลับจะแสดงเพียงครั้งเดียว กรุณาเก็บรักษาอย่างปลอดภัย",
       "noApiKeysYet": "ยังไม่มีคีย์ API",
       "created": "สร้างเมื่อ {{createdAt}}",
@@ -3040,20 +3139,22 @@
       "expires": "หมดอายุเมื่อ {{expiresAt}}",
       "delete": "ลบ {{name}}",
       "keyCreatedCopyItNow": "สร้างคีย์แล้ว คัดลอกตอนนี้เลย",
-      "newApiKey2": "API Key ใหม่",
+      "newApiKey2": "API key ใหม่",
       "thisTokenWonTBe": "โทเค็นนี้จะไม่แสดงอีก",
       "apiKeyCopied": "คัดลอก API key แล้ว",
       "copy": "คัดลอก",
       "done": "เสร็จสิ้น",
-      "cancel": "ยกเลิก",
       "create": "สร้าง",
       "name": "ชื่อ *",
-      "eGCiPipeline": "เช่น CI Pipeline",
+      "eGCiPipeline": "เช่น CI pipeline",
       "user": "ผู้ใช้ *",
       "noUsersAvailable": "ไม่มีผู้ใช้ที่พร้อมใช้งาน",
       "expiresAtOptional": "หมดอายุเมื่อ (ไม่บังคับ)",
       "yyyyMmDd": "ปป/ดด/วว",
-      "yearMonthDay": "ปี / เดือน / วัน"
+      "yearMonthDay": "ปี / เดือน / วัน",
+      "admin": "ผู้ดูแลระบบ",
+      "never": "ไม่มีกำหนด",
+      "notADate": "ไม่ใช่วันที่"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "ให้เซสชันทำงานต่อไป",
@@ -3069,7 +3170,6 @@
       "lowPowerMode": "โหมดประหยัดพลังงาน",
       "batterySaver": "ตัวประหยัดแบตเตอรี่",
       "isOnTermixChecksConnections": "{{value}} เปิดอยู่ Termix จะตรวจสอบการเชื่อมต่อน้อยลงและรอเวลานานขึ้นระหว่างการพยายามเชื่อมต่อใหม่",
-      "backgroundSessions": "เซสชันพื้นหลัง",
       "iosStopsAppsSoonAfter": "iOS จะหยุดแอปหลังจากที่คุณออกจากแอปไม่นาน ดังนั้นเซสชันจึงไม่สามารถทำงานในพื้นหลังได้ เซสชันจะเชื่อมต่อใหม่เมื่อคุณกลับมา และ tmux หรือ screen จะทำงานต่อจากจุดที่คุณหยุดไว้"
     },
     "controls": {
@@ -3089,9 +3189,6 @@
         "passwordChanged": "เปลี่ยนรหัสผ่านแล้ว",
         "couldNotChangeThePassword": "ไม่สามารถเปลี่ยนรหัสผ่านได้",
         "changePassword": "เปลี่ยนรหัสผ่าน",
-        "enterYourCurrentPasswordThen": "กรอกรหัสผ่านปัจจุบันของคุณ แล้วเลือกรหัสผ่านใหม่",
-        "cancel": "ยกเลิก",
-        "change": "เปลี่ยน",
         "currentPassword": "รหัสผ่านปัจจุบัน",
         "newPassword": "รหัสผ่านใหม่",
         "accountDeleted": "ลบบัญชีแล้ว",
@@ -3106,7 +3203,8 @@
         "toReview": "{{count}} รายการที่ต้องตรวจสอบ",
         "synced": "ซิงค์แล้ว",
         "syncing": "กำลังซิงค์",
-        "offline": "ออฟไลน์"
+        "offline": "ออฟไลน์",
+        "openWebApp": "เปิด"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "แชร์สถิติการใช้งานแบบไม่ระบุตัวตน",
@@ -3124,8 +3222,9 @@
         "installIdReset": "รีเซ็ตรหัสการติดตั้งแล้ว"
       },
       "appearanceControls": {
-        "theme": "ธีม",
         "accentColor": "สีเน้น",
+        "sameAsServer": "เหมือนกับ {{server}}",
+        "accentOfTheme": "ใช้สีเน้นของธีม",
         "textSize": "ขนาดตัวอักษร",
         "sizeOfTextAcrossThe": "ขนาดตัวอักษรทั่วทั้งแอป (ไม่รวมเทอร์มินัล)",
         "density": "ความหนาแน่น",
@@ -3150,11 +3249,11 @@
       },
       "securityControls": {
         "thePinsDoNotMatch": "PIN ไม่ตรงกัน",
-        "appLockIsOn": "เปิดใช้งาน App Lock แล้ว",
-        "turnOffAppLock": "ปิด App Lock",
+        "appLockIsOn": "การล็อกแอปเปิดอยู่",
+        "turnOffAppLock": "ปิดการล็อกแอป",
         "enterYourPinToConfirm": "กรอก PIN เพื่อยืนยัน",
-        "appLockIsOff": "ปิด App Lock แล้ว",
-        "appLock": "App Lock",
+        "appLockIsOff": "การล็อกแอปปิดอยู่",
+        "appLock": "การล็อกแอป",
         "askForFaceIdTouch": "ขอ Face ID, Touch ID หรือ PIN เพื่อเปิดแอป",
         "askForAPinTo": "ขอ PIN เพื่อเปิดแอป",
         "pinChanged": "เปลี่ยน PIN แล้ว",
@@ -3172,7 +3271,8 @@
         "newPin": "PIN ใหม่",
         "chooseANew4Digit": "เลือก PIN ใหม่ 4 หลัก",
         "confirmNewPin": "ยืนยัน PIN ใหม่",
-        "enterTheNewPinAgain": "กรอก PIN ใหม่อีกครั้ง"
+        "enterTheNewPinAgain": "กรอก PIN ใหม่อีกครั้ง",
+        "setAPin": "ตั้งค่า PIN"
       },
       "widgetsControl": {
         "homeScreenWidgets": "วิดเจ็ตหน้าจอหลัก",
@@ -3187,6 +3287,16 @@
         "showSavedCommandsOnThe": "แสดงคำสั่งที่บันทึกไว้บนหน้าจอหลัก",
         "showCommandPreview": "แสดงตัวอย่างคำสั่ง",
         "showTheFirstLineOf": "แสดงบรรทัดแรกของแต่ละคำสั่ง"
+      },
+      "systemControl": {
+        "liveActivity": "Live Activity",
+        "liveActivityHint": "แสดงเซสชันที่เปิดอยู่และการถ่ายโอนไฟล์บนหน้าจอล็อกและ Dynamic Island",
+        "spotlight": "โฮสต์ในการค้นหา",
+        "spotlightHint": "ค้นหาโฮสต์ตามชื่อ ที่อยู่ หรือแท็กในการค้นหาของ iPhone",
+        "namesWithLock": "แสดงชื่อโฮสต์เมื่อเปิด App Lock",
+        "namesWithLockHint": "หากปิด จะไม่แสดงชื่อโฮสต์บนหน้าจอล็อกและจะไม่แสดงโฮสต์ในการค้นหา",
+        "runsWithoutAsking": "อนุญาตให้ Shortcuts รันได้โดยไม่ต้องถาม",
+        "askAgain": "ถามอีกครั้ง"
       }
     },
     "fileSettings": {
@@ -3248,6 +3358,7 @@
       "credentials": "ข้อมูลรับรอง",
       "snippets": "สเนปเป็ต",
       "size": "ขนาด",
+      "unknown": "ไม่ทราบ",
       "dataVersion": "เวอร์ชันข้อมูล",
       "backup": "สำรองข้อมูล",
       "aBackupFileHoldsYour": "ไฟล์สำรองข้อมูลจะเก็บรหัสผ่านและคีย์ของคุณ โดยล็อกด้วยวลีผ่านที่คุณเลือก ไม่มีใครสามารถเปิดไฟล์นี้ได้หากไม่มีวลีผ่านนั้น",
@@ -3274,29 +3385,28 @@
       "nothingHasBeenLogged": "ยังไม่มีอะไรถูกบันทึกไว้"
     },
     "plugins": {
-      "worksOnThis": "ใช้งานได้บน {{deviceWord}} นี้",
-      "needsTheServer": "จำเป็นต้องใช้เซิร์ฟเวอร์",
-      "notInTheApp": "ไม่มีในแอป",
-      "needsANewerVersionOf": "จำเป็นต้องใช้เวอร์ชันใหม่ของแอป",
-      "updateThePluginOnThe": "อัปเดตปลั๊กอินบนเซิร์ฟเวอร์",
-      "inTheApp": "ในแอป",
-      "onThisServer": "บนเซิร์ฟเวอร์นี้",
-      "version": "เวอร์ชัน",
-      "needsPluginApi": "จำเป็นต้องใช้ API ปลั๊กอิน",
-      "thisAppHas": "แอปนี้มี",
-      "note": "หมายเหตุ",
-      "open": "เปิด",
-      "openFromAHostS": "เปิด {{name}} จากเมนูของโฮสต์",
       "plugins": "ปลั๊กอิน",
-      "everything": "ทั้งหมด",
-      "thisDeviceWorksWithNo": "อุปกรณ์นี้ทำงานได้โดยไม่ต้องใช้เซิร์ฟเวอร์ เชื่อมโยงเซิร์ฟเวอร์เพื่อเพิ่มฟีเจอร์ที่ต้องการ",
-      "pluginsOnAndHowEach": "ปลั๊กอินบน {{account}} และวิธีที่แต่ละตัวแสดงในแอป ดึงลงเพื่อตรวจสอบอีกครั้ง",
-      "whatRunsOnThisAnd": "สิ่งที่ทำงานบน {{deviceWord}} นี้ และสิ่งที่ผ่าน {{account}}",
+      "managedOnTheWeb": "ปลั๊กอินจะถูกติดตั้ง อัปเดต และเปิดหรือปิดใช้งานผ่านเว็บแอป",
+      "community": "ชุมชน",
+      "noLongerMaintained": "ไม่ได้รับการบำรุงรักษาอีกต่อไป",
+      "frozenAll": "ทีม Termix ไม่ได้ออกแบบปลั๊กอินเหล่านี้แล้ว ยังคงใช้งานได้แต่ไม่มีฟีเจอร์ใหม่ ชุมชนอาจรับไปดูแลต่อ",
+      "frozenOne": "ทีม Termix ไม่ได้ออกแบบปลั๊กอินนี้แล้ว ยังคงใช้งานได้แต่ไม่มีฟีเจอร์ใหม่",
+      "newMaintainer": "ผู้ดูแลใหม่: {{developer}}",
+      "switchOnTheWeb": "ผู้ดูแลระบบสามารถสลับไปใช้สำเนาของพวกเขาได้ในเว็บแอป",
+      "state": "สถานะ",
+      "version": "เวอร์ชัน",
+      "open": "เปิด",
+      "openPage": "เปิด {{page}}",
+      "settings": "การตั้งค่า",
+      "openFromAHostS": "เปิดจากเมนูของโฮสต์",
+      "noPageInTheApp": "ปลั๊กอินนี้ไม่มีหน้าสำหรับแอป",
+      "noServerLinked": "ไม่ได้เชื่อมต่อกับเซิร์ฟเวอร์",
+      "pluginsComeFromAServer": "ปลั๊กอินมาจากเซิร์ฟเวอร์ Termix เชื่อมต่อกับเซิร์ฟเวอร์เพื่อดูปลั๊กอินที่นี่",
+      "noPlugins": "ไม่มีปลั๊กอิน",
+      "addSomeOnTheWeb": "ยังไม่มีใครเพิ่มปลั๊กอินให้กับ {{account}}",
       "noPluginList": "ไม่มีรายการปลั๊กอิน",
       "theServerDidNotSend": "เซิร์ฟเวอร์ไม่ได้ส่งปลั๊กอินของมัน ดึงลงเพื่อลองอีกครั้ง",
-      "serversOlderThan29": "เซิร์ฟเวอร์ที่เก่ากว่า 2.9 มีฟีเจอร์ทั้งหมดในตัว",
-      "nothingToShow": "ไม่มีอะไรให้แสดง",
-      "notSentByThisServer": "ไม่ได้ส่งโดยเซิร์ฟเวอร์นี้"
+      "serversOlderThan29": "เซิร์ฟเวอร์ที่เก่ากว่า 2.9 มีฟีเจอร์ทั้งหมดในตัว"
     },
     "restoreBackup": {
       "replaceLocalData": "แทนที่ข้อมูลท้องถิ่นหรือไม่?",
@@ -3327,7 +3437,7 @@
         "deleteServerAccount": "ลบบัญชีเซิร์ฟเวอร์",
         "removeYourAccountFromThe": "ลบบัญชีของคุณออกจากเซิร์ฟเวอร์",
         "theme": "ธีม",
-        "darkLightDraculaNordAnd": "มืด, สว่าง, Dracula, Nord และอื่นๆ",
+        "systemDarkLightPresets": "ระบบ, มืด, สว่าง, คอนทราสต์สูง, สำหรับผู้บกพร่องทางสี และอื่นๆ",
         "accentColor": "สีเน้น",
         "textSize": "ขนาดข้อความ",
         "sizeOfTextAcrossThe": "ขนาดข้อความทั่วทั้งแอป",
@@ -3339,7 +3449,7 @@
         "fontThemeCursorScrollback": "ฟอนต์, ธีม, เคอร์เซอร์, การเลื่อนย้อนกลับ",
         "keyboard": "คีย์บอร์ด",
         "layoutKeysPresets": "เลย์เอาต์, คีย์, การตั้งค่าเริ่มต้น",
-        "appLock": "ล็อคแอป",
+        "appLock": "การล็อกแอป",
         "askForFaceIdTouch": "ขอ Face ID, Touch ID หรือ PIN เพื่อเปิดแอป",
         "lockAfter": "ล็อคหลังจาก",
         "howLongTheAppCan": "ระยะเวลาที่แอปสามารถอยู่นอกสายตาได้ก่อนจะล็อค",
@@ -3349,7 +3459,7 @@
         "backgroundSessions": "เซสชันพื้นหลัง",
         "whatHappensToOpenSessions": "สิ่งที่เกิดขึ้นกับเซสชันที่เปิดอยู่เมื่อคุณออกจากแอป",
         "serverAlerts": "การแจ้งเตือนจากเซิร์ฟเวอร์",
-        "alertsFromTheAlertsPlugin": "การแจ้งเตือนจากปลั๊กอิน Alerts บนเซิร์ฟเวอร์ของคุณ",
+        "alertsFromTheAlertsPlugin": "การแจ้งเตือนจากเซิร์ฟเวอร์ของคุณ",
         "whatStaysOnThis": "สิ่งที่เก็บไว้ใน {{deviceWord}} นี้",
         "hostsCredentialsAndSnippetsAre": "โฮสต์, ข้อมูลประจำตัว และสเนปเป็ตจะถูกเก็บไว้ที่นี่ในรูปแบบเข้ารหัส",
         "recentHosts": "โฮสต์ล่าสุด",
@@ -3371,19 +3481,24 @@
         "logs": "บันทึก",
         "latestLinesFromThisRun": "บรรทัดล่าสุดจากการรันนี้ สำหรับรายงานข้อบกพร่อง",
         "pushNotifications": "การแจ้งเตือนแบบพุช",
-        "pushNotificationsDescription": "การแจ้งเตือนจากเซิร์ฟเวอร์ของคุณบนโทรศัพท์เครื่องนี้"
+        "pushNotificationsDescription": "การแจ้งเตือนจากเซิร์ฟเวอร์ของคุณบนโทรศัพท์เครื่องนี้",
+        "keepScreenOn": "เปิดหน้าจอไว้",
+        "keepScreenOnDescription": "เมื่อเซสชันเปิดอยู่ ใช้แบตเตอรี่มากขึ้น",
+        "outsideTheApp": "นอกแอป",
+        "outsideTheAppHint": "Live Activity, การค้นหา และ Shortcuts",
+        "webApp": "เว็บแอป",
+        "webAppHint": "ผู้ใช้ กฎการแจ้งเตือน ปลั๊กอิน และการตั้งค่าเซิร์ฟเวอร์"
       },
       "sections": {
         "accountsAndSync": "บัญชีและการซิงค์",
         "thisDeviceLinkedServersAnd": "อุปกรณ์นี้ เซิร์ฟเวอร์ที่เชื่อมโยง และสิ่งที่ซิงค์",
-        "appearance": "รูปลักษณ์",
         "themeAccentTextSizeAnd": "ภาษา ธีม สีเน้น ขนาดข้อความ และความหนาแน่น",
         "terminal": "เทอร์มินัล",
         "fontColorsAndBackgroundSessions": "ฟอนต์ สี และเซสชันพื้นหลัง",
         "keyboard": "คีย์บอร์ด",
         "keyRowsAndShortcuts": "แถวคีย์และทางลัด",
         "security": "ความปลอดภัย",
-        "appLockFaceIdAnd": "การล็อกแอป Face ID และ PIN",
+        "appLockFaceIdAnd": "การล็อกแอป, Face ID และ PIN",
         "notifications": "การแจ้งเตือน",
         "alertsFromYourServer": "การแจ้งเตือนจากเซิร์ฟเวอร์ของคุณ",
         "privacyAndUsageStatistics": "ความเป็นส่วนตัวและสถิติการใช้งาน",
@@ -3393,10 +3508,16 @@
         "backupAndData": "การสำรองข้อมูลและข้อมูล",
         "backUpRestoreImportAnd": "สำรอง คืนค่า นำเข้า และส่งออก",
         "aboutAndLogs": "เกี่ยวกับและบันทึกเหตุการณ์",
-        "versionAndLogsForBug": "เวอร์ชันและบันทึกเหตุการณ์สำหรับรายงานข้อผิดพลาด"
+        "versionAndLogsForBug": "เวอร์ชันและบันทึกเหตุการณ์สำหรับรายงานข้อผิดพลาด",
+        "look": "รูปลักษณ์"
+      },
+      "cards": {
+        "server": "เซิร์ฟเวอร์",
+        "theme": "ธีม",
+        "textAndLayout": "ข้อความและการจัดวาง",
+        "usage": "สถิติการใช้งาน"
       }
     },
-    "settings": "การตั้งค่า",
     "searchSettings": "ค้นหาการตั้งค่า",
     "noSettingsMatch": "ไม่มีการตั้งค่าที่ตรงกัน",
     "termixMobileV": "Termix Mobile v{{appVersion}}",
@@ -3411,7 +3532,6 @@
       "failedToSaveSnippet": "ไม่สามารถบันทึกสแนปเล็ตได้",
       "snippetDeleted": "ลบสแนปเล็ตแล้ว",
       "failedToDeleteSnippet": "ไม่สามารถลบสแนปเล็ตได้",
-      "folderNameIsRequired": "จำเป็นต้องระบุชื่อโฟลเดอร์",
       "folderCreated": "สร้างโฟลเดอร์แล้ว",
       "failedToCreateFolder": "ไม่สามารถสร้างโฟลเดอร์ได้",
       "folderDeleted": "ลบโฟลเดอร์แล้ว",
@@ -3421,9 +3541,7 @@
       "failedToSaveOrder": "ไม่สามารถบันทึกลำดับได้",
       "moveUp": "เลื่อนขึ้น",
       "moveDown": "เลื่อนลง",
-      "runOnHosts": "เรียกใช้ {{name}} บนโฮสต์",
       "copy": "คัดลอก {{name}}",
-      "delete": "ลบ {{name}}",
       "renameFolder": "เปลี่ยนชื่อโฟลเดอร์",
       "deleteFolder": "ลบโฟลเดอร์",
       "noSnippetsInThisFolder": "ไม่มีสแนปเล็ตในโฟลเดอร์นี้",
@@ -3431,7 +3549,6 @@
       "importAndExport": "นำเข้าและส่งออก",
       "folder": "โฟลเดอร์",
       "new": "ใหม่",
-      "loading": "กำลังโหลด…",
       "couldNotLoadSnippets": "ไม่สามารถโหลดสแนปเล็ตได้",
       "checkTheConnectionToYour": "ตรวจสอบการเชื่อมต่อกับเซิร์ฟเวอร์ของคุณแล้วลองอีกครั้ง",
       "tryAgain": "ลองอีกครั้ง",
@@ -3440,8 +3557,8 @@
       "createSnippet": "สร้างสแนปเล็ต",
       "askBeforeRunning": "ถามก่อนดำเนินการ",
       "confirmBeforeASnippetRuns": "ยืนยันก่อนเรียกใช้ snippet ในเทอร์มินัล",
-      "editSnippet": "แก้ไข Snippet",
-      "newSnippet": "สร้าง Snippet ใหม่",
+      "editSnippet": "แก้ไข snippet",
+      "newSnippet": "Snippet ใหม่",
       "cancel": "ยกเลิก",
       "save": "บันทึก",
       "create": "สร้าง",
@@ -3451,7 +3568,6 @@
       "descriptionOptional": "คำอธิบาย (ไม่บังคับ)",
       "shortDescription": "คำอธิบายสั้นๆ",
       "folderOptional": "โฟลเดอร์ (ไม่บังคับ)",
-      "selectFolder": "เลือกโฟลเดอร์",
       "noFolder": "ไม่มีโฟลเดอร์",
       "targetHostsOptional": "โฮสต์เป้าหมาย (ไม่บังคับ)",
       "none": "ไม่มี",
@@ -3462,15 +3578,17 @@
       "edit": "แก้ไข",
       "runOnHosts2": "ดำเนินการบนโฮสต์",
       "delete2": "ลบ",
-      "deleteSnippet": "ลบ Snippet",
+      "deleteSnippet": "ลบ snippet",
       "deleteThisCannotBeUndone": "ต้องการลบ \"{{name}}\" หรือไม่ การดำเนินการนี้ไม่สามารถย้อนกลับได้",
       "renameFolder2": "เปลี่ยนชื่อโฟลเดอร์",
       "rename": "เปลี่ยนชื่อ",
-      "folderName": "ชื่อโฟลเดอร์",
       "eGSystem": "เช่น ระบบ",
-      "newFolder": "สร้างโฟลเดอร์ใหม่",
+      "newFolder": "โฟลเดอร์ใหม่",
       "deleteFolder2": "ลบโฟลเดอร์",
-      "deleteSnippetsInThisFolder": "ต้องการลบ \"{{name}}\" หรือไม่ Snippet ในโฟลเดอร์นี้จะถูกจัดเป็นไม่มีหมวดหมู่"
+      "deleteSnippetsInThisFolder": "ต้องการลบ \"{{name}}\" หรือไม่ Snippet ในโฟลเดอร์นี้จะถูกจัดเป็นไม่มีหมวดหมู่",
+      "details": "รายละเอียด",
+      "description": "คำอธิบาย",
+      "pickASnippet": "เลือกสแน็ปเป็ต"
     },
     "sync": {
       "notYet": "ยังไม่เคย",
@@ -3486,7 +3604,7 @@
       "syncNow": "ซิงค์ตอนนี้",
       "fix": "แก้ไข",
       "thisServerReadsLiveAnd": "เซิร์ฟเวอร์นี้ดึงข้อมูลแบบสดและไม่เก็บสำเนาไว้บน {{deviceWord}}",
-      "turnOnTheSyncPlugin": "เปิดใช้งานปลั๊กอิน Sync ในหน้าปลั๊กอินของเซิร์ฟเวอร์ จากนั้นเข้าสู่ระบบที่นี่อีกครั้งเพื่อเก็บสำเนาไว้บน {{deviceWord}} นี้",
+      "turnOnTheSyncPlugin": "เปิดใช้งานการซิงค์บนเซิร์ฟเวอร์ จากนั้นเข้าสู่ระบบอีกครั้งที่นี่เพื่อเก็บสำเนาไว้บน {{deviceWord}} นี้",
       "whatSyncs": "สิ่งที่ซิงค์",
       "turnedOffThatDataStays": "ปิดใช้งาน ข้อมูลนั้นจะเก็บไว้เฉพาะบน {{deviceWord}} นี้",
       "conflicts": "ความขัดแย้ง",
@@ -3496,16 +3614,14 @@
       "notSavedOnTheServer": "ไม่ได้บันทึกบนเซิร์ฟเวอร์",
       "theServerRefusedTheseChanges": "เซิร์ฟเวอร์ปฏิเสธการเปลี่ยนแปลงเหล่านี้ ข้อมูลจะยังคงอยู่บน {{deviceWord}} นี้",
       "tryAgain": "ลองอีกครั้ง",
-      "proxy": "พร็อกซี",
-      "onlyNeededWhenAReverse": "จำเป็นเฉพาะเมื่อมี reverse proxy อยู่หน้าเซิร์ฟเวอร์",
-      "unlink": "ยกเลิกการเชื่อมโยง",
       "unlinkThisServer": "ยกเลิกการเชื่อมโยงเซิร์ฟเวอร์นี้",
       "minAgo": "{{value}} นาทีที่แล้ว",
       "signedOut": "ออกจากระบบแล้ว",
       "waitingToSync": "กำลังรอซิงค์",
       "synced": "ซิงค์แล้ว",
       "syncing": "กำลังซิงค์",
-      "offline": "ออฟไลน์"
+      "offline": "ออฟไลน์",
+      "hoursAgo": "{{value}} ชม.ที่แล้ว"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3532,7 +3648,6 @@
         "brightWhite": "ขาวสว่าง",
         "customTheme": "ธีมแบบกำหนดเอง",
         "colorsAsHexLike1e1e2e": "สีในรูปแบบ hex เช่น #1e1e2e",
-        "cancel": "ยกเลิก",
         "save": "บันทึก",
         "isNotAHexColor": "{{label}} ไม่ใช่สี hex"
       }
@@ -3551,9 +3666,8 @@
       "theme": "ธีม",
       "custom": "แบบกำหนดเอง",
       "font": "ฟอนต์",
-      "active": "ใช้งานอยู่",
       "sizeAndSpacing": "ขนาดและระยะห่าง",
-      "pinchTheTerminalToChange": "ใช้สองนิ้วบีบเทอร์มินัลเพื่อเปลี่ยนขนาดได้ด้วย การตั้งค่าฟอนต์ขนาดใหญ่ใน{{deviceWord}}การตั้งค่าของคุณจะทำให้ตัวอักษรใหญ่ขึ้น",
+      "pinchTheTerminalToChange": "ใช้การบีบหน้าจอเพื่อปรับขนาดเทอร์มินัลด้วย หากตั้งค่าตัวอักษรขนาดใหญ่ใน {{deviceWord}} ของคุณ ขนาดตัวอักษรจะใหญ่ขึ้นตามไปด้วย",
       "custom2": "แบบกำหนดเอง {{fontSize}}",
       "lineHeight": "ความสูงบรรทัด",
       "letterSpacing": "ระยะห่างระหว่างตัวอักษร",
@@ -3577,12 +3691,11 @@
       "resetToDefault": "รีเซ็ตเป็นค่าเริ่มต้น",
       "fontSize": "ขนาดฟอนต์",
       "aSizeFromTo": "ขนาดตั้งแต่ {{MIN_FONT_SIZE}} ถึง {{MAX_FONT_SIZE}}",
-      "cancel": "ยกเลิก",
       "apply": "ใช้",
       "resetTerminalSettings": "รีเซ็ตการตั้งค่าเทอร์มินัลหรือไม่",
       "themeFontSizeCursorBell": "ธีม ฟอนต์ ขนาด เคอร์เซอร์ เสียงแจ้งเตือน และอื่นๆ จะกลับเป็นค่าเริ่มต้น",
       "reset": "รีเซ็ต",
-      "followsAppTheme": "ตามธีมของแอป"
+      "followsAppTheme": "ธีมแอป"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "เริ่มการตั้งค่า 2FA ล้มเหลว",
@@ -3594,7 +3707,6 @@
       "secretCopied": "คัดลอกคีย์ลับแล้ว",
       "backupCodesCopied": "คัดลอกรหัสสำรองแล้ว",
       "twoFactorAuthentication": "การยืนยันตัวตนสองขั้นตอน",
-      "loading": "กำลังโหลด…",
       "scanThisQrCodeWith": "สแกน QR โค้ดนี้ด้วยแอป Authenticator ของคุณ (เช่น Google Authenticator, Authy ฯลฯ) จากนั้นป้อนรหัส 6 หลักเพื่อยืนยัน",
       "verifyAmpEnable": "ยืนยันและเปิดใช้งาน",
       "cancel": "ยกเลิก",
@@ -3613,7 +3725,10 @@
       "disable": "ปิดใช้งาน",
       "yourPassword": "รหัสผ่านของคุณ",
       "n2faIsEnabled": "เปิดใช้งาน 2FA แล้ว",
-      "n2faIsNotEnabled": "ยังไม่เปิดใช้งาน 2FA"
+      "n2faIsNotEnabled": "ยังไม่เปิดใช้งาน 2FA",
+      "code": "รหัส",
+      "copySecret": "คัดลอกคีย์ลับ",
+      "couldNotLoad": "ไม่สามารถตรวจสอบการยืนยันตัวตนแบบสองปัจจัยได้"
     },
     "language": {
       "label": "ภาษา",
@@ -3636,20 +3751,15 @@
       "uploadHere": "อัปโหลดที่นี่",
       "uploadsStillGoing_other": "การอัปโหลด {{count}} รายการยังคงดำเนินอยู่ การออกจะหยุดการทำงาน",
       "filesSize_other": "{{count}} ไฟล์ | {{size}}",
-      "readingWhatWasShared": "กำลังอ่านสิ่งที่ถูกแชร์"
+      "readingWhatWasShared": "กำลังอ่านสิ่งที่ถูกแชร์",
+      "andMore": "และอีก {{count}} รายการ"
     }
   },
   "shell": {
     "appHeader": {
-      "error": "ข้อผิดพลาด",
-      "worksWithoutAServer": "ใช้งานได้โดยไม่ต้องใช้เซิร์ฟเวอร์",
       "accountSwitch": "บัญชี {{account}} เปลี่ยนบัญชี",
-      "search": "ค้นหา",
       "notificationsUnread": "การแจ้งเตือน, มี {{unread}} รายการที่ยังไม่ได้อ่าน",
-      "notifications": "การแจ้งเตือน",
-      "signedIn": "เข้าสู่ระบบแล้ว",
-      "signedOut": "ออกจากระบบแล้ว",
-      "copyOnThis": "คัดลอกบน {{deviceWord}} นี้"
+      "notifications": "การแจ้งเตือน"
     },
     "bottomBar": {
       "home": "หน้าแรก",
@@ -3659,15 +3769,47 @@
       "settings": "การตั้งค่า",
       "open": "{{label}}, เปิดอยู่ {{count}} รายการ"
     },
-    "sideBar": {
-      "open": "{{label}}, เปิดอยู่ {{count}} รายการ"
+    "search": "ค้นหาสิ่งใดก็ได้",
+    "sidebar": {
+      "pages": "หน้า",
+      "pinnedPages": "หน้าที่ถูกปักหมุด",
+      "allHosts": "โฮสต์ทั้งหมด",
+      "addHost": "เพิ่มโฮสต์",
+      "noFolder": "ไม่มีโฟลเดอร์",
+      "hide": "ซ่อนแถบด้านข้าง",
+      "show": "แสดงแถบด้านข้าง",
+      "close": "ปิด {{title}}",
+      "hideUnder": "ซ่อนโฮสต์ภายใต้ {{host}}",
+      "showUnder": "แสดงโฮสต์ภายใต้ {{host}}",
+      "online": "ออนไลน์",
+      "offline": "ออฟไลน์",
+      "unknown": "ยังไม่ตรวจสอบ"
+    },
+    "status": {
+      "idle": "ยังไม่ได้เชื่อมต่อ",
+      "connecting": "กำลังเชื่อมต่อ",
+      "connected": "เชื่อมต่อแล้ว",
+      "connectedDelay": "เชื่อมต่อแล้ว, {{ms}} ms",
+      "reconnecting": "กำลังเชื่อมต่อใหม่",
+      "offline": "ออฟไลน์",
+      "failed": "ล้มเหลว",
+      "closed": "ปิดแล้ว",
+      "files_other": "{{count}} ไฟล์",
+      "transfersFailed_other": "การถ่ายโอนล้มเหลว {{count}} รายการ",
+      "connections_other": "เชื่อมต่อแล้ว {{count}} รายการ",
+      "tunnels_other": "เปิดอุโมงค์อยู่ {{count}} รายการ",
+      "disconnect": "ตัดการเชื่อมต่อ {{name}}",
+      "stopTunnel": "หยุดอุโมงค์บน {{name}}",
+      "stopTransfers": "หยุดการถ่ายโอนบน {{name}}",
+      "clearFailed": "ล้างการถ่ายโอนที่ล้มเหลว",
+      "copyAddress": "คัดลอกที่อยู่",
+      "disconnectHost": "ตัดการเชื่อมต่อ"
     }
   },
   "tools": {
     "hostPicker": {
       "pickAHost": "เลือกโฮสต์",
       "searchHosts": "ค้นหาโฮสต์",
-      "clearSearch": "ล้างการค้นหา",
       "noHostsMatch": "ไม่พบโฮสต์ที่ตรงกัน",
       "noHostsCanUseThis": "ไม่มีโฮสต์ใดสามารถใช้สิ่งนี้ได้",
       "turnItOnForA": "เปิดใช้งานสำหรับโฮสต์ในตัวแก้ไขโฮสต์"
@@ -3675,9 +3817,17 @@
     "noToolsHereYet": "ยังไม่มีเครื่องมือที่นี่",
     "onAHost": "บนโฮสต์",
     "saved": "บันทึกแล้ว",
-    "fromYourServer": "จากเซิร์ฟเวอร์ของคุณ"
+    "fromYourServer": "จากเซิร์ฟเวอร์ของคุณ",
+    "pinToSidebar": "ปักหมุดที่แถบด้านข้าง",
+    "unpinFromSidebar": "ยกเลิกการปักหมุดจากแถบด้านข้าง"
   },
   "ui": {
+    "longRows": {
+      "more_other": "แสดงอีก {{count}} รายการ"
+    },
+    "spinner": {
+      "loading": "กำลังโหลด"
+    },
     "confirm": {
       "cancel": "ยกเลิก",
       "delete": "ลบ",
@@ -3685,9 +3835,6 @@
     },
     "contextMenu": {
       "closeMenu": "ปิดเมนู"
-    },
-    "inlineView": {
-      "back": "ย้อนกลับ"
     },
     "listRow": {
       "moreActions": "การกระทำเพิ่มเติม"
@@ -3700,10 +3847,30 @@
       "close": "ปิด"
     },
     "promptSheet": {
-      "cancel": "ยกเลิก"
+      "cancel": "ยกเลิก",
+      "save": "บันทึก"
     },
     "sheet": {
       "close": "ปิด"
+    },
+    "advanced": {
+      "title": "ขั้นสูง"
+    },
+    "docsLink": {
+      "docs": "เอกสาร"
+    },
+    "input": {
+      "search": "ค้นหา",
+      "clear": "ล้าง",
+      "showPassword": "แสดงรหัสผ่าน",
+      "hidePassword": "ซ่อนรหัสผ่าน"
+    },
+    "select": {
+      "choose": "เลือก",
+      "noMatches": "ไม่พบผลลัพธ์ที่ตรงกัน"
+    },
+    "viewHeader": {
+      "back": "ย้อนกลับ"
     }
   },
   "utils": {
@@ -3712,10 +3879,14 @@
       "thatPassphraseDoesnTOpen": "รหัสผ่านนี้ไม่สามารถเปิดคีย์นี้ได้",
       "thisDoesnTLookLike": "สิ่งนี้ดูเหมือนไม่ใช่คีย์ส่วนตัว",
       "loadedAndChangedItTo": "โหลด {{name}} และแปลงเป็นรูปแบบ OpenSSH",
-      "loadedItNeedsItsPassphrase": "โหลด {{name}} แล้ว ต้องการรหัสผ่านเพื่อเชื่อมต่อ"
+      "loadedItNeedsItsPassphrase": "โหลด {{name}} แล้ว ต้องการรหัสผ่านเพื่อเชื่อมต่อ",
+      "loaded": "โหลด {{name}} เรียบร้อย"
     },
     "ago": {
-      "justNow": "เมื่อสักครู่"
+      "justNow": "เมื่อสักครู่",
+      "minutesAgo": "{{value}} นาทีที่แล้ว",
+      "hoursAgo": "{{value}} ชม.ที่แล้ว",
+      "daysAgo": "{{value}} วันที่แล้ว"
     }
   },
   "widgets": {
@@ -3729,14 +3900,23 @@
       "loadingHosts": "กำลังโหลดโฮสต์…",
       "noHostsAvailable": "ไม่มีโฮสต์พร้อมใช้งาน",
       "addAHostInTermix": "เพิ่มโฮสต์ใน Termix เพื่อรันสคริปต์จากหน้าจอหลักของคุณ",
-      "lastUsed": "ใช้งานล่าสุด",
-      "failedToRunSnippet": "ไม่สามารถรันสคริปต์ได้"
+      "lastUsed": "ใช้งานล่าสุด"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "สคริปต์นั้นไม่มีอีกต่อไป",
       "couldNotOpenThatSnippet": "ไม่สามารถเปิดสคริปต์นั้นได้",
       "thatHostNoLongerExists": "โฮสต์นั้นไม่มีอีกต่อไป",
       "couldNotOpenThatHost": "ไม่สามารถเปิดโฮสต์นั้นได้"
+    },
+    "systemRequests": {
+      "title": "ต้องการรัน \"{{name}}\" หรือไม่?",
+      "description": "Shortcuts ต้องการรันคำสั่งนี้บน {{host}}",
+      "runOnce": "รันครั้งเดียว",
+      "always": "รัน snippet นี้เสมอ",
+      "alwaysHint": "Shortcuts จะไม่ถามอีกจนกว่าคำสั่งจะเปลี่ยน สามารถยกเลิกได้ใน Settings, Look",
+      "dontRun": "ไม่รัน",
+      "notAllowed": "ไม่ได้รับอนุญาตให้รัน",
+      "asksForValues": "Snippet นี้ต้องการค่าเพิ่มเติม กรุณารันใน Termix แทน"
     }
   },
   "app": {
@@ -3840,12 +4020,50 @@
       "denied": "การแจ้งเตือนสำหรับ Termix ถูกปิดใช้งาน โปรดเปิดใช้งานในการตั้งค่าของโทรศัพท์",
       "openSettings": "เปิดการตั้งค่า",
       "outdated": "เซิร์ฟเวอร์นี้ต้องการปลั๊กอิน Alerts เวอร์ชัน 1.4.0 หรือใหม่กว่าสำหรับการแจ้งเตือนแบบพุช โปรดให้ผู้ดูแลระบบอัปเดตปลั๊กอิน",
-      "unavailable": "เข้าสู่ระบบเซิร์ฟเวอร์นี้และเปิดใช้งานปลั๊กอิน Alerts เพื่อรับการแจ้งเตือน",
+      "unavailable": "เข้าสู่ระบบเซิร์ฟเวอร์นี้และตรวจสอบว่ามีการเปิดใช้งานการแจ้งเตือนเพื่อรับการแจ้งเตือน",
       "error": "ไม่สามารถเชื่อมต่อกับเซิร์ฟเวอร์ได้ Termix จะลองอีกครั้งเมื่อเปิดแอปครั้งถัดไป",
       "notInThisBuild": "เวอร์ชันนี้ไม่สามารถแสดงการแจ้งเตือนได้",
       "noServers": "ลิงก์กับเซิร์ฟเวอร์เพื่อรับการแจ้งเตือนจากเซิร์ฟเวอร์นั้นที่นี่",
       "pushHint": "การแจ้งเตือนจะถูกส่งผ่าน Expo และ Apple หรือ Google พร้อมหัวข้อและข้อความ เลือกประเภทการแจ้งเตือนที่ต้องการในกฎของ Alerts บนเซิร์ฟเวอร์",
       "pollHint": "เวอร์ชันนี้ไม่มีบริการของ Google ดังนั้น Termix จะตรวจสอบการแจ้งเตือนใหม่ในพื้นหลังประมาณทุก 15 นาที"
+    }
+  },
+  "sessionRecording": {
+    "title": "การบันทึก",
+    "description": "ดูเซสชันที่บันทึกจากเซิร์ฟเวอร์ของคุณ",
+    "types": {
+      "local": "เทอร์มินัลท้องถิ่น",
+      "serial": "อนุกรม"
+    },
+    "list": {
+      "noHost": "ไม่มีโฮสต์",
+      "live": "สด",
+      "onHold": "กำลังรอ",
+      "hostNotOnServer": "โฮสต์นี้ไม่ได้อยู่บนเซิร์ฟเวอร์",
+      "retry": "ลองอีกครั้ง",
+      "noMatches": "ไม่มีการบันทึกที่ตรงกัน",
+      "empty": "ยังไม่มีบันทึก",
+      "emptyHint": "เปิดการบันทึกสำหรับโฮสต์ในตั้งค่าของโฮสต์นั้นในเว็บแอป",
+      "search": "ค้นหาโฮสต์ บุคคล หรือประเภท",
+      "type": "ประเภท",
+      "anyType": "ทุกประเภท",
+      "started": "เริ่มต้น",
+      "anyTime": "ทุกช่วงเวลา",
+      "lastDays_other": "{{count}} วันที่ผ่านมา",
+      "person": "บุคคล",
+      "everyone": "ทุกคน",
+      "mine": "ของฉันเท่านั้น",
+      "more": "แสดงเพิ่มเติม",
+      "loadFailed": "ไม่สามารถโหลดการบันทึกได้"
+    },
+    "player": {
+      "loadFailed": "ไม่สามารถโหลดการบันทึกนี้ได้",
+      "rustdesk": "การบันทึกจาก RustDesk ไม่สามารถเล่นบนโทรศัพท์ได้ ดูในเว็บแอปแทน",
+      "position": "ตำแหน่ง",
+      "play": "เล่น",
+      "pause": "หยุดชั่วคราว",
+      "speed": "ความเร็ว {{value}}x",
+      "skipIdle": "ข้ามช่วงไม่มีการใช้งาน"
     }
   }
 }

@@ -1,5 +1,5 @@
 import { View } from "react-native";
-import { ServerOff } from "lucide-react-native";
+import { CloudOfflineIcon } from "@/ui/icons";
 import { Button, EmptyState } from "@/ui";
 import { useAppContext } from "@/contexts/AppContext";
 import { useAccounts } from "@/core/accounts";
@@ -11,10 +11,8 @@ import { t } from "@/i18n";
  * the disconnected state is consistent.
  */
 export function ConnectEmptyState({
-  title = t("components.connectEmptyState.noServerConnected"),
   message = t("components.connectEmptyState.connectToATermixServer"),
 }: {
-  title?: string;
   message?: string;
 }) {
   const { hasServerConfigured, openAuthFlow, openAccountSwitcher } =
@@ -24,14 +22,13 @@ export function ConnectEmptyState({
   return (
     <View className="flex-1 justify-center">
       <EmptyState
-        icon={ServerOff}
-        title={title}
+        icon={CloudOfflineIcon}
+        title={t("components.connectEmptyState.noServerConnected")}
         hint={message}
         action={
           <View className="items-center gap-2">
             <Button
-              size="lg"
-              className="min-w-48"
+              className="min-w-form-label"
               onPress={() =>
                 openAuthFlow(hasServerConfigured ? "login" : "server")
               }
@@ -43,7 +40,7 @@ export function ConnectEmptyState({
             {accounts.length > 1 ? (
               <Button
                 variant="ghost"
-                className="min-w-48"
+                className="min-w-form-label"
                 onPress={openAccountSwitcher}
               >
                 {t("components.connectEmptyState.switchAccount")}

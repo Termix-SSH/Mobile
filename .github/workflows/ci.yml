@@ -26,15 +26,14 @@ jobs:
           persist-credentials: false
 
       - name: Setup Node.js
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: ".nvmrc"
           cache: npm
 
-      - name: Lockfile lint
+      - name: Lockfile lint and osv-scanner
         uses: Termix-SSH/Termix-Registry/.github/actions/supply-chain@main
         with:
-          osv: "false"
           aliases: >-
             @jest/react-is-18:react-is
             @jest/react-is-19:react-is
@@ -47,6 +46,9 @@ jobs:
 
       - name: Lint
         run: npm run lint
+
+      - name: UI drift
+        run: npm run check:drift
 
       - name: Type-check
         run: npx tsc --noEmit --pretty false

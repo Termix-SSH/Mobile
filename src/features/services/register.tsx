@@ -1,4 +1,4 @@
-import { Cog, ServerCog } from "lucide-react-native";
+import { GearIcon } from "@/ui/icons";
 import type { FeatureDef, SessionTabProps } from "@/core/features/types";
 import { isSshHost } from "@/utils/hosts";
 import { Services } from "./Services";
@@ -14,21 +14,19 @@ function ServicesTab({ session, isVisible }: SessionTabProps) {
 
 export const servicesFeature: FeatureDef = {
   id: "service-manager",
-  plugins: ["service-manager"],
   title: t("services.register.services"),
   source: "native",
-  // Over the phone's SSH, or the server's Service Manager when that is the way in.
+  // Only over the phone's own SSH.
   availableOn: ["local", "server"],
   sessionTabs: [
     {
       type: "services",
-      icon: ServerCog,
+      icon: GearIcon,
       titleSuffix: () => "Services",
       shortLabel: () => "Services",
-      needsOneOf: [["exec"], ["server"]],
-      relayRequires: { plugin: "service-manager" },
-      serverTabTypes: ["service-manager"],
-      toServerTabType: () => "service-manager",
+      needs: ["exec"],
+      serverTabTypes: [],
+      toServerTabType: () => "services",
       component: ServicesTab,
     },
   ],
@@ -36,7 +34,7 @@ export const servicesFeature: FeatureDef = {
     {
       id: "services.open",
       label: t("services.register.services"),
-      icon: Cog,
+      icon: GearIcon,
       group: "connect",
       order: 35,
       isAvailable: servicesOn,
@@ -48,7 +46,7 @@ export const servicesFeature: FeatureDef = {
       id: "services",
       label: t("services.register.services"),
       description: t("services.register.startStopAndReadLogs"),
-      icon: Cog,
+      icon: GearIcon,
       order: 40,
       tabType: "services",
       isAvailable: servicesOn,

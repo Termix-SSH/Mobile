@@ -1,12 +1,11 @@
 import { useState } from "react";
-import { Pressable, View } from "react-native";
 import { router } from "expo-router";
-import { FileText, Play } from "lucide-react-native";
+import { CodeSquareIcon, PlayIcon } from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useLiveList, useRepositories } from "@/core/data/hooks";
 import { HomeCard } from "@/screens/home/HomeCard";
 import type { Snippet } from "@/types";
-import { Text } from "@/ui";
+import { ListRow, Text } from "@/ui";
 import { RunOnHostsSheet } from "./RunOnHostsSheet";
 import { t } from "@/i18n";
 
@@ -34,36 +33,29 @@ export function SnippetsCard() {
   return (
     <HomeCard
       title={t("snippets.snippetsCard.snippets")}
-      icon={FileText}
-      action="All"
+      icon={CodeSquareIcon}
+      action={t("snippets.snippetsCard.all")}
       onAction={() => router.push("/tabs/settings/Snippets" as never)}
     >
-      <View className="flex-row flex-wrap">
-        {shown.map((snippet, index) => (
-          <Pressable
-            key={snippet.id}
-            onPress={() => setRunning(snippet)}
-            accessibilityRole="button"
-            accessibilityLabel={t("snippets.snippetsCard.run", {
-              name: snippet.name,
-            })}
-            className={`w-1/2 flex-row items-center gap-2 border-border px-3 py-2.5 active:bg-muted/40 ${index % 2 === 0 ? "border-r" : ""} ${index >= 2 ? "border-t" : ""}`}
-          >
-            <Play size={13} color={color("accent-brand")} />
-            <View className="min-w-0 flex-1">
-              <Text className="text-[13px] text-foreground" numberOfLines={1}>
-                {snippet.name}
-              </Text>
-              <Text
-                className="font-mono text-[10px] text-muted-foreground"
-                numberOfLines={1}
-              >
-                {snippet.content.split("\n")[0]}
-              </Text>
-            </View>
-          </Pressable>
-        ))}
-      </View>
+      {shown.map((snippet) => (
+        <ListRow
+          key={snippet.id}
+          title={snippet.name}
+          icon={<PlayIcon size={16} color={color("accent")} />}
+          meta={
+            <Text
+              className="font-mono text-small text-fg-dim"
+              numberOfLines={1}
+            >
+              {snippet.content.split("\n")[0]}
+            </Text>
+          }
+          onPress={() => setRunning(snippet)}
+          accessibilityLabel={t("snippets.snippetsCard.run", {
+            name: snippet.name,
+          })}
+        />
+      ))}
       <RunOnHostsSheet snippet={running} onClose={() => setRunning(null)} />
     </HomeCard>
   );

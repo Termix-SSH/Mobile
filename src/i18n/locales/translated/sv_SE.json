@@ -16,21 +16,21 @@
   },
   "constants": {
     "theme": {
-      "orange": "Orange",
-      "blue": "Blå",
-      "green": "Grön",
-      "purple": "Lila",
-      "pink": "Rosa",
-      "cyan": "Cyan",
-      "red": "Röd",
-      "yellow": "Gul",
-      "teal": "Teal",
-      "indigo": "Indigo",
-      "rose": "Ros",
-      "lime": "Lime",
       "system": "System",
       "light": "Ljus",
-      "dark": "Mörk"
+      "dark": "Mörk",
+      "midnight": "Midnatt",
+      "black": "Svart",
+      "githubDark": "GitHub mörkt",
+      "githubLight": "GitHub ljust",
+      "gruvboxLight": "Gruvbox ljust",
+      "solarizedLight": "Solarized ljust",
+      "highContrastDark": "Mörkt med hög kontrast",
+      "highContrastLight": "Ljust med hög kontrast",
+      "colorblindDark": "Färgsvagt mörkt",
+      "colorblindLight": "Färgsvagt ljust",
+      "originalDark": "Original mörkt",
+      "originalLight": "Original ljust"
     }
   },
   "contexts": {
@@ -41,7 +41,8 @@
     },
     "terminalSessionsContext": {
       "thisFeatureIsTurnedOff": "Denna funktion är inaktiverad på servern.",
-      "aTabWasNotReopened": "En flik öppnades inte igen eftersom dess värd har försvunnit"
+      "aTabWasNotReopened": "En flik öppnades inte igen eftersom dess värd har försvunnit",
+      "tabsWereNotReopenedBecause": "Fliken för {{count}} flikar öppnades inte igen eftersom deras värdar har försvunnit"
     }
   },
   "accounts": {
@@ -89,7 +90,9 @@
       "eachServerKeepsItsOwn": "Varje server har sina egna värdar, inloggningsuppgifter och inställningar på denna {{deviceWord}}.",
       "signedIn": "Inloggad",
       "signedOut": "Utloggad",
-      "syncedCopy": "Synkroniserad kopia"
+      "syncedCopy": "Synkroniserad kopia",
+      "syncing": "Synkroniserar",
+      "offline": "Nedkopplad"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "Kunde inte spara pinnen",
@@ -113,7 +116,9 @@
       "issuedBy": "Utfärdad av: {{issuer}}",
       "validUntil": "Giltig till: {{value}}",
       "checkThatThisKeyMatches": "Kontrollera att denna nyckel matchar den på din server innan du fäster den.",
-      "pasteTheBase64Sha256Of": "Klistra in base64-sha256 för serverns offentliga nyckel, som openssl skriver ut den."
+      "pasteTheBase64Sha256Of": "Klistra in base64-sha256 för serverns offentliga nyckel, som openssl skriver ut den.",
+      "key": "Nyckel: {{pin}}",
+      "selfSigned": "Självsignerad"
     },
     "proxySettings": {
       "proxySettingsSaved": "Proxyinställningar sparade",
@@ -178,7 +183,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Logga in på Termix",
-      "faceUnlock": "ansiktslås"
+      "faceUnlock": "ansiktslås",
+      "fingerprint": "fingeravtryck"
     }
   },
   "api": {
@@ -201,7 +207,6 @@
       "conflictTheResourceAlreadyExists": "Konflikt. Resursen finns redan eller är i användning.",
       "validationErrorPleaseCheckYour": "Valideringsfel. Kontrollera din inmatning och försök igen.",
       "serverErrorOccurredPleaseTry": "Serverfel inträffade. Försök igen senare.",
-      "sslCertificateVerificationFailed": "Verifiering av SSL-certifikat misslyckades.",
       "networkErrorPleaseCheckYour": "Nätverksfel. Kontrollera din anslutning och försök igen.",
       "failedTo": "Misslyckades med {{operation}}",
       "unknownError": "Okänt fel",
@@ -231,6 +236,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "Den här servern visade inte den nyckel den är fäst vid, så sidan öppnades inte."
+    },
+    "sendFile": {
+      "tooBigForThisServer": "Filer större än {{size}} MB kan inte skickas till en server med ett klientcertifikat eller en fastställd nyckel från denna {{deviceWord}}."
     }
   },
   "data": {
@@ -289,6 +297,14 @@
       "needsRootForThis": "{{hostName}} kräver root för detta.",
       "itIsKeptUntilYou": "Det sparas tills du stänger appen."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "Nyckelns lösenfras",
+      "passphrase": "Lösenfras",
+      "unlock": "Lås upp",
+      "thatPassphraseWasWrong": "Lösenfrasen var felaktig.",
+      "theKeyForIsLocked": "SSH-nyckeln för {{hostName}} är låst.",
+      "itIsKeptUntilYou": "Lösenfrasen sparas tills du stänger appen och lagras aldrig."
+    },
     "run": {
       "theHostTookTooLong": "Värdmaskinen svarade för sent",
       "connectionLost": "Anslutningen tappades"
@@ -305,6 +321,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "Funktionen {{id}} är redan registrerad"
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "Ansluter via servern",
+      "theCanTDoIt": "{{title}} fungerar bara därifrån, inte från {{deviceWord}}."
     }
   },
   "core": {
@@ -316,7 +336,7 @@
       "port": "Port",
       "thePortAfterTheAddress": "Porten efter adressen",
       "hostIcon": "Värdikon",
-      "theIconSetOnThe": "Ikonen som är inställd på värdmaskinen",
+      "theIconSetOnThe": "Ikonen som är inställd på värdet, eller dess OS-logotyp",
       "pinIcon": "Fäst ikon",
       "marksPinnedHosts": "Markerar fästa värdar",
       "sharedBadge": "Delad märke",
@@ -328,7 +348,7 @@
       "cpuAndRam": "CPU och RAM",
       "liveUsageBarsOnOnline": "Liveanvändningsfält för online-värdar",
       "statusColors": "Statusfärger",
-      "greenBarWhenOnlineRed": "Grön fält när online, röd när offline"
+      "greenBarWhenOnlineRed": "Grön prick när den är online, röd när den är offline"
     },
     "uiPrefs": {
       "small": "Liten",
@@ -375,45 +395,10 @@
       "theAppDoesNotLet": "Appen tillåter inte att tillägg använder denna ruta.",
       "thisBuildCanTReach": "Den här versionen kan inte nå denna server på ett säkert sätt."
     },
-    "support": {
-      "needsANewerVersionOf": "Kräver en nyare version av appen",
-      "updateThePluginOnThe": "Uppdatera tillägget på servern",
-      "theAppHasItsOwn": "Appen har sitt eget utseende",
-      "notInTheAppYet": "Finns inte i appen än",
-      "linkAServerToUse": "Koppla en server för att använda den",
-      "opensInTheAppFrom": "Öppnas i appen från servern",
-      "runsOnTheServer": "Körs på servern",
-      "throughTheServer": "Genom servern",
-      "inTheApp": "I appen",
-      "webView": "Webbvy",
-      "onTheServer": "På servern",
-      "appLook": "Apputseende",
-      "notInTheApp": "Finns inte i appen",
-      "safeMode": "Säkert läge",
-      "notRunning": "Kör inte",
-      "notInstalled": "Inte installerad",
-      "notOnThisServer": "Inte på denna server",
-      "thePluginIsNotInstalled": "Tillägget är inte installerat på denna server.",
-      "turnedOffOnTheServer": "Avstängd på servern",
-      "itOpensHereAgainWhen": "Den öppnas här igen när en administratör stänger av den.",
-      "notRunningOnTheServer": "Kör inte på servern",
-      "theServerIsInSafe": "Servern är i säkert läge, så endast tillägg med apputseende körs.",
-      "thePluginDidNotStart": "Tillägget startade inte. En administratör kan kontrollera det i Tillägg.",
-      "thisPluginIsNotAvailable": "Detta tillägg är inte tillgängligt",
-      "itIsNotMadeFor": "Det är inte gjort för appen.",
-      "offOnThisServer": "avstängd på denna server",
-      "notRunningOnThisServer": "kör inte på denna server",
-      "notOnThisServer2": "inte på denna server",
-      "notInTheAppYet2": "Finns inte i appen än | på denna server",
-      "worksOnThis": "Fungerar på denna {{deviceWord}}",
-      "andServer": "{{DeviceWord}} och server",
-      "deviceOnly": "Endast {{DeviceWord}} | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "Ladda om"
     },
     "pluginSettings": {
-      "loading": "Laddar inställningar",
       "forEveryone": "För alla på servern",
       "justForYou": "Endast för dig",
       "couldNotSave": "Kunde inte spara inställningen",
@@ -421,6 +406,23 @@
       "notANumber": "Det är inte ett nummer",
       "atLeast": "Det måste vara {{min}} eller mer",
       "atMost": "Det måste vara {{max}} eller mindre"
+    },
+    "list": {
+      "on": "På",
+      "off": "Av",
+      "safeMode": "Säkerhetsläge",
+      "notRunning": "Kör inte",
+      "notOnThisServer": "Finns inte på denna server",
+      "thePluginIsNotInstalled": "Tillägget är inte installerat på denna server.",
+      "turnedOffOnTheServer": "Stängt av på servern",
+      "itOpensHereAgainWhen": "Det öppnas här igen när en administratör stänger på det.",
+      "notRunningOnTheServer": "Kör inte på servern",
+      "theServerIsInSafe": "Servern är i säkert läge, så dess tillägg körs inte.",
+      "thePluginDidNotStart": "Tillägget startade inte. En administratör kan kontrollera det under Tillägg.",
+      "needsAnUpdate": "Kräver en uppdatering på servern",
+      "needsANewerApp": "Kräver en nyare version av appen",
+      "nothingToOpen": "Inget att öppna här",
+      "itHasNoPageFor": "Detta tillägg har ingen sida för appen."
     }
   },
   "sessions": {
@@ -438,12 +440,15 @@
       "connected": "Ansluten",
       "reconnecting": "Återansluter",
       "failed": "Misslyckades",
-      "closed": "Stängd"
+      "closed": "Stängd",
+      "transfersRunning_one": "{{count}} överföring",
+      "transfersRunning_other": "{{count}} överföringar"
     },
     "companionPane": {
       "resizeThePanel": "Ändra storlek på {{title}}-panelen"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "Kunde inte läsa in värdens för denna flik, försök igen",
       "close": "Stäng",
       "closeAllTabs": "Stäng alla {{count}} flikar?",
       "everySessionEnds": "Alla sessioner avslutas.",
@@ -459,14 +464,12 @@
     },
     "missingTab": {
       "thisIsTurnedOffOn": "Detta är inaktiverat på servern",
-      "comesBackHereWhenAn": "{{title}} visas här igen när en administratör aktiverar tillägget igen.",
+      "comesBackHereWhenAn": "{{title}} visas här igen när en administratör aktiverar den.",
       "closeTab": "Stäng flik"
     },
     "navigation": {
       "tabBar": {
         "connections": "Anslutningar",
-        "hideHostList": "Dölj värdlista",
-        "showHostList": "Visa värdlista",
         "backToHosts": "Tillbaka till värdar",
         "showKeyboard": "Visa tangentbord",
         "hideKeyboard": "Dölj tangentbord",
@@ -503,7 +506,6 @@
       "renameTab": "Byt namn på flik",
       "leaveItEmptyToUse": "Lämna tomt för att använda värdens namn."
     },
-    "resizeHostList": "Ändra storlek på värdlista",
     "resizeSplitView": "Ändra storlek på delad vy",
     "connections": "Anslutningar",
     "shared": {
@@ -513,18 +515,19 @@
         "cancel": "Avbryt",
         "verify": "Verifiera",
         "codeExpiresInSGet": "Koden löper ut om {{totpCountdown}} s, hämta en ny kod",
-        "warpgateAuthentication": "Warpgate-autentisering",
+        "warpgateAuthentication": "Warpgate-inloggning",
         "confirmTheWarpgateAuthenticationUrl": "Bekräfta Warpgate-autentiserings-URL och säkerhetsnyckel.",
         "authenticate": "Autentisera",
         "warpgateUrl": "Warpgate-URL",
         "securityKeyOptional": "Säkerhetsnyckel (valfritt)",
-        "authenticationRequired": "Autentisering krävs",
+        "authenticationRequired": "Inloggning krävs",
         "thisHostNeedsCredentialsTo": "Denna värd kräver inloggningsuppgifter för att ansluta.",
         "connect": "Anslut",
         "password": "Lösenord",
         "sshKey": "SSH-nyckel",
         "pastePrivateKey": "Klistra in privat nyckel",
-        "keyPassphraseOptional": "Nyckelns lösenfras (valfritt)"
+        "keyPassphraseOptional": "Nyckelns lösenfras (valfritt)",
+        "secondsLeft": "{{totpCountdown}}s kvar"
       },
       "connectionError": {
         "tryAgain": "Försök igen",
@@ -562,6 +565,15 @@
         "warpgateAuthenticationFailed": "Warpgate-autentiseringen misslyckades",
         "authenticationCancelled": "Autentisering avbruten"
       }
+    },
+    "sideList": {
+      "title": "Snippets och historik"
+    },
+    "liveActivity": {
+      "session": "Session",
+      "transfers_one": "{{count}} överföring",
+      "transfers_other": "{{count}} överföringar",
+      "paused": "Pausad. Öppna Termix för att fortsätta"
     }
   },
   "shortcuts": {
@@ -619,7 +631,7 @@
       "notATermixServer": "Inte en Termix-server",
       "theAddressDoesNotAnswer": "Adressen svarar inte som en Termix-server.",
       "syncIsOff": "Synkronisering är avstängd",
-      "theSyncPluginIsOff": "Synkroniseringsinsticksprogrammet är avstängt på denna server. Be en administratör att aktivera det i Insticksprogram.",
+      "theSyncPluginIsOff": "Synkronisering är inaktiverad på denna server. Be en administratör att aktivera den.",
       "differentUser": "Annan användare",
       "youSignedInAsA": "Du har loggat in som en annan användare än den som detta serverkonto tillhör.",
       "syncStopped": "Synkronisering stoppad",
@@ -644,7 +656,7 @@
       "signedOut": "Utloggad",
       "theProxyAskedForIts": "Proxyservern begärde sitt lösenord.",
       "theProxyWantsYouTo": "Proxyservern vill att du ska logga in.",
-      "theSyncPluginIsOff": "Synkroniseringsinsticksprogrammet är avstängt på denna server.",
+      "theSyncPluginIsOff": "Synkronisering är inaktiverad på denna server.",
       "serverError": "Serverfel {{status}}"
     },
     "manager": {
@@ -697,7 +709,8 @@
       "typedInputIsOver64": "Skriven inmatning är över 64 KB, den äldsta delen tappades",
       "appInTheBackground": "Appen i bakgrunden",
       "appInTheForeground": "Appen i förgrunden",
-      "thisConnectionCanTRun": "Denna anslutning kan inte köra kommandon"
+      "thisConnectionCanTRun": "Denna anslutning kan inte köra kommandon",
+      "theServerSignsIn": "{{title}} fungerar bara via Termix-servern, så den skapar denna anslutning"
     },
     "errors": {
       "checkTheAddressAndPort": "Kontrollera adressen och porten, samt att servern kan nå värden.",
@@ -729,15 +742,19 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "SSH-agent",
-        "thisHostSignsInWith": "Detta värd loggar in med \"{{authType}}\", vilket kräver en Termix-server. Länka en för att ansluta.",
-        "thisHostUsesA1password": "Detta värd använder en 1Password-referens, vilket kräver en Termix-server med Secret Sources. Länka en och anslut detta värd via den.",
+        "thisHostSignsInWith": "Denna värd använder en inloggning som bara en Termix-server kan utföra. Koppla en server och anslut till denna värd via den.",
         "signInWithFirstOpen": "Logga in med {{title}} först. Öppna en terminal till detta värd en gång, och försök sedan igen.",
         "theSignInAndThe": "inloggningen och certifikatet finns på servern",
         "theHasNoSshAgent": "{{deviceWord}} har ingen SSH-agent",
-        "needsATermixServerBecause": "{{title}} kräver en Termix-server eftersom {{why}}. Länka en och anslut detta värd via den."
+        "needsATermixServerBecause": "{{title}} kräver en Termix-server eftersom {{why}}. Länka en och anslut detta värd via den.",
+        "sshCertificate": "SSH-certifikat",
+        "thisSignIn": "Denna inloggning",
+        "aSecretManager": "En inloggning via ett hemlighetsbevarande verktyg",
+        "thisHostUsesASecret": "Inloggningsuppgifterna för denna värd förvaras i ett hemlighetsbevarande verktyg som bara en Termix-server kan läsa. Koppla en server och anslut till denna värd via den."
       },
       "chain": {
-        "aJumpHostOfThis": "Ett hoppvärd för detta värd finns inte längre."
+        "aJumpHostOfThis": "Ett hoppvärd för detta värd finns inte längre.",
+        "theHostDidNotAnswer": "Värdens svarade inte efter anslutning"
       },
       "localShell": {
         "theConnectionWasCut": "Anslutningen avbröts",
@@ -758,9 +775,16 @@
       },
       "thisBuildHasNoSsh": "Den här versionen har ingen SSH-motor. Använd appen från butiken, eller länka en Termix-server för att ansluta.",
       "theHostsOnThisAre": "Värdarna på denna {{deviceWord}} är inte öppna ännu.",
-      "thisServerSHostsAre": "Denna servers värdar finns inte på denna {{deviceWord}}. Aktivera Sync-tillägget på servern för att ansluta från {{deviceWord}}.",
+      "thisServerSHostsAre": "Denna servers värdar finns inte på denna {{deviceWord}}. Aktivera synkronisering på servern för att ansluta från {{deviceWord}}.",
       "resolve": {
-        "theSavedLoginIsNot": "Den sparade inloggningen för denna värd finns inte på denna {{deviceWord}}, så endast servern kan logga in"
+        "theSavedLoginIsNot": "Den sparade inloggningen för denna värd finns inte på denna {{deviceWord}}, så endast servern kan logga in",
+        "theSavedLogin": "De sparade inloggningsuppgifterna",
+        "cloudflareTunnel": "Cloudflare Tunnel",
+        "thisHostIsBehindACloudflare": "Denna värd ligger bakom en Cloudflare Tunnel, som endast en Termix-server kan öppna. Koppla till en och anslut till denna värd genom den."
+      },
+      "warpgateNeedsABrowser": "Warpgate begär en inloggning via webbläsare, vilket {{deviceWord}} bara gör i en terminal. Anslut till denna värd via en Termix-server för detta.",
+      "passphrase": {
+        "theKeyIsLocked": "SSH-nyckeln är låst och ingen lösenfras angavs"
       }
     },
     "origin": {
@@ -783,7 +807,8 @@
       "needsToUseIt": "{{title}} kräver {{what}}. {{how}} för att använda det.",
       "needsWhichThisHostCan": "{{title}} kräver {{what}}, vilket denna värd inte kan använda just nu.",
       "thisDevice": "Den här {{deviceWord}}:en",
-      "automatic": "Automatiskt"
+      "automatic": "Automatiskt",
+      "onlyWorksThroughTheServer": "{{title}} fungerar bara via Termix-servern. {{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "Du är inloggad från denna server. Logga in för att ansluta via den.",
@@ -830,19 +855,8 @@
       "connected": "Ansluten",
       "retrying": "Försöker igen",
       "waiting": "Väntar",
-      "failed": "Misslyckades"
-    },
-    "gateways": {
-      "error": "Fel",
-      "gateways": "Gateways",
-      "gatewaysCanOnlyBeChanged": "Gateways kan endast ändras i Termix på webben.",
-      "noHandshake": "Ingen handskakning",
-      "rulesMissing": "Regler saknas",
-      "up": "Upp",
-      "pending": "Väntar",
-      "applying": "Tillämpar",
-      "down": "Nedstängd",
-      "unreachable": "Oåtkomlig"
+      "failed": "Misslyckades",
+      "starting": "Startar"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Inga tunnlar ännu. Lägg till en för att vidarebefordra en port från ändpunktsvärd till denna värd.",
@@ -874,7 +888,6 @@
     "tunnelCard": {
       "localEndpointCopied": "Lokal ändpunkt kopierad",
       "tunnel": "Tunnel | {{sourcePort}}",
-      "portMapping": "Portmappning",
       "connect": "Anslut",
       "disconnect": "Koppla från",
       "cancel": "Avbryt",
@@ -885,7 +898,8 @@
       "retrying": "Försöker igen ({{value}}/{{value2}})",
       "waitingS": "Väntar {{value}}s",
       "waiting": "Väntar",
-      "disconnected": "Frånkopplad"
+      "disconnected": "Frånkopplad",
+      "copyLocalEndpoint": "Kopiera lokal adress"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "Startar tunnel på port {{sourcePort}}",
@@ -903,18 +917,14 @@
       "failedToFetchTunnelStatuses": "Misslyckades med att hämta tunnelstatusar",
       "thisBuildCanTOpen": "Den här versionen kan inte öppna tunnlar på {{deviceWord}}.",
       "sourceHostNotFound": "Källvärd hittades inte",
-      "endpointHostNotFound": "Ändpunktsvärd hittades inte: {{endpointHost}}"
+      "endpointHostNotFound": "Ändpunktsvärd hittades inte: {{endpointHost}}",
+      "refresh": "Uppdatera"
     },
     "tunnelsCard": {
       "tunnels": "Tunnlar",
       "tunnelCount_one": "{{count}} tunnel",
       "tunnelCount_other": "{{count}} tunnlar",
       "runningOnServer": "{{connected}} körs på servern"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "Inloggningsverktyg"
     }
   },
   "docker": {
@@ -943,7 +953,32 @@
       "pids": "PIDs",
       "failedToLoadLogs": "Kunde inte ladda loggar",
       "failedToLoadStats": "Kunde inte ladda statistik",
-      "noOutput": "(ingen utdata)"
+      "noOutput": "(ingen utdata)",
+      "io": "Trafik",
+      "details": "Detaljer",
+      "container": "Behållare",
+      "image": "Avbild",
+      "id": "ID",
+      "command": "Kommando",
+      "user": "Användare",
+      "workingFolder": "Arbetskatalog",
+      "restartPolicy": "Återstartspolicy",
+      "created": "Skapad",
+      "started": "Startad",
+      "stopped": "Stoppad",
+      "exitCode": "Avslutningskod",
+      "restarts": "Återstarter",
+      "problem": "Problem",
+      "ports": "Portar",
+      "anyPort": "Valfri ledig port",
+      "volumes": "Volym",
+      "readOnly": "skrivskyddad",
+      "networks": "Nätverk",
+      "environment": "Miljö",
+      "showValues": "Visa värden",
+      "hideValues": "Dölj värden",
+      "labels": "Etiketter",
+      "failedToLoadDetails": "Kunde inte läsa in detaljer"
     },
     "docker": "Docker",
     "connectingToDocker": "Ansluter till Docker...",
@@ -974,7 +1009,10 @@
     "dockerCard": {
       "dockerDidNotAnswer": "Docker svarade inte",
       "docker": "Docker",
-      "noContainers": "Inga behållare"
+      "noContainers": "Inga behållare",
+      "running": "Kör",
+      "stopped": "Stoppad",
+      "unhealthy": "Ohälsosam"
     },
     "dockerConsole": {
       "attachingTo": "Ansluter till {{name}}...",
@@ -1012,7 +1050,8 @@
     },
     "dockerDidNotAnswer": "Docker svarade inte",
     "failedToLoadContainers": "Misslyckades att läsa in behållare",
-    "failedTo": "Misslyckades att {{action}}"
+    "failedTo": "Misslyckades att {{action}}",
+    "filter": "Filter"
   },
   "fileManager": {
     "backend": {
@@ -1042,15 +1081,15 @@
       "followTheTerminal": "Följ terminalen",
       "goToTheTerminalS": "Gå till terminalens mapp",
       "cdTheTerminalHere": "cd terminalen hit",
-      "folderHistory": "Mapphistorik",
-      "mostUsedFirstThenRecent": "Mest använda först, sedan senaste",
-      "noFoldersYet": "Inga mappar ännu"
+      "folderHistory": "Mapphistorik"
     },
     "connection": {
       "useFileBackend": {
         "canTConnect": "Kan inte ansluta.",
         "couldNotSaveHowThis": "Kunde inte spara hur denna värd ansluter",
-        "thisWayCanTOpen": "Detta sätt kan inte öppna filer"
+        "thisWayCanTOpen": "Detta sätt kan inte öppna filer",
+        "remoteRefused": "Kunde inte öppna {{name}} över {{protocol}}.",
+        "remoteRefusedHint": "Kontrollera adressen, porten och inloggningsuppgifterna för värden. Termix-servern ansluter till den, inte denna {{deviceWord}}."
       }
     },
     "destinationPicker": {
@@ -1061,11 +1100,7 @@
     "couldNotOpenThisFolder": "Kunde inte öppna denna mapp",
     "couldNotSaveToThe": "Kunde inte spara till mappen",
     "failed": "{{label}} misslyckades",
-    "uploading": "Laddar upp {{name}}",
-    "uploadingFiles": "Laddar upp {{count}} filer",
-    "downloadingToFilesOnMy": "Laddar ner till Filer, På min iPhone, Termix",
-    "downloading": "Laddar ner {{name}}",
-    "downloadingFiles": "Laddar ner {{count}} filer",
+    "downloadingToFilesOnMy": "Nedladdningar hamnar i Filer, På min iPhone, Termix",
     "openALargeFile": "Öppna en stor fil?",
     "isBigForAEditor": "{{name}} är stor för en {{deviceWord}}-redigerare. Den kan vara långsam.",
     "open": "Öppna",
@@ -1105,9 +1140,7 @@
     "filterByName": "Filtrera efter namn",
     "closeSearch": "Stäng sök",
     "search": "Sök",
-    "changeSort": "Ändra sortering",
     "paste": "Klistra in {{count}}",
-    "upload": "Ladda upp",
     "transfers2": "Överföringar",
     "more": "Mer",
     "nothingMatches": "Inget matchar",
@@ -1134,7 +1167,6 @@
       "discardChanges": "Släng ändringar?",
       "hasChangesThatAreNot": "{{name}} har ändringar som inte är sparade.",
       "discard": "Släng",
-      "readOnly": "{{path}} | skrivskyddad",
       "find": "Sök",
       "smallerText": "Mindre text",
       "biggerText": "Större text",
@@ -1152,14 +1184,17 @@
         "goTo": "Gå till {{path}}"
       },
       "fileRow": {
-        "moreActions": "Fler åtgärder",
         "moreFor": "Fler åtgärder för {{name}}"
       }
     },
     "permissionsDialog": {
       "permissions": "Behörigheter",
       "cancel": "Avbryt",
-      "apply": "Verkställ ({{octal}})"
+      "apply": "Verkställ ({{octal}})",
+      "others": "Övriga",
+      "read": "Läs",
+      "write": "Skriv",
+      "run": "Kör"
     },
     "previewView": {
       "couldNotOpenIt": "Kunde inte öppna den",
@@ -1183,14 +1218,20 @@
       "notShownForFolders": "Visas inte för mappar",
       "file": "Fil",
       "folder": "Mapp",
-      "link": "Länk"
+      "link": "Länk",
+      "counting": "Räknar...",
+      "unknown": "Okänd",
+      "sizeInBytes": "{{size}} ({{bytes}} byte)"
     },
     "register": {
       "fileManager": "Filhanterare",
       "files": "Filer",
       "browseEditAndMoveFiles": "Bläddra, redigera och flytta filer",
       "files2": "FILER",
-      "fileManagerAndTransfers": "Filhanterare och överföringar"
+      "fileManagerAndTransfers": "Filhanterare och överföringar",
+      "filesOver": "Filer över {{protocol}}",
+      "filesThroughTheServer": "Filer, via Termix-servern",
+      "needsAServer": "FTP, WebDAV och SMB fungerar via en Termix-server. Koppla en server för att öppna dessa filer."
     },
     "transfers": {
       "manager": {
@@ -1211,7 +1252,8 @@
         "paused": "Pausad",
         "done": "Klar",
         "failed": "Misslyckad",
-        "cancelled": "Avbruten"
+        "cancelled": "Avbruten",
+        "doneOf": "{{done}} av {{total}}"
       }
     },
     "trashView": {
@@ -1226,8 +1268,8 @@
       "close": "Stäng",
       "emptyTrash": "Töm papperskorgen",
       "trashIsEmpty": "Papperskorgen är tom",
-      "restore": "Återställ {{name}}",
-      "deleteForGood": "Ta bort {{name}} permanent"
+      "restore2": "Återställ",
+      "deleteForGood2": "Ta bort permanent"
     },
     "utils": {
       "fileUtils": {
@@ -1242,15 +1284,51 @@
     "actions": {
       "hasMoreThanFilesDownload": "{{name}} har fler än {{limit}} filer. Ladda ner mindre mappar."
     },
-    "downloadingToFilesOnMyIpad": "Laddar ner till Filer, På min iPad, Termix",
+    "downloadingToFilesOnMyIpad": "Nedladdningar hamnar i Filer, På min iPad, Termix",
     "size": "Storlek",
-    "date": "Datum"
+    "date": "Datum",
+    "deleting": "Tar bort",
+    "move": "Flytta",
+    "add": "Lägg till",
+    "uploadFiles": "Ladda upp filer",
+    "sortByName": "Sortera efter namn",
+    "sortBySize": "Sortera efter storlek",
+    "sortByDate": "Sortera efter datum",
+    "selectedCount": "{{count}} valda",
+    "places": {
+      "places": "Platser",
+      "home": "Hem",
+      "root": "Rot",
+      "usedBefore": "Använt tidigare"
+    },
+    "remoteSection": {
+      "security": "Kryptering",
+      "securityNone": "Ingen",
+      "securityExplicit": "Explicit TLS (FTPS)",
+      "securityImplicit": "Implicit TLS (FTPS)",
+      "useHttps": "Använd HTTPS",
+      "path": "Sökväg",
+      "pathHint": "Var WebDAV finns på servern. Lämna tomt för roten.",
+      "share": "Delad mapp",
+      "shareHint": "Lämna tomt för att lista alla delade mappar.",
+      "domain": "Domän",
+      "selfSigned": "Tillåt ett självsignerat certifikat",
+      "selfSignedHint": "Hoppa över certifikatkontrollen för denna värd",
+      "port": "Port",
+      "savedLogin": "Loggar in med sparade inloggningsuppgifter valda i webbappen.",
+      "noLogin": "Ingen inloggning krävs",
+      "username": "Användarnamn",
+      "password": "Lösenord",
+      "unchangedIfBlank": "Oförändrat om tomt",
+      "throughServer": "Termix-servern öppnar dessa filer, inte denna {{deviceWord}}."
+    }
   },
   "homepage": {
     "homepageCard": {
       "serviceLinks": "Tjänstelänkar",
       "openInHomepage": "Öppna i startsidan",
-      "thisWidgetOnlyShowsOn": "Denna widget visas bara på hela sidan."
+      "thisWidgetOnlyShowsOn": "Denna widget visas bara på hela sidan.",
+      "open": "Öppna"
     },
     "register": {
       "serviceLinks": "Tjänstelänkar",
@@ -1266,7 +1344,8 @@
         "noUrlSet": "Ingen URL inställd.",
         "couldNotLoadTheData": "Kunde inte ladda data.",
         "noPictureSet": "Ingen bild inställd.",
-        "badResponse": "felaktigt svar"
+        "badResponse": "felaktigt svar",
+        "feelsLike": "känns som {{feels}}°"
       },
       "services": "Tjänster",
       "service": "Tjänst",
@@ -1311,14 +1390,17 @@
       },
       "time": {
         "noDateSet": "Inget datum inställt.",
-        "timeIsUp": "Tiden är slut"
+        "timeIsUp": "Tiden är slut",
+        "days": "dagar",
+        "hours": "timmar",
+        "min": "min",
+        "sec": "sek"
       }
     }
   },
   "hostDefaults": {
     "couldNotSaveTheDefault": "Kunde inte spara standardvärdet",
     "couldNotResetTheDefault": "Kunde inte återställa standardvärdet",
-    "back": "Tillbaka",
     "hostDefaults": "Värdstandarder",
     "newHostsStartFromThese": "Nya värdar startar med dessa",
     "managedOnTheServer": "Hanteras på servern",
@@ -1360,7 +1442,9 @@
     "register": {
       "hostDefaults": "Värdstandarder",
       "portUserAndOptionsFor": "Port, användare och alternativ för nya värdar"
-    }
+    },
+    "defaults": "Standardinställningar",
+    "pluginSettings": "Inställningar för tillägg"
   },
   "hostMetrics": {
     "historyCard": {
@@ -1382,15 +1466,15 @@
     "register": {
       "enableMetrics": "Aktivera prestandamått",
       "cpuMemoryDiskAndNetwork": "CPU, minne, disk och nätverk via SSH",
-      "hostMetrics": "Värdprestandamått",
+      "hostMetrics": "Värdmetrics",
       "cpu": "CPU",
       "ram": "RAM",
       "metrics": "Prestandamått",
       "cpuMemoryDiskAndNetwork2": "CPU, minne, disk och nätverk"
     },
     "serverStats": {
-      "hostMetricsThis": "Värdprestandamått | denna {{deviceWord}}",
-      "hostMetrics": "Värdprestandamått",
+      "hostMetricsThis": "Värdmetrics | denna {{deviceWord}}",
+      "hostMetrics": "Värdmetrics",
       "ran": "Körde {{name}}",
       "loadingMetrics": "Laddar prestandamått...",
       "couldNotReadMetricsFrom": "Kunde inte läsa prestandamått från denna värd",
@@ -1454,16 +1538,17 @@
       },
       "portsWidget": {
         "listeningPorts": "Lyssnande portar",
-        "noListeningPorts": "Inga lyssnande portar"
+        "noListeningPorts": "Inga lyssnande portar",
+        "port": "Port",
+        "process": "Process"
       },
       "processesWidget": {
-        "sortBy": "Sortera efter {{label}}",
         "processes": "Processer",
         "running": "{{value}} körs | {{total}}",
         "noProcessData": "Ingen processdata",
         "cpu": "CPU %",
-        "mem": "MEM %",
-        "command": "KOMMANDO"
+        "mem": "Minne %",
+        "command": "Kommando"
       },
       "systemWidget": {
         "system": "System",
@@ -1550,7 +1635,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "Klar",
       "rejected": "Avvisad",
       "approvals": "Godkännanden",
       "nothingIsWaiting": "Inget väntar",
@@ -1579,7 +1663,7 @@
       "back": "Tillbaka",
       "actions": "Åtgärder",
       "noActionsForThisHost": "Inga åtgärder för denna värd",
-      "turnOnAPluginLike": "Aktivera ett tillägg som Docker eller Tjänster för denna värd på servern.",
+      "turnOnAPluginLike": "Aktivera något som Docker eller Tjänster för denna värd på servern.",
       "destructive": "Förstörande",
       "changes": "Ändringar",
       "theActionCouldNotRun": "Åtgärden kunde inte köras",
@@ -1602,14 +1686,18 @@
       "undo": "Ångra",
       "cancelled": "Avbruten",
       "itAlreadyFinished": "Den är redan klar",
-      "done": "Klar",
       "runHistory": "Körhistorik",
       "nothingHasRunYet": "Inget har körts ännu",
       "dryRun": "Testkörning",
       "cancel": "Avbryt",
       "couldNotLoadHistory": "Kunde inte ladda historik",
       "couldNotCancel": "Kunde inte avbryta",
-      "couldNotUndo": "Kunde inte ångra"
+      "couldNotUndo": "Kunde inte ångra",
+      "action": "Åtgärd",
+      "host": "Värd",
+      "result": "Resultat",
+      "when": "När",
+      "state": "Status"
     },
     "api": {
       "needsApproval": "Kräver godkännande",
@@ -1663,6 +1751,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "Användarnamn",
+      "usernameOptional": "Användarnamn (valfritt)",
       "password": "Lösenord",
       "unchangedIfBlank": "Oförändrad om tomt",
       "port": "Port",
@@ -1706,7 +1796,6 @@
       "alt": "Alt",
       "shift": "Shift",
       "win": "Win",
-      "done": "Klar",
       "keyboard": "Tangentbord",
       "esc": "Esc",
       "tab": "Tab",
@@ -1717,13 +1806,12 @@
       "enter": "Enter",
       "fn": "Fn",
       "settings": "Inställningar",
-      "remoteSettings": "Fjärrinställningar",
+      "remoteSettings": "Inställningar för fjärrskrivbord",
       "mouseMode": "Musläge",
       "touch": "Pekskärm",
       "trackpad": "Spårplatta",
       "tapWhereYouWantTo": "Tryck där du vill klicka. Håll in för högerklick, dra för att dra.",
       "dragToMoveThePointer": "Dra för att flytta markören. Tryck för att klicka, tryck med två fingrar för högerklick, tryck och dra för att dra.",
-      "zoomXPinchAnywhereTo": "Zoom: {{value}}x. Nyp var som helst för att zooma",
       "reset": "Återställ",
       "cancel": "Avbryt",
       "connect": "Anslut",
@@ -1735,12 +1823,25 @@
       "upArrow": "Upppiltangent",
       "downArrow": "Nedpiltangent",
       "rightArrow": "Högerpil",
-      "rdpSignIn": "RDP-inloggning"
+      "rdpSignIn": "RDP-inloggning",
+      "hideKeyboard": "Dölj tangentbord",
+      "pgUp": "PgUp",
+      "pgDn": "PgDn",
+      "cad": "CAD",
+      "ctrlAltDel": "Ctrl+Alt+Del",
+      "pressWin": "Tryck på Win-tangenten",
+      "leftButtonKey": "L",
+      "middleButtonKey": "M",
+      "rightButtonKey": "R",
+      "leftButton": "Håll inne vänster musknapp",
+      "middleButton": "Håll inne mittenmusknapp",
+      "rightButton": "Håll inne höger musknapp",
+      "zoom": "Zoom: {{value}}x",
+      "pinchToZoom": "Nyp var som helst för att zooma"
     },
     "theRemoteDesktopDropped": "Fjärrskrivbordet har kopplats bort",
     "theyWillNotBeSaved": "{{errorMessage}} De sparas inte.",
     "enterCredentialsForTheyWill": "Ange inloggningsuppgifter för {{title}}. De sparas inte.",
-    "connecting": "Ansluter",
     "connectionFailed": "Anslutningen misslyckades",
     "disconnected": "Kopplad bort",
     "reconnect": "Anslut igen",
@@ -1755,7 +1856,8 @@
     "theRemoteRefusedTheSaved": "Fjärrsystemet avvisade de sparade inloggningsuppgifterna. Kontrollera RDP-inloggningen på den här värdens.",
     "remoteSessionFailed": "Fjärrsessionen misslyckades",
     "remoteSessionReturnedAnInvalid": "Fjärrsessionen returnerade ett ogiltigt meddelande",
-    "failedToLoadTheRemote": "Kunde inte ladda klienten för fjärrskrivbordet"
+    "failedToLoadTheRemote": "Kunde inte ladda klienten för fjärrskrivbordet",
+    "connectingTo": "Ansluter {{protocol}}"
   },
   "services": {
     "journalView": {
@@ -1768,7 +1870,9 @@
       "follow": "Följ",
       "nothingLogged": "Inget loggat",
       "tryAnotherLevel": "Prova en annan nivå.",
-      "couldNotReadTheJournal": "Kunde inte läsa loggen"
+      "couldNotReadTheJournal": "Kunde inte läsa loggen",
+      "level": "Nivå",
+      "following": "Följer loggen"
     },
     "register": {
       "services": "Tjänster",
@@ -1806,45 +1910,20 @@
       "mainPid": "Huvud-PID",
       "activeSince": "Aktiv sedan",
       "unitFile": "Enhetsfil",
-      "notSet": "[inte inställt]"
-    },
-    "backend": {
-      "relay": {
-        "notSignedIn": "Inte inloggad",
-        "followFailed": "Följning misslyckades",
-        "connectionFailed": "Anslutningen misslyckades"
-      }
+      "description": "Beskrivning",
+      "memory": "Minne",
+      "restarts": "Omgstarter",
+      "details": "Detaljer",
+      "status": "Status",
+      "stopName": "Stoppa {{name}}?",
+      "restartName": "Starta om {{name}}?"
     },
     "couldNotReadServices": "Kunde inte läsa tjänster",
     "services2": "Tjänster{{where}}",
     "title": "Tjänster",
-    "failedCount": "{{count}} misslyckade"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "Sessionsdelning",
-      "shareLink": "Dela länk"
-    },
-    "shareSessionView": {
-      "canWatch": "Kan titta",
-      "canType": "Kan skriva",
-      "n1Hour": "1 timme",
-      "n8Hours": "8 timmar",
-      "n1Day": "1 dag",
-      "n7Days": "7 dagar",
-      "never": "Aldrig",
-      "shareSession": "Dela session",
-      "anyoneWithTheLinkCan": "Vem som helst med länken kan öppna denna terminal medan den är aktiv. Du kan återkalla länkar i Termix.",
-      "peopleWithTheLink": "Personer med länken",
-      "expiresAfter": "Utlöper efter",
-      "link": "Länk",
-      "copy": "Kopiera",
-      "share": "Dela",
-      "makeLink": "Skapa länk",
-      "theServerGaveNoLink": "Servern gav ingen länk",
-      "couldNotMakeALink": "Kunde inte skapa en länk",
-      "linkCopied": "Länk kopierad"
-    }
+    "failedCount": "{{count}} misslyckade",
+    "refresh": "Uppdatera",
+    "filter": "Filter"
   },
   "snippets": {
     "group": {
@@ -1857,7 +1936,6 @@
     },
     "register": {
       "snippets": "Snippets",
-      "snippets2": "SNIPPETS",
       "savedCommandsToRunOn": "Sparade kommandon att köra på valfri host"
     },
     "runHosts": {
@@ -1878,7 +1956,9 @@
       "runOn_one": "Kör {{name}} på {{count}} host?",
       "runOn_other": "Kör {{name}} på {{count}} hosts?",
       "hostsPicked_one": "{{count}} host vald",
-      "hostsPicked_other": "{{count}} hosts valda"
+      "hostsPicked_other": "{{count}} hosts valda",
+      "phone": "Telefon",
+      "server": "Server"
     },
     "snippetsBar": {
       "searchSnippets": "Sök i snippets",
@@ -1889,11 +1969,13 @@
       "addSnippetsInSettingsSnippets": "Lägg till snippets i Inställningar, Snippets",
       "run": "Kör",
       "insertWithoutRunning": "Infoga utan att köra",
-      "copy": "Kopiera"
+      "copy": "Kopiera",
+      "copied": "Kopierad"
     },
     "snippetsCard": {
       "snippets": "Snippets",
-      "run": "Kör {{name}}"
+      "run": "Kör {{name}}",
+      "all": "Alla"
     },
     "snippetTransferSheet": {
       "thereAreNoSnippetsTo": "Det finns inga snippets att exportera",
@@ -1928,33 +2010,8 @@
       "thatIsNotAValid": "Det är inte en giltig JSON-fil",
       "theFileNeedsASnippets": "Filen behöver en lista på snippets eller mappar",
       "snippetNameAndContentAre": "Snippet {{value}}: namn och innehåll krävs",
-      "folder": "Mapp {{name}}: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "Laddar Tailscale-enheter…",
-      "searchTailscaleDevices": "Sök i Tailscale-enheter…",
-      "searchTailscaleDevices2": "Sök Tailscale-enheter",
-      "clearDeviceSearch": "Rensa enhetssökning",
-      "refreshTailscaleDevices": "Uppdatera Tailscale-enheter",
-      "device": "Enhet",
-      "noTailnetAddress": "Ingen tailnet-adress",
-      "tailscaleDevice": "Tailscale-enhet",
-      "tailscaleDevices": "Tailscale-enheter",
-      "addAHostThatConnects": "Lägg till en värd som ansluter via Tailscale SSH.",
-      "username": "Användarnamn",
-      "sshUsernameFor": "SSH-användarnamn för {{value}}",
-      "addHost": "Lägg till värd",
-      "noTailscaleDevicesMatchYour": "Inga Tailscale-enheter matchar din sökning.",
-      "noTailscaleDevicesFound": "Inga Tailscale-enheter hittades.",
-      "noTailscaleApiKeyIs": "Ingen Tailscale API-nyckel är konfigurerad på denna server. Be en administratör att lägga till en.",
-      "youDoNotHavePermission": "Du har inte behörighet att lista Tailscale-enheter.",
-      "couldNotLoadTailscaleDevices": "Kunde inte ladda Tailscale-enheter. Uppdatera för att försöka igen.",
-      "tailscaleIsUnavailableOnThis": "Tailscale är inte tillgängligt på denna server."
+      "folder": "Mapp {{name}}: {{value}}",
+      "summary": "{{imported}} tillagda, {{updated}} uppdaterade, {{skipped}} ignorerade, {{failed}} misslyckade"
     }
   },
   "terminal": {
@@ -1989,7 +2046,10 @@
         "typeWithoutRunning": "Skriv utan att köra",
         "copy": "Kopiera",
         "delete": "Ta bort",
-        "historyCleared": "Historik rensad"
+        "couldNotClear": "Kunde inte rensa historiken",
+        "couldNotDelete": "Kunde inte ta bort kommandot",
+        "historyCleared": "Historik rensad",
+        "copied": "Kopierad"
       },
       "suggestionStrip": {
         "use": "Använd {{command}}"
@@ -2036,16 +2096,14 @@
       "removeVariable": "Ta bort variabel",
       "addVariable": "Lägg till variabel"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "TANGENTBORD"
-      }
-    },
     "keys": {
       "edit": {
         "row": "Rad",
         "keys": "Tangenter",
         "sendsAKeyCode": "Skickar en tangentkod",
+        "key": "Nyckel {{name}}",
+        "types": "Typer {{text}}",
+        "runs": "Körningar {{text}}",
         "stickyModifier": "Klistrig modifierare",
         "appAction": "Appåtgärd",
         "tmuxPrefixThen": "tmux-prefix, sedan {{value}}"
@@ -2062,9 +2120,10 @@
       "keyLayoutEditor": {
         "ctrl": "Ctrl+{{value}}",
         "cancel": "Avbryt",
-        "remove": "Ta bort {{what}}?",
         "remove2": "Ta bort",
         "dragToReorder": "Dra för att ändra ordning",
+        "moveUp": "Flytta upp",
+        "moveDown": "Flytta ner",
         "rowName": "Radnamn",
         "groupName": "Gruppnamn",
         "add": "Lägg till",
@@ -2088,7 +2147,19 @@
         "letter": "Bokstav",
         "command": "Kommando",
         "text": "Text",
-        "resetToDefault": "Återställ till standard"
+        "resetToDefault": "Återställ till standard",
+        "removeRow": "Ta bort raden {{name}}?",
+        "removeGroup": "Ta bort gruppen {{name}}?",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "Modifierare",
+          "ctrl": "Ctrl",
+          "actions": "Åtgärder",
+          "function": "Funktion",
+          "keys": "Tangenter",
+          "symbols": "Symboler",
+          "other": "Övrigt"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "Ändra tangenter i Inställningar, Tangentbord"
@@ -2150,10 +2221,27 @@
       "asksNoMoreOnThis": "Frågar inte längre på denna {{deviceWord}}. Stäng av det i värdens flik Terminal.",
       "notNow": "Inte nu"
     },
+    "agentKeySheet": {
+      "title": "Tillåt användning av din SSH-nyckel?",
+      "description": "{{host}} vill signera med nyckeln du vidarebefordrade till den.",
+      "key": "Nyckel",
+      "usedFor": "Används för",
+      "login": "Loggar in som {{username}} på en annan server",
+      "hostKey": "Nyckel för den servern: {{key}}",
+      "data": "Signerar data för {{namespace}}",
+      "unknown": "Okänd, begäran kunde inte läsas",
+      "timeout_one": "Avvisat utan svar efter {{count}} sekund.",
+      "timeout_other": "Avvisat utan svar efter {{count}} sekunder.",
+      "waiting": "{{host}} vill använda din SSH-nyckel. Öppna dess terminal för att svara.",
+      "once": "Tillåt en gång",
+      "session": "Tillåt för denna session",
+      "sessionHint": "Frågar inte igen förrän sessionen avslutas.",
+      "refuse": "Avvisa"
+    },
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal och keepalive",
-      "history": "HISTORIK",
+      "history": "Historik",
       "find": "Sök",
       "tmuxWindows": "tmux-fönster",
       "connectionLog": "Anslutningslogg",
@@ -2165,7 +2253,10 @@
       "wholeWord": "Helt ord",
       "regularExpression": "Reguljärt uttryck",
       "find": "Sök",
-      "closeFind": "Stäng sök"
+      "closeFind": "Stäng sök",
+      "previous": "Föregående",
+      "next": "Nästa",
+      "hit": "{{index}} av {{total}}"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2200,7 +2291,8 @@
       "scrollToBottom": "Rulla till botten",
       "onlyWebLinksCanOpen": "Endast webblänkar kan öppnas från terminalen",
       "couldNotOpenLink": "Kunde inte öppna länken",
-      "copiedFromTheTerminal": "Kopierat från terminalen"
+      "copiedFromTheTerminal": "Kopierat från terminalen",
+      "copied": "Kopierat"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2236,7 +2328,9 @@
     "theServerSessionEndedThis": "Serverns session avslutades. Detta är ett nytt skal.",
     "termixWasClosedSoThe": "Termix stängdes, så det gamla skalet avslutades. Detta är ett nytt skal.",
     "theConnectionDroppedAndThe": "Anslutningen droppade och det gamla skalet avslutades. Detta är ett nytt skal.",
-    "disconnectedFrom": "Kopplad från {{hostName}}"
+    "disconnectedFrom": "Kopplad från {{hostName}}",
+    "tmuxNotInstalled": "tmux är inte installerat på denna värd",
+    "noTmuxWindows": "Inga tmux-fönster hittades"
   },
   "totp": {
     "register": {
@@ -2258,10 +2352,6 @@
       "wakeOnLanSentTo": "Wake-on-LAN skickat till {{name}}",
       "failedToSendWakeOn": "Misslyckades med att skicka Wake-on-LAN-paket",
       "noServer": "Ingen server"
-    },
-    "wakeCard": {
-      "wakeOnLan": "Wake on LAN",
-      "wake": "Starta {{value}}"
     }
   },
   "analytics": {
@@ -2278,9 +2368,7 @@
     "updateRequired": {
       "loadingVersionInformation": "Laddar versionsinformation…",
       "updateAvailable": "Uppdatering tillgänglig",
-      "newVersionAvailable": "Ny version tillgänglig",
       "aNewerVersionOfThe": "En nyare version av mobilappen är tillgänglig. Vissa funktioner kanske inte fungerar korrekt förrän du uppdaterar.",
-      "versionInformation": "Versionsinformation",
       "installed": "Installerad",
       "latest": "Senaste",
       "unknown": "Okänd",
@@ -2311,16 +2399,16 @@
       "keyPassphrase": "Nyckelns lösenfras"
     },
     "sSHAuthDialog": {
-      "sshAuthenticationRequired": "SSH-autentisering krävs",
+      "sshAuthenticationRequired": "SSH-inloggning krävs",
       "cancel": "Avbryt",
       "connect": "Anslut",
       "password": "Lösenord",
       "sshKey": "SSH-nyckel",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\nKlistra in din privata nyckel här...\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "Nyckelns lösenfras (valfritt)",
-      "keyboardInteractiveAuthIsNot": "Tangentbordsinteraktiv autentisering är inte tillgänglig. Ange inloggningsuppgifter direkt.",
-      "authenticationFailedPleaseReEnter": "Autentisering misslyckades. Ange dina inloggningsuppgifter igen.",
-      "connectionTimedOutPleaseTry": "Anslutningen timed out. Försök igen med dina inloggningsuppgifter."
+      "keyboardInteractiveAuthIsNot": "Den här värdens kan inte be om inloggning själv. Ange den här.",
+      "authenticationFailedPleaseReEnter": "Inloggningen misslyckades. Ange den igen.",
+      "connectionTimedOutPleaseTry": "Anslutningen löpte ut. Försök igen med dina inloggningsuppgifter."
     },
     "tailscaleCheckDialog": {
       "tailscaleSshCheck": "Tailscale SSH-kontroll",
@@ -2339,18 +2427,18 @@
       "password": "Lösenord",
       "pasteCode": "Klistra in kod",
       "passwordRequired": "Lösenord krävs",
-      "twoFactorAuthentication": "Tvåfaktorsautentisering",
+      "twoFactorAuthentication": "Tvåfaktorsinloggning",
       "enterYourPasswordToContinue": "Ange ditt lösenord för att fortsätta.",
       "enterThe6DigitCode": "Ange den 6-siffriga koden från din autentiseringsapp."
     },
     "warpgateDialog": {
-      "warpgateAuthentication": "Warpgate-autentisering",
-      "authenticateViaTheWarpgatePortal": "Autentisera via Warpgate-portalen och tryck sedan på Fortsätt.",
+      "warpgateAuthentication": "Warpgate-inloggning",
+      "authenticateViaTheWarpgatePortal": "Logga in på Warpgate-sidan och tryck sedan på Fortsätt.",
       "cancel": "Avbryt",
       "openBrowser": "Öppna webbläsare",
       "continue": "Fortsätt",
       "securityKey": "Säkerhetsnyckel",
-      "authUrl": "Autentiserings-URL",
+      "authUrl": "Inloggningssida",
       "copied": "Kopierad",
       "copy": "Kopiera",
       "urlCopied": "URL kopierad",
@@ -2370,7 +2458,8 @@
       },
       "alertsCard": {
         "notifications": "Aviseringar",
-        "seeAll": "Visa alla"
+        "seeAll": "Visa alla",
+        "unread": "{{count}} olästa"
       },
       "server": "Server",
       "openSessions": "Öppna sessioner",
@@ -2408,17 +2497,20 @@
         "hosts": "Värdar",
         "online": "Online",
         "offline": "Offline",
-        "logins": "Inloggningar"
+        "logins": "Inloggningar",
+        "updateAvailable": "Uppdatering tillgänglig",
+        "healthy": "Frisk",
+        "error": "Fel"
       },
       "sessionsCard": {
         "openSessions": "Öppna sessioner",
-        "connected": "Ansluten"
+        "connected": "Ansluten",
+        "all": "Alla"
       }
     },
     "resetHome": "Återställ startsidan?",
     "cardsGoBackToThe": "Kort återgår till standardordning och vilka kort som visas.",
     "reset": "Återställ",
-    "doneEditingHome": "Klar med redigering av startsidan",
     "editHome": "Redigera startsidan",
     "dragToReorder": "Dra {{title}} för att ändra ordning",
     "show": "Visa {{title}}",
@@ -2442,16 +2534,16 @@
       "none": "Ingen",
       "signsInWithInYour": "Loggar in med {{title}} i din webbläsare via din Termix-server. Anslut denna värd via servern.",
       "needsATermixServerLink": "{{title}} kräver en Termix-server. Länka en för att använda denna inloggning.",
-      "isOffOnThisServer": "{{title}} är inaktiverat på denna server. Denna värd behåller sina inloggningsinställningar."
+      "isOffOnThisServer": "{{title}} är inaktiverat på denna server. Denna värd behåller sina inloggningsinställningar.",
+      "sshCertificate": "SSH-certifikat",
+      "certificateProfile": "Certifikatprofil"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "Kunde inte ladda in anmälningsuppgifter",
       "deleted": "Tog bort \"{{name}}\"",
       "couldNotDeleteTheCredential": "Kunde inte ta bort anmälningsuppgiften",
       "credentials": "Anmälningsuppgifter",
-      "add": "Lägg till",
       "searchCredentials": "Sök bland anmälningsuppgifter",
-      "clearSearch": "Rensa sökning",
       "loadingCredentials": "Laddar anmälningsuppgifter...",
       "noCredentialsMatchYourSearch": "Inga anmälningsuppgifter matchar din sökning",
       "noCredentialsYet": "Inga anmälningsuppgifter ännu",
@@ -2460,10 +2552,10 @@
       "delete": "Ta bort",
       "deleteCredential": "Ta bort anmälningsuppgift",
       "willBePermanentlyDeletedHosts": "\"{{name}}\" kommer att tas bort permanent. Värdar som använder den förlorar sina sparade anmälningsuppgifter.",
-      "cancel": "Avbryt",
       "hostCount_one": "{{count}} värd",
       "hostCount_other": "{{count}} värdar",
-      "sshKey": "SSH-nyckel"
+      "sshKey": "SSH-nyckel",
+      "password": "Lösenord"
     },
     "credentials": {
       "credentialEditor": {
@@ -2552,12 +2644,13 @@
         "connectsWithTailscaleSshNo": "Ansluter med Tailscale SSH. Inget lösenord eller nyckel sparas.",
         "tailscaleIsNotOnFor": "Tailscale är inte aktiverat för {{value}}. Denna värd behåller sin Tailscale-inloggning.",
         "unchangedIfBlank": "Oförändrad om tom",
-        "noCredentialsYetTapThe": "Inga inloggningsuppgifter ännu. Tryck på nyckelikonen i Värdar för att lägga till en.",
+        "noCredentialsYetTapThe": "Inga inloggningsuppgifter ännu. Lägg till en under Mer, sedan Inloggningsuppgifter.",
         "useCredential": "Använd uppgift {{name}}",
         "sudoPassword": "Sudo-lösenord",
         "typedIntoSudoPromptsWhen": "Skrivs in i sudo-prompter när Terminal-sektionen aktiverar det",
         "notSet": "Ej inställt",
-        "thisServer": "den här servern"
+        "thisServer": "den här servern",
+        "lookedUpByTheServer": "Servern letar upp detta i ett hemlighetsbevarande verktyg"
       },
       "colorIconField": {
         "color": "Färg",
@@ -2601,9 +2694,16 @@
         "terminalFilesAndMore": "Terminal, filer och mer",
         "connectFrom": "Anslut från",
         "features": "Funktioner",
-        "otherProtocols": "Andra protokoll",
         "more": "Mer",
-        "theTestRunsFromThis": "Testet körs från den här {{deviceWord}}. Den här värdmaskinen ansluter via servern, så den kan fortfarande fungera när {{deviceWord}} inte kan nå den."
+        "theTestRunsFromThis": "Testet körs från den här {{deviceWord}}. Den här värdmaskinen ansluter via servern, så den kan fortfarande fungera när {{deviceWord}} inte kan nå den.",
+        "saveAndConnect": "Spara och anslut",
+        "delete": "Ta bort",
+        "fixProblems_one": "Åtgärda {{count}} problem",
+        "fixProblems_other": "Åtgärda {{count}} problem",
+        "test": "Testa",
+        "stopTest": "Stoppa testet",
+        "authentication": "Autentisering",
+        "sections": "Redigeraravsnitt"
       },
       "jumpHostsField": {
         "jumpHosts": "Jump hosts",
@@ -2656,7 +2756,7 @@
       "select": "Välj",
       "editHost": "Redigera värd",
       "copyAddress": "Kopiera adress",
-      "addSubHost": "Lägg till undervärd",
+      "addSubHost": "Lägg till underordnad värd",
       "cloneHost": "Klona värd",
       "deleteHost": "Ta bort värd",
       "connectThroughTheServer": "Anslut via servern",
@@ -2684,6 +2784,7 @@
     "couldNotPinTheHost": "Kunde inte fästa värd",
     "deleted": "Tog bort {{name}}",
     "failedToDeleteHost": "Misslyckades med att ta bort värd",
+    "copyName": "{{name}} (kopia)",
     "cloned": "Klonade {{name}}",
     "failedToCloneHost": "Misslyckades med att klona värd",
     "reorderWorksWithTheDefault": "Omordning fungerar med standard sorteringsordning och ingen sökning eller filter",
@@ -2699,7 +2800,6 @@
     "dragAHostByIts": "Dra en värd via dess grepp för att flytta den inom mappen.",
     "done": "Klar",
     "filterHosts": "Filtrera värdar",
-    "clearFilterText": "Rensa filtertext",
     "sortHosts": "Sortera värdar",
     "removeFilter": "Ta bort filtret {{value}}",
     "loadingHosts": "Laddar värdar…",
@@ -2708,16 +2808,13 @@
     "leaveItEmptyToTake": "Lämna tomt för att ta bort värdarna från mappar.",
     "folderLikeProdWeb": "Mapp, t.ex. Prod / Web",
     "move": "Flytta",
-    "hosts": "Värdar",
     "selectHosts": "Välj värdar",
     "reorderHosts": "Ändra ordning på värdar",
     "customizeList": "Anpassa lista",
     "chooseWhatEachHostRow": "Välj vad varje värdrad visar",
     "credentials2": "Inloggningsuppgifter",
-    "savedPasswordsAndKeys": "Sparade lösenord och nycklar",
-    "tailscaleDevices": "Tailscale-enheter",
     "refresh": "Uppdatera",
-    "rowDensityFollowsSettingsAppearance": "Radtätheten följer Inställningar, Utseende.",
+    "rowDensityFollowsSettingsAppearance": "Radtäthet följer Inställningar, Utseende.",
     "clearAllFilters": "Rensa alla filter",
     "tags": "Taggar",
     "stopSelecting": "Sluta välja",
@@ -2739,15 +2836,16 @@
     },
     "navigation": {
       "host": {
-        "open": "Öppna",
-        "moreActions": "Fler åtgärder",
         "opensTheTerminalHoldFor": "Öppnar terminalen. Håll in för mer.",
         "shared": "Delad",
         "drag": "Dra {{name}}",
+        "moveUp": "Flytta {{name}} upp",
+        "moveDown": "Flytta {{name}} ner",
         "showSubHosts_one": "Visa {{count}} underordnad värd för {{name}}",
         "showSubHosts_other": "Visa {{count}} underordnade värdar för {{name}}",
         "hideSubHosts_one": "Dölj {{count}} underordnad värd för {{name}}",
-        "hideSubHosts_other": "Dölj {{count}} underordnade värdar för {{name}}"
+        "hideSubHosts_other": "Dölj {{count}} underordnade värdar för {{name}}",
+        "menu": "Fler åtgärder för {{name}}"
       },
       "hostList": {
         "folderHosts": "Mapp {{name}}, {{total}} värdar"
@@ -2778,8 +2876,6 @@
       "thisHostSKeyChanged": "Värdens nyckel har ändrats",
       "trustThisHost": "Lita på denna värd?",
       "trust": "Lita på",
-      "stopTest": "Stoppa test",
-      "testConnection": "Testa anslutning",
       "connecting": "Ansluter..."
     },
     "useHostsData": {
@@ -2818,14 +2914,22 @@
     "movedOutOfFolders": "Flyttad ur mappar",
     "movedUnder": "Flyttad under {{value}}",
     "openTerminals": "Öppna terminaler",
-    "theHost": "värd"
+    "theHost": "värd",
+    "pin": "Fäst",
+    "unpin": "Lossa",
+    "pinnedDone": "Fäst",
+    "unpinnedDone": "Lossad",
+    "deletedDone": "Borttagen",
+    "filters": "Filter och taggar",
+    "scanAHostCode": "Skanna en värdkod",
+    "notAHostCode": "Det är inte en värdkod",
+    "filledFromALink": "Ifylld från en länk. Kontrollera innan du sparar",
+    "closeTheOpenFormFirst": "Stäng det öppna formuläret först, öppna sedan länken igen"
   },
   "link": {
     "accountSteps": {
-      "hidePassword": "Dölj lösenord",
-      "showPassword": "Visa lösenord",
       "enterAUsernameAndPassword": "Ange ett användarnamn och lösenord",
-      "useAtLeast6Characters": "Använd minst 6 tecken för lösenordet",
+      "passwordTooShort": "Använd minst {{min}} tecken för lösenordet",
       "thePasswordsDonTMatch": "Lösenorden matchar inte",
       "makeTheAdminAccount": "Skapa administratörskontot",
       "makeAnAccount": "Skapa ett konto",
@@ -2842,9 +2946,10 @@
       "enterTheResetCode": "Ange återställningskoden",
       "passwordChangedSignInWith": "Lösenordet har ändrats. Logga in med det nu",
       "resetPassword": "Återställ lösenord",
-      "enterYourUsernameTheServer": "Ange ditt användarnamn. Servern skriver en återställningskod till sina loggar.",
+      "enterYourUsernameTheServer": "Ange ditt användarnamn. Servern skickar en återställningskod till din e-postadress, eller skriver den till sina loggar om den inte kan skicka e-post.",
       "sendResetCode": "Skicka återställningskod",
       "enterThe6DigitCode": "Ange 6-siffriga koden från serverloggen.",
+      "enterTheMailedCode": "Om kontot har en e-postadress skickas en sexsiffrig kod dit. Annars kan en administratör hitta den i serverloggen.",
       "resetCode": "Återställ kod",
       "checkCode": "Kontrollera kod",
       "newPassword": "Nytt lösenord",
@@ -2861,7 +2966,6 @@
       "couldNotOpenTheSign": "Kunde inte öppna inloggningswebbläsaren",
       "couldNotOpenTheSign2": "Kunde inte öppna inloggningssidan",
       "certificateProblem": "Certifikatproblem",
-      "back": "Tillbaka",
       "signIn": "Logga in",
       "reload": "Ladda om",
       "finishSigningInInYour": "Slutför inloggningen i webbläsaren",
@@ -2912,7 +3016,7 @@
       "signIn": "Logga in",
       "forgotPassword": "Glömt lösenord?",
       "makeAnAccount": "Skapa ett konto",
-      "or": "ELLER",
+      "or": "eller",
       "continueWith": "Fortsätt med {{label}}",
       "signInWithAPasskey": "Logga in med en passkey eller säkerhetsnyckel",
       "opensYourServerAposS": "Öppnar serverns inloggningssida i webbläsaren. Face ID, fingeravtryck, NFC och USB-nycklar fungerar där. Kräver Termix 26.11.3 eller senare.",
@@ -2954,6 +3058,12 @@
       "couldNotOpenThatHost": "Kunde inte öppna den värden",
       "noHostWithIdOn": "Ingen värd med id {{hostId}} på {{account}}.",
       "isnTLinkedInThe": "{{value}} är inte länkad i appen än."
+    },
+    "hostLinks": {
+      "unreadable": "Kan inte läsa den länken",
+      "connectTo": "Vill du ansluta till {{name}}?",
+      "linkAsks": "En länk ber om att öppna {{protocol}} till {{target}}.",
+      "connect": "Anslut"
     }
   },
   "notifications": {
@@ -2992,12 +3102,8 @@
   },
   "palette": {
     "commandPalette": {
-      "searchHostsSnippetsActions": "Sök bland värdar, kommandon och åtgärder",
-      "clearSearch": "Rensa sökning",
       "nothingMatches": "Inga träffar",
-      "typeToSearch": "Skriv för att söka",
-      "findAHostToConnect": "Hitta en värd att ansluta till, ett kommando, en inställning eller en åtgärd.",
-      "suggested": "Föreslagen | {{value}}"
+      "typeToSearch": "Skriv för att söka"
     },
     "usePaletteItems": {
       "runIn": "Kör i {{title}}",
@@ -3015,7 +3121,8 @@
       "hosts": "Värdar",
       "snippets": "Kommandon",
       "actions": "Åtgärder",
-      "settings": "Inställningar"
+      "settings": "Inställningar",
+      "pages": "Sidor"
     }
   },
   "settings": {
@@ -3027,7 +3134,6 @@
       "failedToRevokeAllSessions": "Kunde inte återkalla alla sessioner",
       "activeSessions": "Aktiva sessioner",
       "signOutAllOtherSessions": "Logga ut från alla andra sessioner",
-      "loading": "Laddar…",
       "noActiveSessionsFound": "Inga aktiva sessioner hittades.",
       "unknownDevice": "Okänd enhet",
       "lastActive": "Senast aktiv {{lastActiveAt}}",
@@ -3038,7 +3144,6 @@
       "revoke": "Återkalla",
       "revokeAllSessions": "Återkalla alla sessioner?",
       "thisWillSignOutEvery": "Detta kommer att logga ut alla enheter. Du förblir inloggad på denna enhet.",
-      "cancel": "Avbryt",
       "revokeAll": "Återkalla alla"
     },
     "apiKeys": {
@@ -3050,7 +3155,6 @@
       "failedToDeleteApiKey": "Kunde inte ta bort API-nyckel",
       "apiKeys": "API-nycklar",
       "newApiKey": "Ny API-nyckel",
-      "loading": "Laddar…",
       "apiKeysAllowProgrammaticAccess": "API-nycklar möjliggör programmatisk åtkomst till Termix. Hemligheten visas bara en gång, så spara den säkert.",
       "noApiKeysYet": "Inga API-nycklar ännu",
       "created": "Skapad {{createdAt}}",
@@ -3063,15 +3167,17 @@
       "apiKeyCopied": "API-nyckel kopierad",
       "copy": "Kopiera",
       "done": "Klar",
-      "cancel": "Avbryt",
       "create": "Skapa",
       "name": "Namn *",
       "eGCiPipeline": "t.ex. CI-pipeline",
       "user": "Användare *",
       "noUsersAvailable": "Inga användare tillgängliga.",
-      "expiresAtOptional": "Utgångsdatum (valfritt)",
+      "expiresAtOptional": "Utgår (valfritt)",
       "yyyyMmDd": "ÅÅÅÅ/MM/DD",
-      "yearMonthDay": "År / Månad / Dag"
+      "yearMonthDay": "År / Månad / Dag",
+      "admin": "Administratör",
+      "never": "aldrig",
+      "notADate": "Det är inte ett datum"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Håll sessioner igång",
@@ -3087,7 +3193,6 @@
       "lowPowerMode": "Lågströmsläge",
       "batterySaver": "Batterisparläge",
       "isOnTermixChecksConnections": "{{value}} är på. Termix kontrollerar anslutningar mindre ofta och väntar längre mellan återanslutningsförsök.",
-      "backgroundSessions": "Bakgrundssessioner",
       "iosStopsAppsSoonAfter": "iOS stoppar appar strax efter att du lämnat dem, så sessioner kan inte köras i bakgrunden. De ansluter igen när du kommer tillbaka, och tmux eller screen tar upp där du slutade."
     },
     "controls": {
@@ -3107,9 +3212,6 @@
         "passwordChanged": "Lösenordet har ändrats",
         "couldNotChangeThePassword": "Kunde inte ändra lösenordet",
         "changePassword": "Ändra lösenord",
-        "enterYourCurrentPasswordThen": "Ange ditt nuvarande lösenord och välj sedan ett nytt.",
-        "cancel": "Avbryt",
-        "change": "Ändra",
         "currentPassword": "Nuvarande lösenord",
         "newPassword": "Nytt lösenord",
         "accountDeleted": "Kontot har raderats",
@@ -3124,7 +3226,8 @@
         "toReview": "{{count}} att granska",
         "synced": "Synkroniserad",
         "syncing": "Synkroniserar",
-        "offline": "Offline"
+        "offline": "Offline",
+        "openWebApp": "Öppna"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Dela anonyma användarstatistik",
@@ -3142,8 +3245,9 @@
         "installIdReset": "Installations-ID återställt"
       },
       "appearanceControls": {
-        "theme": "Tema",
         "accentColor": "Accentfärg",
+        "sameAsServer": "Samma som {{server}}",
+        "accentOfTheme": "forms",
         "textSize": "Textstorlek",
         "sizeOfTextAcrossThe": "Storlek på text i hela appen, inte i terminalen",
         "density": "Täthet",
@@ -3190,7 +3294,8 @@
         "newPin": "Ny PIN-kod",
         "chooseANew4Digit": "Välj en ny 4-siffrig PIN-kod.",
         "confirmNewPin": "Bekräfta ny PIN-kod",
-        "enterTheNewPinAgain": "Ange den nya PIN-koden igen."
+        "enterTheNewPinAgain": "Ange den nya PIN-koden igen.",
+        "setAPin": "Ställ in en PIN-kod"
       },
       "widgetsControl": {
         "homeScreenWidgets": "Startskärmswidgetar",
@@ -3205,6 +3310,16 @@
         "showSavedCommandsOnThe": "Visa sparade kommandon på startsidan",
         "showCommandPreview": "Visa förhandsgranskning av kommando",
         "showTheFirstLineOf": "Visa den första raden i varje kommando"
+      },
+      "systemControl": {
+        "liveActivity": "Live Activity",
+        "liveActivityHint": "Öppna sessioner och filöverföringar på låsskärmen och Dynamic Island",
+        "spotlight": "Värdar i sökningen",
+        "spotlightHint": "Hitta värdar efter namn, adress eller tagg i iPhone:s sökfunktion",
+        "namesWithLock": "Värdnamn när App-lås är på",
+        "namesWithLockHint": "När det är avstängt visas inte namnen på låsskärmen och värdarna visas inte i sökningen",
+        "runsWithoutAsking": "Genvägar kör det utan att fråga",
+        "askAgain": "Fråga igen"
       }
     },
     "fileSettings": {
@@ -3266,6 +3381,7 @@
       "credentials": "Inloggningsuppgifter",
       "snippets": "Kommandon",
       "size": "Storlek",
+      "unknown": "Okänd",
       "dataVersion": "Dataversion",
       "backup": "Säkerhetskopia",
       "aBackupFileHoldsYour": "En säkerhetskopieringsfil innehåller dina lösenord och nycklar, låsta med en lösenfras du väljer. Ingen kan öppna den utan den lösenfrasen.",
@@ -3292,29 +3408,28 @@
       "nothingHasBeenLogged": "Inget har loggats."
     },
     "plugins": {
-      "worksOnThis": "Fungerar på denna {{deviceWord}}",
-      "needsTheServer": "Kräver servern",
-      "notInTheApp": "Finns inte i appen",
-      "needsANewerVersionOf": "Kräver en nyare version av appen",
-      "updateThePluginOnThe": "Uppdatera pluginet på servern",
-      "inTheApp": "I appen",
-      "onThisServer": "På denna server",
-      "version": "Version",
-      "needsPluginApi": "Kräver plugin-API",
-      "thisAppHas": "Denna app har",
-      "note": "Obs",
-      "open": "Öppna",
-      "openFromAHostS": "Öppna {{name}} från en värdens meny.",
       "plugins": "Plugin",
-      "everything": "Allt",
-      "thisDeviceWorksWithNo": "Denna enhet fungerar utan server. Länka en server för att lägga till funktioner som kräver det.",
-      "pluginsOnAndHowEach": "Plugin på {{account}} och hur de visas i appen. Dra neråt för att kontrollera igen.",
-      "whatRunsOnThisAnd": "Vad som körs på denna {{deviceWord}} och vad som går via {{account}}.",
+      "managedOnTheWeb": "Tillägg installeras, uppdateras och stängs på eller av i webbappen.",
+      "community": "Community",
+      "noLongerMaintained": "Underhålls inte längre",
+      "frozenAll": "Termix-teamet arbetar inte längre med dessa tillägg. De kör fortfarande men får inga nya funktioner. Någon från communityt kan ta över ett av dem.",
+      "frozenOne": "Termix-teamet arbetar inte längre med detta tillägg. Det kör fortfarande men får inga nya funktioner.",
+      "newMaintainer": "Ny underhållare: {{developer}}",
+      "switchOnTheWeb": "En administratör kan byta till deras kopia i webbappen.",
+      "state": "Status",
+      "version": "Version",
+      "open": "Öppna",
+      "openPage": "Öppna {{page}}",
+      "settings": "Inställningar",
+      "openFromAHostS": "Öppna det från en värdens meny.",
+      "noPageInTheApp": "Detta tillägg har ingen sida för appen.",
+      "noServerLinked": "Ingen server länkad",
+      "pluginsComeFromAServer": "Tillägg kommer från en Termix-server. Länka en för att se dess tillägg här.",
+      "noPlugins": "Inga tillägg",
+      "addSomeOnTheWeb": "Ingen har lagt till ett tillägg till {{account}} ännu.",
       "noPluginList": "Ingen pluginlista",
       "theServerDidNotSend": "Servern skickade inte sina plugin. Dra neråt för att försöka igen.",
-      "serversOlderThan29": "Servrar äldre än 2.9 har alla funktioner inbyggda.",
-      "nothingToShow": "Inget att visa",
-      "notSentByThisServer": "Inte skickat av denna server"
+      "serversOlderThan29": "Servrar äldre än 2.9 har alla funktioner inbyggda."
     },
     "restoreBackup": {
       "replaceLocalData": "Vill du ersätta de lokala datan?",
@@ -3345,7 +3460,7 @@
         "deleteServerAccount": "Ta bort serverkonto",
         "removeYourAccountFromThe": "Ta bort ditt konto från servern",
         "theme": "Tema",
-        "darkLightDraculaNordAnd": "Mörkt, ljust, Dracula, Nord och mer",
+        "systemDarkLightPresets": "forms",
         "accentColor": "Accentfärg",
         "textSize": "Textstorlek",
         "sizeOfTextAcrossThe": "Storlek på text i hela appen",
@@ -3367,7 +3482,7 @@
         "backgroundSessions": "Bakgrundssessioner",
         "whatHappensToOpenSessions": "Vad som händer med öppna sessioner när du lämnar appen",
         "serverAlerts": "Serveraviseringar",
-        "alertsFromTheAlertsPlugin": "Aviseringar från Alerts-pluginet på din server",
+        "alertsFromTheAlertsPlugin": "Varningar från din server",
         "whatStaysOnThis": "Vad som stannar kvar på den här {{deviceWord}}",
         "hostsCredentialsAndSnippetsAre": "Värdar, inloggningsuppgifter och kommandon lagras krypterat här",
         "recentHosts": "Senaste värdarna",
@@ -3389,19 +3504,24 @@
         "logs": "Loggar",
         "latestLinesFromThisRun": "Senaste raderna från denna körning, för felrapporter",
         "pushNotifications": "Push-meddelanden",
-        "pushNotificationsDescription": "Varningar från dina servrar på denna telefon"
+        "pushNotificationsDescription": "Varningar från dina servrar på denna telefon",
+        "keepScreenOn": "Håll skärmen på",
+        "keepScreenOnDescription": "När en session är öppen. Använder mer batteri",
+        "outsideTheApp": "Utanför appen",
+        "outsideTheAppHint": "Live Activity, sökning och Genvägar",
+        "webApp": "Webbapp",
+        "webAppHint": "Användare, varningsregler, plugins och serverinställningar"
       },
       "sections": {
         "accountsAndSync": "Konton och synkronisering",
         "thisDeviceLinkedServersAnd": "Den här enheten, länkade servrar och vad som synkroniseras",
-        "appearance": "Utseende",
         "themeAccentTextSizeAnd": "Språk, tema, accentfärg, textstorlek och täthet",
         "terminal": "Terminal",
         "fontColorsAndBackgroundSessions": "Typsnitt, färger och bakgrundssessioner",
         "keyboard": "Tangentbord",
         "keyRowsAndShortcuts": "Tangentraderna och genvägar",
         "security": "Säkerhet",
-        "appLockFaceIdAnd": "App-lås, Face ID och PIN-kod",
+        "appLockFaceIdAnd": "App-lås, Face ID och PIN",
         "notifications": "Aviseringar",
         "alertsFromYourServer": "Aviseringar från din server",
         "privacyAndUsageStatistics": "Integritet och användarstatistik",
@@ -3411,10 +3531,16 @@
         "backupAndData": "Säkerhetskopiering och data",
         "backUpRestoreImportAnd": "Säkerhetskopiera, återställ, importera och exportera",
         "aboutAndLogs": "Om och loggar",
-        "versionAndLogsForBug": "Version och loggar för felrapporter"
+        "versionAndLogsForBug": "Version och loggar för felrapporter",
+        "look": "Utseende"
+      },
+      "cards": {
+        "server": "Server",
+        "theme": "Tema",
+        "textAndLayout": "Text och layout",
+        "usage": "Användningsstatistik"
       }
     },
-    "settings": "Inställningar",
     "searchSettings": "Sök i inställningar",
     "noSettingsMatch": "Inga inställningar matchar.",
     "termixMobileV": "Termix Mobile v{{appVersion}}",
@@ -3429,7 +3555,6 @@
       "failedToSaveSnippet": "Kunde inte spara snippet",
       "snippetDeleted": "Snippet raderat",
       "failedToDeleteSnippet": "Kunde inte radera snippet",
-      "folderNameIsRequired": "Mappnamn krävs",
       "folderCreated": "Mapp skapad",
       "failedToCreateFolder": "Kunde inte skapa mapp",
       "folderDeleted": "Mapp raderad",
@@ -3439,9 +3564,7 @@
       "failedToSaveOrder": "Kunde inte spara ordning",
       "moveUp": "Flytta upp",
       "moveDown": "Flytta ner",
-      "runOnHosts": "Kör {{name}} på servrar",
       "copy": "Kopiera {{name}}",
-      "delete": "Ta bort {{name}}",
       "renameFolder": "Byt namn på mapp",
       "deleteFolder": "Ta bort mapp",
       "noSnippetsInThisFolder": "Inga snippets i den här mappen",
@@ -3449,7 +3572,6 @@
       "importAndExport": "Importera och exportera",
       "folder": "Mapp",
       "new": "Ny",
-      "loading": "Laddar…",
       "couldNotLoadSnippets": "Kunde inte ladda snippets",
       "checkTheConnectionToYour": "Kontrollera anslutningen till din server och försök igen.",
       "tryAgain": "Försök igen",
@@ -3469,7 +3591,6 @@
       "descriptionOptional": "Beskrivning (valfritt)",
       "shortDescription": "Kort beskrivning",
       "folderOptional": "Mapp (valfritt)",
-      "selectFolder": "Välj mapp",
       "noFolder": "Ingen mapp",
       "targetHostsOptional": "Målserver (valfritt)",
       "none": "Ingen",
@@ -3484,11 +3605,13 @@
       "deleteThisCannotBeUndone": "Ta bort \"{{name}}\"? Detta kan inte ångras.",
       "renameFolder2": "Byt namn på mapp",
       "rename": "Byt namn",
-      "folderName": "Mappnamn",
       "eGSystem": "t.ex. System",
       "newFolder": "Ny mapp",
       "deleteFolder2": "Ta bort mapp",
-      "deleteSnippetsInThisFolder": "Ta bort \"{{name}}\"? Kodsnuttar i denna mapp blir okategoriserade."
+      "deleteSnippetsInThisFolder": "Ta bort \"{{name}}\"? Kodsnuttar i denna mapp blir okategoriserade.",
+      "details": "Detaljer",
+      "description": "Beskrivning",
+      "pickASnippet": "Välj ett kommando"
     },
     "sync": {
       "notYet": "Inte ännu",
@@ -3504,7 +3627,7 @@
       "syncNow": "Synkronisera nu",
       "fix": "Åtgärda",
       "thisServerReadsLiveAnd": "Denna server läser live och sparar ingen kopia på {{deviceWord}}.",
-      "turnOnTheSyncPlugin": "Aktivera Synkroniserings-tillägget på serverns Tilläggssida, och logga sedan in igen här för att behålla en kopia på den här {{deviceWord}}.",
+      "turnOnTheSyncPlugin": "Aktivera synkronisering på servern och logga in igen här för att behålla en kopia på denna {{deviceWord}}.",
       "whatSyncs": "Vad som synkroniseras",
       "turnedOffThatDataStays": "Avstängd, den här datan finns endast på den här {{deviceWord}}.",
       "conflicts": "Konflikter",
@@ -3514,16 +3637,14 @@
       "notSavedOnTheServer": "Inte sparad på servern",
       "theServerRefusedTheseChanges": "Servern avvisade dessa ändringar. De finns kvar på den här {{deviceWord}}.",
       "tryAgain": "Försök igen",
-      "proxy": "Proxy",
-      "onlyNeededWhenAReverse": "Endast nödvändigt när en omvänd proxy sitter framför servern.",
-      "unlink": "Koppla bort",
       "unlinkThisServer": "Koppla bort denna server",
       "minAgo": "för {{value}} min sedan",
       "signedOut": "Utloggad",
       "waitingToSync": "Väntar på synkronisering",
       "synced": "Synkroniserad",
       "syncing": "Synkroniserar",
-      "offline": "Offline"
+      "offline": "Offline",
+      "hoursAgo": "{{value}} h sedan"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3550,7 +3671,6 @@
         "brightWhite": "Ljus vit",
         "customTheme": "Anpassat tema",
         "colorsAsHexLike1e1e2e": "Färger som hex, t.ex. #1e1e2e.",
-        "cancel": "Avbryt",
         "save": "Spara",
         "isNotAHexColor": "{{label}} är inte en hex-färg"
       }
@@ -3569,9 +3689,8 @@
       "theme": "Tema",
       "custom": "Anpassad",
       "font": "Typsnitt",
-      "active": "Aktiv",
       "sizeAndSpacing": "Storlek och avstånd",
-      "pinchTheTerminalToChange": "Använd pinch-gesten på terminalen för att ändra storleken också. Stor text i dina {{deviceWord}}inställningar gör den större.",
+      "pinchTheTerminalToChange": "Använd pinch-geste på terminalen för att ändra storleken också. Stor text i dina {{deviceWord}}-inställningar gör den större.",
       "custom2": "Anpassad {{fontSize}}",
       "lineHeight": "Radavstånd",
       "letterSpacing": "Teckenavstånd",
@@ -3595,12 +3714,11 @@
       "resetToDefault": "Återställ till standard",
       "fontSize": "Teckenstorlek",
       "aSizeFromTo": "En storlek från {{MIN_FONT_SIZE}} till {{MAX_FONT_SIZE}}.",
-      "cancel": "Avbryt",
       "apply": "Verkställ",
       "resetTerminalSettings": "Återställ terminalinställningar?",
       "themeFontSizeCursorBell": "Tema, typsnitt, storlek, markör, klocka och resten återgår till standardvärdena.",
       "reset": "Återställ",
-      "followsAppTheme": "Följer appens tema"
+      "followsAppTheme": "App-tema"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "Kunde inte starta 2FA-inställning",
@@ -3612,7 +3730,6 @@
       "secretCopied": "Hemlighet kopierad",
       "backupCodesCopied": "Reservkoder kopierade",
       "twoFactorAuthentication": "Tvåfaktorsautentisering",
-      "loading": "Laddar…",
       "scanThisQrCodeWith": "Skanna denna QR-kod med din autentiseringsapp (Google Authenticator, Authy, etc.) och ange sedan 6-siffriga koden för att bekräfta.",
       "verifyAmpEnable": "Verifiera och aktivera",
       "cancel": "Avbryt",
@@ -3631,7 +3748,10 @@
       "disable": "Inaktivera",
       "yourPassword": "Ditt lösenord",
       "n2faIsEnabled": "2FA är aktiverat",
-      "n2faIsNotEnabled": "2FA är inte aktiverat"
+      "n2faIsNotEnabled": "2FA är inte aktiverat",
+      "code": "Kod",
+      "copySecret": "Kopiera hemlighet",
+      "couldNotLoad": "Kunde inte kontrollera tvåfaktorsautentisering"
     },
     "language": {
       "label": "Språk",
@@ -3656,20 +3776,15 @@
       "uploadsStillGoing_other": "{{count}} uppladdningar pågår fortfarande. Om du lämnar stoppas de.",
       "filesSize_one": "{{count}} fil | {{size}}",
       "filesSize_other": "{{count}} filer | {{size}}",
-      "readingWhatWasShared": "Läser vad som delats"
+      "readingWhatWasShared": "Läser vad som delats",
+      "andMore": "och {{count}} till"
     }
   },
   "shell": {
     "appHeader": {
-      "error": "Fel",
-      "worksWithoutAServer": "Fungerar utan en server",
       "accountSwitch": "Konto {{account}}, byt",
-      "search": "Sök",
       "notificationsUnread": "Aviseringar, {{unread}} olästa",
-      "notifications": "Aviseringar",
-      "signedIn": "Inloggad",
-      "signedOut": "Utloggad",
-      "copyOnThis": "Kopiera till denna {{deviceWord}}"
+      "notifications": "Aviseringar"
     },
     "bottomBar": {
       "home": "Hem",
@@ -3679,15 +3794,51 @@
       "settings": "Inställningar",
       "open": "{{label}}, {{count}} öppna"
     },
-    "sideBar": {
-      "open": "{{label}}, {{count}} öppna"
+    "search": "Hitta något",
+    "sidebar": {
+      "pages": "Sidor",
+      "pinnedPages": "Fästade sidor",
+      "allHosts": "Alla värdar",
+      "addHost": "Lägg till värd",
+      "noFolder": "Ingen mapp",
+      "hide": "Dölj sidopanelen",
+      "show": "Visa sidopanelen",
+      "close": "Stäng {{title}}",
+      "hideUnder": "Dölj värdarna under {{host}}",
+      "showUnder": "Visa värdarna under {{host}}",
+      "online": "online",
+      "offline": "offline",
+      "unknown": "inte kontrollerad"
+    },
+    "status": {
+      "idle": "Inte ansluten än",
+      "connecting": "Ansluter",
+      "connected": "Ansluten",
+      "connectedDelay": "Ansluten, {{ms}} ms",
+      "reconnecting": "Återansluter",
+      "offline": "Offline",
+      "failed": "Misslyckades",
+      "closed": "Stängd",
+      "files_one": "{{count}} fil",
+      "files_other": "{{count}} filer",
+      "transfersFailed_one": "{{count}} överföring misslyckades",
+      "transfersFailed_other": "{{count}} överföringar misslyckades",
+      "connections_one": "{{count}} ansluten",
+      "connections_other": "{{count}} anslutna",
+      "tunnels_one": "{{count}} tunnel aktiv",
+      "tunnels_other": "{{count}} tunnlar aktiva",
+      "disconnect": "Koppla från {{name}}",
+      "stopTunnel": "Stoppa tunneln på {{name}}",
+      "stopTransfers": "Stoppa överföringarna på {{name}}",
+      "clearFailed": "Rensa misslyckade överföringar",
+      "copyAddress": "Kopiera adress",
+      "disconnectHost": "Koppla från"
     }
   },
   "tools": {
     "hostPicker": {
       "pickAHost": "Välj en värd",
       "searchHosts": "Sök bland värdar",
-      "clearSearch": "Rensa sökning",
       "noHostsMatch": "Inga värdar matchar",
       "noHostsCanUseThis": "Inga värdar kan använda detta",
       "turnItOnForA": "Aktivera det för en värd i värdredigeraren."
@@ -3695,9 +3846,18 @@
     "noToolsHereYet": "Inga verktyg här ännu",
     "onAHost": "På en värd",
     "saved": "Sparade",
-    "fromYourServer": "Från din server"
+    "fromYourServer": "Från din server",
+    "pinToSidebar": "Fäst i sidofältet",
+    "unpinFromSidebar": "Lossa från sidofältet"
   },
   "ui": {
+    "longRows": {
+      "more_one": "Visa {{count}} till",
+      "more_other": "Visa {{count}} till"
+    },
+    "spinner": {
+      "loading": "Laddar"
+    },
     "confirm": {
       "cancel": "Avbryt",
       "delete": "Ta bort",
@@ -3705,9 +3865,6 @@
     },
     "contextMenu": {
       "closeMenu": "Stäng meny"
-    },
-    "inlineView": {
-      "back": "Tillbaka"
     },
     "listRow": {
       "moreActions": "Fler åtgärder"
@@ -3720,10 +3877,30 @@
       "close": "Stäng"
     },
     "promptSheet": {
-      "cancel": "Avbryt"
+      "cancel": "Avbryt",
+      "save": "Spara"
     },
     "sheet": {
       "close": "Stäng"
+    },
+    "advanced": {
+      "title": "Avancerat"
+    },
+    "docsLink": {
+      "docs": "Dokumentation"
+    },
+    "input": {
+      "search": "Sök",
+      "clear": "Rensa",
+      "showPassword": "Visa lösenord",
+      "hidePassword": "Dölj lösenord"
+    },
+    "select": {
+      "choose": "Välj",
+      "noMatches": "Inga träffar"
+    },
+    "viewHeader": {
+      "back": "Tillbaka"
     }
   },
   "utils": {
@@ -3732,10 +3909,14 @@
       "thatPassphraseDoesnTOpen": "Den lösenfrasen öppnar inte den här nyckeln.",
       "thisDoesnTLookLike": "Detta ser inte ut som en privat nyckel.",
       "loadedAndChangedItTo": "Laddade {{name}} och konverterade den till OpenSSH-format",
-      "loadedItNeedsItsPassphrase": "Laddade {{name}}. Den behöver sin lösenfras för att ansluta"
+      "loadedItNeedsItsPassphrase": "Laddade {{name}}. Den behöver sin lösenfras för att ansluta",
+      "loaded": "{{name}} laddad"
     },
     "ago": {
-      "justNow": "just nu"
+      "justNow": "just nu",
+      "minutesAgo": "{{value}} min sedan",
+      "hoursAgo": "{{value}} h sedan",
+      "daysAgo": "{{value}} d sedan"
     }
   },
   "widgets": {
@@ -3749,14 +3930,23 @@
       "loadingHosts": "Laddar värdar…",
       "noHostsAvailable": "Inga värdar tillgängliga",
       "addAHostInTermix": "Lägg till en värd i Termix för att köra kodsnuttar från startsidan.",
-      "lastUsed": "Senast använd",
-      "failedToRunSnippet": "Misslyckades med att köra kodsnutt"
+      "lastUsed": "Senast använd"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "Den kodsnutten finns inte längre.",
       "couldNotOpenThatSnippet": "Kunde inte öppna den kodsnutten.",
       "thatHostNoLongerExists": "Den värd finns inte längre.",
       "couldNotOpenThatHost": "Kunde inte öppna den värd."
+    },
+    "systemRequests": {
+      "title": "Kör \"{{name}}\"?",
+      "description": "En genväg vill köra det på {{host}}.",
+      "runOnce": "Kör en gång",
+      "always": "Kör alltid detta kommando",
+      "alwaysHint": "Genvägar frågar inte igen förrän kommandot ändras. Ångra i Inställningar, Utseende.",
+      "dontRun": "Kör inte",
+      "notAllowed": "Det fick inte köras.",
+      "asksForValues": "Detta kommando frågar efter värden. Kör det i Termix istället."
     }
   },
   "app": {
@@ -3862,12 +4052,51 @@
       "denied": "Aviseringar är avstängda för Termix. Aktivera dem i telefonens inställningar.",
       "openSettings": "Öppna inställningar",
       "outdated": "Denna server kräver Alerts 1.4.0 eller senare för push-meddelanden. Be en administratör att uppdatera tillägget.",
-      "unavailable": "Logga in på denna server och aktivera tillägget Alerts för att få aviseringar.",
+      "unavailable": "Logga in på denna server och se till att varningar är aktiverade för att få notiser.",
       "error": "Kunde inte nå servern. Termix försöker igen nästa gång appen öppnas.",
       "notInThisBuild": "Den här versionen kan inte visa aviseringar.",
       "noServers": "Länka en server för att få dess varningar här.",
       "pushHint": "Varningar skickas via Expo och Apple eller Google, med deras titel och text. Välj vilka som ska skickas i Alerts-reglerna på servern.",
       "pollHint": "Den här versionen har inga Google-tjänster, så Termix kontrollerar efter nya varningar i bakgrunden, ungefär var 15:e minut."
+    }
+  },
+  "sessionRecording": {
+    "title": "Inspelningar",
+    "description": "Titta på inspelade sessioner från din server",
+    "types": {
+      "local": "Lokal terminal",
+      "serial": "Serial"
+    },
+    "list": {
+      "noHost": "Ingen värd",
+      "live": "Live",
+      "onHold": "På pause",
+      "hostNotOnServer": "Denna värd finns inte på servern",
+      "retry": "Försök igen",
+      "noMatches": "Inga inspelningsmatcher",
+      "empty": "Inga inspelningar ännu",
+      "emptyHint": "Aktivera inspelning för en värd i dess inställningar i webbappen",
+      "search": "Sök efter värd, person eller typ",
+      "type": "Typ",
+      "anyType": "Alla typer",
+      "started": "Startad",
+      "anyTime": "Närsomhelst",
+      "lastDays_one": "Senaste dygnet",
+      "lastDays_other": "Senaste {{count}} dagarna",
+      "person": "Person",
+      "everyone": "Alla",
+      "mine": "Endast mina",
+      "more": "Visa mer",
+      "loadFailed": "Kunde inte ladda inspelningsfilerna"
+    },
+    "player": {
+      "loadFailed": "Kunde inte ladda denna inspelning",
+      "rustdesk": "RustDesk-inspelningar kan inte spelas upp på mobilen. Titta på den i webbappen",
+      "position": "Position",
+      "play": "Spela",
+      "pause": "Pausa",
+      "speed": "Hastighet {{value}}x",
+      "skipIdle": "Hoppa över inaktivitet"
     }
   }
 }

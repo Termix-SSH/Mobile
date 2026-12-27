@@ -18,6 +18,10 @@ export interface SettingsEnv {
   plugins: string[];
 }
 
+/** The cards a settings page splits into, besides the one named after it. */
+export type SettingsCardId =
+  "server" | "theme" | "text" | "widgets" | "system" | "usage";
+
 export interface SettingsSectionDef {
   id: SettingsSectionId;
   title: string;
@@ -40,6 +44,10 @@ export interface SettingsItemDef {
   icon: FeatureIcon;
   href?: string;
   Control?: ComponentType;
+  /** Which card of its page it sits in. */
+  card?: SettingsCardId;
+  /** The control draws its own card or cards. */
+  ownCard?: boolean;
   destructive?: boolean;
   when?: (env: SettingsEnv) => boolean;
 }

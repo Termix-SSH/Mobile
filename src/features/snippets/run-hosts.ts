@@ -148,7 +148,9 @@ export function accountBackend(accountId: string | null): RunBackend {
       const transport = phoneTransports.get(host.id);
       if (!transport?.openSession)
         throw new Error(tr("snippets.runHosts.thisCanTRunIt", { deviceWord }));
-      const session = await transport.openSession(toTerminalHostConfig(host));
+      const session = await transport.openSession(toTerminalHostConfig(host), {
+        askPassphrase: true,
+      });
       try {
         const res = await session.exec(command, { timeoutSecs: 60 });
         return {
@@ -156,6 +158,9 @@ export function accountBackend(accountId: string | null): RunBackend {
           stderr: utf8Decode(res.stderr),
           exitCode: res.exitCode,
         };
+      } catch (error) {
+        // It may have run already, so no other way may run it again.
+        return { stdout: "", stderr: message(error), exitCode: -1 };
       } finally {
         void session.close();
       }

@@ -2,14 +2,14 @@ import { useMemo } from "react";
 import { useRouter } from "expo-router";
 import * as Clipboard from "expo-clipboard";
 import {
-  FileText,
-  Link,
-  Plus,
-  Server,
-  Settings,
-  Users,
-  Zap,
-} from "lucide-react-native";
+  CodeSquareIcon,
+  LinkIcon,
+  PlusIcon,
+  ServerIcon,
+  GearIcon,
+  PeopleIcon,
+  ZapIcon,
+} from "@/ui/icons";
 import { useAppContext } from "@/contexts/AppContext";
 import { useTerminalSessions } from "@/contexts/TerminalSessionsContext";
 import { useActiveAccount } from "@/core/accounts";
@@ -36,10 +36,11 @@ import type { Snippet } from "@/types";
 import { toast } from "@/utils/toast";
 import type { PaletteItem } from "./search";
 import { openTab } from "@/screens/shell/navigate";
+import { TABS, tabHref } from "@/screens/shell/tabs";
 import { t } from "@/i18n";
 
 /**
- * Everything the palette can find: hosts, snippets, actions and settings.
+ * Everything the palette can find: hosts, snippets, pages, actions and settings.
  * `pickHost` asks for a host for tools that run on one.
  */
 export function usePaletteItems({
@@ -87,7 +88,7 @@ export function usePaletteItems({
       label: host.name || host.ip,
       detail: `${host.username ? `${host.username}@` : ""}${host.ip}`,
       keywords: [host.folder ?? "", ...(host.tags ?? [])],
-      icon: Server,
+      icon: ServerIcon,
       suggested: recentIds.has(host.id),
       run: () => {
         close();
@@ -108,7 +109,7 @@ export function usePaletteItems({
             ? t("palette.usePaletteItems.runIn", { title: terminal.title })
             : snippet.content,
         keywords: [snippet.content, snippet.folder ?? ""],
-        icon: FileText,
+        icon: CodeSquareIcon,
         run: () => {
           close();
           const handle = terminal ? sessionHandles.get(terminal.id) : null;
@@ -128,11 +129,24 @@ export function usePaletteItems({
       });
     }
 
+    // Settings has a group of its own below.
+    for (const tab of TABS) {
+      if (tab.name === "settings") continue;
+      items.push({
+        id: `page:${tab.name}`,
+        section: "pages",
+        label: tab.label,
+        icon: tab.icon,
+        suggested: true,
+        run: go(tabHref(tab.name)),
+      });
+    }
+
     items.push({
       id: "action:add-host",
       section: "actions",
       label: t("palette.usePaletteItems.addHost"),
-      icon: Plus,
+      icon: PlusIcon,
       suggested: true,
       run: () => {
         close();
@@ -145,7 +159,7 @@ export function usePaletteItems({
         section: "actions",
         label: t("palette.usePaletteItems.quickConnect"),
         detail: "user@host:port",
-        icon: Zap,
+        icon: ZapIcon,
         suggested: true,
         run: () => {
           close();
@@ -158,7 +172,7 @@ export function usePaletteItems({
         id: "action:switch-account",
         section: "actions",
         label: t("palette.usePaletteItems.switchAccount"),
-        icon: Users,
+        icon: PeopleIcon,
         run: () => {
           close();
           openAccountSwitcher();
@@ -168,7 +182,7 @@ export function usePaletteItems({
         id: "action:link-server",
         section: "actions",
         label: t("palette.usePaletteItems.linkAServer"),
-        icon: Link,
+        icon: LinkIcon,
         run: () => {
           close();
           openAuthFlow("server");
@@ -178,7 +192,7 @@ export function usePaletteItems({
     for (const tool of tools) {
       items.push({
         id: `tool:${tool.id}`,
-        section: "actions",
+        section: "pages",
         label: tool.label,
         detail: tool.description,
         icon: tool.icon,
@@ -190,7 +204,7 @@ export function usePaletteItems({
     for (const action of quick.actions) {
       items.push({
         id: `quick:${action.id}`,
-        section: "actions",
+        section: "pages",
         label: action.label,
         detail: t("palette.usePaletteItems.fromYourServer"),
         icon: action.icon,
@@ -206,7 +220,7 @@ export function usePaletteItems({
       section: "settings",
       label: t("palette.usePaletteItems.settings"),
       detail: t("palette.usePaletteItems.accountsAppearanceSecurity"),
-      icon: Settings,
+      icon: GearIcon,
       run: go("/(tabs)/settings"),
     });
     for (const { section, items: entries } of settingsGroups) {
@@ -228,7 +242,6 @@ export function usePaletteItems({
     }
     return items;
   }, [
-    account.kind,
     activeSessionId,
     canQuickConnect,
     close,

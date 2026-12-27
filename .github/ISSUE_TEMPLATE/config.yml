@@ -5,7 +5,7 @@ contact_links:
     about: Login, hosts, credentials, sharing, sync and the app itself. Not sure where it goes? File it there and it will be moved.
   - name: Questions and chat
     url: https://discord.gg/jVQGdvHDrf
-    about: Ask the community on Discord. Bugs and ideas belong in issues.
+    about: Ask the community on Discord. Bugs and feature requests belong in issues.
   - name: Business or priority support
     url: https://termix.site/contact
     about: For teams that need a faster response. Contact us to discuss terms.

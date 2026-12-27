@@ -20,6 +20,10 @@ import WidgetKit
 enum TermixWidgetBundle {
   static func main() {
     #if canImport(AppIntents)
+      if #available(iOSApplicationExtension 18.0, *) {
+        ControlBundle.main()
+        return
+      }
       if #available(iOSApplicationExtension 17.0, *) {
         ConfigurableBundle.main()
         return
@@ -41,6 +45,20 @@ enum TermixWidgetBundle {
       // variant only differs in forcing full-colour rendering.
       ModernSnippetsWidget()
       PowerWidget()
+      SessionActivityWidget()
+    }
+  }
+
+  /// iOS 18+: the same, with a button for Control Center.
+  @available(iOSApplicationExtension 18.0, *)
+  struct ControlBundle: WidgetBundle {
+    var body: some Widget {
+      ConfigurableQuickConnectWidget()
+      ConfigurableStatusWidget()
+      ModernSnippetsWidget()
+      PowerWidget()
+      SessionActivityWidget()
+      HostControl()
     }
   }
 #endif
@@ -51,5 +69,6 @@ struct LegacyBundle: WidgetBundle {
     QuickConnectWidget()
     StatusWidget()
     SnippetsWidget()
+    SessionActivityWidget()
   }
 }

@@ -1,36 +1,25 @@
 import { useEffect, useState, useMemo } from "react";
-import {
-  View,
-  ScrollView,
-  Pressable,
-  ActivityIndicator,
-  RefreshControl,
-} from "react-native";
-import {
-  X,
-  Plus,
-  Search,
-  KeyRound,
-  Lock,
-  Pencil,
-  Trash2,
-  ChevronRight,
-} from "lucide-react-native";
+import { RefreshControl, ScrollView } from "react-native";
+import { KeyIcon, LockIcon, PencilIcon, TrashIcon } from "@/ui/icons";
 import { Credential } from "@/types";
 import {
-  Text,
-  Input,
-  Button,
-  Sheet,
-  SheetRow,
+  ActionRow,
+  AddButton,
   EmptyState,
   InlineView,
+  ListRow,
+  LoadingState,
+  Pane,
+  SearchBox,
+  Text,
 } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { toast } from "@/utils/toast";
 import CredentialEditor from "@/screens/hosts/credentials/CredentialEditor";
+import { useDeleteCredential } from "@/screens/hosts/useDeleteCredential";
 import { useRepositories } from "@/core/data/hooks";
 import { t as tr } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 export default function CredentialListModal({
   visible,
@@ -41,18 +30,14 @@ export default function CredentialListModal({
 }) {
   const color = useThemeColor();
   const repos = useRepositories();
+  const remove = useDeleteCredential();
 
   const [credentials, setCredentials] = useState<Credential[]>([]);
   const [loading, setLoading] = useState(false);
   const [refreshing, setRefreshing] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-  const [sheetCredential, setSheetCredential] = useState<Credential | null>(
-    null,
-  );
   const [formCredential, setFormCredential] = useState<Credential | null>(null);
   const [formOpen, setFormOpen] = useState(false);
-  const [deleteTarget, setDeleteTarget] = useState<Credential | null>(null);
-  const [deleting, setDeleting] = useState(false);
 
   const load = async (isRefresh = false) => {
     if (isRefresh) setRefreshing(true);
@@ -61,7 +46,10 @@ export default function CredentialListModal({
       setCredentials(await repos.credentials.list());
     } catch (e: any) {
       toast.error(
-        e?.message || tr("hosts.credentialListModal.couldNotLoadCredentials"),
+        toUserMessage(
+          e,
+          tr("hosts.credentialListModal.couldNotLoadCredentials"),
+        ),
       );
     } finally {
       setLoading(false);
@@ -102,24 +90,8 @@ export default function CredentialListModal({
     setFormOpen(true);
   };
 
-  const handleDelete = async () => {
-    if (!deleteTarget) return;
-    setDeleting(true);
-    try {
-      await repos.credentials.remove(deleteTarget.id);
-      toast.success(
-        tr("hosts.credentialListModal.deleted", { name: deleteTarget.name }),
-      );
-      setDeleteTarget(null);
-    } catch (e: any) {
-      toast.error(
-        e?.message ||
-          tr("hosts.credentialListModal.couldNotDeleteTheCredential"),
-      );
-    } finally {
-      setDeleting(false);
-    }
-  };
+  const searching = !!searchQuery.trim();
+  const muted = color("fg-dim");
 
   return (
     <>
@@ -129,158 +101,101 @@ export default function CredentialListModal({
         title={tr("hosts.credentialListModal.credentials")}
         scroll={false}
         bare
-        actions={
-          <Button
-            variant="default"
-            size="sm"
-            onPress={openCreate}
-            icon={<Plus size={14} color={color("accent-brand")} />}
-          >
-            {tr("hosts.credentialListModal.add")}
-          </Button>
-        }
       >
-        {/* Search bar */}
-        <View className="border-b border-border px-3 py-2.5">
-          <Input
-            placeholder={tr("hosts.credentialListModal.searchCredentials")}
-            value={searchQuery}
-            onChangeText={setSearchQuery}
-            autoCapitalize="none"
-            autoCorrect={false}
-            leading={<Search size={15} color={color("muted-foreground")} />}
-            trailing={
-              searchQuery ? (
-                <Pressable
-                  accessibilityRole="button"
-                  accessibilityLabel={tr(
-                    "hosts.credentialListModal.clearSearch",
-                  )}
-                  onPress={() => setSearchQuery("")}
-                  hitSlop={8}
-                >
-                  <X size={15} color={color("muted-foreground")} />
-                </Pressable>
-              ) : undefined
-            }
-          />
-        </View>
+        <ActionRow fit>
+          <AddButton onPress={openCreate}>
+            {tr("hosts.credentialListModal.addCredential")}
+          </AddButton>
+          <Pane className="min-w-0 flex-1">
+            <SearchBox
+              placeholder={tr("hosts.credentialListModal.searchCredentials")}
+              value={searchQuery}
+              onChangeText={setSearchQuery}
+            />
+          </Pane>
+        </ActionRow>
 
-        {/* List */}
         {loading ? (
-          <View className="flex-1 items-center justify-center gap-3">
-            <ActivityIndicator color={color("accent-brand")} />
-            <Text className="text-sm text-muted-foreground">
-              {tr("hosts.credentialListModal.loadingCredentials")}
-            </Text>
-          </View>
+          <LoadingState
+            className="flex-1"
+            label={tr("hosts.credentialListModal.loadingCredentials")}
+          />
         ) : (
           <ScrollView
+            className="flex-1"
             refreshControl={
               <RefreshControl
                 refreshing={refreshing}
                 onRefresh={() => load(true)}
-                tintColor={color("muted-foreground")}
-                colors={[color("muted-foreground")]}
+                tintColor={muted}
+                colors={[muted]}
               />
             }
             keyboardShouldPersistTaps="handled"
           >
             {filtered.length === 0 ? (
               <EmptyState
-                icon={KeyRound}
+                icon={KeyIcon}
                 title={
-                  searchQuery.trim()
+                  searching
                     ? tr(
                         "hosts.credentialListModal.noCredentialsMatchYourSearch",
                       )
                     : tr("hosts.credentialListModal.noCredentialsYet")
                 }
-                action={
-                  !searchQuery.trim() ? (
-                    <Button variant="default" size="sm" onPress={openCreate}>
-                      {tr("hosts.credentialListModal.addCredential")}
-                    </Button>
-                  ) : undefined
-                }
               />
             ) : (
               filtered.map((c) => (
-                <CredentialRow
+                <ListRow
                   key={c.id}
-                  credential={c}
-                  onPress={() => setSheetCredential(c)}
-                  color={color}
+                  title={c.name}
+                  icon={
+                    c.authType === "key" ? (
+                      <KeyIcon color={muted} />
+                    ) : (
+                      <LockIcon color={muted} />
+                    )
+                  }
+                  meta={[
+                    c.authType === "key"
+                      ? tr("hosts.credentialListModal.sshKey")
+                      : tr("hosts.credentialListModal.password"),
+                    c.username,
+                    c.folder,
+                  ]
+                    .filter(Boolean)
+                    .join(" | ")}
+                  trailing={
+                    c.usageCount > 0 ? (
+                      <Text className="text-small text-fg-dim">
+                        {tr("hosts.credentialListModal.hostCount", {
+                          count: c.usageCount,
+                        })}
+                      </Text>
+                    ) : null
+                  }
+                  onPress={() => openEdit(c)}
+                  menu={[
+                    {
+                      id: "edit",
+                      label: tr("hosts.credentialListModal.edit"),
+                      icon: PencilIcon,
+                      onPress: () => openEdit(c),
+                    },
+                    {
+                      id: "delete",
+                      label: tr("hosts.credentialListModal.delete"),
+                      icon: TrashIcon,
+                      destructive: true,
+                      onPress: () => void remove(c),
+                    },
+                  ]}
                 />
               ))
             )}
           </ScrollView>
         )}
       </InlineView>
-
-      {/* Action bottom sheet */}
-      <Sheet
-        visible={sheetCredential !== null}
-        onClose={() => setSheetCredential(null)}
-        title={sheetCredential?.name}
-        description={
-          (sheetCredential?.authType === "key"
-            ? tr("hosts.credentialListModal.sshKey")
-            : "Password") +
-          (sheetCredential?.username ? ` | ${sheetCredential.username}` : "")
-        }
-      >
-        <SheetRow
-          icon={<Pencil size={18} color={color("foreground")} />}
-          label={tr("hosts.credentialListModal.edit")}
-          onPress={() => {
-            const c = sheetCredential!;
-            setSheetCredential(null);
-            openEdit(c);
-          }}
-        />
-        <SheetRow
-          icon={<Trash2 size={18} color={color("destructive")} />}
-          label={tr("hosts.credentialListModal.delete")}
-          destructive
-          onPress={() => {
-            setDeleteTarget(sheetCredential);
-            setSheetCredential(null);
-          }}
-        />
-      </Sheet>
-
-      {/* Delete confirmation */}
-      <Sheet
-        tone="destructive"
-        visible={deleteTarget !== null}
-        onClose={() => setDeleteTarget(null)}
-        title={tr("hosts.credentialListModal.deleteCredential")}
-        description={tr(
-          "hosts.credentialListModal.willBePermanentlyDeletedHosts",
-          { name: deleteTarget?.name },
-        )}
-        icon={<Trash2 size={16} color={color("destructive")} />}
-        footer={
-          <>
-            <Button
-              variant="muted"
-              size="sm"
-              onPress={() => setDeleteTarget(null)}
-            >
-              {tr("hosts.credentialListModal.cancel")}
-            </Button>
-            <Button
-              variant="destructive"
-              size="sm"
-              loading={deleting}
-              onPress={handleDelete}
-            >
-              {tr("hosts.credentialListModal.delete")}
-            </Button>
-          </>
-        }
-      />
 
       {/* Create / edit form stacked on top */}
       <CredentialEditor
@@ -293,52 +208,5 @@ export default function CredentialListModal({
         }}
       />
     </>
-  );
-}
-
-function CredentialRow({
-  credential: c,
-  onPress,
-  color,
-}: {
-  credential: Credential;
-  onPress: () => void;
-  color: (key: string) => string | undefined;
-}) {
-  const subtitle = [c.username, c.folder].filter(Boolean).join(" | ");
-
-  return (
-    <Pressable
-      onPress={onPress}
-      className="flex-row items-center gap-3 border-b border-border/60 px-4 py-3.5 active:bg-muted/40"
-    >
-      <View className="h-8 w-8 shrink-0 items-center justify-center border border-border bg-card">
-        {c.authType === "key" ? (
-          <KeyRound size={16} color={color("accent-brand")} />
-        ) : (
-          <Lock size={16} color={color("muted-foreground")} />
-        )}
-      </View>
-      <View className="min-w-0 flex-1">
-        <Text
-          weight="medium"
-          className="text-sm text-foreground"
-          numberOfLines={1}
-        >
-          {c.name}
-        </Text>
-        {subtitle ? (
-          <Text className="text-[11px] text-muted-foreground" numberOfLines={1}>
-            {subtitle}
-          </Text>
-        ) : null}
-      </View>
-      {c.usageCount > 0 ? (
-        <Text className="shrink-0 text-[10px] text-muted-foreground">
-          {tr("hosts.credentialListModal.hostCount", { count: c.usageCount })}
-        </Text>
-      ) : null}
-      <ChevronRight size={14} color={color("muted-foreground")} />
-    </Pressable>
   );
 }

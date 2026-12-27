@@ -5,15 +5,16 @@ import {
   useRef,
   useState,
 } from "react";
-import { ActivityIndicator, View } from "react-native";
+import { LoadingState, Surface } from "@/ui";
 import { Asset } from "expo-asset";
 import {
+  webFill,
   WebView,
   type WebViewHandle,
   type WebViewMessageEvent,
 } from "@/ui/web-view";
 import { LOCAL_PAGE_ORIGINS, stayOnLocalPage } from "@/utils/webview";
-import { useTheme, useUiColors } from "@/contexts/ThemeContext";
+import { useTheme, useThemeColor } from "@/contexts/ThemeContext";
 import { readLocalText } from "@/utils/localFile";
 import { languageFor } from "./language";
 
@@ -44,7 +45,8 @@ const page = (script: string, background: string) => `<!doctype html>
 export interface EditorHandle {
   /** The text as it is in the editor now. */
   getText: () => Promise<string>;
-  markSaved: () => void;
+  /** `text` is what was saved; anything typed since stays unsaved. */
+  markSaved: (text: string) => void;
   openSearch: () => void;
 }
 
@@ -55,14 +57,13 @@ export const EditorView = forwardRef<
     text: string;
     name: string;
     path: string;
-    readOnly?: boolean;
     fontSize: number;
     wrap: boolean;
     onDirty: (dirty: boolean) => void;
     onSave: () => void;
   }
->(({ text, name, path, readOnly, fontSize, wrap, onDirty, onSave }, ref) => {
-  const colors = useUiColors();
+>(({ text, name, path, fontSize, wrap, onDirty, onSave }, ref) => {
+  const color = useThemeColor();
   const { isDark } = useTheme();
   const web = useRef<WebViewHandle>(null);
   const [script, setScript] = useState<string | null>(null);
@@ -96,7 +97,7 @@ export const EditorView = forwardRef<
         waiting.current.push(resolve);
         send({ type: "getText" });
       }),
-    markSaved: () => send({ type: "markSaved" }),
+    markSaved: (saved) => send({ type: "markSaved", text: saved }),
     openSearch: () => send({ type: "search" }),
   }));
 
@@ -113,17 +114,16 @@ export const EditorView = forwardRef<
         type: "load",
         text,
         language: languageFor(name, path),
-        readOnly: !!readOnly,
         fontSize,
         wrap,
         theme: {
-          background: colors.background,
-          foreground: colors.text,
-          muted: colors.textMuted,
-          border: colors.border,
-          accent: colors.brand,
-          selection: colors.active,
-          gutter: colors.surface,
+          background: color("content"),
+          foreground: color("fg"),
+          muted: color("fg-dim"),
+          border: color("line"),
+          accent: color("accent"),
+          selection: color("hover"),
+          gutter: color("content"),
           dark: isDark,
         },
       });
@@ -139,9 +139,9 @@ export const EditorView = forwardRef<
 
   if (!script) {
     return (
-      <View className="flex-1 items-center justify-center bg-background">
-        <ActivityIndicator color={colors.textMuted} />
-      </View>
+      <Surface className="flex-1 items-center justify-center">
+        <LoadingState />
+      </Surface>
     );
   }
 
@@ -149,7 +149,7 @@ export const EditorView = forwardRef<
     <WebView
       ref={web}
       originWhitelist={LOCAL_PAGE_ORIGINS}
-      source={{ html: page(script, colors.background) }}
+      source={{ html: page(script, color("content")) }}
       onMessage={onMessage}
       javaScriptEnabled
       domStorageEnabled={false}
@@ -167,7 +167,7 @@ export const EditorView = forwardRef<
       contentInsetAdjustmentBehavior="never"
       automaticallyAdjustContentInsets={false}
       onShouldStartLoadWithRequest={stayOnLocalPage}
-      style={{ flex: 1, backgroundColor: colors.background }}
+      style={webFill(color("content"))}
     />
   );
 });

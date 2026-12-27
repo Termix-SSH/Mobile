@@ -5,9 +5,11 @@ import { SshError } from "@/modules/termix-ssh";
 import { View } from "react-native";
 import { ConfirmProvider } from "@/ui";
 
+jest.mock("@/contexts/KeyboardContext", () => ({
+  useKeyboard: () => ({ keyboardHeight: 0, isKeyboardVisible: false }),
+}));
 jest.mock("@/contexts/ThemeContext", () => ({
   useThemeColor: () => () => "#000000",
-  useUiColors: () => ({}),
   useTheme: () => ({ isDark: true }),
 }));
 jest.mock("react-native-safe-area-context", () => ({
@@ -153,7 +155,7 @@ test("an unreachable host offers the server", async () => {
   });
   const { onUseServer } = await setup({ rdpUser: "a", rdpPassword: "b" }, open);
   await flush();
-  expect(screen.getByText("Connection Failed")).toBeTruthy();
+  expect(screen.getByText("Connection failed")).toBeTruthy();
   await fireEvent.press(screen.getByText("Connect through the server"));
   expect(onUseServer).toHaveBeenCalled();
 });

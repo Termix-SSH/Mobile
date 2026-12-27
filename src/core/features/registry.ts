@@ -117,7 +117,7 @@ export class FeatureRegistry {
   /** Tabs that only ever run through a server (other devices can list them at once). */
   serverOnly(type: string): boolean {
     return this.sessionNeeds(type).every((group) =>
-      group.some((n) => n === "server" || n === "guacd"),
+      group.some((n) => n === "server" || n === "display"),
     );
   }
 
@@ -210,8 +210,8 @@ export class FeatureRegistry {
     return this.collect(ctx, (d) => d.tools).sort(byOrder);
   }
 
-  keyboardTabs(ctx: FeatureContext) {
-    return this.collect(ctx, (d) => d.keyboardTabs).sort(byOrder);
+  sideLists(ctx: FeatureContext) {
+    return this.collect(ctx, (d) => d.sideLists).sort(byOrder);
   }
 
   sessionMenuItems(ctx: SessionMenuContext) {

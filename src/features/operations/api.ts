@@ -1,5 +1,9 @@
 import type { AccountClient } from "@/core/api/AccountClient";
+import { useActiveClient } from "@/core/accounts";
+import { showcaseOperationsClient } from "@/showcase/operations";
+import { SHOWCASE } from "@/showcase/enabled";
 import { t } from "@/i18n";
+import { toast } from "@/utils/toast";
 
 /** One input of an action, as the server's catalog describes it. */
 export interface ActionField {
@@ -70,6 +74,12 @@ export interface Approval {
   requestedBy: string | null;
   expiresAt: string;
   run: Run & { risk: string };
+}
+
+/** The server these screens talk to. */
+export function useOperationsClient(): AccountClient | null {
+  const client = useActiveClient();
+  return client ?? (SHOWCASE ? showcaseOperationsClient : null);
 }
 
 export async function getCatalog(client: AccountClient): Promise<Catalog> {
@@ -186,13 +196,6 @@ export function appliesTo(
   );
 }
 
-export function errorText(error: unknown, fallback: string): string {
-  const data = (error as { response?: { data?: { error?: unknown } } })
-    ?.response?.data;
-  if (typeof data?.error === "string") return data.error;
-  return error instanceof Error && error.message ? error.message : fallback;
-}
-
 /** Plain words for a run or approval state. */
 export const STATE_LABELS: Record<string, string> = {
   success: t("operations.api.done"),
@@ -205,3 +208,14 @@ export const STATE_LABELS: Record<string, string> = {
   cancelled: t("operations.api.cancelled"),
   expired: t("operations.api.expired"),
 };
+
+/** Says how an action that just ran went, in the server's words. */
+export function sayOutcome(outcome: Outcome): void {
+  const say = outcome.status === "failed" ? toast.error : toast.success;
+  say(
+    outcome.summary ??
+      outcome.error ??
+      STATE_LABELS[outcome.status] ??
+      t("operations.api.done"),
+  );
+}

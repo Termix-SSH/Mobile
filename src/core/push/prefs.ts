@@ -18,7 +18,6 @@ export const DEFAULT_PREF: PushPref = {
 };
 
 let cache: Record<string, PushPref> | null = null;
-const listeners = new Set<() => void>();
 
 async function load(): Promise<Record<string, PushPref>> {
   if (!cache) {
@@ -40,7 +39,6 @@ export async function savePushPref(
   const next = { ...DEFAULT_PREF, ...all[accountId], ...patch };
   cache = { ...all, [accountId]: next };
   await plainStore.setJson(PREFS_KEY, cache);
-  listeners.forEach((l) => l());
   return next;
 }
 
@@ -50,12 +48,6 @@ export async function dropPushPref(accountId: string): Promise<void> {
   const { [accountId]: _gone, ...rest } = all;
   cache = rest;
   await plainStore.setJson(PREFS_KEY, cache);
-  listeners.forEach((l) => l());
-}
-
-export function onPushPrefsChange(listener: () => void): () => void {
-  listeners.add(listener);
-  return () => listeners.delete(listener);
 }
 
 /** Test seam. */

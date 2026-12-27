@@ -81,7 +81,6 @@ interface LoadMessage {
   language: string;
   theme: Theme;
   fontSize: number;
-  readOnly: boolean;
   wrap: boolean;
 }
 
@@ -91,7 +90,7 @@ type Incoming =
   | { type: "search" }
   | { type: "setFontSize"; fontSize: number }
   | { type: "setWrap"; wrap: boolean }
-  | { type: "markSaved" };
+  | { type: "markSaved"; text: string };
 
 declare global {
   interface Window {
@@ -218,6 +217,14 @@ const look = new Compartment();
 const wrapping = new Compartment();
 let view: EditorView | null = null;
 let savedText = "";
+
+const CRLF = "\r\n";
+/** Windows line ends all through. A mixed file is saved with plain ones. */
+const onlyCrlf = (text: string) =>
+  text.includes(CRLF) && !/(^|[^\r])\n/.test(text);
+
+/** The text with its own line ends, which `doc.toString()` drops. */
+const textNow = () => view?.state.sliceDoc() ?? "";
 let lastTheme: Theme | null = null;
 
 function load(message: LoadMessage) {
@@ -227,6 +234,7 @@ function load(message: LoadMessage) {
   const state = EditorState.create({
     doc: message.text,
     extensions: [
+      onlyCrlf(message.text) ? EditorState.lineSeparator.of(CRLF) : [],
       lineNumbers(),
       highlightActiveLineGutter(),
       highlightSpecialChars(),
@@ -263,12 +271,11 @@ function load(message: LoadMessage) {
         syntaxHighlighting(highlightFor(message.theme)),
       ]),
       wrapping.of(message.wrap ? EditorView.lineWrapping : []),
-      EditorState.readOnly.of(message.readOnly),
       EditorView.updateListener.of((update) => {
         if (update.docChanged) {
           post({
             type: "change",
-            dirty: update.state.doc.toString() !== savedText,
+            dirty: update.state.sliceDoc() !== savedText,
           });
         }
       }),
@@ -285,11 +292,11 @@ window.termixEditor = (message: Incoming) => {
       load(message);
       break;
     case "getText":
-      post({ type: "text", text: view?.state.doc.toString() ?? "" });
+      post({ type: "text", text: textNow() });
       break;
     case "markSaved":
-      savedText = view?.state.doc.toString() ?? savedText;
-      post({ type: "change", dirty: false });
+      savedText = message.text;
+      post({ type: "change", dirty: textNow() !== savedText });
       break;
     case "search":
       if (view) openSearchPanel(view);

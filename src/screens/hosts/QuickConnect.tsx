@@ -1,24 +1,28 @@
 import { useEffect, useState } from "react";
-import { View, ScrollView } from "react-native";
-import { Zap } from "lucide-react-native";
+import { View } from "react-native";
 import { SSHHost } from "@/types";
 import { useTerminalSessions } from "@/contexts/TerminalSessionsContext";
 import {
-  Sheet,
-  Input,
   Button,
-  Label,
-  Tabs,
+  Field,
+  FieldRow,
+  Input,
+  PasswordInput,
+  Segmented,
   SettingRow,
-  FakeSwitch,
+  Sheet,
+  SheetBody,
+  Switch,
+  digits,
 } from "@/ui";
-import { useThemeColor } from "@/contexts/ThemeContext";
 import { features } from "@/core/features";
 import { toast } from "@/utils/toast";
 import { useRepositories } from "@/core/data/hooks";
 import { formDefaults } from "@/core/hosts/defaults/form";
 import { parseTarget, targetName } from "@/core/hosts/target";
+import type { SessionLink } from "@/core/links/session-link";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 type AuthType = "password" | "key";
 
@@ -29,12 +33,14 @@ type AuthType = "password" | "key";
  */
 export function QuickConnect({
   visible,
+  start,
   onClose,
 }: {
   visible: boolean;
+  /** Fills the form, from a link. */
+  start?: SessionLink;
   onClose: () => void;
 }) {
-  const color = useThemeColor();
   const { navigateToSessions } = useTerminalSessions();
   const [ip, setIp] = useState("");
   const [port, setPort] = useState("22");
@@ -44,6 +50,18 @@ export function QuickConnect({
   const [key, setKey] = useState("");
   const [save, setSave] = useState(false);
   const repos = useRepositories();
+
+  useEffect(() => {
+    if (!visible || !start) return;
+    // eslint-disable-next-line react-hooks/set-state-in-effect
+    setIp(start.address);
+    setPort(String(start.port ?? 22));
+    setUsername(start.username);
+    // A login typed for another host must not go to this one.
+    setPassword("");
+    setKey("");
+    setSave(false);
+  }, [visible, start]);
 
   // Start from the user's defaults, like a new host.
   useEffect(() => {
@@ -55,13 +73,14 @@ export function QuickConnect({
         if (cancelled) return;
         const found = formDefaults(index, "");
         if (found.username) setUsername((u) => u || found.username!);
-        if (found.port) setPort((p) => (p === "22" ? String(found.port) : p));
+        if (found.port && !start)
+          setPort((p) => (p === "22" ? String(found.port) : p));
       })
       .catch(() => {});
     return () => {
       cancelled = true;
     };
-  }, [visible, repos]);
+  }, [visible, start, repos]);
 
   // user@host:port typed or pasted into the address splits into the fields.
   const changeAddress = (value: string) => {
@@ -127,7 +146,7 @@ export function QuickConnect({
         .then(() => toast.success(t("hosts.quickConnect.hostSaved")))
         .catch((e) =>
           toast.error(
-            e?.message || t("hosts.quickConnect.couldNotSaveTheHost"),
+            toUserMessage(e, t("hosts.quickConnect.couldNotSaveTheHost")),
           ),
         );
     }
@@ -142,36 +161,41 @@ export function QuickConnect({
       onClose={onClose}
       title={t("hosts.quickConnect.quickConnect")}
       description={t("hosts.quickConnect.connectToAHostWithout")}
-      icon={<Zap size={15} color={color("accent-brand")} />}
+      scroll
+      footer={
+        <>
+          <Button variant="normal" onPress={onClose}>
+            {t("hosts.quickConnect.cancel")}
+          </Button>
+          <Button onPress={connect}>{t("hosts.quickConnect.connect")}</Button>
+        </>
+      }
     >
-      <ScrollView
-        contentContainerStyle={{ padding: 16, gap: 12 }}
-        keyboardShouldPersistTaps="handled"
-        showsVerticalScrollIndicator={false}
-      >
-        <View className="flex-row gap-2.5">
-          <View className="flex-[3] gap-1.5">
-            <Label>{t("hosts.quickConnect.hostIp")}</Label>
-            <Input
-              value={ip}
-              onChangeText={changeAddress}
-              autoCapitalize="none"
-              autoCorrect={false}
-              placeholder="user@192.168.1.10:22"
-            />
+      <SheetBody>
+        <FieldRow>
+          <View className="flex-1">
+            <Field label={t("hosts.quickConnect.hostIp")}>
+              <Input
+                value={ip}
+                onChangeText={changeAddress}
+                autoCapitalize="none"
+                autoCorrect={false}
+                placeholder="user@192.168.1.10:22"
+              />
+            </Field>
           </View>
-          <View className="flex-1 gap-1.5">
-            <Label>{t("hosts.quickConnect.port")}</Label>
-            <Input
-              value={port}
-              onChangeText={(v) => setPort(v.replace(/\D/g, ""))}
-              keyboardType="number-pad"
-            />
+          <View className="w-short-field">
+            <Field label={t("hosts.quickConnect.port")}>
+              <Input
+                value={port}
+                onChangeText={(v) => setPort(digits(v))}
+                keyboardType="number-pad"
+              />
+            </Field>
           </View>
-        </View>
+        </FieldRow>
 
-        <View className="gap-1.5">
-          <Label>{t("hosts.quickConnect.username")}</Label>
+        <Field label={t("hosts.quickConnect.username")}>
           <Input
             value={username}
             onChangeText={setUsername}
@@ -179,30 +203,27 @@ export function QuickConnect({
             autoCorrect={false}
             placeholder="root"
           />
-        </View>
+        </Field>
 
-        <Tabs<AuthType>
+        <Segmented<AuthType>
           value={authType}
           onChange={setAuthType}
           options={[
-            { id: "password", label: t("hosts.quickConnect.password") },
-            { id: "key", label: t("hosts.quickConnect.key") },
+            { value: "password", label: t("hosts.quickConnect.password") },
+            { value: "key", label: t("hosts.quickConnect.key") },
           ]}
         />
 
         {authType === "password" ? (
-          <View className="gap-1.5">
-            <Label>{t("hosts.quickConnect.password")}</Label>
-            <Input
+          <Field label={t("hosts.quickConnect.password")}>
+            <PasswordInput
               value={password}
               onChangeText={setPassword}
-              secureTextEntry
               autoCapitalize="none"
             />
-          </View>
+          </Field>
         ) : (
-          <View className="gap-1.5">
-            <Label>{t("hosts.quickConnect.privateKey")}</Label>
+          <Field label={t("hosts.quickConnect.privateKey")}>
             <Input
               value={key}
               onChangeText={setKey}
@@ -210,9 +231,8 @@ export function QuickConnect({
               autoCapitalize="none"
               autoCorrect={false}
               placeholder="-----BEGIN OPENSSH PRIVATE KEY-----"
-              style={{ minHeight: 120 }}
             />
-          </View>
+          </Field>
         )}
 
         <SettingRow
@@ -220,23 +240,13 @@ export function QuickConnect({
           description={t("hosts.quickConnect.keepThisHostAfterConnecting")}
           last
         >
-          <FakeSwitch
+          <Switch
             checked={save}
             onChange={setSave}
             accessibilityLabel={t("hosts.quickConnect.saveToMyHosts")}
           />
         </SettingRow>
-
-        {/* Actions */}
-        <View className="flex-row justify-end gap-2 pt-1">
-          <Button variant="ghost" size="sm" onPress={onClose}>
-            {t("hosts.quickConnect.cancel")}
-          </Button>
-          <Button variant="default" size="sm" onPress={connect}>
-            {t("hosts.quickConnect.connect")}
-          </Button>
-        </View>
-      </ScrollView>
+      </SheetBody>
     </Sheet>
   );
 }

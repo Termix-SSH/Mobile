@@ -53,5 +53,3 @@ export function createVaultApi(c: AccountClient) {
 
   return { isVaultAvailable, listProfiles };
 }
-
-export type VaultApi = ReturnType<typeof createVaultApi>;

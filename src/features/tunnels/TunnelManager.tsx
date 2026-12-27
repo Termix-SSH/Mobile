@@ -5,16 +5,18 @@ import {
   useCallback,
   useEffect,
 } from "react";
-import { ScrollView, RefreshControl, View } from "react-native";
-import { Network } from "lucide-react-native";
+import { ScrollView, RefreshControl } from "react-native";
+import { ArrowSwitchIcon, SyncIcon } from "@/ui/icons";
 import { pluginTunnelName } from "@/core/api/compat/api-compat";
-import type { Gateway } from "@/core/api/modules/tunnels";
 import type { TunnelStatus, SSHHost, TunnelSessionProps } from "@/types";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { toast } from "@/utils/toast";
 import { toTerminalHostConfig } from "@/utils/hosts";
-import { SessionFrame, usePolling } from "@/screens/sessions/shared";
-import { Tabs, Text } from "@/ui";
+import { usePoll } from "@/core/exec";
+import { SessionFrame } from "@/screens/sessions/shared";
+import { ActionRow, Button, List, Notice, Segmented } from "@/ui";
+import { useBottomInset } from "@/ui/bottom-inset";
+import { SPACE } from "@/constants/tokens";
 import { useClient } from "@/core/accounts";
 import { useSessionAccountId } from "@/core/accounts/session";
 import { useSessionRepositories } from "@/core/data/hooks";
@@ -28,9 +30,9 @@ import {
   type RunOn,
 } from "@/core/tunnels";
 import TunnelCard from "./TunnelCard";
-import { Gateways } from "./Gateways";
 import { deviceWord } from "@/utils/device-word";
 import { t as tr } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 export type TunnelManagerHandle = {
   refresh: () => void;
@@ -59,6 +61,7 @@ export const TunnelManager = forwardRef<
   const client = useClient(accountId);
   const repos = useSessionRepositories();
   const color = useThemeColor();
+  const bottom = useBottomInset();
   const localStatuses = useLocalTunnelStatuses();
   const [serverStatuses, setServerStatuses] = useState<
     Record<string, TunnelStatus>
@@ -72,7 +75,6 @@ export const TunnelManager = forwardRef<
   const [refreshing, setRefreshing] = useState(false);
   const [tunnels, setTunnels] = useState(hostConfig.tunnelConnections || []);
   const [runOn, setRunOn] = useState<RunOn>(client ? "server" : "phone");
-  const [gateways, setGateways] = useState<Gateway[]>([]);
 
   const onPhone = runOn === "phone";
   const pluginApi = !!client?.isPluginApi();
@@ -80,17 +82,15 @@ export const TunnelManager = forwardRef<
 
   const load = useCallback(async () => {
     if (!savedHost) return;
-    const [list, where] = await Promise.all([
-      loadTunnels(client, savedHost),
-      runOnFor(repos, savedHost, !!client),
-    ]);
-    setTunnels(list);
-    setRunOn(where);
-    if (client?.supportsSavedTunnels()) {
-      client.api.tunnels
-        .getGateways()
-        .then(setGateways)
-        .catch(() => setGateways([]));
+    try {
+      const [list, where] = await Promise.all([
+        loadTunnels(client, savedHost),
+        runOnFor(repos, savedHost, !!client),
+      ]);
+      setTunnels(list);
+      setRunOn(where);
+    } catch (e) {
+      toast.error(toUserMessage(e));
     }
   }, [client, repos, savedHost]);
 
@@ -105,33 +105,39 @@ export const TunnelManager = forwardRef<
       setError("");
     } catch (e: any) {
       setError(
-        e?.message || tr("tunnels.tunnelManager.failedToFetchTunnelStatuses"),
+        toUserMessage(
+          e,
+          tr("tunnels.tunnelManager.failedToFetchTunnelStatuses"),
+        ),
       );
       setStatus((s) => (s === "loading" ? "error" : s));
     }
   }, [client, onPhone]);
 
+  /** Servers before 2.9 want both hosts in the connect request. */
   const fetchHosts = useCallback(async () => {
-    if (!client || onPhone) return;
+    if (!client || onPhone || pluginApi) return;
     try {
       setAllHosts(await client.api.hosts.getSSHHosts());
     } catch {
       // Endpoint lookup is best-effort; connect will surface a clear error.
     }
-  }, [client, onPhone]);
+  }, [client, onPhone, pluginApi]);
 
   useEffect(() => {
     if (isVisible) void load();
   }, [isVisible, load]);
 
   useEffect(() => {
-    if (isVisible) {
-      fetchStatuses();
-      fetchHosts();
-    }
-  }, [isVisible, fetchStatuses, fetchHosts]);
+    if (!isVisible) return;
+    if (onPhone) setStatus("ready");
+    void fetchHosts();
+  }, [isVisible, onPhone, fetchHosts]);
 
-  usePolling(fetchStatuses, 4000, isVisible && !onPhone && status !== "error");
+  usePoll(fetchStatuses, {
+    intervalMs: 4000,
+    enabled: isVisible && !onPhone,
+  });
 
   useImperativeHandle(
     ref,
@@ -159,7 +165,9 @@ export const TunnelManager = forwardRef<
               tr("tunnels.tunnelManager.thisBuildCanTOpen", { deviceWord }),
             );
           }
-          return local.openSession(toTerminalHostConfig(savedHost));
+          return local.openSession(toTerminalHostConfig(savedHost), {
+            askPassphrase: true,
+          });
         },
       });
     },
@@ -320,7 +328,10 @@ export const TunnelManager = forwardRef<
         await fetchStatuses();
       } catch (e: any) {
         toast.error(
-          e?.message || tr("tunnels.tunnelManager.failedToTunnel", { action }),
+          toUserMessage(
+            e,
+            tr("tunnels.tunnelManager.failedToTunnel", { action }),
+          ),
         );
       } finally {
         setLoadingKeys((prev) => {
@@ -341,6 +352,12 @@ export const TunnelManager = forwardRef<
     ],
   );
 
+  const refreshAll = async () => {
+    setRefreshing(true);
+    await Promise.allSettled([load(), fetchStatuses(), fetchHosts()]);
+    setRefreshing(false);
+  };
+
   if (!isVisible) return null;
 
   const frameStatus =
@@ -348,7 +365,7 @@ export const TunnelManager = forwardRef<
       ? "loading"
       : status === "error"
         ? "error"
-        : tunnels.length === 0 && gateways.length === 0
+        : tunnels.length === 0
           ? "empty"
           : "ready";
 
@@ -358,74 +375,85 @@ export const TunnelManager = forwardRef<
       subtitle={tr("tunnels.tunnelManager.tunnels", {
         count: tunnels.length,
         value: onPhone
-          ? tr("transport.origin.thisDevice", { deviceWord })
+          ? tr("common.thisDeviceLower", { deviceWord })
           : tr("tunnels.tunnelManager.server"),
       })}
       status={frameStatus}
       loadingLabel={tr("tunnels.tunnelManager.loadingTunnels")}
       errorMessage={error}
       emptyMessage={tr("tunnels.tunnelManager.noSshTunnelsConfiguredFor")}
-      emptyIcon={<Network size={32} color={color("muted-foreground")} />}
+      emptyIcon={ArrowSwitchIcon}
       onRetry={status === "error" ? fetchStatuses : undefined}
+      toolbar={
+        frameStatus === "ready" ? (
+          <>
+            <ActionRow fit>
+              <Button
+                variant="normal"
+                icon={<SyncIcon />}
+                loading={refreshing}
+                onPress={() => void refreshAll()}
+              >
+                {tr("tunnels.tunnelManager.refresh")}
+              </Button>
+              {client ? (
+                <Segmented<RunOn>
+                  value={runOn}
+                  onChange={chooseRunOn}
+                  accessibilityLabel={tr("tunnels.tunnelManager.runOn")}
+                  className="flex-1"
+                  options={[
+                    {
+                      value: "server",
+                      label: tr("tunnels.tunnelManager.server"),
+                    },
+                    {
+                      value: "phone",
+                      label: tr("tunnels.tunnelManager.this", { deviceWord }),
+                    },
+                  ]}
+                />
+              ) : null}
+            </ActionRow>
+            {onPhone ? (
+              <Notice lines={3}>
+                {tr("tunnels.tunnelManager.tunnelsOnThisStopWhen", {
+                  deviceWord,
+                })}
+              </Notice>
+            ) : null}
+          </>
+        ) : undefined
+      }
     >
       <ScrollView
         className="flex-1"
-        contentContainerStyle={{
-          flexGrow: 1,
-          padding: 12,
-          gap: 10,
-          paddingBottom: 24,
-        }}
+        contentContainerClassName="p-3"
+        contentContainerStyle={{ paddingBottom: bottom + SPACE[3] }}
         refreshControl={
           <RefreshControl
             refreshing={refreshing}
-            tintColor={color("muted-foreground")}
-            colors={[color("muted-foreground")]}
-            onRefresh={async () => {
-              setRefreshing(true);
-              await Promise.all([load(), fetchStatuses(), fetchHosts()]);
-              setRefreshing(false);
-            }}
+            tintColor={color("fg-dim")}
+            colors={[color("fg-dim")]}
+            onRefresh={refreshAll}
           />
         }
       >
-        {client ? (
-          <View className="gap-1.5">
-            <Text className="text-[10px] uppercase tracking-[1px] text-muted-foreground">
-              {tr("tunnels.tunnelManager.runOn")}
-            </Text>
-            <Tabs<RunOn>
-              value={runOn}
-              onChange={chooseRunOn}
-              options={[
-                { id: "server", label: tr("tunnels.tunnelManager.server") },
-                {
-                  id: "phone",
-                  label: tr("tunnels.tunnelManager.this", { deviceWord }),
-                },
-              ]}
-            />
-          </View>
-        ) : null}
-        {onPhone ? (
-          <Text className="text-[11px] text-muted-foreground">
-            {tr("tunnels.tunnelManager.tunnelsOnThisStopWhen", { deviceWord })}
-          </Text>
-        ) : null}
-        {tunnels.map((tunnel, idx) => {
-          const key = tunnelKey(hostConfig, idx, tunnel, pluginApi);
-          return (
-            <TunnelCard
-              key={`${key}-${idx}`}
-              tunnel={tunnel}
-              tunnelName={key}
-              status={statuses[key] || null}
-              isLoading={loadingKeys.has(key)}
-              onAction={(action) => handleAction(action, tunnel, idx)}
-            />
-          );
-        })}
-        <Gateways gateways={gateways} />
+        <List>
+          {tunnels.map((tunnel, idx) => {
+            const key = tunnelKey(hostConfig, idx, tunnel, pluginApi);
+            return (
+              <TunnelCard
+                key={`${key}-${idx}`}
+                tunnel={tunnel}
+                tunnelName={key}
+                status={statuses[key] || null}
+                isLoading={loadingKeys.has(key)}
+                onAction={(action) => handleAction(action, tunnel, idx)}
+              />
+            );
+          })}
+        </List>
       </ScrollView>
     </SessionFrame>
   );

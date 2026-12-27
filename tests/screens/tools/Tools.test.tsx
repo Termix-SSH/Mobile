@@ -11,18 +11,31 @@ const mockHosts = [
 ];
 
 jest.mock("expo-router", () => ({ useRouter: () => ({ push: mockPush }) }));
-jest.mock("@/components/Screen", () => ({
-  Screen: ({ children }: any) => children,
+jest.mock("react-native-safe-area-context", () => ({
+  useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
 }));
-jest.mock("@/screens/shell/AppHeader", () => ({
-  AccountButton: () => null,
-  SearchButton: () => null,
-  NotificationsButton: () => null,
+jest.mock("@/screens/shell/MainScreen", () => ({
+  MainScreen: ({ children, overlay }: any) => (
+    <>
+      {children}
+      {overlay}
+    </>
+  ),
+}));
+let mockNav = "bottom";
+const mockTogglePin = jest.fn();
+let mockPinned: string[] = [];
+jest.mock("@/screens/shell/layout", () => ({
+  shellLayout: () => ({ nav: mockNav }),
+}));
+jest.mock("@/utils/window-class", () => ({ useWindowInfo: () => ({}) }));
+jest.mock("@/screens/shell/store", () => ({
+  togglePin: (id: string) => mockTogglePin(id),
+  useSidebar: () => ({ hidden: false, pinned: mockPinned, closed: [] }),
 }));
 jest.mock("@/contexts/ThemeContext", () => ({
   useThemeColor: () => () => "#888",
-  useUiColors: () => ({ brand: "#888" }),
-  useTheme: () => ({ resolvedTheme: "dark" }),
+  useTheme: () => ({ isDark: true }),
 }));
 jest.mock("@/contexts/TerminalSessionsContext", () => ({
   useTerminalSessions: () => ({ navigateToSessions: mockNavigate }),
@@ -49,6 +62,9 @@ const Icon = () => null;
 
 beforeEach(() => {
   mockPush.mockClear();
+  mockTogglePin.mockClear();
+  mockNav = "bottom";
+  mockPinned = [];
   mockNavigate.mockClear();
   mockTools = [
     {
@@ -75,6 +91,22 @@ test("a screen tool opens its route", async () => {
   await render(<Tools />);
   await fireEvent.press(screen.getByText("Snippets"));
   expect(mockPush).toHaveBeenCalledWith("/s");
+});
+
+test("a phone has no sidebar to pin to", async () => {
+  await render(<Tools />);
+  expect(screen.queryByLabelText("More actions")).toBeNull();
+});
+
+test("a tablet pins a page to the sidebar from its row menu", async () => {
+  mockNav = "sidebar";
+  mockPinned = ["docker"];
+  await render(<Tools />);
+  await fireEvent.press(screen.getAllByLabelText("More actions")[1], {
+    nativeEvent: { pageX: 0, pageY: 0 },
+  });
+  await fireEvent.press(screen.getByText("Pin to sidebar"));
+  expect(mockTogglePin).toHaveBeenCalledWith("snippets");
 });
 
 test("matchHosts searches name, address and tags", () => {

@@ -1,14 +1,14 @@
 import { useState } from "react";
 import { View } from "react-native";
 import {
-  Fingerprint,
-  Merge,
-  Server,
-  ShieldAlert,
-  SlidersHorizontal,
-  Smartphone,
-} from "lucide-react-native";
-import { Button, Field, Input, SheetRow, Text } from "@/ui";
+  PasskeyFillIcon,
+  GitMergeIcon,
+  ServerIcon,
+  ShieldXIcon,
+  SlidersIcon,
+  DeviceMobileIcon,
+} from "@/ui/icons";
+import { Button, Field, Input, List, ListRow, Text } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import type { AccountClient } from "@/core/api/AccountClient";
 import {
@@ -19,9 +19,10 @@ import {
 } from "@/core/accounts/link/login";
 import { describeCounts, type OwnDataCounts } from "@/core/sync";
 import { toast } from "@/utils/toast";
-import { StepCard, TextLink, errorText } from "./AccountSteps";
+import { StepBody, TextLink } from "./AccountSteps";
 import { deviceWord } from "@/utils/device-word";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 export function AddressStep({
   address,
@@ -39,17 +40,17 @@ export function AddressStep({
   onContinue: () => void;
   onProxy: () => void;
 }) {
-  const color = useThemeColor();
-  const muted = color("muted-foreground");
+  const muted = useThemeColor()("fg-dim");
   return (
-    <View className="w-full max-w-md gap-4">
-      <StepCard>
+    <View className="w-full gap-4">
+      <StepBody>
         <Field
           label={t("link.smallSteps.serverAddress")}
           error={error}
           hint={t("link.smallSteps.likeTermixExampleComOr")}
         >
           <Input
+            testID="link-address"
             value={address}
             onChangeText={onAddress}
             placeholder="termix.example.com"
@@ -60,26 +61,26 @@ export function AddressStep({
             textContentType="URL"
             importantForAutofill="yes"
             editable={!busy}
-            leading={<Server size={16} color={muted} />}
+            leading={<ServerIcon color={muted} />}
             onSubmitEditing={onContinue}
             returnKeyType="go"
           />
         </Field>
-        <Button size="lg" loading={busy} onPress={onContinue}>
+        <Button loading={busy} onPress={onContinue}>
           {busy ? t("link.smallSteps.checking") : t("link.smallSteps.continue")}
         </Button>
         <Button
           variant="ghost"
           onPress={onProxy}
           disabled={busy}
-          icon={<SlidersHorizontal size={14} color={muted} />}
+          icon={<SlidersIcon />}
         >
           {t("link.smallSteps.proxyAndClientCertificate")}
         </Button>
-      </StepCard>
-      <View className="flex-row gap-2.5 border border-border bg-card/60 px-3 py-2.5">
-        <ShieldAlert size={15} color={muted} style={{ marginTop: 1 }} />
-        <Text className="flex-1 text-[11px] leading-4 text-muted-foreground">
+      </StepBody>
+      <View className="flex-row gap-2">
+        <ShieldXIcon color={muted} />
+        <Text className="flex-1 text-small text-fg-dim">
           {t("link.smallSteps.aServerWithASelf", { deviceWord })}
         </Text>
       </View>
@@ -100,7 +101,6 @@ export function SecondFactorStep({
   onBrowser: () => void;
   onBack: () => void;
 }) {
-  const color = useThemeColor();
   const factor = typedFactor(step);
   const [code, setCode] = useState("");
   const [busy, setBusy] = useState(false);
@@ -115,14 +115,14 @@ export function SecondFactorStep({
     try {
       onResult(await verifySecondFactor(client, step, factor, code));
     } catch (e) {
-      toast.error(errorText(e, t("link.smallSteps.thatCodeDidnTWork")));
+      toast.error(toUserMessage(e, t("link.smallSteps.thatCodeDidnTWork")));
     } finally {
       setBusy(false);
     }
   };
 
   return (
-    <StepCard>
+    <StepBody>
       {factor ? (
         <>
           <Field
@@ -143,32 +143,26 @@ export function SecondFactorStep({
               returnKeyType="go"
             />
           </Field>
-          <Button size="lg" loading={busy} onPress={submit}>
+          <Button loading={busy} onPress={submit}>
             {t("link.smallSteps.checkCode")}
           </Button>
         </>
       ) : (
-        <Text className="text-sm leading-5 text-muted-foreground">
+        <Text className="text-normal text-fg-dim">
           {t("link.smallSteps.thisAccountAsksForA")}
         </Text>
       )}
       {step.factors.some((f) => f !== "totp") ? (
         <Button
-          variant={factor ? "ghost" : "default"}
-          size="lg"
+          variant={factor ? "ghost" : "primary"}
           onPress={onBrowser}
-          icon={
-            <Fingerprint
-              size={16}
-              color={color(factor ? "foreground" : "primary-foreground")}
-            />
-          }
+          icon={<PasskeyFillIcon />}
         >
           {t("link.smallSteps.useASecurityKeyIn")}
         </Button>
       ) : null}
       <TextLink label={t("link.smallSteps.backToSignIn")} onPress={onBack} />
-    </StepCard>
+    </StepBody>
   );
 }
 
@@ -186,27 +180,37 @@ export function MergeStep({
     ? describeCounts(counts)
     : t("link.smallSteps.hostsCredentialsOrSnippets");
   return (
-    <View className="w-full max-w-md border border-border bg-card">
-      <View className="gap-1 p-5 pb-3">
-        <Text weight="medium" className="text-base text-foreground">
+    <View className="w-full gap-4">
+      <View className="gap-1">
+        <Text weight="strong" className="text-large">
           {t("link.smallSteps.bringThisAposSHosts", { deviceWord })}
         </Text>
-        <Text className="text-xs leading-5 text-muted-foreground">
+        <Text className="text-normal text-fg-dim">
           {t("link.smallSteps.thisHasTheyStayOn", { deviceWord, what })}
         </Text>
       </View>
-      <SheetRow
-        icon={<Merge size={18} color={color("foreground")} />}
-        label={t("link.smallSteps.merge")}
-        description={t("link.smallSteps.copyThemToTooSo", { serverName })}
-        onPress={() => onChoose(true)}
-      />
-      <SheetRow
-        icon={<Smartphone size={18} color={color("foreground")} />}
-        label={t("link.smallSteps.replace")}
-        description={t("link.smallSteps.useOnlyWhatIsOn", { serverName })}
-        onPress={() => onChoose(false)}
-      />
+      <List>
+        <ListRow
+          icon={<GitMergeIcon color={color("fg-dim")} />}
+          title={t("link.smallSteps.merge")}
+          meta={
+            <Text className="text-small text-fg-dim">
+              {t("link.smallSteps.copyThemToTooSo", { serverName })}
+            </Text>
+          }
+          onPress={() => onChoose(true)}
+        />
+        <ListRow
+          icon={<DeviceMobileIcon color={color("fg-dim")} />}
+          title={t("link.smallSteps.replace")}
+          meta={
+            <Text className="text-small text-fg-dim">
+              {t("link.smallSteps.useOnlyWhatIsOn", { serverName })}
+            </Text>
+          }
+          onPress={() => onChoose(false)}
+        />
+      </List>
     </View>
   );
 }

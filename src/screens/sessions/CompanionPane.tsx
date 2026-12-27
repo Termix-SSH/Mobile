@@ -1,6 +1,8 @@
 import { useMemo, useRef, useState } from "react";
 import { PanResponder, View } from "react-native";
+import { SPACE } from "@/constants/tokens";
 import type { CompanionDef, CompanionProps } from "@/core/features/types";
+import { DragHandle, Pane } from "@/ui";
 import { t } from "@/i18n";
 
 export const MIN_COMPANION = 280;
@@ -28,6 +30,7 @@ export function CompanionPane({
   const base = useRef(width);
   const latest = useRef(width);
   latest.current = width;
+  const [dragging, setDragging] = useState(false);
 
   const pan = useMemo(
     () =>
@@ -36,29 +39,34 @@ export function CompanionPane({
         onMoveShouldSetPanResponder: () => true,
         onPanResponderGrant: () => {
           base.current = latest.current;
+          setDragging(true);
         },
         onPanResponderMove: (_, g) => {
           const delta = side === "right" ? -g.dx : g.dx;
           setWidth(clampCompanion(base.current + delta, screenWidth));
         },
-        onPanResponderRelease: () => def.onResize?.(latest.current),
-        onPanResponderTerminate: () => def.onResize?.(latest.current),
+        onPanResponderRelease: () => {
+          setDragging(false);
+          def.onResize?.(latest.current);
+        },
+        onPanResponderTerminate: () => {
+          setDragging(false);
+          def.onResize?.(latest.current);
+        },
       }),
     [def, side, screenWidth],
   );
 
   const handle = (
-    <View
+    <DragHandle
       {...pan.panHandlers}
+      dragging={dragging}
       accessibilityRole="adjustable"
       accessibilityLabel={t("sessions.companionPane.resizeThePanel", {
         title: def.title,
       })}
-      hitSlop={{ left: 8, right: 8 }}
-      className="w-1.5 items-center justify-center bg-border active:bg-accent-brand"
-    >
-      <View className="h-8 w-0.5 bg-muted-foreground/50" />
-    </View>
+      hitSlop={{ left: SPACE[3], right: SPACE[3] }}
+    />
   );
 
   const Body = def.component;
@@ -70,9 +78,9 @@ export function CompanionPane({
       }}
     >
       {handle}
-      <View className="flex-1 bg-background">
+      <Pane className="flex-1">
         <Body {...props} />
-      </View>
+      </Pane>
     </View>
   );
 }

@@ -3,7 +3,10 @@ import { sshLogger } from "@/core/log/logger";
 import { fromRelayMessage } from "../errors";
 import { BROWSER_SIGN_IN_TITLES } from "../local/auth-support";
 import type {
+  AgentSignAnswer,
+  AgentSignQuestion,
   HostKeyData,
+  RelayTmuxSession,
   ShellChannel,
   ShellOptions,
   TerminalHostConfig,
@@ -13,6 +16,47 @@ import { t } from "@/i18n";
 /** Socket URL without the query, which can carry the token on old servers. */
 function socketPath(url: string): string {
   return url.split("?")[0];
+}
+
+/** A question whose purpose can't be read is still asked, as unknown. */
+function readAgentQuestion(data: any): AgentSignQuestion | null {
+  if (typeof data?.id !== "string" || typeof data.fingerprint !== "string") {
+    return null;
+  }
+  const from = data.purpose;
+  let purpose: AgentSignQuestion["purpose"] = { kind: "unknown" };
+  if (from?.kind === "login" && typeof from.username === "string") {
+    purpose = {
+      kind: "login",
+      username: from.username,
+      hostKey: typeof from.hostKey === "string" ? from.hostKey : undefined,
+    };
+  } else if (from?.kind === "data" && typeof from.namespace === "string") {
+    purpose = { kind: "data", namespace: from.namespace };
+  }
+  return {
+    id: data.id,
+    seconds: Number(data.seconds) || 60,
+    fingerprint: data.fingerprint,
+    keyName: typeof data.keyName === "string" ? data.keyName : null,
+    purpose,
+  };
+}
+
+function readTmuxSessions(sessions: unknown): RelayTmuxSession[] {
+  return (Array.isArray(sessions) ? sessions : [])
+    .filter((s) => typeof s?.name === "string")
+    .map((s) => ({
+      name: s.name,
+      windows: Number(s.windows) || undefined,
+      attachedClients: Number(s.attachedClients) || 0,
+      lastActivity: Number(s.lastActivity) || 0,
+    }));
+}
+
+/** The server sends login failures as plain text. */
+function isAuthenticationError(message: string): boolean {
+  return /password|authentication|invalid|incorrect|denied/i.test(message);
 }
 
 const TAKEN_OVER = t("transport.relay.relayShell.thisSessionWasOpenedOn");
@@ -50,7 +94,8 @@ export class RelayShell implements ShellChannel {
   private connectionTimeout: ReturnType<typeof setTimeout> | null = null;
   private pingInterval: ReturnType<typeof setInterval> | null = null;
   private pingMs = PING_MS;
-  private shouldNotReconnect = false;
+  /** The next close is final: it is a failure, not a drop to come back from. */
+  private closeIsFinal = false;
   private hasNotifiedFailure = false;
   private isAppInBackground = false;
   private everConnected = false;
@@ -65,7 +110,6 @@ export class RelayShell implements ShellChannel {
   private serverSessionId: string | null = null;
   private pendingReattach = false;
   private replayed = false;
-  private awaitingAuthCredentials = false;
   // The last error the server sent, so a close after it says why.
   private lastServerError: string | null = null;
   private signInId: string | null = null;
@@ -121,17 +165,11 @@ export class RelayShell implements ShellChannel {
 
   destroy(): void {
     this.destroyed = true;
-    this.shouldNotReconnect = true;
-    this.awaitingAuthCredentials = false;
     this.settleProbes(false);
     this.settleCwd(null);
     if (this.signInId) this.sendSignIn(this.signInId, "cancel");
     this.signInId = null;
-    if (this.ws && this.ws.readyState === WebSocket.OPEN) {
-      try {
-        this.ws.send(JSON.stringify({ type: "disconnect" }));
-      } catch (_) {}
-    }
+    this.send({ type: "disconnect" });
     this.serverSessionId = null;
     this.clearAllTimers();
     if (this.ws) {
@@ -146,59 +184,55 @@ export class RelayShell implements ShellChannel {
         ) {
           this.ws.close(1000, "Component unmounted");
         }
-      } catch (_) {}
+      } catch {
+        // Closing a dead socket may throw.
+      }
       this.ws = null;
     }
   }
 
-  sendInput(data: string): void {
-    if (this.ws && this.ws.readyState === WebSocket.OPEN) {
-      try {
-        this.ws.send(JSON.stringify({ type: "input", data }));
-      } catch (e) {}
+  /** Sends when the socket is open. What can't go out now is dropped. */
+  private send(message: object): void {
+    if (this.ws?.readyState !== WebSocket.OPEN) return;
+    try {
+      this.ws.send(JSON.stringify(message));
+    } catch {
+      // Closed under us: onclose reports it.
     }
   }
 
+  sendInput(data: string): void {
+    this.send({ type: "input", data });
+  }
+
   attachTmux(sessionName: string): void {
-    if (this.ws && this.ws.readyState === WebSocket.OPEN) {
-      try {
-        this.ws.send(
-          JSON.stringify({ type: "tmux_attach", data: { sessionName } }),
-        );
-      } catch (e) {}
-    }
+    this.send({ type: "tmux_attach", data: { sessionName } });
   }
 
   sendResize(cols: number, rows: number): void {
     this.cols = cols;
     this.rows = rows;
-    if (this.ws && this.ws.readyState === WebSocket.OPEN) {
-      try {
-        this.ws.send(JSON.stringify({ type: "resize", data: { cols, rows } }));
-      } catch (e) {}
-    }
+    this.send({ type: "resize", data: { cols, rows } });
   }
 
   sendTotpResponse(code: string, isPassword: boolean): void {
-    const responseType = isPassword ? "password_response" : "totp_response";
-    if (this.ws && this.ws.readyState === WebSocket.OPEN) {
-      try {
-        this.ws.send(JSON.stringify({ type: responseType, data: { code } }));
-      } catch (e) {}
-    }
+    this.send({
+      type: isPassword ? "password_response" : "totp_response",
+      data: { code },
+    });
   }
 
   sendHostKeyResponse(action: "accept" | "reject"): void {
-    if (this.ws && this.ws.readyState === WebSocket.OPEN) {
-      try {
-        this.ws.send(
-          JSON.stringify({
-            type: "host_key_verification_response",
-            data: { action },
-          }),
-        );
-      } catch (e) {}
-    }
+    this.send({ type: "host_key_verification_response", data: { action } });
+  }
+
+  /** The server only asks about a forwarded key when the app says it can. */
+  private canAsk(): { agentPrompts?: true } {
+    return this.config.onAgentSignRequest ? { agentPrompts: true } : {};
+  }
+
+  sendAgentAnswer(id: string, answer: AgentSignAnswer): void {
+    this.send({ type: "agent_sign_answer", data: { id, answer } });
   }
 
   sendReconnectWithCredentials(
@@ -218,28 +252,21 @@ export class RelayShell implements ShellChannel {
     };
 
     this.config.hostConfig = updatedHostConfig;
-    this.awaitingAuthCredentials = false;
-    this.shouldNotReconnect = false;
+    this.closeIsFinal = false;
     this.hasNotifiedFailure = false;
 
-    const messageData = {
-      password: credentials.password,
-      sshKey: credentials.sshKey,
-      keyPassword: credentials.keyPassword,
-      hostConfig: updatedHostConfig,
-      cols,
-      rows,
-    };
-
-    if (this.ws && this.ws.readyState === WebSocket.OPEN) {
-      try {
-        this.ws.send(
-          JSON.stringify({
-            type: "reconnect_with_credentials",
-            data: messageData,
-          }),
-        );
-      } catch (e) {}
+    if (this.ws?.readyState === WebSocket.OPEN) {
+      this.send({
+        type: "reconnect_with_credentials",
+        data: {
+          password: credentials.password,
+          sshKey: credentials.sshKey,
+          keyPassword: credentials.keyPassword,
+          hostConfig: updatedHostConfig,
+          cols,
+          rows,
+        },
+      });
       return;
     }
 
@@ -254,15 +281,10 @@ export class RelayShell implements ShellChannel {
   private browserSignInId = "warpgate";
 
   private sendSignIn(id: string, suffix: string, extra: object = {}): void {
-    if (!this.ws || this.ws.readyState !== WebSocket.OPEN) return;
-    try {
-      this.ws.send(
-        JSON.stringify({
-          type: `${id}_${suffix}`,
-          data: { hostId: this.config.hostConfig.id, ...extra },
-        }),
-      );
-    } catch (_) {}
+    this.send({
+      type: `${id}_${suffix}`,
+      data: { hostId: this.config.hostConfig.id, ...extra },
+    });
   }
 
   // The server runs these sign-ins. The app starts one, shows the browser
@@ -274,16 +296,10 @@ export class RelayShell implements ShellChannel {
     if (!id) return false;
     const event = type.slice(id.length + 1);
     const title = SIGN_IN_TITLES[id];
-    const done = () => {
-      if (this.connectionTimeout) {
-        clearTimeout(this.connectionTimeout);
-        this.connectionTimeout = null;
-      }
-    };
     const fail = (fallback: string) => {
-      done();
+      this.clearConnectionTimeout();
       this.signInId = null;
-      this.shouldNotReconnect = true;
+      this.closeIsFinal = true;
       this.notifyFailureOnce(
         (msg.error as string) || (msg.message as string) || fallback,
       );
@@ -292,14 +308,14 @@ export class RelayShell implements ShellChannel {
     switch (event) {
       case "auth_required":
         if (msg.url) return false;
-        done();
+        this.clearConnectionTimeout();
         this.signInId = id;
         this.sendSignIn(id, "start_auth");
         return true;
       case "status":
       case "auth_url":
         if (!msg.url) return true;
-        done();
+        this.clearConnectionTimeout();
         this.signInId = id;
         this.config.onBrowserCheckRequired?.(
           msg.url as string,
@@ -308,7 +324,7 @@ export class RelayShell implements ShellChannel {
         );
         return true;
       case "completed":
-        done();
+        this.clearConnectionTimeout();
         this.config.onBrowserCheckCompleted?.();
         this.sendSignIn(id, "auth_completed", {
           cols: this.cols,
@@ -331,37 +347,19 @@ export class RelayShell implements ShellChannel {
   }
 
   sendWarpgateContinue(): void {
-    if (this.ws && this.ws.readyState === WebSocket.OPEN) {
-      try {
-        this.ws.send(
-          JSON.stringify({
-            type: `${this.browserSignInId}_auth_continue`,
-            data: {},
-          }),
-        );
-      } catch (_) {}
-    }
+    this.send({ type: `${this.browserSignInId}_auth_continue`, data: {} });
   }
 
   sendPassphraseResponse(passphrase: string): void {
-    if (this.ws && this.ws.readyState === WebSocket.OPEN) {
-      try {
-        this.ws.send(
-          JSON.stringify({
-            type: "reconnect_with_credentials",
-            data: {
-              keyPassword: passphrase,
-              hostConfig: {
-                ...this.config.hostConfig,
-                keyPassword: passphrase,
-              },
-              cols: this.cols,
-              rows: this.rows,
-            },
-          }),
-        );
-      } catch (_) {}
-    }
+    this.send({
+      type: "reconnect_with_credentials",
+      data: {
+        keyPassword: passphrase,
+        hostConfig: { ...this.config.hostConfig, keyPassword: passphrase },
+        cols: this.cols,
+        rows: this.rows,
+      },
+    });
   }
 
   // The OS answers the server's socket pings, so our own pings can rest.
@@ -402,7 +400,7 @@ export class RelayShell implements ShellChannel {
       this.probes.push(done);
       try {
         ws.send(JSON.stringify({ type: "ping" }));
-      } catch (_) {
+      } catch {
         this.settleProbes(false);
       }
     });
@@ -426,7 +424,7 @@ export class RelayShell implements ShellChannel {
       this.cwdWaiters.push(done);
       try {
         ws.send(JSON.stringify({ type: "get_cwd" }));
-      } catch (_) {
+      } catch {
         this.settleCwd(null);
       }
     });
@@ -485,7 +483,9 @@ export class RelayShell implements ShellChannel {
         ) {
           this.ws.close();
         }
-      } catch (_) {}
+      } catch {
+        // Closing a dead socket may throw.
+      }
     }
 
     this.config.onStateChange("connecting", { retryCount: 0 });
@@ -502,7 +502,9 @@ export class RelayShell implements ShellChannel {
         try {
           ws.onclose = null;
           ws.close();
-        } catch (_) {}
+        } catch {
+          // Closing a dead socket may throw.
+        }
         this.notifyFailureOnce(
           t("transport.relay.relayShell.connectionTimeoutServerNotResponding"),
         );
@@ -510,11 +512,7 @@ export class RelayShell implements ShellChannel {
     }, 10000);
 
     ws.onopen = () => {
-      if (this.connectionTimeout) {
-        clearTimeout(this.connectionTimeout);
-        this.connectionTimeout = null;
-      }
-
+      this.clearConnectionTimeout();
       this.hasNotifiedFailure = false;
 
       if (this.serverSessionId) {
@@ -522,29 +520,18 @@ export class RelayShell implements ShellChannel {
         this.replayed = false;
         // The server replays the screen before "connected", so clear first.
         this.config.onData(CLEAR_FOR_REPLAY);
-        ws.send(
-          JSON.stringify({
-            type: "attachSession",
-            data: {
-              sessionId: this.serverSessionId,
-              cols: this.cols,
-              rows: this.rows,
-              tabInstanceId: this.config.tabInstanceId,
-            },
-          }),
-        );
+        this.send({
+          type: "attachSession",
+          data: {
+            sessionId: this.serverSessionId,
+            cols: this.cols,
+            rows: this.rows,
+            tabInstanceId: this.config.tabInstanceId,
+            ...this.canAsk(),
+          },
+        });
       } else {
-        ws.send(
-          JSON.stringify({
-            type: "connectToHost",
-            data: {
-              cols: this.cols,
-              rows: this.rows,
-              hostConfig: this.config.hostConfig,
-              tabInstanceId: this.config.tabInstanceId,
-            },
-          }),
-        );
+        this.sendConnect();
       }
 
       this.startPingInterval();
@@ -556,221 +543,12 @@ export class RelayShell implements ShellChannel {
       if (this.probes.length) this.settleProbes(true);
       try {
         const msg = JSON.parse(event.data as string);
-
-        if (
-          typeof msg.type === "string" &&
-          msg.type.endsWith("_check_required")
-        ) {
-          if (this.connectionTimeout) {
-            clearTimeout(this.connectionTimeout);
-            this.connectionTimeout = null;
-          }
-          this.config.onBrowserCheckRequired?.(
-            (msg.url as string) || "",
-            (msg.message as string) || "",
-          );
-        } else if (
-          typeof msg.type === "string" &&
-          msg.type.endsWith("_check_completed")
-        ) {
-          this.config.onBrowserCheckCompleted?.();
-        } else if (msg.type === "data") {
-          if (this.pendingReattach) this.replayed = true;
-          this.config.onData(msg.data as string);
-          this.config.onStateChange("dataReceived", {
-            hostName: this.config.hostConfig.name,
-          });
-        } else if (msg.type === "totp_required") {
-          this.config.onTotpRequired(
-            (msg.prompt as string) ||
-              t("transport.relay.relayShell.verificationCode"),
-            false,
-          );
-        } else if (msg.type === "password_required") {
-          this.awaitingAuthCredentials = true;
-          this.shouldNotReconnect = true;
-          this.config.onTotpRequired(
-            (msg.prompt as string) || "Password:",
-            true,
-          );
-        } else if (
-          msg.type === "keyboard_interactive_available" ||
-          msg.type === "auth_method_not_available"
-        ) {
-          this.awaitingAuthCredentials = true;
-          this.shouldNotReconnect = true;
-          this.config.onAuthDialogNeeded("no_keyboard");
-        } else if (msg.type === "host_key_verification_required") {
-          if (this.connectionTimeout) {
-            clearTimeout(this.connectionTimeout);
-            this.connectionTimeout = null;
-          }
-          if (this.config.onHostKeyVerificationRequired) {
-            this.config.onHostKeyVerificationRequired(
-              "new",
-              msg.data as HostKeyData,
-            );
-          } else {
-            this.shouldNotReconnect = true;
-            this.notifyFailureOnce(
-              t("transport.relay.relayShell.hostKeyVerificationRequiredBut"),
-            );
-          }
-        } else if (msg.type === "host_key_changed") {
-          if (this.connectionTimeout) {
-            clearTimeout(this.connectionTimeout);
-            this.connectionTimeout = null;
-          }
-          if (this.config.onHostKeyVerificationRequired) {
-            this.config.onHostKeyVerificationRequired(
-              "changed",
-              msg.data as HostKeyData,
-            );
-          } else {
-            this.shouldNotReconnect = true;
-            this.notifyFailureOnce(
-              t("transport.relay.relayShell.hostKeyChangedButNo"),
-            );
-          }
-        } else if (msg.type === "passphrase_required") {
-          if (this.connectionTimeout) {
-            clearTimeout(this.connectionTimeout);
-            this.connectionTimeout = null;
-          }
-          this.config.onPassphraseRequired?.();
-        } else if (this.handleSignIn(msg)) {
-          // opkssh, vault and step-ca browser sign-ins
-        } else if (
-          typeof msg.type === "string" &&
-          msg.type.endsWith("_auth_required")
-        ) {
-          if (this.connectionTimeout) {
-            clearTimeout(this.connectionTimeout);
-            this.connectionTimeout = null;
-          }
-          if (msg.url) {
-            this.browserSignInId = msg.type.slice(0, -"_auth_required".length);
-            this.config.onWarpgateAuthRequired?.(
-              (msg.url as string) || "",
-              (msg.securityKey as string) || "",
-            );
-          } else {
-            // Sign-ins started from the app side (opkssh and the like).
-            this.shouldNotReconnect = true;
-            this.notifyFailureOnce(
-              (msg.message as string) ||
-                t("transport.relay.relayShell.thisHostNeedsASign"),
-            );
-          }
-        } else if (msg.type === "totp_retry") {
-          this.config.onTotpRequired(
-            t("transport.relay.relayShell.invalidCodeTryAgain"),
-            false,
-          );
-        } else if (msg.type === "session_ended") {
-          this.setServerSessionId(null);
-          this.config.onDisconnected(this.config.hostConfig.name);
-        } else if (msg.type === "error") {
-          const message =
-            (msg.message as string) ||
-            t("transport.relay.relayShell.unknownError");
-          if (
-            this.config.hostConfig.authType === "none" &&
-            this.isAuthenticationError(message)
-          ) {
-            this.awaitingAuthCredentials = true;
-            this.shouldNotReconnect = true;
-            this.config.onAuthDialogNeeded("no_keyboard");
-            return;
-          }
-
-          this.lastServerError = message;
-          if (this.isUnrecoverableError(message)) {
-            this.shouldNotReconnect = true;
-            this.notifyFailureOnce(
-              t("transport.relay.relayShell.authenticationFailed") + message,
-            );
-            try {
-              ws.close(1000);
-            } catch (_) {}
-            return;
-          }
-        } else if (msg.type === "connected") {
-          this.lastServerError = null;
-          this.everConnected = true;
-          const isReattach = this.pendingReattach;
-          this.pendingReattach = false;
-          this.config.onStateChange("connected", {
-            hostName: this.config.hostConfig.name,
-            fromBackground: false,
-            isReattach,
-          });
-          // The replay came before "connected", so count it as shown data.
-          if (isReattach && this.replayed) {
-            this.replayed = false;
-            this.config.onStateChange("dataReceived", {
-              hostName: this.config.hostConfig.name,
-            });
-          }
-          if (!isReattach) this.config.onPostConnectionSetup();
-        } else if (msg.type === "disconnected") {
-          this.setServerSessionId(null);
-          this.config.onDisconnected(this.config.hostConfig.name);
-        } else if (msg.type === "cwd") {
-          const waiter = this.cwdWaiters.shift();
-          waiter?.(typeof msg.path === "string" && msg.path ? msg.path : null);
-        } else if (msg.type === "resized" || msg.type === "pong") {
-        } else if (msg.type === "sessionCreated") {
-          this.setServerSessionId(msg.sessionId as string);
-        } else if (msg.type === "sessionAttached") {
-          this.setServerSessionId(msg.sessionId as string);
-        } else if (msg.type === "sessionExpired") {
-          this.setServerSessionId(null);
-          this.pendingReattach = false;
-          if (this.ws && this.ws.readyState === WebSocket.OPEN) {
-            this.ws.send(
-              JSON.stringify({
-                type: "connectToHost",
-                data: {
-                  cols: this.cols,
-                  rows: this.rows,
-                  hostConfig: this.config.hostConfig,
-                  tabInstanceId: this.config.tabInstanceId,
-                },
-              }),
-            );
-          }
-        } else if (msg.type === "sessionTakenOver") {
-          // Keep the session id: Retry takes the session back here.
-          this.shouldNotReconnect = true;
-          this.notifyFailureOnce(TAKEN_OVER, true);
-        } else if (msg.type === "tmux_sessions_available") {
-          const list = Array.isArray(msg.sessions) ? msg.sessions : [];
-          this.config.onTmuxSessions?.(
-            list
-              .filter((s: any) => typeof s?.name === "string")
-              .map((s: any) => ({
-                name: s.name,
-                windows: Number(s.windows) || undefined,
-                attachedClients: Number(s.attachedClients) || 0,
-                lastActivity: Number(s.lastActivity) || 0,
-              })),
-          );
-        } else if (msg.type === "tmux_unavailable") {
-          this.config.onConnectionLog?.({
-            level: "warning",
-            stage: "tmux",
-            message: t("transport.relay.relayShell.tmuxIsNotInstalledOn"),
-          });
-        } else if (msg.type === "connection_log") {
-          if (msg.data) {
-            this.config.onConnectionLog?.(
-              msg.data as { level?: string; stage?: string; message: string },
-            );
-          }
-        }
-      } catch (_) {
-        // Malformed/non-JSON frame - discard rather than printing garbage to terminal.
+        if (typeof msg?.type === "string") this.handleMessage(msg);
+      } catch (error) {
+        // An unknown frame is dropped, never printed to the terminal.
+        sshLogger.warn(
+          `Terminal message dropped: ${error instanceof Error ? error.name : "error"}`,
+        );
       }
     };
 
@@ -778,21 +556,10 @@ export class RelayShell implements ShellChannel {
       sshLogger.info(
         `Terminal socket closed (${event.code}${event.reason ? `, ${event.reason}` : ""})`,
       );
-      if (this.connectionTimeout) {
-        clearTimeout(this.connectionTimeout);
-        this.connectionTimeout = null;
-      }
-      this.stopPingInterval();
-      // Only reset awaitingAuthCredentials when the connection closed without
-      // us actively waiting for user input (e.g. network drop). If shouldNotReconnect
-      // is set alongside it, we're mid-auth-dialog - leave both intact.
-      if (!this.shouldNotReconnect) {
-        this.awaitingAuthCredentials = false;
-      }
-
+      this.clearAllTimers();
       if (this.destroyed) return;
 
-      if (this.shouldNotReconnect) {
+      if (this.closeIsFinal) {
         this.notifyFailureOnce(
           this.lastServerError ??
             t("transport.relay.relayShell.connectionClosed"),
@@ -825,22 +592,239 @@ export class RelayShell implements ShellChannel {
     ws.onerror = (event: Event) => {
       const message = (event as Event & { message?: string }).message;
       sshLogger.warn(`Terminal socket error${message ? `: ${message}` : ""}`);
-      if (this.connectionTimeout) {
-        clearTimeout(this.connectionTimeout);
-        this.connectionTimeout = null;
-      }
+      this.clearConnectionTimeout();
     };
+  }
+
+  private sendConnect(): void {
+    this.send({
+      type: "connectToHost",
+      data: {
+        cols: this.cols,
+        rows: this.rows,
+        hostConfig: this.config.hostConfig,
+        tabInstanceId: this.config.tabInstanceId,
+        ...this.canAsk(),
+      },
+    });
+  }
+
+  private handleMessage(msg: Record<string, any> & { type: string }): void {
+    const { config } = this;
+    const hostName = config.hostConfig.name;
+    switch (msg.type) {
+      case "data":
+        if (this.pendingReattach) this.replayed = true;
+        config.onData(msg.data as string);
+        config.onStateChange("dataReceived", { hostName });
+        return;
+      case "resized":
+      case "pong":
+        return;
+      case "connected":
+        this.onShellReady();
+        return;
+      case "error":
+        this.onServerError(
+          (msg.message as string) ||
+            t("transport.relay.relayShell.unknownError"),
+        );
+        return;
+
+      case "totp_required":
+        config.onTotpRequired(
+          (msg.prompt as string) ||
+            t("transport.relay.relayShell.verificationCode"),
+          false,
+        );
+        return;
+      case "totp_retry":
+        config.onTotpRequired(
+          t("transport.relay.relayShell.invalidCodeTryAgain"),
+          false,
+        );
+        return;
+      case "password_required":
+        this.closeIsFinal = true;
+        config.onTotpRequired((msg.prompt as string) || "Password:", true);
+        return;
+      case "keyboard_interactive_available":
+      case "auth_method_not_available":
+        this.closeIsFinal = true;
+        config.onAuthDialogNeeded("no_keyboard");
+        return;
+      case "passphrase_required":
+        this.clearConnectionTimeout();
+        config.onPassphraseRequired?.();
+        return;
+      case "host_key_verification_required":
+        this.askHostKey(
+          "new",
+          msg.data as HostKeyData,
+          t("transport.relay.relayShell.hostKeyVerificationRequiredBut"),
+        );
+        return;
+      case "host_key_changed":
+        this.askHostKey(
+          "changed",
+          msg.data as HostKeyData,
+          t("transport.relay.relayShell.hostKeyChangedButNo"),
+        );
+        return;
+
+      case "sessionCreated":
+      case "sessionAttached":
+        this.setServerSessionId(msg.sessionId as string);
+        return;
+      case "sessionExpired":
+        this.setServerSessionId(null);
+        this.pendingReattach = false;
+        this.sendConnect();
+        return;
+      case "sessionTakenOver":
+        // Keep the session id: Retry takes the session back here.
+        this.closeIsFinal = true;
+        this.notifyFailureOnce(TAKEN_OVER, true);
+        return;
+      case "session_ended":
+      case "disconnected":
+        this.setServerSessionId(null);
+        config.onDisconnected(hostName);
+        return;
+
+      case "cwd":
+        this.cwdWaiters.shift()?.(
+          typeof msg.path === "string" && msg.path ? msg.path : null,
+        );
+        return;
+      case "tmux_sessions_available":
+        config.onTmuxSessions?.(readTmuxSessions(msg.sessions));
+        return;
+      case "tmux_unavailable":
+        config.onConnectionLog?.({
+          level: "warning",
+          stage: "tmux",
+          message: t("transport.relay.relayShell.tmuxIsNotInstalledOn"),
+        });
+        return;
+      case "agent_sign_request": {
+        const question = readAgentQuestion(msg.data);
+        if (question) config.onAgentSignRequest?.(question);
+        return;
+      }
+      case "agent_sign_done":
+        if (typeof msg.data?.id === "string") {
+          config.onAgentSignDone?.(msg.data.id);
+        }
+        return;
+      case "connection_log":
+        if (msg.data) {
+          config.onConnectionLog?.(
+            msg.data as { level?: string; stage?: string; message: string },
+          );
+        }
+        return;
+    }
+    this.handleLoginMessage(msg);
+  }
+
+  /** Logins that name their handler in the type, like warpgate_auth_required. */
+  private handleLoginMessage(
+    msg: Record<string, any> & { type: string },
+  ): void {
+    if (msg.type.endsWith("_check_required")) {
+      this.clearConnectionTimeout();
+      this.config.onBrowserCheckRequired?.(
+        (msg.url as string) || "",
+        (msg.message as string) || "",
+      );
+      return;
+    }
+    if (msg.type.endsWith("_check_completed")) {
+      this.config.onBrowserCheckCompleted?.();
+      return;
+    }
+    // OPKSSH, Vault and step-ca.
+    if (this.handleSignIn(msg)) return;
+    if (!msg.type.endsWith("_auth_required")) return;
+    this.clearConnectionTimeout();
+    if (msg.url) {
+      this.browserSignInId = msg.type.slice(0, -"_auth_required".length);
+      this.config.onWarpgateAuthRequired?.(
+        msg.url as string,
+        (msg.securityKey as string) || "",
+      );
+      return;
+    }
+    // A sign in this app doesn't know.
+    this.closeIsFinal = true;
+    this.notifyFailureOnce(
+      (msg.message as string) ||
+        t("transport.relay.relayShell.thisHostNeedsASign"),
+    );
+  }
+
+  private askHostKey(
+    scenario: "new" | "changed",
+    data: HostKeyData,
+    noDialog: string,
+  ): void {
+    this.clearConnectionTimeout();
+    if (this.config.onHostKeyVerificationRequired) {
+      this.config.onHostKeyVerificationRequired(scenario, data);
+      return;
+    }
+    this.closeIsFinal = true;
+    this.notifyFailureOnce(noDialog);
+  }
+
+  private onShellReady(): void {
+    const hostName = this.config.hostConfig.name;
+    this.lastServerError = null;
+    this.everConnected = true;
+    // A password was asked for and taken, so a close is a drop again.
+    this.closeIsFinal = false;
+    const isReattach = this.pendingReattach;
+    this.pendingReattach = false;
+    this.config.onStateChange("connected", {
+      hostName,
+      fromBackground: false,
+      isReattach,
+    });
+    // The replay came before "connected", so count it as shown data.
+    if (isReattach && this.replayed) {
+      this.replayed = false;
+      this.config.onStateChange("dataReceived", { hostName });
+    }
+    if (!isReattach) this.config.onPostConnectionSetup();
+  }
+
+  private onServerError(message: string): void {
+    const isLogin = isAuthenticationError(message);
+    if (isLogin && this.config.hostConfig.authType === "none") {
+      this.closeIsFinal = true;
+      this.config.onAuthDialogNeeded("no_keyboard");
+      return;
+    }
+    this.lastServerError = message;
+    if (!isLogin) return;
+    this.closeIsFinal = true;
+    this.notifyFailureOnce(
+      t("transport.relay.relayShell.authenticationFailed") + message,
+    );
+    try {
+      this.ws?.close(1000);
+    } catch {
+      // Already closed.
+    }
   }
 
   private startPingInterval(): void {
     this.stopPingInterval();
-    this.pingInterval = setInterval(() => {
-      if (this.ws && this.ws.readyState === WebSocket.OPEN) {
-        try {
-          this.ws.send(JSON.stringify({ type: "ping" }));
-        } catch (_) {}
-      }
-    }, this.pingMs);
+    this.pingInterval = setInterval(
+      () => this.send({ type: "ping" }),
+      this.pingMs,
+    );
   }
 
   private stopPingInterval(): void {
@@ -850,12 +834,14 @@ export class RelayShell implements ShellChannel {
     }
   }
 
+  private clearConnectionTimeout(): void {
+    if (this.connectionTimeout) clearTimeout(this.connectionTimeout);
+    this.connectionTimeout = null;
+  }
+
   private clearAllTimers(): void {
     this.stopPingInterval();
-    if (this.connectionTimeout) {
-      clearTimeout(this.connectionTimeout);
-      this.connectionTimeout = null;
-    }
+    this.clearConnectionTimeout();
   }
 
   private notifyFailureOnce(message: string, noRetry = false): void {
@@ -872,23 +858,6 @@ export class RelayShell implements ShellChannel {
             noRetry,
           }
         : failure,
-    );
-  }
-
-  private isUnrecoverableError(message: string): boolean {
-    return this.isAuthenticationError(message);
-  }
-
-  private isAuthenticationError(message: string): boolean {
-    if (!message) return false;
-    const m = message.toLowerCase();
-    return (
-      m.includes("password") ||
-      m.includes("authentication") ||
-      m.includes("permission denied") ||
-      m.includes("invalid") ||
-      m.includes("incorrect") ||
-      m.includes("denied")
     );
   }
 }

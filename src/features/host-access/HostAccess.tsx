@@ -1,13 +1,14 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ScrollView, View } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { Shield, User } from "lucide-react-native";
+import { ShieldIcon, PersonIcon } from "@/ui/icons";
 import { Screen } from "@/components/Screen";
 import { apiOf, useActiveClient } from "@/core/accounts";
 import { useRepositories } from "@/core/data/hooks";
 import { serverHostId } from "@/core/sync";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import type { SSHHost } from "@/types";
+import { dateTime } from "@/utils/date-time";
 import { toast } from "@/utils/toast";
 import {
   Button,
@@ -16,7 +17,8 @@ import {
   EmptyState,
   Input,
   ListRow,
-  Section,
+  Pane,
+  SectionCard,
   Sheet,
   SheetRow,
   Tabs,
@@ -25,7 +27,6 @@ import {
 } from "@/ui";
 import {
   SHARE_LEVELS,
-  errorText,
   getHostAccess,
   getShareTargets,
   levelHint,
@@ -40,7 +41,10 @@ import {
   type ShareTarget,
   type ShareUser,
 } from "./api";
+import { useBottomInset } from "@/ui/bottom-inset";
+import { SPACE } from "@/constants/tokens";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 const EXPIRY = [
   { value: "never", hours: 0 },
@@ -53,9 +57,8 @@ type Expiry = (typeof EXPIRY)[number]["value"];
 
 function untilText(expiresAt: string | null): string {
   if (!expiresAt) return "";
-  const date = new Date(expiresAt);
-  if (Number.isNaN(date.getTime())) return "";
-  return t("hostAccess.until", { date: date.toLocaleString() });
+  const date = dateTime(expiresAt);
+  return date && t("hostAccess.until", { date });
 }
 
 /** Who can use a server host, and sharing it with more people or roles. */
@@ -65,6 +68,7 @@ export default function HostAccess() {
   const repos = useRepositories();
   const confirm = useConfirm();
   const color = useThemeColor();
+  const bottom = useBottomInset();
   const { id } = useLocalSearchParams<{ id?: string }>();
   const [host, setHost] = useState<SSHHost | null>(null);
   const [serverId, setServerId] = useState<number | null>(null);
@@ -84,8 +88,11 @@ export default function HostAccess() {
   useEffect(() => {
     repos.hosts
       .get(Number(id))
-      .then(setHost)
-      .catch(() => setHost(null));
+      .then((found) => {
+        setHost(found);
+        if (!found) setError(t("hostAccess.couldNotLoad"));
+      })
+      .catch((e) => setError(toUserMessage(e, t("hostAccess.couldNotLoad"))));
   }, [id, repos]);
 
   const load = useCallback(async () => {
@@ -105,7 +112,7 @@ export default function HostAccess() {
       setRoles(targets.roles);
       setError("");
     } catch (e) {
-      setError(errorText(e, t("hostAccess.couldNotLoad")));
+      setError(toUserMessage(e, t("hostAccess.couldNotLoad")));
     }
   }, [client, host]);
 
@@ -142,7 +149,7 @@ export default function HostAccess() {
       toast.success(t("hostAccess.shared"));
       await load();
     } catch (e) {
-      toast.error(errorText(e, t("hostAccess.couldNotShare")));
+      toast.error(toUserMessage(e, t("hostAccess.couldNotShare")));
     } finally {
       setBusy(false);
     }
@@ -160,7 +167,7 @@ export default function HostAccess() {
       );
       toast.success(t("hostAccess.updated"));
     } catch (e) {
-      toast.error(errorText(e, t("hostAccess.couldNotUpdate")));
+      toast.error(toUserMessage(e, t("hostAccess.couldNotUpdate")));
     }
   };
 
@@ -179,7 +186,7 @@ export default function HostAccess() {
       setAccess((prev) => (prev ?? []).filter((r) => r.id !== record.id));
       toast.success(t("hostAccess.removed"));
     } catch (e) {
-      toast.error(errorText(e, t("hostAccess.couldNotRemove")));
+      toast.error(toUserMessage(e, t("hostAccess.couldNotRemove")));
     }
   };
 
@@ -190,7 +197,7 @@ export default function HostAccess() {
     return next;
   };
 
-  const muted = color("muted-foreground");
+  const muted = color("fg-dim");
 
   return (
     <Screen
@@ -202,54 +209,56 @@ export default function HostAccess() {
         <EmptyState title={error} />
       ) : (
         <>
-          <ScrollView keyboardShouldPersistTaps="handled">
-            <Section title={t("hostAccess.whoHasAccess")}>
+          <ScrollView
+            keyboardShouldPersistTaps="handled"
+            contentContainerClassName="gap-3 p-3"
+          >
+            <SectionCard title={t("hostAccess.whoHasAccess")} bodyClassName="">
               {access === null ? (
-                <Text className="py-3 text-meta text-muted-foreground">
+                <Text className="p-3 text-small text-fg-dim">
                   {t("hostAccess.loading")}
                 </Text>
               ) : access.length === 0 ? (
-                <Text className="py-3 text-meta text-muted-foreground">
+                <Text className="p-3 text-small text-fg-dim">
                   {t("hostAccess.nobodyYet")}
                 </Text>
               ) : null}
-            </Section>
-            {(access ?? []).map((record, index) => (
-              <ListRow
-                key={record.id}
-                index={index}
-                icon={
-                  record.targetType === "user" ? (
-                    <User size={16} color={muted} />
-                  ) : (
-                    <Shield size={16} color={muted} />
-                  )
-                }
-                title={targetName(record)}
-                meta={
-                  <Text className="text-meta text-muted-foreground">
-                    {[
-                      levelLabel(record.permissionLevel),
-                      untilText(record.expiresAt),
-                      record.grantedByUsername
-                        ? t("hostAccess.sharedBy", {
-                            name: record.grantedByUsername,
-                          })
-                        : "",
-                    ]
-                      .filter(Boolean)
-                      .join(" | ")}
-                  </Text>
-                }
-                onPress={() => setEditing(record)}
-                accessibilityLabel={t("hostAccess.changeAccessFor", {
-                  name: targetName(record),
-                })}
-              />
-            ))}
+              {(access ?? []).map((record) => (
+                <ListRow
+                  key={record.id}
+                  icon={
+                    record.targetType === "user" ? (
+                      <PersonIcon size={16} color={muted} />
+                    ) : (
+                      <ShieldIcon size={16} color={muted} />
+                    )
+                  }
+                  title={targetName(record)}
+                  meta={
+                    <Text className="text-small text-fg-dim">
+                      {[
+                        levelLabel(record.permissionLevel),
+                        untilText(record.expiresAt),
+                        record.grantedByUsername
+                          ? t("hostAccess.sharedBy", {
+                              name: record.grantedByUsername,
+                            })
+                          : "",
+                      ]
+                        .filter(Boolean)
+                        .join(" | ")}
+                    </Text>
+                  }
+                  onPress={() => setEditing(record)}
+                  accessibilityLabel={t("hostAccess.changeAccessFor", {
+                    name: targetName(record),
+                  })}
+                />
+              ))}
+            </SectionCard>
 
-            <Section title={t("hostAccess.shareWith")}>
-              <View className="gap-2 py-2">
+            <SectionCard title={t("hostAccess.shareWith")} bodyClassName="">
+              <View className="gap-2 p-3">
                 <Tabs
                   options={[
                     { id: "user", label: t("hostAccess.users") },
@@ -270,62 +279,60 @@ export default function HostAccess() {
                   autoCorrect={false}
                 />
               </View>
-            </Section>
-            {tab === "user" ? (
-              shownUsers.length === 0 ? (
-                <Text className="px-3 py-3 text-meta text-muted-foreground">
-                  {t("hostAccess.noUsers")}
+              {tab === "user" ? (
+                shownUsers.length === 0 ? (
+                  <Text className="p-3 text-small text-fg-dim">
+                    {t("hostAccess.noUsers")}
+                  </Text>
+                ) : (
+                  shownUsers.map((u) => (
+                    <ListRow
+                      key={u.id}
+                      title={u.username}
+                      selected={pickedUsers.has(u.id)}
+                      onPress={() =>
+                        setPickedUsers((s) => toggle(s, u.id, !s.has(u.id)))
+                      }
+                      trailing={
+                        <Checkbox
+                          checked={pickedUsers.has(u.id)}
+                          onChange={(on) =>
+                            setPickedUsers((s) => toggle(s, u.id, on))
+                          }
+                          accessibilityLabel={u.username}
+                        />
+                      }
+                    />
+                  ))
+                )
+              ) : shownRoles.length === 0 ? (
+                <Text className="p-3 text-small text-fg-dim">
+                  {t("hostAccess.noRoles")}
                 </Text>
               ) : (
-                shownUsers.map((u, index) => (
+                shownRoles.map((r) => (
                   <ListRow
-                    key={u.id}
-                    index={index}
-                    title={u.username}
-                    selected={pickedUsers.has(u.id)}
+                    key={r.id}
+                    title={r.name}
+                    selected={pickedRoles.has(r.id)}
                     onPress={() =>
-                      setPickedUsers((s) => toggle(s, u.id, !s.has(u.id)))
+                      setPickedRoles((s) => toggle(s, r.id, !s.has(r.id)))
                     }
                     trailing={
                       <Checkbox
-                        checked={pickedUsers.has(u.id)}
+                        checked={pickedRoles.has(r.id)}
                         onChange={(on) =>
-                          setPickedUsers((s) => toggle(s, u.id, on))
+                          setPickedRoles((s) => toggle(s, r.id, on))
                         }
-                        accessibilityLabel={u.username}
+                        accessibilityLabel={r.name}
                       />
                     }
                   />
                 ))
-              )
-            ) : shownRoles.length === 0 ? (
-              <Text className="px-3 py-3 text-meta text-muted-foreground">
-                {t("hostAccess.noRoles")}
-              </Text>
-            ) : (
-              shownRoles.map((r, index) => (
-                <ListRow
-                  key={r.id}
-                  index={index}
-                  title={r.name}
-                  selected={pickedRoles.has(r.id)}
-                  onPress={() =>
-                    setPickedRoles((s) => toggle(s, r.id, !s.has(r.id)))
-                  }
-                  trailing={
-                    <Checkbox
-                      checked={pickedRoles.has(r.id)}
-                      onChange={(on) =>
-                        setPickedRoles((s) => toggle(s, r.id, on))
-                      }
-                      accessibilityLabel={r.name}
-                    />
-                  }
-                />
-              ))
-            )}
+              )}
+            </SectionCard>
 
-            <Section title={t("hostAccess.options")}>
+            <SectionCard title={t("hostAccess.options")}>
               <ChoiceRow
                 label={t("hostAccess.level")}
                 description={levelHint(level)}
@@ -347,9 +354,13 @@ export default function HostAccess() {
                 onChange={setExpiry}
                 last
               />
-            </Section>
+            </SectionCard>
           </ScrollView>
-          <View className="border-t border-border bg-background px-3 py-2">
+          <Pane
+            edge="top"
+            className="px-3 pt-2"
+            style={{ paddingBottom: bottom + SPACE[2] }}
+          >
             <Button
               onPress={() => void share()}
               loading={busy}
@@ -359,7 +370,7 @@ export default function HostAccess() {
                 ? t("hostAccess.pickSomeone")
                 : t("hostAccess.shareCount", { count: picked })}
             </Button>
-          </View>
+          </Pane>
         </>
       )}
 

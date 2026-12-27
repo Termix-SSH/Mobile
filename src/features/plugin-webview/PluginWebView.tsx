@@ -7,7 +7,8 @@ import {
   useRef,
   useState,
 } from "react";
-import { ActivityIndicator, Linking, View } from "react-native";
+import { Linking, type View } from "react-native";
+import { Spinner } from "@/ui/Spinner";
 import { Asset } from "expo-asset";
 import { useNetworkState } from "expo-network";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
@@ -15,11 +16,11 @@ import {
   WebView,
   type WebViewHandle,
   type WebViewMessageEvent,
+  webFill,
 } from "@/ui/web-view";
 import type { ShouldStartLoadRequest } from "react-native-webview/lib/WebViewTypes";
-import { CloudOff, Download, TriangleAlert } from "lucide-react-native";
-import { THEME_VARS } from "@/constants/theme";
-import { useTheme, useUiColors } from "@/contexts/ThemeContext";
+import { CloudOfflineIcon, DownloadIcon, AlertIcon } from "@/ui/icons";
+import { useTheme, useThemeColor } from "@/contexts/ThemeContext";
 import type { AccountClient } from "@/core/api/AccountClient";
 import { fitMessage } from "@/core/plugins/compat";
 import { frameFold, sameFold, type FrameRect } from "@/core/plugins/frame-fold";
@@ -37,8 +38,9 @@ import {
 } from "@/core/plugins/frame-protocol";
 import type { FramePlugin } from "@/core/plugins/webview";
 import { systemLogger } from "@/core/log/logger";
-import { Button, EmptyState, Text, useConfirm } from "@/ui";
+import { Button, Cover, EmptyState, Surface, Text, useConfirm } from "@/ui";
 import { readLocalText } from "@/utils/localFile";
+import { sameOrigin } from "@/utils/origin";
 import { useWindowInfo } from "@/utils/window-class";
 import { PluginIcon } from "./PluginIcon";
 import { useForeignParts, type PartWebView } from "./ForeignParts";
@@ -109,8 +111,8 @@ export const PluginWebView = forwardRef<
     { client, plugin, view, onShell, mode = "view", onReady, onPartSize },
     ref,
   ) => {
-    const colors = useUiColors();
-    const { resolvedTheme, isDark, accent } = useTheme();
+    const color = useThemeColor();
+    const { appTheme } = useTheme();
     const confirm = useConfirm();
     const network = useNetworkState();
     const web = useRef<WebViewHandle>(null);
@@ -138,12 +140,12 @@ export const PluginWebView = forwardRef<
     const [rect, setRect] = useState<FrameRect | null>(null);
 
     const theme: FrameTheme = useMemo(
-      () => ({ id: resolvedTheme, mode: isDark ? "dark" : "light" }),
-      [resolvedTheme, isDark],
+      () => ({ id: appTheme.base, mode: appTheme.base }),
+      [appTheme.base],
     );
     const themeCss = useMemo(
-      () => frameThemeCss(theme, THEME_VARS[resolvedTheme], accent),
-      [theme, resolvedTheme, accent],
+      () => frameThemeCss(theme, appTheme.tokens),
+      [theme, appTheme.tokens],
     );
 
     const send = useCallback((message: AppMessage) => {
@@ -282,12 +284,12 @@ export const PluginWebView = forwardRef<
       send({ t: "fold", fold: pageFold });
     }, [pageFold, state.kind, send]);
 
-    // A part's props live in the view's data, so they go along too.
-    const partData = mode === "part" ? JSON.stringify(view.data ?? null) : "";
+    // A part's props and which room or item a tab shows live in the data.
+    const viewData = JSON.stringify(view.data ?? null);
     useEffect(() => {
       if (state.kind === "ready") send({ t: "view", view });
       // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [view.view, view.hostId, partData]);
+    }, [view.view, view.hostId, viewData]);
 
     useEffect(() => {
       if (state.kind === "ready") readyRef.current?.();
@@ -359,7 +361,7 @@ export const PluginWebView = forwardRef<
                 },
           );
         },
-        onBackResult: (handled) => backWaiters.current.shift()?.(handled),
+        onBackResult: (handled) => backWaiters.current[0]?.(handled),
         log: (level, message) =>
           systemLogger[
             level === "error" ? "error" : level === "warn" ? "warn" : "info"
@@ -379,14 +381,16 @@ export const PluginWebView = forwardRef<
             resolve(false);
             return;
           }
-          let done = false;
+          const waiting = backWaiters.current;
           const finish = (handled: boolean) => {
-            if (done) return;
-            done = true;
+            clearTimeout(timer);
+            // A late answer must not go to the next step back.
+            const at = waiting.indexOf(finish);
+            if (at >= 0) waiting.splice(at, 1);
             resolve(handled);
           };
-          backWaiters.current.push(finish);
-          setTimeout(() => finish(false), 400);
+          const timer = setTimeout(() => finish(false), 400);
+          waiting.push(finish);
           send({ t: "back" });
         }),
       reload: () => {
@@ -410,7 +414,7 @@ export const PluginWebView = forwardRef<
 
     const onMessage = (event: WebViewMessageEvent) => {
       // Messages only count from the page the app loaded.
-      if (!event.nativeEvent.url?.startsWith(origin)) return;
+      if (!sameOrigin(event.nativeEvent.url, origin)) return;
       const message = parsePageMessage(event.nativeEvent.data);
       if (!message) return;
       if (message.t === "foreign.parts") {
@@ -454,7 +458,7 @@ export const PluginWebView = forwardRef<
       return (
         <EmptyState
           className="flex-1"
-          icon={Download}
+          icon={DownloadIcon}
           title={misfit.title}
           hint={misfit.hint}
         />
@@ -465,7 +469,7 @@ export const PluginWebView = forwardRef<
       return (
         <EmptyState
           className="flex-1"
-          icon={CloudOff}
+          icon={CloudOfflineIcon}
           title={t("pluginWebview.pluginWebView.youReOffline")}
           hint={t("pluginWebview.pluginWebView.runsOnYourServerSo", {
             name: plugin.name,
@@ -483,7 +487,7 @@ export const PluginWebView = forwardRef<
       return (
         <EmptyState
           className="flex-1"
-          icon={TriangleAlert}
+          icon={AlertIcon}
           title={state.title}
           hint={state.message}
           action={
@@ -496,10 +500,10 @@ export const PluginWebView = forwardRef<
     }
 
     return (
-      <View
+      <Surface
         ref={box}
         testID="plugin-box"
-        className="flex-1 bg-background"
+        className="flex-1"
         collapsable={false}
         onLayout={measure}
         // A real touch on the view, which the page can't fake: a few core
@@ -539,18 +543,18 @@ export const PluginWebView = forwardRef<
             webviewDebuggingEnabled={__DEV__}
             onContentProcessDidTerminate={() => setAttempt((n) => n + 1)}
             onRenderProcessGone={() => setAttempt((n) => n + 1)}
-            style={{ flex: 1, backgroundColor: colors.background }}
+            style={webFill(color("content"))}
           />
         ) : null}
         {mode === "view" && state.kind === "ready" ? foreign.layer : null}
         {state.kind === "loading" ? (
-          <View className="absolute inset-0 items-center justify-center gap-3 bg-background">
-            <PluginIcon name={plugin.icon} size={28} color={colors.textMuted} />
-            <Text className="text-sm text-foreground">{plugin.name}</Text>
-            <ActivityIndicator color={colors.textMuted} />
-          </View>
+          <Cover>
+            <PluginIcon name={plugin.icon} size={24} color={color("fg-dim")} />
+            <Text className="text-medium">{plugin.name}</Text>
+            <Spinner color={color("fg-dim")} />
+          </Cover>
         ) : null}
-      </View>
+      </Surface>
     );
   },
 );

@@ -16,21 +16,21 @@
   },
   "constants": {
     "theme": {
-      "orange": "כתום",
-      "blue": "כחול",
-      "green": "ירוק",
-      "purple": "סגול",
-      "pink": "ורוד",
-      "cyan": "טורקיז",
-      "red": "אדום",
-      "yellow": "צהוב",
-      "teal": "ירוק כהה",
-      "indigo": "אינדיגו",
-      "rose": "ורד",
-      "lime": "ליים",
       "system": "מערכת",
       "light": "בהיר",
-      "dark": "כהה"
+      "dark": "כהה",
+      "midnight": "חצות",
+      "black": "שחור",
+      "githubDark": "GitHub כהה",
+      "githubLight": "GitHub בהיר",
+      "gruvboxLight": "Gruvbox בהיר",
+      "solarizedLight": "Solarized בהיר",
+      "highContrastDark": "כהה בניגודיות גבוהה",
+      "highContrastLight": "בהיר בניגודיות גבוהה",
+      "colorblindDark": "כהה לעיוורי צבעים",
+      "colorblindLight": "בהיר לעיוורי צבעים",
+      "originalDark": "כהה מקורי",
+      "originalLight": "בהיר מקורי"
     }
   },
   "contexts": {
@@ -90,7 +90,9 @@
       "eachServerKeepsItsOwn": "כל שרת שומר את המארחים, האישורים וההגדרות שלו בנפרד על ה-{{deviceWord}} הזה.",
       "signedIn": "מחובר",
       "signedOut": "התנתק",
-      "syncedCopy": "עותק מסונכרן"
+      "syncedCopy": "עותק מסונכרן",
+      "syncing": "מסנכרן",
+      "offline": "לא מקוון"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "לא ניתן לשמור את ה-pin",
@@ -114,7 +116,9 @@
       "issuedBy": "הונפק על ידי: {{issuer}}",
       "validUntil": "תקף עד: {{value}}",
       "checkThatThisKeyMatches": "ודא שהמפתח הזה תואם לזה שבשרת שלך לפני שאתה נועץ אותו.",
-      "pasteTheBase64Sha256Of": "הדבק את ה-base64 sha256 של המפתח הציבורי של השרת, כמו ש-openssl מדפיס אותו."
+      "pasteTheBase64Sha256Of": "הדבק את ה-base64 sha256 של המפתח הציבורי של השרת, כמו ש-openssl מדפיס אותו.",
+      "key": "מפתח: {{pin}}",
+      "selfSigned": "חתימה עצמית"
     },
     "proxySettings": {
       "proxySettingsSaved": "הגדרות הפרוקסי נשמרו",
@@ -179,7 +183,8 @@
     },
     "savedLogin": {
       "signInToTermix": "התחבר ל-Termix",
-      "faceUnlock": "פתיחה באמצעות פנים"
+      "faceUnlock": "פתיחה באמצעות פנים",
+      "fingerprint": "טביעת אצבע"
     }
   },
   "api": {
@@ -202,7 +207,6 @@
       "conflictTheResourceAlreadyExists": "סכסוך. המשאב כבר קיים או בשימוש.",
       "validationErrorPleaseCheckYour": "שגיאת אימות. אנא בדוק את הקלט שלך ונסה שוב.",
       "serverErrorOccurredPleaseTry": "אירעה שגיאת שרת. אנא נסה שוב מאוחר יותר.",
-      "sslCertificateVerificationFailed": "אימות אישור SSL נכשל.",
       "networkErrorPleaseCheckYour": "שגיאת רשת. אנא בדוק את החיבור שלך ונסה שוב.",
       "failedTo": "נכשל ב-{{operation}}",
       "unknownError": "שגיאה לא ידועה",
@@ -232,6 +236,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "שרת זה לא הראה את המפתח אליו הוא מצורף, ולכן הדף לא נפתח."
+    },
+    "sendFile": {
+      "tooBigForThisServer": "קבצים גדולים מ-{{size}} MB לא יכולים להישלח לשרת עם תעודת לקוח או מפתח קבוע מ-{{deviceWord}} זה."
     }
   },
   "data": {
@@ -290,6 +297,14 @@
       "needsRootForThis": "{{hostName}} דורש הרשאות root לכך.",
       "itIsKeptUntilYou": "היא נשמרת עד לסגירת האפליקציה."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "מילת סיסמה של מפתח",
+      "passphrase": "מילת סיסמה",
+      "unlock": "שחרור נעילה",
+      "thatPassphraseWasWrong": "מילת הסיסמה שגויה.",
+      "theKeyForIsLocked": "מפתח ה-SSH עבור {{hostName}} נעול.",
+      "itIsKeptUntilYou": "מילת הסיסמה נשמרת עד לסגירת האפליקציה ואינה נשמרת לעולם."
+    },
     "run": {
       "theHostTookTooLong": "המארח לקח יותר מדי זמן להגיב",
       "connectionLost": "החיבור אבד"
@@ -306,6 +321,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "התכונה {{id}} כבר רשומה"
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "מתחבר דרך השרת",
+      "theCanTDoIt": "{{title}} עובד רק משם, לא מ-{{deviceWord}}."
     }
   },
   "core": {
@@ -317,7 +336,7 @@
       "port": "פורט",
       "thePortAfterTheAddress": "הפורט אחרי הכתובת",
       "hostIcon": "סמל מארח",
-      "theIconSetOnThe": "הסמל שנקבע למארח",
+      "theIconSetOnThe": "סט האייקונים של המארח, או לוגו מערכת ההפעלה שלו",
       "pinIcon": "סמל סימון",
       "marksPinnedHosts": "מסמן מארחים שמוקמו",
       "sharedBadge": "תגית שיתוף",
@@ -329,7 +348,7 @@
       "cpuAndRam": "מעבד וזיכרון",
       "liveUsageBarsOnOnline": "סרגלי שימוש חיים במארחים מחוברים",
       "statusColors": "צבעי סטטוס",
-      "greenBarWhenOnlineRed": "סרגל ירוק כשמתחבר, אדום כשלא מחובר"
+      "greenBarWhenOnlineRed": "נקודה ירוקה כאשר מחובר, אדומה כאשר לא מחובר"
     },
     "uiPrefs": {
       "small": "קטן",
@@ -376,45 +395,10 @@
       "theAppDoesNotLet": "האפליקציה אינה מאפשרת לתוספים להשתמש במסלול זה.",
       "thisBuildCanTReach": "גרסה זו אינה יכולה להגיע לשרת זה באופן מאובטח."
     },
-    "support": {
-      "needsANewerVersionOf": "דורש גרסה חדשה יותר של האפליקציה",
-      "updateThePluginOnThe": "עדכן את התוסף בשרת",
-      "theAppHasItsOwn": "לאפליקציה יש מראה משלה",
-      "notInTheAppYet": "עדיין לא זמין באפליקציה",
-      "linkAServerToUse": "חבר שרת כדי להשתמש בו",
-      "opensInTheAppFrom": "נפתח באפליקציה מהשרת",
-      "runsOnTheServer": "רץ על השרת",
-      "throughTheServer": "דרך השרת",
-      "inTheApp": "בתוך האפליקציה",
-      "webView": "תצוגת רשת",
-      "onTheServer": "על השרת",
-      "appLook": "מראה האפליקציה",
-      "notInTheApp": "לא זמין באפליקציה",
-      "safeMode": "מצב בטוח",
-      "notRunning": "לא פועל",
-      "notInstalled": "לא מותקן",
-      "notOnThisServer": "לא זמין בשרת זה",
-      "thePluginIsNotInstalled": "התוסף אינו מותקן בשרת זה.",
-      "turnedOffOnTheServer": "כבוי בשרת",
-      "itOpensHereAgainWhen": "הוא ייפתח כאן שוב כאשר מנהל מערכת יפעיל אותו.",
-      "notRunningOnTheServer": "לא פועל בשרת",
-      "theServerIsInSafe": "השרת נמצא במצב בטוח, ולכן רק תוספי מראה פועלים.",
-      "thePluginDidNotStart": "התוסף לא התחיל. מנהל מערכת יכול לבדוק אותו בתוספים.",
-      "thisPluginIsNotAvailable": "תוסף זה אינו זמין",
-      "itIsNotMadeFor": "הוא לא נועד לאפליקציה.",
-      "offOnThisServer": "כבוי בשרת זה",
-      "notRunningOnThisServer": "לא פועל בשרת זה",
-      "notOnThisServer2": "לא זמין בשרת זה",
-      "notInTheAppYet2": "עדיין לא זמין באפליקציה | בשרת זה",
-      "worksOnThis": "עובד ב-{{deviceWord}} הזה",
-      "andServer": "{{DeviceWord}} ושרת",
-      "deviceOnly": "רק {{DeviceWord}} | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "טען מחדש"
     },
     "pluginSettings": {
-      "loading": "טוען הגדרות",
       "forEveryone": "לכולם בשרת",
       "justForYou": "רק עבורך",
       "couldNotSave": "לא ניתן לשמור את ההגדרה",
@@ -422,6 +406,23 @@
       "notANumber": "זה לא מספר",
       "atLeast": "הערך חייב להיות {{min}} או יותר",
       "atMost": "הערך חייב להיות {{max}} או פחות"
+    },
+    "list": {
+      "on": "מופעל",
+      "off": "כבוי",
+      "safeMode": "מצב בטוח",
+      "notRunning": "לא פועל",
+      "notOnThisServer": "לא נמצא בשרת הזה",
+      "thePluginIsNotInstalled": "התוסף לא מותקן בשרת הזה.",
+      "turnedOffOnTheServer": "כבוי בשרת",
+      "itOpensHereAgainWhen": "הוא ייפתח כאן שוב כשמנהל יפעיל אותו.",
+      "notRunningOnTheServer": "לא פועל בשרת",
+      "theServerIsInSafe": "השרת נמצא במצב בטוח, ולכן התוספים שלו לא פועלים.",
+      "thePluginDidNotStart": "התוסף לא התחיל. מנהל יכול לבדוק אותו בתוספים.",
+      "needsAnUpdate": "דורש עדכון בשרת",
+      "needsANewerApp": "דורש גרסה חדשה יותר של האפליקציה",
+      "nothingToOpen": "אין מה לפתוח כאן",
+      "itHasNoPageFor": "לתוסף הזה אין עמוד לאפליקציה."
     }
   },
   "sessions": {
@@ -441,12 +442,16 @@
       "connected": "מחובר",
       "reconnecting": "מתחבר מחדש",
       "failed": "נכשל",
-      "closed": "נסגר"
+      "closed": "נסגר",
+      "transfersRunning_one": "{{count}} העברה",
+      "transfersRunning_two": "{{count}} העברות",
+      "transfersRunning_other": "{{count}} העברות"
     },
     "companionPane": {
       "resizeThePanel": "שנה את גודל הפאנל {{title}}"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "לא ניתן לטעון את המארח של הלשונית הזו, נסה שוב",
       "close": "סגור",
       "closeAllTabs": "לסגור את כל {{count}} הלשוניות?",
       "everySessionEnds": "כל הפגישות מסתיימות.",
@@ -462,14 +467,12 @@
     },
     "missingTab": {
       "thisIsTurnedOffOn": "זה כבוי בשרת",
-      "comesBackHereWhenAn": "{{title}} יחזור לכאן כשמתכנת יפעיל את התוסף שלו מחדש.",
+      "comesBackHereWhenAn": "{{title}} יופיע שוב כאן כאשר מנהל יפעיל אותו מחדש.",
       "closeTab": "סגור לשונית"
     },
     "navigation": {
       "tabBar": {
         "connections": "חיבורים",
-        "hideHostList": "הסתר רשימת מארחים",
-        "showHostList": "הצג רשימת מארחים",
         "backToHosts": "חזרה למארחים",
         "showKeyboard": "הצג מקלדת",
         "hideKeyboard": "הסתר מקלדת",
@@ -506,7 +509,6 @@
       "renameTab": "שנה שם לשונית",
       "leaveItEmptyToUse": "השאר ריק כדי להשתמש בשם המארח."
     },
-    "resizeHostList": "שנה גודל רשימת מארחים",
     "resizeSplitView": "שנה גודל תצוגה מפוצלת",
     "connections": "חיבורים",
     "shared": {
@@ -516,18 +518,19 @@
         "cancel": "ביטול",
         "verify": "אמת",
         "codeExpiresInSGet": "הקוד פג תוקף בעוד {{totpCountdown}} שניות, קבל קוד חדש",
-        "warpgateAuthentication": "אימות Warpgate",
+        "warpgateAuthentication": "התחברות ל-Warpgate",
         "confirmTheWarpgateAuthenticationUrl": "אמת את כתובת ה-URL לאימות Warpgate ואת מפתח האבטחה.",
         "authenticate": "אמת",
         "warpgateUrl": "כתובת Warpgate",
         "securityKeyOptional": "מפתח אבטחה (אופציונלי)",
-        "authenticationRequired": "נדרש אימות",
+        "authenticationRequired": "נדרשת התחברות",
         "thisHostNeedsCredentialsTo": "מארח זה דורש פרטי כניסה כדי להתחבר.",
         "connect": "התחבר",
         "password": "סיסמה",
         "sshKey": "מפתח SSH",
         "pastePrivateKey": "הדבק מפתח פרטי",
-        "keyPassphraseOptional": "מילת צופן של מפתח (אופציונלי)"
+        "keyPassphraseOptional": "מילת צופן של מפתח (אופציונלי)",
+        "secondsLeft": "{{totpCountdown}} שניות נותרו"
       },
       "connectionError": {
         "tryAgain": "נסה שוב",
@@ -565,6 +568,16 @@
         "warpgateAuthenticationFailed": "אימות Warpgate נכשל",
         "authenticationCancelled": "האימות בוטל"
       }
+    },
+    "sideList": {
+      "title": "קטעי קוד והיסטוריה"
+    },
+    "liveActivity": {
+      "session": "הפעלה",
+      "transfers_one": "{{count}} העברה",
+      "transfers_two": "{{count}} העברות",
+      "transfers_other": "{{count}} העברות",
+      "paused": "מושהה. פתח את Termix כדי להמשיך"
     }
   },
   "shortcuts": {
@@ -622,7 +635,7 @@
       "notATermixServer": "לא שרת Termix",
       "theAddressDoesNotAnswer": "הכתובת לא מגיבה כמו שרת Termix.",
       "syncIsOff": "הסנכרון כבוי",
-      "theSyncPluginIsOff": "התוסף Sync כבוי בשרת זה. בקש ממנהל להפעיל אותו בתוספים.",
+      "theSyncPluginIsOff": "הסנכרון כבוי בשרת זה. בקש ממנהל להפעיל אותו.",
       "differentUser": "משתמש אחר",
       "youSignedInAsA": "התחברת כמשתמש אחר מזה שחשבון השרת הזה שייך לו.",
       "syncStopped": "הסנכרון הופסק",
@@ -647,7 +660,7 @@
       "signedOut": "התנתק",
       "theProxyAskedForIts": "הפרוקסי ביקש את הסיסמה שלו.",
       "theProxyWantsYouTo": "הפרוקסי רוצה שתתחבר.",
-      "theSyncPluginIsOff": "התוסף Sync כבוי בשרת זה.",
+      "theSyncPluginIsOff": "הסנכרון כבוי בשרת זה.",
       "serverError": "שגיאת שרת {{status}}"
     },
     "manager": {
@@ -704,7 +717,8 @@
       "typedInputIsOver64": "הקלט המקולל עולה על 64 KB, החלק העתיק ביותר הושמט",
       "appInTheBackground": "האפליקציה ברקע",
       "appInTheForeground": "האפליקציה בקדמה",
-      "thisConnectionCanTRun": "חיבור זה אינו יכול להפעיל פקודות"
+      "thisConnectionCanTRun": "חיבור זה אינו יכול להפעיל פקודות",
+      "theServerSignsIn": "{{title}} עובד רק דרך שרת Termix, ולכן הוא יוצר חיבור זה"
     },
     "errors": {
       "checkTheAddressAndPort": "בדוק את הכתובת ואת הפורט, וודא שהשרת יכול להגיע למארח.",
@@ -736,15 +750,19 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "סוכן SSH",
-        "thisHostSignsInWith": "מארח זה מתחבר עם \"{{authType}}\", שדורש שרת Termix. חבר אחד כדי להתחבר.",
-        "thisHostUsesA1password": "מארח זה משתמש בהפניה ל-1Password, שדורשת שרת Termix עם Secret Sources. חבר אחד והתחבר למארח זה דרכו.",
+        "thisHostSignsInWith": "מארח זה משתמש בהתחברות שרק שרת Termix יכול לבצע. חבר שרת וחבר מארח זה דרכו.",
         "signInWithFirstOpen": "התחבר עם {{title}} תחילה. פתח מסוף למארח זה פעם אחת, ואז נסה שוב.",
         "theSignInAndThe": "ההתחברות והתעודה נמצאות בשרת",
         "theHasNoSshAgent": "ל-{{deviceWord}} אין סוכן SSH",
-        "needsATermixServerBecause": "{{title}} דורש שרת Termix כי {{why}}. חבר אחד והתחבר למארח זה דרכו."
+        "needsATermixServerBecause": "{{title}} דורש שרת Termix כי {{why}}. חבר אחד והתחבר למארח זה דרכו.",
+        "sshCertificate": "תעודת SSH",
+        "thisSignIn": "ההתחברות הזו",
+        "aSecretManager": "התחברות מנהל סודות",
+        "thisHostUsesASecret": "פרטי ההתחברות למארח זה נשמרים במנהל סודות, שרק שרת Termix יכול לקרוא. חבר שרת וחבר מארח זה דרכו."
       },
       "chain": {
-        "aJumpHostOfThis": "מארח קפיצה של מארח זה אינו קיים עוד."
+        "aJumpHostOfThis": "מארח קפיצה של מארח זה אינו קיים עוד.",
+        "theHostDidNotAnswer": "המארח קיבל את החיבור אך לא הגיב"
       },
       "localShell": {
         "theConnectionWasCut": "החיבור נותק",
@@ -765,9 +783,16 @@
       },
       "thisBuildHasNoSsh": "לבנייה זו אין מנוע SSH. השתמש באפליקציה מהחנות, או חבר שרת Termix כדי להתחבר.",
       "theHostsOnThisAre": "המארחים ב-{{deviceWord}} זה עדיין לא פתוחים.",
-      "thisServerSHostsAre": "המארחים של שרת זה אינם ב-{{deviceWord}} זה. הפעל את תוסף ה-Sync בשרת כדי להתחבר מה-{{deviceWord}}.",
+      "thisServerSHostsAre": "המארחים של שרת זה אינם נמצאים ב-{{deviceWord}} זה. הפעל סנכרון בשרת כדי להתחבר מה-{{deviceWord}}.",
       "resolve": {
-        "theSavedLoginIsNot": "ההתחברות השמורה למארח זה אינה נמצאת על ה-{{deviceWord}} הזה, ולכן רק השרת יכול להתחבר"
+        "theSavedLoginIsNot": "ההתחברות השמורה למארח זה אינה נמצאת על ה-{{deviceWord}} הזה, ולכן רק השרת יכול להתחבר",
+        "theSavedLogin": "ההתחברות השמורה",
+        "cloudflareTunnel": "מנהרת Cloudflare",
+        "thisHostIsBehindACloudflare": "מארח זה נמצא מאחורי מנהרת Cloudflare, שרק שרת Termix יכול לפתוח. חבר שרת כזה וחבר למארח זה דרכו."
+      },
+      "warpgateNeedsABrowser": "Warpgate מבקש התחברות בדפדפן, ש-{{deviceWord}} מבצע רק בטרמינל. חבר מארח זה דרך שרת Termix לכך.",
+      "passphrase": {
+        "theKeyIsLocked": "מפתח ה-SSH נעול ולא סופקה מילת סיסמה"
       }
     },
     "origin": {
@@ -790,7 +815,8 @@
       "needsToUseIt": "{{title}} דורש {{what}}. {{how}} כדי להשתמש בו.",
       "needsWhichThisHostCan": "{{title}} דורש {{what}}, שזה השרת לא יכול להשתמש בו כרגע.",
       "thisDevice": "ה{{deviceWord}} הזה",
-      "automatic": "אוטומטי"
+      "automatic": "אוטומטי",
+      "onlyWorksThroughTheServer": "{{title}} עובד רק דרך שרת Termix. {{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "התנתקת מהשרת הזה. התחבר כדי להתחבר דרכו.",
@@ -837,19 +863,8 @@
       "connected": "מחובר",
       "retrying": "מנסה שוב",
       "waiting": "ממתין",
-      "failed": "נכשל"
-    },
-    "gateways": {
-      "error": "שגיאה",
-      "gateways": "שערים",
-      "gatewaysCanOnlyBeChanged": "שערים יכולים להשתנות רק ב-Termix באינטרנט.",
-      "noHandshake": "אין לחיצת יד",
-      "rulesMissing": "חוקים חסרים",
-      "up": "פעיל",
-      "pending": "ממתין",
-      "applying": "מחיל",
-      "down": "כבוי",
-      "unreachable": "לא ניתן להגעה"
+      "failed": "נכשל",
+      "starting": "מתחיל"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "אין מנהרות עדיין. הוסף אחת כדי להעביר פורט מהמארח הקצה למארח זה.",
@@ -881,7 +896,6 @@
     "tunnelCard": {
       "localEndpointCopied": "נקודת קצה מקומית הועתקה",
       "tunnel": "מנהרה | {{sourcePort}}",
-      "portMapping": "מיפוי פורטים",
       "connect": "חבר",
       "disconnect": "נתק",
       "cancel": "ביטול",
@@ -892,7 +906,8 @@
       "retrying": "מנסה שוב ({{value}}/{{value2}})",
       "waitingS": "ממתין {{value}} שניות",
       "waiting": "ממתין",
-      "disconnected": "נתק"
+      "disconnected": "נתק",
+      "copyLocalEndpoint": "העתק כתובת מקומית"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "מפעיל מנהרה על פורט {{sourcePort}}",
@@ -910,7 +925,8 @@
       "failedToFetchTunnelStatuses": "נכשל בשליפת סטטוסים של מנהרות",
       "thisBuildCanTOpen": "גרסה זו לא יכולה לפתוח מנהרות על ה-{{deviceWord}}.",
       "sourceHostNotFound": "מארח המקור לא נמצא",
-      "endpointHostNotFound": "מארח הקצה לא נמצא: {{endpointHost}}"
+      "endpointHostNotFound": "מארח הקצה לא נמצא: {{endpointHost}}",
+      "refresh": "רענן"
     },
     "tunnelsCard": {
       "tunnels": "מנהרות",
@@ -918,11 +934,6 @@
       "tunnelCount_two": "{{count}} מנהרות",
       "tunnelCount_other": "{{count}} מנהרות",
       "runningOnServer": "{{connected}} רץ על השרת"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "כלי אימות"
     }
   },
   "docker": {
@@ -951,7 +962,32 @@
       "pids": "מזהי תהליכים",
       "failedToLoadLogs": "טעינת היומנים נכשלה",
       "failedToLoadStats": "טעינת הסטטיסטיקות נכשלה",
-      "noOutput": "(ללא פלט)"
+      "noOutput": "(ללא פלט)",
+      "io": "תעבורה",
+      "details": "פרטים",
+      "container": "מיכל",
+      "image": "דמות",
+      "id": "מזהה",
+      "command": "פקודה",
+      "user": "משתמש",
+      "workingFolder": "תיקיית עבודה",
+      "restartPolicy": "מדיניות הפעלה מחדש",
+      "created": "נוצר",
+      "started": "הופעל",
+      "stopped": "הופסק",
+      "exitCode": "קוד יציאה",
+      "restarts": "הפעלות מחדש",
+      "problem": "בעיה",
+      "ports": "יציאות",
+      "anyPort": "כל יציאה פנויה",
+      "volumes": "כרכים",
+      "readOnly": "לקריאה בלבד",
+      "networks": "רשתות",
+      "environment": "סביבה",
+      "showValues": "הצג ערכים",
+      "hideValues": "הסתר ערכים",
+      "labels": "תוויות",
+      "failedToLoadDetails": "טעינת הפרטים נכשלה"
     },
     "docker": "Docker",
     "connectingToDocker": "מתחבר ל-Docker...",
@@ -982,7 +1018,10 @@
     "dockerCard": {
       "dockerDidNotAnswer": "Docker לא ענה",
       "docker": "Docker",
-      "noContainers": "אין מיכלים"
+      "noContainers": "אין מיכלים",
+      "running": "פועל",
+      "stopped": "עצור",
+      "unhealthy": "לא תקין"
     },
     "dockerConsole": {
       "attachingTo": "מתחבר ל-{{name}}...",
@@ -1020,7 +1059,8 @@
     },
     "dockerDidNotAnswer": "Docker לא ענה",
     "failedToLoadContainers": "טעינת המיכלים נכשלה",
-    "failedTo": "{{action}} נכשל"
+    "failedTo": "{{action}} נכשל",
+    "filter": "סינון"
   },
   "fileManager": {
     "backend": {
@@ -1050,15 +1090,15 @@
       "followTheTerminal": "עקוב אחר הטרמינל",
       "goToTheTerminalS": "עבור לתיקייה של הטרמינל",
       "cdTheTerminalHere": "העבר את הטרמינל לכאן",
-      "folderHistory": "היסטוריית תיקיות",
-      "mostUsedFirstThenRecent": "הנפוצים ביותר קודם, ואז האחרונים",
-      "noFoldersYet": "אין תיקיות עדיין"
+      "folderHistory": "היסטוריית תיקיות"
     },
     "connection": {
       "useFileBackend": {
         "canTConnect": "לא ניתן להתחבר.",
         "couldNotSaveHowThis": "לא ניתן היה לשמור את פרטי החיבור של מארח זה",
-        "thisWayCanTOpen": "שיטה זו אינה יכולה לפתוח קבצים"
+        "thisWayCanTOpen": "שיטה זו אינה יכולה לפתוח קבצים",
+        "remoteRefused": "לא ניתן לפתוח את {{name}} דרך {{protocol}}.",
+        "remoteRefusedHint": "בדוק את הכתובת, הפורט ופרטי ההתחברות של המארח. שרת Termix מתחבר אליו, לא {{deviceWord}} זה."
       }
     },
     "destinationPicker": {
@@ -1069,11 +1109,7 @@
     "couldNotOpenThisFolder": "לא ניתן היה לפתוח תיקייה זו",
     "couldNotSaveToThe": "לא ניתן היה לשמור לתיקייה",
     "failed": "{{label}} נכשל",
-    "uploading": "מעלה את {{name}}",
-    "uploadingFiles": "מעלה {{count}} קבצים",
-    "downloadingToFilesOnMy": "מוריד ל-Files, On My iPhone, Termix",
-    "downloading": "מוריד את {{name}}",
-    "downloadingFiles": "מוריד {{count}} קבצים",
+    "downloadingToFilesOnMy": "ההורדות יישמרו ב-Files, On My iPhone, Termix",
     "openALargeFile": "לפתוח קובץ גדול?",
     "isBigForAEditor": "{{name}} הוא קובץ גדול לעורך {{deviceWord}}. ייתכן שהוא יהיה איטי.",
     "open": "פתח",
@@ -1113,9 +1149,7 @@
     "filterByName": "סינון לפי שם",
     "closeSearch": "סגירת חיפוש",
     "search": "חיפוש",
-    "changeSort": "שינוי מיון",
     "paste": "הדבקה {{count}}",
-    "upload": "העלאה",
     "transfers2": "העברות",
     "more": "עוד",
     "nothingMatches": "אין תוצאות תואמות",
@@ -1142,7 +1176,6 @@
       "discardChanges": "לבטל שינויים?",
       "hasChangesThatAreNot": "{{name}} מכיל שינויים שלא נשמרו.",
       "discard": "בטל שינויים",
-      "readOnly": "{{path}} | קריאה בלבד",
       "find": "חפש",
       "smallerText": "טקסט קטן יותר",
       "biggerText": "טקסט גדול יותר",
@@ -1160,14 +1193,17 @@
         "goTo": "עבור ל-{{path}}"
       },
       "fileRow": {
-        "moreActions": "פעולות נוספות",
         "moreFor": "עוד עבור {{name}}"
       }
     },
     "permissionsDialog": {
       "permissions": "הרשאות",
       "cancel": "ביטול",
-      "apply": "החל ({{octal}})"
+      "apply": "החל ({{octal}})",
+      "others": "אחרים",
+      "read": "קריאה",
+      "write": "כתיבה",
+      "run": "הרצה"
     },
     "previewView": {
       "couldNotOpenIt": "לא ניתן לפתוח",
@@ -1191,14 +1227,20 @@
       "notShownForFolders": "לא מוצג עבור תיקיות",
       "file": "קובץ",
       "folder": "תיקייה",
-      "link": "קישור"
+      "link": "קישור",
+      "counting": "מספור...",
+      "unknown": "לא ידוע",
+      "sizeInBytes": "{{size}} ({{bytes}} בתים)"
     },
     "register": {
       "fileManager": "מנהל קבצים",
       "files": "קבצים",
       "browseEditAndMoveFiles": "דפדוף, עריכה והזזת קבצים",
       "files2": "קבצים",
-      "fileManagerAndTransfers": "מנהל קבצים והעברות"
+      "fileManagerAndTransfers": "מנהל קבצים והעברות",
+      "filesOver": "קבצים דרך {{protocol}}",
+      "filesThroughTheServer": "קבצים, דרך שרת Termix",
+      "needsAServer": "FTP, WebDAV ו-SMB עובדים דרך שרת Termix. חבר שרת כדי לפתוח קבצים אלה."
     },
     "transfers": {
       "manager": {
@@ -1219,7 +1261,8 @@
         "paused": "מושהה",
         "done": "הושלם",
         "failed": "נכשל",
-        "cancelled": "בוטל"
+        "cancelled": "בוטל",
+        "doneOf": "{{done}} מתוך {{total}}"
       }
     },
     "trashView": {
@@ -1232,10 +1275,10 @@
       "trash": "פח אשפה",
       "itemsAreRemovedAfterDays": "פריטים יימחקו לאחר {{retentionDays}} ימים",
       "close": "סגור",
-      "emptyTrash": "רוקן פח אשפה",
+      "emptyTrash": "ריקון פח",
       "trashIsEmpty": "פח האשפה ריק",
-      "restore": "שחזר את {{name}}",
-      "deleteForGood": "מחק את {{name}} לצמיתות"
+      "restore2": "שחזור",
+      "deleteForGood2": "מחיקה סופית"
     },
     "utils": {
       "fileUtils": {
@@ -1251,15 +1294,51 @@
     "actions": {
       "hasMoreThanFilesDownload": "ב-{{name}} יש יותר מ-{{limit}} קבצים. הורד תיקיות קטנות יותר."
     },
-    "downloadingToFilesOnMyIpad": "מוריד ל-Files, On My iPad, Termix",
+    "downloadingToFilesOnMyIpad": "ההורדות יישמרו ב-Files, On My iPad, Termix",
     "size": "גודל",
-    "date": "תאריך"
+    "date": "תאריך",
+    "deleting": "מחיקה",
+    "move": "העברה",
+    "add": "הוספה",
+    "uploadFiles": "העלאת קבצים",
+    "sortByName": "מייון לפי שם",
+    "sortBySize": "מייון לפי גודל",
+    "sortByDate": "מייון לפי תאריך",
+    "selectedCount": "{{count}} נבחרו",
+    "places": {
+      "places": "מקומות",
+      "home": "בית",
+      "root": "שורש",
+      "usedBefore": "שימש בעבר"
+    },
+    "remoteSection": {
+      "security": "הצפנה",
+      "securityNone": "ללא",
+      "securityExplicit": "TLS מפורש (FTPS)",
+      "securityImplicit": "TLS מרומז (FTPS)",
+      "useHttps": "השתמש ב-HTTPS",
+      "path": "נתיב",
+      "pathHint": "איפה WebDAV נמצא בשרת. השאר ריק לשורש.",
+      "share": "שיתוף",
+      "shareHint": "השאר ריק כדי לרשום כל שיתוף.",
+      "domain": "דומיין",
+      "selfSigned": "אפשר תעודה חתומה עצמית",
+      "selfSignedHint": "דלג על בדיקת התעודה עבור מארח זה",
+      "port": "פורט",
+      "savedLogin": "מתחבר עם התחברות שמורה שנבחרה באפליקציית ה-Web.",
+      "noLogin": "אין צורך בהתחברות",
+      "username": "שם משתמש",
+      "password": "סיסמה",
+      "unchangedIfBlank": "לא משתנה אם ריק",
+      "throughServer": "שרת Termix פותח קבצים אלה, לא {{deviceWord}} זה."
+    }
   },
   "homepage": {
     "homepageCard": {
       "serviceLinks": "קישורי שירותים",
       "openInHomepage": "פתח ב-Homepage",
-      "thisWidgetOnlyShowsOn": "ווידג'ט זה מוצג רק בעמוד המלא."
+      "thisWidgetOnlyShowsOn": "ווידג'ט זה מוצג רק בעמוד המלא.",
+      "open": "פתח"
     },
     "register": {
       "serviceLinks": "קישורי שירותים",
@@ -1275,7 +1354,8 @@
         "noUrlSet": "לא הוגדר כתובת URL.",
         "couldNotLoadTheData": "לא ניתן לטעון את הנתונים.",
         "noPictureSet": "לא הוגדרה תמונה.",
-        "badResponse": "תגובה שגויה"
+        "badResponse": "תגובה שגויה",
+        "feelsLike": "מרגיש {{feels}}°"
       },
       "services": "שירותים",
       "service": "שירות",
@@ -1320,14 +1400,17 @@
       },
       "time": {
         "noDateSet": "לא הוגדר תאריך.",
-        "timeIsUp": "הזמן פג"
+        "timeIsUp": "הזמן פג",
+        "days": "ימים",
+        "hours": "שעות",
+        "min": "דקות",
+        "sec": "שניות"
       }
     }
   },
   "hostDefaults": {
     "couldNotSaveTheDefault": "לא ניתן לשמור את ברירת המחדל",
     "couldNotResetTheDefault": "לא ניתן לאפס את ברירת המחדל",
-    "back": "חזרה",
     "hostDefaults": "ברירות מחדל למארחים",
     "newHostsStartFromThese": "מארחים חדשים מתחילים מאלה",
     "managedOnTheServer": "מונהל בשרת",
@@ -1369,7 +1452,9 @@
     "register": {
       "hostDefaults": "ברירות מחדל למארחים",
       "portUserAndOptionsFor": "פורט, משתמש ואפשרויות למארחים חדשים"
-    }
+    },
+    "defaults": "ברירות מחדל",
+    "pluginSettings": "הגדרות תוסף"
   },
   "hostMetrics": {
     "historyCard": {
@@ -1398,7 +1483,7 @@
       "cpuMemoryDiskAndNetwork2": "מעבד, זיכרון, דיסק ורשת"
     },
     "serverStats": {
-      "hostMetricsThis": "מדדי מארח | ה-{{deviceWord}} הזה",
+      "hostMetricsThis": "מדדי מארח | {{deviceWord}} זה",
       "hostMetrics": "מדדי מארח",
       "ran": "הרץ את {{name}}",
       "loadingMetrics": "טוען מדדים...",
@@ -1462,16 +1547,17 @@
         "down": "הורדה"
       },
       "portsWidget": {
-        "listeningPorts": "יציאות מקשיבות",
-        "noListeningPorts": "אין יציאות מקשיבות"
+        "listeningPorts": "פורטים הקשורים",
+        "noListeningPorts": "אין יציאות מקשיבות",
+        "port": "פורט",
+        "process": "תהליך"
       },
       "processesWidget": {
-        "sortBy": "מיון לפי {{label}}",
         "processes": "תהליכים",
         "running": "{{value}} פעילים | {{total}}",
         "noProcessData": "אין נתוני תהליכים",
-        "cpu": "CPU%",
-        "mem": "MEM%",
+        "cpu": "CPU %",
+        "mem": "זיכרון %",
         "command": "פקודה"
       },
       "systemWidget": {
@@ -1560,7 +1646,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "הושלם",
       "rejected": "נדחה",
       "approvals": "אישורים",
       "nothingIsWaiting": "אין המתנה",
@@ -1589,7 +1674,7 @@
       "back": "חזרה",
       "actions": "פעולות",
       "noActionsForThisHost": "אין פעולות למארח זה",
-      "turnOnAPluginLike": "הפעל תוסף כמו Docker או Services למארח זה בשרת.",
+      "turnOnAPluginLike": "הפעל פונקציונליות כמו Docker או שירותים עבור מארח זה בשרת.",
       "destructive": "הרסני",
       "changes": "שינויים",
       "theActionCouldNotRun": "לא ניתן היה להפעיל את הפעולה",
@@ -1612,14 +1697,18 @@
       "undo": "בטל",
       "cancelled": "בוטל",
       "itAlreadyFinished": "הפעלה זו כבר הסתיימה",
-      "done": "הושלם",
       "runHistory": "היסטוריית הפעלות",
       "nothingHasRunYet": "עדיין לא הופעל כלום",
       "dryRun": "הפעלת בדיקה",
       "cancel": "ביטול",
       "couldNotLoadHistory": "לא ניתן לטעון היסטוריה",
       "couldNotCancel": "לא ניתן לבטל",
-      "couldNotUndo": "לא ניתן לבטל פעולה"
+      "couldNotUndo": "לא ניתן לבטל פעולה",
+      "action": "פעולה",
+      "host": "מארח",
+      "result": "תוצאה",
+      "when": "מתי",
+      "state": "מצב"
     },
     "api": {
       "needsApproval": "דורש אישור",
@@ -1673,6 +1762,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "שם משתמש",
+      "usernameOptional": "שם משתמש (אופציונלי)",
       "password": "סיסמה",
       "unchangedIfBlank": "לא משתנה אם ריק",
       "port": "פורט",
@@ -1716,7 +1807,6 @@
       "alt": "Alt",
       "shift": "Shift",
       "win": "Win",
-      "done": "בוצע",
       "keyboard": "מקלדת",
       "esc": "Esc",
       "tab": "Tab",
@@ -1727,13 +1817,12 @@
       "enter": "Enter",
       "fn": "Fn",
       "settings": "הגדרות",
-      "remoteSettings": "הגדרות מרחוק",
+      "remoteSettings": "הגדרות שולחן עבודה מרוחק",
       "mouseMode": "מצב עכבר",
       "touch": "מגע",
       "trackpad": "משטח מגע",
       "tapWhereYouWantTo": "גע במקום שבו תרצה ללחוץ. החזק ללחיצה ימנית, וגרור כדי לגרור.",
       "dragToMoveThePointer": "גרור כדי להזיז את הסמן. גע ללחיצה, גע באצבעות ללחיצה ימנית, גע ואז גרור כדי לגרור.",
-      "zoomXPinchAnywhereTo": "תקריב: {{value}}x. צמצם בכל מקום כדי להתקרב",
       "reset": "אפס",
       "cancel": "ביטול",
       "connect": "חיבור",
@@ -1745,12 +1834,25 @@
       "upArrow": "חץ למעלה",
       "downArrow": "חץ למטה",
       "rightArrow": "חץ ימינה",
-      "rdpSignIn": "התחברות RDP"
+      "rdpSignIn": "התחברות RDP",
+      "hideKeyboard": "הסתרת מקלדת",
+      "pgUp": "PgUp",
+      "pgDn": "PgDn",
+      "cad": "CAD",
+      "ctrlAltDel": "Ctrl+Alt+Del",
+      "pressWin": "לחץ על מקש Win",
+      "leftButtonKey": "L",
+      "middleButtonKey": "M",
+      "rightButtonKey": "R",
+      "leftButton": "החזק את לחצן העכבר השמאלי",
+      "middleButton": "החזק את לחצן העכבר האמצעי",
+      "rightButton": "החזק את לחצן העכבר הימני",
+      "zoom": "תקריב: {{value}}x",
+      "pinchToZoom": "הפעל פיצול באצבעות בכל מקום כדי להתקרב"
     },
     "theRemoteDesktopDropped": "החיבור לשולחן העבודה המרוחק נותק",
     "theyWillNotBeSaved": "{{errorMessage}} הם לא יישמרו.",
     "enterCredentialsForTheyWill": "הזן פרטי התחברות עבור {{title}}. הם לא יישמרו.",
-    "connecting": "מתחבר",
     "connectionFailed": "החיבור נכשל",
     "disconnected": "נותק",
     "reconnect": "חבר מחדש",
@@ -1765,7 +1867,8 @@
     "theRemoteRefusedTheSaved": "המארח המרוחק דחה את פרטי ההתחברות השמורים. בדוק את פרטי ההתחברות ל-RDP במארח זה.",
     "remoteSessionFailed": "הפעלה מרחוק נכשלה",
     "remoteSessionReturnedAnInvalid": "הפעלה מרחוק החזירה הודעה לא תקינה",
-    "failedToLoadTheRemote": "טעינת לקוח שולחן העבודה המרוחק נכשלה"
+    "failedToLoadTheRemote": "טעינת לקוח שולחן העבודה המרוחק נכשלה",
+    "connectingTo": "מתחבר {{protocol}}"
   },
   "services": {
     "journalView": {
@@ -1778,7 +1881,9 @@
       "follow": "עקוב",
       "nothingLogged": "לא נרשם כלום",
       "tryAnotherLevel": "נסה רמה אחרת.",
-      "couldNotReadTheJournal": "לא ניתן לקרוא את היומן"
+      "couldNotReadTheJournal": "לא ניתן לקרוא את היומן",
+      "level": "רמה",
+      "following": "מעקב אחר היומן"
     },
     "register": {
       "services": "שירותים",
@@ -1816,45 +1921,20 @@
       "mainPid": "PID ראשי",
       "activeSince": "פעיל מאז",
       "unitFile": "קובץ יחידה",
-      "notSet": "[לא הוגדר]"
-    },
-    "backend": {
-      "relay": {
-        "notSignedIn": "לא מחובר",
-        "followFailed": "מעקב נכשל",
-        "connectionFailed": "החיבור נכשל"
-      }
+      "description": "תיאור",
+      "memory": "זיכרון",
+      "restarts": "הפעלות מחדש",
+      "details": "פרטים",
+      "status": "מצב",
+      "stopName": "לעצור את {{name}}?",
+      "restartName": "להפעיל מחדש את {{name}}?"
     },
     "couldNotReadServices": "לא ניתן לקרוא שירותים",
     "services2": "שירותים{{where}}",
     "title": "שירותים",
-    "failedCount": "{{count}} נכשלו"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "שיתוף סשן",
-      "shareLink": "שתף קישור"
-    },
-    "shareSessionView": {
-      "canWatch": "יכול לצפות",
-      "canType": "יכול להקליד",
-      "n1Hour": "שעה אחת",
-      "n8Hours": "8 שעות",
-      "n1Day": "יום אחד",
-      "n7Days": "7 ימים",
-      "never": "לעולם לא",
-      "shareSession": "שתף סשן",
-      "anyoneWithTheLinkCan": "כל מי שיש לו את הקישור יכול לפתוח את הטרמינל הזה בזמן שהוא פועל. ניתן לבטל קישורים ב-Termix.",
-      "peopleWithTheLink": "אנשים עם הקישור",
-      "expiresAfter": "פג תוקף אחרי",
-      "link": "קישור",
-      "copy": "העתק",
-      "share": "שתף",
-      "makeLink": "צור קישור",
-      "theServerGaveNoLink": "השרת לא נתן קישור",
-      "couldNotMakeALink": "לא ניתן ליצור קישור",
-      "linkCopied": "הקישור הועתק"
-    }
+    "failedCount": "{{count}} נכשלו",
+    "refresh": "רענון",
+    "filter": "סינון"
   },
   "snippets": {
     "group": {
@@ -1867,7 +1947,6 @@
     },
     "register": {
       "snippets": "קטעי קוד",
-      "snippets2": "קטעי קוד",
       "savedCommandsToRunOn": "פקודות שמורות להרצה על כל מארח"
     },
     "runHosts": {
@@ -1890,7 +1969,9 @@
       "runOn_other": "להריץ את {{name}} על {{count}} מארחים?",
       "hostsPicked_one": "מארח אחד נבחר",
       "hostsPicked_two": "{{count}} מארחים נבחרו",
-      "hostsPicked_other": "{{count}} מארחים נבחרו"
+      "hostsPicked_other": "{{count}} מארחים נבחרו",
+      "phone": "טלפון",
+      "server": "שרת"
     },
     "snippetsBar": {
       "searchSnippets": "חפש קטעי קוד",
@@ -1901,11 +1982,13 @@
       "addSnippetsInSettingsSnippets": "הוסף קטעי קוד בהגדרות, קטעי קוד",
       "run": "הרץ",
       "insertWithoutRunning": "הכנס ללא הרצה",
-      "copy": "העתק"
+      "copy": "העתק",
+      "copied": "הועתק"
     },
     "snippetsCard": {
       "snippets": "קטעי קוד",
-      "run": "הרץ את {{name}}"
+      "run": "הרץ את {{name}}",
+      "all": "הכל"
     },
     "snippetTransferSheet": {
       "thereAreNoSnippetsTo": "אין קטעי קוד לייצוא",
@@ -1940,33 +2023,8 @@
       "thatIsNotAValid": "זהו לא קובץ JSON תקין",
       "theFileNeedsASnippets": "הקובץ צריך רשימת קטעי קוד או תיקיות",
       "snippetNameAndContentAre": "קטע קוד {{value}}: שם ותוכן הם חובה",
-      "folder": "תיקיה {{name}}: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "טוען מכשירי Tailscale…",
-      "searchTailscaleDevices": "חפש מכשירי Tailscale…",
-      "searchTailscaleDevices2": "חיפוש מכשירי Tailscale",
-      "clearDeviceSearch": "ניקוי חיפוש מכשירים",
-      "refreshTailscaleDevices": "רענון מכשירי Tailscale",
-      "device": "מכשיר",
-      "noTailnetAddress": "אין כתובת tailnet",
-      "tailscaleDevice": "מכשיר Tailscale",
-      "tailscaleDevices": "מכשירי Tailscale",
-      "addAHostThatConnects": "הוסף מארח שמחבר באמצעות Tailscale SSH.",
-      "username": "שם משתמש",
-      "sshUsernameFor": "שם משתמש SSH עבור {{value}}",
-      "addHost": "הוסף מארח",
-      "noTailscaleDevicesMatchYour": "אין מכשירי Tailscale התואמים את החיפוש שלך.",
-      "noTailscaleDevicesFound": "לא נמצאו מכשירי Tailscale.",
-      "noTailscaleApiKeyIs": "לא הוגדר מפתח API של Tailscale על שרת זה. בקש ממנהל להוסיף אחד.",
-      "youDoNotHavePermission": "אין לך הרשאה להציג רשימת מכשירי Tailscale.",
-      "couldNotLoadTailscaleDevices": "לא ניתן לטעון את מכשירי Tailscale. רענן לניסיון חוזר.",
-      "tailscaleIsUnavailableOnThis": "Tailscale אינו זמין על שרת זה."
+      "folder": "תיקיה {{name}}: {{value}}",
+      "summary": "{{imported}} נוספו, {{updated}} עודכנו, {{skipped}} הושמטו, {{failed}} נכשלו"
     }
   },
   "terminal": {
@@ -2002,7 +2060,10 @@
         "typeWithoutRunning": "הקלד ללא הרצה",
         "copy": "העתק",
         "delete": "מחק",
-        "historyCleared": "ההיסטוריה נוקתה"
+        "couldNotClear": "לא ניתן לנקות את ההיסטוריה",
+        "couldNotDelete": "לא ניתן למחוק את הפקודה",
+        "historyCleared": "ההיסטוריה נוקתה",
+        "copied": "הועתק"
       },
       "suggestionStrip": {
         "use": "השתמש ב-{{command}}"
@@ -2049,16 +2110,14 @@
       "removeVariable": "הסר משתנה",
       "addVariable": "הוסף משתנה"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "מקלדת"
-      }
-    },
     "keys": {
       "edit": {
         "row": "שורה",
         "keys": "מקשים",
         "sendsAKeyCode": "שולח קוד מקש",
+        "key": "מפתח {{name}}",
+        "types": "סוגים {{text}}",
+        "runs": "הרצות {{text}}",
         "stickyModifier": "משתנה דביק",
         "appAction": "פעולת אפליקציה",
         "tmuxPrefixThen": "קידומת tmux, ואז {{value}}"
@@ -2075,9 +2134,10 @@
       "keyLayoutEditor": {
         "ctrl": "Ctrl+{{value}}",
         "cancel": "ביטול",
-        "remove": "להסיר את {{what}}?",
         "remove2": "הסר",
         "dragToReorder": "גרור לסידור מחדש",
+        "moveUp": "הזז למעלה",
+        "moveDown": "הזז למטה",
         "rowName": "שם שורה",
         "groupName": "שם קבוצה",
         "add": "הוסף",
@@ -2101,7 +2161,19 @@
         "letter": "אות",
         "command": "פקודה",
         "text": "טקסט",
-        "resetToDefault": "איפוס לברירת מחדל"
+        "resetToDefault": "איפוס לברירת מחדל",
+        "removeRow": "להסיר את השורה {{name}}?",
+        "removeGroup": "להסיר את הקבוצה {{name}}?",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "משתנים",
+          "ctrl": "Ctrl",
+          "actions": "פעולות",
+          "function": "פונקציה",
+          "keys": "מקשים",
+          "symbols": "סמלים",
+          "other": "אחר"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "שנה מקשים בהגדרות, מקלדת"
@@ -2163,10 +2235,28 @@
       "asksNoMoreOnThis": "לא ישאל שוב ב-{{deviceWord}} הזה. ניתן לכבות זאת בלשונית הטרמינל של המארח.",
       "notNow": "לא עכשיו"
     },
+    "agentKeySheet": {
+      "title": "לאפשר שימוש במפתח ה-SSH שלך?",
+      "description": "{{host}} רוצה לחתום באמצעות המפתח שהעברת אליו.",
+      "key": "מפתח",
+      "usedFor": "משמש ל",
+      "login": "התחברות כ-{{username}} בשרת אחר",
+      "hostKey": "מפתח של השרת הזה: {{key}}",
+      "data": "חתימה על נתונים עבור {{namespace}}",
+      "unknown": "לא ידוע, לא ניתן לקרוא את הבקשה",
+      "timeout_one": "נדחה ללא מענה תוך {{count}} שנייה.",
+      "timeout_two": "נדחה ללא מענה תוך {{count}} שניות.",
+      "timeout_other": "נדחה ללא מענה תוך {{count}} שניות.",
+      "waiting": "{{host}} רוצה להשתמש במפתח ה-SSH שלך. פתח את הטרמינל שלו כדי לענות.",
+      "once": "אפשר פעם אחת",
+      "session": "אפשר להפעלה הזו",
+      "sessionHint": "לא ישאל שוב עד לסיום ההפעלה.",
+      "refuse": "דחה"
+    },
     "register": {
       "terminal": "טרמינל",
       "terminalAndKeepalive": "טרמינל ושמירה על חיבור",
-      "history": "HISTORY",
+      "history": "היסטוריה",
       "find": "חפש",
       "tmuxWindows": "חלונות tmux",
       "connectionLog": "יומן חיבורים",
@@ -2178,7 +2268,10 @@
       "wholeWord": "מילה שלמה",
       "regularExpression": "ביטוי רגולרי",
       "find": "חיפוש",
-      "closeFind": "סגירת חיפוש"
+      "closeFind": "סגירת חיפוש",
+      "previous": "קודם",
+      "next": "הבא",
+      "hit": "{{index}} מתוך {{total}}"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2213,7 +2306,8 @@
       "scrollToBottom": "גלילה לתחתית",
       "onlyWebLinksCanOpen": "רק קישורים אינטרנט יכולים להיפתח מהטרמינל",
       "couldNotOpenLink": "לא ניתן לפתוח את הקישור",
-      "copiedFromTheTerminal": "הועתק מהטרמינל"
+      "copiedFromTheTerminal": "הועתק מהטרמינל",
+      "copied": "הועתק"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2251,7 +2345,9 @@
     "theServerSessionEndedThis": "סשן השרת הסתיים. זהו shell חדש.",
     "termixWasClosedSoThe": "Termix נסגר, ולכן ה-shell הישן הסתיים. זהו shell חדש.",
     "theConnectionDroppedAndThe": "החיבור נותק וה-shell הישן הסתיים. זהו shell חדש.",
-    "disconnectedFrom": "החיבור ל-{{hostName}} נותק"
+    "disconnectedFrom": "החיבור ל-{{hostName}} נותק",
+    "tmuxNotInstalled": "tmux לא מותקן במארח הזה",
+    "noTmuxWindows": "לא נמצאו חלונות tmux"
   },
   "totp": {
     "register": {
@@ -2273,10 +2369,6 @@
       "wakeOnLanSentTo": "פקודת Wake-on-LAN נשלחה ל-{{name}}",
       "failedToSendWakeOn": "שליחת חבילת Wake-on-LAN נכשלה",
       "noServer": "אין שרת"
-    },
-    "wakeCard": {
-      "wakeOnLan": "הפעלה דרך הרשת (Wake on LAN)",
-      "wake": "הפעל את {{value}}"
     }
   },
   "analytics": {
@@ -2293,9 +2385,7 @@
     "updateRequired": {
       "loadingVersionInformation": "טוען מידע על הגרסה…",
       "updateAvailable": "עדכון זמין",
-      "newVersionAvailable": "גרסה חדשה זמינה",
       "aNewerVersionOfThe": "גרסה חדשה יותר של אפליקציית המובייל זמינה. ייתכן שחלק מהתכונות לא יעבדו כראוי עד שתעדכן.",
-      "versionInformation": "מידע על הגרסה",
       "installed": "מותקן",
       "latest": "האחרון",
       "unknown": "לא ידוע",
@@ -2319,23 +2409,23 @@
       "hostFingerprint": "טביעת אצבע של המכשיר"
     },
     "passphraseDialog": {
-      "passphraseRequired": "נדרש סיסמת הגנה",
+      "passphraseRequired": "נדרשת משפט סיסמה",
       "enterThePassphraseForYour": "הזן את סיסמת ההגנה למפתח ה-SSH שלך.",
       "cancel": "ביטול",
       "connect": "התחבר",
       "keyPassphrase": "סיסמת הגנה למפתח"
     },
     "sSHAuthDialog": {
-      "sshAuthenticationRequired": "נדרש אימות SSH",
+      "sshAuthenticationRequired": "נדרש כניסה ל-SSH",
       "cancel": "ביטול",
       "connect": "התחבר",
       "password": "סיסמה",
       "sshKey": "מפתח SSH",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\nהדבק כאן את המפתח הפרטי שלך...\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "סיסמת הגנה למפתח (אופציונלי)",
-      "keyboardInteractiveAuthIsNot": "אימות אינטראקטיבי דרך המקלדת אינו זמין. הזן פרטי התחברות ישירות.",
-      "authenticationFailedPleaseReEnter": "האימות נכשל. אנא הזן מחדש את פרטי ההתחברות שלך.",
-      "connectionTimedOutPleaseTry": "פג תוקף החיבור. אנא נסה שוב עם פרטי ההתחברות שלך."
+      "keyboardInteractiveAuthIsNot": "מארח זה אינו יכול לבקש פרטי כניסה בעצמו. הזן אותם כאן.",
+      "authenticationFailedPleaseReEnter": "הכניסה נכשלה. נסה שוב.",
+      "connectionTimedOutPleaseTry": "פסק זמן לחיבור. נסה שוב עם פרטי הכניסה שלך."
     },
     "tailscaleCheckDialog": {
       "tailscaleSshCheck": "בדיקת SSH של Tailscale",
@@ -2354,18 +2444,18 @@
       "password": "סיסמה",
       "pasteCode": "הדבקת קוד",
       "passwordRequired": "נדרשת סיסמה",
-      "twoFactorAuthentication": "אימות דו-שלבי",
+      "twoFactorAuthentication": "כניסה דו-שלבית",
       "enterYourPasswordToContinue": "הזן את הסיסמה שלך כדי להמשיך.",
       "enterThe6DigitCode": "הזן את הקוד בן 6 הספרות מאפליקציית האימות שלך."
     },
     "warpgateDialog": {
-      "warpgateAuthentication": "אימות Warpgate",
-      "authenticateViaTheWarpgatePortal": "בצע אימות דרך פורטל Warpgate, ואז לחץ על המשך.",
+      "warpgateAuthentication": "כניסה ל-Warpgate",
+      "authenticateViaTheWarpgatePortal": "התחבר לדף Warpgate, ואז לחץ על המשך.",
       "cancel": "ביטול",
-      "openBrowser": "פתיחת דפדפן",
+      "openBrowser": "פתח דפדפן",
       "continue": "המשך",
       "securityKey": "מפתח אבטחה",
-      "authUrl": "כתובת אימות",
+      "authUrl": "דף כניסה",
       "copied": "הועתק",
       "copy": "העתקה",
       "urlCopied": "ה-URL הועתק",
@@ -2385,7 +2475,8 @@
       },
       "alertsCard": {
         "notifications": "התראות",
-        "seeAll": "הצגת הכל"
+        "seeAll": "הצגת הכל",
+        "unread": "{{count}} לא נקראו"
       },
       "server": "שרת",
       "openSessions": "סשנים פתוחים",
@@ -2423,17 +2514,20 @@
         "hosts": "מארחים",
         "online": "מחובר",
         "offline": "מנותק",
-        "logins": "התחברויות"
+        "logins": "התחברויות",
+        "updateAvailable": "עדכון זמין",
+        "healthy": "תקין",
+        "error": "שגיאה"
       },
       "sessionsCard": {
         "openSessions": "סשנים פתוחים",
-        "connected": "מחובר"
+        "connected": "מחובר",
+        "all": "הכל"
       }
     },
     "resetHome": "לאפס את הבית?",
     "cardsGoBackToThe": "הכרטיסים יחזרו לסדר המוגדר כברירת מחדל ולכרטיסים המוצגים.",
     "reset": "איפוס",
-    "doneEditingHome": "סיום עריכת הבית",
     "editHome": "עריכת הבית",
     "dragToReorder": "גרור את {{title}} כדי לסדר מחדש",
     "show": "הצג את {{title}}",
@@ -2457,16 +2551,16 @@
       "none": "ללא",
       "signsInWithInYour": "מתחבר עם {{title}} בדפדפן שלך דרך שרת Termix שלך. חבר מארח זה דרך השרת.",
       "needsATermixServerLink": "נדרש שרת Termix ל-{{title}}. חבר אחד כדי להשתמש בהתחברות זו.",
-      "isOffOnThisServer": "{{title}} כבוי בשרת זה. מארח זה שומר על הגדרת ההתחברות שלו."
+      "isOffOnThisServer": "{{title}} כבוי בשרת זה. מארח זה שומר על הגדרת ההתחברות שלו.",
+      "sshCertificate": "תעודת SSH",
+      "certificateProfile": "פרופיל תעודה"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "לא ניתן לטעון אישורי כניסה",
       "deleted": "נמחק \"{{name}}\"",
       "couldNotDeleteTheCredential": "לא ניתן למחוק את אישור הכניסה",
       "credentials": "אישורי כניסה",
-      "add": "הוסף",
       "searchCredentials": "חיפוש אישורי כניסה",
-      "clearSearch": "נקה חיפוש",
       "loadingCredentials": "טוען אישורי כניסה...",
       "noCredentialsMatchYourSearch": "אין אישורי כניסה התואמים את החיפוש שלך",
       "noCredentialsYet": "אין אישורי כניסה עדיין",
@@ -2475,11 +2569,11 @@
       "delete": "מחק",
       "deleteCredential": "מחק אישור כניסה",
       "willBePermanentlyDeletedHosts": "\"{{name}}\" יימחק לצמיתות. מארחים המשתמשים בו יאבדו את אישורי הכניסה השמורים שלהם.",
-      "cancel": "ביטול",
       "hostCount_one": "{{count}} מארח",
       "hostCount_two": "{{count}} מארחים",
       "hostCount_other": "{{count}} מארחים",
-      "sshKey": "מפתח SSH"
+      "sshKey": "מפתח SSH",
+      "password": "סיסמה"
     },
     "credentials": {
       "credentialEditor": {
@@ -2568,12 +2662,13 @@
         "connectsWithTailscaleSshNo": "מתחבר עם Tailscale SSH. אין שמירה של סיסמה או מפתח.",
         "tailscaleIsNotOnFor": "Tailscale לא פעיל עבור {{value}}. שרת זה שומר את התחברות ה-Tailscale שלו.",
         "unchangedIfBlank": "לא משתנה אם ריק",
-        "noCredentialsYetTapThe": "אין אישורי זהות עדיין. לחץ על סמל המפתח בשרתים כדי להוסיף אחד.",
+        "noCredentialsYetTapThe": "אין פרטי כניסה עדיין. הוסף אחד תחת עוד, ואז פרטי כניסה.",
         "useCredential": "השתמש באישור {{name}}",
         "sudoPassword": "סיסמת sudo",
         "typedIntoSudoPromptsWhen": "מוקלד בקריאות sudo כאשר חלק הטרמינל מפעיל זאת",
         "notSet": "לא הוגדר",
-        "thisServer": "שרת זה"
+        "thisServer": "שרת זה",
+        "lookedUpByTheServer": "השרת מחפש זאת במנהל סודות"
       },
       "colorIconField": {
         "color": "צבע",
@@ -2617,9 +2712,17 @@
         "terminalFilesAndMore": "טרמינל, קבצים ועוד",
         "connectFrom": "התחבר מ",
         "features": "תכונות",
-        "otherProtocols": "פרוטוקולים אחרים",
         "more": "עוד",
-        "theTestRunsFromThis": "הבדיקה מתבצעת מ-{{deviceWord}} זה. מארח זה מתחבר דרך השרת, כך שהוא עדיין יכול לעבוד כאשר {{deviceWord}} זה לא יכול להגיע אליו."
+        "theTestRunsFromThis": "הבדיקה מתבצעת מ-{{deviceWord}} זה. מארח זה מתחבר דרך השרת, כך שהוא עדיין יכול לעבוד כאשר {{deviceWord}} זה לא יכול להגיע אליו.",
+        "saveAndConnect": "שמור וחבר",
+        "delete": "מחק",
+        "fixProblems_one": "תקן {{count}} בעיה",
+        "fixProblems_two": "תקן {{count}} בעיות",
+        "fixProblems_other": "תקן {{count}} בעיות",
+        "test": "בדוק",
+        "stopTest": "עצור בדיקה",
+        "authentication": "אימות",
+        "sections": "קטעי עורך"
       },
       "jumpHostsField": {
         "jumpHosts": "מארחי קפיצה",
@@ -2670,11 +2773,11 @@
       "unpin": "בטל עיגון",
       "pinToHome": "עגן לדף הבית",
       "select": "בחר",
-      "editHost": "ערוך שרת",
+      "editHost": "ערוך מארח",
       "copyAddress": "העתק כתובת",
-      "addSubHost": "הוסף שרת משני",
-      "cloneHost": "שכפל שרת",
-      "deleteHost": "מחק שרת",
+      "addSubHost": "הוסף תת-מארח",
+      "cloneHost": "שכפל מארח",
+      "deleteHost": "מחק מארח",
       "connectThroughTheServer": "התחבר דרך השרת",
       "connectFromThis": "התחבר מ-{{deviceWord}} זה"
     },
@@ -2700,6 +2803,7 @@
     "couldNotPinTheHost": "לא ניתן לעגן את השרת",
     "deleted": "נמחק {{name}}",
     "failedToDeleteHost": "המחיקה של השרת נכשלה",
+    "copyName": "{{name}} (עותק)",
     "cloned": "הועתק {{name}}",
     "failedToCloneHost": "העתקת השרת נכשלה",
     "reorderWorksWithTheDefault": "מיומנות עובדת עם המיון ברירת מחדל וללא חיפוש או סינון",
@@ -2715,7 +2819,6 @@
     "dragAHostByIts": "גרור מארח באמצעות ידית הצימוד שלו כדי להזיז אותו בתוך התיקייה שלו.",
     "done": "בוצע",
     "filterHosts": "סנן מארחים",
-    "clearFilterText": "נקה טקסט סינון",
     "sortHosts": "מיון מארחים",
     "removeFilter": "הסר סינון {{value}}",
     "loadingHosts": "טוען מארחים…",
@@ -2724,16 +2827,13 @@
     "leaveItEmptyToTake": "השאר ריק כדי להוציא את המארחים מהתיקיות.",
     "folderLikeProdWeb": "תיקייה, כמו Prod / Web",
     "move": "הזז",
-    "hosts": "מארחים",
     "selectHosts": "בחר מארחים",
     "reorderHosts": "סדר מחדש מארחים",
     "customizeList": "התאם אישית רשימה",
     "chooseWhatEachHostRow": "בחר מה תציג כל שורת מארח",
     "credentials2": "אישורים",
-    "savedPasswordsAndKeys": "סיסמאות ומפתחות שמורים",
-    "tailscaleDevices": "מכשירי Tailscale",
     "refresh": "רענן",
-    "rowDensityFollowsSettingsAppearance": "צפיפות שורות עוקבת אחר הגדרות, מראה.",
+    "rowDensityFollowsSettingsAppearance": "צפיפות השורות עוקבת אחר הגדרות, מראה.",
     "clearAllFilters": "נקה את כל הסינונים",
     "tags": "תגיות",
     "stopSelecting": "הפסק בחירה",
@@ -2755,17 +2855,18 @@
     },
     "navigation": {
       "host": {
-        "open": "פתח",
-        "moreActions": "פעולות נוספות",
         "opensTheTerminalHoldFor": "פותח את הטרמינל. החזק ליותר.",
         "shared": "משותף",
         "drag": "גרור {{name}}",
+        "moveUp": "הזז את {{name}} למעלה",
+        "moveDown": "הזז את {{name}} למטה",
         "showSubHosts_one": "הצג {{count}} תת-מארח של {{name}}",
         "showSubHosts_two": "הצג {{count}} תת-מארחים של {{name}}",
         "showSubHosts_other": "הצג {{count}} תת-מארחים של {{name}}",
         "hideSubHosts_one": "הסתר {{count}} תת-מארח של {{name}}",
         "hideSubHosts_two": "הסתר {{count}} תת-מארחים של {{name}}",
-        "hideSubHosts_other": "הסתר {{count}} תת-מארחים של {{name}}"
+        "hideSubHosts_other": "הסתר {{count}} תת-מארחים של {{name}}",
+        "menu": "פעולות נוספות עבור {{name}}"
       },
       "hostList": {
         "folderHosts": "תיקייה {{name}}, {{total}} מארחים"
@@ -2796,8 +2897,6 @@
       "thisHostSKeyChanged": "המפתח של המארח הזה השתנה",
       "trustThisHost": "לאמון במארח הזה?",
       "trust": "אמון",
-      "stopTest": "עצור בדיקה",
-      "testConnection": "בדוק חיבור",
       "connecting": "מתחבר..."
     },
     "useHostsData": {
@@ -2838,14 +2937,22 @@
     "movedOutOfFolders": "הועבר מחוץ לתיקיות",
     "movedUnder": "הועבר מתחת ל-{{value}}",
     "openTerminals": "טרמינלים פתוחים",
-    "theHost": "המארח"
+    "theHost": "המארח",
+    "pin": "צמד",
+    "unpin": "בטל צימוד",
+    "pinnedDone": "מצומד",
+    "unpinnedDone": "צימוד בוטל",
+    "deletedDone": "נמחק",
+    "filters": "מסננים ותגיות",
+    "scanAHostCode": "סרוק קוד מארח",
+    "notAHostCode": "זה לא קוד מארח",
+    "filledFromALink": "מולא מקישור. בדוק לפני שמירה",
+    "closeTheOpenFormFirst": "סגור את הטופס הפתוח תחילה, ואז פתח את הקישור שוב"
   },
   "link": {
     "accountSteps": {
-      "hidePassword": "הסתר סיסמה",
-      "showPassword": "הצג סיסמה",
       "enterAUsernameAndPassword": "הזן שם משתמש וסיסמה",
-      "useAtLeast6Characters": "השתמש ב-6 תווים לפחות לסיסמה",
+      "passwordTooShort": "השתמש ב-{{min}} תווים לפחות עבור הסיסמה",
       "thePasswordsDonTMatch": "הסיסמאות לא תואמות",
       "makeTheAdminAccount": "צור חשבון מנהל",
       "makeAnAccount": "צור חשבון",
@@ -2862,9 +2969,10 @@
       "enterTheResetCode": "הזן את קוד האיפוס",
       "passwordChangedSignInWith": "הסיסמה שונתה. התחבר איתה עכשיו",
       "resetPassword": "אפס סיסמה",
-      "enterYourUsernameTheServer": "הזן את שם המשתמש שלך. השרת יכתוב קוד איפוס ליומן שלו.",
+      "enterYourUsernameTheServer": "הזן את שם המשתמש שלך. השרת ישלח לך קוד איפוס בדוא״ל, או יכתוב אותו ליומן אם לא ניתן לשלוח דוא״ל.",
       "sendResetCode": "שלח קוד איפוס",
       "enterThe6DigitCode": "הזן את הקוד בן 6 הספרות מיומני השרת.",
+      "enterTheMailedCode": "אם לחשבון יש כתובת דוא״ל, קוד בן 6 ספרות נשלח אליה. אם לא, מנהל מערכת יוכל למצוא אותו ביומן השרת.",
       "resetCode": "אפס קוד",
       "checkCode": "בדוק קוד",
       "newPassword": "סיסמה חדשה",
@@ -2881,7 +2989,6 @@
       "couldNotOpenTheSign": "לא ניתן לפתוח את דפדפן ההתחברות",
       "couldNotOpenTheSign2": "לא ניתן לפתוח את דף ההתחברות",
       "certificateProblem": "בעיה בתעודה",
-      "back": "חזרה",
       "signIn": "התחברות",
       "reload": "טען מחדש",
       "finishSigningInInYour": "השלם את ההתחברות בדפדפן שלך",
@@ -2974,6 +3081,12 @@
       "couldNotOpenThatHost": "לא ניתן לפתוח את המארח הזה",
       "noHostWithIdOn": "אין מארח עם מזהה {{hostId}} ב-{{account}}.",
       "isnTLinkedInThe": "{{value}} עדיין לא מקושר באפליקציה."
+    },
+    "hostLinks": {
+      "unreadable": "לא ניתן לקרוא את הקישור הזה",
+      "connectTo": "להתחבר ל-{{name}}?",
+      "linkAsks": "קישור מבקש לפתוח {{protocol}} ל-{{target}}.",
+      "connect": "התחבר"
     }
   },
   "notifications": {
@@ -3012,12 +3125,8 @@
   },
   "palette": {
     "commandPalette": {
-      "searchHostsSnippetsActions": "חפש מארחים, קטעי קוד, פעולות",
-      "clearSearch": "נקה חיפוש",
       "nothingMatches": "אין תוצאות תואמות",
-      "typeToSearch": "הקלד לחיפוש",
-      "findAHostToConnect": "מצא מארח לחיבור, קטע קוד, הגדרה או פעולה.",
-      "suggested": "מומלץ | {{value}}"
+      "typeToSearch": "הקלד לחיפוש"
     },
     "usePaletteItems": {
       "runIn": "הפעל ב-{{title}}",
@@ -3035,7 +3144,8 @@
       "hosts": "מארחים",
       "snippets": "קטעי קוד",
       "actions": "פעולות",
-      "settings": "הגדרות"
+      "settings": "הגדרות",
+      "pages": "עמודים"
     }
   },
   "settings": {
@@ -3047,7 +3157,6 @@
       "failedToRevokeAllSessions": "ביטול כל הפעילויות נכשל",
       "activeSessions": "פעילויות פעילות",
       "signOutAllOtherSessions": "התנתק מכל הפעילויות האחרות",
-      "loading": "טוען…",
       "noActiveSessionsFound": "לא נמצאו פעילויות פעילות.",
       "unknownDevice": "מכשיר לא ידוע",
       "lastActive": "פעיל לאחרונה ב-{{lastActiveAt}}",
@@ -3058,7 +3167,6 @@
       "revoke": "בטל",
       "revokeAllSessions": "לבטל את כל הפעילויות?",
       "thisWillSignOutEvery": "פעולה זו תנתק כל מכשיר. תישאר מחובר במכשיר הזה.",
-      "cancel": "ביטול",
       "revokeAll": "בטל הכל"
     },
     "apiKeys": {
@@ -3070,7 +3178,6 @@
       "failedToDeleteApiKey": "מחיקת מפתח ה-API נכשלה",
       "apiKeys": "מפתחות API",
       "newApiKey": "מפתח API חדש",
-      "loading": "טוען…",
       "apiKeysAllowProgrammaticAccess": "מפתחות API מאפשרים גישה תכנותית ל-Termix. הסוד מוצג רק פעם אחת, אז שמור אותו במקום בטוח.",
       "noApiKeysYet": "אין עדיין מפתחות API",
       "created": "נוצר ב-{{createdAt}}",
@@ -3083,15 +3190,17 @@
       "apiKeyCopied": "מפתח API הועתק",
       "copy": "העתק",
       "done": "בוצע",
-      "cancel": "ביטול",
       "create": "צור",
       "name": "שם *",
-      "eGCiPipeline": "למשל: צינור CI",
+      "eGCiPipeline": "למשל, צינור CI",
       "user": "משתמש *",
       "noUsersAvailable": "אין משתמשים זמינים.",
-      "expiresAtOptional": "תפוגה (אופציונלי)",
+      "expiresAtOptional": "תוקף פג ב-(אופציונלי)",
       "yyyyMmDd": "YYYY/MM/DD",
-      "yearMonthDay": "שנה / חודש / יום"
+      "yearMonthDay": "שנה / חודש / יום",
+      "admin": "מנהל מערכת",
+      "never": "לעולם לא",
+      "notADate": "זה לא תאריך"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "שמור על הפעלת הפעלות ברקע",
@@ -3107,7 +3216,6 @@
       "lowPowerMode": "מצב חיסכון בסוללה",
       "batterySaver": "חוסך סוללה",
       "isOnTermixChecksConnections": "{{value}} פעיל. Termix בודק חיבורים פחות לעיתים וממתין זמן רב יותר בין ניסיונות חיבור מחדש.",
-      "backgroundSessions": "פעלות ברקע",
       "iosStopsAppsSoonAfter": "iOS עוצר אפליקציות זמן קצר לאחר שעוזבים אותן, כך שהפעלות אינן יכולות לרוץ ברקע. הן יתחברו מחדש כשתחזור, ו-tmux או screen ימשיכו מאיפה שהפסקת."
     },
     "controls": {
@@ -3127,9 +3235,6 @@
         "passwordChanged": "הסיסמה שונתה",
         "couldNotChangeThePassword": "לא ניתן לשנות את הסיסמה",
         "changePassword": "שנה סיסמה",
-        "enterYourCurrentPasswordThen": "הזן את הסיסמה הנוכחית שלך, ואז בחר סיסמה חדשה.",
-        "cancel": "ביטול",
-        "change": "שנה",
         "currentPassword": "סיסמה נוכחית",
         "newPassword": "סיסמה חדשה",
         "accountDeleted": "החשבון נמחק",
@@ -3144,7 +3249,8 @@
         "toReview": "לסקירה: {{count}}",
         "synced": "סונכרן",
         "syncing": "מתבצע סנכרון",
-        "offline": "לא מקוון"
+        "offline": "לא מקוון",
+        "openWebApp": "פתח"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "שתף סטטיסטיקות שימוש אנונימיות",
@@ -3162,8 +3268,9 @@
         "installIdReset": "מזהה ההתקנה אופס"
       },
       "appearanceControls": {
-        "theme": "ערכת נושא",
         "accentColor": "צבע הדגשה",
+        "sameAsServer": "כמו ב-{{server}}",
+        "accentOfTheme": "של הערכת המראה",
         "textSize": "גודל טקסט",
         "sizeOfTextAcrossThe": "גודל הטקסט ברחבי האפליקציה, לא בטרמינל",
         "density": "צפיפות",
@@ -3188,10 +3295,10 @@
       },
       "securityControls": {
         "thePinsDoNotMatch": "קודי PIN אינם תואמים",
-        "appLockIsOn": "נעילת אפליקציה פעילה",
+        "appLockIsOn": "נעילת האפליקציה פעילה",
         "turnOffAppLock": "כבה נעילת אפליקציה",
         "enterYourPinToConfirm": "הזן את קוד ה-PIN שלך לאישור.",
-        "appLockIsOff": "נעילת אפליקציה כבויה",
+        "appLockIsOff": "נעילת האפליקציה כבויה",
         "appLock": "נעילת אפליקציה",
         "askForFaceIdTouch": "בקש Face ID, Touch ID או קוד PIN לפתיחת האפליקציה",
         "askForAPinTo": "בקש קוד PIN לפתיחת האפליקציה",
@@ -3210,7 +3317,8 @@
         "newPin": "קוד PIN חדש",
         "chooseANew4Digit": "בחר קוד PIN חדש בן 4 ספרות.",
         "confirmNewPin": "אשר קוד PIN חדש",
-        "enterTheNewPinAgain": "הזן את קוד ה-PIN החדש שוב."
+        "enterTheNewPinAgain": "הזן את קוד ה-PIN החדש שוב.",
+        "setAPin": "הגדר קוד PIN"
       },
       "widgetsControl": {
         "homeScreenWidgets": "ווידג'טים למסך הבית",
@@ -3225,6 +3333,16 @@
         "showSavedCommandsOnThe": "הצג פקודות שמורות במסך הבית",
         "showCommandPreview": "הצג תצוגה מקדימה של פקודה",
         "showTheFirstLineOf": "הצג את השורה הראשונה של כל פקודה"
+      },
+      "systemControl": {
+        "liveActivity": "פעילות חיה",
+        "liveActivityHint": "הפעלות פתוחות והעברות קבצים על מסך הנעילה ו-Dynamic Island",
+        "spotlight": "מארחים בחיפוש",
+        "spotlightHint": "מצא מארחים לפי שם, כתובת או תג בחיפוש של האייפון",
+        "namesWithLock": "שמות מארחים כשנעילת האפליקציה פעילה",
+        "namesWithLockHint": "כיבוי שומר על שמות מחוץ למסך הנעילה ומסיר מארחים מהחיפוש",
+        "runsWithoutAsking": "קיצורי דרך מפעילים אותו ללא שאלה",
+        "askAgain": "שאל שוב"
       }
     },
     "fileSettings": {
@@ -3286,6 +3404,7 @@
       "credentials": "פרטי כניסה",
       "snippets": "קטעי קוד",
       "size": "גודל",
+      "unknown": "לא ידוע",
       "dataVersion": "גרסת נתונים",
       "backup": "גיבוי",
       "aBackupFileHoldsYour": "קובץ גיבוי מכיל את הסיסמאות והמפתחות שלך, נעול עם משפט סיסמה שבחרת. אף אחד לא יכול לפתוח אותו ללא משפט הסיסמה הזה.",
@@ -3312,29 +3431,28 @@
       "nothingHasBeenLogged": "לא נרשם כלום."
     },
     "plugins": {
-      "worksOnThis": "עובד ב-{{deviceWord}} הזה",
-      "needsTheServer": "דורש את השרת",
-      "notInTheApp": "לא באפליקציה",
-      "needsANewerVersionOf": "דורש גרסה חדשה יותר של האפליקציה",
-      "updateThePluginOnThe": "עדכן את התוסף בשרת",
-      "inTheApp": "באפליקציה",
-      "onThisServer": "בשרת הזה",
-      "version": "גרסה",
-      "needsPluginApi": "דורש ממשק API לתוספים",
-      "thisAppHas": "לאפליקציה הזו יש",
-      "note": "הערה",
-      "open": "פתח",
-      "openFromAHostS": "פתח את {{name}} מתפריט המארח.",
       "plugins": "תוספים",
-      "everything": "הכל",
-      "thisDeviceWorksWithNo": "המכשיר הזה עובד ללא שרת. חבר שרת כדי להוסיף מה שדורש אחד.",
-      "pluginsOnAndHowEach": "תוספים ב-{{account}} וכיצד כל אחד מהם מופיע באפליקציה. גרור למטה כדי לבדוק שוב.",
-      "whatRunsOnThisAnd": "מה רץ ב-{{deviceWord}} הזה ומה עובר דרך {{account}}.",
+      "managedOnTheWeb": "תוספים מותקנים, מעודכנים ומופעלים או מכובים באפליקציה למחשב.",
+      "community": "קהילה",
+      "noLongerMaintained": "לא מתוחזק עוד",
+      "frozenAll": "צוות Termix לא עובד יותר על התוספים האלה. הם עדיין פועלים, אבל לא מקבלים תכונות חדשות. מישהו מהקהילה אולי ייקח אחד מהם.",
+      "frozenOne": "צוות Termix לא עובד יותר על התוסף הזה. הוא עדיין פועל, אבל לא מקבל תכונות חדשות.",
+      "newMaintainer": "מחזיק חדש: {{developer}}",
+      "switchOnTheWeb": "מנהל יכול לעבור לעותק שלהם באפליקציה למחשב.",
+      "state": "מצב",
+      "version": "גרסה",
+      "open": "פתח",
+      "openPage": "פתח את {{page}}",
+      "settings": "הגדרות",
+      "openFromAHostS": "פתח אותו מתפריט של מארח.",
+      "noPageInTheApp": "לתוסף הזה אין עמוד לאפליקציה.",
+      "noServerLinked": "אין שרת מקושר",
+      "pluginsComeFromAServer": "תוספים מגיעים משרת Termix. חבר אחד כדי לראות את התוספים שלו כאן.",
+      "noPlugins": "אין תוספים",
+      "addSomeOnTheWeb": "אף אחד לא הוסיף תוסף ל-{{account}} עדיין.",
       "noPluginList": "אין רשימת תוספים",
       "theServerDidNotSend": "השרת לא שלח את התוספים שלו. גרור למטה כדי לנסות שוב.",
-      "serversOlderThan29": "שרתים ישנים מ-2.9 מכילים כל תכונה מובנית.",
-      "nothingToShow": "אין מה להציג",
-      "notSentByThisServer": "לא נשלח על ידי השרת הזה"
+      "serversOlderThan29": "שרתים ישנים מ-2.9 מכילים כל תכונה מובנית."
     },
     "restoreBackup": {
       "replaceLocalData": "להחליף נתונים מקומיים?",
@@ -3365,7 +3483,7 @@
         "deleteServerAccount": "מחיקת חשבון שרת",
         "removeYourAccountFromThe": "הסרת החשבון שלך מהשרת",
         "theme": "ערכת נושא",
-        "darkLightDraculaNordAnd": "כהה, בהיר, Dracula, Nord ועוד",
+        "systemDarkLightPresets": "מערכת, כהה, בהיר, ניגודיות גבוהה, עיוורי צבעים ועוד",
         "accentColor": "צבע הדגשה",
         "textSize": "גודל טקסט",
         "sizeOfTextAcrossThe": "גודל הטקסט בכל האפליקציה",
@@ -3387,7 +3505,7 @@
         "backgroundSessions": "סשנים ברקע",
         "whatHappensToOpenSessions": "מה קורה לסשנים פתוחים כשיוצאים מהאפליקציה",
         "serverAlerts": "התראות שרת",
-        "alertsFromTheAlertsPlugin": "התראות מתוסף ההתראות בשרת שלך",
+        "alertsFromTheAlertsPlugin": "התראות מהשרת שלך",
         "whatStaysOnThis": "מה נשאר על ה{{deviceWord}} הזה",
         "hostsCredentialsAndSnippetsAre": "מארחים, אישורים וקטעי קוד מאוחסנים כאן בצורה מוצפנת",
         "recentHosts": "מארחים אחרונים",
@@ -3409,12 +3527,17 @@
         "logs": "יומנים",
         "latestLinesFromThisRun": "שורות אחרונות מהרץ הזה, לדוחות באגים",
         "pushNotifications": "התראות דחיפה",
-        "pushNotificationsDescription": "התראות מהשרתים שלך על הטלפון הזה"
+        "pushNotificationsDescription": "התראות מהשרתים שלך על הטלפון הזה",
+        "keepScreenOn": "שמור על המסך דלוק",
+        "keepScreenOnDescription": "כאשר סשן פתוח. צורך יותר סוללה",
+        "outsideTheApp": "מחוץ לאפליקציה",
+        "outsideTheAppHint": "פעילות חיה, חיפוש וקיצורי דרך",
+        "webApp": "אפליקציית רשת",
+        "webAppHint": "משתמשים, כללי התראה, תוספים והגדרות שרת"
       },
       "sections": {
         "accountsAndSync": "חשבונות וסנכרון",
         "thisDeviceLinkedServersAnd": "המכשיר הזה, שרתים מקושרים ומה מסונכרן",
-        "appearance": "מראה",
         "themeAccentTextSizeAnd": "שפה, ערכת נושא, צבע הדגשה, גודל טקסט וצפיפות",
         "terminal": "טרמינל",
         "fontColorsAndBackgroundSessions": "גופן, צבעים וסשנים ברקע",
@@ -3431,10 +3554,16 @@
         "backupAndData": "גיבוי ונתונים",
         "backUpRestoreImportAnd": "גיבוי, שחזור, ייבוא וייצוא",
         "aboutAndLogs": "אודות ויומנים",
-        "versionAndLogsForBug": "גרסה ויומנים לדיווח על באגים"
+        "versionAndLogsForBug": "גרסה ויומנים לדיווח על באגים",
+        "look": "מראה"
+      },
+      "cards": {
+        "server": "שרת",
+        "theme": "ערכת נושא",
+        "textAndLayout": "טקסט ופריסה",
+        "usage": "סטטיסטיקות שימוש"
       }
     },
-    "settings": "הגדרות",
     "searchSettings": "חיפוש בהגדרות",
     "noSettingsMatch": "לא נמצאו הגדרות תואמות.",
     "termixMobileV": "Termix Mobile v{{appVersion}}",
@@ -3449,7 +3578,6 @@
       "failedToSaveSnippet": "שמירת הקטע נכשלה",
       "snippetDeleted": "הקטע נמחק",
       "failedToDeleteSnippet": "מחיקת הקטע נכשלה",
-      "folderNameIsRequired": "שם תיקייה הוא שדה חובה",
       "folderCreated": "התיקייה נוצרה",
       "failedToCreateFolder": "יצירת התיקייה נכשלה",
       "folderDeleted": "התיקייה נמחקה",
@@ -3459,9 +3587,7 @@
       "failedToSaveOrder": "שמירת הסדר נכשלה",
       "moveUp": "הזז למעלה",
       "moveDown": "הזז למטה",
-      "runOnHosts": "הפעל את {{name}} על השרתים",
       "copy": "העתק את {{name}}",
-      "delete": "מחק את {{name}}",
       "renameFolder": "שנה שם תיקייה",
       "deleteFolder": "מחק תיקייה",
       "noSnippetsInThisFolder": "אין קטעים בתיקייה זו",
@@ -3469,7 +3595,6 @@
       "importAndExport": "ייבוא וייצוא",
       "folder": "תיקייה",
       "new": "חדש",
-      "loading": "טוען…",
       "couldNotLoadSnippets": "לא ניתן לטעון קטעים",
       "checkTheConnectionToYour": "בדוק את החיבור לשרת שלך ונסה שוב.",
       "tryAgain": "נסה שוב",
@@ -3478,8 +3603,8 @@
       "createSnippet": "צור קטע",
       "askBeforeRunning": "שאל לפני הרצה",
       "confirmBeforeASnippetRuns": "אשר לפני ש-snippet מורץ בטרמינל",
-      "editSnippet": "עריכת Snippet",
-      "newSnippet": "Snippet חדש",
+      "editSnippet": "עריכת קטע",
+      "newSnippet": "קטע חדש",
       "cancel": "ביטול",
       "save": "שמירה",
       "create": "יצירה",
@@ -3489,7 +3614,6 @@
       "descriptionOptional": "תיאור (אופציונלי)",
       "shortDescription": "תיאור קצר",
       "folderOptional": "תיקייה (אופציונלי)",
-      "selectFolder": "בחירת תיקייה",
       "noFolder": "ללא תיקייה",
       "targetHostsOptional": "מארחים יעד (אופציונלי)",
       "none": "ללא",
@@ -3500,15 +3624,17 @@
       "edit": "עריכה",
       "runOnHosts2": "הרץ על מארחים",
       "delete2": "מחיקה",
-      "deleteSnippet": "מחק Snippet",
+      "deleteSnippet": "מחיקת קטע",
       "deleteThisCannotBeUndone": "למחוק את \"{{name}}\"? פעולה זו אינה ניתנת לביטול.",
       "renameFolder2": "שינוי שם תיקייה",
       "rename": "שינוי שם",
-      "folderName": "שם תיקייה",
       "eGSystem": "למשל: מערכת",
       "newFolder": "תיקייה חדשה",
-      "deleteFolder2": "מחק תיקייה",
-      "deleteSnippetsInThisFolder": "למחוק את \"{{name}}\"? ה-snippets בתיקייה זו יהפכו ללא מסווגים."
+      "deleteFolder2": "מחיקת תיקייה",
+      "deleteSnippetsInThisFolder": "למחוק את \"{{name}}\"? ה-snippets בתיקייה זו יהפכו ללא מסווגים.",
+      "details": "פרטים",
+      "description": "תיאור",
+      "pickASnippet": "בחר קטע קוד"
     },
     "sync": {
       "notYet": "עדיין לא",
@@ -3524,7 +3650,7 @@
       "syncNow": "סנכרן עכשיו",
       "fix": "תיקון",
       "thisServerReadsLiveAnd": "השרת הזה קורא בזמן אמת ואינו שומר עותק על ה-{{deviceWord}}.",
-      "turnOnTheSyncPlugin": "הפעל את תוסף הסנכרון בדף התוספים של השרת, ואז התחבר מחדש כאן כדי לשמור עותק על ה-{{deviceWord}} הזה.",
+      "turnOnTheSyncPlugin": "הפעל סנכרון בשרת, ואז היכנס שוב לכאן כדי לשמור עותק ב-{{deviceWord}} זה.",
       "whatSyncs": "מה מסונכרן",
       "turnedOffThatDataStays": "כבוי, הנתונים האלה נשארים רק על ה-{{deviceWord}} הזה.",
       "conflicts": "סכסוכים",
@@ -3534,16 +3660,14 @@
       "notSavedOnTheServer": "לא נשמר בשרת",
       "theServerRefusedTheseChanges": "השרת דחה את השינויים האלה. הם נשארים על ה-{{deviceWord}} הזה.",
       "tryAgain": "נסה שוב",
-      "proxy": "פרוקסי",
-      "onlyNeededWhenAReverse": "נדרש רק כאשר פרוקסי הפוך עומד לפני השרת.",
-      "unlink": "ניתוק קישור",
       "unlinkThisServer": "נתק קישור לשרת הזה",
       "minAgo": "{{value}} דקות לפני כן",
       "signedOut": "התנתק",
       "waitingToSync": "ממתין לסנכרון",
       "synced": "סונכרן",
       "syncing": "מסנכרן",
-      "offline": "מנותק"
+      "offline": "מנותק",
+      "hoursAgo": "לפני {{value}} שעות"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3570,7 +3694,6 @@
         "brightWhite": "לבן בהיר",
         "customTheme": "ערכת נושא מותאמת אישית",
         "colorsAsHexLike1e1e2e": "צבעים כקודים הקסדצימליים, כמו #1e1e2e.",
-        "cancel": "ביטול",
         "save": "שמירה",
         "isNotAHexColor": "{{label}} אינו קוד צבע הקסדצימלי"
       }
@@ -3589,9 +3712,8 @@
       "theme": "ערכת נושא",
       "custom": "מותאם אישית",
       "font": "גופן",
-      "active": "פעיל",
       "sizeAndSpacing": "גודל ורווחים",
-      "pinchTheTerminalToChange": "השתמש בפעולת פיצול אצבעות על המסוף כדי לשנות גם את הגודל. טקסט גדול בהגדרות ה-{{deviceWord}} שלך יגדיל אותו.",
+      "pinchTheTerminalToChange": "גם ניתן לשנות את גודל המסוף באמצעות התקרבות והתרחקות (pinch). טקסט גדול בהגדרות ה-{{deviceWord}} שלך יגדיל אותו.",
       "custom2": "מותאם אישית {{fontSize}}",
       "lineHeight": "גובה שורה",
       "letterSpacing": "רווח בין אותיות",
@@ -3615,12 +3737,11 @@
       "resetToDefault": "אפס לברירת מחדל",
       "fontSize": "גודל גופן",
       "aSizeFromTo": "גודל מ-{{MIN_FONT_SIZE}} עד {{MAX_FONT_SIZE}}.",
-      "cancel": "ביטול",
       "apply": "החל",
       "resetTerminalSettings": "לאפס הגדרות מסוף?",
       "themeFontSizeCursorBell": "ערכת נושא, גופן, גודל, סמן, צלצול ושאר ההגדרות יוחזרו לברירת המחדל.",
       "reset": "אפס",
-      "followsAppTheme": "עוקב אחר ערכת הנושא של האפליקציה"
+      "followsAppTheme": "ערכת נושא של האפליקציה"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "התחלת הגדרת 2FA נכשלה",
@@ -3632,7 +3753,6 @@
       "secretCopied": "הסוד הועתק",
       "backupCodesCopied": "קודי גיבוי הועתקו",
       "twoFactorAuthentication": "אימות דו-שלבי",
-      "loading": "טוען…",
       "scanThisQrCodeWith": "סרוק את קוד ה-QR הזה עם אפליקציית האימות שלך (Google Authenticator, Authy וכו'), ואז הזן את הקוד ב-6 ספרות לאימות.",
       "verifyAmpEnable": "אימות והפעלה",
       "cancel": "ביטול",
@@ -3645,13 +3765,16 @@
       "viewBackupCodes": "הצג קודי גיבוי",
       "disable2fa": "השבת 2FA",
       "enable2fa": "הפעל 2FA",
-      "disableTwoFactorAuthentication": "השבת אימות דו-שלבי",
+      "disableTwoFactorAuthentication": "השבתת אימות דו-שלבי",
       "enterACodeFromYour": "הזן קוד מאפליקציית האימות שלך לאימות. תוכל להפעיל מחדש את ה-2FA בכל עת.",
       "enterYourPasswordToConfirm": "הזן את הסיסמה שלך לאימות. תוכל להפעיל מחדש את ה-2FA בכל עת.",
       "disable": "השבת",
       "yourPassword": "הסיסמה שלך",
       "n2faIsEnabled": "2FA מופעל",
-      "n2faIsNotEnabled": "2FA אינו מופעל"
+      "n2faIsNotEnabled": "2FA אינו מופעל",
+      "code": "קוד",
+      "copySecret": "העתק סוד",
+      "couldNotLoad": "לא ניתן לבדוק אימות דו-שלבי"
     },
     "language": {
       "label": "שפה",
@@ -3678,20 +3801,15 @@
       "filesSize_one": "{{count}} קובץ | {{size}}",
       "filesSize_two": "{{count}} קבצים | {{size}}",
       "filesSize_other": "{{count}} קבצים | {{size}}",
-      "readingWhatWasShared": "קריאת מה ששותף"
+      "readingWhatWasShared": "קריאת מה ששותף",
+      "andMore": "ועוד {{count}}"
     }
   },
   "shell": {
     "appHeader": {
-      "error": "שגיאה",
-      "worksWithoutAServer": "עובד ללא שרת",
       "accountSwitch": "חשבון {{account}}, החלף",
-      "search": "חיפוש",
       "notificationsUnread": "התראות, {{unread}} לא נקראו",
-      "notifications": "התראות",
-      "signedIn": "מחובר",
-      "signedOut": "מנותק",
-      "copyOnThis": "העתק ל-{{deviceWord}} הזה"
+      "notifications": "התראות"
     },
     "bottomBar": {
       "home": "בית",
@@ -3701,15 +3819,55 @@
       "settings": "הגדרות",
       "open": "{{label}}, {{count}} פתוחים"
     },
-    "sideBar": {
-      "open": "{{label}}, {{count}} פתוחים"
+    "search": "חפש כל דבר",
+    "sidebar": {
+      "pages": "עמודים",
+      "pinnedPages": "עמודים מוצמדים",
+      "allHosts": "כל המארחים",
+      "addHost": "הוסף מארח",
+      "noFolder": "ללא תיקייה",
+      "hide": "הסתר את סרגל הצד",
+      "show": "הצג את סרגל הצד",
+      "close": "סגור את {{title}}",
+      "hideUnder": "הסתר את המארחים תחת {{host}}",
+      "showUnder": "הצג את המארחים תחת {{host}}",
+      "online": "מחובר",
+      "offline": "מנותק",
+      "unknown": "לא נבדק"
+    },
+    "status": {
+      "idle": "טרם התחברת",
+      "connecting": "מתחבר",
+      "connected": "מחובר",
+      "connectedDelay": "מחובר, {{ms}} מילישניות",
+      "reconnecting": "מתחבר מחדש",
+      "offline": "מנותק",
+      "failed": "נכשל",
+      "closed": "נסגר",
+      "files_one": "{{count}} קובץ",
+      "files_two": "{{count}} קבצים",
+      "files_other": "{{count}} קבצים",
+      "transfersFailed_one": "{{count}} העברה נכשלה",
+      "transfersFailed_two": "{{count}} העברות נכשלו",
+      "transfersFailed_other": "{{count}} העברות נכשלו",
+      "connections_one": "{{count}} מחובר",
+      "connections_two": "{{count}} מחוברים",
+      "connections_other": "{{count}} מחוברים",
+      "tunnels_one": "{{count}} מנהל פעיל",
+      "tunnels_two": "{{count}} מנהלים פעילים",
+      "tunnels_other": "{{count}} מנהלים פעילים",
+      "disconnect": "נתק את {{name}}",
+      "stopTunnel": "עצור את המנהל ב-{{name}}",
+      "stopTransfers": "עצור את ההעברות ב-{{name}}",
+      "clearFailed": "נקה העברות שנכשלו",
+      "copyAddress": "העתק כתובת",
+      "disconnectHost": "נתק"
     }
   },
   "tools": {
     "hostPicker": {
       "pickAHost": "בחר מארח",
       "searchHosts": "חפש מארחים",
-      "clearSearch": "נקה חיפוש",
       "noHostsMatch": "אין מארחים תואמים",
       "noHostsCanUseThis": "אף מארח לא יכול להשתמש בזה",
       "turnItOnForA": "הפעל זאת עבור מארח בעורך המארחים."
@@ -3717,9 +3875,19 @@
     "noToolsHereYet": "אין כאן כלים עדיין",
     "onAHost": "על מארח",
     "saved": "שמור",
-    "fromYourServer": "מהשרת שלך"
+    "fromYourServer": "מהשרת שלך",
+    "pinToSidebar": "הצמד לסרגל הצד",
+    "unpinFromSidebar": "בטל הצמדה לסרגל הצד"
   },
   "ui": {
+    "longRows": {
+      "more_one": "הצג עוד {{count}}",
+      "more_two": "הצג עוד {{count}}",
+      "more_other": "הצג עוד {{count}}"
+    },
+    "spinner": {
+      "loading": "טוען"
+    },
     "confirm": {
       "cancel": "ביטול",
       "delete": "מחיקה",
@@ -3727,9 +3895,6 @@
     },
     "contextMenu": {
       "closeMenu": "סגור תפריט"
-    },
-    "inlineView": {
-      "back": "חזור"
     },
     "listRow": {
       "moreActions": "פעולות נוספות"
@@ -3742,10 +3907,30 @@
       "close": "סגור"
     },
     "promptSheet": {
-      "cancel": "ביטול"
+      "cancel": "ביטול",
+      "save": "שמירה"
     },
     "sheet": {
       "close": "סגור"
+    },
+    "advanced": {
+      "title": "מתקדם"
+    },
+    "docsLink": {
+      "docs": "תיעוד"
+    },
+    "input": {
+      "search": "חיפוש",
+      "clear": "ניקוי",
+      "showPassword": "הצגת סיסמה",
+      "hidePassword": "הסתרת סיסמה"
+    },
+    "select": {
+      "choose": "בחירה",
+      "noMatches": "לא נמצאו תוצאות"
+    },
+    "viewHeader": {
+      "back": "חזרה"
     }
   },
   "utils": {
@@ -3754,10 +3939,14 @@
       "thatPassphraseDoesnTOpen": "משפט הססמה הזה לא פותח את המפתח הזה.",
       "thisDoesnTLookLike": "זה לא נראה כמו מפתח פרטי.",
       "loadedAndChangedItTo": "טען את {{name}} והמרת אותו לפורמט OpenSSH",
-      "loadedItNeedsItsPassphrase": "טען את {{name}}. נדרש משפט ססמה כדי להתחבר"
+      "loadedItNeedsItsPassphrase": "טען את {{name}}. נדרש משפט ססמה כדי להתחבר",
+      "loaded": "{{name}} נטען"
     },
     "ago": {
-      "justNow": "עכשיו"
+      "justNow": "עכשיו",
+      "minutesAgo": "לפני {{value}} דקות",
+      "hoursAgo": "לפני {{value}} שעות",
+      "daysAgo": "לפני {{value}} ימים"
     }
   },
   "widgets": {
@@ -3771,14 +3960,23 @@
       "loadingHosts": "טוען מארחים…",
       "noHostsAvailable": "אין מארחים זמינים",
       "addAHostInTermix": "הוסף מארח ב-Termix כדי להריץ קטעי קוד ממסך הבית שלך.",
-      "lastUsed": "שימוש אחרון",
-      "failedToRunSnippet": "הרצת קטע הקוד נכשלה"
+      "lastUsed": "שימוש אחרון"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "קטע הקוד הזה כבר לא קיים.",
       "couldNotOpenThatSnippet": "לא ניתן היה לפתוח את קטע הקוד הזה.",
       "thatHostNoLongerExists": "המארח הזה כבר לא קיים.",
       "couldNotOpenThatHost": "לא ניתן לפתוח את המארח הזה."
+    },
+    "systemRequests": {
+      "title": "להפעיל את \"{{name}}\"?",
+      "description": "קיצור דרך רוצה להפעיל אותו על {{host}}.",
+      "runOnce": "הפעל פעם אחת",
+      "always": "הפעל תמיד את הקטע הזה",
+      "alwaysHint": "קיצורי דרך לא ישאלו שוב עד שהפקודה תשתנה. ניתן לבטל בהגדרות, תחת 'מראה'.",
+      "dontRun": "אל תפעיל",
+      "notAllowed": "לא הותר להפעיל.",
+      "asksForValues": "קטע זה מבקש ערכים. הפעל אותו ב-Termix במקום זאת."
     }
   },
   "app": {
@@ -3886,12 +4084,52 @@
       "denied": "ההתראות כבויות עבור Termix. הפעל אותן בהגדרות הטלפון.",
       "openSettings": "פתח הגדרות",
       "outdated": "שרת זה דורש Alerts 1.4.0 או חדש יותר להתראות דחיפה. בקש ממנהל מערכת לעדכן את התוסף.",
-      "unavailable": "התחבר לשרת זה והפעל את תוסף ה-Alerts כדי לקבל התראות.",
+      "unavailable": "היכנס לשרת זה וודא שההתראות מופעלות כדי לקבל הודעות.",
       "error": "לא ניתן להגיע לשרת. Termix תנסה שוב בפעם הבאה שהאפליקציה תיפתח.",
       "notInThisBuild": "גרסה זו לא יכולה להציג התראות.",
       "noServers": "קשר שרת כדי לקבל את ההתראות שלו כאן.",
       "pushHint": "התראות נשלחות דרך Expo ו-Apple או Google, עם הכותרת והטקסט שלהן. בחר אילו מהן בכללי ה-Alerts בשרת.",
       "pollHint": "לגרסה זו אין שירותי Google, ולכן Termix בודקת התראות חדשות ברקע, בערך כל 15 דקות."
+    }
+  },
+  "sessionRecording": {
+    "title": "הקלטות",
+    "description": "צפה בהקלטות סשנים מהשרת שלך",
+    "types": {
+      "local": "טרמינל מקומי",
+      "serial": "סיריאלי"
+    },
+    "list": {
+      "noHost": "ללא מארח",
+      "live": "בשידור חי",
+      "onHold": "בהמתנה",
+      "hostNotOnServer": "מארח זה אינו בשרת",
+      "retry": "נסה שוב",
+      "noMatches": "אין התאמות להקלטות",
+      "empty": "אין הקלטות עדיין",
+      "emptyHint": "הפעל הקלטה עבור מארח בהגדרות שלו באפליקציית ה-Web",
+      "search": "חיפוש מארח, אדם או סוג",
+      "type": "סוג",
+      "anyType": "כל סוג",
+      "started": "התחיל",
+      "anyTime": "כל זמן",
+      "lastDays_one": "היום האחרון",
+      "lastDays_two": "שני הימים האחרונים",
+      "lastDays_other": "{{count}} הימים האחרונים",
+      "person": "אדם",
+      "everyone": "כולם",
+      "mine": "ה שלי בלבד",
+      "more": "הצג עוד",
+      "loadFailed": "לא ניתן היה לטעון את ההקלטות"
+    },
+    "player": {
+      "loadFailed": "לא ניתן היה לטעון את ההקלטה הזו",
+      "rustdesk": "הקלטות RustDesk אינן יכולות להפעל בטלפון. צפה בה באפליקציית ה-Web",
+      "position": "מיקום",
+      "play": "הפעל",
+      "pause": "השהה",
+      "speed": "מהירות {{value}}x",
+      "skipIdle": "דלג על זמן ריק"
     }
   }
 }

@@ -1,5 +1,5 @@
 import { forwardRef } from "react";
-import { Activity, Server } from "lucide-react-native";
+import { PulseIcon } from "@/ui/icons";
 import type {
   FeatureDef,
   HostEditorSectionDef,
@@ -13,7 +13,7 @@ import {
 import type { SSHHost } from "@/types";
 import type { DataResult } from "@/core/data-values/data-value";
 import { isSshHost } from "@/utils/hosts";
-import { FakeSwitch, SettingRow } from "@/ui";
+import { Switch, SettingRow } from "@/ui";
 import { MetricsCard } from "./MetricsCard";
 import { ServerStats, type ServerStatsHandle } from "./ServerStats";
 import { t } from "@/i18n";
@@ -62,7 +62,7 @@ function MetricsSettings({ value, onChange }: HostFormTabProps) {
       description={t("hostMetrics.register.cpuMemoryDiskAndNetwork")}
       last
     >
-      <FakeSwitch
+      <Switch
         accessibilityLabel={t("hostMetrics.register.enableMetrics")}
         checked={value.metricsEnabled !== false}
         onChange={(metricsEnabled) => onChange({ metricsEnabled })}
@@ -74,7 +74,7 @@ function MetricsSettings({ value, onChange }: HostFormTabProps) {
 const metricsHostSection: HostEditorSectionDef = {
   id: "host-metrics",
   label: t("hostMetrics.register.hostMetrics"),
-  icon: Activity,
+  icon: PulseIcon,
   group: "ssh",
   order: 40,
   editor: {
@@ -116,7 +116,7 @@ export const hostMetricsFeature: FeatureDef = {
   sessionTabs: [
     {
       type: "stats",
-      icon: Activity,
+      icon: PulseIcon,
       titleSuffix: () => "Metrics",
       shortLabel: () => "Metrics",
       needsOneOf: [["exec"], ["server"]],
@@ -145,7 +145,7 @@ export const hostMetricsFeature: FeatureDef = {
     {
       id: "host-metrics.open",
       label: t("hostMetrics.register.hostMetrics"),
-      icon: Server,
+      icon: PulseIcon,
       group: "connect",
       order: 50,
       isAvailable: metricsOn,
@@ -157,7 +157,7 @@ export const hostMetricsFeature: FeatureDef = {
       id: "host-metrics",
       label: t("hostMetrics.register.hostMetrics"),
       description: t("hostMetrics.register.cpuMemoryDiskAndNetwork2"),
-      icon: Server,
+      icon: PulseIcon,
       order: 50,
       tabType: "stats",
       isAvailable: metricsOn,

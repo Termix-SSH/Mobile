@@ -29,8 +29,8 @@ describe("DataValues", () => {
     expect(screen.getByText("42%")).toBeTruthy();
     expect(screen.getByText("95%")).toBeTruthy();
     const tree = JSON.stringify(screen.toJSON());
-    expect(tree).toContain("token:accent-brand");
-    expect(tree).toContain("token:destructive");
+    expect(tree).toContain("bg-ok");
+    expect(tree).toContain("bg-error");
   });
 
   it("draws stats, badges, dots and text", async () => {

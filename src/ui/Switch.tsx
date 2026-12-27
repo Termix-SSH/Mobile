@@ -1,46 +1,51 @@
-import { Pressable } from "react-native";
-import Animated, {
-  useAnimatedStyle,
-  withTiming,
-} from "react-native-reanimated";
-import { Check } from "lucide-react-native";
+import { Pressable, View } from "react-native";
+import { CheckIcon, DashIcon } from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
-import { useReduceMotion } from "./motion";
+import { hitSlopFor, LINE_WIDTH, SIZES, SPACE } from "@/constants/tokens";
+import { useFieldLabel } from "./Field";
 
-/** Square toggle like core's switch: accent track when on, muted when off. */
-export function FakeSwitch({
-  checked,
-  onChange,
-  disabled,
-  accessibilityLabel,
-}: {
+interface ToggleProps {
   checked: boolean;
   onChange: (v: boolean) => void;
   disabled?: boolean;
   accessibilityLabel?: string;
-}) {
-  const still = useReduceMotion();
-  const thumbStyle = useAnimatedStyle(() => ({
-    transform: [
-      {
-        translateX: withTiming(checked ? 16 : 0, {
-          duration: still ? 0 : 110,
-        }),
-      },
-    ],
-  }));
+  testID?: string;
+}
 
+/** On or off, right away: the accent track when on. */
+export function Switch({
+  checked,
+  onChange,
+  disabled,
+  accessibilityLabel,
+  testID,
+}: ToggleProps) {
+  const label = useFieldLabel();
+  const color = useThemeColor();
   return (
     <Pressable
+      testID={testID}
       disabled={disabled}
       onPress={() => onChange(!checked)}
-      hitSlop={12}
+      hitSlop={hitSlopFor(SPACE[4])}
       accessibilityRole="switch"
-      accessibilityLabel={accessibilityLabel}
+      accessibilityLabel={accessibilityLabel ?? label ?? undefined}
       accessibilityState={{ checked, disabled: !!disabled }}
-      className={`h-5 w-9 justify-center border-2 ${checked ? "border-accent-brand bg-accent-brand" : "border-border bg-muted"} ${disabled ? "opacity-50" : ""}`}
+      className={`justify-center self-start rounded-pill border ${checked ? "border-accent bg-accent" : "border-line bg-field"} ${disabled ? "opacity-50" : ""}`}
+      style={{ width: SIZES.control, height: SPACE[4] }}
     >
-      <Animated.View style={thumbStyle} className="h-3 w-3 bg-background" />
+      <View
+        className="rounded-pill"
+        style={{
+          width: SPACE[3],
+          height: SPACE[3],
+          backgroundColor: color(checked ? "accent-fg" : "fg-dim"),
+          // One line width from the line on either side.
+          marginLeft: checked
+            ? SIZES.control - SPACE[3] - LINE_WIDTH * 3
+            : LINE_WIDTH,
+        }}
+      />
     </Pressable>
   );
 }
@@ -50,26 +55,24 @@ export function Checkbox({
   onChange,
   disabled,
   accessibilityLabel,
-}: {
-  checked: boolean;
-  onChange: (v: boolean) => void;
-  disabled?: boolean;
-  accessibilityLabel?: string;
+}: Omit<ToggleProps, "checked"> & {
+  /** "mixed" when only some of the things under it are picked. */
+  checked: boolean | "mixed";
 }) {
+  const label = useFieldLabel();
   const color = useThemeColor();
+  const Mark = checked === "mixed" ? DashIcon : CheckIcon;
   return (
     <Pressable
       disabled={disabled}
-      onPress={() => onChange(!checked)}
-      hitSlop={14}
+      onPress={() => onChange(checked !== true)}
+      hitSlop={hitSlopFor(SPACE[4])}
       accessibilityRole="checkbox"
-      accessibilityLabel={accessibilityLabel}
+      accessibilityLabel={accessibilityLabel ?? label ?? undefined}
       accessibilityState={{ checked, disabled: !!disabled }}
-      className={`h-4 w-4 items-center justify-center border ${checked ? "border-accent-brand bg-accent-brand" : "border-input bg-transparent"} ${disabled ? "opacity-50" : ""}`}
+      className={`h-4 w-4 items-center justify-center rounded-control border ${checked ? "border-accent bg-accent" : "border-line bg-field"} ${disabled ? "opacity-50" : ""}`}
     >
-      {checked ? (
-        <Check size={12} strokeWidth={3} color={color("background")} />
-      ) : null}
+      {checked ? <Mark size={SPACE[3]} color={color("accent-fg")} /> : null}
     </Pressable>
   );
 }

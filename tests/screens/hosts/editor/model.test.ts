@@ -6,8 +6,9 @@ import {
   applyFormDefaults,
   canJumpThrough,
   folderUnder,
-  formError,
+  formErrors,
   formFromHost,
+  keepEdits,
   parentChoices,
   payloadFromForm,
   sortSections,
@@ -16,6 +17,10 @@ import {
 import { addTags } from "@/screens/hosts/editor/TagsField";
 import { moveItem } from "@/screens/hosts/editor/JumpHostsField";
 import type { SSHHost } from "@/types";
+
+/** The first thing stopping a save. */
+const formError = (...args: Parameters<typeof formErrors>) =>
+  Object.values(formErrors(...args))[0] ?? null;
 
 const toggles: HostToggleDef[] = [
   {
@@ -204,6 +209,29 @@ test("save problems are said plainly", () => {
   ).toMatch(/Pick a credential/);
 });
 
+test("a protocol only the web app edits still counts", () => {
+  const form = { ...formFromHost(null, toggles), ip: "h", enableSsh: false };
+  const saved = (pluginSettings: SSHHost["pluginSettings"]) =>
+    host({ pluginSettings });
+  expect(
+    formError(
+      form,
+      toggles,
+      saved({ "remote-desktop": { enableRustdesk: true } }),
+    ),
+  ).toBeNull();
+  expect(
+    formError(form, toggles, saved({ "web-endpoint": { enableWebUi: true } })),
+  ).toBeNull();
+  expect(
+    formError(
+      form,
+      toggles,
+      saved({ "remote-desktop": { enableRustdesk: false } }),
+    ),
+  ).toMatch(/protocol/);
+});
+
 test("jump hosts can't loop back to the host", () => {
   const a = host({ id: 1, jumpHosts: [] });
   const b = host({ id: 2, jumpHosts: [{ hostId: 5 }] });
@@ -261,4 +289,47 @@ describe("parent hosts", () => {
     } as any);
     expect(payload).toMatchObject({ parentHostId: 1, folder: "" });
   });
+});
+
+test("each problem sits under its own field", () => {
+  const form = formFromHost(null, toggles);
+  expect(
+    formErrors({ ...form, ip: "", port: "70000", authType: "password" }, []),
+  ).toMatchObject({
+    ip: expect.any(String),
+    port: expect.any(String),
+    username: expect.any(String),
+  });
+  expect(
+    formErrors(
+      { ...form, ip: "h", authType: "credential", credentialId: undefined },
+      [],
+    ),
+  ).toEqual({ credential: expect.any(String) });
+});
+
+test("what was typed while the host loaded stays", () => {
+  const first = { name: "web", ip: "10.0.0.5", tags: ["a"] };
+  const typed = { ...first, name: "web 2" };
+  const loaded = { name: "web", ip: "10.0.0.6", tags: ["a", "b"] };
+  expect(keepEdits(loaded, typed, first)).toEqual({ ...loaded, name: "web 2" });
+});
+
+test("a blank key on an edit leaves its passphrase alone", () => {
+  const form = {
+    ...formFromHost(host({ authType: "key", password: undefined }), toggles),
+    key: "",
+    keyPassword: "",
+  };
+  const payload = (isEdit: boolean) =>
+    payloadFromForm({
+      form,
+      sections: [],
+      sectionValues: {},
+      toggles,
+      host: isEdit ? host() : null,
+      filledDefaults: {},
+    } as any);
+  expect(payload(true).keyPassword).toBeUndefined();
+  expect(payload(false).keyPassword).toBe("");
 });

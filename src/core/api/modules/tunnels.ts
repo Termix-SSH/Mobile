@@ -8,28 +8,6 @@ import type {
   TunnelStatus,
 } from "@/types/index";
 
-export interface Gateway {
-  id: number;
-  name: string;
-  endpoint?: string;
-  listenPort?: number;
-  publicIp?: string;
-  privateIp?: string;
-  ports: {
-    id: number;
-    proto: "tcp" | "udp" | "both";
-    publicPort: number;
-    targetPort: number;
-    label?: string;
-    enabled: boolean;
-  }[];
-  status: {
-    state: string;
-    message: string | null;
-    handshakeAge: number | null;
-  };
-}
-
 export function createTunnelsApi(c: AccountClient) {
   async function getTunnelStatuses(): Promise<Record<string, TunnelStatus>> {
     try {
@@ -38,13 +16,6 @@ export function createTunnelsApi(c: AccountClient) {
     } catch (error) {
       c.fail(error, "fetch tunnel statuses");
     }
-  }
-
-  async function getTunnelStatusByName(
-    tunnelName: string,
-  ): Promise<TunnelStatus | undefined> {
-    const statuses = await getTunnelStatuses();
-    return statuses[tunnelName];
   }
 
   async function connectTunnel(
@@ -134,27 +105,12 @@ export function createTunnelsApi(c: AccountClient) {
     }
   }
 
-  /** WireGuard gateways, read only. Empty when the plugin has none or is older. */
-  async function getGateways(): Promise<Gateway[]> {
-    try {
-      const response = await c.http.auth.get("/plugin-api/tunnels/gateways");
-      return Array.isArray(response.data) ? response.data : [];
-    } catch (error) {
-      if (is404(error)) return [];
-      c.fail(error, "fetch gateways");
-    }
-  }
-
   return {
     getTunnelStatuses,
-    getTunnelStatusByName,
     connectTunnel,
     disconnectTunnel,
     cancelTunnel,
     getSavedTunnels,
     putSavedTunnels,
-    getGateways,
   };
 }
-
-export type TunnelsApi = ReturnType<typeof createTunnelsApi>;

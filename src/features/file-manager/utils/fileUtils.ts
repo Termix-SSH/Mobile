@@ -1,4 +1,5 @@
 import { t } from "@/i18n";
+import { shortAgo } from "@/utils/ago";
 
 export function formatFileSize(bytes: number | undefined): string {
   if (!bytes || bytes === 0) return "0 B";
@@ -80,12 +81,6 @@ export function isTextFile(filename: string): boolean {
   return !binaryExtensions.includes(ext);
 }
 
-export function isArchiveFile(filename: string): boolean {
-  const ext = getFileExtension(filename);
-  const archiveExtensions = ["zip", "tar", "gz", "bz2", "xz", "7z", "rar"];
-  return archiveExtensions.includes(ext);
-}
-
 export function isImageFile(filename: string): boolean {
   const ext = getFileExtension(filename);
   const imageExtensions = [
@@ -122,17 +117,12 @@ export function formatDate(
     typeof value === "number" ? new Date(value * 1000) : new Date(value);
   if (isNaN(date.getTime())) return typeof value === "string" ? value : "";
 
-  const diffMs = now.getTime() - date.getTime();
-  const diffMins = Math.floor(diffMs / 60000);
-  const diffHours = Math.floor(diffMs / 3600000);
-  const diffDays = Math.floor(diffMs / 86400000);
-
-  if (diffMs >= 0) {
-    if (diffMins < 1) return t("fileManager.utils.fileUtils.justNow");
-    if (diffMins < 60) return `${diffMins}m ago`;
-    if (diffHours < 24) return `${diffHours}h ago`;
-    if (diffDays < 7) return `${diffDays}d ago`;
+  const age = now.getTime() - date.getTime();
+  if (age >= 0 && age < 60_000) {
+    return t("fileManager.utils.fileUtils.justNow");
   }
+  const recent = shortAgo(age);
+  if (recent) return recent;
 
   return date.getFullYear() !== now.getFullYear()
     ? DATE_WITH_YEAR.format(date)
@@ -140,11 +130,11 @@ export function formatDate(
 }
 
 // Made once: building a formatter per row is what made long lists slow.
-const DATE_SHORT = new Intl.DateTimeFormat("en-US", {
+const DATE_SHORT = new Intl.DateTimeFormat(undefined, {
   month: "short",
   day: "numeric",
 });
-const DATE_WITH_YEAR = new Intl.DateTimeFormat("en-US", {
+const DATE_WITH_YEAR = new Intl.DateTimeFormat(undefined, {
   month: "short",
   day: "numeric",
   year: "numeric",
@@ -209,40 +199,4 @@ export function modeText(mode: number | null | undefined): {
     symbolic += mode & (1 << (8 - i)) ? bits[i] : "-";
   }
   return { octal: (mode & 0o7777).toString(8).padStart(3, "0"), symbolic };
-}
-
-export function getFileIconColor(filename: string, type: string): string {
-  if (type === "directory") return "#3B82F6";
-  if (type === "link") return "#8B5CF6";
-
-  const ext = getFileExtension(filename);
-
-  if (["js", "jsx", "ts", "tsx"].includes(ext)) return "#F59E0B";
-  if (["py"].includes(ext)) return "#3B82F6";
-  if (["java", "class"].includes(ext)) return "#EF4444";
-  if (["c", "cpp", "h", "hpp"].includes(ext)) return "#06B6D4";
-  if (["go"].includes(ext)) return "#06B6D4";
-  if (["rs"].includes(ext)) return "#F97316";
-
-  if (["html", "htm"].includes(ext)) return "#F97316";
-  if (["css", "scss", "sass", "less"].includes(ext)) return "#3B82F6";
-  if (["json", "xml"].includes(ext)) return "#F59E0B";
-
-  if (["yml", "yaml", "toml", "ini", "conf", "cfg"].includes(ext))
-    return "#8B5CF6";
-  if (["env", "gitignore", "dockerignore"].includes(ext)) return "#6B7280";
-
-  if (["md", "txt"].includes(ext)) return "#10B981";
-  if (["pdf"].includes(ext)) return "#EF4444";
-  if (["doc", "docx"].includes(ext)) return "#3B82F6";
-
-  if (isArchiveFile(filename)) return "#8B5CF6";
-
-  if (isImageFile(filename)) return "#EC4899";
-
-  if (isVideoFile(filename)) return "#F59E0B";
-
-  if (["sh", "bash", "zsh", "fish"].includes(ext)) return "#10B981";
-
-  return "#9CA3AF";
 }

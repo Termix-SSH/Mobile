@@ -92,6 +92,20 @@ updates:
     commit-message:
       prefix: chore
 
+  # fastlane, which sends releases to the stores.
+  - package-ecosystem: bundler
+    directory: /scripts/store
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      bundler:
+        patterns:
+          - "*"
+    commit-message:
+      prefix: chore
+
   # Base images are pinned by digest. This refreshes the digest and tag.
   - package-ecosystem: docker
     directories:

@@ -10,6 +10,13 @@ import {
   type ServiceContent,
 } from "@/modules/termix-session-service";
 import { plainStore } from "@/core/storage/kv";
+import {
+  sumTransfers,
+  transferActivity,
+  transferPercent,
+  type TransferActivity,
+  type TransferEntry,
+} from "@/core/transfers";
 import { sessionLifecycle, type SessionLifecycle } from "./lifecycle";
 import {
   isLive,
@@ -28,7 +35,7 @@ export interface ServiceTab {
   title: string;
 }
 
-const STATE_TEXT: Record<SessionState, string> = {
+export const STATE_TEXT: Record<SessionState, string> = {
   idle: tr("sessions.background.notConnected"),
   connecting: tr("sessions.background.connecting"),
   connected: tr("sessions.background.connected"),
@@ -43,12 +50,15 @@ export function serviceContent(
   tabs: ServiceTab[],
   statuses: Readonly<Record<string, SessionStatusEntry>>,
   tunnels: string[] = [],
+  transfers: TransferEntry[] = [],
 ): ServiceContent | null {
   const live = tabs.filter((t) => {
     const s = statuses[t.id];
     return !!s && isLive(s.state);
   });
   if (!live.length && !tunnels.length) return null;
+  const copying = transfers.filter((e) => e.active > 0);
+  const sum = sumTransfers(copying);
   const parts = [
     live.length
       ? tr("sessions.background.sessionsOpen", { count: live.length })
@@ -56,15 +66,29 @@ export function serviceContent(
     tunnels.length
       ? tr("sessions.background.tunnelsActive", { count: tunnels.length })
       : "",
+    sum
+      ? tr("sessions.background.transfersRunning", { count: sum.active })
+      : "",
   ].filter(Boolean);
   return {
     title: parts.join(" | "),
     lines: [
+      ...copying.map((e) => {
+        const percent = transferPercent(e);
+        return [
+          e.hostName,
+          tr("sessions.background.transfersRunning", { count: e.active }),
+          percent === null ? "" : `${percent}%`,
+        ]
+          .filter(Boolean)
+          .join(" | ");
+      }),
       ...live.map((t) => `${t.title} | ${STATE_TEXT[statuses[t.id].state]}`),
       ...tunnels,
     ],
     actionLabel: tr("sessions.background.disconnectAll"),
     channelName: "Sessions",
+    ...(sum ? { progress: transferPercent(sum) } : {}),
   };
 }
 
@@ -73,6 +97,7 @@ interface Deps {
   available: boolean;
   lifecycle: Pick<SessionLifecycle, "isActive" | "watch">;
   status: Pick<SessionStatusStore, "getSnapshot" | "subscribe">;
+  transfers: Pick<TransferActivity, "getSnapshot" | "subscribe">;
   service: {
     show: (c: ServiceContent) => boolean;
     hide: () => void;
@@ -89,6 +114,7 @@ const defaultDeps = (): Deps => ({
   available: isSessionServiceAvailable,
   lifecycle: sessionLifecycle,
   status: sessionStatus,
+  transfers: transferActivity,
   service: {
     show: showSessionService,
     hide: hideSessionService,
@@ -129,12 +155,14 @@ export class BackgroundSessions {
   private grace = false;
   private stops: (() => void)[] = [];
   private deps: Deps | null = null;
+  private soon: ReturnType<typeof setTimeout> | null = null;
 
   start(onDisconnectAll: () => void, deps: Deps = defaultDeps()) {
     this.stop();
     this.deps = deps;
     this.stops.push(
       deps.status.subscribe(() => this.sync()),
+      deps.transfers.subscribe(() => this.syncSoon()),
       deps.lifecycle.watch(() => this.sync()),
       deps.service.onDisconnectAll(() => {
         this.shownKey = "";
@@ -156,6 +184,8 @@ export class BackgroundSessions {
   stop() {
     this.stops.forEach((s) => s());
     this.stops = [];
+    if (this.soon) clearTimeout(this.soon);
+    this.soon = null;
   }
 
   setTabs(tabs: ServiceTab[]) {
@@ -181,6 +211,14 @@ export class BackgroundSessions {
     this.sync();
   }
 
+  /** Transfers report many times a second, Android drops updates that fast. */
+  private syncSoon() {
+    this.soon ??= setTimeout(() => {
+      this.soon = null;
+      this.sync();
+    }, 1000);
+  }
+
   sync() {
     const deps = this.deps;
     if (!deps) return;
@@ -188,6 +226,7 @@ export class BackgroundSessions {
       this.tabs,
       deps.status.getSnapshot(),
       this.tunnels,
+      deps.transfers.getSnapshot(),
     );
     if (deps.platform === "ios") {
       const away = !deps.lifecycle.isActive;

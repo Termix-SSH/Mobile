@@ -1,4 +1,4 @@
-import React, { createContext, useContext, type ReactNode } from "react";
+import { createContext, useContext, type ReactNode } from "react";
 import type { AccountClient } from "@/core/api/AccountClient";
 import { AppError } from "@/core/errors";
 import { useClient } from "./index";

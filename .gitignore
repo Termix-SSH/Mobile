@@ -42,3 +42,4 @@ Thumbs.db
 
 # jest coverage report
 /coverage
+/store/capture/lock-screen/LockScreen.xcodeproj

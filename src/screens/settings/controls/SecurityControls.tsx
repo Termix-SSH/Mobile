@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { View } from "react-native";
 import { useAppLock } from "@/contexts/AppLockContext";
 import { LOCK_DELAYS } from "@/core/lock";
-import { ChoiceRow, FakeSwitch, SettingRow, SettingsLinkRow } from "@/ui";
-import { KeyRound } from "lucide-react-native";
+import { ChoiceRow, Switch, SettingRow, SettingsLinkRow } from "@/ui";
+import { KeyIcon } from "@/ui/icons";
 import { toast } from "@/utils/toast";
 import { PinSheet } from "./PinSheet";
+import { saveSetting } from "@/utils/save-setting";
 import { t } from "@/i18n";
 
 type Flow =
@@ -20,7 +20,10 @@ type Flow =
     };
 
 const ENABLE_TEXT = {
-  new: ["Set a PIN", t("settings.controls.securityControls.chooseA4DigitPin")],
+  new: [
+    t("settings.controls.securityControls.setAPin"),
+    t("settings.controls.securityControls.chooseA4DigitPin"),
+  ],
   confirm: [
     t("settings.controls.securityControls.confirmPin"),
     t("settings.controls.securityControls.enterTheSamePinAgain"),
@@ -108,9 +111,9 @@ export function AppLockControl() {
             ? t("settings.controls.securityControls.askForFaceIdTouch")
             : t("settings.controls.securityControls.askForAPinTo")
         }
-        last
       >
-        <FakeSwitch
+        <Switch
+          testID="app-lock"
           checked={lock.enabled}
           onChange={onToggle}
           accessibilityLabel={t("settings.controls.securityControls.appLock")}
@@ -185,11 +188,10 @@ export function ChangePinControl() {
     <>
       <SettingsLinkRow
         label={t("settings.controls.securityControls.changePin")}
-        icon={KeyRound}
+        icon={KeyIcon}
         onPress={() =>
           setFlow({ kind: "change", step: "old", old: "", first: "" })
         }
-        last
       />
       {sheet}
     </>
@@ -200,19 +202,16 @@ export function LockDelayControl() {
   const lock = useAppLock();
   if (!lock.enabled) return null;
   return (
-    <View>
-      <ChoiceRow
-        label={t("settings.controls.securityControls.lockAfter")}
-        description={t("settings.controls.securityControls.howLongTheAppCan")}
-        value={String(lock.delayMs)}
-        options={LOCK_DELAYS.map((d) => ({
-          value: String(d.ms),
-          label: d.label,
-        }))}
-        onChange={(v) => void lock.setDelayMs(Number(v))}
-        last
-      />
-    </View>
+    <ChoiceRow
+      label={t("settings.controls.securityControls.lockAfter")}
+      description={t("settings.controls.securityControls.howLongTheAppCan")}
+      value={String(lock.delayMs)}
+      options={LOCK_DELAYS.map((d) => ({
+        value: String(d.ms),
+        label: d.label,
+      }))}
+      onChange={(v) => saveSetting(lock.setDelayMs(Number(v)))}
+    />
   );
 }
 
@@ -222,11 +221,10 @@ export function HideSwitcherControl() {
     <SettingRow
       label={t("settings.controls.securityControls.hideInAppSwitcher")}
       description={t("settings.controls.securityControls.showABlankScreenIn")}
-      last
     >
-      <FakeSwitch
+      <Switch
         checked={lock.hideInSwitcher}
-        onChange={(on) => void lock.setHideInSwitcher(on)}
+        onChange={(on) => saveSetting(lock.setHideInSwitcher(on))}
         accessibilityLabel={t(
           "settings.controls.securityControls.hideInAppSwitcher",
         )}

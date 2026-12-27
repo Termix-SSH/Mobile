@@ -1,6 +1,5 @@
-// Ported from Plugin-SSH-Terminal src/frontend/terminal/password-prompt.ts
-// and its Terminal's maybeOfferPasswordFill, so the phone offers a fill at the
-// same prompts and under the same rules as the web terminal.
+// The rules of core's src/types/ssh-terminal/password-prompt.ts, so the phone
+// offers a fill at the same prompts as the web terminal.
 
 const PASSWORD_PROMPT =
   /(?:\[sudo\][^\n\r]*:\s*$|sudo:[^\n\r]*password[^\n\r]*required|password for [^\n\r]*:\s*$|Password:\s*$|password:\s*$)/im;
@@ -21,6 +20,30 @@ export function isPasswordPrompt(output: string): boolean {
   return PASSWORD_PROMPT.test(output);
 }
 
+/**
+ * Whether the terminal is waiting at a password prompt now. Only the last
+ * line counts, since a prompt already answered stays in recent output.
+ */
+export function isAtPasswordPrompt(output: string): boolean {
+  const lineStart = Math.max(
+    output.lastIndexOf("\n"),
+    output.lastIndexOf("\r"),
+  );
+  return isPasswordPrompt(withoutFeedback(output.slice(lineStart + 1)));
+}
+
+/**
+ * sudo-rs (Ubuntu 26.04) echoes a `*` for each typed character and erases
+ * with backspaces, so the line no longer ends in the prompt while typing.
+ */
+function withoutFeedback(line: string): string {
+  let shown = "";
+  for (const char of line) {
+    shown = char === "\b" ? shown.slice(0, -1) : shown + char;
+  }
+  return shown.replace(/\*+\s*$/, "");
+}
+
 export function isSudoCommand(line: string): boolean {
   return SUDO_COMMAND.test(line);
 }
@@ -39,7 +62,7 @@ export function pickPassword(
   return first || second || null;
 }
 
-// The plugin waits this long before offering again, or this long after a fill.
+// The web terminal waits this long before offering again, or this long after a fill.
 export const OFFER_COOLDOWN_MS = 15_000;
 export const FILL_COOLDOWN_MS = 3_000;
 const BUFFER = 200;
@@ -64,9 +87,11 @@ export interface PromptWatcherOptions {
  * never passes through JS.
  */
 export class PromptWatcher {
+  /** Recent output not offered for yet. */
   private buffer = "";
+  /** Recent output, for whether a prompt is still open. */
+  private screen = "";
   private blockedUntil = 0;
-  private atPrompt = false;
   private readonly now: () => number;
 
   constructor(private options: PromptWatcherOptions) {
@@ -75,7 +100,7 @@ export class PromptWatcher {
 
   /** True while the screen ends in a password prompt, so the typed line is never kept. */
   atPasswordPrompt(): boolean {
-    return this.atPrompt;
+    return isAtPasswordPrompt(this.screen);
   }
 
   /** A chunk of output. Prompts can arrive split, so a rolling buffer is matched. */
@@ -83,13 +108,16 @@ export class PromptWatcher {
     // Only the end can hold a prompt, so a big chunk is cut before the regex.
     const tail =
       output.length > BUFFER * 4 ? output.slice(-BUFFER * 4) : output;
-    this.buffer = (this.buffer + stripAnsi(tail)).slice(-BUFFER);
+    const text = stripAnsi(tail);
+    this.buffer = (this.buffer + text).slice(-BUFFER);
+    this.screen = (this.screen + text).slice(-BUFFER);
     this.check();
   }
 
   /** The line at the prompt, as the native terminal reports it. */
   line(text: string): void {
     this.buffer = stripAnsi(text).slice(-BUFFER);
+    this.screen = this.buffer;
     this.check();
   }
 
@@ -100,8 +128,7 @@ export class PromptWatcher {
   }
 
   private check(): void {
-    this.atPrompt = isPasswordPrompt(this.buffer);
-    if (!this.atPrompt) return;
+    if (!isPasswordPrompt(this.buffer)) return;
     const settings = this.options.settings();
     if (settings.passwordPromptAutoFill === false) return;
     const sudo = isSudoPrompt(this.buffer, this.options.lastCommand());

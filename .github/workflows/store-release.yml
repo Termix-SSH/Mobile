@@ -1,0 +1,98 @@
+name: Store Release
+
+# Follows a version app.yml submitted: says when a store approves or rejects it,
+# and publishes the draft GitHub release once it is live in both. Go live
+# releases it on the App Store. Google has no API for that, so Publish in Play
+# Console stays a tap.
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+    inputs:
+      action:
+        type: choice
+        description: go-live releases an approved version, pull saves what the stores show now
+        default: status
+        options: [status, go-live, pull]
+
+concurrency:
+  group: store-release
+  cancel-in-progress: false
+
+permissions: {}
+
+jobs:
+  store:
+    name: ${{ inputs.action || 'status' }}
+    runs-on: ubuntu-24.04
+    environment: build
+    permissions:
+      contents: read
+    timeout-minutes: 15
+    steps:
+      - name: Setup repo
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Setup Node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: ".nvmrc"
+
+      - name: Pull the listings
+        if: ${{ inputs.action == 'pull' }}
+        env:
+          ASC_KEY_ID: ${{ secrets.EXPO_ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.EXPO_ASC_ISSUER_ID }}
+          ASC_KEY: ${{ secrets.EXPO_ASC_API_KEY_P8 }}
+          PLAY_KEY_JSON: ${{ secrets.PLAY_KEY_JSON }}
+        run: node scripts/store/listing.cjs pull --out "$RUNNER_TEMP/stores"
+
+      - name: Keep the listings
+        if: ${{ inputs.action == 'pull' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: stores
+          path: ${{ runner.temp }}/stores
+          retention-days: 7
+
+      # Publishes the mobile release and edits the notes of core's.
+      - name: App token
+        id: app
+        if: ${{ inputs.action != 'pull' }}
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.CI_APP_CLIENT_ID }}
+          private-key: ${{ secrets.CI_APP_PRIVATE_KEY }}
+          owner: Termix-SSH
+          repositories: |
+            Mobile
+            Termix
+          permission-contents: write
+
+      # Needs Issues access for the CI App. Without it the state is only in the
+      # log of this run.
+      - name: Report token
+        id: report
+        continue-on-error: true
+        if: ${{ inputs.action != 'pull' }}
+        uses: actions/create-github-app-token@f418cff399f7aef4c2f0ad47e25ca7a6abbdd6fc # v3.4.0
+        with:
+          client-id: ${{ vars.CI_APP_CLIENT_ID }}
+          private-key: ${{ secrets.CI_APP_PRIVATE_KEY }}
+          owner: Termix-SSH
+          repositories: Triage-Bot
+          permission-issues: write
+
+      - name: Check the stores
+        if: ${{ inputs.action != 'pull' }}
+        env:
+          GH_TOKEN: ${{ steps.app.outputs.token }}
+          REPORT_TOKEN: ${{ steps.report.outputs.token }}
+          ASC_KEY_ID: ${{ secrets.EXPO_ASC_KEY_ID }}
+          ASC_ISSUER_ID: ${{ secrets.EXPO_ASC_ISSUER_ID }}
+          ASC_KEY: ${{ secrets.EXPO_ASC_API_KEY_P8 }}
+          PLAY_KEY_JSON: ${{ secrets.PLAY_KEY_JSON }}
+          ACTION: ${{ inputs.action || 'status' }}
+        run: node scripts/store/release.cjs "$ACTION"

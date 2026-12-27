@@ -6,6 +6,7 @@ import type { AccountClient } from "@/core/api/AccountClient";
 import type { ExecRunner } from "@/core/exec";
 import { Utf8Stream } from "@/core/transport/local/LocalShell";
 import type { SSHHost } from "@/types";
+import { toUserMessage } from "@/core/errors";
 import { t } from "@/i18n";
 
 export interface ConsoleEvents {
@@ -68,11 +69,11 @@ export function openLocalConsole(
       await s.write(execLine(target.runtime, containerId, target.sudo));
       events.onConnected();
     })
-    .catch((e) =>
-      events.onError(
-        e instanceof Error ? e.message : t("docker.consoleLink.consoleFailed"),
-      ),
-    );
+    .catch((e) => {
+      if (!closed) {
+        events.onError(toUserMessage(e, t("docker.consoleLink.consoleFailed")));
+      }
+    });
   return {
     input: (text) => void shell?.write(text).catch(() => {}),
     resize: (cols, rows) => void shell?.resize(cols, rows).catch(() => {}),
@@ -139,7 +140,7 @@ export function openRelayConsole(
     };
     ws.onerror = () => {
       failed = true;
-      events.onError(t("docker.consoleLink.connectionFailed"));
+      if (!closed) events.onError(t("docker.consoleLink.connectionFailed"));
     };
     ws.onclose = () => {
       if (!failed && !closed) events.onClosed();

@@ -1,25 +1,11 @@
+import { HOST_LOOK_DEFAULTS as LOOK_DEFAULTS } from "@/constants/terminal-config";
 import type { TerminalConfig } from "@/types";
 
 /**
  * The ssh-terminal host settings the phone uses, mapped to and from the
  * `terminalConfig` shape the terminal reads. Same keys and types as
- * Plugin-SSH-Terminal's shared/terminal-settings.ts.
+ * core's src/types/ssh-terminal/terminal-settings.ts.
  */
-
-// The look. A host value equal to the plugin's default means the host never
-// set it, so the phone's own setting is used instead.
-const LOOK_DEFAULTS = {
-  theme: "termix",
-  cursorBlink: true,
-  cursorStyle: "bar",
-  fontSize: 14,
-  fontFamily: "Caskaydia Cove Nerd Font Mono",
-  scrollback: 10000,
-  letterSpacing: 0,
-  lineHeight: 1,
-  bellStyle: "none",
-  customThemeColors: null,
-} as const;
 
 // Host only behavior, always taken from the host.
 const BEHAVIOR_KEYS = [
@@ -29,6 +15,7 @@ const BEHAVIOR_KEYS = [
   "autoReconnect",
   "keepOpenOnExit",
   "autoTmux",
+  "autoTmuxAskWhenOne",
   "autoMosh",
   "moshCommand",
   "passwordPromptAutoFill",

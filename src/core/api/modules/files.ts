@@ -1,132 +1,36 @@
 import type { AccountClient } from "../AccountClient";
 import { fileLogger } from "@/core/log/logger";
-import type {
-  FileManagerFile,
-  FileManagerShortcut,
-  FileManagerOperation,
-} from "@/types/index";
 import type { TrashItem } from "../types";
-import { toPluginPath } from "../compat/api-compat";
-import { ApiError } from "../errors";
-import { nativeStreamResponse, toFetchResponse } from "../native-adapter";
-import { toBase64 } from "@/core/db/bytes";
-import { nativeRequest } from "@/modules/termix-net";
 import { t } from "@/i18n";
+import { createFileStreams } from "./file-streams";
+
+/** Ways to reach files other than SFTP. Only a 27.1+ server speaks them. */
+export type RemoteFilesProtocol = "ftp" | "webdav" | "smb";
 
 export function createFilesApi(c: AccountClient) {
-  async function getFileManagerRecent(
-    hostId: number,
-  ): Promise<FileManagerFile[]> {
-    try {
-      const response = await c.http.host.get(
-        `/file_manager/recent?hostId=${hostId}`,
-      );
-      return response.data || [];
-    } catch (error) {
-      return [];
-    }
-  }
+  return {
+    ...filesApi(c),
+    /** The same calls over FTP, WebDAV or SMB. */
+    remote: (protocol: RemoteFilesProtocol) => ({
+      ...filesApi(c, protocol),
+      /** Opens a session. The server reads the address and login of the host. */
+      async connectRemote(sessionId: string, hostId: number): Promise<void> {
+        try {
+          await c.http.files.post(`/ssh/${protocol}/connect`, {
+            sessionId,
+            hostId,
+          });
+        } catch (error) {
+          c.fail(error, "connect to files");
+        }
+      },
+    }),
+  };
+}
 
-  async function addFileManagerRecent(
-    file: FileManagerOperation,
-  ): Promise<any> {
-    try {
-      const response = await c.http.host.post("/file_manager/recent", file);
-      return response.data;
-    } catch (error) {
-      c.fail(error, "add recent file");
-    }
-  }
-
-  async function removeFileManagerRecent(
-    file: FileManagerOperation,
-  ): Promise<any> {
-    try {
-      const response = await c.http.host.delete("/file_manager/recent", {
-        data: file,
-      });
-      return response.data;
-    } catch (error) {
-      c.fail(error, "remove recent file");
-    }
-  }
-
-  async function getFileManagerPinned(
-    hostId: number,
-  ): Promise<FileManagerFile[]> {
-    try {
-      const response = await c.http.host.get(
-        `/file_manager/pinned?hostId=${hostId}`,
-      );
-      return response.data || [];
-    } catch (error) {
-      return [];
-    }
-  }
-
-  async function addFileManagerPinned(
-    file: FileManagerOperation,
-  ): Promise<any> {
-    try {
-      const response = await c.http.host.post("/file_manager/pinned", file);
-      return response.data;
-    } catch (error) {
-      c.fail(error, "add pinned file");
-    }
-  }
-
-  async function removeFileManagerPinned(
-    file: FileManagerOperation,
-  ): Promise<any> {
-    try {
-      const response = await c.http.host.delete("/file_manager/pinned", {
-        data: file,
-      });
-      return response.data;
-    } catch (error) {
-      c.fail(error, "remove pinned file");
-    }
-  }
-
-  async function getFileManagerShortcuts(
-    hostId: number,
-  ): Promise<FileManagerShortcut[]> {
-    try {
-      const response = await c.http.host.get(
-        `/file_manager/shortcuts?hostId=${hostId}`,
-      );
-      return response.data || [];
-    } catch (error) {
-      return [];
-    }
-  }
-
-  async function addFileManagerShortcut(
-    shortcut: FileManagerOperation,
-  ): Promise<any> {
-    try {
-      const response = await c.http.host.post(
-        "/file_manager/shortcuts",
-        shortcut,
-      );
-      return response.data;
-    } catch (error) {
-      c.fail(error, "add shortcut");
-    }
-  }
-
-  async function removeFileManagerShortcut(
-    shortcut: FileManagerOperation,
-  ): Promise<any> {
-    try {
-      const response = await c.http.host.delete("/file_manager/shortcuts", {
-        data: shortcut,
-      });
-      return response.data;
-    } catch (error) {
-      c.fail(error, "remove shortcut");
-    }
-  }
+function filesApi(c: AccountClient, protocol?: RemoteFilesProtocol) {
+  const at = (path: string) =>
+    protocol ? `/ssh/${protocol}${path}` : `/ssh${path}`;
 
   async function connectSSH(
     sessionId: string,
@@ -148,7 +52,7 @@ export function createFilesApi(c: AccountClient) {
     },
   ): Promise<any> {
     try {
-      const response = await c.http.files.post("/ssh/connect", {
+      const response = await c.http.files.post(at("/connect"), {
         sessionId,
         ...config,
       });
@@ -164,7 +68,7 @@ export function createFilesApi(c: AccountClient) {
     securityKey?: string,
   ): Promise<any> {
     try {
-      const response = await c.http.files.post("/ssh/connect-warpgate", {
+      const response = await c.http.files.post(at("/connect-warpgate"), {
         sessionId,
         warpgateUrl,
         securityKey,
@@ -177,7 +81,7 @@ export function createFilesApi(c: AccountClient) {
 
   async function disconnectSSH(sessionId: string): Promise<any> {
     try {
-      const response = await c.http.files.post("/ssh/disconnect", {
+      const response = await c.http.files.post(at("/disconnect"), {
         sessionId,
       });
       return response.data;
@@ -186,25 +90,12 @@ export function createFilesApi(c: AccountClient) {
     }
   }
 
-  async function getSSHStatus(
-    sessionId: string,
-  ): Promise<{ connected: boolean }> {
-    try {
-      const response = await c.http.files.get("/ssh/status", {
-        params: { sessionId },
-      });
-      return response.data;
-    } catch (error) {
-      c.fail(error, "get SSH status");
-    }
-  }
-
   async function verifySSHTOTP(
     sessionId: string,
     totpCode: string,
   ): Promise<any> {
     try {
-      const response = await c.http.files.post("/ssh/connect-totp", {
+      const response = await c.http.files.post(at("/connect-totp"), {
         sessionId,
         totpCode,
       });
@@ -216,7 +107,7 @@ export function createFilesApi(c: AccountClient) {
 
   async function keepSSHAlive(sessionId: string): Promise<any> {
     try {
-      const response = await c.http.files.post("/ssh/keepalive", {
+      const response = await c.http.files.post(at("/keepalive"), {
         sessionId,
       });
       return response.data;
@@ -230,7 +121,7 @@ export function createFilesApi(c: AccountClient) {
     path: string,
   ): Promise<{ files: any[]; path: string }> {
     try {
-      const response = await c.http.files.get("/ssh/listFiles", {
+      const response = await c.http.files.get(at("/listFiles"), {
         params: { sessionId, path },
       });
       return response.data || { files: [], path };
@@ -245,7 +136,7 @@ export function createFilesApi(c: AccountClient) {
     path: string,
   ): Promise<{ path: string; target: string; type: "directory" | "file" }> {
     try {
-      const response = await c.http.files.get("/ssh/identifySymlink", {
+      const response = await c.http.files.get(at("/identifySymlink"), {
         params: { sessionId, path },
       });
       return response.data;
@@ -259,7 +150,7 @@ export function createFilesApi(c: AccountClient) {
     path: string,
   ): Promise<{ content: string; path: string; encoding?: "utf8" | "base64" }> {
     try {
-      const response = await c.http.files.get("/ssh/readFile", {
+      const response = await c.http.files.get(at("/readFile"), {
         params: { sessionId, path },
       });
       return response.data;
@@ -279,15 +170,13 @@ export function createFilesApi(c: AccountClient) {
     path: string,
     content: string,
     hostId?: number,
-    userId?: string,
   ): Promise<any> {
     try {
-      const response = await c.http.files.post("/ssh/writeFile", {
+      const response = await c.http.files.post(at("/writeFile"), {
         sessionId,
         path,
         content,
         hostId,
-        userId,
       });
 
       if (
@@ -304,45 +193,20 @@ export function createFilesApi(c: AccountClient) {
     }
   }
 
-  async function uploadSSHFile(
-    sessionId: string,
-    path: string,
-    fileName: string,
-    content: string,
-    hostId?: number,
-    userId?: string,
-  ): Promise<any> {
-    try {
-      const response = await c.http.files.post("/ssh/uploadFile", {
-        sessionId,
-        path,
-        fileName,
-        content,
-        hostId,
-        userId,
-      });
-      return response.data;
-    } catch (error) {
-      c.fail(error, "upload SSH file");
-    }
-  }
-
   async function createSSHFile(
     sessionId: string,
     path: string,
     fileName: string,
     content: string = "",
     hostId?: number,
-    userId?: string,
   ): Promise<any> {
     try {
-      const response = await c.http.files.post("/ssh/createFile", {
+      const response = await c.http.files.post(at("/createFile"), {
         sessionId,
         path,
         fileName,
         content,
         hostId,
-        userId,
       });
       return response.data;
     } catch (error) {
@@ -355,15 +219,13 @@ export function createFilesApi(c: AccountClient) {
     path: string,
     folderName: string,
     hostId?: number,
-    userId?: string,
   ): Promise<any> {
     try {
-      const response = await c.http.files.post("/ssh/createFolder", {
+      const response = await c.http.files.post(at("/createFolder"), {
         sessionId,
         path,
         folderName,
         hostId,
-        userId,
       });
       return response.data;
     } catch (error) {
@@ -376,17 +238,15 @@ export function createFilesApi(c: AccountClient) {
     path: string,
     isDirectory: boolean,
     hostId?: number,
-    userId?: string,
     permanent?: boolean,
   ): Promise<any> {
     try {
-      const response = await c.http.files.delete("/ssh/deleteItem", {
+      const response = await c.http.files.delete(at("/deleteItem"), {
         data: {
           sessionId,
           path,
           isDirectory,
           hostId,
-          userId,
           permanent,
         },
       });
@@ -400,7 +260,7 @@ export function createFilesApi(c: AccountClient) {
     sessionId: string,
   ): Promise<{ items: TrashItem[]; retentionDays: number }> {
     try {
-      const response = await c.http.files.get("/ssh/trash", {
+      const response = await c.http.files.get(at("/trash"), {
         params: { sessionId },
       });
       return {
@@ -418,7 +278,7 @@ export function createFilesApi(c: AccountClient) {
     id: string,
   ): Promise<any> {
     try {
-      const response = await c.http.files.post(`/ssh/trash/${id}/restore`, {
+      const response = await c.http.files.post(at(`/trash/${id}/restore`), {
         sessionId,
       });
       return response.data;
@@ -433,7 +293,7 @@ export function createFilesApi(c: AccountClient) {
     id: string,
   ): Promise<any> {
     try {
-      const response = await c.http.files.delete(`/ssh/trash/${id}`, {
+      const response = await c.http.files.delete(at(`/trash/${id}`), {
         data: { sessionId },
       });
       return response.data;
@@ -445,7 +305,7 @@ export function createFilesApi(c: AccountClient) {
 
   async function emptySSHTrash(sessionId: string): Promise<any> {
     try {
-      const response = await c.http.files.delete("/ssh/trash", {
+      const response = await c.http.files.delete(at("/trash"), {
         data: { sessionId },
       });
       return response.data;
@@ -460,15 +320,13 @@ export function createFilesApi(c: AccountClient) {
     oldPath: string,
     newName: string,
     hostId?: number,
-    userId?: string,
   ): Promise<any> {
     try {
-      const response = await c.http.files.put("/ssh/renameItem", {
+      const response = await c.http.files.put(at("/renameItem"), {
         sessionId,
         oldPath,
         newName,
         hostId,
-        userId,
       });
       return response.data;
     } catch (error) {
@@ -477,41 +335,20 @@ export function createFilesApi(c: AccountClient) {
     }
   }
 
-  async function downloadSSHFile(
-    sessionId: string,
-    filePath: string,
-    hostId?: number,
-    userId?: string,
-  ): Promise<any> {
-    try {
-      const response = await c.http.files.post("/ssh/downloadFile", {
-        sessionId,
-        path: filePath,
-        hostId,
-        userId,
-      });
-      return response.data;
-    } catch (error) {
-      c.fail(error, "download SSH file");
-    }
-  }
-
   async function copySSHItem(
     sessionId: string,
     sourcePath: string,
     targetDir: string,
     hostId?: number,
-    userId?: string,
   ): Promise<any> {
     try {
       const response = await c.http.files.post(
-        "/ssh/copyItem",
+        at("/copyItem"),
         {
           sessionId,
           sourcePath,
           targetDir,
           hostId,
-          userId,
         },
         {
           timeout: 60000,
@@ -529,17 +366,15 @@ export function createFilesApi(c: AccountClient) {
     oldPath: string,
     newPath: string,
     hostId?: number,
-    userId?: string,
   ): Promise<any> {
     try {
       const response = await c.http.files.put(
-        "/ssh/moveItem",
+        at("/moveItem"),
         {
           sessionId,
           oldPath,
           newPath,
           hostId,
-          userId,
         },
         {
           timeout: 60000,
@@ -557,7 +392,6 @@ export function createFilesApi(c: AccountClient) {
     path: string,
     permissions: string,
     hostId?: number,
-    userId?: string,
   ): Promise<{ success: boolean; message: string }> {
     try {
       fileLogger.info("Changing SSH file permissions", {
@@ -566,15 +400,13 @@ export function createFilesApi(c: AccountClient) {
         path,
         permissions,
         hostId,
-        userId,
       });
 
-      const response = await c.http.files.post("/ssh/changePermissions", {
+      const response = await c.http.files.post(at("/changePermissions"), {
         sessionId,
         path,
         permissions,
         hostId,
-        userId,
       });
 
       fileLogger.success("SSH file permissions changed successfully", {
@@ -597,418 +429,17 @@ export function createFilesApi(c: AccountClient) {
     }
   }
 
-  async function extractSSHArchive(
-    sessionId: string,
-    archivePath: string,
-    extractPath?: string,
-    hostId?: number,
-    userId?: string,
-  ): Promise<{ success: boolean; message: string; extractPath: string }> {
-    try {
-      fileLogger.info("Extracting archive", {
-        operation: "extract_archive",
-        sessionId,
-        archivePath,
-        extractPath,
-        hostId,
-        userId,
-      });
-
-      const response = await c.http.files.post("/ssh/extractArchive", {
-        sessionId,
-        archivePath,
-        extractPath,
-        hostId,
-        userId,
-      });
-
-      fileLogger.success("Archive extracted successfully", {
-        operation: "extract_archive",
-        sessionId,
-        archivePath,
-        extractPath: response.data.extractPath,
-      });
-
-      return response.data;
-    } catch (error) {
-      fileLogger.error("Failed to extract archive", error, {
-        operation: "extract_archive",
-        sessionId,
-        archivePath,
-        extractPath,
-      });
-      c.fail(error, "extract archive");
-      throw error;
-    }
-  }
-
-  async function compressSSHFiles(
-    sessionId: string,
-    paths: string[],
-    archiveName: string,
-    format?: string,
-    hostId?: number,
-    userId?: string,
-  ): Promise<{ success: boolean; message: string; archivePath: string }> {
-    try {
-      fileLogger.info("Compressing files", {
-        operation: "compress_files",
-        sessionId,
-        paths,
-        archiveName,
-        format,
-        hostId,
-        userId,
-      });
-
-      const response = await c.http.files.post("/ssh/compressFiles", {
-        sessionId,
-        paths,
-        archiveName,
-        format: format || "zip",
-        hostId,
-        userId,
-      });
-
-      fileLogger.success("Files compressed successfully", {
-        operation: "compress_files",
-        sessionId,
-        paths,
-        archivePath: response.data.archivePath,
-      });
-
-      return response.data;
-    } catch (error) {
-      fileLogger.error("Failed to compress files", error, {
-        operation: "compress_files",
-        sessionId,
-        paths,
-        archiveName,
-        format,
-      });
-      c.fail(error, "compress files");
-      throw error;
-    }
-  }
-
-  async function resolveSSHPath(
-    sessionId: string,
-    path: string,
-  ): Promise<{ resolved: string }> {
-    try {
-      const response = await c.http.files.get("/ssh/resolvePath", {
-        params: { sessionId, path },
-      });
-      return response.data;
-    } catch (error) {
-      c.fail(error, "resolve SSH path");
-    }
-  }
-
-  async function executeSSHFile(
-    sessionId: string,
-    path: string,
-    hostId?: number,
-    userId?: string,
-  ): Promise<any> {
-    try {
-      const response = await c.http.files.post("/ssh/executeFile", {
-        sessionId,
-        path,
-        hostId,
-        userId,
-      });
-      return response.data;
-    } catch (error) {
-      c.fail(error, "execute SSH file");
-    }
-  }
-
-  /**
-   * Store a sudo password for a session so the backend can satisfy sudo prompts
-   * during file operations (mirrors the web file-manager sudo flow).
-   */
-  async function setSSHSudoPassword(
-    sessionId: string,
-    password: string,
-  ): Promise<any> {
-    try {
-      const response = await c.http.files.post("/sudo-password", {
-        sessionId,
-        password,
-      });
-      return response.data;
-    } catch (error) {
-      c.fail(error, "set sudo password");
-    }
-  }
-
-  async function getRecentFiles(hostId: number): Promise<any> {
-    try {
-      const response = await c.http.auth.get("/host/file_manager/recent", {
-        params: { hostId },
-      });
-      return response.data;
-    } catch (error) {
-      c.fail(error, "get recent files");
-      throw error;
-    }
-  }
-
-  async function addRecentFile(
-    hostId: number,
-    path: string,
-    name?: string,
-  ): Promise<any> {
-    try {
-      const response = await c.http.auth.post("/host/file_manager/recent", {
-        hostId,
-        path,
-        name,
-      });
-      return response.data;
-    } catch (error) {
-      c.fail(error, "add recent file");
-      throw error;
-    }
-  }
-
-  async function removeRecentFile(hostId: number, path: string): Promise<any> {
-    try {
-      const response = await c.http.auth.delete("/host/file_manager/recent", {
-        data: { hostId, path },
-      });
-      return response.data;
-    } catch (error) {
-      c.fail(error, "remove recent file");
-      throw error;
-    }
-  }
-
-  async function getPinnedFiles(hostId: number): Promise<any> {
-    try {
-      const response = await c.http.auth.get("/host/file_manager/pinned", {
-        params: { hostId },
-      });
-      return response.data;
-    } catch (error) {
-      c.fail(error, "get pinned files");
-      throw error;
-    }
-  }
-
-  async function addPinnedFile(
-    hostId: number,
-    path: string,
-    name?: string,
-  ): Promise<any> {
-    try {
-      const response = await c.http.auth.post("/host/file_manager/pinned", {
-        hostId,
-        path,
-        name,
-      });
-      return response.data;
-    } catch (error) {
-      c.fail(error, "add pinned file");
-      throw error;
-    }
-  }
-
-  async function removePinnedFile(hostId: number, path: string): Promise<any> {
-    try {
-      const response = await c.http.auth.delete("/host/file_manager/pinned", {
-        data: { hostId, path },
-      });
-      return response.data;
-    } catch (error) {
-      c.fail(error, "remove pinned file");
-      throw error;
-    }
-  }
-
-  async function getFolderShortcuts(hostId: number): Promise<any> {
-    try {
-      const response = await c.http.auth.get("/host/file_manager/shortcuts", {
-        params: { hostId },
-      });
-      return response.data;
-    } catch (error) {
-      c.fail(error, "get folder shortcuts");
-      throw error;
-    }
-  }
-
-  async function addFolderShortcut(
-    hostId: number,
-    path: string,
-    name?: string,
-  ): Promise<any> {
-    try {
-      const response = await c.http.auth.post("/host/file_manager/shortcuts", {
-        hostId,
-        path,
-        name,
-      });
-      return response.data;
-    } catch (error) {
-      c.fail(error, "add folder shortcut");
-      throw error;
-    }
-  }
-
-  async function removeFolderShortcut(
-    hostId: number,
-    path: string,
-  ): Promise<any> {
-    try {
-      const response = await c.http.auth.delete(
-        "/host/file_manager/shortcuts",
-        {
-          data: { hostId, path },
-        },
-      );
-      return response.data;
-    } catch (error) {
-      c.fail(error, "remove folder shortcut");
-      throw error;
-    }
-  }
-
-  /** Full URL of a file manager route that streams a body. */
-  function streamUrl(route: string): string {
-    const path = `/ssh/file_manager/ssh/${route}`;
-    return c.apiGeneration === "plugin"
-      ? `${c.rootBase()}${toPluginPath(path)}`
-      : c.apiUrl(path);
-  }
-
-  /** Streams a file from `offset` on. A 206 means the server resumed, a 200 sends it all. */
-  async function downloadStream(
-    sessionId: string,
-    path: string,
-    offset: number,
-    signal?: AbortSignal,
-  ): Promise<Response> {
-    const headers: Record<string, string> = {
-      ...c.requestHeaders(),
-      "Content-Type": "application/json",
-    };
-    if (offset > 0) headers.Range = `bytes=${offset}-`;
-    const body = JSON.stringify({ sessionId, path });
-    // iOS sends a client certificate only from the native module.
-    const response = c.usesNativeNetwork()
-      ? await nativeStreamResponse(
-          {
-            url: streamUrl("downloadFileStream"),
-            method: "POST",
-            headers,
-            body,
-          },
-          signal,
-        )
-      : await fetch(streamUrl("downloadFileStream"), {
-          method: "POST",
-          headers,
-          body,
-          signal,
-        });
-    if (!response.ok) await failStream(response, "download file");
-    return response;
-  }
-
-  /** Writes one raw chunk at `offset`. Returns where the next chunk starts. */
-  async function uploadChunk(
-    sessionId: string,
-    dir: string,
-    fileName: string,
-    offset: number,
-    totalSize: number,
-    bytes: Uint8Array,
-    signal?: AbortSignal,
-  ): Promise<{ nextOffset: number; complete: boolean }> {
-    const query = new URLSearchParams({
-      sessionId,
-      path: dir,
-      fileName,
-      offset: String(offset),
-      totalSize: String(totalSize),
-    });
-    const url = `${streamUrl("uploadFileChunk")}?${query.toString()}`;
-    const headers = {
-      ...c.requestHeaders(),
-      "Content-Type": "application/octet-stream",
-    };
-    const response = c.usesNativeNetwork()
-      ? toFetchResponse(
-          await nativeRequest({
-            url,
-            method: "POST",
-            headers,
-            bodyBase64: toBase64(bytes),
-            timeoutMs: 120000,
-          }),
-        )
-      : await fetch(url, {
-          method: "POST",
-          headers,
-          // expo/fetch sends typed arrays as is; the DOM types just don't list them.
-          body: bytes as unknown as BodyInit,
-          signal,
-        });
-    if (!response.ok) await failStream(response, "upload file");
-    const data = (await response.json()) as {
-      nextOffset?: number;
-      complete?: boolean;
-    };
-    return {
-      nextOffset: data.nextOffset ?? offset + bytes.length,
-      complete: data.complete ?? offset + bytes.length >= totalSize,
-    };
-  }
-
-  async function failStream(
-    response: Response,
-    operation: string,
-  ): Promise<never> {
-    let data: { error?: string } | null = null;
-    try {
-      data = (await response.json()) as { error?: string };
-    } catch {
-      // Not JSON, keep the status alone.
-    }
-    const status = response.status;
-    throw new ApiError(
-      data?.error ?? t("api.modules.files.couldNot", { operation, status }),
-      status,
-      status === 416 ? "RANGE_NOT_SATISFIABLE" : undefined,
-    );
-  }
-
   return {
-    streamUrl,
-    downloadStream,
-    uploadChunk,
-    getFileManagerRecent,
-    addFileManagerRecent,
-    removeFileManagerRecent,
-    getFileManagerPinned,
-    addFileManagerPinned,
-    removeFileManagerPinned,
-    getFileManagerShortcuts,
-    addFileManagerShortcut,
-    removeFileManagerShortcut,
+    ...createFileStreams(c, protocol),
     connectSSH,
     verifySSHWarpgate,
     disconnectSSH,
-    getSSHStatus,
     verifySSHTOTP,
     keepSSHAlive,
     listSSHFiles,
     identifySSHSymlink,
     readSSHFile,
     writeSSHFile,
-    uploadSSHFile,
     createSSHFile,
     createSSHFolder,
     deleteSSHItem,
@@ -1017,25 +448,8 @@ export function createFilesApi(c: AccountClient) {
     deleteSSHTrashItem,
     emptySSHTrash,
     renameSSHItem,
-    downloadSSHFile,
     copySSHItem,
     moveSSHItem,
     changeSSHPermissions,
-    extractSSHArchive,
-    compressSSHFiles,
-    resolveSSHPath,
-    executeSSHFile,
-    setSSHSudoPassword,
-    getRecentFiles,
-    addRecentFile,
-    removeRecentFile,
-    getPinnedFiles,
-    addPinnedFile,
-    removePinnedFile,
-    getFolderShortcuts,
-    addFolderShortcut,
-    removeFolderShortcut,
   };
 }
-
-export type FilesApi = ReturnType<typeof createFilesApi>;

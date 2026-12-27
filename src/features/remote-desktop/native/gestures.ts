@@ -68,7 +68,6 @@ export class DisplayGestures {
   /** The trackpad cursor, in remote pixels. */
   cursor: Point;
 
-  private fingers = 0;
   private startAt = 0;
   private start: Point = { x: 0, y: 0 };
   private last: Point = { x: 0, y: 0 };
@@ -163,7 +162,6 @@ export class DisplayGestures {
 
   begin(touches: Point[], t: number): GestureAction[] {
     this.active = true;
-    this.fingers = touches.length;
     this.maxFingers = Math.max(this.maxFingers, touches.length);
     if (touches.length === 1 && this.maxFingers === 1) {
       const [p] = touches;
@@ -283,7 +281,6 @@ export class DisplayGestures {
 
   /** `remaining` is how many fingers are still down. */
   end(remaining: number, t: number): GestureAction[] {
-    this.fingers = remaining;
     if (remaining > 0) return [];
     const out = [...this.letGo(), ...this.finish(t)];
     this.reset();
@@ -307,7 +304,6 @@ export class DisplayGestures {
 
   private reset() {
     this.active = false;
-    this.fingers = 0;
     this.maxFingers = 0;
     this.moved = false;
     this.dragging = false;

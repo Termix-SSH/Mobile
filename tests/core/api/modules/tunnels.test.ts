@@ -35,7 +35,6 @@ test("an older plugin has no saved routes", async () => {
   const c = await plugin("1.1.0");
   expect(c.supportsSavedTunnels()).toBe(false);
   expect(await c.api.tunnels.getSavedTunnels()).toBeNull();
-  expect(await c.api.tunnels.getGateways()).toEqual([]);
 });
 
 test("saves the whole list for a host without extra fields", async () => {

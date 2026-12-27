@@ -5,6 +5,7 @@ import {
   Button,
   EmptyState,
   Field,
+  IconButton,
   Input,
   ListRow,
   PinPad,
@@ -17,8 +18,6 @@ import { toast } from "@/utils/toast";
 
 jest.mock("@/contexts/ThemeContext", () => ({
   useThemeColor: () => () => "#888888",
-  useUiColors: () =>
-    new Proxy({}, { get: () => "#888888" }) as Record<string, string>,
   useTheme: () => ({ isDark: true }),
 }));
 jest.mock("sonner-native", () => {
@@ -29,6 +28,21 @@ jest.mock("sonner-native", () => {
 jest.mock("react-native-safe-area-context", () => ({
   useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
 }));
+
+// The first part that asks starts the one listener the app keeps.
+let motionListener: ((on: boolean) => void) | null = null;
+beforeAll(() => {
+  jest
+    .spyOn(AccessibilityInfo, "isReduceMotionEnabled")
+    .mockResolvedValue(false);
+  jest.spyOn(AccessibilityInfo, "addEventListener").mockImplementation(((
+    _: string,
+    l: (on: boolean) => void,
+  ) => {
+    motionListener = l;
+    return { remove: () => {} };
+  }) as never);
+});
 
 test("an icon button is found by its label", async () => {
   await render(
@@ -104,6 +118,43 @@ test("a long press row offers the long press as an action", async () => {
   expect(onLongPress).toHaveBeenCalled();
 });
 
+test("buttons inside a row stay reachable next to the row itself", async () => {
+  const onPress = jest.fn();
+  const onTrash = jest.fn();
+  await render(
+    <ListRow
+      title="web"
+      meta="10.0.0.1"
+      onPress={onPress}
+      end={
+        <IconButton
+          icon={(() => null) as never}
+          label="Delete"
+          onPress={onTrash}
+        />
+      }
+    />,
+  );
+  const [row, trash] = screen.getAllByRole("button");
+  // Two elements side by side, not one around the other.
+  expect(row.queryAll((n) => n === trash)).toHaveLength(0);
+  await fireEvent(row, "accessibilityTap");
+  expect(onPress).toHaveBeenCalledTimes(1);
+  await fireEvent.press(trash);
+  expect(onTrash).toHaveBeenCalledTimes(1);
+});
+
+test("a field reads its error after its name", async () => {
+  await render(
+    <Field label="Port" error="Too high">
+      <Input value="99999" />
+    </Field>,
+  );
+  expect(screen.getByLabelText("Port").props.accessibilityHint).toBe(
+    "Too high",
+  );
+});
+
 test("an empty state title is a header", async () => {
   await render(<EmptyState title="No hosts" hint="Add one" />);
   expect(screen.getByRole("header", { name: "No hosts" })).toBeTruthy();
@@ -121,23 +172,12 @@ test("toasts are read out", () => {
 });
 
 test("reduce motion follows the system setting", async () => {
-  let listener: ((on: boolean) => void) | null = null;
-  jest
-    .spyOn(AccessibilityInfo, "isReduceMotionEnabled")
-    .mockResolvedValue(false);
-  jest.spyOn(AccessibilityInfo, "addEventListener").mockImplementation(((
-    _: string,
-    l: (on: boolean) => void,
-  ) => {
-    listener = l;
-    return { remove: () => {} };
-  }) as never);
   function Probe() {
     return <Text>{useReduceMotion() ? "still" : "moving"}</Text>;
   }
   await render(<Probe />);
   expect(screen.getByText("moving")).toBeTruthy();
-  await act(async () => listener?.(true));
+  await act(async () => motionListener?.(true));
   expect(screen.getByText("still")).toBeTruthy();
   expect(reduceMotionOn()).toBe(true);
 });

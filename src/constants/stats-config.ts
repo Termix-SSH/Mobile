@@ -1,7 +1,6 @@
 /**
- * Server-stats widget configuration. Mirrors the web `src/types/stats-widgets`.
- * `enabledWidgets` controls which widgets the mobile ServerStats screen renders;
- * it is persisted per host in `SSHHost.statsConfig` (JSON).
+ * Which host metrics a host shows and how often they are read. Saved per host
+ * in `SSHHost.statsConfig` (JSON), like core's.
  */
 export type WidgetType =
   | "cpu"

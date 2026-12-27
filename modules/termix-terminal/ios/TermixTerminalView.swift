@@ -251,6 +251,7 @@ class TermixTerminalView: ExpoView {
   private var surfaceReady = false
   // In iOS points. Ghostty assumes 96 dpi off macOS, so its sizes draw 4/3 too big.
   private var currentFontSize: Float?
+  private var columns = 0
   private let ghosttyPointScale: Float = 0.75
 
   private var clipboardRequests: [Int: TerminalClipboardConfirmationRequest] = [:]
@@ -261,7 +262,7 @@ class TermixTerminalView: ExpoView {
   private var atBottom = true
 
   struct ViewConfig: Equatable {
-    var fontFamily = "CaskaydiaCove NFM"
+    var fontFamily = "CaskaydiaCove Nerd Font Mono"
     var cursorStyle = "block"
     var cursorBlink = true
     var lineHeight: Double = 1
@@ -334,7 +335,10 @@ class TermixTerminalView: ExpoView {
         DispatchQueue.main.async { self?.onInput(["data": data.base64EncodedString()]) }
       },
       resize: { [weak self] viewport in
-        DispatchQueue.main.async { self?.onResize(["cols": viewport.columns, "rows": viewport.rows]) }
+        DispatchQueue.main.async {
+          self?.columns = Int(viewport.columns)
+          self?.onResize(["cols": viewport.columns, "rows": viewport.rows])
+        }
       }
     )
     let reader = PipeReader(pipe: localPipe)
@@ -429,7 +433,7 @@ class TermixTerminalView: ExpoView {
 
   private func baseConfiguration() -> TerminalConfiguration {
     var c = TerminalConfiguration.default
-      .fontFamily(config.fontFamily == "monospace" ? "Menlo" : config.fontFamily)
+      .fontFamily(config.fontFamily)
       .cursorStyle(TerminalCursorStyle(rawValue: config.cursorStyle) ?? .block)
       .cursorStyleBlink(config.cursorBlink)
       .custom("clipboard-read", "ask")
@@ -623,8 +627,7 @@ class TermixTerminalView: ExpoView {
           let text = session.readViewportText()
     else { return nil }
     let lines = text.components(separatedBy: "\n")
-    guard cell.row >= 0, cell.row < lines.count else { return nil }
-    return TermixLinkFinder.find(line: lines[cell.row], column: cell.column)
+    return TermixLinkFinder.find(rows: lines, row: cell.row, column: cell.column, columns: columns)
   }
 
   fileprivate var hoverLink: String?

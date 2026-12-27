@@ -18,7 +18,7 @@ function transport(
     provides:
       kind === "local"
         ? ["shell", "exec", "sftp"]
-        : ["shell", "server", "guacd"],
+        : ["shell", "server", "display"],
     available,
     unavailableReason: available ? undefined : reason,
     openShell: jest.fn(),
@@ -142,7 +142,7 @@ describe("checkNeeds", () => {
       isSsh: true,
     };
     const lp = (o: ConnectionOrigin) => planConnection(o, local);
-    const r = checkNeeds(["guacd"], lp("auto"), "Remote Desktop", lp);
+    const r = checkNeeds(["display"], lp("auto"), "Remote Desktop", lp);
     expect(r.blocked).toEqual({
       reason:
         "Remote Desktop needs a Termix server, which this host can't use right now.",

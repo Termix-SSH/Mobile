@@ -1,15 +1,27 @@
 import { useCallback, useMemo, useState } from "react";
-import { Pressable, RefreshControl, ScrollView, View } from "react-native";
-import { Cog, Search } from "lucide-react-native";
-import { useClient } from "@/core/accounts";
-import { useSessionAccountId } from "@/core/accounts/session";
+import { RefreshControl, ScrollView } from "react-native";
+import { GearIcon, LogIcon, PlayIcon, SquareIcon, SyncIcon } from "@/ui/icons";
 import { useExecTarget, usePoll, type ExecRunner } from "@/core/exec";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { ExecGate, SessionFrame } from "@/screens/sessions/shared";
 import type { SSHHost } from "@/types";
-import { Badge, Input, Tabs, Text } from "@/ui";
+import {
+  ActionRow,
+  Badge,
+  Button,
+  List,
+  ListGroup,
+  ListRow,
+  SearchBox,
+  Segmented,
+  Tabs,
+} from "@/ui";
+import { Spinner } from "@/ui/Spinner";
+import { useBottomInset } from "@/ui/bottom-inset";
+import { SPACE } from "@/constants/tokens";
+import { stateTone } from "./state";
+import { useUnitActions } from "./useUnitActions";
 import { createLocalServicesBackend } from "./backend/local";
-import { createRelayServicesBackend } from "./backend/relay";
 import type {
   HostServices,
   ServicesBackend,
@@ -19,19 +31,10 @@ import { JournalView } from "./JournalView";
 import { UnitDetailView } from "./UnitDetailView";
 import { deviceWord } from "@/utils/device-word";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 type Section = "services" | "journal";
 type Filter = "all" | "running" | "failed";
-
-export const errorText = (e: unknown, fallback: string) =>
-  e instanceof Error && e.message ? e.message : fallback;
-
-/** Dot color for a unit's active state. */
-export function stateTone(active: string): "success" | "destructive" | "muted" {
-  if (active === "active") return "success";
-  if (active === "failed") return "destructive";
-  return "muted";
-}
 
 /** systemd services and the journal for a host. */
 export function Services({
@@ -53,7 +56,6 @@ export function Services({
       onRetry={() => void retry()}
       onSwitch={switchOrigin}
       local={(runner) => <LocalServices host={host} runner={runner} />}
-      relay={(serverHost) => <RelayServices host={serverHost} />}
     />
   );
 }
@@ -69,16 +71,6 @@ function LocalServices({
   return <ServicesView host={host} backend={backend} />;
 }
 
-function RelayServices({ host }: { host: SSHHost }) {
-  const client = useClient(useSessionAccountId());
-  const backend = useMemo(
-    () => (client ? createRelayServicesBackend(client, host) : null),
-    [client, host],
-  );
-  if (!backend) return null;
-  return <ServicesView host={host} backend={backend} />;
-}
-
 export function ServicesView({
   host,
   backend,
@@ -87,6 +79,7 @@ export function ServicesView({
   backend: ServicesBackend;
 }) {
   const color = useThemeColor();
+  const bottom = useBottomInset();
   const [section, setSection] = useState<Section>("services");
   const [status, setStatus] = useState<HostServices | null>(null);
   const [units, setUnits] = useState<UnitSummary[] | null>(null);
@@ -107,7 +100,7 @@ export function ServicesView({
         setError("");
       } catch (e) {
         if (!signal?.aborted)
-          setError(errorText(e, t("services.couldNotReadServices")));
+          setError(toUserMessage(e, t("services.couldNotReadServices")));
       }
     },
     [backend, status],
@@ -120,15 +113,22 @@ export function ServicesView({
   const refresh = async () => {
     setRefreshing(true);
     try {
-      setStatus(null);
       const s = await backend.status();
       setStatus(s);
       if (s.init !== "none") setUnits(await backend.units("service"));
+      setError("");
     } catch (e) {
-      setError(errorText(e, t("services.couldNotReadServices")));
+      setError(toUserMessage(e, t("services.couldNotReadServices")));
     } finally {
       setRefreshing(false);
     }
+  };
+
+  const { busy, run } = useUnitActions(backend, load);
+  const showJournal = (unit: string) => {
+    setOpen(null);
+    setJournalUnit(unit);
+    setSection("journal");
   };
 
   const shown = useMemo(() => {
@@ -149,13 +149,8 @@ export function ServicesView({
       <UnitDetailView
         backend={backend}
         name={open}
-        readOnly={!!status?.readOnly}
         onBack={() => setOpen(null)}
-        onJournal={(unit) => {
-          setOpen(null);
-          setJournalUnit(unit);
-          setSection("journal");
-        }}
+        onJournal={showJournal}
       />
     );
   }
@@ -173,10 +168,7 @@ export function ServicesView({
             ? "empty"
             : "ready";
 
-  const where =
-    backend.via === "local"
-      ? ` | ${t("common.thisDeviceLower", { deviceWord })}`
-      : "";
+  const where = ` | ${t("common.thisDeviceLower", { deviceWord })}`;
   const subtitle = status
     ? `${status.init === "none" ? t("services.title") : `${status.init} ${status.version}`.trim()}${failed ? ` | ${t("services.failedCount", { count: failed })}` : ""}${where}`
     : t("services.services2", { where });
@@ -196,10 +188,10 @@ export function ServicesView({
             ? t("services.noServicesMatch")
             : t("services.noServicesFound")
       }
-      emptyIcon={<Cog size={32} color={color("muted-foreground")} />}
+      emptyIcon={GearIcon}
       toolbar={
         noInit ? undefined : (
-          <View className="gap-2.5 px-3 py-2.5">
+          <>
             <Tabs<Section>
               value={section}
               onChange={(s) => {
@@ -213,33 +205,43 @@ export function ServicesView({
             />
             {section === "services" ? (
               <>
-                <Input
-                  value={query}
-                  onChangeText={setQuery}
-                  placeholder={t("services.searchServices")}
-                  autoCapitalize="none"
-                  autoCorrect={false}
-                  leading={
-                    <Search size={15} color={color("muted-foreground")} />
-                  }
-                />
-                <Tabs<Filter>
-                  value={filter}
-                  onChange={setFilter}
-                  options={[
-                    { id: "all", label: t("services.all") },
-                    { id: "running", label: t("services.running") },
-                    {
-                      id: "failed",
-                      label: failed
-                        ? t("services.failed", { failed })
-                        : t("services.failed2"),
-                    },
-                  ]}
-                />
+                <ActionRow fit>
+                  <Button
+                    variant="normal"
+                    icon={<SyncIcon />}
+                    loading={refreshing}
+                    onPress={() => void refresh()}
+                  >
+                    {t("services.refresh")}
+                  </Button>
+                  <SearchBox
+                    value={query}
+                    onChangeText={setQuery}
+                    placeholder={t("services.searchServices")}
+                    containerClassName="min-w-0 flex-1"
+                  />
+                </ActionRow>
+                <ActionRow fit>
+                  <Segmented<Filter>
+                    value={filter}
+                    onChange={setFilter}
+                    accessibilityLabel={t("services.filter")}
+                    className="flex-1"
+                    options={[
+                      { value: "all", label: t("services.all") },
+                      { value: "running", label: t("services.running") },
+                      {
+                        value: "failed",
+                        label: failed
+                          ? t("services.failed", { failed })
+                          : t("services.failed2"),
+                      },
+                    ]}
+                  />
+                </ActionRow>
               </>
             ) : null}
-          </View>
+          </>
         )
       }
     >
@@ -253,44 +255,71 @@ export function ServicesView({
       ) : (
         <ScrollView
           className="flex-1"
-          contentContainerStyle={{ padding: 12, gap: 6, paddingBottom: 24 }}
+          contentContainerClassName="p-3"
+          contentContainerStyle={{ paddingBottom: bottom + SPACE[3] }}
           refreshControl={
             <RefreshControl
               refreshing={refreshing}
-              tintColor={color("muted-foreground")}
-              colors={[color("muted-foreground")]}
+              tintColor={color("fg-dim")}
+              colors={[color("fg-dim")]}
               onRefresh={refresh}
             />
           }
         >
-          {shown.map((u) => (
-            <Pressable
-              key={u.name}
-              onPress={() => setOpen(u.name)}
-              className="flex-row items-center gap-2.5 border border-border bg-card px-3 py-2.5 active:bg-muted/30"
-            >
-              <View className="min-w-0 flex-1">
-                <Text
-                  weight="medium"
-                  className="text-sm text-foreground"
-                  numberOfLines={1}
-                >
-                  {u.name.replace(/\.service$/, "")}
-                </Text>
-                {u.description ? (
-                  <Text
-                    className="text-[10px] text-muted-foreground"
-                    numberOfLines={1}
-                  >
-                    {u.description}
-                  </Text>
-                ) : null}
-              </View>
-              <Badge variant={stateTone(u.active)}>
-                {u.active === "active" ? u.sub : u.active}
-              </Badge>
-            </Pressable>
-          ))}
+          <List>
+            <ListGroup count={shown.length}>{t("services.services")}</ListGroup>
+            {shown.map((u) => (
+              <ListRow
+                key={u.name}
+                title={u.name.replace(/\.service$/, "")}
+                meta={u.description || undefined}
+                tone={
+                  u.active === "active"
+                    ? "ok"
+                    : stateTone(u.active) === "error"
+                      ? "error"
+                      : "off"
+                }
+                trailing={
+                  busy?.name === u.name ? (
+                    <Spinner size="small" />
+                  ) : (
+                    <Badge variant={stateTone(u.active)}>
+                      {u.active === "active" ? u.sub : u.active}
+                    </Badge>
+                  )
+                }
+                menu={[
+                  u.active === "active"
+                    ? {
+                        id: "stop",
+                        icon: SquareIcon,
+                        label: t("services.unitDetailView.stop"),
+                        onPress: () => void run(u.name, "stop"),
+                      }
+                    : {
+                        id: "start",
+                        icon: PlayIcon,
+                        label: t("services.unitDetailView.start"),
+                        onPress: () => void run(u.name, "start"),
+                      },
+                  {
+                    id: "restart",
+                    icon: SyncIcon,
+                    label: t("services.unitDetailView.restart"),
+                    onPress: () => void run(u.name, "restart"),
+                  },
+                  {
+                    id: "journal",
+                    icon: LogIcon,
+                    label: t("services.unitDetailView.journal"),
+                    onPress: () => showJournal(u.name),
+                  },
+                ]}
+                onPress={() => setOpen(u.name)}
+              />
+            ))}
+          </List>
         </ScrollView>
       )}
     </SessionFrame>

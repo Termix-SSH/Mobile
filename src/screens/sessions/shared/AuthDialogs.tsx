@@ -1,13 +1,25 @@
 import { useEffect, useState } from "react";
 import { View } from "react-native";
-import { ShieldCheck, KeyRound, Lock, Clock } from "lucide-react-native";
-import { Sheet, SheetBody, Input, Button, Text, Tabs } from "@/ui";
+import { ShieldCheckIcon, KeyIcon, LockIcon, ClockIcon } from "@/ui/icons";
+import {
+  Button,
+  ErrorLine,
+  Input,
+  PasswordInput,
+  Segmented,
+  Sheet,
+  SheetBody,
+  Text,
+} from "@/ui";
+import { SIZES } from "@/constants/tokens";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { SessionAuthOverrides } from "@/types";
 import type { SessionConnectState } from "./useSessionConnect";
 import { t as tr } from "@/i18n";
 
-function useTotpCountdown() {
+/** The time left for a code. It ticks only while its dialog is up. */
+function TotpCountdown() {
+  const color = useThemeColor();
   const [secondsLeft, setSecondsLeft] = useState(
     () => 30 - (Math.floor(Date.now() / 1000) % 30),
   );
@@ -17,7 +29,20 @@ function useTotpCountdown() {
     }, 1000);
     return () => clearInterval(interval);
   }, []);
-  return secondsLeft;
+  const soon = secondsLeft <= 5;
+  return (
+    <View className="flex-row items-center gap-1">
+      <ClockIcon size={14} color={color(soon ? "error" : "fg-dim")} />
+      <Text className={`text-small ${soon ? "text-error" : "text-fg-dim"}`}>
+        {tr(
+          soon
+            ? "sessions.shared.authDialogs.codeExpiresInSGet"
+            : "sessions.shared.authDialogs.secondsLeft",
+          { totpCountdown: secondsLeft },
+        )}
+      </Text>
+    </View>
+  );
 }
 
 export function AuthDialogs({
@@ -42,7 +67,6 @@ export function AuthDialogs({
   // --- TOTP ---
   const [code, setCode] = useState("");
   const [totpBusy, setTotpBusy] = useState(false);
-  const totpCountdown = useTotpCountdown();
   useEffect(() => {
     if (state !== "totp") {
       setCode("");
@@ -117,8 +141,6 @@ export function AuthDialogs({
     // authBusy is reset when state leaves "auth" (via the useEffect above)
   };
 
-  const totpExpiringSoon = totpCountdown <= 5;
-
   return (
     <>
       {/* TOTP */}
@@ -126,16 +148,15 @@ export function AuthDialogs({
         scroll
         visible={state === "totp"}
         onClose={onCancel}
-        icon={<ShieldCheck size={22} color={color("accent-brand")} />}
+        icon={<ShieldCheckIcon color={color("fg-dim")} />}
         title={tr("sessions.shared.authDialogs.twoFactorAuthentication")}
         description={tr("sessions.shared.authDialogs.enterThe6DigitCode")}
         footer={
           <View className="flex-row gap-2">
-            <Button variant="muted" className="flex-1" onPress={onCancel}>
+            <Button variant="normal" className="flex-1" onPress={onCancel}>
               {tr("sessions.shared.authDialogs.cancel")}
             </Button>
             <Button
-              variant="default"
               className="flex-1"
               onPress={submitTotp}
               loading={totpBusy}
@@ -155,30 +176,8 @@ export function AuthDialogs({
             autoFocus
             maxLength={6}
           />
-          <View className="mt-2 flex-row items-center gap-1">
-            <Clock
-              size={12}
-              color={
-                totpExpiringSoon
-                  ? color("destructive")
-                  : color("muted-foreground")
-              }
-            />
-            <Text
-              className={`text-xs ${totpExpiringSoon ? "text-destructive-text" : "text-muted-foreground"}`}
-            >
-              {totpExpiringSoon
-                ? tr("sessions.shared.authDialogs.codeExpiresInSGet", {
-                    totpCountdown,
-                  })
-                : `${totpCountdown}s remaining`}
-            </Text>
-          </View>
-          {errorMessage ? (
-            <Text className="mt-2 text-xs text-destructive-text">
-              {errorMessage}
-            </Text>
-          ) : null}
+          <TotpCountdown />
+          {errorMessage ? <ErrorLine>{errorMessage}</ErrorLine> : null}
         </SheetBody>
       </Sheet>
 
@@ -187,18 +186,17 @@ export function AuthDialogs({
         scroll
         visible={state === "warpgate"}
         onClose={onCancel}
-        icon={<KeyRound size={22} color={color("accent-brand")} />}
+        icon={<KeyIcon color={color("fg-dim")} />}
         title={tr("sessions.shared.authDialogs.warpgateAuthentication")}
         description={tr(
           "sessions.shared.authDialogs.confirmTheWarpgateAuthenticationUrl",
         )}
         footer={
           <View className="flex-row gap-2">
-            <Button variant="muted" className="flex-1" onPress={onCancel}>
+            <Button variant="normal" className="flex-1" onPress={onCancel}>
               {tr("sessions.shared.authDialogs.cancel")}
             </Button>
             <Button
-              variant="default"
               className="flex-1"
               onPress={submitWarpgate}
               loading={wgBusy}
@@ -210,28 +208,23 @@ export function AuthDialogs({
         }
       >
         <SheetBody>
-          <View className="gap-2">
+          <View className="gap-3">
             <Input
               value={wgUrl}
               onChangeText={setWgUrl}
               placeholder={tr("sessions.shared.authDialogs.warpgateUrl")}
               autoCapitalize="none"
             />
-            <Input
+            <PasswordInput
               value={wgKey}
               onChangeText={setWgKey}
               placeholder={tr(
                 "sessions.shared.authDialogs.securityKeyOptional",
               )}
               autoCapitalize="none"
-              secureTextEntry
             />
           </View>
-          {errorMessage ? (
-            <Text className="mt-2 text-xs text-destructive-text">
-              {errorMessage}
-            </Text>
-          ) : null}
+          {errorMessage ? <ErrorLine>{errorMessage}</ErrorLine> : null}
         </SheetBody>
       </Sheet>
 
@@ -240,18 +233,17 @@ export function AuthDialogs({
         scroll
         visible={state === "auth"}
         onClose={onCancel}
-        icon={<Lock size={22} color={color("accent-brand")} />}
+        icon={<LockIcon color={color("fg-dim")} />}
         title={tr("sessions.shared.authDialogs.authenticationRequired")}
         description={tr(
           "sessions.shared.authDialogs.thisHostNeedsCredentialsTo",
         )}
         footer={
           <View className="flex-row gap-2">
-            <Button variant="muted" className="flex-1" onPress={onCancel}>
+            <Button variant="normal" className="flex-1" onPress={onCancel}>
               {tr("sessions.shared.authDialogs.cancel")}
             </Button>
             <Button
-              variant="default"
               className="flex-1"
               onPress={submitAuth}
               loading={authBusy}
@@ -265,29 +257,27 @@ export function AuthDialogs({
         }
       >
         <SheetBody>
-          <Tabs<"password" | "key">
+          <Segmented<"password" | "key">
             options={[
               {
-                id: "password",
+                value: "password",
                 label: tr("sessions.shared.authDialogs.password"),
               },
-              { id: "key", label: tr("sessions.shared.authDialogs.sshKey") },
+              { value: "key", label: tr("sessions.shared.authDialogs.sshKey") },
             ]}
             value={authMethod}
             onChange={setAuthMethod}
-            className="mb-3"
           />
           {authMethod === "password" ? (
-            <Input
+            <PasswordInput
               value={authPassword}
               onChangeText={setAuthPassword}
               placeholder={tr("sessions.shared.authDialogs.password")}
-              secureTextEntry
               autoCapitalize="none"
               autoFocus
             />
           ) : (
-            <View className="gap-2">
+            <View className="gap-3">
               <Input
                 value={authKey}
                 onChangeText={setAuthKey}
@@ -295,24 +285,19 @@ export function AuthDialogs({
                 multiline
                 numberOfLines={4}
                 autoCapitalize="none"
-                style={{ minHeight: 90, textAlignVertical: "top" }}
+                style={{ minHeight: SIZES.touch * 2, textAlignVertical: "top" }}
               />
-              <Input
+              <PasswordInput
                 value={authKeyPassword}
                 onChangeText={setAuthKeyPassword}
                 placeholder={tr(
                   "sessions.shared.authDialogs.keyPassphraseOptional",
                 )}
-                secureTextEntry
                 autoCapitalize="none"
               />
             </View>
           )}
-          {errorMessage ? (
-            <Text className="mt-2 text-xs text-destructive-text">
-              {errorMessage}
-            </Text>
-          ) : null}
+          {errorMessage ? <ErrorLine>{errorMessage}</ErrorLine> : null}
         </SheetBody>
       </Sheet>
     </>

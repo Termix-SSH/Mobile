@@ -14,6 +14,19 @@ import android.os.IBinder
 import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 
+/** Must match the numbers `showSessionService` sends. */
+internal const val NO_TRANSFER = -1
+internal const val UNKNOWN_SIZE = -2
+
+internal data class Bar(val max: Int, val value: Int, val unknown: Boolean)
+
+/** The notification's bar for the running transfers, or null without any. */
+internal fun progressBar(progress: Int): Bar? = when {
+  progress == UNKNOWN_SIZE -> Bar(0, 0, true)
+  progress < 0 -> null
+  else -> Bar(100, progress.coerceAtMost(100), false)
+}
+
 /**
  * Foreground service that keeps the app process alive while sessions are open.
  * The SSH engine and sockets run on their own; this only holds the process
@@ -85,6 +98,7 @@ class SessionService : Service() {
     if (content.lines.size > MAX_LINES) {
       style.setSummaryText("+${content.lines.size - MAX_LINES}")
     }
+    val bar = progressBar(content.progress)
     return NotificationCompat.Builder(this, CHANNEL_ID)
       .setSmallIcon(smallIcon(this))
       .setContentTitle(content.title)
@@ -99,6 +113,7 @@ class SessionService : Service() {
       .setForegroundServiceBehavior(NotificationCompat.FOREGROUND_SERVICE_IMMEDIATE)
       .setContentIntent(open)
       .addAction(0, content.actionLabel, disconnect)
+      .apply { if (bar != null) setProgress(bar.max, bar.value, bar.unknown) }
       .build()
   }
 
@@ -106,13 +121,16 @@ class SessionService : Service() {
     val title: String,
     val lines: List<String>,
     val actionLabel: String,
-    val channelName: String
+    val channelName: String,
+    /** Percent, [NO_TRANSFER] or [UNKNOWN_SIZE]. */
+    val progress: Int = NO_TRANSFER
   ) {
     fun into(intent: Intent): Intent = intent
       .putExtra(EXTRA_TITLE, title)
       .putStringArrayListExtra(EXTRA_LINES, ArrayList(lines))
       .putExtra(EXTRA_ACTION, actionLabel)
       .putExtra(EXTRA_CHANNEL, channelName)
+      .putExtra(EXTRA_PROGRESS, progress)
 
     companion object {
       val EMPTY = Content("Termix", emptyList(), "Disconnect all", "Sessions")
@@ -123,7 +141,8 @@ class SessionService : Service() {
           title,
           intent.getStringArrayListExtra(EXTRA_LINES) ?: emptyList(),
           intent.getStringExtra(EXTRA_ACTION) ?: EMPTY.actionLabel,
-          intent.getStringExtra(EXTRA_CHANNEL) ?: EMPTY.channelName
+          intent.getStringExtra(EXTRA_CHANNEL) ?: EMPTY.channelName,
+          intent.getIntExtra(EXTRA_PROGRESS, NO_TRANSFER)
         )
       }
     }
@@ -138,6 +157,7 @@ class SessionService : Service() {
     private const val EXTRA_LINES = "lines"
     private const val EXTRA_ACTION = "action"
     private const val EXTRA_CHANNEL = "channel"
+    private const val EXTRA_PROGRESS = "progress"
 
     @Volatile var running = false
       private set

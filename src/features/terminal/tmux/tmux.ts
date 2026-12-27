@@ -1,7 +1,7 @@
 /**
  * tmux on a host the phone connects to itself. The checks run on their own
  * exec channel of the same SSH connection; the attach is typed into the shell
- * so tmux gets the terminal. Same plan as Plugin-SSH-Terminal's auto tmux.
+ * so tmux gets the terminal. Same plan as the web terminal's auto tmux.
  */
 
 import { shellQuote } from "../startup";
@@ -28,10 +28,18 @@ export interface TmuxWindow {
 
 export type TmuxAttachPlan = "create" | "attach" | "pick";
 
-/** Start one when there is none, reattach to the only one, ask when there is a choice. */
-export function planTmuxAttach(count: number): TmuxAttachPlan {
-  if (count === 0) return "create";
-  return count === 1 ? "attach" : "pick";
+/**
+ * Start one when there is none, reattach to the only one, ask when there is a
+ * choice. Joining one that is open somewhere else only mirrors it, so that
+ * asks too, and `askWhenOne` always does. Same rules as the web terminal.
+ */
+export function planTmuxAttach(
+  sessions: readonly Pick<TmuxSession, "attached">[],
+  askWhenOne = false,
+): TmuxAttachPlan {
+  if (sessions.length === 0) return "create";
+  if (sessions.length > 1 || askWhenOne) return "pick";
+  return sessions[0].attached > 0 ? "pick" : "attach";
 }
 
 /** Exit 127 when tmux is missing, else the session list (empty when none). */

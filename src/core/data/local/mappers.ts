@@ -187,6 +187,21 @@ export function hostToRow(
     };
   }
 
+  for (const [protocol, login] of Object.entries(data.fileLogins ?? {})) {
+    const prev = protocolAuth[protocol] ?? {};
+    protocolAuth[protocol] = {
+      ...prev,
+      authType: login.authType,
+      username: orNull(login.username),
+      password:
+        login.authType === "none"
+          ? null
+          : (orNull(login.password) ?? prev.password ?? null),
+      fields: prev.fields ?? {},
+      credentialId: null,
+    };
+  }
+
   const anyProtocol =
     data.enableSsh !== undefined ||
     data.enableRdp ||

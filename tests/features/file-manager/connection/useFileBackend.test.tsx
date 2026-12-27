@@ -67,7 +67,7 @@ test("connects over the phone's SFTP when the plan says so", async () => {
   expect(result.current.state.phase).toBe("ready");
   expect(open).toHaveBeenCalledWith(
     expect.objectContaining({ ip: "10.0.0.2" }),
-    { connectTimeoutSecs: undefined },
+    { connectTimeoutSecs: undefined, askPassphrase: true },
   );
 });
 
@@ -80,6 +80,7 @@ test("the phone gives up sooner when the server is next", async () => {
   await settle();
   expect(open).toHaveBeenCalledWith(expect.anything(), {
     connectTimeoutSecs: 8,
+    askPassphrase: true,
   });
 });
 

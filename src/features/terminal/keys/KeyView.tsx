@@ -1,7 +1,6 @@
 import { useRef, useState } from "react";
-import { Pressable, View } from "react-native";
-import { Popover, Text, type PopoverAnchor } from "@/ui";
-import { useUiColors } from "@/contexts/ThemeContext";
+import { View } from "react-native";
+import { Button, Popover, type PopoverAnchor } from "@/ui";
 import { isRepeatingKey } from "@/constants/keyboard-repeat-config";
 import type { StickyModifierState } from "@/core/features/types";
 import KeyButton from "./KeyButton";
@@ -23,7 +22,6 @@ export function KeyView({
   settings: KeySettings;
   onPress: (key: KeyDef) => void;
 }) {
-  const ui = useUiColors();
   const ref = useRef<View>(null);
   const [anchor, setAnchor] = useState<PopoverAnchor | null>(null);
   const modifier = def.action.type === "modifier" ? def.action.name : null;
@@ -42,6 +40,7 @@ export function KeyView({
         onPress={() => onPress(def)}
         onLongPress={variants.length && !repeats ? openVariants : undefined}
         isModifier={!!modifier}
+        hasMore={variants.length > 0}
         isActive={state !== "inactive"}
         isLocked={state === "locked"}
         keySize={settings.keySize}
@@ -50,39 +49,20 @@ export function KeyView({
         keyRepeatInterval={settings.keyRepeatInterval}
         keyRepeatInitialDelay={settings.keyRepeatInitialDelay}
       />
-      {variants.length ? (
-        <View
-          pointerEvents="none"
-          style={{
-            position: "absolute",
-            top: 2,
-            right: 3,
-            width: 3,
-            height: 3,
-            backgroundColor: ui.textFaint,
-          }}
-        />
-      ) : null}
       <Popover anchor={anchor} onClose={() => setAnchor(null)}>
         {variants.map((v) => (
-          <Pressable
+          <Button
             key={v.id}
+            variant="ghost"
+            className="min-w-touch"
+            accessibilityLabel={v.label}
             onPress={() => {
               setAnchor(null);
               onPress(v);
             }}
-            accessibilityRole="button"
-            accessibilityLabel={v.label}
-            style={{
-              minWidth: 44,
-              height: 44,
-              paddingHorizontal: 8,
-              alignItems: "center",
-              justifyContent: "center",
-            }}
           >
-            <Text className="text-sm text-foreground">{v.label}</Text>
-          </Pressable>
+            {v.label}
+          </Button>
         ))}
       </Popover>
     </View>

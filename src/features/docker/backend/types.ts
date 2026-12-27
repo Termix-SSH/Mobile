@@ -3,6 +3,7 @@ import type {
   StackService,
   StackSummary,
 } from "@termix-ssh/plugin-sdk/host-scripts";
+import type { ContainerInspect } from "../details";
 import type { ExecRunner } from "@/core/exec";
 import type {
   DockerContainer,
@@ -46,6 +47,7 @@ export interface DockerBackend {
   containers(signal?: AbortSignal): Promise<DockerContainer[]>;
   action(id: string, action: DockerContainerAction): Promise<void>;
   stats(id: string, signal?: AbortSignal): Promise<DockerContainerStats>;
+  details(id: string): Promise<ContainerInspect>;
   logs(id: string, tail: number, signal?: AbortSignal): Promise<string>;
   /** Stacks show only when the host turns them on (and the server admin, over the relay). */
   stacksEnabled(): Promise<boolean>;

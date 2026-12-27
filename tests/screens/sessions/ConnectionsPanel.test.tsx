@@ -1,10 +1,17 @@
-import { render, screen } from "@testing-library/react-native";
+import { act, fireEvent, render, screen } from "@testing-library/react-native";
+import { toast } from "@/utils/toast";
 import { ConnectionsPanel } from "@/screens/sessions/ConnectionsPanel";
 
 const host = { id: 11, name: "web", username: "user", ip: "web.lan" };
 
 let mockSessions: any[] = [];
 let mockRecords: any[] = [];
+let mockFocused = true;
+const mockRefresh = jest.fn(async () => {});
+const mockGetHosts = jest.fn(async () => [
+  { id: 11, name: "web", username: "user", ip: "web.lan" },
+]);
+const mockAdd = jest.fn();
 
 jest.mock("@/contexts/ThemeContext", () => ({
   useThemeColor: () => () => "#888",
@@ -18,7 +25,9 @@ jest.mock("@/contexts/TerminalSessionsContext", () => ({
     sessions: mockSessions,
     activeSessionId: mockSessions[0]?.id ?? null,
     backgroundTabRecords: mockRecords,
-    refreshBackgroundTabs: async () => {},
+    refreshBackgroundTabs: mockRefresh,
+    addSession: mockAdd,
+    navigateToSessions: jest.fn(),
   }),
 }));
 jest.mock("@/core/features", () => {
@@ -42,11 +51,7 @@ jest.mock("@/core/accounts", () => {
   const client = {
     api: {
       openTabs: { getActiveSessions: async () => [] },
-      hosts: {
-        getSSHHosts: async () => [
-          { id: 11, name: "web", username: "user", ip: "web.lan" },
-        ],
-      },
+      hosts: { getSSHHosts: () => mockGetHosts() },
     },
   };
   return {
@@ -56,7 +61,17 @@ jest.mock("@/core/accounts", () => {
       client: () => client,
     },
     api: () => client.api,
+    useActiveAccount: () => ({ id: "server" }),
   };
+});
+
+jest.mock("expo-router", () => ({ useIsFocused: () => mockFocused }));
+jest.mock("@/utils/toast", () => ({ toast: { error: jest.fn() } }));
+
+beforeEach(() => {
+  mockFocused = true;
+  mockRefresh.mockClear();
+  mockAdd.mockClear();
 });
 
 const session = (id: string, title: string, extra: object = {}) => ({
@@ -101,4 +116,28 @@ test("background tabs show their saved label, else the host name", async () => {
   await render(<ConnectionsPanel />);
   expect(screen.getByText("web (2)")).toBeTruthy();
   expect(await screen.findByText("web")).toBeTruthy();
+});
+
+test("nothing is asked for while another screen is in front", async () => {
+  mockSessions = [];
+  mockRecords = [];
+  mockFocused = false;
+  await render(<ConnectionsPanel />);
+  expect(mockRefresh).not.toHaveBeenCalled();
+});
+
+test("a background tab whose host did not load says so and tries again", async () => {
+  mockSessions = [];
+  mockRecords = [record("r1", "web (2)")];
+  mockGetHosts.mockRejectedValueOnce(new Error("offline"));
+  await render(<ConnectionsPanel />);
+  await act(async () => {
+    fireEvent.press(screen.getByText("web (2)"));
+  });
+  expect(toast.error).toHaveBeenCalled();
+  expect(mockAdd).not.toHaveBeenCalled();
+  await act(async () => {
+    fireEvent.press(screen.getByText("web (2)"));
+  });
+  expect(mockAdd).toHaveBeenCalled();
 });

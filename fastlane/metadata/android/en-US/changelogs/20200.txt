@@ -1,0 +1,8 @@
+A new design that matches Termix 27.1, with new colors, icons and more than 30 themes.
+
+- Tablets get a sidebar with your hosts and a status bar
+- Watch session recordings and open FTP, WebDAV and SMB files through your server
+- Log in with SSH certificates and Warpgate
+- Open ssh, rdp and vnc links, and add hosts from a QR code
+- See open sessions and transfers outside the app
+- Many fixes for sign in, files, tunnels, copy and typing

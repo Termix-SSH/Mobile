@@ -1,44 +1,39 @@
 import { useCallback, useEffect, useState } from "react";
-import {
-  ActivityIndicator,
-  RefreshControl,
-  ScrollView,
-  View,
-} from "react-native";
+import { RefreshControl, ScrollView, View } from "react-native";
 import { useRouter } from "expo-router";
-import { Bell, Check, CheckCheck, Trash2 } from "lucide-react-native";
+import { BellIcon, CheckIcon, ChecklistIcon, TrashIcon } from "@/ui/icons";
 import { Screen } from "@/components/Screen";
-import { useThemeColor } from "@/contexts/ThemeContext";
 import { useActiveClient } from "@/core/accounts";
 import type { AlertItem } from "@/core/api/modules/alerts";
 import { setUnread } from "@/screens/notifications/unread";
+import { showcaseInbox } from "@/showcase/alerts";
+import { dateTime } from "@/utils/date-time";
 import { toast } from "@/utils/toast";
 import {
+  ActionRow,
   Button,
   EmptyState,
+  IconButton,
   ListRow,
-  ListRowAction,
-  Tabs,
-  type ListRowTone,
+  LoadingState,
+  Segmented,
+  Text,
+  type MenuItem,
 } from "@/ui";
+import { useBottomInset } from "@/ui/bottom-inset";
 import { t } from "@/i18n";
-
-const TONE: Record<string, ListRowTone> = {
-  critical: "destructive",
-  error: "destructive",
-  warning: "warning",
-  success: "success",
-  info: "brand",
-};
+import { toUserMessage } from "@/core/errors";
+import { useLatest } from "@/utils/use-latest";
+import { alertTone } from "./tone";
 
 type Filter = "unread" | "all";
 
 /** The server's alerts for this user, newest first. */
 export default function Notifications() {
   const router = useRouter();
-  const color = useThemeColor();
-  const muted = color("muted-foreground");
-  const client = useActiveClient();
+  const bottom = useBottomInset();
+  const active = useActiveClient();
+  const client = active ?? showcaseInbox;
   const [view, setView] = useState<Filter>("unread");
   const [items, setItems] = useState<AlertItem[] | null>(null);
   const [error, setError] = useState("");
@@ -46,18 +41,22 @@ export default function Notifications() {
   const [busy, setBusy] = useState(false);
   const canDelete = client?.api.alerts.canDelete() ?? false;
 
+  const begin = useLatest();
   const load = useCallback(async () => {
-    if (!client) return;
+    if (!client) return setItems([]);
+    const live = begin();
     try {
       const page = await client.api.alerts.list({ unread: view === "unread" });
+      if (!live()) return;
       setItems(page.items);
       setUnread(page.unread);
       setError("");
     } catch (e: any) {
-      setError(e?.message || t("notifications.couldNotLoadNotifications"));
+      if (!live()) return;
+      setError(toUserMessage(e, t("notifications.couldNotLoadNotifications")));
       setItems([]);
     }
-  }, [client, view]);
+  }, [begin, client, view]);
 
   useEffect(() => {
     void load();
@@ -68,7 +67,7 @@ export default function Notifications() {
     try {
       await work();
     } catch (e: any) {
-      toast.error(e?.message || failed);
+      toast.error(toUserMessage(e, failed));
     } finally {
       setBusy(false);
       await load();
@@ -100,30 +99,39 @@ export default function Notifications() {
 
   const hasUnread = (items ?? []).some((a) => !a.read);
 
+  const menu = (item: AlertItem): MenuItem[] => [
+    ...(item.read
+      ? []
+      : [
+          {
+            id: "read",
+            label: t("notifications.markRead"),
+            icon: CheckIcon,
+            onPress: () => markRead(item),
+          },
+        ]),
+    ...(canDelete
+      ? [
+          {
+            id: "delete",
+            label: t("notifications.delete"),
+            icon: TrashIcon,
+            destructive: true,
+            onPress: () => remove(item),
+          },
+        ]
+      : []),
+  ];
+
   return (
-    <Screen
-      title={t("notifications.notifications")}
-      onBack={() => router.back()}
-      headerRight={
-        <View className="flex-row items-center gap-1">
-          <Button
-            variant="ghost"
-            size="icon"
-            accessibilityLabel={t("notifications.markAllRead")}
-            disabled={busy || !hasUnread}
-            onPress={() =>
-              void run(
-                () => client!.api.alerts.markRead("all"),
-                t("notifications.couldNotMarkRead"),
-              )
-            }
-            icon={<CheckCheck size={18} color={muted} />}
-          />
-          {canDelete ? (
-            <Button
-              variant="ghost"
-              size="icon"
-              accessibilityLabel={t("notifications.clearReadNotifications")}
+    <Screen title={t("notifications.notifications")} onBack={router.back}>
+      <ActionRow
+        fit
+        end={
+          canDelete ? (
+            <IconButton
+              icon={TrashIcon}
+              label={t("notifications.clearReadNotifications")}
               disabled={busy}
               onPress={() =>
                 void run(
@@ -131,34 +139,44 @@ export default function Notifications() {
                   t("notifications.couldNotClear"),
                 )
               }
-              icon={<Trash2 size={18} color={muted} />}
             />
-          ) : null}
-        </View>
-      }
-    >
-      {canDelete ? (
-        <View className="px-3 pt-3">
-          <Tabs
-            value={view}
-            onChange={(next) => {
-              if (next === view) return;
-              setItems(null);
-              setView(next);
-            }}
-            options={[
-              { id: "unread", label: t("notifications.unread2") },
-              { id: "all", label: t("notifications.all") },
-            ]}
-          />
-        </View>
-      ) : null}
+          ) : null
+        }
+      >
+        <Button
+          disabled={busy || !hasUnread}
+          icon={<ChecklistIcon />}
+          onPress={() =>
+            void run(
+              () => client!.api.alerts.markRead("all"),
+              t("notifications.couldNotMarkRead"),
+            )
+          }
+        >
+          {t("notifications.markAllRead")}
+        </Button>
+        {canDelete ? (
+          <View className="min-w-0 max-w-form-label flex-1">
+            <Segmented
+              value={view}
+              onChange={(next) => {
+                if (next === view) return;
+                setItems(null);
+                setView(next);
+              }}
+              options={[
+                { value: "unread", label: t("notifications.unread2") },
+                { value: "all", label: t("notifications.all") },
+              ]}
+            />
+          </View>
+        ) : null}
+      </ActionRow>
       {items === null ? (
-        <View className="flex-1 items-center justify-center">
-          <ActivityIndicator size="large" color={color("accent-brand")} />
-        </View>
+        <LoadingState />
       ) : (
         <ScrollView
+          contentContainerStyle={{ paddingBottom: bottom }}
           refreshControl={
             <RefreshControl
               refreshing={refreshing}
@@ -169,13 +187,12 @@ export default function Notifications() {
               }}
             />
           }
-          contentContainerStyle={{ paddingTop: 12 }}
         >
           {error ? (
             <EmptyState title={error} />
           ) : items.length === 0 ? (
             <EmptyState
-              icon={Bell}
+              icon={BellIcon}
               title={
                 view === "unread"
                   ? t("notifications.noUnreadNotifications")
@@ -183,42 +200,23 @@ export default function Notifications() {
               }
             />
           ) : (
-            items.map((item, index) => (
+            items.map((item) => (
               <ListRow
                 key={item.id}
-                index={index}
-                tone={TONE[item.severity] ?? "muted"}
+                tone={alertTone(item.severity)}
                 dimmed={item.read}
                 title={item.title}
-                meta={[
-                  item.message,
-                  item.createdAt
-                    ? new Date(item.createdAt).toLocaleString()
-                    : null,
-                ]
-                  .filter(Boolean)
-                  .join(" | ")}
-                trailing={
-                  <View className="flex-row items-center">
-                    {!item.read ? (
-                      <ListRowAction
-                        label={t("notifications.markRead")}
-                        onPress={() => markRead(item)}
-                      >
-                        <Check size={15} color={muted} />
-                      </ListRowAction>
-                    ) : null}
-                    {canDelete ? (
-                      <ListRowAction
-                        label={t("notifications.delete")}
-                        tone="destructive"
-                        onPress={() => remove(item)}
-                      >
-                        <Trash2 size={15} color={muted} />
-                      </ListRowAction>
-                    ) : null}
-                  </View>
+                meta={
+                  <Text numberOfLines={2} className="text-small text-fg-dim">
+                    {[
+                      item.message,
+                      item.createdAt ? dateTime(item.createdAt) : null,
+                    ]
+                      .filter(Boolean)
+                      .join(" | ")}
+                  </Text>
                 }
+                menu={menu(item)}
               />
             ))
           )}

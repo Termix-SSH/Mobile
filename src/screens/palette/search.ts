@@ -1,16 +1,24 @@
 import type { FeatureIcon } from "@/core/features/types";
 import { t } from "@/i18n";
 
-export type PaletteSection = "hosts" | "snippets" | "actions" | "settings";
+export type PaletteSection =
+  "hosts" | "snippets" | "pages" | "actions" | "settings";
 
 export const SECTION_TITLES: Record<PaletteSection, string> = {
   hosts: t("palette.search.hosts"),
   snippets: t("palette.search.snippets"),
+  pages: t("palette.search.pages"),
   actions: t("palette.search.actions"),
   settings: t("palette.search.settings"),
 };
 
-const ORDER: PaletteSection[] = ["hosts", "snippets", "actions", "settings"];
+const ORDER: PaletteSection[] = [
+  "hosts",
+  "snippets",
+  "pages",
+  "actions",
+  "settings",
+];
 
 export interface PaletteItem {
   id: string;

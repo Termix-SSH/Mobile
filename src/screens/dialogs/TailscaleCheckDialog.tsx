@@ -1,10 +1,9 @@
 import { useCallback } from "react";
-import { View, Linking } from "react-native";
+import { Linking } from "react-native";
 import * as Clipboard from "expo-clipboard";
-import { Shield, Copy, ExternalLink } from "lucide-react-native";
-import { Sheet, SheetBody, Button, Text } from "@/ui";
-import { useThemeColor } from "@/contexts/ThemeContext";
-import { showToast } from "@/utils/toast";
+import { CopyIcon, LinkExternalIcon } from "@/ui/icons";
+import { Button, IconButton, Input, Sheet, SheetBody } from "@/ui";
+import { toast } from "@/utils/toast";
 import { t } from "@/i18n";
 
 interface TailscaleCheckDialogProps {
@@ -22,21 +21,19 @@ export function TailscaleCheckDialog({
   title,
   onCancel,
 }: TailscaleCheckDialogProps) {
-  const color = useThemeColor();
-
   const handleCopy = useCallback(async () => {
     try {
       await Clipboard.setStringAsync(url);
-      showToast.success(t("dialogs.tailscaleCheckDialog.urlCopied"));
+      toast.success(t("dialogs.tailscaleCheckDialog.urlCopied"));
     } catch {
-      showToast.error(t("dialogs.tailscaleCheckDialog.failedToCopy"));
+      toast.error(t("dialogs.tailscaleCheckDialog.failedToCopy"));
     }
   }, [url]);
 
   const handleOpenBrowser = useCallback(() => {
     if (url) {
       Linking.openURL(url).catch(() =>
-        showToast.error(t("dialogs.tailscaleCheckDialog.couldNotOpenBrowser")),
+        toast.error(t("dialogs.tailscaleCheckDialog.couldNotOpenBrowser")),
       );
     }
   }, [url]);
@@ -46,42 +43,42 @@ export function TailscaleCheckDialog({
       scroll
       visible={visible}
       onClose={onCancel}
-      icon={<Shield size={18} color={color("accent-brand")} />}
       title={title || t("dialogs.tailscaleCheckDialog.tailscaleSshCheck")}
       description={
         message ||
         t("dialogs.tailscaleCheckDialog.completeTheTailscaleSshCheck")
       }
       footer={
-        <View className="flex-1 flex-row flex-wrap gap-2">
-          <Button variant="muted" onPress={onCancel} className="flex-1">
+        <>
+          <Button variant="normal" onPress={onCancel}>
             {t("dialogs.tailscaleCheckDialog.cancel")}
           </Button>
           <Button
-            variant="muted"
-            onPress={handleCopy}
-            disabled={!url}
-            icon={<Copy size={13} color={color("accent-brand")} />}
-            className="flex-1"
-          >
-            {t("dialogs.tailscaleCheckDialog.copyUrl")}
-          </Button>
-          <Button
-            variant="default"
             onPress={handleOpenBrowser}
             disabled={!url}
-            icon={<ExternalLink size={13} color={color("accent-foreground")} />}
-            className="flex-1"
+            icon={<LinkExternalIcon />}
           >
             {t("dialogs.tailscaleCheckDialog.openBrowser")}
           </Button>
-        </View>
+        </>
       }
     >
       <SheetBody>
-        <Text selectable className="text-xs text-muted-foreground">
-          {url}
-        </Text>
+        <Input
+          value={url}
+          editable={false}
+          className="font-mono"
+          accessibilityLabel={t("dialogs.warpgateDialog.authUrl")}
+          trailing={
+            <IconButton
+              small
+              icon={CopyIcon}
+              label={t("dialogs.tailscaleCheckDialog.copyUrl")}
+              disabled={!url}
+              onPress={handleCopy}
+            />
+          }
+        />
       </SheetBody>
     </Sheet>
   );

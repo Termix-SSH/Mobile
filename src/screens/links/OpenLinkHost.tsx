@@ -14,6 +14,7 @@ import {
 import { toast } from "@/utils/toast";
 import { openTab } from "@/screens/shell/navigate";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 /**
  * Handles `termix-mobile://open` links: picks the account for the link's
@@ -44,7 +45,17 @@ export function OpenLinkHost() {
         return;
       }
       if (accounts.active().id !== account.id) {
-        await accounts.setActive(account.id);
+        try {
+          await accounts.setActive(account.id);
+        } catch (e) {
+          toast.error(
+            toUserMessage(
+              e,
+              t("accounts.accountSwitcher.couldNotSwitchAccount"),
+            ),
+          );
+          return;
+        }
       }
       const client = isServerAccount(account)
         ? accounts.client(account.id)
@@ -72,8 +83,9 @@ export function OpenLinkHost() {
           openTab("/(tabs)/hosts");
           return;
         }
-        if (link.type) navigateToSessions(host, link.type);
-        else navigateToSessions(host);
+        await (link.type
+          ? navigateToSessions(host, link.type)
+          : navigateToSessions(host));
       } catch {
         toast.error(t("links.openLinkHost.couldNotOpenThatHost"));
       }

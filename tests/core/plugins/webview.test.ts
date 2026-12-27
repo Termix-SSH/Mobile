@@ -5,14 +5,15 @@ import {
   framePlugin,
   framePlugins,
   hostAllows,
-  translate,
   viewLabel,
 } from "@/core/plugins/webview";
 
+/** One of the Termix team's own plugins, frozen now. */
 function plugin(id: string, extra: Partial<ServerPlugin> = {}): ServerPlugin {
   return {
     id,
     active: true,
+    repository: `https://github.com/Termix-SSH/Plugin-${id}`,
     frame: {
       css: true,
       assetVersion: "v1",
@@ -33,7 +34,7 @@ const native = (id: string): FeatureDef => ({
   plugins: [id],
 });
 
-test("official plugins the catalog marks webview open in the app", () => {
+test("frozen plugins open in the app without asking for it", () => {
   const out = framePlugin(plugin("alerts"), new FeatureRegistry(), "phone");
   expect(out).toMatchObject({
     id: "alerts",
@@ -112,9 +113,12 @@ test("the app's own screens, off plugins and plugins with no frontend stay out",
   expect(
     framePlugin(plugin("alerts", { frame: undefined }), registry, "phone"),
   ).toBeNull();
-  // Server side plugins and looks are not web views.
+  // On older servers, core features and looks are plugins with no phone page.
   expect(framePlugin(plugin("sso"), registry, "phone")).toBeNull();
   expect(framePlugin(plugin("classic-layout"), registry, "phone")).toBeNull();
+  // These need a USB port or a second desktop window.
+  expect(framePlugin(plugin("serial"), registry, "phone")).toBeNull();
+  expect(framePlugin(plugin("web-endpoint"), registry, "phone")).toBeNull();
 });
 
 test("a native feature hides only the views it replaces", () => {
@@ -149,9 +153,13 @@ test("a native feature hides only the views it replaces", () => {
 
 test("community plugins need mode webview, and its options apply", () => {
   const registry = new FeatureRegistry();
-  expect(framePlugin(plugin("hello-world"), registry, "phone")).toBeNull();
+  const repository = "https://github.com/someone/hello-world";
+  expect(
+    framePlugin(plugin("hello-world", { repository }), registry, "phone"),
+  ).toBeNull();
   const declared = plugin("hello-world", {
     name: "Hello World",
+    repository,
     mobile: {
       mode: "webview",
       entry: "dist/mobile.js",
@@ -170,6 +178,113 @@ test("community plugins need mode webview, and its options apply", () => {
       "phone",
     ),
   ).toBeNull();
+});
+
+test("pages of plugins that 27.1 has built in still open on 26.12", () => {
+  for (const id of [
+    "acme-ssl",
+    "cloud-providers",
+    "proxmox",
+    "session-recording",
+    "session-sharing",
+    "wake-on-lan",
+  ]) {
+    const page = framePlugin(plugin(id), new FeatureRegistry(), "phone");
+    expect(page?.views).toHaveLength(1);
+  }
+});
+
+test("a frozen plugin with only a panel opens it", () => {
+  const tailscale = plugin("tailscale", {
+    frame: {
+      css: true,
+      assetVersion: "v1",
+      locales: ["en"],
+      contributes: { panels: [{ id: "tailscale", icon: "Radar" }] },
+    },
+  });
+  expect(
+    framePlugin(tailscale, new FeatureRegistry(), "phone")?.views,
+  ).toMatchObject([{ view: "tailscale", host: false }]);
+});
+
+test("a frozen plugin's panel comes before its tabs, and inner tabs stay out", () => {
+  const views = (contributes: Record<string, unknown>, id = "fleets") =>
+    framePlugin(
+      plugin(id, {
+        frame: { css: true, assetVersion: "v1", locales: ["en"], contributes },
+      }),
+      new FeatureRegistry(),
+      "phone",
+    )?.views.map((v) => v.view);
+  expect(
+    views({
+      tabs: [{ id: "fleet-inventory", openFrom: ["rail"] }],
+      panels: [{ id: "fleets" }],
+    }),
+  ).toEqual(["fleets", "fleet-inventory"]);
+  expect(
+    views(
+      {
+        tabs: [
+          { id: "connect-verify", openFrom: ["palette"] },
+          { id: "sessions", openFrom: ["palette"] },
+        ],
+      },
+      "login-security",
+    ),
+  ).toEqual(["sessions"]);
+});
+
+test("host views follow the plugin's own host switch", () => {
+  const gate = (id: string, hostSettings: ServerPlugin["hostSettings"]) =>
+    framePlugin(
+      plugin(id, {
+        hostSettings,
+        frame: {
+          css: false,
+          assetVersion: "v1",
+          locales: ["en"],
+          contributes: {
+            tabs: [{ id: `${id}-tab`, openFrom: ["host-context-menu"] }],
+          },
+        },
+      }),
+      new FeatureRegistry(),
+      "phone",
+    )!.views[0].gate;
+  expect(
+    gate("cron", { enableKey: "enableCron", editorGroup: "ssh", fields: [] }),
+  ).toEqual({ setting: "enableCron", ssh: true });
+  expect(
+    gate("notes", {
+      enableKey: "enableNotes",
+      enableDefault: true,
+      editorGroup: "top",
+      fields: [],
+    }),
+  ).toEqual({ setting: "enableNotes", defaultOn: true });
+  // It also proxies to hosts with SSH off.
+  expect(
+    gate("reverse-proxy", {
+      enableKey: "enableReverseProxy",
+      editorGroup: "ssh",
+      fields: [],
+    }),
+  ).toEqual({ setting: "enableReverseProxy" });
+  expect(gate("ansible", undefined)).toBeUndefined();
+
+  const notes = {
+    view: "notes",
+    host: true,
+    gate: { setting: "enableNotes", defaultOn: true },
+  };
+  expect(hostAllows("notes", notes, {})).toBe(true);
+  expect(
+    hostAllows("notes", notes, {
+      pluginSettings: { notes: { enableNotes: false } },
+    }),
+  ).toBe(false);
 });
 
 test("views from the manifest can pick panels and drop tabs", () => {
@@ -231,9 +346,6 @@ test("labels and strings", () => {
     ],
   };
   expect(viewLabel(two, two.views[0])).toBe("Proxmox stats");
-  expect(translate({ nav: { main: "Inbox" } }, "nav.main")).toBe("Inbox");
-  expect(translate({ nav: {} }, "nav.main")).toBeNull();
-  expect(translate(undefined, "nav.main")).toBeNull();
 });
 
 test("a web view plugin carries its engine.api check", () => {

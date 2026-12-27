@@ -1,4 +1,4 @@
-import { groupSnippets } from "@/features/snippets/group";
+import { groupSnippets, listSections } from "@/features/snippets/group";
 import type { Snippet, SnippetFolder } from "@/types";
 
 const s = (id: number, name: string, folder?: string, order = 0): Snippet =>
@@ -23,4 +23,24 @@ test("search matches name, command and description, and hides empty groups", () 
   expect(groups).toHaveLength(1);
   expect(groups[0].items[0].name).toBe("deploy");
   expect(groupSnippets([s(1, "x")], [], "echo x")).toHaveLength(1);
+});
+
+describe("listSections", () => {
+  it("keeps empty folders, in name order, and loose snippets apart", () => {
+    const { unfoldered, groups } = listSections(
+      [
+        { id: 1, name: "a", content: "x" },
+        { id: 2, name: "b", content: "y", folder: "Ops" },
+      ] as never,
+      [
+        { id: 1, name: "Ops" },
+        { id: 2, name: "Empty" },
+      ] as never,
+    );
+    expect(unfoldered.map((s) => s.id)).toEqual([1]);
+    expect(groups.map((g) => [g.key, g.items.length])).toEqual([
+      ["Empty", 0],
+      ["Ops", 1],
+    ]);
+  });
 });

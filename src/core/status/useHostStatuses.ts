@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useMemo, useState } from "react";
 import { accounts } from "@/core/accounts";
 import { usePoll } from "@/core/exec";
 import { hostStatusesByLocalId } from "@/core/sync";
@@ -36,9 +36,11 @@ export function useHostStatuses(
     restartKey: `${String(refreshKey)}:${hosts.length}`,
   });
 
-  const out: Record<number, HostState> = {};
-  for (const host of hosts) {
-    out[host.id] = server[host.id]?.status ?? phone[host.id] ?? "unknown";
-  }
-  return out;
+  return useMemo(() => {
+    const out: Record<number, HostState> = {};
+    for (const host of hosts) {
+      out[host.id] = server[host.id]?.status ?? phone[host.id] ?? "unknown";
+    }
+    return out;
+  }, [hosts, server, phone]);
 }

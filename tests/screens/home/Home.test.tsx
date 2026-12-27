@@ -54,18 +54,16 @@ jest.mock("expo-router", () => ({
   },
 }));
 jest.mock("@/screens/shell/navigate", () => ({ openTab: jest.fn() }));
-jest.mock("@/components/Screen", () => ({
-  Screen: ({ children, headerRight }: any) => (
+jest.mock("react-native-safe-area-context", () => ({
+  useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }),
+}));
+jest.mock("@/screens/shell/MainScreen", () => ({
+  MainScreen: ({ children, overlay }: any) => (
     <>
-      {headerRight}
       {children}
+      {overlay}
     </>
   ),
-}));
-jest.mock("@/screens/shell/AppHeader", () => ({
-  AccountButton: () => null,
-  SearchButton: () => null,
-  NotificationsButton: () => null,
 }));
 jest.mock("@/screens/home/ServerReachBanner", () => ({
   ...jest.requireActual("@/screens/home/ServerReachBanner"),
@@ -77,7 +75,7 @@ jest.mock("@/contexts/ThemeContext", () => ({
 jest.mock("@/ui", () => ({
   ...jest.requireActual("@/ui"),
   useConfirm: () => mockConfirm,
-  FakeSwitch: ({ checked, onChange, accessibilityLabel }: any) => {
+  Switch: ({ checked, onChange, accessibilityLabel }: any) => {
     const { Pressable, Text: T } = jest.requireActual("react-native");
     return (
       <Pressable
@@ -131,7 +129,14 @@ jest.mock("react-native-draggable-flatlist", () => {
     __esModule: true,
     ScaleDecorator: ({ children }: any) => children,
     default: ({ data, renderItem, keyExtractor, onDragEnd }: any) => {
-      mockDragEnd = onDragEnd;
+      // Moves the rows the list holds into this order of card keys.
+      mockDragEnd = ({ data: moved }: any) =>
+        onDragEnd({
+          data: moved.map((m: any) => ({
+            ...data.find((row: any) => row.item.key === m.key),
+            item: m,
+          })),
+        });
       return (
         <View>
           {data.map((item: any, index: number) => (
@@ -221,8 +226,8 @@ test("a book fold puts the gap between the columns on the crease", async () => {
   }
   // A phone too small for two flat columns still gets one per half.
   expect(texts()).toEqual(["sessions", "wake on", "snippets on"]);
-  expect(screen.getByTestId("home-column-0")).toHaveStyle({ width: 332 });
-  expect(screen.getByTestId("home-column-1")).toHaveStyle({ flex: 1 });
+  expect(screen.getByTestId("home-columns-0")).toHaveStyle({ width: 332 });
+  expect(screen.getByTestId("home-columns-1")).toHaveStyle({ flex: 1 });
   expect(row).toHaveStyle({ gap: 24 });
 });
 

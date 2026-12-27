@@ -36,5 +36,3 @@ export function createPluginSettingsApi(c: AccountClient) {
 
   return { get, update };
 }
-
-export type PluginSettingsApi = ReturnType<typeof createPluginSettingsApi>;

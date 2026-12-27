@@ -1,12 +1,14 @@
+import { saveSetting } from "@/utils/save-setting";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Pressable, RefreshControl, ScrollView, View } from "react-native";
 import { useFocusEffect } from "expo-router";
-import DraggableFlatList, {
+import {
   ScaleDecorator,
   type RenderItemParams,
 } from "react-native-draggable-flatlist";
-import { Check, GripVertical, Pencil } from "lucide-react-native";
-import { Screen } from "@/components/Screen";
+import { DragList } from "@/ui/DragList";
+import { GrabberIcon, PencilIcon } from "@/ui/icons";
+import { SPACE } from "@/constants/tokens";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useAccounts } from "@/core/accounts";
 import { useLiveList, useRepositories } from "@/core/data/hooks";
@@ -19,15 +21,23 @@ import type {
 import { useHostStatuses } from "@/core/status";
 import { HostActionSheet } from "@/screens/hosts/HostActionSheet";
 import { useOpenHost, useOpenHostAs } from "@/screens/hosts/useOpenHost";
-import {
-  AccountButton,
-  NotificationsButton,
-  SearchButton,
-} from "@/screens/shell/AppHeader";
+import { MainScreen } from "@/screens/shell/MainScreen";
 import { openTab } from "@/screens/shell/navigate";
+import { onShowcaseRequest } from "@/showcase/requests";
 import type { SSHHost } from "@/types";
-import { Button, FakeSwitch, Text, useConfirm } from "@/ui";
-import { useFoldTweenWidth } from "@/utils/fold-tween";
+import {
+  ActionRow,
+  AddButton,
+  Button,
+  CardGrid,
+  Switch,
+  IconButton,
+  ListRow,
+  Pane,
+  Text,
+  useConfirm,
+} from "@/ui";
+import { useBottomInset } from "@/ui/bottom-inset";
 import { useWindowInfo } from "@/utils/window-class";
 import { CORE_HOME_CARDS } from "./cards";
 import { COLUMN_GAP, homeColumns, type Row } from "./columns";
@@ -38,10 +48,12 @@ import {
   saveHomeLayout,
   useHomeLayout,
   type HomeEntry,
+  type HomeLayout,
   type HomeSlot,
 } from "./layout";
 import { ServerReachBanner } from "./ServerReachBanner";
 import { t } from "@/i18n";
+import { useHostWrites } from "@/screens/hosts/useHostWrites";
 
 export { pinnedHosts } from "./cards";
 
@@ -114,11 +126,11 @@ export function useCardEntries(
 export default function Home() {
   const repos = useRepositories();
   const { active: account } = useAccounts();
-  const color = useThemeColor();
   const confirm = useConfirm();
   const openHostRaw = useOpenHost();
   const openHostAsRaw = useOpenHostAs();
   const win = useWindowInfo();
+  const bottom = useBottomInset();
   // Where the card row sits in the window, to line the columns up with a fold.
   const rowRef = useRef<View>(null);
   const [row, setRow] = useState<Row | null>(null);
@@ -145,17 +157,9 @@ export default function Home() {
     win.verticalBar,
   ]);
   const columnLayout = homeColumns(win.canSplit, row, win.fold);
-  // The first column glides onto the crease as the screen bends, and back as it goes flat.
-  // Keyed on the bend alone, so the first measure on a bent screen doesn't glide.
-  const bent = !!(win.fold?.axis === "vertical" && win.fold.active);
-  const firstWidth = useFoldTweenWidth(
-    columnLayout.fold?.first ?? (row ? (row.width - COLUMN_GAP) / 2 : 0),
-    bent,
-  );
-  const columnGap = useFoldTweenWidth(
-    columnLayout.fold?.gap ?? COLUMN_GAP,
-    bent,
-  );
+  const firstWidth =
+    columnLayout.fold?.first ?? (row ? (row.width - COLUMN_GAP) / 2 : 0);
+  const columnGap = columnLayout.fold?.gap ?? COLUMN_GAP;
   const [focused, setFocused] = useState(true);
   const [refreshKey, setRefreshKey] = useState(0);
   const [refreshing, setRefreshing] = useState(false);
@@ -210,7 +214,12 @@ export default function Home() {
     [hosts.data, hosts.loading, statuses, openHost, openHostAs],
   );
 
-  const toHosts = () => openTab("/(tabs)/hosts");
+  // The Hosts screen owns the editor.
+  const edit = (host: SSHHost) => {
+    setSheetHost(null);
+    openTab(`/(tabs)/hosts?action=edit&id=${host.id}`);
+  };
+  const writes = useHostWrites(repos);
   const refresh = () => {
     setRefreshing(true);
     setRefreshKey((k) => k + 1);
@@ -219,9 +228,12 @@ export default function Home() {
 
   const startEditing = () =>
     setEditing(placed.map((p) => ({ key: p.entry.key, hidden: p.hidden })));
-  const finishEditing = () => {
-    if (editing) void saveHomeLayout(account.id, mergeLayout(layout, editing));
+  const save = (next: HomeLayout | null) => {
     setEditing(null);
+    saveSetting(saveHomeLayout(account.id, next));
+  };
+  const finishEditing = () => {
+    if (editing) save(mergeLayout(layout, editing));
   };
   const resetLayout = async () => {
     const ok = await confirm({
@@ -229,10 +241,17 @@ export default function Home() {
       description: t("home.cardsGoBackToThe"),
       confirmLabel: t("home.reset"),
     });
-    if (!ok) return;
-    await saveHomeLayout(account.id, null);
-    setEditing(null);
+    if (ok) save(null);
   };
+
+  // Preview shots open edit mode without a tap.
+  useEffect(
+    () =>
+      onShowcaseRequest("editHome", () =>
+        setEditing(placed.map((p) => ({ key: p.entry.key, hidden: p.hidden }))),
+      ),
+    [placed],
+  );
 
   const visible = placed.filter((p) => !p.hidden);
   const renderCard = ({ entry }: { entry: CardEntry }) => {
@@ -247,42 +266,8 @@ export default function Home() {
       />
     );
   };
-  const columns = columnLayout.two
-    ? [
-        visible.filter((_, i) => i % 2 === 0),
-        visible.filter((_, i) => i % 2 === 1),
-      ]
-    : [visible];
-
   return (
-    <Screen
-      titleNode={<AccountButton />}
-      headerRight={
-        <View className="flex-row items-center gap-1">
-          {editing ? null : (
-            <>
-              <NotificationsButton />
-              <SearchButton />
-            </>
-          )}
-          <Pressable
-            onPress={editing ? finishEditing : startEditing}
-            accessibilityRole="button"
-            accessibilityLabel={
-              editing ? t("home.doneEditingHome") : t("home.editHome")
-            }
-            hitSlop={8}
-            className="h-9 w-9 items-center justify-center active:opacity-60"
-          >
-            {editing ? (
-              <Check size={18} color={color("accent-brand")} />
-            ) : (
-              <Pencil size={17} color={color("foreground")} />
-            )}
-          </Pressable>
-        </View>
-      }
-    >
+    <MainScreen>
       <HomeDataContext.Provider value={data}>
         {editing ? (
           <EditHome
@@ -293,40 +278,48 @@ export default function Home() {
             onReset={() => void resetLayout()}
           />
         ) : (
-          <ScrollView
-            contentContainerStyle={{ padding: 12, gap: 12, paddingBottom: 48 }}
-            refreshControl={
-              <RefreshControl refreshing={refreshing} onRefresh={refresh} />
-            }
-          >
-            <ServerReachBanner />
-            {loaded ? (
-              <View
-                ref={rowRef}
-                testID="home-columns"
-                onLayout={measureRow}
-                className="flex-row"
-                style={{ gap: columnGap }}
-              >
-                {columns.map((column, index) => (
-                  <View
-                    key={index}
-                    testID={`home-column-${index}`}
-                    className="min-w-0 gap-3"
-                    // Two measured columns: the first has a set width (on a fold it ends
-                    // at the crease) and the second takes the rest.
-                    style={
-                      index === 0 && columns.length > 1 && row
-                        ? { width: firstWidth }
-                        : { flex: 1 }
-                    }
+          <View className="flex-1">
+            <ActionRow
+              end={
+                loaded ? (
+                  <IconButton
+                    icon={PencilIcon}
+                    label={t("home.editHome")}
+                    onPress={startEditing}
+                  />
+                ) : null
+              }
+            >
+              <AddButton onPress={() => openTab("/(tabs)/hosts?action=new")}>
+                {t("home.cards.pinnedCard.addHost")}
+              </AddButton>
+            </ActionRow>
+            <ScrollView
+              contentContainerStyle={{
+                padding: SPACE[3],
+                gap: SPACE[3],
+                paddingBottom: bottom + SPACE[6],
+              }}
+              refreshControl={
+                <RefreshControl refreshing={refreshing} onRefresh={refresh} />
+              }
+            >
+              <ServerReachBanner />
+              {loaded ? (
+                <View ref={rowRef} onLayout={measureRow}>
+                  {/* On a fold the first column ends at the crease. */}
+                  <CardGrid
+                    testID="home-columns"
+                    columns={columnLayout.two ? 2 : 1}
+                    first={row ? firstWidth : undefined}
+                    columnGap={columnGap}
                   >
-                    {column.map(renderCard)}
-                  </View>
-                ))}
-              </View>
-            ) : null}
-          </ScrollView>
+                    {visible.map(renderCard)}
+                  </CardGrid>
+                </View>
+              ) : null}
+            </ScrollView>
+          </View>
         )}
       </HomeDataContext.Provider>
       <HostActionSheet
@@ -334,11 +327,12 @@ export default function Home() {
         status={sheetHost ? (statuses[sheetHost.id] ?? "unknown") : "unknown"}
         visible={sheetHost !== null}
         onClose={() => setSheetHost(null)}
-        onEdit={toHosts}
-        onClone={toHosts}
-        onDelete={toHosts}
+        onEdit={edit}
+        onClone={writes.clone}
+        onDelete={writes.remove}
+        onTogglePin={writes.togglePin}
       />
-    </Screen>
+    </MainScreen>
   );
 }
 
@@ -357,7 +351,8 @@ function EditHome({
   onReset: () => void;
 }) {
   const color = useThemeColor();
-  const muted = color("muted-foreground");
+  const bottom = useBottomInset();
+  const muted = color("fg-dim");
 
   const row = ({ item, drag, isActive }: RenderItemParams<HomeSlot>) => {
     const entry = entries.get(item.key);
@@ -369,62 +364,62 @@ function EditHome({
       );
     return (
       <ScaleDecorator>
-        <View
-          className={`flex-row items-center gap-2 border-b border-border pr-3 ${isActive ? "bg-muted" : "bg-card"}`}
-        >
-          <Pressable
-            onPressIn={drag}
-            accessibilityLabel={t("home.dragToReorder", { title: entry.title })}
-            className="h-12 w-10 items-center justify-center"
-          >
-            <GripVertical size={16} color={muted} />
-          </Pressable>
-          <Icon size={16} color={muted} />
-          <View className="min-w-0 flex-1">
-            <Text className="text-sm text-foreground" numberOfLines={1}>
-              {entry.title}
-            </Text>
-            {entry.instance ? (
-              <Text className="text-[11px] text-muted-foreground">
-                {entry.def.title}
-              </Text>
-            ) : null}
-          </View>
-          <FakeSwitch
-            checked={!item.hidden}
-            onChange={toggle}
-            accessibilityLabel={t("home.show", { title: entry.title })}
-          />
-        </View>
+        <ListRow
+          accessible={false}
+          selected={isActive}
+          leading={
+            <Pressable
+              onPressIn={drag}
+              accessibilityLabel={t("home.dragToReorder", {
+                title: entry.title,
+              })}
+              className="min-h-touch min-w-touch items-center justify-center"
+            >
+              <GrabberIcon color={muted} />
+            </Pressable>
+          }
+          icon={<Icon size={16} color={muted} />}
+          title={entry.title}
+          meta={entry.instance ? entry.def.title : undefined}
+          trailing={
+            <Switch
+              checked={!item.hidden}
+              onChange={toggle}
+              accessibilityLabel={t("home.show", { title: entry.title })}
+            />
+          }
+        />
       </ScaleDecorator>
     );
   };
 
   return (
     <View className="flex-1">
-      <Text className="px-4 py-3 text-[11px] text-muted-foreground">
-        {t("home.dragCardsToReorderThem")}
-      </Text>
-      <View className="flex-1 border-t border-border">
-        <DraggableFlatList
+      <ActionRow
+        end={
+          <Button variant="normal" onPress={onReset}>
+            {t("home.resetToDefault")}
+          </Button>
+        }
+      >
+        <Button onPress={onDone}>{t("home.done")}</Button>
+      </ActionRow>
+      <Pane edge="bottom" className="px-3 py-2">
+        <Text className="text-small text-fg-dim">
+          {t("home.dragCardsToReorderThem")}
+        </Text>
+      </Pane>
+      <View className="flex-1">
+        <DragList
           data={slots.filter((s) => entries.has(s.key))}
           keyExtractor={(s) => s.key}
           renderItem={row}
+          contentContainerStyle={{ paddingBottom: bottom + SPACE[6] }}
           onDragEnd={({ data: moved }) => {
             const hiddenAway = slots.filter((s) => !entries.has(s.key));
             onChange([...moved, ...hiddenAway]);
           }}
         />
-      </View>
-      <View className="flex-row gap-2 border-t border-border bg-background px-3 py-3">
-        <View className="flex-1">
-          <Button variant="ghost" onPress={onReset}>
-            {t("home.resetToDefault")}
-          </Button>
-        </View>
-        <View className="flex-1">
-          <Button onPress={onDone}>{t("home.done")}</Button>
-        </View>
       </View>
     </View>
   );

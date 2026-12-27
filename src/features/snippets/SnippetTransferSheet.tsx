@@ -6,7 +6,16 @@ import * as DocumentPicker from "expo-document-picker";
 import { useRepositories } from "@/core/data/hooks";
 import { readLocalText } from "@/utils/localFile";
 import { toast } from "@/utils/toast";
-import { Button, FakeSwitch, SettingRow, Sheet, SheetBody, Text } from "@/ui";
+import {
+  Button,
+  Card,
+  SectionLabel,
+  SettingRow,
+  Sheet,
+  SheetBody,
+  Switch,
+  Text,
+} from "@/ui";
 import {
   buildSnippetExport,
   importSnippetFile,
@@ -15,6 +24,7 @@ import {
   type SnippetImportResult,
 } from "./transfer";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 /** Import and export the snippets of the active account as a JSON file. */
 export function SnippetTransferSheet({
@@ -53,7 +63,10 @@ export function SnippetTransferSheet({
       });
     } catch (e: any) {
       toast.error(
-        e?.message || t("snippets.snippetTransferSheet.couldNotMakeTheFile"),
+        toUserMessage(
+          e,
+          t("snippets.snippetTransferSheet.couldNotMakeTheFile"),
+        ),
       );
     } finally {
       setBusy(false);
@@ -61,10 +74,19 @@ export function SnippetTransferSheet({
   };
 
   const copy = async () => {
-    const text = await exportText();
-    if (!text) return;
-    await Clipboard.setStringAsync(text);
-    toast.success(t("snippets.snippetTransferSheet.copiedToTheClipboard"));
+    try {
+      const text = await exportText();
+      if (!text) return;
+      await Clipboard.setStringAsync(text);
+      toast.success(t("snippets.snippetTransferSheet.copiedToTheClipboard"));
+    } catch (e: any) {
+      toast.error(
+        toUserMessage(
+          e,
+          t("snippets.snippetTransferSheet.couldNotMakeTheFile"),
+        ),
+      );
+    }
   };
 
   const importText = async (text: string) => {
@@ -79,7 +101,7 @@ export function SnippetTransferSheet({
       }
     } catch (e: any) {
       toast.error(
-        e?.message || t("snippets.snippetTransferSheet.couldNotImport"),
+        toUserMessage(e, t("snippets.snippetTransferSheet.couldNotImport")),
       );
     } finally {
       setBusy(false);
@@ -111,31 +133,22 @@ export function SnippetTransferSheet({
       description={t("snippets.snippetTransferSheet.theSameFileTheWeb")}
     >
       <SheetBody>
-        <Text weight="medium" className="text-row text-foreground">
-          {t("snippets.snippetTransferSheet.export")}
-        </Text>
+        <SectionLabel>{t("snippets.snippetTransferSheet.export")}</SectionLabel>
         <View className="flex-row gap-2">
-          <Button size="sm" disabled={busy} onPress={() => void shareFile()}>
+          <Button disabled={busy} onPress={() => void shareFile()}>
             {t("snippets.snippetTransferSheet.shareAFile")}
           </Button>
-          <Button
-            variant="muted"
-            size="sm"
-            disabled={busy}
-            onPress={() => void copy()}
-          >
+          <Button variant="normal" disabled={busy} onPress={() => void copy()}>
             {t("snippets.snippetTransferSheet.copy")}
           </Button>
         </View>
-        <Text weight="medium" className="mt-2 text-row text-foreground">
-          {t("snippets.snippetTransferSheet.import")}
-        </Text>
+        <SectionLabel>{t("snippets.snippetTransferSheet.import")}</SectionLabel>
         <SettingRow
           label={t("snippets.snippetTransferSheet.updateSnippetsThatExist")}
           description={t("snippets.snippetTransferSheet.sameNameInTheSame")}
           last
         >
-          <FakeSwitch
+          <Switch
             checked={overwrite}
             onChange={setOverwrite}
             accessibilityLabel={t(
@@ -145,16 +158,14 @@ export function SnippetTransferSheet({
         </SettingRow>
         <View className="flex-row gap-2">
           <Button
-            variant="muted"
-            size="sm"
+            variant="normal"
             disabled={busy}
             onPress={() => void chooseFile()}
           >
             {t("snippets.snippetTransferSheet.chooseAFile")}
           </Button>
           <Button
-            variant="muted"
-            size="sm"
+            variant="normal"
             disabled={busy}
             onPress={async () =>
               void importText(await Clipboard.getStringAsync())
@@ -164,16 +175,16 @@ export function SnippetTransferSheet({
           </Button>
         </View>
         {result ? (
-          <View className="gap-1 border border-border p-3">
-            <Text weight="medium" className="text-row text-foreground">
+          <Card className="gap-1 p-3">
+            <Text weight="strong" className="text-normal">
               {snippetImportSummary(result)}
             </Text>
             {result.errors.slice(0, 6).map((error, i) => (
-              <Text key={i} className="text-meta text-muted-foreground">
+              <Text key={i} className="text-small text-fg-dim">
                 {error}
               </Text>
             ))}
-          </View>
+          </Card>
         ) : null}
       </SheetBody>
     </Sheet>

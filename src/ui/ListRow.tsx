@@ -1,30 +1,37 @@
-import { Pressable, View, type PressableProps } from "react-native";
-import { useUiPrefs } from "@/core/ui-prefs";
-import { Text } from "./Text";
+import { useContext, useState } from "react";
+import {
+  Platform,
+  Pressable,
+  View,
+  type AccessibilityActionEvent,
+  type PressableProps,
+} from "react-native";
+import { KebabHorizontalIcon } from "@/ui/icons";
 import { t } from "@/i18n";
+import { StatusDot, type StatusTone } from "./Badge";
+import { IconButton } from "./Button";
+import {
+  ContextMenu,
+  isSecondaryClick,
+  useContextMenu,
+  type MenuItem,
+} from "./ContextMenu";
+import { PaddedBox, useRowHeight } from "./row";
+import { Text } from "./Text";
 
-export type ListRowTone =
-  "brand" | "muted" | "success" | "warning" | "destructive" | "none";
-
-const STRIPE: Record<ListRowTone, string> = {
-  brand: "bg-accent-brand/60",
-  muted: "bg-muted-foreground/30",
-  success: "bg-green-500/70",
-  warning: "bg-warning/70",
-  destructive: "bg-destructive/70",
-  none: "bg-transparent",
-};
+/** The state dot of a row. */
+export type ListRowTone = "none" | StatusTone;
 
 /**
- * One row in a list, drawn like core's list kit: a colored stripe on the left,
- * a title with an optional muted line under it, and actions under the row.
+ * One square row: icon and title, a quiet line under it, what it can do at the
+ * right. It draws the line under itself, so put rows in a List, which clips
+ * them and hides the last line.
  */
 export function ListRow({
   title,
   icon,
   badges,
   meta,
-  index = 0,
   tone = "none",
   color,
   selected,
@@ -32,21 +39,26 @@ export function ListRow({
   destructive,
   leading,
   trailing,
+  end,
   actions,
+  menu,
+  onMenu,
+  menuLabel = t("ui.listRow.moreActions"),
   onPress,
   onLongPress,
   className,
   children,
+  accessibilityLabel,
+  accessibilityHint,
+  accessibilityState,
   ...rest
 }: {
   title: React.ReactNode;
   icon?: React.ReactNode;
   badges?: React.ReactNode;
   meta?: React.ReactNode;
-  /** Position in the list, odd rows get the zebra tint. */
-  index?: number;
   tone?: ListRowTone;
-  /** A custom stripe color, like a folder's own color. */
+  /** A color of its own for the dot, like a folder's. */
   color?: string;
   selected?: boolean;
   dimmed?: boolean;
@@ -54,116 +66,144 @@ export function ListRow({
   destructive?: boolean;
   leading?: React.ReactNode;
   trailing?: React.ReactNode;
+  /** One button at the very right, for a row with a single thing to do. */
+  end?: React.ReactNode;
   /** Always shown on touch screens, there is no hover. */
   actions?: React.ReactNode;
+  /** The row's menu, behind a button at the right, a long press and a right click. */
+  menu?: MenuItem[];
+  /**
+   * In place of `menu` for long lists: the same three ways in, with one menu
+   * the list holds itself.
+   */
+  onMenu?: (at: { x: number; y: number }) => void;
+  menuLabel?: string;
   onPress?: () => void;
   onLongPress?: () => void;
   className?: string;
   children?: React.ReactNode;
 } & Omit<PressableProps, "children" | "onPress" | "onLongPress">) {
-  const compact = useUiPrefs().density === "compact";
-  const bg = selected
-    ? "bg-accent-brand/10"
-    : index % 2 === 1
-      ? "bg-muted/15"
-      : "";
+  const height = useRowHeight();
+  const bleed = useContext(PaddedBox) ? "-mx-3" : "";
+  const [menuAt, setMenuAt] = useState<{ x: number; y: number } | null>(null);
+  const rightClick = useContextMenu(menu ?? []);
+  const hasMenu = !!menu?.length || !!onMenu;
+  const openMenu = onMenu ?? setMenuAt;
+  const press = !!onPress || !!onLongPress || hasMenu;
+  const more = onLongPress ?? (hasMenu ? () => openMenu({ x: 0, y: 0 }) : null);
+  const ink = destructive
+    ? "text-error"
+    : selected
+      ? "text-selected-fg"
+      : dimmed
+        ? "text-fg-dim"
+        : "text-fg";
+  // iOS reads a row as one element and hides every button in it. A row with
+  // more in it than text gives its name and tap to the text instead.
+  const split =
+    press && !!(leading || trailing || end || actions || children || hasMenu);
+  const spoken = {
+    accessibilityLabel,
+    accessibilityHint,
+    accessibilityRole: press ? ("button" as const) : undefined,
+    accessibilityState: { selected: !!selected, ...accessibilityState },
+    // A screen reader has no long press, so it gets a named action.
+    accessibilityActions: [
+      ...(split && onPress && Platform.OS === "android"
+        ? [{ name: "activate" }]
+        : []),
+      ...(more
+        ? [{ name: "longpress", label: t("ui.listRow.moreActions") }]
+        : []),
+    ],
+    onAccessibilityAction: (e: AccessibilityActionEvent) => {
+      if (e.nativeEvent.actionName === "longpress") more?.();
+      else if (e.nativeEvent.actionName === "activate") onPress?.();
+    },
+  };
   return (
-    <Pressable
-      {...rest}
-      onPress={onPress}
-      onLongPress={onLongPress}
-      disabled={!onPress && !onLongPress}
-      accessibilityRole={onPress || onLongPress ? "button" : undefined}
-      accessibilityState={{ selected: !!selected }}
-      // A screen reader has no long press, so it gets a named action.
-      accessibilityActions={
-        onLongPress
-          ? [{ name: "longpress", label: t("ui.listRow.moreActions") }]
-          : undefined
-      }
-      onAccessibilityAction={
-        onLongPress
-          ? (e) => {
-              if (e.nativeEvent.actionName === "longpress") onLongPress();
+    <>
+      <Pressable
+        {...rest}
+        {...(split ? { accessible: false } : spoken)}
+        {...(onMenu
+          ? {
+              onPointerDown: (e) => {
+                const n = e.nativeEvent;
+                if (isSecondaryClick(n)) onMenu({ x: n.pageX, y: n.pageY });
+              },
             }
-          : undefined
-      }
-      className={`${compact ? "min-h-9" : "min-h-11"} flex-row items-stretch border-b border-border/40 hover:bg-muted/30 active:bg-muted/50 ${bg} ${dimmed ? "opacity-60" : ""} ${className ?? ""}`}
-    >
-      <View
-        className={`w-[3px] shrink-0 ${selected ? "bg-accent-brand" : color ? "" : STRIPE[tone]}`}
-        style={color && !selected ? { backgroundColor: color } : undefined}
-      />
-      {leading ? (
-        <View className="shrink-0 justify-center pl-2.5">{leading}</View>
-      ) : null}
-      <View
-        className={`min-w-0 flex-1 justify-center gap-1 ${compact ? "py-1.5" : "py-2.5"} pl-2.5 pr-2`}
+          : hasMenu
+            ? rightClick.triggerProps
+            : null)}
+        onPress={onPress}
+        onLongPress={
+          onLongPress ??
+          (hasMenu
+            ? (e) =>
+                openMenu({ x: e.nativeEvent.pageX, y: e.nativeEvent.pageY })
+            : undefined)
+        }
+        disabled={!press}
+        className={`${height} flex-row items-center gap-2 border-b border-line pl-3 pr-1 ${selected ? "bg-selected" : press ? "hover:bg-hover active:bg-hover" : ""} ${bleed} ${className ?? ""}`}
       >
-        <View className="min-w-0 flex-row items-center gap-1.5">
-          {icon ? <View className="shrink-0">{icon}</View> : null}
-          {typeof title === "string" ? (
-            <Text
-              weight="bold"
-              numberOfLines={1}
-              className={`shrink text-row ${destructive ? "text-destructive-text" : "text-foreground"}`}
-            >
-              {title}
-            </Text>
-          ) : (
-            title
-          )}
-          {badges}
-        </View>
-        {meta ? (
-          typeof meta === "string" ? (
-            <Text numberOfLines={1} className="text-meta text-muted-foreground">
-              {meta}
-            </Text>
-          ) : (
-            meta
-          )
+        {leading ? <View className="shrink-0">{leading}</View> : null}
+        {tone !== "none" || color ? (
+          <StatusDot tone={tone === "none" ? "off" : tone} color={color} />
         ) : null}
-        {children}
-        {actions ? (
-          <View className="mt-0.5 flex-row flex-wrap items-center gap-0.5 border-t border-border/30 pt-1">
-            {actions}
+        <View className="min-w-0 flex-1 justify-center py-2">
+          <View
+            {...(split
+              ? { accessible: true, onAccessibilityTap: onPress, ...spoken }
+              : null)}
+          >
+            <View className="min-w-0 flex-row items-center gap-2">
+              {icon ? <View className="shrink-0">{icon}</View> : null}
+              {typeof title === "string" ? (
+                <Text numberOfLines={1} className={`shrink text-normal ${ink}`}>
+                  {title}
+                </Text>
+              ) : (
+                title
+              )}
+              {badges}
+            </View>
+            {typeof meta === "string" ? (
+              <Text
+                numberOfLines={1}
+                className={`text-small ${selected ? "text-selected-fg" : "text-fg-dim"}`}
+              >
+                {meta}
+              </Text>
+            ) : (
+              (meta ?? null)
+            )}
           </View>
+          {children}
+          {actions ? (
+            <View className="mt-1 flex-row flex-wrap items-center gap-1">
+              {actions}
+            </View>
+          ) : null}
+        </View>
+        {trailing ? (
+          <View className="shrink-0 justify-center pr-2">{trailing}</View>
         ) : null}
-      </View>
-      {trailing ? (
-        <View className="shrink-0 justify-center pr-3">{trailing}</View>
+        {end}
+        {hasMenu ? (
+          <IconButton
+            icon={KebabHorizontalIcon}
+            label={menuLabel}
+            onPress={(e) =>
+              openMenu({ x: e.nativeEvent.pageX, y: e.nativeEvent.pageY })
+            }
+          />
+        ) : null}
+      </Pressable>
+      {menuAt && menu ? (
+        <ContextMenu at={menuAt} items={menu} onClose={() => setMenuAt(null)} />
       ) : null}
-    </Pressable>
-  );
-}
-
-/** Square icon button for a ListRow's actions. */
-export function ListRowAction({
-  label,
-  tone = "default",
-  onPress,
-  disabled,
-  children,
-}: {
-  label: string;
-  tone?: "default" | "brand" | "destructive";
-  onPress: () => void;
-  disabled?: boolean;
-  children: React.ReactNode;
-}) {
-  const pressed =
-    tone === "destructive" ? "active:bg-destructive/10" : "active:bg-muted";
-  return (
-    <Pressable
-      onPress={onPress}
-      disabled={disabled}
-      hitSlop={6}
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      className={`h-8 w-8 items-center justify-center ${pressed} ${disabled ? "opacity-40" : ""}`}
-    >
-      {children}
-    </Pressable>
+      {rightClick.menu}
+    </>
   );
 }

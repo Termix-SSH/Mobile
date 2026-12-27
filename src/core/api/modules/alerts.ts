@@ -205,5 +205,3 @@ export interface PushDevice {
 function statusOf(error: unknown): number | undefined {
   return (error as { response?: { status?: number } })?.response?.status;
 }
-
-export type AlertsApi = ReturnType<typeof createAlertsApi>;

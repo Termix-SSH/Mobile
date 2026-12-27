@@ -16,7 +16,6 @@ export type AppErrorCode =
   | "FEATURE_DISABLED"
   | "NO_SERVER"
   | "TRANSPORT_UNAVAILABLE"
-  | "SSL_CERTIFICATE_ERROR"
   | "UNKNOWN_ERROR";
 
 export class AppError extends Error {
@@ -31,13 +30,18 @@ export class AppError extends Error {
   }
 }
 
-/** Text that is safe to show in a toast. */
+/** Text for a toast or an error line, the server's own words when it sent some. */
 export function toUserMessage(
   error: unknown,
   fallback = t("core.errors.somethingWentWrong"),
 ): string {
-  if (error instanceof AppError) return error.message || fallback;
-  if (error instanceof Error && error.message) return error.message;
-  if (typeof error === "string" && error) return error;
-  return fallback;
+  if (typeof error === "string") return error || fallback;
+  if (!(error instanceof Error)) return fallback;
+  // Straight from axios, it only says "Request failed with status code 409".
+  const { response } = error as { response?: { data?: { error?: unknown } } };
+  if (response) {
+    const said = response.data?.error;
+    return typeof said === "string" && said ? said : fallback;
+  }
+  return error.message || fallback;
 }

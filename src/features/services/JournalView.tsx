@@ -1,12 +1,22 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { ActivityIndicator, AppState, ScrollView, View } from "react-native";
-import { ScrollText } from "lucide-react-native";
+import { AppState, ScrollView, View } from "react-native";
+import { LogIcon } from "@/ui/icons";
 import { MONO_FONT } from "@/constants/fonts";
-import { useThemeColor } from "@/contexts/ThemeContext";
-import { Button, EmptyState, Tabs, Text } from "@/ui";
+import {
+  ActionRow,
+  Button,
+  EmptyState,
+  LoadingState,
+  Notice,
+  Segmented,
+  Text,
+} from "@/ui";
+import { useBottomInset } from "@/ui/bottom-inset";
+import { SPACE } from "@/constants/tokens";
 import type { Follow, JournalEntry, ServicesBackend } from "./backend/types";
-import { errorText } from "./Services";
+import { useLatest } from "@/utils/use-latest";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 type Level = "all" | "warnings" | "errors";
 const PRIORITY: Record<Level, number | undefined> = {
@@ -35,7 +45,7 @@ export function JournalView({
   unit: string | null;
   journal: boolean;
 }) {
-  const color = useThemeColor();
+  const bottom = useBottomInset();
   const [level, setLevel] = useState<Level>("all");
   const [entries, setEntries] = useState<JournalEntry[] | null>(null);
   const [error, setError] = useState("");
@@ -44,19 +54,23 @@ export function JournalView({
   const scrollRef = useRef<ScrollView>(null);
   const units = unit ? [unit] : [];
 
+  const begin = useLatest();
   const load = useCallback(async () => {
+    const live = begin();
     setEntries(null);
     setError("");
     try {
-      setEntries(
-        await backend.journal({
-          units,
-          priority: PRIORITY[level],
-          lines: LINES,
-        }),
-      );
+      const read = await backend.journal({
+        units,
+        priority: PRIORITY[level],
+        lines: LINES,
+      });
+      if (live()) setEntries(read);
     } catch (e) {
-      setError(errorText(e, t("services.journalView.couldNotReadTheJournal")));
+      if (!live()) return;
+      setError(
+        toUserMessage(e, t("services.journalView.couldNotReadTheJournal")),
+      );
       setEntries([]);
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
@@ -103,68 +117,55 @@ export function JournalView({
   if (!journal) {
     return (
       <EmptyState
-        icon={ScrollText}
+        icon={LogIcon}
         title={t("services.journalView.noJournal")}
         hint={t("services.journalView.thisHostDoesNotKeep")}
       />
     );
   }
 
-  const tone = (p: number) =>
-    p <= 3
-      ? color("destructive")
-      : p === 4
-        ? color("warning")
-        : color("muted-foreground");
-
   return (
     <View className="flex-1">
-      <View className="flex-row items-center gap-2 border-b border-border px-3 py-2">
-        <View className="flex-1">
-          <Tabs<Level>
-            value={level}
-            onChange={setLevel}
-            options={[
-              { id: "all", label: t("services.journalView.all") },
-              { id: "warnings", label: t("services.journalView.warnings") },
-              { id: "errors", label: t("services.journalView.errors") },
-            ]}
-          />
-        </View>
+      <ActionRow fit>
         <Button
-          size="sm"
-          variant={following ? "default" : "outline"}
+          variant={following ? "normal" : "primary"}
           onPress={following ? stop : start}
         >
           {following
             ? t("services.journalView.stop")
             : t("services.journalView.follow")}
         </Button>
-      </View>
-      {unit ? (
-        <Text className="px-3 pt-2 text-[11px] text-muted-foreground">
-          {unit}
-        </Text>
+        <Segmented<Level>
+          value={level}
+          onChange={setLevel}
+          accessibilityLabel={t("services.journalView.level")}
+          className="flex-1"
+          options={[
+            { value: "all", label: t("services.journalView.all") },
+            { value: "warnings", label: t("services.journalView.warnings") },
+            { value: "errors", label: t("services.journalView.errors") },
+          ]}
+        />
+      </ActionRow>
+      {following ? (
+        <Notice busy>{unit ?? t("services.journalView.following")}</Notice>
+      ) : unit ? (
+        <Notice>{unit}</Notice>
       ) : null}
-      {error ? (
-        <Text className="px-3 pt-2 text-[11px] text-destructive-text">
-          {error}
-        </Text>
-      ) : null}
+      {error ? <Notice tone="error">{error}</Notice> : null}
       {entries === null ? (
-        <View className="flex-1 items-center justify-center">
-          <ActivityIndicator color={color("accent-brand")} />
-        </View>
+        <LoadingState className="flex-1" />
       ) : entries.length === 0 && !error ? (
         <EmptyState
-          icon={ScrollText}
+          icon={LogIcon}
           title={t("services.journalView.nothingLogged")}
           hint={t("services.journalView.tryAnotherLevel")}
         />
       ) : (
         <ScrollView
           ref={scrollRef}
-          contentContainerStyle={{ padding: 12, gap: 2, paddingBottom: 24 }}
+          contentContainerClassName="p-3"
+          contentContainerStyle={{ paddingBottom: bottom + SPACE[3] }}
           onContentSizeChange={() =>
             following && scrollRef.current?.scrollToEnd({ animated: false })
           }
@@ -173,8 +174,8 @@ export function JournalView({
             <Text
               key={`${e.time}-${i}`}
               selectable
-              className="text-[11px]"
-              style={{ fontFamily: MONO_FONT, color: tone(e.priority) }}
+              className={`text-small ${e.priority <= 3 ? "text-error" : e.priority === 4 ? "text-warn" : "text-fg-dim"}`}
+              style={{ fontFamily: MONO_FONT }}
             >
               {timeOf(e.time)} {e.ident || e.unit}: {e.message}
             </Text>

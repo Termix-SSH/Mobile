@@ -1,6 +1,6 @@
-import { Pressable, View } from "react-native";
+import { View } from "react-native";
 import type { SSHHost } from "@/types";
-import { Button, Checkbox, Sheet, Text } from "@/ui";
+import { LongRows, Button, Checkbox, ListRow, Sheet } from "@/ui";
 import { t } from "@/i18n";
 
 /** Pick any number of hosts. The caller owns the selection. */
@@ -34,7 +34,7 @@ export function HostPicker({
       footer={
         <View className="flex-row gap-2">
           <Button
-            variant="muted"
+            variant="normal"
             className="flex-1"
             onPress={() =>
               onChange(
@@ -54,30 +54,22 @@ export function HostPicker({
         </View>
       }
     >
-      {hosts.map((host) => (
-        <Pressable
-          key={host.id}
-          onPress={() => toggle(host.id)}
-          accessibilityRole="checkbox"
-          accessibilityState={{ checked: selected.has(host.id) }}
-          className="min-h-12 flex-row items-center gap-3 border-b border-border/40 px-4 py-3"
-        >
-          <Checkbox
-            checked={selected.has(host.id)}
-            onChange={() => toggle(host.id)}
-            accessibilityLabel={host.name || host.ip}
+      <LongRows items={hosts}>
+        {(host) => (
+          <ListRow
+            title={host.name || host.ip}
+            meta={`${host.username ? `${host.username}@` : ""}${host.ip}:${host.port}`}
+            leading={
+              <Checkbox
+                checked={selected.has(host.id)}
+                onChange={() => toggle(host.id)}
+                accessibilityLabel={host.name || host.ip}
+              />
+            }
+            onPress={() => toggle(host.id)}
           />
-          <View className="min-w-0 flex-1">
-            <Text weight="medium" className="text-row text-foreground">
-              {host.name || host.ip}
-            </Text>
-            <Text className="text-meta text-muted-foreground">
-              {host.username ? `${host.username}@` : ""}
-              {host.ip}:{host.port}
-            </Text>
-          </View>
-        </Pressable>
-      ))}
+        )}
+      </LongRows>
     </Sheet>
   );
 }

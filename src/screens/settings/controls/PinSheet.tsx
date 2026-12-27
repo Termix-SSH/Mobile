@@ -1,9 +1,11 @@
 import { useEffect, useState } from "react";
 import { View } from "react-native";
-import { Lock } from "lucide-react-native";
+import { LockIcon } from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { PinPad, PIN_LENGTH, Sheet, SheetBody, Text } from "@/ui";
 import { t } from "@/i18n";
+import { toast } from "@/utils/toast";
+import { toUserMessage } from "@/core/errors";
 
 /**
  * Asks for a PIN on the number pad. `onSubmit` returns true when the PIN was
@@ -46,16 +48,28 @@ export function PinSheet({
   useEffect(() => {
     if (pin.length !== PIN_LENGTH) return;
     let live = true;
-    onSubmit(pin).then((ok) => {
-      if (!live || ok) return;
-      setError(true);
-      setTimeout(() => {
-        setPin("");
-        setError(false);
-      }, 500);
-    });
+    let shake: ReturnType<typeof setTimeout> | undefined;
+    onSubmit(pin)
+      .catch((e) => {
+        toast.error(
+          toUserMessage(
+            e,
+            t("settings.controls.securityControls.couldNotChangeThePin"),
+          ),
+        );
+        return false;
+      })
+      .then((ok) => {
+        if (!live || ok) return;
+        setError(true);
+        shake = setTimeout(() => {
+          setPin("");
+          setError(false);
+        }, 500);
+      });
     return () => {
       live = false;
+      clearTimeout(shake);
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [pin]);
@@ -72,10 +86,10 @@ export function PinSheet({
             })
           : description
       }
-      icon={<Lock size={15} color={color("accent-brand")} />}
+      icon={<LockIcon color={color("accent")} />}
     >
       <SheetBody>
-        <View className="items-center py-4">
+        <View className="items-center gap-4 py-4">
           <PinPad
             value={pin}
             onChange={setPin}
@@ -83,7 +97,7 @@ export function PinSheet({
             disabled={waitMs > 0}
             onBiometric={onBiometric}
           />
-          <Text className="mt-4 text-meta text-muted-foreground">
+          <Text className="text-small text-fg-dim">
             {t("settings.controls.pinSheet.digits", { PIN_LENGTH })}
           </Text>
         </View>

@@ -46,7 +46,9 @@ export async function biometricName(): Promise<string> {
     LocalAuthentication.AuthenticationType.FACIAL_RECOGNITION,
   );
   if (Platform.OS === "ios") return face ? "Face ID" : "Touch ID";
-  return face ? t("accounts.savedLogin.faceUnlock") : "fingerprint";
+  return face
+    ? t("accounts.savedLogin.faceUnlock")
+    : t("accounts.savedLogin.fingerprint");
 }
 
 /** Ask once per server after a password sign in, unless one is saved. */

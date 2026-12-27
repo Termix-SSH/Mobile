@@ -23,6 +23,7 @@ import {
   unlockedDeviceKey,
 } from "@/core/db/keys";
 import { keyVault } from "@/core/lock/vault-store";
+import { APP_LOCK_ENABLED_KEY } from "@/core/lock/keys";
 import { DEVICE_ONLY } from "@/core/storage/kv";
 import {
   DEFAULT_LOCK_DELAY_MS,
@@ -48,7 +49,7 @@ import { t as tr } from "@/i18n";
  * the when-to-lock rules live in `core/lock/machine`.
  */
 
-export const APP_LOCK_ENABLED_KEY = "appLockEnabled";
+export { APP_LOCK_ENABLED_KEY };
 export const APP_LOCK_DELAY_KEY = "appLockDelayMs";
 export const APP_LOCK_HIDE_KEY = "appLockHideInSwitcher";
 const ENABLED_KEY = APP_LOCK_ENABLED_KEY;
@@ -60,6 +61,12 @@ const UNLOCK_PROMPT = tr("contexts.appLockContext.unlockTermix");
 interface AppLockContextValue {
   enabled: boolean;
   locked: boolean;
+  /**
+   * In front and not locked. Whether to lock is only known once the app is
+   * back in front, so work asked from outside has to wait for this and not
+   * just for `locked` to be false.
+   */
+  open: boolean;
   hasBiometrics: boolean;
   /** Goes up each time the user comes back while locked. */
   resumes: number;
@@ -364,6 +371,7 @@ export function AppLockProvider({ children }: { children: React.ReactNode }) {
     () => ({
       enabled: state.enabled,
       locked: state.locked,
+      open: ready && state.app === "active" && !isLocked,
       hasBiometrics,
       resumes: state.resumes,
       covered: shouldCover(state, hideInSwitcher),
@@ -381,6 +389,8 @@ export function AppLockProvider({ children }: { children: React.ReactNode }) {
       changePin,
     }),
     [
+      ready,
+      isLocked,
       state,
       hasBiometrics,
       hideInSwitcher,

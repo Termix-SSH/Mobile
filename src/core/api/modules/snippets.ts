@@ -102,22 +102,6 @@ export function createSnippetsApi(c: AccountClient) {
     }
   }
 
-  async function updateSnippetFolderMetadata(
-    folderName: string,
-    metadata: { color?: string; icon?: string },
-  ): Promise<any> {
-    try {
-      const response = await c.http.auth.put(
-        `/snippets/folders/${encodeURIComponent(folderName)}/metadata`,
-        metadata,
-      );
-      return response.data;
-    } catch (error) {
-      c.fail(error, "update snippet folder metadata");
-      throw error;
-    }
-  }
-
   async function renameSnippetFolder(
     oldName: string,
     newName: string,
@@ -157,10 +141,7 @@ export function createSnippetsApi(c: AccountClient) {
     reorderSnippets,
     getSnippetFolders,
     createSnippetFolder,
-    updateSnippetFolderMetadata,
     renameSnippetFolder,
     deleteSnippetFolder,
   };
 }
-
-export type SnippetsApi = ReturnType<typeof createSnippetsApi>;

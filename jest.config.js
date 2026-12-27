@@ -5,8 +5,8 @@ module.exports = {
   setupFiles: ["<rootDir>/tests/setup.ts"],
   moduleNameMapper: {
     // Jest does not transform the .mjs build Metro uses.
-    "^lucide-react-native$":
-      "<rootDir>/node_modules/lucide-react-native/dist/cjs/lucide-react-native.js",
+    "^lucide-react-native/icons/(.*)$":
+      "<rootDir>/node_modules/lucide-react-native/dist/cjs/icons/$1.js",
     "^@/modules/(.*)$": "<rootDir>/modules/$1",
     "^@/assets/(.*)$": "<rootDir>/assets/$1",
     "^@/(.*)$": "<rootDir>/src/$1",

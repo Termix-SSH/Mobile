@@ -27,9 +27,11 @@ const mockRecordMouse = `
 jest.mock("@/features/remote-desktop/loadGuacamoleAssets", () => ({
   loadGuacamoleAssets: async () => mockGuacamoleJs + mockRecordMouse,
 }));
+jest.mock("@/contexts/KeyboardContext", () => ({
+  useKeyboard: () => ({ keyboardHeight: 0, isKeyboardVisible: false }),
+}));
 jest.mock("@/contexts/ThemeContext", () => ({
   useThemeColor: () => () => "#000000",
-  useUiColors: () => ({}),
   useTheme: () => ({ isDark: true }),
 }));
 jest.mock("react-native-safe-area-context", () => ({

@@ -1,17 +1,17 @@
 import { useEffect, useState } from "react";
 import { router } from "expo-router";
-import { ExternalLink } from "lucide-react-native";
+import { LinkExternalIcon } from "@/ui/icons";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { useClient } from "@/core/accounts";
 import type { HomeCardProps } from "@/core/features/types";
 import { HomeCard } from "@/screens/home/HomeCard";
-import { ListRow, Text } from "@/ui";
+import { ListRow } from "@/ui";
 import { cachedItems, type HomepageItem } from "./api";
 import { widgetType } from "./widgets";
 import { t } from "@/i18n";
 
 export const PLUGIN_ID = "homepage";
-/** The instance key of the plugin's own service links. */
+/** The instance key of the Homepage's own service links. */
 export const LINKS_INSTANCE = "links";
 
 const LINKS_ITEM: HomepageItem = {
@@ -45,7 +45,7 @@ export function HomepageCard({
   useEffect(() => {
     if (!client || links) return;
     let live = true;
-    cachedItems(client, refreshKey > 0)
+    cachedItems(client, refreshKey)
       .then((items) => {
         if (live) setItem(items.find((i) => String(i.id) === instance) ?? null);
       })
@@ -65,7 +65,7 @@ export function HomepageCard({
     <HomeCard
       title={item.title || type.label}
       icon={type.icon}
-      action={Widget ? undefined : "Open"}
+      action={Widget ? undefined : t("homepage.homepageCard.open")}
       onAction={Widget ? undefined : () => openHomepage(accountId)}
     >
       {Widget ? (
@@ -78,12 +78,8 @@ export function HomepageCard({
       ) : (
         <ListRow
           title={t("homepage.homepageCard.openInHomepage")}
-          meta={
-            <Text className="text-meta text-muted-foreground">
-              {t("homepage.homepageCard.thisWidgetOnlyShowsOn")}
-            </Text>
-          }
-          icon={<ExternalLink size={16} color={color("muted-foreground")} />}
+          meta={t("homepage.homepageCard.thisWidgetOnlyShowsOn")}
+          icon={<LinkExternalIcon size={16} color={color("fg-dim")} />}
           onPress={() => openHomepage(accountId)}
         />
       )}

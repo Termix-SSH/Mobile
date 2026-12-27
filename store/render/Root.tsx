@@ -1,4 +1,5 @@
 import { Composition, Still } from "remotion";
+import { ACCENT } from "../devices";
 import { Banner, type BannerProps } from "./Banner";
 import { Preview, type PreviewProps } from "./Preview";
 import { Slide, type SlideProps } from "./Slide";
@@ -13,7 +14,7 @@ const sampleSlide: SlideProps = {
   shots: [],
   kind: "phone",
   theme: "dark",
-  accent: "#f59145",
+  accent: ACCENT,
   logo: true,
 };
 
@@ -35,7 +36,7 @@ const sampleBanner: BannerProps = {
     crop: { top: 136, bottom: 63 },
   },
   theme: "dark",
-  accent: "#f59145",
+  accent: ACCENT,
 };
 
 const samplePreview: PreviewProps = {
@@ -50,7 +51,7 @@ const samplePreview: PreviewProps = {
   duration: 25,
   captions: [],
   theme: "dark",
-  accent: "#f59145",
+  accent: ACCENT,
   music: true,
 };
 

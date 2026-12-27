@@ -67,6 +67,21 @@ describe("AppLockProvider", () => {
     off();
   });
 
+  it("is not open while it is away, even before it locks", async () => {
+    const { result } = await setup();
+    await send("active");
+    expect(result.current.open).toBe(false);
+    await act(async () => {
+      await result.current.unlockWithBiometrics();
+    });
+    await send("active");
+    expect(result.current.open).toBe(true);
+    await send("background");
+    // Whether to lock is decided on the way back.
+    expect(result.current.locked).toBe(false);
+    expect(result.current.open).toBe(false);
+  });
+
   it("marks the app locked and runs unlock hooks once on unlock", async () => {
     const unlock = jest.fn();
     const off = onAppUnlocked(unlock);

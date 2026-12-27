@@ -1,7 +1,7 @@
 import { t } from "@/i18n";
 
-// Copied from Plugin-Snippets src/shared/variables.ts so snippets resolve the
-// same way on the phone. Keep the two in step.
+// The host variables and inputs of core's src/types/snippets/variables.ts. The
+// phone leaves {{host.field.x}} and saved secrets ({{NAME}}) as written.
 
 export interface SnippetInput {
   key: string;

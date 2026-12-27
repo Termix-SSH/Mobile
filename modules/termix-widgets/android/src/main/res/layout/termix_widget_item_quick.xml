@@ -32,10 +32,9 @@
       android:layout_weight="1"
       android:maxLines="1"
       android:ellipsize="end"
-      android:textColor="@color/termix_widget_text_primary"
+      android:textColor="@color/termix_widget_fg"
       android:textSize="11sp"
-      android:textStyle="bold"
-      android:fontFamily="monospace" />
+      android:textStyle="bold" />
 
     <ImageView
       android:id="@+id/termix_item_pin"
@@ -54,7 +53,7 @@
     android:layout_marginTop="3dp"
     android:maxLines="1"
     android:ellipsize="middle"
-    android:textColor="@color/termix_widget_text_tertiary"
+    android:textColor="@color/termix_widget_dim"
     android:textSize="9sp"
     android:fontFamily="monospace" />
 </LinearLayout>

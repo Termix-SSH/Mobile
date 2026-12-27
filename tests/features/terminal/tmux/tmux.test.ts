@@ -11,9 +11,14 @@ import {
 import { sessionDetail } from "@/features/terminal/tmux/TmuxSheets";
 
 test("the plan matches the web terminal's", () => {
-  expect(planTmuxAttach(0)).toBe("create");
-  expect(planTmuxAttach(1)).toBe("attach");
-  expect(planTmuxAttach(3)).toBe("pick");
+  const idle = { attached: 0 };
+  const open = { attached: 1 };
+  expect(planTmuxAttach([])).toBe("create");
+  expect(planTmuxAttach([idle])).toBe("attach");
+  expect(planTmuxAttach([open])).toBe("pick");
+  expect(planTmuxAttach([idle, idle, idle])).toBe("pick");
+  expect(planTmuxAttach([idle], true)).toBe("pick");
+  expect(planTmuxAttach([], true)).toBe("create");
 });
 
 test("sessions and windows parse from tmux's format output", () => {

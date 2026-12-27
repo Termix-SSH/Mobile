@@ -1,4 +1,4 @@
-import { ShieldCheck } from "lucide-react-native";
+import { ShieldCheckIcon } from "@/ui/icons";
 import type { FeatureDef } from "@/core/features/types";
 import { t } from "@/i18n";
 
@@ -12,7 +12,7 @@ export const totpFeature: FeatureDef = {
     {
       id: "totp",
       label: t("totp.register.twoFactorAuthentication"),
-      icon: ShieldCheck,
+      icon: ShieldCheckIcon,
       order: 10,
       href: "/tabs/settings/TwoFactorAuth",
       section: "security",

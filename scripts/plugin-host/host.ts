@@ -28,6 +28,7 @@ import { installImportMap, isLinkError } from "./shared";
 import { watchGestures } from "./gestures";
 import { applyFold } from "./fold";
 import { createReceiver } from "./receive";
+import { waitForView, withPanels } from "./views";
 
 type Win = typeof window & {
   __termixFrameBoot?: FrameBoot;
@@ -142,7 +143,10 @@ async function boot() {
     frame = await startPluginFrame({
       root,
       summary: data.summary as never,
-      module,
+      module: {
+        ...module,
+        activate: (app: never) => module.activate(withPanels(app)),
+      },
       view: data.view,
       theme: data.theme,
       locales: data.locales,
@@ -162,9 +166,13 @@ async function boot() {
     return;
   }
 
-  const views = frame.views();
   const special = data.view.view === PROBE_VIEW || data.view.view === PART_VIEW;
-  if (!special && ![...views.tabs, ...views.panels].includes(data.view.view)) {
+  const registered = () => {
+    const { tabs, panels } = frame.views();
+    return [...tabs, ...panels].includes(data.view.view);
+  };
+  const found = special ? "there" : await waitForView(registered);
+  if (found === "missing") {
     post({
       t: "failed",
       reason: "view",
@@ -172,7 +180,9 @@ async function boot() {
     });
     return;
   }
-  post({ t: "loaded", ...views });
+  // It drew nothing while the view was missing.
+  if (found === "late") frame.setView(data.view);
+  post({ t: "loaded", ...frame.views() });
 
   receiver.start(frame);
 

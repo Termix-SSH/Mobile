@@ -1,0 +1,38 @@
+# Open a VNC host straight from the phone and see its picture. The runner
+# checks the screenshot for the test server's colors.
+appId: com.karmaa.termix
+onFlowStart:
+  - startRecording: video
+onFlowComplete:
+  - stopRecording
+---
+- runFlow: common/first-run.yaml
+- tapOn: "Add host"
+- tapOn:
+    id: "host-name"
+- inputText: "Screen box"
+- tapOn:
+    id: "host-address"
+- inputText: ${SSH_HOST}
+- runFlow: common/hide-keyboard.yaml
+# The switches, not their names: iOS rows do not pass a tap on.
+# Top one first, so the second is still on screen under it.
+- scrollUntilVisible:
+    element:
+      id: "toggle-enableSsh"
+    centerElement: true
+- tapOn:
+    id: "toggle-enableSsh"
+- tapOn:
+    id: "toggle-enableVnc"
+- tapOn: "Save and connect"
+- extendedWaitUntil:
+    visible:
+      id: "native-remote-desktop"
+    timeout: 60000
+# Give the first frame a moment to draw.
+- extendedWaitUntil:
+    visible: "No such text"
+    timeout: 5000
+    optional: true
+- takeScreenshot: vnc

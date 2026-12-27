@@ -1,6 +1,4 @@
-import { KeyRound } from "lucide-react-native";
 import { Sheet, SheetRow } from "@/ui";
-import { useThemeColor } from "@/contexts/ThemeContext";
 import { deviceWord } from "@/utils/device-word";
 import { t } from "@/i18n";
 
@@ -16,7 +14,6 @@ export function PasswordFillSheet({
   hostName: string;
   onChoose: (choice: FillChoice) => void;
 }) {
-  const color = useThemeColor();
   return (
     <Sheet
       visible={ask !== null}
@@ -27,7 +24,6 @@ export function PasswordFillSheet({
           ? t("terminal.passwordFillSheet.asksForTheSudoPassword", { hostName })
           : t("terminal.passwordFillSheet.asksForAPassword", { hostName })
       }
-      icon={<KeyRound size={16} color={color("accent-brand")} />}
     >
       <SheetRow
         label={t("terminal.passwordFillSheet.fillPassword")}

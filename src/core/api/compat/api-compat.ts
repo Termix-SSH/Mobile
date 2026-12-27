@@ -125,6 +125,9 @@ export function flattenPluginSettings<T extends Record<string, any>>(
   const files = settings["file-manager"];
   set("enableFileManager", files ? files.enableFileManager !== false : false);
   set("defaultPath", (files?.defaultPath as string) || "/");
+  for (const key of FILE_SWITCHES) {
+    if (files?.[key] !== undefined) set(key, Boolean(files[key]));
+  }
   set("showFilesPanel", files ? files.showPanel !== false : true);
 
   const docker = settings.docker;
@@ -175,6 +178,9 @@ export function flattenPluginSettings<T extends Record<string, any>>(
   return out as T;
 }
 
+/** FTP, WebDAV and SMB, which 27.1+ keeps with the file manager's settings. */
+const FILE_SWITCHES = ["enableFtp", "enableWebdav", "enableSmb"] as const;
+
 /** The per plugin host settings a host form save writes on 2.9. */
 export function buildPluginHostSettings(
   data: Record<string, any>,
@@ -209,6 +215,10 @@ export function buildPluginHostSettings(
     },
     "wake-on-lan": { macAddress: data.macAddress?.trim() || "" },
   };
+  // Left out by a form that can't show them, so the saved ones stay.
+  for (const key of FILE_SWITCHES) {
+    if (data[key] !== undefined) out["file-manager"][key] = Boolean(data[key]);
+  }
   // Only set when the form picked one, so other saves keep the saved profile.
   if (data.vaultProfileId !== undefined) {
     out.vault = { profileId: data.vaultProfileId };

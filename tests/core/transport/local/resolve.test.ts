@@ -172,7 +172,7 @@ test("a secret reference in a login is refused", () => {
   const p = profile({
     host: { ...profile().host, password: "op://V/I/password" } as any,
   });
-  expect(() => resolveLogin(p, typed)).toThrow(/Secret Sources/);
+  expect(() => resolveLogin(p, typed)).toThrow(/secret manager/);
 });
 
 test("proxies map every chain type and the single proxy", () => {

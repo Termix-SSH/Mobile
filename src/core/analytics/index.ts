@@ -3,10 +3,10 @@ import { resetInstallId, setConsent } from "./consent";
 import { maybeSendReport } from "./report";
 import { clearUsage } from "./usage";
 
-export { useConsent, loadConsent } from "./consent";
+export { useConsent } from "./consent";
 export { buildReport } from "./report";
 export { trackTabOpened } from "./track";
-export { recordConnect, noteSessions } from "./usage";
+export { noteSessions } from "./usage";
 
 /** The answer to the first-run question, or the Settings switch. */
 export async function answerConsent(on: boolean): Promise<void> {

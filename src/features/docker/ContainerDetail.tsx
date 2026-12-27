@@ -1,34 +1,51 @@
-import { useCallback, useState } from "react";
-import { ScreenHeader } from "@/components/Screen";
-import { View, ScrollView, Pressable, ActivityIndicator } from "react-native";
+import { useCallback, useEffect, useState } from "react";
+import { ScrollView, View } from "react-native";
 import * as Clipboard from "expo-clipboard";
-import { Copy, Play, Square, RotateCcw, Trash2 } from "lucide-react-native";
+import {
+  CopyIcon,
+  PlayIcon,
+  SquareIcon,
+  SyncIcon,
+  TrashIcon,
+} from "@/ui/icons";
+import { ScreenHeader } from "@/components/Screen";
 import { DockerContainer, DockerContainerAction } from "@/types";
-import { Text, Badge, Tabs } from "@/ui";
-import { useThemeColor } from "@/contexts/ThemeContext";
+import {
+  ActionRow,
+  Badge,
+  Button,
+  DetailRow,
+  EmptyState,
+  LoadingState,
+  Meter,
+  SectionCard,
+  Surface,
+  Tabs,
+  Text,
+} from "@/ui";
+import { useRowBox } from "@/ui/row";
 import { MONO_FONT } from "@/constants/fonts";
 import { toast } from "@/utils/toast";
 import { usePoll } from "@/core/exec";
+import { cleanName, isRunning, stateLabel } from "./container";
 import { DockerConsole } from "./DockerConsole";
 import type { DockerContainerStats } from "@/types";
 import type { DockerBackend } from "./backend/types";
+import { containerFacts, type ContainerFacts, type Fact } from "./details";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
-type DetailTab = "logs" | "stats" | "console";
+type DetailTab = "logs" | "stats" | "console" | "details";
 
-function isRunning(c: DockerContainer): boolean {
-  return /^up|running/i.test(c.state || c.status || "");
-}
-function cleanName(name: string): string {
-  return name.startsWith("/") ? name.slice(1) : name;
-}
-const errorText = (e: unknown, fallback: string) =>
-  e instanceof Error && e.message ? e.message : fallback;
+/** "12.5%" as 12.5, or null. */
+const percentOf = (text: string | undefined): number | null => {
+  const n = parseFloat(text ?? "");
+  return Number.isFinite(n) ? n : null;
+};
 
 /**
- * Full-frame container detail: header with quick actions + a Logs / Stats /
- * Console tab strip. Logs poll; Stats poll (every 2s while running); Console is
- * an interactive shell in the container.
+ * One container: what can be done with it, then its logs, stats and console.
+ * Logs poll, stats poll every 2s while it runs, the console is a shell in it.
  */
 export function ContainerDetail({
   backend,
@@ -42,53 +59,72 @@ export function ContainerDetail({
   /** Resolves true when the action ran. */
   onAction: (c: DockerContainer, a: DockerContainerAction) => Promise<boolean>;
 }) {
-  const color = useThemeColor();
   const [tab, setTab] = useState<DetailTab>("logs");
+  const [busy, setBusy] = useState<DockerContainerAction | null>(null);
   const running = isRunning(container);
 
+  const act = async (action: DockerContainerAction) => {
+    setBusy(action);
+    try {
+      return await onAction(container, action);
+    } finally {
+      setBusy(null);
+    }
+  };
+
   return (
-    <View className="flex-1 bg-background">
+    <Surface className="flex-1">
       <ScreenHeader
         title={cleanName(container.name)}
         subtitle={container.image}
         onBack={onBack}
-        headerRight={
-          <Badge variant={running ? "success" : "muted"}>
-            {running ? "running" : container.state || "stopped"}
+        status={
+          <Badge variant={running ? "ok" : "neutral"}>
+            {stateLabel(container)}
           </Badge>
         }
       />
 
-      {/* Quick actions */}
-      <View className="flex-row gap-1.5 border-b border-border px-3 py-2">
+      <ActionRow>
         {running ? (
-          <ActionChip
-            icon={<Square size={13} color={color("foreground")} />}
-            label={t("docker.containerDetail.stop")}
-            onPress={() => onAction(container, "stop")}
-          />
+          <Button
+            variant="normal"
+            icon={<SquareIcon />}
+            loading={busy === "stop"}
+            disabled={!!busy}
+            onPress={() => void act("stop")}
+          >
+            {t("docker.containerDetail.stop")}
+          </Button>
         ) : (
-          <ActionChip
-            icon={<Play size={13} color={color("accent-brand")} />}
-            label={t("docker.containerDetail.start")}
-            accent
-            onPress={() => onAction(container, "start")}
-          />
+          <Button
+            icon={<PlayIcon />}
+            loading={busy === "start"}
+            disabled={!!busy}
+            onPress={() => void act("start")}
+          >
+            {t("docker.containerDetail.start")}
+          </Button>
         )}
-        <ActionChip
-          icon={<RotateCcw size={13} color={color("foreground")} />}
-          label={t("docker.containerDetail.restart")}
-          onPress={() => onAction(container, "restart")}
-        />
-        <ActionChip
-          icon={<Trash2 size={13} color={color("destructive")} />}
-          label={t("docker.containerDetail.remove")}
-          destructive
-          onPress={() => {
-            void onAction(container, "remove").then((ok) => ok && onBack());
-          }}
-        />
-      </View>
+        <Button
+          variant="normal"
+          icon={<SyncIcon />}
+          loading={busy === "restart"}
+          disabled={!!busy}
+          onPress={() => void act("restart")}
+        >
+          {t("docker.containerDetail.restart")}
+        </Button>
+        <Button
+          variant="danger"
+          icon={<TrashIcon />}
+          loading={busy === "remove"}
+          disabled={!!busy}
+          onPress={() => void act("remove").then((ok) => ok && onBack())}
+        >
+          {t("docker.containerDetail.remove")}
+        </Button>
+      </ActionRow>
 
       <Tabs<DetailTab>
         value={tab}
@@ -97,15 +133,21 @@ export function ContainerDetail({
           { id: "logs", label: t("docker.containerDetail.logs") },
           { id: "stats", label: t("docker.containerDetail.stats") },
           { id: "console", label: t("docker.containerDetail.console") },
+          { id: "details", label: t("docker.containerDetail.details") },
         ]}
       />
 
-      {/* Tab content */}
       <View className="flex-1">
         {tab === "logs" ? (
           <LogsTab backend={backend} container={container} />
         ) : tab === "stats" ? (
           <StatsTab backend={backend} container={container} running={running} />
+        ) : tab === "details" ? (
+          <DetailsTab
+            key={container.state}
+            backend={backend}
+            container={container}
+          />
         ) : (
           <DockerConsole
             target={backend.console()}
@@ -114,41 +156,7 @@ export function ContainerDetail({
           />
         )}
       </View>
-    </View>
-  );
-}
-
-function ActionChip({
-  icon,
-  label,
-  onPress,
-  accent,
-  destructive,
-}: {
-  icon: React.ReactNode;
-  label: string;
-  onPress: () => void;
-  accent?: boolean;
-  destructive?: boolean;
-}) {
-  return (
-    <Pressable
-      onPress={onPress}
-      className={`flex-row items-center gap-1 border px-2.5 py-1.5 active:opacity-80 ${
-        accent
-          ? "border-accent-brand/40 bg-accent-brand/10"
-          : destructive
-            ? "border-destructive/40"
-            : "border-border"
-      }`}
-    >
-      {icon}
-      <Text
-        className={`text-[11px] ${accent ? "text-accent-text" : destructive ? "text-destructive-text" : "text-muted-foreground"}`}
-      >
-        {label}
-      </Text>
-    </Pressable>
+    </Surface>
   );
 }
 
@@ -159,7 +167,6 @@ function LogsTab({
   backend: DockerBackend;
   container: DockerContainer;
 }) {
-  const color = useThemeColor();
   const [logs, setLogs] = useState<string>("");
   const [loading, setLoading] = useState(true);
 
@@ -170,7 +177,9 @@ function LogsTab({
         setLogs(text || t("docker.containerDetail.noOutput"));
       } catch (e) {
         if (!signal.aborted)
-          setLogs(errorText(e, t("docker.containerDetail.failedToLoadLogs")));
+          setLogs(
+            toUserMessage(e, t("docker.containerDetail.failedToLoadLogs")),
+          );
       } finally {
         setLoading(false);
       }
@@ -185,31 +194,19 @@ function LogsTab({
     toast.success(t("docker.containerDetail.logsCopied"));
   };
 
-  if (loading) {
-    return (
-      <View className="flex-1 items-center justify-center">
-        <ActivityIndicator color={color("accent-brand")} />
-      </View>
-    );
-  }
+  if (loading) return <LoadingState className="flex-1" />;
 
   return (
     <View className="flex-1">
-      <View className="flex-row justify-end border-b border-border px-3 py-1.5">
-        <Pressable
-          onPress={copy}
-          hitSlop={6}
-          className="flex-row items-center gap-1"
-        >
-          <Copy size={13} color={color("muted-foreground")} />
-          <Text className="text-[11px] text-muted-foreground">
-            {t("docker.containerDetail.copy")}
-          </Text>
-        </Pressable>
-      </View>
-      <ScrollView contentContainerStyle={{ padding: 12 }}>
+      <ActionRow>
+        <Button variant="ghost" icon={<CopyIcon />} onPress={() => void copy()}>
+          {t("docker.containerDetail.copy")}
+        </Button>
+      </ActionRow>
+      <ScrollView contentContainerClassName="p-3">
         <Text
-          className="text-[11px] text-muted-foreground"
+          selectable
+          className="text-small text-fg-dim"
           style={{ fontFamily: MONO_FONT }}
         >
           {logs}
@@ -228,7 +225,6 @@ function StatsTab({
   container: DockerContainer;
   running: boolean;
 }) {
-  const color = useThemeColor();
   const [stats, setStats] = useState<DockerContainerStats | null>(null);
   const [error, setError] = useState<string>("");
 
@@ -240,7 +236,9 @@ function StatsTab({
         setError("");
       } catch (e) {
         if (!signal.aborted)
-          setError(errorText(e, t("docker.containerDetail.failedToLoadStats")));
+          setError(
+            toUserMessage(e, t("docker.containerDetail.failedToLoadStats")),
+          );
       }
     },
     [backend, container.id, running],
@@ -250,73 +248,132 @@ function StatsTab({
 
   if (!running) {
     return (
-      <View className="flex-1 items-center justify-center px-8">
-        <Text className="text-center text-sm text-muted-foreground">
-          {t("docker.containerDetail.containerIsNotRunningNo")}
-        </Text>
-      </View>
+      <EmptyState
+        className="flex-1"
+        title={t("docker.containerDetail.containerIsNotRunningNo")}
+      />
     );
   }
-
-  if (error) {
-    return (
-      <View className="flex-1 items-center justify-center px-8">
-        <Text className="text-center text-sm text-destructive-text">
-          {error}
-        </Text>
-      </View>
-    );
-  }
-
-  if (!stats) {
-    return (
-      <View className="flex-1 items-center justify-center">
-        <ActivityIndicator color={color("accent-brand")} />
-      </View>
-    );
-  }
+  if (error) return <EmptyState className="flex-1" title={error} />;
+  if (!stats) return <LoadingState className="flex-1" />;
 
   return (
-    <ScrollView contentContainerStyle={{ padding: 12, gap: 10 }}>
-      <StatCard label={t("docker.containerDetail.cpu")} value={stats.cpu} />
-      <StatCard
-        label={t("docker.containerDetail.memory")}
-        value={`${stats.memoryUsed} / ${stats.memoryLimit}`}
-        sub={stats.memoryPercent}
-      />
-      <StatCard
-        label={t("docker.containerDetail.networkIO")}
-        value={`↓ ${stats.netInput}   ↑ ${stats.netOutput}`}
-      />
-      <StatCard
-        label={t("docker.containerDetail.blockIO")}
-        value={`R ${stats.blockRead}   W ${stats.blockWrite}`}
-      />
-      <StatCard label={t("docker.containerDetail.pids")} value={stats.pids} />
+    <ScrollView contentContainerClassName="gap-3 p-3">
+      <SectionCard title={container.name} bodyClassName="gap-3 p-3">
+        <Meter
+          label={t("docker.containerDetail.cpu")}
+          percent={percentOf(stats.cpu)}
+          value={stats.cpu}
+        />
+        <Meter
+          label={t("docker.containerDetail.memory")}
+          percent={percentOf(stats.memoryPercent)}
+          value={`${stats.memoryUsed} / ${stats.memoryLimit}`}
+        />
+      </SectionCard>
+      <SectionCard title={t("docker.containerDetail.io")}>
+        <DetailRow
+          label={t("docker.containerDetail.networkIO")}
+          value={`↓ ${stats.netInput}   ↑ ${stats.netOutput}`}
+        />
+        <DetailRow
+          label={t("docker.containerDetail.blockIO")}
+          value={`R ${stats.blockRead}   W ${stats.blockWrite}`}
+        />
+        <DetailRow
+          label={t("docker.containerDetail.pids")}
+          value={String(stats.pids)}
+          last
+        />
+      </SectionCard>
     </ScrollView>
   );
 }
 
-function StatCard({
-  label,
-  value,
-  sub,
-}: {
-  label: string;
-  value: string;
-  sub?: string;
-}) {
+/** A name with its value under it, for paths and labels too long for one line. */
+function LongRow({ label, value, last }: Fact & { last: boolean }) {
+  const box = useRowBox(last);
   return (
-    <View className="border border-border bg-card px-3 py-3">
-      <Text className="text-[10px] uppercase tracking-[1px] text-muted-foreground">
+    <View className={box}>
+      <Text selectable className="text-small text-fg-dim">
         {label}
       </Text>
-      <Text weight="bold" className="mt-0.5 text-base text-foreground">
-        {value}
+      <Text selectable className="text-small" style={{ fontFamily: MONO_FONT }}>
+        {value || "-"}
       </Text>
-      {sub ? (
-        <Text className="mt-0.5 text-[11px] text-muted-foreground">{sub}</Text>
-      ) : null}
     </View>
+  );
+}
+
+function DetailsTab({
+  backend,
+  container,
+}: {
+  backend: DockerBackend;
+  container: DockerContainer;
+}) {
+  const [facts, setFacts] = useState<ContainerFacts | null>(null);
+  const [error, setError] = useState("");
+  const [showEnv, setShowEnv] = useState(false);
+
+  useEffect(() => {
+    let cancelled = false;
+    backend
+      .details(container.id)
+      .then((found) => {
+        if (!cancelled) setFacts(containerFacts(found));
+      })
+      .catch((e) => {
+        if (!cancelled)
+          setError(
+            toUserMessage(e, t("docker.containerDetail.failedToLoadDetails")),
+          );
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [backend, container.id]);
+
+  if (error) return <EmptyState className="flex-1" title={error} />;
+  if (!facts) return <LoadingState className="flex-1" />;
+
+  const card = (
+    title: string,
+    rows: Fact[],
+    long: boolean,
+    actions?: React.ReactNode,
+  ) =>
+    rows.length > 0 ? (
+      <SectionCard title={title} actions={actions}>
+        {rows.map((row, i) =>
+          long ? (
+            <LongRow key={i} {...row} last={i === rows.length - 1} />
+          ) : (
+            <DetailRow key={i} {...row} last={i === rows.length - 1} />
+          ),
+        )}
+      </SectionCard>
+    ) : null;
+
+  return (
+    <ScrollView contentContainerClassName="gap-3 p-3">
+      {card(t("docker.containerDetail.container"), facts.general, false)}
+      {card(t("docker.containerDetail.ports"), facts.ports, false)}
+      {card(t("docker.containerDetail.volumes"), facts.volumes, true)}
+      {card(t("docker.containerDetail.networks"), facts.networks, false)}
+      {card(
+        t("docker.containerDetail.environment"),
+        showEnv
+          ? facts.env
+          : facts.env.map((row) => ({ ...row, value: "••••••••" })),
+        true,
+        <Button variant="ghost" onPress={() => setShowEnv(!showEnv)}>
+          {showEnv
+            ? t("docker.containerDetail.hideValues")
+            : t("docker.containerDetail.showValues")}
+        </Button>,
+      )}
+      {card(t("docker.containerDetail.labels"), facts.labels, true)}
+    </ScrollView>
   );
 }

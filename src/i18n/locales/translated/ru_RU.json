@@ -16,21 +16,21 @@
   },
   "constants": {
     "theme": {
-      "orange": "Оранжевый",
-      "blue": "Синий",
-      "green": "Зеленый",
-      "purple": "Фиолетовый",
-      "pink": "Розовый",
-      "cyan": "Голубой",
-      "red": "Красный",
-      "yellow": "Желтый",
-      "teal": "Бирюзовый",
-      "indigo": "Индиго",
-      "rose": "Розовый",
-      "lime": "Лаймовый",
       "system": "Системная",
       "light": "Светлая",
-      "dark": "Темная"
+      "dark": "Темная",
+      "midnight": "Полночь",
+      "black": "Чёрный",
+      "githubDark": "GitHub тёмная",
+      "githubLight": "GitHub светлая",
+      "gruvboxLight": "Gruvbox светлая",
+      "solarizedLight": "Solarized светлая",
+      "highContrastDark": "Высококонтрастная темная",
+      "highContrastLight": "Высококонтрастная светлая",
+      "colorblindDark": "Для дальтоников (темная)",
+      "colorblindLight": "Для дальтоников (светлая)",
+      "originalDark": "Оригинальная темная",
+      "originalLight": "Оригинальная светлая"
     }
   },
   "contexts": {
@@ -90,7 +90,9 @@
       "eachServerKeepsItsOwn": "Каждый сервер хранит свои хосты, учётные данные и настройки на этом {{deviceWord}}.",
       "signedIn": "Выполнен вход",
       "signedOut": "Выход выполнен",
-      "syncedCopy": "Синхронизированная копия"
+      "syncedCopy": "Синхронизированная копия",
+      "syncing": "Синхронизация",
+      "offline": "Не в сети"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "Не удалось сохранить пин",
@@ -114,7 +116,9 @@
       "issuedBy": "Выдано: {{issuer}}",
       "validUntil": "Действительно до: {{value}}",
       "checkThatThisKeyMatches": "Убедитесь, что этот ключ совпадает с ключом на вашем сервере, прежде чем закреплять его.",
-      "pasteTheBase64Sha256Of": "Вставьте base64 sha256 открытого ключа сервера, как выводит openssl."
+      "pasteTheBase64Sha256Of": "Вставьте base64 sha256 открытого ключа сервера, как выводит openssl.",
+      "key": "Ключ: {{pin}}",
+      "selfSigned": "Самоподписанный"
     },
     "proxySettings": {
       "proxySettingsSaved": "Настройки прокси сохранены",
@@ -179,7 +183,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Войти в Termix",
-      "faceUnlock": "разблокировка по лицу"
+      "faceUnlock": "разблокировка по лицу",
+      "fingerprint": "отпечаток"
     }
   },
   "api": {
@@ -202,7 +207,6 @@
       "conflictTheResourceAlreadyExists": "Конфликт. Ресурс уже существует или используется.",
       "validationErrorPleaseCheckYour": "Ошибка проверки. Пожалуйста, проверьте введенные данные и попробуйте снова.",
       "serverErrorOccurredPleaseTry": "Произошла ошибка сервера. Пожалуйста, попробуйте позже.",
-      "sslCertificateVerificationFailed": "Не удалось проверить SSL-сертификат.",
       "networkErrorPleaseCheckYour": "Ошибка сети. Пожалуйста, проверьте подключение и попробуйте снова.",
       "failedTo": "Не удалось выполнить {{operation}}",
       "unknownError": "Неизвестная ошибка",
@@ -232,6 +236,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "Этот сервер не показал ключ, на который он закреплен, поэтому страница не была открыта."
+    },
+    "sendFile": {
+      "tooBigForThisServer": "Файлы размером более {{size}} МБ нельзя отправить на сервер с клиентским сертификатом или закрепленным ключом с этого {{deviceWord}}."
     }
   },
   "data": {
@@ -290,6 +297,14 @@
       "needsRootForThis": "Для этого на {{hostName}} требуются права root.",
       "itIsKeptUntilYou": "Он сохраняется до закрытия приложения."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "Фраза-пароль ключа",
+      "passphrase": "Фраза-пароль",
+      "unlock": "Разблокировать",
+      "thatPassphraseWasWrong": "Неверная фраза-пароль.",
+      "theKeyForIsLocked": "SSH-ключ для {{hostName}} заблокирован.",
+      "itIsKeptUntilYou": "Фраза-пароль хранится в памяти до закрытия приложения и никогда не сохраняется."
+    },
     "run": {
       "theHostTookTooLong": "Сервер слишком долго не отвечал.",
       "connectionLost": "Соединение потеряно."
@@ -306,6 +321,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "Функция {{id}} уже зарегистрирована."
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "Подключение через сервер",
+      "theCanTDoIt": "{{title}} работает только оттуда, а не с этого {{deviceWord}}."
     }
   },
   "core": {
@@ -317,7 +336,7 @@
       "port": "Порт",
       "thePortAfterTheAddress": "Порт после адреса",
       "hostIcon": "Иконка хоста",
-      "theIconSetOnThe": "Иконка, установленная на хосте",
+      "theIconSetOnThe": "Иконка хоста или логотип его ОС",
       "pinIcon": "Закрепить иконку",
       "marksPinnedHosts": "Отмечает закрепленные хосты",
       "sharedBadge": "Значок общего доступа",
@@ -329,7 +348,7 @@
       "cpuAndRam": "CPU и RAM",
       "liveUsageBarsOnOnline": "Индикаторы использования в реальном времени для онлайн-хостов",
       "statusColors": "Цвета статуса",
-      "greenBarWhenOnlineRed": "Зелёная полоса при наличии соединения, красная при отсутствии"
+      "greenBarWhenOnlineRed": "Зелёный индикатор при наличии соединения, красный — при отсутствии"
     },
     "uiPrefs": {
       "small": "Маленький",
@@ -376,45 +395,10 @@
       "theAppDoesNotLet": "Приложение не позволяет плагинам использовать этот маршрут.",
       "thisBuildCanTReach": "Эта сборка не может безопасно подключиться к этому серверу."
     },
-    "support": {
-      "needsANewerVersionOf": "Требуется более новая версия приложения",
-      "updateThePluginOnThe": "Обновить плагин на сервере",
-      "theAppHasItsOwn": "Приложение имеет собственный внешний вид",
-      "notInTheAppYet": "Ещё нет в приложении",
-      "linkAServerToUse": "Привяжите сервер, чтобы использовать его",
-      "opensInTheAppFrom": "Открывается в приложении с сервера",
-      "runsOnTheServer": "Работает на сервере",
-      "throughTheServer": "Через сервер",
-      "inTheApp": "В приложении",
-      "webView": "Веб-представление",
-      "onTheServer": "На сервере",
-      "appLook": "Внешний вид приложения",
-      "notInTheApp": "Нет в приложении",
-      "safeMode": "Безопасный режим",
-      "notRunning": "Не запущен",
-      "notInstalled": "Не установлен",
-      "notOnThisServer": "Нет на этом сервере",
-      "thePluginIsNotInstalled": "Плагин не установлен на этом сервере.",
-      "turnedOffOnTheServer": "Отключён на сервере",
-      "itOpensHereAgainWhen": "Он снова откроется здесь, когда администратор включит его.",
-      "notRunningOnTheServer": "Не запущен на сервере",
-      "theServerIsInSafe": "Сервер находится в безопасном режиме, поэтому работают только плагины внешнего вида.",
-      "thePluginDidNotStart": "Плагин не запустился. Администратор может проверить его в разделе «Плагины».",
-      "thisPluginIsNotAvailable": "Этот плагин недоступен",
-      "itIsNotMadeFor": "Он не предназначен для работы в приложении.",
-      "offOnThisServer": "отключён на этом сервере",
-      "notRunningOnThisServer": "не запущен на этом сервере",
-      "notOnThisServer2": "нет на этом сервере",
-      "notInTheAppYet2": "Ещё нет в приложении | на этом сервере",
-      "worksOnThis": "Работает на этом {{deviceWord}}",
-      "andServer": "{{DeviceWord}} и сервер",
-      "deviceOnly": "Только {{DeviceWord}} | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "Перезагрузить"
     },
     "pluginSettings": {
-      "loading": "Загрузка настроек",
       "forEveryone": "Для всех на сервере",
       "justForYou": "Только для вас",
       "couldNotSave": "Не удалось сохранить настройку",
@@ -422,6 +406,23 @@
       "notANumber": "Это не число",
       "atLeast": "Значение должно быть {{min}} или больше",
       "atMost": "Значение должно быть {{max}} или меньше"
+    },
+    "list": {
+      "on": "Вкл.",
+      "off": "Выкл.",
+      "safeMode": "Безопасный режим",
+      "notRunning": "Не запущен",
+      "notOnThisServer": "Нет на этом сервере",
+      "thePluginIsNotInstalled": "Плагин не установлен на этом сервере.",
+      "turnedOffOnTheServer": "Отключён на сервере",
+      "itOpensHereAgainWhen": "Он снова появится здесь, когда администратор включит его.",
+      "notRunningOnTheServer": "Не запущен на сервере",
+      "theServerIsInSafe": "Сервер работает в безопасном режиме, поэтому плагины не запускаются.",
+      "thePluginDidNotStart": "Плагин не запустился. Администратор может проверить его в разделе «Плагины».",
+      "needsAnUpdate": "Требуется обновление на сервере",
+      "needsANewerApp": "Требуется новая версия приложения",
+      "nothingToOpen": "Здесь нечего открывать",
+      "itHasNoPageFor": "У этого плагина нет страницы в приложении."
     }
   },
   "sessions": {
@@ -443,12 +444,17 @@
       "connected": "Подключено",
       "reconnecting": "Повторное подключение",
       "failed": "Ошибка",
-      "closed": "Закрыто"
+      "closed": "Закрыто",
+      "transfersRunning_one": "{{count}} передача",
+      "transfersRunning_few": "{{count}} передачи",
+      "transfersRunning_many": "{{count}} передач",
+      "transfersRunning_other": "{{count}} передач"
     },
     "companionPane": {
       "resizeThePanel": "Изменить размер панели {{title}}"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "Не удалось загрузить хост для этой вкладки. Повторите попытку",
       "close": "Закрыть",
       "closeAllTabs": "Закрыть все {{count}} вкладок?",
       "everySessionEnds": "Все сессии завершаются.",
@@ -464,14 +470,12 @@
     },
     "missingTab": {
       "thisIsTurnedOffOn": "Это отключено на сервере",
-      "comesBackHereWhenAn": "{{title}} появится здесь снова, когда администратор включит его плагин.",
+      "comesBackHereWhenAn": "{{title}} появится здесь снова, когда администратор включит его.",
       "closeTab": "Закрыть вкладку"
     },
     "navigation": {
       "tabBar": {
         "connections": "Подключения",
-        "hideHostList": "Скрыть список хостов",
-        "showHostList": "Показать список хостов",
         "backToHosts": "Назад к хостам",
         "showKeyboard": "Показать клавиатуру",
         "hideKeyboard": "Скрыть клавиатуру",
@@ -508,7 +512,6 @@
       "renameTab": "Переименовать вкладку",
       "leaveItEmptyToUse": "Оставьте пустым, чтобы использовать имя хоста."
     },
-    "resizeHostList": "Изменить размер списка хостов",
     "resizeSplitView": "Изменить размер разделения экрана",
     "connections": "Подключения",
     "shared": {
@@ -518,18 +521,19 @@
         "cancel": "Отмена",
         "verify": "Подтвердить",
         "codeExpiresInSGet": "Код истекает через {{totpCountdown}} с, получить новый код",
-        "warpgateAuthentication": "Аутентификация Warpgate",
+        "warpgateAuthentication": "Вход в Warpgate",
         "confirmTheWarpgateAuthenticationUrl": "Подтвердите URL-адрес аутентификации Warpgate и ключ безопасности.",
         "authenticate": "Аутентифицироваться",
         "warpgateUrl": "URL-адрес Warpgate",
         "securityKeyOptional": "Ключ безопасности (необязательно)",
-        "authenticationRequired": "Требуется аутентификация",
+        "authenticationRequired": "Требуется вход",
         "thisHostNeedsCredentialsTo": "Для подключения к этому хосту требуются учетные данные.",
         "connect": "Подключиться",
         "password": "Пароль",
         "sshKey": "SSH-ключ",
         "pastePrivateKey": "Вставить закрытый ключ",
-        "keyPassphraseOptional": "Фраза-пароль ключа (необязательно)"
+        "keyPassphraseOptional": "Фраза-пароль ключа (необязательно)",
+        "secondsLeft": "{{totpCountdown}} с."
       },
       "connectionError": {
         "tryAgain": "Попробовать снова",
@@ -550,7 +554,7 @@
       },
       "useConnectionLog": {
         "logsCopied": "Журнал скопирован",
-        "connectionLog": "Журнал подключения ({{count}})",
+        "connectionLog": "Журнал подключений ({{count}})",
         "copyLog": "Копировать журнал",
         "waitingForConnection": "Ожидание подключения…",
         "noLogEntries": "Записей в журнале нет"
@@ -567,6 +571,17 @@
         "warpgateAuthenticationFailed": "Ошибка аутентификации Warpgate",
         "authenticationCancelled": "Аутентификация отменена"
       }
+    },
+    "sideList": {
+      "title": "Сниппеты и история"
+    },
+    "liveActivity": {
+      "session": "Сессия",
+      "transfers_one": "{{count}} передача",
+      "transfers_few": "{{count}} передачи",
+      "transfers_many": "{{count}} передач",
+      "transfers_other": "{{count}} передач",
+      "paused": "Пауза. Откройте Termix, чтобы продолжить"
     }
   },
   "shortcuts": {
@@ -624,7 +639,7 @@
       "notATermixServer": "Не сервер Termix",
       "theAddressDoesNotAnswer": "Этот адрес не отвечает как сервер Termix.",
       "syncIsOff": "Синхронизация отключена",
-      "theSyncPluginIsOff": "Плагин Sync отключён на этом сервере. Попросите администратора включить его в разделе Плагины.",
+      "theSyncPluginIsOff": "Синхронизация отключена на этом сервере. Попросите администратора включить её.",
       "differentUser": "Другой пользователь",
       "youSignedInAsA": "Вы вошли под другим пользователем, чем тот, которому принадлежит учётная запись этого сервера.",
       "syncStopped": "Синхронизация остановлена",
@@ -649,7 +664,7 @@
       "signedOut": "Выход выполнен",
       "theProxyAskedForIts": "Прокси запросил свой пароль.",
       "theProxyWantsYouTo": "Прокси просит вас войти.",
-      "theSyncPluginIsOff": "Плагин Sync отключён на этом сервере.",
+      "theSyncPluginIsOff": "Синхронизация отключена на этом сервере.",
       "serverError": "Ошибка сервера {{status}}"
     },
     "manager": {
@@ -710,7 +725,8 @@
       "typedInputIsOver64": "Введённый текст превышает 64 КБ, самая старая часть была удалена",
       "appInTheBackground": "Приложение в фоне",
       "appInTheForeground": "Приложение на переднем плане",
-      "thisConnectionCanTRun": "В этом соединении нельзя выполнять команды"
+      "thisConnectionCanTRun": "В этом соединении нельзя выполнять команды",
+      "theServerSignsIn": "{{title}} работает только через сервер Termix, поэтому устанавливается это соединение"
     },
     "errors": {
       "checkTheAddressAndPort": "Проверьте адрес и порт, а также убедитесь, что сервер может достичь хоста.",
@@ -742,15 +758,19 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "SSH-агент",
-        "thisHostSignsInWith": "Этот хост использует вход через «{{authType}}», для чего требуется сервер Termix. Привяжите сервер для подключения.",
-        "thisHostUsesA1password": "Этот хост использует ссылку на 1Password, для чего требуется сервер Termix с Secret Sources. Привяжите сервер и подключитесь к этому хосту через него.",
+        "thisHostSignsInWith": "Этот хост использует метод входа, который может выполнить только сервер Termix. Привяжите сервер и подключитесь к этому хосту через него.",
         "signInWithFirstOpen": "Сначала войдите через {{title}}. Откройте терминал для этого хоста один раз, затем повторите попытку.",
         "theSignInAndThe": "вход и сертификат находятся на сервере",
         "theHasNoSshAgent": "на этом {{deviceWord}} нет SSH-агента",
-        "needsATermixServerBecause": "{{title}} требует сервер Termix, потому что {{why}}. Привяжите сервер и подключитесь к этому хосту через него."
+        "needsATermixServerBecause": "{{title}} требует сервер Termix, потому что {{why}}. Привяжите сервер и подключитесь к этому хосту через него.",
+        "sshCertificate": "SSH-сертификат",
+        "thisSignIn": "Этот вход",
+        "aSecretManager": "Вход через менеджер секретов",
+        "thisHostUsesASecret": "Учетные данные для этого хоста хранятся в менеджере секретов, который может прочитать только сервер Termix. Привяжите сервер и подключитесь к этому хосту через него."
       },
       "chain": {
-        "aJumpHostOfThis": "Хост-переходник для этого хоста больше не существует."
+        "aJumpHostOfThis": "Хост-переходник для этого хоста больше не существует.",
+        "theHostDidNotAnswer": "Хост принял соединение, но не ответил"
       },
       "localShell": {
         "theConnectionWasCut": "Соединение разорвано",
@@ -771,9 +791,16 @@
       },
       "thisBuildHasNoSsh": "В этой сборке нет SSH-движка. Используйте приложение из магазина или привяжите сервер Termix для подключения.",
       "theHostsOnThisAre": "Хосты на этом {{deviceWord}} ещё не открыты.",
-      "thisServerSHostsAre": "Хосты этого сервера недоступны на этом {{deviceWord}}. Включите плагин Sync на сервере, чтобы подключаться с {{deviceWord}}.",
+      "thisServerSHostsAre": "Хосты этого сервера не находятся на этом {{deviceWord}}. Включите синхронизацию на сервере, чтобы подключаться с {{deviceWord}}.",
       "resolve": {
-        "theSavedLoginIsNot": "Сохранённые данные входа для этого хоста отсутствуют на этом {{deviceWord}}, поэтому войти может только сервер"
+        "theSavedLoginIsNot": "Сохранённые данные входа для этого хоста отсутствуют на этом {{deviceWord}}, поэтому войти может только сервер",
+        "theSavedLogin": "Сохраненные учетные данные",
+        "cloudflareTunnel": "Cloudflare Tunnel",
+        "thisHostIsBehindACloudflare": "Этот хост находится за Cloudflare Tunnel, который может открыть только сервер Termix. Свяжите его и подключитесь к этому хосту через него."
+      },
+      "warpgateNeedsABrowser": "Warpgate запрашивает вход через браузер, который на {{deviceWord}} доступен только в терминале. Подключитесь к этому хосту через сервер Termix.",
+      "passphrase": {
+        "theKeyIsLocked": "SSH-ключ заблокирован, фраза-пароль не указана"
       }
     },
     "origin": {
@@ -796,7 +823,8 @@
       "needsToUseIt": "Для {{title}} требуется {{what}}. {{how}}, чтобы использовать её.",
       "needsWhichThisHostCan": "Для {{title}} требуется {{what}}, но этот хост не может использовать его прямо сейчас.",
       "thisDevice": "Это устройство {{deviceWord}}",
-      "automatic": "Автоматически"
+      "automatic": "Автоматически",
+      "onlyWorksThroughTheServer": "{{title}} работает только через сервер Termix. {{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "Вы вышли из системы на этом сервере. Войдите, чтобы подключаться через него.",
@@ -843,19 +871,8 @@
       "connected": "Подключено",
       "retrying": "Повторная попытка",
       "waiting": "Ожидание",
-      "failed": "Ошибка"
-    },
-    "gateways": {
-      "error": "Ошибка",
-      "gateways": "Шлюзы",
-      "gatewaysCanOnlyBeChanged": "Шлюзы можно изменять только в веб-версии Termix.",
-      "noHandshake": "Нет рукопожатия",
-      "rulesMissing": "Отсутствуют правила",
-      "up": "Активен",
-      "pending": "Ожидание",
-      "applying": "Применение",
-      "down": "Неактивен",
-      "unreachable": "Недоступен"
+      "failed": "Ошибка",
+      "starting": "Запуск"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Туннелей пока нет. Добавьте один, чтобы перенаправить порт с конечного хоста на этот.",
@@ -887,7 +904,6 @@
     "tunnelCard": {
       "localEndpointCopied": "Локальная точка доступа скопирована",
       "tunnel": "Туннель | {{sourcePort}}",
-      "portMapping": "Маппинг портов",
       "connect": "Подключиться",
       "disconnect": "Отключиться",
       "cancel": "Отмена",
@@ -898,7 +914,8 @@
       "retrying": "Повторная попытка ({{value}}/{{value2}})",
       "waitingS": "Ожидание {{value}} с",
       "waiting": "Ожидание",
-      "disconnected": "Отключено"
+      "disconnected": "Отключено",
+      "copyLocalEndpoint": "Копировать локальный адрес"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "Запуск туннеля на порту {{sourcePort}}",
@@ -916,7 +933,8 @@
       "failedToFetchTunnelStatuses": "Не удалось получить статусы туннелей",
       "thisBuildCanTOpen": "Эта сборка не может открывать туннели на {{deviceWord}}.",
       "sourceHostNotFound": "Исходный хост не найден",
-      "endpointHostNotFound": "Конечный хост не найден: {{endpointHost}}"
+      "endpointHostNotFound": "Конечный хост не найден: {{endpointHost}}",
+      "refresh": "Обновить"
     },
     "tunnelsCard": {
       "tunnels": "Туннели",
@@ -925,11 +943,6 @@
       "tunnelCount_many": "{{count}} туннелей",
       "tunnelCount_other": "{{count}} туннелей",
       "runningOnServer": "{{connected}} запущено на сервере"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "Инструменты учётных данных"
     }
   },
   "docker": {
@@ -958,7 +971,32 @@
       "pids": "PIDs",
       "failedToLoadLogs": "Не удалось загрузить журналы",
       "failedToLoadStats": "Не удалось загрузить статистику",
-      "noOutput": "(нет вывода)"
+      "noOutput": "(нет вывода)",
+      "io": "Трафик",
+      "details": "Сведения",
+      "container": "Контейнер",
+      "image": "Образ",
+      "id": "ID",
+      "command": "Команда",
+      "user": "Пользователь",
+      "workingFolder": "Рабочая папка",
+      "restartPolicy": "Политика перезапуска",
+      "created": "Создан",
+      "started": "Запущен",
+      "stopped": "Остановлен",
+      "exitCode": "Код выхода",
+      "restarts": "Перезапуски",
+      "problem": "Проблема",
+      "ports": "Порты",
+      "anyPort": "Любой свободный порт",
+      "volumes": "Тома",
+      "readOnly": "только для чтения",
+      "networks": "Сети",
+      "environment": "Переменные окружения",
+      "showValues": "Показать значения",
+      "hideValues": "Скрыть значения",
+      "labels": "Метки",
+      "failedToLoadDetails": "Не удалось загрузить сведения"
     },
     "docker": "Docker",
     "connectingToDocker": "Подключение к Docker...",
@@ -989,7 +1027,10 @@
     "dockerCard": {
       "dockerDidNotAnswer": "Docker не отвечает",
       "docker": "Docker",
-      "noContainers": "Нет контейнеров"
+      "noContainers": "Нет контейнеров",
+      "running": "Работает",
+      "stopped": "Остановлен",
+      "unhealthy": "Не работает"
     },
     "dockerConsole": {
       "attachingTo": "Подключение к {{name}}...",
@@ -1027,7 +1068,8 @@
     },
     "dockerDidNotAnswer": "Docker не отвечает",
     "failedToLoadContainers": "Не удалось загрузить контейнеры",
-    "failedTo": "Не удалось выполнить {{action}}"
+    "failedTo": "Не удалось выполнить {{action}}",
+    "filter": "Фильтр"
   },
   "fileManager": {
     "backend": {
@@ -1057,15 +1099,15 @@
       "followTheTerminal": "Отслеживать терминал",
       "goToTheTerminalS": "Перейти в папку терминала",
       "cdTheTerminalHere": "Перейти в терминал в эту папку",
-      "folderHistory": "История папок",
-      "mostUsedFirstThenRecent": "Сначала часто используемые, затем недавние",
-      "noFoldersYet": "Папок пока нет"
+      "folderHistory": "История папок"
     },
     "connection": {
       "useFileBackend": {
         "canTConnect": "Не удалось подключиться.",
         "couldNotSaveHowThis": "Не удалось сохранить способ подключения этого хоста",
-        "thisWayCanTOpen": "Этот способ не позволяет открывать файлы"
+        "thisWayCanTOpen": "Этот способ не позволяет открывать файлы",
+        "remoteRefused": "Не удалось открыть {{name}} по протоколу {{protocol}}.",
+        "remoteRefusedHint": "Проверьте адрес, порт и учетные данные хоста. К нему подключается сервер Termix, а не этот {{deviceWord}}."
       }
     },
     "destinationPicker": {
@@ -1076,11 +1118,7 @@
     "couldNotOpenThisFolder": "Не удалось открыть эту папку",
     "couldNotSaveToThe": "Не удалось сохранить в папку",
     "failed": "{{label}} не удалось",
-    "uploading": "Загрузка {{name}}",
-    "uploadingFiles": "Загрузка {{count}} файлов",
-    "downloadingToFilesOnMy": "Загрузка в «Файлы», «На моём iPhone», Termix",
-    "downloading": "Загрузка {{name}}",
-    "downloadingFiles": "Загрузка {{count}} файлов",
+    "downloadingToFilesOnMy": "Файлы сохраняются в «Файлы» → «На iPhone» → Termix",
     "openALargeFile": "Открыть большой файл?",
     "isBigForAEditor": "{{name}} большой для редактора на {{deviceWord}}. Это может работать медленно.",
     "open": "Открыть",
@@ -1120,9 +1158,7 @@
     "filterByName": "Фильтр по имени",
     "closeSearch": "Закрыть поиск",
     "search": "Поиск",
-    "changeSort": "Изменить сортировку",
     "paste": "Вставить {{count}}",
-    "upload": "Загрузить",
     "transfers2": "Передачи",
     "more": "Ещё",
     "nothingMatches": "Ничего не найдено",
@@ -1149,7 +1185,6 @@
       "discardChanges": "Отменить изменения?",
       "hasChangesThatAreNot": "{{name}} содержит несохранённые изменения.",
       "discard": "Отменить",
-      "readOnly": "{{path}} | только для чтения",
       "find": "Найти",
       "smallerText": "Уменьшить текст",
       "biggerText": "Увеличить текст",
@@ -1167,14 +1202,17 @@
         "goTo": "Перейти в {{path}}"
       },
       "fileRow": {
-        "moreActions": "Другие действия",
         "moreFor": "Другие действия для {{name}}"
       }
     },
     "permissionsDialog": {
       "permissions": "Разрешения",
       "cancel": "Отмена",
-      "apply": "Применить ({{octal}})"
+      "apply": "Применить ({{octal}})",
+      "others": "Остальные",
+      "read": "Чтение",
+      "write": "Запись",
+      "run": "Запуск"
     },
     "previewView": {
       "couldNotOpenIt": "Не удалось открыть",
@@ -1198,14 +1236,20 @@
       "notShownForFolders": "Не отображается для папок",
       "file": "Файл",
       "folder": "Папка",
-      "link": "Ссылка"
+      "link": "Ссылка",
+      "counting": "Подсчёт...",
+      "unknown": "Неизвестно",
+      "sizeInBytes": "{{size}} ({{bytes}} байт)"
     },
     "register": {
       "fileManager": "Файловый менеджер",
       "files": "Файлы",
       "browseEditAndMoveFiles": "Просмотр, редактирование и перемещение файлов",
       "files2": "ФАЙЛЫ",
-      "fileManagerAndTransfers": "Файловый менеджер и передачи"
+      "fileManagerAndTransfers": "Файловый менеджер и передачи",
+      "filesOver": "Файлы по {{protocol}}",
+      "filesThroughTheServer": "Файлы через сервер Termix",
+      "needsAServer": "FTP, WebDAV и SMB работают через сервер Termix. Привяжите сервер, чтобы открыть эти файлы."
     },
     "transfers": {
       "manager": {
@@ -1226,7 +1270,8 @@
         "paused": "На паузе",
         "done": "Готово",
         "failed": "Ошибка",
-        "cancelled": "Отменено"
+        "cancelled": "Отменено",
+        "doneOf": "{{done}} из {{total}}"
       }
     },
     "trashView": {
@@ -1241,8 +1286,8 @@
       "close": "Закрыть",
       "emptyTrash": "Очистить корзину",
       "trashIsEmpty": "Корзина пуста",
-      "restore": "Восстановить {{name}}",
-      "deleteForGood": "Удалить {{name}} навсегда"
+      "restore2": "Восстановить",
+      "deleteForGood2": "Удалить навсегда"
     },
     "utils": {
       "fileUtils": {
@@ -1259,15 +1304,51 @@
     "actions": {
       "hasMoreThanFilesDownload": "В {{name}} более {{limit}} файлов. Скачивайте папки меньшего размера."
     },
-    "downloadingToFilesOnMyIpad": "Загрузка в «Файлы», «На моем iPad», Termix",
+    "downloadingToFilesOnMyIpad": "Файлы сохраняются в «Файлы» → «На iPad» → Termix",
     "size": "Размер",
-    "date": "Дата"
+    "date": "Дата",
+    "deleting": "Удаление",
+    "move": "Переместить",
+    "add": "Добавить",
+    "uploadFiles": "Загрузить файлы",
+    "sortByName": "По имени",
+    "sortBySize": "По размеру",
+    "sortByDate": "По дате",
+    "selectedCount": "Выбрано: {{count}}",
+    "places": {
+      "places": "Места",
+      "home": "Домашняя",
+      "root": "Корень",
+      "usedBefore": "Недавние"
+    },
+    "remoteSection": {
+      "security": "Шифрование",
+      "securityNone": "Нет",
+      "securityExplicit": "Явный TLS (FTPS)",
+      "securityImplicit": "Неявный TLS (FTPS)",
+      "useHttps": "Использовать HTTPS",
+      "path": "Путь",
+      "pathHint": "Путь к WebDAV на сервере. Оставьте пустым для корня.",
+      "share": "Ресурс",
+      "shareHint": "Оставьте пустым, чтобы отобразить все ресурсы.",
+      "domain": "Домен",
+      "selfSigned": "Разрешить самоподписанный сертификат",
+      "selfSignedHint": "Пропускает проверку сертификата для этого хоста",
+      "port": "Порт",
+      "savedLogin": "Вход выполняется с помощью сохраненных учетных данных, выбранных в веб-приложении.",
+      "noLogin": "Вход не требуется",
+      "username": "Имя пользователя",
+      "password": "Пароль",
+      "unchangedIfBlank": "Не изменяется, если пусто",
+      "throughServer": "Эти файлы открывает сервер Termix, а не этот {{deviceWord}}."
+    }
   },
   "homepage": {
     "homepageCard": {
       "serviceLinks": "Ссылки на сервисы",
       "openInHomepage": "Открыть на домашней странице",
-      "thisWidgetOnlyShowsOn": "Этот виджет отображается только на полной странице."
+      "thisWidgetOnlyShowsOn": "Этот виджет отображается только на полной странице.",
+      "open": "Открыть"
     },
     "register": {
       "serviceLinks": "Ссылки на сервисы",
@@ -1283,7 +1364,8 @@
         "noUrlSet": "URL не указан.",
         "couldNotLoadTheData": "Не удалось загрузить данные.",
         "noPictureSet": "Изображение не указано.",
-        "badResponse": "ошибка ответа"
+        "badResponse": "ошибка ответа",
+        "feelsLike": "ощущается как {{feels}}°"
       },
       "services": "Сервисы",
       "service": "Сервис",
@@ -1328,14 +1410,17 @@
       },
       "time": {
         "noDateSet": "Дата не установлена.",
-        "timeIsUp": "Время вышло"
+        "timeIsUp": "Время вышло",
+        "days": "дней",
+        "hours": "часов",
+        "min": "мин",
+        "sec": "сек"
       }
     }
   },
   "hostDefaults": {
     "couldNotSaveTheDefault": "Не удалось сохранить значение по умолчанию",
     "couldNotResetTheDefault": "Не удалось сбросить значение по умолчанию",
-    "back": "Назад",
     "hostDefaults": "Параметры хостов по умолчанию",
     "newHostsStartFromThese": "Новые хосты создаются с этими параметрами",
     "managedOnTheServer": "Управляется на сервере",
@@ -1377,7 +1462,9 @@
     "register": {
       "hostDefaults": "Параметры хостов по умолчанию",
       "portUserAndOptionsFor": "Порт, пользователь и параметры для новых хостов"
-    }
+    },
+    "defaults": "По умолчанию",
+    "pluginSettings": "Настройки плагинов"
   },
   "hostMetrics": {
     "historyCard": {
@@ -1471,16 +1558,17 @@
       },
       "portsWidget": {
         "listeningPorts": "Порты в режиме прослушивания",
-        "noListeningPorts": "Нет портов в режиме прослушивания"
+        "noListeningPorts": "Нет портов в режиме прослушивания",
+        "port": "Порт",
+        "process": "Процесс"
       },
       "processesWidget": {
-        "sortBy": "Сортировать по {{label}}",
         "processes": "Процессы",
         "running": "{{value}} запущен | {{total}}",
         "noProcessData": "Нет данных о процессах",
-        "cpu": "CPU%",
-        "mem": "MEM%",
-        "command": "КОМАНДА"
+        "cpu": "CPU %",
+        "mem": "Память %",
+        "command": "Команда"
       },
       "systemWidget": {
         "system": "Система",
@@ -1569,7 +1657,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "Готово",
       "rejected": "Отклонено",
       "approvals": "Утверждения",
       "nothingIsWaiting": "Ничего не ожидает",
@@ -1598,7 +1685,7 @@
       "back": "Назад",
       "actions": "Действия",
       "noActionsForThisHost": "Нет действий для этого хоста",
-      "turnOnAPluginLike": "Включите для этого хоста на сервере плагин, например Docker или Services.",
+      "turnOnAPluginLike": "Включите для этого хоста на сервере такие функции, как Docker или Services.",
       "destructive": "Разрушительное",
       "changes": "Изменения",
       "theActionCouldNotRun": "Не удалось выполнить действие",
@@ -1621,14 +1708,18 @@
       "undo": "Отменить",
       "cancelled": "Отменено",
       "itAlreadyFinished": "Уже завершено",
-      "done": "Готово",
       "runHistory": "История выполнения",
       "nothingHasRunYet": "Пока ничего не выполнялось",
       "dryRun": "Тестовый запуск",
       "cancel": "Отмена",
       "couldNotLoadHistory": "Не удалось загрузить историю",
       "couldNotCancel": "Не удалось отменить",
-      "couldNotUndo": "Не удалось отменить"
+      "couldNotUndo": "Не удалось отменить",
+      "action": "Действие",
+      "host": "Хост",
+      "result": "Результат",
+      "when": "Время",
+      "state": "Состояние"
     },
     "api": {
       "needsApproval": "Требуется утверждение",
@@ -1682,6 +1773,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "Имя пользователя",
+      "usernameOptional": "Имя пользователя (необязательно)",
       "password": "Пароль",
       "unchangedIfBlank": "Без изменений, если пусто",
       "port": "Порт",
@@ -1697,7 +1790,7 @@
         "enterTheLoginForIt": "Введите данные для входа в {{title}}. Они не будут сохранены.",
         "reconnecting": "Повторное подключение {{label}}",
         "connecting": "Подключение {{label}}",
-        "connectionFailed": "Ошибка подключения",
+        "connectionFailed": "Не удалось подключиться",
         "disconnected": "Отключено",
         "reconnect": "Переподключиться",
         "connectThroughTheServer": "Подключиться через сервер",
@@ -1717,7 +1810,7 @@
       }
     },
     "register": {
-      "remoteDesktop": "Удаленный рабочий стол",
+      "remoteDesktop": "Удалённый рабочий стол",
       "telnet": "Telnet"
     },
     "remoteChrome": {
@@ -1725,7 +1818,6 @@
       "alt": "Alt",
       "shift": "Shift",
       "win": "Win",
-      "done": "Готово",
       "keyboard": "Клавиатура",
       "esc": "Esc",
       "tab": "Tab",
@@ -1736,13 +1828,12 @@
       "enter": "Enter",
       "fn": "Fn",
       "settings": "Настройки",
-      "remoteSettings": "Удалённые настройки",
+      "remoteSettings": "Настройки удалённого рабочего стола",
       "mouseMode": "Режим мыши",
       "touch": "Сенсорный",
       "trackpad": "Тачпад",
       "tapWhereYouWantTo": "Нажмите в месте клика. Удерживайте для правого клика, перетаскивайте для перемещения.",
       "dragToMoveThePointer": "Перетаскивайте для перемещения курсора. Нажмите для клика, двойное касание двумя пальцами для правого клика, нажмите и перетащите для перемещения.",
-      "zoomXPinchAnywhereTo": "Масштаб: {{value}}x. Щипок в любом месте для масштабирования",
       "reset": "Сбросить",
       "cancel": "Отмена",
       "connect": "Подключиться",
@@ -1754,13 +1845,26 @@
       "upArrow": "Стрелка вверх",
       "downArrow": "Стрелка вниз",
       "rightArrow": "Стрелка вправо",
-      "rdpSignIn": "Вход в RDP"
+      "rdpSignIn": "Вход в RDP",
+      "hideKeyboard": "Скрыть клавиатуру",
+      "pgUp": "PgUp",
+      "pgDn": "PgDn",
+      "cad": "CAD",
+      "ctrlAltDel": "Ctrl+Alt+Del",
+      "pressWin": "Нажмите клавишу Win",
+      "leftButtonKey": "Л",
+      "middleButtonKey": "С",
+      "rightButtonKey": "П",
+      "leftButton": "Удерживайте левую кнопку мыши",
+      "middleButton": "Удерживайте среднюю кнопку мыши",
+      "rightButton": "Удерживайте правую кнопку мыши",
+      "zoom": "Масштаб: {{value}}x",
+      "pinchToZoom": "Щипок для масштабирования"
     },
     "theRemoteDesktopDropped": "Соединение с удалённым рабочим столом разорвано",
     "theyWillNotBeSaved": "{{errorMessage}} Они не будут сохранены.",
     "enterCredentialsForTheyWill": "Введите учётные данные для {{title}}. Они не будут сохранены.",
-    "connecting": "Подключение",
-    "connectionFailed": "Ошибка подключения",
+    "connectionFailed": "Не удалось подключиться",
     "disconnected": "Отключено",
     "reconnect": "Переподключиться",
     "route": {
@@ -1774,7 +1878,8 @@
     "theRemoteRefusedTheSaved": "Удалённый хост отклонил сохранённые учётные данные. Проверьте учётные данные RDP на этом хосте.",
     "remoteSessionFailed": "Ошибка удалённого сеанса",
     "remoteSessionReturnedAnInvalid": "Удалённый сеанс вернул недопустимое сообщение",
-    "failedToLoadTheRemote": "Не удалось загрузить клиент удалённого рабочего стола"
+    "failedToLoadTheRemote": "Не удалось загрузить клиент удалённого рабочего стола",
+    "connectingTo": "Подключение {{protocol}}"
   },
   "services": {
     "journalView": {
@@ -1787,7 +1892,9 @@
       "follow": "Следить",
       "nothingLogged": "Записей нет",
       "tryAnotherLevel": "Попробуйте другой уровень.",
-      "couldNotReadTheJournal": "Не удалось прочитать журнал"
+      "couldNotReadTheJournal": "Не удалось прочитать журнал",
+      "level": "Уровень",
+      "following": "Отслеживание журнала"
     },
     "register": {
       "services": "Сервисы",
@@ -1825,45 +1932,20 @@
       "mainPid": "Основной PID",
       "activeSince": "Активна с",
       "unitFile": "Файл юнита",
-      "notSet": "[не задано]"
-    },
-    "backend": {
-      "relay": {
-        "notSignedIn": "Не авторизован",
-        "followFailed": "Ошибка отслеживания",
-        "connectionFailed": "Ошибка подключения"
-      }
+      "description": "Описание",
+      "memory": "Память",
+      "restarts": "Перезапуски",
+      "details": "Подробности",
+      "status": "Статус",
+      "stopName": "Остановить {{name}}?",
+      "restartName": "Перезапустить {{name}}?"
     },
     "couldNotReadServices": "Не удалось прочитать службы",
     "services2": "Службы{{where}}",
     "title": "Службы",
-    "failedCount": "{{count}} неудачно"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "Совместное использование сессии",
-      "shareLink": "Ссылка для обмена"
-    },
-    "shareSessionView": {
-      "canWatch": "Может смотреть",
-      "canType": "Может вводить",
-      "n1Hour": "1 час",
-      "n8Hours": "8 часов",
-      "n1Day": "1 день",
-      "n7Days": "7 дней",
-      "never": "Никогда",
-      "shareSession": "Поделиться сессией",
-      "anyoneWithTheLinkCan": "Любой, у кого есть ссылка, может открыть этот терминал, пока он работает. Вы можете отозвать ссылки в Termix.",
-      "peopleWithTheLink": "У кого есть ссылка",
-      "expiresAfter": "Истекает через",
-      "link": "Ссылка",
-      "copy": "Копировать",
-      "share": "Поделиться",
-      "makeLink": "Создать ссылку",
-      "theServerGaveNoLink": "Сервер не вернул ссылку",
-      "couldNotMakeALink": "Не удалось создать ссылку",
-      "linkCopied": "Ссылка скопирована"
-    }
+    "failedCount": "{{count}} неудачно",
+    "refresh": "Обновить",
+    "filter": "Фильтр"
   },
   "snippets": {
     "group": {
@@ -1876,7 +1958,6 @@
     },
     "register": {
       "snippets": "Сниппеты",
-      "snippets2": "СНИППЕТЫ",
       "savedCommandsToRunOn": "Сохранённые команды для выполнения на любом хосте"
     },
     "runHosts": {
@@ -1901,7 +1982,9 @@
       "hostsPicked_one": "Выбран {{count}} хост",
       "hostsPicked_few": "Выбрано {{count}} хоста",
       "hostsPicked_many": "Выбрано {{count}} хостов",
-      "hostsPicked_other": "Выбрано {{count}} хостов"
+      "hostsPicked_other": "Выбрано {{count}} хостов",
+      "phone": "Телефон",
+      "server": "Сервер"
     },
     "snippetsBar": {
       "searchSnippets": "Поиск сниппетов",
@@ -1912,11 +1995,13 @@
       "addSnippetsInSettingsSnippets": "Добавьте сниппеты в Настройках, Сниппеты",
       "run": "Выполнить",
       "insertWithoutRunning": "Вставить без выполнения",
-      "copy": "Копировать"
+      "copy": "Копировать",
+      "copied": "Скопировано"
     },
     "snippetsCard": {
       "snippets": "Сниппеты",
-      "run": "Выполнить {{name}}"
+      "run": "Выполнить {{name}}",
+      "all": "Все"
     },
     "snippetTransferSheet": {
       "thereAreNoSnippetsTo": "Нет сниппетов для экспорта",
@@ -1951,33 +2036,8 @@
       "thatIsNotAValid": "Это недействительный JSON-файл",
       "theFileNeedsASnippets": "Файл должен содержать список сниппетов или папок",
       "snippetNameAndContentAre": "Сниппет {{value}}: имя и содержимое обязательны",
-      "folder": "Папка {{name}}: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "Загрузка устройств Tailscale…",
-      "searchTailscaleDevices": "Поиск устройств Tailscale…",
-      "searchTailscaleDevices2": "Поиск устройств Tailscale",
-      "clearDeviceSearch": "Очистить поиск устройств",
-      "refreshTailscaleDevices": "Обновить список устройств Tailscale",
-      "device": "Устройство",
-      "noTailnetAddress": "Нет адреса tailnet",
-      "tailscaleDevice": "Устройство Tailscale",
-      "tailscaleDevices": "Устройства Tailscale",
-      "addAHostThatConnects": "Добавьте хост, подключенный через Tailscale SSH.",
-      "username": "Имя пользователя",
-      "sshUsernameFor": "Имя пользователя SSH для {{value}}",
-      "addHost": "Добавить хост",
-      "noTailscaleDevicesMatchYour": "Не найдено устройств Tailscale, соответствующих вашему запросу.",
-      "noTailscaleDevicesFound": "Устройства Tailscale не найдены.",
-      "noTailscaleApiKeyIs": "На этом сервере не настроен ключ API Tailscale. Обратитесь к администратору, чтобы добавить его.",
-      "youDoNotHavePermission": "У вас нет прав для просмотра списка устройств Tailscale.",
-      "couldNotLoadTailscaleDevices": "Не удалось загрузить устройства Tailscale. Обновите страницу, чтобы повторить попытку.",
-      "tailscaleIsUnavailableOnThis": "Tailscale недоступен на этом сервере."
+      "folder": "Папка {{name}}: {{value}}",
+      "summary": "{{imported}} добавлено, {{updated}} обновлено, {{skipped}} пропущено, {{failed}} не удалось"
     }
   },
   "terminal": {
@@ -2014,7 +2074,10 @@
         "typeWithoutRunning": "Ввести без выполнения",
         "copy": "Копировать",
         "delete": "Удалить",
-        "historyCleared": "История очищена"
+        "couldNotClear": "Не удалось очистить историю",
+        "couldNotDelete": "Не удалось удалить команду",
+        "historyCleared": "История очищена",
+        "copied": "Скопировано"
       },
       "suggestionStrip": {
         "use": "Использовать {{command}}"
@@ -2061,16 +2124,14 @@
       "removeVariable": "Удалить переменную",
       "addVariable": "Добавить переменную"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "КЛАВИАТУРА"
-      }
-    },
     "keys": {
       "edit": {
         "row": "Ряд",
         "keys": "Клавиши",
         "sendsAKeyCode": "Отправляет код клавиши",
+        "key": "Ключ {{name}}",
+        "types": "Типы {{text}}",
+        "runs": "Запуски {{text}}",
         "stickyModifier": "Липкий модификатор",
         "appAction": "Действие приложения",
         "tmuxPrefixThen": "Префикс tmux, затем {{value}}"
@@ -2087,9 +2148,10 @@
       "keyLayoutEditor": {
         "ctrl": "Ctrl+{{value}}",
         "cancel": "Отмена",
-        "remove": "Удалить {{what}}?",
         "remove2": "Удалить",
         "dragToReorder": "Перетащите для изменения порядка",
+        "moveUp": "Переместить вверх",
+        "moveDown": "Переместить вниз",
         "rowName": "Имя ряда",
         "groupName": "Имя группы",
         "add": "Добавить",
@@ -2113,7 +2175,19 @@
         "letter": "Буква",
         "command": "Команда",
         "text": "Текст",
-        "resetToDefault": "Сбросить по умолчанию"
+        "resetToDefault": "Сбросить по умолчанию",
+        "removeRow": "Удалить ряд «{{name}}»?",
+        "removeGroup": "Удалить группу «{{name}}»?",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "Модификаторы",
+          "ctrl": "Ctrl",
+          "actions": "Действия",
+          "function": "Функции",
+          "keys": "Клавиши",
+          "symbols": "Символы",
+          "other": "Другое"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "Измените клавиши в Настройках, Клавиатура"
@@ -2175,10 +2249,29 @@
       "asksNoMoreOnThis": "Больше не спрашивать на этом {{deviceWord}}. Отключите это на вкладке Терминал хоста.",
       "notNow": "Не сейчас"
     },
+    "agentKeySheet": {
+      "title": "Разрешить использование вашего SSH-ключа?",
+      "description": "{{host}} хочет подписать данные с помощью ключа, который вы переслали ему.",
+      "key": "Ключ",
+      "usedFor": "Назначение",
+      "login": "Вход как {{username}} на другом сервере",
+      "hostKey": "Ключ этого сервера: {{key}}",
+      "data": "Подписание данных для {{namespace}}",
+      "unknown": "Неизвестно, запрос не удалось прочитать",
+      "timeout_one": "Отклонено без ответа через {{count}} секунду.",
+      "timeout_few": "Отклонено без ответа через {{count}} секунды.",
+      "timeout_many": "Отклонено без ответа через {{count}} секунд.",
+      "timeout_other": "Отклонено без ответа через {{count}} секунд.",
+      "waiting": "{{host}} хочет использовать ваш SSH-ключ. Откройте его терминал, чтобы ответить.",
+      "once": "Разрешить один раз",
+      "session": "Разрешить для этой сессии",
+      "sessionHint": "Больше не будет спрашивать до конца сессии.",
+      "refuse": "Отказать"
+    },
     "register": {
       "terminal": "Терминал",
       "terminalAndKeepalive": "Терминал и keepalive",
-      "history": "ИСТОРИЯ",
+      "history": "История",
       "find": "Найти",
       "tmuxWindows": "окна tmux",
       "connectionLog": "Журнал подключений",
@@ -2190,7 +2283,10 @@
       "wholeWord": "Целое слово",
       "regularExpression": "Регулярное выражение",
       "find": "Найти",
-      "closeFind": "Закрыть поиск"
+      "closeFind": "Закрыть поиск",
+      "previous": "Назад",
+      "next": "Вперёд",
+      "hit": "{{index}} из {{total}}"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2225,7 +2321,8 @@
       "scrollToBottom": "Прокрутить вниз",
       "onlyWebLinksCanOpen": "Из терминала можно открывать только веб-ссылки",
       "couldNotOpenLink": "Не удалось открыть ссылку",
-      "copiedFromTheTerminal": "Скопировано из терминала"
+      "copiedFromTheTerminal": "Скопировано из терминала",
+      "copied": "Скопировано"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2265,7 +2362,9 @@
     "theServerSessionEndedThis": "Сеанс на сервере завершён. Это новая оболочка.",
     "termixWasClosedSoThe": "Termix был закрыт, поэтому старый сеанс оболочки завершён. Это новая оболочка.",
     "theConnectionDroppedAndThe": "Соединение прервано, старый сеанс оболочки завершён. Это новая оболочка.",
-    "disconnectedFrom": "Отключено от {{hostName}}"
+    "disconnectedFrom": "Отключено от {{hostName}}",
+    "tmuxNotInstalled": "tmux не установлен на этом хосте",
+    "noTmuxWindows": "Окна tmux не найдены"
   },
   "totp": {
     "register": {
@@ -2287,10 +2386,6 @@
       "wakeOnLanSentTo": "Сигнал Wake-on-LAN отправлен на {{name}}",
       "failedToSendWakeOn": "Не удалось отправить пакет Wake-on-LAN",
       "noServer": "Сервер не указан"
-    },
-    "wakeCard": {
-      "wakeOnLan": "Wake on LAN",
-      "wake": "Включить {{value}}"
     }
   },
   "analytics": {
@@ -2307,14 +2402,12 @@
     "updateRequired": {
       "loadingVersionInformation": "Загрузка информации о версии…",
       "updateAvailable": "Доступно обновление",
-      "newVersionAvailable": "Доступна новая версия",
       "aNewerVersionOfThe": "Доступна новая версия мобильного приложения. Некоторые функции могут работать некорректно до обновления.",
-      "versionInformation": "Информация о версии",
       "installed": "Установлена",
       "latest": "Последняя",
       "unknown": "Неизвестно",
       "tag": "Тег",
-      "continueAnyway": "Продолжить в любом случае"
+      "continueAnyway": "Продолжить anyway"
     }
   },
   "dialogs": {
@@ -2333,23 +2426,23 @@
       "hostFingerprint": "Отпечаток хоста"
     },
     "passphraseDialog": {
-      "passphraseRequired": "Требуется парольная фраза",
+      "passphraseRequired": "Требуется пароль",
       "enterThePassphraseForYour": "Введите парольную фразу для вашего SSH-ключа.",
       "cancel": "Отмена",
       "connect": "Подключиться",
       "keyPassphrase": "Парольная фраза ключа"
     },
     "sSHAuthDialog": {
-      "sshAuthenticationRequired": "Требуется аутентификация SSH",
+      "sshAuthenticationRequired": "Требуется вход по SSH",
       "cancel": "Отмена",
       "connect": "Подключиться",
       "password": "Пароль",
       "sshKey": "SSH-ключ",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\nВставьте ваш закрытый ключ сюда...\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "Парольная фраза ключа (необязательно)",
-      "keyboardInteractiveAuthIsNot": "Интерактивная аутентификация с клавиатуры недоступна. Введите учётные данные напрямую.",
-      "authenticationFailedPleaseReEnter": "Ошибка аутентификации. Пожалуйста, введите учётные данные ещё раз.",
-      "connectionTimedOutPleaseTry": "Время ожидания подключения истекло. Пожалуйста, попробуйте снова ввести учётные данные."
+      "keyboardInteractiveAuthIsNot": "Этот хост не может запросить данные для входа самостоятельно. Введите их здесь.",
+      "authenticationFailedPleaseReEnter": "Вход не удался. Повторите ввод.",
+      "connectionTimedOutPleaseTry": "Время ожидания соединения истекло. Попробуйте войти снова."
     },
     "tailscaleCheckDialog": {
       "tailscaleSshCheck": "Проверка SSH через Tailscale",
@@ -2373,13 +2466,13 @@
       "enterThe6DigitCode": "Введите 6-значный код из приложения-аутентификатора."
     },
     "warpgateDialog": {
-      "warpgateAuthentication": "Аутентификация Warpgate",
-      "authenticateViaTheWarpgatePortal": "Выполните аутентификацию в портале Warpgate, затем нажмите Продолжить.",
+      "warpgateAuthentication": "Вход в Warpgate",
+      "authenticateViaTheWarpgatePortal": "Войдите на странице Warpgate, затем нажмите Продолжить.",
       "cancel": "Отмена",
       "openBrowser": "Открыть браузер",
       "continue": "Продолжить",
       "securityKey": "Ключ безопасности",
-      "authUrl": "URL-адрес аутентификации",
+      "authUrl": "Страница входа",
       "copied": "Скопировано",
       "copy": "Копировать",
       "urlCopied": "URL-адрес скопирован",
@@ -2399,7 +2492,8 @@
       },
       "alertsCard": {
         "notifications": "Уведомления",
-        "seeAll": "Показать все"
+        "seeAll": "Показать все",
+        "unread": "{{count}} непрочитанных"
       },
       "server": "Сервер",
       "openSessions": "Открытые сессии",
@@ -2437,17 +2531,20 @@
         "hosts": "Хосты",
         "online": "В сети",
         "offline": "Не в сети",
-        "logins": "Входы"
+        "logins": "Входы",
+        "updateAvailable": "Доступно обновление",
+        "healthy": "Работает",
+        "error": "Ошибка"
       },
       "sessionsCard": {
         "openSessions": "Открытые сессии",
-        "connected": "Подключено"
+        "connected": "Подключено",
+        "all": "Все"
       }
     },
     "resetHome": "Сбросить главную страницу?",
     "cardsGoBackToThe": "Карточки вернутся к исходному порядку и набору отображаемых элементов.",
     "reset": "Сбросить",
-    "doneEditingHome": "Готово, редактирование главной страницы завершено",
     "editHome": "Редактировать главную страницу",
     "dragToReorder": "Перетащите {{title}}, чтобы изменить порядок",
     "show": "Показать {{title}}",
@@ -2471,16 +2568,16 @@
       "none": "Нет",
       "signsInWithInYour": "Вход выполняется через {{title}} в вашем браузере с использованием сервера Termix. Подключайте этот хост через сервер.",
       "needsATermixServerLink": "Для {{title}} требуется сервер Termix. Свяжите его, чтобы использовать этот метод входа.",
-      "isOffOnThisServer": "{{title}} отключён на этом сервере. Настройки входа для этого хоста сохранятся."
+      "isOffOnThisServer": "{{title}} отключён на этом сервере. Настройки входа для этого хоста сохранятся.",
+      "sshCertificate": "SSH-сертификат",
+      "certificateProfile": "Профиль сертификата"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "Не удалось загрузить учётные данные",
       "deleted": "Удалено «{{name}}»",
       "couldNotDeleteTheCredential": "Не удалось удалить учётные данные",
       "credentials": "Учётные данные",
-      "add": "Добавить",
       "searchCredentials": "Поиск учётных данных",
-      "clearSearch": "Очистить поиск",
       "loadingCredentials": "Загрузка учётных данных...",
       "noCredentialsMatchYourSearch": "Учётные данные, соответствующие вашему запросу, не найдены",
       "noCredentialsYet": "Учётных данных пока нет",
@@ -2489,12 +2586,12 @@
       "delete": "Удалить",
       "deleteCredential": "Удалить учётные данные",
       "willBePermanentlyDeletedHosts": "«{{name}}» будет удалено безвозвратно. Хосты, использующие эти учётные данные, потеряют сохранённые данные для входа.",
-      "cancel": "Отмена",
       "hostCount_one": "{{count}} хост",
       "hostCount_few": "{{count}} хоста",
       "hostCount_many": "{{count}} хостов",
       "hostCount_other": "{{count}} хостов",
-      "sshKey": "SSH-ключ"
+      "sshKey": "SSH-ключ",
+      "password": "Пароль"
     },
     "credentials": {
       "credentialEditor": {
@@ -2583,12 +2680,13 @@
         "connectsWithTailscaleSshNo": "Подключение через Tailscale SSH. Пароль или ключ не сохраняются.",
         "tailscaleIsNotOnFor": "Tailscale не включён для {{value}}. Этот хост сохраняет свои учётные данные Tailscale.",
         "unchangedIfBlank": "Не изменится, если пусто",
-        "noCredentialsYetTapThe": "Учётных данных пока нет. Нажмите на значок ключа в разделе «Хосты», чтобы добавить.",
+        "noCredentialsYetTapThe": "Учётные данные ещё не добавлены. Добавьте их в разделе «Ещё» → «Учётные данные».",
         "useCredential": "Использовать учётные данные {{name}}",
         "sudoPassword": "Пароль для sudo",
         "typedIntoSudoPromptsWhen": "Вводится в запросы sudo, если это включено в разделе Терминал",
         "notSet": "Не задано",
-        "thisServer": "этого сервера"
+        "thisServer": "этого сервера",
+        "lookedUpByTheServer": "Сервер ищет это в менеджере секретов"
       },
       "colorIconField": {
         "color": "Цвет",
@@ -2632,9 +2730,18 @@
         "terminalFilesAndMore": "Терминал, файлы и другое",
         "connectFrom": "Подключаться через",
         "features": "Возможности",
-        "otherProtocols": "Другие протоколы",
         "more": "Ещё",
-        "theTestRunsFromThis": "Тест выполняется с этого {{deviceWord}}. Этот хост подключается через сервер, поэтому он может работать, даже если {{deviceWord}} не может достичь его напрямую."
+        "theTestRunsFromThis": "Тест выполняется с этого {{deviceWord}}. Этот хост подключается через сервер, поэтому он может работать, даже если {{deviceWord}} не может достичь его напрямую.",
+        "saveAndConnect": "Сохранить и подключиться",
+        "delete": "Удалить",
+        "fixProblems_one": "Исправить {{count}} проблему",
+        "fixProblems_few": "Исправить {{count}} проблемы",
+        "fixProblems_many": "Исправить {{count}} проблем",
+        "fixProblems_other": "Исправить {{count}} проблем",
+        "test": "Проверить",
+        "stopTest": "Остановить проверку",
+        "authentication": "Аутентификация",
+        "sections": "Разделы редактора"
       },
       "jumpHostsField": {
         "jumpHosts": "Промежуточные хосты",
@@ -2715,6 +2822,7 @@
     "couldNotPinTheHost": "Не удалось закрепить хост",
     "deleted": "Удалено: {{name}}",
     "failedToDeleteHost": "Не удалось удалить хост",
+    "copyName": "{{name}} (копия)",
     "cloned": "Клонировано: {{name}}",
     "failedToCloneHost": "Не удалось клонировать хост",
     "reorderWorksWithTheDefault": "Перестановка работает только при сортировке «По умолчанию» и без поиска или фильтра",
@@ -2730,7 +2838,6 @@
     "dragAHostByIts": "Перетащите хост за маркер, чтобы переместить его внутри папки.",
     "done": "Готово",
     "filterHosts": "Фильтр хостов",
-    "clearFilterText": "Очистить текст фильтра",
     "sortHosts": "Сортировка хостов",
     "removeFilter": "Убрать фильтр {{value}}",
     "loadingHosts": "Загрузка хостов…",
@@ -2739,16 +2846,13 @@
     "leaveItEmptyToTake": "Оставьте пустым, чтобы вынести хосты из папок.",
     "folderLikeProdWeb": "Папка, например Prod / Web",
     "move": "Переместить",
-    "hosts": "Хосты",
     "selectHosts": "Выбрать хосты",
     "reorderHosts": "Изменить порядок хостов",
     "customizeList": "Настроить список",
     "chooseWhatEachHostRow": "Выберите, что отображать в строке каждого хоста",
     "credentials2": "Учётные данные",
-    "savedPasswordsAndKeys": "Сохранённые пароли и ключи",
-    "tailscaleDevices": "Устройства Tailscale",
     "refresh": "Обновить",
-    "rowDensityFollowsSettingsAppearance": "Плотность строк соответствует настройкам внешнего вида.",
+    "rowDensityFollowsSettingsAppearance": "Плотность строк соответствует настройкам «Внешний вид».",
     "clearAllFilters": "Очистить все фильтры",
     "tags": "Метки",
     "stopSelecting": "Отменить выделение",
@@ -2770,11 +2874,11 @@
     },
     "navigation": {
       "host": {
-        "open": "Открыть",
-        "moreActions": "Другие действия",
         "opensTheTerminalHoldFor": "Открывает терминал. Удерживайте для других действий.",
         "shared": "Общий доступ",
         "drag": "Перетащить {{name}}",
+        "moveUp": "Переместить {{name}} вверх",
+        "moveDown": "Переместить {{name}} вниз",
         "showSubHosts_one": "Показать {{count}} подхост {{name}}",
         "showSubHosts_few": "Показать {{count}} подхоста {{name}}",
         "showSubHosts_many": "Показать {{count}} подхостов {{name}}",
@@ -2782,7 +2886,8 @@
         "hideSubHosts_one": "Скрыть {{count}} подхост {{name}}",
         "hideSubHosts_few": "Скрыть {{count}} подхоста {{name}}",
         "hideSubHosts_many": "Скрыть {{count}} подхостов {{name}}",
-        "hideSubHosts_other": "Скрыть {{count}} подхостов {{name}}"
+        "hideSubHosts_other": "Скрыть {{count}} подхостов {{name}}",
+        "menu": "Дополнительные действия для {{name}}"
       },
       "hostList": {
         "folderHosts": "Папка {{name}}, {{total}} хостов"
@@ -2813,8 +2918,6 @@
       "thisHostSKeyChanged": "Ключ этого хоста изменился",
       "trustThisHost": "Доверять этому хосту?",
       "trust": "Доверять",
-      "stopTest": "Остановить проверку",
-      "testConnection": "Проверить подключение",
       "connecting": "Подключение..."
     },
     "useHostsData": {
@@ -2857,14 +2960,22 @@
     "movedOutOfFolders": "Перемещено из папок",
     "movedUnder": "Перемещено под {{value}}",
     "openTerminals": "Открыть терминалы",
-    "theHost": "хост"
+    "theHost": "хост",
+    "pin": "Закрепить",
+    "unpin": "Открепить",
+    "pinnedDone": "Закреплено",
+    "unpinnedDone": "Откреплено",
+    "deletedDone": "Удалено",
+    "filters": "Фильтры и теги",
+    "scanAHostCode": "Сканировать код хоста",
+    "notAHostCode": "Это не код хоста",
+    "filledFromALink": "Заполнено по ссылке. Проверьте перед сохранением",
+    "closeTheOpenFormFirst": "Сначала закройте открытую форму, затем откройте ссылку снова"
   },
   "link": {
     "accountSteps": {
-      "hidePassword": "Скрыть пароль",
-      "showPassword": "Показать пароль",
       "enterAUsernameAndPassword": "Введите имя пользователя и пароль",
-      "useAtLeast6Characters": "Используйте не менее 6 символов для пароля",
+      "passwordTooShort": "Используйте не менее {{min}} символов для пароля",
       "thePasswordsDonTMatch": "Пароли не совпадают",
       "makeTheAdminAccount": "Создать учетную запись администратора",
       "makeAnAccount": "Создать учетную запись",
@@ -2881,9 +2992,10 @@
       "enterTheResetCode": "Введите код сброса",
       "passwordChangedSignInWith": "Пароль изменен. Войдите с ним сейчас",
       "resetPassword": "Сбросить пароль",
-      "enterYourUsernameTheServer": "Введите ваше имя пользователя. Сервер запишет код сброса в свои журналы.",
+      "enterYourUsernameTheServer": "Введите имя пользователя. Сервер отправит код сброса на электронную почту или запишет его в журналы, если не сможет отправить письмо.",
       "sendResetCode": "Отправить код сброса",
       "enterThe6DigitCode": "Введите 6-значный код из логов сервера.",
+      "enterTheMailedCode": "Если к аккаунту привязан адрес электронной почты, туда отправляется шестизначный код. В противном случае администратор может найти его в журналах сервера.",
       "resetCode": "Сбросить код",
       "checkCode": "Проверить код",
       "newPassword": "Новый пароль",
@@ -2900,7 +3012,6 @@
       "couldNotOpenTheSign": "Не удалось открыть браузер для входа",
       "couldNotOpenTheSign2": "Не удалось открыть страницу входа",
       "certificateProblem": "Проблема с сертификатом",
-      "back": "Назад",
       "signIn": "Войти",
       "reload": "Обновить",
       "finishSigningInInYour": "Завершите вход в браузере",
@@ -2951,7 +3062,7 @@
       "signIn": "Войти",
       "forgotPassword": "Забыли пароль?",
       "makeAnAccount": "Создать аккаунт",
-      "or": "ИЛИ",
+      "or": "или",
       "continueWith": "Продолжить через {{label}}",
       "signInWithAPasskey": "Войти с помощью ключа доступа или аппаратного ключа",
       "opensYourServerAposS": "Открывает страницу входа на вашем сервере в браузере. Там работают Face ID, отпечаток пальца, NFC и USB-ключи. Требуется Termix 26.11.3 или новее.",
@@ -2993,6 +3104,12 @@
       "couldNotOpenThatHost": "Не удалось открыть этот хост",
       "noHostWithIdOn": "Нет хоста с id {{hostId}} на {{account}}.",
       "isnTLinkedInThe": "{{value}} еще не привязан в приложении."
+    },
+    "hostLinks": {
+      "unreadable": "Не удалось прочитать эту ссылку",
+      "connectTo": "Подключиться к {{name}}?",
+      "linkAsks": "Ссылка запрашивает открытие {{protocol}} для {{target}}.",
+      "connect": "Подключиться"
     }
   },
   "notifications": {
@@ -3031,12 +3148,8 @@
   },
   "palette": {
     "commandPalette": {
-      "searchHostsSnippetsActions": "Поиск хостов, сниппетов, действий",
-      "clearSearch": "Очистить поиск",
       "nothingMatches": "Ничего не найдено",
-      "typeToSearch": "Введите для поиска",
-      "findAHostToConnect": "Найдите хост для подключения, сниппет, настройку или действие.",
-      "suggested": "Рекомендуется | {{value}}"
+      "typeToSearch": "Введите для поиска"
     },
     "usePaletteItems": {
       "runIn": "Выполнить в {{title}}",
@@ -3054,7 +3167,8 @@
       "hosts": "Хосты",
       "snippets": "Сниппеты",
       "actions": "Действия",
-      "settings": "Настройки"
+      "settings": "Настройки",
+      "pages": "Страницы"
     }
   },
   "settings": {
@@ -3066,7 +3180,6 @@
       "failedToRevokeAllSessions": "Не удалось отозвать все сеансы",
       "activeSessions": "Активные сеансы",
       "signOutAllOtherSessions": "Выйти из всех остальных сеансов",
-      "loading": "Загрузка…",
       "noActiveSessionsFound": "Активные сеансы не найдены.",
       "unknownDevice": "Неизвестное устройство",
       "lastActive": "Последняя активность: {{lastActiveAt}}",
@@ -3077,7 +3190,6 @@
       "revoke": "Отозвать",
       "revokeAllSessions": "Отозвать все сеансы?",
       "thisWillSignOutEvery": "Это приведет к выходу со всех устройств. Вы останетесь в системе на этом устройстве.",
-      "cancel": "Отмена",
       "revokeAll": "Отозвать все"
     },
     "apiKeys": {
@@ -3089,7 +3201,6 @@
       "failedToDeleteApiKey": "Не удалось удалить ключ API",
       "apiKeys": "Ключи API",
       "newApiKey": "Новый ключ API",
-      "loading": "Загрузка…",
       "apiKeysAllowProgrammaticAccess": "Ключи API позволяют программно обращаться к Termix. Секретный ключ показывается только один раз, поэтому сохраните его в надёжном месте.",
       "noApiKeysYet": "Ключей API пока нет",
       "created": "Создан: {{createdAt}}",
@@ -3097,20 +3208,22 @@
       "expires": "Истекает: {{expiresAt}}",
       "delete": "Удалить {{name}}",
       "keyCreatedCopyItNow": "Ключ создан. Скопируйте его сейчас",
-      "newApiKey2": "Новый ключ API",
+      "newApiKey2": "Новый API-ключ",
       "thisTokenWonTBe": "Этот токен больше не будет показан.",
       "apiKeyCopied": "Ключ API скопирован",
       "copy": "Копировать",
       "done": "Готово",
-      "cancel": "Отмена",
       "create": "Создать",
       "name": "Имя *",
-      "eGCiPipeline": "напр. CI Pipeline",
+      "eGCiPipeline": "напр. CI-конвейер",
       "user": "Пользователь *",
       "noUsersAvailable": "Нет доступных пользователей.",
-      "expiresAtOptional": "Срок действия (необязательно)",
+      "expiresAtOptional": "Истекает (необязательно)",
       "yyyyMmDd": "ГГГГ/ММ/ДД",
-      "yearMonthDay": "Год / Месяц / День"
+      "yearMonthDay": "Год / Месяц / День",
+      "admin": "Администратор",
+      "never": "никогда",
+      "notADate": "Это не дата"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Сохранять сессии активными",
@@ -3126,7 +3239,6 @@
       "lowPowerMode": "Режим энергосбережения",
       "batterySaver": "Экономия заряда",
       "isOnTermixChecksConnections": "{{value}} включен. Termix реже проверяет соединения и дольше ждёт между попытками переподключения.",
-      "backgroundSessions": "Фоновые сессии",
       "iosStopsAppsSoonAfter": "iOS останавливает приложения вскоре после выхода из них, поэтому сессии не могут работать в фоне. Они переподключаются, когда вы возвращаетесь, а tmux или screen восстанавливают то, на чём вы остановились."
     },
     "controls": {
@@ -3146,9 +3258,6 @@
         "passwordChanged": "Пароль изменён",
         "couldNotChangeThePassword": "Не удалось изменить пароль",
         "changePassword": "Изменить пароль",
-        "enterYourCurrentPasswordThen": "Введите текущий пароль, затем выберите новый.",
-        "cancel": "Отмена",
-        "change": "Изменить",
         "currentPassword": "Текущий пароль",
         "newPassword": "Новый пароль",
         "accountDeleted": "Учётная запись удалена",
@@ -3163,7 +3272,8 @@
         "toReview": "{{count}} для проверки",
         "synced": "Синхронизировано",
         "syncing": "Синхронизация",
-        "offline": "Не в сети"
+        "offline": "Не в сети",
+        "openWebApp": "Открыть"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Отправлять анонимную статистику использования",
@@ -3181,8 +3291,9 @@
         "installIdReset": "Идентификатор установки сброшен"
       },
       "appearanceControls": {
-        "theme": "Тема",
         "accentColor": "Цвет акцента",
+        "sameAsServer": "Как у {{server}}",
+        "accentOfTheme": "Собственная тема",
         "textSize": "Размер текста",
         "sizeOfTextAcrossThe": "Размер текста в приложении, но не в терминале",
         "density": "Плотность",
@@ -3229,7 +3340,8 @@
         "newPin": "Новый PIN-код",
         "chooseANew4Digit": "Выберите новый 4-значный PIN-код.",
         "confirmNewPin": "Подтвердить новый PIN-код",
-        "enterTheNewPinAgain": "Введите новый PIN-код ещё раз."
+        "enterTheNewPinAgain": "Введите новый PIN-код ещё раз.",
+        "setAPin": "Установить PIN-код"
       },
       "widgetsControl": {
         "homeScreenWidgets": "Виджеты на главном экране",
@@ -3244,6 +3356,16 @@
         "showSavedCommandsOnThe": "Показывать сохраненные команды на главном экране",
         "showCommandPreview": "Показывать превью команд",
         "showTheFirstLineOf": "Показывать первую строку каждой команды"
+      },
+      "systemControl": {
+        "liveActivity": "Live Activity",
+        "liveActivityHint": "Открытые сессии и передача файлов на экране блокировки и Dynamic Island",
+        "spotlight": "Серверы в поиске",
+        "spotlightHint": "Находите серверы по имени, адресу или тегу в поиске iPhone",
+        "namesWithLock": "Имена серверов при включённой блокировке приложения",
+        "namesWithLockHint": "При отключении имена не отображаются на экране блокировки, а серверы исключаются из поиска",
+        "runsWithoutAsking": "Сценарии запускают его без запроса",
+        "askAgain": "Спросить снова"
       }
     },
     "fileSettings": {
@@ -3305,6 +3427,7 @@
       "credentials": "Учётные данные",
       "snippets": "Сниппеты",
       "size": "Размер",
+      "unknown": "Неизвестно",
       "dataVersion": "Версия данных",
       "backup": "Резервная копия",
       "aBackupFileHoldsYour": "Файл резервной копии содержит ваши пароли и ключи, защищённые кодовой фразой, которую вы выбираете. Никто не сможет открыть его без этой фразы.",
@@ -3331,29 +3454,28 @@
       "nothingHasBeenLogged": "Ничего не было записано."
     },
     "plugins": {
-      "worksOnThis": "Работает на этом {{deviceWord}}",
-      "needsTheServer": "Требуется сервер",
-      "notInTheApp": "Нет в приложении",
-      "needsANewerVersionOf": "Требуется более новая версия приложения",
-      "updateThePluginOnThe": "Обновите плагин на сервере",
-      "inTheApp": "В приложении",
-      "onThisServer": "На этом сервере",
-      "version": "Версия",
-      "needsPluginApi": "Требуется API плагинов",
-      "thisAppHas": "В этом приложении есть",
-      "note": "Примечание",
-      "open": "Открыть",
-      "openFromAHostS": "Откройте {{name}} из меню хоста.",
       "plugins": "Плагины",
-      "everything": "Всё",
-      "thisDeviceWorksWithNo": "Это устройство работает без сервера. Свяжите сервер, чтобы добавить функции, которые его требуют.",
-      "pluginsOnAndHowEach": "Плагины для {{account}} и то, как каждый из них отображается в приложении. Потяните вниз, чтобы проверить снова.",
-      "whatRunsOnThisAnd": "Что работает на этом {{deviceWord}}, а что проходит через {{account}}.",
+      "managedOnTheWeb": "Плагины устанавливаются, обновляются и включаются или отключаются в веб-приложении.",
+      "community": "Сообщество",
+      "noLongerMaintained": "Больше не поддерживается",
+      "frozenAll": "Команда Termix больше не работает над этими плагинами. Они продолжают работать, но не получают новых функций. Кто-то из сообщества может взять их поддержку на себя.",
+      "frozenOne": "Команда Termix больше не работает над этим плагином. Он продолжает работать, но не получает новых функций.",
+      "newMaintainer": "Новый сопровождающий: {{developer}}",
+      "switchOnTheWeb": "Администратор может переключиться на их копию в веб-приложении.",
+      "state": "Состояние",
+      "version": "Версия",
+      "open": "Открыть",
+      "openPage": "Открыть {{page}}",
+      "settings": "Настройки",
+      "openFromAHostS": "Откройте его из меню хоста.",
+      "noPageInTheApp": "У этого плагина нет страницы в приложении.",
+      "noServerLinked": "Сервер не подключён",
+      "pluginsComeFromAServer": "Плагины поступают с сервера Termix. Подключите сервер, чтобы увидеть его плагины здесь.",
+      "noPlugins": "Нет плагинов",
+      "addSomeOnTheWeb": "Никто ещё не добавил плагин в {{account}}.",
       "noPluginList": "Список плагинов отсутствует",
       "theServerDidNotSend": "Сервер не отправил список плагинов. Потяните вниз, чтобы повторить попытку.",
-      "serversOlderThan29": "В серверах старше версии 2.9 все функции встроены.",
-      "nothingToShow": "Нечего показывать",
-      "notSentByThisServer": "Не отправлено этим сервером"
+      "serversOlderThan29": "В серверах старше версии 2.9 все функции встроены."
     },
     "restoreBackup": {
       "replaceLocalData": "Заменить локальные данные?",
@@ -3384,7 +3506,7 @@
         "deleteServerAccount": "Удалить учетную запись сервера",
         "removeYourAccountFromThe": "Удалить вашу учетную запись с сервера",
         "theme": "Тема",
-        "darkLightDraculaNordAnd": "Темная, светлая, Dracula, Nord и другие",
+        "systemDarkLightPresets": "Системная, темная, светлая, высокая контрастность, для дальтоников и другие",
         "accentColor": "Цвет акцента",
         "textSize": "Размер текста",
         "sizeOfTextAcrossThe": "Размер текста во всем приложении",
@@ -3406,7 +3528,7 @@
         "backgroundSessions": "Фоновые сеансы",
         "whatHappensToOpenSessions": "Что происходит с открытыми сеансами, когда вы покидаете приложение",
         "serverAlerts": "Оповещения сервера",
-        "alertsFromTheAlertsPlugin": "Оповещения от плагина Alerts на вашем сервере",
+        "alertsFromTheAlertsPlugin": "Оповещения с вашего сервера",
         "whatStaysOnThis": "Что хранится на этом {{deviceWord}}",
         "hostsCredentialsAndSnippetsAre": "Хосты, учетные данные и сниппеты хранятся здесь в зашифрованном виде",
         "recentHosts": "Недавние хосты",
@@ -3428,19 +3550,24 @@
         "logs": "Журналы",
         "latestLinesFromThisRun": "Последние строки из этого запуска, для отчетов об ошибках",
         "pushNotifications": "Push-уведомления",
-        "pushNotificationsDescription": "Оповещения от ваших серверов на этом телефоне"
+        "pushNotificationsDescription": "Оповещения от ваших серверов на этом телефоне",
+        "keepScreenOn": "Держать экран включенным",
+        "keepScreenOnDescription": "Пока открыта сессия. Увеличивает расход батареи",
+        "outsideTheApp": "За пределами приложения",
+        "outsideTheAppHint": "Live Activity, поиск и Сценарии",
+        "webApp": "Веб-приложение",
+        "webAppHint": "Пользователи, правила оповещений, плагины и настройки сервера"
       },
       "sections": {
         "accountsAndSync": "Учетные записи и синхронизация",
         "thisDeviceLinkedServersAnd": "Это устройство, связанные серверы и синхронизация",
-        "appearance": "Внешний вид",
         "themeAccentTextSizeAnd": "Язык, тема, акцент, размер текста и плотность",
         "terminal": "Терминал",
         "fontColorsAndBackgroundSessions": "Шрифт, цвета и фоновые сессии",
         "keyboard": "Клавиатура",
         "keyRowsAndShortcuts": "Ряды клавиш и сочетания",
         "security": "Безопасность",
-        "appLockFaceIdAnd": "Блокировка приложения, Face ID и PIN-код",
+        "appLockFaceIdAnd": "Блокировка приложения, Face ID и PIN",
         "notifications": "Уведомления",
         "alertsFromYourServer": "Оповещения с вашего сервера",
         "privacyAndUsageStatistics": "Конфиденциальность и статистика использования",
@@ -3450,10 +3577,16 @@
         "backupAndData": "Резервное копирование и данные",
         "backUpRestoreImportAnd": "Резервное копирование, восстановление, импорт и экспорт",
         "aboutAndLogs": "О приложении и журналы",
-        "versionAndLogsForBug": "Версия и журналы для отчетов об ошибках"
+        "versionAndLogsForBug": "Версия и журналы для отчетов об ошибках",
+        "look": "Внешний вид"
+      },
+      "cards": {
+        "server": "Сервер",
+        "theme": "Тема",
+        "textAndLayout": "Текст и разметка",
+        "usage": "Статистика использования"
       }
     },
-    "settings": "Настройки",
     "searchSettings": "Поиск настроек",
     "noSettingsMatch": "Настройки не найдены.",
     "termixMobileV": "Termix Mobile v{{appVersion}}",
@@ -3468,7 +3601,6 @@
       "failedToSaveSnippet": "Не удалось сохранить сниппет",
       "snippetDeleted": "Сниппет удален",
       "failedToDeleteSnippet": "Не удалось удалить сниппет",
-      "folderNameIsRequired": "Имя папки обязательно",
       "folderCreated": "Папка создана",
       "failedToCreateFolder": "Не удалось создать папку",
       "folderDeleted": "Папка удалена",
@@ -3478,9 +3610,7 @@
       "failedToSaveOrder": "Не удалось сохранить порядок",
       "moveUp": "Переместить вверх",
       "moveDown": "Переместить вниз",
-      "runOnHosts": "Выполнить {{name}} на хостах",
       "copy": "Копировать {{name}}",
-      "delete": "Удалить {{name}}",
       "renameFolder": "Переименовать папку",
       "deleteFolder": "Удалить папку",
       "noSnippetsInThisFolder": "В этой папке нет сниппетов",
@@ -3488,7 +3618,6 @@
       "importAndExport": "Импорт и экспорт",
       "folder": "Папка",
       "new": "Новый",
-      "loading": "Загрузка…",
       "couldNotLoadSnippets": "Не удалось загрузить сниппеты",
       "checkTheConnectionToYour": "Проверьте подключение к серверу и повторите попытку.",
       "tryAgain": "Повторить попытку",
@@ -3508,7 +3637,6 @@
       "descriptionOptional": "Описание (необязательно)",
       "shortDescription": "Краткое описание",
       "folderOptional": "Папка (необязательно)",
-      "selectFolder": "Выбрать папку",
       "noFolder": "Без папки",
       "targetHostsOptional": "Целевые хосты (необязательно)",
       "none": "Нет",
@@ -3523,11 +3651,13 @@
       "deleteThisCannotBeUndone": "Удалить «{{name}}»? Это действие нельзя отменить.",
       "renameFolder2": "Переименовать папку",
       "rename": "Переименовать",
-      "folderName": "Название папки",
       "eGSystem": "напр. Система",
       "newFolder": "Новая папка",
       "deleteFolder2": "Удалить папку",
-      "deleteSnippetsInThisFolder": "Удалить «{{name}}»? Сниппеты в этой папке станут некатегоризированными."
+      "deleteSnippetsInThisFolder": "Удалить «{{name}}»? Сниппеты в этой папке станут некатегоризированными.",
+      "details": "Подробности",
+      "description": "Описание",
+      "pickASnippet": "Выберите сниппет"
     },
     "sync": {
       "notYet": "Ещё нет",
@@ -3543,7 +3673,7 @@
       "syncNow": "Синхронизировать сейчас",
       "fix": "Исправить",
       "thisServerReadsLiveAnd": "Этот сервер работает в реальном времени и не хранит копию на {{deviceWord}}.",
-      "turnOnTheSyncPlugin": "Включите плагин Sync на странице плагинов сервера, затем войдите снова, чтобы хранить копию на этом {{deviceWord}}.",
+      "turnOnTheSyncPlugin": "Включите синхронизацию на сервере, затем войдите снова, чтобы сохранить копию на этом {{deviceWord}}.",
       "whatSyncs": "Что синхронизируется",
       "turnedOffThatDataStays": "Отключено, эти данные хранятся только на этом {{deviceWord}}.",
       "conflicts": "Конфликты",
@@ -3553,16 +3683,14 @@
       "notSavedOnTheServer": "Не сохранено на сервере",
       "theServerRefusedTheseChanges": "Сервер отклонил эти изменения. Они остались на этом {{deviceWord}}.",
       "tryAgain": "Попробовать снова",
-      "proxy": "Прокси",
-      "onlyNeededWhenAReverse": "Требуется только если перед сервером стоит обратный прокси.",
-      "unlink": "Отвязать",
       "unlinkThisServer": "Отвязать этот сервер",
       "minAgo": "{{value}} мин. назад",
       "signedOut": "Выход выполнен",
       "waitingToSync": "Ожидание синхронизации",
       "synced": "Синхронизировано",
       "syncing": "Синхронизация",
-      "offline": "Не в сети"
+      "offline": "Не в сети",
+      "hoursAgo": "{{value}} ч. назад"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3589,7 +3717,6 @@
         "brightWhite": "Яркий белый",
         "customTheme": "Пользовательская тема",
         "colorsAsHexLike1e1e2e": "Цвета в формате hex, например #1e1e2e.",
-        "cancel": "Отмена",
         "save": "Сохранить",
         "isNotAHexColor": "{{label}} — не hex-цвет"
       }
@@ -3608,9 +3735,8 @@
       "theme": "Тема",
       "custom": "Пользовательская",
       "font": "Шрифт",
-      "active": "Активный",
       "sizeAndSpacing": "Размер и интервалы",
-      "pinchTheTerminalToChange": "Можно также менять размер терминала жестом щипка. Крупный текст в настройках {{deviceWord}} тоже увеличит его.",
+      "pinchTheTerminalToChange": "Чтобы также изменить размер терминала, используйте жест щипка. Если в настройках вашего {{deviceWord}} установлен крупный шрифт, текст будет отображаться больше.",
       "custom2": "Пользовательский {{fontSize}}",
       "lineHeight": "Высота строки",
       "letterSpacing": "Межбуквенный интервал",
@@ -3634,12 +3760,11 @@
       "resetToDefault": "Сбросить до значений по умолчанию",
       "fontSize": "Размер шрифта",
       "aSizeFromTo": "Размер от {{MIN_FONT_SIZE}} до {{MAX_FONT_SIZE}}.",
-      "cancel": "Отмена",
       "apply": "Применить",
       "resetTerminalSettings": "Сбросить настройки терминала?",
       "themeFontSizeCursorBell": "Тема, шрифт, размер, курсор, звуковой сигнал и остальные настройки вернутся к значениям по умолчанию.",
       "reset": "Сбросить",
-      "followsAppTheme": "Следовать за темой приложения"
+      "followsAppTheme": "Тема приложения"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "Не удалось начать настройку 2FA",
@@ -3651,7 +3776,6 @@
       "secretCopied": "Секрет скопирован",
       "backupCodesCopied": "Резервные коды скопированы",
       "twoFactorAuthentication": "Двухфакторная аутентификация",
-      "loading": "Загрузка…",
       "scanThisQrCodeWith": "Отсканируйте этот QR-код приложением-аутентификатором (Google Authenticator, Authy и т. д.), затем введите 6-значный код для подтверждения.",
       "verifyAmpEnable": "Подтвердить и включить",
       "cancel": "Отмена",
@@ -3670,7 +3794,10 @@
       "disable": "Отключить",
       "yourPassword": "Ваш пароль",
       "n2faIsEnabled": "2FA включена",
-      "n2faIsNotEnabled": "2FA не включена"
+      "n2faIsNotEnabled": "2FA не включена",
+      "code": "Код",
+      "copySecret": "Копировать секрет",
+      "couldNotLoad": "Не удалось проверить двухфакторную аутентификацию"
     },
     "language": {
       "label": "Язык",
@@ -3699,20 +3826,15 @@
       "filesSize_few": "{{count}} файла | {{size}}",
       "filesSize_many": "{{count}} файлов | {{size}}",
       "filesSize_other": "{{count}} файла | {{size}}",
-      "readingWhatWasShared": "Чтение общего содержимого"
+      "readingWhatWasShared": "Чтение общего содержимого",
+      "andMore": "и ещё {{count}}"
     }
   },
   "shell": {
     "appHeader": {
-      "error": "Ошибка",
-      "worksWithoutAServer": "Работает без сервера",
       "accountSwitch": "Аккаунт {{account}}, переключить",
-      "search": "Поиск",
       "notificationsUnread": "Уведомления, {{unread}} непрочитанных",
-      "notifications": "Уведомления",
-      "signedIn": "Вы вошли в систему",
-      "signedOut": "Вы вышли из системы",
-      "copyOnThis": "Копировать на это {{deviceWord}}"
+      "notifications": "Уведомления"
     },
     "bottomBar": {
       "home": "Главная",
@@ -3722,15 +3844,59 @@
       "settings": "Настройки",
       "open": "{{label}}, {{count}} открыто"
     },
-    "sideBar": {
-      "open": "{{label}}, {{count}} открыто"
+    "search": "Найти что-либо",
+    "sidebar": {
+      "pages": "Страницы",
+      "pinnedPages": "Закреплённые страницы",
+      "allHosts": "Все хосты",
+      "addHost": "Добавить хост",
+      "noFolder": "Без папки",
+      "hide": "Скрыть боковую панель",
+      "show": "Показать боковую панель",
+      "close": "Закрыть {{title}}",
+      "hideUnder": "Скрыть хосты в группе {{host}}",
+      "showUnder": "Показать хосты в группе {{host}}",
+      "online": "в сети",
+      "offline": "не в сети",
+      "unknown": "не проверено"
+    },
+    "status": {
+      "idle": "Подключение не установлено",
+      "connecting": "Подключение",
+      "connected": "Подключено",
+      "connectedDelay": "Подключено, {{ms}} мс",
+      "reconnecting": "Повторное подключение",
+      "offline": "Не в сети",
+      "failed": "Ошибка",
+      "closed": "Закрыто",
+      "files_one": "{{count}} файл",
+      "files_few": "{{count}} файла",
+      "files_many": "{{count}} файлов",
+      "files_other": "{{count}} файлов",
+      "transfersFailed_one": "{{count}} передача не удалась",
+      "transfersFailed_few": "{{count}} передачи не удалось",
+      "transfersFailed_many": "{{count}} передач не удалось",
+      "transfersFailed_other": "{{count}} передач не удалось",
+      "connections_one": "{{count}} подключено",
+      "connections_few": "{{count}} подключено",
+      "connections_many": "{{count}} подключено",
+      "connections_other": "{{count}} подключено",
+      "tunnels_one": "{{count}} туннель активен",
+      "tunnels_few": "{{count}} туннеля активны",
+      "tunnels_many": "{{count}} туннелей активно",
+      "tunnels_other": "{{count}} туннелей активно",
+      "disconnect": "Отключить {{name}}",
+      "stopTunnel": "Остановить туннель на {{name}}",
+      "stopTransfers": "Остановить передачи на {{name}}",
+      "clearFailed": "Очистить неудачные передачи",
+      "copyAddress": "Копировать адрес",
+      "disconnectHost": "Отключиться"
     }
   },
   "tools": {
     "hostPicker": {
       "pickAHost": "Выберите хост",
       "searchHosts": "Поиск хостов",
-      "clearSearch": "Очистить поиск",
       "noHostsMatch": "Подходящих хостов не найдено",
       "noHostsCanUseThis": "Ни один хост не поддерживает это",
       "turnItOnForA": "Включите это для хоста в редакторе хоста."
@@ -3738,9 +3904,20 @@
     "noToolsHereYet": "Здесь пока нет инструментов",
     "onAHost": "На хосте",
     "saved": "Сохранено",
-    "fromYourServer": "С вашего сервера"
+    "fromYourServer": "С вашего сервера",
+    "pinToSidebar": "Закрепить на боковой панели",
+    "unpinFromSidebar": "Открепить с боковой панели"
   },
   "ui": {
+    "longRows": {
+      "more_one": "Показать ещё {{count}}",
+      "more_few": "Показать ещё {{count}}",
+      "more_many": "Показать ещё {{count}}",
+      "more_other": "Показать ещё {{count}}"
+    },
+    "spinner": {
+      "loading": "Загрузка"
+    },
     "confirm": {
       "cancel": "Отмена",
       "delete": "Удалить",
@@ -3748,9 +3925,6 @@
     },
     "contextMenu": {
       "closeMenu": "Закрыть меню"
-    },
-    "inlineView": {
-      "back": "Назад"
     },
     "listRow": {
       "moreActions": "Другие действия"
@@ -3763,10 +3937,30 @@
       "close": "Закрыть"
     },
     "promptSheet": {
-      "cancel": "Отмена"
+      "cancel": "Отмена",
+      "save": "Сохранить"
     },
     "sheet": {
       "close": "Закрыть"
+    },
+    "advanced": {
+      "title": "Дополнительно"
+    },
+    "docsLink": {
+      "docs": "Документация"
+    },
+    "input": {
+      "search": "Поиск",
+      "clear": "Очистить",
+      "showPassword": "Показать пароль",
+      "hidePassword": "Скрыть пароль"
+    },
+    "select": {
+      "choose": "Выбрать",
+      "noMatches": "Ничего не найдено"
+    },
+    "viewHeader": {
+      "back": "Назад"
     }
   },
   "utils": {
@@ -3775,10 +3969,14 @@
       "thatPassphraseDoesnTOpen": "Эта парольная фраза не подходит для этого ключа.",
       "thisDoesnTLookLike": "Это не похоже на закрытый ключ.",
       "loadedAndChangedItTo": "Загружен {{name}}, преобразован в формат OpenSSH",
-      "loadedItNeedsItsPassphrase": "Загружен {{name}}. Для подключения требуется парольная фраза"
+      "loadedItNeedsItsPassphrase": "Загружен {{name}}. Для подключения требуется парольная фраза",
+      "loaded": "Загружено: {{name}}"
     },
     "ago": {
-      "justNow": "только что"
+      "justNow": "только что",
+      "minutesAgo": "{{value}} мин. назад",
+      "hoursAgo": "{{value}} ч. назад",
+      "daysAgo": "{{value}} дн. назад"
     }
   },
   "widgets": {
@@ -3792,14 +3990,23 @@
       "loadingHosts": "Загрузка хостов…",
       "noHostsAvailable": "Доступных хостов нет",
       "addAHostInTermix": "Добавьте хост в Termix, чтобы запускать сниппеты с домашнего экрана.",
-      "lastUsed": "Последнее использование",
-      "failedToRunSnippet": "Не удалось выполнить сниппет"
+      "lastUsed": "Последнее использование"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "Этот сниппет больше не существует.",
       "couldNotOpenThatSnippet": "Не удалось открыть этот сниппет.",
       "thatHostNoLongerExists": "Этот хост больше не существует.",
       "couldNotOpenThatHost": "Не удалось открыть этот хост."
+    },
+    "systemRequests": {
+      "title": "Выполнить «{{name}}»?",
+      "description": "Сценарий хочет выполнить его на {{host}}.",
+      "runOnce": "Выполнить один раз",
+      "always": "Всегда выполнять этот фрагмент",
+      "alwaysHint": "Сценарии больше не будут спрашивать, пока команда не изменится. Можно отменить в настройках, раздел «Внешний вид».",
+      "dontRun": "Не выполнять",
+      "notAllowed": "Выполнение не было разрешено.",
+      "asksForValues": "Этот фрагмент запрашивает значения. Выполните его в Termix."
     }
   },
   "app": {
@@ -3909,12 +4116,53 @@
       "denied": "Уведомления для Termix отключены. Включите их в настройках телефона.",
       "openSettings": "Открыть настройки",
       "outdated": "Для push-уведомлений этому серверу требуется плагин Alerts версии 1.4.0 или новее. Попросите администратора обновить плагин.",
-      "unavailable": "Войдите на этот сервер и включите плагин Alerts, чтобы получать уведомления.",
+      "unavailable": "Войдите на этот сервер и убедитесь, что оповещения включены, чтобы получать уведомления.",
       "error": "Не удалось подключиться к серверу. Termix попробует снова при следующем запуске приложения.",
       "notInThisBuild": "Эта сборка не поддерживает отображение уведомлений.",
       "noServers": "Свяжите сервер, чтобы получать его оповещения здесь.",
       "pushHint": "Оповещения отправляются через Expo, а также Apple или Google, с их заголовком и текстом. Выберите, какие из них отправлять, в правилах Alerts на сервере.",
       "pollHint": "В этой сборке нет сервисов Google, поэтому Termix проверяет наличие новых оповещений в фоновом режиме примерно каждые 15 минут."
+    }
+  },
+  "sessionRecording": {
+    "title": "Записи",
+    "description": "Просмотр записанных сессий с вашего сервера",
+    "types": {
+      "local": "Локальный терминал",
+      "serial": "Последовательный"
+    },
+    "list": {
+      "noHost": "Нет хоста",
+      "live": "В прямом эфире",
+      "onHold": "На паузе",
+      "hostNotOnServer": "Этот хост отсутствует на сервере",
+      "retry": "Попробовать снова",
+      "noMatches": "Нет подходящих записей",
+      "empty": "Записей пока нет",
+      "emptyHint": "Включите запись для хоста в его настройках в веб-приложении",
+      "search": "Поиск хоста, пользователя или типа",
+      "type": "Тип",
+      "anyType": "Любой тип",
+      "started": "Начало",
+      "anyTime": "Любое время",
+      "lastDays_one": "За последние сутки",
+      "lastDays_few": "За последние {{count}} дня",
+      "lastDays_many": "За последние {{count}} дней",
+      "lastDays_other": "За последние {{count}} дней",
+      "person": "Пользователь",
+      "everyone": "Все",
+      "mine": "Только мои",
+      "more": "Показать ещё",
+      "loadFailed": "Не удалось загрузить записи"
+    },
+    "player": {
+      "loadFailed": "Не удалось загрузить эту запись",
+      "rustdesk": "Записи RustDesk нельзя воспроизводить на телефоне. Посмотрите их в веб-приложении",
+      "position": "Позиция",
+      "play": "Воспроизвести",
+      "pause": "Пауза",
+      "speed": "Скорость {{value}}x",
+      "skipIdle": "Пропуск бездействия"
     }
   }
 }

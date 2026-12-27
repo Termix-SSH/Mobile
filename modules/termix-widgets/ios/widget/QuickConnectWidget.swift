@@ -93,8 +93,8 @@ struct QuickConnectView: View {
           HStack(spacing: 5) {
             StatusDot(status: host.status, size: 7)
             Text(host.name)
-              .font(Theme.mono(14, weight: .bold))
-              .foregroundColor(Theme.textPrimary)
+              .font(Theme.text(14, weight: .bold))
+              .foregroundColor(Theme.fg)
               .lineLimit(1)
               .minimumScaleFactor(0.75)
           }
@@ -102,7 +102,7 @@ struct QuickConnectView: View {
           if !host.subtitle.isEmpty {
             Text(host.subtitle)
               .font(Theme.mono(9))
-              .foregroundColor(Theme.textTertiary)
+              .foregroundColor(Theme.dim)
               .lineLimit(1)
               .truncationMode(.middle)
           }
@@ -121,13 +121,12 @@ struct QuickConnectView: View {
 
       HStack(spacing: 4) {
         Text(opens.label)
-          .font(Theme.label(8))
-          .tracking(1.2)
+          .font(Theme.text(8, weight: .semibold))
           .foregroundColor(accent)
         Spacer(minLength: 2)
         Text(relativeAge(from: snapshot.updatedDate))
-          .font(Theme.mono(8))
-          .foregroundColor(Theme.textTertiary)
+          .font(Theme.text(8))
+          .foregroundColor(Theme.dim)
       }
     }
     .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
@@ -186,31 +185,30 @@ struct SummaryStrip: View {
 
   var body: some View {
     HStack(spacing: 0) {
-      counter(value: summary.online, label: "ONLINE", color: Theme.online)
+      counter(value: summary.online, label: "Online", color: Theme.ok)
       divider
-      counter(value: summary.offline, label: "OFFLINE", color: Theme.offline)
+      counter(value: summary.offline, label: "Offline", color: Theme.error)
       divider
-      counter(value: summary.total, label: "HOSTS", color: accent)
+      counter(value: summary.total, label: "Hosts", color: accent)
     }
     .padding(.vertical, 6)
-    .termixCard(fill: Theme.surface)
+    .termixCard()
   }
 
   private var divider: some View {
     Rectangle()
-      .fill(Theme.border)
+      .fill(Theme.line)
       .frame(width: 1, height: 20)
   }
 
   private func counter(value: Int, label: String, color: Color) -> some View {
     VStack(spacing: 1) {
       Text("\(value)")
-        .font(Theme.mono(14, weight: .bold))
+        .font(Theme.text(14, weight: .bold))
         .foregroundColor(color)
       Text(label)
-        .font(Theme.label(8))
-        .tracking(0.9)
-        .foregroundColor(Theme.textTertiary)
+        .font(Theme.text(8, weight: .semibold))
+        .foregroundColor(Theme.dim)
     }
     .frame(maxWidth: .infinity)
   }

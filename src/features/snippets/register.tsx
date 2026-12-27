@@ -1,4 +1,4 @@
-import { FileText } from "lucide-react-native";
+import { CodeSquareIcon } from "@/ui/icons";
 import type { FeatureDef } from "@/core/features/types";
 import SnippetsBar from "./SnippetsBar";
 import { SnippetsCard } from "./SnippetsCard";
@@ -12,10 +12,11 @@ export const snippetsFeature: FeatureDef = {
   requires: { plugin: "snippets" },
   // Snippets live in the local store too, so This device has them.
   availableOn: ["local", "server"],
-  keyboardTabs: [
+  sideLists: [
     {
       id: "snippets",
-      label: t("snippets.register.snippets2"),
+      label: t("snippets.register.snippets"),
+      icon: CodeSquareIcon,
       order: 10,
       component: SnippetsBar,
     },
@@ -24,7 +25,7 @@ export const snippetsFeature: FeatureDef = {
     {
       id: "snippets",
       title: t("snippets.register.snippets"),
-      icon: FileText,
+      icon: CodeSquareIcon,
       order: 70,
       component: SnippetsCard,
     },
@@ -34,7 +35,7 @@ export const snippetsFeature: FeatureDef = {
       id: "snippets",
       label: t("snippets.register.snippets"),
       description: t("snippets.register.savedCommandsToRunOn"),
-      icon: FileText,
+      icon: CodeSquareIcon,
       order: 20,
       href: "/tabs/settings/Snippets",
     },

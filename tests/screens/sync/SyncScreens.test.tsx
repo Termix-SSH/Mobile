@@ -6,6 +6,7 @@ import SyncSettings from "@/screens/settings/Sync";
 import { ConfirmProvider } from "@/ui";
 import { resetStorage } from "../../helpers/http";
 import { testDriver } from "../../helpers/db";
+import { phoneWindow } from "../../helpers/window";
 
 const mockOpenAuthFlow = jest.fn();
 
@@ -13,6 +14,7 @@ jest.mock("@/contexts/AppContext", () => ({
   useAppContext: () => ({ openAuthFlow: mockOpenAuthFlow }),
 }));
 jest.mock("@/contexts/ThemeContext", () => ({
+  useTheme: () => ({ isDark: true }),
   useThemeColor: () => () => "#000000",
 }));
 jest.mock("react-native-safe-area-context", () => ({
@@ -25,6 +27,7 @@ jest.mock("expo-router", () => ({
   usePathname: () => "/",
 }));
 
+beforeEach(phoneWindow);
 beforeEach(async () => {
   await resetStorage();
   mockOpenAuthFlow.mockClear();

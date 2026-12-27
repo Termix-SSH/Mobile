@@ -15,24 +15,14 @@
     android:gravity="center_vertical">
 
     <TextView
-      android:id="@+id/termix_power_accent"
-      android:layout_width="3dp"
-      android:layout_height="11dp"
-      android:layout_marginEnd="6dp"
-      android:background="#F59145"
-      android:importantForAccessibility="no" />
-
-    <TextView
       android:id="@+id/termix_power_wordmark"
       android:layout_width="0dp"
       android:layout_height="wrap_content"
       android:layout_weight="1"
       android:text="@string/termix_widget_power_wordmark"
-      android:textColor="@color/termix_widget_text_primary"
+      android:textColor="@color/termix_widget_fg"
       android:textSize="9sp"
-      android:textStyle="bold"
-      android:letterSpacing="0.14"
-      android:fontFamily="monospace" />
+      android:textStyle="bold" />
 
     <ImageView
       android:id="@+id/termix_power_icon"
@@ -56,10 +46,9 @@
       android:layout_height="wrap_content"
       android:maxLines="2"
       android:ellipsize="end"
-      android:textColor="@color/termix_widget_text_primary"
+      android:textColor="@color/termix_widget_fg"
       android:textSize="15sp"
-      android:textStyle="bold"
-      android:fontFamily="monospace" />
+      android:textStyle="bold" />
 
     <TextView
       android:id="@+id/termix_power_address"
@@ -68,7 +57,7 @@
       android:layout_marginTop="2dp"
       android:maxLines="1"
       android:ellipsize="end"
-      android:textColor="@color/termix_widget_text_tertiary"
+      android:textColor="@color/termix_widget_dim"
       android:textSize="10sp"
       android:fontFamily="monospace" />
 
@@ -93,9 +82,7 @@
         android:layout_height="wrap_content"
         android:maxLines="1"
         android:textSize="10sp"
-        android:textStyle="bold"
-        android:letterSpacing="0.09"
-        android:fontFamily="monospace" />
+        android:textStyle="bold" />
     </LinearLayout>
 
     <TextView
@@ -105,9 +92,8 @@
       android:layout_marginTop="6dp"
       android:maxLines="2"
       android:ellipsize="end"
-      android:textColor="@color/termix_widget_text_secondary"
-      android:textSize="9sp"
-      android:fontFamily="monospace" />
+      android:textColor="@color/termix_widget_dim"
+      android:textSize="9sp" />
   </LinearLayout>
 
   <LinearLayout
@@ -124,10 +110,9 @@
       android:layout_width="match_parent"
       android:layout_height="wrap_content"
       android:text="@string/termix_widget_power_empty_title"
-      android:textColor="@color/termix_widget_text_primary"
+      android:textColor="@color/termix_widget_fg"
       android:textSize="13sp"
-      android:textStyle="bold"
-      android:fontFamily="monospace" />
+      android:textStyle="bold" />
 
     <TextView
       android:id="@+id/termix_power_empty_message"
@@ -135,8 +120,7 @@
       android:layout_height="wrap_content"
       android:layout_marginTop="4dp"
       android:text="@string/termix_widget_power_empty_message"
-      android:textColor="@color/termix_widget_text_tertiary"
-      android:textSize="9sp"
-      android:fontFamily="monospace" />
+      android:textColor="@color/termix_widget_dim"
+      android:textSize="9sp" />
   </LinearLayout>
 </LinearLayout>

@@ -9,7 +9,7 @@ import {
 
 export type SnippetMode = "run" | "insert";
 
-/** Same rule as the plugin: a note is pasted, a command runs unless told not to. */
+/** Same rule as the web app: a note is pasted, a command runs unless told not to. */
 export function snippetMode(
   snippet: Pick<Snippet, "isNote">,
   pressEnter = true,

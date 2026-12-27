@@ -1,7 +1,8 @@
 import { useMemo } from "react";
 import { View } from "react-native";
-import Svg, { Path } from "react-native-svg";
+import Svg, { Path, Rect } from "react-native-svg";
 import { encode } from "uqr";
+import { QR_COLORS } from "@/constants/fixed-colors";
 import { t } from "@/i18n";
 
 /** The squares of a QR code as one SVG path, a module per unit. */
@@ -25,7 +26,7 @@ export function QrCode({ value, size }: { value: string; size: number }) {
   const path = useMemo(() => qrPath(matrix), [matrix]);
   return (
     <View
-      style={{ width: size, height: size, backgroundColor: "#ffffff" }}
+      style={{ width: size, height: size }}
       accessibilityLabel={t("hostTransfer.qrCode.qrCode")}
       accessibilityRole="image"
     >
@@ -34,7 +35,12 @@ export function QrCode({ value, size }: { value: string; size: number }) {
         height={size}
         viewBox={`0 0 ${matrix.length} ${matrix.length}`}
       >
-        <Path d={path} fill="#000000" />
+        <Rect
+          width={matrix.length}
+          height={matrix.length}
+          fill={QR_COLORS.light}
+        />
+        <Path d={path} fill={QR_COLORS.dark} />
       </Svg>
     </View>
   );

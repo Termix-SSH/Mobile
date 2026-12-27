@@ -1,0 +1,13 @@
+# The test world on Linux: a Termix server and an SSH host. The VNC server
+# (vnc-server.mjs) runs beside them with plain Node.
+name: termix-e2e
+services:
+  termix:
+    image: ${TERMIX_IMAGE:-ghcr.io/termix-ssh/termix:dev-latest}
+    ports: ["8080:8080"]
+    depends_on: [sshd]
+  sshd:
+    build: ../../modules/termix-ssh/test-server
+    environment: { ROLE: target, BIG_MB: "1" }
+    volumes: ["./out:/out"]
+    ports: ["2222:22"]

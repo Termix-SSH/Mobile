@@ -6,7 +6,11 @@ import {
   waitFor,
 } from "@testing-library/react-native";
 import { ConfirmProvider } from "@/ui";
-import { FileManager } from "@/features/file-manager/FileManager";
+import React from "react";
+import {
+  FileManager,
+  type FileManagerHandle,
+} from "@/features/file-manager/FileManager";
 import type {
   FileBackend,
   FileEntry,
@@ -14,23 +18,8 @@ import type {
 import { resetFileSettingsForTests } from "@/features/file-manager/settings";
 import { resetStorage } from "../../helpers/http";
 
-const COLORS = {
-  background: "#000000",
-  surface: "#000000",
-  card: "#000000",
-  muted: "#000000",
-  active: "#000000",
-  border: "#000000",
-  text: "#ffffff",
-  textMuted: "#888888",
-  textFaint: "#444444",
-  brand: "#ff8800",
-  terminal: "#000000",
-};
-
 jest.mock("@/contexts/ThemeContext", () => ({
   useThemeColor: () => () => "#000000",
-  useUiColors: () => COLORS,
   useTheme: () => ({ isDark: true }),
 }));
 jest.mock("react-native-safe-area-context", () => ({
@@ -73,6 +62,8 @@ function fakeBackend(tree: Record<string, FileEntry[]>) {
     readText: jest.fn(async () => ({ text: "echo hi", size: 7 })),
     remove: jest.fn(async () => {}),
     mkdir: jest.fn(async () => {}),
+    copy: jest.fn(async () => {}),
+    chmod: jest.fn(async () => {}),
     trash: null,
     symlink: null,
     close: jest.fn(),
@@ -152,4 +143,107 @@ test("with no trash, delete asks and then deletes for good", async () => {
     [expect.objectContaining({ path: "/home/u/old.log" })],
     true,
   );
+});
+
+test("a render after an upload finished keeps the uploaded file", async () => {
+  mockBackend = fakeBackend({ "/home/u": [] });
+  (mockBackend as any).upload = jest.fn(async () => {});
+  (mockBackend as any).uploadedBytes = jest.fn(async () => 0);
+  const ref = React.createRef<FileManagerHandle>();
+  const view = (n: number) => (
+    <ConfirmProvider>
+      <FileManager
+        ref={ref}
+        host={host}
+        type="filemanager"
+        isVisible
+        // A new one each render, like the terminal companion passes.
+        tools={<React.Fragment key={n} />}
+      />
+    </ConfirmProvider>
+  );
+  const { rerender } = await render(view(1));
+  await act(async () => {});
+  await act(async () => {
+    ref.current!.uploadLocal([{ path: "/l/a.txt", name: "a.txt" }]);
+  });
+  await act(async () => {});
+  expect((mockBackend as any).upload).toHaveBeenCalled();
+  await rerender(view(2));
+  await act(async () => {});
+  await rerender(view(3));
+  await act(async () => {});
+  expect(mockBackend.remove).not.toHaveBeenCalled();
+});
+
+test("a long press opens the same menu as the row's button", async () => {
+  mockBackend = fakeBackend({ "/home/u": [entry("/home/u", "old.log")] });
+  await show();
+  const labels = () =>
+    screen.getAllByRole("menuitem").map((m) => m.props.accessibilityLabel);
+  await fireEvent.press(screen.getByLabelText("More for old.log"));
+  const fromButton = labels();
+  await fireEvent.press(screen.getByLabelText("Close menu"));
+  await fireEvent(screen.getByLabelText("old.log"), "longPress", {
+    nativeEvent: { pageX: 1, pageY: 1 },
+  });
+  expect(labels()).toEqual(fromButton);
+  expect(fromButton).toEqual(
+    expect.arrayContaining(["Rename", "Copy to", "Permissions", "Delete"]),
+  );
+});
+
+test("select from the menu picks the row and shows the bulk tools", async () => {
+  mockBackend = fakeBackend({
+    "/home/u": [entry("/home/u", "a.log"), entry("/home/u", "b.log")],
+  });
+  await show();
+  await fireEvent.press(screen.getByLabelText("More for a.log"));
+  await fireEvent.press(screen.getByLabelText("Select"));
+  expect(screen.getByText("1 selected")).toBeTruthy();
+  await fireEvent.press(screen.getByLabelText("b.log"));
+  expect(screen.getByText("2 selected")).toBeTruthy();
+  await fireEvent.press(screen.getByLabelText("Done"));
+  expect(screen.queryByText("2 selected")).toBeNull();
+});
+
+test("a wide view shows the places and columns that sort", async () => {
+  mockBackend = fakeBackend({
+    "/home/u": [
+      entry("/home/u", "a.log", { size: 5 }),
+      entry("/home/u", "b.log", { size: 9 }),
+    ],
+    "/": [entry("/", "etc", { type: "directory" })],
+  });
+  await show();
+  expect(screen.queryByLabelText("Home")).toBeNull();
+  await fireEvent(screen.getByTestId("files"), "layout", {
+    nativeEvent: { layout: { x: 0, y: 0, width: 1000, height: 700 } },
+  });
+  const names = () =>
+    screen.getAllByText(/\.log$/).map((n) => n.props.children as string);
+  expect(names()).toEqual(["a.log", "b.log"]);
+  await fireEvent.press(screen.getByLabelText("Size"));
+  await fireEvent.press(screen.getByLabelText("Size"));
+  expect(names()).toEqual(["b.log", "a.log"]);
+  await fireEvent.press(screen.getByLabelText("Root"));
+  await act(async () => {});
+  expect(screen.getByText("etc")).toBeTruthy();
+});
+
+test("what a protocol can't do is not offered", async () => {
+  mockBackend = {
+    ...fakeBackend({ "/home/u": [entry("/home/u", "old.log")] }),
+    copy: null,
+    chmod: null,
+  };
+  await show();
+  await fireEvent.press(screen.getByLabelText("More for old.log"));
+  const labels = screen
+    .getAllByRole("menuitem")
+    .map((m) => m.props.accessibilityLabel);
+  expect(labels).toEqual(expect.arrayContaining(["Rename", "Move to"]));
+  for (const gone of ["Copy to", "Copy", "Permissions"]) {
+    expect(labels).not.toContain(gone);
+  }
 });

@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { ScrollView, View } from "react-native";
+import { ScrollView } from "react-native";
 import type { AccountClient } from "@/core/api/AccountClient";
 import type { ServerPlugin } from "@/core/api/compat/server-features";
 import type { PluginSettingsScope } from "@/core/api/modules/pluginSettings";
@@ -13,13 +13,18 @@ import {
 import { loadPluginStrings } from "@/core/plugins/strings";
 import {
   ChoiceRow,
-  FakeSwitch,
+  EmptyState,
   Field,
   Input,
-  Section,
+  LoadingState,
+  SectionCard,
+  SettingBlock,
   SettingRow,
+  Switch,
   Text,
 } from "@/ui";
+import { useBottomInset } from "@/ui/bottom-inset";
+import { SIZES } from "@/constants/tokens";
 import { toast } from "@/utils/toast";
 import { t } from "@/i18n";
 
@@ -96,7 +101,9 @@ function TextField({
         secureTextEntry={field.type === "secret"}
         keyboardType={field.type === "number" ? "numeric" : "default"}
         multiline={field.type === "textarea"}
-        style={field.type === "textarea" ? { minHeight: 80 } : undefined}
+        style={
+          field.type === "textarea" ? { minHeight: SIZES.touch * 2 } : undefined
+        }
         autoCapitalize="none"
         autoCorrect={false}
       />
@@ -123,21 +130,15 @@ function ScopeSection({
   );
   if (shown.length === 0) return null;
   return (
-    <Section title={title}>
-      {shown.map((field, i) => {
+    <SectionCard title={title}>
+      {shown.map((field) => {
         const label = text(field.labelKey) ?? humanize(field.key);
         const description = text(field.descriptionKey);
         const current = values[field.key] ?? field.default;
-        const last = i === shown.length - 1;
         if (field.type === "boolean") {
           return (
-            <SettingRow
-              key={field.key}
-              label={label}
-              description={description}
-              last={last}
-            >
-              <FakeSwitch
+            <SettingRow key={field.key} label={label} description={description}>
+              <Switch
                 checked={current === true}
                 onChange={(v) => onSave(field.key, v)}
                 accessibilityLabel={label}
@@ -157,23 +158,23 @@ function ScopeSection({
                 label: text(o.labelKey) ?? humanize(o.value),
               }))}
               onChange={(v) => onSave(field.key, v)}
-              last={last}
             />
           );
         }
         return (
-          <TextField
-            key={`${field.key}:${String(current ?? "")}`}
-            field={field}
-            label={label}
-            hint={description}
-            placeholder={text(field.placeholderKey)}
-            value={current}
-            onSave={(v) => onSave(field.key, v)}
-          />
+          <SettingBlock key={`${field.key}:${String(current ?? "")}`}>
+            <TextField
+              field={field}
+              label={label}
+              hint={description}
+              placeholder={text(field.placeholderKey)}
+              value={current}
+              onSave={(v) => onSave(field.key, v)}
+            />
+          </SettingBlock>
         );
       })}
-    </Section>
+    </SectionCard>
   );
 }
 
@@ -188,6 +189,7 @@ export function PluginSettingsView({
   client: AccountClient;
   entry: ServerPlugin;
 }) {
+  const bottom = useBottomInset();
   const admin = settingsPlan(entry.adminSettings);
   const user = settingsPlan(entry.userSettings);
   const [strings, setStrings] = useState<Record<string, unknown>>();
@@ -239,31 +241,20 @@ export function PluginSettingsView({
     [client, entry.id],
   );
 
-  if (!values) {
-    return (
-      <View className="flex-1 items-center justify-center">
-        <Text className="text-sm text-muted-foreground">
-          {t("plugins.pluginSettings.loading")}
-        </Text>
-      </View>
-    );
-  }
+  if (!values) return <LoadingState />;
 
   const webOnly =
     (values.admin && admin.webOnly) || (values.user && user.webOnly);
   if (!values.admin && !values.user) {
     return (
-      <View className="flex-1 items-center justify-center px-6">
-        <Text className="text-center text-sm text-muted-foreground">
-          {t("plugins.pluginSettings.nothingYouCanChange")}
-        </Text>
-      </View>
+      <EmptyState title={t("plugins.pluginSettings.nothingYouCanChange")} />
     );
   }
 
   return (
     <ScrollView
-      contentContainerStyle={{ padding: 12, gap: 16, paddingBottom: 40 }}
+      contentContainerStyle={{ paddingBottom: bottom }}
+      contentContainerClassName="gap-3 p-3"
     >
       {values.admin ? (
         <ScopeSection
@@ -284,7 +275,7 @@ export function PluginSettingsView({
         />
       ) : null}
       {webOnly ? (
-        <Text className="text-meta text-muted-foreground">
+        <Text className="text-small text-fg-dim">
           {t("pluginHostFields.register.moreSettingsForThisAre")}
         </Text>
       ) : null}

@@ -2,13 +2,15 @@ import { useSyncExternalStore } from "react";
 import { plainStore } from "@/core/storage/kv";
 import { t } from "@/i18n";
 
-/** Device wide look settings that are not themes: text size and row density. */
+/** Device wide settings that are not themes: text size, row density and the screen. */
 export type TextSize = "small" | "default" | "large";
 export type Density = "comfortable" | "compact";
 
 export interface UiPrefs {
   textSize: TextSize;
   density: Density;
+  /** The screen stays on while a session is open. */
+  keepScreenOn: boolean;
 }
 
 export const TEXT_SIZES: { id: TextSize; label: string; scale: number }[] = [
@@ -23,7 +25,11 @@ export const DENSITIES: { id: Density; label: string }[] = [
 ];
 
 const KEY = "ui.prefs";
-const DEFAULTS: UiPrefs = { textSize: "default", density: "comfortable" };
+const DEFAULTS: UiPrefs = {
+  textSize: "default",
+  density: "comfortable",
+  keepScreenOn: false,
+};
 
 let current: UiPrefs = DEFAULTS;
 const listeners = new Set<() => void>();
@@ -49,6 +55,7 @@ export async function loadUiPrefs(): Promise<void> {
     density: DENSITIES.some((d) => d.id === saved?.density)
       ? (saved!.density as Density)
       : DEFAULTS.density,
+    keepScreenOn: saved?.keepScreenOn === true,
   };
   current = next;
   emit();

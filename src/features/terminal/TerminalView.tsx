@@ -1,4 +1,4 @@
-import React, {
+import {
   forwardRef,
   useCallback,
   useEffect,
@@ -7,8 +7,10 @@ import React, {
   useRef,
   useState,
 } from "react";
-import { Linking, TouchableOpacity, View } from "react-native";
-import { ChevronDown } from "lucide-react-native";
+import { Linking } from "react-native";
+import { useReduceMotion } from "@/ui/motion";
+import { FloatBox, IconButton, Surface } from "@/ui";
+import { ChevronDownIcon } from "@/ui/icons";
 import {
   TerminalView as NativeTerminalView,
   type ClipboardRequest,
@@ -20,9 +22,10 @@ import {
 } from "@/modules/termix-terminal";
 import { fromBase64 } from "@/modules/termix-ssh/src/base64";
 import { utf8Decode } from "@/core/db/bytes";
-import { useUiColors } from "@/contexts/ThemeContext";
+import { systemFontFamily } from "@/constants/fonts";
+import { useThemeColor } from "@/contexts/ThemeContext";
 import { useConfirm } from "@/ui/Confirm";
-import { showToast } from "@/utils/toast";
+import { toast } from "@/utils/toast";
 import type { TerminalSettings } from "./settings";
 import {
   OutputBatcher,
@@ -100,7 +103,8 @@ export const TerminalView = forwardRef<TerminalViewApi, Props>(
     },
     ref,
   ) {
-    const ui = useUiColors();
+    const color = useThemeColor();
+    const still = useReduceMotion();
     const confirm = useConfirm();
     const native = useRef<TerminalViewHandle>(null);
     const [atBottom, setAtBottom] = useState(true);
@@ -140,7 +144,7 @@ export const TerminalView = forwardRef<TerminalViewApi, Props>(
     const handleLink = useCallback(
       async (url: string) => {
         if (!isOpenableLink(url)) {
-          showToast.warning(t("terminal.terminalView.onlyWebLinksCanOpen"));
+          toast.warning(t("terminal.terminalView.onlyWebLinksCanOpen"));
           return;
         }
         if (settings.linkPolicy !== "direct") {
@@ -148,7 +152,7 @@ export const TerminalView = forwardRef<TerminalViewApi, Props>(
           if (!ok) return;
         }
         Linking.openURL(url).catch(() =>
-          showToast.error(t("terminal.terminalView.couldNotOpenLink")),
+          toast.error(t("terminal.terminalView.couldNotOpenLink")),
         );
       },
       [confirm, settings.linkPolicy],
@@ -162,11 +166,15 @@ export const TerminalView = forwardRef<TerminalViewApi, Props>(
       [confirm],
     );
 
-    const handleCopy = useCallback((_text: string, fromProgram: boolean) => {
-      showToast.success(
+    const handleCopy = useCallback((text: string, fromProgram: boolean) => {
+      if (!text) {
+        toast.error(t("terminal.xterm.xtermTerminalView.couldNotCopy"));
+        return;
+      }
+      toast.success(
         fromProgram
           ? t("terminal.terminalView.copiedFromTheTerminal")
-          : "Copied",
+          : t("terminal.terminalView.copied"),
       );
     }, []);
 
@@ -188,23 +196,25 @@ export const TerminalView = forwardRef<TerminalViewApi, Props>(
     );
 
     return (
-      <View style={{ flex: 1, backgroundColor: settings.colors.background }}>
+      <Surface color={settings.colors.background} className="flex-1">
         <NativeTerminalView
           ref={native}
           style={{ flex: 1 }}
           pipeId={pipeId}
           fontSize={settings.scaledFontSize}
-          fontFamily={settings.fontFamily}
+          fontFamily={systemFontFamily(settings.fontFamily)}
           lineHeight={settings.lineHeight}
           letterSpacing={settings.letterSpacing}
           ligatures={settings.ligatures}
           theme={settings.theme}
-          cursor={settings.cursor}
+          cursor={
+            still ? { ...settings.cursor, blink: false } : settings.cursor
+          }
           scrollback={settings.scrollback}
           bell={settings.bell}
           optionAsMeta={settings.optionAsMeta}
           doubleTapTab={settings.doubleTapTab}
-          accentColor={ui.brand}
+          accentColor={color("accent")}
           onInput={handleInput}
           onResize={onResize}
           onScrollState={setAtBottom}
@@ -222,32 +232,22 @@ export const TerminalView = forwardRef<TerminalViewApi, Props>(
           onShortcut={onShortcut}
         />
         {showScrollButton && !atBottom ? (
-          <TouchableOpacity
-            accessibilityRole="button"
-            accessibilityLabel={t("terminal.terminalView.scrollToBottom")}
-            onPress={() => {
-              setAtBottom(true);
-              native.current?.scrollToBottom();
-            }}
-            style={{
-              position: "absolute",
-              right: 14,
-              bottom: 16,
-              width: 40,
-              height: 40,
-              backgroundColor: ui.card,
-              borderWidth: 1,
-              borderColor: ui.brand,
-              alignItems: "center",
-              justifyContent: "center",
-              zIndex: 20,
-              elevation: 6,
-            }}
+          <FloatBox
+            className="absolute bottom-4 right-4"
+            style={{ zIndex: 20 }}
           >
-            <ChevronDown size={20} color={ui.brand} />
-          </TouchableOpacity>
+            <IconButton
+              icon={ChevronDownIcon}
+              label={t("terminal.terminalView.scrollToBottom")}
+              focusable={false}
+              onPress={() => {
+                setAtBottom(true);
+                native.current?.scrollToBottom();
+              }}
+            />
+          </FloatBox>
         ) : null}
-      </View>
+      </Surface>
     );
   },
 );

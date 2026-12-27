@@ -17,6 +17,12 @@ test("app scheme intent filters only open oidc-callback, widget and open", () =>
                   ],
                 },
                 { data: [{ $: { "android:scheme": "https" } }] },
+                {
+                  data: [
+                    { $: { "android:scheme": "ssh" } },
+                    { $: { "android:scheme": "exp+termix" } },
+                  ],
+                },
               ],
             },
           ],
@@ -42,5 +48,7 @@ test("app scheme intent filters only open oidc-callback, widget and open", () =>
     ["exp+termix", "widget"],
     ["exp+termix", "open"],
   ]);
+  // Any host works for ssh links.
+  expect(filters[2].data).toEqual([{ $: { "android:scheme": "ssh" } }]);
   expect(filters[1].data[0].$["android:host"]).toBeUndefined();
 });

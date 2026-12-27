@@ -11,20 +11,14 @@
  */
 
 import { Appearance } from "react-native";
-import AsyncStorage from "@react-native-async-storage/async-storage";
 import {
   clearWidgetSnapshot,
   isWidgetSupported,
   reloadWidgets,
   setWidgetSnapshotJson,
 } from "@/modules/termix-widgets";
-import {
-  DEFAULT_ACCENT,
-  DEFAULT_THEME,
-  STORAGE_KEYS,
-  THEMES,
-  type ThemeId,
-} from "@/constants/theme";
+import { tripletToHex } from "@/constants/theme";
+import { getLookState, loadLook, resolveLook } from "@/core/look/look-store";
 import { systemLogger } from "@/core/log/logger";
 import type { SSHHost, ServerStatus, Snippet } from "@/types";
 import {
@@ -36,6 +30,7 @@ import {
 import { loadWidgetPreferences } from "./preferences";
 import { widgetPalette } from "./palette";
 import { resetPowerWidget } from "./power";
+import { clearSystem, hideFromSearch, publishSystem } from "./system";
 import type { WidgetPalette, WidgetSnapshot } from "./types";
 
 /**
@@ -88,27 +83,17 @@ export interface HostSnapshotInput {
   authenticated: boolean;
 }
 
-/** Reads the persisted accent color, falling back to the brand default. */
-async function resolveAccent(): Promise<string> {
-  try {
-    const stored = await AsyncStorage.getItem(STORAGE_KEYS.accent);
-    if (stored && /^#[0-9a-fA-F]{6}$/.test(stored.trim())) return stored.trim();
-  } catch {
-    // fall through to the default
-  }
-  return DEFAULT_ACCENT;
-}
-
-/** The colors of the theme the user picked, from the same storage the app reads. */
-async function resolvePalette(): Promise<WidgetPalette> {
-  let theme: ThemeId = DEFAULT_THEME;
-  try {
-    const stored = await AsyncStorage.getItem(STORAGE_KEYS.theme);
-    if (stored && THEMES.includes(stored as ThemeId)) theme = stored as ThemeId;
-  } catch {
-    // fall through to the default
-  }
-  return widgetPalette(theme, Appearance.getColorScheme());
+/** The accent and colors the app draws with now, also with the app closed. */
+async function resolveColors(): Promise<{
+  accent: string;
+  palette: WidgetPalette;
+}> {
+  await loadLook();
+  const theme = resolveLook(getLookState(), Appearance.getColorScheme());
+  return {
+    accent: tripletToHex(theme.vars.accent),
+    palette: widgetPalette(theme),
+  };
 }
 
 /** Queues work so snapshots are written strictly in call order. */
@@ -133,8 +118,7 @@ async function write(snapshot: WidgetSnapshot, force: boolean): Promise<void> {
 /** Rebuilds from the merged source and writes when the result differs. */
 async function rebuild(force: boolean): Promise<void> {
   const preferences = await loadWidgetPreferences();
-  const accent = await resolveAccent();
-  const palette = await resolvePalette();
+  const { accent, palette } = await resolveColors();
   const snapshot = buildWidgetSnapshot({
     hosts: source.hosts,
     snippets: source.snippets,
@@ -147,6 +131,7 @@ async function rebuild(force: boolean): Promise<void> {
     palette,
   });
   await write(snapshot, force);
+  await publishSystem(source, preferences);
 }
 
 function logFailure(message: string, error: unknown): void {
@@ -219,6 +204,7 @@ export async function republishWithPreferences(): Promise<void> {
       // and let the next refresh apply the change.
       if (!sourcePopulated) {
         await reloadWidgets();
+        await hideFromSearch();
         return;
       }
       await rebuild(true);
@@ -239,13 +225,25 @@ export async function publishSignedOutSnapshot(): Promise<void> {
       source = EMPTY_SOURCE;
       sourcePopulated = false;
       await resetPowerWidget();
-      const accent = await resolveAccent();
-      await write(
-        buildSignedOutSnapshot(accent, Date.now(), await resolvePalette()),
-        true,
-      );
+      await clearSystem();
+      const { accent, palette } = await resolveColors();
+      await write(buildSignedOutSnapshot(accent, Date.now(), palette), true);
     } catch (error) {
       logFailure("[widgets] failed to clear snapshot", error);
+    }
+  });
+}
+
+/** The widgets switch went off. The phone's search has its own switch. */
+export async function publishWidgetsOff(): Promise<void> {
+  if (!isWidgetSupported) return;
+  if (!sourcePopulated) return publishSignedOutSnapshot();
+  return enqueue(async () => {
+    try {
+      await resetPowerWidget();
+      await rebuild(true);
+    } catch (error) {
+      logFailure("[widgets] failed to turn widgets off", error);
     }
   });
 }
@@ -258,6 +256,7 @@ export async function resetWidgets(): Promise<void> {
       source = EMPTY_SOURCE;
       sourcePopulated = false;
       await clearWidgetSnapshot();
+      await clearSystem();
       await resetPowerWidget();
       lastPublished = null;
       lastPublishedAt = 0;

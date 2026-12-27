@@ -1,23 +1,16 @@
 import { memo } from "react";
-import { Pressable, View } from "react-native";
+import { View } from "react-native";
 import {
-  CheckSquare,
-  File as FileIcon,
-  Folder,
-  FolderSymlink,
-  Link as LinkIcon,
-  MoreVertical,
-  Square,
-} from "lucide-react-native";
-import { Text } from "@/ui";
+  FileIcon,
+  FileDirectoryIcon,
+  FileDirectorySymlinkIcon,
+  LinkIcon,
+} from "@/ui/icons";
+import { Checkbox, ListRow, Text } from "@/ui";
 import { MAX_FONT_SCALE } from "@/ui/Text";
+import { SIZES, SPACE } from "@/constants/tokens";
 import type { FileEntry } from "../backend/types";
-import {
-  formatDate,
-  formatFileSize,
-  getFileIconColor,
-  modeText,
-} from "../utils/fileUtils";
+import { formatDate, formatFileSize, modeText } from "../utils/fileUtils";
 import { t } from "@/i18n";
 
 /** Every row is this tall at normal text size, so the list can jump to any row. */
@@ -25,15 +18,36 @@ export const ROW_HEIGHT = 56;
 // The two text lines take this much of a row; the rest is padding.
 const TEXT_PART = 34;
 
-/** The row height for the system text size and the app's own, so big text fits. */
-export function fileRowHeight(fontScale: number, appScale = 1): number {
+/**
+ * The row height for the system text size and the app's own, so big text fits.
+ * With columns there is one line instead of two.
+ */
+export function fileRowHeight(
+  fontScale: number,
+  appScale = 1,
+  columns = false,
+): number {
   const scale = Math.max(1, Math.min(fontScale, MAX_FONT_SCALE)) * appScale;
-  return Math.max(ROW_HEIGHT, Math.round(ROW_HEIGHT + TEXT_PART * (scale - 1)));
+  const [least, text] = columns
+    ? [SIZES.touch, TEXT_PART / 2]
+    : [ROW_HEIGHT, TEXT_PART];
+  return Math.max(least, Math.round(least + text * (scale - 1)));
 }
 
-const LONG_PRESS_ACTIONS = [
-  { name: "longpress", label: t("fileManager.list.fileRow.moreActions") },
-];
+/** Widths of the columns after the name, on a tablet. */
+export const FILE_COLUMNS = {
+  size: "13%",
+  modified: "17%",
+  mode: "18%",
+  owner: "13%",
+} as const;
+
+/** Where the columns of a row start and end. Selecting swaps the menu button for a checkbox. */
+export const rowInset = (selecting: boolean) => ({
+  left:
+    SPACE[3] + (selecting ? SIZES.icon + SPACE[3] : 0) + SIZES.icon + SPACE[2],
+  right: SPACE[1] + (selecting ? 0 : SIZES.touch + SPACE[2]),
+});
 
 export const isFolderLike = (f: FileEntry) =>
   f.type === "directory" || (f.type === "link" && f.targetType === "directory");
@@ -49,104 +63,122 @@ export function rowMeta(file: FileEntry): string {
   return parts.join(" | ");
 }
 
+/** Folders and links stand out in the accent, files stay quiet. */
+export function FileTypeIcon({
+  type,
+  targetType,
+  color,
+}: {
+  type: FileEntry["type"];
+  targetType?: FileEntry["targetType"];
+  color: string;
+}) {
+  const Icon =
+    type === "directory"
+      ? FileDirectoryIcon
+      : type === "link"
+        ? targetType === "directory"
+          ? FileDirectorySymlinkIcon
+          : LinkIcon
+        : FileIcon;
+  return <Icon color={color} />;
+}
+
+export interface RowColors {
+  accent: string;
+  dim: string;
+  /** On the selected row's color. */
+  selected: string;
+}
+
 export const FileRow = memo(function FileRow({
   file,
-  index,
   selecting,
   selected,
   colors,
   height = ROW_HEIGHT,
+  columns = false,
   onPress,
-  onLongPress,
   onMenu,
 }: {
   file: FileEntry;
-  index: number;
   selecting: boolean;
   selected: boolean;
-  colors: { muted: string; brand: string };
+  colors: RowColors;
   height?: number;
+  /** Size, date, mode and owner in columns, on one line. */
+  columns?: boolean;
   onPress: (file: FileEntry) => void;
-  onLongPress: (file: FileEntry) => void;
-  onMenu: (file: FileEntry) => void;
+  /** The row's menu, behind its button, a long press and a right click. */
+  onMenu?: (file: FileEntry, at: { x: number; y: number }) => void;
 }) {
-  const iconColor = getFileIconColor(
-    file.name,
-    file.type === "link" && file.targetType === "directory"
-      ? "directory"
-      : file.type,
+  const ink = selected ? "text-selected-fg" : "text-fg";
+  const quiet = selected ? "text-selected-fg" : "text-fg-dim";
+  const cell = (width: `${number}%`, value: string) => (
+    <View style={{ width }}>
+      <Text numberOfLines={1} className={`text-small ${quiet}`}>
+        {value}
+      </Text>
+    </View>
   );
-  const Icon =
-    file.type === "directory"
-      ? Folder
-      : file.type === "link"
-        ? file.targetType === "directory"
-          ? FolderSymlink
-          : LinkIcon
-        : FileIcon;
-  const zebra = selected
-    ? "bg-accent-brand/10"
-    : index % 2 === 1
-      ? "bg-muted/15"
-      : "";
+  const name = (
+    <Text numberOfLines={1} className={`shrink text-normal ${ink}`}>
+      {file.name}
+    </Text>
+  );
+  const target =
+    file.type === "link" && file.linkTarget ? (
+      <Text numberOfLines={1} className={`shrink text-small ${quiet}`}>
+        {`-> ${file.linkTarget}`}
+      </Text>
+    ) : null;
   return (
-    <Pressable
-      onPress={() => onPress(file)}
-      onLongPress={() => onLongPress(file)}
-      accessibilityRole="button"
-      accessibilityActions={LONG_PRESS_ACTIONS}
-      onAccessibilityAction={(e) => {
-        if (e.nativeEvent.actionName === "longpress") onLongPress(file);
-      }}
-      accessibilityLabel={file.name}
-      accessibilityState={{ selected }}
+    <ListRow
       style={{ height }}
-      className={`flex-row items-center border-b border-border/40 active:bg-muted/50 ${zebra}`}
-    >
-      <View className={`h-full w-[3px] ${selected ? "bg-accent-brand" : ""}`} />
-      {selecting ? (
-        <View className="pl-2.5">
-          {selected ? (
-            <CheckSquare size={18} color={colors.brand} />
-          ) : (
-            <Square size={18} color={colors.muted} />
-          )}
-        </View>
-      ) : null}
-      <View className="pl-2.5">
-        <Icon size={20} color={iconColor} />
-      </View>
-      <View className="min-w-0 flex-1 justify-center gap-0.5 px-2.5">
-        <Text
-          weight="bold"
-          numberOfLines={1}
-          className="text-row text-foreground"
-        >
-          {file.name}
-          {file.type === "link" && file.linkTarget ? (
-            <Text className="text-meta text-muted-foreground">
-              {"  -> "}
-              {file.linkTarget}
-            </Text>
+      onPress={() => onPress(file)}
+      onMenu={onMenu && !selecting ? (at) => onMenu(file, at) : undefined}
+      menuLabel={t("fileManager.list.fileRow.moreFor", { name: file.name })}
+      accessibilityLabel={file.name}
+      selected={selected}
+      leading={
+        <View className="flex-row items-center gap-3">
+          {selecting ? (
+            <Checkbox checked={selected} onChange={() => onPress(file)} />
           ) : null}
-        </Text>
-        <Text numberOfLines={1} className="text-meta text-muted-foreground">
-          {rowMeta(file)}
-        </Text>
-      </View>
-      {!selecting ? (
-        <Pressable
-          onPress={() => onMenu(file)}
-          hitSlop={6}
-          accessibilityRole="button"
-          accessibilityLabel={t("fileManager.list.fileRow.moreFor", {
-            name: file.name,
-          })}
-          className="h-full w-11 items-center justify-center active:bg-muted"
-        >
-          <MoreVertical size={16} color={colors.muted} />
-        </Pressable>
-      ) : null}
-    </Pressable>
+          <FileTypeIcon
+            type={file.type}
+            targetType={file.targetType}
+            color={
+              selected
+                ? colors.selected
+                : file.type === "file"
+                  ? colors.dim
+                  : colors.accent
+            }
+          />
+        </View>
+      }
+      title={
+        columns ? (
+          <View className="flex-1 flex-row items-center gap-3">
+            <View className="min-w-0 flex-1 flex-row items-center gap-2">
+              {name}
+              {target}
+            </View>
+            {cell(
+              FILE_COLUMNS.size,
+              isFolderLike(file) ? "" : formatFileSize(file.size),
+            )}
+            {cell(FILE_COLUMNS.modified, formatDate(file.mtime))}
+            {cell(FILE_COLUMNS.mode, modeText(file.mode).symbolic)}
+            {cell(FILE_COLUMNS.owner, file.owner ?? "")}
+          </View>
+        ) : (
+          name
+        )
+      }
+      badges={columns ? null : target}
+      meta={columns ? undefined : rowMeta(file)}
+    />
   );
 });

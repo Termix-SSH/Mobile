@@ -1,8 +1,8 @@
-import { Pressable, View } from "react-native";
+import { View } from "react-native";
 import { Dot } from "@/screens/home/HomeCard";
 import { useHomeData } from "@/screens/home/HomeData";
 import type { SSHHost } from "@/types";
-import { ListRow, Text } from "@/ui";
+import { ListRow, Text, Tile } from "@/ui";
 import {
   bool,
   Empty,
@@ -35,12 +35,11 @@ export function PingStatusWidget(props: WidgetProps) {
         return (
           <ListRow
             key={`${url}:${index}`}
-            index={index}
             title={str(u.label) || url}
             icon={<PingDot result={result} />}
             trailing={
               latency && result ? (
-                <Text className="text-meta text-muted-foreground">
+                <Text className="text-small text-fg-dim">
                   {result.ok
                     ? `${result.latencyMs} ms`
                     : t("homepage.widgets.status.down")}
@@ -69,18 +68,12 @@ function HostRows({ hosts }: { hosts: SSHHost[] }) {
     return <Empty>{t("homepage.widgets.status.noHostsPicked")}</Empty>;
   return (
     <View>
-      {hosts.map((host, index) => (
+      {hosts.map((host) => (
         <ListRow
           key={host.id}
-          index={index}
           title={host.name || host.ip}
           icon={<Dot state={statuses[host.id] ?? "unknown"} />}
-          meta={
-            <Text className="text-meta text-muted-foreground">
-              {host.username ? `${host.username}@` : ""}
-              {host.ip}
-            </Text>
-          }
+          meta={`${host.username ? `${host.username}@` : ""}${host.ip}`}
           onPress={() => openHost(host)}
           onLongPress={() => showHostMenu(host)}
         />
@@ -110,34 +103,17 @@ export function HostGridWidget({ item }: WidgetProps) {
   const cols = Math.min(Math.max(num(item.config.columns, 3), 2), 3);
   const width = `${100 / cols}%` as const;
   return (
-    <View className="flex-row flex-wrap p-1.5">
+    <View className="flex-row flex-wrap p-1">
       {picked.map((host) => (
-        <View key={host.id} style={{ width }} className="p-1.5">
-          <Pressable
+        <View key={host.id} style={{ width }}>
+          <Tile
+            start
+            label={host.name || host.ip}
+            note={showIp ? host.ip : undefined}
+            lead={<Dot state={statuses[host.id] ?? "unknown"} />}
             onPress={() => openHost(host)}
             onLongPress={() => showHostMenu(host)}
-            accessibilityRole="button"
-            accessibilityLabel={host.name || host.ip}
-            className="gap-1 border border-border bg-background px-2 py-2 active:bg-muted/40"
-          >
-            <View className="flex-row items-center gap-1.5">
-              <Dot state={statuses[host.id] ?? "unknown"} />
-              <Text
-                className="flex-1 text-[12px] text-foreground"
-                numberOfLines={1}
-              >
-                {host.name || host.ip}
-              </Text>
-            </View>
-            {showIp ? (
-              <Text
-                className="text-[10px] text-muted-foreground"
-                numberOfLines={1}
-              >
-                {host.ip}
-              </Text>
-            ) : null}
-          </Pressable>
+          />
         </View>
       ))}
     </View>

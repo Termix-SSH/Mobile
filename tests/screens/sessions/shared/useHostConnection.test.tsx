@@ -11,7 +11,7 @@ function fakeTransport(kind: Transport["kind"]) {
   const transport: Transport = {
     kind,
     provides:
-      kind === "local" ? ["shell", "tcp"] : ["shell", "server", "guacd"],
+      kind === "local" ? ["shell", "tcp"] : ["shell", "server", "display"],
     available: true,
     openShell: (options) => {
       shells.push(options);

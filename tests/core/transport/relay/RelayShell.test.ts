@@ -592,3 +592,110 @@ test("new credentials go over the open socket, or open a new one", async () => {
   expect(FakeSocket.all).toHaveLength(2);
   m.destroy();
 });
+
+test("a forwarded key question reaches the tab, closes, and is answered by id", async () => {
+  const onAgentSignRequest = jest.fn();
+  const onAgentSignDone = jest.fn();
+  const { m } = manager(fakeClient(), { onAgentSignRequest, onAgentSignDone });
+  await m.connect(80, 24);
+  const socket = FakeSocket.all[0];
+  openAndConnect(socket);
+  expect(socket.sent[0].type).toBe("connectToHost");
+  expect(socket.sent[0].data.agentPrompts).toBe(true);
+  const say = (msg: object) =>
+    socket.onmessage?.({ data: JSON.stringify(msg) });
+  say({ type: "sessionExpired" });
+  expect(socket.sent.at(-1).data.agentPrompts).toBe(true);
+
+  const question = {
+    id: "q1",
+    seconds: 60,
+    fingerprint: "SHA256:abc",
+    keyName: "work",
+    purpose: { kind: "login", username: "root", hostKey: "SHA256:def" },
+  };
+  say({ type: "agent_sign_request", data: question });
+  expect(onAgentSignRequest).toHaveBeenLastCalledWith(question);
+  // A purpose from a newer server is still asked about.
+  say({
+    type: "agent_sign_request",
+    data: { ...question, id: "q2", keyName: null, purpose: { kind: "new" } },
+  });
+  expect(onAgentSignRequest).toHaveBeenLastCalledWith({
+    ...question,
+    id: "q2",
+    keyName: null,
+    purpose: { kind: "unknown" },
+  });
+  say({ type: "agent_sign_request", data: { id: 4 } });
+  expect(onAgentSignRequest).toHaveBeenCalledTimes(2);
+
+  m.sendAgentAnswer("q1", "session");
+  expect(socket.sent.at(-1)).toEqual({
+    type: "agent_sign_answer",
+    data: { id: "q1", answer: "session" },
+  });
+  say({ type: "agent_sign_done", data: { id: "q1" } });
+  expect(onAgentSignDone).toHaveBeenCalledWith("q1");
+  m.destroy();
+});
+
+test("a tab that can't ask does not say it can, also when it attaches", async () => {
+  const plain = manager(fakeClient(), { initialSessionId: "s1" });
+  await plain.m.connect(80, 24);
+  openAndConnect(FakeSocket.all[0]);
+  expect(FakeSocket.all[0].sent[0].data).not.toHaveProperty("agentPrompts");
+  plain.m.destroy();
+  const asks = manager(fakeClient(), {
+    initialSessionId: "s1",
+    onAgentSignRequest: jest.fn(),
+  });
+  await asks.m.connect(80, 24);
+  openAndConnect(FakeSocket.all[1]);
+  expect(FakeSocket.all[1].sent[0]).toMatchObject({
+    type: "attachSession",
+    data: { agentPrompts: true },
+  });
+  asks.m.destroy();
+});
+
+test("a shell that needed a password still comes back after a drop", async () => {
+  const onDropped = jest.fn();
+  const { m, errors } = manager(fakeClient(), {
+    onDropped,
+    onTotpRequired: () => m.sendTotpResponse("secret", true),
+    onPostConnectionSetup: () => {},
+  });
+  await m.connect(80, 24);
+  const socket = FakeSocket.all[0];
+  socket.readyState = FakeSocket.OPEN;
+  (socket as any).onopen?.();
+  const say = (type: string) =>
+    socket.onmessage?.({ data: JSON.stringify({ type }) });
+  say("password_required");
+  expect(socket.sent.at(-1)).toEqual({
+    type: "password_response",
+    data: { code: "secret" },
+  });
+  say("connected");
+  socket.readyState = FakeSocket.CLOSED;
+  socket.onclose?.({ code: 1006 });
+  expect(onDropped).toHaveBeenCalledTimes(1);
+  expect(errors).toEqual([]);
+});
+
+test("a close while the password is still asked for is a failure", async () => {
+  const onDropped = jest.fn();
+  const { m, errors } = manager(fakeClient(), {
+    onDropped,
+    onTotpRequired: () => {},
+  });
+  await m.connect(80, 24);
+  const socket = FakeSocket.all[0];
+  socket.readyState = FakeSocket.OPEN;
+  (socket as any).onopen?.();
+  socket.onmessage?.({ data: JSON.stringify({ type: "password_required" }) });
+  socket.onclose?.({ code: 1006 });
+  expect(onDropped).not.toHaveBeenCalled();
+  expect(errors).toHaveLength(1);
+});

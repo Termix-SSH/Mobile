@@ -2,7 +2,7 @@ import { useState } from "react";
 import { View } from "react-native";
 import * as Clipboard from "expo-clipboard";
 import * as DocumentPicker from "expo-document-picker";
-import { Button, FakeSwitch, SettingRow, Text } from "@/ui";
+import { Button, SettingRow, Switch, Text } from "@/ui";
 import { useRepositories } from "@/core/data/hooks";
 import { importSummary, type ImportResult } from "@/core/hosts/transfer/import";
 import { readLocalText } from "@/utils/localFile";
@@ -16,6 +16,7 @@ import {
 import { canScanQr } from "@/core/distribution";
 import { ScanSheet } from "./ScanSheet";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 /**
  * Brings hosts in from a Termix file, an SSH config, or a host link or QR
@@ -39,7 +40,9 @@ export function ImportPanel({
       setResult(null);
     } catch (e: any) {
       setSource(null);
-      toast.error(e?.message || t("hostTransfer.importPanel.couldNotReadThat"));
+      toast.error(
+        toUserMessage(e, t("hostTransfer.importPanel.couldNotReadThat")),
+      );
     }
   };
 
@@ -66,7 +69,7 @@ export function ImportPanel({
       if (res.created + res.updated > 0) toast.success(importSummary(res));
       onImported?.(res);
     } catch (e: any) {
-      toast.error(e?.message || t("hostTransfer.importPanel.importFailed"));
+      toast.error(toUserMessage(e, t("hostTransfer.importPanel.importFailed")));
     } finally {
       setBusy(false);
     }
@@ -75,28 +78,28 @@ export function ImportPanel({
   return (
     <View className="gap-2">
       <View className="flex-row flex-wrap gap-2">
-        <Button variant="muted" onPress={() => void chooseFile()}>
+        <Button variant="normal" onPress={() => void chooseFile()}>
           {t("hostTransfer.importPanel.chooseAFile")}
         </Button>
         <Button
-          variant="muted"
+          variant="normal"
           onPress={async () => read(await Clipboard.getStringAsync())}
         >
           {t("hostTransfer.importPanel.paste")}
         </Button>
         {canScanQr ? (
-          <Button variant="muted" onPress={() => setScanning(true)}>
+          <Button variant="normal" onPress={() => setScanning(true)}>
             {t("hostTransfer.importPanel.scanACode")}
           </Button>
         ) : null}
       </View>
       {source ? (
-        <View className="gap-2 border border-border bg-muted/30 p-3">
-          <Text weight="medium" className="text-row text-foreground">
+        <View className="gap-2">
+          <Text weight="strong" className="text-normal text-fg">
             {describeSource(source)}
           </Text>
           {source.kind !== "link" && source.file.errors.length > 0 ? (
-            <Text className="text-meta text-warning-text">
+            <Text className="text-small text-warn">
               {t("hostTransfer.importPanel.couldNotBeRead", {
                 count: source.file.errors.length,
               })}
@@ -107,7 +110,7 @@ export function ImportPanel({
             description={t("hostTransfer.importPanel.sameAddressPortAndUser")}
             last
           >
-            <FakeSwitch
+            <Switch
               checked={overwrite}
               onChange={setOverwrite}
               accessibilityLabel={t(
@@ -115,32 +118,28 @@ export function ImportPanel({
               )}
             />
           </SettingRow>
-          <View className="flex-row justify-end gap-2">
+          <View className="flex-row gap-2">
+            <Button loading={busy} onPress={() => void doImport()}>
+              {t("hostTransfer.importPanel.import")}
+            </Button>
             <Button variant="ghost" onPress={() => setSource(null)}>
               {t("hostTransfer.importPanel.cancel")}
-            </Button>
-            <Button
-              disabled={busy}
-              loading={busy}
-              onPress={() => void doImport()}
-            >
-              {t("hostTransfer.importPanel.import")}
             </Button>
           </View>
         </View>
       ) : null}
       {result ? (
-        <View className="gap-1 border border-border p-3">
-          <Text weight="medium" className="text-row text-foreground">
+        <View className="gap-1">
+          <Text weight="strong" className="text-normal text-fg">
             {importSummary(result)}
           </Text>
           {result.errors.slice(0, 8).map((error, i) => (
-            <Text key={i} className="text-meta text-muted-foreground">
+            <Text key={i} className="text-small text-fg-dim">
               {error}
             </Text>
           ))}
           {result.errors.length > 8 ? (
-            <Text className="text-meta text-muted-foreground">
+            <Text className="text-small text-fg-dim">
               {t("hostTransfer.importPanel.andMore", {
                 value: result.errors.length - 8,
               })}

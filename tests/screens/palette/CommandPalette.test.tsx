@@ -23,8 +23,7 @@ jest.mock("react-native-safe-area-context", () => ({
 jest.mock("@/screens/tools/HostPicker", () => ({ HostPicker: () => null }));
 jest.mock("@/contexts/ThemeContext", () => ({
   useThemeColor: () => () => "#888",
-  useUiColors: () => ({ brand: "#888" }),
-  useTheme: () => ({ resolvedTheme: "dark" }),
+  useTheme: () => ({ isDark: true }),
 }));
 jest.mock("@/contexts/TerminalSessionsContext", () => ({
   useTerminalSessions: () => ({ navigateToSessions: jest.fn() }),
@@ -48,14 +47,14 @@ test("shows suggestions, filters as you type and runs a result", async () => {
   expect(screen.queryByText("Add host")).toBeNull();
 
   await fireEvent.changeText(
-    screen.getByPlaceholderText("Search hosts, snippets, actions"),
+    screen.getByPlaceholderText("Find anything"),
     "add",
   );
   expect(screen.queryByText("web-prod")).toBeNull();
   expect(screen.getByText("Add host")).toBeTruthy();
 
   await fireEvent.changeText(
-    screen.getByPlaceholderText("Search hosts, snippets, actions"),
+    screen.getByPlaceholderText("Find anything"),
     "10.0",
   );
   await fireEvent.press(screen.getByText("web-prod"));

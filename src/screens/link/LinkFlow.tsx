@@ -1,15 +1,10 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import {
-  ActivityIndicator,
-  KeyboardAvoidingView,
-  Platform,
-  Pressable,
-  ScrollView,
-  View,
-} from "react-native";
+import { View } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
-import { Server, X } from "lucide-react-native";
-import { InlineView, Text } from "@/ui";
+import { XIcon } from "@/ui/icons";
+import { IconButton, InlineView, LoadingState, Pane, ShortForm } from "@/ui";
+import { BrandMark } from "@/ui/BrandMark";
+import { SIZES } from "@/constants/tokens";
 import { ScreenHeader } from "@/components/Screen";
 import { useConfirm } from "@/ui/Confirm";
 import {
@@ -19,7 +14,6 @@ import {
   shouldOfferSave,
   type SavedLogin,
 } from "@/core/accounts/saved-login";
-import { useThemeColor } from "@/contexts/ThemeContext";
 import { useAppContext } from "@/contexts/AppContext";
 import { accounts, accountLabel } from "@/core/accounts";
 import type { AccountClient } from "@/core/api/AccountClient";
@@ -47,6 +41,7 @@ import { SignInStep } from "./SignInStep";
 import { AddressStep, MergeStep, SecondFactorStep } from "./SmallSteps";
 import { deviceWord } from "@/utils/device-word";
 import { t } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
 
 type Step =
   | "address"
@@ -77,7 +72,6 @@ const TITLES: Record<Step, string> = {
 export default function LinkFlow() {
   const { authFlowInitialStep, closeAuthFlow, finishSignIn } = useAppContext();
   const insets = useSafeAreaInsets();
-  const color = useThemeColor();
 
   // Signing in again to a server already in the list starts on its client.
   const [client, setClient] = useState<AccountClient | null>(() =>
@@ -175,7 +169,7 @@ export default function LinkFlow() {
       await check(await prepare(parsed.url));
     } catch (e: any) {
       setAddressError(
-        e?.message || t("link.linkFlow.couldNotReachThatServer2"),
+        toUserMessage(e, t("link.linkFlow.couldNotReachThatServer2")),
       );
       setStep("address");
     }
@@ -188,8 +182,14 @@ export default function LinkFlow() {
       return;
     }
     setAddress(parsed.url);
-    await prepare(parsed.url);
-    setProxyOpen(true);
+    try {
+      await prepare(parsed.url);
+      setProxyOpen(true);
+    } catch (e) {
+      setAddressError(
+        toUserMessage(e, t("link.linkFlow.couldNotReachThatServer2")),
+      );
+    }
   };
 
   // After a full sign in with a password, offer to keep it behind biometrics.
@@ -224,9 +224,17 @@ export default function LinkFlow() {
     if (!client) return;
     const id = client.accountId;
     linkedId.current = id;
-    await accounts.confirm(id);
-    pendingId.current = null;
-    await accounts.setActive(id);
+    try {
+      await accounts.confirm(id);
+      pendingId.current = null;
+      await accounts.setActive(id);
+    } catch (e) {
+      // Not linked after all, so closing drops it again.
+      linkedId.current = null;
+      toast.error(toUserMessage(e));
+      setStep("signin");
+      return;
+    }
     let outcome = null;
     try {
       outcome = await finishSignIn();
@@ -296,8 +304,9 @@ export default function LinkFlow() {
 
   if (step === "browser" && client) {
     return (
-      <View
-        className="flex-1 bg-background"
+      <Pane
+        tone="frame"
+        className="flex-1"
         style={{
           paddingTop: insets.top,
           paddingBottom: insets.bottom,
@@ -315,142 +324,106 @@ export default function LinkFlow() {
             setStep("factor");
           }}
         />
-      </View>
+      </Pane>
     );
   }
 
   const canGoBack =
     step !== "address" && step !== "merge" && step !== "checking";
+  const first = step === "address";
   return (
-    // Drawn over the whole app, so it keeps clear of side insets itself, like the Duo status rail.
-    <View
-      className="flex-1 bg-background"
-      style={{ paddingLeft: insets.left, paddingRight: insets.right }}
-    >
-      <KeyboardAvoidingView
-        className="flex-1"
-        // Edge to edge Android no longer resizes for the keyboard.
-        behavior={Platform.OS === "ios" ? "padding" : "height"}
-      >
-        <View style={{ paddingTop: insets.top }}>
+    // Drawn over the whole app.
+    <View className="flex-1">
+      <ShortForm
+        header={
           <ScreenHeader
             title={TITLES[step]}
-            subtitle={host && step !== "address" ? host : undefined}
+            subtitle={host && !first ? host : undefined}
             onBack={canGoBack ? back : undefined}
             headerRight={
               step !== "merge" ? (
-                <Pressable
+                <IconButton
+                  icon={XIcon}
+                  label={t("link.linkFlow.close")}
                   onPress={() => void close()}
-                  hitSlop={6}
-                  accessibilityRole="button"
-                  accessibilityLabel={t("link.linkFlow.close")}
-                  className="h-9 w-9 items-center justify-center active:bg-muted"
-                >
-                  <X size={20} color={color("muted-foreground")} />
-                </Pressable>
+                />
               ) : null
             }
           />
-        </View>
+        }
+        icon={first ? <BrandMark size={SIZES.touch} /> : undefined}
+        title={first ? t("link.linkFlow.linkYourTermixServer") : undefined}
+        hint={
+          first
+            ? t("link.linkFlow.yourHostsCredentialsSnippetsAnd", {
+                deviceWord,
+              })
+            : undefined
+        }
+      >
+        {first ? (
+          <AddressStep
+            address={address}
+            onAddress={(v) => {
+              setAddress(v);
+              setAddressError(null);
+            }}
+            busy={false}
+            error={addressError}
+            onContinue={() => void onContinue()}
+            onProxy={() => void openProxy()}
+          />
+        ) : null}
 
-        <ScrollView
-          className="flex-1"
-          contentContainerStyle={{
-            flexGrow: 1,
-            alignItems: "center",
-            padding: 20,
-            paddingBottom: insets.bottom + 20,
-            gap: 16,
-          }}
-          keyboardShouldPersistTaps="handled"
-          keyboardDismissMode={
-            Platform.OS === "ios" ? "interactive" : "on-drag"
-          }
-        >
-          {step === "address" ? (
-            <>
-              <View className="w-full max-w-md gap-1 pt-2">
-                <View className="mb-2 h-12 w-12 items-center justify-center border border-accent-brand/40 bg-accent-brand/10">
-                  <Server size={24} color={color("accent-brand")} />
-                </View>
-                <Text weight="bold" className="text-lg text-foreground">
-                  {t("link.linkFlow.linkYourTermixServer")}
-                </Text>
-                <Text className="text-sm leading-5 text-muted-foreground">
-                  {t("link.linkFlow.yourHostsCredentialsSnippetsAnd", {
-                    deviceWord,
-                  })}
-                </Text>
-              </View>
-              <AddressStep
-                address={address}
-                onAddress={(v) => {
-                  setAddress(v);
-                  setAddressError(null);
-                }}
-                busy={false}
-                error={addressError}
-                onContinue={() => void onContinue()}
-                onProxy={() => void openProxy()}
-              />
-            </>
-          ) : null}
+        {step === "checking" ? (
+          <LoadingState label={t("link.linkFlow.checking", { host })} />
+        ) : null}
 
-          {step === "checking" ? (
-            <View className="flex-1 items-center justify-center gap-3">
-              <ActivityIndicator size="large" color={color("accent-brand")} />
-              <Text className="text-sm text-muted-foreground">
-                {t("link.linkFlow.checking", { host })}
-              </Text>
-            </View>
-          ) : null}
+        {step === "signin" && client && signIn ? (
+          <SignInStep
+            client={client}
+            signIn={signIn}
+            onResult={onResult}
+            onRedirect={(option: Extract<SignInOption, { kind: "redirect" }>) =>
+              openBrowser({ kind: "redirect", option })
+            }
+            onBrowser={() => openBrowser({ kind: "browser" })}
+            onSignup={() => setStep("signup")}
+            onReset={() => setStep("reset")}
+          />
+        ) : null}
 
-          {step === "signin" && client && signIn ? (
-            <SignInStep
-              client={client}
-              signIn={signIn}
-              onResult={onResult}
-              onRedirect={(
-                option: Extract<SignInOption, { kind: "redirect" }>,
-              ) => openBrowser({ kind: "redirect", option })}
-              onBrowser={() => openBrowser({ kind: "browser" })}
-              onSignup={() => setStep("signup")}
-              onReset={() => setStep("reset")}
-            />
-          ) : null}
+        {step === "signup" && client ? (
+          <SignupStep
+            client={client}
+            firstUser={!!signIn?.setupRequired}
+            onSignedIn={() => void signedIn()}
+            onBack={back}
+          />
+        ) : null}
 
-          {step === "signup" && client ? (
-            <SignupStep
-              client={client}
-              firstUser={!!signIn?.setupRequired}
-              onSignedIn={() => void signedIn()}
-              onBack={back}
-            />
-          ) : null}
+        {step === "reset" && client ? (
+          <ResetStep client={client} onDone={() => setStep("signin")} />
+        ) : null}
 
-          {step === "reset" && client ? (
-            <ResetStep client={client} onDone={() => setStep("signin")} />
-          ) : null}
+        {step === "factor" && client && factor ? (
+          <SecondFactorStep
+            client={client}
+            step={factor}
+            onResult={onResult}
+            onBrowser={() => openBrowser({ kind: "browser" })}
+            onBack={() => setStep("signin")}
+          />
+        ) : null}
 
-          {step === "factor" && client && factor ? (
-            <SecondFactorStep
-              client={client}
-              step={factor}
-              onResult={onResult}
-              onBrowser={() => openBrowser({ kind: "browser" })}
-              onBack={() => setStep("signin")}
-            />
-          ) : null}
-
-          {step === "merge" ? (
-            <MergeStep
-              counts={counts}
-              serverName={serverName}
-              onChoose={chooseMerge}
-            />
-          ) : null}
-        </ScrollView>
-      </KeyboardAvoidingView>
+        {step === "merge" ? (
+          <MergeStep
+            counts={counts}
+            serverName={serverName}
+            onChoose={chooseMerge}
+          />
+        ) : null}
+      </ShortForm>
 
       <InlineView
         open={proxyOpen}
@@ -459,9 +432,7 @@ export default function LinkFlow() {
         subtitle={host}
       >
         {client ? (
-          <View className="p-1">
-            <ProxySettings key={client.accountId} client={client} />
-          </View>
+          <ProxySettings key={client.accountId} client={client} />
         ) : null}
       </InlineView>
     </View>

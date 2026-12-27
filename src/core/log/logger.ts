@@ -102,13 +102,11 @@ function errorText(error: unknown): string {
 class FrontendLogger {
   private serviceName: string;
   private serviceIcon: string;
-  private serviceColor: string;
   private isDevelopment: boolean;
 
-  constructor(serviceName: string, serviceIcon: string, serviceColor: string) {
+  constructor(serviceName: string, serviceIcon: string) {
     this.serviceName = serviceName;
     this.serviceIcon = serviceIcon;
-    this.serviceColor = serviceColor;
     this.isDevelopment = __DEV__ || process.env.NODE_ENV === "development";
   }
 
@@ -229,50 +227,12 @@ class FrontendLogger {
     this.log("success", message, context);
   }
 
-  api(message: string, context?: LogContext): void {
-    this.info(`API: ${message}`, { ...context, operation: "api" });
-  }
-
   request(message: string, context?: LogContext): void {
     this.info(`REQUEST: ${message}`, { ...context, operation: "request" });
   }
 
   response(message: string, context?: LogContext): void {
     this.info(`RESPONSE: ${message}`, { ...context, operation: "response" });
-  }
-
-  auth(message: string, context?: LogContext): void {
-    this.info(`AUTH: ${message}`, { ...context, operation: "auth" });
-  }
-
-  ssh(message: string, context?: LogContext): void {
-    this.info(`SSH: ${message}`, { ...context, operation: "ssh" });
-  }
-
-  tunnel(message: string, context?: LogContext): void {
-    this.info(`TUNNEL: ${message}`, { ...context, operation: "tunnel" });
-  }
-
-  file(message: string, context?: LogContext): void {
-    this.info(`FILE: ${message}`, { ...context, operation: "file" });
-  }
-
-  connection(message: string, context?: LogContext): void {
-    this.info(`CONNECTION: ${message}`, {
-      ...context,
-      operation: "connection",
-    });
-  }
-
-  disconnect(message: string, context?: LogContext): void {
-    this.info(`DISCONNECT: ${message}`, {
-      ...context,
-      operation: "disconnect",
-    });
-  }
-
-  retry(message: string, context?: LogContext): void {
-    this.warn(`RETRY: ${message}`, { ...context, operation: "retry" });
   }
 
   performance(message: string, context?: LogContext): void {
@@ -306,7 +266,6 @@ class FrontendLogger {
     context?: LogContext,
   ): void {
     const cleanUrl = this.sanitizeUrl(url);
-    const shortUrl = this.getShortUrl(cleanUrl);
     const statusIcon = this.getStatusIcon(status);
     const performanceIcon = this.getPerformanceIcon(responseTime);
 
@@ -332,7 +291,6 @@ class FrontendLogger {
     context?: LogContext,
   ): void {
     const cleanUrl = this.sanitizeUrl(url);
-    const shortUrl = this.getShortUrl(cleanUrl);
     const statusIcon = this.getStatusIcon(status);
 
     this.error(`← ${statusIcon} ${status} ${errorMessage}`, undefined, {
@@ -353,7 +311,6 @@ class FrontendLogger {
     context?: LogContext,
   ): void {
     const cleanUrl = this.sanitizeUrl(url);
-    const shortUrl = this.getShortUrl(cleanUrl);
 
     this.error(`🌐 Network Error: ${errorMessage}`, undefined, {
       ...context,
@@ -367,7 +324,6 @@ class FrontendLogger {
 
   authError(method: string, url: string, context?: LogContext): void {
     const cleanUrl = this.sanitizeUrl(url);
-    const shortUrl = this.getShortUrl(cleanUrl);
 
     this.security(`🔐 Authentication Required`, {
       ...context,
@@ -376,31 +332,6 @@ class FrontendLogger {
       errorCode: "AUTH_REQUIRED",
     });
     console.groupEnd();
-  }
-
-  retryAttempt(
-    method: string,
-    url: string,
-    attempt: number,
-    maxAttempts: number,
-    context?: LogContext,
-  ): void {
-    const cleanUrl = this.sanitizeUrl(url);
-    const shortUrl = this.getShortUrl(cleanUrl);
-
-    this.retry(`🔄 Retry ${attempt}/${maxAttempts}`, {
-      ...context,
-      method: method.toUpperCase(),
-      url: cleanUrl,
-      retryCount: attempt,
-    });
-  }
-
-  apiOperation(operation: string, details: string, context?: LogContext): void {
-    this.info(`🔧 ${operation}: ${details}`, {
-      ...context,
-      operation: "api_operation",
-    });
   }
 
   private getShortUrl(url: string): string {
@@ -433,13 +364,13 @@ class FrontendLogger {
   }
 }
 
-export const apiLogger = new FrontendLogger("API", "🌐", "#3b82f6");
-export const authLogger = new FrontendLogger("AUTH", "🔐", "#dc2626");
-export const sshLogger = new FrontendLogger("SSH", "🖥️", "#1e3a8a");
-export const tunnelLogger = new FrontendLogger("TUNNEL", "📡", "#1e3a8a");
-export const fileLogger = new FrontendLogger("FILE", "📁", "#1e3a8a");
-export const statsLogger = new FrontendLogger("STATS", "📊", "#22c55e");
-export const systemLogger = new FrontendLogger("SYSTEM", "🚀", "#1e3a8a");
+export const apiLogger = new FrontendLogger("API", "🌐");
+export const authLogger = new FrontendLogger("AUTH", "🔐");
+export const sshLogger = new FrontendLogger("SSH", "🖥️");
+export const tunnelLogger = new FrontendLogger("TUNNEL", "📡");
+export const fileLogger = new FrontendLogger("FILE", "📁");
+export const statsLogger = new FrontendLogger("STATS", "📊");
+export const systemLogger = new FrontendLogger("SYSTEM", "🚀");
 
 export const logger = systemLogger;
 
@@ -447,5 +378,5 @@ export type Logger = FrontendLogger;
 
 /** A logger for one area of the app, shown as its tag in the console. */
 export function createLogger(scope: string, icon = "•"): Logger {
-  return new FrontendLogger(scope.toUpperCase(), icon, "#1e3a8a");
+  return new FrontendLogger(scope.toUpperCase(), icon);
 }

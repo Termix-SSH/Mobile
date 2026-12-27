@@ -1,4 +1,7 @@
+import { SUGGESTED_FOLDER_COLORS } from "@/constants/picker-colors";
+import { LOCAL_ACCOUNT_ID } from "@/core/accounts/types";
 import type { DataRepositories } from "@/core/data/types";
+import { rememberHostOs } from "@/core/hosts/host-os";
 import type { SSHHost, SSHHostData } from "@/types";
 
 /** Hosts on this address show as offline. */
@@ -6,13 +9,15 @@ export const OFFLINE_IP = "10.20.0.99";
 
 export interface SeedHost extends SSHHostData {
   name: string;
+  /** What its stats would report, for the OS logo. */
+  os?: string;
 }
 
 const ssh = (
   name: string,
   ip: string,
   folder: string,
-  extra: Partial<SSHHostData> = {},
+  extra: Partial<SeedHost> = {},
 ): SeedHost => ({
   name,
   ip,
@@ -26,80 +31,108 @@ const ssh = (
   ...extra,
 });
 
+const tunnel = (
+  sourcePort: number,
+  endpointPort: number,
+  targetHost: string,
+  autoStart: boolean,
+  mode: "local" | "dynamic" = "local",
+) => ({
+  scope: "c2s" as const,
+  mode,
+  sourcePort,
+  endpointPort,
+  targetHost,
+  maxRetries: 3,
+  retryInterval: 10,
+  autoStart,
+});
+
+// The colors people can pick, in the picker's order.
+const [ORANGE, RED, YELLOW, GREEN, TEAL, BLUE, , PURPLE] =
+  SUGGESTED_FOLDER_COLORS;
+
 /** A small homelab plus a few production boxes. */
 export const SEED_HOSTS: SeedHost[] = [
   ssh("web-01", "10.20.1.11", "Prod / Web", {
-    color: "#22c55e",
+    color: GREEN,
     icon: "globe",
     pin: true,
     enableDocker: true,
+    enableServices: true,
+    enableTunnel: true,
+    tunnelConnections: [
+      tunnel(5432, 5432, "localhost", false),
+      tunnel(8080, 80, "localhost", false),
+      tunnel(1080, 0, "", false, "dynamic"),
+    ],
     tags: ["nginx", "prod"],
   }),
   ssh("web-02", "10.20.1.12", "Prod / Web", {
-    color: "#22c55e",
-    icon: "globe",
+    color: GREEN,
+    os: "Ubuntu 24.04",
     enableDocker: true,
     tags: ["nginx", "prod"],
   }),
   ssh("db-primary", "10.20.2.10", "Prod / Databases", {
-    color: "#3b82f6",
+    color: BLUE,
     icon: "database",
     pin: true,
     tags: ["postgres", "prod"],
   }),
   ssh("db-replica", "10.20.2.11", "Prod / Databases", {
-    color: "#3b82f6",
-    icon: "database",
+    color: BLUE,
+    os: "Debian 13",
     tags: ["postgres"],
   }),
   ssh("pve-node1", "10.20.3.2", "Homelab / Proxmox", {
-    color: "#f59145",
+    color: ORANGE,
     icon: "server",
     enableDocker: true,
     tags: ["proxmox"],
   }),
   ssh("pve-node2", "10.20.3.3", "Homelab / Proxmox", {
-    color: "#f59145",
-    icon: "server",
+    color: ORANGE,
+    os: "Proxmox VE 9",
     tags: ["proxmox"],
   }),
   ssh("nas", "10.20.3.20", "Homelab", {
-    color: "#a855f7",
+    color: PURPLE,
     icon: "hard-drive",
     enableDocker: true,
     tags: ["storage"],
   }),
   ssh("pihole", "10.20.3.53", "Homelab", {
-    color: "#ef4444",
+    color: RED,
     icon: "shield",
     tags: ["dns"],
   }),
   ssh("home-assistant", "10.20.3.40", "Homelab", {
-    color: "#06b6d4",
+    color: TEAL,
     icon: "house",
     enableDocker: true,
   }),
   ssh("edge-fra", "10.20.4.1", "Edge", {
-    color: "#eab308",
+    color: YELLOW,
     icon: "cloud",
     tags: ["vps"],
   }),
   ssh("edge-nyc", "10.20.4.2", "Edge", {
-    color: "#eab308",
+    color: YELLOW,
     icon: "cloud",
     tags: ["vps"],
   }),
-  ssh("backup-old", OFFLINE_IP, "Edge", { icon: "archive" }),
+  ssh("backup-old", OFFLINE_IP, "Edge", { icon: "hard-drive" }),
   ssh("raspberry-pi", "10.20.3.80", "", {
     username: "pi",
-    icon: "cpu",
+    os: "Raspbian GNU/Linux 12",
   }),
 ];
 
 export const SEED_SNIPPET_FOLDERS = [
-  { name: "Updates", color: "#22c55e", icon: "download" },
-  { name: "Docker", color: "#3b82f6", icon: "container" },
-  { name: "Debug", color: "#f59145", icon: "bug" },
+  { name: "Updates", color: GREEN, icon: "download" },
+  { name: "Docker", color: BLUE, icon: "container" },
+  { name: "Debug", color: ORANGE, icon: "bug" },
 ];
 
 export const SEED_SNIPPETS = [
@@ -151,6 +184,28 @@ export function wave(seed: number, i: number): number {
   return (x + y + 1) / 2;
 }
 
+/** A day of history, one point every 10 minutes, for the metric charts. */
+async function seedMetrics(
+  repos: DataRepositories,
+  host: SSHHost,
+  now: number,
+) {
+  const seed = [MAIN_HOST, SECOND_HOST, DOCKER_HOST].indexOf(host.name ?? "");
+  if (seed < 0) return;
+  const step = 10 * 60_000;
+  for (let i = 144; i >= 1; i--) {
+    const w = wave(seed + 1, i);
+    await repos.metricSamples.append(host, {
+      ts: now - i * step,
+      cpu: Math.round((12 + w * 38) * 10) / 10,
+      mem: Math.round((48 + w * 14) * 10) / 10,
+      disk: 61 + seed * 7,
+      rx: Math.round(200_000 + w * 1_800_000),
+      tx: Math.round(80_000 + w * 600_000),
+    });
+  }
+}
+
 /**
  * Replaces everything on This device with the showcase data. Returns the
  * created hosts by name.
@@ -182,8 +237,12 @@ export async function seedShowcase(
   });
 
   const byName = new Map<string, SSHHost>();
-  for (const draft of SEED_HOSTS) {
+  for (const { os, ...draft } of SEED_HOSTS) {
     const host = await repos.hosts.create(draft);
+    // Before the next host: a card on screen saves a live point once it sees
+    // the host, and older points are refused after that.
+    await seedMetrics(repos, host, now);
+    if (os) await rememberHostOs(LOCAL_ACCOUNT_ID, host.id, os);
     byName.set(draft.name, host);
   }
 
@@ -198,24 +257,6 @@ export async function seedShowcase(
   if (main) {
     for (const cmd of [...SEED_HISTORY].reverse()) {
       await repos.commandHistory.add(main, cmd);
-    }
-  }
-
-  // A day of history, one point every 10 minutes, for the metric charts.
-  const step = 10 * 60_000;
-  for (const [seed, name] of [MAIN_HOST, SECOND_HOST, DOCKER_HOST].entries()) {
-    const host = byName.get(name);
-    if (!host) continue;
-    for (let i = 144; i >= 1; i--) {
-      const w = wave(seed + 1, i);
-      await repos.metricSamples.append(host, {
-        ts: now - i * step,
-        cpu: Math.round((12 + w * 38) * 10) / 10,
-        mem: Math.round((48 + w * 14) * 10) / 10,
-        disk: 61 + seed * 7,
-        rx: Math.round(200_000 + w * 1_800_000),
-        tx: Math.round(80_000 + w * 600_000),
-      });
     }
   }
 

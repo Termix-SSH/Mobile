@@ -1,0 +1,15 @@
+# Trusts the host key if asked and waits for a prompt.
+appId: com.karmaa.termix
+---
+# A second try finds the key already trusted on the server.
+- extendedWaitUntil:
+    visible: "Connect and trust|(?s).*\\$.*"
+    timeout: 90000
+- runFlow:
+    when:
+      visible: "Connect and trust"
+    commands:
+      - tapOn: "Connect and trust"
+- extendedWaitUntil:
+    visible: "(?s).*\\$.*"
+    timeout: 90000

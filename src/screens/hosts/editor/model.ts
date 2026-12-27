@@ -58,6 +58,11 @@ export const EMPTY_FORM: HostEditorForm = {
   toggles: {},
 };
 
+/** Sign ins that pick one of the server's certificate profiles. */
+export function usesCertProfile(authType: string): boolean {
+  return authType === "ssh-cert" || authType === "vault";
+}
+
 function vaultProfileOf(source: Partial<SSHHost>): number | null {
   const id = Number(source.pluginSettings?.vault?.profileId);
   return Number.isFinite(id) && id > 0 ? id : null;
@@ -110,6 +115,17 @@ export function formFromHost(
       .filter((id) => Number.isFinite(id)),
     toggles: togglesFrom(toggles, source),
   };
+}
+
+/** What just loaded, with the fields changed since `first` left as typed. */
+export function keepEdits<T extends object>(loaded: T, now: T, first: T): T {
+  const out = { ...loaded };
+  for (const key of Object.keys(now) as (keyof T)[]) {
+    if (JSON.stringify(now[key]) !== JSON.stringify(first[key])) {
+      out[key] = now[key];
+    }
+  }
+  return out;
 }
 
 /** Applies host defaults to a new host's form, keeping what the user typed. */
@@ -170,30 +186,64 @@ const PORT = (value: string) => {
   return Number.isInteger(n) && n > 0 && n <= 65535;
 };
 
-/** The first thing stopping a save, in plain words. */
-export function formError(
+/** What stops a save, in plain words, by the field it belongs under. */
+export interface FormErrors {
+  ip?: string;
+  port?: string;
+  protocol?: string;
+  username?: string;
+  credential?: string;
+}
+
+/** Protocols set up on the web that the phone doesn't show. */
+const WEB_ONLY_PROTOCOLS: [feature: string, key: string][] = [
+  ["remote-desktop", "enableArd"],
+  ["remote-desktop", "enableRustdesk"],
+  ["remote-desktop", "enableMoonlight"],
+  ["web-endpoint", "enableWebUi"],
+  // The phone edits these only with a server that has them.
+  ["file-manager", "enableFtp"],
+  ["file-manager", "enableWebdav"],
+  ["file-manager", "enableSmb"],
+];
+
+/** True when a saved host uses a protocol only the web app can edit. */
+export function hasWebOnlyProtocol(
+  host: Pick<SSHHost, "pluginSettings"> | null | undefined,
+): boolean {
+  return WEB_ONLY_PROTOCOLS.some(
+    ([feature, key]) => host?.pluginSettings?.[feature]?.[key] === true,
+  );
+}
+
+export function formErrors(
   form: HostEditorForm,
   toggles: HostToggleDef[],
-): string | null {
-  if (!form.ip.trim()) return tr("hosts.editor.model.enterTheHostSAddress");
-  if (/\s/.test(form.ip.trim()))
-    return tr("hosts.editor.model.theAddressCanTHave");
+  host?: Pick<SSHHost, "pluginSettings"> | null,
+): FormErrors {
+  const errors: FormErrors = {};
+  if (!form.ip.trim())
+    errors.ip = tr("hosts.editor.model.enterTheHostSAddress");
+  else if (/\s/.test(form.ip.trim()))
+    errors.ip = tr("hosts.editor.model.theAddressCanTHave");
   if (form.port && !PORT(form.port))
-    return tr("hosts.editor.model.portMustBeFrom1");
+    errors.port = tr("hosts.editor.model.portMustBeFrom1");
   const protocolOn =
     form.enableSsh ||
-    toggles.some((t) => t.group === "protocol" && form.toggles[t.key]);
-  if (!protocolOn) return tr("hosts.editor.model.turnOnAtLeastOne");
+    toggles.some((t) => t.group === "protocol" && form.toggles[t.key]) ||
+    hasWebOnlyProtocol(host);
+  if (!protocolOn) errors.protocol = tr("hosts.editor.model.turnOnAtLeastOne");
   if (form.enableSsh) {
-    if (form.authType !== "none" && form.authType !== "credential") {
-      if (!form.username.trim())
-        return tr("hosts.editor.model.enterTheSshUsername");
-    }
-    if (form.authType === "credential" && !form.credentialId) {
-      return tr("hosts.editor.model.pickACredential");
-    }
+    if (
+      form.authType !== "none" &&
+      form.authType !== "credential" &&
+      !form.username.trim()
+    )
+      errors.username = tr("hosts.editor.model.enterTheSshUsername");
+    if (form.authType === "credential" && !form.credentialId)
+      errors.credential = tr("hosts.editor.model.pickACredential");
   }
-  return null;
+  return errors;
 }
 
 /** Whether a host can be a jump host for this one without a loop. */
@@ -295,10 +345,12 @@ export function payloadFromForm({
     color: form.color,
     icon: form.icon,
     authType: auth,
-    vaultProfileId: auth === "vault" ? form.vaultProfileId : undefined,
+    vaultProfileId: usesCertProfile(auth) ? form.vaultProfileId : undefined,
     password: auth === "password" ? form.password : undefined,
-    key: auth === "key" ? (form.key as never) : undefined,
-    keyPassword: auth === "key" ? form.keyPassword : undefined,
+    key: auth === "key" ? form.key : undefined,
+    // A key that is not shown stays as it is, and so does its passphrase.
+    keyPassword:
+      auth === "key" && (form.key || !isEdit) ? form.keyPassword : undefined,
     credentialId: auth === "credential" ? form.credentialId : undefined,
     jumpHosts: form.jumpHosts.map((hostId): JumpHostData => ({ hostId })),
     enableSsh: form.enableSsh,

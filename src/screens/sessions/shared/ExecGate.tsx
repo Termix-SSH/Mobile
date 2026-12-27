@@ -1,10 +1,8 @@
 import type { ReactNode } from "react";
-import { ActivityIndicator, View } from "react-native";
 import type { ExecRunner, ExecTarget } from "@/core/exec";
 import type { ConnectionOrigin } from "@/core/transport";
 import type { SSHHost } from "@/types";
-import { useUiColors } from "@/contexts/ThemeContext";
-import { Text } from "@/ui";
+import { LoadingState, Surface } from "@/ui";
 import { ConnectionError } from "./ConnectionError";
 import { t } from "@/i18n";
 
@@ -25,11 +23,11 @@ export function ExecGate({
   onSwitch: (origin: ConnectionOrigin) => void;
   onClose?: () => void;
   local: (runner: ExecRunner) => ReactNode;
-  relay: (host: SSHHost) => ReactNode;
+  /** Left out by features that only run over the phone's SSH. */
+  relay?: (host: SSHHost) => ReactNode;
 }) {
-  const colors = useUiColors();
   if (target.phase === "local") return <>{local(target.runner)}</>;
-  if (target.phase === "relay") return <>{relay(target.host)}</>;
+  if (target.phase === "relay") return <>{relay?.(target.host)}</>;
   if (target.phase === "failed") {
     return (
       <ConnectionError
@@ -42,11 +40,8 @@ export function ExecGate({
     );
   }
   return (
-    <View className="flex-1 items-center justify-center gap-3 bg-background">
-      <ActivityIndicator color={colors.brand} />
-      <Text className="text-sm text-muted-foreground">
-        {t("sessions.shared.execGate.connecting")}
-      </Text>
-    </View>
+    <Surface className="flex-1 justify-center">
+      <LoadingState label={t("sessions.shared.execGate.connecting")} />
+    </Surface>
   );
 }

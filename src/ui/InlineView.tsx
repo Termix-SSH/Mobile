@@ -3,19 +3,15 @@ import {
   BackHandler,
   KeyboardAvoidingView,
   Platform,
-  Pressable,
   ScrollView,
   StyleSheet,
   View,
 } from "react-native";
-import Animated, { ReduceMotion, SlideInRight } from "react-native-reanimated";
-import { ArrowLeft } from "lucide-react-native";
-import { Text } from "./Text";
-import { useThemeColor } from "@/contexts/ThemeContext";
-import { HEIGHTS } from "@/constants/tokens";
+import { useWindowInfo } from "@/utils/window-class";
+import { SPACE } from "@/constants/tokens";
+import { PaddedBox } from "./row";
+import { ViewHeader } from "./ViewHeader";
 import { useBottomInset, useSideInsets, useTopInset } from "./bottom-inset";
-import { useCornerPad } from "./corner-pad";
-import { t } from "@/i18n";
 
 /**
  * What used to be a full screen modal: a view that covers the screen it was
@@ -26,22 +22,22 @@ export function InlineView({
   onClose,
   title,
   subtitle,
-  icon,
   actions,
+  header,
   footer,
   onBeforeClose,
   scroll = true,
   bare = false,
-  safeTop,
   children,
 }: {
   open: boolean;
   onClose: () => void;
-  title: React.ReactNode;
+  title?: React.ReactNode;
   subtitle?: string;
-  icon?: React.ReactNode;
   /** Buttons on the right of the header. */
   actions?: React.ReactNode;
+  /** In place of the whole header row, like a FormHeader. */
+  header?: React.ReactNode;
   /** Pinned under the body, usually Cancel and Save. */
   footer?: React.ReactNode;
   /** Return false to stay open, for an unsaved changes guard. */
@@ -49,15 +45,15 @@ export function InlineView({
   scroll?: boolean;
   /** Draw children edge to edge, for views with their own layout. */
   bare?: boolean;
-  /** Pad for the status bar. By default only when the parent does not. */
-  safeTop?: boolean;
   children: React.ReactNode;
 }) {
+  const { isWide } = useWindowInfo();
   const topInset = useTopInset();
   const side = useSideInsets();
   const bottomInset = useBottomInset();
-  const color = useThemeColor();
-  const { onLayout: onCornerLayout, pad: cornerPad } = useCornerPad();
+  // The strip on top is part of the row under it. A form header is a row of
+  // buttons on a tablet, on the content color.
+  const strip = header && isWide ? "bg-content" : "bg-frame";
 
   const requestClose = useCallback(async () => {
     if (onBeforeClose && !(await onBeforeClose())) return;
@@ -78,96 +74,57 @@ export function InlineView({
   const body = bare ? children : <View className="gap-3 p-3">{children}</View>;
 
   return (
-    <Animated.View
-      entering={SlideInRight.duration(220).reduceMotion(ReduceMotion.System)}
-      accessibilityViewIsModal
-      onAccessibilityEscape={() => void requestClose()}
-      style={[
-        StyleSheet.absoluteFill,
-        {
-          zIndex: 50,
-          paddingTop: (safeTop ?? true) ? topInset : 0,
-          paddingLeft: side.left,
-          paddingRight: side.right,
-        },
-      ]}
-      className="bg-background"
-    >
-      <KeyboardAvoidingView
-        // Edge to edge Android no longer resizes for the keyboard.
-        behavior={Platform.OS === "ios" ? "padding" : "height"}
-        style={{ flex: 1 }}
+    <PaddedBox.Provider value={null}>
+      <View
+        accessibilityViewIsModal
+        onAccessibilityEscape={() => void requestClose()}
+        style={[
+          StyleSheet.absoluteFill,
+          {
+            zIndex: 50,
+            paddingTop: topInset,
+            paddingLeft: side.left,
+            paddingRight: side.right,
+          },
+        ]}
+        className={strip}
       >
-        <View
-          onLayout={onCornerLayout}
-          style={[
-            { minHeight: HEIGHTS.header },
-            // The same spacing as px-1.5, plus room for a rounded screen corner.
-            cornerPad.left ? { paddingLeft: 6 + cornerPad.left } : null,
-            cornerPad.right ? { paddingRight: 6 + cornerPad.right } : null,
-          ]}
-          className="flex-row items-center gap-2 border-b border-border px-1.5"
+        <KeyboardAvoidingView
+          // Edge to edge Android no longer resizes for the keyboard.
+          behavior={Platform.OS === "ios" ? "padding" : "height"}
+          style={{ flex: 1 }}
         >
-          <Pressable
-            onPress={() => void requestClose()}
-            hitSlop={6}
-            accessibilityRole="button"
-            accessibilityLabel={t("ui.inlineView.back")}
-            className="h-11 w-11 items-center justify-center active:bg-muted"
-          >
-            <ArrowLeft size={20} color={color("foreground")} />
-          </Pressable>
-          {icon ? <View className="shrink-0">{icon}</View> : null}
-          <View className="min-w-0 flex-1 py-2">
-            {typeof title === "string" ? (
-              <Text
-                weight="bold"
-                numberOfLines={1}
-                accessibilityRole="header"
-                className="text-title text-foreground"
-              >
-                {title}
-              </Text>
-            ) : (
-              title
-            )}
-            {subtitle ? (
-              <Text
-                numberOfLines={1}
-                className="text-meta text-muted-foreground"
-              >
-                {subtitle}
-              </Text>
-            ) : null}
-          </View>
-          {actions ? (
-            <View className="shrink-0 flex-row items-center gap-1 pr-1.5">
-              {actions}
+          {header ?? (
+            <ViewHeader
+              title={title}
+              subtitle={subtitle}
+              onBack={() => void requestClose()}
+              actions={actions}
+            />
+          )}
+          {scroll ? (
+            <ScrollView
+              className="flex-1 bg-content"
+              keyboardShouldPersistTaps="handled"
+              contentContainerStyle={{
+                paddingBottom: footer ? 0 : bottomInset,
+              }}
+            >
+              {body}
+            </ScrollView>
+          ) : (
+            <View className="flex-1 bg-content">{body}</View>
+          )}
+          {footer ? (
+            <View
+              className="border-t border-line bg-frame px-3 pt-3"
+              style={{ paddingBottom: Math.max(bottomInset, SPACE[3]) }}
+            >
+              {footer}
             </View>
           ) : null}
-        </View>
-        {scroll ? (
-          <ScrollView
-            className="flex-1"
-            keyboardShouldPersistTaps="handled"
-            contentContainerStyle={{
-              paddingBottom: footer ? 0 : bottomInset,
-            }}
-          >
-            {body}
-          </ScrollView>
-        ) : (
-          <View className="flex-1">{body}</View>
-        )}
-        {footer ? (
-          <View
-            className="border-t border-border px-3 pt-3"
-            style={{ paddingBottom: Math.max(bottomInset, 12) }}
-          >
-            {footer}
-          </View>
-        ) : null}
-      </KeyboardAvoidingView>
-    </Animated.View>
+        </KeyboardAvoidingView>
+      </View>
+    </PaddedBox.Provider>
   );
 }

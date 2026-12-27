@@ -9,48 +9,60 @@ import {
 } from "expo-sqlite";
 import { AppError } from "@/core/errors";
 import type { DbDriver, SqlValue } from "./driver";
-import { libraryDatabaseDirectory, moveDatabase } from "./location";
+import {
+  databaseFiles,
+  fileUrl,
+  libraryDatabaseDirectory,
+  moveDatabase,
+  oldDatabaseDirectories,
+} from "./location";
 import * as schema from "./schema";
 import { t } from "@/i18n";
 
 // iOS keeps the files out of Documents, which the Files app shows.
-const DIRECTORY: string | undefined =
-  Platform.OS === "ios"
-    ? libraryDatabaseDirectory(String(defaultDatabaseDirectory))
-    : undefined;
+const IOS = Platform.OS === "ios";
+const DIRECTORY = IOS
+  ? libraryDatabaseDirectory(String(defaultDatabaseDirectory))
+  : undefined;
+const OLD_DIRECTORIES = IOS
+  ? oldDatabaseDirectories(String(defaultDatabaseDirectory))
+  : [];
 
 // Files whose move failed stay in the old folder for this run.
-const fallback = new Set<string>();
+const fallback = new Map<string, string>();
 
 const fileOps = {
-  exists: (path: string) => new File(`file://${path}`).exists,
+  exists: (path: string) => new File(fileUrl(path)).exists,
   move: (from: string, to: string) =>
-    new File(`file://${from}`).move(new File(`file://${to}`)),
+    new File(fileUrl(from)).move(new File(fileUrl(to))),
 };
 
 /** expo-sqlite built with SQLCipher (app.json `useSQLCipher`). */
 export const expoDriver: DbDriver | null = {
   async prepare(name) {
     if (!DIRECTORY) return;
-    new Directory(`file://${DIRECTORY}`).create({
-      intermediates: true,
-      idempotent: true,
-    });
-    // Older builds kept the files in Documents. A failed move leaves them
-    // there, and this run opens them from there.
-    const result = await moveDatabase(
-      name,
-      String(defaultDatabaseDirectory),
-      DIRECTORY,
-      fileOps,
-    );
-    if (result === "kept") fallback.add(name);
+    try {
+      new Directory(fileUrl(DIRECTORY)).create({
+        intermediates: true,
+        idempotent: true,
+      });
+    } catch {
+      // The moves below fail too, and the files stay where they are.
+    }
+    // A failed move leaves the files where they are, and this run opens them
+    // from there.
+    for (const old of OLD_DIRECTORIES) {
+      const result = await moveDatabase(name, old, DIRECTORY, fileOps);
+      if (result === "none") continue;
+      if (result === "kept") fallback.set(name, old);
+      return;
+    }
   },
   open(name, keyHex) {
     const sqlite = openDatabaseSync(
       name,
       { enableChangeListener: true },
-      fallback.has(name) ? undefined : DIRECTORY,
+      fallback.get(name) ?? DIRECTORY,
     );
     try {
       // Raw key form, so SQLCipher skips its own key derivation.
@@ -87,11 +99,15 @@ export const expoDriver: DbDriver | null = {
     };
   },
   remove(name) {
-    for (const dir of [DIRECTORY, undefined]) {
-      try {
-        deleteDatabaseSync(name, dir);
-      } catch {
-        // Not in that folder.
+    try {
+      deleteDatabaseSync(name, fallback.get(name) ?? DIRECTORY);
+    } catch {
+      // Not in that folder.
+    }
+    for (const dir of OLD_DIRECTORIES) {
+      for (const file of databaseFiles(name)) {
+        const old = new File(fileUrl(`${dir}/${file}`));
+        if (old.exists) old.delete();
       }
     }
     fallback.delete(name);

@@ -1,12 +1,12 @@
 import {
-  Activity,
-  Bell,
-  Clock,
-  LayoutGrid,
-  Pin,
-  Server,
-  SquareTerminal,
-} from "lucide-react-native";
+  PulseIcon,
+  BellIcon,
+  ClockIcon,
+  AppsIcon,
+  PinIcon,
+  ServerIcon,
+  TerminalIcon,
+} from "@/ui/icons";
 import type { FeatureContext, HomeCardDef } from "@/core/features/types";
 import { ActivityCard } from "./ActivityCard";
 import { AlertsCard } from "./AlertsCard";
@@ -25,7 +25,7 @@ export const CORE_HOME_CARDS: HomeCardDef[] = [
   {
     id: "server",
     title: t("home.cards.server"),
-    icon: Server,
+    icon: ServerIcon,
     order: 10,
     isAvailable: linked,
     component: ServerCard,
@@ -33,21 +33,21 @@ export const CORE_HOME_CARDS: HomeCardDef[] = [
   {
     id: "sessions",
     title: t("home.cards.openSessions"),
-    icon: SquareTerminal,
+    icon: TerminalIcon,
     order: 20,
     component: SessionsCard,
   },
   {
     id: "quick",
     title: t("home.cards.quickAccess"),
-    icon: LayoutGrid,
+    icon: AppsIcon,
     order: 30,
     component: QuickCard,
   },
   {
     id: "alerts",
     title: t("home.cards.notifications"),
-    icon: Bell,
+    icon: BellIcon,
     order: 40,
     isAvailable: linked,
     component: AlertsCard,
@@ -55,21 +55,21 @@ export const CORE_HOME_CARDS: HomeCardDef[] = [
   {
     id: "pinned",
     title: t("home.cards.pinnedHosts"),
-    icon: Pin,
+    icon: PinIcon,
     order: 50,
     component: PinnedCard,
   },
   {
     id: "recent",
     title: t("home.cards.recentHosts"),
-    icon: Clock,
+    icon: ClockIcon,
     order: 80,
     component: RecentCard,
   },
   {
     id: "activity",
     title: t("home.cards.recentActivity"),
-    icon: Activity,
+    icon: PulseIcon,
     order: 90,
     isAvailable: linked,
     component: ActivityCard,

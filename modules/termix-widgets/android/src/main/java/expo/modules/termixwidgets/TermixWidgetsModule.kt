@@ -50,6 +50,11 @@ class TermixWidgetsModule : Module() {
       PowerStore.setAccess(context, accountId, json)
     }
 
+    AsyncFunction("setSystemList") { json: String? ->
+      SystemList.write(context, json)
+      HostTileService.refresh(context)
+    }
+
     AsyncFunction("clearPower") {
       PowerStore.clear(context)
       PowerWidgetProvider.renderAll(context)

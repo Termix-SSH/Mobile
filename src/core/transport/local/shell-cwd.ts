@@ -1,4 +1,5 @@
-// Copy of Plugin-SSH-Terminal src/backend/shell-cwd.ts. A test keeps them the same.
+// Copy of core's src/backend/features/ssh-terminal/shell-cwd.ts.
+// tests/core-copies.test.ts keeps them the same.
 
 /**
  * Prints the working directory of the interactive shell on the same SSH

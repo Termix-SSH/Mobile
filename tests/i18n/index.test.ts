@@ -64,6 +64,13 @@ test("the saved choice wins over the device, and system follows it", () => {
   saveLanguage("system");
 });
 
+test("English is kept on a phone in another language", () => {
+  saveLanguage("en");
+  expect(savedLanguage()).toBe("en");
+  expect(resolveLanguage()).toBe("en");
+  saveLanguage("system");
+});
+
 test("every language has a bundle", () => {
   for (const l of languages) {
     expect(BUNDLES[l.code]).toBeDefined();

@@ -54,7 +54,7 @@ export function importMessage(name: string, imported: ImportedKey): string {
   if (imported.locked) {
     return t("utils.keyImport.loadedItNeedsItsPassphrase", { name });
   }
-  return `Loaded ${name}`;
+  return t("utils.keyImport.loaded", { name });
 }
 
 export type KeyStatus =

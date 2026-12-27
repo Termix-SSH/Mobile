@@ -16,21 +16,21 @@
   },
   "constants": {
     "theme": {
-      "orange": "Oranová",
-      "blue": "Modrá",
-      "green": "Zelená",
-      "purple": "Fialová",
-      "pink": "Ružová",
-      "cyan": "Azúrová",
-      "red": "Červená",
-      "yellow": "Žltá",
-      "teal": "Tyrkysová",
-      "indigo": "Indigová",
-      "rose": "Ružová",
-      "lime": "Limetková",
       "system": "Systémová",
       "light": "Svetlá",
-      "dark": "Tmavá"
+      "dark": "Tmavá",
+      "midnight": "Polnoč",
+      "black": "Čierna",
+      "githubDark": "GitHub tmavá",
+      "githubLight": "GitHub svetlá",
+      "gruvboxLight": "Gruvbox svetlá",
+      "solarizedLight": "Solarized svetlá",
+      "highContrastDark": "Tmavý s vysokým kontrastom",
+      "highContrastLight": "Svetlý s vysokým kontrastom",
+      "colorblindDark": "Tmavý pre farboslepých",
+      "colorblindLight": "Svetlý pre farboslepých",
+      "originalDark": "Pôvodný tmavý",
+      "originalLight": "Pôvodný svetlý"
     }
   },
   "contexts": {
@@ -90,7 +90,9 @@
       "eachServerKeepsItsOwn": "Každý server si na tomto {{deviceWord}} udržiava vlastné hosty, poverenia a nastavenia.",
       "signedIn": "Prihlásený",
       "signedOut": "Odhlásený",
-      "syncedCopy": "Synchronizovaná kópia"
+      "syncedCopy": "Synchronizovaná kópia",
+      "syncing": "Synchronizácia",
+      "offline": "Offline"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "Pin sa nepodarilo uložiť",
@@ -114,7 +116,9 @@
       "issuedBy": "Vydal: {{issuer}}",
       "validUntil": "Platné do: {{value}}",
       "checkThatThisKeyMatches": "Pred pripnutím skontrolujte, či tento kľúč zodpovedá tomu na vašom serveri.",
-      "pasteTheBase64Sha256Of": "Vložte base64 sha256 verejného kľúča serveru, tak ako ho vypíše openssl."
+      "pasteTheBase64Sha256Of": "Vložte base64 sha256 verejného kľúča serveru, tak ako ho vypíše openssl.",
+      "key": "Kľúč: {{pin}}",
+      "selfSigned": "Samopodpísaný"
     },
     "proxySettings": {
       "proxySettingsSaved": "Nastavenia proxy boli uložené",
@@ -179,7 +183,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Prihlásiť sa do Termix",
-      "faceUnlock": "odomykanie tvárou"
+      "faceUnlock": "odomykanie tvárou",
+      "fingerprint": "otlač"
     }
   },
   "api": {
@@ -202,7 +207,6 @@
       "conflictTheResourceAlreadyExists": "Konflikt. Zdroj už existuje alebo je v používaní.",
       "validationErrorPleaseCheckYour": "Chyba overovania. Skontrolujte svoj vstup a skúste to znova.",
       "serverErrorOccurredPleaseTry": "Došlo k chybe servera. Skúste to prosím neskôr znova.",
-      "sslCertificateVerificationFailed": "Overenie SSL certifikátu zlyhalo.",
       "networkErrorPleaseCheckYour": "Sieťová chyba. Skontrolujte svoje pripojenie a skúste to znova.",
       "failedTo": "Nepodarilo sa {{operation}}",
       "unknownError": "Neznáma chyba",
@@ -232,6 +236,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "Tento server nezobrazil kľúč, ku ktorému je pripnutý, takže sa stránka neotvorila."
+    },
+    "sendFile": {
+      "tooBigForThisServer": "Súbory väčšie ako {{size}} MB nie je možné odoslať na server s klientom certifikátom alebo pripnutým kľúčom z tohto {{deviceWord}}."
     }
   },
   "data": {
@@ -290,6 +297,14 @@
       "needsRootForThis": "{{hostName}} na toto vyžaduje práva root.",
       "itIsKeptUntilYou": "Udrží sa, kým nezatvoríte aplikáciu."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "Heslo k kľúču",
+      "passphrase": "Heslo",
+      "unlock": "Odomknúť",
+      "thatPassphraseWasWrong": "Zadané heslo bolo nesprávne.",
+      "theKeyForIsLocked": "SSH kľúč pre {{hostName}} je zamknutý.",
+      "itIsKeptUntilYou": "Heslo sa udrží v pamäti, kým nezatvoríte aplikáciu, a nikdy sa neukladá."
+    },
     "run": {
       "theHostTookTooLong": "Hostiteľ odpovedal príliš dlho",
       "connectionLost": "Stratené pripojenie"
@@ -306,6 +321,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "Funkcia {{id}} je už registrovaná"
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "Pripájanie cez server",
+      "theCanTDoIt": "{{title}} funguje len odtiaľ, nie z tohto {{deviceWord}}."
     }
   },
   "core": {
@@ -317,7 +336,7 @@
       "port": "Port",
       "thePortAfterTheAddress": "Port za adresou",
       "hostIcon": "Ikona hostiteľa",
-      "theIconSetOnThe": "Ikona nastavená na hostiteľovi",
+      "theIconSetOnThe": "Ikona nastavená na hostiteľovi alebo logo jeho operačného systému",
       "pinIcon": "Pripnúť ikonu",
       "marksPinnedHosts": "Označuje pripnuté hostiteľov",
       "sharedBadge": "Odznak zdieľania",
@@ -329,7 +348,7 @@
       "cpuAndRam": "CPU a RAM",
       "liveUsageBarsOnOnline": "Živé ukazovatele využitia na pripojených hostiteľoch",
       "statusColors": "Farby stavu",
-      "greenBarWhenOnlineRed": "Zelený ukazovateľ keď je online, červený keď je offline"
+      "greenBarWhenOnlineRed": "Zelený bod, keď je online, červený, keď je offline"
     },
     "uiPrefs": {
       "small": "Malé",
@@ -376,45 +395,10 @@
       "theAppDoesNotLet": "Aplikácia nepovoľuje pluginom používať túto trasu.",
       "thisBuildCanTReach": "Táto zostava sa nedokáže bezpečne pripojiť k tomuto serveru."
     },
-    "support": {
-      "needsANewerVersionOf": "Vyžaduje novšiu verziu aplikácie",
-      "updateThePluginOnThe": "Aktualizovať plugin na serveri",
-      "theAppHasItsOwn": "Aplikácia má vlastný vzhľad",
-      "notInTheAppYet": "Zatiaľ nie je v aplikácii",
-      "linkAServerToUse": "Prepojte server na jeho použitie",
-      "opensInTheAppFrom": "Otvára sa v aplikácii zo servera",
-      "runsOnTheServer": "Beží na serveri",
-      "throughTheServer": "Prelína sa cez server",
-      "inTheApp": "V aplikácii",
-      "webView": "Webový pohľad",
-      "onTheServer": "Na serveri",
-      "appLook": "Vzhľad aplikácie",
-      "notInTheApp": "Nie je v aplikácii",
-      "safeMode": "Bezpečný režim",
-      "notRunning": "Nespúšťa sa",
-      "notInstalled": "Nie je nainštalovaný",
-      "notOnThisServer": "Nie je na tomto serveri",
-      "thePluginIsNotInstalled": "Plugin nie je na tomto serveri nainštalovaný.",
-      "turnedOffOnTheServer": "Vypnutý na serveri",
-      "itOpensHereAgainWhen": "Otvorí sa tu znova, keď ho administrátor zapne.",
-      "notRunningOnTheServer": "Nespúšťa sa na serveri",
-      "theServerIsInSafe": "Server je v bezpečnom režime, takže bežia iba pluginy vzhľadu.",
-      "thePluginDidNotStart": "Plugin sa nespustil. Administrátor ho môže skontrolovať v časti Pluginy.",
-      "thisPluginIsNotAvailable": "Tento plugin nie je dostupný",
-      "itIsNotMadeFor": "Nie je určený pre aplikáciu.",
-      "offOnThisServer": "vypnutý na tomto serveri",
-      "notRunningOnThisServer": "nespúšťa sa na tomto serveri",
-      "notOnThisServer2": "nie je na tomto serveri",
-      "notInTheAppYet2": "Zatiaľ nie je v aplikácii | na tomto serveri",
-      "worksOnThis": "Funguje na tomto {{deviceWord}}",
-      "andServer": "{{DeviceWord}} a server",
-      "deviceOnly": "Len {{DeviceWord}} | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "Obnoviť"
     },
     "pluginSettings": {
-      "loading": "Načítavajú sa nastavenia",
       "forEveryone": "Pre všetkých na serveri",
       "justForYou": "Len pre vás",
       "couldNotSave": "Nepodarilo sa uložiť nastavenie",
@@ -422,6 +406,23 @@
       "notANumber": "Toto nie je číslo",
       "atLeast": "Musí byť {{min}} alebo viac",
       "atMost": "Musí byť {{max}} alebo menej"
+    },
+    "list": {
+      "on": "Zapnuté",
+      "off": "Vypnuté",
+      "safeMode": "Bezpečný režim",
+      "notRunning": "Nespúšťa sa",
+      "notOnThisServer": "Nie je na tomto serveri",
+      "thePluginIsNotInstalled": "Tento plugin nie je na tomto serveri nainštalovaný.",
+      "turnedOffOnTheServer": "Vypnuté na serveri",
+      "itOpensHereAgainWhen": "Zobrazí sa tu znova, keď ho správca zapne.",
+      "notRunningOnTheServer": "Nespúšťa sa na serveri",
+      "theServerIsInSafe": "Server je v bezpečnom režime, preto sa jeho pluginy nespúšťajú.",
+      "thePluginDidNotStart": "Plugin sa nespustil. Správca ho môže skontrolovať v časti Pluginy.",
+      "needsAnUpdate": "Vyžaduje aktualizáciu na serveri",
+      "needsANewerApp": "Vyžaduje novšiu verziu aplikácie",
+      "nothingToOpen": "Tu nie je nič na otvorenie",
+      "itHasNoPageFor": "Tento plugin nemá stránku pre aplikáciu."
     }
   },
   "sessions": {
@@ -443,12 +444,17 @@
       "connected": "Pripojené",
       "reconnecting": "Znova sa pripája",
       "failed": "Zlyhalo",
-      "closed": "Ukončené"
+      "closed": "Ukončené",
+      "transfersRunning_one": "{{count}} prenos",
+      "transfersRunning_few": "{{count}} prenosy",
+      "transfersRunning_many": "{{count}} prenosov",
+      "transfersRunning_other": "{{count}} prenosov"
     },
     "companionPane": {
       "resizeThePanel": "Zmeniť veľkosť panela {{title}}"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "Nepodarilo sa načítať hostiteľa tejto karty, skúste to znova",
       "close": "Zavrieť",
       "closeAllTabs": "Zavrieť všetkých {{count}} kariet?",
       "everySessionEnds": "Každá relácia sa ukončí.",
@@ -464,14 +470,12 @@
     },
     "missingTab": {
       "thisIsTurnedOffOn": "Toto je na serveri vypnuté",
-      "comesBackHereWhenAn": "{{title}} sa sem vráti, keď administrátor znova zapne jeho plugin.",
+      "comesBackHereWhenAn": "Sekcia {{title}} sa sem vráti, keď ju administrátor znova zapne.",
       "closeTab": "Zavrieť kartu"
     },
     "navigation": {
       "tabBar": {
         "connections": "Pripojenia",
-        "hideHostList": "Skryť zoznam hostiteľov",
-        "showHostList": "Zobraziť zoznam hostiteľov",
         "backToHosts": "Späť na hostiteľov",
         "showKeyboard": "Zobraziť klávesnicu",
         "hideKeyboard": "Skryť klávesnicu",
@@ -508,7 +512,6 @@
       "renameTab": "Premenovať kartu",
       "leaveItEmptyToUse": "Nechajte prázdne, ak chcete použiť názov hostiteľa."
     },
-    "resizeHostList": "Zmeniť veľkosť zoznamu hostiteľov",
     "resizeSplitView": "Zmeniť veľkosť rozdeleného pohľadu",
     "connections": "Pripojenia",
     "shared": {
@@ -518,18 +521,19 @@
         "cancel": "Zrušiť",
         "verify": "Overiť",
         "codeExpiresInSGet": "Kód vyprší za {{totpCountdown}} s, získať nový kód",
-        "warpgateAuthentication": "Overenie Warpgate",
+        "warpgateAuthentication": "Prihlásenie do Warpgate",
         "confirmTheWarpgateAuthenticationUrl": "Potvrďte URL adresu overenia Warpgate a bezpečnostný kľúč.",
         "authenticate": "Overiť",
         "warpgateUrl": "URL adresa Warpgate",
         "securityKeyOptional": "Bezpečnostný kľúč (voliteľné)",
-        "authenticationRequired": "Vyžaduje sa overenie",
+        "authenticationRequired": "Vyžaduje sa prihlásenie",
         "thisHostNeedsCredentialsTo": "Tento hostiteľ vyžaduje prihlasovacie údaje na pripojenie.",
         "connect": "Pripojiť",
         "password": "Heslo",
         "sshKey": "SSH kľúč",
         "pastePrivateKey": "Vložiť súkromný kľúč",
-        "keyPassphraseOptional": "Heslo kľúča (voliteľné)"
+        "keyPassphraseOptional": "Heslo kľúča (voliteľné)",
+        "secondsLeft": "{{totpCountdown}} s zostáva"
       },
       "connectionError": {
         "tryAgain": "Skúsiť znova",
@@ -550,7 +554,7 @@
       },
       "useConnectionLog": {
         "logsCopied": "Protokóly skopírované",
-        "connectionLog": "Protokol pripojenia ({{count}})",
+        "connectionLog": "Protokol pripojení ({{count}})",
         "copyLog": "Kopírovať protokol",
         "waitingForConnection": "Čaká sa na pripojenie…",
         "noLogEntries": "Žiadne záznamy v protokole"
@@ -567,6 +571,17 @@
         "warpgateAuthenticationFailed": "Overenie cez Warpgate zlyhalo",
         "authenticationCancelled": "Overenie zrušené"
       }
+    },
+    "sideList": {
+      "title": "Útržky a história"
+    },
+    "liveActivity": {
+      "session": "Relácia",
+      "transfers_one": "{{count}} prenos",
+      "transfers_few": "{{count}} prenosy",
+      "transfers_many": "{{count}} prenosov",
+      "transfers_other": "{{count}} prenosov",
+      "paused": "Pozastavené. Otvorte Termix pre pokračovanie"
     }
   },
   "shortcuts": {
@@ -624,7 +639,7 @@
       "notATermixServer": "Nie je to server Termix",
       "theAddressDoesNotAnswer": "Adresa neodpovedá ako server Termix.",
       "syncIsOff": "Synchronizácia je vypnutá",
-      "theSyncPluginIsOff": "Plugin Synchronizácia je na tomto serveri vypnutý. Požiadajte administrátora, aby ho zapol v časti Pluginy.",
+      "theSyncPluginIsOff": "Synchronizácia je na tomto serveri vypnutá. Požiadajte administrátora, aby ju zapol.",
       "differentUser": "Iný používateľ",
       "youSignedInAsA": "Prihlásili ste sa ako iný používateľ, než ku ktorému patrí tento účet servera.",
       "syncStopped": "Synchronizácia bola zastavená",
@@ -649,7 +664,7 @@
       "signedOut": "Odhlásené",
       "theProxyAskedForIts": "Proxy vyžiadala svoje heslo.",
       "theProxyWantsYouTo": "Proxy vyžaduje prihlásenie.",
-      "theSyncPluginIsOff": "Plugin Synchronizácia je na tomto serveri vypnutý.",
+      "theSyncPluginIsOff": "Synchronizácia je na tomto serveri vypnutá.",
       "serverError": "Chyba servera {{status}}"
     },
     "manager": {
@@ -710,7 +725,8 @@
       "typedInputIsOver64": "Zadaný vstup presahuje 64 KB, najstaršia časť bola zahodená",
       "appInTheBackground": "Aplikácia na pozadí",
       "appInTheForeground": "Aplikácia v popredí",
-      "thisConnectionCanTRun": "Toto pripojenie nemôže spúšťať príkazy"
+      "thisConnectionCanTRun": "Toto pripojenie nemôže spúšťať príkazy",
+      "theServerSignsIn": "{{title}} funguje len cez server Termix, takže vytvára toto pripojenie"
     },
     "errors": {
       "checkTheAddressAndPort": "Skontrolujte adresu a port a či server môže dosiahnuť hostiteľa.",
@@ -742,15 +758,19 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "SSH agent",
-        "thisHostSignsInWith": "Tento hostiteľ sa prihlasuje pomocou \"{{authType}}\", čo vyžaduje server Termix. Pre pripojenie ho prepojte.",
-        "thisHostUsesA1password": "Tento hostiteľ používa odkaz na 1Password, čo vyžaduje server Termix s Secret Sources. Prepojte jeden a pripojte tohoto hostiteľa cez neho.",
+        "thisHostSignsInWith": "Tento hostiteľ používa prihlásenie, ktoré vie vykonať len server Termix. Pripojte jeden a pripojte tento hostiteľ cez neho.",
         "signInWithFirstOpen": "Najprv sa prihláste pomocou {{title}}. Otvorte terminál k tomuto hostiteľovi raz a potom to skúste znova.",
         "theSignInAndThe": "prihlásenie a certifikát sú na serveri",
         "theHasNoSshAgent": "{{deviceWord}} nemá SSH agenta",
-        "needsATermixServerBecause": "{{title}} potrebuje server Termix, pretože {{why}}. Prepojte jeden a pripojte tohoto hostiteľa cez neho."
+        "needsATermixServerBecause": "{{title}} potrebuje server Termix, pretože {{why}}. Prepojte jeden a pripojte tohoto hostiteľa cez neho.",
+        "sshCertificate": "SSH certifikát",
+        "thisSignIn": "Toto prihlásenie",
+        "aSecretManager": "Prihlásenie cez správcu tajomstiev",
+        "thisHostUsesASecret": "Prihlasovacie údaje pre tento hostiteľ sú uložené v správcovi tajomstiev, ktorý vie čítať len server Termix. Pripojte jeden a pripojte tento hostiteľ cez neho."
       },
       "chain": {
-        "aJumpHostOfThis": "Preskakovací hostiteľ tohto hostiteľa už neexistuje."
+        "aJumpHostOfThis": "Preskakovací hostiteľ tohto hostiteľa už neexistuje.",
+        "theHostDidNotAnswer": "Host prijal pripojenie, ale neodpovedal"
       },
       "localShell": {
         "theConnectionWasCut": "Pripojenie bolo prerušené",
@@ -771,9 +791,16 @@
       },
       "thisBuildHasNoSsh": "Táto zostava nemá SSH engine. Použite aplikáciu zo obchodu alebo prepojte server Termix na pripojenie.",
       "theHostsOnThisAre": "Hostitelia na tomto {{deviceWord}} ešte nie sú otvorené.",
-      "thisServerSHostsAre": "Hostitelia tohto servera nie sú na tomto {{deviceWord}}. Zapnite plugin Sync na serveri na pripojenie z {{deviceWord}}.",
+      "thisServerSHostsAre": "Hostitelia tohto servera nie sú na tomto {{deviceWord}}. Zapnite synchronizáciu na serveri, aby ste sa mohli pripojiť z {{deviceWord}}.",
       "resolve": {
-        "theSavedLoginIsNot": "Uložené prihlasovacie údaje pre tento host nie sú na tomto {{deviceWord}}, takže sa môže prihlásiť len server"
+        "theSavedLoginIsNot": "Uložené prihlasovacie údaje pre tento host nie sú na tomto {{deviceWord}}, takže sa môže prihlásiť len server",
+        "theSavedLogin": "Uložené prihlasovacie údaje",
+        "cloudflareTunnel": "Cloudflare Tunnel",
+        "thisHostIsBehindACloudflare": "Tento hostiteľ je za Cloudflare Tunnelom, ktorý dokáže otvoriť iba Termix server. Prepojte jeden a pripojte sa k tomuto hostiteľovi cez neho."
+      },
+      "warpgateNeedsABrowser": "Warpgate vyžaduje prihlásenie cez prehliadač, ktoré {{deviceWord}} vykonáva len v termináli. Pripojte tento hostiteľ cez server Termix.",
+      "passphrase": {
+        "theKeyIsLocked": "SSH kľúč je zamknutý a nebol zadaný žiadny heslo"
       }
     },
     "origin": {
@@ -796,7 +823,8 @@
       "needsToUseIt": "{{title}} potrebuje {{what}}. {{how}} na jeho použitie.",
       "needsWhichThisHostCan": "{{title}} potrebuje {{what}}, čo tento hostiteľ práve teraz nepodporuje.",
       "thisDevice": "Toto {{deviceWord}}",
-      "automatic": "Automaticky"
+      "automatic": "Automaticky",
+      "onlyWorksThroughTheServer": "{{title}} funguje len cez server Termix. {{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "Odhlásili ste sa z tohto servera. Prihláste sa pre pripojenie cez neho.",
@@ -843,19 +871,8 @@
       "connected": "Pripojené",
       "retrying": "Opakované skúšanie",
       "waiting": "Čaká sa",
-      "failed": "Zlyhalo"
-    },
-    "gateways": {
-      "error": "Chyba",
-      "gateways": "Brány",
-      "gatewaysCanOnlyBeChanged": "Brány sa dajú zmeniť iba v Termixe na webe.",
-      "noHandshake": "Žiadne uzatvorenie spojenia",
-      "rulesMissing": "Chýbajúce pravidlá",
-      "up": "Aktívne",
-      "pending": "Čaká sa",
-      "applying": "Aplikuje sa",
-      "down": "Vypnutý",
-      "unreachable": "Nedostupný"
+      "failed": "Zlyhalo",
+      "starting": "Spúšťanie"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "Zatiaľ žiadne tunely. Pridajte jeden na presmerovanie portu z koncového hostiteľa na tento hostiteľ.",
@@ -887,7 +904,6 @@
     "tunnelCard": {
       "localEndpointCopied": "Lokálny koncový bod skopírovaný",
       "tunnel": "Tunel | {{sourcePort}}",
-      "portMapping": "Mapovanie portov",
       "connect": "Pripojiť",
       "disconnect": "Odpojiť",
       "cancel": "Zrušiť",
@@ -898,7 +914,8 @@
       "retrying": "Opakované skúšanie ({{value}}/{{value2}})",
       "waitingS": "Čaká sa {{value}} s",
       "waiting": "Čaká sa",
-      "disconnected": "Odpojené"
+      "disconnected": "Odpojené",
+      "copyLocalEndpoint": "Kopírovať lokálnu adresu"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "Spúšťanie tunela na porte {{sourcePort}}",
@@ -916,7 +933,8 @@
       "failedToFetchTunnelStatuses": "Nepodarilo sa získať stavy tunelov",
       "thisBuildCanTOpen": "Táto verzia nemôže otvárať tunely na {{deviceWord}}.",
       "sourceHostNotFound": "Zdrojový hostiteľ sa nenašiel",
-      "endpointHostNotFound": "Koncový hostiteľ sa nenašiel: {{endpointHost}}"
+      "endpointHostNotFound": "Koncový hostiteľ sa nenašiel: {{endpointHost}}",
+      "refresh": "Obnoviť"
     },
     "tunnelsCard": {
       "tunnels": "Tunely",
@@ -925,11 +943,6 @@
       "tunnelCount_many": "{{count}} tunelov",
       "tunnelCount_other": "{{count}} tunelov",
       "runningOnServer": "{{connected}} beží na serveri"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "Nástroje pre poverenia"
     }
   },
   "docker": {
@@ -958,7 +971,32 @@
       "pids": "PIDs",
       "failedToLoadLogs": "Nepodarilo sa načítať logy",
       "failedToLoadStats": "Nepodarilo sa načítať štatistiky",
-      "noOutput": "(žiadny výstup)"
+      "noOutput": "(žiadny výstup)",
+      "io": "Premietanie",
+      "details": "Detaily",
+      "container": "Kontajner",
+      "image": "Obraz",
+      "id": "ID",
+      "command": "Príkaz",
+      "user": "Používateľ",
+      "workingFolder": "Pracovný priečinok",
+      "restartPolicy": "Pravidlá reštartu",
+      "created": "Vytvorené",
+      "started": "Spustené",
+      "stopped": "Zastavené",
+      "exitCode": "Ukončovací kód",
+      "restarts": "Reštarty",
+      "problem": "Problém",
+      "ports": "Porty",
+      "anyPort": "Ľubovoľný voľný port",
+      "volumes": "Zväzky",
+      "readOnly": "iba na čítanie",
+      "networks": "Sieťe",
+      "environment": "Prostredie",
+      "showValues": "Zobraziť hodnoty",
+      "hideValues": "Skryť hodnoty",
+      "labels": "Štítky",
+      "failedToLoadDetails": "Nepodarilo sa načítať detaily"
     },
     "docker": "Docker",
     "connectingToDocker": "Pripájanie k Dockeru...",
@@ -989,7 +1027,10 @@
     "dockerCard": {
       "dockerDidNotAnswer": "Docker neodpovedá",
       "docker": "Docker",
-      "noContainers": "Žiadne kontajnery"
+      "noContainers": "Žiadne kontajnery",
+      "running": "Beží",
+      "stopped": "Zastavený",
+      "unhealthy": "Nefunkčný"
     },
     "dockerConsole": {
       "attachingTo": "Pripájanie k {{name}}...",
@@ -1027,7 +1068,8 @@
     },
     "dockerDidNotAnswer": "Docker neodpovedal",
     "failedToLoadContainers": "Nepodarilo sa načítať kontajnery",
-    "failedTo": "Nepodarilo sa {{action}}"
+    "failedTo": "Nepodarilo sa {{action}}",
+    "filter": "Filter"
   },
   "fileManager": {
     "backend": {
@@ -1057,15 +1099,15 @@
       "followTheTerminal": "Sledovať terminál",
       "goToTheTerminalS": "Prejsť do priečinka terminálu",
       "cdTheTerminalHere": "cd terminálu sem",
-      "folderHistory": "História priečinkov",
-      "mostUsedFirstThenRecent": "Najprv najčastejšie používané, potom nedávne",
-      "noFoldersYet": "Zatiaľ žiadne priečinky"
+      "folderHistory": "História priečinkov"
     },
     "connection": {
       "useFileBackend": {
         "canTConnect": "Nedá sa pripojiť.",
         "couldNotSaveHowThis": "Nepodarilo sa uložiť spôsob pripojenia tohto hostiteľa",
-        "thisWayCanTOpen": "Tento spôsob nedokáže otvárať súbory"
+        "thisWayCanTOpen": "Tento spôsob nedokáže otvárať súbory",
+        "remoteRefused": "Nepodarilo sa otvoriť {{name}} cez {{protocol}}.",
+        "remoteRefusedHint": "Skontrolujte adresu, port a prihlasovacie údaje hostiteľa. Server Termix sa k nemu pripája, nie tento {{deviceWord}}."
       }
     },
     "destinationPicker": {
@@ -1076,11 +1118,7 @@
     "couldNotOpenThisFolder": "Nepodarilo sa otvoriť tento priečinok",
     "couldNotSaveToThe": "Nepodarilo sa uložiť do priečinka",
     "failed": "{{label}} zlyhalo",
-    "uploading": "Nahráva sa {{name}}",
-    "uploadingFiles": "Nahrávam {{count}} súborov",
-    "downloadingToFilesOnMy": "Sťahovanie do Súborov, Na mojom iPhone, Termix",
-    "downloading": "Sťahuje sa {{name}}",
-    "downloadingFiles": "Sťahujem {{count}} súborov",
+    "downloadingToFilesOnMy": "Súbory sa sťahujú do aplikácie Súbory, Na mojich iPhone, Termix",
     "openALargeFile": "Otvoriť veľký súbor?",
     "isBigForAEditor": "{{name}} je veľký pre editor na {{deviceWord}}. Môže byť pomalý.",
     "open": "Otvoriť",
@@ -1120,9 +1158,7 @@
     "filterByName": "Filtrovať podľa názvu",
     "closeSearch": "Zavrieť vyhľadávanie",
     "search": "Hľadať",
-    "changeSort": "Zmeniť zoradenie",
     "paste": "Vložiť {{count}}",
-    "upload": "Nahrať",
     "transfers2": "Prenosy",
     "more": "Viac",
     "nothingMatches": "Žiadne zhody",
@@ -1149,7 +1185,6 @@
       "discardChanges": "Zahodiť zmeny?",
       "hasChangesThatAreNot": "{{name}} má zmeny, ktoré nie sú uložené.",
       "discard": "Zahodiť",
-      "readOnly": "{{path}} | len na čítanie",
       "find": "Nájsť",
       "smallerText": "Menší text",
       "biggerText": "Väčší text",
@@ -1167,14 +1202,17 @@
         "goTo": "Prejsť na {{path}}"
       },
       "fileRow": {
-        "moreActions": "Ďalšie akcie",
         "moreFor": "Ďalšie pre {{name}}"
       }
     },
     "permissionsDialog": {
       "permissions": "Oprávnenia",
       "cancel": "Zrušiť",
-      "apply": "Použiť ({{octal}})"
+      "apply": "Použiť ({{octal}})",
+      "others": "Ostatní",
+      "read": "Čítanie",
+      "write": "Zápis",
+      "run": "Spustenie"
     },
     "previewView": {
       "couldNotOpenIt": "Nepodarilo sa ho otvoriť",
@@ -1198,14 +1236,20 @@
       "notShownForFolders": "Nezobrazuje sa pre adresáre",
       "file": "Súbor",
       "folder": "Adresár",
-      "link": "Odkaz"
+      "link": "Odkaz",
+      "counting": "Počítanie...",
+      "unknown": "Neznáme",
+      "sizeInBytes": "{{size}} ({{bytes}} bajtov)"
     },
     "register": {
       "fileManager": "Správca súborov",
       "files": "Súbory",
       "browseEditAndMoveFiles": "Prezeranie, úprava a presúvanie súborov",
       "files2": "SÚBORY",
-      "fileManagerAndTransfers": "Správca súborov a prenosy"
+      "fileManagerAndTransfers": "Správca súborov a prenosy",
+      "filesOver": "Súbory cez {{protocol}}",
+      "filesThroughTheServer": "Súbory, cez server Termix",
+      "needsAServer": "FTP, WebDAV a SMB fungujú cez server Termix. Pripojte server na otvorenie týchto súborov."
     },
     "transfers": {
       "manager": {
@@ -1226,7 +1270,8 @@
         "paused": "Pozastavené",
         "done": "Dokončené",
         "failed": "Zlyhalé",
-        "cancelled": "Zrušené"
+        "cancelled": "Zrušené",
+        "doneOf": "{{done}} z {{total}}"
       }
     },
     "trashView": {
@@ -1241,8 +1286,8 @@
       "close": "Zavrieť",
       "emptyTrash": "Vyprázdniť kôš",
       "trashIsEmpty": "Kôš je prázdny",
-      "restore": "Obnoviť {{name}}",
-      "deleteForGood": "Trvalo odstrániť {{name}}"
+      "restore2": "Obnoviť",
+      "deleteForGood2": "Trvalo odstrániť"
     },
     "utils": {
       "fileUtils": {
@@ -1259,15 +1304,51 @@
     "actions": {
       "hasMoreThanFilesDownload": "{{name}} obsahuje viac ako {{limit}} súborov. Stiahnite menšie priečinky."
     },
-    "downloadingToFilesOnMyIpad": "Sťahovanie do Súborov, Na mojom iPade, Termix",
+    "downloadingToFilesOnMyIpad": "Súbory sa sťahujú do aplikácie Súbory, Na mojom iPade, Termix",
     "size": "Veľkosť",
-    "date": "Dátum"
+    "date": "Dátum",
+    "deleting": "Odstraňuje sa",
+    "move": "Presunúť",
+    "add": "Pridať",
+    "uploadFiles": "Nahrať súbory",
+    "sortByName": "Zoradiť podľa názvu",
+    "sortBySize": "Zoradiť podľa veľkosti",
+    "sortByDate": "Zoradiť podľa dátumu",
+    "selectedCount": "{{count}} vybraných",
+    "places": {
+      "places": "Miesta",
+      "home": "Domov",
+      "root": "Koreň",
+      "usedBefore": "Použité predtým"
+    },
+    "remoteSection": {
+      "security": "Šifrovanie",
+      "securityNone": "Žiadne",
+      "securityExplicit": "Explicitné TLS (FTPS)",
+      "securityImplicit": "Implicitné TLS (FTPS)",
+      "useHttps": "Použiť HTTPS",
+      "path": "Cesta",
+      "pathHint": "Kde sa WebDAV nachádza na serveri. Nechajte prázdne pre koreň.",
+      "share": "Zdieľanie",
+      "shareHint": "Nechajte prázdne na zobrazenie všetkých zdieľaní.",
+      "domain": "Doména",
+      "selfSigned": "Povoliť samopodpísaný certifikát",
+      "selfSignedHint": "Preskočí kontrolu certifikátu pre tento hostiteľ",
+      "port": "Port",
+      "savedLogin": "Prihlasuje sa pomocou uložených prihlasovacích údajov vybraných v webovej aplikácii.",
+      "noLogin": "Nie je potrebné prihlásenie",
+      "username": "Meno",
+      "password": "Heslo",
+      "unchangedIfBlank": "Nemení sa, ak je prázdne",
+      "throughServer": "Server Termix otvára tieto súbory, nie tento {{deviceWord}}."
+    }
   },
   "homepage": {
     "homepageCard": {
       "serviceLinks": "Odkazy na služby",
       "openInHomepage": "Otvoriť v Homepage",
-      "thisWidgetOnlyShowsOn": "Tento widget sa zobrazuje len na celej stránke."
+      "thisWidgetOnlyShowsOn": "Tento widget sa zobrazuje len na celej stránke.",
+      "open": "Otvoriť"
     },
     "register": {
       "serviceLinks": "Odkazy na služby",
@@ -1283,7 +1364,8 @@
         "noUrlSet": "URL nie je nastavená.",
         "couldNotLoadTheData": "Údaje sa nepodarilo načítať.",
         "noPictureSet": "Obrázok nie je nastavený.",
-        "badResponse": "chybná odpoveď"
+        "badResponse": "chybná odpoveď",
+        "feelsLike": "pocitovo {{feels}}°"
       },
       "services": "Služby",
       "service": "Služba",
@@ -1328,14 +1410,17 @@
       },
       "time": {
         "noDateSet": "Nie je nastavený dátum.",
-        "timeIsUp": "Čas vypršal"
+        "timeIsUp": "Čas vypršal",
+        "days": "dni",
+        "hours": "hodiny",
+        "min": "min",
+        "sec": "sek"
       }
     }
   },
   "hostDefaults": {
     "couldNotSaveTheDefault": "Predvolené hodnoty sa nepodarilo uložiť",
     "couldNotResetTheDefault": "Predvolené hodnoty sa nepodarilo obnoviť",
-    "back": "Späť",
     "hostDefaults": "Predvolené hodnoty hostov",
     "newHostsStartFromThese": "Nové hosty začínajú s týmito hodnotami",
     "managedOnTheServer": "Spravované na serveri",
@@ -1377,7 +1462,9 @@
     "register": {
       "hostDefaults": "Predvolené hodnoty hostov",
       "portUserAndOptionsFor": "Port, používateľ a možnosti pre nových hostov"
-    }
+    },
+    "defaults": "Predvolené hodnoty",
+    "pluginSettings": "Nastavenia pluginov"
   },
   "hostMetrics": {
     "historyCard": {
@@ -1471,16 +1558,17 @@
       },
       "portsWidget": {
         "listeningPorts": "Počúvajúce porty",
-        "noListeningPorts": "Žiadne počúvajúce porty"
+        "noListeningPorts": "Žiadne počúvajúce porty",
+        "port": "Port",
+        "process": "Proces"
       },
       "processesWidget": {
-        "sortBy": "Zoradiť podľa {{label}}",
         "processes": "Procesy",
         "running": "{{value}} bežiacich | {{total}}",
         "noProcessData": "Žiadne údaje o procesoch",
         "cpu": "CPU %",
-        "mem": "MEM %",
-        "command": "PRÍKAZ"
+        "mem": "Pamäť %",
+        "command": "Príkaz"
       },
       "systemWidget": {
         "system": "Systém",
@@ -1569,7 +1657,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "Hotovo",
       "rejected": "Odmietnuté",
       "approvals": "Schválenia",
       "nothingIsWaiting": "Nič nečaká",
@@ -1598,7 +1685,7 @@
       "back": "Späť",
       "actions": "Akcie",
       "noActionsForThisHost": "Žiadne akcie pre tohoto hostiteľa",
-      "turnOnAPluginLike": "Na serveri pre tohoto hostiteľa zapnite plugin ako Docker alebo Services.",
+      "turnOnAPluginLike": "Pre tohoto hostiteľa na serveri zapnite funkciu ako Docker alebo Služby.",
       "destructive": "Destruktívne",
       "changes": "Zmeny",
       "theActionCouldNotRun": "Akciu sa nepodarilo spustiť",
@@ -1621,14 +1708,18 @@
       "undo": "Vrátiť späť",
       "cancelled": "Zrušené",
       "itAlreadyFinished": "Už to skončilo",
-      "done": "Hotovo",
       "runHistory": "História behov",
       "nothingHasRunYet": "Zatiaľ sa nič nespustilo",
       "dryRun": "Testovací beh",
       "cancel": "Zrušiť",
       "couldNotLoadHistory": "Nepodarilo sa načítať históriu",
       "couldNotCancel": "Nepodarilo sa zrušiť",
-      "couldNotUndo": "Nepodarilo sa vrátiť späť"
+      "couldNotUndo": "Nepodarilo sa vrátiť späť",
+      "action": "Akcia",
+      "host": "Hostiteľ",
+      "result": "Výsledok",
+      "when": "Kedy",
+      "state": "Stav"
     },
     "api": {
       "needsApproval": "Vyžaduje schválenie",
@@ -1682,6 +1773,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "Meno používateľa",
+      "usernameOptional": "Meno používateľa (voliteľné)",
       "password": "Heslo",
       "unchangedIfBlank": "Ak je prázdne, nezmení sa",
       "port": "Port",
@@ -1725,7 +1818,6 @@
       "alt": "Alt",
       "shift": "Shift",
       "win": "Win",
-      "done": "Hotovo",
       "keyboard": "Klávesnica",
       "esc": "Esc",
       "tab": "Tab",
@@ -1736,13 +1828,12 @@
       "enter": "Enter",
       "fn": "Fn",
       "settings": "Nastavenia",
-      "remoteSettings": "Vzdialené nastavenia",
+      "remoteSettings": "Nastavenia vzdialenej plochy",
       "mouseMode": "Režim myši",
       "touch": "Dotyk",
       "trackpad": "Trackpad",
       "tapWhereYouWantTo": "Klepnite tam, kde chcete kliknúť. Podržte pre kliknutie pravým tlačidlom, ťahajte pre presúvanie.",
       "dragToMoveThePointer": "Ťahajte na presunutie kurzora. Klepnite na kliknutie, klepnutím dvoma prstami na kliknutie pravým tlačidlom, klepnite a ťahajte na presúvanie.",
-      "zoomXPinchAnywhereTo": "Priblíženie: {{value}}x. Ťahajte dvoma prstami na priblíženie",
       "reset": "Obnoviť",
       "cancel": "Zrušiť",
       "connect": "Pripojiť",
@@ -1754,12 +1845,25 @@
       "upArrow": "Šípka hore",
       "downArrow": "Šípka dole",
       "rightArrow": "Šípka doprava",
-      "rdpSignIn": "Prihlásenie do RDP"
+      "rdpSignIn": "Prihlásenie do RDP",
+      "hideKeyboard": "Skryť klávesnicu",
+      "pgUp": "PgUp",
+      "pgDn": "PgDn",
+      "cad": "CAD",
+      "ctrlAltDel": "Ctrl+Alt+Del",
+      "pressWin": "Stlačte kláves Win",
+      "leftButtonKey": "L",
+      "middleButtonKey": "M",
+      "rightButtonKey": "R",
+      "leftButton": "Podržte ľavé tlačidlo myši",
+      "middleButton": "Podržte stredné tlačidlo myši",
+      "rightButton": "Podržte pravé tlačidlo myši",
+      "zoom": "Priblíženie: {{value}}x",
+      "pinchToZoom": "Priblížte ťahom dvoma prstami"
     },
     "theRemoteDesktopDropped": "Vzdialená plocha bola odpojená",
     "theyWillNotBeSaved": "{{errorMessage}} Nebudú uložené.",
     "enterCredentialsForTheyWill": "Zadajte prihlasovacie údaje pre {{title}}. Nebudú uložené.",
-    "connecting": "Pripájanie",
     "connectionFailed": "Pripojenie zlyhalo",
     "disconnected": "Odpojené",
     "reconnect": "Znova pripojiť",
@@ -1774,7 +1878,8 @@
     "theRemoteRefusedTheSaved": "Vzdialený systém zamietol uložené prihlasovacie údaje. Skontrolujte prihlasovacie údaje RDP na tomto hostiteľovi.",
     "remoteSessionFailed": "Vzdialená relácia zlyhala",
     "remoteSessionReturnedAnInvalid": "Vzdialená relácia vrátila neplatnú správu",
-    "failedToLoadTheRemote": "Nepodarilo sa načítať klienta vzdialenej plochy"
+    "failedToLoadTheRemote": "Nepodarilo sa načítať klienta vzdialenej plochy",
+    "connectingTo": "Pripájanie {{protocol}}"
   },
   "services": {
     "journalView": {
@@ -1787,7 +1892,9 @@
       "follow": "Sledovať",
       "nothingLogged": "Nič nie je zaznamenané",
       "tryAnotherLevel": "Skúste inú úroveň.",
-      "couldNotReadTheJournal": "Nepodarilo sa prečítať denník"
+      "couldNotReadTheJournal": "Nepodarilo sa prečítať denník",
+      "level": "Úroveň",
+      "following": "Sledovanie denníka"
     },
     "register": {
       "services": "Služby",
@@ -1825,45 +1932,20 @@
       "mainPid": "Hlavné PID",
       "activeSince": "Aktívne od",
       "unitFile": "Súbor jednotky",
-      "notSet": "[nenastavené]"
-    },
-    "backend": {
-      "relay": {
-        "notSignedIn": "Nie ste prihlásený",
-        "followFailed": "Sledovanie zlyhalo",
-        "connectionFailed": "Pripojenie zlyhalo"
-      }
+      "description": "Popis",
+      "memory": "Pamäť",
+      "restarts": "Reštarty",
+      "details": "Podrobnosti",
+      "status": "Stav",
+      "stopName": "Zastaviť {{name}}?",
+      "restartName": "Reštartovať {{name}}?"
     },
     "couldNotReadServices": "Nepodarilo sa prečítať služby",
     "services2": "Služby{{where}}",
     "title": "Služby",
-    "failedCount": "{{count}} zlyhaných"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "Zdieľanie relácie",
-      "shareLink": "Zdieľať odkaz"
-    },
-    "shareSessionView": {
-      "canWatch": "Môže sledovať",
-      "canType": "Môže písať",
-      "n1Hour": "1 hodina",
-      "n8Hours": "8 hodín",
-      "n1Day": "1 deň",
-      "n7Days": "7 dní",
-      "never": "Nikdy",
-      "shareSession": "Zdieľať reláciu",
-      "anyoneWithTheLinkCan": "Každý, kto má odkaz, môže otvoriť tento terminál, kým beží. Odkazy môžete zrušiť v Termix.",
-      "peopleWithTheLink": "Ľudia s odkazom",
-      "expiresAfter": "Vyprší po",
-      "link": "Odkaz",
-      "copy": "Kopírovať",
-      "share": "Zdieľať",
-      "makeLink": "Vytvoriť odkaz",
-      "theServerGaveNoLink": "Server nevrátil žiadny odkaz",
-      "couldNotMakeALink": "Nepodarilo sa vytvoriť odkaz",
-      "linkCopied": "Odkaz skopírovaný"
-    }
+    "failedCount": "{{count}} zlyhaných",
+    "refresh": "Obnoviť",
+    "filter": "Filter"
   },
   "snippets": {
     "group": {
@@ -1876,7 +1958,6 @@
     },
     "register": {
       "snippets": "Útržky",
-      "snippets2": "ÚTRŽKY",
       "savedCommandsToRunOn": "Uložené príkazy na spustenie na ľubovoľnom hostiteľovi"
     },
     "runHosts": {
@@ -1901,7 +1982,9 @@
       "hostsPicked_one": "Vybraný {{count}} hostiteľ",
       "hostsPicked_few": "Vybraných {{count}} hostiteľov",
       "hostsPicked_many": "Vybraných {{count}} hostiteľov",
-      "hostsPicked_other": "Vybraných {{count}} hostiteľov"
+      "hostsPicked_other": "Vybraných {{count}} hostiteľov",
+      "phone": "Telefón",
+      "server": "Server"
     },
     "snippetsBar": {
       "searchSnippets": "Hľadať útržky",
@@ -1912,11 +1995,13 @@
       "addSnippetsInSettingsSnippets": "Pridajte útržky v Nastaveniach, Útržky",
       "run": "Spustiť",
       "insertWithoutRunning": "Vložiť bez spustenia",
-      "copy": "Kopírovať"
+      "copy": "Kopírovať",
+      "copied": "Skopírované"
     },
     "snippetsCard": {
       "snippets": "Útržky",
-      "run": "Spustiť {{name}}"
+      "run": "Spustiť {{name}}",
+      "all": "Všetky"
     },
     "snippetTransferSheet": {
       "thereAreNoSnippetsTo": "Nie sú žiadne útržky na export",
@@ -1951,33 +2036,8 @@
       "thatIsNotAValid": "Toto nie je platný súbor JSON",
       "theFileNeedsASnippets": "Súbor musí obsahovať zoznam útržkov alebo priečinkov",
       "snippetNameAndContentAre": "Útržok {{value}}: názov a obsah sú povinné",
-      "folder": "Priečinok {{name}}: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "Načítavanie zariadení Tailscale…",
-      "searchTailscaleDevices": "Hľadať zariadenia Tailscale…",
-      "searchTailscaleDevices2": "Vyhľadať zariadenia Tailscale",
-      "clearDeviceSearch": "Vymazať vyhľadávanie zariadení",
-      "refreshTailscaleDevices": "Obnoviť zoznam zariadení Tailscale",
-      "device": "Zariadenie",
-      "noTailnetAddress": "Žiadna adresa tailnetu",
-      "tailscaleDevice": "Zariadenie Tailscale",
-      "tailscaleDevices": "Zariadenia Tailscale",
-      "addAHostThatConnects": "Pridajte hostiteľa, ktorý sa pripája pomocou Tailscale SSH.",
-      "username": "Meno používateľa",
-      "sshUsernameFor": "SSH meno používateľa pre {{value}}",
-      "addHost": "Pridať hostiteľa",
-      "noTailscaleDevicesMatchYour": "Žiadne zariadenia Tailscale nevyhovujú vášmu vyhľadávaniu.",
-      "noTailscaleDevicesFound": "Nenašli sa žiadne zariadenia Tailscale.",
-      "noTailscaleApiKeyIs": "Na tomto serveri nie je nakonfigurovaný žiadny API kľúč Tailscale. Požiadajte administrátora, aby ho pridal.",
-      "youDoNotHavePermission": "Nemáte oprávnenie na zobrazenie zoznamu zariadení Tailscale.",
-      "couldNotLoadTailscaleDevices": "Nepodarilo sa načítať zariadenia Tailscale. Skúste to znova obnovením.",
-      "tailscaleIsUnavailableOnThis": "Tailscale nie je na tomto serveri dostupný."
+      "folder": "Priečinok {{name}}: {{value}}",
+      "summary": "{{imported}} pridaných, {{updated}} aktualizovaných, {{skipped}} preskočených, {{failed}} zlyhalých"
     }
   },
   "terminal": {
@@ -2014,7 +2074,10 @@
         "typeWithoutRunning": "Napísať bez spustenia",
         "copy": "Kopírovať",
         "delete": "Odstrániť",
-        "historyCleared": "História vymazaná"
+        "couldNotClear": "Nepodarilo sa vymazať históriu",
+        "couldNotDelete": "Nepodarilo sa vymazať príkaz",
+        "historyCleared": "História vymazaná",
+        "copied": "Skopírované"
       },
       "suggestionStrip": {
         "use": "Použiť {{command}}"
@@ -2061,16 +2124,14 @@
       "removeVariable": "Odstrániť premennú",
       "addVariable": "Pridať premennú"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "KLÁVESNICA"
-      }
-    },
     "keys": {
       "edit": {
         "row": "Riadok",
         "keys": "Klávesy",
         "sendsAKeyCode": "Posiela kód klávesy",
+        "key": "Kľúč {{name}}",
+        "types": "Typy {{text}}",
+        "runs": "Spustenia {{text}}",
         "stickyModifier": "Lepká modifikátora",
         "appAction": "Akcia aplikácie",
         "tmuxPrefixThen": "tmux prefix, potom {{value}}"
@@ -2087,9 +2148,10 @@
       "keyLayoutEditor": {
         "ctrl": "Ctrl+{{value}}",
         "cancel": "Zrušiť",
-        "remove": "Odstrániť {{what}}?",
         "remove2": "Odstrániť",
         "dragToReorder": "Ťahaním zmeniť poradie",
+        "moveUp": "Posunúť hore",
+        "moveDown": "Posunúť dole",
         "rowName": "Názov riadku",
         "groupName": "Názov skupiny",
         "add": "Pridať",
@@ -2113,7 +2175,19 @@
         "letter": "Písmeno",
         "command": "Príkaz",
         "text": "Text",
-        "resetToDefault": "Obnoviť predvolené"
+        "resetToDefault": "Obnoviť predvolené",
+        "removeRow": "Odstrániť riadok {{name}}?",
+        "removeGroup": "Odstrániť skupinu {{name}}?",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "Modifikátory",
+          "ctrl": "Ctrl",
+          "actions": "Akcie",
+          "function": "Funkčné klávesy",
+          "keys": "Klávesy",
+          "symbols": "Symboly",
+          "other": "Ostatné"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "Zmeňte klávesy v Nastaveniach, Klávesnica"
@@ -2175,10 +2249,29 @@
       "asksNoMoreOnThis": "Už sa nebude pýtať na tomto {{deviceWord}}. Vypnite to v karte Terminál hostiteľa.",
       "notNow": "Nie teraz"
     },
+    "agentKeySheet": {
+      "title": "Povoliť použitie vášho SSH kľúča?",
+      "description": "{{host}} chce použiť kľúč, ktorý ste mu posunuli.",
+      "key": "Kľúč",
+      "usedFor": "Používané na",
+      "login": "Prihlasovanie ako {{username}} na inom serveri",
+      "hostKey": "Kľúč tohto servera: {{key}}",
+      "data": "Podpisovanie dát pre {{namespace}}",
+      "unknown": "Neznáme, požiadavku sa nepodarilo prečítať",
+      "timeout_one": "Odmietnuté bez odpovede za {{count}} sekundu.",
+      "timeout_few": "Odmietnuté bez odpovede za {{count}} sekundy.",
+      "timeout_many": "Odmietnuté bez odpovede za {{count}} sekúnd.",
+      "timeout_other": "Odmietnuté bez odpovede za {{count}} sekúnd.",
+      "waiting": "{{host}} chce použiť váš SSH kľúč. Otvorte jeho terminál pre odpoveď.",
+      "once": "Povoliť raz",
+      "session": "Povoliť pre túto reláciu",
+      "sessionHint": "Nebude sa pýtať znova, kým táto relácia neskončí.",
+      "refuse": "Odmietnuť"
+    },
     "register": {
       "terminal": "Terminál",
       "terminalAndKeepalive": "Terminál a keepalive",
-      "history": "HISTÓRIA",
+      "history": "História",
       "find": "Hľadať",
       "tmuxWindows": "tmux okná",
       "connectionLog": "Záznam pripojenia",
@@ -2190,7 +2283,10 @@
       "wholeWord": "Celé slovo",
       "regularExpression": "Regulárny výraz",
       "find": "Nájsť",
-      "closeFind": "Zatvoriť vyhľadávanie"
+      "closeFind": "Zatvoriť vyhľadávanie",
+      "previous": "Predchádzajúci",
+      "next": "Ďalší",
+      "hit": "{{index}} z {{total}}"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2225,7 +2321,8 @@
       "scrollToBottom": "Posunúť sa na koniec",
       "onlyWebLinksCanOpen": "Z terminálu sa dajú otvoriť iba webové odkazy",
       "couldNotOpenLink": "Nepodarilo sa otvoriť odkaz",
-      "copiedFromTheTerminal": "Skopírované z terminálu"
+      "copiedFromTheTerminal": "Skopírované z terminálu",
+      "copied": "Skopírované"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2265,11 +2362,13 @@
     "theServerSessionEndedThis": "Serverová relácia sa ukončila. Toto je nový shell.",
     "termixWasClosedSoThe": "Termix bol zatvorený, takže sa ukončil starý shell. Toto je nový shell.",
     "theConnectionDroppedAndThe": "Spojenie bolo prerušené a starý shell sa ukončil. Toto je nový shell.",
-    "disconnectedFrom": "Odpojené od {{hostName}}"
+    "disconnectedFrom": "Odpojené od {{hostName}}",
+    "tmuxNotInstalled": "tmux nie je na tomto hostiteľovi nainštalovaný",
+    "noTmuxWindows": "Nenašli sa žiadne tmux okná"
   },
   "totp": {
     "register": {
-      "twoFactorAuthentication": "Dvojfaktorové overovanie",
+      "twoFactorAuthentication": "Dvojfaktorové overenie",
       "codesFromAnAuthenticatorApp": "Kódy z aplikácie na overovanie pre váš serverový účet"
     }
   },
@@ -2287,10 +2386,6 @@
       "wakeOnLanSentTo": "Wake-on-LAN odoslané pre {{name}}",
       "failedToSendWakeOn": "Nepodarilo sa odoslať Wake-on-LAN paket",
       "noServer": "Žiadny server"
-    },
-    "wakeCard": {
-      "wakeOnLan": "Wake on LAN",
-      "wake": "Prebudiť {{value}}"
     }
   },
   "analytics": {
@@ -2307,9 +2402,7 @@
     "updateRequired": {
       "loadingVersionInformation": "Načítavajú sa informácie o verzii…",
       "updateAvailable": "Dostupná aktualizácia",
-      "newVersionAvailable": "Dostupná nová verzia",
       "aNewerVersionOfThe": "Je dostupná novšia verzia mobilnej aplikácie. Niektoré funkcie môžu fungovať nesprávne, kým neaktualizujete.",
-      "versionInformation": "Informácie o verzii",
       "installed": "Nainštalovaná",
       "latest": "Najnovšia",
       "unknown": "Neznáma",
@@ -2340,16 +2433,16 @@
       "keyPassphrase": "Heslo kľúča"
     },
     "sSHAuthDialog": {
-      "sshAuthenticationRequired": "Vyžaduje sa SSH autentifikácia",
+      "sshAuthenticationRequired": "Vyžaduje sa prihlásenie cez SSH",
       "cancel": "Zrušiť",
       "connect": "Pripojiť",
       "password": "Heslo",
       "sshKey": "SSH kľúč",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\nSem vložte svoj súkromný kľúč...\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "Heslo kľúča (voliteľné)",
-      "keyboardInteractiveAuthIsNot": "Interaktívna autentifikácia cez klávesnicu nie je dostupná. Zadajte prihlasovacie údaje priamo.",
-      "authenticationFailedPleaseReEnter": "Autentifikácia zlyhala. Prosím, zadajte svoje prihlasovacie údaje znova.",
-      "connectionTimedOutPleaseTry": "Čas pripojenia vypršal. Prosím, skúste to znova so svojimi prihlasovacími údajmi."
+      "keyboardInteractiveAuthIsNot": "Tento hostiteľ sa nemôže opýtať na prihlasovacie údaje sám. Zadajte ich sem.",
+      "authenticationFailedPleaseReEnter": "Prihlásenie zlyhalo. Skúste to znova.",
+      "connectionTimedOutPleaseTry": "Spojenie vypršalo. Skúste to znova s vašimi prihlasovacími údajmi."
     },
     "tailscaleCheckDialog": {
       "tailscaleSshCheck": "Kontrola Tailscale SSH",
@@ -2373,13 +2466,13 @@
       "enterThe6DigitCode": "Zadajte 6-miestny kód z vašej aplikácie na overovanie."
     },
     "warpgateDialog": {
-      "warpgateAuthentication": "Overenie Warpgate",
-      "authenticateViaTheWarpgatePortal": "Overte sa cez portál Warpgate a potom klepnite na Pokračovať.",
+      "warpgateAuthentication": "Prihlásenie cez Warpgate",
+      "authenticateViaTheWarpgatePortal": "Prihláste sa na stránke Warpgate a potom kliknite na Pokračovať.",
       "cancel": "Zrušiť",
       "openBrowser": "Otvoriť prehliadač",
       "continue": "Pokračovať",
       "securityKey": "Bezpečnostný kľúč",
-      "authUrl": "URL overenia",
+      "authUrl": "Prihlasovacia stránka",
       "copied": "Skopírované",
       "copy": "Kopírovať",
       "urlCopied": "URL skopírované",
@@ -2399,7 +2492,8 @@
       },
       "alertsCard": {
         "notifications": "Oznámenia",
-        "seeAll": "Zobraziť všetko"
+        "seeAll": "Zobraziť všetko",
+        "unread": "{{count}} neprečítaných"
       },
       "server": "Server",
       "openSessions": "Otvorené relácie",
@@ -2437,17 +2531,20 @@
         "hosts": "Hostitelia",
         "online": "Online",
         "offline": "Offline",
-        "logins": "Prihlásenia"
+        "logins": "Prihlásenia",
+        "updateAvailable": "Dostupná aktualizácia",
+        "healthy": "Funkčný",
+        "error": "Chyba"
       },
       "sessionsCard": {
         "openSessions": "Otvorené relácie",
-        "connected": "Pripojené"
+        "connected": "Pripojené",
+        "all": "Všetky"
       }
     },
     "resetHome": "Obnoviť domovskú obrazovku?",
     "cardsGoBackToThe": "Karty sa vrátajú do predvoleného poradia a zobrazených kariet.",
     "reset": "Obnoviť",
-    "doneEditingHome": "Ukončiť úpravu domovskej obrazovky",
     "editHome": "Upraviť domovskú obrazovku",
     "dragToReorder": "Ťahajte {{title}} na zmenenie poradia",
     "show": "Zobraziť {{title}}",
@@ -2471,16 +2568,16 @@
       "none": "Žiadne",
       "signsInWithInYour": "Prihlasuje sa pomocou {{title}} vo vašom prehliadači cez Termix server. Pripojte tento host cez server.",
       "needsATermixServerLink": "{{title}} vyžaduje Termix server. Prepojte jeden, aby ste mohli používať toto prihlásenie.",
-      "isOffOnThisServer": "{{title}} je na tomto serveri vypnuté. Tento host si zachováva svoje nastavenie prihlásenia."
+      "isOffOnThisServer": "{{title}} je na tomto serveri vypnuté. Tento host si zachováva svoje nastavenie prihlásenia.",
+      "sshCertificate": "SSH certifikát",
+      "certificateProfile": "Profil certifikátu"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "Nepodarilo sa načítať poverenia",
       "deleted": "Odstránené „{{name}}“",
       "couldNotDeleteTheCredential": "Nepodarilo sa odstrániť poverenie",
       "credentials": "Poverenia",
-      "add": "Pridať",
       "searchCredentials": "Hľadať poverenia",
-      "clearSearch": "Vymazať vyhľadávanie",
       "loadingCredentials": "Načítavajú sa poverenia...",
       "noCredentialsMatchYourSearch": "Žiadne poverenia nevyhovujú vášmu vyhľadávaniu",
       "noCredentialsYet": "Zatiaľ žiadne poverenia",
@@ -2489,12 +2586,12 @@
       "delete": "Odstrániť",
       "deleteCredential": "Odstrániť poverenie",
       "willBePermanentlyDeletedHosts": "„{{name}}“ bude trvalo odstránené. Hosty, ktoré ho používajú, stratia svoje uložené poverenia.",
-      "cancel": "Zrušiť",
       "hostCount_one": "{{count}} host",
       "hostCount_few": "{{count}} hosty",
       "hostCount_many": "{{count}} hostov",
       "hostCount_other": "{{count}} hostov",
-      "sshKey": "SSH kľúč"
+      "sshKey": "SSH kľúč",
+      "password": "Heslo"
     },
     "credentials": {
       "credentialEditor": {
@@ -2583,12 +2680,13 @@
         "connectsWithTailscaleSshNo": "Pripája sa pomocou Tailscale SSH. Neukladá sa žiadne heslo ani kľúč.",
         "tailscaleIsNotOnFor": "Tailscale nie je zapnutý pre {{value}}. Tento host si uchováva svoje prihlásenie Tailscale.",
         "unchangedIfBlank": "Ak je prázdne, nezmení sa",
-        "noCredentialsYetTapThe": "Zatiaľ žiadne poverenia. Klepnite na ikonu kľúča v Hostoch na pridanie.",
+        "noCredentialsYetTapThe": "Zatiaľ žiadne poverenia. Pridajte ich v časti Viac > Poverenia.",
         "useCredential": "Použiť poverenie {{name}}",
         "sudoPassword": "Heslo pre sudo",
         "typedIntoSudoPromptsWhen": "Zadáva sa do výziev sudo, keď je táto funkcia zapnutá v sekcii Terminál",
         "notSet": "Nenastavené",
-        "thisServer": "tento server"
+        "thisServer": "tento server",
+        "lookedUpByTheServer": "Server to vyhľadáva v správcovi tajomstiev"
       },
       "colorIconField": {
         "color": "Farba",
@@ -2632,9 +2730,18 @@
         "terminalFilesAndMore": "Terminál, súbory a ďalšie",
         "connectFrom": "Pripojiť z",
         "features": "Funkcie",
-        "otherProtocols": "Iné protokoly",
         "more": "Viac",
-        "theTestRunsFromThis": "Test sa spúšťa z tohto {{deviceWord}}. Tento hostiteľ sa pripája cez server, takže môže fungovať aj vtedy, keď ho {{deviceWord}} nedosiahne."
+        "theTestRunsFromThis": "Test sa spúšťa z tohto {{deviceWord}}. Tento hostiteľ sa pripája cez server, takže môže fungovať aj vtedy, keď ho {{deviceWord}} nedosiahne.",
+        "saveAndConnect": "Uložiť a pripojiť",
+        "delete": "Odstrániť",
+        "fixProblems_one": "Opraviť {{count}} problém",
+        "fixProblems_few": "Opraviť {{count}} problémy",
+        "fixProblems_many": "Opraviť {{count}} problémov",
+        "fixProblems_other": "Opraviť {{count}} problémov",
+        "test": "Testovať",
+        "stopTest": "Zastaviť test",
+        "authentication": "Overenie",
+        "sections": "Sekcie editora"
       },
       "jumpHostsField": {
         "jumpHosts": "Preskakovacie hostiteľe",
@@ -2715,6 +2822,7 @@
     "couldNotPinTheHost": "Nepodarilo sa pripnúť hostiteľa",
     "deleted": "Odstránený {{name}}",
     "failedToDeleteHost": "Nepodarilo sa odstrániť hostiteľa",
+    "copyName": "{{name}} (kópia)",
     "cloned": "Klonovaný {{name}}",
     "failedToCloneHost": "Nepodarilo sa klonovať hostiteľa",
     "reorderWorksWithTheDefault": "Zmena poradia funguje s predvoleným zoradením a bez vyhľadávania alebo filtra",
@@ -2730,7 +2838,6 @@
     "dragAHostByIts": "Ťahajte hostiteľa za úchyt, aby ste ho presunuli dovnútra priečinka.",
     "done": "Hotovo",
     "filterHosts": "Filtrovať hostiteľov",
-    "clearFilterText": "Vymazať text filtra",
     "sortHosts": "Zoradiť hostiteľov",
     "removeFilter": "Odstrániť filter {{value}}",
     "loadingHosts": "Načítavajú sa hostitelia…",
@@ -2739,16 +2846,13 @@
     "leaveItEmptyToTake": "Nechajte prázdne, aby ste hostiteľov vybrali z priečinkov.",
     "folderLikeProdWeb": "Priečinok, napr. Prod / Web",
     "move": "Presunúť",
-    "hosts": "Hostitelia",
     "selectHosts": "Vybrať hostiteľov",
     "reorderHosts": "Zmeniť poradie hostiteľov",
     "customizeList": "Prispôsobiť zoznam",
     "chooseWhatEachHostRow": "Vyberte, čo bude zobrazovať každý riadok hostiteľa",
     "credentials2": "Poverenia",
-    "savedPasswordsAndKeys": "Uložené heslá a kľúče",
-    "tailscaleDevices": "Zariadenia Tailscale",
     "refresh": "Obnoviť",
-    "rowDensityFollowsSettingsAppearance": "Hustota riadkov sa riadi Nastaveniami, Vzhľad.",
+    "rowDensityFollowsSettingsAppearance": "Hustota riadkov sa riadi nastaveniami vzhľadu.",
     "clearAllFilters": "Vymazať všetky filtre",
     "tags": "Štítky",
     "stopSelecting": "Zastaviť výber",
@@ -2770,11 +2874,11 @@
     },
     "navigation": {
       "host": {
-        "open": "Otvoriť",
-        "moreActions": "Ďalšie akcie",
         "opensTheTerminalHoldFor": "Otvorí terminál. Podržte pre viac.",
         "shared": "Zdieľaný",
         "drag": "Ťahať {{name}}",
+        "moveUp": "Posunúť {{name}} hore",
+        "moveDown": "Posunúť {{name}} dole",
         "showSubHosts_one": "Zobraziť {{count}} podhostiteľa z {{name}}",
         "showSubHosts_few": "Zobraziť {{count}} podhostiteľov z {{name}}",
         "showSubHosts_many": "Zobraziť {{count}} podhostiteľov z {{name}}",
@@ -2782,7 +2886,8 @@
         "hideSubHosts_one": "Skryť {{count}} podhostiteľa z {{name}}",
         "hideSubHosts_few": "Skryť {{count}} podhostiteľov z {{name}}",
         "hideSubHosts_many": "Skryť {{count}} podhostiteľov z {{name}}",
-        "hideSubHosts_other": "Skryť {{count}} podhostiteľov z {{name}}"
+        "hideSubHosts_other": "Skryť {{count}} podhostiteľov z {{name}}",
+        "menu": "Ďalšie akcie pre {{name}}"
       },
       "hostList": {
         "folderHosts": "Priečinok {{name}}, {{total}} hostiteľov"
@@ -2813,8 +2918,6 @@
       "thisHostSKeyChanged": "Kľúč tohto hostiteľa sa zmenil",
       "trustThisHost": "Dôverovať tomuto hostiteľovi?",
       "trust": "Dôverovať",
-      "stopTest": "Zastaviť test",
-      "testConnection": "Testovať pripojenie",
       "connecting": "Pripájanie..."
     },
     "useHostsData": {
@@ -2857,14 +2960,22 @@
     "movedOutOfFolders": "Presunuté mimo priečinkov",
     "movedUnder": "Presunuté pod {{value}}",
     "openTerminals": "Otvorené terminály",
-    "theHost": "hostiteľ"
+    "theHost": "hostiteľ",
+    "pin": "Pripnúť",
+    "unpin": "Odpnúť",
+    "pinnedDone": "Pripnuté",
+    "unpinnedDone": "Odpnuté",
+    "deletedDone": "Odstránené",
+    "filters": "Filtre a značky",
+    "scanAHostCode": "Skenovať kód hostiteľa",
+    "notAHostCode": "Toto nie je kód hostiteľa",
+    "filledFromALink": "Vyplnené z odkazu. Skontrolujte ho pred uložením",
+    "closeTheOpenFormFirst": "Najprv zatvorte otvorený formulár, potom znova otvorte odkaz"
   },
   "link": {
     "accountSteps": {
-      "hidePassword": "Skryť heslo",
-      "showPassword": "Zobraziť heslo",
       "enterAUsernameAndPassword": "Zadajte používateľské meno a heslo",
-      "useAtLeast6Characters": "Použite pre heslo aspoň 6 znakov",
+      "passwordTooShort": "Použite pre heslo aspoň {{min}} znakov",
       "thePasswordsDonTMatch": "Heslá sa nezhodujú",
       "makeTheAdminAccount": "Vytvoriť administrátorský účet",
       "makeAnAccount": "Vytvoriť účet",
@@ -2881,9 +2992,10 @@
       "enterTheResetCode": "Zadajte resetovací kód",
       "passwordChangedSignInWith": "Heslo bolo zmenené. Teraz sa prihláste pomocou neho.",
       "resetPassword": "Obnoviť heslo",
-      "enterYourUsernameTheServer": "Zadajte svoje používateľské meno. Server zapíše resetovací kód do svojich logov.",
+      "enterYourUsernameTheServer": "Zadajte svoje používateľské meno. Server vám pošle resetovací kód e-mailom, alebo ho zapíše do svojich logov, ak nie je možné odoslať e-mail.",
       "sendResetCode": "Odoslať resetovací kód",
       "enterThe6DigitCode": "Zadajte 6-miestny kód z logov servera.",
+      "enterTheMailedCode": "Ak má účet e-mailovú adresu, 6-miestny kód je na ceste. Ak nie, administrátor ho nájde v logoch servera.",
       "resetCode": "Obnoviť kód",
       "checkCode": "Skontrolovať kód",
       "newPassword": "Nové heslo",
@@ -2900,7 +3012,6 @@
       "couldNotOpenTheSign": "Nepodarilo sa otvoriť prehliadač na prihlásenie",
       "couldNotOpenTheSign2": "Nepodarilo sa otvoriť stránku na prihlásenie",
       "certificateProblem": "Problém s certifikátom",
-      "back": "Späť",
       "signIn": "Prihlásiť sa",
       "reload": "Obnoviť",
       "finishSigningInInYour": "Dokončite prihlásenie vo vašom prehliadači",
@@ -2951,7 +3062,7 @@
       "signIn": "Prihlásiť sa",
       "forgotPassword": "Zabudnuté heslo?",
       "makeAnAccount": "Vytvoriť účet",
-      "or": "ALEBO",
+      "or": "alebo",
       "continueWith": "Pokračovať s {{label}}",
       "signInWithAPasskey": "Prihlásiť sa pomocou passkey alebo bezpečnostného kľúča",
       "opensYourServerAposS": "Otvorí prihlasovaciu stránku vášho servera v prehliadači. Tam funguje Face ID, odtlačok prsta, NFC a USB kľúče. Vyžaduje Termix 26.11.3 alebo novší.",
@@ -2993,6 +3104,12 @@
       "couldNotOpenThatHost": "Nepodarilo sa otvoriť tento host",
       "noHostWithIdOn": "Na účte {{account}} neexistuje host s id {{hostId}}.",
       "isnTLinkedInThe": "{{value}} ešte nie je prepojený v aplikácii."
+    },
+    "hostLinks": {
+      "unreadable": "Nedá sa prečítať tento odkaz",
+      "connectTo": "Pripojiť sa k {{name}}?",
+      "linkAsks": "Odkaz žiada otvoriť {{protocol}} k {{target}}.",
+      "connect": "Pripojiť"
     }
   },
   "notifications": {
@@ -3031,12 +3148,8 @@
   },
   "palette": {
     "commandPalette": {
-      "searchHostsSnippetsActions": "Hľadať hostiteľov, úryvky, akcie",
-      "clearSearch": "Vymazať vyhľadávanie",
       "nothingMatches": "Žiadne výsledky",
-      "typeToSearch": "Zadajte text pre vyhľadávanie",
-      "findAHostToConnect": "Nájdite hostiteľa na pripojenie, úryvok, nastavenie alebo akciu.",
-      "suggested": "Odporúčané | {{value}}"
+      "typeToSearch": "Zadajte text pre vyhľadávanie"
     },
     "usePaletteItems": {
       "runIn": "Spustiť v {{title}}",
@@ -3054,7 +3167,8 @@
       "hosts": "Hostitelia",
       "snippets": "Úryvky",
       "actions": "Akcie",
-      "settings": "Nastavenia"
+      "settings": "Nastavenia",
+      "pages": "Stránky"
     }
   },
   "settings": {
@@ -3066,7 +3180,6 @@
       "failedToRevokeAllSessions": "Nepodarilo sa zrušiť všetky relácie",
       "activeSessions": "Aktívne relácie",
       "signOutAllOtherSessions": "Odhlásiť všetky ostatné relácie",
-      "loading": "Načítava sa…",
       "noActiveSessionsFound": "Nenašli sa žiadne aktívne relácie.",
       "unknownDevice": "Neznáme zariadenie",
       "lastActive": "Posledná aktivita {{lastActiveAt}}",
@@ -3077,7 +3190,6 @@
       "revoke": "Zrušiť",
       "revokeAllSessions": "Zrušiť všetky relácie?",
       "thisWillSignOutEvery": "Tým sa odhlási každé zariadenie. Na tomto zariadení zostanete prihlásený.",
-      "cancel": "Zrušiť",
       "revokeAll": "Zrušiť všetky"
     },
     "apiKeys": {
@@ -3089,7 +3201,6 @@
       "failedToDeleteApiKey": "Nepodarilo sa odstrániť API kľúč",
       "apiKeys": "API kľúče",
       "newApiKey": "Nový API kľúč",
-      "loading": "Načítava sa…",
       "apiKeysAllowProgrammaticAccess": "API kľúče umožňujú programový prístup k Termix. Tajný kľúč sa zobrazí len raz, preto ho bezpečne uložte.",
       "noApiKeysYet": "Zatiaľ žiadne API kľúče",
       "created": "Vytvorené {{createdAt}}",
@@ -3102,15 +3213,17 @@
       "apiKeyCopied": "API kľúč skopírovaný",
       "copy": "Kopírovať",
       "done": "Hotovo",
-      "cancel": "Zrušiť",
       "create": "Vytvoriť",
       "name": "Názov *",
-      "eGCiPipeline": "napr. CI Pipeline",
+      "eGCiPipeline": "napr. CI pipeline",
       "user": "Používateľ *",
       "noUsersAvailable": "Žiadny používateľ nie je k dispozícii.",
       "expiresAtOptional": "Platnosť do (voliteľné)",
       "yyyyMmDd": "RR/MM/DD",
-      "yearMonthDay": "Rok / Mesiac / Deň"
+      "yearMonthDay": "Rok / Mesiac / Deň",
+      "admin": "Administrátor",
+      "never": "nikdy",
+      "notADate": "Toto nie je dátum"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Ponechať relácie bežať",
@@ -3126,7 +3239,6 @@
       "lowPowerMode": "Režim úspory energie",
       "batterySaver": "Úspora batérie",
       "isOnTermixChecksConnections": "{{value}} je zapnuté. Termix kontroluje pripojenia menej často a čaká dlhšie medzi pokusmi o opätovné pripojenie.",
-      "backgroundSessions": "Relácie v pozadí",
       "iosStopsAppsSoonAfter": "iOS zastaví aplikácie krátko po ich opustení, takže relácie nemôžu bežať v pozadí. Opäť sa pripoja, keď sa vrátite, a tmux alebo screen nadviažu tam, kde ste skončili."
     },
     "controls": {
@@ -3146,9 +3258,6 @@
         "passwordChanged": "Heslo zmenené",
         "couldNotChangeThePassword": "Heslo sa nepodarilo zmeniť",
         "changePassword": "Zmeniť heslo",
-        "enterYourCurrentPasswordThen": "Zadajte svoje aktuálne heslo a potom si vyberte nové.",
-        "cancel": "Zrušiť",
-        "change": "Zmeniť",
         "currentPassword": "Aktuálne heslo",
         "newPassword": "Nové heslo",
         "accountDeleted": "Účet odstránený",
@@ -3163,7 +3272,8 @@
         "toReview": "Na preskúmanie: {{count}}",
         "synced": "Synchronizované",
         "syncing": "Synchronizuje sa",
-        "offline": "Offline"
+        "offline": "Offline",
+        "openWebApp": "Otvoriť"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "Zdieľať anonymné štatistiky používania",
@@ -3181,8 +3291,9 @@
         "installIdReset": "ID inštalácie bolo obnovené"
       },
       "appearanceControls": {
-        "theme": "Téma",
         "accentColor": "Akcentová farba",
+        "sameAsServer": "Rovnaký ako {{server}}",
+        "accentOfTheme": "Vlastná téma",
         "textSize": "Veľkosť textu",
         "sizeOfTextAcrossThe": "Veľkosť textu v celej aplikácii, nie v termináli",
         "density": "Hustota",
@@ -3229,7 +3340,8 @@
         "newPin": "Nový PIN",
         "chooseANew4Digit": "Zvoľte nový 4-miestny PIN.",
         "confirmNewPin": "Potvrdiť nový PIN",
-        "enterTheNewPinAgain": "Zadajte nový PIN znova."
+        "enterTheNewPinAgain": "Zadajte nový PIN znova.",
+        "setAPin": "Nastaviť PIN"
       },
       "widgetsControl": {
         "homeScreenWidgets": "Widgety na domovskej obrazovke",
@@ -3244,6 +3356,16 @@
         "showSavedCommandsOnThe": "Zobraziť uložené príkazy na domovskej obrazovke",
         "showCommandPreview": "Zobraziť náhľad príkazu",
         "showTheFirstLineOf": "Zobraziť prvý riadok každého príkazu"
+      },
+      "systemControl": {
+        "liveActivity": "Live Activity",
+        "liveActivityHint": "Otvorené relácie a prenosy súborov na zámke obrazovky a Dynamic Island",
+        "spotlight": "Hostitelia vo vyhľadávaní",
+        "spotlightHint": "Nájdite hostiteľov podľa mena, adresy alebo značky vo vyhľadávaní iPhone",
+        "namesWithLock": "Mená hostiteľov pri zapnutom App Lock",
+        "namesWithLockHint": "Vypnuté skryje mená na zámke obrazovky a hostiteľov z vyhľadávania",
+        "runsWithoutAsking": "Skratky ho spustia bez otázky",
+        "askAgain": "Pýtať sa znova"
       }
     },
     "fileSettings": {
@@ -3305,6 +3427,7 @@
       "credentials": "Prihlasovacie údaje",
       "snippets": "Útržky",
       "size": "Veľkosť",
+      "unknown": "Neznáme",
       "dataVersion": "Verzia dát",
       "backup": "Záloha",
       "aBackupFileHoldsYour": "Záložný súbor obsahuje vaše heslá a kľúče, uzamknuté heslom, ktoré si zvolíte. Nikto ho nevie otvoriť bez tohto hesla.",
@@ -3331,29 +3454,28 @@
       "nothingHasBeenLogged": "Nič nebolo zaznamenané."
     },
     "plugins": {
-      "worksOnThis": "Funguje na tomto zariadení {{deviceWord}}",
-      "needsTheServer": "Vyžaduje server",
-      "notInTheApp": "Nie je v aplikácii",
-      "needsANewerVersionOf": "Vyžaduje novšiu verziu aplikácie",
-      "updateThePluginOnThe": "Aktualizovať plugin na serveri",
-      "inTheApp": "V aplikácii",
-      "onThisServer": "Na tomto serveri",
-      "version": "Verzia",
-      "needsPluginApi": "Vyžaduje plugin API",
-      "thisAppHas": "Táto aplikácia má",
-      "note": "Poznámka",
-      "open": "Otvoriť",
-      "openFromAHostS": "Otvoriť {{name}} z ponuky hostiteľa.",
       "plugins": "Pluginy",
-      "everything": "Všetko",
-      "thisDeviceWorksWithNo": "Toto zariadenie funguje bez servera. Prepojte server, aby ste pridali funkcie, ktoré ho vyžadujú.",
-      "pluginsOnAndHowEach": "Pluginy na {{account}} a ako sa každý z nich zobrazuje v aplikácii. Ťahom nadol skontrolujte znova.",
-      "whatRunsOnThisAnd": "Čo beží na tomto zariadení {{deviceWord}} a čo prechádza cez {{account}}.",
+      "managedOnTheWeb": "Pluginy sa inštalujú, aktualizujú a prepínajú v webovej aplikácii.",
+      "community": "Komunita",
+      "noLongerMaintained": "Už sa neudržiava",
+      "frozenAll": "Tím Termixu už na týchto pluginoch nepracuje. Stále fungujú, ale nedostávajú nové funkcie. Niektorý z nich môže prevziať člen komunity.",
+      "frozenOne": "Tím Termixu už na tomto pluginy nepracuje. Stále funguje, ale nedostáva nové funkcie.",
+      "newMaintainer": "Nový správca: {{developer}}",
+      "switchOnTheWeb": "Správca môže prepnúť na ich kópiu v webovej aplikácii.",
+      "state": "Stav",
+      "version": "Verzia",
+      "open": "Otvoriť",
+      "openPage": "Otvoriť {{page}}",
+      "settings": "Nastavenia",
+      "openFromAHostS": "Otvorte ho z ponuky hostiteľa.",
+      "noPageInTheApp": "Tento plugin nemá stránku pre aplikáciu.",
+      "noServerLinked": "Nie je prepojený žiadny server",
+      "pluginsComeFromAServer": "Pluginy pochádzajú z Termix servera. Prepojte jeden, aby ste videli jeho pluginy tu.",
+      "noPlugins": "Žiadne pluginy",
+      "addSomeOnTheWeb": "Nikto ešte nepridal plugin do {{account}}.",
       "noPluginList": "Žiadny zoznam pluginov",
       "theServerDidNotSend": "Server neposlal svoje pluginy. Ťahom nadol to skúste znova.",
-      "serversOlderThan29": "Servery staršie ako 2.9 majú všetky funkcie zabudované.",
-      "nothingToShow": "Nie je čo zobraziť",
-      "notSentByThisServer": "Neposlané týmto serverom"
+      "serversOlderThan29": "Servery staršie ako 2.9 majú všetky funkcie zabudované."
     },
     "restoreBackup": {
       "replaceLocalData": "Nahradiť lokálne dáta?",
@@ -3384,7 +3506,7 @@
         "deleteServerAccount": "Odstrániť serverový účet",
         "removeYourAccountFromThe": "Odstrániť váš účet zo servera",
         "theme": "Téma",
-        "darkLightDraculaNordAnd": "Tmavá, svetlá, Dracula, Nord a ďalšie",
+        "systemDarkLightPresets": "Systémová, tmavá, svetlá, vysoký kontrast, pre farboslepých a ďalšie",
         "accentColor": "Akcentová farba",
         "textSize": "Veľkosť textu",
         "sizeOfTextAcrossThe": "Veľkosť textu v celej aplikácii",
@@ -3406,7 +3528,7 @@
         "backgroundSessions": "Relácie na pozadí",
         "whatHappensToOpenSessions": "Čo sa stane s otvorenými reláciami, keď opustíte aplikáciu",
         "serverAlerts": "Upozornenia zo servera",
-        "alertsFromTheAlertsPlugin": "Upozornenia z pluginu Alerts na vašom serveri",
+        "alertsFromTheAlertsPlugin": "Upozornenia z vášho servera",
         "whatStaysOnThis": "Čo zostane na tomto {{deviceWord}}",
         "hostsCredentialsAndSnippetsAre": "Hostitelia, poverenia a útržky sú tu uložené šifrované",
         "recentHosts": "Nedávni hostitelia",
@@ -3428,12 +3550,17 @@
         "logs": "Protokoly",
         "latestLinesFromThisRun": "Najnovšie riadky z tohto spustenia, pre hlásenia chýb",
         "pushNotifications": "Push notifikácie",
-        "pushNotificationsDescription": "Upozornenia z vašich serverov na tomto telefóne"
+        "pushNotificationsDescription": "Upozornenia z vašich serverov na tomto telefóne",
+        "keepScreenOn": "Nechať obrazovku zapnutú",
+        "keepScreenOnDescription": "Kým je relácia otvorená. Spotrebuje viac batérie",
+        "outsideTheApp": "Mimo aplikácie",
+        "outsideTheAppHint": "Live Activity, vyhľadávanie a Skratky",
+        "webApp": "Webová aplikácia",
+        "webAppHint": "Používatelia, pravidlá upozornení, pluginy a nastavenia servera"
       },
       "sections": {
         "accountsAndSync": "Účty a synchronizácia",
         "thisDeviceLinkedServersAnd": "Toto zariadenie, prepojené servery a synchronizácia",
-        "appearance": "Vzhľad",
         "themeAccentTextSizeAnd": "Jazyk, téma, akcent, veľkosť textu a hustota",
         "terminal": "Terminál",
         "fontColorsAndBackgroundSessions": "Písmo, farby a pozadí relácií",
@@ -3450,10 +3577,16 @@
         "backupAndData": "Záloha a dáta",
         "backUpRestoreImportAnd": "Zálohovanie, obnovenie, import a export",
         "aboutAndLogs": "O aplikácii a protokoly",
-        "versionAndLogsForBug": "Verzia a protokoly pre hlásenie chýb"
+        "versionAndLogsForBug": "Verzia a protokoly pre hlásenie chýb",
+        "look": "Vzhľad"
+      },
+      "cards": {
+        "server": "Server",
+        "theme": "Téma",
+        "textAndLayout": "Text a rozloženie",
+        "usage": "Štatistiky využitia"
       }
     },
-    "settings": "Nastavenia",
     "searchSettings": "Vyhľadávanie v nastaveniach",
     "noSettingsMatch": "Žiadne nastavenia nevyhovujú.",
     "termixMobileV": "Termix Mobile v{{appVersion}}",
@@ -3468,7 +3601,6 @@
       "failedToSaveSnippet": "Nepodarilo sa uložiť útržok",
       "snippetDeleted": "Útržok odstránený",
       "failedToDeleteSnippet": "Nepodarilo sa odstrániť útržok",
-      "folderNameIsRequired": "Názov priečinka je povinný",
       "folderCreated": "Priečinok vytvorený",
       "failedToCreateFolder": "Nepodarilo sa vytvoriť priečinok",
       "folderDeleted": "Priečinok odstránený",
@@ -3478,9 +3610,7 @@
       "failedToSaveOrder": "Nepodarilo sa uložiť poradie",
       "moveUp": "Posunúť hore",
       "moveDown": "Posunúť dole",
-      "runOnHosts": "Spustiť {{name}} na hostiteľoch",
       "copy": "Kopírovať {{name}}",
-      "delete": "Odstrániť {{name}}",
       "renameFolder": "Premenovať priečinok",
       "deleteFolder": "Odstrániť priečinok",
       "noSnippetsInThisFolder": "V tomto priečinku nie sú žiadne útržky",
@@ -3488,7 +3618,6 @@
       "importAndExport": "Import a export",
       "folder": "Priečinok",
       "new": "Nový",
-      "loading": "Načítava sa…",
       "couldNotLoadSnippets": "Nepodarilo sa načítať útržky",
       "checkTheConnectionToYour": "Skontrolujte pripojenie k vášmu serveru a skúste to znova.",
       "tryAgain": "Skúsiť znova",
@@ -3497,8 +3626,8 @@
       "createSnippet": "Vytvoriť útržok",
       "askBeforeRunning": "Opýtať sa pred spustením",
       "confirmBeforeASnippetRuns": "Potvrdiť pred spustením útržku v termináli",
-      "editSnippet": "Upraviť útržok",
-      "newSnippet": "Nový útržok",
+      "editSnippet": "Upraviť úryvok",
+      "newSnippet": "Nový úryvok",
       "cancel": "Zrušiť",
       "save": "Uložiť",
       "create": "Vytvoriť",
@@ -3508,7 +3637,6 @@
       "descriptionOptional": "Popis (voliteľné)",
       "shortDescription": "Stručný popis",
       "folderOptional": "Priečinok (voliteľné)",
-      "selectFolder": "Vybrať priečinok",
       "noFolder": "Žiadny priečinok",
       "targetHostsOptional": "Cieľové hostiteľské servery (voliteľné)",
       "none": "Žiadne",
@@ -3519,15 +3647,17 @@
       "edit": "Upraviť",
       "runOnHosts2": "Spustiť na hostiteľských serveroch",
       "delete2": "Odstrániť",
-      "deleteSnippet": "Odstrániť útržok",
+      "deleteSnippet": "Odstrániť úryvok",
       "deleteThisCannotBeUndone": "Odstrániť „{{name}}“? Túto akciu nie je možné vrátiť späť.",
       "renameFolder2": "Premenovať priečinok",
       "rename": "Premenovať",
-      "folderName": "Názov priečinka",
       "eGSystem": "napr. Systém",
       "newFolder": "Nový priečinok",
       "deleteFolder2": "Odstrániť priečinok",
-      "deleteSnippetsInThisFolder": "Odstrániť „{{name}}“? Útržky v tomto priečinku sa stanú nezaradenými."
+      "deleteSnippetsInThisFolder": "Odstrániť „{{name}}“? Útržky v tomto priečinku sa stanú nezaradenými.",
+      "details": "Podrobnosti",
+      "description": "Popis",
+      "pickASnippet": "Vyberte úryvok"
     },
     "sync": {
       "notYet": "Zatiaľ nie",
@@ -3543,7 +3673,7 @@
       "syncNow": "Synchronizovať teraz",
       "fix": "Opraviť",
       "thisServerReadsLiveAnd": "Tento server číta živé údaje a neuchováva žiadnu kópiu na {{deviceWord}}.",
-      "turnOnTheSyncPlugin": "Zapnite plugin Synchronizácia na stránke Pluginov servera a potom sa tu znova prihláste, aby ste si na tomto {{deviceWord}} uchovali kópiu.",
+      "turnOnTheSyncPlugin": "Zapnite synchronizáciu na serveri a potom sa tu znova prihláste, aby ste si na tomto {{deviceWord}} uchovali kópiu.",
       "whatSyncs": "Čo sa synchronizuje",
       "turnedOffThatDataStays": "Vypnuté, tieto údaje zostanú len na tomto {{deviceWord}}.",
       "conflicts": "Konflikty",
@@ -3553,16 +3683,14 @@
       "notSavedOnTheServer": "Neuložené na serveri",
       "theServerRefusedTheseChanges": "Server tieto zmeny odmietol. Zostávajú na tomto {{deviceWord}}.",
       "tryAgain": "Skúsiť znova",
-      "proxy": "Proxy",
-      "onlyNeededWhenAReverse": "Potrebné len vtedy, ak je pred serverom reverzný proxy server.",
-      "unlink": "Odpojiť",
       "unlinkThisServer": "Odpojiť tento server",
       "minAgo": "pred {{value}} min",
       "signedOut": "Odhlásený",
       "waitingToSync": "Čaká sa na synchronizáciu",
       "synced": "Synchronizované",
       "syncing": "Synchronizuje sa",
-      "offline": "Offline"
+      "offline": "Offline",
+      "hoursAgo": "pred {{value}} h"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3589,7 +3717,6 @@
         "brightWhite": "Jasne biela",
         "customTheme": "Vlastná téma",
         "colorsAsHexLike1e1e2e": "Farby v hexadecimálnom tvare, napr. #1e1e2e.",
-        "cancel": "Zrušiť",
         "save": "Uložiť",
         "isNotAHexColor": "{{label}} nie je hexadecimálna farba"
       }
@@ -3608,9 +3735,8 @@
       "theme": "Téma",
       "custom": "Vlastné",
       "font": "Písmo",
-      "active": "Aktívny",
       "sizeAndSpacing": "Veľkosť a rozostupy",
-      "pinchTheTerminalToChange": "Veľkosť môžete zmeniť aj ťahaním prstov na termináli. Veľký text v nastaveniach vášho {{deviceWord}} ho zväčší.",
+      "pinchTheTerminalToChange": "Pre ťahom dvoma prstami zmeníte aj veľkosť terminálu. Ak máte v nastaveniach {{deviceWord}} veľký text, bude väčší aj tento.",
       "custom2": "Vlastné {{fontSize}}",
       "lineHeight": "Výška riadku",
       "letterSpacing": "Medzery medzi znakmi",
@@ -3634,12 +3760,11 @@
       "resetToDefault": "Obnoviť predvolené",
       "fontSize": "Veľkosť písma",
       "aSizeFromTo": "Veľkosť od {{MIN_FONT_SIZE}} do {{MAX_FONT_SIZE}}.",
-      "cancel": "Zrušiť",
       "apply": "Použiť",
       "resetTerminalSettings": "Obnoviť nastavenia terminálu?",
       "themeFontSizeCursorBell": "Téma, písmo, veľkosť, kurzor, zvonenie a ostatné sa vrátia k predvoleným hodnotám.",
       "reset": "Obnoviť",
-      "followsAppTheme": "Sleduje tému aplikácie"
+      "followsAppTheme": "Téma aplikácie"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "Nepodarilo sa spustiť nastavenie 2FA",
@@ -3651,7 +3776,6 @@
       "secretCopied": "Tajný kód skopírovaný",
       "backupCodesCopied": "Záložné kódy skopírované",
       "twoFactorAuthentication": "Dvojfaktorové overenie",
-      "loading": "Načítava sa…",
       "scanThisQrCodeWith": "Naskenujte tento QR kód pomocou aplikácie na overovanie (Google Authenticator, Authy atď.) a potom zadajte 6-miestny kód na potvrdenie.",
       "verifyAmpEnable": "Overiť a povoliť",
       "cancel": "Zrušiť",
@@ -3670,7 +3794,10 @@
       "disable": "Zakázať",
       "yourPassword": "Vaše heslo",
       "n2faIsEnabled": "2FA je povolené",
-      "n2faIsNotEnabled": "2FA nie je povolené"
+      "n2faIsNotEnabled": "2FA nie je povolené",
+      "code": "Kód",
+      "copySecret": "Kopírovať tajný kľúč",
+      "couldNotLoad": "Nepodarilo sa overiť dvojfázové overenie"
     },
     "language": {
       "label": "Jazyk",
@@ -3699,20 +3826,15 @@
       "filesSize_few": "{{count}} súbory | {{size}}",
       "filesSize_many": "{{count}} súborov | {{size}}",
       "filesSize_other": "{{count}} súborov | {{size}}",
-      "readingWhatWasShared": "Čítanie zdieľaných údajov"
+      "readingWhatWasShared": "Čítanie zdieľaných údajov",
+      "andMore": "a {{count}} ďalších"
     }
   },
   "shell": {
     "appHeader": {
-      "error": "Chyba",
-      "worksWithoutAServer": "Funguje bez servera",
       "accountSwitch": "Účet {{account}}, prepnúť",
-      "search": "Vyhľadávanie",
       "notificationsUnread": "Oznámenia, {{unread}} neprečítaných",
-      "notifications": "Oznámenia",
-      "signedIn": "Prihlásený",
-      "signedOut": "Odhlásený",
-      "copyOnThis": "Kopírovať na toto {{deviceWord}}"
+      "notifications": "Oznámenia"
     },
     "bottomBar": {
       "home": "Domov",
@@ -3722,15 +3844,59 @@
       "settings": "Nastavenia",
       "open": "{{label}}, {{count}} otvorených"
     },
-    "sideBar": {
-      "open": "{{label}}, {{count}} otvorených"
+    "search": "Nájsť čokoľvek",
+    "sidebar": {
+      "pages": "Stránky",
+      "pinnedPages": "Pripnuté stránky",
+      "allHosts": "Všetky hosty",
+      "addHost": "Pridať hosta",
+      "noFolder": "Žiadna priečinok",
+      "hide": "Skryť bočný panel",
+      "show": "Zobraziť bočný panel",
+      "close": "Zavrieť {{title}}",
+      "hideUnder": "Skryť hosty pod {{host}}",
+      "showUnder": "Zobraziť hosty pod {{host}}",
+      "online": "online",
+      "offline": "offline",
+      "unknown": "neoverené"
+    },
+    "status": {
+      "idle": "Zatiaľ nie je pripojené",
+      "connecting": "Pripájanie",
+      "connected": "Pripojené",
+      "connectedDelay": "Pripojené, {{ms}} ms",
+      "reconnecting": "Opätovné pripájanie",
+      "offline": "Offline",
+      "failed": "Zlyhalo",
+      "closed": "Ukončené",
+      "files_one": "{{count}} súbor",
+      "files_few": "{{count}} súbory",
+      "files_many": "{{count}} súborov",
+      "files_other": "{{count}} súborov",
+      "transfersFailed_one": "{{count}} prenos zlyhal",
+      "transfersFailed_few": "{{count}} prenosy zlyhali",
+      "transfersFailed_many": "{{count}} prenosov zlyhalo",
+      "transfersFailed_other": "{{count}} prenosov zlyhalo",
+      "connections_one": "{{count}} pripojený",
+      "connections_few": "{{count}} pripojení",
+      "connections_many": "{{count}} pripojených",
+      "connections_other": "{{count}} pripojených",
+      "tunnels_one": "{{count}} tunel aktívny",
+      "tunnels_few": "{{count}} tunely aktívne",
+      "tunnels_many": "{{count}} tunelov aktívnych",
+      "tunnels_other": "{{count}} tunelov aktívnych",
+      "disconnect": "Odpojiť {{name}}",
+      "stopTunnel": "Zastaviť tunel na {{name}}",
+      "stopTransfers": "Zastaviť prenosy na {{name}}",
+      "clearFailed": "Vymazať zlyhané prenosy",
+      "copyAddress": "Kopírovať adresu",
+      "disconnectHost": "Odpojiť"
     }
   },
   "tools": {
     "hostPicker": {
       "pickAHost": "Vybrať hostiteľa",
       "searchHosts": "Vyhľadávať hostiteľov",
-      "clearSearch": "Vymazať vyhľadávanie",
       "noHostsMatch": "Žiadny hostiteľ nevyhovuje",
       "noHostsCanUseThis": "Žiadny hostiteľ to nemôže použiť",
       "turnItOnForA": "Zapnite to pre hostiteľa v editore hostiteľa."
@@ -3738,9 +3904,20 @@
     "noToolsHereYet": "Zatiaľ tu nie sú žiadne nástroje",
     "onAHost": "Na hostiteľovi",
     "saved": "Uložené",
-    "fromYourServer": "Z vášho servera"
+    "fromYourServer": "Z vášho servera",
+    "pinToSidebar": "Pripnúť na bočný panel",
+    "unpinFromSidebar": "Odopnúť z bočného panela"
   },
   "ui": {
+    "longRows": {
+      "more_one": "Zobraziť {{count}} ďalší",
+      "more_few": "Zobraziť {{count}} ďalšie",
+      "more_many": "Zobraziť {{count}} ďalších",
+      "more_other": "Zobraziť {{count}} ďalších"
+    },
+    "spinner": {
+      "loading": "Načítava sa"
+    },
     "confirm": {
       "cancel": "Zrušiť",
       "delete": "Odstrániť",
@@ -3748,9 +3925,6 @@
     },
     "contextMenu": {
       "closeMenu": "Zavrieť ponuku"
-    },
-    "inlineView": {
-      "back": "Späť"
     },
     "listRow": {
       "moreActions": "Ďalšie akcie"
@@ -3763,10 +3937,30 @@
       "close": "Zavrieť"
     },
     "promptSheet": {
-      "cancel": "Zrušiť"
+      "cancel": "Zrušiť",
+      "save": "Uložiť"
     },
     "sheet": {
       "close": "Zavrieť"
+    },
+    "advanced": {
+      "title": "Rozšírené"
+    },
+    "docsLink": {
+      "docs": "Dokumentácia"
+    },
+    "input": {
+      "search": "Hľadať",
+      "clear": "Vymazať",
+      "showPassword": "Zobraziť heslo",
+      "hidePassword": "Skryť heslo"
+    },
+    "select": {
+      "choose": "Vybrať",
+      "noMatches": "Žiadne zhody"
+    },
+    "viewHeader": {
+      "back": "Späť"
     }
   },
   "utils": {
@@ -3775,10 +3969,14 @@
       "thatPassphraseDoesnTOpen": "Toto heslo neotvára tento kľúč.",
       "thisDoesnTLookLike": "Toto nevyzerá ako súkromný kľúč.",
       "loadedAndChangedItTo": "Načítaný {{name}} a zmenený na formát OpenSSH",
-      "loadedItNeedsItsPassphrase": "Načítaný {{name}}. Na pripojenie potrebuje svoje heslo"
+      "loadedItNeedsItsPassphrase": "Načítaný {{name}}. Na pripojenie potrebuje svoje heslo",
+      "loaded": "Načítaný {{name}}"
     },
     "ago": {
-      "justNow": "práve teraz"
+      "justNow": "práve teraz",
+      "minutesAgo": "pred {{value}} min",
+      "hoursAgo": "pred {{value}} h",
+      "daysAgo": "pred {{value}} d"
     }
   },
   "widgets": {
@@ -3792,14 +3990,23 @@
       "loadingHosts": "Načítavanie hostiteľov…",
       "noHostsAvailable": "Žiadny hostiteľ nie je k dispozícii",
       "addAHostInTermix": "Pridajte hostiteľa v Termix, aby ste mohli spúšťať útržky z domovskej obrazovky.",
-      "lastUsed": "Naposledy použité",
-      "failedToRunSnippet": "Nepodarilo sa spustiť útržok"
+      "lastUsed": "Naposledy použité"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "Tento útržok už neexistuje.",
       "couldNotOpenThatSnippet": "Nepodarilo sa otvoriť tento útržok.",
       "thatHostNoLongerExists": "Tento hostiteľ už neexistuje.",
       "couldNotOpenThatHost": "Tento hostiteľ sa nepodarilo otvoriť."
+    },
+    "systemRequests": {
+      "title": "Spustiť \"{{name}}\"?",
+      "description": "Skratka chce spustiť na {{host}}.",
+      "runOnce": "Spustiť raz",
+      "always": "Vždy spustiť tento snippet",
+      "alwaysHint": "Skratky sa nebudú pýtať znova, kým sa príkaz nezmení. Zmeňte to v Nastaveniach, Vzhľad.",
+      "dontRun": "Nespúšťať",
+      "notAllowed": "Nebolo povolené spustiť.",
+      "asksForValues": "Tento snippet sa pýta na hodnoty. Spustite ho namiesto toho v Termix."
     }
   },
   "app": {
@@ -3909,12 +4116,53 @@
       "denied": "Notifikácie pre Termix sú vypnuté. Zapnite ich v nastaveniach telefónu.",
       "openSettings": "Otvoriť nastavenia",
       "outdated": "Tento server potrebuje zásuvný modul Alerts vo verzii 1.4.0 alebo novšej pre push notifikácie. Požiadajte správcu, aby aktualizoval zásuvný modul.",
-      "unavailable": "Prihláste sa na tento server a zapnite zásuvný modul Alerts, aby ste dostávali notifikácie.",
+      "unavailable": "Prihláste sa na tento server a uistite sa, že má zapnuté upozornenia, aby ste dostávali notifikácie.",
       "error": "Nepodarilo sa spojiť so serverom. Termix to skúsi znova pri ďalšom otvorení aplikácie.",
       "notInThisBuild": "Táto zostava nedokáže zobrazovať notifikácie.",
       "noServers": "Prepojte server, aby ste tu dostávali jeho upozornenia.",
       "pushHint": "Upozornenia sa odosielajú cez Expo a Apple alebo Google, vrátane ich názvu a textu. Vyberte, ktoré z nich chcete dostávať, v pravidlách Alerts na serveri.",
       "pollHint": "Táto zostava nemá služby Google, takže Termix kontroluje nové upozornenia na pozadí približne každých 15 minút."
+    }
+  },
+  "sessionRecording": {
+    "title": "Nahrávky",
+    "description": "Sledujte nahrané relácie zo svojho servera",
+    "types": {
+      "local": "Lokálny terminál",
+      "serial": "Sériový"
+    },
+    "list": {
+      "noHost": "Žiadny hostiteľ",
+      "live": "Naživo",
+      "onHold": "V pozastavení",
+      "hostNotOnServer": "Tento hostiteľ nie je na serveri",
+      "retry": "Skúsiť znova",
+      "noMatches": "Žiadne nahrávky nevyhovujú",
+      "empty": "Zatiaľ žiadne nahrávky",
+      "emptyHint": "Zapnite nahrávanie pre hostiteľa v jeho nastaveniach v webovej aplikácii",
+      "search": "Hľadať hostiteľa, osobu alebo typ",
+      "type": "Typ",
+      "anyType": "Akýkoľvek typ",
+      "started": "Začiatok",
+      "anyTime": "Kedykoľvek",
+      "lastDays_one": "Posledný deň",
+      "lastDays_few": "Posledné {{count}} dni",
+      "lastDays_many": "Posledných {{count}} dní",
+      "lastDays_other": "Posledných {{count}} dní",
+      "person": "Osoba",
+      "everyone": "Všetci",
+      "mine": "Len moje",
+      "more": "Zobraziť viac",
+      "loadFailed": "Nepodarilo sa načítať nahrávky"
+    },
+    "player": {
+      "loadFailed": "Nepodarilo sa načítať túto nahrávku",
+      "rustdesk": "Nahrávky RustDesk sa nedajú prehrávať na telefóne. Pozrite si ich v webovej aplikácii",
+      "position": "Pozícia",
+      "play": "Prehrať",
+      "pause": "Pozastaviť",
+      "speed": "Rýchlosť {{value}}x",
+      "skipIdle": "Preskočiť nečinnosť"
     }
   }
 }

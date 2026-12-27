@@ -1,24 +1,41 @@
 import { useState, useEffect } from "react";
-import { View, ScrollView, Image, Pressable } from "react-native";
+import { View, ScrollView, Image } from "react-native";
 import { useRouter } from "expo-router";
-import { ShieldCheck, ShieldOff, Copy, KeyRound } from "lucide-react-native";
+import { CopyIcon } from "@/ui/icons";
 import * as Clipboard from "expo-clipboard";
-import { Text, Button, Input, Sheet, SheetBody } from "@/ui";
-import { useThemeColor } from "@/contexts/ThemeContext";
+import {
+  EmptyState,
+  Button,
+  Field,
+  IconButton,
+  Input,
+  LoadingState,
+  SectionCard,
+  Sheet,
+  SheetBody,
+  StatusDot,
+  Text,
+  useBottomInset,
+} from "@/ui";
 import { toast } from "@/utils/toast";
 import { apiOf, useActiveClient } from "@/core/accounts";
-import { Screen } from "@/components/Screen";
+import { SettingsScreen } from "@/screens/settings/SettingsScreen";
 import { t as tr } from "@/i18n";
+import { toUserMessage } from "@/core/errors";
+
+const QR_SIZE = 200;
 
 type TotpPhase = "idle" | "setup" | "backup";
 
 export default function TwoFactorAuth() {
   const client = useActiveClient();
   const router = useRouter();
-  const color = useThemeColor();
+  const bottom = useBottomInset();
+  const pluginApi = client?.isPluginApi() ?? false;
 
   const [totpEnabled, setTotpEnabled] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [failed, setFailed] = useState(false);
 
   // Setup flow
   const [phase, setPhase] = useState<TotpPhase>("idle");
@@ -37,7 +54,7 @@ export default function TwoFactorAuth() {
     apiOf(client)
       .auth.getUserInfo()
       .then((u) => setTotpEnabled(!!u.totp_enabled))
-      .catch(() => {})
+      .catch(() => setFailed(true))
       .finally(() => setLoading(false));
   }, [client]);
 
@@ -47,10 +64,11 @@ export default function TwoFactorAuth() {
       const res = await apiOf(client).totp.setupTOTP();
       setQrCode(res.qr_code);
       setSecret(res.secret);
+      setVerifyCode("");
       setPhase("setup");
     } catch (e: any) {
       toast.error(
-        e?.message ?? tr("settings.twoFactorAuth.failedToStart2faSetup"),
+        toUserMessage(e, tr("settings.twoFactorAuth.failedToStart2faSetup")),
       );
     } finally {
       setBusy(false);
@@ -70,7 +88,7 @@ export default function TwoFactorAuth() {
       );
     } catch (e: any) {
       toast.error(
-        e?.message ?? tr("settings.twoFactorAuth.invalidCodeTryAgain"),
+        toUserMessage(e, tr("settings.twoFactorAuth.invalidCodeTryAgain")),
       );
     } finally {
       setBusy(false);
@@ -89,7 +107,7 @@ export default function TwoFactorAuth() {
       );
     } catch (e: any) {
       toast.error(
-        e?.message ?? tr("settings.twoFactorAuth.failedToDisable2fa"),
+        toUserMessage(e, tr("settings.twoFactorAuth.failedToDisable2fa")),
       );
     } finally {
       setDisableBusy(false);
@@ -104,7 +122,7 @@ export default function TwoFactorAuth() {
       setPhase("backup");
     } catch (e: any) {
       toast.error(
-        e?.message ?? tr("settings.twoFactorAuth.failedToFetchBackupCodes"),
+        toUserMessage(e, tr("settings.twoFactorAuth.failedToFetchBackupCodes")),
       );
     } finally {
       setBusy(false);
@@ -123,151 +141,143 @@ export default function TwoFactorAuth() {
   };
 
   return (
-    <Screen
+    <SettingsScreen
       title={tr("settings.twoFactorAuth.twoFactorAuthentication")}
       onBack={() => router.back()}
       keyboardAvoiding
     >
       <ScrollView
-        contentContainerStyle={{ padding: 12, gap: 16, paddingBottom: 40 }}
+        keyboardShouldPersistTaps="handled"
+        contentContainerStyle={{ paddingBottom: bottom }}
+        contentContainerClassName="gap-3 p-3"
       >
         {loading ? (
-          <Text className="text-sm text-muted-foreground">
-            {tr("settings.twoFactorAuth.loading")}
-          </Text>
+          <LoadingState />
+        ) : failed ? (
+          <EmptyState title={tr("settings.twoFactorAuth.couldNotLoad")} />
         ) : phase === "setup" ? (
-          <View className="gap-4">
-            <Text className="text-sm text-muted-foreground">
-              {tr("settings.twoFactorAuth.scanThisQrCodeWith")}
-            </Text>
+          <SectionCard
+            title={tr("settings.twoFactorAuth.enable2fa")}
+            hint={tr("settings.twoFactorAuth.scanThisQrCodeWith")}
+            bodyClassName="gap-3 p-3"
+          >
             {qrCode ? (
               <View className="items-center">
                 <Image
                   source={{ uri: qrCode }}
-                  style={{ width: 200, height: 200 }}
+                  style={{ width: QR_SIZE, height: QR_SIZE }}
                   resizeMode="contain"
                 />
               </View>
             ) : null}
             {secret ? (
-              <Pressable
-                onPress={copySecret}
-                className="flex-row items-center gap-2 border border-border bg-card p-3"
-              >
+              <View className="flex-row items-center gap-2">
                 <Text
-                  className="flex-1 font-mono text-xs text-muted-foreground"
-                  numberOfLines={2}
+                  selectable
+                  className="min-w-0 flex-1 font-mono text-small text-fg-dim"
                 >
                   {secret}
                 </Text>
-                <Copy size={14} color={color("muted-foreground")} />
-              </Pressable>
+                <IconButton
+                  icon={CopyIcon}
+                  label={tr("settings.twoFactorAuth.copySecret")}
+                  onPress={copySecret}
+                />
+              </View>
             ) : null}
-            <Input
-              value={verifyCode}
-              onChangeText={(t) =>
-                setVerifyCode(t.replace(/\D/g, "").slice(0, 6))
-              }
-              placeholder="000000"
-              keyboardType="number-pad"
-              maxLength={6}
-              autoFocus
-            />
-            <Button
-              variant="default"
-              onPress={confirmEnable}
-              loading={busy}
-              disabled={verifyCode.trim().length < 6}
-            >
-              {tr("settings.twoFactorAuth.verifyAmpEnable")}
-            </Button>
-            <Button variant="ghost" onPress={() => setPhase("idle")}>
-              {tr("settings.twoFactorAuth.cancel")}
-            </Button>
-          </View>
-        ) : phase === "backup" ? (
-          <View className="gap-4">
-            <View className="flex-row items-center gap-2">
-              <KeyRound size={18} color={color("accent-brand")} />
-              <Text weight="bold" className="text-sm text-foreground">
-                {tr("settings.twoFactorAuth.saveYourBackupCodes")}
-              </Text>
+            <Field label={tr("settings.twoFactorAuth.code")}>
+              <Input
+                value={verifyCode}
+                onChangeText={(t) =>
+                  setVerifyCode(t.replace(/\D/g, "").slice(0, 6))
+                }
+                placeholder="000000"
+                keyboardType="number-pad"
+                maxLength={6}
+                autoFocus
+              />
+            </Field>
+            <View className="flex-row flex-wrap gap-2">
+              <Button
+                onPress={confirmEnable}
+                loading={busy}
+                disabled={verifyCode.trim().length < 6}
+              >
+                {tr("settings.twoFactorAuth.verifyAmpEnable")}
+              </Button>
+              <Button variant="ghost" onPress={() => setPhase("idle")}>
+                {tr("settings.twoFactorAuth.cancel")}
+              </Button>
             </View>
-            <Text className="text-xs text-muted-foreground">
-              {tr("settings.twoFactorAuth.storeTheseSomewhereSafeEach")}
-            </Text>
-            <View className="gap-1 border border-border bg-card p-4">
+          </SectionCard>
+        ) : phase === "backup" ? (
+          <SectionCard
+            title={tr("settings.twoFactorAuth.saveYourBackupCodes")}
+            hint={tr("settings.twoFactorAuth.storeTheseSomewhereSafeEach")}
+            bodyClassName="gap-3 p-3"
+          >
+            <View>
               {backupCodes.map((code) => (
-                <Text key={code} className="font-mono text-sm text-foreground">
+                <Text
+                  key={code}
+                  selectable
+                  className="font-mono text-normal text-fg"
+                >
                   {code}
                 </Text>
               ))}
             </View>
-            <Button
-              variant="muted"
-              onPress={copyBackupCodes}
-              icon={<Copy size={15} color={color("foreground")} />}
-            >
-              {tr("settings.twoFactorAuth.copyAllCodes")}
-            </Button>
-            <Button variant="default" onPress={() => setPhase("idle")}>
-              {tr("settings.twoFactorAuth.done")}
-            </Button>
-          </View>
-        ) : (
-          <View className="gap-4">
-            <View className="flex-row items-center gap-3 border border-border bg-card p-4">
-              {totpEnabled ? (
-                <ShieldCheck size={22} color={color("accent-brand")} />
-              ) : (
-                <ShieldOff size={22} color={color("muted-foreground")} />
-              )}
-              <View className="flex-1">
-                <Text weight="medium" className="text-sm text-foreground">
-                  {totpEnabled
-                    ? tr("settings.twoFactorAuth.n2faIsEnabled")
-                    : tr("settings.twoFactorAuth.n2faIsNotEnabled")}
-                </Text>
-                <Text className="mt-0.5 text-xs text-muted-foreground">
-                  {totpEnabled
-                    ? tr("settings.twoFactorAuth.yourAccountIsProtectedWith")
-                    : tr("settings.twoFactorAuth.addAnExtraLayerOf")}
-                </Text>
-              </View>
-            </View>
-
-            {totpEnabled ? (
-              <View className="gap-2">
-                {/* 2.9+ servers only regenerate codes, they can't show old ones */}
-                {!(client?.isPluginApi() ?? false) && (
-                  <Button
-                    variant="muted"
-                    onPress={fetchBackupCodes}
-                    loading={busy}
-                    icon={<KeyRound size={15} color={color("foreground")} />}
-                  >
-                    {tr("settings.twoFactorAuth.viewBackupCodes")}
-                  </Button>
-                )}
-                <Button
-                  variant="destructive"
-                  onPress={() => setDisableDialog(true)}
-                  icon={<ShieldOff size={15} color={color("destructive")} />}
-                >
-                  {tr("settings.twoFactorAuth.disable2fa")}
-                </Button>
-              </View>
-            ) : (
-              <Button
-                variant="default"
-                onPress={startSetup}
-                loading={busy}
-                icon={<ShieldCheck size={15} color={color("background")} />}
-              >
-                {tr("settings.twoFactorAuth.enable2fa")}
+            <View className="flex-row flex-wrap gap-2">
+              <Button onPress={() => setPhase("idle")}>
+                {tr("settings.twoFactorAuth.done")}
               </Button>
-            )}
-          </View>
+              <Button variant="normal" onPress={copyBackupCodes}>
+                {tr("settings.twoFactorAuth.copyAllCodes")}
+              </Button>
+            </View>
+          </SectionCard>
+        ) : (
+          <SectionCard bodyClassName="gap-3 p-3">
+            <View className="flex-row items-center gap-2">
+              <StatusDot tone={totpEnabled ? "ok" : "off"} />
+              <Text weight="strong" className="text-normal text-fg">
+                {totpEnabled
+                  ? tr("settings.twoFactorAuth.n2faIsEnabled")
+                  : tr("settings.twoFactorAuth.n2faIsNotEnabled")}
+              </Text>
+            </View>
+            <Text className="text-small text-fg-dim">
+              {totpEnabled
+                ? tr("settings.twoFactorAuth.yourAccountIsProtectedWith")
+                : tr("settings.twoFactorAuth.addAnExtraLayerOf")}
+            </Text>
+            <View className="flex-row flex-wrap gap-2">
+              {totpEnabled ? (
+                <>
+                  {/* 2.9+ servers only regenerate codes, they can't show old ones */}
+                  {!pluginApi && (
+                    <Button
+                      variant="normal"
+                      onPress={fetchBackupCodes}
+                      loading={busy}
+                    >
+                      {tr("settings.twoFactorAuth.viewBackupCodes")}
+                    </Button>
+                  )}
+                  <Button
+                    variant="danger"
+                    onPress={() => setDisableDialog(true)}
+                  >
+                    {tr("settings.twoFactorAuth.disable2fa")}
+                  </Button>
+                </>
+              ) : (
+                <Button onPress={startSetup} loading={busy}>
+                  {tr("settings.twoFactorAuth.enable2fa")}
+                </Button>
+              )}
+            </View>
+          </SectionCard>
         )}
       </ScrollView>
 
@@ -278,17 +288,17 @@ export default function TwoFactorAuth() {
           setDisableDialog(false);
           setDisablePassword("");
         }}
-        icon={<ShieldOff size={20} color={color("destructive")} />}
+        tone="destructive"
         title={tr("settings.twoFactorAuth.disableTwoFactorAuthentication")}
         description={
-          (client?.isPluginApi() ?? false)
+          pluginApi
             ? tr("settings.twoFactorAuth.enterACodeFromYour")
             : tr("settings.twoFactorAuth.enterYourPasswordToConfirm")
         }
         footer={
           <View className="flex-row gap-2">
             <Button
-              variant="muted"
+              variant="normal"
               className="flex-1"
               onPress={() => {
                 setDisableDialog(false);
@@ -298,7 +308,7 @@ export default function TwoFactorAuth() {
               {tr("settings.twoFactorAuth.cancel")}
             </Button>
             <Button
-              variant="destructive"
+              variant="danger"
               className="flex-1"
               onPress={handleDisable}
               loading={disableBusy}
@@ -313,19 +323,15 @@ export default function TwoFactorAuth() {
             value={disablePassword}
             onChangeText={setDisablePassword}
             placeholder={
-              (client?.isPluginApi() ?? false)
-                ? "000000"
-                : tr("settings.twoFactorAuth.yourPassword")
+              pluginApi ? "000000" : tr("settings.twoFactorAuth.yourPassword")
             }
-            secureTextEntry={!(client?.isPluginApi() ?? false)}
-            keyboardType={
-              (client?.isPluginApi() ?? false) ? "number-pad" : "default"
-            }
+            secureTextEntry={!pluginApi}
+            keyboardType={pluginApi ? "number-pad" : "default"}
             autoCapitalize="none"
             autoFocus
           />
         </SheetBody>
       </Sheet>
-    </Screen>
+    </SettingsScreen>
   );
 }

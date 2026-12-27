@@ -16,21 +16,21 @@
   },
   "constants": {
     "theme": {
-      "orange": "नारंगी",
-      "blue": "नीला",
-      "green": "हरा",
-      "purple": "बैंगनी",
-      "pink": "गुलाबी",
-      "cyan": "सायन",
-      "red": "लाल",
-      "yellow": "पीला",
-      "teal": "टील",
-      "indigo": "नीलम",
-      "rose": "गुलाब",
-      "lime": "नींबू",
       "system": "सिस्टम",
       "light": "हल्का",
-      "dark": "गहरा"
+      "dark": "गहरा",
+      "midnight": "मिडनाइट",
+      "black": "ब्लैक",
+      "githubDark": "GitHub डार्क",
+      "githubLight": "GitHub लाइट",
+      "gruvboxLight": "Gruvbox लाइट",
+      "solarizedLight": "Solarized लाइट",
+      "highContrastDark": "उच्च कंट्रास्ट डार्क",
+      "highContrastLight": "उच्च कंट्रास्ट लाइट",
+      "colorblindDark": "रंग अंधा डार्क",
+      "colorblindLight": "रंग अंधा लाइट",
+      "originalDark": "मूल डार्क",
+      "originalLight": "मूल लाइट"
     }
   },
   "contexts": {
@@ -90,7 +90,9 @@
       "eachServerKeepsItsOwn": "प्रत्येक सर्वर इस {{deviceWord}} पर अपने होस्ट, क्रेडेंशियल और सेटिंग्स को अलग से रखता है।",
       "signedIn": "साइन इन किया गया",
       "signedOut": "साइन आउट किया गया",
-      "syncedCopy": "सिंक की गई कॉपी"
+      "syncedCopy": "सिंक की गई कॉपी",
+      "syncing": "सिंक हो रहा है",
+      "offline": "ऑफ़लाइन"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "पिन सेव नहीं हो सकी",
@@ -114,7 +116,9 @@
       "issuedBy": "जारी करने वाला: {{issuer}}",
       "validUntil": "मान्यता अवधि: {{value}} तक",
       "checkThatThisKeyMatches": "पिन करने से पहले जांचें कि यह कुंजी आपके सर्वर पर मौजूद कुंजी से मेल खाती है।",
-      "pasteTheBase64Sha256Of": "सर्वर की पब्लिक कुंजी का base64 sha256 पेस्ट करें, जैसे कि openssl प्रिंट करता है।"
+      "pasteTheBase64Sha256Of": "सर्वर की पब्लिक कुंजी का base64 sha256 पेस्ट करें, जैसे कि openssl प्रिंट करता है।",
+      "key": "की: {{pin}}",
+      "selfSigned": "सेल्फ-साइनड"
     },
     "proxySettings": {
       "proxySettingsSaved": "प्रॉक्सी सेटिंग्स सेव हो गईं",
@@ -179,7 +183,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Termix में साइन इन करें",
-      "faceUnlock": "फेस अनलॉक"
+      "faceUnlock": "फेस अनलॉक",
+      "fingerprint": "फिंगरप्रिंट"
     }
   },
   "api": {
@@ -202,7 +207,6 @@
       "conflictTheResourceAlreadyExists": "संघर्ष। संसाधन पहले से मौजूद है या उपयोग में है।",
       "validationErrorPleaseCheckYour": "सत्यापन त्रुटि। कृपया अपनी इनपुट की जांच करें और पुनः प्रयास करें।",
       "serverErrorOccurredPleaseTry": "सर्वर त्रुटि हुई। कृपया बाद में पुनः प्रयास करें।",
-      "sslCertificateVerificationFailed": "SSL सर्टिफिकेट सत्यापन विफल रहा।",
       "networkErrorPleaseCheckYour": "नेटवर्क त्रुटि। कृपया अपनी कनेक्शन की जांच करें और पुनः प्रयास करें।",
       "failedTo": "{{operation}} विफल रहा",
       "unknownError": "अज्ञात त्रुटि",
@@ -232,6 +236,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "इस सर्वर ने वह की नहीं दिखाई जिससे इसे पिन किया गया था, इसलिए पेज नहीं खुला।"
+    },
+    "sendFile": {
+      "tooBigForThisServer": "इस {{deviceWord}} से क्लाइंट सर्टिफिकेट या पिंడ్ की वाले सर्वर पर {{size}} MB से बड़ी फाइलें भेजी नहीं जा सकतीं।"
     }
   },
   "data": {
@@ -290,6 +297,14 @@
       "needsRootForThis": "{{hostName}} को इसके लिए root की आवश्यकता है।",
       "itIsKeptUntilYou": "यह तब तक सुरक्षित रहेगा जब तक आप ऐप बंद नहीं करते।"
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "की पासफ्रेज़",
+      "passphrase": "पासफ्रेज़",
+      "unlock": "लॉक खोलें",
+      "thatPassphraseWasWrong": "वह पासफ्रेज़ गलत थी।",
+      "theKeyForIsLocked": "{{hostName}} के लिए SSH की लॉक है।",
+      "itIsKeptUntilYou": "पासफ्रेज़ तब तक सुरक्षित रखी जाती है जब तक आप ऐप बंद नहीं करते, और कभी सहेजी नहीं जाती।"
+    },
     "run": {
       "theHostTookTooLong": "होस्ट का जवाब देने में बहुत समय लगा",
       "connectionLost": "कनेक्शन खो गया"
@@ -306,6 +321,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "फीचर {{id}} पहले से पंजीकृत है"
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "सर्वर के माध्यम से कनेक्ट हो रहा है",
+      "theCanTDoIt": "{{title}} केवल वहां से काम करता है, इस {{deviceWord}} से नहीं।"
     }
   },
   "core": {
@@ -317,7 +336,7 @@
       "port": "पोर्ट",
       "thePortAfterTheAddress": "पते के बाद पोर्ट",
       "hostIcon": "होस्ट आइकन",
-      "theIconSetOnThe": "होस्ट पर सेट आइकन",
+      "theIconSetOnThe": "होस्ट पर सेट आइकन, या उसका OS लोगो",
       "pinIcon": "पिन आइकन",
       "marksPinnedHosts": "पिन किए गए होस्ट्स को चिह्नित करता है",
       "sharedBadge": "शेयर किया गया बैज",
@@ -329,7 +348,7 @@
       "cpuAndRam": "CPU और RAM",
       "liveUsageBarsOnOnline": "ऑनलाइन होस्ट्स पर लाइव उपयोग बार",
       "statusColors": "स्थिति रंग",
-      "greenBarWhenOnlineRed": "ऑनलाइन होने पर हरा बार, ऑफ़लाइन होने पर लाल"
+      "greenBarWhenOnlineRed": "ऑनलाइन होने पर हरा बिंदु, ऑफलाइन होने पर लाल"
     },
     "uiPrefs": {
       "small": "छोटा",
@@ -376,45 +395,10 @@
       "theAppDoesNotLet": "ऐप प्लगइन को इस रूट का उपयोग करने की अनुमति नहीं देता।",
       "thisBuildCanTReach": "यह बिल्ड इस सर्वर तक सुरक्षित रूप से नहीं पहुंच सकता।"
     },
-    "support": {
-      "needsANewerVersionOf": "ऐप का नया संस्करण चाहिए",
-      "updateThePluginOnThe": "सर्वर पर प्लगइन अपडेट करें",
-      "theAppHasItsOwn": "ऐप का अपना लुक है",
-      "notInTheAppYet": "अभी ऐप में नहीं है",
-      "linkAServerToUse": "इसका उपयोग करने के लिए सर्वर लिंक करें",
-      "opensInTheAppFrom": "सर्वर से ऐप में खुलता है",
-      "runsOnTheServer": "सर्वर पर चलता है",
-      "throughTheServer": "सर्वर के माध्यम से",
-      "inTheApp": "ऐप में",
-      "webView": "वेब व्यू",
-      "onTheServer": "सर्वर पर",
-      "appLook": "ऐप लुक",
-      "notInTheApp": "ऐप में नहीं है",
-      "safeMode": "सुरक्षित मोड",
-      "notRunning": "चल नहीं रहा",
-      "notInstalled": "इंस्टॉल नहीं किया गया",
-      "notOnThisServer": "इस सर्वर पर नहीं है",
-      "thePluginIsNotInstalled": "प्लगइन इस सर्वर पर इंस्टॉल नहीं किया गया है।",
-      "turnedOffOnTheServer": "सर्वर पर बंद किया गया",
-      "itOpensHereAgainWhen": "जब कोई प्रशासक इसे चालू करेगा, तो यह फिर से यहाँ खुलेगा।",
-      "notRunningOnTheServer": "सर्वर पर चल नहीं रहा",
-      "theServerIsInSafe": "सर्वर सुरक्षित मोड में है, इसलिए केवल लुक प्लगइन चल रहे हैं।",
-      "thePluginDidNotStart": "प्लगइन शुरू नहीं हुआ। कोई प्रशासक Plugins में इसे जांच सकता है।",
-      "thisPluginIsNotAvailable": "यह प्लगइन उपलब्ध नहीं है",
-      "itIsNotMadeFor": "यह ऐप के लिए बनाया गया नहीं है।",
-      "offOnThisServer": "इस सर्वर पर बंद",
-      "notRunningOnThisServer": "इस सर्वर पर चल नहीं रहा",
-      "notOnThisServer2": "इस सर्वर पर नहीं है",
-      "notInTheAppYet2": "अभी ऐप में नहीं है | इस सर्वर पर",
-      "worksOnThis": "इस {{deviceWord}} पर काम करता है",
-      "andServer": "{{DeviceWord}} और सर्वर",
-      "deviceOnly": "केवल {{DeviceWord}} | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "रिलोड करें"
     },
     "pluginSettings": {
-      "loading": "सेटिंग्स लोड हो रही हैं",
       "forEveryone": "सर्वर पर सभी के लिए",
       "justForYou": "केवल आपके लिए",
       "couldNotSave": "सेटिंग सेव नहीं हो सकी",
@@ -422,6 +406,23 @@
       "notANumber": "यह संख्या नहीं है",
       "atLeast": "इसका मान {{min}} या उससे अधिक होना चाहिए",
       "atMost": "इसका मान {{max}} या उससे कम होना चाहिए"
+    },
+    "list": {
+      "on": "चालू",
+      "off": "बंद",
+      "safeMode": "सुरक्षित मोड",
+      "notRunning": "चल नहीं रहा",
+      "notOnThisServer": "इस सर्वर पर नहीं",
+      "thePluginIsNotInstalled": "यह प्लगइन इस सर्वर पर इंस्टॉल नहीं है।",
+      "turnedOffOnTheServer": "सर्वर पर बंद किया गया",
+      "itOpensHereAgainWhen": "जब कोई एडमिन इसे चालू करेगा, तो यह फिर से यहाँ खुलेगा।",
+      "notRunningOnTheServer": "सर्वर पर चल नहीं रहा",
+      "theServerIsInSafe": "सर्वर सुरक्षित मोड में है, इसलिए इसके प्लगइन चल नहीं रहे हैं।",
+      "thePluginDidNotStart": "प्लगइन शुरू नहीं हुआ। एक एडमिन इसे प्लगइन में जाँच सकता है।",
+      "needsAnUpdate": "सर्वर पर अपडेट की आवश्यकता है",
+      "needsANewerApp": "ऐप का नया संस्करण चाहिए",
+      "nothingToOpen": "यहाँ खोलने के लिए कुछ नहीं है",
+      "itHasNoPageFor": "इस प्लगइन के लिए ऐप में कोई पेज नहीं है।"
     }
   },
   "sessions": {
@@ -439,12 +440,15 @@
       "connected": "कनेक्ट हुआ",
       "reconnecting": "फिर से कनेक्ट हो रहा है",
       "failed": "विफल",
-      "closed": "बंद"
+      "closed": "बंद",
+      "transfersRunning_one": "{{count}} ट्रांसफर",
+      "transfersRunning_other": "{{count}} ट्रांसफर"
     },
     "companionPane": {
       "resizeThePanel": "{{title}} पैनल का आकार बदलें"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "इस टैब का होस्ट लोड नहीं हो सका, कृपया पुनः प्रयास करें",
       "close": "बंद करें",
       "closeAllTabs": "सभी {{count}} टैब बंद करें?",
       "everySessionEnds": "हर सत्र समाप्त हो जाता है।",
@@ -460,14 +464,12 @@
     },
     "missingTab": {
       "thisIsTurnedOffOn": "यह सर्वर पर बंद है",
-      "comesBackHereWhenAn": "{{title}} यहाँ वापस आ जाएगा जब एक प्रशासक इसका प्लगइन फिर से चालू कर देगा।",
+      "comesBackHereWhenAn": "{{title}} तब वापस यहाँ आता है जब एक प्रशासक इसे फिर से चालू करता है।",
       "closeTab": "टैब बंद करें"
     },
     "navigation": {
       "tabBar": {
         "connections": "कनेक्शन",
-        "hideHostList": "होस्ट सूची छिपाएं",
-        "showHostList": "होस्ट सूची दिखाएं",
         "backToHosts": "होस्ट पर वापस जाएं",
         "showKeyboard": "कीबोर्ड दिखाएं",
         "hideKeyboard": "कीबोर्ड छिपाएं",
@@ -504,7 +506,6 @@
       "renameTab": "टैब का नाम बदलें",
       "leaveItEmptyToUse": "होस्ट का नाम उपयोग करने के लिए इसे खाली छोड़ दें।"
     },
-    "resizeHostList": "होस्ट सूची का आकार बदलें",
     "resizeSplitView": "स्प्लिट व्यू का आकार बदलें",
     "connections": "कनेक्शन",
     "shared": {
@@ -514,18 +515,19 @@
         "cancel": "रद्द करें",
         "verify": "सत्यापित करें",
         "codeExpiresInSGet": "कोड {{totpCountdown}}s में समाप्त हो जाएगा, एक नया कोड प्राप्त करें",
-        "warpgateAuthentication": "Warpgate प्रमाणीकरण",
+        "warpgateAuthentication": "Warpgate लॉगिन",
         "confirmTheWarpgateAuthenticationUrl": "Warpgate प्रमाणीकरण URL और सुरक्षा कुंजी की पुष्टि करें।",
         "authenticate": "प्रमाणीकृत करें",
         "warpgateUrl": "Warpgate URL",
         "securityKeyOptional": "सुरक्षा कुंजी (वैकल्पिक)",
-        "authenticationRequired": "प्रमाणीकरण आवश्यक है",
+        "authenticationRequired": "लॉगिन आवश्यक है",
         "thisHostNeedsCredentialsTo": "इस होस्ट से कनेक्ट करने के लिए क्रेडेंशियल की आवश्यकता है।",
         "connect": "कनेक्ट करें",
         "password": "पासवर्ड",
         "sshKey": "SSH कुंजी",
         "pastePrivateKey": "निजी कुंजी चिपकाएं",
-        "keyPassphraseOptional": "कुंजी पासफ्रेज़ (वैकल्पिक)"
+        "keyPassphraseOptional": "कुंजी पासफ्रेज़ (वैकल्पिक)",
+        "secondsLeft": "{{totpCountdown}}s बाकी"
       },
       "connectionError": {
         "tryAgain": "पुनः प्रयास करें",
@@ -563,6 +565,15 @@
         "warpgateAuthenticationFailed": "Warpgate प्रमाणीकरण विफल रहा",
         "authenticationCancelled": "प्रमाणीकरण रद्द किया गया"
       }
+    },
+    "sideList": {
+      "title": "स्निपेट और इतिहास"
+    },
+    "liveActivity": {
+      "session": "सत्र",
+      "transfers_one": "{{count}} ट्रांसफर",
+      "transfers_other": "{{count}} ट्रांसफर",
+      "paused": "रोका गया। जारी रखने के लिए Termix खोलें"
     }
   },
   "shortcuts": {
@@ -620,7 +631,7 @@
       "notATermixServer": "Termix सर्वर नहीं है",
       "theAddressDoesNotAnswer": "यह पता Termix सर्वर की तरह जवाब नहीं दे रहा है।",
       "syncIsOff": "सिंक बंद है",
-      "theSyncPluginIsOff": "इस सर्वर पर सिंक प्लगइन बंद है। एक प्रशासक से Plugins में इसे चालू करने के लिए कहें।",
+      "theSyncPluginIsOff": "इस सर्वर पर सिंक बंद है। किसी प्रशासक से इसे चालू करने के लिए कहें।",
       "differentUser": "अलग उपयोगकर्ता",
       "youSignedInAsA": "आपने इस सर्वर खाते से अलग उपयोगकर्ता के रूप में साइन इन किया है।",
       "syncStopped": "सिंक रुक गया",
@@ -645,7 +656,7 @@
       "signedOut": "साइन आउट हो गया",
       "theProxyAskedForIts": "प्रॉक्सी ने इसका पासवर्ड माँगा।",
       "theProxyWantsYouTo": "प्रॉक्सी चाहता है कि आप साइन इन करें।",
-      "theSyncPluginIsOff": "इस सर्वर पर सिंक प्लगइन बंद है।",
+      "theSyncPluginIsOff": "इस सर्वर पर सिंक बंद है।",
       "serverError": "सर्वर त्रुटि {{status}}"
     },
     "manager": {
@@ -698,7 +709,8 @@
       "typedInputIsOver64": "टाइप किया गया इनपुट 64 KB से अधिक है, सबसे पुराना हिस्सा छोड़ दिया गया",
       "appInTheBackground": "ऐप बैकग्राउंड में",
       "appInTheForeground": "ऐप फोरग्राउंड में",
-      "thisConnectionCanTRun": "यह कनेक्शन कमांड नहीं चला सकता"
+      "thisConnectionCanTRun": "यह कनेक्शन कमांड नहीं चला सकता",
+      "theServerSignsIn": "{{title}} केवल Termix सर्वर के माध्यम से काम करता है, इसलिए यह इस कनेक्शन को बनाता है"
     },
     "errors": {
       "checkTheAddressAndPort": "पता और पोर्ट की जाँच करें, और यह सुनिश्चित करें कि सर्वर होस्ट तक पहुँच सकता है।",
@@ -730,15 +742,19 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "SSH एजेंट",
-        "thisHostSignsInWith": "यह होस्ट \"{{authType}}\" के साथ साइन इन करता है, जिसके लिए Termix सर्वर की आवश्यकता होती है। कनेक्ट करने के लिए एक लिंक करें।",
-        "thisHostUsesA1password": "यह होस्ट 1Password संदर्भ का उपयोग करता है, जिसके लिए Secret Sources के साथ Termix सर्वर की आवश्यकता होती है। एक लिंक करें और इस होस्ट को इसके माध्यम से कनेक्ट करें।",
+        "thisHostSignsInWith": "यह होस्ट केवल एक Termix सर्वर द्वारा किया जा सकने वाले साइन-इन का उपयोग करता है। एक सर्वर लिंक करें और इसके माध्यम से इस होस्ट से कनेक्ट करें।",
         "signInWithFirstOpen": "सबसे पहले {{title}} के साथ साइन इन करें। इस होस्ट के लिए एक बार टर्मिनल खोलें, फिर पुनः प्रयास करें।",
         "theSignInAndThe": "साइन इन और प्रमाणपत्र सर्वर पर रहते हैं",
         "theHasNoSshAgent": "{{deviceWord}} पर कोई SSH एजेंट नहीं है",
-        "needsATermixServerBecause": "{{title}} को {{why}} के कारण Termix सर्वर की आवश्यकता है। एक लिंक करें और इस होस्ट को इसके माध्यम से कनेक्ट करें।"
+        "needsATermixServerBecause": "{{title}} को {{why}} के कारण Termix सर्वर की आवश्यकता है। एक लिंक करें और इस होस्ट को इसके माध्यम से कनेक्ट करें।",
+        "sshCertificate": "SSH सर्टिफिकेट",
+        "thisSignIn": "यह साइन-इन",
+        "aSecretManager": "एक सीक्रेट मैनेजर लॉगिन",
+        "thisHostUsesASecret": "इस होस्ट के लिए लॉगिन एक सीक्रेट मैनेजर में रखा गया है, जिसे केवल एक Termix सर्वर पढ़ सकता है। एक सर्वर लिंक करें और इसके माध्यम से इस होस्ट से कनेक्ट करें।"
       },
       "chain": {
-        "aJumpHostOfThis": "इस होस्ट का एक जंप होस्ट अब मौजूद नहीं है।"
+        "aJumpHostOfThis": "इस होस्ट का एक जंप होस्ट अब मौजूद नहीं है।",
+        "theHostDidNotAnswer": "होस्ट ने कनेक्शन स्वीकार किया, लेकिन जवाब नहीं दिया"
       },
       "localShell": {
         "theConnectionWasCut": "कनेक्शन कट गया",
@@ -759,9 +775,16 @@
       },
       "thisBuildHasNoSsh": "इस बिल्ड में कोई SSH इंजन नहीं है। स्टोर से ऐप का उपयोग करें, या कनेक्ट करने के लिए Termix सर्वर लिंक करें।",
       "theHostsOnThisAre": "इस {{deviceWord}} पर होस्ट अभी खुले नहीं हैं।",
-      "thisServerSHostsAre": "इस सर्वर के होस्ट इस {{deviceWord}} पर नहीं हैं। {{deviceWord}} से कनेक्ट करने के लिए सर्वर पर Sync प्लगइन चालू करें।",
+      "thisServerSHostsAre": "इस सर्वर के होस्ट इस {{deviceWord}} पर नहीं हैं। {{deviceWord}} से कनेक्ट करने के लिए सर्वर पर सिंक चालू करें।",
       "resolve": {
-        "theSavedLoginIsNot": "इस होस्ट के लिए सेव लॉगिन इस {{deviceWord}} पर नहीं है, इसलिए केवल सर्वर ही साइन इन कर सकता है"
+        "theSavedLoginIsNot": "इस होस्ट के लिए सेव लॉगिन इस {{deviceWord}} पर नहीं है, इसलिए केवल सर्वर ही साइन इन कर सकता है",
+        "theSavedLogin": "सहेजा गया लॉगिन",
+        "cloudflareTunnel": "Cloudflare Tunnel",
+        "thisHostIsBehindACloudflare": "यह होस्ट Cloudflare Tunnel के पीछे है, जिसे केवल Termix सर्वर ही खोल सकता है। एक लिंक करें और इस होस्ट को उससे कनेक्ट करें।"
+      },
+      "warpgateNeedsABrowser": "Warpgate ब्राउज़र साइन-इन के लिए कहता है, जो {{deviceWord}} केवल टर्मिनल में करता है। इसके लिए इस होस्ट को एक Termix सर्वर के माध्यम से कनेक्ट करें।",
+      "passphrase": {
+        "theKeyIsLocked": "SSH की लॉक है और कोई पासफ्रेज़ नहीं दी गई"
       }
     },
     "origin": {
@@ -784,7 +807,8 @@
       "needsToUseIt": "{{title}} को {{what}} की आवश्यकता है। इसे उपयोग करने के लिए {{how}}।",
       "needsWhichThisHostCan": "{{title}} को {{what}} की आवश्यकता है, जिसे यह होस्ट अभी उपयोग नहीं कर सकता।",
       "thisDevice": "यह {{deviceWord}}",
-      "automatic": "स्वचालित"
+      "automatic": "स्वचालित",
+      "onlyWorksThroughTheServer": "{{title}} केवल Termix सर्वर के माध्यम से काम करता है। {{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "आप इस सर्वर से साइन आउट हैं। इसके माध्यम से कनेक्ट करने के लिए साइन इन करें।",
@@ -831,19 +855,8 @@
       "connected": "कनेक्ट किया गया",
       "retrying": "पुनः प्रयास हो रहा है",
       "waiting": "प्रतीक्षा में",
-      "failed": "विफल"
-    },
-    "gateways": {
-      "error": "त्रुटि",
-      "gateways": "गेटवे",
-      "gatewaysCanOnlyBeChanged": "गेटवे केवल वेब पर Termix में बदले जा सकते हैं।",
-      "noHandshake": "कोई हैंडशेक नहीं",
-      "rulesMissing": "नियम अनुपलब्ध",
-      "up": "सक्रिय",
-      "pending": "प्रतीक्षारत",
-      "applying": "लागू हो रहा है",
-      "down": "बंद",
-      "unreachable": "अप्राप्य"
+      "failed": "विफल",
+      "starting": "शुरू हो रहा है"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "अभी तक कोई टनल नहीं। एंडपॉइंट होस्ट से इस होस्ट पर पोर्ट फॉरवर्ड करने के लिए एक टनल जोड़ें।",
@@ -875,7 +888,6 @@
     "tunnelCard": {
       "localEndpointCopied": "स्थानीय एंडपॉइंट कॉपी किया गया",
       "tunnel": "टनल | {{sourcePort}}",
-      "portMapping": "पोर्ट मैपिंग",
       "connect": "कनेक्ट करें",
       "disconnect": "डिस्कनेक्ट करें",
       "cancel": "रद्द करें",
@@ -886,7 +898,8 @@
       "retrying": "पुनः प्रयास हो रहा है ({{value}}/{{value2}})",
       "waitingS": "{{value}} सेकंड प्रतीक्षारत",
       "waiting": "प्रतीक्षारत",
-      "disconnected": "डिस्कनेक्ट किया गया"
+      "disconnected": "डिस्कनेक्ट किया गया",
+      "copyLocalEndpoint": "स्थानीय पता कॉपी करें"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "पोर्ट {{sourcePort}} पर टनल शुरू हो रही है",
@@ -904,18 +917,14 @@
       "failedToFetchTunnelStatuses": "टनल स्थितियां प्राप्त करने में विफल",
       "thisBuildCanTOpen": "यह बिल्ड {{deviceWord}} पर टनल नहीं खोल सकता।",
       "sourceHostNotFound": "स्रोत होस्ट नहीं मिला",
-      "endpointHostNotFound": "एंडपॉइंट होस्ट नहीं मिला: {{endpointHost}}"
+      "endpointHostNotFound": "एंडपॉइंट होस्ट नहीं मिला: {{endpointHost}}",
+      "refresh": "रिफ़्रेश करें"
     },
     "tunnelsCard": {
       "tunnels": "टनल",
       "tunnelCount_one": "{{count}} टनल",
       "tunnelCount_other": "{{count}} टनल",
       "runningOnServer": "{{connected}} सर्वर पर चल रहा है"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "क्रेडेंशियल टूल्स"
     }
   },
   "docker": {
@@ -944,7 +953,32 @@
       "pids": "PIDs",
       "failedToLoadLogs": "लॉग लोड करने में विफल",
       "failedToLoadStats": "सांख्यिकी लोड करने में विफल",
-      "noOutput": "(कोई आउटपुट नहीं)"
+      "noOutput": "(कोई आउटपुट नहीं)",
+      "io": "ट्राफ़िक",
+      "details": "विवरण",
+      "container": "कंटेनर",
+      "image": "इमेज",
+      "id": "ID",
+      "command": "कमांड",
+      "user": "उपयोगकर्ता",
+      "workingFolder": "कार्य फ़ोल्डर",
+      "restartPolicy": "रीस्टार्ट नीति",
+      "created": "निर्मित",
+      "started": "प्रारंभ किया गया",
+      "stopped": "रोका गया",
+      "exitCode": "एग्जिट कोड",
+      "restarts": "रीस्टार्ट",
+      "problem": "समस्या",
+      "ports": "पोर्ट",
+      "anyPort": "कोई भी खाली पोर्ट",
+      "volumes": "वॉल्यूम",
+      "readOnly": "केवल पठनीय",
+      "networks": "नेटवर्क",
+      "environment": "पर्यावरण",
+      "showValues": "मान दिखाएं",
+      "hideValues": "मान छिपाएं",
+      "labels": "लेबल",
+      "failedToLoadDetails": "विवरण लोड करने में विफल"
     },
     "docker": "Docker",
     "connectingToDocker": "Docker से कनेक्ट हो रहा है...",
@@ -975,7 +1009,10 @@
     "dockerCard": {
       "dockerDidNotAnswer": "Docker ने जवाब नहीं दिया",
       "docker": "Docker",
-      "noContainers": "कोई कंटेनर नहीं"
+      "noContainers": "कोई कंटेनर नहीं",
+      "running": "चल रहा है",
+      "stopped": "रोका गया",
+      "unhealthy": "अस्वस्थ"
     },
     "dockerConsole": {
       "attachingTo": "{{name}} से जुड़ रहा है...",
@@ -1013,7 +1050,8 @@
     },
     "dockerDidNotAnswer": "Docker ने जवाब नहीं दिया",
     "failedToLoadContainers": "कंटेनर लोड करने में विफल",
-    "failedTo": "{{action}} करने में विफल"
+    "failedTo": "{{action}} करने में विफल",
+    "filter": "फ़िल्टर"
   },
   "fileManager": {
     "backend": {
@@ -1043,15 +1081,15 @@
       "followTheTerminal": "टर्मिनल का अनुसरण करें",
       "goToTheTerminalS": "टर्मिनल की फ़ोल्डर में जाएं",
       "cdTheTerminalHere": "टर्मिनल को यहाँ cd करें",
-      "folderHistory": "फ़ोल्डर इतिहास",
-      "mostUsedFirstThenRecent": "सबसे पहले सबसे अधिक उपयोग किए गए, फिर हाल के",
-      "noFoldersYet": "अभी तक कोई फ़ोल्डर नहीं"
+      "folderHistory": "फ़ोल्डर इतिहास"
     },
     "connection": {
       "useFileBackend": {
         "canTConnect": "कनेक्ट नहीं हो सकता।",
         "couldNotSaveHowThis": "यह होस्ट कैसे कनेक्ट होता है, इसे सहेजा नहीं जा सका",
-        "thisWayCanTOpen": "इस तरीके से फ़ाइलें नहीं खोली जा सकतीं"
+        "thisWayCanTOpen": "इस तरीके से फ़ाइलें नहीं खोली जा सकतीं",
+        "remoteRefused": "{{protocol}} के माध्यम से {{name}} नहीं खोला जा सका।",
+        "remoteRefusedHint": "होस्ट का पता, पोर्ट और लॉगिन जांचें। Termix सर्वर इससे कनेक्ट होता है, यह {{deviceWord}} नहीं।"
       }
     },
     "destinationPicker": {
@@ -1062,11 +1100,7 @@
     "couldNotOpenThisFolder": "इस फ़ोल्डर को नहीं खोला जा सका",
     "couldNotSaveToThe": "फ़ोल्डर में सहेजा नहीं जा सका",
     "failed": "{{label}} विफल रहा",
-    "uploading": "{{name}} अपलोड हो रहा है",
-    "uploadingFiles": "फ़ाइलें अपलोड हो रही हैं: {{count}}",
-    "downloadingToFilesOnMy": "फ़ाइलों, मेरे iPhone पर, Termix में डाउनलोड हो रहा है",
-    "downloading": "{{name}} डाउनलोड हो रहा है",
-    "downloadingFiles": "फ़ाइलें डाउनलोड हो रही हैं: {{count}}",
+    "downloadingToFilesOnMy": "डाउनलोड Files, On My iPhone, Termix में जाएंगे",
     "openALargeFile": "एक बड़ी फ़ाइल खोलें?",
     "isBigForAEditor": "{{name}} एक {{deviceWord}} एडिटर के लिए बड़ा है। यह धीमा हो सकता है।",
     "open": "खोलें",
@@ -1106,9 +1140,7 @@
     "filterByName": "नाम से फ़िल्टर करें",
     "closeSearch": "खोज बंद करें",
     "search": "खोजें",
-    "changeSort": "क्रम बदलें",
     "paste": "{{count}} पेस्ट करें",
-    "upload": "अपलोड",
     "transfers2": "स्थानांतरण",
     "more": "अधिक",
     "nothingMatches": "कुछ भी मेल नहीं खाता",
@@ -1135,7 +1167,6 @@
       "discardChanges": "परिवर्तनों को छोड़ें?",
       "hasChangesThatAreNot": "{{name}} में ऐसे परिवर्तन हैं जो सहेजे नहीं गए हैं।",
       "discard": "निरस्त करें",
-      "readOnly": "{{path}} | केवल-पठनीय",
       "find": "खोजें",
       "smallerText": "छोटा पाठ",
       "biggerText": "बड़ा पाठ",
@@ -1153,14 +1184,17 @@
         "goTo": "{{path}} पर जाएं"
       },
       "fileRow": {
-        "moreActions": "अधिक क्रियाएँ",
         "moreFor": "{{name}} के लिए अधिक"
       }
     },
     "permissionsDialog": {
       "permissions": "अनुमतियाँ",
       "cancel": "रद्द करें",
-      "apply": "लागू करें ({{octal}})"
+      "apply": "लागू करें ({{octal}})",
+      "others": "अन्य",
+      "read": "पढ़ें",
+      "write": "लिखें",
+      "run": "चलाएं"
     },
     "previewView": {
       "couldNotOpenIt": "इसे खोल नहीं पाए",
@@ -1184,14 +1218,20 @@
       "notShownForFolders": "फ़ोल्डरों के लिए नहीं दिखाया गया",
       "file": "फ़ाइल",
       "folder": "फ़ोल्डर",
-      "link": "लिंक"
+      "link": "लिंक",
+      "counting": "गिन रहे हैं...",
+      "unknown": "अज्ञात",
+      "sizeInBytes": "{{size}} ({{bytes}} बाइट)"
     },
     "register": {
       "fileManager": "फ़ाइल मैनेजर",
       "files": "फ़ाइलें",
       "browseEditAndMoveFiles": "फ़ाइलों को ब्राउज़, संपादित और स्थानांतरित करें",
       "files2": "फ़ाइलें",
-      "fileManagerAndTransfers": "फ़ाइल मैनेजर और स्थानांतरण"
+      "fileManagerAndTransfers": "फ़ाइल मैनेजर और स्थानांतरण",
+      "filesOver": "{{protocol}} के माध्यम से फाइलें",
+      "filesThroughTheServer": "फाइलें, Termix सर्वर के माध्यम से",
+      "needsAServer": "FTP, WebDAV और SMB एक Termix सर्वर के माध्यम से काम करते हैं। इन फाइलों को खोलने के लिए एक सर्वर लिंक करें।"
     },
     "transfers": {
       "manager": {
@@ -1212,7 +1252,8 @@
         "paused": "विरामित",
         "done": "पूर्ण",
         "failed": "विफल",
-        "cancelled": "रद्द किया गया"
+        "cancelled": "रद्द किया गया",
+        "doneOf": "{{done}} / {{total}}"
       }
     },
     "trashView": {
@@ -1225,10 +1266,10 @@
       "trash": "Trash",
       "itemsAreRemovedAfterDays": "Items are removed after {{retentionDays}} days",
       "close": "Close",
-      "emptyTrash": "Empty Trash",
+      "emptyTrash": "कचरा खाली करें",
       "trashIsEmpty": "Trash is empty",
-      "restore": "Restore {{name}}",
-      "deleteForGood": "Delete {{name}} for good"
+      "restore2": "पुनर्स्थापित करें",
+      "deleteForGood2": "स्थायी रूप से हटाएं"
     },
     "utils": {
       "fileUtils": {
@@ -1243,15 +1284,51 @@
     "actions": {
       "hasMoreThanFilesDownload": "{{name}} has more than {{limit}} files. Download smaller folders."
     },
-    "downloadingToFilesOnMyIpad": "Downloading to Files, On My iPad, Termix",
+    "downloadingToFilesOnMyIpad": "डाउनलोड Files, On My iPad, Termix में जाएंगे",
     "size": "Size",
-    "date": "Date"
+    "date": "Date",
+    "deleting": "हटा रहे हैं",
+    "move": "स्थानांतरित करें",
+    "add": "जोड़ें",
+    "uploadFiles": "फ़ाइलें अपलोड करें",
+    "sortByName": "नाम से क्रमबद्ध करें",
+    "sortBySize": "आकार से क्रमबद्ध करें",
+    "sortByDate": "तारीख़ से क्रमबद्ध करें",
+    "selectedCount": "{{count}} चयनित",
+    "places": {
+      "places": "स्थान",
+      "home": "होम",
+      "root": "रूट",
+      "usedBefore": "पहले उपयोग किए गए"
+    },
+    "remoteSection": {
+      "security": "एन्क्रिप्शन",
+      "securityNone": "कोई नहीं",
+      "securityExplicit": "स्पष्ट TLS (FTPS)",
+      "securityImplicit": "अंतर्निहित TLS (FTPS)",
+      "useHttps": "HTTPS का उपयोग करें",
+      "path": "पथ",
+      "pathHint": "सर्वर पर WebDAV कहाँ है। रूट के लिए खाली छोड़ें।",
+      "share": "शेयर",
+      "shareHint": "हर शेयर की सूची बनाने के लिए खाली छोड़ें।",
+      "domain": "डोमेन",
+      "selfSigned": "सेल्फ-साइनड सर्टिफिकेट की अनुमति दें",
+      "selfSignedHint": "इस होस्ट के लिए सर्टिफिकेट जांच छोड़ता है",
+      "port": "पोर्ट",
+      "savedLogin": "वेब ऐप में चुने गए सहेजे गए लॉगिन के साथ साइन-इन करता है।",
+      "noLogin": "लॉगिन की आवश्यकता नहीं",
+      "username": "यूज़रनेम",
+      "password": "पासवर्ड",
+      "unchangedIfBlank": "खाली होने पर अपरिवर्तित",
+      "throughServer": "Termix सर्वर ये फाइलें खोलता है, यह {{deviceWord}} नहीं।"
+    }
   },
   "homepage": {
     "homepageCard": {
       "serviceLinks": "Service links",
       "openInHomepage": "Open in Homepage",
-      "thisWidgetOnlyShowsOn": "This widget only shows on the full page."
+      "thisWidgetOnlyShowsOn": "This widget only shows on the full page.",
+      "open": "खोलें"
     },
     "register": {
       "serviceLinks": "Service links",
@@ -1267,7 +1344,8 @@
         "noUrlSet": "No URL set.",
         "couldNotLoadTheData": "Could not load the data.",
         "noPictureSet": "No picture set.",
-        "badResponse": "bad response"
+        "badResponse": "bad response",
+        "feelsLike": "{{feels}}° जैसा महसूस होता है"
       },
       "services": "Services",
       "service": "Service",
@@ -1312,14 +1390,17 @@
       },
       "time": {
         "noDateSet": "कोई तारीख नहीं सेट की गई।",
-        "timeIsUp": "समय समाप्त"
+        "timeIsUp": "समय समाप्त",
+        "days": "दिन",
+        "hours": "घंटे",
+        "min": "मिनट",
+        "sec": "सेकंड"
       }
     }
   },
   "hostDefaults": {
     "couldNotSaveTheDefault": "डिफ़ॉल्ट सेव नहीं किया जा सका",
     "couldNotResetTheDefault": "डिफ़ॉल्ट रीसेट नहीं किया जा सका",
-    "back": "वापस",
     "hostDefaults": "होस्ट डिफ़ॉल्ट",
     "newHostsStartFromThese": "नए होस्ट इनसे शुरू होते हैं",
     "managedOnTheServer": "सर्वर पर प्रबंधित",
@@ -1361,7 +1442,9 @@
     "register": {
       "hostDefaults": "होस्ट डिफ़ॉल्ट",
       "portUserAndOptionsFor": "नए होस्ट के लिए पोर्ट, उपयोगकर्ता और विकल्प"
-    }
+    },
+    "defaults": "डिफ़ॉल्ट सेटिंग्स",
+    "pluginSettings": "प्लगइन सेटिंग्स"
   },
   "hostMetrics": {
     "historyCard": {
@@ -1455,15 +1538,16 @@
       },
       "portsWidget": {
         "listeningPorts": "सुन रहे पोर्ट",
-        "noListeningPorts": "कोई सुन रहे पोर्ट नहीं"
+        "noListeningPorts": "कोई सुन रहे पोर्ट नहीं",
+        "port": "पोर्ट",
+        "process": "प्रक्रिया"
       },
       "processesWidget": {
-        "sortBy": "{{label}} के अनुसार क्रमबद्ध करें",
         "processes": "प्रक्रियाएं",
         "running": "{{value}} चल रही | {{total}}",
         "noProcessData": "कोई प्रक्रिया डेटा नहीं",
-        "cpu": "CPU%",
-        "mem": "MEM%",
+        "cpu": "CPU %",
+        "mem": "Mem %",
         "command": "कमांड"
       },
       "systemWidget": {
@@ -1551,7 +1635,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "पूर्ण",
       "rejected": "अस्वीकृत",
       "approvals": "अनुमोदन",
       "nothingIsWaiting": "कुछ भी प्रतीक्षा में नहीं है",
@@ -1580,7 +1663,7 @@
       "back": "वापस",
       "actions": "क्रियाएं",
       "noActionsForThisHost": "इस होस्ट के लिए कोई क्रिया नहीं",
-      "turnOnAPluginLike": "सर्वर पर इस होस्ट के लिए Docker या Services जैसे प्लगइन चालू करें।",
+      "turnOnAPluginLike": "सर्वर पर इस होस्ट के लिए Docker या Services जैसा कुछ चालू करें।",
       "destructive": "विनाशकारी",
       "changes": "परिवर्तन",
       "theActionCouldNotRun": "क्रिया नहीं चल सकी",
@@ -1603,14 +1686,18 @@
       "undo": "पूर्ववत करें",
       "cancelled": "रद्द किया गया",
       "itAlreadyFinished": "यह पहले ही समाप्त हो चुका है",
-      "done": "पूर्ण",
       "runHistory": "रन इतिहास",
       "nothingHasRunYet": "अभी तक कुछ भी नहीं चला",
       "dryRun": "ड्राई रन",
       "cancel": "रद्द करें",
       "couldNotLoadHistory": "इतिहास लोड नहीं हो सका",
       "couldNotCancel": "रद्द नहीं किया जा सका",
-      "couldNotUndo": "पूर्ववत नहीं किया जा सका"
+      "couldNotUndo": "पूर्ववत नहीं किया जा सका",
+      "action": "कार्रवाई",
+      "host": "होस्ट",
+      "result": "परिणाम",
+      "when": "कब",
+      "state": "स्थिति"
     },
     "api": {
       "needsApproval": "अनुमोदन की आवश्यकता है",
@@ -1664,6 +1751,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "यूज़रनेम",
+      "usernameOptional": "यूज़रनेम (वैकल्पिक)",
       "password": "पासवर्ड",
       "unchangedIfBlank": "खाली होने पर अपरिवर्तित",
       "port": "पोर्ट",
@@ -1707,7 +1796,6 @@
       "alt": "Alt",
       "shift": "Shift",
       "win": "Win",
-      "done": "हो गया",
       "keyboard": "कीबोर्ड",
       "esc": "Esc",
       "tab": "Tab",
@@ -1718,13 +1806,12 @@
       "enter": "Enter",
       "fn": "Fn",
       "settings": "सेटिंग्स",
-      "remoteSettings": "रिमोट सेटिंग्स",
+      "remoteSettings": "रिमोट डेस्कटॉप सेटिंग्स",
       "mouseMode": "माउस मोड",
       "touch": "टच",
       "trackpad": "ट्रैकपैड",
       "tapWhereYouWantTo": "क्लिक करने के लिए जहाँ चाहें टैप करें। राइट क्लिक के लिए होल्ड करें, खींचने के लिए ड्रैग करें।",
       "dragToMoveThePointer": "पॉइंटर को चलाने के लिए ड्रैग करें। क्लिक करने के लिए टैप करें, राइट क्लिक के लिए दो उंगलियों से टैप करें, खींचने के लिए टैप करके ड्रैग करें।",
-      "zoomXPinchAnywhereTo": "ज़ूम: {{value}}x। ज़ूम करने के लिए कहीं भी पिंच करें",
       "reset": "रीसेट",
       "cancel": "रद्द करें",
       "connect": "कनेक्ट करें",
@@ -1736,12 +1823,25 @@
       "upArrow": "ऊपर वाला तीर",
       "downArrow": "नीचे वाला तीर",
       "rightArrow": "दायाँ तीर",
-      "rdpSignIn": "RDP साइन-इन"
+      "rdpSignIn": "RDP साइन-इन",
+      "hideKeyboard": "कीबोर्ड छिपाएं",
+      "pgUp": "PgUp",
+      "pgDn": "PgDn",
+      "cad": "CAD",
+      "ctrlAltDel": "Ctrl+Alt+Del",
+      "pressWin": "Win कुंजी दबाएं",
+      "leftButtonKey": "L",
+      "middleButtonKey": "M",
+      "rightButtonKey": "R",
+      "leftButton": "बाएं माउस बटन दबाए रखें",
+      "middleButton": "मध्य माउस बटन दबाए रखें",
+      "rightButton": "दाएं माउस बटन दबाए रखें",
+      "zoom": "ज़ूम: {{value}}x",
+      "pinchToZoom": "ज़ूम करने के लिए कहीं भी पिंच करें"
     },
     "theRemoteDesktopDropped": "रिमोट डेस्कटॉप कनेक्शन टूट गया",
     "theyWillNotBeSaved": "{{errorMessage}} ये सेव नहीं होंगे।",
     "enterCredentialsForTheyWill": "{{title}} के लिए क्रेडेंशियल दर्ज करें। ये सेव नहीं होंगे।",
-    "connecting": "कनेक्ट हो रहा है",
     "connectionFailed": "कनेक्शन विफल",
     "disconnected": "डिस्कनेक्ट",
     "reconnect": "फिर से कनेक्ट करें",
@@ -1756,7 +1856,8 @@
     "theRemoteRefusedTheSaved": "रिमोट ने सेव किया गया लॉगिन अस्वीकार कर दिया। इस होस्ट पर RDP लॉगिन की जाँच करें।",
     "remoteSessionFailed": "रिमोट सेशन विफल",
     "remoteSessionReturnedAnInvalid": "रिमोट सेशन ने अमान्य संदेश लौटाया",
-    "failedToLoadTheRemote": "रिमोट डेस्कटॉप क्लाइंट लोड करने में विफल"
+    "failedToLoadTheRemote": "रिमोट डेस्कटॉप क्लाइंट लोड करने में विफल",
+    "connectingTo": "{{protocol}} से कनेक्ट हो रहे हैं"
   },
   "services": {
     "journalView": {
@@ -1769,7 +1870,9 @@
       "follow": "फॉलो",
       "nothingLogged": "कुछ भी लॉग नहीं हुआ",
       "tryAnotherLevel": "कोई और लेवल आज़माएं।",
-      "couldNotReadTheJournal": "जर्नल पढ़ नहीं पाए"
+      "couldNotReadTheJournal": "जर्नल पढ़ नहीं पाए",
+      "level": "स्तर",
+      "following": "जर्नल का अनुसरण कर रहे हैं"
     },
     "register": {
       "services": "सेवाएँ",
@@ -1807,45 +1910,20 @@
       "mainPid": "मुख्य PID",
       "activeSince": "सक्रिय तब से",
       "unitFile": "यूनिट फ़ाइल",
-      "notSet": "[सेट नहीं]"
-    },
-    "backend": {
-      "relay": {
-        "notSignedIn": "साइन इन नहीं किया गया",
-        "followFailed": "फॉलो विफल रहा",
-        "connectionFailed": "कनेक्शन विफल रहा"
-      }
+      "description": "विवरण",
+      "memory": "मेमोरी",
+      "restarts": "रीस्टार्ट",
+      "details": "विस्तार",
+      "status": "स्थिति",
+      "stopName": "{{name}} रोकें?",
+      "restartName": "{{name}} रीस्टार्ट करें?"
     },
     "couldNotReadServices": "सर्विसेज नहीं पढ़ी जा सकीं",
     "services2": "सर्विसेज{{where}}",
     "title": "सर्विसेज",
-    "failedCount": "{{count}} विफल"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "सत्र साझाकरण",
-      "shareLink": "लिंक साझा करें"
-    },
-    "shareSessionView": {
-      "canWatch": "देख सकते हैं",
-      "canType": "टाइप कर सकते हैं",
-      "n1Hour": "1 घंटा",
-      "n8Hours": "8 घंटे",
-      "n1Day": "1 दिन",
-      "n7Days": "7 दिन",
-      "never": "कभी नहीं",
-      "shareSession": "सत्र साझा करें",
-      "anyoneWithTheLinkCan": "जब तक यह चल रहा है, लिंक वाला कोई भी इस टर्मिनल को खोल सकता है। आप Termix में लिंक रद्द कर सकते हैं।",
-      "peopleWithTheLink": "लिंक वाले लोग",
-      "expiresAfter": "इसके बाद समाप्त होगा",
-      "link": "लिंक",
-      "copy": "कॉपी करें",
-      "share": "साझा करें",
-      "makeLink": "लिंक बनाएं",
-      "theServerGaveNoLink": "सर्वर ने कोई लिंक नहीं दिया",
-      "couldNotMakeALink": "लिंक नहीं बनाया जा सका",
-      "linkCopied": "लिंक कॉपी किया गया"
-    }
+    "failedCount": "{{count}} विफल",
+    "refresh": "रिफ़्रेश करें",
+    "filter": "फ़िल्टर"
   },
   "snippets": {
     "group": {
@@ -1858,7 +1936,6 @@
     },
     "register": {
       "snippets": "स्निपेट्स",
-      "snippets2": "स्निपेट्स",
       "savedCommandsToRunOn": "किसी भी होस्ट पर चलाने के लिए सहेजे गए कमांड"
     },
     "runHosts": {
@@ -1879,7 +1956,9 @@
       "runOn_one": "{{count}} होस्ट पर {{name}} चलाएं?",
       "runOn_other": "{{count}} होस्ट्स पर {{name}} चलाएं?",
       "hostsPicked_one": "{{count}} होस्ट चुना गया",
-      "hostsPicked_other": "{{count}} होस्ट्स चुने गए"
+      "hostsPicked_other": "{{count}} होस्ट्स चुने गए",
+      "phone": "फ़ोन",
+      "server": "सर्वर"
     },
     "snippetsBar": {
       "searchSnippets": "स्निपेट्स खोजें",
@@ -1890,11 +1969,13 @@
       "addSnippetsInSettingsSnippets": "सेटिंग्स, स्निपेट्स में स्निपेट्स जोड़ें",
       "run": "चलाएं",
       "insertWithoutRunning": "बिना चलाए डालें",
-      "copy": "कॉपी करें"
+      "copy": "कॉपी करें",
+      "copied": "कॉपी किया गया"
     },
     "snippetsCard": {
       "snippets": "स्निपेट्स",
-      "run": "{{name}} चलाएं"
+      "run": "{{name}} चलाएं",
+      "all": "सभी"
     },
     "snippetTransferSheet": {
       "thereAreNoSnippetsTo": "निर्यात करने के लिए कोई स्निपेट नहीं है",
@@ -1929,33 +2010,8 @@
       "thatIsNotAValid": "यह एक मान्य JSON फ़ाइल नहीं है",
       "theFileNeedsASnippets": "फ़ाइल में स्निपेट्स या फ़ोल्डर्स की सूची की आवश्यकता है",
       "snippetNameAndContentAre": "स्निपेट {{value}}: नाम और सामग्री आवश्यक है",
-      "folder": "फ़ोल्डर {{name}}: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "Tailscale डिवाइस लोड हो रहे हैं…",
-      "searchTailscaleDevices": "Tailscale डिवाइस खोजें…",
-      "searchTailscaleDevices2": "Tailscale डिवाइस खोजें",
-      "clearDeviceSearch": "डिवाइस खोज साफ़ करें",
-      "refreshTailscaleDevices": "Tailscale डिवाइस रीफ़्रेश करें",
-      "device": "डिवाइस",
-      "noTailnetAddress": "कोई tailnet पता नहीं",
-      "tailscaleDevice": "Tailscale डिवाइस",
-      "tailscaleDevices": "Tailscale डिवाइस",
-      "addAHostThatConnects": "Tailscale SSH के साथ कनेक्ट करने वाला एक होस्ट जोड़ें।",
-      "username": "उपयोगकर्ता नाम",
-      "sshUsernameFor": "{{value}} के लिए SSH उपयोगकर्ता नाम",
-      "addHost": "होस्ट जोड़ें",
-      "noTailscaleDevicesMatchYour": "आपकी खोज से मेल खाने वाला कोई Tailscale डिवाइस नहीं मिला।",
-      "noTailscaleDevicesFound": "कोई Tailscale डिवाइस नहीं मिला।",
-      "noTailscaleApiKeyIs": "इस सर्वर पर कोई Tailscale API कुंजी कॉन्फ़िगर नहीं है। किसी प्रशासक से एक जोड़ने के लिए कहें।",
-      "youDoNotHavePermission": "आपके पास Tailscale डिवाइस सूची देखने की अनुमति नहीं है।",
-      "couldNotLoadTailscaleDevices": "Tailscale डिवाइस लोड नहीं हो सके। पुनः प्रयास करने के लिए रीफ़्रेश करें।",
-      "tailscaleIsUnavailableOnThis": "Tailscale इस सर्वर पर उपलब्ध नहीं है।"
+      "folder": "फ़ोल्डर {{name}}: {{value}}",
+      "summary": "{{imported}} जोड़े गए, {{updated}} अपडेट किए गए, {{skipped}} छोड़े गए, {{failed}} विफल"
     }
   },
   "terminal": {
@@ -1990,7 +2046,10 @@
         "typeWithoutRunning": "चलाए बिना टाइप करें",
         "copy": "कॉपी करें",
         "delete": "हटाएं",
-        "historyCleared": "इतिहास साफ़ किया गया"
+        "couldNotClear": "इतिहास साफ नहीं किया जा सका",
+        "couldNotDelete": "कमांड हटाई नहीं जा सकी",
+        "historyCleared": "इतिहास साफ़ किया गया",
+        "copied": "कॉपी किया गया"
       },
       "suggestionStrip": {
         "use": "{{command}} का उपयोग करें"
@@ -2037,16 +2096,14 @@
       "removeVariable": "वेरिएबल हटाएं",
       "addVariable": "वेरिएबल जोड़ें"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "कीबोर्ड"
-      }
-    },
     "keys": {
       "edit": {
         "row": "पंक्ति",
         "keys": "कीज़",
         "sendsAKeyCode": "एक की कोड भेजता है",
+        "key": "कुंजी {{name}}",
+        "types": "प्रकार {{text}}",
+        "runs": "चलाए गए {{text}} बार",
         "stickyModifier": "स्टिकी मॉडिफ़ायर",
         "appAction": "ऐप एक्शन",
         "tmuxPrefixThen": "tmux प्रिफ़िक्स, फिर {{value}}"
@@ -2063,9 +2120,10 @@
       "keyLayoutEditor": {
         "ctrl": "Ctrl+{{value}}",
         "cancel": "रद्द करें",
-        "remove": "{{what}} हटाएं?",
         "remove2": "हटाएं",
         "dragToReorder": "पुनः क्रमबद्ध करने के लिए खींचें",
+        "moveUp": "ऊपर ले जाएं",
+        "moveDown": "नीचे ले जाएं",
         "rowName": "पंक्ति का नाम",
         "groupName": "समूह का नाम",
         "add": "जोड़ें",
@@ -2089,7 +2147,19 @@
         "letter": "अक्षर",
         "command": "कमांड",
         "text": "पाठ",
-        "resetToDefault": "डिफ़ॉल्ट पर रीसेट करें"
+        "resetToDefault": "डिफ़ॉल्ट पर रीसेट करें",
+        "removeRow": "{{name}} पंक्ति हटाएं?",
+        "removeGroup": "{{name}} समूह हटाएं?",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "संशोधक",
+          "ctrl": "Ctrl",
+          "actions": "कार्रवाई",
+          "function": "फ़ंक्शन",
+          "keys": "कुंजियां",
+          "symbols": "प्रतीक",
+          "other": "अन्य"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "सेटिंग्स, कीबोर्ड में कीज़ बदलें"
@@ -2151,6 +2221,23 @@
       "asksNoMoreOnThis": "इस {{deviceWord}} पर अब नहीं पूछेगा। होस्ट के टर्मिनल टैब में इसे बंद करें।",
       "notNow": "अभी नहीं"
     },
+    "agentKeySheet": {
+      "title": "क्या आपका SSH कुंजी का उपयोग करने की अनुमति दें?",
+      "description": "{{host}} उस कुंजी से हस्ताक्षर करना चाहता है जिसे आपने उसे फॉरवर्ड किया था।",
+      "key": "कुंजी",
+      "usedFor": "उपयोग",
+      "login": "एक अन्य सर्वर पर {{username}} के रूप में साइन इन करना",
+      "hostKey": "उस सर्वर की कुंजी: {{key}}",
+      "data": "{{namespace}} के लिए डेटा पर हस्ताक्षर करना",
+      "unknown": "अज्ञात, अनुरोध पढ़ा नहीं जा सका",
+      "timeout_one": "{{count}} सेकंड में जवाब न मिलने पर अस्वीकार किया गया।",
+      "timeout_other": "{{count}} सेकंड में जवाब न मिलने पर अस्वीकार किया गया।",
+      "waiting": "{{host}} आपकी SSH कुंजी का उपयोग करना चाहता है। जवाब देने के लिए उसका टर्मिनल खोलें।",
+      "once": "एक बार अनुमति दें",
+      "session": "इस सत्र के लिए अनुमति दें",
+      "sessionHint": "इस सत्र समाप्त होने तक फिर से नहीं पूछा जाएगा।",
+      "refuse": "अस्वीकार करें"
+    },
     "register": {
       "terminal": "टर्मिनल",
       "terminalAndKeepalive": "टर्मिनल और कीपअलाइव",
@@ -2166,7 +2253,10 @@
       "wholeWord": "पूरा शब्द",
       "regularExpression": "नियमित अभिव्यक्ति",
       "find": "खोजें",
-      "closeFind": "खोज बंद करें"
+      "closeFind": "खोज बंद करें",
+      "previous": "पिछला",
+      "next": "अगला",
+      "hit": "{{index}} / {{total}}"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2201,7 +2291,8 @@
       "scrollToBottom": "नीचे स्क्रॉल करें",
       "onlyWebLinksCanOpen": "टर्मिनल से केवल वेब लिंक खोल सकते हैं",
       "couldNotOpenLink": "लिंक खोल नहीं सका",
-      "copiedFromTheTerminal": "टर्मिनल से कॉपी किया गया"
+      "copiedFromTheTerminal": "टर्मिनल से कॉपी किया गया",
+      "copied": "कॉपी किया गया"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2237,7 +2328,9 @@
     "theServerSessionEndedThis": "सर्वर सत्र समाप्त हो गया। यह एक नया शेल है।",
     "termixWasClosedSoThe": "Termix बंद हो गया था, इसलिए पुराना शेल समाप्त हो गया। यह एक नया शेल है।",
     "theConnectionDroppedAndThe": "कनेक्शन टूट गया और पुराना शेल समाप्त हो गया। यह एक नया शेल है।",
-    "disconnectedFrom": "{{hostName}} से डिस्कनेक्ट हो गया"
+    "disconnectedFrom": "{{hostName}} से डिस्कनेक्ट हो गया",
+    "tmuxNotInstalled": "इस होस्ट पर tmux इंस्टॉल नहीं है",
+    "noTmuxWindows": "कोई tmux विंडो नहीं मिली"
   },
   "totp": {
     "register": {
@@ -2259,10 +2352,6 @@
       "wakeOnLanSentTo": "{{name}} को Wake-on-LAN भेजा गया",
       "failedToSendWakeOn": "Wake-on-LAN पैकेट भेजने में विफल",
       "noServer": "कोई सर्वर नहीं"
-    },
-    "wakeCard": {
-      "wakeOnLan": "LAN पर जगाएं",
-      "wake": "{{value}} को जगाएं"
     }
   },
   "analytics": {
@@ -2279,9 +2368,7 @@
     "updateRequired": {
       "loadingVersionInformation": "संस्करण जानकारी लोड हो रही है…",
       "updateAvailable": "अपडेट उपलब्ध है",
-      "newVersionAvailable": "नया संस्करण उपलब्ध है",
       "aNewerVersionOfThe": "मोबाइल ऐप का नया संस्करण उपलब्ध है। अपडेट करने तक कुछ सुविधाएं ठीक से काम नहीं कर सकतीं।",
-      "versionInformation": "संस्करण जानकारी",
       "installed": "इंस्टॉल किया गया",
       "latest": "नवीनतम",
       "unknown": "अज्ञात",
@@ -2312,16 +2399,16 @@
       "keyPassphrase": "की पासफ्रेज़"
     },
     "sSHAuthDialog": {
-      "sshAuthenticationRequired": "SSH प्रमाणीकरण आवश्यक है",
+      "sshAuthenticationRequired": "SSH लॉगिन आवश्यक है",
       "cancel": "रद्द करें",
       "connect": "कनेक्ट करें",
       "password": "पासवर्ड",
-      "sshKey": "SSH की",
+      "sshKey": "SSH कुंजी",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\nअपनी प्राइवेट की यहाँ पेस्ट करें...\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "की पासफ्रेज़ (वैकल्पिक)",
-      "keyboardInteractiveAuthIsNot": "कीबोर्ड-इंटरैक्टिव प्रमाणीकरण उपलब्ध नहीं है। सीधे क्रेडेंशियल दर्ज करें।",
-      "authenticationFailedPleaseReEnter": "प्रमाणीकरण विफल रहा। कृपया अपने क्रेडेंशियल फिर से दर्ज करें।",
-      "connectionTimedOutPleaseTry": "कनेक्शन टाइम आउट हो गया। कृपया अपने क्रेडेंशियल के साथ फिर से प्रयास करें।"
+      "keyboardInteractiveAuthIsNot": "यह होस्ट स्वयं लॉगिन नहीं मांग सकता। यहाँ दर्ज करें।",
+      "authenticationFailedPleaseReEnter": "लॉगिन काम नहीं किया। इसे फिर से दर्ज करें।",
+      "connectionTimedOutPleaseTry": "कनेक्शन टाइम आउट हो गया। अपने लॉगिन के साथ पुनः प्रयास करें।"
     },
     "tailscaleCheckDialog": {
       "tailscaleSshCheck": "Tailscale SSH जांच",
@@ -2340,18 +2427,18 @@
       "password": "पासवर्ड",
       "pasteCode": "कोड पेस्ट करें",
       "passwordRequired": "पासवर्ड आवश्यक है",
-      "twoFactorAuthentication": "दो-कारक प्रमाणीकरण",
+      "twoFactorAuthentication": "दो-कारक लॉगिन",
       "enterYourPasswordToContinue": "जारी रखने के लिए अपना पासवर्ड दर्ज करें।",
       "enterThe6DigitCode": "अपने ऑथेंटिकेटर ऐप से 6-अंकों का कोड दर्ज करें।"
     },
     "warpgateDialog": {
-      "warpgateAuthentication": "Warpgate प्रमाणीकरण",
-      "authenticateViaTheWarpgatePortal": "Warpgate पोर्टल के माध्यम से प्रमाणीकरण करें, फिर जारी रखें पर टैप करें।",
+      "warpgateAuthentication": "Warpgate लॉगिन",
+      "authenticateViaTheWarpgatePortal": "Warpgate पेज पर लॉगिन करें, फिर जारी रखें पर टैप करें।",
       "cancel": "रद्द करें",
       "openBrowser": "ब्राउज़र खोलें",
       "continue": "जारी रखें",
-      "securityKey": "सिक्योरिटी की",
-      "authUrl": "प्रमाणीकरण URL",
+      "securityKey": "सुरक्षा कुंजी",
+      "authUrl": "लॉगिन पेज",
       "copied": "कॉपी किया गया",
       "copy": "कॉपी करें",
       "urlCopied": "URL कॉपी किया गया",
@@ -2371,7 +2458,8 @@
       },
       "alertsCard": {
         "notifications": "सूचनाएं",
-        "seeAll": "सभी देखें"
+        "seeAll": "सभी देखें",
+        "unread": "{{count}} अनपढ़"
       },
       "server": "सर्वर",
       "openSessions": "खुले सत्र",
@@ -2409,17 +2497,20 @@
         "hosts": "होस्ट",
         "online": "ऑनलाइन",
         "offline": "ऑफ़लाइन",
-        "logins": "लॉगिन"
+        "logins": "लॉगिन",
+        "updateAvailable": "अपडेट उपलब्ध है",
+        "healthy": "स्वस्थ",
+        "error": "त्रुटि"
       },
       "sessionsCard": {
         "openSessions": "खुले सत्र",
-        "connected": "कनेक्ट किया गया"
+        "connected": "कनेक्ट किया गया",
+        "all": "सभी"
       }
     },
     "resetHome": "होम रीसेट करें?",
     "cardsGoBackToThe": "कार्ड्स डिफ़ॉल्ट क्रम और दिखाए गए कार्ड्स पर वापस चले जाएंगे।",
     "reset": "रीसेट",
-    "doneEditingHome": "होम संपादन समाप्त",
     "editHome": "होम संपादित करें",
     "dragToReorder": "पुनः क्रमबद्ध करने के लिए {{title}} को खींचें",
     "show": "{{title}} दिखाएं",
@@ -2443,16 +2534,16 @@
       "none": "कोई नहीं",
       "signsInWithInYour": "आपके Termix सर्वर के माध्यम से आपके ब्राउज़र में {{title}} के साथ साइन इन करता है। इस होस्ट को सर्वर के माध्यम से कनेक्ट करें।",
       "needsATermixServerLink": "{{title}} के लिए एक Termix सर्वर की आवश्यकता है। इस साइन इन का उपयोग करने के लिए एक लिंक करें।",
-      "isOffOnThisServer": "{{title}} इस सर्वर पर बंद है। इस होस्ट की साइन इन सेटिंग बनी रहेगी।"
+      "isOffOnThisServer": "{{title}} इस सर्वर पर बंद है। इस होस्ट की साइन इन सेटिंग बनी रहेगी।",
+      "sshCertificate": "SSH सर्टिफिकेट",
+      "certificateProfile": "सर्टिफिकेट प्रोफ़ाइल"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "क्रेडेंशियल्स लोड नहीं कर पाए",
       "deleted": "\"{{name}}\" हटाया गया",
       "couldNotDeleteTheCredential": "क्रेडेंशियल हटाने में असमर्थ",
       "credentials": "क्रेडेंशियल्स",
-      "add": "जोड़ें",
       "searchCredentials": "क्रेडेंशियल्स खोजें",
-      "clearSearch": "खोज साफ़ करें",
       "loadingCredentials": "क्रेडेंशियल्स लोड हो रहे हैं...",
       "noCredentialsMatchYourSearch": "आपकी खोज से मेल खाने वाले कोई क्रेडेंशियल्स नहीं",
       "noCredentialsYet": "अभी तक कोई क्रेडेंशियल्स नहीं",
@@ -2461,10 +2552,10 @@
       "delete": "हटाएं",
       "deleteCredential": "क्रेडेंशियल हटाएं",
       "willBePermanentlyDeletedHosts": "\"{{name}}\" स्थायी रूप से हटा दिया जाएगा। इसे उपयोग करने वाले होस्ट अपने सेव किए गए क्रेडेंशियल्स खो देंगे।",
-      "cancel": "रद्द करें",
       "hostCount_one": "{{count}} होस्ट",
       "hostCount_other": "{{count}} होस्ट",
-      "sshKey": "SSH की"
+      "sshKey": "SSH की",
+      "password": "पासवर्ड"
     },
     "credentials": {
       "credentialEditor": {
@@ -2553,12 +2644,13 @@
         "connectsWithTailscaleSshNo": "Tailscale SSH के साथ कनेक्ट करता है। कोई पासवर्ड या की सहेजी नहीं जाती।",
         "tailscaleIsNotOnFor": "{{value}} के लिए Tailscale चालू नहीं है। यह होस्ट अपना Tailscale साइन इन रखता है।",
         "unchangedIfBlank": "खाली होने पर अपरिवर्तित",
-        "noCredentialsYetTapThe": "अभी तक कोई प्रमाणपत्र नहीं। एक जोड़ने के लिए होस्ट में की आइकन पर टैप करें।",
+        "noCredentialsYetTapThe": "अभी तक कोई क्रेडेंशियल नहीं। 'और' के तहत 'क्रेडेंशियल' में एक जोड़ें।",
         "useCredential": "सिद्धांत {{name}} का उपयोग करें",
         "sudoPassword": "Sudo पासवर्ड",
         "typedIntoSudoPromptsWhen": "जब टर्मिनल सेक्शन इसे चालू करता है तो sudo प्रॉम्प्ट में टाइप किया जाता है",
         "notSet": "नहीं सेट किया गया",
-        "thisServer": "इस सर्वर"
+        "thisServer": "इस सर्वर",
+        "lookedUpByTheServer": "सर्वर इसे एक सीक्रेट मैनेजर में देखता है"
       },
       "colorIconField": {
         "color": "रंग",
@@ -2602,9 +2694,16 @@
         "terminalFilesAndMore": "टर्मिनल, फ़ाइलें और और भी",
         "connectFrom": "कनेक्ट करें",
         "features": "विशेषताएं",
-        "otherProtocols": "अन्य प्रोटोकॉल",
         "more": "और",
-        "theTestRunsFromThis": "परीक्षण इस {{deviceWord}} से चलता है। यह होस्ट सर्वर के माध्यम से कनेक्ट करता है, इसलिए यह तब भी काम कर सकता है जब {{deviceWord}} इसे नहीं पहुंच पाता।"
+        "theTestRunsFromThis": "परीक्षण इस {{deviceWord}} से चलता है। यह होस्ट सर्वर के माध्यम से कनेक्ट करता है, इसलिए यह तब भी काम कर सकता है जब {{deviceWord}} इसे नहीं पहुंच पाता।",
+        "saveAndConnect": "सेव करें और कनेक्ट करें",
+        "delete": "हटाएं",
+        "fixProblems_one": "{{count}} समस्या ठीक करें",
+        "fixProblems_other": "{{count}} समस्याएं ठीक करें",
+        "test": "टेस्ट करें",
+        "stopTest": "टेस्ट रोकें",
+        "authentication": "प्रमाणीकरण",
+        "sections": "एडिटर सेक्शन"
       },
       "jumpHostsField": {
         "jumpHosts": "जंप होस्ट",
@@ -2657,7 +2756,7 @@
       "select": "चुनें",
       "editHost": "होस्ट संपादित करें",
       "copyAddress": "पता कॉपी करें",
-      "addSubHost": "उप-होस्ट जोड़ें",
+      "addSubHost": "सब-होस्ट जोड़ें",
       "cloneHost": "होस्ट क्लोन करें",
       "deleteHost": "होस्ट हटाएं",
       "connectThroughTheServer": "सर्वर के माध्यम से कनेक्ट करें",
@@ -2685,6 +2784,7 @@
     "couldNotPinTheHost": "होस्ट पिन नहीं किया जा सका",
     "deleted": "{{name}} हटाया गया",
     "failedToDeleteHost": "होस्ट हटाने में विफल",
+    "copyName": "{{name}} (प्रतिलिपि)",
     "cloned": "{{name}} क्लोन किया गया",
     "failedToCloneHost": "होस्ट क्लोन करने में विफल",
     "reorderWorksWithTheDefault": "पुनः क्रमबद्ध करना डिफ़ॉल्ट क्रम और बिना खोज या फ़िल्टर के काम करता है",
@@ -2700,7 +2800,6 @@
     "dragAHostByIts": "अपने फ़ोल्डर के अंदर इसे ले जाने के लिए होस्ट को उसके ग्रिप से खींचें।",
     "done": "पूर्ण",
     "filterHosts": "होस्ट फ़िल्टर करें",
-    "clearFilterText": "फ़िल्टर पाठ साफ़ करें",
     "sortHosts": "होस्ट क्रमबद्ध करें",
     "removeFilter": "फ़िल्टर हटाएं {{value}}",
     "loadingHosts": "होस्ट लोड हो रहे हैं…",
@@ -2709,16 +2808,13 @@
     "leaveItEmptyToTake": "होस्ट को फ़ोल्डरों से बाहर निकालने के लिए इसे खाली छोड़ दें।",
     "folderLikeProdWeb": "फ़ोल्डर, जैसे Prod / Web",
     "move": "ले जाएं",
-    "hosts": "होस्ट",
     "selectHosts": "होस्ट चुनें",
     "reorderHosts": "होस्ट पुनः क्रमबद्ध करें",
     "customizeList": "सूची अनुकूलित करें",
     "chooseWhatEachHostRow": "चुनें कि प्रत्येक होस्ट पंक्ति क्या दिखाती है",
     "credentials2": "प्रमाणपत्र",
-    "savedPasswordsAndKeys": "सहेजे गए पासवर्ड और कुंजियाँ",
-    "tailscaleDevices": "Tailscale डिवाइस",
     "refresh": "रिफ़्रेश",
-    "rowDensityFollowsSettingsAppearance": "पंक्ति घनत्व सेटिंग्स, उपस्थिति का पालन करता है।",
+    "rowDensityFollowsSettingsAppearance": "पंक्ति घनत्व सेटिंग्स, दिखावट का पालन करता है।",
     "clearAllFilters": "सभी फ़िल्टर साफ़ करें",
     "tags": "टैग",
     "stopSelecting": "चयन बंद करें",
@@ -2740,15 +2836,16 @@
     },
     "navigation": {
       "host": {
-        "open": "खोलें",
-        "moreActions": "अधिक क्रियाएँ",
         "opensTheTerminalHoldFor": "टर्मिनल खोलता है। अधिक के लिए धारण करें।",
         "shared": "साझा",
         "drag": "{{name}} को खींचें",
+        "moveUp": "{{name}} को ऊपर ले जाएं",
+        "moveDown": "{{name}} को नीचे ले जाएं",
         "showSubHosts_one": "{{name}} का {{count}} उप-होस्ट दिखाएं",
         "showSubHosts_other": "{{name}} के {{count}} उप-होस्ट दिखाएं",
         "hideSubHosts_one": "{{name}} का {{count}} उप-होस्ट छिपाएं",
-        "hideSubHosts_other": "{{name}} के {{count}} उप-होस्ट छिपाएं"
+        "hideSubHosts_other": "{{name}} के {{count}} उप-होस्ट छिपाएं",
+        "menu": "{{name}} के लिए और एक्शन"
       },
       "hostList": {
         "folderHosts": "फ़ोल्डर {{name}}, {{total}} होस्ट"
@@ -2779,8 +2876,6 @@
       "thisHostSKeyChanged": "इस होस्ट की की बदल गई है",
       "trustThisHost": "क्या इस होस्ट पर भरोसा करें?",
       "trust": "भरोसा करें",
-      "stopTest": "टेस्ट रोकें",
-      "testConnection": "कनेक्शन का परीक्षण करें",
       "connecting": "कनेक्ट हो रहा है..."
     },
     "useHostsData": {
@@ -2819,14 +2914,22 @@
     "movedOutOfFolders": "फ़ोल्डर्स से बाहर स्थानांतरित किया गया",
     "movedUnder": "{{value}} के नीचे स्थानांतरित किया गया",
     "openTerminals": "खुले टर्मिनल",
-    "theHost": "होस्ट"
+    "theHost": "होस्ट",
+    "pin": "पिन करें",
+    "unpin": "पिन हटाएं",
+    "pinnedDone": "पिन किया गया",
+    "unpinnedDone": "पिन हटाया गया",
+    "deletedDone": "हटाया गया",
+    "filters": "फ़िल्टर और टैग",
+    "scanAHostCode": "एक होस्ट कोड स्कैन करें",
+    "notAHostCode": "यह एक होस्ट कोड नहीं है",
+    "filledFromALink": "लिंक से भरा गया। सहेजने से पहले इसे जांचें",
+    "closeTheOpenFormFirst": "पहले खुली फॉर्म को बंद करें, फिर लिंक को फिर से खोलें"
   },
   "link": {
     "accountSteps": {
-      "hidePassword": "पासवर्ड छिपाएं",
-      "showPassword": "पासवर्ड दिखाएं",
       "enterAUsernameAndPassword": "यूज़रनेम और पासवर्ड दर्ज करें",
-      "useAtLeast6Characters": "पासवर्ड के लिए कम से कम 6 अक्षरों का उपयोग करें",
+      "passwordTooShort": "पासवर्ड के लिए कम से कम {{min}} अक्षरों का उपयोग करें",
       "thePasswordsDonTMatch": "पासवर्ड मेल नहीं खाते",
       "makeTheAdminAccount": "एडमिन अकाउंट बनाएं",
       "makeAnAccount": "अकाउंट बनाएं",
@@ -2843,9 +2946,10 @@
       "enterTheResetCode": "रीसेट कोड दर्ज करें",
       "passwordChangedSignInWith": "पासवर्ड बदल दिया गया। अब इससे साइन इन करें",
       "resetPassword": "पासवर्ड रीसेट करें",
-      "enterYourUsernameTheServer": "अपना यूज़रनेम दर्ज करें। सर्वर अपने लॉग्स में एक रीसेट कोड लिखता है।",
+      "enterYourUsernameTheServer": "अपना उपयोगकर्ता नाम दर्ज करें। सर्वर आपको रीसेट कोड ईमेल करेगा, या यदि ईमेल भेज नहीं पाता है तो इसे अपने लॉग में लिखेगा।",
       "sendResetCode": "रीसेट कोड भेजें",
       "enterThe6DigitCode": "सर्वर लॉग से 6 अंकों का कोड दर्ज करें।",
+      "enterTheMailedCode": "यदि खाते का ईमेल पता है, तो 6 अंकों का कोड वहां भेजा जा रहा है। यदि नहीं, तो एक प्रशासक इसे सर्वर लॉग में खोज सकता है।",
       "resetCode": "कोड रीसेट करें",
       "checkCode": "कोड जांचें",
       "newPassword": "नया पासवर्ड",
@@ -2862,7 +2966,6 @@
       "couldNotOpenTheSign": "साइन इन ब्राउज़र खोलने में असमर्थ",
       "couldNotOpenTheSign2": "साइन इन पेज खोलने में असमर्थ",
       "certificateProblem": "सर्टिफिकेट समस्या",
-      "back": "वापस",
       "signIn": "साइन इन",
       "reload": "रीलोड",
       "finishSigningInInYour": "अपने ब्राउज़र में साइन इन पूरा करें",
@@ -2955,6 +3058,12 @@
       "couldNotOpenThatHost": "उस होस्ट को खोला नहीं जा सका",
       "noHostWithIdOn": "{{account}} पर {{hostId}} आईडी वाला कोई होस्ट नहीं है।",
       "isnTLinkedInThe": "{{value}} अभी ऐप में लिंक नहीं है।"
+    },
+    "hostLinks": {
+      "unreadable": "उस लिंक को नहीं पढ़ा जा सकता",
+      "connectTo": "{{name}} से कनेक्ट करें?",
+      "linkAsks": "एक लिंक {{target}} के लिए {{protocol}} खोलने के लिए कहता है।",
+      "connect": "कनेक्ट करें"
     }
   },
   "notifications": {
@@ -2993,12 +3102,8 @@
   },
   "palette": {
     "commandPalette": {
-      "searchHostsSnippetsActions": "होस्ट, स्निपेट, एक्शन खोजें",
-      "clearSearch": "खोज साफ़ करें",
       "nothingMatches": "कुछ भी मेल नहीं खाता",
-      "typeToSearch": "खोजने के लिए टाइप करें",
-      "findAHostToConnect": "कनेक्ट करने के लिए होस्ट, स्निपेट, सेटिंग या एक्शन खोजें।",
-      "suggested": "सुझाया गया | {{value}}"
+      "typeToSearch": "खोजने के लिए टाइप करें"
     },
     "usePaletteItems": {
       "runIn": "{{title}} में चलाएं",
@@ -3016,7 +3121,8 @@
       "hosts": "होस्ट",
       "snippets": "स्निपेट",
       "actions": "एक्शन",
-      "settings": "सेटिंग्स"
+      "settings": "सेटिंग्स",
+      "pages": "पेज"
     }
   },
   "settings": {
@@ -3028,7 +3134,6 @@
       "failedToRevokeAllSessions": "सभी सत्र रद्द करने में विफल",
       "activeSessions": "सक्रिय सत्र",
       "signOutAllOtherSessions": "सभी अन्य सत्रों से साइन आउट करें",
-      "loading": "लोड हो रहा है…",
       "noActiveSessionsFound": "कोई सक्रिय सत्र नहीं मिला।",
       "unknownDevice": "अज्ञात डिवाइस",
       "lastActive": "आखिरी बार सक्रिय {{lastActiveAt}}",
@@ -3039,7 +3144,6 @@
       "revoke": "रद्द करें",
       "revokeAllSessions": "सभी सत्र रद्द करें?",
       "thisWillSignOutEvery": "इससे हर डिवाइस से साइन आउट हो जाएगा। आप इस डिवाइस पर साइन इन रहेंगे।",
-      "cancel": "रद्द करें",
       "revokeAll": "सभी रद्द करें"
     },
     "apiKeys": {
@@ -3051,7 +3155,6 @@
       "failedToDeleteApiKey": "API कुंजी हटाने में विफल",
       "apiKeys": "API कुंजियां",
       "newApiKey": "नई API कुंजी",
-      "loading": "लोड हो रहा है…",
       "apiKeysAllowProgrammaticAccess": "API कुंजियां Termix तक प्रोग्रामेटिक एक्सेस की अनुमति देती हैं। सीक्रेट केवल एक बार दिखाया जाता है, इसलिए इसे सुरक्षित रूप से संग्रहीत करें।",
       "noApiKeysYet": "अभी तक कोई API कुंजी नहीं",
       "created": "बनाया गया {{createdAt}}",
@@ -3059,20 +3162,22 @@
       "expires": "समाप्त होता है {{expiresAt}}",
       "delete": "Delete {{name}}",
       "keyCreatedCopyItNow": "Key created. Copy it now",
-      "newApiKey2": "New API Key",
+      "newApiKey2": "नई API कुंजी",
       "thisTokenWonTBe": "This token won't be shown again.",
       "apiKeyCopied": "API key copied",
       "copy": "Copy",
       "done": "Done",
-      "cancel": "Cancel",
       "create": "Create",
       "name": "Name *",
-      "eGCiPipeline": "e.g. CI Pipeline",
+      "eGCiPipeline": "उदा. CI पाइपलाइन",
       "user": "User *",
       "noUsersAvailable": "No users available.",
-      "expiresAtOptional": "Expires At (optional)",
+      "expiresAtOptional": "समाप्ति तिथि (वैकल्पिक)",
       "yyyyMmDd": "YYYY/MM/DD",
-      "yearMonthDay": "Year / Month / Day"
+      "yearMonthDay": "Year / Month / Day",
+      "admin": "प्रशासक",
+      "never": "कभी नहीं",
+      "notADate": "यह कोई तारीख नहीं है"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "Keep sessions running",
@@ -3088,7 +3193,6 @@
       "lowPowerMode": "Low Power Mode",
       "batterySaver": "Battery saver",
       "isOnTermixChecksConnections": "{{value}} is on. Termix checks connections less often and waits longer between reconnect tries.",
-      "backgroundSessions": "Background sessions",
       "iosStopsAppsSoonAfter": "iOS stops apps soon after you leave them, so sessions can't run in the background. They reconnect when you come back, and tmux or screen picks up where you were."
     },
     "controls": {
@@ -3108,9 +3212,6 @@
         "passwordChanged": "Password changed",
         "couldNotChangeThePassword": "Could not change the password",
         "changePassword": "Change password",
-        "enterYourCurrentPasswordThen": "Enter your current password, then choose a new one.",
-        "cancel": "Cancel",
-        "change": "Change",
         "currentPassword": "Current password",
         "newPassword": "New password",
         "accountDeleted": "Account deleted",
@@ -3125,7 +3226,8 @@
         "toReview": "{{count}} की समीक्षा बाकी",
         "synced": "सिंक हो गया",
         "syncing": "सिंक हो रहा है",
-        "offline": "ऑफ़लाइन"
+        "offline": "ऑफ़लाइन",
+        "openWebApp": "खोलें"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "गोपनीय उपयोग सांख्यिकी साझा करें",
@@ -3143,8 +3245,9 @@
         "installIdReset": "इंस्टॉल आईडी रीसेट हो गई"
       },
       "appearanceControls": {
-        "theme": "थीम",
         "accentColor": "एक्सेंट रंग",
+        "sameAsServer": "{{server}} जैसा ही",
+        "accentOfTheme": "थीम का अपना",
         "textSize": "टेक्स्ट का आकार",
         "sizeOfTextAcrossThe": "ऐप में टेक्स्ट का आकार, टर्मिनल का नहीं",
         "density": "घनत्व",
@@ -3191,7 +3294,8 @@
         "newPin": "नया PIN",
         "chooseANew4Digit": "नया 4 अंकों का PIN चुनें।",
         "confirmNewPin": "नए PIN की पुष्टि करें",
-        "enterTheNewPinAgain": "नया PIN फिर से दर्ज करें।"
+        "enterTheNewPinAgain": "नया PIN फिर से दर्ज करें।",
+        "setAPin": "पिन सेट करें"
       },
       "widgetsControl": {
         "homeScreenWidgets": "होम स्क्रीन विजेट",
@@ -3206,6 +3310,16 @@
         "showSavedCommandsOnThe": "होम स्क्रीन पर सेव किए गए कमांड दिखाएं",
         "showCommandPreview": "कमांड पूर्वावलोकन दिखाएं",
         "showTheFirstLineOf": "प्रत्येक कमांड की पहली पंक्ति दिखाएं"
+      },
+      "systemControl": {
+        "liveActivity": "लाइव एक्टिविटी",
+        "liveActivityHint": "लॉक स्क्रीन और डायनामिक आइलैंड पर खुले सत्र और फ़ाइल ट्रांसफर",
+        "spotlight": "खोज में होस्ट",
+        "spotlightHint": "iPhone की खोज में नाम, पता या टैग से होस्ट खोजें",
+        "namesWithLock": "ऐप लॉक चालू होने पर होस्ट नाम",
+        "namesWithLockHint": "बंद रखने से लॉक स्क्रीन से नाम हट जाएंगे और खोज से होस्ट बाहर रहेंगे",
+        "runsWithoutAsking": "शॉर्टकट बिना पूछे इसे चलाते हैं",
+        "askAgain": "फिर से पूछें"
       }
     },
     "fileSettings": {
@@ -3267,6 +3381,7 @@
       "credentials": "क्रेडेंशियल",
       "snippets": "स्निपेट",
       "size": "आकार",
+      "unknown": "अज्ञात",
       "dataVersion": "डेटा संस्करण",
       "backup": "बैकअप",
       "aBackupFileHoldsYour": "एक बैकअप फ़ाइल में आपकी पासवर्ड और कीज होती हैं, जो आपके द्वारा चुनी गई पासफ्रेज़ से लॉक होती हैं। उस पासफ्रेज़ के बिना कोई भी इसे खोल नहीं सकता।",
@@ -3293,29 +3408,28 @@
       "nothingHasBeenLogged": "कुछ भी लॉग नहीं किया गया है।"
     },
     "plugins": {
-      "worksOnThis": "इस {{deviceWord}} पर काम करता है",
-      "needsTheServer": "सर्वर की आवश्यकता है",
-      "notInTheApp": "ऐप में नहीं है",
-      "needsANewerVersionOf": "ऐप का नया संस्करण चाहिए",
-      "updateThePluginOnThe": "सर्वर पर प्लगइन अपडेट करें",
-      "inTheApp": "ऐप में",
-      "onThisServer": "इस सर्वर पर",
-      "version": "संस्करण",
-      "needsPluginApi": "प्लगइन API की आवश्यकता है",
-      "thisAppHas": "इस ऐप में है",
-      "note": "नोट",
-      "open": "खोलें",
-      "openFromAHostS": "होस्ट के मेनू से {{name}} खोलें।",
       "plugins": "प्लगइन",
-      "everything": "सब कुछ",
-      "thisDeviceWorksWithNo": "यह डिवाइस बिना सर्वर के काम करता है। जो फीचर सर्वर की आवश्यकता करते हैं उन्हें जोड़ने के लिए एक सर्वर लिंक करें।",
-      "pluginsOnAndHowEach": "{{account}} पर प्लगइन और ऐप में प्रत्येक कैसे दिखता है। फिर से जाँचने के लिए नीचे खींचें।",
-      "whatRunsOnThisAnd": "यह इस {{deviceWord}} पर चलता है और यह {{account}} के माध्यम से जाता है।",
+      "managedOnTheWeb": "प्लगइन वेब ऐप में इंस्टॉल, अपडेट और चालू या बंद किए जाते हैं।",
+      "community": "समुदाय",
+      "noLongerMaintained": "अब और बनाए नहीं जा रहे",
+      "frozenAll": "Termix टीम अब इन प्लगइन पर काम नहीं कर रही है। वे अभी भी चल रहे हैं, लेकिन नई सुविधाएँ नहीं मिलेंगी। समुदाय का कोई सदस्य इनका रखरखाव संभाल सकता है।",
+      "frozenOne": "Termix टीम अब इस प्लगइन पर काम नहीं कर रही है। यह अभी भी चल रहा है, लेकिन नई सुविधाएँ नहीं मिलेंगी।",
+      "newMaintainer": "नया रखरखावकर्ता: {{developer}}",
+      "switchOnTheWeb": "एक एडमिन वेब ऐप में उनकी कॉपी पर स्विच कर सकता है।",
+      "state": "स्थिति",
+      "version": "संस्करण",
+      "open": "खोलें",
+      "openPage": "{{page}} खोलें",
+      "settings": "सेटिंग्स",
+      "openFromAHostS": "इसे किसी होस्ट के मेनू से खोलें।",
+      "noPageInTheApp": "इस प्लगइन के लिए ऐप में कोई पेज नहीं है।",
+      "noServerLinked": "कोई सर्वर लिंक नहीं है",
+      "pluginsComeFromAServer": "प्लगइन Termix सर्वर से आते हैं। यहाँ उनके प्लगइन देखने के लिए एक सर्वर लिंक करें।",
+      "noPlugins": "कोई प्लगइन नहीं",
+      "addSomeOnTheWeb": "अभी तक किसी ने {{account}} में कोई प्लगइन नहीं जोड़ा है।",
       "noPluginList": "कोई प्लगइन सूची नहीं",
       "theServerDidNotSend": "सर्वर ने अपने प्लगइन नहीं भेजे। फिर से कोशिश करने के लिए नीचे खींचें।",
-      "serversOlderThan29": "2.9 से पुराने सर्वरों में हर फीचर बिल्ट-इन होता है।",
-      "nothingToShow": "दिखाने के लिए कुछ नहीं",
-      "notSentByThisServer": "इस सर्वर द्वारा नहीं भेजा गया"
+      "serversOlderThan29": "2.9 से पुराने सर्वरों में हर फीचर बिल्ट-इन होता है।"
     },
     "restoreBackup": {
       "replaceLocalData": "स्थानीय डेटा बदलें?",
@@ -3346,7 +3460,7 @@
         "deleteServerAccount": "सर्वर खाता हटाएं",
         "removeYourAccountFromThe": "सर्वर से अपना खाता हटाएं",
         "theme": "थीम",
-        "darkLightDraculaNordAnd": "डार्क, लाइट, ड्रैकुला, नॉर्ड और और भी",
+        "systemDarkLightPresets": "सिस्टम, डार्क, लाइट, उच्च कंट्रास्ट, रंग अंधा और अधिक",
         "accentColor": "एक्सेंट रंग",
         "textSize": "टेक्स्ट का आकार",
         "sizeOfTextAcrossThe": "ऐप में टेक्स्ट का आकार",
@@ -3368,7 +3482,7 @@
         "backgroundSessions": "बैकग्राउंड सत्र",
         "whatHappensToOpenSessions": "जब आप ऐप छोड़ते हैं तो खुले सत्रों के साथ क्या होता है",
         "serverAlerts": "सर्वर अलर्ट",
-        "alertsFromTheAlertsPlugin": "आपके सर्वर पर अलर्ट प्लगइन से अलर्ट",
+        "alertsFromTheAlertsPlugin": "आपके सर्वर से अलर्ट",
         "whatStaysOnThis": "इस {{deviceWord}} पर क्या रहता है",
         "hostsCredentialsAndSnippetsAre": "होस्ट, क्रेडेंशियल्स और स्निपेट यहाँ एन्क्रिप्टेड रूप में संग्रहीत हैं",
         "recentHosts": "हाल के होस्ट",
@@ -3390,19 +3504,24 @@
         "logs": "लॉग",
         "latestLinesFromThisRun": "बग रिपोर्ट के लिए इस रन की नवीनतम पंक्तियाँ",
         "pushNotifications": "पुश नोटिफिकेशन",
-        "pushNotificationsDescription": "इस फ़ोन पर आपके सर्वरों से अलर्ट"
+        "pushNotificationsDescription": "इस फ़ोन पर आपके सर्वरों से अलर्ट",
+        "keepScreenOn": "स्क्रीन को चालू रखें",
+        "keepScreenOnDescription": "जब तक एक सेशन खुला है। इससे अधिक बैटरी खपत होती है",
+        "outsideTheApp": "ऐप के बाहर",
+        "outsideTheAppHint": "लाइव एक्टिविटी, खोज और शॉर्टकट",
+        "webApp": "वेब ऐप",
+        "webAppHint": "उपयोगकर्ता, अलर्ट नियम, प्लगइन और सर्वर सेटिंग्स"
       },
       "sections": {
         "accountsAndSync": "खाते और सिंक",
         "thisDeviceLinkedServersAnd": "यह डिवाइस, लिंक किए गए सर्वर और सिंक क्या होता है",
-        "appearance": "दिखावट",
         "themeAccentTextSizeAnd": "भाषा, थीम, एक्सेंट, टेक्स्ट साइज़ और घनत्व",
         "terminal": "टर्मिनल",
         "fontColorsAndBackgroundSessions": "फ़ॉन्ट, रंग और बैकग्राउंड सेशन्स",
         "keyboard": "कीबोर्ड",
         "keyRowsAndShortcuts": "की रो और शॉर्टकट",
         "security": "सुरक्षा",
-        "appLockFaceIdAnd": "ऐप लॉक, फेस आईडी और पिन",
+        "appLockFaceIdAnd": "ऐप लॉक, Face ID और PIN",
         "notifications": "सूचनाएं",
         "alertsFromYourServer": "आपके सर्वर से अलर्ट",
         "privacyAndUsageStatistics": "गोपनीयता और उपयोग सांख्यिकी",
@@ -3412,10 +3531,16 @@
         "backupAndData": "बैकअप और डेटा",
         "backUpRestoreImportAnd": "बैकअप, रीस्टोर, इम्पोर्ट और एक्सपोर्ट",
         "aboutAndLogs": "बारे में और लॉग",
-        "versionAndLogsForBug": "संस्करण और बग रिपोर्ट के लिए लॉग"
+        "versionAndLogsForBug": "संस्करण और बग रिपोर्ट के लिए लॉग",
+        "look": "दिखावट"
+      },
+      "cards": {
+        "server": "सर्वर",
+        "theme": "थीम",
+        "textAndLayout": "पाठ और लेआउट",
+        "usage": "उपयोग सांख्यिकी"
       }
     },
-    "settings": "सेटिंग्स",
     "searchSettings": "सेटिंग्स खोजें",
     "noSettingsMatch": "कोई सेटिंग्स मेल नहीं खातीं।",
     "termixMobileV": "Termix Mobile v{{appVersion}}",
@@ -3430,7 +3555,6 @@
       "failedToSaveSnippet": "स्निपेट सेव करने में विफल",
       "snippetDeleted": "स्निपेट हटाया गया",
       "failedToDeleteSnippet": "स्निपेट हटाने में विफल",
-      "folderNameIsRequired": "फ़ोल्डर का नाम आवश्यक है",
       "folderCreated": "फ़ोल्डर बनाया गया",
       "failedToCreateFolder": "फ़ोल्डर बनाने में विफल",
       "folderDeleted": "फ़ोल्डर हटाया गया",
@@ -3440,9 +3564,7 @@
       "failedToSaveOrder": "क्रम सेव करने में विफल",
       "moveUp": "ऊपर ले जाएं",
       "moveDown": "नीचे ले जाएं",
-      "runOnHosts": "होस्ट पर {{name}} चलाएं",
       "copy": "{{name}} कॉपी करें",
-      "delete": "{{name}} हटाएं",
       "renameFolder": "फ़ोल्डर का नाम बदलें",
       "deleteFolder": "फ़ोल्डर हटाएं",
       "noSnippetsInThisFolder": "इस फ़ोल्डर में कोई स्निपेट नहीं",
@@ -3450,7 +3572,6 @@
       "importAndExport": "इम्पोर्ट और एक्सपोर्ट",
       "folder": "फ़ोल्डर",
       "new": "नया",
-      "loading": "लोड हो रहा है…",
       "couldNotLoadSnippets": "स्निपेट लोड नहीं हो सके",
       "checkTheConnectionToYour": "अपने सर्वर से कनेक्शन की जांच करें और पुनः प्रयास करें।",
       "tryAgain": "पुनः प्रयास करें",
@@ -3470,7 +3591,6 @@
       "descriptionOptional": "विवरण (वैकल्पिक)",
       "shortDescription": "संक्षिप्त विवरण",
       "folderOptional": "फ़ोल्डर (वैकल्पिक)",
-      "selectFolder": "फ़ोल्डर चुनें",
       "noFolder": "कोई फ़ोल्डर नहीं",
       "targetHostsOptional": "लक्ष्य होस्ट (वैकल्पिक)",
       "none": "कोई नहीं",
@@ -3485,11 +3605,13 @@
       "deleteThisCannotBeUndone": "\"{{name}}\" हटाएं? इसे वापस नहीं किया जा सकता।",
       "renameFolder2": "फ़ोल्डर का नाम बदलें",
       "rename": "नाम बदलें",
-      "folderName": "फ़ोल्डर का नाम",
       "eGSystem": "उदा. सिस्टम",
       "newFolder": "नया फ़ोल्डर",
       "deleteFolder2": "फ़ोल्डर हटाएं",
-      "deleteSnippetsInThisFolder": "\"{{name}}\" हटाएं? इस फ़ोल्डर में मौजूद स्निपेट अश्रेणीबद्ध हो जाएंगे।"
+      "deleteSnippetsInThisFolder": "\"{{name}}\" हटाएं? इस फ़ोल्डर में मौजूद स्निपेट अश्रेणीबद्ध हो जाएंगे।",
+      "details": "विवरण",
+      "description": "विवरण",
+      "pickASnippet": "एक स्निपेट चुनें"
     },
     "sync": {
       "notYet": "अभी तक नहीं",
@@ -3505,7 +3627,7 @@
       "syncNow": "अभी सिंक करें",
       "fix": "ठीक करें",
       "thisServerReadsLiveAnd": "यह सर्वर लाइव पढ़ता है और {{deviceWord}} पर कोई कॉपी नहीं रखता।",
-      "turnOnTheSyncPlugin": "सर्वर के प्लगइन पेज पर सिंक प्लगइन चालू करें, फिर इस {{deviceWord}} पर एक कॉपी रखने के लिए यहाँ फिर से साइन इन करें।",
+      "turnOnTheSyncPlugin": "सर्वर पर सिंक चालू करें, फिर इस {{deviceWord}} पर एक कॉपी रखने के लिए यहाँ फिर से साइन इन करें।",
       "whatSyncs": "क्या सिंक होता है",
       "turnedOffThatDataStays": "बंद कर दिया गया है, वह डेटा केवल इस {{deviceWord}} पर रहता है।",
       "conflicts": "संघर्ष",
@@ -3515,16 +3637,14 @@
       "notSavedOnTheServer": "सर्वर पर सहेजा नहीं गया",
       "theServerRefusedTheseChanges": "सर्वर ने इन परिवर्तनों को अस्वीकार कर दिया। वे इस {{deviceWord}} पर रहेंगे।",
       "tryAgain": "फिर से कोशिश करें",
-      "proxy": "प्रॉक्सी",
-      "onlyNeededWhenAReverse": "केवल तभी आवश्यक जब सर्वर के सामने एक रिवर्स प्रॉक्सी हो।",
-      "unlink": "अनलिंक करें",
       "unlinkThisServer": "इस सर्वर को अनलिंक करें",
       "minAgo": "{{value}} मिनट पहले",
       "signedOut": "साइन आउट किया गया",
       "waitingToSync": "सिंक होने का इंतज़ार",
       "synced": "सिंक हो गया",
       "syncing": "सिंक हो रहा है",
-      "offline": "ऑफ़लाइन"
+      "offline": "ऑफ़लाइन",
+      "hoursAgo": "{{value}} घंटे पहले"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3551,7 +3671,6 @@
         "brightWhite": "चमकदार सफ़ेद",
         "customTheme": "कस्टम थीम",
         "colorsAsHexLike1e1e2e": "रंग हेक्स में, जैसे #1e1e2e।",
-        "cancel": "रद्द करें",
         "save": "सहेजें",
         "isNotAHexColor": "{{label}} हेक्स रंग नहीं है"
       }
@@ -3570,9 +3689,8 @@
       "theme": "थीम",
       "custom": "कस्टम",
       "font": "फ़ॉन्ट",
-      "active": "सक्रिय",
       "sizeAndSpacing": "आकार और स्पेसिंग",
-      "pinchTheTerminalToChange": "आकार बदलने के लिए टर्मिनल को पिंच करें। आपके {{deviceWord}} सेटिंग्स में बड़ा टेक्स्ट इसे और बड़ा कर देता है।",
+      "pinchTheTerminalToChange": "आकार बदलने के लिए टर्मिनल को पिंच करें। आपके {{deviceWord}} सेटिंग्स में बड़ा टेक्स्ट इसे और बड़ा बना देता है।",
       "custom2": "कस्टम {{fontSize}}",
       "lineHeight": "लाइन हाइट",
       "letterSpacing": "अक्षरों के बीच की दूरी",
@@ -3596,12 +3714,11 @@
       "resetToDefault": "डिफ़ॉल्ट पर रीसेट करें",
       "fontSize": "फ़ॉन्ट का आकार",
       "aSizeFromTo": "{{MIN_FONT_SIZE}} से {{MAX_FONT_SIZE}} तक का आकार।",
-      "cancel": "रद्द करें",
       "apply": "लागू करें",
       "resetTerminalSettings": "टर्मिनल सेटिंग्स रीसेट करें?",
       "themeFontSizeCursorBell": "थीम, फ़ॉन्ट, आकार, कर्सर, बेल और बाकी सब डिफ़ॉल्ट पर वापस चले जाएंगे।",
       "reset": "रीसेट",
-      "followsAppTheme": "ऐप थीम का पालन करता है"
+      "followsAppTheme": "ऐप थीम"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "2FA सेटअप शुरू करने में विफल",
@@ -3613,7 +3730,6 @@
       "secretCopied": "गुप्त कोड कॉपी किया गया",
       "backupCodesCopied": "बैकअप कोड कॉपी किए गए",
       "twoFactorAuthentication": "दो-कारक प्रमाणीकरण",
-      "loading": "लोड हो रहा है…",
       "scanThisQrCodeWith": "अपने ऑथेंटिकेटर ऐप (Google Authenticator, Authy, आदि) से इस QR कोड को स्कैन करें, फिर पुष्टि करने के लिए 6-अंकों का कोड दर्ज करें।",
       "verifyAmpEnable": "सत्यापित करें और सक्षम करें",
       "cancel": "रद्द करें",
@@ -3632,7 +3748,10 @@
       "disable": "अक्षम करें",
       "yourPassword": "आपका पासवर्ड",
       "n2faIsEnabled": "2FA सक्षम है",
-      "n2faIsNotEnabled": "2FA सक्षम नहीं है"
+      "n2faIsNotEnabled": "2FA सक्षम नहीं है",
+      "code": "कोड",
+      "copySecret": "गुप्त कोड कॉपी करें",
+      "couldNotLoad": "दो-कारक प्रमाणीकरण की जांच नहीं हो सकी"
     },
     "language": {
       "label": "भाषा",
@@ -3657,20 +3776,15 @@
       "uploadsStillGoing_other": "{{count}} अपलोड अभी भी चल रहे हैं। बाहर जाने पर ये रुक जाएंगे।",
       "filesSize_one": "{{count}} फ़ाइल | {{size}}",
       "filesSize_other": "{{count}} फ़ाइलें | {{size}}",
-      "readingWhatWasShared": "शेयर की गई सामग्री पढ़ रहे हैं"
+      "readingWhatWasShared": "शेयर की गई सामग्री पढ़ रहे हैं",
+      "andMore": "और {{count}} और"
     }
   },
   "shell": {
     "appHeader": {
-      "error": "त्रुटि",
-      "worksWithoutAServer": "सर्वर के बिना काम करता है",
       "accountSwitch": "खाता {{account}}, बदलें",
-      "search": "खोजें",
       "notificationsUnread": "सूचनाएं, {{unread}} अनपढ़",
-      "notifications": "सूचनाएं",
-      "signedIn": "साइन इन किया गया",
-      "signedOut": "साइन आउट किया गया",
-      "copyOnThis": "इस {{deviceWord}} पर कॉपी करें"
+      "notifications": "सूचनाएं"
     },
     "bottomBar": {
       "home": "होम",
@@ -3680,15 +3794,51 @@
       "settings": "सेटिंग्स",
       "open": "{{label}}, {{count}} खुले"
     },
-    "sideBar": {
-      "open": "{{label}}, {{count}} खुले"
+    "search": "कुछ भी खोजें",
+    "sidebar": {
+      "pages": "पेज",
+      "pinnedPages": "पिन किए गए पेज",
+      "allHosts": "सभी होस्ट",
+      "addHost": "होस्ट जोड़ें",
+      "noFolder": "कोई फ़ोल्डर नहीं",
+      "hide": "साइडबार छिपाएं",
+      "show": "साइडबार दिखाएं",
+      "close": "{{title}} बंद करें",
+      "hideUnder": "{{host}} के नीचे होस्ट छिपाएं",
+      "showUnder": "{{host}} के नीचे होस्ट दिखाएं",
+      "online": "ऑनलाइन",
+      "offline": "ऑफ़लाइन",
+      "unknown": "जांच नहीं की गई"
+    },
+    "status": {
+      "idle": "अभी तक कनेक्ट नहीं हुआ",
+      "connecting": "कनेक्ट हो रहा है",
+      "connected": "कनेक्ट हुआ",
+      "connectedDelay": "कनेक्ट हुआ, {{ms}} ms",
+      "reconnecting": "पुनः कनेक्ट हो रहा है",
+      "offline": "ऑफ़लाइन",
+      "failed": "विफल",
+      "closed": "बंद",
+      "files_one": "{{count}} फ़ाइल",
+      "files_other": "{{count}} फ़ाइलें",
+      "transfersFailed_one": "{{count}} ट्रांसफ़र विफल",
+      "transfersFailed_other": "{{count}} ट्रांसफ़र विफल",
+      "connections_one": "{{count}} कनेक्ट",
+      "connections_other": "{{count}} कनेक्ट",
+      "tunnels_one": "{{count}} टनल चालू",
+      "tunnels_other": "{{count}} टनलें चालू",
+      "disconnect": "{{name}} से डिस्कनेक्ट करें",
+      "stopTunnel": "{{name}} पर टनल बंद करें",
+      "stopTransfers": "{{name}} पर ट्रांसफ़र रोकें",
+      "clearFailed": "विफल ट्रांसफ़र साफ़ करें",
+      "copyAddress": "पता कॉपी करें",
+      "disconnectHost": "डिस्कनेक्ट करें"
     }
   },
   "tools": {
     "hostPicker": {
       "pickAHost": "एक होस्ट चुनें",
       "searchHosts": "होस्ट खोजें",
-      "clearSearch": "खोज साफ़ करें",
       "noHostsMatch": "कोई होस्ट मेल नहीं खाता",
       "noHostsCanUseThis": "कोई होस्ट इसका उपयोग नहीं कर सकता",
       "turnItOnForA": "होस्ट एडिटर में किसी होस्ट के लिए इसे चालू करें।"
@@ -3696,9 +3846,18 @@
     "noToolsHereYet": "अभी तक यहाँ कोई उपकरण नहीं",
     "onAHost": "एक होस्ट पर",
     "saved": "सहेजा गया",
-    "fromYourServer": "आपके सर्वर से"
+    "fromYourServer": "आपके सर्वर से",
+    "pinToSidebar": "साइडबार पर पिन करें",
+    "unpinFromSidebar": "साइडबार से अनपिन करें"
   },
   "ui": {
+    "longRows": {
+      "more_one": "{{count}} और दिखाएं",
+      "more_other": "{{count}} और दिखाएं"
+    },
+    "spinner": {
+      "loading": "लोड हो रहा है"
+    },
     "confirm": {
       "cancel": "रद्द करें",
       "delete": "हटाएं",
@@ -3706,9 +3865,6 @@
     },
     "contextMenu": {
       "closeMenu": "मेनू बंद करें"
-    },
-    "inlineView": {
-      "back": "वापस"
     },
     "listRow": {
       "moreActions": "अधिक क्रियाएं"
@@ -3721,10 +3877,30 @@
       "close": "बंद करें"
     },
     "promptSheet": {
-      "cancel": "रद्द करें"
+      "cancel": "रद्द करें",
+      "save": "सहेजें"
     },
     "sheet": {
       "close": "बंद करें"
+    },
+    "advanced": {
+      "title": "उन्नत"
+    },
+    "docsLink": {
+      "docs": "दस्तावेज़"
+    },
+    "input": {
+      "search": "खोजें",
+      "clear": "साफ़ करें",
+      "showPassword": "पासवर्ड दिखाएं",
+      "hidePassword": "पासवर्ड छुपाएं"
+    },
+    "select": {
+      "choose": "चुनें",
+      "noMatches": "कोई मेल नहीं मिला"
+    },
+    "viewHeader": {
+      "back": "वापस"
     }
   },
   "utils": {
@@ -3733,10 +3909,14 @@
       "thatPassphraseDoesnTOpen": "वह पासफ्रेज़ इस कुंजी को खोल नहीं पा रहा है।",
       "thisDoesnTLookLike": "यह प्राइवेट कुंजी जैसा नहीं लगता।",
       "loadedAndChangedItTo": "{{name}} लोड किया और इसे OpenSSH फ़ॉर्मेट में बदल दिया",
-      "loadedItNeedsItsPassphrase": "{{name}} लोड किया। कनेक्ट करने के लिए इसका पासफ्रेज़ चाहिए"
+      "loadedItNeedsItsPassphrase": "{{name}} लोड किया। कनेक्ट करने के लिए इसका पासफ्रेज़ चाहिए",
+      "loaded": "{{name}} लोड किया गया"
     },
     "ago": {
-      "justNow": "बस अभी"
+      "justNow": "बस अभी",
+      "minutesAgo": "{{value}} मिनट पहले",
+      "hoursAgo": "{{value}} घंटे पहले",
+      "daysAgo": "{{value}} दिन पहले"
     }
   },
   "widgets": {
@@ -3750,14 +3930,23 @@
       "loadingHosts": "होस्ट लोड हो रहे हैं…",
       "noHostsAvailable": "कोई होस्ट उपलब्ध नहीं",
       "addAHostInTermix": "अपने होम स्क्रीन से स्निपेट चलाने के लिए Termix में एक होस्ट जोड़ें।",
-      "lastUsed": "आखिरी बार उपयोग किया",
-      "failedToRunSnippet": "स्निपेट चलाने में विफल"
+      "lastUsed": "आखिरी बार उपयोग किया"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "वह स्निपेट अब मौजूद नहीं है।",
       "couldNotOpenThatSnippet": "वह स्निपेट खोला नहीं जा सका।",
       "thatHostNoLongerExists": "वह होस्ट अब मौजूद नहीं है।",
       "couldNotOpenThatHost": "उस होस्ट को नहीं खोला जा सका।"
+    },
+    "systemRequests": {
+      "title": "\"{{name}}\" चलाएं?",
+      "description": "एक शॉर्टकट इसे {{host}} पर चलाना चाहता है।",
+      "runOnce": "एक बार चलाएं",
+      "always": "हमेशा यह स्निपेट चलाएं",
+      "alwaysHint": "कमांड बदलने तक शॉर्टकट फिर से नहीं पूछेंगे। सेटिंग्स, देखें में इसे वापस लें।",
+      "dontRun": "न चलाएं",
+      "notAllowed": "इसे चलाने की अनुमति नहीं थी।",
+      "asksForValues": "यह स्निपेट मानों के लिए पूछता है। इसके बजाय इसे Termix में चलाएं।"
     }
   },
   "app": {
@@ -3863,12 +4052,51 @@
       "denied": "Termix के लिए नोटिफिकेशन बंद हैं। फ़ोन की सेटिंग्स में उन्हें चालू करें।",
       "openSettings": "सेटिंग्स खोलें",
       "outdated": "पुश नोटिफिकेशन के लिए इस सर्वर को Alerts 1.4.0 या नया वर्जन चाहिए। एडमिन से प्लगइन अपडेट करने के लिए कहें।",
-      "unavailable": "नोटिफिकेशन प्राप्त करने के लिए इस सर्वर में साइन इन करें और Alerts प्लगइन चालू करें।",
+      "unavailable": "सर्वर पर साइन इन करें और सुनिश्चित करें कि इसमें अलर्ट चालू हैं ताकि आप सूचनाएं प्राप्त कर सकें।",
       "error": "सर्वर तक नहीं पहुँच सका। Termix अगली बार ऐप खुलने पर पुनः प्रयास करेगा।",
       "notInThisBuild": "यह बिल्ड नोटिफिकेशन नहीं दिखा सकता।",
       "noServers": "यहाँ इसके अलर्ट प्राप्त करने के लिए एक सर्वर लिंक करें।",
       "pushHint": "अलर्ट Expo और Apple या Google के माध्यम से भेजे जाते हैं, उनके शीर्षक और पाठ के साथ। सर्वर पर Alerts नियमों में चुनें कि कौन से भेजे जाएं।",
       "pollHint": "इस बिल्ड में Google सेवाएं नहीं हैं, इसलिए Termix पृष्ठभूमि में नए अलर्ट के लिए जांचता है, लगभग हर 15 मिनट में।"
+    }
+  },
+  "sessionRecording": {
+    "title": "रिकॉर्डिंग",
+    "description": "अपने सर्वर से रिकॉर्ड किए गए सेशन्स देखें",
+    "types": {
+      "local": "स्थानीय टर्मिनल",
+      "serial": "सीरियल"
+    },
+    "list": {
+      "noHost": "कोई होस्ट नहीं",
+      "live": "लाइव",
+      "onHold": "रुका हुआ",
+      "hostNotOnServer": "यह होस्ट सर्वर पर नहीं है",
+      "retry": "फिर से कोशिश करें",
+      "noMatches": "कोई रिकॉर्डिंग मेल नहीं खाती",
+      "empty": "अभी तक कोई रिकॉर्डिंग नहीं",
+      "emptyHint": "वेब ऐप में होस्ट की सेटिंग्स में रिकॉर्डिंग चालू करें",
+      "search": "होस्ट, व्यक्ति या प्रकार खोजें",
+      "type": "प्रकार",
+      "anyType": "कोई भी प्रकार",
+      "started": "शुरू हुआ",
+      "anyTime": "कोई भी समय",
+      "lastDays_one": "पिछला दिन",
+      "lastDays_other": "पिछले {{count}} दिन",
+      "person": "व्यक्ति",
+      "everyone": "सभी",
+      "mine": "केवल मेरा",
+      "more": "और दिखाएं",
+      "loadFailed": "रिकॉर्डिंग लोड नहीं हो सकी"
+    },
+    "player": {
+      "loadFailed": "यह रिकॉर्डिंग लोड नहीं हो सकी",
+      "rustdesk": "RustDesk रिकॉर्डिंग फोन पर नहीं चल सकती। इसे वेब ऐप में देखें",
+      "position": "स्थिति",
+      "play": "चलाएं",
+      "pause": "विराम",
+      "speed": "गति {{value}}x",
+      "skipIdle": "निष्क्रिय छोड़ें"
     }
   }
 }

@@ -1,5 +1,5 @@
 import { View } from "react-native";
-import { Blocks } from "lucide-react-native";
+import { PackageIcon } from "@/ui/icons";
 import { Button, EmptyState } from "@/ui";
 import { t } from "@/i18n";
 
@@ -20,11 +20,11 @@ export function MissingTab({
     <View style={{ flex: 1, display: isVisible ? "flex" : "none" }}>
       <EmptyState
         className="flex-1"
-        icon={Blocks}
+        icon={PackageIcon}
         title={t("sessions.missingTab.thisIsTurnedOffOn")}
         hint={t("sessions.missingTab.comesBackHereWhenAn", { title })}
         action={
-          <Button size="sm" variant="muted" onPress={onClose}>
+          <Button variant="normal" onPress={onClose}>
             {t("sessions.missingTab.closeTab")}
           </Button>
         }

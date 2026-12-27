@@ -1,6 +1,7 @@
 import type { HostSession } from "@/core/transport/types";
 import {
   utf8Decode,
+  utf8Encode,
   type SshError,
   type SshFileEntry,
 } from "@/modules/termix-ssh";
@@ -79,6 +80,19 @@ export function looksBinary(bytes: Uint8Array): boolean {
   return false;
 }
 
+/**
+ * The text of a file, or null for one the editor can't write back as it was:
+ * binary, or not UTF-8. The server answers the same way.
+ */
+function readable(bytes: Uint8Array): string | null {
+  if (looksBinary(bytes)) return null;
+  const text = utf8Decode(bytes);
+  const back = utf8Encode(text);
+  const same =
+    back.length === bytes.length && back.every((b, i) => b === bytes[i]);
+  return same ? text : null;
+}
+
 const reopenable = (error: unknown) => {
   const kind = (error as SshError | undefined)?.kind;
   return kind === "disconnected" || kind === "channel";
@@ -96,25 +110,42 @@ export function createSftpBackend(
   const users = new Map<number, string>();
   const groups = new Map<number, string>();
 
+  let closed = false;
+  let calls = 0;
+
+  /** Closes this session, unless another call already replaced it. */
+  const drop = (stale: Promise<HostSession> | null) => {
+    if (!stale || current !== stale) return;
+    current = null;
+    stale.then((s) => s.close()).catch(() => {});
+  };
+
   const session = () => {
     if (!current) {
-      current = open();
-      current.catch(() => {
-        current = null;
-      });
+      const opening = open();
+      current = opening;
+      opening.catch(() => drop(opening));
     }
     return current;
   };
 
   async function run<T>(fn: (s: HostSession) => Promise<T>): Promise<T> {
-    const s = await session();
+    calls++;
     try {
-      return await fn(s);
-    } catch (error) {
-      if (!reopenable(error)) throw error;
-      void s.close();
-      current = null;
-      return fn(await session());
+      const opened = session();
+      try {
+        return await fn(await opened);
+      } catch (error) {
+        if (!reopenable(error)) throw error;
+        drop(opened);
+        // The tab closed under this call, so it does not log in again.
+        if (closed) throw error;
+        return await fn(await session());
+      }
+    } finally {
+      calls--;
+      // Removing a cancelled upload still runs after close, on its own login.
+      if (closed && !calls) drop(current);
     }
   }
 
@@ -310,7 +341,7 @@ export function createSftpBackend(
     async readText(path, maxBytes) {
       const size = (await run((s) => s.sftp.stat(path))).size;
       const bytes = await run((s) => s.sftp.readFile(path, maxBytes));
-      return { text: looksBinary(bytes) ? null : utf8Decode(bytes), size };
+      return { text: readable(bytes), size };
     },
 
     writeText: (path, text) => run((s) => s.sftp.writeFile(path, text)),
@@ -345,9 +376,8 @@ export function createSftpBackend(
     },
 
     close() {
-      const s = current;
-      current = null;
-      void s?.then((session) => session.close()).catch(() => {});
+      closed = true;
+      drop(current);
     },
   };
   return backend;

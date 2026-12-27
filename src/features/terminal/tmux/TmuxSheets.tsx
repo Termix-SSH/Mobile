@@ -1,4 +1,4 @@
-import { Layers, Plus, SquareTerminal } from "lucide-react-native";
+import { StackIcon, PlusIcon, TerminalIcon } from "@/ui/icons";
 import { Sheet, SheetRow } from "@/ui";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import type { TmuxWindow } from "./tmux";
@@ -41,7 +41,7 @@ export function sessionDetail(s: PickSession): string {
     .join(" | ");
 }
 
-/** Which tmux session to open, when the host has more than one. */
+/** Which tmux session to open, when there is a choice to make. */
 export function TmuxPickerSheet({
   sessions,
   allowPlain,
@@ -64,20 +64,20 @@ export function TmuxPickerSheet({
       {(sessions ?? []).map((s) => (
         <SheetRow
           key={s.name}
-          icon={<Layers size={16} color={color("foreground")} />}
+          icon={<StackIcon color={color("fg-dim")} />}
           label={s.name}
           description={sessionDetail(s)}
           onPress={() => onPick(s.name)}
         />
       ))}
       <SheetRow
-        icon={<Plus size={16} color={color("foreground")} />}
+        icon={<PlusIcon color={color("fg-dim")} />}
         label={t("terminal.tmux.tmuxSheets.newSession")}
         onPress={() => onPick("")}
       />
       {allowPlain ? (
         <SheetRow
-          icon={<SquareTerminal size={16} color={color("foreground")} />}
+          icon={<TerminalIcon color={color("fg-dim")} />}
           label={t("terminal.tmux.tmuxSheets.plainShell")}
           onPress={() => onPick(null)}
         />
@@ -116,7 +116,7 @@ export function TmuxWindowsSheet({
         />
       ))}
       <SheetRow
-        icon={<Plus size={16} color={color("foreground")} />}
+        icon={<PlusIcon color={color("fg-dim")} />}
         label={t("terminal.tmux.tmuxSheets.newWindow")}
         onPress={onNew}
       />

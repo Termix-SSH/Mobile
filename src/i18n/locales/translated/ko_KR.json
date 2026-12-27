@@ -10,27 +10,27 @@
     "lockScreen": {
       "cancel": "취소",
       "tooManyTriesWaitSeconds": "시도 횟수가 너무 많습니다. {{value}}초 기다려 주세요",
-      "termixLocked": "Termix 잠금",
+      "termixLocked": "Termix이(가) 잠겨 있습니다",
       "enterYourPinToContinue": "계속하려면 PIN을 입력하세요"
     }
   },
   "constants": {
     "theme": {
-      "orange": "오렌지",
-      "blue": "블루",
-      "green": "그린",
-      "purple": "퍼플",
-      "pink": "핑크",
-      "cyan": "시안",
-      "red": "레드",
-      "yellow": "옐로우",
-      "teal": "틸",
-      "indigo": "인디고",
-      "rose": "로즈",
-      "lime": "라임",
       "system": "시스템",
       "light": "라이트",
-      "dark": "다크"
+      "dark": "다크",
+      "midnight": "자정",
+      "black": "검정",
+      "githubDark": "GitHub 다크",
+      "githubLight": "GitHub 라이트",
+      "gruvboxLight": "Gruvbox 라이트",
+      "solarizedLight": "Solarized 라이트",
+      "highContrastDark": "고대비 다크",
+      "highContrastLight": "고대비 라이트",
+      "colorblindDark": "색맹 다크",
+      "colorblindLight": "색맹 라이트",
+      "originalDark": "기본 다크",
+      "originalLight": "기본 라이트"
     }
   },
   "contexts": {
@@ -90,7 +90,9 @@
       "eachServerKeepsItsOwn": "각 서버는 이 {{deviceWord}}에서 자체 호스트, 자격 증명 및 설정을 유지합니다.",
       "signedIn": "로그인됨",
       "signedOut": "로그아웃됨",
-      "syncedCopy": "동기화된 복사본"
+      "syncedCopy": "동기화된 복사본",
+      "syncing": "동기화 중",
+      "offline": "오프라인"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "핀을 저장할 수 없습니다",
@@ -114,7 +116,9 @@
       "issuedBy": "발급자: {{issuer}}",
       "validUntil": "유효 기간: {{value}}",
       "checkThatThisKeyMatches": "고정하기 전에 이 키가 서버의 키와 일치하는지 확인하세요.",
-      "pasteTheBase64Sha256Of": "openssl이 출력하는 것처럼 서버 공개 키의 base64 sha256을 붙여넣으세요."
+      "pasteTheBase64Sha256Of": "openssl이 출력하는 것처럼 서버 공개 키의 base64 sha256을 붙여넣으세요.",
+      "key": "키: {{pin}}",
+      "selfSigned": "자가 서명"
     },
     "proxySettings": {
       "proxySettingsSaved": "프록시 설정이 저장되었습니다",
@@ -179,7 +183,8 @@
     },
     "savedLogin": {
       "signInToTermix": "Termix에 로그인",
-      "faceUnlock": "얼굴 인식 잠금 해제"
+      "faceUnlock": "얼굴 인식 잠금 해제",
+      "fingerprint": "지문"
     }
   },
   "api": {
@@ -202,7 +207,6 @@
       "conflictTheResourceAlreadyExists": "충돌 발생. 리소스가 이미 존재하거나 사용 중입니다.",
       "validationErrorPleaseCheckYour": "검증 오류. 입력 내용을 확인하고 다시 시도해 주세요.",
       "serverErrorOccurredPleaseTry": "서버 오류가 발생했습니다. 나중에 다시 시도해 주세요.",
-      "sslCertificateVerificationFailed": "SSL 인증서 검증에 실패했습니다.",
       "networkErrorPleaseCheckYour": "네트워크 오류. 연결 상태를 확인하고 다시 시도해 주세요.",
       "failedTo": "{{operation}} 작업 실패",
       "unknownError": "알 수 없는 오류",
@@ -232,6 +236,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "이 서버가 고정된 키를 표시하지 않았으므로 페이지가 열리지 않았습니다."
+    },
+    "sendFile": {
+      "tooBigForThisServer": "이 {{deviceWord}}에서 클라이언트 인증서 또는 고정 키가 있는 서버로는 {{size}}MB가 넘는 파일을 보낼 수 없습니다."
     }
   },
   "data": {
@@ -290,6 +297,14 @@
       "needsRootForThis": "{{hostName}}에서 이 작업을 수행하려면 root 권한이 필요합니다.",
       "itIsKeptUntilYou": "앱을 닫을 때까지 유지됩니다."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "키 암호구문",
+      "passphrase": "암호구문",
+      "unlock": "잠금 해제",
+      "thatPassphraseWasWrong": "잘못된 암호구문입니다.",
+      "theKeyForIsLocked": "{{hostName}}의 SSH 키가 잠겨 있습니다.",
+      "itIsKeptUntilYou": "암호구문은 앱을 닫을 때까지 유지되며 저장되지 않습니다."
+    },
     "run": {
       "theHostTookTooLong": "호스트 응답 시간이 너무 깁니다.",
       "connectionLost": "연결이 끊겼습니다."
@@ -306,6 +321,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "기능 {{id}}은(는) 이미 등록되어 있습니다."
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "서버를 통해 연결 중",
+      "theCanTDoIt": "{{title}}은(는) {{deviceWord}}가 아닌 서버에서만 작동합니다."
     }
   },
   "core": {
@@ -317,7 +336,7 @@
       "port": "포트",
       "thePortAfterTheAddress": "주소 뒤의 포트",
       "hostIcon": "호스트 아이콘",
-      "theIconSetOnThe": "호스트에 설정된 아이콘",
+      "theIconSetOnThe": "호스트에 설정된 아이콘 또는 OS 로고",
       "pinIcon": "고정 아이콘",
       "marksPinnedHosts": "고정된 호스트 표시",
       "sharedBadge": "공유 배지",
@@ -329,7 +348,7 @@
       "cpuAndRam": "CPU 및 RAM",
       "liveUsageBarsOnOnline": "온라인 호스트의 실시간 사용량 표시줄",
       "statusColors": "상태 색상",
-      "greenBarWhenOnlineRed": "온라인 시 녹색, 오프라인 시 빨간색 표시줄"
+      "greenBarWhenOnlineRed": "온라인 시 녹색 점, 오프라인 시 빨간색 점"
     },
     "uiPrefs": {
       "small": "작게",
@@ -376,45 +395,10 @@
       "theAppDoesNotLet": "앱에서 플러그인이 이 경로를 사용하지 못하도록 합니다.",
       "thisBuildCanTReach": "이 빌드는 이 서버에 안전하게 연결할 수 없습니다."
     },
-    "support": {
-      "needsANewerVersionOf": "앱의 더 새로운 버전 필요",
-      "updateThePluginOnThe": "서버에서 플러그인 업데이트",
-      "theAppHasItsOwn": "앱 자체 스타일 사용",
-      "notInTheAppYet": "앱에 아직 없음",
-      "linkAServerToUse": "서버를 연결하여 사용",
-      "opensInTheAppFrom": "서버에서 앱으로 열림",
-      "runsOnTheServer": "서버에서 실행",
-      "throughTheServer": "서버를 통해",
-      "inTheApp": "앱 내부",
-      "webView": "웹 뷰",
-      "onTheServer": "서버에서",
-      "appLook": "앱 스타일",
-      "notInTheApp": "앱에 없음",
-      "safeMode": "안전 모드",
-      "notRunning": "실행 중 아님",
-      "notInstalled": "설치되지 않음",
-      "notOnThisServer": "이 서버에 없음",
-      "thePluginIsNotInstalled": "이 서버에 플러그인이 설치되어 있지 않습니다.",
-      "turnedOffOnTheServer": "서버에서 꺼짐",
-      "itOpensHereAgainWhen": "관리자가 켤 때 여기서 다시 열립니다.",
-      "notRunningOnTheServer": "서버에서 실행 중 아님",
-      "theServerIsInSafe": "서버가 안전 모드이므로 스타일 플러그인만 실행됩니다.",
-      "thePluginDidNotStart": "플러그인이 시작되지 않았습니다. 관리자가 플러그인에서 확인할 수 있습니다.",
-      "thisPluginIsNotAvailable": "이 플러그인은 사용할 수 없습니다",
-      "itIsNotMadeFor": "앱용으로 제작되지 않았습니다.",
-      "offOnThisServer": "이 서버에서 꺼짐",
-      "notRunningOnThisServer": "이 서버에서 실행 중 아님",
-      "notOnThisServer2": "이 서버에 없음",
-      "notInTheAppYet2": "앱에 아직 없음 | 이 서버에서",
-      "worksOnThis": "이 {{deviceWord}}에서 작동",
-      "andServer": "{{DeviceWord}} 및 서버",
-      "deviceOnly": "{{DeviceWord}} 전용 | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "다시 로드"
     },
     "pluginSettings": {
-      "loading": "설정 로드 중",
       "forEveryone": "서버의 모든 사용자용",
       "justForYou": "나만 사용",
       "couldNotSave": "설정을 저장할 수 없습니다",
@@ -422,6 +406,23 @@
       "notANumber": "숫자가 아닙니다",
       "atLeast": "{{min}} 이상이어야 합니다",
       "atMost": "{{max}} 이하여야 합니다"
+    },
+    "list": {
+      "on": "켜짐",
+      "off": "꺼짐",
+      "safeMode": "안전 모드",
+      "notRunning": "실행 중 아님",
+      "notOnThisServer": "이 서버에 없음",
+      "thePluginIsNotInstalled": "이 서버에 플러그인이 설치되지 않았습니다.",
+      "turnedOffOnTheServer": "서버에서 꺼짐",
+      "itOpensHereAgainWhen": "관리자가 켤 때 여기에서 다시 열립니다.",
+      "notRunningOnTheServer": "서버에서 실행 중 아님",
+      "theServerIsInSafe": "서버가 안전 모드이므로 플러그인이 실행되지 않습니다.",
+      "thePluginDidNotStart": "플러그기가 시작되지 않았습니다. 관리자는 플러그인에서 확인할 수 있습니다.",
+      "needsAnUpdate": "서버에서 업데이트 필요",
+      "needsANewerApp": "앱의 최신 버전 필요",
+      "nothingToOpen": "여기에서 열 수 있는 항목 없음",
+      "itHasNoPageFor": "이 플러그인에는 앱용 페이지가 없습니다."
     }
   },
   "sessions": {
@@ -437,12 +438,14 @@
       "connected": "연결됨",
       "reconnecting": "재연결 중",
       "failed": "실패",
-      "closed": "닫힘"
+      "closed": "닫힘",
+      "transfersRunning_other": "{{count}}개 전송 중"
     },
     "companionPane": {
       "resizeThePanel": "{{title}} 패널 크기 조정"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "이 탭의 호스트를 로드할 수 없습니다. 다시 시도하세요.",
       "close": "닫기",
       "closeAllTabs": "{{count}}개 탭 모두 닫으시겠습니까?",
       "everySessionEnds": "모든 세션이 종료됩니다.",
@@ -458,14 +461,12 @@
     },
     "missingTab": {
       "thisIsTurnedOffOn": "서버에서 이 기능이 꺼져 있습니다",
-      "comesBackHereWhenAn": "관리자가 플러그인을 다시 켤 때 {{title}}이(가) 여기에 다시 표시됩니다.",
+      "comesBackHereWhenAn": "{{title}}은(는) 관리자가 다시 활성화하면 여기에 표시됩니다.",
       "closeTab": "탭 닫기"
     },
     "navigation": {
       "tabBar": {
         "connections": "연결",
-        "hideHostList": "호스트 목록 숨기기",
-        "showHostList": "호스트 목록 표시",
         "backToHosts": "호스트 목록으로 돌아가기",
         "showKeyboard": "키보드 표시",
         "hideKeyboard": "키보드 숨기기",
@@ -502,7 +503,6 @@
       "renameTab": "탭 이름 바꾸기",
       "leaveItEmptyToUse": "호스트 이름을 사용하려면 비워 두세요."
     },
-    "resizeHostList": "호스트 목록 크기 조정",
     "resizeSplitView": "분할 뷰 크기 조정",
     "connections": "연결",
     "shared": {
@@ -512,18 +512,19 @@
         "cancel": "취소",
         "verify": "확인",
         "codeExpiresInSGet": "코드는 {{totpCountdown}}초 후 만료됩니다. 새 코드를 받으세요.",
-        "warpgateAuthentication": "Warpgate 인증",
+        "warpgateAuthentication": "Warpgate 로그인",
         "confirmTheWarpgateAuthenticationUrl": "Warpgate 인증 URL과 보안 키를 확인하세요.",
         "authenticate": "인증",
         "warpgateUrl": "Warpgate URL",
         "securityKeyOptional": "보안 키(선택 사항)",
-        "authenticationRequired": "인증 필요",
+        "authenticationRequired": "로그인 필요",
         "thisHostNeedsCredentialsTo": "이 호스트에 연결하려면 자격 증명이 필요합니다.",
         "connect": "연결",
         "password": "비밀번호",
         "sshKey": "SSH 키",
         "pastePrivateKey": "개인 키 붙여넣기",
-        "keyPassphraseOptional": "키 암호구문 (선택사항)"
+        "keyPassphraseOptional": "키 암호구문 (선택사항)",
+        "secondsLeft": "{{totpCountdown}}초 남음"
       },
       "connectionError": {
         "tryAgain": "다시 시도",
@@ -561,6 +562,14 @@
         "warpgateAuthenticationFailed": "Warpgate 인증 실패",
         "authenticationCancelled": "인증 취소됨"
       }
+    },
+    "sideList": {
+      "title": "스니펫 및 기록"
+    },
+    "liveActivity": {
+      "session": "세션",
+      "transfers_other": "{{count}}개 전송 중",
+      "paused": "일시 정지됨. Termix를 열어 계속하세요."
     }
   },
   "shortcuts": {
@@ -618,7 +627,7 @@
       "notATermixServer": "Termix 서버가 아님",
       "theAddressDoesNotAnswer": "이 주소는 Termix 서버처럼 응답하지 않습니다.",
       "syncIsOff": "동기화 꺼짐",
-      "theSyncPluginIsOff": "이 서버에서 동기화 플러그인이 꺼져 있습니다. 관리자에게 플러그인에서 이를 켜도록 요청하세요.",
+      "theSyncPluginIsOff": "이 서버에서 동기화가 꺼져 있습니다. 관리자에게 활성화해 달라고 요청하세요.",
       "differentUser": "다른 사용자",
       "youSignedInAsA": "이 서버 계정에 속하지 않은 다른 사용자로 로그인했습니다.",
       "syncStopped": "동기화 중지됨",
@@ -643,7 +652,7 @@
       "signedOut": "로그아웃됨",
       "theProxyAskedForIts": "프록시가 비밀번호를 요청했습니다.",
       "theProxyWantsYouTo": "프록시가 로그인을 요청합니다.",
-      "theSyncPluginIsOff": "이 서버에서 동기화 플러그인이 꺼져 있습니다.",
+      "theSyncPluginIsOff": "이 서버에서 동기화가 꺼져 있습니다.",
       "serverError": "서버 오류 {{status}}"
     },
     "manager": {
@@ -692,7 +701,8 @@
       "typedInputIsOver64": "입력 내용이 64KB를 초과하여 가장 오래된 부분이 삭제되었습니다.",
       "appInTheBackground": "앱이 백그라운드에서 실행 중",
       "appInTheForeground": "앱이 포그라운드에서 실행 중",
-      "thisConnectionCanTRun": "이 연결에서는 명령어를 실행할 수 없습니다."
+      "thisConnectionCanTRun": "이 연결에서는 명령어를 실행할 수 없습니다.",
+      "theServerSignsIn": "{{title}}은(는) Termix 서버를 통해서만 작동하므로 이 연결을 생성합니다"
     },
     "errors": {
       "checkTheAddressAndPort": "주소와 포트를 확인하고, 서버가 호스트에 도달할 수 있는지 확인하세요.",
@@ -724,15 +734,19 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "SSH 에이전트",
-        "thisHostSignsInWith": "이 호스트는 \"{{authType}}\"으로 로그인하며, Termix 서버가 필요합니다. 연결하려면 서버를 연결하세요.",
-        "thisHostUsesA1password": "이 호스트는 Secret Sources가 있는 Termix 서버가 필요한 1Password 참조를 사용합니다. 서버를 연결하고 이를 통해 호스트에 연결하세요.",
+        "thisHostSignsInWith": "이 호스트는 Termix 서버만 수행할 수 있는 로그인 방식을 사용합니다. 서버를 연결하고 이를 통해 호스트에 연결하세요.",
         "signInWithFirstOpen": "먼저 {{title}}에 로그인하세요. 이 호스트에 대한 터미널을 한 번 열었다가 다시 시도하세요.",
         "theSignInAndThe": "로그인과 인증서는 서버에 있습니다.",
         "theHasNoSshAgent": "{{deviceWord}}에 SSH 에이전트가 없습니다.",
-        "needsATermixServerBecause": "{{title}}은(는) {{why}} 때문에 Termix 서버가 필요합니다. 서버를 연결하고 이를 통해 호스트에 연결하세요."
+        "needsATermixServerBecause": "{{title}}은(는) {{why}} 때문에 Termix 서버가 필요합니다. 서버를 연결하고 이를 통해 호스트에 연결하세요.",
+        "sshCertificate": "SSH 인증서",
+        "thisSignIn": "이 로그인",
+        "aSecretManager": "비밀 관리 도구 로그인",
+        "thisHostUsesASecret": "이 호스트의 로그인 정보는 Termix 서버만 읽을 수 있는 비밀 관리 도구에 저장되어 있습니다. 서버를 연결하고 이를 통해 호스트에 연결하세요."
       },
       "chain": {
-        "aJumpHostOfThis": "이 호스트의 점프 호스트가 더 이상 존재하지 않습니다."
+        "aJumpHostOfThis": "이 호스트의 점프 호스트가 더 이상 존재하지 않습니다.",
+        "theHostDidNotAnswer": "호스트가 연결은 수락했지만 응답하지 않았습니다"
       },
       "localShell": {
         "theConnectionWasCut": "연결이 끊겼습니다.",
@@ -753,9 +767,16 @@
       },
       "thisBuildHasNoSsh": "이 빌드에는 SSH 엔진이 없습니다. 스토어 앱을 사용하거나 Termix 서버를 연결하여 연결하세요.",
       "theHostsOnThisAre": "이 {{deviceWord}}의 호스트가 아직 열리지 않았습니다.",
-      "thisServerSHostsAre": "이 서버의 호스트가 이 {{deviceWord}}에 없습니다. {{deviceWord}}에서 연결하려면 서버에서 동기화 플러그인을 켜세요.",
+      "thisServerSHostsAre": "이 서버의 호스트는 이 {{deviceWord}}에 없습니다. {{deviceWord}}에서 연결하려면 서버에서 동기화를 켜세요.",
       "resolve": {
-        "theSavedLoginIsNot": "이 호스트의 저장된 로그인이 이 {{deviceWord}}에 없으므로 서버에서만 로그인할 수 있습니다"
+        "theSavedLoginIsNot": "이 호스트의 저장된 로그인이 이 {{deviceWord}}에 없으므로 서버에서만 로그인할 수 있습니다",
+        "theSavedLogin": "저장된 로그인",
+        "cloudflareTunnel": "Cloudflare Tunnel",
+        "thisHostIsBehindACloudflare": "이 호스트는 Cloudflare Tunnel 뒤에 있으며, Termix 서버만 이를 열 수 있습니다. Termix 서버를 연결하고 이를 통해 호스트에 연결하세요."
+      },
+      "warpgateNeedsABrowser": "Warpgate는 브라우저 로그인을 요청하며, {{deviceWord}}는 터미널에서만 이를 처리합니다. 이를 위해 Termix 서버를 통해 이 호스트에 연결하세요.",
+      "passphrase": {
+        "theKeyIsLocked": "SSH 키가 잠겨 있으며 암호구문이 제공되지 않았습니다"
       }
     },
     "origin": {
@@ -778,7 +799,8 @@
       "needsToUseIt": "{{title}}에는 {{what}}이(가) 필요합니다. 사용하려면 {{how}}.",
       "needsWhichThisHostCan": "{{title}}에는 {{what}}이(가) 필요하지만, 현재 이 호스트에서는 사용할 수 없습니다.",
       "thisDevice": "이 {{deviceWord}}",
-      "automatic": "자동"
+      "automatic": "자동",
+      "onlyWorksThroughTheServer": "{{title}}은(는) Termix 서버를 통해서만 작동합니다. {{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "이 서버에서 로그아웃되었습니다. 이를 통해 연결하려면 로그인하세요.",
@@ -825,19 +847,8 @@
       "connected": "연결됨",
       "retrying": "재시도 중",
       "waiting": "대기 중",
-      "failed": "실패"
-    },
-    "gateways": {
-      "error": "오류",
-      "gateways": "게이트웨이",
-      "gatewaysCanOnlyBeChanged": "게이트웨이는 웹 버전 Termix에서만 변경할 수 있습니다.",
-      "noHandshake": "핸드셰이크 없음",
-      "rulesMissing": "규칙 누락",
-      "up": "활성",
-      "pending": "대기 중",
-      "applying": "적용 중",
-      "down": "중단됨",
-      "unreachable": "연결 불가"
+      "failed": "실패",
+      "starting": "시작 중"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "터널이 없습니다. 엔드포인트 호스트의 포트를 이 호스트로 포워딩하려면 터널을 추가하세요.",
@@ -869,7 +880,6 @@
     "tunnelCard": {
       "localEndpointCopied": "로컬 엔드포인트 복사됨",
       "tunnel": "터널 | {{sourcePort}}",
-      "portMapping": "포트 매핑",
       "connect": "연결",
       "disconnect": "연결 끊기",
       "cancel": "취소",
@@ -880,7 +890,8 @@
       "retrying": "재시도 중 ({{value}}/{{value2}})",
       "waitingS": "{{value}}초 대기 중",
       "waiting": "대기 중",
-      "disconnected": "연결 끊김"
+      "disconnected": "연결 끊김",
+      "copyLocalEndpoint": "로컬 주소 복사"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "포트 {{sourcePort}}에서 터널 시작 중",
@@ -898,17 +909,13 @@
       "failedToFetchTunnelStatuses": "터널 상태 가져오기 실패",
       "thisBuildCanTOpen": "이 빌드는 {{deviceWord}}에서 터널을 열 수 없습니다.",
       "sourceHostNotFound": "소스 호스트를 찾을 수 없습니다",
-      "endpointHostNotFound": "엔드포인트 호스트를 찾을 수 없습니다: {{endpointHost}}"
+      "endpointHostNotFound": "엔드포인트 호스트를 찾을 수 없습니다: {{endpointHost}}",
+      "refresh": "새로고침"
     },
     "tunnelsCard": {
       "tunnels": "터널",
       "tunnelCount_other": "{{count}}개 터널",
       "runningOnServer": "서버에서 {{connected}} 실행 중"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "자격 증명 도구"
     }
   },
   "docker": {
@@ -937,7 +944,32 @@
       "pids": "PID",
       "failedToLoadLogs": "로그 로드 실패",
       "failedToLoadStats": "통계 로드 실패",
-      "noOutput": "(출력 없음)"
+      "noOutput": "(출력 없음)",
+      "io": "트래픽",
+      "details": "세부 정보",
+      "container": "컨테이너",
+      "image": "이미지",
+      "id": "ID",
+      "command": "명령어",
+      "user": "사용자",
+      "workingFolder": "작업 폴더",
+      "restartPolicy": "재시작 정책",
+      "created": "생성일",
+      "started": "시작일",
+      "stopped": "중지일",
+      "exitCode": "종료 코드",
+      "restarts": "재시작 횟수",
+      "problem": "문제",
+      "ports": "포트",
+      "anyPort": "사용 가능한 포트",
+      "volumes": "볼륨",
+      "readOnly": "읽기 전용",
+      "networks": "네트워크",
+      "environment": "환경 변수",
+      "showValues": "값 표시",
+      "hideValues": "값 숨기기",
+      "labels": "레이블",
+      "failedToLoadDetails": "세부 정보 로드 실패"
     },
     "docker": "Docker",
     "connectingToDocker": "Docker에 연결하는 중...",
@@ -968,7 +1000,10 @@
     "dockerCard": {
       "dockerDidNotAnswer": "Docker에서 응답하지 않았습니다",
       "docker": "Docker",
-      "noContainers": "컨테이너 없음"
+      "noContainers": "컨테이너 없음",
+      "running": "실행 중",
+      "stopped": "정지됨",
+      "unhealthy": "비정상"
     },
     "dockerConsole": {
       "attachingTo": "{{name}}에 연결하는 중...",
@@ -1006,7 +1041,8 @@
     },
     "dockerDidNotAnswer": "Docker에서 응답하지 않습니다",
     "failedToLoadContainers": "컨테이너 로드 실패",
-    "failedTo": "{{action}} 실패"
+    "failedTo": "{{action}} 실패",
+    "filter": "필터"
   },
   "fileManager": {
     "backend": {
@@ -1036,15 +1072,15 @@
       "followTheTerminal": "터미널 팔로우",
       "goToTheTerminalS": "터미널 폴더로 이동",
       "cdTheTerminalHere": "터미널을 여기로 cd",
-      "folderHistory": "폴더 기록",
-      "mostUsedFirstThenRecent": "가장 많이 사용된 순서, 그 다음 최근 사용 순서",
-      "noFoldersYet": "아직 폴더가 없습니다"
+      "folderHistory": "폴더 기록"
     },
     "connection": {
       "useFileBackend": {
         "canTConnect": "연결할 수 없습니다.",
         "couldNotSaveHowThis": "이 호스트의 연결 방법을 저장할 수 없습니다",
-        "thisWayCanTOpen": "이 방식으로는 파일을 열 수 없습니다"
+        "thisWayCanTOpen": "이 방식으로는 파일을 열 수 없습니다",
+        "remoteRefused": "{{protocol}}을(를) 통해 {{name}}을(를) 열 수 없습니다.",
+        "remoteRefusedHint": "호스트의 주소, 포트 및 로그인 정보를 확인하세요. Termix 서버가 이 호스트에 연결하는 것이지 이 {{deviceWord}}가 연결하는 것이 아닙니다."
       }
     },
     "destinationPicker": {
@@ -1055,11 +1091,7 @@
     "couldNotOpenThisFolder": "이 폴더를 열 수 없습니다",
     "couldNotSaveToThe": "폴더에 저장할 수 없습니다",
     "failed": "{{label}} 실패",
-    "uploading": "{{name}} 업로드 중",
-    "uploadingFiles": "파일 {{count}}개 업로드 중",
-    "downloadingToFilesOnMy": "Files, 내 iPhone의 파일, Termix로 다운로드 중",
-    "downloading": "{{name}} 다운로드 중",
-    "downloadingFiles": "파일 {{count}}개 다운로드 중",
+    "downloadingToFilesOnMy": "다운로드 파일은 파일 앱의 내 iPhone > Termix 폴더에 저장됩니다",
     "openALargeFile": "대용량 파일을 열까요?",
     "isBigForAEditor": "{{name}}은(는) {{deviceWord}} 편집기에 비해 크기가 큽니다. 속도가 느릴 수 있습니다.",
     "open": "열기",
@@ -1099,9 +1131,7 @@
     "filterByName": "이름으로 필터링",
     "closeSearch": "검색 닫기",
     "search": "검색",
-    "changeSort": "정렬 변경",
     "paste": "{{count}}개 붙여넣기",
-    "upload": "업로드",
     "transfers2": "전송",
     "more": "더 보기",
     "nothingMatches": "일치하는 항목이 없습니다",
@@ -1128,7 +1158,6 @@
       "discardChanges": "변경 사항을 버리시겠습니까?",
       "hasChangesThatAreNot": "{{name}}(이)가 저장되지 않은 변경 사항이 있습니다.",
       "discard": "취소",
-      "readOnly": "{{path}} | 읽기 전용",
       "find": "찾기",
       "smallerText": "글자 크기 줄이기",
       "biggerText": "글자 크기 늘리기",
@@ -1146,14 +1175,17 @@
         "goTo": "{{path}}(으)로 이동"
       },
       "fileRow": {
-        "moreActions": "더보기",
         "moreFor": "{{name}} 더보기"
       }
     },
     "permissionsDialog": {
       "permissions": "권한",
       "cancel": "취소",
-      "apply": "적용 ({{octal}})"
+      "apply": "적용 ({{octal}})",
+      "others": "기타",
+      "read": "읽기",
+      "write": "쓰기",
+      "run": "실행"
     },
     "previewView": {
       "couldNotOpenIt": "열 수 없습니다",
@@ -1177,14 +1209,20 @@
       "notShownForFolders": "폴더에는 표시되지 않음",
       "file": "파일",
       "folder": "폴더",
-      "link": "링크"
+      "link": "링크",
+      "counting": "계산 중...",
+      "unknown": "알 수 없음",
+      "sizeInBytes": "{{size}} ({{bytes}}바이트)"
     },
     "register": {
       "fileManager": "파일 관리자",
       "files": "파일",
       "browseEditAndMoveFiles": "파일 탐색, 편집 및 이동",
       "files2": "파일",
-      "fileManagerAndTransfers": "파일 관리자 및 전송"
+      "fileManagerAndTransfers": "파일 관리자 및 전송",
+      "filesOver": "{{protocol}} 파일",
+      "filesThroughTheServer": "Termix 서버를 통한 파일",
+      "needsAServer": "FTP, WebDAV 및 SMB는 Termix 서버를 통해 작동합니다. 이러한 파일을 열려면 서버를 연결하세요."
     },
     "transfers": {
       "manager": {
@@ -1205,7 +1243,8 @@
         "paused": "일시 정지됨",
         "done": "완료",
         "failed": "실패",
-        "cancelled": "취소됨"
+        "cancelled": "취소됨",
+        "doneOf": "{{total}}개 중 {{done}}개"
       }
     },
     "trashView": {
@@ -1218,10 +1257,10 @@
       "trash": "Trash",
       "itemsAreRemovedAfterDays": "Items are removed after {{retentionDays}} days",
       "close": "Close",
-      "emptyTrash": "Empty Trash",
+      "emptyTrash": "휴지통 비우기",
       "trashIsEmpty": "Trash is empty",
-      "restore": "Restore {{name}}",
-      "deleteForGood": "Delete {{name}} for good"
+      "restore2": "복원",
+      "deleteForGood2": "영구 삭제"
     },
     "utils": {
       "fileUtils": {
@@ -1235,15 +1274,51 @@
     "actions": {
       "hasMoreThanFilesDownload": "{{name}} has more than {{limit}} files. Download smaller folders."
     },
-    "downloadingToFilesOnMyIpad": "Downloading to Files, On My iPad, Termix",
+    "downloadingToFilesOnMyIpad": "다운로드 파일은 파일 앱의 내 iPad > Termix 폴더에 저장됩니다",
     "size": "Size",
-    "date": "Date"
+    "date": "Date",
+    "deleting": "삭제 중",
+    "move": "이동",
+    "add": "추가",
+    "uploadFiles": "파일 업로드",
+    "sortByName": "이름순 정렬",
+    "sortBySize": "크기순 정렬",
+    "sortByDate": "날짜순 정렬",
+    "selectedCount": "{{count}}개 선택됨",
+    "places": {
+      "places": "장소",
+      "home": "홈",
+      "root": "루트",
+      "usedBefore": "이전 사용 기록"
+    },
+    "remoteSection": {
+      "security": "암호화",
+      "securityNone": "없음",
+      "securityExplicit": "명시적 TLS (FTPS)",
+      "securityImplicit": "암시적 TLS (FTPS)",
+      "useHttps": "HTTPS 사용",
+      "path": "경로",
+      "pathHint": "서버에서 WebDAV가 위치한 위치입니다. 루트 디렉토리를 사용하려면 비워두세요.",
+      "share": "공유",
+      "shareHint": "모든 공유를 나열하려면 비워두세요.",
+      "domain": "도메인",
+      "selfSigned": "자체 서명 인증서 허용",
+      "selfSignedHint": "이 호스트의 인증서 검증을 건너뜁니다",
+      "port": "포트",
+      "savedLogin": "웹 앱에서 선택한 저장된 로그인으로 로그인합니다.",
+      "noLogin": "로그인 불필요",
+      "username": "사용자 이름",
+      "password": "비밀번호",
+      "unchangedIfBlank": "비어 있으면 변경되지 않음",
+      "throughServer": "이 파일은 이 {{deviceWord}}가 아닌 Termix 서버에서 엽니다."
+    }
   },
   "homepage": {
     "homepageCard": {
       "serviceLinks": "Service links",
       "openInHomepage": "Open in Homepage",
-      "thisWidgetOnlyShowsOn": "This widget only shows on the full page."
+      "thisWidgetOnlyShowsOn": "This widget only shows on the full page.",
+      "open": "열기"
     },
     "register": {
       "serviceLinks": "Service links",
@@ -1259,7 +1334,8 @@
         "noUrlSet": "No URL set.",
         "couldNotLoadTheData": "Could not load the data.",
         "noPictureSet": "No picture set.",
-        "badResponse": "bad response"
+        "badResponse": "bad response",
+        "feelsLike": "체감 온도 {{feels}}°"
       },
       "services": "Services",
       "service": "Service",
@@ -1304,14 +1380,17 @@
       },
       "time": {
         "noDateSet": "날짜가 설정되지 않았습니다.",
-        "timeIsUp": "시간이 종료되었습니다"
+        "timeIsUp": "시간이 종료되었습니다",
+        "days": "일",
+        "hours": "시간",
+        "min": "분",
+        "sec": "초"
       }
     }
   },
   "hostDefaults": {
     "couldNotSaveTheDefault": "기본값을 저장할 수 없습니다",
     "couldNotResetTheDefault": "기본값을 초기화할 수 없습니다",
-    "back": "뒤로",
     "hostDefaults": "호스트 기본값",
     "newHostsStartFromThese": "새 호스트는 이 값으로 시작합니다",
     "managedOnTheServer": "서버에서 관리됨",
@@ -1352,7 +1431,9 @@
     "register": {
       "hostDefaults": "호스트 기본값",
       "portUserAndOptionsFor": "새 호스트용 포트, 사용자 및 옵션"
-    }
+    },
+    "defaults": "기본값",
+    "pluginSettings": "플러그인 설정"
   },
   "hostMetrics": {
     "historyCard": {
@@ -1446,15 +1527,16 @@
       },
       "portsWidget": {
         "listeningPorts": "리스닝 포트",
-        "noListeningPorts": "리스닝 포트 없음"
+        "noListeningPorts": "리스닝 포트 없음",
+        "port": "포트",
+        "process": "프로세스"
       },
       "processesWidget": {
-        "sortBy": "{{label}} 기준 정렬",
         "processes": "프로세스",
         "running": "{{value}} 실행 중 | {{total}}",
         "noProcessData": "프로세스 데이터 없음",
-        "cpu": "CPU%",
-        "mem": "메모리%",
+        "cpu": "CPU %",
+        "mem": "메모리 %",
         "command": "명령어"
       },
       "systemWidget": {
@@ -1541,7 +1623,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "완료",
       "rejected": "거절됨",
       "approvals": "승인",
       "nothingIsWaiting": "대기 중인 항목이 없습니다",
@@ -1570,7 +1651,7 @@
       "back": "뒤로",
       "actions": "작업",
       "noActionsForThisHost": "이 호스트에 대한 작업이 없습니다",
-      "turnOnAPluginLike": "서버에서 이 호스트에 대해 Docker 또는 Services와 같은 플러그인을 활성화하세요.",
+      "turnOnAPluginLike": "서버에서 이 호스트에 대해 Docker 또는 Services와 같은 기능을 활성화하세요.",
       "destructive": "파괴적",
       "changes": "변경 사항",
       "theActionCouldNotRun": "작업을 실행할 수 없습니다",
@@ -1593,14 +1674,18 @@
       "undo": "되돌리기",
       "cancelled": "취소됨",
       "itAlreadyFinished": "이미 완료되었습니다",
-      "done": "완료",
       "runHistory": "실행 기록",
       "nothingHasRunYet": "아직 실행된 작업이 없습니다",
       "dryRun": "드라이 러닝",
       "cancel": "취소",
       "couldNotLoadHistory": "기록을 로드할 수 없습니다",
       "couldNotCancel": "취소할 수 없습니다",
-      "couldNotUndo": "되돌릴 수 없습니다"
+      "couldNotUndo": "되돌릴 수 없습니다",
+      "action": "작업",
+      "host": "호스트",
+      "result": "결과",
+      "when": "시간",
+      "state": "상태"
     },
     "api": {
       "needsApproval": "승인 필요",
@@ -1654,6 +1739,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "사용자 이름",
+      "usernameOptional": "사용자 이름 (선택 사항)",
       "password": "비밀번호",
       "unchangedIfBlank": "비어 있으면 변경 안 함",
       "port": "포트",
@@ -1697,7 +1784,6 @@
       "alt": "Alt",
       "shift": "Shift",
       "win": "Win",
-      "done": "완료",
       "keyboard": "키보드",
       "esc": "Esc",
       "tab": "Tab",
@@ -1708,13 +1794,12 @@
       "enter": "Enter",
       "fn": "Fn",
       "settings": "설정",
-      "remoteSettings": "원격 설정",
+      "remoteSettings": "원격 데스크톱 설정",
       "mouseMode": "마우스 모드",
       "touch": "터치",
       "trackpad": "트랙패드",
       "tapWhereYouWantTo": "클릭할 위치를 탭하세요. 길게 누르면 오른쪽 클릭, 드래그하면 드래그됩니다.",
       "dragToMoveThePointer": "드래그하여 포인터를 이동하세요. 탭하면 클릭, 두 손가락 탭하면 오른쪽 클릭, 탭 후 드래그하면 드래그됩니다.",
-      "zoomXPinchAnywhereTo": "확대: {{value}}배. 아무 곳이나 핀치하여 확대하세요",
       "reset": "초기화",
       "cancel": "취소",
       "connect": "연결",
@@ -1726,12 +1811,25 @@
       "upArrow": "위쪽 화살표",
       "downArrow": "아래쪽 화살표",
       "rightArrow": "오른쪽 화살표",
-      "rdpSignIn": "RDP 로그인"
+      "rdpSignIn": "RDP 로그인",
+      "hideKeyboard": "키보드 숨기기",
+      "pgUp": "PgUp",
+      "pgDn": "PgDn",
+      "cad": "CAD",
+      "ctrlAltDel": "Ctrl+Alt+Del",
+      "pressWin": "Win 키 누르기",
+      "leftButtonKey": "L",
+      "middleButtonKey": "M",
+      "rightButtonKey": "R",
+      "leftButton": "마우스 왼쪽 버튼 누르기",
+      "middleButton": "마우스 가운데 버튼 누르기",
+      "rightButton": "마우스 오른쪽 버튼 누르기",
+      "zoom": "확대/축소: {{value}}배",
+      "pinchToZoom": "어디든 두 손가락으로 벌려 확대/축소"
     },
     "theRemoteDesktopDropped": "원격 데스크톱 연결이 끊겼습니다",
     "theyWillNotBeSaved": "{{errorMessage}} 저장되지 않습니다.",
     "enterCredentialsForTheyWill": "{{title}}의 자격 증명을 입력하세요. 저장되지 않습니다.",
-    "connecting": "연결 중",
     "connectionFailed": "연결 실패",
     "disconnected": "연결 끊김",
     "reconnect": "재연결",
@@ -1746,7 +1844,8 @@
     "theRemoteRefusedTheSaved": "원격 호스트가 저장된 로그인을 거부했습니다. 이 호스트의 RDP 로그인을 확인하세요.",
     "remoteSessionFailed": "원격 세션 실패",
     "remoteSessionReturnedAnInvalid": "원격 세션에서 잘못된 메시지를 반환했습니다",
-    "failedToLoadTheRemote": "원격 데스크톱 클라이언트 로드 실패"
+    "failedToLoadTheRemote": "원격 데스크톱 클라이언트 로드 실패",
+    "connectingTo": "{{protocol}} 연결 중"
   },
   "services": {
     "journalView": {
@@ -1759,7 +1858,9 @@
       "follow": "추적",
       "nothingLogged": "로그 없음",
       "tryAnotherLevel": "다른 레벨을 시도하세요.",
-      "couldNotReadTheJournal": "저널을 읽을 수 없습니다"
+      "couldNotReadTheJournal": "저널을 읽을 수 없습니다",
+      "level": "레벨",
+      "following": "저널 팔로잉 중"
     },
     "register": {
       "services": "서비스",
@@ -1797,45 +1898,20 @@
       "mainPid": "메인 PID",
       "activeSince": "활성화 시간",
       "unitFile": "유닛 파일",
-      "notSet": "[설정 안 함]"
-    },
-    "backend": {
-      "relay": {
-        "notSignedIn": "로그인하지 않음",
-        "followFailed": "팔로우 실패",
-        "connectionFailed": "연결 실패"
-      }
+      "description": "설명",
+      "memory": "메모리",
+      "restarts": "재시작 횟수",
+      "details": "상세 정보",
+      "status": "상태",
+      "stopName": "{{name}}을(를) 중지하시겠습니까?",
+      "restartName": "{{name}}을(를) 재시작하시겠습니까?"
     },
     "couldNotReadServices": "서비스를 읽을 수 없습니다",
     "services2": "서비스{{where}}",
     "title": "서비스",
-    "failedCount": "{{count}}개 실패"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "세션 공유",
-      "shareLink": "링크 공유"
-    },
-    "shareSessionView": {
-      "canWatch": "보기 가능",
-      "canType": "입력 가능",
-      "n1Hour": "1시간",
-      "n8Hours": "8시간",
-      "n1Day": "1일",
-      "n7Days": "7일",
-      "never": "무기한",
-      "shareSession": "세션 공유",
-      "anyoneWithTheLinkCan": "링크를 가진 누구나 실행 중인 동안 이 터미널을 열 수 있습니다. Termix에서 링크를 취소할 수 있습니다.",
-      "peopleWithTheLink": "링크를 가진 사용자",
-      "expiresAfter": "만료 시간",
-      "link": "링크",
-      "copy": "복사",
-      "share": "공유",
-      "makeLink": "링크 만들기",
-      "theServerGaveNoLink": "서버에서 링크를 제공하지 않았습니다",
-      "couldNotMakeALink": "링크를 만들 수 없습니다",
-      "linkCopied": "링크가 복사되었습니다"
-    }
+    "failedCount": "{{count}}개 실패",
+    "refresh": "새로고침",
+    "filter": "필터"
   },
   "snippets": {
     "group": {
@@ -1848,7 +1924,6 @@
     },
     "register": {
       "snippets": "스니펫",
-      "snippets2": "스니펫",
       "savedCommandsToRunOn": "모든 호스트에서 실행할 저장된 명령어"
     },
     "runHosts": {
@@ -1867,7 +1942,9 @@
       "workedFailed": "{{value}}개 성공, {{failed}}개 실패",
       "runOn2": "실행 대상",
       "runOn_other": "{{count}}개 호스트에서 {{name}}을(를) 실행하시겠습니까?",
-      "hostsPicked_other": "{{count}}개 호스트 선택됨"
+      "hostsPicked_other": "{{count}}개 호스트 선택됨",
+      "phone": "전화",
+      "server": "서버"
     },
     "snippetsBar": {
       "searchSnippets": "스니펫 검색",
@@ -1878,11 +1955,13 @@
       "addSnippetsInSettingsSnippets": "설정 > 스니펫에서 추가하세요",
       "run": "실행",
       "insertWithoutRunning": "실행 없이 삽입",
-      "copy": "복사"
+      "copy": "복사",
+      "copied": "복사됨"
     },
     "snippetsCard": {
       "snippets": "스니펫",
-      "run": "{{name}} 실행"
+      "run": "{{name}} 실행",
+      "all": "전체"
     },
     "snippetTransferSheet": {
       "thereAreNoSnippetsTo": "내보낼 스니펫이 없습니다",
@@ -1917,33 +1996,8 @@
       "thatIsNotAValid": "유효한 JSON 파일이 아닙니다",
       "theFileNeedsASnippets": "파일에는 스니펫 또는 폴더 목록이 필요합니다",
       "snippetNameAndContentAre": "스니펫 {{value}}: 이름과 내용이 필요합니다",
-      "folder": "폴더 {{name}}: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "Tailscale 장치 로딩 중…",
-      "searchTailscaleDevices": "Tailscale 장치 검색…",
-      "searchTailscaleDevices2": "Tailscale 장치 검색",
-      "clearDeviceSearch": "장치 검색 지우기",
-      "refreshTailscaleDevices": "Tailscale 장치 새로고침",
-      "device": "장치",
-      "noTailnetAddress": "tailnet 주소 없음",
-      "tailscaleDevice": "Tailscale 장치",
-      "tailscaleDevices": "Tailscale 장치",
-      "addAHostThatConnects": "Tailscale SSH로 연결되는 호스트를 추가하세요.",
-      "username": "사용자 이름",
-      "sshUsernameFor": "{{value}}의 SSH 사용자 이름",
-      "addHost": "호스트 추가",
-      "noTailscaleDevicesMatchYour": "검색어와 일치하는 Tailscale 장치가 없습니다.",
-      "noTailscaleDevicesFound": "Tailscale 장치를 찾을 수 없습니다.",
-      "noTailscaleApiKeyIs": "이 서버에 Tailscale API 키가 구성되어 있지 않습니다. 관리자에게 추가를 요청하세요.",
-      "youDoNotHavePermission": "Tailscale 장치 목록을 볼 권한이 없습니다.",
-      "couldNotLoadTailscaleDevices": "Tailscale 장치를 로드할 수 없습니다. 새로고침하여 다시 시도하세요.",
-      "tailscaleIsUnavailableOnThis": "이 서버에서 Tailscale을 사용할 수 없습니다."
+      "folder": "폴더 {{name}}: {{value}}",
+      "summary": "{{imported}}개 추가, {{updated}}개 업데이트, {{skipped}}개 건너뜀, {{failed}}개 실패"
     }
   },
   "terminal": {
@@ -1977,7 +2031,10 @@
         "typeWithoutRunning": "실행 없이 입력",
         "copy": "복사",
         "delete": "삭제",
-        "historyCleared": "기록이 지워졌습니다"
+        "couldNotClear": "기록을 지울 수 없습니다.",
+        "couldNotDelete": "명령어를 삭제할 수 없습니다.",
+        "historyCleared": "기록이 지워졌습니다",
+        "copied": "복사됨"
       },
       "suggestionStrip": {
         "use": "{{command}} 사용"
@@ -2024,16 +2081,14 @@
       "removeVariable": "변수 제거",
       "addVariable": "변수 추가"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "키보드"
-      }
-    },
     "keys": {
       "edit": {
         "row": "행",
         "keys": "키",
         "sendsAKeyCode": "키 코드 전송",
+        "key": "{{name}} 키",
+        "types": "{{text}} 입력",
+        "runs": "{{text}} 실행",
         "stickyModifier": "점착 수정자",
         "appAction": "앱 동작",
         "tmuxPrefixThen": "tmux 접두사, 그 후 {{value}}"
@@ -2050,9 +2105,10 @@
       "keyLayoutEditor": {
         "ctrl": "Ctrl+{{value}}",
         "cancel": "취소",
-        "remove": "{{what}}을(를) 제거하시겠습니까?",
         "remove2": "제거",
         "dragToReorder": "드래그하여 순서 변경",
+        "moveUp": "위로 이동",
+        "moveDown": "아래로 이동",
         "rowName": "행 이름",
         "groupName": "그룹 이름",
         "add": "추가",
@@ -2076,7 +2132,19 @@
         "letter": "글자",
         "command": "명령어",
         "text": "텍스트",
-        "resetToDefault": "기본값으로 재설정"
+        "resetToDefault": "기본값으로 재설정",
+        "removeRow": "{{name}} 행을 삭제하시겠습니까?",
+        "removeGroup": "{{name}} 그룹을 삭제하시겠습니까?",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "수정자",
+          "ctrl": "Ctrl",
+          "actions": "동작",
+          "function": "기능",
+          "keys": "키",
+          "symbols": "기호",
+          "other": "기타"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "설정 > 키보드에서 키 변경"
@@ -2138,10 +2206,26 @@
       "asksNoMoreOnThis": "이 {{deviceWord}}에서는 더 이상 요청하지 않습니다. 호스트의 터미널 탭에서 끌 수 있습니다.",
       "notNow": "나중에"
     },
+    "agentKeySheet": {
+      "title": "SSH 키 사용을 허용하시겠습니까?",
+      "description": "{{host}}에서 전달한 키로 서명을 요청합니다.",
+      "key": "키",
+      "usedFor": "용도",
+      "login": "다른 서버에서 {{username}}(으)로 로그인 중",
+      "hostKey": "해당 서버의 키: {{key}}",
+      "data": "{{namespace}} 데이터 서명 중",
+      "unknown": "알 수 없음, 요청을 읽지 못했습니다",
+      "timeout_other": "{{count}}초 내에 응답이 없어 거부되었습니다.",
+      "waiting": "{{host}}에서 SSH 키를 사용하려 합니다. 응답하려면 해당 터미널을 여세요.",
+      "once": "한 번만 허용",
+      "session": "이 세션 동안 허용",
+      "sessionHint": "이 세션이 종료될 때까지 더 이상 묻지 않습니다.",
+      "refuse": "거부"
+    },
     "register": {
       "terminal": "터미널",
       "terminalAndKeepalive": "터미널 및 연결 유지",
-      "history": "이력",
+      "history": "기록",
       "find": "찾기",
       "tmuxWindows": "tmux 창",
       "connectionLog": "연결 로그",
@@ -2153,7 +2237,10 @@
       "wholeWord": "전체 단어",
       "regularExpression": "정규 표현식",
       "find": "찾기",
-      "closeFind": "찾기 닫기"
+      "closeFind": "찾기 닫기",
+      "previous": "이전",
+      "next": "다음",
+      "hit": "{{total}}개 중 {{index}}개"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2188,7 +2275,8 @@
       "scrollToBottom": "맨 아래로 스크롤",
       "onlyWebLinksCanOpen": "터미널에서는 웹 링크만 열 수 있습니다",
       "couldNotOpenLink": "링크를 열 수 없습니다",
-      "copiedFromTheTerminal": "터미널에서 복사됨"
+      "copiedFromTheTerminal": "터미널에서 복사됨",
+      "copied": "복사됨"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2222,7 +2310,9 @@
     "theServerSessionEndedThis": "서버 세션이 종료되었습니다. 새 셸입니다.",
     "termixWasClosedSoThe": "Termix가 닫혔으므로 이전 셸이 종료되었습니다. 새 셸입니다.",
     "theConnectionDroppedAndThe": "연결이 끊겨 이전 셸이 종료되었습니다. 새 셸입니다.",
-    "disconnectedFrom": "{{hostName}}과(와) 연결 끊김"
+    "disconnectedFrom": "{{hostName}}과(와) 연결 끊김",
+    "tmuxNotInstalled": "이 호스트에 tmux가 설치되어 있지 않습니다.",
+    "noTmuxWindows": "tmux 창을 찾을 수 없습니다."
   },
   "totp": {
     "register": {
@@ -2244,10 +2334,6 @@
       "wakeOnLanSentTo": "{{name}}(으)로 Wake-on-LAN 전송 완료",
       "failedToSendWakeOn": "Wake-on-LAN 패킷 전송 실패",
       "noServer": "서버 없음"
-    },
-    "wakeCard": {
-      "wakeOnLan": "Wake on LAN",
-      "wake": "{{value}} 깨우기"
     }
   },
   "analytics": {
@@ -2264,14 +2350,12 @@
     "updateRequired": {
       "loadingVersionInformation": "버전 정보 로드 중…",
       "updateAvailable": "업데이트 가능",
-      "newVersionAvailable": "새 버전 사용 가능",
       "aNewerVersionOfThe": "모바일 앱의 새 버전이 사용 가능합니다. 업데이트하기 전까지 일부 기능이 제대로 작동하지 않을 수 있습니다.",
-      "versionInformation": "버전 정보",
       "installed": "설치됨",
       "latest": "최신",
       "unknown": "알 수 없음",
       "tag": "태그",
-      "continueAnyway": "계속하기"
+      "continueAnyway": "계속 진행"
     }
   },
   "dialogs": {
@@ -2290,23 +2374,23 @@
       "hostFingerprint": "호스트 지문"
     },
     "passphraseDialog": {
-      "passphraseRequired": "암구호 필요",
+      "passphraseRequired": "암호구문 필요",
       "enterThePassphraseForYour": "SSH 키의 암구호를 입력하세요.",
       "cancel": "취소",
       "connect": "연결",
       "keyPassphrase": "키 암구호"
     },
     "sSHAuthDialog": {
-      "sshAuthenticationRequired": "SSH 인증 필요",
+      "sshAuthenticationRequired": "SSH 로그인 필요",
       "cancel": "취소",
       "connect": "연결",
       "password": "비밀번호",
       "sshKey": "SSH 키",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\n개인 키를 여기에 붙여넣으세요...\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "키 암구호 (선택사항)",
-      "keyboardInteractiveAuthIsNot": "키보드 인터랙티브 인증을 사용할 수 없습니다. 자격 증명을 직접 입력하세요.",
-      "authenticationFailedPleaseReEnter": "인증에 실패했습니다. 자격 증명을 다시 입력하세요.",
-      "connectionTimedOutPleaseTry": "연결 시간이 초과되었습니다. 자격 증명으로 다시 시도하세요."
+      "keyboardInteractiveAuthIsNot": "이 호스트는 직접 로그인을 요청할 수 없습니다. 여기에 로그인 정보를 입력하세요.",
+      "authenticationFailedPleaseReEnter": "로그인에 실패했습니다. 다시 입력하세요.",
+      "connectionTimedOutPleaseTry": "연결 시간이 초과되었습니다. 로그인 정보로 다시 시도하세요."
     },
     "tailscaleCheckDialog": {
       "tailscaleSshCheck": "Tailscale SSH 확인",
@@ -2325,18 +2409,18 @@
       "password": "비밀번호",
       "pasteCode": "코드 붙여넣기",
       "passwordRequired": "비밀번호 필요",
-      "twoFactorAuthentication": "이중 인증",
+      "twoFactorAuthentication": "이중 인증 로그인",
       "enterYourPasswordToContinue": "계속하려면 비밀번호를 입력하세요.",
       "enterThe6DigitCode": "인증 앱에서 받은 6자리 코드를 입력하세요."
     },
     "warpgateDialog": {
-      "warpgateAuthentication": "Warpgate 인증",
-      "authenticateViaTheWarpgatePortal": "Warpgate 포털에서 인증한 후 계속을 탭하세요.",
+      "warpgateAuthentication": "Warpgate 로그인",
+      "authenticateViaTheWarpgatePortal": "Warpgate 페이지에서 로그인한 후 계속을 탭하세요.",
       "cancel": "취소",
       "openBrowser": "브라우저 열기",
       "continue": "계속",
       "securityKey": "보안 키",
-      "authUrl": "인증 URL",
+      "authUrl": "로그인 페이지",
       "copied": "복사됨",
       "copy": "복사",
       "urlCopied": "URL 복사됨",
@@ -2356,7 +2440,8 @@
       },
       "alertsCard": {
         "notifications": "알림",
-        "seeAll": "전체 보기"
+        "seeAll": "전체 보기",
+        "unread": "{{count}}개 읽지 않음"
       },
       "server": "서버",
       "openSessions": "열린 세션",
@@ -2394,17 +2479,20 @@
         "hosts": "호스트",
         "online": "온라인",
         "offline": "오프라인",
-        "logins": "로그인"
+        "logins": "로그인",
+        "updateAvailable": "업데이트 가능",
+        "healthy": "정상",
+        "error": "오류"
       },
       "sessionsCard": {
         "openSessions": "열린 세션",
-        "connected": "연결됨"
+        "connected": "연결됨",
+        "all": "전체"
       }
     },
     "resetHome": "홈을 초기화하시겠습니까?",
     "cardsGoBackToThe": "카드가 기본 순서로 돌아가며 표시된 카드가 복원됩니다.",
     "reset": "초기화",
-    "doneEditingHome": "홈 편집 완료",
     "editHome": "홈 편집",
     "dragToReorder": "{{title}}을(를) 드래그하여 순서 변경",
     "show": "{{title}} 표시",
@@ -2428,16 +2516,16 @@
       "none": "없음",
       "signsInWithInYour": "Termix 서버를 통해 브라우저에서 {{title}}으로 로그인합니다. 이 호스트를 서버를 통해 연결하세요.",
       "needsATermixServerLink": "{{title}}에는 Termix 서버가 필요합니다. 이 로그인을 사용하려면 서버를 연결하세요.",
-      "isOffOnThisServer": "이 서버에서 {{title}}이(가) 꺼져 있습니다. 이 호스트는 로그인 설정을 유지합니다."
+      "isOffOnThisServer": "이 서버에서 {{title}}이(가) 꺼져 있습니다. 이 호스트는 로그인 설정을 유지합니다.",
+      "sshCertificate": "SSH 인증서",
+      "certificateProfile": "인증서 프로필"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "신원 정보를 로드할 수 없습니다",
       "deleted": "\"{{name}}\" 삭제됨",
       "couldNotDeleteTheCredential": "신원 정보를 삭제할 수 없습니다",
       "credentials": "신원 정보",
-      "add": "추가",
       "searchCredentials": "신원 정보 검색",
-      "clearSearch": "검색 지우기",
       "loadingCredentials": "신원 정보 로드 중...",
       "noCredentialsMatchYourSearch": "검색 조건에 맞는 신원 정보가 없습니다",
       "noCredentialsYet": "아직 신원 정보가 없습니다",
@@ -2446,9 +2534,9 @@
       "delete": "삭제",
       "deleteCredential": "신원 정보 삭제",
       "willBePermanentlyDeletedHosts": "\"{{name}}\"이(가) 영구적으로 삭제됩니다. 이를 사용하는 호스트는 저장된 신원 정보를 잃게 됩니다.",
-      "cancel": "취소",
       "hostCount_other": "{{count}}개 호스트",
-      "sshKey": "SSH 키"
+      "sshKey": "SSH 키",
+      "password": "비밀번호"
     },
     "credentials": {
       "credentialEditor": {
@@ -2537,12 +2625,13 @@
         "connectsWithTailscaleSshNo": "Tailscale SSH로 연결합니다. 비밀번호나 키는 저장되지 않습니다.",
         "tailscaleIsNotOnFor": "{{value}}에서 Tailscale이 켜져 있지 않습니다. 이 호스트는 Tailscale 로그인 정보를 유지합니다.",
         "unchangedIfBlank": "비어 있으면 변경 안 함",
-        "noCredentialsYetTapThe": "아직 자격 증명이 없습니다. 호스트에서 키 아이콘을 탭하여 추가하세요.",
+        "noCredentialsYetTapThe": "저장된 자격 증명이 없습니다. '더보기' > '자격 증명'에서 추가하세요.",
         "useCredential": "자격 증명 {{name}} 사용",
         "sudoPassword": "Sudo 비밀번호",
         "typedIntoSudoPromptsWhen": "터미널 섹션에서 이를 켤 때 sudo 프롬프트에 입력됨",
         "notSet": "설정 안 함",
-        "thisServer": "이 서버"
+        "thisServer": "이 서버",
+        "lookedUpByTheServer": "서버가 비밀 관리 도구에서 이를 조회합니다"
       },
       "colorIconField": {
         "color": "색상",
@@ -2586,9 +2675,15 @@
         "terminalFilesAndMore": "터미널, 파일 등",
         "connectFrom": "연결 원본",
         "features": "기능",
-        "otherProtocols": "기타 프로토콜",
         "more": "더 보기",
-        "theTestRunsFromThis": "테스트는 이 {{deviceWord}}에서 실행됩니다. 이 호스트는 서버를 통해 연결되므로 {{deviceWord}}에서 호스트에 직접 도달할 수 없더라도 작동할 수 있습니다."
+        "theTestRunsFromThis": "테스트는 이 {{deviceWord}}에서 실행됩니다. 이 호스트는 서버를 통해 연결되므로 {{deviceWord}}에서 호스트에 직접 도달할 수 없더라도 작동할 수 있습니다.",
+        "saveAndConnect": "저장 및 연결",
+        "delete": "삭제",
+        "fixProblems_other": "{{count}}개 문제 수정",
+        "test": "테스트",
+        "stopTest": "테스트 중지",
+        "authentication": "인증",
+        "sections": "편집기 섹션"
       },
       "jumpHostsField": {
         "jumpHosts": "점프 호스트",
@@ -2641,7 +2736,7 @@
       "select": "선택",
       "editHost": "호스트 편집",
       "copyAddress": "주소 복사",
-      "addSubHost": "하위 호스트 추가",
+      "addSubHost": "서브 호스트 추가",
       "cloneHost": "호스트 복제",
       "deleteHost": "호스트 삭제",
       "connectThroughTheServer": "서버를 통해 연결",
@@ -2669,6 +2764,7 @@
     "couldNotPinTheHost": "호스트를 고정하지 못했습니다",
     "deleted": "{{name}} 삭제됨",
     "failedToDeleteHost": "호스트 삭제 실패",
+    "copyName": "{{name}} (복사본)",
     "cloned": "{{name}} 복제됨",
     "failedToCloneHost": "호스트 복제 실패",
     "reorderWorksWithTheDefault": "재정렬은 기본 정렬과 검색 또는 필터가 없을 때 작동합니다",
@@ -2684,7 +2780,6 @@
     "dragAHostByIts": "호스트의 그립을 드래그하여 폴더 내에서 이동하세요.",
     "done": "완료",
     "filterHosts": "호스트 필터링",
-    "clearFilterText": "필터 텍스트 지우기",
     "sortHosts": "호스트 정렬",
     "removeFilter": "필터 {{value}} 제거",
     "loadingHosts": "호스트 로딩 중…",
@@ -2693,16 +2788,13 @@
     "leaveItEmptyToTake": "폴더에서 호스트를 제거하려면 비워두세요.",
     "folderLikeProdWeb": "Prod / Web과 같은 폴더",
     "move": "이동",
-    "hosts": "호스트",
     "selectHosts": "호스트 선택",
     "reorderHosts": "호스트 순서 변경",
     "customizeList": "목록 사용자 정의",
     "chooseWhatEachHostRow": "각 호스트 행에 표시할 항목 선택",
     "credentials2": "자격 증명",
-    "savedPasswordsAndKeys": "저장된 비밀번호 및 키",
-    "tailscaleDevices": "Tailscale 장치",
     "refresh": "새로고침",
-    "rowDensityFollowsSettingsAppearance": "행 밀도는 설정, 외관 설정을 따릅니다.",
+    "rowDensityFollowsSettingsAppearance": "행 밀도는 설정, 모양을 따릅니다.",
     "clearAllFilters": "모든 필터 초기화",
     "tags": "태그",
     "stopSelecting": "선택 중지",
@@ -2724,13 +2816,14 @@
     },
     "navigation": {
       "host": {
-        "open": "열기",
-        "moreActions": "더 많은 작업",
         "opensTheTerminalHoldFor": "터미널을 엽니다. 길게 누르면 더 많은 옵션을 볼 수 있습니다.",
         "shared": "공유됨",
         "drag": "{{name}} 드래그",
+        "moveUp": "{{name}} 위로 이동",
+        "moveDown": "{{name}} 아래로 이동",
         "showSubHosts_other": "{{name}}의 {{count}}개 하위 호스트 표시",
-        "hideSubHosts_other": "{{name}}의 {{count}}개 하위 호스트 숨기기"
+        "hideSubHosts_other": "{{name}}의 {{count}}개 하위 호스트 숨기기",
+        "menu": "{{name}}의 기타 작업"
       },
       "hostList": {
         "folderHosts": "폴더 {{name}}, 호스트 {{total}}개"
@@ -2761,8 +2854,6 @@
       "thisHostSKeyChanged": "이 호스트의 키가 변경되었습니다",
       "trustThisHost": "이 호스트를 신뢰하시겠습니까?",
       "trust": "신뢰",
-      "stopTest": "테스트 중지",
-      "testConnection": "연결 테스트",
       "connecting": "연결 중..."
     },
     "useHostsData": {
@@ -2799,14 +2890,22 @@
     "movedOutOfFolders": "폴더에서 제거",
     "movedUnder": "{{value}} 아래로 이동",
     "openTerminals": "열린 터미널",
-    "theHost": "호스트"
+    "theHost": "호스트",
+    "pin": "고정",
+    "unpin": "고정 해제",
+    "pinnedDone": "고정됨",
+    "unpinnedDone": "고정 해제됨",
+    "deletedDone": "삭제됨",
+    "filters": "필터 및 태그",
+    "scanAHostCode": "호스트 코드 스캔",
+    "notAHostCode": "호스트 코드가 아닙니다",
+    "filledFromALink": "링크에서 채워졌습니다. 저장 전에 확인하세요",
+    "closeTheOpenFormFirst": "먼저 열린 양식을 닫은 후 링크를 다시 열어주세요"
   },
   "link": {
     "accountSteps": {
-      "hidePassword": "비밀번호 숨기기",
-      "showPassword": "비밀번호 표시",
       "enterAUsernameAndPassword": "사용자 이름과 비밀번호를 입력하세요",
-      "useAtLeast6Characters": "비밀번호는 최소 6자 이상이어야 합니다",
+      "passwordTooShort": "비밀번호는 최소 {{min}}자 이상 사용하세요",
       "thePasswordsDonTMatch": "비밀번호가 일치하지 않습니다",
       "makeTheAdminAccount": "관리자 계정 만들기",
       "makeAnAccount": "계정 만들기",
@@ -2823,9 +2922,10 @@
       "enterTheResetCode": "재설정 코드를 입력하세요",
       "passwordChangedSignInWith": "비밀번호가 변경되었습니다. 이제 로그인하세요.",
       "resetPassword": "비밀번호 재설정",
-      "enterYourUsernameTheServer": "사용자 이름을 입력하세요. 서버가 재설정 코드를 로그에 기록합니다.",
+      "enterYourUsernameTheServer": "사용자 이름을 입력하세요. 서버에서 재설정 코드를 이메일로 보내거나, 이메일 전송이 불가능한 경우 서버 로그에 기록합니다.",
       "sendResetCode": "재설정 코드 보내기",
       "enterThe6DigitCode": "서버 로그에서 6자리 코드를 입력하세요.",
+      "enterTheMailedCode": "계정에 이메일 주소가 등록되어 있으면 6자리 코드가 해당 주소로 전송됩니다. 등록되어 있지 않으면 관리자가 서버 로그에서 확인할 수 있습니다.",
       "resetCode": "코드 재설정",
       "checkCode": "코드 확인",
       "newPassword": "새 비밀번호",
@@ -2842,7 +2942,6 @@
       "couldNotOpenTheSign": "로그인 브라우저를 열 수 없습니다",
       "couldNotOpenTheSign2": "로그인 페이지를 열 수 없습니다",
       "certificateProblem": "인증서 문제",
-      "back": "뒤로",
       "signIn": "로그인",
       "reload": "새로고침",
       "finishSigningInInYour": "브라우저에서 로그인 완료하기",
@@ -2935,6 +3034,12 @@
       "couldNotOpenThatHost": "해당 호스트를 열 수 없습니다",
       "noHostWithIdOn": "{{account}}에 id가 {{hostId}}인 호스트가 없습니다.",
       "isnTLinkedInThe": "{{value}}은(는) 아직 앱에 연결되지 않았습니다."
+    },
+    "hostLinks": {
+      "unreadable": "링크를 읽을 수 없습니다",
+      "connectTo": "{{name}}(으)로 연결하시겠습니까?",
+      "linkAsks": "링크가 {{target}}(으)로 {{protocol}}을(를) 열도록 요청합니다.",
+      "connect": "연결"
     }
   },
   "notifications": {
@@ -2973,12 +3078,8 @@
   },
   "palette": {
     "commandPalette": {
-      "searchHostsSnippetsActions": "호스트, 스니펫, 작업 검색",
-      "clearSearch": "검색 지우기",
       "nothingMatches": "일치하는 항목 없음",
-      "typeToSearch": "검색하려면 입력하세요",
-      "findAHostToConnect": "연결할 호스트, 스니펫, 설정 또는 작업을 찾아보세요.",
-      "suggested": "추천 | {{value}}"
+      "typeToSearch": "검색하려면 입력하세요"
     },
     "usePaletteItems": {
       "runIn": "{{title}}에서 실행",
@@ -2996,7 +3097,8 @@
       "hosts": "호스트",
       "snippets": "스니펫",
       "actions": "작업",
-      "settings": "설정"
+      "settings": "설정",
+      "pages": "페이지"
     }
   },
   "settings": {
@@ -3008,7 +3110,6 @@
       "failedToRevokeAllSessions": "모든 세션 취소 실패",
       "activeSessions": "활성 세션",
       "signOutAllOtherSessions": "다른 모든 세션에서 로그아웃",
-      "loading": "로딩 중…",
       "noActiveSessionsFound": "활성 세션이 없습니다.",
       "unknownDevice": "알 수 없는 기기",
       "lastActive": "마지막 활동: {{lastActiveAt}}",
@@ -3019,7 +3120,6 @@
       "revoke": "취소",
       "revokeAllSessions": "모든 세션을 취소하시겠습니까?",
       "thisWillSignOutEvery": "모든 기기에서 로그아웃됩니다. 이 기기에서는 로그인된 상태를 유지합니다.",
-      "cancel": "취소",
       "revokeAll": "모두 취소"
     },
     "apiKeys": {
@@ -3031,7 +3131,6 @@
       "failedToDeleteApiKey": "API 키 삭제 실패",
       "apiKeys": "API 키",
       "newApiKey": "새 API 키",
-      "loading": "로딩 중…",
       "apiKeysAllowProgrammaticAccess": "API 키는 Termix에 대한 프로그래밍 방식 접근을 허용합니다. 시크릿은 한 번만 표시되므로 안전하게 보관하세요.",
       "noApiKeysYet": "아직 API 키가 없습니다",
       "created": "생성일: {{createdAt}}",
@@ -3044,7 +3143,6 @@
       "apiKeyCopied": "API 키 복사됨",
       "copy": "복사",
       "done": "완료",
-      "cancel": "취소",
       "create": "생성",
       "name": "이름 *",
       "eGCiPipeline": "예: CI 파이프라인",
@@ -3052,7 +3150,10 @@
       "noUsersAvailable": "사용 가능한 사용자가 없습니다.",
       "expiresAtOptional": "만료일 (선택사항)",
       "yyyyMmDd": "YYYY/MM/DD",
-      "yearMonthDay": "년 / 월 / 일"
+      "yearMonthDay": "년 / 월 / 일",
+      "admin": "관리자",
+      "never": "없음",
+      "notADate": "유효한 날짜가 아닙니다"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "세션 유지 실행",
@@ -3068,7 +3169,6 @@
       "lowPowerMode": "저전력 모드",
       "batterySaver": "배터리 절약",
       "isOnTermixChecksConnections": "{{value}}이(가) 켜져 있습니다. Termix가 연결을 덜 자주 확인하고 재연결 시도 간 대기 시간을 더 길게 설정합니다.",
-      "backgroundSessions": "백그라운드 세션",
       "iosStopsAppsSoonAfter": "iOS는 앱을 떠난 직후 앱을 중지하므로 세션이 백그라운드에서 실행될 수 없습니다. 다시 돌아오면 재연결되며, tmux 또는 screen이 중단된 곳에서 이어서 실행합니다."
     },
     "controls": {
@@ -3088,9 +3188,6 @@
         "passwordChanged": "비밀번호 변경됨",
         "couldNotChangeThePassword": "비밀번호를 변경할 수 없습니다",
         "changePassword": "비밀번호 변경",
-        "enterYourCurrentPasswordThen": "현재 비밀번호를 입력한 후 새 비밀번호를 선택하세요.",
-        "cancel": "취소",
-        "change": "변경",
         "currentPassword": "현재 비밀번호",
         "newPassword": "새 비밀번호",
         "accountDeleted": "계정 삭제됨",
@@ -3105,7 +3202,8 @@
         "toReview": "{{count}}개 검토 대기",
         "synced": "동기화됨",
         "syncing": "동기화 중",
-        "offline": "오프라인"
+        "offline": "오프라인",
+        "openWebApp": "열기"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "익명 사용 통계 공유",
@@ -3123,8 +3221,9 @@
         "installIdReset": "설치 ID 초기화됨"
       },
       "appearanceControls": {
-        "theme": "테마",
         "accentColor": "강조 색상",
+        "sameAsServer": "{{server}}와(과) 동일",
+        "accentOfTheme": "테마 기본값",
         "textSize": "글자 크기",
         "sizeOfTextAcrossThe": "터미널이 아닌 앱 전체의 글자 크기",
         "density": "밀도",
@@ -3171,7 +3270,8 @@
         "newPin": "새 PIN",
         "chooseANew4Digit": "새 4자리 PIN을 선택하세요.",
         "confirmNewPin": "새 PIN 확인",
-        "enterTheNewPinAgain": "새 PIN을 다시 입력하세요."
+        "enterTheNewPinAgain": "새 PIN을 다시 입력하세요.",
+        "setAPin": "PIN 설정"
       },
       "widgetsControl": {
         "homeScreenWidgets": "홈 화면 위젯",
@@ -3186,6 +3286,16 @@
         "showSavedCommandsOnThe": "홈 화면에 저장된 명령어 표시",
         "showCommandPreview": "명령어 미리보기 표시",
         "showTheFirstLineOf": "각 명령어의 첫 줄 표시"
+      },
+      "systemControl": {
+        "liveActivity": "라이브 액티비티",
+        "liveActivityHint": "잠금 화면과 다이내믹 아일랜드에서 열린 세션 및 파일 전송 보기",
+        "spotlight": "검색에서 호스트 보기",
+        "spotlightHint": "iPhone 검색에서 이름, 주소 또는 태그로 호스트 찾기",
+        "namesWithLock": "앱 잠금이 켜져 있을 때 호스트 이름 표시",
+        "namesWithLockHint": "끄면 잠금 화면에서 이름이 숨겨지고 검색에서 호스트가 제외됩니다",
+        "runsWithoutAsking": "단축 명령이 확인 없이 실행됨",
+        "askAgain": "다시 묻기"
       }
     },
     "fileSettings": {
@@ -3247,6 +3357,7 @@
       "credentials": "자격 증명",
       "snippets": "스니펫",
       "size": "크기",
+      "unknown": "알 수 없음",
       "dataVersion": "데이터 버전",
       "backup": "백업",
       "aBackupFileHoldsYour": "백업 파일에는 사용자가 선택한 구문으로 잠긴 비밀번호와 키가 포함되어 있습니다. 해당 구문 없이는 누구도 파일을 열 수 없습니다.",
@@ -3273,29 +3384,28 @@
       "nothingHasBeenLogged": "기록된 로그가 없습니다."
     },
     "plugins": {
-      "worksOnThis": "이 {{deviceWord}}에서 작동",
-      "needsTheServer": "서버 필요",
-      "notInTheApp": "앱에 없음",
-      "needsANewerVersionOf": "앱의 최신 버전 필요",
-      "updateThePluginOnThe": "서버에서 플러그인 업데이트",
-      "inTheApp": "앱에서",
-      "onThisServer": "이 서버에서",
-      "version": "버전",
-      "needsPluginApi": "플러그인 API 필요",
-      "thisAppHas": "이 앱에는",
-      "note": "참고",
-      "open": "열기",
-      "openFromAHostS": "호스트 메뉴에서 {{name}}을(를) 엽니다.",
       "plugins": "플러그인",
-      "everything": "전체",
-      "thisDeviceWorksWithNo": "이 장치는 서버 없이도 작동합니다. 서버를 연결하여 서버가 필요한 기능을 추가하세요.",
-      "pluginsOnAndHowEach": "{{account}}의 플러그인과 앱에서 각 플러그인이 표시되는 방식입니다. 아래로 당겨서 다시 확인하세요.",
-      "whatRunsOnThisAnd": "이 {{deviceWord}}에서 실행되는 내용과 {{account}}를 통해 처리되는 내용입니다.",
+      "managedOnTheWeb": "플러그인은 웹 앱에서 설치, 업데이트 및 켜거나 끕니다.",
+      "community": "커뮤니티",
+      "noLongerMaintained": "더 이상 유지 관리되지 않음",
+      "frozenAll": "Termix 팀은 더 이상 이 플러그인들을 작업하지 않습니다. 여전히 실행되지만 새로운 기능은 추가되지 않습니다. 커뮤니티의 누군가가 이를 인수할 수 있습니다.",
+      "frozenOne": "Termix 팀은 더 이상 이 플러그인을 작업하지 않습니다. 여전히 실행되지만 새로운 기능은 추가되지 않습니다.",
+      "newMaintainer": "새 유지 관리자: {{developer}}",
+      "switchOnTheWeb": "관리자는 웹 앱에서 해당 사본으로 전환할 수 있습니다.",
+      "state": "상태",
+      "version": "버전",
+      "open": "열기",
+      "openPage": "{{page}} 열기",
+      "settings": "설정",
+      "openFromAHostS": "호스트 메뉴에서 엽니다.",
+      "noPageInTheApp": "이 플러그인에는 앱용 페이지가 없습니다.",
+      "noServerLinked": "연결된 서버 없음",
+      "pluginsComeFromAServer": "플러그인은 Termix 서버에서 제공됩니다. 여기에서 플러그인을 보려면 하나를 연결하세요.",
+      "noPlugins": "플러그인 없음",
+      "addSomeOnTheWeb": "아직 {{account}}에 플러그인을 추가한 사람이 없습니다.",
       "noPluginList": "플러그인 목록 없음",
       "theServerDidNotSend": "서버에서 플러그인을 보내지 않았습니다. 아래로 당겨서 다시 시도하세요.",
-      "serversOlderThan29": "2.9보다 이전 버전의 서버에는 모든 기능이 내장되어 있습니다.",
-      "nothingToShow": "표시할 내용 없음",
-      "notSentByThisServer": "이 서버에서 전송되지 않음"
+      "serversOlderThan29": "2.9보다 이전 버전의 서버에는 모든 기능이 내장되어 있습니다."
     },
     "restoreBackup": {
       "replaceLocalData": "로컬 데이터를 교체하시겠습니까?",
@@ -3326,7 +3436,7 @@
         "deleteServerAccount": "서버 계정 삭제",
         "removeYourAccountFromThe": "서버에서 계정 제거",
         "theme": "테마",
-        "darkLightDraculaNordAnd": "다크, 라이트, Dracula, Nord 등",
+        "systemDarkLightPresets": "시스템, 다크, 라이트, 고대비, 색맹 등",
         "accentColor": "강조 색상",
         "textSize": "글자 크기",
         "sizeOfTextAcrossThe": "앱 전체의 글자 크기",
@@ -3348,7 +3458,7 @@
         "backgroundSessions": "백그라운드 세션",
         "whatHappensToOpenSessions": "앱을 떠날 때 열린 세션의 처리 방법",
         "serverAlerts": "서버 알림",
-        "alertsFromTheAlertsPlugin": "서버의 Alerts 플러그인에서 오는 알림",
+        "alertsFromTheAlertsPlugin": "서버에서 온 알림",
         "whatStaysOnThis": "이 {{deviceWord}}에 유지되는 항목",
         "hostsCredentialsAndSnippetsAre": "호스트, 자격 증명 및 스니펫은 여기에서 암호화되어 저장됩니다",
         "recentHosts": "최근 호스트",
@@ -3370,12 +3480,17 @@
         "logs": "로그",
         "latestLinesFromThisRun": "버그 보고를 위한 이번 실행의 최신 로그 줄",
         "pushNotifications": "푸시 알림",
-        "pushNotificationsDescription": "이 휴대폰에서 서버 알림 받기"
+        "pushNotificationsDescription": "이 휴대폰에서 서버 알림 받기",
+        "keepScreenOn": "화면 켜기 유지",
+        "keepScreenOnDescription": "세션이 열려 있는 동안 유지합니다. 배터리 소모가 더 많습니다",
+        "outsideTheApp": "앱 외부",
+        "outsideTheAppHint": "라이브 액티비티, 검색 및 단축 명령",
+        "webApp": "웹 앱",
+        "webAppHint": "사용자, 알림 규칙, 플러그인 및 서버 설정"
       },
       "sections": {
         "accountsAndSync": "계정 및 동기화",
         "thisDeviceLinkedServersAnd": "이 기기, 연결된 서버 및 동기화 항목",
-        "appearance": "모양",
         "themeAccentTextSizeAnd": "언어, 테마, 강조색, 글자 크기 및 밀도",
         "terminal": "터미널",
         "fontColorsAndBackgroundSessions": "글꼴, 색상 및 백그라운드 세션",
@@ -3392,10 +3507,16 @@
         "backupAndData": "백업 및 데이터",
         "backUpRestoreImportAnd": "백업, 복원, 가져오기 및 내보내기",
         "aboutAndLogs": "정보 및 로그",
-        "versionAndLogsForBug": "버전 및 버그 보고용 로그"
+        "versionAndLogsForBug": "버전 및 버그 보고용 로그",
+        "look": "외관"
+      },
+      "cards": {
+        "server": "서버",
+        "theme": "테마",
+        "textAndLayout": "텍스트 및 레이아웃",
+        "usage": "사용량 통계"
       }
     },
-    "settings": "설정",
     "searchSettings": "설정 검색",
     "noSettingsMatch": "일치하는 설정이 없습니다.",
     "termixMobileV": "Termix Mobile v{{appVersion}}",
@@ -3410,7 +3531,6 @@
       "failedToSaveSnippet": "스니펫 저장 실패",
       "snippetDeleted": "스니펫이 삭제되었습니다",
       "failedToDeleteSnippet": "스니펫 삭제 실패",
-      "folderNameIsRequired": "폴더 이름은 필수입니다",
       "folderCreated": "폴더가 생성되었습니다",
       "failedToCreateFolder": "폴더 생성 실패",
       "folderDeleted": "폴더가 삭제되었습니다",
@@ -3420,9 +3540,7 @@
       "failedToSaveOrder": "순서 저장 실패",
       "moveUp": "위로 이동",
       "moveDown": "아래로 이동",
-      "runOnHosts": "호스트에서 {{name}} 실행",
       "copy": "{{name}} 복사",
-      "delete": "{{name}} 삭제",
       "renameFolder": "폴더 이름 변경",
       "deleteFolder": "폴더 삭제",
       "noSnippetsInThisFolder": "이 폴더에 스니펫이 없습니다",
@@ -3430,7 +3548,6 @@
       "importAndExport": "가져오기 및 내보내기",
       "folder": "폴더",
       "new": "새로 만들기",
-      "loading": "로딩 중…",
       "couldNotLoadSnippets": "스니펫을 로드할 수 없습니다",
       "checkTheConnectionToYour": "서버 연결을 확인하고 다시 시도하세요.",
       "tryAgain": "다시 시도",
@@ -3450,7 +3567,6 @@
       "descriptionOptional": "설명 (선택 사항)",
       "shortDescription": "간단한 설명",
       "folderOptional": "폴더 (선택 사항)",
-      "selectFolder": "폴더 선택",
       "noFolder": "폴더 없음",
       "targetHostsOptional": "대상 호스트 (선택 사항)",
       "none": "없음",
@@ -3465,11 +3581,13 @@
       "deleteThisCannotBeUndone": "\"{{name}}\"을(를) 삭제하시겠습니까? 이 작업은 되돌릴 수 없습니다.",
       "renameFolder2": "폴더 이름 변경",
       "rename": "이름 변경",
-      "folderName": "폴더 이름",
       "eGSystem": "예: 시스템",
       "newFolder": "새 폴더",
       "deleteFolder2": "폴더 삭제",
-      "deleteSnippetsInThisFolder": "\"{{name}}\"을(를) 삭제하시겠습니까? 이 폴더의 스니펫은 분류되지 않은 항목이 됩니다."
+      "deleteSnippetsInThisFolder": "\"{{name}}\"을(를) 삭제하시겠습니까? 이 폴더의 스니펫은 분류되지 않은 항목이 됩니다.",
+      "details": "자세히",
+      "description": "설명",
+      "pickASnippet": "스니펫 선택"
     },
     "sync": {
       "notYet": "아직 아님",
@@ -3485,7 +3603,7 @@
       "syncNow": "지금 동보",
       "fix": "수정",
       "thisServerReadsLiveAnd": "이 서버는 실시간으로 읽으며 {{deviceWord}}에 사본을 유지하지 않습니다.",
-      "turnOnTheSyncPlugin": "서버의 플러그인 페이지에서 동보 플러그인을 켜고, 이 {{deviceWord}}에 사본을 유지하려면 여기서 다시 로그인하세요.",
+      "turnOnTheSyncPlugin": "서버에서 동기화를 켜고, 이 {{deviceWord}}에 복사본을 유지하려면 여기서 다시 로그인하세요.",
       "whatSyncs": "동보 대상",
       "turnedOffThatDataStays": "꺼짐, 해당 데이터는 이 {{deviceWord}}에만 유지됩니다.",
       "conflicts": "갈등",
@@ -3495,16 +3613,14 @@
       "notSavedOnTheServer": "서버에 저장되지 않음",
       "theServerRefusedTheseChanges": "서버가 이 변경 사항을 거부했습니다. 이 변경 사항은 이 {{deviceWord}}에 유지됩니다.",
       "tryAgain": "다시 시도",
-      "proxy": "프록시",
-      "onlyNeededWhenAReverse": "서버 앞에 리버스 프록시가 있을 때만 필요합니다.",
-      "unlink": "연결 끊기",
       "unlinkThisServer": "이 서버 연결 끊기",
       "minAgo": "{{value}}분 전",
       "signedOut": "로그아웃됨",
       "waitingToSync": "동기화 대기 중",
       "synced": "동기화 완료",
       "syncing": "동기화 중",
-      "offline": "오프라인"
+      "offline": "오프라인",
+      "hoursAgo": "{{value}}시간 전"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3531,7 +3647,6 @@
         "brightWhite": "밝은 흰색",
         "customTheme": "사용자 정의 테마",
         "colorsAsHexLike1e1e2e": "색상을 16진수로 입력하세요. 예: #1e1e2e",
-        "cancel": "취소",
         "save": "저장",
         "isNotAHexColor": "{{label}}은(는) 16진수 색상이 아닙니다"
       }
@@ -3550,9 +3665,8 @@
       "theme": "테마",
       "custom": "사용자 정의",
       "font": "글꼴",
-      "active": "활성",
       "sizeAndSpacing": "크기 및 간격",
-      "pinchTheTerminalToChange": "터미널을 핀치하여 크기도 변경할 수 있습니다. {{deviceWord}} 설정에서 큰 텍스트를 사용하면 더 커집니다.",
+      "pinchTheTerminalToChange": "터미널의 크기를 변경하려면 터미널을 핀치하세요. {{deviceWord}} 설정에서 글자 크기를 크게 하면 더 커집니다.",
       "custom2": "사용자 정의 {{fontSize}}",
       "lineHeight": "줄 높이",
       "letterSpacing": "글자 간격",
@@ -3576,12 +3690,11 @@
       "resetToDefault": "기본값으로 재설정",
       "fontSize": "글꼴 크기",
       "aSizeFromTo": "{{MIN_FONT_SIZE}}에서 {{MAX_FONT_SIZE}} 사이의 크기",
-      "cancel": "취소",
       "apply": "적용",
       "resetTerminalSettings": "터미널 설정을 재설정하시겠습니까?",
       "themeFontSizeCursorBell": "테마, 글꼴, 크기, 커서, 벨 소리 등이 기본값으로 돌아갑니다.",
       "reset": "재설정",
-      "followsAppTheme": "앱 테마 따르기"
+      "followsAppTheme": "앱 테마"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "2FA 설정 시작 실패",
@@ -3593,7 +3706,6 @@
       "secretCopied": "비밀번호 복사됨",
       "backupCodesCopied": "백업 코드 복사됨",
       "twoFactorAuthentication": "이중 인증",
-      "loading": "로딩 중…",
       "scanThisQrCodeWith": "인증 앱(Google Authenticator, Authy 등)으로 이 QR 코드를 스캔한 후, 확인을 위해 6자리 코드를 입력하세요.",
       "verifyAmpEnable": "확인 및 활성화",
       "cancel": "취소",
@@ -3612,7 +3724,10 @@
       "disable": "비활성화",
       "yourPassword": "비밀번호",
       "n2faIsEnabled": "2FA가 활성화됨",
-      "n2faIsNotEnabled": "2FA가 활성화되지 않음"
+      "n2faIsNotEnabled": "2FA가 활성화되지 않음",
+      "code": "코드",
+      "copySecret": "비밀번호 복사",
+      "couldNotLoad": "2단계 인증 상태를 확인할 수 없습니다"
     },
     "language": {
       "label": "언어",
@@ -3635,20 +3750,15 @@
       "uploadHere": "여기에 업로드",
       "uploadsStillGoing_other": "{{count}}개의 업로드가 진행 중입니다. 나가면 중단됩니다.",
       "filesSize_other": "{{count}}개 파일 | {{size}}",
-      "readingWhatWasShared": "공유된 내용 읽는 중"
+      "readingWhatWasShared": "공유된 내용 읽는 중",
+      "andMore": "그리고 {{count}}개 더"
     }
   },
   "shell": {
     "appHeader": {
-      "error": "오류",
-      "worksWithoutAServer": "서버 없이 사용 가능",
       "accountSwitch": "계정 {{account}}, 전환",
-      "search": "검색",
       "notificationsUnread": "알림, {{unread}}개 안 읽음",
-      "notifications": "알림",
-      "signedIn": "로그인됨",
-      "signedOut": "로그아웃됨",
-      "copyOnThis": "이 {{deviceWord}}에서 복사"
+      "notifications": "알림"
     },
     "bottomBar": {
       "home": "홈",
@@ -3658,15 +3768,47 @@
       "settings": "설정",
       "open": "{{label}}, {{count}}개 열림"
     },
-    "sideBar": {
-      "open": "{{label}}, {{count}}개 열림"
+    "search": "무엇이든 검색",
+    "sidebar": {
+      "pages": "페이지",
+      "pinnedPages": "고정된 페이지",
+      "allHosts": "모든 호스트",
+      "addHost": "호스트 추가",
+      "noFolder": "폴더 없음",
+      "hide": "사이드바 숨기기",
+      "show": "사이드바 표시",
+      "close": "{{title}} 닫기",
+      "hideUnder": "{{host}} 아래의 호스트 숨기기",
+      "showUnder": "{{host}} 아래의 호스트 표시",
+      "online": "온라인",
+      "offline": "오프라인",
+      "unknown": "확인 안 함"
+    },
+    "status": {
+      "idle": "아직 연결되지 않음",
+      "connecting": "연결 중",
+      "connected": "연결됨",
+      "connectedDelay": "연결됨, {{ms}}ms",
+      "reconnecting": "재연결 중",
+      "offline": "오프라인",
+      "failed": "실패",
+      "closed": "닫힘",
+      "files_other": "{{count}}개 파일",
+      "transfersFailed_other": "{{count}}개 전송 실패",
+      "connections_other": "{{count}}개 연결됨",
+      "tunnels_other": "{{count}}개 터널 활성화",
+      "disconnect": "{{name}} 연결 끊기",
+      "stopTunnel": "{{name}}의 터널 중지",
+      "stopTransfers": "{{name}}의 전송 중지",
+      "clearFailed": "실패한 전송 지우기",
+      "copyAddress": "주소 복사",
+      "disconnectHost": "연결 끊기"
     }
   },
   "tools": {
     "hostPicker": {
       "pickAHost": "호스트 선택",
       "searchHosts": "호스트 검색",
-      "clearSearch": "검색 지우기",
       "noHostsMatch": "일치하는 호스트 없음",
       "noHostsCanUseThis": "이 기능을 사용할 수 있는 호스트 없음",
       "turnItOnForA": "호스트 편집기에서 호스트에 대해 이 기능을 켜세요."
@@ -3674,9 +3816,17 @@
     "noToolsHereYet": "아직 도구가 없습니다",
     "onAHost": "호스트에서",
     "saved": "저장됨",
-    "fromYourServer": "서버에서"
+    "fromYourServer": "서버에서",
+    "pinToSidebar": "사이드바에 고정",
+    "unpinFromSidebar": "사이드바 고정 해제"
   },
   "ui": {
+    "longRows": {
+      "more_other": "{{count}}개 더 보기"
+    },
+    "spinner": {
+      "loading": "로딩 중"
+    },
     "confirm": {
       "cancel": "취소",
       "delete": "삭제",
@@ -3684,9 +3834,6 @@
     },
     "contextMenu": {
       "closeMenu": "메뉴 닫기"
-    },
-    "inlineView": {
-      "back": "뒤로"
     },
     "listRow": {
       "moreActions": "더 많은 작업"
@@ -3699,10 +3846,30 @@
       "close": "닫기"
     },
     "promptSheet": {
-      "cancel": "취소"
+      "cancel": "취소",
+      "save": "저장"
     },
     "sheet": {
       "close": "닫기"
+    },
+    "advanced": {
+      "title": "고급"
+    },
+    "docsLink": {
+      "docs": "문서"
+    },
+    "input": {
+      "search": "검색",
+      "clear": "지우기",
+      "showPassword": "비밀번호 표시",
+      "hidePassword": "비밀번호 숨기기"
+    },
+    "select": {
+      "choose": "선택",
+      "noMatches": "일치하는 항목이 없습니다"
+    },
+    "viewHeader": {
+      "back": "뒤로"
     }
   },
   "utils": {
@@ -3711,10 +3878,14 @@
       "thatPassphraseDoesnTOpen": "해당 암호 구문으로 이 키를 열 수 없습니다.",
       "thisDoesnTLookLike": "이것은 개인 키로 보이지 않습니다.",
       "loadedAndChangedItTo": "{{name}}을(를) 로드하고 OpenSSH 형식으로 변경했습니다",
-      "loadedItNeedsItsPassphrase": "{{name}}을(를) 로드했습니다. 연결하려면 암호 구문이 필요합니다"
+      "loadedItNeedsItsPassphrase": "{{name}}을(를) 로드했습니다. 연결하려면 암호 구문이 필요합니다",
+      "loaded": "{{name}} 로드됨"
     },
     "ago": {
-      "justNow": "방금"
+      "justNow": "방금",
+      "minutesAgo": "{{value}}분 전",
+      "hoursAgo": "{{value}}시간 전",
+      "daysAgo": "{{value}}일 전"
     }
   },
   "widgets": {
@@ -3728,14 +3899,23 @@
       "loadingHosts": "호스트 로드 중…",
       "noHostsAvailable": "사용 가능한 호스트 없음",
       "addAHostInTermix": "홈 화면에서 스니펫을 실행하려면 Termix에 호스트를 추가하세요.",
-      "lastUsed": "마지막 사용",
-      "failedToRunSnippet": "스니펫 실행 실패"
+      "lastUsed": "마지막 사용"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "해당 스니펫은 더 이상 존재하지 않습니다.",
       "couldNotOpenThatSnippet": "해당 스니펫을 열 수 없습니다.",
       "thatHostNoLongerExists": "해당 호스트는 더 이상 존재하지 않습니다.",
       "couldNotOpenThatHost": "해당 호스트를 열 수 없습니다."
+    },
+    "systemRequests": {
+      "title": "\"{{name}}\"을(를) 실행하시겠습니까?",
+      "description": "단축 명령이 {{host}}에서 이를 실행하려 합니다.",
+      "runOnce": "한 번만 실행",
+      "always": "이 스니펫은 항상 실행",
+      "alwaysHint": "명령이 변경될 때까지 단축 명령은 다시 묻지 않습니다. 설정 > 보기에서 변경할 수 있습니다.",
+      "dontRun": "실행 안 함",
+      "notAllowed": "실행이 허용되지 않았습니다.",
+      "asksForValues": "이 스니펫은 값을 요청합니다. 대신 Termix에서 실행하세요."
     }
   },
   "app": {
@@ -3839,12 +4019,50 @@
       "denied": "Termix의 알림이 꺼져 있습니다. 휴대폰 설정에서 켜세요.",
       "openSettings": "설정 열기",
       "outdated": "이 서버는 푸시 알림을 위해 Alerts 1.4.0 이상이 필요합니다. 관리자에게 플러그인 업데이트를 요청하세요.",
-      "unavailable": "알림을 받으려면 이 서버에 로그인하고 Alerts 플러그인을 켜세요.",
+      "unavailable": "알림을 받으려면 이 서버에 로그인하고 알림이 켜져 있는지 확인하세요.",
       "error": "서버에 연결할 수 없습니다. Termix는 앱을 다음에 열 때 다시 시도합니다.",
       "notInThisBuild": "이 빌드는 알림을 표시할 수 없습니다.",
       "noServers": "서버를 연결하여 여기서 알림을 받으세요.",
       "pushHint": "알림은 제목과 텍스트와 함께 Expo 및 Apple 또는 Google을 통해 전송됩니다. 서버의 Alerts 규칙에서 표시할 알림을 선택하세요.",
       "pollHint": "이 빌드에는 Google 서비스가 없으므로 Termix는 백그라운드에서 약 15분마다 새 알림을 확인합니다."
+    }
+  },
+  "sessionRecording": {
+    "title": "녹화",
+    "description": "서버에서 녹화된 세션 보기",
+    "types": {
+      "local": "로컬 터미널",
+      "serial": "시리얼"
+    },
+    "list": {
+      "noHost": "호스트 없음",
+      "live": "실시간",
+      "onHold": "대기 중",
+      "hostNotOnServer": "이 호스트는 서버에 없습니다",
+      "retry": "다시 시도",
+      "noMatches": "일치하는 녹화 파일이 없습니다",
+      "empty": "아직 녹화 내역이 없습니다",
+      "emptyHint": "웹 앱에서 호스트 설정을 통해 녹화를 활성화하세요",
+      "search": "호스트, 사용자 또는 유형 검색",
+      "type": "유형",
+      "anyType": "모든 유형",
+      "started": "시작 시간",
+      "anyTime": "모든 시간",
+      "lastDays_other": "최근 {{count}}일",
+      "person": "사용자",
+      "everyone": "모든 사용자",
+      "mine": "내 녹화만",
+      "more": "더 보기",
+      "loadFailed": "녹화 내역을 불러오지 못했습니다"
+    },
+    "player": {
+      "loadFailed": "이 녹화 파일을 불러오지 못했습니다",
+      "rustdesk": "RustDesk 녹화 파일은 모바일 기기에서 재생할 수 없습니다. 웹 앱에서 시청하세요",
+      "position": "위치",
+      "play": "재생",
+      "pause": "일시 정지",
+      "speed": "속도 {{value}}배",
+      "skipIdle": "대기 시간 건너뛰기"
     }
   }
 }

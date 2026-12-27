@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import {
   POWER_SNAPSHOT_VERSION,
+  hostPowerDevices,
   powerAccessOf,
   toPowerDevices,
   widgetCanReach,
@@ -21,6 +22,7 @@ function fakeClient(over: Partial<Record<string, unknown>> = {}) {
     isPluginEnabled: (id: string) => id === "wake-on-lan",
     certPins: () => [],
     clientCert: () => null,
+    hasBuiltInFeatures: () => false,
     rootBase: () => "https://termix.example",
     requestHeaders: () => ({
       Authorization: "Bearer abc",
@@ -88,6 +90,29 @@ describe("toPowerDevices", () => {
   });
 });
 
+test("a 27.1 server lists its hosts with a MAC address, wake only", () => {
+  const devices = hostPowerDevices(
+    "acc",
+    "home",
+    [
+      {
+        id: 1,
+        name: "Desktop",
+        ip: "10.0.0.1",
+        macAddress: "00:11:22:33:44:55",
+      },
+      { id: 2, name: "Router", ip: "10.0.0.2", macAddress: "" },
+      { id: 3, name: "NAS", ip: "10.0.0.3", macAddress: "00:11:22:33:44:56" },
+    ],
+    { 1: { status: "offline" } },
+  );
+  expect(devices.map((d) => [d.hostId, d.status])).toEqual([
+    [1, "offline"],
+    [3, "unknown"],
+  ]);
+  expect(devices.every((d) => d.canWake && !d.canShutdown)).toBe(true);
+});
+
 describe("widgetCanReach", () => {
   it("needs a session and the plugin", () => {
     expect(widgetCanReach(fakeClient())).toBe(true);
@@ -112,6 +137,12 @@ test("access carries the base and request headers without the user agent", () =>
     base: "https://termix.example",
     headers: { Authorization: "Bearer abc", "CF-Access-Client-Id": "x" },
   });
+});
+
+test("access says when the server has waking built in", () => {
+  expect(
+    powerAccessOf(fakeClient({ hasBuiltInFeatures: () => true })).api,
+  ).toBe("core");
 });
 
 describe("native contract", () => {
@@ -163,6 +194,27 @@ describe("native contract", () => {
     expect(swiftFields).toEqual(tsFields);
     expect(kotlinFields).toEqual(tsFields);
     for (const field of tsFields) expect(kotlin).toContain(`"${field}"`);
+  });
+
+  it("both widgets call the old and the new wake routes", () => {
+    const provider = read(
+      "modules",
+      "termix-widgets",
+      "android",
+      "src",
+      "main",
+      "java",
+      "expo",
+      "modules",
+      "termixwidgets",
+      "PowerWidgetProvider.kt",
+    );
+    for (const source of [swift, provider]) {
+      expect(source).toContain("/plugin-api/wake-on-lan/status");
+      expect(source).toContain("/plugin-api/wake-on-lan/devices/");
+      expect(source).toContain("/plugin-api/wake-on-lan/host/");
+      expect(source).toContain("/host/status?hostIds=");
+    }
   });
 
   it("uses the same version and storage keys everywhere", () => {

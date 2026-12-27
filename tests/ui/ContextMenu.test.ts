@@ -1,4 +1,5 @@
 import {
+  clearOfBars,
   isSecondaryClick,
   menuHeight,
   menuPosition,
@@ -57,4 +58,21 @@ test("the menu stays on its side of a bent fold", () => {
     height: 669,
   });
   expect(right.left).toBe(484.5);
+});
+
+test("the menu stays off the status bar and the home indicator", () => {
+  const insets = { top: 50, bottom: 34 };
+  const window = { x: 0, y: 0, width: 400, height: 800 };
+  expect(clearOfBars(window, 800, insets)).toEqual({
+    x: 0,
+    y: 50,
+    width: 400,
+    height: 716,
+  });
+  // Half of a folded window only meets the bar on its own edge.
+  const lower = { x: 0, y: 420, width: 400, height: 380 };
+  expect(clearOfBars(lower, 800, insets)).toMatchObject({
+    y: 420,
+    height: 346,
+  });
 });

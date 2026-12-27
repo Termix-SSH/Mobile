@@ -9,6 +9,39 @@ import type { SSHHost, SSHHostData } from "@/types/index";
 import type { HostBulkUpdate } from "@/core/data/types";
 import { t } from "@/i18n";
 
+/**
+ * What a host save clears on the server when it is left out, and the app has
+ * no fields for.
+ */
+const KEPT_FIELDS = [
+  "useSocks5",
+  "socks5Host",
+  "socks5Port",
+  "socks5Username",
+  "socks5ProxyChain",
+  "portKnockSequence",
+  "connectionOrigin",
+  "statusCheckEnabled",
+  "statusCheckInterval",
+  "shareSshAuth",
+];
+const FLAGS = new Set(["useSocks5", "statusCheckEnabled", "shareSshAuth"]);
+
+/** Those fields of a saved host, to send back as they are. */
+function keptFields(saved: Record<string, unknown>): Record<string, unknown> {
+  const out: Record<string, unknown> = {};
+  for (const key of KEPT_FIELDS) {
+    const value = saved[key];
+    if (value === undefined || value === null) continue;
+    out[key] = FLAGS.has(key) ? Boolean(value) : value;
+  }
+  // The main protocol of a host without SSH.
+  if (saved.connectionType && saved.connectionType !== "ssh") {
+    out.connectionType = saved.connectionType;
+  }
+  return out;
+}
+
 export function createHostsApi(c: AccountClient) {
   function normalizeJumpHosts(value: unknown): { hostId: number }[] {
     const raw =
@@ -63,15 +96,21 @@ export function createHostsApi(c: AccountClient) {
   async function writePluginHostSettings(
     hostId: number,
     hostData: SSHHostData,
+    saved?: Record<string, unknown>,
   ): Promise<void> {
     if (c.apiGeneration !== "plugin" || !Number.isFinite(hostId)) return;
 
     // Only send what changed, so untouched keys keep following host defaults.
-    let current: Record<string, Record<string, unknown>> = {};
-    try {
-      const response = await c.http.host.get(`/db/host/${hostId}`);
-      current = response.data?.pluginSettings ?? {};
-    } catch {}
+    const host =
+      saved ??
+      (await c.http.host.get(`/db/host/${hostId}`).then(
+        (response) => response.data,
+        () => null,
+      ));
+    const current: Record<
+      string,
+      Record<string, unknown>
+    > = host?.pluginSettings ?? {};
     const same = (a: unknown, b: unknown) => {
       const parse = (v: unknown) => {
         if (typeof v !== "string") return v;
@@ -146,11 +185,11 @@ export function createHostsApi(c: AccountClient) {
   async function finishHostSave(
     saved: SSHHost,
     hostData: SSHHostData,
-    fallbackId?: number,
+    before?: { id: number; host: Record<string, unknown> },
   ): Promise<SSHHost> {
     if (c.apiGeneration !== "plugin") return saved;
-    const hostId = Number(saved?.id ?? fallbackId);
-    await writePluginHostSettings(hostId, hostData);
+    const hostId = Number(saved?.id ?? before?.id);
+    await writePluginHostSettings(hostId, hostData, before?.host);
     try {
       const response = await c.http.host.get(`/db/host/${hostId}`);
       return normalizeSSHHost(response.data);
@@ -200,77 +239,62 @@ export function createHostsApi(c: AccountClient) {
     c.fail(lastError, "fetch SSH hosts");
   }
 
+  /** The body of a host save, the same for a new and a saved host. */
+  function hostBody(hostData: SSHHostData): Record<string, unknown> {
+    return {
+      name: hostData.name || "",
+      ip: hostData.ip,
+      port: parseInt(hostData.port.toString()) || 22,
+      username: hostData.username,
+      folder: hostData.folder || "",
+      // Sent only when set: the server clears the parent when folder comes alone.
+      ...(hostData.parentHostId !== undefined
+        ? { parentHostId: hostData.parentHostId }
+        : {}),
+      tags: hostData.tags || [],
+      pin: Boolean(hostData.pin),
+      ...(hostData.color !== undefined ? { color: hostData.color } : {}),
+      ...(hostData.icon !== undefined ? { icon: hostData.icon } : {}),
+      authType: hostData.authType,
+      password: hostData.authType === "password" ? hostData.password : null,
+      key: hostData.authType === "key" ? hostData.key : null,
+      keyPassword: hostData.authType === "key" ? hostData.keyPassword : null,
+      keyType: hostData.authType === "key" ? hostData.keyType : null,
+      credentialId:
+        hostData.authType === "credential" ? hostData.credentialId : null,
+      overrideCredentialUsername: Boolean(hostData.overrideCredentialUsername),
+      enableTerminal: Boolean(hostData.enableTerminal),
+      enableTunnel: Boolean(hostData.enableTunnel),
+      enableFileManager: Boolean(hostData.enableFileManager),
+      defaultPath: hostData.enableFileManager
+        ? hostData.defaultPath || "/"
+        : "",
+      tunnelConnections: hostData.enableTunnel
+        ? hostData.tunnelConnections || []
+        : [],
+      jumpHosts: hostData.jumpHosts || [],
+      quickActions: hostData.quickActions || [],
+      statsConfig: hostData.statsConfig
+        ? typeof hostData.statsConfig === "string"
+          ? hostData.statsConfig
+          : JSON.stringify(hostData.statsConfig)
+        : null,
+      terminalConfig: hostData.terminalConfig || null,
+      ...(hostData.sudoPassword !== undefined
+        ? { sudoPassword: hostData.sudoPassword || null }
+        : {}),
+      ...(hostData.sshOptions !== undefined
+        ? { sshOptions: hostData.sshOptions }
+        : {}),
+      forceKeyboardInteractive: Boolean(hostData.forceKeyboardInteractive),
+      ...buildProtocolFields(hostData),
+    };
+  }
+
   async function createSSHHost(hostData: SSHHostData): Promise<SSHHost> {
     try {
-      const submitData = {
-        name: hostData.name || "",
-        ip: hostData.ip,
-        port: parseInt(hostData.port.toString()) || 22,
-        username: hostData.username,
-        folder: hostData.folder || "",
-        // Sent only when set: the server clears the parent when folder comes alone.
-        ...(hostData.parentHostId !== undefined
-          ? { parentHostId: hostData.parentHostId }
-          : {}),
-        tags: hostData.tags || [],
-        pin: Boolean(hostData.pin),
-        authType: hostData.authType,
-        password: hostData.authType === "password" ? hostData.password : null,
-        key: hostData.authType === "key" ? hostData.key : null,
-        keyPassword: hostData.authType === "key" ? hostData.keyPassword : null,
-        keyType: hostData.authType === "key" ? hostData.keyType : null,
-        credentialId:
-          hostData.authType === "credential" ? hostData.credentialId : null,
-        overrideCredentialUsername: Boolean(
-          hostData.overrideCredentialUsername,
-        ),
-        enableTerminal: Boolean(hostData.enableTerminal),
-        enableTunnel: Boolean(hostData.enableTunnel),
-        enableFileManager: Boolean(hostData.enableFileManager),
-        defaultPath: hostData.defaultPath || "/",
-        tunnelConnections: hostData.tunnelConnections || [],
-        jumpHosts: hostData.jumpHosts || [],
-        quickActions: hostData.quickActions || [],
-        statsConfig: hostData.statsConfig
-          ? typeof hostData.statsConfig === "string"
-            ? hostData.statsConfig
-            : JSON.stringify(hostData.statsConfig)
-          : null,
-        terminalConfig: hostData.terminalConfig || null,
-        ...(hostData.sudoPassword !== undefined
-          ? { sudoPassword: hostData.sudoPassword || null }
-          : {}),
-        ...(hostData.sshOptions !== undefined
-          ? { sshOptions: hostData.sshOptions }
-          : {}),
-        forceKeyboardInteractive: Boolean(hostData.forceKeyboardInteractive),
-        ...buildProtocolFields(hostData),
-      };
-
-      if (!submitData.enableTunnel) {
-        submitData.tunnelConnections = [];
-      }
-
-      if (!submitData.enableFileManager) {
-        submitData.defaultPath = "";
-      }
-
-      if (hostData.authType === "key" && hostData.key instanceof File) {
-        const formData = new FormData();
-        formData.append("key", hostData.key);
-
-        const dataWithoutFile = { ...submitData };
-        delete dataWithoutFile.key;
-        formData.append("data", JSON.stringify(dataWithoutFile));
-
-        const response = await c.http.host.post("/db/host", formData, {
-          headers: { "Content-Type": "multipart/form-data" },
-        });
-        return await finishHostSave(response.data, hostData);
-      } else {
-        const response = await c.http.host.post("/db/host", submitData);
-        return await finishHostSave(response.data, hostData);
-      }
+      const response = await c.http.host.post("/db/host", hostBody(hostData));
+      return await finishHostSave(response.data, hostData);
     } catch (error) {
       c.fail(error, "create SSH host");
     }
@@ -307,7 +331,20 @@ export function createHostsApi(c: AccountClient) {
         ? (hostData.telnetPassword ?? null)
         : null,
       telnetPort: hostData.enableTelnet ? (hostData.telnetPort ?? null) : null,
+      ...fileLoginFields(hostData),
     };
+  }
+
+  /** The logins as the flat fields the server takes, like RDP and VNC above. */
+  function fileLoginFields(hostData: SSHHostData): Record<string, unknown> {
+    const out: Record<string, unknown> = {};
+    for (const [id, login] of Object.entries(hostData.fileLogins ?? {})) {
+      out[`${id}AuthType`] = login.authType;
+      out[`${id}User`] = login.username;
+      // The server keeps the saved password when this is null.
+      out[`${id}Password`] = login.password || null;
+    }
+    return out;
   }
 
   async function updateSSHHost(
@@ -315,93 +352,19 @@ export function createHostsApi(c: AccountClient) {
     hostData: SSHHostData,
   ): Promise<SSHHost> {
     try {
-      const submitData = {
-        name: hostData.name || "",
-        ip: hostData.ip,
-        port: parseInt(hostData.port.toString()) || 22,
-        username: hostData.username,
-        folder: hostData.folder || "",
-        // Sent only when set: the server clears the parent when folder comes alone.
-        ...(hostData.parentHostId !== undefined
-          ? { parentHostId: hostData.parentHostId }
-          : {}),
-        tags: hostData.tags || [],
-        pin: Boolean(hostData.pin),
-        authType: hostData.authType,
-        password: hostData.authType === "password" ? hostData.password : null,
-        key: hostData.authType === "key" ? hostData.key : null,
-        keyPassword: hostData.authType === "key" ? hostData.keyPassword : null,
-        keyType: hostData.authType === "key" ? hostData.keyType : null,
-        credentialId:
-          hostData.authType === "credential" ? hostData.credentialId : null,
-        overrideCredentialUsername: Boolean(
-          hostData.overrideCredentialUsername,
-        ),
-        enableTerminal: Boolean(hostData.enableTerminal),
-        enableTunnel: Boolean(hostData.enableTunnel),
-        enableFileManager: Boolean(hostData.enableFileManager),
-        defaultPath: hostData.defaultPath || "/",
-        tunnelConnections: hostData.tunnelConnections || [],
-        jumpHosts: hostData.jumpHosts || [],
-        quickActions: hostData.quickActions || [],
-        statsConfig: hostData.statsConfig
-          ? typeof hostData.statsConfig === "string"
-            ? hostData.statsConfig
-            : JSON.stringify(hostData.statsConfig)
-          : null,
-        terminalConfig: hostData.terminalConfig || null,
-        ...(hostData.sudoPassword !== undefined
-          ? { sudoPassword: hostData.sudoPassword || null }
-          : {}),
-        ...(hostData.sshOptions !== undefined
-          ? { sshOptions: hostData.sshOptions }
-          : {}),
-        forceKeyboardInteractive: Boolean(hostData.forceKeyboardInteractive),
-        ...buildProtocolFields(hostData),
-      };
-
-      if (!submitData.enableTunnel) {
-        submitData.tunnelConnections = [];
-      }
-      if (!submitData.enableFileManager) {
-        submitData.defaultPath = "";
-      }
-
-      if (hostData.authType === "key" && hostData.key instanceof File) {
-        const formData = new FormData();
-        formData.append("key", hostData.key);
-
-        const dataWithoutFile = { ...submitData };
-        delete dataWithoutFile.key;
-        formData.append("data", JSON.stringify(dataWithoutFile));
-
-        const response = await c.http.host.put(`/db/host/${hostId}`, formData, {
-          headers: { "Content-Type": "multipart/form-data" },
-        });
-        return await finishHostSave(response.data, hostData, hostId);
-      } else {
-        const response = await c.http.host.put(
-          `/db/host/${hostId}`,
-          submitData,
-        );
-        return await finishHostSave(response.data, hostData, hostId);
-      }
+      const { data: host } = await c.http.host.get(`/db/host/${hostId}`);
+      const kept = keptFields(host ?? {});
+      if (hostData.enableSsh) delete kept.connectionType;
+      const response = await c.http.host.put(`/db/host/${hostId}`, {
+        ...kept,
+        ...hostBody(hostData),
+      });
+      return await finishHostSave(response.data, hostData, {
+        id: hostId,
+        host: host ?? {},
+      });
     } catch (error) {
       c.fail(error, "update SSH host");
-    }
-  }
-
-  async function bulkImportSSHHosts(hosts: SSHHostData[]): Promise<{
-    message: string;
-    success: number;
-    failed: number;
-    errors: string[];
-  }> {
-    try {
-      const response = await c.http.host.post("/bulk-import", { hosts });
-      return response.data;
-    } catch (error) {
-      c.fail(error, "bulk import SSH hosts");
     }
   }
 
@@ -435,26 +398,6 @@ export function createHostsApi(c: AccountClient) {
     }
   }
 
-  async function getSSHHostById(hostId: number): Promise<SSHHost> {
-    try {
-      const response = await c.http.host.get(`/db/host/${hostId}`);
-      return normalizeSSHHost(response.data);
-    } catch (error) {
-      c.fail(error, "fetch SSH host");
-    }
-  }
-
-  async function exportSSHHostWithCredentials(
-    hostId: number,
-  ): Promise<SSHHost> {
-    try {
-      const response = await c.http.host.get(`/db/host/${hostId}/export`);
-      return response.data;
-    } catch (error) {
-      c.fail(error, "export SSH host with credentials");
-    }
-  }
-
   /**
    * Saves where the mobile app connects this host from. False when the server
    * can't keep it: an older ssh-terminal plugin, or no edit access.
@@ -484,13 +427,8 @@ export function createHostsApi(c: AccountClient) {
     getSSHHosts,
     createSSHHost,
     updateSSHHost,
-    bulkImportSSHHosts,
     reorderHosts,
     bulkUpdateHosts,
     deleteSSHHost,
-    getSSHHostById,
-    exportSSHHostWithCredentials,
   };
 }
-
-export type HostsApi = ReturnType<typeof createHostsApi>;

@@ -140,11 +140,52 @@ test("waits for the network and starts again when it is back", async () => {
   expect(r.getSnapshot().k.status).toBe("connected");
 });
 
-test("stopHost stops only that host", async () => {
+test("the network coming back during a login does not start a second one", async () => {
+  const s = fakeSession();
+  let finish!: (session: unknown) => void;
+  const open = jest.fn(() => new Promise<any>((r) => (finish = r)));
   const r = new LocalTunnelRunner();
-  r.start(job(async () => fakeSession().session));
-  r.start({ ...job(async () => fakeSession().session), key: "o", hostId: 2 });
+  r.start(job(open));
+  r.notifyNetworkChanged({ connected: false });
+  r.notifyNetworkChanged({ connected: true });
+  expect(open).toHaveBeenCalledTimes(1);
+  finish(s.session);
   await flush();
-  r.stopHost(1);
-  expect(r.active().map((a) => a.key)).toEqual(["o"]);
+  expect(r.getSnapshot().k.status).toBe("connected");
+});
+
+test("a login lost to a network change is tried again right away", async () => {
+  const s = fakeSession();
+  let fail!: (error: Error) => void;
+  const open = jest
+    .fn()
+    .mockImplementationOnce(() => new Promise((_, no) => (fail = no)))
+    .mockResolvedValue(s.session);
+  const r = new LocalTunnelRunner();
+  r.start(job(open, tunnel({ maxRetries: 0 })));
+  r.notifyNetworkChanged({ connected: false });
+  r.notifyNetworkChanged({ connected: true });
+  fail(new Error("reset"));
+  await flush();
+  expect(r.getSnapshot().k.status).toBe("connected");
+  expect(open).toHaveBeenCalledTimes(2);
+});
+
+test("a cancelled key passphrase stops the tunnel instead of asking again", async () => {
+  jest.useFakeTimers();
+  try {
+    const open = jest.fn(async () => {
+      throw Object.assign(new Error("locked"), { code: "PASSPHRASE_NEEDED" });
+    });
+    const r = new LocalTunnelRunner();
+    r.start(job(open, tunnel({ maxRetries: 5 })));
+    await jest.advanceTimersByTimeAsync(120_000);
+    expect(open).toHaveBeenCalledTimes(1);
+    expect(r.getSnapshot().k).toMatchObject({
+      status: "failed",
+      reason: "locked",
+    });
+  } finally {
+    jest.useRealTimers();
+  }
 });

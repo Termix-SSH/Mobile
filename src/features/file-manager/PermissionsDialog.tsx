@@ -1,11 +1,21 @@
 import { useEffect, useState } from "react";
-import { View, Pressable } from "react-native";
-import { Sheet, SheetBody, Button, Text } from "@/ui";
+import { View } from "react-native";
+import { Button, KeyCap, Sheet, SheetBody, Text } from "@/ui";
 import { t } from "@/i18n";
 
 type Bit = "r" | "w" | "x";
 const CLASSES = ["owner", "group", "other"] as const;
 const BITS: Bit[] = ["r", "w", "x"];
+const CLASS_LABEL = {
+  owner: t("fileManager.propertiesView.owner"),
+  group: t("fileManager.propertiesView.group"),
+  other: t("fileManager.permissionsDialog.others"),
+};
+const BIT_LABEL: Record<Bit, string> = {
+  r: t("fileManager.permissionsDialog.read"),
+  w: t("fileManager.permissionsDialog.write"),
+  x: t("fileManager.permissionsDialog.run"),
+};
 const BIT_VALUE: Record<Bit, number> = { r: 4, w: 2, x: 1 };
 
 /** Parse a permissions string (octal "755" or symbolic "rwxr-xr-x") to 3 digits. */
@@ -73,49 +83,31 @@ export function PermissionsDialog({
       description={fileName}
       footer={
         <View className="flex-row gap-2">
-          <Button variant="muted" className="flex-1" onPress={onClose}>
+          <Button variant="normal" className="flex-1" onPress={onClose}>
             {t("fileManager.permissionsDialog.cancel")}
           </Button>
-          <Button
-            variant="default"
-            className="flex-1"
-            onPress={() => onApply(octal)}
-          >
+          <Button className="flex-1" onPress={() => onApply(octal)}>
             {t("fileManager.permissionsDialog.apply", { octal })}
           </Button>
         </View>
       }
     >
       <SheetBody>
-        <View className="gap-2.5">
+        <View className="gap-3">
           {CLASSES.map((cls, idx) => (
             <View key={cls} className="flex-row items-center gap-2">
-              <Text className="w-14 text-xs capitalize text-muted-foreground">
-                {cls}
-              </Text>
-              <View className="flex-1 flex-row gap-1.5">
-                {BITS.map((bit) => {
-                  const active = has(idx, bit);
-                  return (
-                    <Pressable
-                      key={bit}
-                      onPress={() => toggle(idx, bit)}
-                      className={`flex-1 items-center border py-2 ${
-                        active
-                          ? "border-accent-brand/40 bg-accent-brand/10"
-                          : "border-border active:bg-muted/40"
-                      }`}
-                    >
-                      <Text
-                        weight="bold"
-                        className={`text-xs uppercase ${active ? "text-accent-text" : "text-muted-foreground"}`}
-                      >
-                        {bit}
-                      </Text>
-                    </Pressable>
-                  );
-                })}
-              </View>
+              <Text className="w-1/5 text-normal">{CLASS_LABEL[cls]}</Text>
+              {BITS.map((bit) => (
+                <KeyCap
+                  key={bit}
+                  size="large"
+                  className="flex-1"
+                  label={BIT_LABEL[bit]}
+                  spoken={`${CLASS_LABEL[cls]}, ${BIT_LABEL[bit]}`}
+                  active={has(idx, bit)}
+                  onPress={() => toggle(idx, bit)}
+                />
+              ))}
             </View>
           ))}
         </View>

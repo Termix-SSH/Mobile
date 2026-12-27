@@ -9,37 +9,34 @@ import { TerminalSessionsProvider } from "@/contexts/TerminalSessionsContext";
 import { TerminalCustomizationProvider } from "@/contexts/TerminalCustomizationContext";
 import { KeyboardProvider } from "@/contexts/KeyboardContext";
 import { KeyPrefsProvider } from "@/features/terminal/keys/KeyPrefsContext";
-import {
-  ThemeProvider,
-  useTheme,
-  useThemeColor,
-} from "@/contexts/ThemeContext";
+import { ThemeProvider, useTheme } from "@/contexts/ThemeContext";
 import { AppLockProvider, useAppLock } from "@/contexts/AppLockContext";
 import { LockScreen } from "@/components/LockScreen";
 import LinkFlow from "@/screens/link/LinkFlow";
 import { AnalyticsHost } from "@/screens/analytics/ConsentPrompt";
 import Welcome from "@/screens/onboarding/Welcome";
-import {
-  View,
-  Text,
-  ActivityIndicator,
-  TouchableOpacity,
-  Platform,
-} from "react-native";
+import { View, Platform, LogBox } from "react-native";
+import { ReducedMotionConfig, ReduceMotion } from "react-native-reanimated";
+import { Button } from "@/ui/Button";
+import { LoadingState } from "@/ui/EmptyState";
+import { Surface } from "@/ui/Surface";
 import { SafeAreaProvider } from "react-native-safe-area-context";
 import { StatusBar } from "expo-status-bar";
 import { Toaster } from "@/ui/Toast";
 import { ConfirmProvider } from "@/ui/Confirm";
 import { useReduceMotion } from "@/ui/motion";
 import { SudoPromptHost } from "@/screens/exec/SudoPromptHost";
+import { PassphrasePromptHost } from "@/screens/exec/PassphrasePromptHost";
 import { GestureHandlerRootView } from "react-native-gesture-handler";
 import { WindowSizeRoot } from "@/utils/window-class";
 import { useFonts } from "expo-font";
 import * as SplashScreen from "expo-splash-screen";
-import { FONT_MAP, MONO_FONT, MONO_FONT_BOLD } from "@/constants/fonts";
+import { FONT_MAP } from "@/constants/fonts";
 import "../global.css";
 import UpdateRequired from "@/screens/authentication/UpdateRequired";
 import {
+  SystemRequests,
+  useSystemFeatures,
   WidgetDeepLinkHost,
   usePowerWidgetSync,
   useWidgetSync,
@@ -50,10 +47,12 @@ import { registerBuiltInFeatures } from "@/features";
 import { usePluginFrameFeatures } from "@/features/plugin-webview/register";
 import { AccountSwitcher } from "@/screens/accounts/AccountSwitcher";
 import { ProxyGateHost } from "@/screens/accounts/ProxyGateHost";
+import { HostLinks } from "@/screens/links/HostLinks";
 import { OpenLinkHost } from "@/screens/links/OpenLinkHost";
 import { ShortcutSheet } from "@/screens/shortcuts/ShortcutSheet";
 import { useAppShortcuts } from "@/core/shortcuts/useAppShortcuts";
 import { CommandPalette } from "@/screens/palette/CommandPalette";
+import { AppShell } from "@/screens/shell/AppShell";
 import { markStartup } from "@/core/perf/marks";
 import { SHOWCASE } from "@/showcase/enabled";
 import { ShowcaseHost } from "@/showcase/ShowcaseHost";
@@ -62,6 +61,7 @@ import "@/core/sync/background";
 // Same for the F-Droid alert check.
 import "@/core/push/poll";
 import { usePushNotifications } from "@/core/push/usePushNotifications";
+import { KeepScreenOn } from "@/screens/sessions/KeepScreenOn";
 import { t } from "@/i18n";
 
 registerBuiltInFeatures();
@@ -81,7 +81,6 @@ function RootLayoutContent() {
     isLoading,
     setIsLoading,
   } = useAppContext();
-  const accent = useThemeColor()("accent-brand");
   const lock = useAppLock();
   const still = useReduceMotion();
   // While a full screen layer is up, screen readers must not reach what is under it.
@@ -89,6 +88,7 @@ function RootLayoutContent() {
   usePluginFrameFeatures();
   useAppShortcuts();
   useWidgetSync();
+  useSystemFeatures();
   usePowerWidgetSync();
   usePushNotifications(!isLoading);
 
@@ -100,26 +100,12 @@ function RootLayoutContent() {
 
   if (isLoading) {
     return (
-      <View className="flex-1 items-center justify-center bg-background">
-        <ActivityIndicator size="large" color={accent} />
-        <Text
-          className="mt-4 text-base text-foreground"
-          style={{ fontFamily: MONO_FONT }}
-        >
-          {t("app.layout.initializing")}
-        </Text>
-        <TouchableOpacity
-          onPress={() => setIsLoading(false)}
-          className="mt-6 border border-border bg-card px-6 py-3"
-        >
-          <Text
-            className="text-foreground"
-            style={{ fontFamily: MONO_FONT_BOLD }}
-          >
-            {t("app.layout.cancel")}
-          </Text>
-        </TouchableOpacity>
-      </View>
+      <Surface className="flex-1 items-center justify-center">
+        <LoadingState label={t("app.layout.initializing")} />
+        <Button variant="normal" onPress={() => setIsLoading(false)}>
+          {t("app.layout.cancel")}
+        </Button>
+      </Surface>
     );
   }
 
@@ -129,27 +115,32 @@ function RootLayoutContent() {
   // the tabs themselves show a "no server connected" empty state. The auth flow
   // is layered on top as a dismissible full-screen overlay.
   return (
-    <View className="flex-1 bg-background">
+    <Surface className="flex-1">
       <View
         className="flex-1"
         accessibilityElementsHidden={covered}
         importantForAccessibility={covered ? "no-hide-descendants" : "auto"}
       >
-        <Stack
-          screenOptions={{
-            headerShown: false,
-            animation: still ? "none" : undefined,
-          }}
-        >
-          <Stack.Screen name="index" options={{ headerShown: false }} />
-          <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-        </Stack>
+        <AppShell>
+          <Stack
+            screenOptions={{
+              headerShown: false,
+              animation: still ? "none" : undefined,
+            }}
+          >
+            <Stack.Screen name="index" options={{ headerShown: false }} />
+            <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
+          </Stack>
+        </AppShell>
       </View>
       {/* Home-screen widget taps: session navigation and the snippet run
           sheet. Mounted here so it is active for the whole session, including
           cold starts from a widget. */}
       <WidgetDeepLinkHost />
+      <SystemRequests />
       <OpenLinkHost />
+      <HostLinks />
+      <KeepScreenOn />
       {SHOWCASE ? <ShowcaseHost /> : null}
       <CommandPalette />
       <ShortcutSheet />
@@ -158,22 +149,16 @@ function RootLayoutContent() {
       <AppLockGate />
       <AnalyticsHost hold={welcomeVisible || authFlowVisible} />
       {welcomeVisible ? (
-        <View
-          className="absolute inset-0 bg-background"
-          accessibilityViewIsModal
-        >
+        <Surface className="absolute inset-0" accessibilityViewIsModal>
           <Welcome onDone={finishWelcome} />
-        </View>
+        </Surface>
       ) : null}
       {authFlowVisible ? (
-        <View
-          className="absolute inset-0 bg-background"
-          accessibilityViewIsModal
-        >
+        <Surface className="absolute inset-0" accessibilityViewIsModal>
           <LinkFlow />
-        </View>
+        </Surface>
       ) : null}
-    </View>
+    </Surface>
   );
 }
 
@@ -192,10 +177,7 @@ function AppLockGate() {
   if (enabled && locked) return <LockScreen />;
   if (covered)
     return (
-      <View
-        className="absolute inset-0 z-50 bg-background"
-        accessibilityViewIsModal
-      />
+      <Surface className="absolute inset-0 z-50" accessibilityViewIsModal />
     );
   return null;
 }
@@ -204,6 +186,9 @@ function ThemedStatusBar() {
   const { isDark } = useTheme();
   return <StatusBar style={isDark ? "light" : "dark"} />;
 }
+
+// Reanimated says so in development each time it is set. It is meant.
+LogBox.ignoreLogs(["Reduced motion setting is overwritten"]);
 
 export default function RootLayout() {
   const [loaded, fontError] = useFonts(FONT_MAP);
@@ -229,8 +214,10 @@ export default function RootLayout() {
         <SafeAreaProvider>
           <ThemeProvider>
             <ThemedStatusBar />
+            {/* Libraries animate through this: toasts and lists jump. */}
+            <ReducedMotionConfig mode={ReduceMotion.Always} />
             {!fontsLoaded ? (
-              <View className="flex-1 bg-background" />
+              <Surface className="flex-1" />
             ) : (
               <AppLockProvider>
                 <AppProvider>
@@ -242,6 +229,7 @@ export default function RootLayout() {
                             <RootLayoutContent />
                           </ConfirmProvider>
                           <SudoPromptHost />
+                          <PassphrasePromptHost />
                           {/* Store shots never show toasts. */}
                           {SHOWCASE ? null : <Toaster />}
                         </KeyPrefsProvider>

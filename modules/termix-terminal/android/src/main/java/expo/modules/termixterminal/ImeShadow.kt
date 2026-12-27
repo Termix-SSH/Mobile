@@ -59,6 +59,30 @@ internal class ImeShadow(private val cap: Int = 256) {
 
   fun finishComposing(): Edit = if (composing.isEmpty() && preedit.isEmpty()) Edit.NONE else commit(composing)
 
+  /**
+   * The keyboard takes a word already typed back into composing, to replace it. [start] and [end]
+   * count from the start of [textBeforeCursor] with the same [max]. Only the word at the cursor can
+   * be taken back, anything further would need moving the shell's cursor.
+   */
+  fun composeRegion(start: Int, end: Int, max: Int) {
+    if (preedit.isNotEmpty()) return
+    val all = committed.toString() + composing
+    val base = maxOf(0, all.length - max)
+    val from = base + minOf(start, end)
+    if (from !in base..all.length || base + maxOf(start, end) != all.length) return
+    committed.setLength(0)
+    committed.append(all, 0, from)
+    composing = all.substring(from)
+    sent = composing
+  }
+
+  /** Where the composing text sits in [textBeforeCursor], or null without one. */
+  fun composingRange(max: Int): IntRange? {
+    if (composing.isEmpty()) return null
+    val length = textBeforeCursor(max).length
+    return maxOf(0, length - composing.length)..length
+  }
+
   /** Deletes [count] code points before the cursor. Always sends them, the shell may hold more. */
   fun deleteBefore(count: Int): Edit {
     if (count <= 0) return Edit.NONE

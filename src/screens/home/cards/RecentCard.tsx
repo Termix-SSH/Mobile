@@ -1,8 +1,7 @@
-import { View } from "react-native";
-import { Clock } from "lucide-react-native";
+import { ClockIcon } from "@/ui/icons";
 import { useRecentHosts } from "@/core/hosts/recent";
 import type { HomeCardProps } from "@/core/features/types";
-import { ListRow, Text } from "@/ui";
+import { ListRow } from "@/ui";
 import { Dot, HomeCard } from "../HomeCard";
 import { useHomeData } from "../HomeData";
 import { t } from "@/i18n";
@@ -18,25 +17,17 @@ export function RecentCard({ accountId }: HomeCardProps) {
   if (recent.length === 0) return null;
 
   return (
-    <HomeCard title={t("home.cards.recentCard.recent")} icon={Clock}>
-      <View>
-        {recent.map((host, index) => (
-          <ListRow
-            key={host.id}
-            index={index}
-            title={host.name || host.ip}
-            icon={<Dot state={statuses[host.id] ?? "unknown"} />}
-            meta={
-              <Text className="text-meta text-muted-foreground">
-                {host.username ? `${host.username}@` : ""}
-                {host.ip}
-              </Text>
-            }
-            onPress={() => openHost(host)}
-            onLongPress={() => showHostMenu(host)}
-          />
-        ))}
-      </View>
+    <HomeCard title={t("home.cards.recentCard.recent")} icon={ClockIcon}>
+      {recent.map((host) => (
+        <ListRow
+          key={host.id}
+          title={host.name || host.ip}
+          icon={<Dot state={statuses[host.id] ?? "unknown"} />}
+          meta={`${host.username ? `${host.username}@` : ""}${host.ip}`}
+          onPress={() => openHost(host)}
+          onLongPress={() => showHostMenu(host)}
+        />
+      ))}
     </HomeCard>
   );
 }

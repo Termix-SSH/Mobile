@@ -1,6 +1,6 @@
 import { useCallback, useState } from "react";
 import { View } from "react-native";
-import { Server } from "lucide-react-native";
+import { ServerIcon } from "@/ui/icons";
 import { accounts, accountLabel, useClient } from "@/core/accounts";
 import { useRepositories } from "@/core/data/hooks";
 import { usePoll } from "@/core/exec";
@@ -42,7 +42,10 @@ export function ServerCard({ accountId, active, refreshKey }: HomeCardProps) {
       uptime: uptime.status === "fulfilled" ? uptime.value.formatted : null,
       database:
         health.status === "rejected"
-          ? "error"
+          ? // Only an admin may ask, for others it is not a fault.
+            health.reason?.status === 403
+            ? null
+            : "error"
           : db?.status === "ok" || db?.status === "healthy"
             ? "healthy"
             : db
@@ -72,13 +75,15 @@ export function ServerCard({ accountId, active, refreshKey }: HomeCardProps) {
       title={
         account ? accountLabel(account) : t("home.cards.serverCard.server")
       }
-      icon={Server}
-      meta={data?.update ? "Update available" : undefined}
+      icon={ServerIcon}
+      meta={
+        data?.update ? t("home.cards.serverCard.updateAvailable") : undefined
+      }
       loading={!data}
       padded
     >
       <View className="gap-3">
-        <View className="flex-row flex-wrap gap-3">
+        <View className="flex-row gap-3">
           <Stat
             label={t("home.cards.serverCard.version")}
             value={data?.version ?? "-"}
@@ -91,9 +96,9 @@ export function ServerCard({ accountId, active, refreshKey }: HomeCardProps) {
             label={t("home.cards.serverCard.database")}
             value={
               data?.database === "healthy"
-                ? "Healthy"
+                ? t("home.cards.serverCard.healthy")
                 : data?.database === "error"
-                  ? "Error"
+                  ? t("home.cards.serverCard.error")
                   : "-"
             }
             tone={
@@ -105,7 +110,7 @@ export function ServerCard({ accountId, active, refreshKey }: HomeCardProps) {
             }
           />
         </View>
-        <View className="flex-row flex-wrap gap-3">
+        <View className="flex-row gap-3">
           <Stat
             label={t("home.cards.serverCard.hosts")}
             value={String(hosts.length)}
@@ -122,7 +127,7 @@ export function ServerCard({ accountId, active, refreshKey }: HomeCardProps) {
           />
         </View>
         {data?.logins != null ? (
-          <View className="flex-row flex-wrap gap-3">
+          <View className="flex-row gap-3">
             <Stat
               label={t("home.cards.serverCard.logins")}
               value={String(data.logins)}

@@ -1,0 +1,12 @@
+# A fresh install at the welcome screen.
+appId: com.karmaa.termix
+---
+# A failed flow can leave the simulator sideways.
+- setOrientation: PORTRAIT
+# The iOS keychain outlives a reinstall.
+- clearKeychain
+- launchApp:
+    clearState: true
+- extendedWaitUntil:
+    visible: "Use without a server"
+    timeout: 90000

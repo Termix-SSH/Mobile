@@ -93,7 +93,13 @@ export async function testOnDevice(
   }
   const sessions: SshSession[] = [];
   try {
-    assertDeviceAuth(target.authType, target.password, target.key);
+    assertDeviceAuth(
+      target.authType,
+      target.username,
+      target.password,
+      target.key,
+      target.keyPassword,
+    );
     const config = testConfig(target);
     const fake: TerminalHostConfig = {
       id: target.hostId ?? 0,

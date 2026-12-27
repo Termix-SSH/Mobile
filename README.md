@@ -4,35 +4,19 @@
 
 <h1>Termix Mobile</h1>
 
-<p>SSH client for phones and tablets, with or without a Termix server</p>
+<p>The Termix app for iOS and Android, with or without a Termix server</p>
 
 <p>
-  <img src="https://img.shields.io/github/stars/Termix-SSH/Mobile?style=flat&label=Stars&color=F39044&labelColor=1a1a1a" />
-  <img src="https://img.shields.io/github/forks/Termix-SSH/Mobile?style=flat&label=Forks&color=F39044&labelColor=1a1a1a" />
-  <img src="https://img.shields.io/github/v/release/Termix-SSH/Mobile?style=flat&label=Release&color=F39044&labelColor=1a1a1a" />
-  <a href="https://discord.gg/jVQGdvHDrf"><img alt="Discord" src="https://img.shields.io/discord/1347374268253470720?color=F39044&labelColor=1a1a1a" /></a>
-  <a href="https://donate.termix.site/"><img alt="Donate" src="https://img.shields.io/badge/Donate-Support%20Termix-F39044?style=flat&labelColor=1a1a1a" /></a>
+  <img src="https://img.shields.io/github/stars/Termix-SSH/Mobile?style=flat&label=Stars&color=3574f0&labelColor=1a1a1a" />
+  <img src="https://img.shields.io/github/forks/Termix-SSH/Mobile?style=flat&label=Forks&color=3574f0&labelColor=1a1a1a" />
+  <img src="https://img.shields.io/github/v/release/Termix-SSH/Mobile?style=flat&label=Release&color=3574f0&labelColor=1a1a1a" />
+  <a href="https://discord.gg/jVQGdvHDrf"><img alt="Discord" src="https://img.shields.io/discord/1347374268253470720?color=3574f0&labelColor=1a1a1a" /></a>
+  <a href="https://donate.termix.site/"><img alt="Donate" src="https://img.shields.io/badge/Donate-Support%20Termix-3574f0?style=flat&labelColor=1a1a1a" /></a>
 </p>
 
 <p>
-  <a href="https://donate.termix.site/"><img alt="Donations this month" src="https://img.shields.io/badge/dynamic/json?style=for-the-badge&label=Donations%20this%20month&query=%24.fiatTotal&prefix=%24&url=https%3A%2F%2Ftermix.site%2Fdonation-snapshot.json&color=F39044&labelColor=1a1a1a" /></a>
+  <a href="https://donate.termix.site/"><img alt="Donations this month" src="https://img.shields.io/badge/dynamic/json?style=for-the-badge&label=Donations%20this%20month&query=%24.fiatTotal&prefix=%24&url=https%3A%2F%2Ftermix.site%2Fdonation-snapshot.json&color=3574f0&labelColor=1a1a1a" /></a>
 </p>
-
-</div>
-
-<br />
-
-## Overview
-
-Termix Mobile is an SSH client for phones and tablets. It works on its own with no server, keeping hosts, logins and snippets in an encrypted database on the phone and connecting straight from it. Link one or more [Termix](https://github.com/Termix-SSH/Termix) servers to sync with them, reach hosts through them and use their plugins. See the [mobile app docs](https://docs.termix.site/mobile).
-
-Try Termix at [demo.termix.site](https://demo.termix.site/). Any username and password works.
-
-<br />
-
-## Screenshots
-
-<div align="center">
 
 <img src="./.github/readme/home.jpg" width="200" alt="Home" />
 <img src="./.github/readme/hosts.jpg" width="200" alt="Hosts" />
@@ -50,34 +34,89 @@ Try Termix at [demo.termix.site](https://demo.termix.site/). Any username and pa
 
 <br />
 
-## Features
+## Overview
 
-- No server needed: hosts, logins and snippets are saved on the phone in an encrypted database. Export a backup locked with a passphrase, or delete it all in Settings.
-- Servers: link more than one Termix server and switch between them while open tabs keep running. Each server keeps its own encrypted copy on the phone, synced both ways and in the background, so its hosts work offline too. Needs the Sync plugin on the server. Each host can connect from the phone, through the server or pick on its own.
-- Terminal: a fast native terminal with smooth scrolling, selection, links and mouse support. Themes, fonts with ligatures you can turn off and pinch to zoom, set globally or per host. Key rows in groups (Main, Nav, Symbols, Ctrl, tmux) with custom keys per host, find, tmux attach, password and sudo fill, history search and share links.
-- Tabs: rename, drag, swipe and split them. Sessions keep running in the background on Android, tabs come back after the app is closed, and a dropped connection retries and keeps what you typed.
-- File manager: browse, edit and move files over SFTP from the phone or through your server. Transfers with pause and resume, share files in from other apps, a code editor, previews and a files panel beside the terminal.
-- Home: a dashboard of cards you can reorder and hide, with open sessions, quick connect, recent and pinned hosts, server health, Homepage widgets as native cards, approvals, snippets, Wake-on-LAN and tunnels.
-- Notifications: push alerts from your servers, picked per server by how bad they are, and an inbox with unread counts. Needs the Alerts plugin on the server.
-- Actions: run any action a server's plugins offer for a host, like restarting a container or service, with a dry run, approvals and a run history you can cancel or undo from.
-- Tools: host metrics with history, Docker containers, logs and compose stacks, systemd and OpenRC services with the journal, tunnels (local, remote and dynamic) and snippets that run on many hosts at once.
-- Remote desktop: RDP, VNC and Telnet straight from the phone, or through your server.
-- Hosts: folders with drag to reorder, select many, colors and icons, jump hosts, host defaults, import and export (Termix files and SSH config), QR sharing, sharing with people and roles on a server, Wake-on-LAN, host status and Tailscale.
-- Keys: make Ed25519 and ECDSA keys, check keys and certificates as you type and convert PuTTY keys. OPKSSH, Step CA and Vault work through a linked server.
-- Sign in: every login the server offers, including SSO, TOTP and passkeys, plus servers behind a reverse proxy (extra headers, Cloudflare tokens, basic auth, client certificates and proxy sign in pages).
-- Server plugins: plugins with no phone version, like Homepage, Alerts and Proxmox, open inside the app with the same screens as the web app.
-- Search: one palette for hosts, snippets, actions and settings.
-- Tablets and keyboards: a sidebar and split view on wide screens, foldable support, resizable windows, keyboard shortcuts and mouse or trackpad support.
-- Widgets: open a host, run a snippet, check metrics or wake a machine from the home screen on iOS and Android.
-- App lock: Face ID, Touch ID or fingerprint with a PIN as backup, and the app hidden in the app switcher.
-- Languages: 41 languages, following the phone or picked in Settings. Anyone can fix a translation or add a language, see [translations](src/i18n/locales/README.md).
-- Usage statistics: an anonymous daily report, off until you answer the question on first start. See [what is sent](https://docs.termix.site/privacy#mobile-app).
+Termix Mobile is an SSH client for your phone or tablet. It works fine on its own with no server: your hosts, logins and snippets are kept in an encrypted database on the phone and it connects straight from there. You can also link one or more [Termix](https://github.com/Termix-SSH/Termix) servers to sync with them, reach hosts through them and use their plugins. The [mobile docs](https://docs.termix.site/mobile) have the details.
+
+Want to see Termix first? Check out the [demo](https://demo.termix.site/).
 
 <br />
 
-## Installation
+## Install
 
-Termix Mobile is available for [Android](https://docs.termix.site/install/apps/android) and [iOS](https://docs.termix.site/install/apps/ios) (iOS 16.4 or newer). To link a server, see [linking a server](https://docs.termix.site/mobile/linking).
+Get it for [Android](https://docs.termix.site/install/apps/android) or [iOS](https://docs.termix.site/install/apps/ios) (iOS 16.4 or newer). To hook it up to your server, see [linking a server](https://docs.termix.site/mobile/linking).
+
+<br />
+
+## Features
+
+- No server needed. Everything is saved on the phone in an encrypted database, or link one or more Termix servers and sync both ways
+- A fast native terminal with tabs, split view, key rows you can change and sessions that keep running
+- File manager with an editor, previews and transfers you can pause
+- Remote desktop over RDP, VNC and Telnet
+- Docker, services, tunnels, snippets and host stats
+- Push alerts from your servers, home screen widgets and app lock
+- Phones, tablets and foldables, in 41 languages
+
+<details>
+<summary>Show every feature</summary>
+
+### Hosts and connections
+
+- Each host can connect from the phone, through the server, or pick on its own
+- Folders, drag to reorder, multi select, colors and icons, jump hosts and host defaults
+- Quick connect, import and export (Termix files and SSH config), and sharing with people and roles
+- Opens ssh, rdp and vnc links from other apps, and adds hosts from a link or QR code
+- Wake-on-LAN and online status
+- Makes Ed25519 and ECDSA keys, checks keys as you type and converts PuTTY keys
+- Tailscale SSH and Warpgate from the phone. OPKSSH, SSH certificates (Vault, OpenBao, step-ca) and secret manager logins through a linked server
+
+### Terminal
+
+- Themes, fonts with optional ligatures and pinch to zoom, for the app or per host
+- Key rows in groups (Main, Nav, Symbols, Ctrl, tmux) with custom keys per host
+- Find, tmux attach, password and sudo fill, and history search
+- Tabs you can rename, drag, swipe and split. They come back after the app closes, and a dropped connection retries without losing what you typed
+- Asks before a server uses your forwarded SSH key
+
+### Files and remote desktop
+
+- SFTP from the phone or through your server, and FTP, WebDAV and SMB through a server
+- Pause and resume, permissions, a trash, a code editor and previews
+- Share files in from other apps, and keep a files panel next to the terminal
+- Remote desktop straight from the phone or through your server
+- Session recordings from your server, with seek, speed and skip idle
+
+### Managing hosts
+
+- Live stats and history, Docker containers, logs and compose stacks
+- systemd and OpenRC services with the journal
+- Snippets that run on many hosts at once
+- Actions a server offers for a host, with a dry run, approvals and a history you can cancel or undo from
+- A Home dashboard with cards you can reorder and hide
+- An alert inbox, and push alerts picked per server by how bad they are. Needs Termix 27.1, or the Alerts plugin on older servers
+
+### On your phone or tablet
+
+- Widgets on iOS and Android to open a host, run a snippet, check stats or wake a machine
+- A Live Activity, Siri and Shortcuts, a Control Center button and hosts in search on iPhone, and a quick settings tile on Android
+- A sidebar, split view and status bar on tablets, foldable support, keyboard shortcuts, mouse and trackpad
+- One search for hosts, snippets, actions and settings
+- App lock with Face ID, Touch ID or fingerprint, with a PIN as backup
+- Dark, light and more themes with your own accent color, or the same look as your server
+
+### Servers and privacy
+
+- Several servers at once, each with its own encrypted copy on the phone, so hosts work offline. Needs sync on in the server (the Sync plugin before Termix 27.1)
+- Every login your server has, including SSO, two step codes and passkeys
+- Servers behind a reverse proxy, with extra headers, Cloudflare tokens, basic auth, client certificates and proxy sign in pages
+- Pages of the plugins on your server. You manage them in the web app
+- Backups locked with a passphrase, or wipe it all in Settings
+- Anonymous usage stats, off until you say yes on first start. See [what gets sent](https://docs.termix.site/privacy#mobile-app)
+
+</details>
+
+Anyone can fix a translation or add a language, see [translations](src/i18n/locales/README.md).
 
 <br />
 
@@ -131,11 +170,9 @@ For a paid sponsor spot, email [mail@termix.site](mailto:mail@termix.site).
 
 ## Support
 
-Bugs and ideas for the mobile app go in this repo: [report a bug](https://github.com/Termix-SSH/Mobile/issues/new?template=bug_report.yml) or [request a feature](https://github.com/Termix-SSH/Mobile/issues/new?template=feature_request.yml). Problems with the Termix server or a plugin go in the [Termix repo](https://github.com/Termix-SSH/Termix/issues/new/choose) or that plugin's repo. Not sure where it goes? Open it in Termix and it will be moved.
+Report bugs or feature requests for the app in this repo's [issues](https://github.com/Termix-SSH/Mobile/issues/new/choose). Problems with the Termix server go in the [Termix repo](https://github.com/Termix-SSH/Termix/issues/new/choose). Not sure which one? Just open it in Termix.
 
-Add as much detail as you can, in English if possible.
-
-For discussions and questions, join the [Discord](https://discord.gg/jVQGdvHDrf) server.
+Questions? Join the [Discord](https://discord.gg/jVQGdvHDrf) server.
 
 <br />
 

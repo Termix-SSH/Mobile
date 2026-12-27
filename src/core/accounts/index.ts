@@ -7,7 +7,7 @@ import { accountLabelAmong, type Account } from "./types";
 import { t } from "@/i18n";
 
 export * from "./types";
-export { AccountStore, sameServerUrl } from "./store";
+
 export { hasUsableData } from "./usable";
 
 /** The app's account list. Clients come from here, never from a global. */

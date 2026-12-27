@@ -2,11 +2,14 @@ import {
   DEFAULT_FILTERS,
   applyFilters,
   buildHostTree,
+  collectFolderPaths,
   filterTreeByQuery,
   flattenTree,
   folderCountMap,
   folderCounts,
+  folderLabel,
   reorderInFolder,
+  stepInFolder,
   sortHostTree,
 } from "@/screens/hosts/navigation/hostTree";
 import type { SSHHost } from "@/types";
@@ -21,6 +24,12 @@ const hosts = [
 ];
 const ids = (nodes: any[]): number[] =>
   nodes.flatMap((n) => (n.kind === "host" ? [n.host.id] : ids(n.children)));
+
+test("hosts in no folder sit under a name in sentence case", () => {
+  const [top] = buildHostTree(hosts);
+  expect(top.kind === "folder" && folderLabel(top.name)).toBe("No folder");
+  expect(folderLabel("Prod")).toBe("Prod");
+});
 
 test("ssh is a built in filter, others come from matchers", () => {
   const tree = buildHostTree(hosts);
@@ -127,6 +136,17 @@ describe("manual order and drag", () => {
     expect(move(3, 1)).toBeNull();
     // Dropped where it was.
     expect(move(4, 4)).toBeNull();
+  });
+
+  test("one step up or down does the same without a drag", () => {
+    const rows = flattenTree(tree, open);
+    expect(stepInFolder(rows, "h:1", -1)).toEqual([
+      { id: 3, sortOrder: 0 },
+      { id: 1, sortOrder: 1 },
+      { id: 2, sortOrder: 2 },
+    ]);
+    expect(stepInFolder(rows, "h:1", 1)).toBeNull();
+    expect(stepInFolder(rows, "h:3", -1)).toBeNull();
   });
 });
 
@@ -248,4 +268,18 @@ describe("sub-hosts", () => {
     // A sub-host can't leave its parent by dragging.
     expect(move(4, 5)).toBeNull();
   });
+});
+
+test("opening every folder of a search shows each hit", () => {
+  const tree = buildHostTree([
+    host(1, { name: "db", folder: "Prod / East" }),
+    host(2, { name: "web", folder: "Prod / West" }),
+  ]);
+  const found = filterTreeByQuery(tree, "db");
+  const rows = flattenTree(found, new Set(collectFolderPaths(found)));
+  expect(rows.map((r) => (r.kind === "host" ? r.host.name : null))).toEqual([
+    null,
+    null,
+    "db",
+  ]);
 });

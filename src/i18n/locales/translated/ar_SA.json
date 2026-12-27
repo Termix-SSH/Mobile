@@ -16,21 +16,21 @@
   },
   "constants": {
     "theme": {
-      "orange": "برتقالي",
-      "blue": "أزرق",
-      "green": "أخضر",
-      "purple": "بنفسجي",
-      "pink": "وردي",
-      "cyan": "سماوي",
-      "red": "أحمر",
-      "yellow": "أصفر",
-      "teal": "أزرق مخضر",
-      "indigo": "نيلي",
-      "rose": "وردي غامق",
-      "lime": "ليموني",
       "system": "النظام",
       "light": "فاتح",
-      "dark": "داكن"
+      "dark": "داكن",
+      "midnight": "منتصف الليل",
+      "black": "أسود",
+      "githubDark": "GitHub الداكن",
+      "githubLight": "GitHub الفاتح",
+      "gruvboxLight": "Gruvbox الفاتح",
+      "solarizedLight": "Solarized الفاتح",
+      "highContrastDark": "داكن عالي التباين",
+      "highContrastLight": "فاتح عالي التباين",
+      "colorblindDark": "داكن لضعاف البصر",
+      "colorblindLight": "فاتح لضعاف البصر",
+      "originalDark": "داكن أصلي",
+      "originalLight": "فاتح أصلي"
     }
   },
   "contexts": {
@@ -90,7 +90,9 @@
       "eachServerKeepsItsOwn": "تحتفظ كل خادم بقائمتها الخاصة من المضيفين، بيانات الاعتماد والإعدادات على هذا {{deviceWord}}.",
       "signedIn": "تم تسجيل الدخول",
       "signedOut": "تم تسجيل الخروج",
-      "syncedCopy": "نسخة متزامنة"
+      "syncedCopy": "نسخة متزامنة",
+      "syncing": "جارٍ المزامنة",
+      "offline": "غير متصل"
     },
     "certPinSettings": {
       "couldNotSaveThePin": "تعذر حفظ الرمز",
@@ -114,7 +116,9 @@
       "issuedBy": "مصدرة من: {{issuer}}",
       "validUntil": "صالحة حتى: {{value}}",
       "checkThatThisKeyMatches": "تحقق من أن هذا المفتاح يطابق الموجود على خادمك قبل تثبيته.",
-      "pasteTheBase64Sha256Of": "الصق قيمة base64 sha256 للمفتاح العام للخادم، كما يطبعها openssl."
+      "pasteTheBase64Sha256Of": "الصق قيمة base64 sha256 للمفتاح العام للخادم، كما يطبعها openssl.",
+      "key": "المفتاح: {{pin}}",
+      "selfSigned": "مُوقَّع ذاتيًا"
     },
     "proxySettings": {
       "proxySettingsSaved": "تم حفظ إعدادات الوكيل",
@@ -179,7 +183,8 @@
     },
     "savedLogin": {
       "signInToTermix": "تسجيل الدخول إلى Termix",
-      "faceUnlock": "فتح القفل بالوجه"
+      "faceUnlock": "فتح القفل بالوجه",
+      "fingerprint": "البصمة"
     }
   },
   "api": {
@@ -202,7 +207,6 @@
       "conflictTheResourceAlreadyExists": "تعارض. المورد موجود بالفعل أو قيد الاستخدام.",
       "validationErrorPleaseCheckYour": "خطأ في التحقق. يرجى التحقق من إدخالك والمحاولة مرة أخرى.",
       "serverErrorOccurredPleaseTry": "حدث خطأ في الخادم. يرجى المحاولة مرة أخرى لاحقاً.",
-      "sslCertificateVerificationFailed": "فشل التحقق من شهادة SSL.",
       "networkErrorPleaseCheckYour": "خطأ في الشبكة. يرجى التحقق من اتصالك والمحاولة مرة أخرى.",
       "failedTo": "فشل في {{operation}}",
       "unknownError": "خطأ غير معروف",
@@ -232,6 +236,9 @@
     },
     "pinPreflight": {
       "thisServerDidNotShow": "لم يعرض هذا الخادم المفتاح المثبت له، لذا لم يتم فتح الصفحة."
+    },
+    "sendFile": {
+      "tooBigForThisServer": "لا يمكن إرسال ملفات أكبر من {{size}} ميجابايت إلى خادم يحتوي على شهادة عميل أو مفتاح مثبت من هذا {{deviceWord}}."
     }
   },
   "data": {
@@ -290,6 +297,14 @@
       "needsRootForThis": "{{hostName}} يتطلب صلاحيات root لهذا.",
       "itIsKeptUntilYou": "يتم الاحتفاظ بها حتى تقوم بإغلاق التطبيق."
     },
+    "passphrasePromptHost": {
+      "keyPassphrase": "عبارة مرور المفتاح",
+      "passphrase": "عبارة المرور",
+      "unlock": "فتح القفل",
+      "thatPassphraseWasWrong": "عبارة المرور غير صحيحة.",
+      "theKeyForIsLocked": "مفتاح SSH الخاص بـ {{hostName}} مقفل.",
+      "itIsKeptUntilYou": "يتم الاحتفاظ بعبارة المرور حتى إغلاق التطبيق، ولا يتم حفظها أبداً."
+    },
     "run": {
       "theHostTookTooLong": "استغرق المضيف وقتاً طويلاً للرد",
       "connectionLost": "فقدان الاتصال"
@@ -306,6 +321,10 @@
     },
     "registry": {
       "featureIsAlreadyRegistered": "الميزة {{id}} مسجلة بالفعل"
+    },
+    "serverNotice": {
+      "connectingThroughTheServer": "الاتصال عبر الخادم",
+      "theCanTDoIt": "يعمل {{title}} من هناك فقط، وليس من {{deviceWord}}."
     }
   },
   "core": {
@@ -317,7 +336,7 @@
       "port": "المنفذ",
       "thePortAfterTheAddress": "المنفذ بعد العنوان",
       "hostIcon": "أيقونة المضيف",
-      "theIconSetOnThe": "الأيقونة المحددة على المضيف",
+      "theIconSetOnThe": "أيقونة المضيف، أو شعار نظام التشغيل الخاص به",
       "pinIcon": "تثبيت الأيقونة",
       "marksPinnedHosts": "يحدد المضيفين المثبتين",
       "sharedBadge": "شارة المشاركة",
@@ -329,7 +348,7 @@
       "cpuAndRam": "وحدة المعالجة المركزية والذاكرة العشوائية",
       "liveUsageBarsOnOnline": "أشرطة الاستخدام المباشرة على المضيفين المتصلين",
       "statusColors": "ألوان الحالة",
-      "greenBarWhenOnlineRed": "شريط أخضر عند الاتصال، وأحمر عند الانقطاع"
+      "greenBarWhenOnlineRed": "نقطة خضراء عند الاتصال، وحمراء عند الانقطاع"
     },
     "uiPrefs": {
       "small": "صغير",
@@ -376,45 +395,10 @@
       "theAppDoesNotLet": "لا يسمح التطبيق للإضافات باستخدام هذا المسار.",
       "thisBuildCanTReach": "لا يمكن لهذا الإصدار الوصول إلى هذا الخادم بأمان."
     },
-    "support": {
-      "needsANewerVersionOf": "يحتاج إلى إصدار أحدث من التطبيق",
-      "updateThePluginOnThe": "تحديث الإضافة على الخادم",
-      "theAppHasItsOwn": "للتطبيق مظهره الخاص",
-      "notInTheAppYet": "غير متوفر في التطبيق بعد",
-      "linkAServerToUse": "اربط بخادم لاستخدامه",
-      "opensInTheAppFrom": "يفتح في التطبيق من الخادم",
-      "runsOnTheServer": "يعمل على الخادم",
-      "throughTheServer": "عبر الخادم",
-      "inTheApp": "في التطبيق",
-      "webView": "عرض ويب",
-      "onTheServer": "على الخادم",
-      "appLook": "مظهر التطبيق",
-      "notInTheApp": "غير متوفر في التطبيق",
-      "safeMode": "الوضع الآمن",
-      "notRunning": "غير نشط",
-      "notInstalled": "غير مثبت",
-      "notOnThisServer": "غير موجود على هذا الخادم",
-      "thePluginIsNotInstalled": "الإضافة غير مثبتة على هذا الخادم.",
-      "turnedOffOnTheServer": "معطّل على الخادم",
-      "itOpensHereAgainWhen": "سيُفتح هنا مرة أخرى عندما يقوم المسؤول بتفعيله.",
-      "notRunningOnTheServer": "غير نشط على الخادم",
-      "theServerIsInSafe": "الخادم في الوضع الآمن، لذا تعمل فقط الإضافات ذات المظهر.",
-      "thePluginDidNotStart": "لم تبدأ الإضافة. يمكن للمسؤول التحقق منها في الإضافات.",
-      "thisPluginIsNotAvailable": "هذه الإضافة غير متوفرة",
-      "itIsNotMadeFor": "لم يتم إنشاؤها للتطبيق.",
-      "offOnThisServer": "معطّل على هذا الخادم",
-      "notRunningOnThisServer": "غير نشط على هذا الخادم",
-      "notOnThisServer2": "غير موجود على هذا الخادم",
-      "notInTheAppYet2": "غير متوفر في التطبيق بعد | على هذا الخادم",
-      "worksOnThis": "يعمل على هذا {{deviceWord}}",
-      "andServer": "{{DeviceWord}} والخادم",
-      "deviceOnly": "{{DeviceWord}} فقط | {{reach}}"
-    },
     "pluginScreen": {
       "reload": "إعادة تحميل"
     },
     "pluginSettings": {
-      "loading": "جارٍ تحميل الإعدادات",
       "forEveryone": "لجميع المستخدمين على الخادم",
       "justForYou": "لك فقط",
       "couldNotSave": "تعذر حفظ الإعداد",
@@ -422,6 +406,23 @@
       "notANumber": "هذا ليس رقماً",
       "atLeast": "يجب أن يكون {{min}} أو أكثر",
       "atMost": "يجب أن يكون {{max}} أو أقل"
+    },
+    "list": {
+      "on": "مفعّل",
+      "off": "معطّل",
+      "safeMode": "الوضع الآمن",
+      "notRunning": "غير نشط",
+      "notOnThisServer": "غير موجود على هذا الخادم",
+      "thePluginIsNotInstalled": "الإضافة غير مثبتة على هذا الخادم.",
+      "turnedOffOnTheServer": "معطّل على الخادم",
+      "itOpensHereAgainWhen": "سيظهر هنا مرة أخرى عندما يقوم المسؤول بتفعيله.",
+      "notRunningOnTheServer": "غير نشط على الخادم",
+      "theServerIsInSafe": "الخادم في الوضع الآمن، لذا لا تعمل إضافاته.",
+      "thePluginDidNotStart": "لم تبدأ الإضافة. يمكن للمسؤول التحقق منها في قسم الإضافات.",
+      "needsAnUpdate": "تحتاج إلى تحديث على الخادم",
+      "needsANewerApp": "تحتاج إلى إصدار أحدث من التطبيق",
+      "nothingToOpen": "لا يوجد شيء لفتحه هنا",
+      "itHasNoPageFor": "هذه الإضافة ليس لها صفحة في التطبيق."
     }
   },
   "sessions": {
@@ -447,12 +448,19 @@
       "connected": "متصل",
       "reconnecting": "جاري إعادة الاتصال",
       "failed": "فشل",
-      "closed": "مغلق"
+      "closed": "مغلق",
+      "transfersRunning_zero": "لا توجد عمليات نقل",
+      "transfersRunning_one": "عملية نقل واحدة",
+      "transfersRunning_two": "عمليتا نقل",
+      "transfersRunning_few": "{{count}} عمليات نقل",
+      "transfersRunning_many": "{{count}} عملية نقل",
+      "transfersRunning_other": "{{count}} عملية نقل"
     },
     "companionPane": {
       "resizeThePanel": "تغيير حجم لوحة {{title}}"
     },
     "connectionsPanel": {
+      "hostNotLoaded": "تعذر تحميل المضيف الخاص بهذه اللسانة، حاول مرة أخرى",
       "close": "إغلاق",
       "closeAllTabs": "إغلاق جميع {{count}} علامات التبويب؟",
       "everySessionEnds": "تنتهي كل جلسة.",
@@ -468,14 +476,12 @@
     },
     "missingTab": {
       "thisIsTurnedOffOn": "تم تعطيل هذا على الخادم",
-      "comesBackHereWhenAn": "سيعود {{title}} إلى هنا عندما يعيد المسؤول تشغيل الإضافة الخاصة به.",
+      "comesBackHereWhenAn": "سيظهر {{title}} هنا مرة أخرى عندما يعيد المسؤول تشغيله.",
       "closeTab": "إغلاق علامة التبويب"
     },
     "navigation": {
       "tabBar": {
         "connections": "الاتصالات",
-        "hideHostList": "إخفاء قائمة المضيفين",
-        "showHostList": "إظهار قائمة المضيفين",
         "backToHosts": "العودة إلى المضيفين",
         "showKeyboard": "إظهار لوحة المفاتيح",
         "hideKeyboard": "إخفاء لوحة المفاتيح",
@@ -512,7 +518,6 @@
       "renameTab": "إعادة تسمية علامة التبويب",
       "leaveItEmptyToUse": "اتركه فارغاً لاستخدام اسم المضيف."
     },
-    "resizeHostList": "تغيير حجم قائمة المضيفين",
     "resizeSplitView": "تغيير حجم العرض المنقسم",
     "connections": "الاتصالات",
     "shared": {
@@ -522,18 +527,19 @@
         "cancel": "إلغاء",
         "verify": "تحقق",
         "codeExpiresInSGet": "ينتهي صلاحية الرمز خلال {{totpCountdown}} ثانية، احصل على رمز جديد",
-        "warpgateAuthentication": "مصادقة Warpgate",
+        "warpgateAuthentication": "تسجيل الدخول إلى Warpgate",
         "confirmTheWarpgateAuthenticationUrl": "أكد عنوان URL الخاص بمصادقة Warpgate ومفتاح الأمان.",
         "authenticate": "مصادقة",
         "warpgateUrl": "عنوان URL الخاص بـ Warpgate",
         "securityKeyOptional": "مفتاح الأمان (اختياري)",
-        "authenticationRequired": "المصادقة مطلوبة",
+        "authenticationRequired": "مطلوب تسجيل الدخول",
         "thisHostNeedsCredentialsTo": "يحتاج هذا المضيف إلى بيانات اعتماد للاتصال.",
         "connect": "اتصال",
         "password": "كلمة المرور",
         "sshKey": "مفتاح SSH",
         "pastePrivateKey": "لصق المفتاح الخاص",
-        "keyPassphraseOptional": "عبارة مرور المفتاح (اختياري)"
+        "keyPassphraseOptional": "عبارة مرور المفتاح (اختياري)",
+        "secondsLeft": "{{totpCountdown}} ثانية متبقية"
       },
       "connectionError": {
         "tryAgain": "حاول مرة أخرى",
@@ -571,6 +577,19 @@
         "warpgateAuthenticationFailed": "فشل مصادقة Warpgate",
         "authenticationCancelled": "تم إلغاء المصادقة"
       }
+    },
+    "sideList": {
+      "title": "المقتطفات والسجل"
+    },
+    "liveActivity": {
+      "session": "جلسة",
+      "transfers_zero": "لا توجد عمليات نقل",
+      "transfers_one": "عملية نقل واحدة",
+      "transfers_two": "عمليتا نقل",
+      "transfers_few": "{{count}} عمليات نقل",
+      "transfers_many": "{{count}} عملية نقل",
+      "transfers_other": "{{count}} عملية نقل",
+      "paused": "متوقف مؤقتاً. افتح Termix للمتابعة"
     }
   },
   "shortcuts": {
@@ -628,7 +647,7 @@
       "notATermixServer": "ليس خادم Termix",
       "theAddressDoesNotAnswer": "العنوان لا يستجيب كما يفعل خادم Termix.",
       "syncIsOff": "المزامنة معطلة",
-      "theSyncPluginIsOff": "إضافة المزامنة معطلة على هذا الخادم. اطلب من المسؤول تفعيلها في الإضافات.",
+      "theSyncPluginIsOff": "التزامن معطّل على هذا الخادم. اطلب من المسؤول تشغيله.",
       "differentUser": "مستخدم مختلف",
       "youSignedInAsA": "لقد قمت بتسجيل الدخول كمستخدم مختلف عن المستخدم الذي ينتمي إليه حساب هذا الخادم.",
       "syncStopped": "توقفت المزامنة",
@@ -653,7 +672,7 @@
       "signedOut": "تم تسجيل الخروج",
       "theProxyAskedForIts": "طلب الوكيل كلمة مروره.",
       "theProxyWantsYouTo": "يريد الوكيل منك تسجيل الدخول.",
-      "theSyncPluginIsOff": "إضافة المزامنة معطلة على هذا الخادم.",
+      "theSyncPluginIsOff": "التزامن معطّل على هذا الخادم.",
       "serverError": "خطأ في الخادم {{status}}"
     },
     "manager": {
@@ -722,7 +741,8 @@
       "typedInputIsOver64": "إدخال النص المكتوب يتجاوز 64 كيلوبايت، تم تجاهل الأقدم",
       "appInTheBackground": "التطبيق في الخلفية",
       "appInTheForeground": "التطبيق في المقدمة",
-      "thisConnectionCanTRun": "لا يمكن لهذا الاتصال تشغيل الأوامر"
+      "thisConnectionCanTRun": "لا يمكن لهذا الاتصال تشغيل الأوامر",
+      "theServerSignsIn": "يعمل {{title}} عبر خادم Termix فقط، لذا يقوم بإنشاء هذا الاتصال"
     },
     "errors": {
       "checkTheAddressAndPort": "تحقق من العنوان والمنفذ، وتأكد من أن الخادم يمكنه الوصول إلى المضيف.",
@@ -754,15 +774,19 @@
         "vault": "Vault",
         "stepCa": "Step CA",
         "sshAgent": "وكيل SSH",
-        "thisHostSignsInWith": "يسجل هذا المضيف الدخول باستخدام \"{{authType}}\"، مما يتطلب خادم Termix. اربط واحداً للاتصال.",
-        "thisHostUsesA1password": "يستخدم هذا المضيف مرجع 1Password، مما يتطلب خادم Termix مع مصادر الأسرار. اربط واحداً واتصل بهذا المضيف من خلاله.",
+        "thisHostSignsInWith": "يستخدم هذا المضيف تسجيل دخول لا يمكن لخادم Termix إلا القيام به. اربط واحدًا واتصل بهذا المضيف من خلاله.",
         "signInWithFirstOpen": "سجّل الدخول باستخدام {{title}} أولاً. افتح طرفية لهذا المضيف مرة واحدة، ثم حاول مرة أخرى.",
         "theSignInAndThe": "تسجيل الدخول والشهادة موجودان على الخادم",
         "theHasNoSshAgent": "لا يحتوي {{deviceWord}} على وكيل SSH",
-        "needsATermixServerBecause": "يحتاج {{title}} إلى خادم Termix لأن {{why}}. اربط واحداً واتصل بهذا المضيف من خلاله."
+        "needsATermixServerBecause": "يحتاج {{title}} إلى خادم Termix لأن {{why}}. اربط واحداً واتصل بهذا المضيف من خلاله.",
+        "sshCertificate": "شهادة SSH",
+        "thisSignIn": "تسجيل الدخول هذا",
+        "aSecretManager": "تسجيل الدخول بمدير الأسرار",
+        "thisHostUsesASecret": "يتم حفظ بيانات تسجيل الدخول لهذا المضيف في مدير أسرار، والذي لا يمكن لخادم Termix فقط قراءته. اربط واحدًا واتصل بهذا المضيف من خلاله."
       },
       "chain": {
-        "aJumpHostOfThis": "مضيف القفز لهذا المضيف لم يعد موجوداً."
+        "aJumpHostOfThis": "مضيف القفز لهذا المضيف لم يعد موجوداً.",
+        "theHostDidNotAnswer": "قبل المضيف الاتصال لكنه لم يرد"
       },
       "localShell": {
         "theConnectionWasCut": "تم قطع الاتصال",
@@ -783,9 +807,16 @@
       },
       "thisBuildHasNoSsh": "هذا الإصدار لا يحتوي على محرك SSH. استخدم التطبيق من المتجر، أو اربط خادم Termix للاتصال.",
       "theHostsOnThisAre": "المضيفون على هذا {{deviceWord}} غير متاحين بعد.",
-      "thisServerSHostsAre": "مضيفو هذا الخادم غير موجودين على هذا {{deviceWord}}. فعّل إضافة المزامنة على الخادم للاتصال من {{deviceWord}}.",
+      "thisServerSHostsAre": "أجهزة هذا الخادم غير موجودة على هذا الـ{{deviceWord}}. فعّل التزامن على الخادم للاتصال من الـ{{deviceWord}}.",
       "resolve": {
-        "theSavedLoginIsNot": "تسجيل الدخول المحفوظ لهذا المضيف غير موجود على هذا {{deviceWord}}، لذا لا يمكن تسجيل الدخول إلا عبر الخادم"
+        "theSavedLoginIsNot": "تسجيل الدخول المحفوظ لهذا المضيف غير موجود على هذا {{deviceWord}}، لذا لا يمكن تسجيل الدخول إلا عبر الخادم",
+        "theSavedLogin": "تسجيل الدخول المحفوظ",
+        "cloudflareTunnel": "نفق Cloudflare",
+        "thisHostIsBehindACloudflare": "هذا المضيف خلف نفق Cloudflare، والذي لا يمكن فتحه إلا بواسطة خادم Termix. قم بربط واحد والاتصال بهذا المضيف من خلاله."
+      },
+      "warpgateNeedsABrowser": "يطلب Warpgate تسجيل الدخول عبر المتصفح، والذي يقوم به {{deviceWord}} فقط في نافذة طرفية. اتصل بهذا المضيف عبر خادم Termix لهذا الغرض.",
+      "passphrase": {
+        "theKeyIsLocked": "مفتاح SSH مقفل ولم يتم تقديم عبارة مرور"
       }
     },
     "origin": {
@@ -808,7 +839,8 @@
       "needsToUseIt": "يحتاج {{title}} إلى {{what}}. {{how}} لاستخدامه.",
       "needsWhichThisHostCan": "يحتاج {{title}} إلى {{what}}، وهو ما لا يمكن لهذا المضيف استخدامه حالياً.",
       "thisDevice": "هذا {{deviceWord}}",
-      "automatic": "تلقائي"
+      "automatic": "تلقائي",
+      "onlyWorksThroughTheServer": "يعمل {{title}} عبر خادم Termix فقط. {{why}}"
     },
     "relay": {
       "youAreSignedOutOf": "لقد تم تسجيل خروجك من هذا الخادم. سجّل الدخول للاتصال عبره.",
@@ -855,19 +887,8 @@
       "connected": "متصل",
       "retrying": "جاري إعادة المحاولة",
       "waiting": "في الانتظار",
-      "failed": "فشل"
-    },
-    "gateways": {
-      "error": "خطأ",
-      "gateways": "البوابات",
-      "gatewaysCanOnlyBeChanged": "يمكن تغيير البوابات فقط في Termix على الويب.",
-      "noHandshake": "لا يوجد مصافحة",
-      "rulesMissing": "القواعد مفقودة",
-      "up": "نشط",
-      "pending": "قيد الانتظار",
-      "applying": "جارٍ التطبيق",
-      "down": "متوقف",
-      "unreachable": "غير متاح"
+      "failed": "فشل",
+      "starting": "جارٍ البدء"
     },
     "hostTunnelsSection": {
       "noTunnelsYetAddOne": "لا توجد أنفاق بعد. أضف نفقًا لتوجيه منفذ من مضيف النهاية إلى هذا المضيف.",
@@ -899,7 +920,6 @@
     "tunnelCard": {
       "localEndpointCopied": "تم نسخ نقطة النهاية المحلية",
       "tunnel": "نفق | {{sourcePort}}",
-      "portMapping": "تعيين المنافذ",
       "connect": "اتصال",
       "disconnect": "قطع الاتصال",
       "cancel": "إلغاء",
@@ -910,7 +930,8 @@
       "retrying": "جارٍ إعادة المحاولة ({{value}}/{{value2}})",
       "waitingS": "انتظار {{value}} ثانية",
       "waiting": "انتظار",
-      "disconnected": "غير متصل"
+      "disconnected": "غير متصل",
+      "copyLocalEndpoint": "نسخ العنوان المحلي"
     },
     "tunnelManager": {
       "startingTunnelOnPort": "جارٍ بدء النفق على المنفذ {{sourcePort}}",
@@ -928,7 +949,8 @@
       "failedToFetchTunnelStatuses": "فشل في جلب حالات الأنفاق",
       "thisBuildCanTOpen": "لا يمكن لهذا الإصدار فتح أنفاق على {{deviceWord}}.",
       "sourceHostNotFound": "لم يتم العثور على مضيف المصدر",
-      "endpointHostNotFound": "لم يتم العثور على مضيف النهاية: {{endpointHost}}"
+      "endpointHostNotFound": "لم يتم العثور على مضيف النهاية: {{endpointHost}}",
+      "refresh": "تحديث"
     },
     "tunnelsCard": {
       "tunnels": "الأنفاق",
@@ -939,11 +961,6 @@
       "tunnelCount_many": "{{count}} نفقًا",
       "tunnelCount_other": "{{count}} نفق",
       "runningOnServer": "{{connected}} قيد التشغيل على الخادم"
-    }
-  },
-  "credentialTools": {
-    "register": {
-      "credentialTools": "أدوات بيانات الاعتماد"
     }
   },
   "docker": {
@@ -972,7 +989,32 @@
       "pids": "معرفات العمليات",
       "failedToLoadLogs": "فشل في تحميل السجلات",
       "failedToLoadStats": "فشل في تحميل الإحصائيات",
-      "noOutput": "(لا يوجد إخراج)"
+      "noOutput": "(لا يوجد إخراج)",
+      "io": "حركة المرور",
+      "details": "التفاصيل",
+      "container": "الحاوية",
+      "image": "الصورة",
+      "id": "المعرّف",
+      "command": "الأمر",
+      "user": "المستخدم",
+      "workingFolder": "مجلد العمل",
+      "restartPolicy": "سياسة إعادة التشغيل",
+      "created": "تاريخ الإنشاء",
+      "started": "تاريخ البدء",
+      "stopped": "تاريخ التوقف",
+      "exitCode": "رمز الخروج",
+      "restarts": "إعادة التشغيل",
+      "problem": "المشكلة",
+      "ports": "المنافذ",
+      "anyPort": "أي منفذ متاح",
+      "volumes": "الأحجام",
+      "readOnly": "للقراءة فقط",
+      "networks": "الشبكات",
+      "environment": "البيئة",
+      "showValues": "إظهار القيم",
+      "hideValues": "إخفاء القيم",
+      "labels": "التسميات",
+      "failedToLoadDetails": "فشل في تحميل التفاصيل"
     },
     "docker": "Docker",
     "connectingToDocker": "جارٍ الاتصال بـ Docker...",
@@ -1003,7 +1045,10 @@
     "dockerCard": {
       "dockerDidNotAnswer": "لم يستجب Docker",
       "docker": "Docker",
-      "noContainers": "لا توجد حاويات"
+      "noContainers": "لا توجد حاويات",
+      "running": "يعمل",
+      "stopped": "متوقف",
+      "unhealthy": "غير سليم"
     },
     "dockerConsole": {
       "attachingTo": "جارٍ الاتصال بـ {{name}}...",
@@ -1041,7 +1086,8 @@
     },
     "dockerDidNotAnswer": "لم يستجب Docker",
     "failedToLoadContainers": "فشل في تحميل الحاويات",
-    "failedTo": "فشل في {{action}}"
+    "failedTo": "فشل في {{action}}",
+    "filter": "تصفية"
   },
   "fileManager": {
     "backend": {
@@ -1071,15 +1117,15 @@
       "followTheTerminal": "متابعة المحطة",
       "goToTheTerminalS": "الانتقال إلى مجلد المحطة",
       "cdTheTerminalHere": "تغيير مسار المحطة إلى هنا",
-      "folderHistory": "سجل المجلدات",
-      "mostUsedFirstThenRecent": "الأكثر استخداماً أولاً، ثم الأحدث",
-      "noFoldersYet": "لا توجد مجلدات بعد"
+      "folderHistory": "سجل المجلدات"
     },
     "connection": {
       "useFileBackend": {
         "canTConnect": "تعذر الاتصال.",
         "couldNotSaveHowThis": "تعذر حفظ كيفية اتصال هذا المضيف",
-        "thisWayCanTOpen": "هذه الطريقة لا يمكنها فتح الملفات"
+        "thisWayCanTOpen": "هذه الطريقة لا يمكنها فتح الملفات",
+        "remoteRefused": "تعذر فتح {{name}} عبر {{protocol}}.",
+        "remoteRefusedHint": "تحقق من عنوان المضيف والمنفذ وتسجيل الدخول. يتصل خادم Termix به، وليس هذا {{deviceWord}}."
       }
     },
     "destinationPicker": {
@@ -1090,11 +1136,7 @@
     "couldNotOpenThisFolder": "تعذر فتح هذا المجلد",
     "couldNotSaveToThe": "تعذر الحفظ في المجلد",
     "failed": "فشل {{label}}",
-    "uploading": "جارٍ رفع {{name}}",
-    "uploadingFiles": "جارٍ رفع {{count}} ملفات",
-    "downloadingToFilesOnMy": "جارٍ التحميل إلى الملفات، على أجهزتي، Termix",
-    "downloading": "جارٍ تنزيل {{name}}",
-    "downloadingFiles": "جارٍ تنزيل {{count}} ملفات",
+    "downloadingToFilesOnMy": "تُحفظ التنزيلات في الملفات، على آي فوني، Termix",
     "openALargeFile": "فتح ملف كبير؟",
     "isBigForAEditor": "{{name}} كبير لمحرر {{deviceWord}}. قد يكون بطيئاً.",
     "open": "فتح",
@@ -1134,9 +1176,7 @@
     "filterByName": "تصفية حسب الاسم",
     "closeSearch": "إغلاق البحث",
     "search": "بحث",
-    "changeSort": "تغيير الترتيب",
     "paste": "لصق {{count}}",
-    "upload": "رفع",
     "transfers2": "النقلات",
     "more": "المزيد",
     "nothingMatches": "لا توجد نتائج مطابقة",
@@ -1163,7 +1203,6 @@
       "discardChanges": "تجاهل التغييرات؟",
       "hasChangesThatAreNot": "{{name}} يحتوي على تغييرات غير محفوظة.",
       "discard": "تجاهل",
-      "readOnly": "{{path}} | للقراءة فقط",
       "find": "بحث",
       "smallerText": "تصغير النص",
       "biggerText": "تكبير النص",
@@ -1181,14 +1220,17 @@
         "goTo": "الانتقال إلى {{path}}"
       },
       "fileRow": {
-        "moreActions": "إجراءات أخرى",
         "moreFor": "المزيد لـ {{name}}"
       }
     },
     "permissionsDialog": {
       "permissions": "الصلاحيات",
       "cancel": "إلغاء",
-      "apply": "تطبيق ({{octal}})"
+      "apply": "تطبيق ({{octal}})",
+      "others": "الآخرون",
+      "read": "قراءة",
+      "write": "كتابة",
+      "run": "تشغيل"
     },
     "previewView": {
       "couldNotOpenIt": "تعذر فتحه",
@@ -1212,14 +1254,20 @@
       "notShownForFolders": "غير معروض للمجلدات",
       "file": "ملف",
       "folder": "مجلد",
-      "link": "رابط"
+      "link": "رابط",
+      "counting": "جارٍ العد...",
+      "unknown": "غير معروف",
+      "sizeInBytes": "{{size}} ({{bytes}} بايت)"
     },
     "register": {
       "fileManager": "مدير الملفات",
       "files": "الملفات",
       "browseEditAndMoveFiles": "تصفح، تعديل ونقل الملفات",
       "files2": "الملفات",
-      "fileManagerAndTransfers": "مدير الملفات والنقل"
+      "fileManagerAndTransfers": "مدير الملفات والنقل",
+      "filesOver": "ملفات عبر {{protocol}}",
+      "filesThroughTheServer": "ملفات، عبر خادم Termix",
+      "needsAServer": "يعمل FTP و WebDAV و SMB عبر خادم Termix. اربط خادمًا لفتح هذه الملفات."
     },
     "transfers": {
       "manager": {
@@ -1240,7 +1288,8 @@
         "paused": "متوقفة مؤقتاً",
         "done": "مكتملة",
         "failed": "فشل",
-        "cancelled": "ملغاة"
+        "cancelled": "ملغاة",
+        "doneOf": "{{done}} من {{total}}"
       }
     },
     "trashView": {
@@ -1253,10 +1302,10 @@
       "trash": "سلة المهملات",
       "itemsAreRemovedAfterDays": "يتم حذف العناصر بعد {{retentionDays}} يومًا",
       "close": "إغلاق",
-      "emptyTrash": "إفراغ سلة المهملات",
+      "emptyTrash": "تفريغ سلة المهملات",
       "trashIsEmpty": "سلة المهملات فارغة",
-      "restore": "استعادة {{name}}",
-      "deleteForGood": "حذف {{name}} نهائيًا"
+      "restore2": "استعادة",
+      "deleteForGood2": "حذف نهائي"
     },
     "utils": {
       "fileUtils": {
@@ -1275,15 +1324,51 @@
     "actions": {
       "hasMoreThanFilesDownload": "يحتوي {{name}} على أكثر من {{limit}} ملفًا. قم بتنزيل المجلدات الأصغر حجمًا."
     },
-    "downloadingToFilesOnMyIpad": "جاري التنزيل إلى الملفات، على iPad الخاص بي، Termix",
+    "downloadingToFilesOnMyIpad": "تُحفظ التنزيلات في الملفات، على آي باد، Termix",
     "size": "الحجم",
-    "date": "التاريخ"
+    "date": "التاريخ",
+    "deleting": "جارٍ الحذف",
+    "move": "نقل",
+    "add": "إضافة",
+    "uploadFiles": "رفع الملفات",
+    "sortByName": "ترتيب حسب الاسم",
+    "sortBySize": "ترتيب حسب الحجم",
+    "sortByDate": "ترتيب حسب التاريخ",
+    "selectedCount": "تم تحديد {{count}}",
+    "places": {
+      "places": "الأماكن",
+      "home": "الرئيسية",
+      "root": "الجذر",
+      "usedBefore": "تم الاستخدام سابقاً"
+    },
+    "remoteSection": {
+      "security": "التشفير",
+      "securityNone": "بدون",
+      "securityExplicit": "TLS صريح (FTPS)",
+      "securityImplicit": "TLS ضمني (FTPS)",
+      "useHttps": "استخدام HTTPS",
+      "path": "المسار",
+      "pathHint": "أين يوجد WebDAV على الخادم. اتركه فارغًا للجذر.",
+      "share": "مشاركة",
+      "shareHint": "اتركه فارغًا لسرد كل مشاركة.",
+      "domain": "النطاق",
+      "selfSigned": "السماح بشهادة موقعة ذاتيًا",
+      "selfSignedHint": "يتخطى فحص الشهادة لهذا المضيف",
+      "port": "المنفذ",
+      "savedLogin": "يسجل الدخول باستخدام تسجيل دخول محفوظ تم اختياره في تطبيق الويب.",
+      "noLogin": "لا حاجة لتسجيل الدخول",
+      "username": "اسم المستخدم",
+      "password": "كلمة المرور",
+      "unchangedIfBlank": "غير متغير إذا كان فارغًا",
+      "throughServer": "يفتح خادم Termix هذه الملفات، وليس هذا {{deviceWord}}."
+    }
   },
   "homepage": {
     "homepageCard": {
       "serviceLinks": "روابط الخدمات",
       "openInHomepage": "فتح في الصفحة الرئيسية",
-      "thisWidgetOnlyShowsOn": "يظهر هذا المربع فقط في الصفحة الكاملة."
+      "thisWidgetOnlyShowsOn": "يظهر هذا المربع فقط في الصفحة الكاملة.",
+      "open": "فتح"
     },
     "register": {
       "serviceLinks": "روابط الخدمات",
@@ -1299,7 +1384,8 @@
         "noUrlSet": "لم يتم تعيين أي عنوان URL.",
         "couldNotLoadTheData": "تعذر تحميل البيانات.",
         "noPictureSet": "لم يتم تعيين أي صورة.",
-        "badResponse": "استجابة غير صحيحة"
+        "badResponse": "استجابة غير صحيحة",
+        "feelsLike": "الإحساس بـ {{feels}}°"
       },
       "services": "الخدمات",
       "service": "خدمة",
@@ -1344,14 +1430,17 @@
       },
       "time": {
         "noDateSet": "لم يتم تعيين تاريخ.",
-        "timeIsUp": "انتهى الوقت"
+        "timeIsUp": "انتهى الوقت",
+        "days": "أيام",
+        "hours": "ساعات",
+        "min": "دقائق",
+        "sec": "ثوانٍ"
       }
     }
   },
   "hostDefaults": {
     "couldNotSaveTheDefault": "تعذر حفظ الإعدادات الافتراضية",
     "couldNotResetTheDefault": "تعذر إعادة تعيين الإعدادات الافتراضية",
-    "back": "رجوع",
     "hostDefaults": "الإعدادات الافتراضية للمضيفين",
     "newHostsStartFromThese": "تبدأ المضيفين الجدد من هذه الإعدادات",
     "managedOnTheServer": "يتم إدارتها على الخادم",
@@ -1393,7 +1482,9 @@
     "register": {
       "hostDefaults": "الإعدادات الافتراضية للمضيفين",
       "portUserAndOptionsFor": "المنفذ والمستخدم والخيارات للمضيفين الجدد"
-    }
+    },
+    "defaults": "الإعدادات الافتراضية",
+    "pluginSettings": "إعدادات الإضافة"
   },
   "hostMetrics": {
     "historyCard": {
@@ -1422,7 +1513,7 @@
       "cpuMemoryDiskAndNetwork2": "وحدة المعالجة المركزية، والذاكرة، والقرص، والشبكة"
     },
     "serverStats": {
-      "hostMetricsThis": "مقاييس المضيف | هذا {{deviceWord}}",
+      "hostMetricsThis": "مقاييس المضيف | هذا الـ{{deviceWord}}",
       "hostMetrics": "مقاييس المضيف",
       "ran": "تم تشغيل {{name}}",
       "loadingMetrics": "جارٍ تحميل المقاييس...",
@@ -1487,15 +1578,16 @@
       },
       "portsWidget": {
         "listeningPorts": "المنافذ المستمعة",
-        "noListeningPorts": "لا توجد منافذ مستمعة"
+        "noListeningPorts": "لا توجد منافذ مستمعة",
+        "port": "المنفذ",
+        "process": "العملية"
       },
       "processesWidget": {
-        "sortBy": "ترتيب حسب {{label}}",
         "processes": "العمليات",
         "running": "{{value}} قيد التشغيل | {{total}}",
         "noProcessData": "لا توجد بيانات عن العمليات",
-        "cpu": "% وحدة المعالجة المركزية",
-        "mem": "% الذاكرة",
+        "cpu": "استخدام المعالج %",
+        "mem": "استخدام الذاكرة %",
         "command": "الأمر"
       },
       "systemWidget": {
@@ -1587,7 +1679,6 @@
   },
   "operations": {
     "approvals": {
-      "done": "تم",
       "rejected": "مرفوض",
       "approvals": "الموافقات",
       "nothingIsWaiting": "لا يوجد شيء في الانتظار",
@@ -1616,7 +1707,7 @@
       "back": "رجوع",
       "actions": "الإجراءات",
       "noActionsForThisHost": "لا توجد إجراءات لهذا المضيف",
-      "turnOnAPluginLike": "فعّل إضافة مثل Docker أو Services لهذا المضيف على الخادم.",
+      "turnOnAPluginLike": "فعّل ميزة مثل Docker أو Services لهذا الجهاز على الخادم.",
       "destructive": "تدميري",
       "changes": "التغييرات",
       "theActionCouldNotRun": "تعذر تنفيذ الإجراء",
@@ -1639,14 +1730,18 @@
       "undo": "تراجع",
       "cancelled": "ملغي",
       "itAlreadyFinished": "لقد انتهى بالفعل",
-      "done": "تم",
       "runHistory": "سجل التنفيذ",
       "nothingHasRunYet": "لم يتم تنفيذ أي شيء بعد",
       "dryRun": "تشغيل تجريبي",
       "cancel": "إلغاء",
       "couldNotLoadHistory": "تعذر تحميل السجل",
       "couldNotCancel": "تعذر الإلغاء",
-      "couldNotUndo": "تعذر التراجع"
+      "couldNotUndo": "تعذر التراجع",
+      "action": "الإجراء",
+      "host": "المضيف",
+      "result": "النتيجة",
+      "when": "الوقت",
+      "state": "الحالة"
     },
     "api": {
       "needsApproval": "يتطلب موافقة",
@@ -1700,6 +1795,8 @@
   "remoteDesktop": {
     "hostSections": {
       "telnet": "Telnet",
+      "username": "اسم المستخدم",
+      "usernameOptional": "اسم المستخدم (اختياري)",
       "password": "كلمة المرور",
       "unchangedIfBlank": "يبقى دون تغيير إذا كان فارغاً",
       "port": "المنفذ",
@@ -1743,7 +1840,6 @@
       "alt": "Alt",
       "shift": "Shift",
       "win": "Win",
-      "done": "تم",
       "keyboard": "لوحة المفاتيح",
       "esc": "Esc",
       "tab": "Tab",
@@ -1754,13 +1850,12 @@
       "enter": "Enter",
       "fn": "Fn",
       "settings": "الإعدادات",
-      "remoteSettings": "إعدادات عن بُعد",
+      "remoteSettings": "إعدادات سطح المكتب البعيد",
       "mouseMode": "وضع الماوس",
       "touch": "اللمس",
       "trackpad": "لوحة التتبع",
       "tapWhereYouWantTo": "انقر حيث تريد النقر. اضغط مطولاً للنقر بزر الماوس الأيمن، واسحب للسحب.",
       "dragToMoveThePointer": "اسحب لتحريك المؤشر. انقر للنقر، وانقر بإصبعين للنقر بزر الماوس الأيمن، وانقر ثم اسحب للسحب.",
-      "zoomXPinchAnywhereTo": "التكبير: {{value}}x. اضغط بإصبعين للتكبير في أي مكان",
       "reset": "إعادة تعيين",
       "cancel": "إلغاء",
       "connect": "اتصال",
@@ -1772,12 +1867,25 @@
       "upArrow": "سهم فوق",
       "downArrow": "سهم تحت",
       "rightArrow": "سهم يمين",
-      "rdpSignIn": "تسجيل الدخول عبر RDP"
+      "rdpSignIn": "تسجيل الدخول عبر RDP",
+      "hideKeyboard": "إخفاء لوحة المفاتيح",
+      "pgUp": "PgUp",
+      "pgDn": "PgDn",
+      "cad": "CAD",
+      "ctrlAltDel": "Ctrl+Alt+Del",
+      "pressWin": "اضغط على مفتاح Win",
+      "leftButtonKey": "L",
+      "middleButtonKey": "M",
+      "rightButtonKey": "R",
+      "leftButton": "اضغط باستمرار على الزر الأيسر للماوس",
+      "middleButton": "اضغط باستمرار على الزر الأوسط للماوس",
+      "rightButton": "اضغط باستمرار على الزر الأيمن للماوس",
+      "zoom": "التكبير: {{value}}x",
+      "pinchToZoom": "قم بالتقريب بإصبعين في أي مكان"
     },
     "theRemoteDesktopDropped": "انقطع اتصال سطح المكتب عن بُعد",
     "theyWillNotBeSaved": "{{errorMessage}} لن يتم حفظها.",
     "enterCredentialsForTheyWill": "أدخل بيانات الاعتماد لـ {{title}}. لن يتم حفظها.",
-    "connecting": "جاري الاتصال",
     "connectionFailed": "فشل الاتصال",
     "disconnected": "غير متصل",
     "reconnect": "إعادة الاتصال",
@@ -1792,7 +1900,8 @@
     "theRemoteRefusedTheSaved": "رفض الطرف البعيد بيانات تسجيل الدخول المحفوظة. تحقق من تسجيل الدخول عبر RDP على هذا المضيف.",
     "remoteSessionFailed": "فشلت الجلسة عن بُعد",
     "remoteSessionReturnedAnInvalid": "أرجعت الجلسة عن بُعد رسالة غير صالحة",
-    "failedToLoadTheRemote": "فشل تحميل عميل سطح المكتب عن بُعد"
+    "failedToLoadTheRemote": "فشل تحميل عميل سطح المكتب عن بُعد",
+    "connectingTo": "جارٍ الاتصال بـ {{protocol}}"
   },
   "services": {
     "journalView": {
@@ -1805,7 +1914,9 @@
       "follow": "متابعة",
       "nothingLogged": "لم يتم تسجيل أي شيء",
       "tryAnotherLevel": "جرب مستوى آخر.",
-      "couldNotReadTheJournal": "تعذر قراءة السجل"
+      "couldNotReadTheJournal": "تعذر قراءة السجل",
+      "level": "المستوى",
+      "following": "متابعة السجل"
     },
     "register": {
       "services": "الخدمات",
@@ -1843,45 +1954,20 @@
       "mainPid": "معرف العملية الرئيسي",
       "activeSince": "نشط منذ",
       "unitFile": "ملف الوحدة",
-      "notSet": "[غير مضبوط]"
-    },
-    "backend": {
-      "relay": {
-        "notSignedIn": "غير مسجل الدخول",
-        "followFailed": "فشل المتابعة",
-        "connectionFailed": "فشل الاتصال"
-      }
+      "description": "الوصف",
+      "memory": "الذاكرة",
+      "restarts": "إعادة التشغيل",
+      "details": "التفاصيل",
+      "status": "الحالة",
+      "stopName": "إيقاف {{name}}؟",
+      "restartName": "إعادة تشغيل {{name}}؟"
     },
     "couldNotReadServices": "تعذر قراءة الخدمات",
     "services2": "الخدمات{{where}}",
     "title": "الخدمات",
-    "failedCount": "{{count}} فشلت"
-  },
-  "sessionSharing": {
-    "register": {
-      "sessionSharing": "مشاركة الجلسة",
-      "shareLink": "رابط المشاركة"
-    },
-    "shareSessionView": {
-      "canWatch": "يمكن المشاهدة",
-      "canType": "يمكن الكتابة",
-      "n1Hour": "ساعة واحدة",
-      "n8Hours": "8 ساعات",
-      "n1Day": "يوم واحد",
-      "n7Days": "7 أيام",
-      "never": "أبداً",
-      "shareSession": "مشاركة الجلسة",
-      "anyoneWithTheLinkCan": "يمكن لأي شخص لديه الرابط فتح هذا الطرفي أثناء تشغيله. يمكنك إلغاء الروابط في Termix.",
-      "peopleWithTheLink": "الأشخاص الذين لديهم الرابط",
-      "expiresAfter": "تنتهي صلاحيتها بعد",
-      "link": "الرابط",
-      "copy": "نسخ",
-      "share": "مشاركة",
-      "makeLink": "إنشاء رابط",
-      "theServerGaveNoLink": "لم يقدم الخادم أي رابط",
-      "couldNotMakeALink": "تعذر إنشاء رابط",
-      "linkCopied": "تم نسخ الرابط"
-    }
+    "failedCount": "{{count}} فشلت",
+    "refresh": "تحديث",
+    "filter": "تصفية"
   },
   "snippets": {
     "group": {
@@ -1894,7 +1980,6 @@
     },
     "register": {
       "snippets": "المقتطفات",
-      "snippets2": "المقتطفات",
       "savedCommandsToRunOn": "أوامر محفوظة للتشغيل على أي مضيف"
     },
     "runHosts": {
@@ -1923,7 +2008,9 @@
       "hostsPicked_two": "تم اختيار {{count}} مضيفين",
       "hostsPicked_few": "تم اختيار {{count}} مضيفات",
       "hostsPicked_many": "تم اختيار {{count}} مضيفاً",
-      "hostsPicked_other": "تم اختيار {{count}} مضيف"
+      "hostsPicked_other": "تم اختيار {{count}} مضيف",
+      "phone": "الهاتف",
+      "server": "الخادم"
     },
     "snippetsBar": {
       "searchSnippets": "البحث في المقتطفات",
@@ -1934,11 +2021,13 @@
       "addSnippetsInSettingsSnippets": "أضف مقتطفات في الإعدادات، المقتطفات",
       "run": "تشغيل",
       "insertWithoutRunning": "إدراج دون تشغيل",
-      "copy": "نسخ"
+      "copy": "نسخ",
+      "copied": "تم النسخ"
     },
     "snippetsCard": {
       "snippets": "المقتطفات",
-      "run": "تشغيل {{name}}"
+      "run": "تشغيل {{name}}",
+      "all": "الكل"
     },
     "snippetTransferSheet": {
       "thereAreNoSnippetsTo": "لا توجد مقتطفات للتصدير",
@@ -1973,33 +2062,8 @@
       "thatIsNotAValid": "هذا ليس ملف JSON صالح",
       "theFileNeedsASnippets": "يحتاج الملف إلى قائمة بالمقتطفات أو المجلدات",
       "snippetNameAndContentAre": "المقتطف {{value}}: الاسم والمحتوى مطلوبان",
-      "folder": "المجلد {{name}}: {{value}}"
-    }
-  },
-  "tailscale": {
-    "register": {
-      "tailscale": "Tailscale"
-    },
-    "tailscaleDevices": {
-      "loadingTailscaleDevices": "جاري تحميل أجهزة Tailscale…",
-      "searchTailscaleDevices": "البحث في أجهزة Tailscale…",
-      "searchTailscaleDevices2": "البحث عن أجهزة Tailscale",
-      "clearDeviceSearch": "مسح بحث الأجهزة",
-      "refreshTailscaleDevices": "تحديث أجهزة Tailscale",
-      "device": "الجهاز",
-      "noTailnetAddress": "لا يوجد عنوان tailnet",
-      "tailscaleDevice": "جهاز Tailscale",
-      "tailscaleDevices": "أجهزة Tailscale",
-      "addAHostThatConnects": "أضف مضيفًا يتصل عبر Tailscale SSH.",
-      "username": "اسم المستخدم",
-      "sshUsernameFor": "اسم مستخدم SSH لـ {{value}}",
-      "addHost": "إضافة مضيف",
-      "noTailscaleDevicesMatchYour": "لا توجد أجهزة Tailscale تطابق بحثك.",
-      "noTailscaleDevicesFound": "لم يتم العثور على أجهزة Tailscale.",
-      "noTailscaleApiKeyIs": "لم يتم تكوين مفتاح API لـ Tailscale على هذا الخادم. اطلب من المسؤول إضافته.",
-      "youDoNotHavePermission": "ليس لديك إذن لعرض قائمة أجهزة Tailscale.",
-      "couldNotLoadTailscaleDevices": "تعذر تحميل أجهزة Tailscale. أعد التحميل للمحاولة مرة أخرى.",
-      "tailscaleIsUnavailableOnThis": "Tailscale غير متاح على هذا الخادم."
+      "folder": "المجلد {{name}}: {{value}}",
+      "summary": "تمت إضافة {{imported}}، وتحديث {{updated}}، وتخطي {{skipped}}، وفشل {{failed}}"
     }
   },
   "terminal": {
@@ -2038,7 +2102,10 @@
         "typeWithoutRunning": "الكتابة دون التنفيذ",
         "copy": "نسخ",
         "delete": "حذف",
-        "historyCleared": "تم مسح السجل"
+        "couldNotClear": "تعذر مسح السجل",
+        "couldNotDelete": "تعذر حذف الأمر",
+        "historyCleared": "تم مسح السجل",
+        "copied": "تم النسخ"
       },
       "suggestionStrip": {
         "use": "استخدام {{command}}"
@@ -2085,16 +2152,14 @@
       "removeVariable": "إزالة المتغير",
       "addVariable": "إضافة متغير"
     },
-    "keyboard": {
-      "bottomToolbar": {
-        "keyboard": "لوحة المفاتيح"
-      }
-    },
     "keys": {
       "edit": {
         "row": "الصف",
         "keys": "المفاتيح",
         "sendsAKeyCode": "إرسال رمز مفتاح",
+        "key": "المفتاح {{name}}",
+        "types": "أنواع {{text}}",
+        "runs": "تشغيل {{text}}",
         "stickyModifier": "معدّل لاصق",
         "appAction": "إجراء التطبيق",
         "tmuxPrefixThen": "بادئة tmux، ثم {{value}}"
@@ -2111,9 +2176,10 @@
       "keyLayoutEditor": {
         "ctrl": "Ctrl+{{value}}",
         "cancel": "إلغاء",
-        "remove": "إزالة {{what}}؟",
         "remove2": "إزالة",
         "dragToReorder": "اسحب لإعادة الترتيب",
+        "moveUp": "تحريك للأعلى",
+        "moveDown": "تحريك للأسفل",
         "rowName": "اسم الصف",
         "groupName": "اسم المجموعة",
         "add": "إضافة",
@@ -2137,7 +2203,19 @@
         "letter": "حرف",
         "command": "أمر",
         "text": "نص",
-        "resetToDefault": "إعادة التعيين إلى الافتراضي"
+        "resetToDefault": "إعادة التعيين إلى الافتراضي",
+        "removeRow": "هل تريد إزالة الصف {{name}}؟",
+        "removeGroup": "هل تريد إزالة المجموعة {{name}}؟",
+        "sections": {
+          "tmux": "tmux",
+          "modifiers": "المعدّلات",
+          "ctrl": "Ctrl",
+          "actions": "الإجراءات",
+          "function": "وظائف",
+          "keys": "المفاتيح",
+          "symbols": "الرموز",
+          "other": "أخرى"
+        }
       },
       "keyPanel": {
         "changeKeysInSettingsKeyboard": "تغيير المفاتيح في الإعدادات، لوحة المفاتيح"
@@ -2199,6 +2277,27 @@
       "asksNoMoreOnThis": "لن يسأل مرة أخرى على هذا {{deviceWord}}. يمكنك إيقافه في علامة تبويب Terminal الخاصة بالمضيف.",
       "notNow": "ليس الآن"
     },
+    "agentKeySheet": {
+      "title": "هل تريد السماح باستخدام مفتاح SSH الخاص بك؟",
+      "description": "يرغب {{host}} في التوقيع باستخدام المفتاح الذي قمت بتوجيهه إليه.",
+      "key": "المفتاح",
+      "usedFor": "يُستخدم لـ",
+      "login": "تسجيل الدخول باسم {{username}} على خادم آخر",
+      "hostKey": "مفتاح ذلك الخادم: {{key}}",
+      "data": "توقيع البيانات الخاصة بـ {{namespace}}",
+      "unknown": "غير معروف، لم يمكن قراءة الطلب",
+      "timeout_zero": "تم الرفض دون إجابة في {{count}} ثانية.",
+      "timeout_one": "تم الرفض دون إجابة في ثانية واحدة.",
+      "timeout_two": "تم الرفض دون إجابة في ثانيتين.",
+      "timeout_few": "تم الرفض دون إجابة في {{count}} ثوانٍ.",
+      "timeout_many": "تم الرفض دون إجابة في {{count}} ثانية.",
+      "timeout_other": "تم الرفض دون إجابة في {{count}} ثانية.",
+      "waiting": "يرغب {{host}} في استخدام مفتاح SSH الخاص بك. افتح طرفية الخادم للإجابة.",
+      "once": "السماح لمرة واحدة",
+      "session": "السماح لهذه الجلسة",
+      "sessionHint": "لن يُطلب منك مرة أخرى حتى تنتهي هذه الجلسة.",
+      "refuse": "رفض"
+    },
     "register": {
       "terminal": "Terminal",
       "terminalAndKeepalive": "Terminal والحفاظ على الاتصال",
@@ -2214,7 +2313,10 @@
       "wholeWord": "كلمة كاملة",
       "regularExpression": "تعبير نمطي",
       "find": "بحث",
-      "closeFind": "إغلاق البحث"
+      "closeFind": "إغلاق البحث",
+      "previous": "السابق",
+      "next": "التالي",
+      "hit": "{{index}} من {{total}}"
     },
     "settings": {
       "caskaydiaCove": "Caskaydia Cove",
@@ -2249,7 +2351,8 @@
       "scrollToBottom": "التمرير إلى الأسفل",
       "onlyWebLinksCanOpen": "يمكن فتح روابط الويب فقط من المحطة الطرفية",
       "couldNotOpenLink": "تعذر فتح الرابط",
-      "copiedFromTheTerminal": "تم النسخ من المحطة الطرفية"
+      "copiedFromTheTerminal": "تم النسخ من المحطة الطرفية",
+      "copied": "تم النسخ"
     },
     "tmux": {
       "tmuxSheets": {
@@ -2293,7 +2396,9 @@
     "theServerSessionEndedThis": "انتهت جلسة الخادم. هذا موجه أوامر جديد.",
     "termixWasClosedSoThe": "تم إغلاق Termix، لذا انتهت الجلسة القديمة. هذا موجه أوامر جديد.",
     "theConnectionDroppedAndThe": "انقطع الاتصال وانتهت الجلسة القديمة. هذا موجه أوامر جديد.",
-    "disconnectedFrom": "تم قطع الاتصال من {{hostName}}"
+    "disconnectedFrom": "تم قطع الاتصال من {{hostName}}",
+    "tmuxNotInstalled": "لم يتم تثبيت tmux على هذا المضيف",
+    "noTmuxWindows": "لم يتم العثور على نوافذ tmux"
   },
   "totp": {
     "register": {
@@ -2315,10 +2420,6 @@
       "wakeOnLanSentTo": "تم إرسال Wake-on-LAN إلى {{name}}",
       "failedToSendWakeOn": "فشل في إرسال حزمة Wake-on-LAN",
       "noServer": "لا يوجد خادم"
-    },
-    "wakeCard": {
-      "wakeOnLan": "Wake on LAN",
-      "wake": "إيقاظ {{value}}"
     }
   },
   "analytics": {
@@ -2335,9 +2436,7 @@
     "updateRequired": {
       "loadingVersionInformation": "جارٍ تحميل معلومات الإصدار…",
       "updateAvailable": "تحديث متاح",
-      "newVersionAvailable": "إصدار جديد متاح",
       "aNewerVersionOfThe": "إصدار أحدث من تطبيق الهاتف متاح. قد لا تعمل بعض الميزات بشكل صحيح حتى تقوم بالتحديث.",
-      "versionInformation": "معلومات الإصدار",
       "installed": "مثبت",
       "latest": "الأحدث",
       "unknown": "غير معروف",
@@ -2368,16 +2467,16 @@
       "keyPassphrase": "عبارة مرور المفتاح"
     },
     "sSHAuthDialog": {
-      "sshAuthenticationRequired": "مطلوب مصادقة SSH",
+      "sshAuthenticationRequired": "مطلوب تسجيل الدخول عبر SSH",
       "cancel": "إلغاء",
       "connect": "اتصال",
       "password": "كلمة المرور",
       "sshKey": "مفتاح SSH",
       "beginOpensshPrivateKeyPaste": "-----BEGIN OPENSSH PRIVATE KEY-----\nالصق مفتاحك الخاص هنا...\n-----END OPENSSH PRIVATE KEY-----",
       "keyPassphraseOptional": "عبارة مرور المفتاح (اختياري)",
-      "keyboardInteractiveAuthIsNot": "مصادقة لوحة المفاتيح التفاعلية غير متاحة. أدخل بيانات الاعتماد مباشرة.",
-      "authenticationFailedPleaseReEnter": "فشل المصادقة. يرجى إعادة إدخال بيانات الاعتماد الخاصة بك.",
-      "connectionTimedOutPleaseTry": "انتهت مهلة الاتصال. يرجى المحاولة مرة أخرى باستخدام بيانات الاعتماد الخاصة بك."
+      "keyboardInteractiveAuthIsNot": "لا يمكن لهذا المضيف طلب بيانات الدخول تلقائيًا. أدخلها هنا.",
+      "authenticationFailedPleaseReEnter": "فشل تسجيل الدخول. حاول إدخالها مرة أخرى.",
+      "connectionTimedOutPleaseTry": "انتهت مهلة الاتصال. حاول مرة أخرى باستخدام بيانات الدخول الخاصة بك."
     },
     "tailscaleCheckDialog": {
       "tailscaleSshCheck": "فحص SSH الخاص بـ Tailscale",
@@ -2395,19 +2494,19 @@
       "verify": "تحقق",
       "password": "كلمة المرور",
       "pasteCode": "لصق الرمز",
-      "passwordRequired": "كلمة المرور مطلوبة",
-      "twoFactorAuthentication": "المصادقة الثنائية",
+      "passwordRequired": "مطلوب كلمة المرور",
+      "twoFactorAuthentication": "تسجيل الدخول الثنائي",
       "enterYourPasswordToContinue": "أدخل كلمة المرور للمتابعة.",
       "enterThe6DigitCode": "أدخل الرمز المكوّن من 6 أرقام من تطبيق المصادقة الخاص بك."
     },
     "warpgateDialog": {
-      "warpgateAuthentication": "مصادقة Warpgate",
-      "authenticateViaTheWarpgatePortal": "قم بالمصادقة عبر بوابة Warpgate، ثم انقر على متابعة.",
+      "warpgateAuthentication": "تسجيل الدخول عبر Warpgate",
+      "authenticateViaTheWarpgatePortal": "قم بتسجيل الدخول في صفحة Warpgate، ثم انقر على متابعة.",
       "cancel": "إلغاء",
       "openBrowser": "فتح المتصفح",
       "continue": "متابعة",
       "securityKey": "مفتاح الأمان",
-      "authUrl": "رابط المصادقة",
+      "authUrl": "صفحة تسجيل الدخول",
       "copied": "تم النسخ",
       "copy": "نسخ",
       "urlCopied": "تم نسخ الرابط",
@@ -2427,7 +2526,8 @@
       },
       "alertsCard": {
         "notifications": "الإشعارات",
-        "seeAll": "عرض الكل"
+        "seeAll": "عرض الكل",
+        "unread": "{{count}} غير مقروءة"
       },
       "server": "الخادم",
       "openSessions": "الجلسات المفتوحة",
@@ -2465,17 +2565,20 @@
         "hosts": "المضيفين",
         "online": "متصل",
         "offline": "غير متصل",
-        "logins": "عمليات تسجيل الدخول"
+        "logins": "عمليات تسجيل الدخول",
+        "updateAvailable": "تحديث متاح",
+        "healthy": "مستقر",
+        "error": "خطأ"
       },
       "sessionsCard": {
         "openSessions": "الجلسات المفتوحة",
-        "connected": "متصل"
+        "connected": "متصل",
+        "all": "الكل"
       }
     },
     "resetHome": "إعادة تعيين الصفحة الرئيسية؟",
     "cardsGoBackToThe": "ستعود البطاقات إلى الترتيب الافتراضي والبطاقات المعروضة.",
     "reset": "إعادة تعيين",
-    "doneEditingHome": "تم تعديل الصفحة الرئيسية",
     "editHome": "تعديل الصفحة الرئيسية",
     "dragToReorder": "اسحب {{title}} لإعادة الترتيب",
     "show": "إظهار {{title}}",
@@ -2499,16 +2602,16 @@
       "none": "لا شيء",
       "signsInWithInYour": "يسجل الدخول باستخدام {{title}} في متصفحك عبر خادم Termix الخاص بك. اتصل بهذا المضيف عبر الخادم.",
       "needsATermixServerLink": "{{title}} يحتاج إلى خادم Termix. اربط واحدًا لاستخدام هذا تسجيل الدخول.",
-      "isOffOnThisServer": "{{title}} معطل على هذا الخادم. يحتفظ هذا المضيف بإعداد تسجيل الدخول الخاص به."
+      "isOffOnThisServer": "{{title}} معطل على هذا الخادم. يحتفظ هذا المضيف بإعداد تسجيل الدخول الخاص به.",
+      "sshCertificate": "شهادة SSH",
+      "certificateProfile": "ملف تعريف الشهادة"
     },
     "credentialListModal": {
       "couldNotLoadCredentials": "تعذر تحميل بيانات الاعتماد",
       "deleted": "تم حذف \"{{name}}\"",
       "couldNotDeleteTheCredential": "تعذر حذف بيانات الاعتماد",
       "credentials": "بيانات الاعتماد",
-      "add": "إضافة",
       "searchCredentials": "البحث في بيانات الاعتماد",
-      "clearSearch": "مسح البحث",
       "loadingCredentials": "جارٍ تحميل بيانات الاعتماد...",
       "noCredentialsMatchYourSearch": "لا توجد بيانات اعتماد تطابق بحثك",
       "noCredentialsYet": "لا توجد بيانات اعتماد بعد",
@@ -2517,14 +2620,14 @@
       "delete": "حذف",
       "deleteCredential": "حذف بيانات الاعتماد",
       "willBePermanentlyDeletedHosts": "سيتم حذف \"{{name}}\" نهائيًا. ستفقد المضيفين الذين يستخدمونها بيانات الاعتماد المحفوظة.",
-      "cancel": "إلغاء",
       "hostCount_zero": "لا يوجد مضيف",
       "hostCount_one": "مضيف واحد",
       "hostCount_two": "مضيفان",
       "hostCount_few": "{{count}} مضيفين",
       "hostCount_many": "{{count}} مضيفًا",
       "hostCount_other": "{{count}} مضيف",
-      "sshKey": "مفتاح SSH"
+      "sshKey": "مفتاح SSH",
+      "password": "كلمة المرور"
     },
     "credentials": {
       "credentialEditor": {
@@ -2613,12 +2716,13 @@
         "connectsWithTailscaleSshNo": "يتصل عبر Tailscale SSH. لا يتم الاحتفاظ بكلمة مرور أو مفتاح.",
         "tailscaleIsNotOnFor": "Tailscale غير مفعّل لـ {{value}}. يحتفظ هذا المضيف بتسجيل الدخول الخاص بـ Tailscale.",
         "unchangedIfBlank": "يظل دون تغيير إذا كان فارغاً",
-        "noCredentialsYetTapThe": "لا توجد بيانات اعتماد بعد. انقر على أيقونة المفتاح في المضيفين لإضافة واحدة.",
+        "noCredentialsYetTapThe": "لا توجد بيانات اعتماد بعد. أضف واحدة من خلال المزيد، ثم بيانات الاعتماد.",
         "useCredential": "استخدام بيانات الاعتماد {{name}}",
         "sudoPassword": "كلمة مرور sudo",
         "typedIntoSudoPromptsWhen": "يتم إدخالها في مطالبات sudo عندما يقوم قسم المحطة الطرفية بتفعيل ذلك",
         "notSet": "لم يتم التعيين",
-        "thisServer": "هذا الخادم"
+        "thisServer": "هذا الخادم",
+        "lookedUpByTheServer": "يبحث الخادم عن هذا في مدير الأسرار"
       },
       "colorIconField": {
         "color": "اللون",
@@ -2662,9 +2766,20 @@
         "terminalFilesAndMore": "المحطة الطرفية، الملفات والمزيد",
         "connectFrom": "الاتصال من",
         "features": "الميزات",
-        "otherProtocols": "بروتوكولات أخرى",
         "more": "المزيد",
-        "theTestRunsFromThis": "يتم تشغيل الاختبار من هذا {{deviceWord}}. يتصل هذا المضيف عبر الخادم، لذا يمكنه الاستمرار في العمل عندما لا يتمكن {{deviceWord}} من الوصول إليه."
+        "theTestRunsFromThis": "يتم تشغيل الاختبار من هذا {{deviceWord}}. يتصل هذا المضيف عبر الخادم، لذا يمكنه الاستمرار في العمل عندما لا يتمكن {{deviceWord}} من الوصول إليه.",
+        "saveAndConnect": "حفظ والاتصال",
+        "delete": "حذف",
+        "fixProblems_zero": "إصلاح {{count}} مشكلة",
+        "fixProblems_one": "إصلاح {{count}} مشكلة",
+        "fixProblems_two": "إصلاح {{count}} مشكلتين",
+        "fixProblems_few": "إصلاح {{count}} مشاكل",
+        "fixProblems_many": "إصلاح {{count}} مشكلة",
+        "fixProblems_other": "إصلاح {{count}} مشكلة",
+        "test": "اختبار",
+        "stopTest": "إيقاف الاختبار",
+        "authentication": "المصادقة",
+        "sections": "أقسام المحرر"
       },
       "jumpHostsField": {
         "jumpHosts": "مضيفي القفز",
@@ -2745,6 +2860,7 @@
     "couldNotPinTheHost": "تعذر تثبيت المضيف",
     "deleted": "تم حذف {{name}}",
     "failedToDeleteHost": "فشل في حذف المضيف",
+    "copyName": "{{name}} (نسخة)",
     "cloned": "تم استنساخ {{name}}",
     "failedToCloneHost": "فشل في استنساخ المضيف",
     "reorderWorksWithTheDefault": "يعمل إعادة الترتيب مع الترتيب الافتراضي وبدون بحث أو تصفية",
@@ -2760,7 +2876,6 @@
     "dragAHostByIts": "اسحب المضيف من مقبضه لتحريكه داخل مجلده.",
     "done": "تم",
     "filterHosts": "تصفية المضيفين",
-    "clearFilterText": "مسح نص التصفية",
     "sortHosts": "ترتيب المضيفين",
     "removeFilter": "إزالة فلتر {{value}}",
     "loadingHosts": "جارٍ تحميل المضيفين…",
@@ -2769,14 +2884,11 @@
     "leaveItEmptyToTake": "اتركه فارغًا لإخراج المضيفين من المجلدات.",
     "folderLikeProdWeb": "مجلد، مثل Prod / Web",
     "move": "نقل",
-    "hosts": "المضيفون",
     "selectHosts": "تحديد المضيفين",
     "reorderHosts": "إعادة ترتيب المضيفين",
     "customizeList": "تخصيص القائمة",
     "chooseWhatEachHostRow": "اختر ما تعرضه كل صف للمضيف",
     "credentials2": "بيانات الاعتماد",
-    "savedPasswordsAndKeys": "كلمات المرور والمفاتيح المحفوظة",
-    "tailscaleDevices": "أجهزة Tailscale",
     "refresh": "تحديث",
     "rowDensityFollowsSettingsAppearance": "تتبع كثافة الصفوف إعدادات المظهر.",
     "clearAllFilters": "مسح جميع الفلاتر",
@@ -2800,11 +2912,11 @@
     },
     "navigation": {
       "host": {
-        "open": "فتح",
-        "moreActions": "إجراءات أخرى",
         "opensTheTerminalHoldFor": "يفتح الطرفية. اضغط مطولاً للمزيد.",
         "shared": "مشترك",
         "drag": "اسحب {{name}}",
+        "moveUp": "تحريك {{name}} للأعلى",
+        "moveDown": "تحريك {{name}} للأسفل",
         "showSubHosts_zero": "إظهار {{count}} مضيف فرعي من {{name}}",
         "showSubHosts_one": "إظهار {{count}} مضيف فرعي من {{name}}",
         "showSubHosts_two": "إظهار {{count}} مضيفين فرعيين من {{name}}",
@@ -2816,7 +2928,8 @@
         "hideSubHosts_two": "إخفاء {{count}} مضيفين فرعيين من {{name}}",
         "hideSubHosts_few": "إخفاء {{count}} مضيفين فرعيين من {{name}}",
         "hideSubHosts_many": "إخفاء {{count}} مضيفًا فرعيًا من {{name}}",
-        "hideSubHosts_other": "إخفاء {{count}} مضيف فرعي من {{name}}"
+        "hideSubHosts_other": "إخفاء {{count}} مضيف فرعي من {{name}}",
+        "menu": "المزيد من الإجراءات لـ {{name}}"
       },
       "hostList": {
         "folderHosts": "مجلد {{name}}، {{total}} مضيف"
@@ -2847,8 +2960,6 @@
       "thisHostSKeyChanged": "تغير مفتاح هذا المضيف",
       "trustThisHost": "هل تثق بهذا المضيف؟",
       "trust": "ثقة",
-      "stopTest": "إيقاف الاختبار",
-      "testConnection": "اختبار الاتصال",
       "connecting": "جاري الاتصال..."
     },
     "useHostsData": {
@@ -2895,14 +3006,22 @@
     "movedOutOfFolders": "تم النقل خارج المجلدات",
     "movedUnder": "تم النقل تحت {{value}}",
     "openTerminals": "المحطات المفتوحة",
-    "theHost": "المضيف"
+    "theHost": "المضيف",
+    "pin": "تثبيت",
+    "unpin": "إلغاء التثبيت",
+    "pinnedDone": "تم التثبيت",
+    "unpinnedDone": "تم إلغاء التثبيت",
+    "deletedDone": "تم الحذف",
+    "filters": "الفلاتر والوسوم",
+    "scanAHostCode": "مسح رمز المضيف",
+    "notAHostCode": "هذا ليس رمز مضيف",
+    "filledFromALink": "تم ملؤه من رابط. تحقق منه قبل الحفظ",
+    "closeTheOpenFormFirst": "أغلق النموذج المفتوح أولاً، ثم افتح الرابط مرة أخرى"
   },
   "link": {
     "accountSteps": {
-      "hidePassword": "إخفاء كلمة المرور",
-      "showPassword": "إظهار كلمة المرور",
       "enterAUsernameAndPassword": "أدخل اسم المستخدم وكلمة المرور",
-      "useAtLeast6Characters": "استخدم 6 أحرف على الأقل لكلمة المرور",
+      "passwordTooShort": "استخدم {{min}} حرفًا على الأقل لكلمة المرور",
       "thePasswordsDonTMatch": "كلمات المرور غير متطابقة",
       "makeTheAdminAccount": "إنشاء حساب المسؤول",
       "makeAnAccount": "إنشاء حساب",
@@ -2919,9 +3038,10 @@
       "enterTheResetCode": "أدخل رمز إعادة التعيين",
       "passwordChangedSignInWith": "تم تغيير كلمة المرور. قم بتسجيل الدخول بها الآن",
       "resetPassword": "إعادة تعيين كلمة المرور",
-      "enterYourUsernameTheServer": "أدخل اسم المستخدم الخاص بك. يكتب الخادم رمز إعادة التعيين إلى سجلاته.",
+      "enterYourUsernameTheServer": "أدخل اسم المستخدم الخاص بك. سيقوم الخادم بإرسال رمز إعادة التعيين عبر البريد الإلكتروني، أو كتابته في سجلاته إذا تعذر إرسال البريد.",
       "sendResetCode": "إرسال رمز إعادة التعيين",
       "enterThe6DigitCode": "أدخل الرمز المكوّن من 6 أرقام من سجلات الخادم.",
+      "enterTheMailedCode": "إذا كان للحساب عنوان بريد إلكتروني، فسيتم إرسال رمز مكون من 6 أرقام إليه. وإلا، يمكن للمسؤول العثور عليه في سجلات الخادم.",
       "resetCode": "إعادة تعيين الرمز",
       "checkCode": "تحقق من الرمز",
       "newPassword": "كلمة المرور الجديدة",
@@ -2938,7 +3058,6 @@
       "couldNotOpenTheSign": "تعذر فتح متصفح تسجيل الدخول",
       "couldNotOpenTheSign2": "تعذر فتح صفحة تسجيل الدخول",
       "certificateProblem": "مشكلة في الشهادة",
-      "back": "رجوع",
       "signIn": "تسجيل الدخول",
       "reload": "إعادة تحميل",
       "finishSigningInInYour": "أكمل تسجيل الدخول في متصفحك",
@@ -3031,6 +3150,12 @@
       "couldNotOpenThatHost": "تعذر فتح ذلك المضيف",
       "noHostWithIdOn": "لا يوجد مضيف بالمعرّف {{hostId}} على {{account}}.",
       "isnTLinkedInThe": "{{value}} غير مرتبط في التطبيق بعد."
+    },
+    "hostLinks": {
+      "unreadable": "تعذر قراءة هذا الرابط",
+      "connectTo": "هل تريد الاتصال بـ {{name}}؟",
+      "linkAsks": "يرجى الرابط لفتح {{protocol}} إلى {{target}}.",
+      "connect": "اتصال"
     }
   },
   "notifications": {
@@ -3069,12 +3194,8 @@
   },
   "palette": {
     "commandPalette": {
-      "searchHostsSnippetsActions": "البحث عن المضيفين، المقتطفات والإجراءات",
-      "clearSearch": "مسح البحث",
       "nothingMatches": "لا توجد نتائج مطابقة",
-      "typeToSearch": "اكتب للبحث",
-      "findAHostToConnect": "ابحث عن مضيف للاتصال، مقتطف، إعداد أو إجراء.",
-      "suggested": "مقترح | {{value}}"
+      "typeToSearch": "اكتب للبحث"
     },
     "usePaletteItems": {
       "runIn": "تشغيل في {{title}}",
@@ -3092,7 +3213,8 @@
       "hosts": "المضيفون",
       "snippets": "المقتطفات",
       "actions": "الإجراءات",
-      "settings": "الإعدادات"
+      "settings": "الإعدادات",
+      "pages": "الصفحات"
     }
   },
   "settings": {
@@ -3104,7 +3226,6 @@
       "failedToRevokeAllSessions": "فشل إلغاء جميع الجلسات",
       "activeSessions": "الجلسات النشطة",
       "signOutAllOtherSessions": "تسجيل الخروج من جميع الجلسات الأخرى",
-      "loading": "جارٍ التحميل…",
       "noActiveSessionsFound": "لم يتم العثور على جلسات نشطة.",
       "unknownDevice": "جهاز غير معروف",
       "lastActive": "آخر نشاط {{lastActiveAt}}",
@@ -3115,7 +3236,6 @@
       "revoke": "إلغاء",
       "revokeAllSessions": "إلغاء جميع الجلسات؟",
       "thisWillSignOutEvery": "سيؤدي هذا إلى تسجيل الخروج من كل الأجهزة. ستبقى مسجلاً الدخول على هذا الجهاز.",
-      "cancel": "إلغاء",
       "revokeAll": "إلغاء الكل"
     },
     "apiKeys": {
@@ -3127,7 +3247,6 @@
       "failedToDeleteApiKey": "فشل حذف مفتاح API",
       "apiKeys": "مفاتيح API",
       "newApiKey": "مفتاح API جديد",
-      "loading": "جارٍ التحميل…",
       "apiKeysAllowProgrammaticAccess": "تسمح مفاتيح API بالوصول البرمجي إلى Termix. يتم عرض السرية مرة واحدة فقط لذا احفظها بأمان.",
       "noApiKeysYet": "لا توجد مفاتيح API بعد",
       "created": "تم الإنشاء {{createdAt}}",
@@ -3140,15 +3259,17 @@
       "apiKeyCopied": "تم نسخ مفتاح API",
       "copy": "نسخ",
       "done": "تم",
-      "cancel": "إلغاء",
       "create": "إنشاء",
       "name": "الاسم *",
       "eGCiPipeline": "مثال: خط أنابيب CI",
       "user": "المستخدم *",
       "noUsersAvailable": "لا يوجد مستخدمون متاحون.",
-      "expiresAtOptional": "تاريخ الانتهاء (اختياري)",
+      "expiresAtOptional": "ينتهي في (اختياري)",
       "yyyyMmDd": "YYYY/MM/DD",
-      "yearMonthDay": "السنة / الشهر / اليوم"
+      "yearMonthDay": "السنة / الشهر / اليوم",
+      "admin": "مدير",
+      "never": "أبداً",
+      "notADate": "هذا ليس تاريخًا"
     },
     "backgroundSessionsSection": {
       "keepSessionsRunning": "إبقاء الجلسات تعمل",
@@ -3164,7 +3285,6 @@
       "lowPowerMode": "وضع توفير الطاقة",
       "batterySaver": "موفر البطارية",
       "isOnTermixChecksConnections": "{{value}} مفعّل. يتحقق Termix من الاتصالات بشكل أقل تكرارًا وينتظر لفترة أطول بين محاولات إعادة الاتصال.",
-      "backgroundSessions": "الجلسات في الخلفية",
       "iosStopsAppsSoonAfter": "يوقف iOS التطبيقات بعد مغادرتها بوقت قصير، لذا لا يمكن للجلسات أن تعمل في الخلفية. ستعيد الاتصال عند عودتك، وسيستأنف tmux أو screen من حيث توقفت."
     },
     "controls": {
@@ -3184,9 +3304,6 @@
         "passwordChanged": "تم تغيير كلمة المرور",
         "couldNotChangeThePassword": "تعذر تغيير كلمة المرور",
         "changePassword": "تغيير كلمة المرور",
-        "enterYourCurrentPasswordThen": "أدخل كلمة المرور الحالية، ثم اختر كلمة مرور جديدة.",
-        "cancel": "إلغاء",
-        "change": "تغيير",
         "currentPassword": "كلمة المرور الحالية",
         "newPassword": "كلمة المرور الجديدة",
         "accountDeleted": "تم حذف الحساب",
@@ -3201,7 +3318,8 @@
         "toReview": "{{count}} للمراجعة",
         "synced": "تم المزامنة",
         "syncing": "جارٍ المزامنة",
-        "offline": "غير متصل"
+        "offline": "غير متصل",
+        "openWebApp": "فتح"
       },
       "analyticsControls": {
         "shareAnonymousUsageStatistics": "مشاركة إحصائيات الاستخدام المجهولة",
@@ -3219,8 +3337,9 @@
         "installIdReset": "تم إعادة تعيين معرف التثبيت"
       },
       "appearanceControls": {
-        "theme": "السمة",
         "accentColor": "لون التمييز",
+        "sameAsServer": "نفس {{server}}",
+        "accentOfTheme": "لون السمة الافتراضي",
         "textSize": "حجم النص",
         "sizeOfTextAcrossThe": "حجم النص في جميع أنحاء التطبيق، وليس في الطرفية",
         "density": "الكثافة",
@@ -3267,7 +3386,8 @@
         "newPin": "رمز PIN جديد",
         "chooseANew4Digit": "اختر رمز PIN جديد مكون من 4 أرقام.",
         "confirmNewPin": "تأكيد رمز PIN الجديد",
-        "enterTheNewPinAgain": "أدخل رمز PIN الجديد مرة أخرى."
+        "enterTheNewPinAgain": "أدخل رمز PIN الجديد مرة أخرى.",
+        "setAPin": "تعيين رمز PIN"
       },
       "widgetsControl": {
         "homeScreenWidgets": "أدوات الشاشة الرئيسية",
@@ -3282,6 +3402,16 @@
         "showSavedCommandsOnThe": "إظهار الأوامر المحفوظة على الشاشة الرئيسية",
         "showCommandPreview": "إظهار معاينة الأمر",
         "showTheFirstLineOf": "إظهار السطر الأول من كل أمر"
+      },
+      "systemControl": {
+        "liveActivity": "النشاط المباشر",
+        "liveActivityHint": "الجلسات المفتوحة ونقل الملفات على شاشة القفل وجزيرة ديناميكية",
+        "spotlight": "المضيفون في البحث",
+        "spotlightHint": "ابحث عن المضيفين بالاسم أو العنوان أو الوسم في بحث iPhone",
+        "namesWithLock": "أسماء المضيفين عند تفعيل قفل التطبيق",
+        "namesWithLockHint": "عند الإيقاف، تُخفى الأسماء عن شاشة القفل ولا تظهر المضيفون في البحث",
+        "runsWithoutAsking": "تشغيل الاختصارات دون سؤال",
+        "askAgain": "السؤال مرة أخرى"
       }
     },
     "fileSettings": {
@@ -3343,6 +3473,7 @@
       "credentials": "بيانات الاعتماد",
       "snippets": "المقتطفات",
       "size": "الحجم",
+      "unknown": "غير معروف",
       "dataVersion": "إصدار البيانات",
       "backup": "النسخ الاحتياطي",
       "aBackupFileHoldsYour": "يحتوي ملف النسخ الاحتياطي على كلمات المرور والمفاتيح الخاصة بك، مقفل بعبارتك السرية التي تختارها. لا يمكن لأحد فتحه بدون تلك العبارة السرية.",
@@ -3369,29 +3500,28 @@
       "nothingHasBeenLogged": "لم يتم تسجيل أي شيء."
     },
     "plugins": {
-      "worksOnThis": "يعمل على هذا {{deviceWord}}",
-      "needsTheServer": "يتطلب الخادم",
-      "notInTheApp": "غير موجود في التطبيق",
-      "needsANewerVersionOf": "يتطلب إصداراً أحدث من التطبيق",
-      "updateThePluginOnThe": "تحديث الإضافة على الخادم",
-      "inTheApp": "في التطبيق",
-      "onThisServer": "على هذا الخادم",
-      "version": "الإصدار",
-      "needsPluginApi": "يتطلب واجهة برمجة التطبيقات للإضافات",
-      "thisAppHas": "يحتوي هذا التطبيق على",
-      "note": "ملاحظة",
-      "open": "فتح",
-      "openFromAHostS": "افتح {{name}} من قائمة المضيف.",
       "plugins": "الإضافات",
-      "everything": "الكل",
-      "thisDeviceWorksWithNo": "يعمل هذا الجهاز بدون خادم. اربط بخادم لإضافة ما يحتاج إلى واحد.",
-      "pluginsOnAndHowEach": "الإضافات على {{account}} وكيف تظهر كل منها في التطبيق. اسحب للأسفل للتحقق مرة أخرى.",
-      "whatRunsOnThisAnd": "ما يعمل على هذا {{deviceWord}} وما يمر عبر {{account}}.",
+      "managedOnTheWeb": "يتم تثبيت الإضافات وتحديثها وتفعيلها أو تعطيلها عبر تطبيق الويب.",
+      "community": "المجتمع",
+      "noLongerMaintained": "لم يعد مدعوماً",
+      "frozenAll": "لم يعد فريق Termix يعمل على هذه الإضافات. لا تزال تعمل، لكنها لا تتلقى ميزات جديدة. قد يتولى أحد أفراد المجتمع صيانة إحداها.",
+      "frozenOne": "لم يعد فريق Termix يعمل على هذه الإضافة. لا تزال تعمل، لكنها لا تتلقى ميزات جديدة.",
+      "newMaintainer": "صاحب الصيانة الجديد: {{developer}}",
+      "switchOnTheWeb": "يمكن للمسؤول التبديل إلى نسخته عبر تطبيق الويب.",
+      "state": "الحالة",
+      "version": "الإصدار",
+      "open": "فتح",
+      "openPage": "فتح {{page}}",
+      "settings": "الإعدادات",
+      "openFromAHostS": "افتحه من قائمة المضيف.",
+      "noPageInTheApp": "هذه الإضافة ليس لها صفحة في التطبيق.",
+      "noServerLinked": "لا يوجد خادم مرتبط",
+      "pluginsComeFromAServer": "تأتي الإضافات من خادم Termix. اربط واحداً لرؤية إضافاته هنا.",
+      "noPlugins": "لا توجد إضافات",
+      "addSomeOnTheWeb": "لم يقم أحد بإضافة أي إضافة إلى {{account}} بعد.",
       "noPluginList": "لا توجد قائمة إضافات",
       "theServerDidNotSend": "لم يرسل الخادم إضافاته. اسحب للأسفل للمحاولة مرة أخرى.",
-      "serversOlderThan29": "تحتوي الخوادم الأقدم من 2.9 على كل ميزة مدمجة.",
-      "nothingToShow": "لا يوجد شيء للعرض",
-      "notSentByThisServer": "لم يتم إرساله من قبل هذا الخادم"
+      "serversOlderThan29": "تحتوي الخوادم الأقدم من 2.9 على كل ميزة مدمجة."
     },
     "restoreBackup": {
       "replaceLocalData": "هل تريد استبدال البيانات المحلية؟",
@@ -3422,7 +3552,7 @@
         "deleteServerAccount": "حذف حساب الخادم",
         "removeYourAccountFromThe": "إزالة حسابك من الخادم",
         "theme": "السمة",
-        "darkLightDraculaNordAnd": "داكن، فاتح، دراكولا، نورد والمزيد",
+        "systemDarkLightPresets": "النظام، داكن، فاتح، عالي التباين، لضعاف البصر والمزيد",
         "accentColor": "لون التمييز",
         "textSize": "حجم النص",
         "sizeOfTextAcrossThe": "حجم النص عبر التطبيق",
@@ -3444,7 +3574,7 @@
         "backgroundSessions": "الجلسات في الخلفية",
         "whatHappensToOpenSessions": "ماذا يحدث للجلسات المفتوحة عند مغادرة التطبيق",
         "serverAlerts": "تنبيهات الخادم",
-        "alertsFromTheAlertsPlugin": "تنبيهات من إضافة التنبيهات على خادمك",
+        "alertsFromTheAlertsPlugin": "تنبيهات من خادمك",
         "whatStaysOnThis": "ما يبقى على هذا {{deviceWord}}",
         "hostsCredentialsAndSnippetsAre": "يتم تخزين المضيفات، بيانات الاعتماد والمقتطفات مشفرة هنا",
         "recentHosts": "المضيفات الأخيرة",
@@ -3466,19 +3596,24 @@
         "logs": "السجلات",
         "latestLinesFromThisRun": "أحدث الأسطر من هذه الجلسة، لتقارير الأخطاء",
         "pushNotifications": "إشعارات الدفع",
-        "pushNotificationsDescription": "تنبيهات من خوادمك على هذا الهاتف"
+        "pushNotificationsDescription": "تنبيهات من خوادمك على هذا الهاتف",
+        "keepScreenOn": "إبقاء الشاشة مضاءة",
+        "keepScreenOnDescription": "بينما تكون الجلسة مفتوحة. يستخدم المزيد من البطارية",
+        "outsideTheApp": "خارج التطبيق",
+        "outsideTheAppHint": "النشاط المباشر، البحث والاختصارات",
+        "webApp": "تطبيق ويب",
+        "webAppHint": "المستخدمون، وقواعد التنبيه، والإضافات، وإعدادات الخادم"
       },
       "sections": {
         "accountsAndSync": "الحسابات والمزامنة",
         "thisDeviceLinkedServersAnd": "هذا الجهاز، والخوادم المرتبطة، وما يتم مزامنته",
-        "appearance": "المظهر",
         "themeAccentTextSizeAnd": "اللغة، والسمة، واللون المميز، وحجم النص والكثافة",
         "terminal": "الطرفية",
         "fontColorsAndBackgroundSessions": "الخط، والألوان، وجلسات الخلفية",
         "keyboard": "لوحة المفاتيح",
         "keyRowsAndShortcuts": "صفوف المفاتيح والاختصارات",
         "security": "الأمان",
-        "appLockFaceIdAnd": "قفل التطبيق، والتعرف على الوجه، ورمز PIN",
+        "appLockFaceIdAnd": "قفل التطبيق، Face ID ورمز PIN",
         "notifications": "الإشعارات",
         "alertsFromYourServer": "التنبيهات من خادمك",
         "privacyAndUsageStatistics": "الخصوصية وإحصائيات الاستخدام",
@@ -3488,10 +3623,16 @@
         "backupAndData": "النسخ الاحتياطي والبيانات",
         "backUpRestoreImportAnd": "النسخ الاحتياطي، والاستعادة، والاستيراد، والتصدير",
         "aboutAndLogs": "حول التطبيق والسجلات",
-        "versionAndLogsForBug": "الإصدار والسجلات لتقارير الأخطاء"
+        "versionAndLogsForBug": "الإصدار والسجلات لتقارير الأخطاء",
+        "look": "المظهر"
+      },
+      "cards": {
+        "server": "الخادم",
+        "theme": "السمة",
+        "textAndLayout": "النص والتخطيط",
+        "usage": "إحصائيات الاستخدام"
       }
     },
-    "settings": "الإعدادات",
     "searchSettings": "البحث في الإعدادات",
     "noSettingsMatch": "لا توجد إعدادات مطابقة.",
     "termixMobileV": "Termix Mobile v{{appVersion}}",
@@ -3506,7 +3647,6 @@
       "failedToSaveSnippet": "فشل في حفظ المقطع",
       "snippetDeleted": "تم حذف المقطع",
       "failedToDeleteSnippet": "فشل في حذف المقطع",
-      "folderNameIsRequired": "اسم المجلد مطلوب",
       "folderCreated": "تم إنشاء المجلد",
       "failedToCreateFolder": "فشل في إنشاء المجلد",
       "folderDeleted": "تم حذف المجلد",
@@ -3516,9 +3656,7 @@
       "failedToSaveOrder": "فشل في حفظ الترتيب",
       "moveUp": "تحريك لأعلى",
       "moveDown": "تحريك لأسفل",
-      "runOnHosts": "تشغيل {{name}} على الخوادم",
       "copy": "نسخ {{name}}",
-      "delete": "حذف {{name}}",
       "renameFolder": "إعادة تسمية المجلد",
       "deleteFolder": "حذف المجلد",
       "noSnippetsInThisFolder": "لا توجد مقاطع في هذا المجلد",
@@ -3526,7 +3664,6 @@
       "importAndExport": "الاستيراد والتصدير",
       "folder": "مجلد",
       "new": "جديد",
-      "loading": "جارٍ التحميل…",
       "couldNotLoadSnippets": "تعذر تحميل المقاطع",
       "checkTheConnectionToYour": "تحقق من الاتصال بخادمك وحاول مرة أخرى.",
       "tryAgain": "حاول مرة أخرى",
@@ -3546,7 +3683,6 @@
       "descriptionOptional": "الوصف (اختياري)",
       "shortDescription": "وصف مختصر",
       "folderOptional": "المجلد (اختياري)",
-      "selectFolder": "اختر مجلداً",
       "noFolder": "بدون مجلد",
       "targetHostsOptional": "المضيفون المستهدفون (اختياري)",
       "none": "لا شيء",
@@ -3561,11 +3697,13 @@
       "deleteThisCannotBeUndone": "حذف \"{{name}}\"؟ لا يمكن التراجع عن هذا الإجراء.",
       "renameFolder2": "إعادة تسمية المجلد",
       "rename": "إعادة تسمية",
-      "folderName": "اسم المجلد",
       "eGSystem": "مثال: النظام",
       "newFolder": "مجلد جديد",
       "deleteFolder2": "حذف المجلد",
-      "deleteSnippetsInThisFolder": "حذف \"{{name}}\"؟ ستصبح المقاطع في هذا المجلد غير مصنفة."
+      "deleteSnippetsInThisFolder": "حذف \"{{name}}\"؟ ستصبح المقاطع في هذا المجلد غير مصنفة.",
+      "details": "التفاصيل",
+      "description": "الوصف",
+      "pickASnippet": "اختر مقتطفًا"
     },
     "sync": {
       "notYet": "لم يتم بعد",
@@ -3581,7 +3719,7 @@
       "syncNow": "مزامنة الآن",
       "fix": "إصلاح",
       "thisServerReadsLiveAnd": "يقرأ هذا الخادم البيانات مباشرة ولا يحتفظ بنسخة على {{deviceWord}}.",
-      "turnOnTheSyncPlugin": "فعّل إضافة المزامنة في صفحة الإضافات الخاصة بالخادم، ثم سجّل الدخول مرة أخرى هنا للحفاظ على نسخة على هذا {{deviceWord}}.",
+      "turnOnTheSyncPlugin": "فعّل التزامن على الخادم، ثم سجّل الدخول مرة أخرى هنا للحفاظ على نسخة على هذا الـ{{deviceWord}}.",
       "whatSyncs": "ما الذي يتم مزامنته",
       "turnedOffThatDataStays": "عند الإيقاف، تبقى تلك البيانات على هذا {{deviceWord}} فقط.",
       "conflicts": "التعارضات",
@@ -3591,16 +3729,14 @@
       "notSavedOnTheServer": "لم يتم الحفظ على الخادم",
       "theServerRefusedTheseChanges": "رفض الخادم هذه التغييرات. تبقى على هذا {{deviceWord}}.",
       "tryAgain": "حاول مرة أخرى",
-      "proxy": "الوكيل",
-      "onlyNeededWhenAReverse": "مطلوب فقط عند وجود وكيل عكسي أمام الخادم.",
-      "unlink": "فك الارتباط",
       "unlinkThisServer": "فك ارتباط هذا الخادم",
       "minAgo": "منذ {{value}} دقيقة",
       "signedOut": "تم تسجيل الخروج",
       "waitingToSync": "في انتظار المزامنة",
       "synced": "تمت المزامنة",
       "syncing": "جارٍ المزامنة",
-      "offline": "غير متصل"
+      "offline": "غير متصل",
+      "hoursAgo": "منذ {{value}} ساعة"
     },
     "terminal": {
       "customThemeSheet": {
@@ -3627,7 +3763,6 @@
         "brightWhite": "أبيض ساطع",
         "customTheme": "سمة مخصصة",
         "colorsAsHexLike1e1e2e": "الألوان بصيغة سداسية عشرية، مثل #1e1e2e.",
-        "cancel": "إلغاء",
         "save": "حفظ",
         "isNotAHexColor": "{{label}} ليس لوناً سداسياً عشرياً"
       }
@@ -3646,9 +3781,8 @@
       "theme": "السمة",
       "custom": "مخصص",
       "font": "الخط",
-      "active": "نشط",
       "sizeAndSpacing": "الحجم والتباعد",
-      "pinchTheTerminalToChange": "يمكنك أيضاً تغيير الحجم عن طريق التقريب أو التباعد في الطرفية. سيؤدي استخدام نص كبير في إعدادات {{deviceWord}} إلى تكبيره أيضاً.",
+      "pinchTheTerminalToChange": "قم بتقريب أو إبعاد الشاشة لتغيير حجم المحطة الطرفية أيضًا. إذا كانت الخطوط كبيرة في إعدادات {{deviceWord}} الخاصة بك، فسيكون النص أكبر حجمًا.",
       "custom2": "مخصص {{fontSize}}",
       "lineHeight": "ارتفاع السطر",
       "letterSpacing": "تباعد الحروف",
@@ -3672,12 +3806,11 @@
       "resetToDefault": "إعادة تعيين إلى الافتراضي",
       "fontSize": "حجم الخط",
       "aSizeFromTo": "حجم من {{MIN_FONT_SIZE}} إلى {{MAX_FONT_SIZE}}.",
-      "cancel": "إلغاء",
       "apply": "تطبيق",
       "resetTerminalSettings": "إعادة تعيين إعدادات الطرفية؟",
       "themeFontSizeCursorBell": "سيتم إعادة السمة، والخط، والحجم، والمؤشر، والتنبيه، والباقي إلى الإعدادات الافتراضية.",
       "reset": "إعادة تعيين",
-      "followsAppTheme": "يتبع سمة التطبيق"
+      "followsAppTheme": "سمة التطبيق"
     },
     "twoFactorAuth": {
       "failedToStart2faSetup": "فشل بدء إعداد المصادقة الثنائية",
@@ -3689,7 +3822,6 @@
       "secretCopied": "تم نسخ السر",
       "backupCodesCopied": "تم نسخ رموز النسخ الاحتياطي",
       "twoFactorAuthentication": "المصادقة الثنائية",
-      "loading": "جارٍ التحميل…",
       "scanThisQrCodeWith": "امسح رمز QR هذا باستخدام تطبيق المصادقة الخاص بك (Google Authenticator، Authy، إلخ)، ثم أدخل الرمز المكوّن من 6 أرقام للتأكيد.",
       "verifyAmpEnable": "التحقق والتفعيل",
       "cancel": "إلغاء",
@@ -3708,7 +3840,10 @@
       "disable": "تعطيل",
       "yourPassword": "كلمة المرور الخاصة بك",
       "n2faIsEnabled": "المصادقة الثنائية مفعّلة",
-      "n2faIsNotEnabled": "المصادقة الثنائية غير مفعّلة"
+      "n2faIsNotEnabled": "المصادقة الثنائية غير مفعّلة",
+      "code": "الرمز",
+      "copySecret": "نسخ السرية",
+      "couldNotLoad": "تعذر التحقق من المصادقة الثنائية"
     },
     "language": {
       "label": "اللغة",
@@ -3741,20 +3876,15 @@
       "filesSize_few": "{{count}} ملفات | {{size}}",
       "filesSize_many": "{{count}} ملفًا | {{size}}",
       "filesSize_other": "{{count}} ملفات | {{size}}",
-      "readingWhatWasShared": "قراءة ما تم مشاركته"
+      "readingWhatWasShared": "قراءة ما تم مشاركته",
+      "andMore": "و{{count}} أخرى"
     }
   },
   "shell": {
     "appHeader": {
-      "error": "خطأ",
-      "worksWithoutAServer": "يعمل بدون خادم",
       "accountSwitch": "الحساب {{account}}، التبديل",
-      "search": "بحث",
       "notificationsUnread": "الإشعارات، {{unread}} غير مقروءة",
-      "notifications": "الإشعارات",
-      "signedIn": "تم تسجيل الدخول",
-      "signedOut": "تم تسجيل الخروج",
-      "copyOnThis": "النسخ على هذا {{deviceWord}}"
+      "notifications": "الإشعارات"
     },
     "bottomBar": {
       "home": "الرئيسية",
@@ -3764,15 +3894,67 @@
       "settings": "الإعدادات",
       "open": "{{label}}، {{count}} مفتوح"
     },
-    "sideBar": {
-      "open": "{{label}}، {{count}} مفتوح"
+    "search": "ابحث عن أي شيء",
+    "sidebar": {
+      "pages": "الصفحات",
+      "pinnedPages": "الصفحات المثبتة",
+      "allHosts": "جميع الأجهزة",
+      "addHost": "إضافة جهاز",
+      "noFolder": "بدون مجلد",
+      "hide": "إخفاء الشريط الجانبي",
+      "show": "إظهار الشريط الجانبي",
+      "close": "إغلاق {{title}}",
+      "hideUnder": "إخفاء الأجهزة الموجودة تحت {{host}}",
+      "showUnder": "إظهار الأجهزة الموجودة تحت {{host}}",
+      "online": "متصل",
+      "offline": "غير متصل",
+      "unknown": "لم يتم التحقق"
+    },
+    "status": {
+      "idle": "لم يتم الاتصال بعد",
+      "connecting": "جارٍ الاتصال",
+      "connected": "متصل",
+      "connectedDelay": "متصل، {{ms}} مللي ثانية",
+      "reconnecting": "جارٍ إعادة الاتصال",
+      "offline": "غير متصل",
+      "failed": "فشل",
+      "closed": "مغلق",
+      "files_zero": "لا توجد ملفات",
+      "files_one": "ملف واحد",
+      "files_two": "ملفان",
+      "files_few": "{{count}} ملفات",
+      "files_many": "{{count}} ملفًا",
+      "files_other": "{{count}} ملف",
+      "transfersFailed_zero": "لا توجد عمليات نقل فاشلة",
+      "transfersFailed_one": "فشلت عملية نقل واحدة",
+      "transfersFailed_two": "فشلت عمليتا نقل",
+      "transfersFailed_few": "فشلت {{count}} عمليات نقل",
+      "transfersFailed_many": "فشلت {{count}} عملية نقل",
+      "transfersFailed_other": "{{count}} عملية نقل فشلت",
+      "connections_zero": "لا يوجد متصل",
+      "connections_one": "متصل واحد",
+      "connections_two": "متصلان",
+      "connections_few": "{{count}} متصلين",
+      "connections_many": "{{count}} متصلًا",
+      "connections_other": "{{count}} متصل",
+      "tunnels_zero": "لا توجد أنفاق نشطة",
+      "tunnels_one": "نفق واحد نشط",
+      "tunnels_two": "نفاق نشطان",
+      "tunnels_few": "{{count}} أنفاق نشطة",
+      "tunnels_many": "{{count}} نفقًا نشطًا",
+      "tunnels_other": "{{count}} نفق نشط",
+      "disconnect": "قطع الاتصال بـ {{name}}",
+      "stopTunnel": "إيقاف النفق على {{name}}",
+      "stopTransfers": "إيقاف عمليات النقل على {{name}}",
+      "clearFailed": "مسح عمليات النقل الفاشلة",
+      "copyAddress": "نسخ العنوان",
+      "disconnectHost": "قطع الاتصال"
     }
   },
   "tools": {
     "hostPicker": {
       "pickAHost": "اختر خادمًا",
       "searchHosts": "البحث في الخوادم",
-      "clearSearch": "مسح البحث",
       "noHostsMatch": "لا توجد خوادم مطابقة",
       "noHostsCanUseThis": "لا يمكن لأي خادم استخدام هذا",
       "turnItOnForA": "قم بتفعيله لخادم في محرر الخوادم."
@@ -3780,9 +3962,22 @@
     "noToolsHereYet": "لا توجد أدوات هنا بعد",
     "onAHost": "على خادم",
     "saved": "تم الحفظ",
-    "fromYourServer": "من خادمك"
+    "fromYourServer": "من خادمك",
+    "pinToSidebar": "تثبيت في الشريط الجانبي",
+    "unpinFromSidebar": "إلغاء التثبيت من الشريط الجانبي"
   },
   "ui": {
+    "longRows": {
+      "more_zero": "عرض {{count}} أخرى",
+      "more_one": "عرض {{count}} أخرى",
+      "more_two": "عرض {{count}} أخرى",
+      "more_few": "عرض {{count}} أخرى",
+      "more_many": "عرض {{count}} أخرى",
+      "more_other": "عرض {{count}} أخرى"
+    },
+    "spinner": {
+      "loading": "جارٍ التحميل"
+    },
     "confirm": {
       "cancel": "إلغاء",
       "delete": "حذف",
@@ -3790,9 +3985,6 @@
     },
     "contextMenu": {
       "closeMenu": "إغلاق القائمة"
-    },
-    "inlineView": {
-      "back": "رجوع"
     },
     "listRow": {
       "moreActions": "المزيد من الإجراءات"
@@ -3805,10 +3997,30 @@
       "close": "إغلاق"
     },
     "promptSheet": {
-      "cancel": "إلغاء"
+      "cancel": "إلغاء",
+      "save": "حفظ"
     },
     "sheet": {
       "close": "إغلاق"
+    },
+    "advanced": {
+      "title": "متقدم"
+    },
+    "docsLink": {
+      "docs": "التوثيق"
+    },
+    "input": {
+      "search": "بحث",
+      "clear": "مسح",
+      "showPassword": "إظهار كلمة المرور",
+      "hidePassword": "إخفاء كلمة المرور"
+    },
+    "select": {
+      "choose": "اختيار",
+      "noMatches": "لا توجد نتائج مطابقة"
+    },
+    "viewHeader": {
+      "back": "رجوع"
     }
   },
   "utils": {
@@ -3817,10 +4029,14 @@
       "thatPassphraseDoesnTOpen": "هذه العبارة لا تفتح هذا المفتاح.",
       "thisDoesnTLookLike": "هذا لا يبدو كمفتاح خاص.",
       "loadedAndChangedItTo": "تم تحميل {{name}} وتغييره إلى تنسيق OpenSSH",
-      "loadedItNeedsItsPassphrase": "تم تحميل {{name}}. يحتاج إلى عبارة المرور للاتصال"
+      "loadedItNeedsItsPassphrase": "تم تحميل {{name}}. يحتاج إلى عبارة المرور للاتصال",
+      "loaded": "تم تحميل {{name}}"
     },
     "ago": {
-      "justNow": "الآن"
+      "justNow": "الآن",
+      "minutesAgo": "منذ {{value}} دقيقة",
+      "hoursAgo": "منذ {{value}} ساعة",
+      "daysAgo": "منذ {{value}} يوم"
     }
   },
   "widgets": {
@@ -3834,14 +4050,23 @@
       "loadingHosts": "جاري تحميل الخوادم…",
       "noHostsAvailable": "لا توجد خوادم متاحة",
       "addAHostInTermix": "أضف خادمًا في Termix لتشغيل المقاطع من الشاشة الرئيسية.",
-      "lastUsed": "آخر استخدام",
-      "failedToRunSnippet": "فشل في تشغيل المقطع"
+      "lastUsed": "آخر استخدام"
     },
     "useWidgetDeepLink": {
       "thatSnippetNoLongerExists": "هذا المقطع لم يعد موجودًا.",
       "couldNotOpenThatSnippet": "تعذر فتح هذا المقطع.",
       "thatHostNoLongerExists": "هذا الخادم لم يعد موجودًا.",
       "couldNotOpenThatHost": "تعذر فتح هذا المضيف."
+    },
+    "systemRequests": {
+      "title": "تشغيل \"{{name}}\"؟",
+      "description": "يرغب اختصار في تشغيله على {{host}}.",
+      "runOnce": "تشغيل لمرة واحدة",
+      "always": "تشغيل هذا المقطع دائماً",
+      "alwaysHint": "لن تسألك الاختصارات مرة أخرى حتى يتغير الأمر. يمكنك التراجع في الإعدادات، المظهر.",
+      "dontRun": "عدم التشغيل",
+      "notAllowed": "لم يُسمح بتشغيله.",
+      "asksForValues": "يطلب هذا المقطع إدخال قيم. قم بتشغيله في Termix بدلاً من ذلك."
     }
   },
   "app": {
@@ -3955,12 +4180,55 @@
       "denied": "الإشعارات معطلة لـ Termix. قم بتفعيلها في إعدادات الهاتف.",
       "openSettings": "فتح الإعدادات",
       "outdated": "يحتاج هذا الخادم إلى Alerts 1.4.0 أو أحدث للإشعارات الفورية. اطلب من مسؤول تحديث الإضافة.",
-      "unavailable": "سجّل الدخول إلى هذا الخادم وقم بتفعيل إضافة Alerts للحصول على الإشعارات.",
+      "unavailable": "سجّل الدخول إلى هذا الخادم وتأكد من تفعيل التنبيهات لتلقي الإشعارات.",
       "error": "تعذر الوصول إلى الخادم. سيعيد Termix المحاولة في المرة التالية التي تفتح فيها التطبيق.",
       "notInThisBuild": "لا يمكن لهذا الإصدار عرض الإشعارات.",
       "noServers": "اربط بخادم للحصول على تنبيهاته هنا.",
       "pushHint": "تُرسل التنبيهات عبر Expo وApple أو Google، مع عنوانها ونصها. اختر أي منها في قواعد التنبيهات على الخادم.",
       "pollHint": "لا يحتوي هذا الإصدار على خدمات Google، لذا يتحقق Termix من التنبيهات الجديدة في الخلفية، كل 15 دقيقة تقريباً."
+    }
+  },
+  "sessionRecording": {
+    "title": "التسجيلات",
+    "description": "شاهد الجلسات المسجلة من خادمك",
+    "types": {
+      "local": "الطرفية المحلية",
+      "serial": "متسلسل"
+    },
+    "list": {
+      "noHost": "لا يوجد مضيف",
+      "live": "مباشر",
+      "onHold": "معلق",
+      "hostNotOnServer": "هذا المضيف ليس على الخادم",
+      "retry": "حاول مرة أخرى",
+      "noMatches": "لا تتطابق أي تسجيلات",
+      "empty": "لا توجد تسجيلات بعد",
+      "emptyHint": "قم بتشغيل التسجيل لجهاز في إعداداته داخل تطبيق الويب",
+      "search": "البحث عن جهاز، شخص أو نوع",
+      "type": "النوع",
+      "anyType": "أي نوع",
+      "started": "بدأ",
+      "anyTime": "أي وقت",
+      "lastDays_zero": "آخر {{count}} أيام",
+      "lastDays_one": "اليوم السابق",
+      "lastDays_two": "آخر يومين",
+      "lastDays_few": "آخر {{count}} أيام",
+      "lastDays_many": "آخر {{count}} يومًا",
+      "lastDays_other": "آخر {{count}} أيام",
+      "person": "الشخص",
+      "everyone": "الجميع",
+      "mine": "خاص بي فقط",
+      "more": "عرض المزيد",
+      "loadFailed": "تعذر تحميل التسجيلات"
+    },
+    "player": {
+      "loadFailed": "تعذر تحميل هذا التسجيل",
+      "rustdesk": "لا يمكن تشغيل تسجيلات RustDesk على الهاتف. شاهد التسجيل في تطبيق الويب",
+      "position": "الموضع",
+      "play": "تشغيل",
+      "pause": "إيقاف مؤقت",
+      "speed": "السرعة {{value}}x",
+      "skipIdle": "تخطي فترات الخمول"
     }
   }
 }

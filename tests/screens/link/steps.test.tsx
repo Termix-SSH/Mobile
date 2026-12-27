@@ -18,6 +18,7 @@ jest.mock("expo-local-authentication", () => ({
 }));
 
 jest.mock("@/contexts/ThemeContext", () => ({
+  useTheme: () => ({ isDark: true }),
   useThemeColor: () => () => "#000000",
 }));
 

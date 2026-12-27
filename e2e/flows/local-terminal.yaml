@@ -1,0 +1,16 @@
+# First run with no server, add a host, type a command and see what it prints.
+appId: com.karmaa.termix
+onFlowStart:
+  - startRecording: video
+onFlowComplete:
+  - stopRecording
+---
+- runFlow: common/first-run.yaml
+- runFlow: common/add-ssh-host.yaml
+- runFlow: common/shell.yaml
+- tapOn: "Terminal"
+- inputText: "echo local-$((40+2)) | tee e2e-local.txt"
+- pressKey: Enter
+- extendedWaitUntil:
+    visible: "(?s).*local-42.*"
+    timeout: 30000

@@ -1,24 +1,22 @@
 import React from "react";
-import { View, TouchableOpacity, Keyboard, StyleSheet } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { View, Keyboard } from "react-native";
+import { IconButton, Pane, TOOL_ROW_HEIGHT, useBottomInset } from "@/ui";
 import {
-  ArrowLeft,
-  Plus,
-  Minus,
-  ChevronDown,
-  ChevronUp,
-  Layers,
-  PanelLeftClose,
-  PanelLeftOpen,
-} from "lucide-react-native";
+  ArrowLeftIcon,
+  PlusIcon,
+  DashIcon,
+  ChevronDownIcon,
+  ChevronUpIcon,
+  StackIcon,
+  SidebarCollapseIcon,
+  SidebarExpandIcon,
+} from "@/ui/icons";
 import {
   SessionType,
   TerminalSession,
 } from "@/contexts/TerminalSessionsContext";
 import { useRouter } from "expo-router";
 import { useWindowInfo } from "@/utils/window-class";
-import { getTabBarHeight, getButtonSize } from "@/utils/responsive";
-import { useUiColors } from "@/contexts/ThemeContext";
 import { features } from "@/core/features";
 import { TabStrip } from "./TabStrip";
 import { t } from "@/i18n";
@@ -28,7 +26,6 @@ interface TabBarProps {
   activeSessionId: string | null;
   onTabPress: (sessionId: string) => void;
   onTabClose: (sessionId: string) => void;
-  onAddSession?: () => void;
   onToggleKeyboard?: () => void;
   isCustomKeyboardVisible: boolean;
   /** Shows or hides the keyboard on the active terminal. */
@@ -40,12 +37,11 @@ interface TabBarProps {
   keyboardIntentionallyHiddenRef: React.MutableRefObject<boolean>;
   activeSessionType?: SessionType;
   onShowConnections?: () => void;
-  hasBackgroundSessions?: boolean;
   /** Tapping the active tab opens its menu. */
   onTabMenu?: (sessionId: string) => void;
   onTabMove?: (sessionId: string, toIndex: number) => void;
-  /** Set when the window fits the host list beside sessions. */
-  hostsPane?: { shown: boolean; toggle: () => void };
+  /** Set when the window fits the sidebar. */
+  sidebar?: { shown: boolean; toggle: () => void };
 }
 
 export default function TabBar({
@@ -64,20 +60,11 @@ export default function TabBar({
   onShowConnections,
   onTabMenu,
   onTabMove,
-  hostsPane,
+  sidebar,
 }: TabBarProps) {
-  const ui = useUiColors();
   const router = useRouter();
-  const { isLandscape, isShort } = useWindowInfo();
-  const insets = useSafeAreaInsets();
-
-  const tabBarHeight = getTabBarHeight(isLandscape, isShort);
-  const buttonSize = getButtonSize(isLandscape, 44, isShort);
-
-  const needsBottomPadding = !features.sessionHas(
-    activeSessionType,
-    "terminal-input",
-  );
+  const { isShort } = useWindowInfo();
+  const bottomInset = useBottomInset();
 
   const handleToggleSystemKeyboard = () => {
     if (!keyboardUp) {
@@ -99,145 +86,81 @@ export default function TabBar({
   }
 
   const hasInput = features.sessionHas(activeSessionType, "terminal-input");
-  const iconSize = isLandscape ? 16 : 18;
+  // Over a terminal the key row under it keeps clear of the home indicator.
+  const pad = hasInput ? 0 : bottomInset;
 
+  // Nothing here takes focus, or a hardware keyboard would leave the terminal.
   return (
-    <View
-      style={{
-        backgroundColor: ui.background,
-        borderTopWidth: StyleSheet.hairlineWidth,
-        borderTopColor: ui.border,
-        height: tabBarHeight + (needsBottomPadding ? insets.bottom : 0),
-        paddingBottom: needsBottomPadding ? insets.bottom : 0,
-      }}
+    <Pane
+      edge="top"
+      className="flex-row items-center px-1"
+      style={{ height: TOOL_ROW_HEIGHT + pad, paddingBottom: pad }}
       focusable={false}
     >
-      <View
-        style={{
-          flexDirection: "row",
-          alignItems: "center",
-          height: tabBarHeight,
-          paddingHorizontal: 6,
-          gap: isLandscape ? 4 : 6,
-        }}
-      >
-        <BarButton
-          label={t("sessions.navigation.tabBar.connections")}
-          size={buttonSize}
-          onPress={() => onShowConnections?.()}
-        >
-          <Layers size={iconSize} color={ui.text} />
-        </BarButton>
-        {hostsPane ? (
-          <BarButton
-            label={
-              hostsPane.shown
-                ? t("sessions.navigation.tabBar.hideHostList")
-                : t("sessions.navigation.tabBar.showHostList")
-            }
-            size={buttonSize}
-            onPress={hostsPane.toggle}
-          >
-            {hostsPane.shown ? (
-              <PanelLeftClose size={iconSize} color={ui.text} />
-            ) : (
-              <PanelLeftOpen size={iconSize} color={ui.text} />
-            )}
-          </BarButton>
-        ) : (
-          <BarButton
-            label={t("sessions.navigation.tabBar.backToHosts")}
-            size={buttonSize}
-            onPress={() => router.navigate("/hosts" as any)}
-          >
-            <ArrowLeft size={iconSize} color={ui.text} />
-          </BarButton>
-        )}
+      <IconButton
+        icon={StackIcon}
+        label={t("sessions.navigation.tabBar.connections")}
+        focusable={false}
+        onPress={() => onShowConnections?.()}
+      />
+      {sidebar ? (
+        <IconButton
+          icon={sidebar.shown ? SidebarCollapseIcon : SidebarExpandIcon}
+          label={
+            sidebar.shown ? t("shell.sidebar.hide") : t("shell.sidebar.show")
+          }
+          focusable={false}
+          onPress={sidebar.toggle}
+        />
+      ) : (
+        <IconButton
+          icon={ArrowLeftIcon}
+          label={t("sessions.navigation.tabBar.backToHosts")}
+          focusable={false}
+          onPress={() => router.navigate("/hosts" as any)}
+        />
+      )}
 
-        <View style={{ flex: 1, justifyContent: "center" }}>
-          <TabStrip
-            sessions={sessions}
-            activeSessionId={activeSessionId}
-            compact={isLandscape}
-            height={buttonSize}
-            onTabPress={onTabPress}
-            onTabClose={onTabClose}
-            onTabMenu={onTabMenu}
-            onTabMove={onTabMove}
-          />
-        </View>
-
-        {hasInput && !isCustomKeyboardVisible ? (
-          <BarButton
-            label={
-              !keyboardUp
-                ? t("sessions.navigation.tabBar.showKeyboard")
-                : t("sessions.navigation.tabBar.hideKeyboard")
-            }
-            size={buttonSize}
-            onPress={handleToggleSystemKeyboard}
-          >
-            {!keyboardUp ? (
-              <ChevronUp size={iconSize} color={ui.text} />
-            ) : (
-              <ChevronDown size={iconSize} color={ui.text} />
-            )}
-          </BarButton>
-        ) : null}
-
-        {hasInput ? (
-          <BarButton
-            label={
-              isCustomKeyboardVisible
-                ? t("sessions.navigation.tabBar.hideKeysPanel")
-                : t("sessions.navigation.tabBar.showKeysPanel")
-            }
-            size={buttonSize}
-            active={isCustomKeyboardVisible}
-            onPress={() => onToggleKeyboard?.()}
-          >
-            {isCustomKeyboardVisible ? (
-              <Minus size={iconSize} color={ui.brand} />
-            ) : (
-              <Plus size={iconSize} color={ui.text} />
-            )}
-          </BarButton>
-        ) : null}
+      <View className="flex-1 justify-center px-1">
+        <TabStrip
+          sessions={sessions}
+          activeSessionId={activeSessionId}
+          compact={isShort}
+          onTabPress={onTabPress}
+          onTabClose={onTabClose}
+          onTabMenu={onTabMenu}
+          onTabMove={onTabMove}
+        />
       </View>
-    </View>
-  );
-}
 
-/** A square bar button, flat like the app's muted Button. */
-function BarButton({
-  label,
-  size,
-  active = false,
-  onPress,
-  children,
-}: {
-  label: string;
-  size: number;
-  active?: boolean;
-  onPress: () => void;
-  children: React.ReactNode;
-}) {
-  const ui = useUiColors();
-  return (
-    <TouchableOpacity
-      accessibilityRole="button"
-      accessibilityLabel={label}
-      onPress={onPress}
-      focusable={false}
-      className="items-center justify-center"
-      activeOpacity={0.6}
-      style={{
-        width: size,
-        height: size,
-        backgroundColor: active ? `${ui.brand}26` : ui.muted,
-      }}
-    >
-      {children}
-    </TouchableOpacity>
+      {hasInput && !isCustomKeyboardVisible ? (
+        <IconButton
+          icon={keyboardUp ? ChevronDownIcon : ChevronUpIcon}
+          label={
+            keyboardUp
+              ? t("sessions.navigation.tabBar.hideKeyboard")
+              : t("sessions.navigation.tabBar.showKeyboard")
+          }
+          focusable={false}
+          onPress={handleToggleSystemKeyboard}
+        />
+      ) : null}
+      {hasInput ? (
+        <IconButton
+          icon={isCustomKeyboardVisible ? DashIcon : PlusIcon}
+          label={
+            isCustomKeyboardVisible
+              ? t("sessions.navigation.tabBar.hideKeysPanel")
+              : t("sessions.navigation.tabBar.showKeysPanel")
+          }
+          active={isCustomKeyboardVisible}
+          // Its filled look would else run the whole height of the row.
+          small
+          className="mx-2"
+          focusable={false}
+          onPress={() => onToggleKeyboard?.()}
+        />
+      ) : null}
+    </Pane>
   );
 }

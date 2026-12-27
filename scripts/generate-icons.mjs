@@ -110,6 +110,10 @@ write(
   OUT.splash,
   svg(SIZE, { white: BRAND.white, accent: BRAND.accent, scale: safeScale }),
 );
+write(
+  OUT.splashLight,
+  svg(SIZE, { white: BRAND.ink, accent: BRAND.accent, scale: safeScale }),
+);
 
 // Status bar icon, white on transparent.
 for (const [density, px] of Object.entries(spec.NOTIFICATION_DENSITIES)) {

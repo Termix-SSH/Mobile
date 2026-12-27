@@ -1,50 +1,43 @@
 package expo.modules.termixwidgets
 
+import android.app.Activity
 import android.content.Context
 import android.graphics.Color
 import android.text.format.DateUtils
+import android.view.View
+import android.widget.TextView
 
 /**
- * Colour + formatting helpers shared by both providers.
- *
- * Mirrors the iOS widget palette (`ios/widget/WidgetTheme.swift`) which in turn
- * mirrors `src/constants/theme.ts`, so a Termix widget looks the same on
- * either platform.
+ * Color and formatting helpers shared by the providers. The same core tokens as
+ * the iOS widget (`ios/widget/WidgetTheme.swift`).
  */
-/** What a widget draws with: text colors plus the background and card drawables. */
+/** What a widget draws with: token colors plus the background and card drawables. */
 data class Chrome(
-  val textPrimary: Int,
-  val textSecondary: Int,
-  val textTertiary: Int,
-  val track: Int,
+  val content: Int,
+  val line: Int,
+  val fg: Int,
+  val dim: Int,
+  val ok: Int,
+  val warn: Int,
+  val error: Int,
   val background: Int,
   val card: Int
 )
 
 object WidgetTheme {
-  const val TEXT_PRIMARY = 0xFFFAFAFA.toInt()
-  const val TEXT_SECONDARY = 0xFFA4A4A4.toInt()
-  const val TEXT_TERTIARY = 0xFF737373.toInt()
-
-  const val ONLINE = 0xFF4ADE80.toInt()
-  const val OFFLINE = 0xFFFF6467.toInt()
-  const val UNKNOWN = 0xFF737373.toInt()
-
-  const val TRACK = 0xFF3A3A3A.toInt()
-  const val WARN = 0xFFF5C542.toInt()
-
-  const val FALLBACK_ACCENT = 0xFFF59145.toInt()
-
   /**
    * Colors and drawables for the app theme in the snapshot. A theme with no
    * drawable in this build (a newer app) or no theme at all keeps the dark look.
    */
   fun chrome(context: Context, palette: WidgetPalette?): Chrome {
     val default = Chrome(
-      textPrimary = TEXT_PRIMARY,
-      textSecondary = TEXT_SECONDARY,
-      textTertiary = TEXT_TERTIARY,
-      track = TRACK,
+      content = context.getColor(R.color.termix_widget_content),
+      line = context.getColor(R.color.termix_widget_line),
+      fg = context.getColor(R.color.termix_widget_fg),
+      dim = context.getColor(R.color.termix_widget_dim),
+      ok = context.getColor(R.color.termix_widget_ok),
+      warn = context.getColor(R.color.termix_widget_warn),
+      error = context.getColor(R.color.termix_widget_error),
       background = R.drawable.termix_widget_background,
       card = R.drawable.termix_widget_card
     )
@@ -56,46 +49,58 @@ object WidgetTheme {
     if (background == 0 || card == 0) return default
 
     return Chrome(
-      textPrimary = parseHex(palette.text, TEXT_PRIMARY),
-      textSecondary = parseHex(palette.textSecondary, TEXT_SECONDARY),
-      textTertiary = parseHex(palette.textTertiary, TEXT_TERTIARY),
-      track = parseHex(palette.border, TRACK),
+      content = parseHex(palette.content, default.content),
+      line = parseHex(palette.line, default.line),
+      fg = parseHex(palette.fg, default.fg),
+      dim = parseHex(palette.dim, default.dim),
+      ok = parseHex(palette.ok, default.ok),
+      warn = parseHex(palette.warn, default.warn),
+      error = parseHex(palette.error, default.error),
       background = background,
       card = card
     )
   }
 
+  /** Puts the app theme on the pickers shown when a widget is placed. */
+  fun styleConfigure(activity: Activity, palette: WidgetPalette?): Chrome {
+    val chrome = chrome(activity, palette)
+    activity.findViewById<View>(R.id.termix_configure_root).setBackgroundColor(chrome.content)
+    fun color(id: Int, value: Int) =
+      activity.findViewById<TextView>(id).setTextColor(value)
+    color(R.id.termix_configure_title, chrome.fg)
+    color(R.id.termix_configure_message, chrome.dim)
+    color(R.id.termix_configure_opens, chrome.dim)
+    color(R.id.termix_configure_session_terminal, chrome.fg)
+    color(R.id.termix_configure_session_stats, chrome.fg)
+    color(R.id.termix_configure_session_files, chrome.fg)
+    color(R.id.termix_configure_empty_text, chrome.dim)
+    return chrome
+  }
+
   private fun drawableId(context: Context, name: String): Int =
     context.resources.getIdentifier(name, "drawable", context.packageName)
 
-  /** Parses `#rrggbb` or the CSS style `#rrggbbaa` (the snapshot's text colors). */
+  /** Parses `#rrggbb`. */
   fun parseHex(hex: String?, fallback: Int): Int {
-    val value = hex?.trim()?.removePrefix("#") ?: return fallback
-    val argb = when (value.length) {
-      6 -> "FF$value"
-      8 -> value.substring(6) + value.substring(0, 6)
-      else -> return fallback
-    }
-    return runCatching { Color.parseColor("#$argb") }.getOrDefault(fallback)
+    if (hex.isNullOrBlank()) return fallback
+    return runCatching { Color.parseColor(hex.trim()) }.getOrDefault(fallback)
   }
 
-  /** Parses `#rrggbb`, falling back to the brand accent for anything invalid. */
-  fun parseAccent(hex: String?): Int {
-    if (hex.isNullOrBlank()) return FALLBACK_ACCENT
-    return runCatching { Color.parseColor(hex.trim()) }.getOrDefault(FALLBACK_ACCENT)
+  /** Parses the accent, falling back to core's for anything invalid. */
+  fun parseAccent(context: Context, hex: String?): Int =
+    parseHex(hex, context.getColor(R.color.termix_widget_accent))
+
+  fun statusColor(chrome: Chrome, status: HostStatus): Int = when (status) {
+    HostStatus.ONLINE -> chrome.ok
+    HostStatus.OFFLINE -> chrome.error
+    HostStatus.UNKNOWN -> chrome.dim
   }
 
-  fun statusColor(status: HostStatus): Int = when (status) {
-    HostStatus.ONLINE -> ONLINE
-    HostStatus.OFFLINE -> OFFLINE
-    HostStatus.UNKNOWN -> UNKNOWN
-  }
-
-  /** Calm below 60%, warm to 85%, hot above - matches the iOS bars. */
-  fun loadColor(percent: Int, accent: Int): Int = when {
+  /** Accent below 60%, warn to 85%, error above, as on iOS. */
+  fun loadColor(chrome: Chrome, percent: Int, accent: Int): Int = when {
     percent < 60 -> accent
-    percent < 85 -> WARN
-    else -> OFFLINE
+    percent < 85 -> chrome.warn
+    else -> chrome.error
   }
 
   /** Compact freshness label ("now", "4m", "2h", "3d"). */

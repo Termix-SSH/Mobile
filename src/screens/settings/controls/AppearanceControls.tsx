@@ -1,69 +1,91 @@
 import { useEffect, useState } from "react";
-import { Pressable, View } from "react-native";
+import { View } from "react-native";
 import { useTheme } from "@/contexts/ThemeContext";
+import { ACCENT_SWATCHES, cleanAccent } from "@/constants/accent";
 import {
-  ACCENT_PRESET_COLORS,
+  DEFAULT_THEME,
   THEMES,
-  THEME_LABELS,
   THEME_SWATCHES,
+  type ThemeId,
 } from "@/constants/theme";
+import { THEME_LABELS } from "@/constants/theme-labels";
+import {
+  accountLabel,
+  isServerAccount,
+  useActiveAccount,
+} from "@/core/accounts";
+import { THEME_ACCENT } from "@/core/look/look-store";
 import { DENSITIES, TEXT_SIZES, setUiPrefs, useUiPrefs } from "@/core/ui-prefs";
-import { ChoiceRow, Input, Label, Text } from "@/ui";
+import {
+  ChoiceChip,
+  ChoiceRow,
+  Input,
+  SettingBlock,
+  Swatch,
+  ThemePreview,
+} from "@/ui";
+import { saveSetting } from "@/utils/save-setting";
 import { savedLanguage, t } from "@/i18n";
 import { languageOptions, switchLanguage } from "@/i18n/options";
 
-export function ThemeControl() {
-  const { theme, setTheme } = useTheme();
+/** "Same as <server>", when the linked server has a look to follow. */
+function useSameAsServer(): string | null {
+  const { look } = useTheme();
+  const account = useActiveAccount();
+  if (!look.server || !isServerAccount(account)) return null;
+  return t("settings.controls.appearanceControls.sameAsServer", {
+    server: accountLabel(account),
+  });
+}
+
+/** A small window in the theme's own colors. */
+function ThemeSwatch({ id }: { id: ThemeId }) {
   return (
-    <View className="gap-2 py-3">
-      <Label>{t("settings.controls.appearanceControls.theme")}</Label>
-      <View className="flex-row flex-wrap gap-1.5">
-        {THEMES.map((id) => {
-          const active = theme === id;
-          const swatches =
-            id === "system"
-              ? [THEME_SWATCHES.light, THEME_SWATCHES.dark]
-              : [THEME_SWATCHES[id]];
-          return (
-            <Pressable
-              key={id}
-              onPress={() => setTheme(id)}
-              accessibilityRole="button"
-              accessibilityState={{ selected: active }}
-              className={`flex-row items-center gap-1.5 border px-2 py-1.5 ${active ? "border-accent-brand/50 bg-accent-brand/10" : "border-border"}`}
-            >
-              <View className="h-3.5 w-3.5 flex-row overflow-hidden border border-border">
-                {swatches.map((sw, i) => (
-                  <View
-                    key={i}
-                    style={{ backgroundColor: sw.background }}
-                    className="flex-1 justify-end"
-                  >
-                    <View
-                      style={{ backgroundColor: sw.panel }}
-                      className="h-1"
-                    />
-                  </View>
-                ))}
-              </View>
-              <Text
-                className={`text-meta ${active ? "text-accent-text" : "text-muted-foreground"}`}
-              >
-                {THEME_LABELS[id]}
-              </Text>
-            </Pressable>
-          );
-        })}
-      </View>
-    </View>
+    <ThemePreview
+      themes={
+        id === "system"
+          ? [THEME_SWATCHES.light, THEME_SWATCHES.dark]
+          : [THEME_SWATCHES[id]]
+      }
+    />
   );
 }
 
-const HEX = /^#[0-9a-fA-F]{6}$/;
+export function ThemeControl() {
+  const { look, setTheme } = useTheme();
+  const sameAsServer = useSameAsServer();
+  // Without a server to follow, no pick is the default theme.
+  const picked = look.theme ?? (sameAsServer ? null : DEFAULT_THEME);
+  return (
+    <SettingBlock>
+      <View className="flex-row flex-wrap gap-2">
+        {sameAsServer ? (
+          <ChoiceChip
+            label={sameAsServer}
+            selected={picked === null}
+            onPress={() => setTheme(null)}
+          />
+        ) : null}
+        {THEMES.map((id) => (
+          <ChoiceChip
+            key={id}
+            label={THEME_LABELS[id]}
+            selected={picked === id}
+            onPress={() => setTheme(id)}
+          >
+            <ThemeSwatch id={id} />
+          </ChoiceChip>
+        ))}
+      </View>
+    </SettingBlock>
+  );
+}
 
 export function AccentControl() {
-  const { accent, setAccent } = useTheme();
+  const { look, accent, setAccent } = useTheme();
+  const sameAsServer = useSameAsServer();
   const [draft, setDraft] = useState(accent);
+  const picked = look.accent ?? (sameAsServer ? null : THEME_ACCENT);
 
   // Follow swatch taps.
   useEffect(() => {
@@ -71,98 +93,92 @@ export function AccentControl() {
   }, [accent]);
 
   return (
-    <View className="gap-2 py-3">
-      <Label>{t("settings.controls.appearanceControls.accentColor")}</Label>
+    <SettingBlock label={t("settings.controls.appearanceControls.accentColor")}>
       <View className="flex-row flex-wrap gap-2">
-        {ACCENT_PRESET_COLORS.map(({ value }) => {
-          const active = accent.toLowerCase() === value.toLowerCase();
-          return (
-            <Pressable
-              key={value}
-              onPress={() => setAccent(value)}
-              accessibilityRole="button"
-              accessibilityLabel={value}
-              style={{ backgroundColor: value }}
-              className={`h-8 w-8 border-2 ${active ? "border-foreground" : "border-transparent"}`}
-            />
-          );
-        })}
-      </View>
-      <View className="mt-1 h-9 flex-row items-center gap-2 border border-border bg-card px-2.5">
-        <View
-          style={{ backgroundColor: accent }}
-          className="h-4 w-4 border border-border/60"
+        {sameAsServer ? (
+          <ChoiceChip
+            label={sameAsServer}
+            selected={picked === null}
+            onPress={() => setAccent(null)}
+          />
+        ) : null}
+        <ChoiceChip
+          label={t("settings.controls.appearanceControls.accentOfTheme")}
+          selected={picked === THEME_ACCENT}
+          onPress={() => setAccent(THEME_ACCENT)}
         />
-        <Input
-          containerClassName="flex-1 h-9 border-0 bg-transparent px-0"
-          value={draft}
-          onChangeText={(v) => {
-            setDraft(v);
-            if (HEX.test(v.trim())) setAccent(v.trim());
-          }}
-          onBlur={() => {
-            if (!HEX.test(draft.trim())) setDraft(accent);
-          }}
-          autoCapitalize="none"
-          placeholder="#f59145"
-        />
-        <Text className="text-2xs text-muted-foreground">hex</Text>
       </View>
-    </View>
+      <View className="flex-row flex-wrap gap-2">
+        {ACCENT_SWATCHES.map((value) => (
+          <Swatch
+            key={value}
+            label={value}
+            color={value}
+            selected={picked === value}
+            onPress={() => setAccent(value)}
+          />
+        ))}
+      </View>
+      <Input
+        value={draft}
+        onChangeText={(v) => {
+          setDraft(v);
+          const color = cleanAccent(v.trim());
+          if (color) setAccent(color);
+        }}
+        onBlur={() => {
+          if (!cleanAccent(draft.trim())) setDraft(accent);
+        }}
+        autoCapitalize="none"
+        accessibilityLabel={t(
+          "settings.controls.appearanceControls.accentColor",
+        )}
+        placeholder={ACCENT_SWATCHES[0]}
+      />
+    </SettingBlock>
   );
 }
 
 export function TextSizeControl() {
   const { textSize } = useUiPrefs();
   return (
-    <View>
-      <ChoiceRow
-        label={t("settings.controls.appearanceControls.textSize")}
-        description={t(
-          "settings.controls.appearanceControls.sizeOfTextAcrossThe",
-        )}
-        value={textSize}
-        options={TEXT_SIZES.map((s) => ({ value: s.id, label: s.label }))}
-        onChange={(v) => void setUiPrefs({ textSize: v })}
-        last
-      />
-    </View>
+    <ChoiceRow
+      label={t("settings.controls.appearanceControls.textSize")}
+      description={t(
+        "settings.controls.appearanceControls.sizeOfTextAcrossThe",
+      )}
+      value={textSize}
+      options={TEXT_SIZES.map((s) => ({ value: s.id, label: s.label }))}
+      onChange={(v) => saveSetting(setUiPrefs({ textSize: v }))}
+    />
   );
 }
 
 export function DensityControl() {
   const { density } = useUiPrefs();
   return (
-    <View>
-      <ChoiceRow
-        label={t("settings.controls.appearanceControls.density")}
-        description={t(
-          "settings.controls.appearanceControls.howTallListRowsAnd",
-        )}
-        value={density}
-        options={DENSITIES.map((d) => ({ value: d.id, label: d.label }))}
-        onChange={(v) => void setUiPrefs({ density: v })}
-        last
-      />
-    </View>
+    <ChoiceRow
+      label={t("settings.controls.appearanceControls.density")}
+      description={t("settings.controls.appearanceControls.howTallListRowsAnd")}
+      value={density}
+      options={DENSITIES.map((d) => ({ value: d.id, label: d.label }))}
+      onChange={(v) => saveSetting(setUiPrefs({ density: v }))}
+    />
   );
 }
 
 export function LanguageControl() {
   const [choice, setChoice] = useState(savedLanguage);
   return (
-    <View>
-      <ChoiceRow
-        label={t("settings.language.label")}
-        description={t("settings.language.description")}
-        value={choice}
-        options={languageOptions()}
-        onChange={(v) => {
-          setChoice(v);
-          switchLanguage(v);
-        }}
-        last
-      />
-    </View>
+    <ChoiceRow
+      label={t("settings.language.label")}
+      description={t("settings.language.description")}
+      value={choice}
+      options={languageOptions()}
+      onChange={(v) => {
+        setChoice(v);
+        switchLanguage(v);
+      }}
+    />
   );
 }

@@ -1,35 +1,37 @@
 import { useMemo, useState } from "react";
-import { ActivityIndicator, Pressable, ScrollView, View } from "react-native";
+import { FlatList } from "react-native";
 import * as Clipboard from "expo-clipboard";
+import { CopyIcon, PasteIcon, PlayIcon, TrashIcon } from "@/ui/icons";
 import {
-  Copy,
-  Play,
-  Search,
-  Trash2,
-  TextCursorInput,
-} from "lucide-react-native";
-import { Button, Input, Sheet, SheetRow, Text, useConfirm } from "@/ui";
-import { useThemeColor } from "@/contexts/ThemeContext";
+  ActionRow,
+  Button,
+  EmptyState,
+  ListRow,
+  LoadingState,
+  SearchBox,
+  Text,
+  useConfirm,
+  type MenuItem,
+} from "@/ui";
 import { useLiveList, useSessionRepositories } from "@/core/data/hooks";
-import type { KeyboardTabProps } from "@/core/features/types";
-import { showToast } from "@/utils/toast";
+import type { SideListProps } from "@/core/features/types";
+import { toUserMessage } from "@/core/errors";
+import { toast } from "@/utils/toast";
 import { filterHistory } from "./filter";
 import { t } from "@/i18n";
 
 /**
- * The active host's past commands. Tap types one in without running it, so
- * it can be edited first; long press to run, copy or delete.
+ * The active host's past commands. Tap types one in without running it, so it
+ * can be edited first. Its menu runs, copies or deletes it.
  */
 export default function HistoryBar({
   terminalRef,
   host,
-  isVisible,
-}: KeyboardTabProps) {
+  onDone,
+}: SideListProps) {
   const history = useSessionRepositories().commandHistory;
-  const color = useThemeColor();
   const confirm = useConfirm();
   const [query, setQuery] = useState("");
-  const [menu, setMenu] = useState<string | null>(null);
   const list = useLiveList(
     history,
     async () => (host && host.id > 0 ? history.list(host) : []),
@@ -40,125 +42,134 @@ export default function HistoryBar({
     [list.data, query],
   );
 
-  if (!isVisible) return null;
-
-  const type = (command: string, run: boolean) =>
+  const type = (command: string, run: boolean) => {
+    onDone();
     terminalRef.current?.sendInput(run ? `${command}\r` : command);
+  };
 
   const clearAll = async () => {
     if (!host) return;
+    // The question comes up over the terminal, not over this list.
+    onDone();
     const ok = await confirm({
       title: t("terminal.history.historyBar.clearHistoryForThisHost"),
       confirmLabel: t("terminal.history.historyBar.clear"),
     });
     if (!ok) return;
-    await history.clear(host).catch(() => {});
-    showToast.success(t("terminal.history.historyBar.historyCleared"));
+    try {
+      await history.clear(host);
+      toast.success(t("terminal.history.historyBar.historyCleared"));
+    } catch (e) {
+      toast.error(
+        toUserMessage(e, t("terminal.history.historyBar.couldNotClear")),
+      );
+    }
   };
 
+  const menuFor = (command: string): MenuItem[] => [
+    {
+      id: "run",
+      label: t("terminal.history.historyBar.run"),
+      icon: PlayIcon,
+      onPress: () => type(command, true),
+    },
+    {
+      id: "type",
+      label: t("terminal.history.historyBar.typeWithoutRunning"),
+      icon: PasteIcon,
+      onPress: () => type(command, false),
+    },
+    {
+      id: "copy",
+      label: t("terminal.history.historyBar.copy"),
+      icon: CopyIcon,
+      onPress: () => {
+        onDone();
+        void Clipboard.setStringAsync(command).then(() =>
+          toast.success(t("terminal.history.historyBar.copied")),
+        );
+      },
+    },
+    {
+      id: "delete",
+      label: t("terminal.history.historyBar.delete"),
+      icon: TrashIcon,
+      destructive: true,
+      separated: true,
+      onPress: () => {
+        if (!host) return;
+        history
+          .remove(host, command)
+          .catch((e) =>
+            toast.error(
+              toUserMessage(e, t("terminal.history.historyBar.couldNotDelete")),
+            ),
+          );
+      },
+    },
+  ];
+
   return (
-    <View className="flex-1 bg-background">
-      <View className="flex-row items-center gap-2 border-b border-border px-3 py-2">
-        <Input
-          size="sm"
+    <>
+      <ActionRow
+        fit
+        tone="frame"
+        end={
+          list.data.length > 0 ? (
+            <Button variant="normal" onPress={clearAll}>
+              {t("terminal.history.historyBar.clear")}
+            </Button>
+          ) : null
+        }
+      >
+        <SearchBox
           containerClassName="flex-1"
           value={query}
           onChangeText={setQuery}
           placeholder={t("terminal.history.historyBar.searchHistory")}
-          autoCapitalize="none"
-          autoCorrect={false}
-          leading={<Search size={14} color={color("muted-foreground")} />}
         />
-        {list.data.length > 0 ? (
-          <Button variant="ghost" size="sm" onPress={clearAll}>
-            {t("terminal.history.historyBar.clear")}
-          </Button>
-        ) : null}
-      </View>
+      </ActionRow>
       {list.loading ? (
-        <View className="flex-1 items-center justify-center">
-          <ActivityIndicator color={color("accent-brand")} />
-        </View>
+        <LoadingState className="flex-1" />
       ) : (
-        <ScrollView className="flex-1" keyboardShouldPersistTaps="handled">
-          {shown.map((command) => (
-            <Pressable
-              key={command}
+        <FlatList
+          className="flex-1"
+          keyboardShouldPersistTaps="handled"
+          data={shown}
+          keyExtractor={(command) => command}
+          renderItem={({ item: command }) => (
+            <ListRow
+              title={
+                <Text
+                  className="shrink font-mono text-normal"
+                  numberOfLines={2}
+                >
+                  {command}
+                </Text>
+              }
               onPress={() => type(command, false)}
-              onLongPress={() => setMenu(command)}
-              accessibilityRole="button"
               accessibilityHint={t(
                 "terminal.history.historyBar.typesTheCommandWithoutRunning",
               )}
-              className="min-h-11 justify-center border-b border-border/40 px-3 py-2 active:bg-muted/50"
-            >
-              <Text className="text-row text-foreground" numberOfLines={2}>
-                {command}
-              </Text>
-            </Pressable>
-          ))}
-          {shown.length === 0 ? (
-            <View className="items-center px-6 py-8">
-              <Text weight="medium" className="text-sm text-muted-foreground">
-                {query
+              menu={menuFor(command)}
+            />
+          )}
+          ListEmptyComponent={
+            <EmptyState
+              title={
+                query
                   ? t("terminal.history.historyBar.noCommandsMatch")
-                  : t("terminal.history.historyBar.noHistoryYet")}
-              </Text>
-              {!query ? (
-                <Text className="mt-1 text-center text-xs text-muted-foreground">
-                  {t("terminal.history.historyBar.commandsYouRunOnThis")}
-                </Text>
-              ) : null}
-            </View>
-          ) : null}
-        </ScrollView>
+                  : t("terminal.history.historyBar.noHistoryYet")
+              }
+              hint={
+                query
+                  ? undefined
+                  : t("terminal.history.historyBar.commandsYouRunOnThis")
+              }
+            />
+          }
+        />
       )}
-
-      <Sheet
-        visible={menu !== null}
-        onClose={() => setMenu(null)}
-        title={menu ?? undefined}
-      >
-        {menu ? (
-          <>
-            <SheetRow
-              icon={<Play size={16} color={color("foreground")} />}
-              label={t("terminal.history.historyBar.run")}
-              onPress={() => {
-                setMenu(null);
-                type(menu, true);
-              }}
-            />
-            <SheetRow
-              icon={<TextCursorInput size={16} color={color("foreground")} />}
-              label={t("terminal.history.historyBar.typeWithoutRunning")}
-              onPress={() => {
-                setMenu(null);
-                type(menu, false);
-              }}
-            />
-            <SheetRow
-              icon={<Copy size={16} color={color("foreground")} />}
-              label={t("terminal.history.historyBar.copy")}
-              onPress={() => {
-                setMenu(null);
-                void Clipboard.setStringAsync(menu).then(() =>
-                  showToast.success("Copied"),
-                );
-              }}
-            />
-            <SheetRow
-              icon={<Trash2 size={16} color={color("destructive")} />}
-              label={t("terminal.history.historyBar.delete")}
-              destructive
-              onPress={() => {
-                setMenu(null);
-                if (host) void history.remove(host, menu).catch(() => {});
-              }}
-            />
-          </>
-        ) : null}
-      </Sheet>
-    </View>
+    </>
   );
 }
