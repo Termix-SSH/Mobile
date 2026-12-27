@@ -546,6 +546,8 @@ jobs:
       BUNDLE_FROZEN: "true"
       FASTLANE_SKIP_UPDATE_CHECK: "1"
       FASTLANE_OPT_OUT_USAGE: "1"
+      # Minutes to wait for a picture Apple answered with a 500, before the retry.
+      SPACESHIP_SCREENSHOT_UPLOAD_TIMEOUT: "2"
     steps:
       - name: Setup repo
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
