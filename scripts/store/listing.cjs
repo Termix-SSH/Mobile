@@ -106,6 +106,22 @@ function build({ out, media, root = ROOT }) {
   }
   write(path.join(apple, "metadata", LOCALE, "release_notes.txt"), notes);
   write(path.join(play, "changelogs/default.txt"), notes);
+  // Empty on purpose: it takes the video off the Play page.
+  fs.writeFileSync(path.join(play, "video.txt"), "");
+  copy(
+    path.join(root, "fastlane/metadata/android", LOCALE, "images/icon.png"),
+    path.join(play, "images/icon.png"),
+  );
+  // Store Media makes these again. Without them the ones in the repo go out.
+  const fresh = media && path.join(media, "art");
+  const art =
+    fresh && fs.existsSync(fresh) ? fresh : path.join(root, "store/art");
+  for (const [file, to] of [
+    ["header-3840x1646.png", path.join(apple, "art/header.png")],
+    ["search-3840x2560.png", path.join(apple, "art/search.png")],
+    ["feature-1024x500.png", path.join(play, "images/featureGraphic.png")],
+  ])
+    copy(path.join(art, file), to);
 
   if (media) {
     for (const set of APPLE_SETS) {
@@ -154,6 +170,7 @@ async function pull(out) {
     const { data: versions } = await call(
       `/v1/apps/${APPLE_APP}/appStoreVersions?filter[platform]=IOS&limit=3`,
     );
+    save("apple/art-slots.json", await call("/v1/appAssetLibraryRefData"));
     save(
       "apple/versions.json",
       versions.map((v) => v.attributes),
@@ -184,6 +201,12 @@ async function pull(out) {
             s.relationships[`${kind}s`].data?.length ?? 0;
       }
       save(`${base}/media.json`, sets);
+      save(
+        `${base}/placements.json`,
+        await call(
+          `/v1/appStoreVersionLocalizations/${l.id}/placements?include=image&limit=50`,
+        ),
+      );
     }
   }
 
@@ -193,7 +216,19 @@ async function pull(out) {
     const { id } = await call("/edits", { method: "POST", body: {} });
     try {
       const { listings = [] } = await call(`/edits/${id}/listings`);
-      for (const l of listings) save(`play/${l.language}.json`, l);
+      for (const l of listings) {
+        save(`play/${l.language}.json`, l);
+        const images = {};
+        for (const type of [
+          "icon",
+          "featureGraphic",
+          ...Object.values(PLAY_SETS),
+        ])
+          images[type] =
+            (await call(`/edits/${id}/listings/${l.language}/${type}`))
+              .images ?? [];
+        save(`play/${l.language}-images.json`, images);
+      }
       save(
         "play/production.json",
         await call(`/edits/${id}/tracks/production`),

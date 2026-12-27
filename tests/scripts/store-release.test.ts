@@ -41,6 +41,11 @@ describe("listing", () => {
     fs.mkdirSync(path.dirname(full), { recursive: true });
     fs.writeFileSync(full, text);
   };
+  const ART = [
+    "header-3840x1646.png",
+    "search-3840x2560.png",
+    "feature-1024x500.png",
+  ];
   const root = () => {
     put("app.json", JSON.stringify({ expo: { version: "2.2.0" } }));
     for (const f of [
@@ -52,6 +57,8 @@ describe("listing", () => {
     ])
       put(`store/listing/en-US/${f}.txt`, `${f} text\n`);
     put("fastlane/metadata/android/en-US/changelogs/20200.txt", "New\n");
+    put("fastlane/metadata/android/en-US/images/icon.png");
+    for (const f of ART) put(`store/art/${f}`, "repo");
     return dir;
   };
 
@@ -98,9 +105,33 @@ describe("listing", () => {
         "apple/previews/en-US/IPAD_PRO_3GEN_129-preview.mp4",
         "play/en-US/full_description.txt",
         "play/en-US/changelogs/default.txt",
+        "apple/art/header.png",
+        "apple/art/search.png",
+        "play/en-US/images/icon.png",
+        "play/en-US/images/featureGraphic.png",
         "play/en-US/images/sevenInchScreenshots/02-terminal.png",
       ].filter((f) => !has(f)),
     ).toEqual([]);
+    // Empty takes the old video off the Play page.
+    expect(
+      fs.readFileSync(path.join(out, "play/en-US/video.txt"), "utf8"),
+    ).toBe("");
+  });
+
+  test("the art of a Store Media run wins over the one in the repo", () => {
+    root();
+    const out = path.join(dir, "out");
+    const media = path.join(dir, "media");
+    const feature = () =>
+      fs.readFileSync(
+        path.join(out, "play/en-US/images/featureGraphic.png"),
+        "utf8",
+      );
+    build({ out, root: dir });
+    expect(feature()).toBe("repo");
+    for (const f of ART) put(`media/art/${f}`, "fresh");
+    build({ out, media, root: dir });
+    expect(feature()).toBe("fresh");
   });
 
   test("a missing picture set stops the run", () => {

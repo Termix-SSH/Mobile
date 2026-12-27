@@ -110,13 +110,15 @@ A new scenario needs an entry in `SCENARIOS`, a capture in `CAPTURES` and a slid
 
 ## Releasing
 
-The store text is in `store/listing/en-US`, and the update notes for both stores and F-Droid are in `fastlane/metadata/android/en-US/changelogs`. `npm test` checks that they fit.
+The store text is in `store/listing/en-US`, and the update notes for both stores and F-Droid are in `fastlane/metadata/android/en-US/changelogs`. `npm test` checks that they fit. The App Store header and search pictures and the Google Play feature graphic are in `store/art`. Store Media makes them again on every full run.
 
 1. Run Store Media with `media=both` and look at the pictures.
 2. Run Build and Push App with `action=submit` and `channel=stable`, and the Store Media run id in `media_run`. It builds the app, fills in both stores, sends both to review and leaves a draft GitHub release with the files. `dry_run` checks everything and sends nothing.
 3. Store Release looks at both stores every 30 minutes. An approved version is held.
 4. Run Store Release with `action=go-live`. It releases the App Store version. Google Play needs a tap on Publish in Play Console, Publishing overview.
 5. Once both stores are live, Store Release publishes the GitHub release and updates the mobile links in the newest core release notes.
+
+To change only the text or pictures of a version that is in review, run Build and Push App with `action=listing`. It builds nothing and sends the version to review again.
 
 `action=pull` in Store Release saves what the stores show now as an artifact.
 

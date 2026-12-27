@@ -253,6 +253,13 @@ jobs:
       - name: Render
         working-directory: store
         run: npm run render
+      - name: Render the header, search and feature art
+        if: ${{ needs.android.result == 'success' && inputs.only == '' }}
+        working-directory: store
+        run: |
+          npm run banners
+          mkdir -p out/final/art
+          cp art/*.png out/final/art/
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: store-media
