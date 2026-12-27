@@ -118,7 +118,7 @@ The store text is in `store/listing/en-US`, and the update notes for both stores
 4. Run Store Release with `action=go-live`. It releases the App Store version. Google Play needs a tap on Publish in Play Console, Publishing overview.
 5. Once both stores are live, Store Release publishes the GitHub release and updates the mobile links in the newest core release notes.
 
-To change only the text or pictures of a version that is in review, run Build and Push App with `action=listing`. It builds nothing and sends the version to review again.
+To change only the text or pictures of a version that is in review, run Build and Push App with `action=listing`. It builds nothing and sends the version to review again. If a submit failed after the builds were made, give its run id in `build_run` and the same build is used.
 
 `action=pull` in Store Release saves what the stores show now as an artifact.
 

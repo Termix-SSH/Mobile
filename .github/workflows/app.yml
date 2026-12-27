@@ -34,6 +34,10 @@ on:
         type: string
         description: Submit stable and listing only. Store Media run id to take new pictures from (empty keeps the ones in the stores)
         default: ""
+      build_run:
+        type: string
+        description: Listing only. Run id of a submit whose store step failed, to send its build too
+        default: ""
       dry_run:
         type: boolean
         description: Submit stable and listing only. Check with the stores, but send nothing
@@ -540,6 +544,7 @@ jobs:
     environment: build
     permissions:
       contents: read
+      actions: read
     timeout-minutes: 120
     env:
       BUNDLE_GEMFILE: ${{ github.workspace }}/scripts/store/Gemfile
@@ -555,10 +560,12 @@ jobs:
           persist-credentials: false
 
       - name: Get the build
-        if: ${{ inputs.action != 'listing' }}
+        if: ${{ inputs.action != 'listing' || inputs.build_run != '' }}
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: termix_ios_store
+          run-id: ${{ inputs.build_run || github.run_id }}
+          github-token: ${{ github.token }}
           path: ${{ runner.temp }}/app
 
       - name: Get the listing
@@ -584,7 +591,6 @@ jobs:
           ASC_ISSUER_ID: ${{ secrets.EXPO_ASC_ISSUER_ID }}
           ASC_KEY: ${{ secrets.EXPO_ASC_API_KEY_P8 }}
           DRY_RUN: ${{ inputs.dry_run }}
-          ACTION: ${{ inputs.action }}
           # fastlane/Deliverfile places the header and search pictures.
           STORE_ART: ${{ runner.temp }}/listing/apple/art
         run: |
@@ -599,14 +605,15 @@ jobs:
 
           ARGS=(--api_key_path "$KEY" --app_identifier com.karmaa.termix --platform ios
             --app_version "$VERSION" --force true)
-          if [ "$ACTION" = "listing" ]; then
-            ARGS+=(--skip_binary_upload true)
+          IPA="$RUNNER_TEMP/app/termix_ios.ipa"
+          if [ -f "$IPA" ]; then
+            ARGS+=(--ipa "$IPA")
           else
-            ARGS+=(--ipa "$RUNNER_TEMP/app/termix_ios.ipa")
+            ARGS+=(--skip_binary_upload true)
           fi
           if [ "$DRY_RUN" = "true" ]; then
             # Apple only checks a build. Text and pictures have no dry run there.
-            if [ "$ACTION" != "listing" ]; then
+            if [ -f "$IPA" ]; then
               bundle exec fastlane deliver "${ARGS[@]}" --verify_only true
             fi
             echo "Dry run, nothing was sent."
@@ -635,6 +642,7 @@ jobs:
     environment: build
     permissions:
       contents: read
+      actions: read
     timeout-minutes: 60
     env:
       BUNDLE_GEMFILE: ${{ github.workspace }}/scripts/store/Gemfile
@@ -648,10 +656,12 @@ jobs:
           persist-credentials: false
 
       - name: Get the build
-        if: ${{ inputs.action != 'listing' }}
+        if: ${{ inputs.action != 'listing' || inputs.build_run != '' }}
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
         with:
           name: termix_android_aab
+          run-id: ${{ inputs.build_run || github.run_id }}
+          github-token: ${{ github.token }}
           path: ${{ runner.temp }}/app
 
       - name: Get the listing
@@ -675,13 +685,13 @@ jobs:
         env:
           SUPPLY_JSON_KEY_DATA: ${{ secrets.PLAY_KEY_JSON }}
           DRY_RUN: ${{ inputs.dry_run }}
-          ACTION: ${{ inputs.action }}
         run: |
           VERSION=$(node -p "require('./app.json').expo.version")
-          if [ "$ACTION" = "listing" ]; then
+          AAB="$RUNNER_TEMP/app/termix_android.aab"
+          if [ ! -f "$AAB" ]; then
             ARGS=(--skip_upload_apk true --skip_upload_aab true --skip_upload_changelogs true)
           else
-            ARGS=(--aab "$RUNNER_TEMP/app/termix_android.aab" --version_name "$VERSION" --release_status completed)
+            ARGS=(--aab "$AAB" --version_name "$VERSION" --release_status completed)
           fi
           bundle exec fastlane supply "${ARGS[@]}" \
             --package_name com.karmaa.termix \

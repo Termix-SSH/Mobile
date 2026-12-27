@@ -10,3 +10,17 @@ if art && File.directory?(art)
   end)
   overwrite_creative_assets(true)
 end
+
+# fastlane sets the still of a video as soon as it has a URL, but Apple refuses
+# that until it is done processing.
+module WaitForVideo
+  def update(**options)
+    tries ||= 0
+    super
+  rescue Spaceship::UnexpectedResponse => error
+    raise unless error.message.include?("Not in Complete state") && (tries += 1) <= 40
+    sleep(30)
+    retry
+  end
+end
+Spaceship::ConnectAPI::AppPreview.prepend(WaitForVideo)
