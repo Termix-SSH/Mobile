@@ -36,7 +36,7 @@ function npmPackages(text) {
       return {
         name,
         version: pkg.version,
-        purl: `pkg:npm/${name.replace("@", "%40")}@${pkg.version}`,
+        purl: `pkg:npm/${name.replaceAll("@", "%40")}@${pkg.version}`,
         hashes: digest && [
           {
             alg: alg.replace("sha", "SHA-"),

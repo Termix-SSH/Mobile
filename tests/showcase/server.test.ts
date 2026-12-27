@@ -4,6 +4,7 @@ import {
   linkShowcaseServer,
   removeShowcaseServer,
   SHOWCASE_SERVER,
+  showcasePath,
 } from "@/showcase/server";
 
 test("links a fake server with a community and a frozen plugin", async () => {
@@ -32,4 +33,10 @@ test("links a fake server with a community and a frozen plugin", async () => {
       .list()
       .some((a) => a.kind === "server" && a.serverUrl === SHOWCASE_SERVER),
   ).toBe(false);
+});
+
+test("only answers for its own address", () => {
+  expect(showcasePath(`${SHOWCASE_SERVER}/users/me?a=1`)).toBe("/users/me");
+  expect(showcasePath(`${SHOWCASE_SERVER}.other.net/users/me`)).toBeNull();
+  expect(showcasePath("https://example.com/")).toBeNull();
 });

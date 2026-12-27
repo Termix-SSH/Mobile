@@ -213,6 +213,12 @@ export function showcaseReply(path: string): unknown {
 const QR =
   "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAK4AAACuAQAAAACHdwtDAAAA/UlEQVR42u2XUQrEIAxEAx6gR/LqHskDCNnMRKV099tZ2JUS7Es/gknG1Pzjst/G3WIVbwPW8WJVhGsEVPjEPq0KR0QRYOl1xKZbUWP3Zt+BaV2LmbRWbqkTYRZyZOzyeB71fRTvlVX81vPncMdpjQvNHYXMvQwng8akU4XzkKJk6IdHhaOlVoCZNxleb6jfiDH9GtxQQbyIoHlXcx0ebOjdT/OozmNoLcUGqWNvqXBq7RS8tptbg+Ex6m7NTzR4XQKsYi2eF+PSmLCuwpxWUvNg11ApwllEHF7GLUAFbpwrbSqfCCNpmG1t9lNX4fnzgYuIMjPL5zz+/40+1wt3dZKAWcArPgAAAABJRU5ErkJggg==";
 
+/** The path of a request to the made up server, null for any other address. */
+export function showcasePath(url: string): string | null {
+  if (!url.startsWith(`${SHOWCASE_SERVER}/`)) return null;
+  return url.slice(SHOWCASE_SERVER.length).split("?")[0];
+}
+
 let installed = false;
 
 function install(): void {
@@ -221,8 +227,8 @@ function install(): void {
   const real = axios.getAdapter(axios.defaults.adapter);
   const fake: AxiosAdapter = async (config: InternalAxiosRequestConfig) => {
     const url = `${config.baseURL ?? ""}${config.url ?? ""}`;
-    if (!url.startsWith(SHOWCASE_SERVER)) return real(config);
-    const path = url.slice(SHOWCASE_SERVER.length).split("?")[0];
+    const path = showcasePath(url);
+    if (path === null) return real(config);
     const data = showcaseReply(path.replace(/^\/ssh(?=\/)/, ""));
     const status = data === null ? 404 : 200;
     const response = {
@@ -250,8 +256,9 @@ function install(): void {
   const realFetch = globalThis.fetch;
   globalThis.fetch = async (input, init) => {
     const url = String(input instanceof Request ? input.url : input);
-    if (!url.startsWith(SHOWCASE_SERVER)) return realFetch(input, init);
-    const data = showcaseReply(url.slice(SHOWCASE_SERVER.length).split("?")[0]);
+    const path = showcasePath(url);
+    if (path === null) return realFetch(input, init);
+    const data = showcaseReply(path);
     return new Response(JSON.stringify(data), {
       status: data === null ? 404 : 200,
       headers: { "content-type": "application/json" },
