@@ -598,7 +598,8 @@ jobs:
           fi
           if [ -d "$LISTING/screenshots" ]; then
             ARGS+=(--screenshots_path "$LISTING/screenshots" --overwrite_screenshots true
-              --app_previews_path "$LISTING/previews" --overwrite_preview_videos true)
+              --app_previews_path "$LISTING/previews" --overwrite_preview_videos true
+              --preview_frame_time_code 00:00:10:00)
           else
             ARGS+=(--skip_screenshots true)
           fi
