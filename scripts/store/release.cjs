@@ -48,7 +48,10 @@ function report(version, apple, play) {
   return lines.join("\n");
 }
 
-async function run(command, { apple, play, gh, log = console.log }) {
+async function run(
+  command,
+  { apple, play, gh, reports = true, log = console.log },
+) {
   const releases = await gh(`/repos/${MOBILE}/releases?per_page=50`);
   const draft = waitingRelease(releases);
   if (!draft) {
@@ -89,7 +92,8 @@ async function run(command, { apple, play, gh, log = console.log }) {
         log(`Published ${draft.tag_name} on GitHub.`);
       }
     }
-    await tell(gh, version, `${appleState} ${playState}`, text, out);
+    if (reports)
+      await tell(gh, version, `${appleState} ${playState}`, text, out);
   }
   await fixCoreNotes(gh, log);
 }
@@ -149,7 +153,12 @@ async function main(command) {
   const play = process.env.PLAY_KEY_JSON
     ? await playClient()
     : { state: async () => "none" };
-  await run(command, { apple: appleClient(), play, gh });
+  await run(command, {
+    apple: appleClient(),
+    play,
+    gh,
+    reports: Boolean(process.env.REPORT_TOKEN),
+  });
 }
 
 if (require.main === module)
