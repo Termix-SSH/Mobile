@@ -1,5 +1,10 @@
 import { useEffect, useState } from "react";
-import { ActivityIndicator, type ActivityIndicatorProps } from "react-native";
+import {
+  ActivityIndicator,
+  type ActivityIndicatorProps,
+  type StyleProp,
+  type TextStyle,
+} from "react-native";
 import { useThemeColor } from "@/contexts/ThemeContext";
 import { Text } from "./Text";
 import { useReduceMotion } from "./motion";
@@ -43,7 +48,7 @@ export function Spinner({
   return (
     <Text
       className={`text-center text-small ${props.className ?? ""}`}
-      style={[{ color: color ?? dim }, props.style]}
+      style={[{ color: color ?? dim }, props.style as StyleProp<TextStyle>]}
     >
       {t("ui.spinner.loading")}
     </Text>
